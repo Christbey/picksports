@@ -40,6 +40,23 @@ class CalculateElo extends AbstractEloCalculator
             }
             throw new EloAdmissionRefused('legacy_persisted_game_required', [], []);
         }
+        // Validate changed malformed observations without Eloquent's numeric-string dirty comparison (which cannot stringify NAN).
+        $attributes = $game->getAttributes();
+        $original = $game->getRawOriginal();
+        foreach (['home_score', 'away_score'] as $scoreField) {
+            $value = $attributes[$scoreField] ?? null;
+            if (array_key_exists($scoreField, $attributes) === array_key_exists($scoreField, $original)
+                && $value === ($original[$scoreField] ?? null)) {
+                continue;
+            }
+            try {
+                ObservedStatValue::integer($value);
+            } catch (DomainException) {
+                return ['home_team_change' => 0, 'away_team_change' => 0,
+                    'home_pitcher_change' => 0, 'away_pitcher_change' => 0,
+                    'skipped' => true, 'reason' => 'missing_or_invalid_final_scores'];
+            }
+        }
         $connection = $game->getConnection();
         $pdo = $connection->getPdo();
         $id = $game->getKey();

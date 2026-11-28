@@ -25,3 +25,5 @@ The separate manual MLB regression command admits at most 1,000 teams and 20,000
 This ledger does not create managed heads, approve historical source timing, or activate a model. The migration’s rollback refuses to delete retained receipts; use reviewed forward recovery. Deploying the new schema and its caller requires an authorized source-bound upgrade plan. The earlier isolated 356→384 migration/restore evidence stays historical; it does not certify the new migration or a current populated-production upgrade, writer drain, PITR, or object/key recovery.
 
 No migration, reset, replay, flag activation, provider refresh, or production mutation is authorized by this guide. See [CFB Elo](../cfb-elo.md) for its reviewed rebuild procedure and [model lifecycle](../model-lifecycle.md) for approval boundaries.
+
+Explicitly malformed score edits on a persisted MLB game return a no-write skip before reload; an untouched cached incomplete game instead reloads the locked current stored result, while unpersisted-game behavior remains unchanged.

@@ -64,3 +64,37 @@ it('preserves valid standalone regression factors including zero and one', funct
         expect((float) $player->elo_rating)->toBe((float) round(1800 + $pitcherFactor * (1500 - 1800)));
     }
 })->with([[0.0, 0.0], [1.0, 1.0], [0.33, 0.40]]);
+
+it('reloads a clean cached incomplete MLB game when its stored result becomes a legitimate zero-score final', function () {
+    [$game, $home, $away] = mlbEloAdmissionFixture();
+    $game->update(['status' => 'STATUS_SCHEDULED', 'home_score' => null, 'away_score' => null]);
+    $cached = $game->fresh();
+    expect($cached->isDirty(['home_score', 'away_score']))->toBeFalse();
+    $game->newQuery()->whereKey($game->id)->update(['status' => 'STATUS_FINAL', 'home_score' => 0, 'away_score' => 3]);
+    $calculator = new CalculateElo;
+    $expected = $calculator->previewChanges($game->fresh(), 1800, 1500);
+    $result = $calculator->execute($cached);
+    expect($result['skipped'])->toBeFalse()
+        ->and((float) $result['home_team_new_elo'])->toBe((float) $expected['home_new_elo'])
+        ->and((float) $result['away_team_new_elo'])->toBe((float) $expected['away_new_elo'])
+        ->and($result['home_pitcher_change'])->toBeLessThan(0)
+        ->and($result['away_pitcher_change'])->toBeGreaterThan(0)
+        ->and((float) $home->fresh()->elo_rating)->toBe((float) $expected['home_new_elo'])
+        ->and((float) $away->fresh()->elo_rating)->toBe((float) $expected['away_new_elo'])
+        ->and(EloRating::query()->count())->toBe(2)
+        ->and(PitcherEloRating::query()->count())->toBe(2);
+});
+
+it('refuses an explicitly added null score on a partially selected persisted MLB game without writes', function () {
+    [$game] = mlbEloAdmissionFixture();
+    $partial = Game::query()->select('id')->findOrFail($game->id);
+    $teamsBefore = Team::query()->orderBy('id')->get()->toJson();
+    $playersBefore = Player::query()->orderBy('id')->get()->toJson();
+    $partial->forceFill(['home_score' => null]);
+    $result = (new CalculateElo)->execute($partial);
+    expect($result['skipped'])->toBeTrue()
+        ->and(Team::query()->orderBy('id')->get()->toJson())->toBe($teamsBefore)
+        ->and(Player::query()->orderBy('id')->get()->toJson())->toBe($playersBefore)
+        ->and(EloRating::query()->count())->toBe(0)
+        ->and(PitcherEloRating::query()->count())->toBe(0);
+});

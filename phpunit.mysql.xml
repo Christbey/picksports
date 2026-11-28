@@ -10,6 +10,9 @@
         <testsuite name="MySQL integration">
             <directory>tests/Integration/MySql</directory>
             <file>tests/Feature/CBB/RosterObservationImmutabilityBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/RemoteTrainingApiTest.php</file>
+            <file>tests/Integration/SQLite/NflTabularModelIntegrationTest.php</file>
+            <file>tests/Integration/SQLite/NflNumericBundleExtractionCleanupTest.php</file>
     </testsuite>
         <testsuite name="MySQL contracts">
             <!-- Legacy checked writes and rollback contracts also run against native storage. -->
@@ -101,9 +104,6 @@
             <file>tests/Feature/Predictions/CalculationReleasePersistenceBoundaryTest.php</file>
             <file>tests/Feature/AssetMirrorPersistenceBoundaryTest.php</file>
             <file>tests/Feature/GroupUpdatePersistenceBoundaryTest.php</file>
-            <file>tests/Integration/SQLite/RemoteTrainingApiTest.php</file>
-            <file>tests/Integration/SQLite/NflTabularModelIntegrationTest.php</file>
-            <file>tests/Integration/SQLite/NflNumericBundleExtractionCleanupTest.php</file>
         </testsuite>
     </testsuites>
     <php>

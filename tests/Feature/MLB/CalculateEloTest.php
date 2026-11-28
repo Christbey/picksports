@@ -79,6 +79,10 @@ it('applies margin of victory multiplier for close games', function () {
         'home_score' => 3,
         'away_score' => 2,
         'status' => 'STATUS_FINAL',
+        // Hold chronology and recency inputs equal; this comparison varies only margin or season type.
+        'season' => 2026,
+        'game_date' => '2026-06-15',
+        'game_time' => '12:00:00',
     ]);
 
     $action = new CalculateElo;
@@ -87,8 +91,8 @@ it('applies margin of victory multiplier for close games', function () {
     $closeGameChange = $result['home_team_change'];
 
     // Reset teams
-    $this->homeTeam->update(['elo_rating' => 1500]);
-    $this->awayTeam->update(['elo_rating' => 1500]);
+    $this->homeTeam->refresh()->update(['elo_rating' => 1500]);
+    $this->awayTeam->refresh()->update(['elo_rating' => 1500]);
 
     // Same scenario but with larger margin (blowout in MLB)
     $blowoutGame = Game::factory()->create([
@@ -97,6 +101,10 @@ it('applies margin of victory multiplier for close games', function () {
         'home_score' => 12,
         'away_score' => 2,
         'status' => 'STATUS_FINAL',
+        // Hold chronology and recency inputs equal; this comparison varies only margin or season type.
+        'season' => 2026,
+        'game_date' => '2026-06-15',
+        'game_time' => '12:00:00',
     ]);
 
     $blowoutResult = $action->execute($blowoutGame);
@@ -113,14 +121,18 @@ it('applies playoff multiplier correctly', function () {
         'home_score' => 5,
         'away_score' => 3,
         'status' => 'STATUS_FINAL',
+        // Hold chronology and recency inputs equal; this comparison varies only margin or season type.
+        'season' => 2026,
+        'game_date' => '2026-06-15',
+        'game_time' => '12:00:00',
     ]);
 
     $action = new CalculateElo;
     $regularResult = $action->execute($regularGame);
 
     // Reset teams
-    $this->homeTeam->update(['elo_rating' => 1500]);
-    $this->awayTeam->update(['elo_rating' => 1500]);
+    $this->homeTeam->refresh()->update(['elo_rating' => 1500]);
+    $this->awayTeam->refresh()->update(['elo_rating' => 1500]);
 
     // Playoff game
     $playoffGame = Game::factory()->postseason()->create([
@@ -129,6 +141,10 @@ it('applies playoff multiplier correctly', function () {
         'home_score' => 5,
         'away_score' => 3,
         'status' => 'STATUS_FINAL',
+        // Hold chronology and recency inputs equal; this comparison varies only margin or season type.
+        'season' => 2026,
+        'game_date' => '2026-06-15',
+        'game_time' => '12:00:00',
     ]);
 
     $playoffResult = $action->execute($playoffGame);

@@ -3,6 +3,7 @@
 namespace App\Actions\MLB;
 
 use App\Actions\Sports\AbstractEloCalculator;
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\MLB\EloRating;
 use App\Models\MLB\Game;
 use App\Models\MLB\PitcherEloRating;
@@ -11,6 +12,7 @@ use App\Models\MLB\PlayerStat;
 use App\Models\MLB\Team;
 use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\Elo\EloCoordinatedWriter;
+use App\Services\Sports\Elo\EloLegacyPersistence;
 use App\Support\ESPN\ObservedStatValue;
 use DomainException;
 use Illuminate\Database\Eloquent\Model;
@@ -26,9 +28,105 @@ class CalculateElo extends AbstractEloCalculator
      */
     public function execute(Model $game, bool $skipIfExists = true): array
     {
+        if (! $game instanceof Game || $game->getTable() !== (new Game)->getTable() || $game->getKeyName() !== 'id') {
+            throw new EloAdmissionRefused('legacy_game_target_mismatch', [], []);
+        }
         if (app(EloAdmissionMode::class)->managed('mlb', $game->getConnection())) {
             return app(EloCoordinatedWriter::class)->execute('mlb', $game, $this);
         }
+        if (! $game->exists || $game->getKey() === null) {
+            if ($game->status !== 'STATUS_FINAL' || $game->home_score === null || $game->away_score === null) {
+                return $this->executeLegacyMlb($game, $skipIfExists);
+            }
+            throw new EloAdmissionRefused('legacy_persisted_game_required', [], []);
+        }
+        $connection = $game->getConnection();
+        $pdo = $connection->getPdo();
+        $id = $game->getKey();
+
+        return $connection->transaction(function () use ($connection, $pdo, $id, $skipIfExists): array {
+            $current = Game::on($connection->getName())->whereKey($id)->lockForUpdate()->firstOrFail();
+            if ($current->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
+                throw new EloAdmissionRefused('legacy_connection_changed', [], []);
+            }
+            try {
+                ObservedStatValue::integer($current->home_score);
+                ObservedStatValue::integer($current->away_score);
+            } catch (DomainException) {
+                return $this->executeLegacyMlb($current, $skipIfExists);
+            }
+            if ($current->status !== 'STATUS_FINAL') {
+                return $this->executeLegacyMlb($current, $skipIfExists);
+            }
+            // Source identity/range locks precede entity locks; only required scalar columns are loaded.
+            $stats = PlayerStat::on($connection->getName())->where('game_id', $id)->where('stat_type', 'pitching')
+                ->orderBy('id')->lockForUpdate()->limit(10001)->get(['id', 'game_id', 'team_id', 'player_id', 'stat_type', 'innings_pitched']);
+            if ($stats->count() > 10000 || $stats->contains(fn ($row) => $row->getConnection() !== $connection)) {
+                throw new EloAdmissionRefused('legacy_pitching_source_scope', [], []);
+            }
+            $selected = [];
+            foreach ([$current->home_team_id, $current->away_team_id] as $teamId) {
+                $selected[$teamId] = PlayerStat::on($connection->getName())->where('game_id', $id)->where('team_id', $teamId)
+                    ->where('stat_type', 'pitching')->whereNotNull('innings_pitched')->orderByDesc('innings_pitched')
+                    ->lockForUpdate()->first(['id', 'player_id']);
+                if ($selected[$teamId] !== null && ! $stats->contains('id', $selected[$teamId]->id)) {
+                    throw new EloAdmissionRefused('legacy_pitching_source_changed', [], []);
+                }
+            }
+            $teams = Team::on($connection->getName())->whereIn('id', [$current->home_team_id, $current->away_team_id])
+                ->orderBy('id')->lockForUpdate()->get()->keyBy('id');
+            $current->setRelation('homeTeam', $teams->get($current->home_team_id));
+            $current->setRelation('awayTeam', $teams->get($current->away_team_id));
+            if ($current->home_team_id !== null && $current->away_team_id !== null
+                && (int) $current->home_team_id === (int) $current->away_team_id) {
+                throw new EloAdmissionRefused('legacy_team_identity_invalid', [], []);
+            }
+            if ($teams->count() !== 2) {
+                return $this->executeLegacyMlb($current, $skipIfExists);
+            }
+            if ($teams->contains(fn ($team) => $team->getConnection() !== $connection)) {
+                throw new EloAdmissionRefused('legacy_team_identity_invalid', [], []);
+            }
+            $playerIds = collect($selected)->filter()->pluck('player_id')->filter()->unique()->sort()->values();
+            $players = Player::on($connection->getName())->whereIn('id', $playerIds)->orderBy('id')->lockForUpdate()->get()->keyBy('id');
+            if ($players->contains(fn ($player) => $player->getConnection() !== $connection)) {
+                throw new EloAdmissionRefused('legacy_pitcher_connection_changed', [], []);
+            }
+            $pitchers = [];
+            foreach ($selected as $teamId => $stat) {
+                $pitchers[$teamId] = $stat === null ? null : $players->get($stat->player_id);
+            }
+            $current->setRelation('legacyEloPitchers', $pitchers);
+            $already = $this->eloAlreadyCalculated($current, $current->homeTeam, $current->awayTeam);
+            $pitcherRows = PitcherEloRating::on($connection->getName())->where('game_id', $id)->orderBy('id')
+                ->lockForUpdate()->limit(3)->get(['id', 'player_id', 'team_id']);
+            $expected = [];
+            if (count(array_filter($pitchers)) === 2) {
+                foreach ($pitchers as $teamId => $pitcher) {
+                    $expected[(int) $pitcher->id] = (int) $teamId;
+                }
+                if (count($expected) !== 2) {
+                    throw new EloAdmissionRefused('legacy_pitcher_identity_invalid', [], []);
+                }
+            }
+            if ((! $already && $pitcherRows->isNotEmpty()) || ($already && ($pitcherRows->count() !== count($expected)
+                || $pitcherRows->contains(fn ($row) => ($expected[(int) $row->player_id] ?? null) !== (int) $row->team_id)))) {
+                throw new EloAdmissionRefused('legacy_pitcher_history_pair_invalid', [], []);
+            }
+            if (! $skipIfExists || ! $already) {
+                app(EloLegacyPersistence::class)->requireNotOlder($current, EloRating::class, $teams->keys()->all());
+            }
+            $result = $this->executeLegacyMlb($current, $skipIfExists);
+            if ($current->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
+                throw new EloAdmissionRefused('legacy_connection_changed', [], []);
+            }
+
+            return $result;
+        });
+    }
+
+    private function executeLegacyMlb(Model $game, bool $skipIfExists): array
+    {
         if ($game->status !== 'STATUS_FINAL') {
             return [
                 'home_team_change' => 0,
@@ -117,16 +215,11 @@ class CalculateElo extends AbstractEloCalculator
 
     protected function getStartingPitcher(Game $game, Team $team): ?Player
     {
-        // Find the pitcher with the most innings pitched for this team in this game
-        $pitcherStat = PlayerStat::query()
-            ->where('game_id', $game->id)
-            ->where('team_id', $team->id)
-            ->where('stat_type', 'pitching')
-            ->whereNotNull('innings_pitched')
-            ->orderByDesc('innings_pitched')
-            ->first();
+        if (! $game->relationLoaded('legacyEloPitchers')) {
+            throw new EloAdmissionRefused('legacy_pitching_context_missing', [], []);
+        }
 
-        return $pitcherStat?->player;
+        return $game->getRelation('legacyEloPitchers')[$team->id] ?? null;
     }
 
     protected function calculateTeamElo(Game $game, Team $homeTeam, Team $awayTeam): array
@@ -159,8 +252,8 @@ class CalculateElo extends AbstractEloCalculator
         $newHomeElo = round($homeElo + $homeChange);
         $newAwayElo = round($awayElo + $awayChange);
 
-        $homeTeam->update(['elo_rating' => $newHomeElo]);
-        $awayTeam->update(['elo_rating' => $newAwayElo]);
+        app(EloLegacyPersistence::class)->updateRating($homeTeam, $newHomeElo, $game->getConnection());
+        app(EloLegacyPersistence::class)->updateRating($awayTeam, $newAwayElo, $game->getConnection());
 
         // Save Elo history
         $this->saveEloHistory($homeTeam, $game, $newHomeElo, $homeChange);
@@ -219,8 +312,8 @@ class CalculateElo extends AbstractEloCalculator
         $newHomeElo = round($homeElo + $homeChange);
         $newAwayElo = round($awayElo + $awayChange);
 
-        $homeStartingPitcher->update(['elo_rating' => $newHomeElo]);
-        $awayStartingPitcher->update(['elo_rating' => $newAwayElo]);
+        app(EloLegacyPersistence::class)->updateRating($homeStartingPitcher, $newHomeElo, $game->getConnection());
+        app(EloLegacyPersistence::class)->updateRating($awayStartingPitcher, $newAwayElo, $game->getConnection());
 
         // Save pitcher Elo history with team context
         $homeTeam = $game->homeTeam;
@@ -257,7 +350,7 @@ class CalculateElo extends AbstractEloCalculator
 
     protected function isPlayoffGame(Model $game): bool
     {
-        return $game->season_type === config('mlb.season.types.postseason');
+        return $this->gameMatchesSeasonType($game, config('mlb.season.types.postseason'));
     }
 
     protected function calculateMarginMultiplier(Model $game): float
@@ -270,22 +363,20 @@ class CalculateElo extends AbstractEloCalculator
 
     protected function savePitcherEloHistory(Player $pitcher, Game $game, int $newElo, float $eloChange, ?Team $team = null): void
     {
-        // Count games started this season only
-        $gamesStarted = PitcherEloRating::query()
-            ->where('player_id', $pitcher->id)
-            ->where('season', $game->season)
-            ->count() + 1;
-
-        PitcherEloRating::create([
-            'player_id' => $pitcher->id,
-            'team_id' => $team?->id,
-            'game_id' => $game->id,
-            'season' => $game->season,
-            'date' => $game->game_date,
-            'elo_rating' => $newElo,
-            'elo_change' => $eloChange,
-            'games_started' => $gamesStarted,
-        ]);
+        $connection = $game->getConnection();
+        $prototype = (new PitcherEloRating)->setConnection($connection->getName());
+        // A forced recalculation updates its per-game receipt; it does not invent an extra start.
+        $priorStarts = $prototype->newQuery()->where('player_id', $pitcher->id)->where('season', $game->season)
+            ->where(fn ($query) => $query->whereNull('game_id')->orWhere('game_id', '<>', $game->id))
+            ->orderBy('id')->lockForUpdate()->limit(10001)->get(['id']);
+        if ($priorStarts->count() > 10000) {
+            throw new EloAdmissionRefused('legacy_pitcher_history_scope', [], []);
+        }
+        app(EloLegacyPersistence::class)->history($prototype, $connection,
+            ['player_id' => $pitcher->id, 'game_id' => $game->id], [
+                'team_id' => $team?->id, 'season' => $game->season, 'date' => $game->game_date,
+                'elo_rating' => $newElo, 'elo_change' => $eloChange, 'games_started' => $priorStarts->count() + 1,
+            ]);
     }
 
     /**
@@ -297,12 +388,18 @@ class CalculateElo extends AbstractEloCalculator
             throw new \RuntimeException('Use the coordinated explicit-season MLB rollover; unversioned regression is refused.');
         }
         $regressionFactor ??= config('mlb.elo.team_regression_factor');
-        $defaultElo = config('mlb.elo.default_rating');
-        $currentElo = $team->elo_rating ?? $defaultElo;
-        $regressedElo = round($currentElo + ($regressionFactor * ($defaultElo - $currentElo)));
-        $team->update(['elo_rating' => $regressedElo]);
+        $connection = $team->getConnection();
 
-        return $regressedElo;
+        return $connection->transaction(function () use ($team, $connection, $regressionFactor): int {
+            $current = Team::on($connection->getName())->whereKey($team->id)->lockForUpdate()->firstOrFail();
+            $defaultElo = config('mlb.elo.default_rating');
+            $currentElo = $current->elo_rating ?? $defaultElo;
+            $regressedElo = round($currentElo + ($regressionFactor * ($defaultElo - $currentElo)));
+            app(EloLegacyPersistence::class)->updateRating($current, $regressedElo, $connection);
+            $team->setRawAttributes($current->getAttributes(), true);
+
+            return $regressedElo;
+        });
     }
 
     /**
@@ -315,11 +412,17 @@ class CalculateElo extends AbstractEloCalculator
             throw new \RuntimeException('Use the coordinated explicit-season MLB rollover; unversioned regression is refused.');
         }
         $regressionFactor ??= config('mlb.elo.pitcher_regression_factor');
-        $defaultElo = config('mlb.elo.default_rating');
-        $currentElo = $pitcher->elo_rating ?? $defaultElo;
-        $regressedElo = round($currentElo + ($regressionFactor * ($defaultElo - $currentElo)));
-        $pitcher->update(['elo_rating' => $regressedElo]);
+        $connection = $pitcher->getConnection();
 
-        return $regressedElo;
+        return $connection->transaction(function () use ($pitcher, $connection, $regressionFactor): int {
+            $current = Player::on($connection->getName())->whereKey($pitcher->id)->lockForUpdate()->firstOrFail();
+            $defaultElo = config('mlb.elo.default_rating');
+            $currentElo = $current->elo_rating ?? $defaultElo;
+            $regressedElo = round($currentElo + ($regressionFactor * ($defaultElo - $currentElo)));
+            app(EloLegacyPersistence::class)->updateRating($current, $regressedElo, $connection);
+            $pitcher->setRawAttributes($current->getAttributes(), true);
+
+            return $regressedElo;
+        });
     }
 }

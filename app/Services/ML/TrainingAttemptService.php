@@ -7,7 +7,10 @@ use App\Models\ModelTrainingAttempt;
 use App\Services\MLB\MlbArtifactCohortSerializer;
 use App\Services\MLB\MlbTabularSourceFence;
 use App\Services\MLB\MlbTrainingCompletionState;
+use App\Services\NFL\NflTabularJsonBudget;
+use App\Services\NFL\NflTrainingCompletionState;
 use Closure;
+use Illuminate\Database\Connection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -85,24 +88,45 @@ class TrainingAttemptService
         MlbArtifactCohortSerializer::assertOwned($connection);
     }
 
-    private function completeUsing(ModelTrainingAttempt $owner, string $outputHash, Closure $persist, ?array $sourceProof = null): array
+    /** Server-owned NFL composition; bounded SQL reads at both initial and post-callback refresh points. */
+    public function completePreparedNfl(ModelTrainingAttempt $owner, string $outputHash, Closure $persist): array
+    {
+        $connection = $owner->getConnection();
+        if ($connection !== DB::connection() || (new ModelRun)->getConnection() !== $connection || $connection->transactionLevel() < 1) {
+            throw new RuntimeException('Prepared NFL completion requires its already locked coherent target.');
+        }
+
+        return $this->completeUsing($owner, $outputHash, $persist, boundedNfl: true);
+    }
+
+    private function completeUsing(ModelTrainingAttempt $owner, string $outputHash, Closure $persist, ?array $sourceProof = null, bool $boundedNfl = false): array
     {
         $connection = $sourceProof === null ? DB::connection() : $owner->getConnection();
 
-        return $connection->transaction(function () use ($owner, $outputHash, $persist, $sourceProof): array {
+        $nflPdo = $boundedNfl ? $connection->getPdo() : null;
+
+        return $connection->transaction(function () use ($owner, $outputHash, $persist, $sourceProof, $boundedNfl, $connection, $nflPdo): array {
+            if ($boundedNfl) {
+                $this->assertPreparedNflTarget($connection, $nflPdo);
+            }
             if ($sourceProof !== null) {
                 $this->assertMlbOwned($owner, $sourceProof);
             }
             $cycle = $sourceProof === null
-                ? ModelRun::query()->lockForUpdate()->findOrFail($owner->cycle_run_id)
+                ? ($boundedNfl ? NflTrainingCompletionState::cycle($owner->getConnection(), $owner->cycle_run_id, true) : ModelRun::query()->lockForUpdate()->findOrFail($owner->cycle_run_id))
                 : MlbTrainingCompletionState::cycle($owner->getConnection(), $owner->cycle_run_id);
-            $attempt = $sourceProof === null ? $this->owned($owner) : $this->ownedMlb($owner);
+            $attempt = $sourceProof === null
+                ? ($boundedNfl ? NflTrainingCompletionState::attempt($owner->getConnection(), $owner->cycle_run_id, true) : $this->owned($owner))
+                : $this->ownedMlb($owner);
+            if ($boundedNfl && ($attempt->id !== $owner->id || ! hash_equals($attempt->owner_token, $owner->owner_token))) {
+                throw new RuntimeException('Stale prepared NFL attempt owner.');
+            }
             if ($attempt->status === 'succeeded') {
                 if (! hash_equals((string) $attempt->output_hash, $outputHash)) {
                     throw new RuntimeException('Conflicting training completion.');
                 }
 
-                return $attempt->result;
+                return $boundedNfl ? NflTrainingCompletionState::decode($attempt, 'result') : $attempt->result;
             }
             if ($cycle->sport === 'mlb' && $sourceProof === null) {
                 throw new RuntimeException('MLB training completion requires its staged source-first entry.');
@@ -111,12 +135,26 @@ class TrainingAttemptService
             $result = $persist();
             // A slow registration cannot commit after its lease expires.
             $this->assertActive($attempt);
+            if ($boundedNfl) {
+                $this->assertPreparedNflTarget($connection, $nflPdo);
+                NflTabularJsonBudget::inspect(json_encode($result, JSON_THROW_ON_ERROR), 2097152, 50000);
+            }
             $attempt->update(['status' => 'succeeded', 'output_hash' => $outputHash, 'result' => $result, 'completed_at' => now()]);
-            $cycle = $sourceProof === null ? $cycle->refresh()
+            if ($boundedNfl) {
+                $this->assertPreparedNflTarget($connection, $nflPdo);
+            }
+            $cycle = $sourceProof === null
+                ? ($boundedNfl ? NflTrainingCompletionState::cycle($owner->getConnection(), $owner->cycle_run_id, true) : $cycle->refresh())
                 : MlbTrainingCompletionState::cycle($owner->getConnection(), $owner->cycle_run_id);
-            $cycle->update(['status' => 'completed', 'completed_at' => now(), 'metadata' => [
-                ...(array) $cycle->metadata, ...$result, 'stage' => 'completed',
-            ]]);
+            $metadata = [...($boundedNfl ? NflTrainingCompletionState::decode($cycle, 'metadata') : (array) $cycle->metadata), ...$result, 'stage' => 'completed'];
+            if ($boundedNfl) {
+                $this->assertPreparedNflTarget($connection, $nflPdo);
+                NflTabularJsonBudget::inspect(json_encode($metadata, JSON_THROW_ON_ERROR), 2097152, 50000);
+            }
+            $cycle->update(['status' => 'completed', 'completed_at' => now(), 'metadata' => $metadata]);
+            if ($boundedNfl) {
+                $this->assertPreparedNflTarget($connection, $nflPdo);
+            }
 
             if ($sourceProof !== null) {
                 $this->assertMlbOwned($owner, $sourceProof);
@@ -124,6 +162,14 @@ class TrainingAttemptService
 
             return $result;
         });
+    }
+
+    private function assertPreparedNflTarget(Connection $connection, object $pdo): void
+    {
+        if (DB::connection() !== $connection || $connection->getPdo() !== $pdo
+            || (new ModelRun)->getConnection() !== $connection || (new ModelTrainingAttempt)->getConnection() !== $connection) {
+            throw new RuntimeException('Prepared NFL attempt coordinator connection or PDO changed.');
+        }
     }
 
     private function ownedMlb(ModelTrainingAttempt $owner): ModelTrainingAttempt

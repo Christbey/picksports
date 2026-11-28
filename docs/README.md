@@ -11,6 +11,8 @@
 
 ## Operating contracts
 
+See [release readiness](release-readiness.md) for the tracked candidate, current PR checks and explicit operational/feature gates.
+
 The [curated contract index](contracts/README.md) preserves the required API idempotency and injury-observation provenance paths and current recovery contracts. Private execution logs, deployment identities, audit inventories and historical canary records are retained separately. Documentation describes source contracts; it does not establish that a particular deployment runs them.
 
 - [API reference](api-v2-reference.md), [endpoint contracts](api-v2-endpoint-contracts.md), [OpenAPI](openapi-v2.json) and [API operating policies](api/v2/README.md)

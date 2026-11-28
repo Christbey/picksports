@@ -5,13 +5,31 @@ use App\Models\ModelRun;
 use App\Services\ML\ModelArtifactRegistry;
 use App\Services\NFL\NflTabularModelBundle;
 use App\Services\NFL\NflTabularModelRunRegistrar;
+use Illuminate\Foundation\Testing\RefreshDatabaseState;
+use Illuminate\Support\Env;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Tests\Support\EloClockFixture;
+use Tests\Support\TestDatabaseSafety;
+use Tests\TestCase;
+
+uses(TestCase::class);
 
 beforeEach(function () {
+    $this->originalNflRegistrationDispatcher = ModelRun::getEventDispatcher();
+    ModelRun::setEventDispatcher(clone $this->originalNflRegistrationDispatcher);
+    $connection = DB::connection();
+    TestDatabaseSafety::assertSafe(config()->all(), app()->configurationIsCached(),
+        Env::get('PICKSPORTS_TEST_MYSQL_DATABASE'), Env::get('PICKSPORTS_TEST_MYSQL_SOCKET'));
+    if ($connection->transactionLevel() !== 0) {
+        throw new RuntimeException('NFL registration fixture requires a standalone disposable test connection.');
+    }
+    $this->artisan('migrate:fresh', ['--force' => true])->assertSuccessful();
+    EloClockFixture::prepare();
     $this->cleanupRoot = storage_path('framework/testing/nfl-extraction-cleanup-'.Str::uuid());
     File::ensureDirectoryExists($this->cleanupRoot, 0700, true);
     config(['nfl_ml.bundle.staging_directory' => $this->cleanupRoot.'/staging',
@@ -23,7 +41,10 @@ beforeEach(function () {
     Queue::fake();
 });
 afterEach(function () {
+    ModelRun::setEventDispatcher($this->originalNflRegistrationDispatcher);
     File::deleteDirectory($this->cleanupRoot);
+    RefreshDatabaseState::$migrated = false;
+    DB::disconnect();
 });
 
 it('extracts a real registered synthetic numeric container without invoking a model', function () {

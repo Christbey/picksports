@@ -16,9 +16,11 @@ use App\Services\MLB\MlbTabularFiles;
 use App\Services\MLB\MlbTabularJsonBudget;
 use App\Services\MLB\MlbTabularSourceFence;
 use App\Services\MLB\ValidatedMlbTabularBundle;
+use App\Services\NFL\NflTabularJsonBudget;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Support\Json\JsonAllocationBudget;
 use App\Support\MLB\MlbGameStart;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -26,6 +28,8 @@ use Illuminate\Support\Str;
 class ModelArtifactRegistry
 {
     private ?\WeakMap $preparedMlb = null;
+
+    private ?\WeakMap $preparedNfl = null;
 
     // Full PHP metadata decode/merge budget; unlike the scalar-only 64MiB SQL envelope.
     private const DATASET_METADATA_BYTES = 2097152;
@@ -136,6 +140,231 @@ class ModelArtifactRegistry
         ])->save();
 
         return $artifact;
+    }
+
+    /** NFL-only object preparation; no SQL transaction or persisted row is acquired. */
+    public function prepareNflRegistration(
+        string $id, ModelRun $trainingRun, string $marketType, string $modelType, string $modelVersion,
+        string $featureVersion, string $datasetHash, string $artifactPath, array $metrics,
+        ?string $datasetPath = null, ?string $evaluationReportPath = null, ?array $storageExpectations = null,
+    ): MlPreparedArtifactRegistration {
+        $connection = $trainingRun->getConnection();
+        $pdo = $connection->getPdo();
+        if ($connection->transactionLevel() !== 0 || $trainingRun->exists || $trainingRun->sport !== 'nfl'
+            || $modelType !== 'nfl_tabular_bundle' || ! Str::isUuid($id) || ! Str::isUuid((string) $trainingRun->id)
+            || (new ModelArtifact)->getConnection() !== $connection || $storageExpectations === null) {
+            throw new \RuntimeException('NFL registration preparation requires an unsaved owned run and standalone coherent connection.');
+        }
+        if ($storageExpectations !== null) {
+            if (count($storageExpectations) > 3) {
+                throw new \RuntimeException('Bounded registration accepts at most three object descriptors.');
+            }
+            $expectedKinds = ['artifact'];
+            if ($datasetPath !== null) {
+                $expectedKinds[] = 'dataset';
+            }
+            if ($evaluationReportPath !== null) {
+                $expectedKinds[] = 'report';
+            }
+            $actualKinds = array_keys($storageExpectations);
+            sort($expectedKinds);
+            sort($actualKinds);
+            if ($actualKinds !== $expectedKinds) {
+                throw new \RuntimeException('Bounded artifact registration requires exact expectations for every supplied path.');
+            }
+            foreach ($storageExpectations as $expected) {
+                if (! is_array($expected) || count($expected) !== 2 || ! is_int($expected['bytes'] ?? null) || $expected['bytes'] < 0 || $expected['bytes'] > 1073741824
+                    || ! is_string($expected['sha256'] ?? null) || preg_match('/^[a-f0-9]{64}$/D', $expected['sha256']) !== 1) {
+                    throw new \RuntimeException('Bounded registration descriptor must contain exact bytes and SHA-256.');
+                }
+            }
+            if ($datasetPath !== null && ! hash_equals($datasetHash, $storageExpectations['dataset']['sha256'])) {
+                throw new \RuntimeException('Bounded dataset descriptor differs from its registered lineage.');
+            }
+        }
+
+        $storage = $this->storage->forOwnedPreparation();
+        $storedArtifact = $storage->storeArtifact($trainingRun, $id, $artifactPath, expectedBytes: $storageExpectations['artifact']['bytes'] ?? null, expectedSha256: $storageExpectations['artifact']['sha256'] ?? null);
+        $storedDataset = $datasetPath !== null
+            ? $storage->storeDataset($trainingRun, $id, $datasetPath, expectedBytes: $storageExpectations['dataset']['bytes'] ?? null, expectedSha256: $storageExpectations['dataset']['sha256'] ?? null)
+            : null;
+        $storedReport = $evaluationReportPath !== null
+            ? $storage->storeReport($trainingRun, $id, $evaluationReportPath, expectedBytes: $storageExpectations['report']['bytes'] ?? null, expectedSha256: $storageExpectations['report']['sha256'] ?? null)
+            : null;
+
+        $attributes = [
+            'id' => $id,
+            'training_run_id' => $trainingRun->id,
+            'sport' => $trainingRun->sport,
+            'market_type' => $marketType,
+            'model_type' => $modelType,
+            'model_version' => $modelVersion,
+            'feature_version' => $featureVersion,
+            'dataset_hash' => $datasetHash,
+            ...$this->datasetAttributes($storedDataset),
+            ...$this->artifactAttributes($storedArtifact),
+            'status' => 'challenger',
+            'metrics' => $metrics,
+            ...$this->reportAttributes($storedReport),
+        ];
+        $updates = [
+            'artifact_path' => $storedArtifact->localPath,
+            'artifact_hash' => $storedArtifact->sha256,
+            'status' => 'completed',
+            'completed_at' => now(),
+            'metadata' => [
+                ...(array) $trainingRun->metadata,
+                'model_artifact_id' => $id,
+                'inference_alias_path' => $this->absolutePath($artifactPath),
+                'artifact_storage' => $this->storageMetadata($storedArtifact),
+                'dataset_storage' => $storedDataset
+                    ? $this->storageMetadata($storedDataset)
+                    : null,
+                'evaluation_report_storage' => $storedReport
+                    ? $this->storageMetadata($storedReport)
+                    : null,
+            ],
+        ];
+        unset($updates['metadata']['inference_alias_path']);
+        $updates['completed_at'] = null; // Commit time is generated only by SQL publication, never a mutable staged Carbon.
+        // The carrier is authenticated by this exact registry instance, not by caller arrays.
+        $prepared = new MlPreparedArtifactRegistration((string) $trainingRun->id, $id,
+            $this->nflRunContext($trainingRun), $attributes, $updates, []);
+        $this->preparedNfl ??= new \WeakMap;
+        if ($trainingRun->getConnection() !== $connection || (new ModelArtifact)->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
+            throw new \RuntimeException('NFL staging connection or PDO changed during object preparation.');
+        }
+        $this->preparedNfl[$prepared] = ['connection' => $connection, 'pdo' => $pdo, 'payload_hash' => $this->nflPreparedPayload($prepared), 'initial_run_attributes' => $trainingRun->getAttributes()];
+
+        return $prepared;
+    }
+
+    /** SQL-only persistence for this exact registry's prepared bytes; no rollback purports to delete objects. */
+    public function persistPreparedNfl(MlPreparedArtifactRegistration $prepared, ModelRun $trainingRun): ModelArtifact
+    {
+        $owner = $this->preparedNfl[$prepared] ?? null;
+        $connection = $trainingRun->getConnection();
+        if ($owner === null || $connection !== $owner['connection'] || $connection->getPdo() !== $owner['pdo']
+            || ! hash_equals($owner['payload_hash'], $this->nflPreparedPayload($prepared))
+            || ! $trainingRun->exists || $connection->transactionLevel() < 1
+            || (new ModelArtifact)->getConnection() !== $connection
+            || (string) $trainingRun->id !== $prepared->trainingRunId || $trainingRun->sport !== 'nfl'
+            || ModelArtifact::query()->whereKey($prepared->artifactId)->lockForUpdate()->exists()) {
+            throw new \RuntimeException('NFL prepared registration owner, PDO, payload or target changed.');
+        }
+        $expectedInitialRun = (new ModelRun)->setRawAttributes($owner['initial_run_attributes']);
+        $current = $this->nflExactRecord($expectedInitialRun, array_keys($owner['initial_run_attributes']), ['parameters' => 65536, 'metadata' => 2097152]);
+        if (! hash_equals($prepared->runContextHash, $this->nflRunContext($current))) {
+            throw new \RuntimeException('NFL persisted training-run context changed before artifact insertion.');
+        }
+        $artifact = ModelArtifact::query()->create($prepared->artifactAttributes);
+        if (! $artifact->exists || (string) $artifact->getKey() !== $prepared->artifactId) {
+            throw new \RuntimeException('NFL artifact persistence was cancelled or reassigned.');
+        }
+        $expectedArtifact = new ModelArtifact($prepared->artifactAttributes);
+        $expectedArtifact->exists = true;
+        $verifiedArtifact = $this->nflExactRecord($expectedArtifact, array_keys($prepared->artifactAttributes), ['metrics' => 262144]);
+        $updates = [...$prepared->runUpdates, 'completed_at' => now()];
+        $expectedRun = clone $current;
+        $expectedRun->forceFill($updates);
+        if ($current->forceFill($updates)->save() !== true) {
+            throw new \RuntimeException('NFL training run persistence was cancelled.');
+        }
+        $this->nflExactRecord($expectedRun, ['id', ...array_keys($updates)], ['metadata' => 2097152]);
+        $owner['persisted_run_attributes'] = $expectedRun->getAttributes();
+        $this->preparedNfl[$prepared] = $owner;
+        if ($trainingRun->getConnection() !== $connection || (new ModelArtifact)->getConnection() !== $connection
+            || $connection->getPdo() !== $owner['pdo'] || ! hash_equals($owner['payload_hash'], $this->nflPreparedPayload($prepared))) {
+            throw new \RuntimeException('NFL registration ownership changed before its final acknowledgement.');
+        }
+
+        // A training-run observer may mutate the artifact after its initial insert acknowledgement.
+        $verifiedArtifact = $this->nflExactRecord($expectedArtifact, array_keys($prepared->artifactAttributes), ['metrics' => 262144]);
+        $this->nflExactRecord($expectedRun, array_keys($expectedRun->getAttributes()), ['metadata' => 2097152, 'parameters' => 65536]);
+
+        return $verifiedArtifact;
+    }
+
+    /** Revalidate acknowledged rows after later DB-only observers, without rereading objects. */
+    public function assertPreparedNflPersisted(MlPreparedArtifactRegistration $prepared, array $artifactChanges): void
+    {
+        $owner = $this->preparedNfl[$prepared] ?? null;
+        if ($owner === null || ! isset($owner['persisted_run_attributes'])
+            || $owner['connection']->getPdo() !== $owner['pdo'] || $owner['connection']->transactionLevel() < 1
+            || ! hash_equals($owner['payload_hash'], $this->nflPreparedPayload($prepared))) {
+            throw new \RuntimeException('NFL final persisted acknowledgement lost its prepared owner.');
+        }
+        $expectedArtifact = new ModelArtifact([...$prepared->artifactAttributes, ...$artifactChanges]);
+        if ($expectedArtifact->getConnection() !== $owner['connection']) {
+            throw new \RuntimeException('NFL final artifact resolved a different connection.');
+        }
+        $this->nflExactRecord($expectedArtifact, array_keys([...$prepared->artifactAttributes, ...$artifactChanges]),
+            ['metrics' => 262144, 'promotion_criteria' => 262144, 'promotion_decision' => 262144]);
+        $expectedRun = (new ModelRun)->setRawAttributes($owner['persisted_run_attributes']);
+        $this->nflExactRecord($expectedRun, array_keys($owner['persisted_run_attributes']), ['metadata' => 2097152, 'parameters' => 65536]);
+    }
+
+    private function nflPreparedPayload(MlPreparedArtifactRegistration $prepared): string
+    {
+        return app(CanonicalPayloadHasher::class)->hash([
+            'training_run_id' => $prepared->trainingRunId, 'artifact_id' => $prepared->artifactId,
+            'run_context_hash' => $prepared->runContextHash, 'artifact_attributes' => $prepared->artifactAttributes,
+            'run_updates' => $prepared->runUpdates, 'admission' => $prepared->admission,
+        ]);
+    }
+
+    /** Select only owned expected fields; oversized JSON never crosses into PHP before its SQL admission. */
+    private function nflExactRecord(Model $expected, array $fields, array $jsonLimits): Model
+    {
+        $fields = array_values(array_unique(['id', ...$fields]));
+        $connection = $expected->getConnection();
+        $query = $expected->newModelQuery()->useWritePdo()->select($fields)->whereKey($expected->getKey());
+        $driver = $connection->getDriverName();
+        if (! in_array($driver, ['mysql', 'sqlite'], true) || $query->getQuery()->getConnection() !== $connection) {
+            throw new \RuntimeException('NFL prepared persistence target connection is unsupported.');
+        }
+        foreach ($fields as $field) {
+            if (isset($jsonLimits[$field])) {
+                $column = $connection->getQueryGrammar()->wrap($field);
+                $length = $driver === 'mysql' ? "COALESCE(OCTET_LENGTH($column), 0)" : "COALESCE(length(CAST($column AS BLOB)), 0)";
+                $query->whereRaw($length.' <= ?', [$jsonLimits[$field]]);
+            } else {
+                $value = $expected->getAttributes()[$field] ?? null;
+                $value === null ? $query->whereNull($field) : $query->where($field, $value);
+            }
+        }
+        $actual = $query->lockForUpdate()->first();
+        if ($actual === null || $actual->getConnection() !== $connection) {
+            throw new \RuntimeException('NFL acknowledged row is absent, oversized or changed.');
+        }
+        foreach ($fields as $field) {
+            if (isset($jsonLimits[$field]) && $actual->getRawOriginal($field) !== null) {
+                NflTabularJsonBudget::inspect((string) $actual->getRawOriginal($field), $jsonLimits[$field], 50000);
+            }
+            if (app(CanonicalPayloadHasher::class)->hash($actual->getAttribute($field)) !== app(CanonicalPayloadHasher::class)->hash($expected->getAttribute($field))) {
+                throw new \RuntimeException('NFL acknowledged persisted field differs from its immutable expected value.');
+            }
+        }
+
+        return $actual;
+    }
+
+    private function nflRunContext(ModelRun $run): string
+    {
+        foreach (['metadata' => 2097152, 'parameters' => 65536] as $field => $maximum) {
+            $raw = $run->getAttributes()[$field] ?? null;
+            if ($raw !== null) {
+                NflTabularJsonBudget::inspect((string) $raw, $maximum, 50000);
+            }
+        }
+
+        return app(CanonicalPayloadHasher::class)->hash([
+            'id' => (string) $run->id, 'sport' => $run->sport, 'run_type' => $run->run_type,
+            'model_version' => $run->model_version, 'feature_version' => $run->feature_version,
+            'blend_version' => $run->blend_version, 'config_hash' => $run->config_hash,
+            'code_version' => $run->code_version, 'parameters' => $run->parameters,
+            'metadata' => $run->metadata,
+        ]);
     }
 
     /** MLB-only staged entry. No row is created and no object becomes active here. */

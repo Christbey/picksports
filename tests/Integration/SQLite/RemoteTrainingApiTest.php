@@ -6,14 +6,19 @@ use App\Models\ModelTrainingAttempt;
 use App\Models\ModelTrainingTransferSlot;
 use App\Models\ModelTrainingUpload;
 use App\Models\ModelTrainingWorker;
+use App\Services\ML\LocalTrainingExecutor;
+use App\Services\ML\MlArtifactStorage;
+use App\Services\ML\MlStoredObject;
 use App\Services\ML\RemoteTrainingPreparation;
 use App\Services\ML\RemoteTrainingService;
 use App\Services\ML\ShadowArtifactSelector;
 use App\Services\ML\WeeklyChallengerTrainingService;
 use App\Services\MLB\MlbArtifactCohortSerializer;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Env;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
@@ -21,20 +26,31 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Pest\TestSuite;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\Process\Process;
 use Symfony\Component\Yaml\Yaml;
+use Tests\Support\EloClockFixture;
 use Tests\Support\ObservedMlbDatasetFixture;
 use Tests\Support\SingleActorSqliteMlbArtifactCohortSerializer;
+use Tests\Support\TestDatabaseSafety;
 use Tests\TestCase;
 
 uses(TestCase::class);
 
 beforeEach(function () {
+    TestDatabaseSafety::assertSafe(config()->all(), app()->configurationIsCached(),
+        Env::get('PICKSPORTS_TEST_MYSQL_DATABASE'), Env::get('PICKSPORTS_TEST_MYSQL_SOCKET'));
+    if (DB::connection()->transactionLevel() !== 0) {
+        throw new RuntimeException('Remote training fixture requires a standalone disposable test connection.');
+    }
     $this->artisan('migrate:fresh', ['--force' => true])->assertSuccessful();
+    EloClockFixture::prepare();
     $this->travelTo(Carbon::parse('2026-06-30T06:00:00Z'));
     Http::preventStrayRequests();
-    app()->instance(MlbArtifactCohortSerializer::class, new SingleActorSqliteMlbArtifactCohortSerializer);
+    if (DB::connection()->getDriverName() === 'sqlite') {
+        app()->instance(MlbArtifactCohortSerializer::class, new SingleActorSqliteMlbArtifactCohortSerializer);
+    }
     // Actual owned source capture and explicit exporter; no inherited transaction or read-time stamping.
     $this->ownedMlbDataset = ObservedMlbDatasetFixture::create(true);
     $this->root = sys_get_temp_dir().'/picksports-remote-'.Str::uuid();
@@ -538,3 +554,370 @@ it('refuses excess MLB transfer reservation inventory before consuming the reque
         fclose($stream);
     }
 });
+
+// Completion-only instrumentation: no learner, provider, production or remote host runs.
+$prepareNflCompletionControl = static function ($test): array {
+    $cycle = ($test->prepare)('nfl');
+    $task = ($test->claim)($cycle)->assertOk()->json();
+    $files = remoteFiles($task, File::get(config('nfl_ml.weekly_training.schema_path')));
+    foreach ($files as $path => $content) {
+        ($test->putArtifact)($task, $path, $content)->assertOk();
+    }
+    $headers = [...$test->headers, 'X-Training-Owner' => $task['owner_token'], 'X-Result-SHA256' => remoteResultHash($files)];
+
+    return [$cycle, $task, $files, $headers];
+};
+
+$traceNflCompletionStorage = static function (?Closure $hook = null): object {
+    $trace = (object) ['levels' => [], 'operations' => [], 'hook' => $hook];
+    $storage = new class($trace) extends MlArtifactStorage
+    {
+        public function __construct(private readonly object $trace) {}
+
+        private function observe(string $operation): void
+        {
+            $this->trace->levels[] = DB::connection()->transactionLevel();
+            $this->trace->operations[] = $operation;
+            $tracePath = getenv('OPS_NFL_COMPLETION_IO_TRACE');
+            if (is_string($tracePath) && $tracePath !== '') {
+                $test = TestSuite::getInstance()->test;
+                if (! $test instanceof PHPUnit\Framework\TestCase) {
+                    throw new RuntimeException('Synthetic trace requires the actual current PHPUnit test instance.');
+                }
+                $record = ['runtime_test_class' => get_class($test), 'runtime_test_method' => $test->nameWithDataSet(),
+                    'operation' => $operation, 'transaction_level' => DB::connection()->transactionLevel(),
+                    'nice_observed' => function_exists('pcntl_getpriority') ? pcntl_getpriority() : null,
+                    'memory_limit' => ini_get('memory_limit')];
+                $line = json_encode($record, JSON_THROW_ON_ERROR)."\n";
+                if (file_put_contents($tracePath, $line, FILE_APPEND | LOCK_EX) !== strlen($line)) {
+                    throw new RuntimeException('Unable to persist owned synthetic I O trace.');
+                }
+            }
+            if ($this->trace->hook !== null) {
+                ($this->trace->hook)($operation);
+            }
+        }
+
+        public function materialize(string $disk, string $objectKey, string $sha256, ?string $contentType = null, ?int $expectedBytes = null): string
+        {
+            $this->observe('materialize');
+
+            return parent::materialize($disk, $objectKey, $sha256, $contentType, $expectedBytes);
+        }
+
+        public function storeArtifact(ModelRun $trainingRun, string $artifactId, string $sourcePath, ?string $contentType = null, ?int $expectedBytes = null, ?string $expectedSha256 = null): MlStoredObject
+        {
+            $this->observe('storeArtifact');
+
+            return parent::storeArtifact($trainingRun, $artifactId, $sourcePath, $contentType, $expectedBytes, $expectedSha256);
+        }
+
+        public function storeDataset(ModelRun $trainingRun, string $artifactId, string $sourcePath, ?string $contentType = null, ?int $expectedBytes = null, ?string $expectedSha256 = null): MlStoredObject
+        {
+            $this->observe('storeDataset');
+
+            return parent::storeDataset($trainingRun, $artifactId, $sourcePath, $contentType, $expectedBytes, $expectedSha256);
+        }
+
+        public function storeReport(ModelRun $trainingRun, string $artifactId, string $sourcePath, ?string $contentType = null, ?int $expectedBytes = null, ?string $expectedSha256 = null): MlStoredObject
+        {
+            $this->observe('storeReport');
+
+            return parent::storeReport($trainingRun, $artifactId, $sourcePath, $contentType, $expectedBytes, $expectedSha256);
+        }
+    };
+    app()->instance(MlArtifactStorage::class, $storage);
+
+    return $trace;
+};
+
+it('stages NFL completion object reads and writes outside SQL before publishing its receipt', function () use ($prepareNflCompletionControl, $traceNflCompletionStorage) {
+    [$cycle, $task, $files, $headers] = $prepareNflCompletionControl($this);
+    $trace = $traceNflCompletionStorage();
+    $this->postJson(remoteAttemptUrl($task).'/complete', [], $headers)->assertOk();
+    expect($trace->operations)->toContain('materialize', 'storeArtifact', 'storeDataset', 'storeReport')
+        ->and(array_unique($trace->levels))->toBe([0])
+        ->and(ModelTrainingAttempt::query()->findOrFail($task['attempt_id'])->status)->toBe('succeeded')
+        ->and(ModelArtifact::query()->count())->toBe(1);
+})->group('nfl-completion-staging-control');
+
+it('rechecks the NFL completion credential after materialization before any artifact pointer commits', function () use ($prepareNflCompletionControl, $traceNflCompletionStorage) {
+    [$cycle, $task, $files, $headers] = $prepareNflCompletionControl($this);
+    $changed = false;
+    $trace = $traceNflCompletionStorage(function (string $operation) use (&$changed): void {
+        if (! $changed && $operation === 'materialize') {
+            $changed = true;
+            ModelTrainingWorker::query()->whereKey($this->worker->id)->update(['revoked_at' => now()]);
+        }
+    });
+    $this->postJson(remoteAttemptUrl($task).'/complete', [], $headers)->assertUnauthorized();
+    expect($changed)->toBeTrue()->and($trace->levels)->not->toBeEmpty()
+        ->and(ModelArtifact::query()->count())->toBe(0)
+        ->and(ModelTrainingAttempt::query()->findOrFail($task['attempt_id'])->status)->toBe('running');
+})->group('nfl-completion-staging-control');
+
+it('retains no SQL completion pointer when NFL artifact staging outlives its attempt lease', function () use ($prepareNflCompletionControl, $traceNflCompletionStorage) {
+    [$cycle, $task, $files, $headers] = $prepareNflCompletionControl($this);
+    $expired = false;
+    $traceNflCompletionStorage(function (string $operation) use (&$expired): void {
+        if (! $expired && $operation === 'storeArtifact') {
+            $expired = true;
+            $this->travelTo(ModelTrainingAttempt::query()->findOrFail($task['attempt_id'])->lease_expires_at);
+        }
+    });
+    $refusal = $this->postJson(remoteAttemptUrl($task).'/complete', [], $headers);
+    expect($refusal->getStatusCode())->toBeIn([409, 500]); // Existing late runtime refusal or earlier owner/lease admission; never a success.
+    expect($expired)->toBeTrue()->and(ModelArtifact::query()->count())->toBe(0)
+        ->and(ModelTrainingAttempt::query()->findOrFail($task['attempt_id'])->status)->toBe('running')
+        ->and(ModelRun::query()->findOrFail($cycle->id)->status)->not->toBe('completed');
+})->group('nfl-completion-staging-control');
+
+it('replays an identical completed NFL receipt without repeating artifact I O', function () use ($prepareNflCompletionControl, $traceNflCompletionStorage) {
+    [$cycle, $task, $files, $headers] = $prepareNflCompletionControl($this);
+    $trace = $traceNflCompletionStorage();
+    $receipt = $this->postJson(remoteAttemptUrl($task).'/complete', [], $headers)->assertOk()->json();
+    $operations = $trace->operations;
+    $this->postJson(remoteAttemptUrl($task).'/complete', [], $headers)->assertOk()->assertExactJson($receipt);
+    expect($trace->operations)->toBe($operations)
+        ->and(ModelArtifact::query()->count())->toBe(1)
+        ->and(ModelTrainingAttempt::query()->findOrFail($task['attempt_id'])->status)->toBe('succeeded');
+})->group('nfl-completion-staging-control');
+
+it('stages the ordinary local NFL weekly registration outside SQL without invoking its learner', function () use ($traceNflCompletionStorage) {
+    $executor = Mockery::mock(LocalTrainingExecutor::class);
+    $executor->shouldReceive('execute')->once()->andReturnUsing(function (string $sport, string $runId, string $dataset, string $datasetHash, string $output, array $specification): string {
+        expect($sport)->toBe('nfl')->and(hash_file('sha256', $dataset))->toBe($datasetHash);
+        $task = ['sport' => 'nfl', 'run_id' => $runId, 'dataset' => ['sha256' => $datasetHash],
+            'source_hash' => app(RemoteTrainingPreparation::class)->sourceHash('nfl', $specification['package_directory'])];
+        $directory = $output.'/'.$runId;
+        foreach (remoteFiles($task, File::get($specification['schema_path'])) as $path => $content) {
+            File::ensureDirectoryExists(dirname($directory.'/'.$path), 0700, true);
+            File::put($directory.'/'.$path, $content);
+        }
+
+        return $directory;
+    });
+    app()->instance(LocalTrainingExecutor::class, $executor);
+    $trace = $traceNflCompletionStorage();
+    $result = app(WeeklyChallengerTrainingService::class)->run('nfl', true, false, true);
+    expect($result['status'])->toBe('completed')
+        ->and($trace->operations)->toContain('storeArtifact', 'storeDataset', 'storeReport')
+        ->and(array_unique($trace->levels))->toBe([0])
+        ->and(ModelArtifact::query()->count())->toBe(1);
+})->group('nfl-completion-staging-control');
+
+// Optional bounded synthetic raw-state evidence; captured before desired assertions.
+$captureNflFinalFenceState = static function (string $control, array $outcome, bool $callbackFired): void {
+    $path = getenv('OPS_NFL_FINAL_FENCE_STATE_TRACE');
+    if (! is_string($path) || $path === '') {
+        return;
+    }
+    $rows = [];
+    foreach (['runs' => ModelRun::class, 'artifacts' => ModelArtifact::class,
+        'attempts' => ModelTrainingAttempt::class] as $kind => $model) {
+        $records = $model::query()->orderBy('id')->limit(5)->get();
+        if ($records->count() > 4) {
+            throw new RuntimeException('Synthetic final-fence row trace exceeds its bounded fixture inventory.');
+        }
+        $rows[$kind] = $records->map(static fn ($record): array => $record->getRawOriginal())->all();
+    }
+    $record = ['control' => $control, 'outcome' => $outcome, 'callback_fired' => $callbackFired,
+        'whole_synthetic_raw_rows_before_desired_assertions' => $rows];
+    $line = json_encode($record, JSON_THROW_ON_ERROR)."\n";
+    if (strlen($line) > 4194304 || file_put_contents($path, $line, FILE_APPEND | LOCK_EX) !== strlen($line)) {
+        throw new RuntimeException('Unable to persist bounded synthetic final-fence state.');
+    }
+    chmod($path, 0600);
+};
+
+it('refuses NFL completion when its final SQL acknowledgement consumes the original running lease', function () use ($prepareNflCompletionControl, $captureNflFinalFenceState) {
+    [$cycle, $task, $files, $headers] = $prepareNflCompletionControl($this);
+    $lease = ModelTrainingAttempt::query()->findOrFail($task['attempt_id'])->lease_expires_at->toImmutable();
+    $acknowledged = false;
+    $dispatcher = ModelTrainingAttempt::getEventDispatcher();
+    ModelTrainingAttempt::setEventDispatcher(clone $dispatcher);
+    ModelTrainingAttempt::updated(function (ModelTrainingAttempt $attempt) use ($task, $lease, &$acknowledged): void {
+        if ((int) $attempt->id === (int) $task['attempt_id'] && $attempt->status === 'succeeded') {
+            $acknowledged = true;
+            $this->travelTo($lease);
+        }
+    });
+    try {
+        $response = $this->postJson(remoteAttemptUrl($task).'/complete', [], $headers);
+        $captureNflFinalFenceState('final-running-lease', ['HTTP_status' => $response->getStatusCode(), 'returned_JSON' => $response->json()], $acknowledged);
+        expect($response->getStatusCode())->toBeIn([409, 500]);
+        expect($acknowledged)->toBeTrue()
+            ->and(ModelArtifact::query()->count())->toBe(0)
+            ->and(ModelTrainingAttempt::query()->findOrFail($task['attempt_id'])->status)->toBe('running')
+            ->and(ModelRun::query()->findOrFail($cycle->id)->status)->not->toBe('completed');
+    } finally {
+        ModelTrainingAttempt::setEventDispatcher($dispatcher);
+    }
+})->group('nfl-completion-final-fence-control');
+
+it('refuses oversized NFL cycle JSON at the actual post acknowledgement SQL refresh before hydration', function () use ($prepareNflCompletionControl, $captureNflFinalFenceState) {
+    [$cycle, $task, $files, $headers] = $prepareNflCompletionControl($this);
+    $priorMetadata = ModelRun::query()->findOrFail($cycle->id)->getRawOriginal('metadata');
+    $injected = false;
+    $reads = [];
+    $connection = DB::connection();
+    $sqlDispatcher = $connection->getEventDispatcher();
+    $connection->setEventDispatcher(clone $sqlDispatcher);
+    $modelDispatcher = ModelTrainingAttempt::getEventDispatcher();
+    ModelTrainingAttempt::setEventDispatcher(clone $modelDispatcher);
+    $table = $connection->getQueryGrammar()->wrapTable('model_runs');
+    $connection->listen(function (QueryExecuted $event) use (&$injected, &$reads, $table): void {
+        if ($injected && preg_match('/^\s*select\b/i', $event->sql) === 1 && str_contains($event->sql, $table)) {
+            if (count($reads) >= 8 || strlen($event->sql) > 16384) {
+                throw new RuntimeException('Synthetic scalar SQL evidence exceeded its bound.');
+            }
+            $reads[] = ['sql' => $event->sql, 'bindings' => $event->bindings];
+        }
+    });
+    ModelTrainingAttempt::updated(function (ModelTrainingAttempt $attempt) use ($cycle, $task, &$injected): void {
+        if ((int) $attempt->id === (int) $task['attempt_id'] && $attempt->status === 'succeeded') {
+            $raw = json_encode(['synthetic_oversized' => str_repeat('x', 2097152)], JSON_THROW_ON_ERROR);
+            $injected = DB::table('model_runs')->where('id', $cycle->id)->update(['metadata' => $raw]) === 1;
+        }
+    });
+    try {
+        $response = $this->postJson(remoteAttemptUrl($task).'/complete', [], $headers);
+        $captureNflFinalFenceState('post-acknowledgement-oversized-cycle',
+            ['HTTP_status' => $response->getStatusCode(), 'returned_JSON' => $response->json(),
+                'actual_post_injection_model_run_selects' => $reads], $injected);
+        expect($response->getStatusCode())->toBeIn([409, 500]);
+        expect($injected)->toBeTrue()->and($reads)->not->toBeEmpty()
+            ->and(ModelArtifact::query()->count())->toBe(0)
+            ->and(ModelTrainingAttempt::query()->findOrFail($task['attempt_id'])->status)->toBe('running')
+            ->and(hash('sha256', (string) ModelRun::query()->findOrFail($cycle->id)->getRawOriginal('metadata')))
+            ->toBe(hash('sha256', (string) $priorMetadata));
+    } finally {
+        ModelTrainingAttempt::setEventDispatcher($modelDispatcher);
+        $connection->setEventDispatcher($sqlDispatcher);
+    }
+})->group('nfl-completion-final-fence-control');
+
+it('refuses NFL completion when a late cycle acknowledgement rewrites its artifact pointer', function () use ($prepareNflCompletionControl, $captureNflFinalFenceState) {
+    [$cycle, $task, $files, $headers] = $prepareNflCompletionControl($this);
+    $priorMetadata = ModelRun::query()->findOrFail($cycle->id)->getRawOriginal('metadata');
+    $rewritten = false;
+    $dispatcher = ModelRun::getEventDispatcher();
+    ModelRun::setEventDispatcher(clone $dispatcher);
+    ModelRun::updated(function (ModelRun $run) use ($cycle, &$rewritten): void {
+        if ($run->id === $cycle->id && $run->status === 'completed') {
+            $metadata = (array) $run->metadata;
+            $metadata['artifact_id'] = 'ffffffff-ffff-4fff-bfff-ffffffffffff';
+            $rewritten = DB::table('model_runs')->where('id', $cycle->id)
+                ->update(['metadata' => json_encode($metadata, JSON_THROW_ON_ERROR)]) === 1;
+        }
+    });
+    try {
+        $response = $this->postJson(remoteAttemptUrl($task).'/complete', [], $headers);
+        $captureNflFinalFenceState('late-cycle-artifact-pointer',
+            ['HTTP_status' => $response->getStatusCode(), 'returned_JSON' => $response->json()], $rewritten);
+        expect($response->getStatusCode())->toBeIn([409, 500]);
+        expect($rewritten)->toBeTrue()
+            ->and(ModelArtifact::query()->count())->toBe(0)
+            ->and(ModelTrainingAttempt::query()->findOrFail($task['attempt_id'])->status)->toBe('running')
+            ->and(hash('sha256', (string) ModelRun::query()->findOrFail($cycle->id)->getRawOriginal('metadata')))
+            ->toBe(hash('sha256', (string) $priorMetadata));
+    } finally {
+        ModelRun::setEventDispatcher($dispatcher);
+    }
+})->group('nfl-completion-final-fence-control');
+
+it('stages uploads outside SQL and returns exact retries without another object put', function (string $sport) use ($captureNflFinalFenceState) {
+    $cycle = ($this->prepare)($sport);
+    $task = ($this->claim)($cycle)->assertOk()->json();
+    $real = Storage::disk('remote-test-objects');
+    $disk = Mockery::mock(FilesystemAdapter::class);
+    $puts = [];
+    $disk->shouldReceive('put')->andReturnUsing(function ($key, $contents, $options) use ($real, &$puts) {
+        $puts[] = ['key' => $key, 'transaction_level' => DB::connection()->transactionLevel()];
+
+        return $real->put($key, $contents, $options);
+    });
+    Storage::shouldReceive('disk')->with('remote-test-objects')->andReturn($disk);
+    $first = ($this->putArtifact)($task, 'preprocessor.json', '{}');
+    $rowBefore = ModelTrainingUpload::query()->sole()->getAttributes();
+    $second = ($this->putArtifact)($task, 'preprocessor.json', '{}');
+    $conflict = ($this->putArtifact)($task, 'preprocessor.json', '{"changed":true}');
+    $captureNflFinalFenceState('upload-idempotency-'.$sport, [
+        'HTTP_statuses' => [$first->getStatusCode(), $second->getStatusCode(), $conflict->getStatusCode()],
+        'actual_puts' => $puts, 'upload_before' => $rowBefore,
+        'uploads_after' => ModelTrainingUpload::query()->get()->map(fn ($row) => $row->getRawOriginal())->all(),
+    ], count($puts) > 0);
+    $first->assertOk();
+    $second->assertOk()->assertExactJson($first->json());
+    $conflict->assertConflict();
+    expect($puts)->toHaveCount(1)->and($puts[0]['transaction_level'])->toBe(0)
+        ->and(ModelTrainingUpload::query()->sole()->getAttributes())->toBe($rowBefore)
+        ->and($real->get($rowBefore['object_key']))->toBe('{}');
+})->with(['nfl', 'mlb'])->group('nfl-upload-staging-control');
+
+it('refuses an NFL upload whose owner fence changes during the real object put', function (string $mutation) use ($captureNflFinalFenceState) {
+    $cycle = ($this->prepare)('nfl');
+    $task = ($this->claim)($cycle)->assertOk()->json();
+    $real = Storage::disk('remote-test-objects');
+    $disk = Mockery::mock(FilesystemAdapter::class);
+    $hit = false;
+    $key = null;
+    $level = null;
+    $disk->shouldReceive('put')->once()->andReturnUsing(function ($objectKey, $contents, $options) use ($real, $mutation, $task, &$hit, &$key, &$level) {
+        $level = DB::connection()->transactionLevel();
+        $stored = $real->put($objectKey, $contents, $options);
+        $key = $objectKey;
+        if ($mutation === 'credential') {
+            ModelTrainingWorker::query()->whereKey($this->worker->id)->update(['revoked_at' => now()]);
+        } elseif ($mutation === 'attempt') {
+            ModelTrainingAttempt::query()->whereKey($task['attempt_id'])->update(['lease_expires_at' => now()->subSecond()]);
+        } else {
+            ModelTrainingTransferSlot::query()->whereKey($this->worker->id)->update(['expires_at' => now()->subSecond()]);
+        }
+        $hit = true;
+
+        return $stored;
+    });
+    Storage::shouldReceive('disk')->with('remote-test-objects')->andReturn($disk);
+    $response = ($this->putArtifact)($task, 'preprocessor.json', '{}');
+    $captureNflFinalFenceState('upload-staging-'.$mutation, [
+        'HTTP_status' => $response->getStatusCode(), 'put_transaction_level' => $level,
+        'staged_object_exists' => $key !== null && $real->exists($key),
+        'uploads_after' => ModelTrainingUpload::query()->get()->map(fn ($row) => $row->getRawOriginal())->all(),
+    ], $hit);
+    expect($response->getStatusCode())->toBe($mutation === 'credential' ? 401 : 409);
+    expect($hit)->toBeTrue()->and($level)->toBe(0)->and(ModelTrainingUpload::query()->count())->toBe(0)
+        ->and($key)->not->toBeNull()->and($real->get($key))->toBe('{}');
+})->with(['credential', 'attempt', 'slot'])->group('nfl-upload-staging-control');
+
+it('refuses an NFL upload whose pointer save is cancelled or rewritten', function (string $mutation) use ($captureNflFinalFenceState) {
+    $cycle = ($this->prepare)('nfl');
+    $task = ($this->claim)($cycle)->assertOk()->json();
+    $hit = false;
+    $dispatcher = ModelTrainingUpload::getEventDispatcher();
+    ModelTrainingUpload::setEventDispatcher(clone $dispatcher);
+    if ($mutation === 'cancel') {
+        ModelTrainingUpload::creating(function () use (&$hit): bool {
+            $hit = true;
+
+            return false;
+        });
+    } else {
+        ModelTrainingUpload::created(function (ModelTrainingUpload $upload) use (&$hit): void {
+            $hit = DB::table('model_training_uploads')->where('id', $upload->id)
+                ->update(['object_key' => 'synthetic-unowned-pointer']) === 1;
+        });
+    }
+    try {
+        $response = ($this->putArtifact)($task, 'preprocessor.json', '{}');
+        $captureNflFinalFenceState('upload-pointer-'.$mutation, [
+            'HTTP_status' => $response->getStatusCode(),
+            'uploads_after' => ModelTrainingUpload::query()->get()->map(fn ($row) => $row->getRawOriginal())->all(),
+        ], $hit);
+        $response->assertConflict();
+        expect($hit)->toBeTrue()->and(ModelTrainingUpload::query()->count())->toBe(0)
+            ->and(Storage::disk('remote-test-objects')->exists('synthetic-unowned-pointer'))->toBeFalse();
+    } finally {
+        ModelTrainingUpload::setEventDispatcher($dispatcher);
+    }
+})->with(['cancel', 'rewrite'])->group('nfl-upload-staging-control');

@@ -75,16 +75,26 @@ class WebhookController extends CashierController
         }
         $this->assertSameConnections($user);
         $this->assertLegacyProjection($user);
-        [$normalized, $expectedSnapshot] = $this->prepareLocalPayload($user, $payload, $operation);
+        $retainsTerminalCancellation = in_array($operation, ['created', 'updated'], true);
+        $terminalBeforeLookup = $retainsTerminalCancellation && $this->hasTerminalCancellation($user, $payload);
+        [$normalized, $expectedSnapshot] = $terminalBeforeLookup
+            ? [$payload, null]
+            : $this->prepareLocalPayload($user, $payload, $operation);
 
-        $user->getConnection()->transaction(function () use ($user, $customerId, $payload, $normalized, $expectedSnapshot, $operation): void {
-            $users = User::query()->where('stripe_id', $customerId)->orderBy('id')->limit(2)->lockForUpdate()->get();
+        $user->getConnection()->transaction(function () use ($user, $customerId, $payload, $normalized, $expectedSnapshot, $operation, $retainsTerminalCancellation, $terminalBeforeLookup): void {
+            $users = $user->newQuery()->where('stripe_id', $customerId)->orderBy('id')->limit(2)->lockForUpdate()->get();
             if ($users->count() !== 1 || ! $users->first()->is($user) || $users->first()->stripe_id !== $customerId) {
                 throw new LogicException('Ambiguous billing customer identity');
             }
             $locked = $users->first();
             $this->assertSameConnections($locked);
             $this->assertLegacyProjection($locked, true);
+            if ($retainsTerminalCancellation && $this->hasTerminalCancellation($locked, $payload, current: true)) {
+                return;
+            }
+            if ($terminalBeforeLookup) {
+                throw new RuntimeException('Billing terminal subscription changed before locking; retry required');
+            }
             if ($expectedSnapshot !== null && $expectedSnapshot !== $this->subscriptionSnapshot($locked, $payload, current: true)) {
                 throw new RuntimeException('Billing subscription changed during period lookup; retry required');
             }
@@ -161,6 +171,19 @@ class WebhookController extends CashierController
                 throw new LogicException('Billing models must use the same database connection');
             }
         }
+    }
+
+    private function hasTerminalCancellation(User $user, array $payload, bool $current = false): bool
+    {
+        $query = $user->subscriptions()->where('stripe_id', $payload['data']['object']['id']);
+        if ($query->getRelated()->getConnection() !== $user->getConnection()) {
+            throw new LogicException('Billing subscription must use the current user database connection');
+        }
+        if ($current) {
+            $query->lockForUpdate();
+        }
+
+        return $query->value('stripe_status') === 'canceled';
     }
 
     private function prepareLocalPayload(User $user, array $payload, string $operation): array

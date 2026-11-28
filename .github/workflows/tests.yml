@@ -60,7 +60,7 @@ jobs:
               --testsuite="MySQL integration" tests/Integration/MySql/MlbExistingArtifactStorageTest.php tests/Integration/MySql/CbbCurrentEpaSourceTest.php tests/Integration/MySql/DatasetP2NativeBoundaryTest.php tests/Integration/MySql/AiDailyCommandAcknowledgementNativeTest.php tests/Integration/MySql/CfbSourceAssessmentSnapshotTest.php tests/Integration/MySql/PublicationEffectCurrentStateTest.php tests/Integration/MySql/SubmissionPageUrlCapacityTest.php tests/Integration/MySql/IndexAuditMetadataTest.php tests/Integration/MySql/AiTelemetryEngineBoundaryTest.php
           - lane: 5
             selection: >-
-              --testsuite="MySQL integration" tests/Integration/MySql/BillingAdmissionIdentityTest.php tests/Integration/MySql/CfbKickoffObservationTest.php tests/Integration/MySql/EloBaselineAdmissionSnapshotTest.php tests/Integration/MySql/BillingFinancialConcurrencyTest.php tests/Integration/MySql/FiniteTokenEpochTest.php tests/Integration/MySql/StripeWebhookSnapshotTest.php tests/Integration/MySql/WnbaEloPublicationSnapshotTest.php
+              --testsuite="MySQL integration" tests/Integration/MySql/BillingAdmissionIdentityTest.php tests/Integration/MySql/CfbKickoffObservationTest.php tests/Integration/MySql/EloBaselineAdmissionSnapshotTest.php tests/Integration/MySql/BillingFinancialConcurrencyTest.php tests/Integration/MySql/FiniteTokenEpochTest.php tests/Integration/MySql/StripeWebhookSnapshotTest.php tests/Integration/MySql/WnbaEloPublicationSnapshotTest.php tests/Integration/MySql/LegacyEloRolloverMigrationUpgradeTest.php
           - lane: 6
             selection: >-
               --testsuite="MySQL integration" tests/Integration/MySql/GroupMembershipAdmissionConcurrencyTest.php tests/Integration/MySql/DeveloperMeterPersistenceBoundaryTest.php tests/Integration/MySql/MlbTrainingCompletionConcurrencyTest.php tests/Integration/MySql/BillingRecoveryConcurrencyTest.php tests/Integration/MySql/GenericShadowCurrentClassificationTest.php tests/Integration/MySql/ApiIdempotencyConcurrencyTest.php tests/Integration/MySql/PlayerPropGradeSnapshotTest.php tests/Integration/MySql/BasketballLeaderboardPhaseIntegrityTest.php
@@ -595,14 +595,14 @@ jobs:
       - name: Record isolated lane discovery at the actual caller limit
         run: >-
           php -d memory_limit=128M vendor/bin/pest
-          tests/Feature/CFB/CfbSignalArtifactRecoveryTest.php tests/Feature/NFL/NflNumericBundleTest.php
+          tests/Feature/CFB/CfbSignalArtifactRecoveryTest.php tests/Integration/SQLite/NflNumericBundleTest.php
           --group=ci-isolated-interop --list-tests-xml=storage/framework/testing/planned-7.xml
       - name: Execute only the four isolated contracts
         env:
           PICKSPORTS_PHP_CI_EVENTS: storage/framework/testing/events-7.jsonl
         run: >-
           php -d memory_limit=128M vendor/bin/pest
-          tests/Feature/CFB/CfbSignalArtifactRecoveryTest.php tests/Feature/NFL/NflNumericBundleTest.php
+          tests/Feature/CFB/CfbSignalArtifactRecoveryTest.php tests/Integration/SQLite/NflNumericBundleTest.php
           --group=ci-isolated-interop --bootstrap=scripts/php-ci-bootstrap.php
           --log-junit=storage/framework/testing/junit-7.xml --compact --display-skipped
       - name: Upload isolated PHP test results

@@ -8,18 +8,33 @@ use App\Services\NFL\NflTabularModelInferenceService;
 use App\Services\NFL\NflTabularModelRunRegistrar;
 use App\Support\Json\JsonAllocationBudget;
 use Carbon\CarbonImmutable;
+use Illuminate\Foundation\Testing\RefreshDatabaseState;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Symfony\Component\Process\Process;
+use Tests\TestCase;
+
+uses(TestCase::class);
 
 beforeEach(function () {
+    $this->originalNflRegistrationDispatcher = ModelRun::getEventDispatcher();
+    ModelRun::setEventDispatcher(clone $this->originalNflRegistrationDispatcher);
+    $connection = DB::connection();
+    if ($connection->getDriverName() !== 'sqlite' || $connection->getDatabaseName() !== ':memory:' || $connection->transactionLevel() !== 0) {
+        throw new RuntimeException('NFL registration fixture requires standalone synthetic SQLite :memory:.');
+    }
+    $this->artisan('migrate:fresh', ['--force' => true])->assertSuccessful();
     $this->numericRoot = storage_path('framework/testing/nfl-numeric-'.Str::uuid());
     config()->set('nfl_ml.bundle.staging_directory', $this->numericRoot.'/staging');
     config()->set('nfl_ml.bundle.extraction_directory', $this->numericRoot.'/extract');
 });
 afterEach(function () {
+    ModelRun::setEventDispatcher($this->originalNflRegistrationDispatcher);
     File::deleteDirectory($this->numericRoot);
+    RefreshDatabaseState::$migrated = false;
+    DB::disconnect();
 });
 
 it('refuses a legacy executable bundle before registration or Python execution', function () {

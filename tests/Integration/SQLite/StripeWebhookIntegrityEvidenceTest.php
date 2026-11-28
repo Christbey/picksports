@@ -51,8 +51,8 @@ beforeEach(function () {
     ]);
 });
 
-// Characterization evidence for BILL-04, to become rejection/rollback regressions with remediation.
-it('demonstrates an older active update can reactivate a newer canceled subscription', function () {
+// Terminal cancellation regression replaces the historical BILL-04 reactivation characterization.
+it('retains terminal cancellation when an older active update arrives', function () {
     $user = User::factory()->create(['stripe_id' => 'cus_integrity_synthetic']);
     $controller = app(WebhookController::class);
     $older = billingIntegrityPayload('evt_integrity_older', 100);
@@ -63,9 +63,9 @@ it('demonstrates an older active update can reactivate a newer canceled subscrip
 
     $controller->handleCustomerSubscriptionUpdated($older);
 
-    expect($user->fresh()->subscription()->stripe_status)->toBe('active')
-        ->and($user->fresh()->subscribed())->toBeTrue()
-        ->and($user->fresh()->hasRole('integrity_synthetic'))->toBeTrue();
+    expect($user->fresh()->subscription()->stripe_status)->toBe('canceled')
+        ->and($user->fresh()->subscribed())->toBeFalse()
+        ->and($user->fresh()->hasRole('integrity_synthetic'))->toBeFalse();
 });
 
 it('rolls back vendor subscription writes when role synchronization fails', function () {

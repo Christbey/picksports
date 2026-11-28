@@ -2,6 +2,7 @@
 
 use App\Models\ModelArtifact;
 use App\Models\ModelRun;
+use App\Models\ModelTrainingAttempt;
 use App\Models\NFL\Game;
 use App\Models\NFL\Team;
 use App\Models\PredictionFeatureSnapshot;
@@ -13,11 +14,30 @@ use App\Services\NFL\NflFullHistoricalShadowInferenceService;
 use App\Services\NFL\NflTabularModelInferenceService;
 use App\Services\NFL\NflTabularModelRunRegistrar;
 use App\Services\Predictions\ModelRunRecorder;
+use Illuminate\Filesystem\FilesystemAdapter;
+use Illuminate\Foundation\Testing\RefreshDatabaseState;
+use Illuminate\Support\Env;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Tests\Support\EloClockFixture;
+use Tests\Support\TestDatabaseSafety;
+use Tests\TestCase;
+
+uses(TestCase::class);
 
 beforeEach(function () {
+    $this->originalNflRegistrationDispatcher = ModelRun::getEventDispatcher();
+    ModelRun::setEventDispatcher(clone $this->originalNflRegistrationDispatcher);
+    $connection = DB::connection();
+    TestDatabaseSafety::assertSafe(config()->all(), app()->configurationIsCached(),
+        Env::get('PICKSPORTS_TEST_MYSQL_DATABASE'), Env::get('PICKSPORTS_TEST_MYSQL_SOCKET'));
+    if ($connection->transactionLevel() !== 0) {
+        throw new RuntimeException('NFL registration fixture requires a standalone disposable test connection.');
+    }
+    $this->artisan('migrate:fresh', ['--force' => true])->assertSuccessful();
+    EloClockFixture::prepare();
     Storage::fake('nfl-tabular-artifacts');
     Storage::fake('nfl-tabular-cache');
 
@@ -33,7 +53,10 @@ beforeEach(function () {
 });
 
 afterEach(function () {
+    ModelRun::setEventDispatcher($this->originalNflRegistrationDispatcher);
     File::deleteDirectory($this->nflMlTestRoot);
+    RefreshDatabaseState::$migrated = false;
+    DB::disconnect();
 });
 
 it('registers a verified completed Python run as one immutable bundle with the exact dataset', function () {
@@ -488,3 +511,145 @@ PHP);
 
     return $path;
 }
+
+// Optional bounded synthetic raw-state evidence; captured before desired assertions.
+$captureNflFinalFenceState = static function (string $control, array $outcome, bool $callbackFired): void {
+    $path = getenv('OPS_NFL_FINAL_FENCE_STATE_TRACE');
+    if (! is_string($path) || $path === '') {
+        return;
+    }
+    $rows = [];
+    foreach (['runs' => ModelRun::class, 'artifacts' => ModelArtifact::class,
+        'attempts' => ModelTrainingAttempt::class] as $kind => $model) {
+        $records = $model::query()->orderBy('id')->limit(5)->get();
+        if ($records->count() > 4) {
+            throw new RuntimeException('Synthetic final-fence row trace exceeds its bounded fixture inventory.');
+        }
+        $rows[$kind] = $records->map(static fn ($record): array => $record->getRawOriginal())->all();
+    }
+    $record = ['control' => $control, 'outcome' => $outcome, 'callback_fired' => $callbackFired,
+        'whole_synthetic_raw_rows_before_desired_assertions' => $rows];
+    $line = json_encode($record, JSON_THROW_ON_ERROR)."\n";
+    if (strlen($line) > 4194304 || file_put_contents($path, $line, FILE_APPEND | LOCK_EX) !== strlen($line)) {
+        throw new RuntimeException('Unable to persist bounded synthetic final-fence state.');
+    }
+    chmod($path, 0600);
+};
+
+it('refuses a direct NFL registration acknowledgement whose training run observer rewrites its artifact', function () use ($captureNflFinalFenceState) {
+    $fixture = nflTabularRunFixture($this->nflMlTestRoot.'/late-artifact-rewrite');
+    $event = 'eloquent.updated: '.ModelRun::class;
+    $changed = false;
+    ModelRun::updated(function (ModelRun $run) use (&$changed): void {
+        if ($run->sport === 'nfl' && $run->run_type === 'training' && $run->status === 'completed') {
+            $changed = ModelArtifact::query()->where('training_run_id', $run->id)->update(['dataset_hash' => str_repeat('f', 64)]) === 1;
+        }
+    });
+    try {
+        $refusal = null;
+        $returned = null;
+        try {
+            $returned = app(NflTabularModelRunRegistrar::class)->register($fixture['run_directory'], $fixture['dataset_path']);
+        } catch (RuntimeException $exception) {
+            $refusal = ['class' => $exception::class, 'message' => $exception->getMessage()];
+        }
+        $captureNflFinalFenceState(basename($fixture['run_directory']),
+            ['refusal' => $refusal, 'returned_artifact_id' => $returned?->id], $changed);
+        expect($refusal['class'] ?? null)->toBe(RuntimeException::class);
+        expect($changed)->toBeTrue()->and(ModelArtifact::query()->count())->toBe(0)->and(ModelRun::query()->count())->toBe(0);
+    } finally {
+        ModelRun::setEventDispatcher($this->originalNflRegistrationDispatcher);
+    }
+})->group('nfl-completion-final-fence-control');
+
+it('refuses a direct NFL registration acknowledgement whose persisted run differs after its observer', function () use ($captureNflFinalFenceState) {
+    $fixture = nflTabularRunFixture($this->nflMlTestRoot.'/late-run-rewrite');
+    $event = 'eloquent.updated: '.ModelRun::class;
+    $changed = false;
+    ModelRun::updated(function (ModelRun $run) use (&$changed): void {
+        if ($run->sport === 'nfl' && $run->run_type === 'training' && $run->status === 'completed') {
+            $changed = ModelRun::query()->whereKey($run->id)->update(['code_version' => 'synthetic-observer-rewrite']) === 1;
+        }
+    });
+    try {
+        $refusal = null;
+        $returned = null;
+        try {
+            $returned = app(NflTabularModelRunRegistrar::class)->register($fixture['run_directory'], $fixture['dataset_path']);
+        } catch (RuntimeException $exception) {
+            $refusal = ['class' => $exception::class, 'message' => $exception->getMessage()];
+        }
+        $captureNflFinalFenceState(basename($fixture['run_directory']),
+            ['refusal' => $refusal, 'returned_artifact_id' => $returned?->id], $changed);
+        expect($refusal['class'] ?? null)->toBe(RuntimeException::class);
+        expect($changed)->toBeTrue()->and(ModelArtifact::query()->count())->toBe(0)->and(ModelRun::query()->count())->toBe(0);
+    } finally {
+        ModelRun::setEventDispatcher($this->originalNflRegistrationDispatcher);
+    }
+})->group('nfl-completion-final-fence-control');
+
+it('retains a published NFL artifact when an independent preparation resumes a stale absence check and its put fails', function () use ($captureNflFinalFenceState) {
+    $runId = (string) Str::uuid();
+    $fixture = nflTabularRunFixture($this->nflMlTestRoot.'/interleaved-owned-store', $runId);
+    expect(Str::isUuid($fixture['model_run_id']))->toBeTrue()->and(Str::isUuid($fixture['artifact_id']))->toBeTrue();
+    $real = Storage::disk('nfl-tabular-artifacts');
+    $cache = Storage::disk('nfl-tabular-cache');
+    $proxy = Mockery::mock(FilesystemAdapter::class);
+    $interruptedKey = null;
+    $published = null;
+    $publishedBefore = null;
+    $hashBefore = null;
+    $bytesBefore = null;
+    $absenceObserved = null;
+    $interrupted = false;
+    foreach (['size', 'readStream', 'setVisibility', 'path'] as $method) {
+        $proxy->shouldReceive($method)->andReturnUsing(fn (...$args) => $real->$method(...$args));
+    }
+    $proxy->shouldReceive('exists')->andReturnUsing(function (string $key) use ($real, $fixture, &$interruptedKey, &$published, &$publishedBefore, &$hashBefore, &$bytesBefore, &$absenceObserved): bool {
+        $observed = $real->exists($key);
+        if ($interruptedKey === null && str_contains($key, '/artifacts/')) {
+            $interruptedKey = $key;
+            $absenceObserved = $observed;
+            // The competing registrar really stages and publishes AFTER the other reader observed absence.
+            $published = app(NflTabularModelRunRegistrar::class)->register($fixture['run_directory'], $fixture['dataset_path']);
+            $publishedBefore = $published->fresh()->getAttributes();
+            $hashBefore = hash('sha256', $real->get($published->artifact_object_key));
+            $bytesBefore = $real->size($published->artifact_object_key);
+        }
+
+        return $observed;
+    });
+    $proxy->shouldReceive('put')->andReturnUsing(function (string $key, $contents, array $options = []) use ($real, &$interruptedKey, &$published, &$interrupted): bool {
+        if ($published !== null && $key === $interruptedKey) {
+            $interrupted = true;
+            $real->put($key, 'synthetic interrupted private staging bytes', $options);
+            throw new RuntimeException('Synthetic unpublished staging failure.');
+        }
+
+        return $real->put($key, $contents, $options);
+    });
+    Storage::partialMock()->shouldReceive('disk')->with('nfl-tabular-artifacts')->andReturn($proxy);
+    Storage::shouldReceive('disk')->with('nfl-tabular-cache')->andReturn($cache);
+    $refusal = null;
+    try {
+        app(NflTabularModelRunRegistrar::class)->register($fixture['run_directory'], $fixture['dataset_path']);
+    } catch (RuntimeException $exception) {
+        $refusal = ['class' => $exception::class, 'message' => $exception->getMessage()];
+    }
+    $after = $published?->fresh();
+    $hashAfter = $after === null ? null : hash('sha256', $real->get($after->artifact_object_key));
+    $bytesAfter = $after === null ? null : $real->size($after->artifact_object_key);
+    $captureNflFinalFenceState('independent-preparation-storage-ownership', [
+        'real_absence_observed_before_other_publication' => $absenceObserved,
+        'refusal' => $refusal, 'failed_unpublished_key' => $interruptedKey,
+        'published_key' => $after?->artifact_object_key, 'published_before' => $publishedBefore,
+        'hash_before' => $hashBefore, 'hash_after' => $hashAfter, 'bytes_before' => $bytesBefore, 'bytes_after' => $bytesAfter,
+    ], $interrupted);
+    expect($absenceObserved)->toBeFalse()->and($interrupted)->toBeTrue()
+        ->and($refusal)->toBe(['class' => RuntimeException::class, 'message' => 'Synthetic unpublished staging failure.'])
+        ->and($after)->not->toBeNull()->and($after->artifact_object_key)->not->toBe($interruptedKey)
+        ->and($hashAfter)->toBe($hashBefore)->and($hashAfter)->toBe($after->artifact_hash)
+        ->and($bytesAfter)->toBe($bytesBefore)->and($bytesAfter)->toBe($after->artifact_size)
+        ->and($after->getAttributes())->toBe($publishedBefore)
+        ->and(ModelArtifact::query()->count())->toBe(1)->and(ModelRun::query()->count())->toBe(1);
+})->group('nfl-prepared-storage-ownership');

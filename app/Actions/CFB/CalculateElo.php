@@ -3,9 +3,11 @@
 namespace App\Actions\CFB;
 
 use App\Actions\Sports\AbstractEloCalculator;
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\CFB\EloRating;
 use App\Models\CFB\Game;
 use App\Models\CFB\Team;
+use App\Services\Sports\Elo\EloLegacyPersistence;
 use App\Support\CfbSeasonAffiliationResolver;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
@@ -107,18 +109,39 @@ class CalculateElo extends AbstractEloCalculator
 
     public function execute(Model $game, bool $skipIfExists = true): array
     {
-        if ($game->status !== 'STATUS_FINAL') {
-            return ['home_change' => 0, 'away_change' => 0, 'skipped' => true];
+        if (! $game instanceof Game || ! $game->exists || $game->getKey() === null
+            || $game->getTable() !== (new Game)->getTable() || $game->getKeyName() !== 'id') {
+            throw new EloAdmissionRefused('cfb_elo_unsupported_game_target', [], []);
+        }
+        $connection = DB::connection();
+        if ($game->getConnection() !== $connection) {
+            throw new EloAdmissionRefused('cfb_elo_unsupported_game_target', [], []);
+        }
+        $pdo = $connection->getPdo();
+        if ($game->getConnection()->getPdo() !== $pdo) {
+            throw new EloAdmissionRefused('cfb_elo_unsupported_game_target', [], []);
         }
 
-        return Cache::lock('cfb-elo-integrity-write', 600)->block(15, fn () => DB::transaction(function () use ($game) {
+        return Cache::lock('cfb-elo-integrity-write', 600)->block(15, fn () => DB::transaction(function () use ($game, $connection, $pdo) {
+            if (DB::connection() !== $connection || $connection->getPdo() !== $pdo) {
+                throw new EloAdmissionRefused('cfb_elo_connection_changed', [], []);
+            }
             $game = Game::query()->select(self::RESULT_COLUMNS)->lockForUpdate()->findOrFail($game->id);
+            if ($game->getConnection() !== $connection || $game->getConnection()->getPdo() !== $pdo) {
+                throw new EloAdmissionRefused('cfb_elo_connection_changed', [], []);
+            }
+            if ($game->status !== 'STATUS_FINAL') {
+                return ['home_change' => 0, 'away_change' => 0, 'skipped' => true];
+            }
             $teams = Team::query()->whereIn('id', [$game->home_team_id, $game->away_team_id])
                 ->orderBy('id')->lockForUpdate()->get()->keyBy('id');
             $home = $teams->get($game->home_team_id);
             $away = $teams->get($game->away_team_id);
             if (! $home || ! $away) {
                 throw new RuntimeException("Missing team for CFB game {$game->id}.");
+            }
+            if ($home->getConnection() !== $connection || $away->getConnection() !== $connection) {
+                throw new EloAdmissionRefused('cfb_elo_connection_changed', [], []);
             }
             $affiliations = [];
             foreach ([$home, $away] as $team) {
@@ -133,7 +156,7 @@ class CalculateElo extends AbstractEloCalculator
             }
             $this->validateResult($game);
             $fingerprint = $this->fingerprint($game);
-            $existing = EloRating::query()->where('game_id', $game->id)->get();
+            $existing = EloRating::query()->where('game_id', $game->id)->orderBy('id')->limit(3)->get();
             if ($existing->isNotEmpty()) {
                 if ($existing->count() !== 2
                     || $existing->pluck('team_id')->sort()->values()->all() !== $teams->keys()->sort()->values()->all()
@@ -152,6 +175,9 @@ class CalculateElo extends AbstractEloCalculator
                     ->orderByDesc('cfb_games.id')->select('cfb_elo_ratings.*')->first();
                 if ($latest) {
                     $previousGame = Game::query()->select(self::RESULT_COLUMNS)->findOrFail($latest->game_id);
+                    if ($previousGame === null || $latest->result_fingerprint !== $this->fingerprint($previousGame)) {
+                        throw new EloAdmissionRefused('cfb_latest_source_correction_requires_rebuild', [], []);
+                    }
                     if ($this->orderKey($previousGame) >= $this->orderKey($game)) {
                         throw new RuntimeException("Out-of-order CFB game {$game->id}; run cfb:rebuild-elo for a chronological candidate.");
                     }
@@ -167,15 +193,19 @@ class CalculateElo extends AbstractEloCalculator
             $awayInit = $this->initializeSeason($away, (int) $game->season);
             $result = $this->calculateFromRatings($game, (float) $home->elo_rating, (float) $away->elo_rating);
             foreach ([['home', $home, $homeInit], ['away', $away, $awayInit]] as [$side, $team, $initialization]) {
-                EloRating::create([
-                    'team_id' => $team->id, 'game_id' => $game->id,
-                    'season' => $game->season, 'week' => $game->week,
-                    'season_type' => $game->season_type, 'date' => $game->game_date,
-                    'elo_before' => $team->elo_rating, 'elo_rating' => $result[$side.'_new_elo'],
-                    'elo_change' => $result[$side.'_change'], 'model_version' => self::MODEL_VERSION,
-                    'result_fingerprint' => $fingerprint, 'season_initialization_id' => $initialization,
-                ]);
-                $team->update(['elo_rating' => $result[$side.'_new_elo']]);
+                app(EloLegacyPersistence::class)->history((new EloRating)->setConnection($connection->getName()), $connection,
+                    ['team_id' => $team->id, 'game_id' => $game->id], [
+                        'season' => $game->season, 'week' => $game->week,
+                        'season_type' => $game->season_type, 'date' => $game->game_date,
+                        'elo_before' => $team->elo_rating, 'elo_rating' => $result[$side.'_new_elo'],
+                        'elo_change' => $result[$side.'_change'], 'model_version' => self::MODEL_VERSION,
+                        'result_fingerprint' => $fingerprint, 'season_initialization_id' => $initialization, 'active_slot' => 1,
+                    ]);
+                app(EloLegacyPersistence::class)->updateRating($team, $result[$side.'_new_elo'], $connection);
+            }
+
+            if (DB::connection() !== $connection || $connection->getPdo() !== $pdo) {
+                throw new EloAdmissionRefused('cfb_elo_connection_changed', [], []);
             }
 
             return $result;
@@ -205,13 +235,13 @@ class CalculateElo extends AbstractEloCalculator
         $factor = (float) config('cfb.elo.offseason_regression_factor', .3);
         $baseline = (float) ($prior?->elo_rating ?? $default);
         $initial = round($baseline * (1 - $factor) + $default * $factor);
-        $id = DB::table('cfb_elo_season_initializations')->insertGetId([
+        $id = app(EloLegacyPersistence::class)->insertRow($team->getConnection(), 'cfb_elo_season_initializations', [
             'team_id' => $team->id, 'season' => $season, 'model_version' => self::MODEL_VERSION,
             'prior_rating' => $baseline, 'initial_rating' => $initial,
             'regression_factor' => $factor, 'source_rating_id' => $prior?->id,
             'active_slot' => 1, 'created_at' => now(), 'updated_at' => now(),
         ]);
-        $team->update(['elo_rating' => $initial]);
+        app(EloLegacyPersistence::class)->updateRating($team, $initial, $team->getConnection());
 
         return $id;
     }

@@ -10,7 +10,13 @@ A signed event admits an immutable account/mode/event identity, canonical payloa
 
 The reconciler claims a customer first, commits the SQL claim, fetches bounded authoritative resources outside SQL, and applies current subscription/items/derived roles with its receipt and before/after audit in one local transaction. Newer generations, stale leases, wrong owners, customer linkage changes and post-callback expiration prevent commit. All participating models must use the checked default connection, and admission/recovery refuses inherited transactions. Unknown customers remain pending linkage; ambiguous exact bindings require attention. Opaque Stripe IDs are case sensitive, including legacy-column lookup checks.
 
-Other vendor webhook handlers remain outside this reviewed durable scope. Unmarked accounts retain their characterized legacy ordering behavior when durable admission is disabled. Existing canonical subscriptions, recorded entitlements and immutable history remain protected regardless of issuance flags; disabling a flag does not authorize an old writer to overwrite marked rows. Supported legacy webhook handlers refuse canonical rows before period lookup/mutation, and customer deletion has a current User-locked atomic boundary.
+Other vendor webhook handlers remain outside this reviewed durable scope. Unmarked accounts retain legacy arrival-order processing when durable admission is disabled, except that a stored terminal cancellation is not reopened by a delayed same-subscription event. Existing canonical subscriptions, recorded entitlements and immutable history remain protected regardless of issuance flags; disabling a flag does not authorize an old writer to overwrite marked rows. Supported legacy webhook handlers refuse canonical rows before period lookup/mutation, and customer deletion has a current User-locked atomic boundary.
+
+### Legacy terminal cancellation
+
+For a locally canceled subscription ID, signed legacy `created` and `updated` events are acknowledged without changing that subscription, derived roles, or an acknowledged checkout intent. The terminal check occurs before a remote period-end lookup and is repeated under the current User lock before Cashier writes or checkout completion. If a terminal precheck no longer matches the locked current state, the request refuses for retry rather than applying an unprepared payload. Ordinary active updates, resumable scheduled cancellations, and a different new subscription ID retain their existing behavior.
+
+This is a narrow terminal-state safeguard, not general legacy event ordering, provider payment proof, or historical data repair. It does not activate durable reconciliation or entitlement issuance. Previously inconsistent rows and unresolved operations still require explicit reviewed recovery.
 
 ## Provider and execution limits
 

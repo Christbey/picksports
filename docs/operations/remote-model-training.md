@@ -171,14 +171,17 @@ persistent conflict or exhausted cycle requires operator review, not `--force`
 on a worker endpoint. Local logs and uploaded objects are retained for review;
 there is no automatic remote artifact garbage collector in this step.
 
-SQL completion atomically records registration/evaluation/shadow selection and
-the attempt/cycle receipt. **Object storage is not transactional.** Existing
-registrars write private immutable objects while SQL completion holds its locks.
-A crash/refused completion can leave unreferenced private objects. Retrying the
-same returned run uses the same immutable object identities and contents; tests
-exercise failure after real local-disk object writes and successful replay without
-creating extra objects. Expired attempts use a new run UUID. No exactly-once
-external-storage or live S3 failure claim is made.
+SQL completion records registration/evaluation/shadow selection and the
+attempt/cycle receipt together. **Object storage is not transactional.** NFL and
+typed MLB completion stage their external objects before SQL publication; their
+source/owner admission protocols remain distinct. NFL preparation uses fresh
+server-owned object namespaces and final current-owner checks, as described in
+[the NFL completion and upload contract](nfl-training-completion.md).
+Failed or ambiguous completion can retain unreferenced private objects. Do not
+assume rollback deletes storage or remove shared keys blindly. A matching saved
+completion receipt avoids repeated artifact I/O; an exact active upload retry
+avoids an additional object put. Aggregate capacity, producer authority and live
+storage/network acceptance remain separate deployment gates.
 
 ## Verification and deployment gates
 

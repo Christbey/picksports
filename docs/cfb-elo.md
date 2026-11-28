@@ -6,6 +6,12 @@ Scope: the current versioned Elo calculation and rebuild path. Reviewed against 
 
 `app/Actions/CFB/CalculateElo.php` defines the Elo model version and source-result fingerprint. `config/cfb.php` owns its tuning defaults. The calculation validates final-game inputs, preserves paired rating changes, and rejects incomplete or changed source history rather than silently compounding it. Season-specific affiliation evidence determines eligible teams. Do not substitute current team affiliation for historical season membership.
 
+Execution uses the locked current CFB game, including its current status and result, rather than treating a previously loaded object as authoritative. A wrong-league model or a game attached to another database connection is refused before writes. Rejected rating/history saves and mismatching stored receipts abort the shared transaction, including season initialization; a returned model instance alone is not evidence that a save succeeded.
+
+Before extending each team’s latest recorded rating, its stored result fingerprint must still match that predecessor’s current source result. A correction requires reviewed recovery rather than silently extending the old lineage. These are persistence and source-admission safeguards; the rating formulas, model version, tuning defaults, and rebuild activation policy are unchanged.
+
+These checks do not establish complete historical authority for the enabled legacy writer. It still relies on stored calendar/time/ID ordering; same-day ambiguous or missing clocks are not a proven event chronology. Checking the latest predecessor is not a verification of every earlier ancestor after historical corrections. Do not silently backfill or extend a doubtful lineage; use a reviewed correction/rebuild plan. See [legacy Elo persistence](operations/legacy-elo-persistence.md) for the shared limits and the separate legacy rollover receipt.
+
 The regular `cfb:calculate-elo` command changes rating state. Its destructive `--reset` path is disabled; corrected, incomplete, or out-of-order source history requires a reviewed rebuild candidate. Elo ratings are model inputs, not calibrated spread-cover probabilities.
 
 ## Rebuild workflow

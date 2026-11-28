@@ -15,7 +15,9 @@ use App\Services\MLB\MlbTabularModelBundle;
 use App\Services\MLB\MlbTrainingCompletion;
 use App\Services\MLB\MlbTrainingCompletionState;
 use App\Services\NFL\NflTabularFeatureSchema;
+use App\Services\NFL\NflTabularFiles;
 use App\Services\NFL\NflTabularJsonBudget;
+use App\Services\NFL\NflTrainingCompletionState;
 use Closure;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -98,12 +100,15 @@ class RemoteTrainingService
         abort_unless(strlen($path) <= 191 && preg_match('~\A(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*|(?:models|calibrators|explanations|tuning)/[A-Za-z0-9_-][A-Za-z0-9_.-]*)\z~', $path) === 1
             && preg_match('/\A[a-f0-9]{64}\z/', $expectedHash) === 1, 422);
         abort_unless($expectedBytes >= 0 && $expectedBytes <= $this->fileLimit($path), 413);
-        $mlb = $this->isMlbCycle($cycleId);
-        if ($mlb && (DB::connection()->transactionLevel() !== 0 || $worker->getConnection() !== DB::connection()
-            || (new ModelRun)->getConnection() !== DB::connection())) {
-            throw new RuntimeException('MLB upload staging requires a standalone coherent connection.');
+        $sport = $this->uploadSport($cycleId);
+        $mlb = $sport === 'mlb';
+        $connection = DB::connection();
+        $pdo = $connection->getPdo();
+        if ($connection->transactionLevel() !== 0 || $worker->getConnection() !== $connection
+            || (new ModelRun)->getConnection() !== $connection) {
+            throw new RuntimeException('Upload staging requires a standalone coherent connection.');
         }
-        $slot = $this->reserve($worker, $cycleId, $attemptId, $owner, $path, $expectedHash, $expectedBytes, $mlb);
+        $slot = $this->reserve($worker, $cycleId, $attemptId, $owner, $path, $expectedHash, $expectedBytes, $mlb, ! $mlb);
         $temporary = rtrim((string) config('ml.remote.staging_directory'), '/').'/'.$slot->owner_token;
         File::ensureDirectoryExists($temporary, 0700, true);
         try {
@@ -136,54 +141,75 @@ class RemoteTrainingService
             chmod($local, 0600);
             abort_unless($bytes === $expectedBytes && hash_equals($expectedHash, hash_final($hash)), 422, 'Artifact hash or size mismatch.');
 
-            // A fresh server-owned upload key is unpublished until the current SQL owner fence admits its pointer.
-            $staged = $mlb ? $this->stageMlbUpload($local, $attemptId, $expectedHash, $slot->owner_token) : null;
+            // Check the current owner/slot and exact receipt BEFORE any new object write.
+            $existing = $this->within($worker, $cycleId, $attemptId, $owner, function (ModelRun $cycle) use ($sport, $slot, $attemptId, $path, $bytes, $expectedHash): ?array {
+                abort_unless($cycle->sport === $sport, 409, 'Upload sport binding changed.');
+                $this->assertUploadSlot($slot, $attemptId);
 
-            return $this->within($worker, $cycleId, $attemptId, $owner, function (ModelRun $cycle, ModelTrainingAttempt $attempt) use ($attemptId, $path, $bytes, $local, $expectedHash, $staged, $slot): array {
-                abort_unless(($cycle->sport === 'mlb') === ($staged !== null), 409, 'Upload sport binding changed.');
-                if ($staged !== null) {
-                    $connection = DB::connection();
-                    $tokenBytes = $connection->getDriverName() === 'mysql' ? 'OCTET_LENGTH(owner_token)' : 'length(CAST(owner_token AS BLOB))';
-                    $expiryBytes = $connection->getDriverName() === 'mysql' ? 'OCTET_LENGTH(expires_at)' : 'length(CAST(expires_at AS BLOB))';
-                    $currentSlot = ModelTrainingTransferSlot::query()->whereKey($slot->worker_id)->where('attempt_id', $attemptId)
-                        ->selectRaw('CASE WHEN '.$tokenBytes.' <= 36 THEN owner_token ELSE NULL END AS owner_token')
-                        ->selectRaw('CASE WHEN '.$expiryBytes.' <= 32 THEN expires_at ELSE NULL END AS expires_at')->lockForUpdate()->first();
-                    abort_unless($currentSlot !== null && is_string($currentSlot->owner_token) && hash_equals($slot->owner_token, $currentSlot->owner_token)
-                        && $currentSlot->getRawOriginal('expires_at') !== null && $currentSlot->expires_at->isFuture(), 409, 'Upload staging ownership expired.');
+                return $this->existingUpload($attemptId, $path, $expectedHash, $bytes);
+            }, ability: 'upload', boundedMlb: $mlb, boundedNfl: ! $mlb);
+            if ($existing !== null) {
+                return $existing;
+            }
+            if ($connection !== DB::connection() || $connection->getPdo() !== $pdo || $connection->transactionLevel() !== 0) {
+                throw new RuntimeException('Upload staging original connection or PDO changed.');
+            }
+            $staged = $this->stageUpload($local, $attemptId, $expectedHash, $slot->owner_token);
+
+            return $this->within($worker, $cycleId, $attemptId, $owner, function (ModelRun $cycle, ModelTrainingAttempt $attempt) use ($worker, $cycleId, $owner, $mlb, $sport, $connection, $pdo, $attemptId, $path, $bytes, $expectedHash, $staged, $slot): array {
+                abort_unless($cycle->sport === $sport, 409, 'Upload sport binding changed.');
+                if (DB::connection() !== $connection || $connection->getPdo() !== $pdo) {
+                    throw new RuntimeException('Upload publication original PDO changed.');
                 }
-                $existing = ModelTrainingUpload::query()->where('attempt_id', $attemptId)->where('path', $path)->first();
-                if ($existing) {
-                    abort_unless(hash_equals($existing->sha256, $expectedHash) && $existing->bytes === $bytes, 409, 'Conflicting artifact upload.');
-
-                    return ['path' => $path, 'sha256' => $existing->sha256, 'bytes' => $existing->bytes];
+                $this->assertUploadSlot($slot, $attemptId);
+                $existing = $this->existingUpload($attemptId, $path, $expectedHash, $bytes);
+                if ($existing !== null) {
+                    return $existing;
                 }
                 $uploads = ModelTrainingUpload::query()->where('attempt_id', $attemptId);
                 abort_if((clone $uploads)->count() >= (int) config('ml.remote.maximum_files')
                     || (clone $uploads)->sum('bytes') + $bytes > (int) config('ml.remote.maximum_total_bytes'), 413);
-                if ($staged !== null) {
-                    ['disk' => $disk, 'key' => $key] = $staged;
-                } else {
-                    $disk = (string) config('ml.storage.disk', 'ml-local');
-                    $key = trim((string) config('ml.storage.prefix', 'ml'), '/').'/remote-uploads/'.$attemptId.'/'.$expectedHash;
-                    $handle = fopen($local, 'rb');
-                    try {
-                        if (! Storage::disk($disk)->put($key, $handle, ['visibility' => 'private'])) {
-                            throw new RuntimeException('Unable to store artifact transfer.');
-                        }
-                    } finally {
-                        if (is_resource($handle)) {
-                            fclose($handle);
-                        }
+                abort_unless($attempt->lease_expires_at->isFuture(), 409, 'Training attempt expired during transfer.');
+                $attributes = ['attempt_id' => $attemptId, 'path' => $path, 'disk' => $staged['disk'],
+                    'object_key' => $staged['key'], 'sha256' => $expectedHash, 'bytes' => $bytes];
+                $created = ModelTrainingUpload::query()->create($attributes);
+                if (! $created->exists || $created->getKey() === null) {
+                    throw new RuntimeException('Upload pointer publication was cancelled.');
+                }
+                $actual = ModelTrainingUpload::query()->whereKey($created->getKey())->select(['id', ...array_keys($attributes)]);
+                foreach ($attributes as $field => $value) {
+                    $actual->where($field, $value);
+                    if (is_string($value)) {
+                        $column = $connection->getQueryGrammar()->wrap($field);
+                        $length = $connection->getDriverName() === 'mysql' ? 'OCTET_LENGTH('.$column.')' : 'length(CAST('.$column.' AS BLOB))';
+                        $actual->whereRaw($length.' <= ?', [strlen($value)]);
                     }
                 }
-                abort_unless($attempt->lease_expires_at->isFuture(), 409, 'Training attempt expired during transfer.');
-                ModelTrainingUpload::query()->create([
-                    'attempt_id' => $attemptId, 'path' => $path, 'disk' => $disk,
-                    'object_key' => $key, 'sha256' => $expectedHash, 'bytes' => $bytes,
-                ]);
+                $persisted = $actual->lockForUpdate()->first();
+                if ($persisted === null) {
+                    throw new RuntimeException('Upload pointer acknowledgement changed.');
+                }
+                foreach ($attributes as $field => $value) {
+                    if ($persisted->getAttribute($field) !== $value) {
+                        throw new RuntimeException('Upload persisted pointer differs from its owned bytes.');
+                    }
+                }
+                $this->assertUploadSlot($slot, $attemptId);
+                abort_unless($attempt->lease_expires_at->isFuture(), 409, 'Training attempt expired before upload acknowledgement.');
+                if (DB::connection() !== $connection || $connection->getPdo() !== $pdo) {
+                    throw new RuntimeException('Upload final acknowledgement PDO changed.');
+                }
 
-                return ['path' => $path, 'sha256' => $expectedHash, 'bytes' => $bytes];
-            }, ability: 'upload', boundedMlb: $mlb);
+                return $this->within($worker, $cycleId, $attemptId, $owner, function (ModelRun $freshCycle) use ($sport, $connection, $pdo, $slot, $attemptId, $path, $expectedHash, $bytes): array {
+                    abort_unless($freshCycle->sport === $sport, 409, 'Upload sport binding changed before acknowledgement.');
+                    $this->assertUploadSlot($slot, $attemptId);
+                    if (DB::connection() !== $connection || $connection->getPdo() !== $pdo) {
+                        throw new RuntimeException('Upload final fresh credential fence changed its PDO.');
+                    }
+
+                    return ['path' => $path, 'sha256' => $expectedHash, 'bytes' => $bytes];
+                }, ability: 'upload', boundedMlb: $mlb, boundedNfl: ! $mlb);
+            }, ability: 'upload', boundedMlb: $mlb, boundedNfl: ! $mlb);
         } finally {
             File::deleteDirectory($temporary);
             DB::transaction(function () use ($slot): void {
@@ -206,94 +232,80 @@ class RemoteTrainingService
             return $this->completeMlb($worker, $cycleId, $attemptId, $owner, $expectedHash);
         }
 
-        return $this->within($worker, $cycleId, $attemptId, $owner, function (ModelRun $cycle, ModelTrainingAttempt $attempt) use ($expectedHash): array {
-            $uploads = ModelTrainingUpload::query()->where('attempt_id', $attempt->id)->orderBy('path')->get();
-            $digest = hash_init('sha256');
-            foreach ($uploads as $upload) {
-                hash_update($digest, $upload->path."\0".$upload->sha256."\0".$upload->bytes."\n");
-            }
-            $outputHash = hash_final($digest);
-            abort_unless(hash_equals($expectedHash, $outputHash), 409, 'Conflicting training completion.');
-            if ($attempt->status === 'succeeded') {
-                return $this->attempts->complete($attempt, $outputHash, fn (): array => []);
-            }
-            abort_if($uploads->count() > (int) config('ml.remote.maximum_files')
-                || $uploads->sum('bytes') > (int) config('ml.remote.maximum_total_bytes'), 413);
-            foreach ($uploads as $upload) {
-                abort_if($upload->bytes > $this->fileLimit($upload->path), 413);
-            }
-            $manifestUpload = $uploads->firstWhere('path', 'manifest.json');
-            abort_unless($manifestUpload, 422, 'Missing artifact manifest.');
-            abort_if($cycle->sport === 'nfl' && $manifestUpload->bytes > 2097152, 413, 'NFL numeric manifest exceeds its fixed byte contract.');
-            $manifestPath = $this->storage->materialize($manifestUpload->disk, $manifestUpload->object_key, $manifestUpload->sha256, expectedBytes: $cycle->sport === 'nfl' ? $manifestUpload->bytes : null);
-            if ($cycle->sport === 'nfl') {
-                $rawManifest = File::get($manifestPath);
-                $manifest = NflTabularJsonBudget::decode($rawManifest, 2097152, 50000);
-            } else {
-                $manifest = json_decode(File::get($manifestPath), true, 64, JSON_THROW_ON_ERROR);
-            }
-            abort_unless(is_array($manifest) && ! array_is_list($manifest)
-                && is_array($manifest['artifacts'] ?? null) && ! array_is_list($manifest['artifacts'])
-                && count($manifest['artifacts']) <= (int) config('ml.remote.maximum_files') - 1, 422, 'Invalid artifact inventory.');
-            $declared = array_keys($manifest['artifacts']);
-            sort($declared);
-            abort_unless($declared === $uploads->pluck('path')->reject(fn (string $path): bool => $path === 'manifest.json')->values()->all(), 422, 'Incomplete artifact inventory.');
-            foreach ($uploads as $upload) {
-                if ($upload->path !== 'manifest.json') {
-                    $entry = $manifest['artifacts'][$upload->path] ?? null;
-                    abort_unless(is_array($entry) && ($entry['sha256'] ?? null) === $upload->sha256
-                        && ($entry['bytes'] ?? null) === $upload->bytes, 422, 'Artifact inventory mismatch.');
-                }
-            }
-            $temporary = $this->temporaryDirectory();
-            try {
-                foreach ($uploads as $upload) {
-                    $source = $this->storage->materialize($upload->disk, $upload->object_key, $upload->sha256, expectedBytes: $cycle->sport === 'nfl' ? $upload->bytes : null);
-                    File::ensureDirectoryExists(dirname($temporary.'/'.$upload->path), 0700, true);
-                    if (! File::copy($source, $temporary.'/'.$upload->path)) {
-                        throw new RuntimeException('Unable to stage verified artifact.');
-                    }
-                    chmod($temporary.'/'.$upload->path, 0600);
-                }
-                $specification = (array) data_get($cycle->metadata, 'training_specification');
-                foreach ([
-                    'model_run_id' => $attempt->python_run_id,
-                    'dataset_hash' => data_get($cycle->metadata, 'dataset_hash'),
-                    'model_type' => $specification['model_type'],
-                    'model_version' => $specification['model_version'],
-                    'feature_schema_version' => $specification['feature_version'],
-                    'source_hash' => data_get($cycle->metadata, 'remote_source_hash'),
-                ] as $field => $expected) {
-                    abort_unless(is_string($manifest[$field] ?? null) && hash_equals($expected, $manifest[$field]), 422, 'Artifact lineage mismatch.');
-                }
-                if ($cycle->sport === 'nfl') {
-                    $schema = (array) data_get($cycle->metadata, 'remote_inputs.schema');
-                    abort_unless(is_int($schema['bytes'] ?? null) && $schema['bytes'] > 0 && $schema['bytes'] <= 65536, 422, 'NFL requested schema exceeds its byte contract.');
-                    $requested = $this->storage->materialize($schema['disk'], $schema['object_key'], $schema['sha256'], expectedBytes: $schema['bytes']);
-                    try {
-                        app(NflTabularFeatureSchema::class)->assertMatches(
-                            $requested, ['bytes' => $schema['bytes'], 'sha256' => $schema['sha256']],
-                            $temporary.'/feature_schema.json', (array) ($manifest['artifacts']['feature_schema.json'] ?? []),
-                            (string) $specification['feature_version'],
-                        );
-                    } catch (\Throwable $exception) {
-                        abort(422, 'Artifact schema mismatch.');
-                    }
-                } else {
-                    abort_unless(File::isFile($temporary.'/feature_schema.yaml') && hash_equals(
-                        (string) data_get($cycle->metadata, 'remote_inputs.schema.sha256'),
-                        (string) hash_file('sha256', $temporary.'/feature_schema.yaml'),
-                    ), 422, 'Artifact schema mismatch.');
-                }
-                $dataset = $this->materialize((array) data_get($cycle->metadata, 'remote_inputs.dataset'));
-                $cycle->metadata = [...(array) $cycle->metadata, 'dataset_path' => $dataset];
+        return $this->completeNfl($worker, $cycleId, $attemptId, $owner, $expectedHash);
+    }
 
-                // Existing registrars verify the entire inventory and report, and never deserialize joblib here.
-                return $this->training->completeAttempt($cycle, $attempt, $temporary, $outputHash);
-            } finally {
-                File::deleteDirectory($temporary);
+    /** External object/JSON staging never inherits the credential/cycle SQL locks. */
+    private function completeNfl(ModelTrainingWorker $worker, string $cycleId, int $attemptId, string $owner, string $expectedHash): array
+    {
+        $snapshot = $this->training->remoteNflCompletionSnapshot($worker, $cycleId, $attemptId, $owner, $expectedHash);
+        $cycle = $snapshot['cycle'];
+        $attempt = $snapshot['attempt'];
+        if ($attempt->status === 'succeeded') {
+            abort_unless(hash_equals((string) $attempt->output_hash, $expectedHash), 409, 'Conflicting training completion.');
+
+            return NflTrainingCompletionState::decode($attempt, 'result');
+        }
+        $metadata = $snapshot['metadata'];
+        $specification = $metadata['training_specification'];
+        $uploads = collect(array_map(static fn (array $row): object => (object) $row, $snapshot['uploads']));
+        foreach ($uploads as $upload) {
+            abort_if($upload->bytes > $this->fileLimit($upload->path), 413);
+        }
+        $manifestUpload = $uploads->firstWhere('path', 'manifest.json');
+        abort_unless($manifestUpload && $manifestUpload->bytes <= 2097152, 422, 'Missing or oversized artifact manifest.');
+        $manifestPath = $this->storage->materialize($manifestUpload->disk, $manifestUpload->object_key, $manifestUpload->sha256, expectedBytes: $manifestUpload->bytes);
+        $rawManifest = file_get_contents($manifestPath, false, null, 0, $manifestUpload->bytes + 1);
+        abort_unless(is_string($rawManifest) && strlen($rawManifest) === $manifestUpload->bytes
+            && hash_equals($manifestUpload->sha256, hash('sha256', $rawManifest)), 422, 'NFL manifest bytes changed.');
+        $manifest = NflTabularJsonBudget::decode($rawManifest, 2097152, 50000);
+        abort_unless(is_array($manifest) && ! array_is_list($manifest) && is_array($manifest['artifacts'] ?? null)
+            && ! array_is_list($manifest['artifacts']) && count($manifest['artifacts']) <= (int) config('ml.remote.maximum_files') - 1, 422, 'Invalid artifact inventory.');
+        $declared = array_keys($manifest['artifacts']);
+        sort($declared);
+        abort_unless($declared === $uploads->pluck('path')->reject(fn (string $path): bool => $path === 'manifest.json')->values()->all(), 422, 'Incomplete artifact inventory.');
+        foreach ($uploads as $upload) {
+            if ($upload->path !== 'manifest.json') {
+                $entry = $manifest['artifacts'][$upload->path] ?? null;
+                abort_unless(is_array($entry) && ($entry['sha256'] ?? null) === $upload->sha256
+                    && ($entry['bytes'] ?? null) === $upload->bytes, 422, 'Artifact inventory mismatch.');
             }
-        }, allowCompleted: true, ability: 'complete');
+        }
+        $temporary = $this->temporaryDirectory();
+        try {
+            foreach ($uploads as $upload) {
+                $source = $this->storage->materialize($upload->disk, $upload->object_key, $upload->sha256, expectedBytes: $upload->bytes);
+                File::ensureDirectoryExists(dirname($temporary.'/'.$upload->path), 0700, true);
+                // This is only the existing pure bounded byte helper, not MLB source authority.
+                NflTabularFiles::copy($source, $temporary.'/'.$upload->path, $upload->bytes, $upload->sha256);
+            }
+            foreach (['model_run_id' => $attempt->python_run_id, 'dataset_hash' => $metadata['dataset_hash'],
+                'model_type' => $specification['model_type'], 'model_version' => $specification['model_version'],
+                'feature_schema_version' => $specification['feature_version'], 'source_hash' => $metadata['remote_source_hash']] as $field => $expected) {
+                abort_unless(is_string($manifest[$field] ?? null) && is_string($expected) && hash_equals($expected, $manifest[$field]), 422, 'Artifact lineage mismatch.');
+            }
+            $schema = $metadata['remote_inputs']['schema'];
+            $requested = $this->storage->materialize($schema['disk'], $schema['object_key'], $schema['sha256'], expectedBytes: $schema['bytes']);
+            try {
+                app(NflTabularFeatureSchema::class)->assertMatches($requested, ['bytes' => $schema['bytes'], 'sha256' => $schema['sha256']],
+                    $temporary.'/feature_schema.json', (array) ($manifest['artifacts']['feature_schema.json'] ?? []), $specification['feature_version']);
+            } catch (\Throwable) {
+                abort(422, 'Artifact schema mismatch.');
+            }
+            $descriptor = $metadata['remote_inputs']['dataset'];
+            $dataset = $this->storage->materialize($descriptor['disk'], $descriptor['object_key'], $descriptor['sha256'], expectedBytes: $descriptor['bytes']);
+
+            return $this->training->completeNflAttempt($cycle, $attempt, $temporary, $expectedHash, $worker, $snapshot['uploads'], $dataset);
+        } catch (RuntimeException $exception) {
+            // Do not retry writes or remove candidate objects after an ambiguous completion.
+            $current = $this->training->remoteNflCompletionSnapshot($worker, $cycleId, $attemptId, $owner, $expectedHash);
+            if ($current['attempt']->status === 'succeeded' && hash_equals((string) $current['attempt']->output_hash, $expectedHash)) {
+                return NflTrainingCompletionState::decode($current['attempt'], 'result');
+            }
+            throw $exception;
+        } finally {
+            File::deleteDirectory($temporary);
+        }
     }
 
     /** Inspect/materialize outside SQL, then enter the server-owned source-first coordinator. */
@@ -440,11 +452,40 @@ class RemoteTrainingService
         return str_ends_with($path, '.json') ? min($binaryLimit, (int) config('ml.remote.maximum_report_bytes')) : $binaryLimit;
     }
 
+    private function assertUploadSlot(ModelTrainingTransferSlot $slot, int $attemptId): void
+    {
+        $current = ModelTrainingTransferSlot::query()->whereKey($slot->worker_id)->where('attempt_id', $attemptId)
+            ->where('owner_token', $slot->owner_token)->where('expires_at', '>', now())->select('worker_id')->lockForUpdate()->first();
+        abort_unless($current !== null, 409, 'Upload staging ownership expired.');
+    }
+
+    private function existingUpload(int $attemptId, string $path, string $hash, int $bytes): ?array
+    {
+        $connection = DB::connection();
+        $id = $connection->table('model_training_uploads')->useWritePdo()->where('attempt_id', $attemptId)->where('path', $path)->lockForUpdate()->value('id');
+        if ($id === null) {
+            return null;
+        }
+        $query = ModelTrainingUpload::query()->whereKey($id)->select(['id', 'path', 'sha256', 'bytes']);
+        foreach (['path' => 191, 'sha256' => 64, 'bytes' => 10] as $field => $maximum) {
+            $column = $connection->getQueryGrammar()->wrap($field);
+            $length = $connection->getDriverName() === 'mysql' ? 'OCTET_LENGTH('.$column.')' : 'length(CAST('.$column.' AS BLOB))';
+            $query->whereRaw($length.' <= ?', [$maximum]);
+        }
+        $existing = $query->lockForUpdate()->first();
+        if ($existing === null) {
+            throw new RuntimeException('Existing upload receipt exceeds its bounded scalar admission.');
+        }
+        abort_unless($existing->path === $path && hash_equals($existing->sha256, $hash) && $existing->bytes === $bytes, 409, 'Conflicting artifact upload.');
+
+        return ['path' => $path, 'sha256' => $existing->sha256, 'bytes' => $existing->bytes];
+    }
+
     /** @return array{disk:string,key:string} */
-    private function stageMlbUpload(string $local, int $attemptId, string $hash, string $token): array
+    private function stageUpload(string $local, int $attemptId, string $hash, string $token): array
     {
         if (DB::connection()->transactionLevel() !== 0) {
-            throw new RuntimeException('MLB object staging cannot inherit SQL locks.');
+            throw new RuntimeException('Upload object staging cannot inherit SQL locks.');
         }
         $disk = (string) config('ml.storage.disk', 'ml-local');
         $key = trim((string) config('ml.storage.prefix', 'ml'), '/').'/remote-uploads/'.$attemptId.'/'.$token.'/'.$hash;
@@ -464,25 +505,27 @@ class RemoteTrainingService
         return compact('disk', 'key');
     }
 
-    private function isMlbCycle(string $cycleId): bool
+    private function uploadSport(string $cycleId): string
     {
         $connection = (new ModelRun)->getConnection();
         $length = $connection->getDriverName() === 'mysql' ? 'OCTET_LENGTH(sport)' : 'length(CAST(sport AS BLOB))';
         $row = $connection->table('model_runs')->useWritePdo()->where('id', $cycleId)
             ->selectRaw('CASE WHEN '.$length.' <= 16 THEN sport ELSE NULL END AS sport')->first();
 
-        return $row?->sport === 'mlb';
+        abort_unless($row !== null && in_array($row->sport, ['nfl', 'mlb'], true), 404);
+
+        return $row->sport;
     }
 
     /** Reserve one slot per worker and a global count/byte budget before reading request bytes. */
-    private function reserve(ModelTrainingWorker $worker, string $cycleId, int $attemptId, string $owner, string $path, string $hash, int $bytes, bool $boundedMlb = false): ModelTrainingTransferSlot
+    private function reserve(ModelTrainingWorker $worker, string $cycleId, int $attemptId, string $owner, string $path, string $hash, int $bytes, bool $boundedMlb = false, bool $boundedNfl = false): ModelTrainingTransferSlot
     {
         $expiredTokens = [];
-        $reserved = $this->within($worker, $cycleId, $attemptId, $owner, function (ModelRun $cycle) use ($worker, $attemptId, $path, $hash, $bytes, $boundedMlb, &$expiredTokens): ModelTrainingTransferSlot {
-            abort_unless(($cycle->sport === 'mlb') === $boundedMlb, 409, 'Upload sport binding changed.');
+        $reserved = $this->within($worker, $cycleId, $attemptId, $owner, function (ModelRun $cycle) use ($worker, $attemptId, $path, $hash, $bytes, $boundedMlb, $boundedNfl, &$expiredTokens): ModelTrainingTransferSlot {
+            abort_unless($cycle->sport === ($boundedMlb ? 'mlb' : 'nfl'), 409, 'Upload sport binding changed.');
             DB::table('model_training_transfer_budgets')->where('id', 1)->lockForUpdate()->firstOrFail();
             $query = ModelTrainingTransferSlot::query()->lockForUpdate();
-            if ($boundedMlb) {
+            if ($boundedMlb || $boundedNfl) {
                 $connection = DB::connection();
                 foreach (['worker_id' => 36, 'owner_token' => 36, 'expires_at' => 32] as $field => $maximum) {
                     $length = $connection->getDriverName() === 'mysql' ? 'OCTET_LENGTH('.$field.')' : 'length(CAST('.$field.' AS BLOB))';
@@ -506,7 +549,9 @@ class RemoteTrainingService
             abort_if($active->contains('worker_id', $worker->id)
                 || $active->count() >= (int) config('ml.remote.maximum_concurrent_uploads')
                 || $active->sum('reserved_bytes') + $bytes > (int) config('ml.remote.maximum_staging_bytes'), 429, 'Upload staging is busy.');
-            $uploads = ModelTrainingUpload::query()->where('attempt_id', $attemptId)->get();
+            $uploads = $boundedNfl
+                ? collect(array_map(static fn (array $row): object => (object) $row, NflTrainingCompletionState::uploads(DB::connection(), $attemptId)))
+                : ModelTrainingUpload::query()->where('attempt_id', $attemptId)->get();
             $existing = $uploads->firstWhere('path', $path);
             if ($existing) {
                 abort_unless(hash_equals($existing->sha256, $hash) && $existing->bytes === $bytes, 409, 'Conflicting artifact upload.');
@@ -515,21 +560,17 @@ class RemoteTrainingService
                     || $uploads->sum('bytes') + $bytes > (int) config('ml.remote.maximum_total_bytes'), 413);
             }
             foreach ($slots->reject(fn (ModelTrainingTransferSlot $slot): bool => $slot->expires_at->isFuture()) as $expired) {
-                if ($boundedMlb) {
-                    if (! Str::isUuid($expired->owner_token)) {
-                        throw new RuntimeException('MLB expired transfer has no owned cleanup identity.');
-                    }
-                    $expiredTokens[] = $expired->owner_token;
-                } else {
-                    File::deleteDirectory(rtrim((string) config('ml.remote.staging_directory'), '/').'/'.$expired->owner_token);
+                if (! Str::isUuid($expired->owner_token)) {
+                    throw new RuntimeException('Expired transfer has no owned cleanup identity.');
                 }
+                $expiredTokens[] = $expired->owner_token;
             }
 
             return ModelTrainingTransferSlot::query()->updateOrCreate(['worker_id' => $worker->id], [
                 'attempt_id' => $attemptId, 'owner_token' => (string) Str::uuid(), 'reserved_bytes' => $bytes,
                 'expires_at' => now()->addSeconds((int) config('ml.remote.upload_lease_seconds')),
             ]);
-        }, ability: 'upload', boundedMlb: $boundedMlb);
+        }, ability: 'upload', boundedMlb: $boundedMlb, boundedNfl: $boundedNfl);
         foreach ($expiredTokens as $token) {
             File::deleteDirectory(rtrim((string) config('ml.remote.staging_directory'), '/').'/'.$token);
         }
@@ -537,28 +578,43 @@ class RemoteTrainingService
         return $reserved;
     }
 
-    private function within(ModelTrainingWorker $credential, string $cycleId, ?int $attemptId, ?string $owner, Closure $callback, bool $allowCompleted = false, string $ability = 'read', bool $boundedMlb = false): mixed
+    private function within(ModelTrainingWorker $credential, string $cycleId, ?int $attemptId, ?string $owner, Closure $callback, bool $allowCompleted = false, string $ability = 'read', bool $boundedMlb = false, bool $boundedNfl = false): mixed
     {
         $connection = DB::connection();
-        if ($boundedMlb && ($credential->getConnection() !== $connection || (new ModelRun)->getConnection() !== $connection)) {
+        if (($boundedMlb || $boundedNfl) && ($credential->getConnection() !== $connection || (new ModelRun)->getConnection() !== $connection)) {
             throw new RuntimeException('MLB remote completion requires one coherent connection.');
         }
 
-        return $connection->transaction(function () use ($credential, $cycleId, $attemptId, $owner, $callback, $allowCompleted, $ability, $boundedMlb, $connection): mixed {
+        return $connection->transaction(function () use ($credential, $cycleId, $attemptId, $owner, $callback, $allowCompleted, $ability, $boundedMlb, $boundedNfl, $connection): mixed {
             $worker = $boundedMlb ? MlbTrainingCompletionState::worker($connection, $credential->id)
-                : ModelTrainingWorker::query()->lockForUpdate()->findOrFail($credential->id);
+                : ($boundedNfl ? NflTrainingCompletionState::worker($connection, $credential->id, true) : ModelTrainingWorker::query()->lockForUpdate()->findOrFail($credential->id));
+            $abilities = $boundedNfl ? NflTrainingCompletionState::decode($worker, 'abilities', 65536) : $worker->abilities;
+            $sports = $boundedNfl ? NflTrainingCompletionState::decode($worker, 'sports', 65536) : $worker->sports;
+            if ($boundedNfl) {
+                foreach ([$abilities, $sports] as $permissions) {
+                    if (! array_is_list($permissions) || count($permissions) > 64) {
+                        throw new RuntimeException('NFL upload permission inventory exceeds its bounded shape.');
+                    }
+                    foreach ($permissions as $permission) {
+                        if (! is_string($permission) || strlen($permission) > 128) {
+                            throw new RuntimeException('NFL upload permission scalar is invalid.');
+                        }
+                    }
+                }
+            }
             abort_unless(hash_equals($worker->token_hash, $credential->token_hash)
-                && $worker->revoked_at === null && $worker->expires_at->isFuture(), 401);
-            abort_unless(in_array('training:'.$ability, $worker->abilities, true), 403);
+                && $worker->revoked_at === null && $worker->expires_at?->isFuture(), 401);
+            abort_unless(in_array('training:'.$ability, $abilities, true), 403);
             $cycle = $boundedMlb ? MlbTrainingCompletionState::cycle($connection, $cycleId)
-                : ModelRun::query()->lockForUpdate()->findOrFail($cycleId);
+                : ($boundedNfl ? NflTrainingCompletionState::cycle($connection, $cycleId, true) : ModelRun::query()->lockForUpdate()->findOrFail($cycleId));
+            $metadata = $boundedNfl ? NflTrainingCompletionState::decode($cycle, 'metadata') : (array) $cycle->metadata;
             abort_unless($cycle->run_type === 'weekly_training_cycle'
-                && data_get($cycle->metadata, 'remote_worker_id') === $worker->id
-                && in_array($cycle->sport, $worker->sports, true), 404);
+                && ($metadata['remote_worker_id'] ?? null) === $worker->id
+                && in_array($cycle->sport, $sports, true), 404);
             $attempt = null;
             if ($attemptId !== null) {
                 $attempt = $boundedMlb ? MlbTrainingCompletionState::latestAttempt($connection, $cycleId)
-                    : $cycle->trainingAttempts()->orderByDesc('attempt_number')->lockForUpdate()->first();
+                    : ($boundedNfl ? NflTrainingCompletionState::attempt($connection, $cycleId, true) : $cycle->trainingAttempts()->orderByDesc('attempt_number')->lockForUpdate()->first());
                 abort_unless($attempt?->id === $attemptId && is_string($owner) && hash_equals($attempt->owner_token, $owner), 409, 'Stale training attempt.');
                 abort_unless(($allowCompleted && $attempt->status === 'succeeded')
                     || ($attempt->status === 'running' && $attempt->lease_expires_at->isFuture()), 409, 'Training attempt is no longer active.');

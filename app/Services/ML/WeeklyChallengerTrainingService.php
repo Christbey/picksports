@@ -13,6 +13,7 @@ use App\Services\MLB\MlbTrainingCompletion;
 use App\Services\MLB\MlbTrainingCompletionState;
 use App\Services\MLB\PreparedMlbTrainingCompletion;
 use App\Services\NFL\NflTabularModelRunRegistrar;
+use App\Services\NFL\NflTrainingCompletion;
 use App\Support\BoundedTrainingSourceInventory;
 use Illuminate\Contracts\Cache\Lock;
 use Illuminate\Support\Facades\Artisan;
@@ -25,6 +26,8 @@ use Throwable;
 class WeeklyChallengerTrainingService
 {
     private ?MlbTrainingCompletion $mlbCompletionService = null;
+
+    private ?NflTrainingCompletion $nflCompletionService = null;
 
     public function __construct(
         private readonly MlbTabularModelRunRegistrar $mlbRegistrar,
@@ -303,73 +306,25 @@ class WeeklyChallengerTrainingService
 
             return $this->commitMlbAttempt($prepared);
         }
-        $modelRunId = $attempt->python_run_id;
-        $datasetPath = (string) data_get($cycle->metadata, 'dataset_path');
-        $datasetHash = (string) data_get($cycle->metadata, 'dataset_hash');
-        $fingerprint = (string) data_get($cycle->metadata, 'training_fingerprint');
-        $specification = (array) data_get($cycle->metadata, 'training_specification');
-        $expectedRunDirectory = $runDirectory;
 
-        return $this->attempts->complete($attempt, $outputHash, function () use (
-            $cycle, $sport, $modelRunId, $datasetPath, $datasetHash, $expectedRunDirectory, $fingerprint, $specification,
-        ): array {
-            $persisted = ModelRun::query()->findOrFail($cycle->id);
-            if ($persisted->sport !== $sport
-                || data_get($persisted->metadata, 'training_specification') !== $specification
-                || ! hash_equals((string) data_get($persisted->metadata, 'dataset_hash'), $datasetHash)
-                || ! hash_equals((string) data_get($persisted->metadata, 'training_fingerprint'), $fingerprint)
-                || ! hash_equals($datasetHash, (string) hash_file('sha256', $datasetPath))
-                || ! hash_equals($fingerprint, $this->trainingFingerprint($datasetHash, $specification))) {
-                throw new RuntimeException('Frozen training completion inputs changed.');
-            }
-            $cycle->metadata = [...(array) $persisted->metadata, 'dataset_path' => $datasetPath];
-            $active = $this->shadowArtifacts->activeChallenger($sport, (string) $specification['model_type']);
-            $this->updateCycle($cycle, 'artifact_registration');
-            $artifact = $this->register(
-                $sport,
-                $expectedRunDirectory,
-                $datasetPath,
-            );
-            if ($artifact->training_run_id !== $modelRunId) {
-                throw new RuntimeException('Registered training-run lineage does not match the requested Python run ID.');
-            }
+        return $this->completeNflAttempt($cycle, $attempt, $runDirectory, $outputHash);
+    }
 
-            $this->mergeAutomationMetrics($artifact, [
-                'weekly_training' => true,
-                'cycle_run_id' => $cycle->id,
-                'training_fingerprint' => $fingerprint,
-                'dataset_hash' => $datasetHash,
-                'trained_at' => now()->toIso8601String(),
-            ]);
+    /** Server-owned NFL staging; remote credentials cannot supply a persistence callback. */
+    public function completeNflAttempt(ModelRun $cycle, ModelTrainingAttempt $attempt, string $directory, string $outputHash,
+        ?ModelTrainingWorker $credential = null, ?array $uploads = null, ?string $datasetPath = null): array
+    {
+        $this->nflCompletionService ??= app(NflTrainingCompletion::class);
 
-            $this->updateCycle($cycle, 'offline_promotion_evaluation', [
-                'artifact_id' => $artifact->id,
-                'model_run_id' => $modelRunId,
-            ]);
-            $this->evaluatePromotion($artifact, false);
-            $artifact->refresh();
+        return $this->nflCompletionService->complete($cycle, $attempt, $directory,
+            $datasetPath ?? (string) data_get($cycle->metadata, 'dataset_path'), $outputHash, $credential, $uploads);
+    }
 
-            if ($active === null && $artifact->status === 'promotion_eligible') {
-                $this->shadowArtifacts->activateChallenger($artifact, [
-                    'reason' => 'offline_gates_passed',
-                    'cycle_run_id' => $cycle->id,
-                    'training_fingerprint' => $fingerprint,
-                ]);
-                $active = $artifact->refresh();
-            }
+    public function remoteNflCompletionSnapshot(ModelTrainingWorker $credential, string $cycleId, int $attemptId, string $owner, string $expectedHash): array
+    {
+        $this->nflCompletionService ??= app(NflTrainingCompletion::class);
 
-            return [
-                'status' => 'completed',
-                'message' => strtoupper($sport).' weekly challenger trained, registered, and evaluated.',
-                'cycle_run_id' => $cycle->id,
-                'model_run_id' => $modelRunId,
-                'artifact_id' => $artifact->id,
-                'dataset_hash' => $datasetHash,
-                'training_fingerprint' => $fingerprint,
-                'shadow_artifact_id' => $active?->id,
-                'artifact_status' => $artifact->status,
-            ];
-        });
+        return $this->nflCompletionService->remoteSnapshot($credential, $cycleId, $attemptId, $owner, $expectedHash);
     }
 
     /** Server-owned staging; remote callers pass only the current authenticated credential and bounded upload receipts. */
@@ -582,14 +537,7 @@ class WeeklyChallengerTrainingService
      */
     private function trainingFingerprint(string $datasetHash, array $specification): string
     {
-        return hash('sha256', json_encode([
-            'dataset_hash' => $datasetHash,
-            'schema_hash' => BoundedTrainingSourceInventory::hashFile((string) $specification['schema_path']),
-            'package_source_hash' => $this->directoryHash((string) $specification['package_directory']),
-            'python_command' => $specification['python_command'],
-            'tune' => $specification['tune'],
-            'explain' => $specification['explain'],
-        ], JSON_THROW_ON_ERROR));
+        return FrozenTrainingFingerprint::capture($datasetHash, $specification);
     }
 
     private function directoryHash(string $directory, bool $sourceOnly = true): string

@@ -6,9 +6,21 @@ use App\Models\ModelRun;
 use App\Services\MLB\MlbTabularFiles;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class MlArtifactStorage
 {
+    private ?string $preparationScope = null;
+
+    /** Server-owned fresh namespace; cloning preserves delegated storage instrumentation. */
+    public function forOwnedPreparation(): static
+    {
+        $storage = clone $this;
+        $storage->preparationScope = (string) Str::uuid();
+
+        return $storage;
+    }
+
     public function storeArtifact(
         ModelRun $trainingRun,
         string $artifactId,
@@ -325,6 +337,7 @@ class MlArtifactStorage
             $this->segment($runId),
             $kind,
             $this->segment($artifactId),
+            ...($this->preparationScope === null ? [] : ['preparations', $this->preparationScope]),
             $this->filename($filename),
         ]);
     }

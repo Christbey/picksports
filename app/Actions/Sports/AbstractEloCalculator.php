@@ -2,8 +2,11 @@
 
 namespace App\Actions\Sports;
 
+use App\Exceptions\EloAdmissionRefused;
+use App\Models\NFL\Game;
 use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\Elo\EloCoordinatedWriter;
+use App\Services\Sports\Elo\EloLegacyPersistence;
 use Illuminate\Database\Eloquent\Model;
 
 abstract class AbstractEloCalculator
@@ -153,9 +156,77 @@ abstract class AbstractEloCalculator
      */
     public function execute(Model $game, bool $skipIfExists = true): array
     {
+        $legacyGameClasses = [
+            'nfl' => Game::class, 'nba' => \App\Models\NBA\Game::class,
+            'cbb' => \App\Models\CBB\Game::class, 'wcbb' => \App\Models\WCBB\Game::class,
+        ];
+        $gameClass = $legacyGameClasses[$this->getSport()] ?? null;
+        if ($gameClass !== null) {
+            if (! $game instanceof $gameClass || $game->getTable() !== (new $gameClass)->getTable() || $game->getKeyName() !== 'id') {
+                throw new EloAdmissionRefused('legacy_game_target_mismatch', [], []);
+            }
+        }
         if (app(EloAdmissionMode::class)->managed($this->getSport(), $game->getConnection())) {
             return app(EloCoordinatedWriter::class)->execute($this->getSport(), $game, $this);
         }
+        if (! in_array($this->getSport(), ['nfl', 'nba', 'cbb', 'wcbb'], true)) {
+            // WNBA owns its existing publication gate and current-row transaction.
+            return $this->executeLegacy($game, $skipIfExists);
+        }
+        if (! $game->exists || $game->getKey() === null) {
+            if ($game->status !== 'STATUS_FINAL' || $game->home_score === null || $game->away_score === null) {
+                return $this->executeLegacy($game, $skipIfExists);
+            }
+            throw new EloAdmissionRefused('legacy_persisted_game_required', [], []);
+        }
+        $connection = $game->getConnection();
+        $pdo = $connection->getPdo();
+        $id = $game->getKey();
+
+        return $connection->transaction(function () use ($game, $connection, $pdo, $id, $skipIfExists): array {
+            $current = $game->newQuery()->whereKey($id)->lockForUpdate()->firstOrFail();
+            if ($current->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
+                throw new \RuntimeException('Legacy Elo database connection changed.');
+            }
+            if ($current->status !== 'STATUS_FINAL' || $current->home_score === null || $current->away_score === null) {
+                return $this->executeLegacy($current, $skipIfExists);
+            }
+            $team = $current->homeTeam()->getRelated();
+            $team->setConnection($connection->getName());
+            $teams = $team->newQuery()->whereIn('id', [$current->home_team_id, $current->away_team_id])
+                ->orderBy('id')->lockForUpdate()->get()->keyBy('id');
+            if ($current->home_team_id !== null && $current->away_team_id !== null
+                && (int) $current->home_team_id === (int) $current->away_team_id) {
+                throw new EloAdmissionRefused('legacy_distinct_teams_required', [], []);
+            }
+            foreach ($teams as $locked) {
+                if ($locked->getConnection() !== $connection || $locked->getConnection()->getPdo() !== $pdo) {
+                    throw new \RuntimeException('Legacy Elo teams must use the game connection.');
+                }
+            }
+            $current->setRelation('homeTeam', $teams->get($current->home_team_id));
+            $current->setRelation('awayTeam', $teams->get($current->away_team_id));
+            if ($teams->count() !== 2) {
+                // Preserve the existing no-write missing-team result.
+                return $this->executeLegacy($current, $skipIfExists);
+            }
+            // Validate pair integrity even for an explicitly forced calculation.
+            $already = $this->eloAlreadyCalculated($current, $current->homeTeam, $current->awayTeam);
+            if (! $skipIfExists || ! $already) {
+                app(EloLegacyPersistence::class)->requireNotOlder($current, $this->getEloRatingModel(), $teams->keys()->all());
+            }
+            $result = $this->executeLegacy($current, $skipIfExists);
+            if ($current->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
+                throw new EloAdmissionRefused('legacy_connection_changed', [], []);
+            }
+
+            return $result;
+        });
+    }
+
+    /** Existing formulas and output keys; callers own current rows and atomic persistence. */
+    private function executeLegacy(Model $game, bool $skipIfExists): array
+    {
         if ($game->status !== 'STATUS_FINAL') {
             return ['home_change' => 0, 'away_change' => 0, 'skipped' => false];
         }
@@ -184,8 +255,8 @@ abstract class AbstractEloCalculator
         $newAwayElo = $changes['away_new_elo'];
 
         // Update team Elo ratings
-        $homeTeam->update(['elo_rating' => $newHomeElo]);
-        $awayTeam->update(['elo_rating' => $newAwayElo]);
+        app(EloLegacyPersistence::class)->updateRating($homeTeam, $newHomeElo, $game->getConnection());
+        app(EloLegacyPersistence::class)->updateRating($awayTeam, $newAwayElo, $game->getConnection());
 
         // Save Elo history
         $this->saveEloHistory($homeTeam, $game, $newHomeElo, $homeChange);
@@ -228,14 +299,21 @@ abstract class AbstractEloCalculator
     protected function eloAlreadyCalculated(Model $game, Model $homeTeam, Model $awayTeam): bool
     {
         $eloRatingClass = $this->getEloRatingModel();
+        $connection = $game->getConnection();
+        $pdo = $connection->getPdo();
+        $prototype = (new $eloRatingClass)->setConnection($connection->getName());
+        if ($prototype->getConnection() !== $connection || $prototype->getConnection()->getPdo() !== $pdo) {
+            throw new EloAdmissionRefused('legacy_history_connection_mismatch', [], []);
+        }
+        $rows = $prototype->newQuery()->where('game_id', $game->id)->orderBy('id')->lockForUpdate()->limit(3)->get(['id', 'team_id']);
+        $expected = [(int) $homeTeam->id, (int) $awayTeam->id];
+        sort($expected);
+        if ($connection->getPdo() !== $pdo || ($rows->isNotEmpty() && ($rows->count() !== 2
+            || $rows->pluck('team_id')->map(fn ($id): int => (int) $id)->sort()->values()->all() !== $expected))) {
+            throw new EloAdmissionRefused('legacy_history_pair_invalid', [], []);
+        }
 
-        return $eloRatingClass::query()
-            ->where('game_id', $game->id)
-            ->where(function ($query) use ($homeTeam, $awayTeam) {
-                $query->where('team_id', $homeTeam->id)
-                    ->orWhere('team_id', $awayTeam->id);
-            })
-            ->exists();
+        return $rows->count() === 2;
     }
 
     /**
@@ -261,32 +339,14 @@ abstract class AbstractEloCalculator
     protected function saveEloHistory(Model $team, Model $game, int $newElo, float $eloChange): void
     {
         $eloRatingClass = $this->getEloRatingModel();
-
+        $connection = $game->getConnection();
+        $prototype = (new $eloRatingClass)->setConnection($connection->getName());
         $attributes = [
-            'season' => $game->season,
-            'week' => $game->week ?? null,
-            'date' => $game->game_date,
-            'game_date' => $game->game_date,
-            'elo_rating' => $newElo,
-            'elo_change' => $eloChange,
+            'season' => $game->season, 'week' => $game->week ?? null,
+            'date' => $game->game_date, 'game_date' => $game->game_date,
+            'elo_rating' => $newElo, 'elo_change' => $eloChange,
         ];
-
-        if ($game->id !== null) {
-            $eloRatingClass::updateOrCreate(
-                [
-                    'team_id' => $team->id,
-                    'game_id' => $game->id,
-                ],
-                $attributes
-            );
-
-            return;
-        }
-
-        $eloRatingClass::create([
-            'team_id' => $team->id,
-            'game_id' => null,
-            ...$attributes,
-        ]);
+        app(EloLegacyPersistence::class)->history($prototype, $connection,
+            ['team_id' => $team->id, 'game_id' => $game->id], $attributes, $game->id === null);
     }
 }

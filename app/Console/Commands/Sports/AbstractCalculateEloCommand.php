@@ -7,6 +7,7 @@ use App\DataTransferObjects\ESPN\GameData;
 use App\Exceptions\EloAdmissionRefused;
 use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\Elo\EloEligibilityPolicy;
+use App\Services\Sports\Elo\EloLegacySeasonRollover;
 use App\Services\Sports\Elo\EloSeasonRollover;
 use App\Services\Sports\Elo\EloSourceContext;
 use App\Services\Sports\Elo\EloWriterProtocol;
@@ -180,10 +181,20 @@ abstract class AbstractCalculateEloCommand extends Command
 
                     return Command::FAILURE;
                 }
-            } elseif ($this->seasonAlreadyInitialized((int) $targetSeason)) {
-                $this->info("Skipping regression because Elo history already exists for season {$targetSeason}.");
             } else {
-                $this->applyRegressionTowardMean((int) $targetSeason);
+                $validatedSeason = filter_var($targetSeason, FILTER_VALIDATE_INT);
+                if ($validatedSeason === false) {
+                    $this->error('A valid explicit rollover season is required.');
+
+                    return Command::FAILURE;
+                }
+                try {
+                    $this->applyRegressionTowardMean($validatedSeason);
+                } catch (EloAdmissionRefused $exception) {
+                    $this->error(json_encode($exception->context(), JSON_THROW_ON_ERROR));
+
+                    return Command::FAILURE;
+                }
             }
         }
 
@@ -322,37 +333,15 @@ abstract class AbstractCalculateEloCommand extends Command
 
     protected function applyRegressionTowardMean(?int $targetSeason = null): void
     {
-        $teamModel = $this->getTeamModel();
-        $eloRatingModel = $this->getEloRatingModel();
-        $defaultElo = $this->getDefaultElo();
-        $sportKey = strtolower($this->getSportName());
-        $factor = (float) config("{$sportKey}.elo.offseason_regression_factor", 0.3);
-        $retainFactor = 1 - $factor;
-
-        $this->info(sprintf(
-            'Applying %.0f%% regression toward mean Elo before calculation...',
-            $factor * 100
-        ));
-
-        $teamModel::query()->each(function (Model $team) use ($eloRatingModel, $targetSeason, $defaultElo, $factor, $retainFactor) {
-            $baseline = (int) ($team->elo_rating ?? $defaultElo);
-
-            if ($targetSeason !== null) {
-                $priorRating = $eloRatingModel::query()
-                    ->where('team_id', $team->getKey())
-                    ->where('season', '<', $targetSeason)
-                    ->orderByDesc('season')
-                    ->orderByDesc('date')
-                    ->orderByDesc('id')
-                    ->value('elo_rating');
-
-                if ($priorRating !== null) {
-                    $baseline = (int) round((float) $priorRating);
-                }
-            }
-
-            $regressed = (int) round(($baseline * $retainFactor) + ($defaultElo * $factor));
-            $team->update(['elo_rating' => $regressed]);
-        });
+        if ($targetSeason === null) {
+            throw new EloAdmissionRefused('legacy_rollover_explicit_season_required', [], []);
+        }
+        $sport = strtolower($this->getSportName());
+        $result = app(EloLegacySeasonRollover::class)->execute($sport, $targetSeason, $this->getDefaultElo(),
+            (float) config($sport.'.elo.offseason_regression_factor', 0.3));
+        $this->info('Season regression completed: '.$result['changed'].' changed, '.$result['reused'].' reused.');
+        if ($result['unreceipted_history_preserved'] > 0) {
+            $this->comment('Existing historical ratings were retained without creating new rollover receipts.');
+        }
     }
 }

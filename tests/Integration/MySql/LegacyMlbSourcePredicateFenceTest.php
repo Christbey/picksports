@@ -1,5 +1,6 @@
 <?php
 
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\MLB\Game;
 use App\Models\MLB\Player;
 use App\Models\MLB\PlayerStat;
@@ -63,7 +64,8 @@ it('holds MLB predecessor predicates before entity FK locks can mask a competing
     $hits = 0;
     $entityLocked = false;
     $lockError = null;
-    $connection->listen(function (QueryExecuted $event) use ($connection, $pitching, $peer, $payload, $table, $earlier, $players, &$hits, &$entityLocked, &$lockError): void {
+    $stage = 'before-source-fence';
+    $connection->listen(function (QueryExecuted $event) use ($connection, $pitching, $peer, $payload, $table, $earlier, $players, &$hits, &$entityLocked, &$lockError, &$stage): void {
         if ($event->connection !== $connection || ! str_contains(strtolower($event->sql), 'for update')) {
             return;
         }
@@ -83,13 +85,17 @@ it('holds MLB predecessor predicates before entity FK locks can mask a competing
         try {
             if ($pitching) {
                 // Own both FK parents first: the challenged INSERT cannot be waiting on their owner locks.
+                $stage = 'peer-game-parent-lock';
                 $peer->table((new Game)->getTable())->where('id', $earlier->id)->lockForUpdate()->first(['id']);
+                $stage = 'peer-player-parent-lock';
                 $peer->table((new Player)->getTable())->where('id', $players[0]->id)->lockForUpdate()->first(['id']);
             }
             try {
+                $stage = 'peer-insert';
                 $peer->table($table)->insert($payload);
             } catch (QueryException $error) {
                 $lockError = (int) ($error->errorInfo[1] ?? 0);
+                $stage = 'peer-insert-query-exception';
             }
         } finally {
             $peer->rollBack();
@@ -110,6 +116,14 @@ it('holds MLB predecessor predicates before entity FK locks can mask a competing
         } finally {
             $connection->setEventDispatcher($dispatcher);
         }
+        fwrite(STDERR, json_encode(['case' => $pitching ? 'pitcher-stat-predicate' : 'participant-game-predicate',
+            'stage' => $stage, 'hits' => $hits, 'entity_locked' => $entityLocked, 'insert_error' => $lockError,
+            'caught_class' => $caught === null ? null : $caught::class,
+            'caught_reason' => $caught instanceof EloAdmissionRefused ? $caught->reason : null,
+            'caught_message' => $caught === null ? null : substr($caught->getMessage(), 0, 1024),
+            'caught_sqlstate' => $caught instanceof QueryException ? (string) ($caught->errorInfo[0] ?? '') : null,
+            'caught_driver_code' => $caught instanceof QueryException ? (int) ($caught->errorInfo[1] ?? 0) : null,
+            'owner_depth' => $connection->transactionLevel(), 'owner_active' => $pdo->inTransaction()], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE).PHP_EOL);
         expect($caught)->toBe($sentinel)->and($hits)->toBe(1)->and($entityLocked)->toBeFalse()
             ->and($lockError)->toBe(1205)->and($connection->transactionLevel())->toBe(0)->and($pdo->inTransaction())->toBeFalse();
         expect($peer->table($table)->insert($payload))->toBeTrue();

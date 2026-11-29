@@ -5,6 +5,7 @@ use App\Actions\NFL\CalculateElo as NflElo;
 use App\Actions\WNBA\CalculateElo as WnbaElo;
 use App\Exceptions\EloAdmissionRefused;
 use App\Models\NBA\Team;
+use App\Models\NFL\Game;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -94,7 +95,7 @@ it('refuses an external Game-first transaction without consuming its caller-owne
 
 it('refuses genuinely nullable same-day NFL ambiguity without manufacturing a clock or history', function (): void {
     $target = legacyAvailabilityGame('NFL', clock: null);
-    App\Models\NFL\Game::factory()->create(['home_team_id' => $target->home_team_id, 'away_team_id' => $target->away_team_id,
+    Game::factory()->create(['home_team_id' => $target->home_team_id, 'away_team_id' => $target->away_team_id,
         'season' => 2026, 'season_type' => 2, 'game_date' => '2026-06-15', 'game_time' => '12:00:00',
         'status' => 'STATUS_FINAL', 'home_score' => 1, 'away_score' => 0]);
     $before = legacyAvailabilityState('NFL');

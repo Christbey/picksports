@@ -14,6 +14,9 @@ import subprocess
 import sys
 import time
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ml_runtime_source import TARGET, source_bindings
+
 
 def digest(path):
     result = hashlib.sha256()
@@ -27,8 +30,8 @@ def actual_target_errors():
     errors = []
     if platform.system() != 'Linux' or platform.machine() != 'aarch64':
         errors.append('Requires actual Linux aarch64, not cross-platform metadata or a macOS venv')
-    if sys.implementation.name != 'cpython' or sys.version_info[:3] != (3, 12, 3):
-        errors.append('Requires the explicit CPython3.12.3 base, not a different interpreter epoch')
+    if sys.implementation.name != 'cpython' or sys.version_info[:3] != tuple(int(part) for part in TARGET['python_full_version'].split('.')):
+        errors.append('Requires the explicit CPython3.12.16 target, not a different interpreter epoch')
     libc, version = platform.libc_ver()
     try:
         valid_libc = libc == 'glibc' and tuple(int(x) for x in version.split('.')[:2]) >= (2, 28)
@@ -64,7 +67,7 @@ def verify_inputs(manifest_path, expected_hash, source):
     if digest(manifest_path) != expected_hash:
         raise ValueError('Runtime manifest hash mismatch')
     manifest = json.loads(manifest_path.read_text())
-    if manifest['target']['python_full_version'] != '3.12.3' or manifest['target']['platform_machine'] != 'aarch64' or manifest['target']['platform_system'] != 'Linux':
+    if manifest['target'] != TARGET:
         raise ValueError('Wrong runtime target contract')
     home = manifest_path.parent
     lock = regular_inside(home, 'requirements-linux-aarch64-cp312.lock')
@@ -86,6 +89,8 @@ def verify_inputs(manifest_path, expected_hash, source):
         if wheel.stat().st_size != record['bytes'] or digest(wheel) != record['sha256']:
             raise ValueError('Runtime wheel hash/size mismatch')
     bindings = manifest['source_bindings']
+    if bindings != source_bindings(source):
+        raise ValueError('Manifest must bind the exact complete reviewed application source inventory')
     if not 1 <= len(bindings) <= 128:
         raise ValueError('Bound source input count exceeded')
     total = 0

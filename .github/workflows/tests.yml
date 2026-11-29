@@ -592,7 +592,8 @@ jobs:
           test ! -e "$RUNNER_TEMP/nfl-ci-venv"
           python -m venv "$RUNNER_TEMP/nfl-ci-venv"
           "$PICKSPORTS_NFL_NUMERIC_PYTHON" -m pip --isolated install --only-binary=:all: --require-hashes --no-deps --requirement ml/runtime/requirements-linux-aarch64-cp312.lock
-          "$PICKSPORTS_NFL_NUMERIC_PYTHON" -m pip --isolated install --no-deps --no-build-isolation --editable ml/nfl
+          "$PICKSPORTS_NFL_NUMERIC_PYTHON" -m pip --isolated install --no-deps --no-build-isolation ml/nfl ml/mlb
+          "$PICKSPORTS_NFL_NUMERIC_PYTHON" -I -B scripts/check-ml-runtime.py --source "$GITHUB_WORKSPACE" --sport nfl --sport mlb
           "$PICKSPORTS_NFL_NUMERIC_PYTHON" -m pip check
           "$PICKSPORTS_NFL_NUMERIC_PYTHON" scripts/prepare_nfl_ci_interop.py --output "$PICKSPORTS_NFL_NUMERIC_FIXTURE_ROOT"
       - name: Record isolated lane discovery at the actual caller limit

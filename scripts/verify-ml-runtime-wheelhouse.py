@@ -16,7 +16,7 @@ def verify(directory, source, manifest_name='runtime-manifest.json'):
     roots, bindings, projects = source_roots(source)
     assert {str(x) for x in roots} == set(manifest['root_requirements'])
     assert projects == manifest['projects']
-    assert all(manifest['source_bindings'].get(name) == digest for name, digest in bindings.items())
+    assert manifest['source_bindings'] == bindings
     for name, digest in manifest['source_bindings'].items():
         path = source / name
         assert not path.is_symlink() and path.resolve().is_relative_to(source.resolve())

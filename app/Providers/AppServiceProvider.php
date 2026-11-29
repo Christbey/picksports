@@ -19,11 +19,13 @@ use App\Services\CommandHeartbeatService;
 use App\Services\DeveloperPlatform\DeveloperApiCredentialAuthenticator;
 use App\Services\ESPN\BaseEspnService;
 use App\Services\ESPN\NBA\EspnService;
+use App\Services\Infrastructure\ProductionMlMigrationGuard;
 use App\Services\Infrastructure\QueueJobTiming;
 use App\Services\Predictions\ModelRunRecorder;
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Events\CommandFinished;
+use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -68,6 +70,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Event::listen(CommandStarting::class, ProductionMlMigrationGuard::class);
         $this->configureDefaults();
         Cashier::useSubscriptionModel(BillingSubscription::class);
         $this->configureDeveloperApiGuard();

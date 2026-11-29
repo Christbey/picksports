@@ -22,14 +22,7 @@ except ImportError:
     from pip._vendor.packaging.utils import canonicalize_name, parse_wheel_filename
     from pip._vendor.packaging.version import Version
 
-TARGET = {
-    'implementation_name': 'cpython', 'implementation_version': '3.12.3',
-    'os_name': 'posix', 'platform_machine': 'aarch64',
-    'platform_python_implementation': 'CPython', 'platform_system': 'Linux',
-    'python_full_version': '3.12.3', 'python_version': '3.12', 'sys_platform': 'linux',
-    # These production fields were not observed. Refuse any marker depending on them.
-    'platform_release': '', 'platform_version': '', 'extra': '',
-}
+from ml_runtime_source import TARGET, source_bindings
 PLATFORMS = [f'manylinux_2_{minor}_aarch64' for minor in range(28, 16, -1)] + ['manylinux2014_aarch64']
 SUPPORTED_TAGS = set(cpython_tags((3, 12), abis=['cp312'], platforms=PLATFORMS)) | set(
     compatible_tags((3, 12), interpreter='cp312', platforms=PLATFORMS))
@@ -93,7 +86,7 @@ def source_roots(root):
                 raise ValueError('Build-system pin needs explicit runtime contract review')
     bindings['scripts/install-ml-packages.sh'] = sha256(root / 'scripts/install-ml-packages.sh')
     requirements.extend(Requirement(x) for x in TOOL_ROOTS)
-    return list({str(x): x for x in requirements}.values()), bindings, projects
+    return list({str(x): x for x in requirements}.values()), source_bindings(root), projects
 
 
 def inspect_wheel(path):
@@ -140,7 +133,7 @@ def inspect_wheel(path):
             raise ValueError('Wheel filename and WHEEL tags disagree')
         requires_python = metadata.get('Requires-Python', '')
         if requires_python and not SpecifierSet(requires_python).contains(TARGET['python_full_version']):
-            raise ValueError('Wheel Requires-Python excludes target Python3.12.3')
+            raise ValueError('Wheel Requires-Python excludes target Python3.12.16')
         requires_dist = metadata.get_all('Requires-Dist', [])
         for text in requires_dist:
             Requirement(text)  # Parse all declarations, including inactive extras, as data only.

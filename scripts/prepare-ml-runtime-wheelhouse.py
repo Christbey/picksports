@@ -39,7 +39,7 @@ def main():
         command = [sys.executable, '-I', '-B', '-m', 'pip', '--isolated', '--disable-pip-version-check',
                    'download', '--index-url', 'https://pypi.org/simple', '--only-binary=:all:',
                    '--no-deps', '--no-cache-dir', '--retries=0', '--timeout=30',
-                   '--python-version=3.12.3', '--implementation=cp', '--abi=cp312', '--abi=abi3', '--abi=none',
+                   '--python-version=' + TARGET['python_full_version'], '--implementation=cp', '--abi=cp312', '--abi=abi3', '--abi=none',
                    '--dest', str(wheelhouse)]
         command += ['--platform=' + platform for platform in PLATFORMS]
         command += requirements

@@ -21,6 +21,110 @@ canary = importlib.util.module_from_spec(canary_spec)
 canary_spec.loader.exec_module(canary)
 
 
+probe_spec = importlib.util.spec_from_file_location('runtime_preflight', Path(__file__).with_name('check-ml-runtime.py'))
+probe = importlib.util.module_from_spec(probe_spec)
+probe_spec.loader.exec_module(probe)
+
+
+class RuntimePreflightTest(unittest.TestCase):
+    def test_lock_refuses_empty_missing_and_duplicate_canonical_names(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            lock = Path(temporary) / 'lock'
+            for empty in ['', '# comment only\n']:
+                lock.write_text(empty)
+                with self.assertRaisesRegex(ValueError, 'required_dependency_missing'):
+                    probe.parse_lock(lock)
+            valid = ''.join(name + '==1 --hash=sha256:' + 'a' * 64 + '\n' for name in sorted(probe.REQUIRED_PACKAGES))
+            lock.write_text(valid)
+            self.assertEqual(set(probe.parse_lock(lock)), probe.REQUIRED_PACKAGES)
+            lock.write_text(valid.replace('numpy==1 --hash=sha256:' + 'a' * 64 + '\n', ''))
+            with self.assertRaisesRegex(ValueError, 'required_dependency_missing'):
+                probe.parse_lock(lock)
+            lock.write_text(valid + 'SCIKIT_learn==1 --hash=sha256:' + 'a' * 64 + '\n')
+            with self.assertRaisesRegex(ValueError, 'duplicate_dependency_identity'):
+                probe.parse_lock(lock)
+
+    def test_unsupported_host_refuses_before_any_package_lookup(self):
+        with mock.patch.object(probe.platform, 'system', return_value='Darwin'), mock.patch.object(probe.importlib.metadata, 'version') as lookup:
+            with self.assertRaisesRegex(ValueError, 'unsupported_interpreter'):
+                probe.inspect(Path('/not-read'), ['nfl'])
+            lookup.assert_not_called()
+
+    def test_cli_failure_is_sanitized_and_does_not_import_application(self):
+        with mock.patch.object(probe, 'inspect', side_effect=RuntimeError('SYNTHETIC_SECRET')), mock.patch.object(sys, 'argv', ['check', '--source', '/not-read', '--sport', 'nfl']):
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                self.assertEqual(probe.main(), 1)
+            self.assertEqual(json.loads(output.getvalue()), {'status': 'refused', 'reason': 'runtime_metadata_refused'})
+            self.assertNotIn('SYNTHETIC_SECRET', output.getvalue())
+
+
+class ReleaseSourceInventoryTest(unittest.TestCase):
+    def test_actual_source_and_config_are_release_inputs(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'scripts').mkdir()
+            (root / 'scripts/install-ml-packages.sh').write_text('installer')
+            for sport in ['mlb', 'nfl']:
+                package = root / 'ml' / sport
+                package.mkdir(parents=True)
+                (package / 'pyproject.toml').write_text('[project]\nname="example"\nversion="1"\nrequires-python=">=3.11,<3.13"\ndependencies=[]\n[build-system]\nrequires=[]\n')
+                for name in ['requirements.lock.txt', 'README.md', 'Dockerfile']:
+                    (package / name).write_text('')
+                (package / 'src').mkdir()
+                (package / 'src/actual.py').write_text('VALUE = 1')
+                (package / 'config').mkdir()
+                (package / 'config/schema.json').write_text('{}')
+            bindings = contract.source_roots(root)[1]
+            self.assertIn('ml/nfl/src/actual.py', bindings)
+            self.assertIn('ml/mlb/config/schema.json', bindings)
+            before = bindings['ml/nfl/src/actual.py']
+            (root / 'ml/nfl/src/actual.py').write_text('VALUE = 2')
+            self.assertNotEqual(contract.source_roots(root)[1]['ml/nfl/src/actual.py'], before)
+            (root / 'ml/nfl/src/alias.py').symlink_to('actual.py')
+            with self.assertRaisesRegex(ValueError, 'symlink'):
+                contract.source_roots(root)
+
+    def test_producer_source_bindings_round_trip_through_provision_input_admission(self):
+        # Synthetic wheel bytes isolate source/manifest plumbing, not wheel/ABI qualification.
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            source = home / 'source'
+            (source / 'scripts').mkdir(parents=True)
+            (source / 'scripts/install-ml-packages.sh').write_text('installer')
+            for sport in ['mlb', 'nfl']:
+                package = source / 'ml' / sport
+                package.mkdir(parents=True)
+                (package / 'pyproject.toml').write_text('[project]\nname="example"\nversion="1"\nrequires-python=">=3.11,<3.13"\ndependencies=[]\n[build-system]\nrequires=[]\n')
+                for name in ['requirements.lock.txt', 'README.md', 'Dockerfile']:
+                    (package / name).write_text('')
+                (package / 'src').mkdir()
+                (package / 'src/main.py').write_text('VALUE = 1')
+                (package / 'config').mkdir()
+                (package / 'config/schema.json').write_text('{}')
+            wheelhouse = home / 'wheelhouse'
+            wheelhouse.mkdir()
+            records = {}
+            for name in ['numpy', 'scipy', 'pandas', 'scikit-learn', 'pyarrow', 'xgboost-cpu', 'optuna', 'shap', 'pip', 'setuptools', 'wheel']:
+                wheel = wheelhouse / (name + '.whl')
+                wheel.write_bytes(b'synthetic-not-installable')
+                records[name] = {'version': '1', 'filename': wheel.name, 'sha256': provision.digest(wheel), 'bytes': wheel.stat().st_size}
+            lock = home / 'requirements-linux-aarch64-cp312.lock'
+            lock.write_text(''.join(f"{name}=={record['version']} --hash=sha256:{record['sha256']}\n" for name, record in sorted(records.items())))
+            manifest = {'target': contract.TARGET, 'wheels': records, 'lock_sha256': provision.digest(lock), 'source_bindings': contract.source_roots(source)[1]}
+            path = home / 'runtime-manifest.json'
+            path.write_text(json.dumps(manifest))
+            actual = provision.verify_inputs(path, provision.digest(path), source)[0]
+            self.assertEqual(actual['source_bindings'], manifest['source_bindings'])
+            del manifest['source_bindings']['ml/nfl/src/main.py']
+            path.write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, 'exact complete'):
+                provision.verify_inputs(path, provision.digest(path), source)
+
+    def test_supported_target_is_explicit_patch_release(self):
+        self.assertEqual(contract.TARGET['python_full_version'], '3.12.16')
+
+
 class RuntimeContractTest(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -46,7 +150,7 @@ class RuntimeContractTest(unittest.TestCase):
         return path
 
     def test_linux_architecture_and_patch_markers_do_not_use_host_defaults(self):
-        self.assertTrue(contract.marker_applies(contract.Requirement('alpha; platform_machine == "aarch64" and python_full_version < "3.12.4"')))
+        self.assertTrue(contract.marker_applies(contract.Requirement('alpha; platform_machine == "aarch64" and python_full_version >= "3.12.16"')))
         self.assertFalse(contract.marker_applies(contract.Requirement('colorama; sys_platform == "win32"')))
         self.assertFalse(contract.marker_applies(contract.Requirement('xgboost; platform_system != "Linux"')))
 
@@ -137,7 +241,7 @@ class RuntimeContractTest(unittest.TestCase):
         with mock.patch.object(provision.platform, 'system', return_value='Linux'), \
              mock.patch.object(provision.platform, 'machine', return_value='aarch64'), \
              mock.patch.object(provision.platform, 'libc_ver', return_value=('glibc', '2.28')), \
-             mock.patch.object(provision.sys, 'version_info', (3, 12, 3)), \
+             mock.patch.object(provision.sys, 'version_info', (3, 12, 16)), \
              mock.patch.object(provision.ctypes.util, 'find_library', return_value='libgomp.so.1'), \
              mock.patch.object(provision.os, 'geteuid', return_value=1000):
             self.assertEqual(provision.actual_target_errors(), [])

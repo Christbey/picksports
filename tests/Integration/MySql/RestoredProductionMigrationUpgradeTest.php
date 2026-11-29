@@ -7,6 +7,7 @@ use App\Models\CBB\Game;
 use App\Models\CBB\Team;
 use App\Models\EventInputSnapshot;
 use App\Models\SportEvent;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
@@ -27,7 +28,7 @@ afterEach(function () {
     }
 });
 
-it('preserves existing rows while restoring deployed history and applying both new additive migrations', function () {
+it('preserves populated deployed history through every current migration without inventing authority', function () {
     $manifest = json_decode(file_get_contents(base_path('docs/production-readiness/restored-production-migrations-2026-11-25.json')), true, flags: JSON_THROW_ON_ERROR);
     $restoredNames = [];
     $upgradePaths = [];
@@ -150,4 +151,70 @@ it('preserves existing rows while restoring deployed history and applying both n
         unset($after['execution_mode']);
         $this->assertSame($before, $after, 'Existing pending/completed receipts must not be rewritten.');
     }
+
+    $legacyUserId = DB::table('users')->insertGetId([
+        'name' => 'Synthetic migration fixture', 'email' => 'migration-fixture@example.invalid',
+        'password' => 'synthetic-non-authenticating-fixture',
+    ]);
+    $legacySubscriptionId = DB::table('subscriptions')->insertGetId([
+        'user_id' => $legacyUserId, 'stripe_id' => 'sub_synthetic_upgrade',
+        'type' => 'default', 'stripe_status' => 'active', 'stripe_price' => 'price_synthetic_legacy',
+        'quantity' => 3, 'trial_ends_at' => '2026-11-24 12:00:00', 'ends_at' => null,
+    ]);
+    $legacyTokenId = DB::table('personal_access_tokens')->insertGetId([
+        'tokenable_type' => User::class, 'tokenable_id' => $legacyUserId,
+        'name' => 'synthetic-upgrade', 'token' => hash('sha256', 'synthetic-non-credential-upgrade-fixture'),
+        'abilities' => '["mobile:read"]',
+    ]);
+
+    // This is a synthetic populated upgrade, not a production restore or PITR proof.
+    $retainedRows = [];
+    foreach (Schema::getTableListing() as $table) {
+        if ($table === 'migrations') {
+            continue;
+        }
+        $count = DB::table($table)->count();
+        $this->assertLessThanOrEqual(500, $count, 'Bound synthetic fixture capture: '.$table);
+        if ($count > 0) {
+            $retainedRows[$table] = DB::table($table)->get()->map(fn ($row) => (array) $row)->all();
+        }
+    }
+    $this->assertNotEmpty($retainedRows);
+    $expectedMigrations = collect(File::files(database_path('migrations')))
+        ->filter(fn ($file) => $file->getExtension() === 'php')
+        ->map(fn ($file) => $file->getBasename('.php'))
+        ->sort()->values()->all();
+    $this->artisan('migrate', ['--force' => true])->assertSuccessful();
+    $this->assertSame($expectedMigrations, DB::table('migrations')->orderBy('migration')->pluck('migration')->all());
+    foreach ($retainedRows as $table => $rows) {
+        $columns = array_keys($rows[0]);
+        $this->assertSame(count($rows), DB::table($table)->count(), 'Upgrade changed the retained table row count: '.$table);
+        $after = DB::table($table)->select($columns)->get()->map(fn ($row) => (array) $row)->all();
+        $beforeValues = array_map(fn ($row) => json_encode($row, JSON_THROW_ON_ERROR), $rows);
+        $afterValues = array_map(fn ($row) => json_encode($row, JSON_THROW_ON_ERROR), $after);
+        sort($beforeValues, SORT_STRING);
+        sort($afterValues, SORT_STRING);
+        $this->assertSame($beforeValues, $afterValues, 'Upgrade changed existing values or row identities: '.$table);
+    }
+    foreach (['sport_elo_applications', 'sport_elo_application_effects', 'sport_elo_entity_heads', 'sport_elo_season_initializations', 'sport_elo_legacy_rollovers', 'calculation_run_attempts'] as $table) {
+        $this->assertSame(0, DB::table($table)->count(), 'Upgrade invented historical authority: '.$table);
+    }
+    foreach (['billing_trial_end_epoch', 'billing_end_epoch', 'billing_current_period_end_epoch', 'billing_created_epoch', 'billing_cancel_at_period_end', 'billing_projection_attempt_id'] as $column) {
+        $this->assertNull(DB::table('subscriptions')->where('id', $legacySubscriptionId)->value($column), 'Legacy billing row must not acquire canonical authority: '.$column);
+    }
+    foreach (['api_policy_version', 'api_token_profile', 'api_expires_epoch'] as $column) {
+        $this->assertNull(DB::table('personal_access_tokens')->where('id', $legacyTokenId)->value($column), 'Legacy token must not acquire policy provenance: '.$column);
+    }
+    $gates = DB::table('sport_elo_writer_gates')->orderBy('sport')->get();
+    $this->assertCount(5, $gates);
+    foreach ($gates as $gate) {
+        $this->assertSame('disabled', $gate->mode);
+        $this->assertSame(0, $gate->generation);
+        $this->assertNull($gate->configuration_hash);
+        $this->assertNull($gate->calculation_version);
+        $this->assertNull($gate->drain_verified_at);
+    }
+    $ledger = DB::table('migrations')->orderBy('migration')->get()->map(fn ($row) => (array) $row)->all();
+    $this->artisan('migrate', ['--force' => true])->assertSuccessful();
+    $this->assertSame($ledger, DB::table('migrations')->orderBy('migration')->get()->map(fn ($row) => (array) $row)->all(), 'A repeated upgrade must not create another migration batch.');
 });

@@ -39,9 +39,11 @@ it('refuses an earlier same-day result after a later result has affected a parti
     $home = Team::factory()->create(['elo_rating' => 1500]);
     $away = Team::factory()->create(['elo_rating' => 1500]);
     $earlier = chronology139Game($home, $away, '12:00:00');
+    $earlier->update(['status' => 'STATUS_SCHEDULED']);
     $later = chronology139Game($home, $away, '18:00:00');
     $action = new CalculateElo;
     $action->execute($later);
+    $earlier->update(['status' => 'STATUS_FINAL']);
     $before = chronology139Rows();
     $refused = false;
     try {
@@ -58,8 +60,10 @@ it('refuses unknown current ordering when a participant already has same-day his
     $away = Team::factory()->create(['elo_rating' => 1500]);
     $prior = chronology139Game($home, $away, '12:00:00');
     $unknown = chronology139Game($home, $away, null);
+    $unknown->update(['status' => 'STATUS_SCHEDULED']);
     $action = new CalculateElo;
     $action->execute($prior);
+    $unknown->update(['status' => 'STATUS_FINAL']);
     $before = chronology139Rows();
     $refused = false;
     try {

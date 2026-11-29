@@ -4,6 +4,7 @@ use App\Http\Controllers\WebhookController;
 use App\Jobs\Billing\ReconcileBillingCustomer;
 use App\Models\BillingCustomerReconciliation;
 use App\Models\BillingReconciliationAttempt;
+use App\Models\BillingRoleEntitlementEvent;
 use App\Models\BillingWebhookReceipt;
 use App\Models\SubscriptionTier;
 use App\Models\User;
@@ -952,7 +953,10 @@ function billingOrderingTrace(string $case, array $before, array $after): void
         return;
     }
     $row = json_encode(['case' => $case, 'before' => $before, 'after' => $after], JSON_THROW_ON_ERROR)."\n";
-    if (strlen($row) > 65536 || (is_file($path) && filesize($path) + strlen($row) > 4194304)
+    if (! str_starts_with($path, '/private/tmp/frontend-production-gaps-billing-accessibility-PREP/billing-late-cohort-repair-v1/')
+        || realpath(dirname($path)) !== dirname($path) || (fileperms(dirname($path)) & 0077) !== 0
+        || is_link($path) || (file_exists($path) && ! is_file($path))
+        || strlen($row) > 65536 || (is_file($path) && filesize($path) + strlen($row) > 4194304)
         || file_put_contents($path, $row, FILE_APPEND | LOCK_EX) !== strlen($row)) {
         throw new RuntimeException('Owned billing ordering trace refused.');
     }
@@ -1233,3 +1237,271 @@ it('bounds local subscription item reads before refusing oversized inventory and
         }
     });
 })->with([1, 101]);
+
+it('refuses a later item callback corrupting an earlier acknowledged subscription and preserves ordinary publication', function (bool $corrupt): void {
+    billingOrderingWithoutExternalCalls(function () use ($corrupt): void {
+        config(['queue.default' => 'sync']);
+        $user = User::factory()->create(['stripe_id' => 'cus_billing_synthetic']);
+        billingPriorDerivedGrant($user);
+        $subscription = $user->subscriptions()->without('items')->sole();
+        $item = $subscription->items()->sole();
+        $event = durableBillingEvent('evt_late_cohort_'.($corrupt ? 'corrupt' : 'ordinary'), 100);
+        $receipt = app(BillingWebhookAdmission::class)->admit($event, $event['type']);
+        $leases = app(BillingReconciliationCoordinator::class);
+        $attempt = $leases->claim($receipt->reconciliation_id);
+        expect($attempt)->not->toBeNull()->and($leases->begin($attempt))->toBeTrue();
+        $observation = billingLeaseObservation();
+        $observation['subscriptions'][0]['status'] = 'active';
+        $observation['subscriptions'][0]['items'] = [['id' => 'si_billing_synthetic',
+            'price' => 'price_billing_synthetic', 'product' => 'prod_billing_synthetic',
+            'quantity' => 3, 'current_period_end' => BillingClock::now()->addDay()->getTimestamp()]];
+        $connection = $user->getConnection();
+        $pdo = $connection->getPdo();
+        $snapshot = fn (): array => ['business' => billingOrderingBusinessRows($user),
+            'reconciliation' => (array) DB::table('billing_customer_reconciliations')->where('id', $receipt->reconciliation_id)->first(),
+            'attempt' => (array) DB::table('billing_reconciliation_attempts')->where('id', $attempt->id)->first(),
+            'receipt' => (array) DB::table('billing_webhook_receipts')->where('id', $receipt->id)->first()];
+        $before = $snapshot();
+        $model = $item::class;
+        $dispatcher = $model::getEventDispatcher();
+        expect($dispatcher)->not->toBeNull();
+        $model::setEventDispatcher(clone $dispatcher);
+        $hits = 0;
+        $during = [];
+        $model::saved(function ($saved) use ($item, $subscription, $corrupt, $connection, $pdo, &$hits, &$during): void {
+            if ($saved->getKey() === $item->getKey()) {
+                $hits++;
+                $during = ['depth' => $connection->transactionLevel(), 'active' => $pdo->inTransaction(),
+                    'same_pdo' => $connection->getRawPdo() === $pdo,
+                    'acknowledged_quantity' => DB::table('subscriptions')->where('id', $subscription->id)->value('quantity')];
+                if ($corrupt) {
+                    expect(DB::table('subscriptions')->where('id', $subscription->id)->update(['quantity' => 9]))->toBe(1);
+                }
+            }
+        });
+        $failure = null;
+        $applied = null;
+        try {
+            try {
+                // Exact production coordinator/writer/role pipeline; provider observation is synthetic, with transport denied.
+                $applied = $leases->commit($attempt, $observation, app(BillingProjectionWriter::class)->apply(...));
+            } catch (BillingProviderFailure $caught) {
+                $failure = $caught;
+            }
+            $after = $snapshot();
+            $path = getenv('REVIEW_BILLING_LATE_COHORT_TRACE');
+            if (is_string($path) && $path !== '') {
+                $json = json_encode(['corrupt' => $corrupt, 'before' => $before, 'after' => $after,
+                    'callback_hits' => $hits, 'during' => $during, 'applied' => $applied, 'failure' => $failure?->category,
+                    'after_owner' => ['depth' => $connection->transactionLevel(), 'active' => $pdo->inTransaction(),
+                        'same_pdo' => $connection->getRawPdo() === $pdo]], JSON_THROW_ON_ERROR)."\n";
+                $directory = dirname($path);
+                if (! str_starts_with($path, '/private/tmp/frontend-production-gaps-billing-accessibility-PREP/billing-late-cohort-before2/')
+                    || realpath($directory) !== $directory || (fileperms($directory) & 0077) !== 0
+                    || is_link($path) || (file_exists($path) && ! is_file($path))
+                    || strlen($json) + (is_file($path) ? filesize($path) : 0) > 4194304
+                    || file_put_contents($path, $json, FILE_APPEND | LOCK_EX) !== strlen($json)) {
+                    throw new RuntimeException('Billing late-cohort trace refused.');
+                }
+            }
+            expect($hits)->toBe(1)->and($during['active'])->toBeTrue()->and($during['same_pdo'])->toBeTrue()
+                ->and((int) $during['acknowledged_quantity'])->toBe(3);
+            if ($corrupt) {
+                expect($failure)->toBeInstanceOf(BillingProviderFailure::class)->and($applied)->toBeNull()
+                    ->and($after)->toBe($before);
+            } else {
+                expect($failure)->toBeNull()->and($applied)->toBeTrue()
+                    ->and((int) DB::table('subscriptions')->where('id', $subscription->id)->value('quantity'))->toBe(3)
+                    ->and($receipt->fresh()->status)->toBe('applied')
+                    ->and($user->fresh()->hasRole('billing_synthetic'))->toBeTrue();
+            }
+            expect($connection->transactionLevel())->toBe(0)->and($pdo->inTransaction())->toBeFalse();
+        } finally {
+            $model::setEventDispatcher($dispatcher);
+        }
+    });
+})->with(['late-corruption' => true, 'ordinary-positive' => false]);
+
+function billingLateCohortObservation(): array
+{
+    $observation = billingLeaseObservation();
+    $observation['subscriptions'][0]['status'] = 'active';
+    $observation['subscriptions'][0]['items'] = [['id' => 'si_billing_synthetic',
+        'price' => 'price_billing_synthetic', 'product' => 'prod_billing_synthetic',
+        'quantity' => 3, 'current_period_end' => BillingClock::now()->addDay()->getTimestamp()]];
+
+    return $observation;
+}
+
+it('refuses late role audit callbacks that change earlier business ownership or values', function (string $fault): void {
+    billingOrderingWithoutExternalCalls(function () use ($fault): void {
+        $user = User::factory()->create(['stripe_id' => 'cus_billing_synthetic']);
+        billingPriorDerivedGrant($user);
+        $subscription = $user->subscriptions()->without('items')->sole();
+        $item = $subscription->items()->sole();
+        $event = durableBillingEvent('evt_late_role_cohort_'.$fault, 100);
+        $receipt = app(BillingWebhookAdmission::class)->admit($event, $event['type']);
+        $leases = app(BillingReconciliationCoordinator::class);
+        $attempt = $leases->claim($receipt->reconciliation_id);
+        expect($attempt)->not->toBeNull()->and($leases->begin($attempt))->toBeTrue();
+        $observation = billingLateCohortObservation();
+        $observation['subscriptions'][0]['status'] = 'active';
+        $connection = $user->getConnection();
+        $pdo = $connection->getPdo();
+        $before = billingOrderingBusinessRows($user);
+        $dispatcher = BillingRoleEntitlementEvent::getEventDispatcher();
+        BillingRoleEntitlementEvent::setEventDispatcher(clone $dispatcher);
+        $hits = 0;
+        BillingRoleEntitlementEvent::created(function () use ($fault, $user, $item, $pdo, $connection, &$hits): void {
+            $hits++;
+            expect($connection->getRawPdo())->toBe($pdo)->and($pdo->inTransaction())->toBeTrue();
+            match ($fault) {
+                'item' => DB::table('subscription_items')->where('id', $item->id)->update(['quantity' => 9]),
+                'user' => DB::table('users')->where('id', $user->id)->update(['stripe_id' => 'cus_other_synthetic']),
+                'grant' => DB::table('billing_role_entitlements')->where('user_id', $user->id)->update(['origin' => 'manual']),
+            };
+        });
+        $failure = null;
+        try {
+            try {
+                $leases->commit($attempt, $observation, app(BillingProjectionWriter::class)->apply(...));
+            } catch (BillingProviderFailure $error) {
+                $failure = $error;
+            }
+            $after = billingOrderingBusinessRows($user);
+            billingOrderingTrace('late-role-'.$fault, ['rows' => $before], ['rows' => $after, 'hits' => $hits,
+                'failure' => $failure?->category, 'depth' => $connection->transactionLevel(), 'active' => $pdo->inTransaction()]);
+            expect($hits)->toBe(1)->and($failure)->toBeInstanceOf(BillingProviderFailure::class)
+                ->and($after)->toBe($before)->and($receipt->fresh()->status)->toBe('pending')
+                ->and($connection->transactionLevel())->toBe(0)->and($pdo->inTransaction())->toBeFalse();
+        } finally {
+            BillingRoleEntitlementEvent::setEventDispatcher($dispatcher);
+        }
+    });
+})->with(['item', 'user', 'grant']);
+
+it('bounds canonical role inventory while preserving the ordinary boundary inventory', function (int $extra): void {
+    billingOrderingWithoutExternalCalls(function () use ($extra): void {
+        $user = User::factory()->create(['stripe_id' => 'cus_billing_synthetic']);
+        billingPriorDerivedGrant($user);
+        for ($index = 0; $index < $extra; $index++) {
+            $role = Role::create(['name' => 'unrelated_synthetic_'.$index, 'guard_name' => 'web']);
+            $user->roles()->attach($role->id);
+        }
+        $event = durableBillingEvent('evt_bounded_role_'.$extra, 100);
+        $receipt = app(BillingWebhookAdmission::class)->admit($event, $event['type']);
+        $leases = app(BillingReconciliationCoordinator::class);
+        $attempt = $leases->claim($receipt->reconciliation_id);
+        expect($attempt)->not->toBeNull()->and($leases->begin($attempt))->toBeTrue();
+        $before = billingOrderingBusinessRows($user);
+        $failure = null;
+        $applied = null;
+        try {
+            $applied = $leases->commit($attempt, billingLateCohortObservation(), app(BillingProjectionWriter::class)->apply(...));
+        } catch (BillingProviderFailure $error) {
+            $failure = $error;
+        }
+        $after = billingOrderingBusinessRows($user);
+        billingOrderingTrace('role-cap-'.$extra, ['rows' => $before], ['rows' => $after, 'failure' => $failure?->category, 'applied' => $applied]);
+        if ($extra === 100) {
+            expect($failure?->category)->toBe('projection_inventory_limit')->and($after)->toBe($before)
+                ->and($receipt->fresh()->status)->toBe('pending');
+        } else {
+            expect($failure)->toBeNull()->and($applied)->toBeTrue()->and($user->roles()->count())->toBe(100);
+        }
+    });
+})->with([99, 100]);
+
+it('rolls back corrupted business rows while recording the legitimate reconciliation retry', function (): void {
+    billingOrderingWithoutExternalCalls(function (): void {
+        $user = User::factory()->create(['stripe_id' => 'cus_billing_synthetic']);
+        billingPriorDerivedGrant($user);
+        $subscription = $user->subscriptions()->without('items')->sole();
+        $item = $subscription->items()->sole();
+        $event = durableBillingEvent('evt_late_cohort_retry', 100);
+        $receipt = app(BillingWebhookAdmission::class)->admit($event, $event['type']);
+        $before = billingOrderingBusinessRows($user);
+        $gateway = Mockery::mock(BillingAuthoritativeGateway::class);
+        $gateway->shouldReceive('fetch')->once()->andReturn(billingLateCohortObservation());
+        app()->instance(BillingAuthoritativeGateway::class, $gateway);
+        $model = $item::class;
+        $dispatcher = $model::getEventDispatcher();
+        $model::setEventDispatcher(clone $dispatcher);
+        $hits = 0;
+        $model::saved(function () use ($subscription, &$hits): void {
+            $hits++;
+            DB::table('subscriptions')->where('id', $subscription->id)->update(['quantity' => 9]);
+        });
+        try {
+            $applied = app(BillingReconciler::class)->run($receipt->reconciliation_id);
+            $after = billingOrderingBusinessRows($user);
+            $attempt = BillingReconciliationAttempt::where('reconciliation_id', $receipt->reconciliation_id)->orderByDesc('id')->firstOrFail();
+            $state = BillingCustomerReconciliation::findOrFail($receipt->reconciliation_id);
+            billingOrderingTrace('late-cohort-retry', ['rows' => $before], ['rows' => $after, 'hits' => $hits,
+                'applied' => $applied, 'attempt_status' => $attempt->status, 'failure' => $attempt->failure_category]);
+            expect($hits)->toBe(1)->and($applied)->toBeFalse()->and($after)->toBe($before)
+                ->and($attempt->status)->toBe('retry')->and($attempt->failure_category)->toBe('projection_persistence_mismatch')
+                ->and($state->status)->toBe('pending')->and($state->owner_token)->toBeNull()
+                ->and($receipt->fresh()->status)->toBe('pending');
+        } finally {
+            $model::setEventDispatcher($dispatcher);
+        }
+    });
+});
+
+it('preserves an explicit manual tier grant during the checked billing projection', function (): void {
+    billingOrderingWithoutExternalCalls(function (): void {
+        $user = User::factory()->create(['stripe_id' => 'cus_billing_synthetic']);
+        billingPriorDerivedGrant($user);
+        $tier = SubscriptionTier::where('slug', 'billing_synthetic')->firstOrFail();
+        app(BillingRoleEntitlements::class)->grantManualTier($user, $tier);
+        $grant = (array) DB::table('billing_role_entitlements')->where('user_id', $user->id)->sole();
+        $event = durableBillingEvent('evt_manual_cohort_positive', 100);
+        $receipt = app(BillingWebhookAdmission::class)->admit($event, $event['type']);
+        $leases = app(BillingReconciliationCoordinator::class);
+        $attempt = $leases->claim($receipt->reconciliation_id);
+        expect($attempt)->not->toBeNull()->and($leases->begin($attempt))->toBeTrue();
+        expect($leases->commit($attempt, billingLateCohortObservation(), app(BillingProjectionWriter::class)->apply(...)))->toBeTrue();
+        expect((array) DB::table('billing_role_entitlements')->where('user_id', $user->id)->sole())->toBe($grant)
+            ->and($user->fresh()->hasRole('billing_synthetic'))->toBeTrue()->and($receipt->fresh()->status)->toBe('applied');
+    });
+});
+
+it('refuses a later role callback resurrecting an item removed by the intended inventory', function (): void {
+    billingOrderingWithoutExternalCalls(function (): void {
+        $user = User::factory()->create(['stripe_id' => 'cus_billing_synthetic']);
+        billingPriorDerivedGrant($user);
+        $subscription = $user->subscriptions()->without('items')->sole();
+        $old = (array) DB::table('subscription_items')->where('subscription_id', $subscription->id)->sole();
+        $event = durableBillingEvent('evt_item_resurrection', 100);
+        $receipt = app(BillingWebhookAdmission::class)->admit($event, $event['type']);
+        $leases = app(BillingReconciliationCoordinator::class);
+        $attempt = $leases->claim($receipt->reconciliation_id);
+        expect($attempt)->not->toBeNull()->and($leases->begin($attempt))->toBeTrue();
+        $observation = billingLateCohortObservation();
+        $observation['subscriptions'][0]['items'][0]['id'] = 'si_new_synthetic';
+        $before = billingOrderingBusinessRows($user);
+        $dispatcher = BillingRoleEntitlementEvent::getEventDispatcher();
+        BillingRoleEntitlementEvent::setEventDispatcher(clone $dispatcher);
+        $hits = 0;
+        BillingRoleEntitlementEvent::created(function () use ($old, &$hits): void {
+            $hits++;
+            expect(DB::table('subscription_items')->where('id', $old['id'])->exists())->toBeFalse();
+            DB::table('subscription_items')->insert($old);
+        });
+        $failure = null;
+        try {
+            try {
+                $leases->commit($attempt, $observation, app(BillingProjectionWriter::class)->apply(...));
+            } catch (BillingProviderFailure $error) {
+                $failure = $error;
+            }
+            $after = billingOrderingBusinessRows($user);
+            billingOrderingTrace('item-resurrection', ['rows' => $before], ['rows' => $after, 'hits' => $hits, 'failure' => $failure?->category]);
+            expect($hits)->toBe(1)->and($failure)->toBeInstanceOf(BillingProviderFailure::class)
+                ->and($after)->toBe($before)->and($receipt->fresh()->status)->toBe('pending');
+        } finally {
+            BillingRoleEntitlementEvent::setEventDispatcher($dispatcher);
+        }
+    });
+});

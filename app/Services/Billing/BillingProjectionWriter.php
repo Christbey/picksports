@@ -25,8 +25,12 @@ class BillingProjectionWriter
             throw new RuntimeException('Billing projection requires the locked exact customer.');
         }
         $this->validate($observation);
+        $connection = $user->getConnection();
+        $checks = new BillingProjectionChecks($connection);
+        $checks->saved(clone $user, $user, array_intersect_key($user->getAttributes(),
+            array_flip(['id', 'stripe_id', 'trial_ends_at', 'pm_type', 'pm_last_four'])));
 
-        return app(BillingCanonicalWriteContext::class)->run($state, $attempt, function () use ($user, $attempt, $observation): array {
+        return app(BillingCanonicalWriteContext::class)->run($state, $attempt, function () use ($user, $attempt, $observation, $checks, $connection): array {
             $mutation = BillingMutationState::query()->where('subject_user_id', $user->id)->lockForUpdate()->first();
             if ($mutation?->active_intent_id !== null) {
                 $intent = BillingMutationIntent::query()->findOrFail($mutation->active_intent_id);
@@ -35,7 +39,7 @@ class BillingProjectionWriter
                 }
             }
             app(BillingFinancialProjection::class)->guard($user, $observation);
-            $before = $this->capture($user, $attempt->targets, $observation['customer_deleted']);
+            $before = $this->capture($user, $attempt->targets, $observation['customer_deleted'], $checks);
             if ($observation['customer_deleted']) {
                 $rows = $this->deletableSubscriptions($user)->orderBy('id')->limit(101)->lockForUpdate()->get();
                 if ($rows->count() > 100) {
@@ -47,19 +51,19 @@ class BillingProjectionWriter
                         'ends_at' => BillingTime::mirror($end), 'billing_end_epoch' => $end, 'billing_trial_end_epoch' => null,
                         'billing_created_epoch' => $subscription->billing_created_epoch,
                         'billing_current_period_end_epoch' => null, 'billing_cancel_at_period_end' => false,
-                        'billing_projection_attempt_id' => $attempt->id]);
+                        'billing_projection_attempt_id' => $attempt->id], $checks);
                 }
                 if (! ($attempt->details['has_receipt_overflow'] ?? false)) {
-                    $this->saveChecked($user, ['stripe_id' => null, 'trial_ends_at' => null, 'pm_type' => null, 'pm_last_four' => null]);
+                    $this->saveChecked($user, ['stripe_id' => null, 'trial_ends_at' => null, 'pm_type' => null, 'pm_last_four' => null], $checks);
                 }
             } else {
                 foreach ($observation['subscriptions'] as $snapshot) {
-                    $this->subscription($user, $snapshot, $observation['fetch_completed_at'], $attempt->id);
+                    $this->subscription($user, $snapshot, $observation['fetch_completed_at'], $attempt->id, $checks);
                 }
             }
             $user->unsetRelation('subscriptions');
             $tier = $this->tier($user);
-            app(BillingRoleEntitlements::class)->sync($user, $tier, $attempt);
+            app(BillingRoleEntitlements::class)->sync($user, $tier, $attempt, $checks);
             app(BillingFinancialProjection::class)->complete($user, $observation);
             $auditTargets = array_values(array_unique([...$attempt->targets, ...array_column($before['subscriptions'], 'stripe_id')]));
             $after = $this->capture($user, $auditTargets, false);
@@ -67,11 +71,16 @@ class BillingProjectionWriter
             $after['deletion_authority'] = $observation['customer_deleted'] ? $observation['deletion_proof'] : null;
             $after['identity_cleanup_deferred'] = $observation['customer_deleted'] && ($attempt->details['has_receipt_overflow'] ?? false);
 
+            $model = new (Cashier::$subscriptionModel);
+            $checks->trackedMembership($connection->table($model->getTable())->whereIn('stripe_id', $auditTargets),
+                $model->getTable(), ['id', 'user_id', 'stripe_id']);
+            $checks->verify();
+
             return ['before' => $before, 'after' => $after];
         }, $observation['customer_deleted']);
     }
 
-    private function subscription(User $user, array $data, int $observed, int $attemptId): void
+    private function subscription(User $user, array $data, int $observed, int $attemptId, BillingProjectionChecks $checks): void
     {
         $class = Cashier::$subscriptionModel;
         $existing = $class::query()->without('items')->where('stripe_id', $data['id'])->lockForUpdate()->limit(2)->get();
@@ -82,8 +91,8 @@ class BillingProjectionWriter
         $subscription = $existing->first();
         if ($data['status'] === 'incomplete_expired') {
             if ($subscription) {
-                $this->deleteItems($subscription);
-                $this->deleteChecked($subscription);
+                $this->deleteItems($subscription, null, $checks);
+                $this->deleteChecked($subscription, $checks);
             }
 
             return;
@@ -120,7 +129,7 @@ class BillingProjectionWriter
             'trial_ends_at' => BillingTime::mirror($trial), 'ends_at' => BillingTime::mirror($end),
             'billing_trial_end_epoch' => $trial, 'billing_end_epoch' => $end, 'billing_created_epoch' => $data['created'],
             'billing_current_period_end_epoch' => $period, 'billing_cancel_at_period_end' => $data['cancel_at_period_end'],
-            'billing_projection_attempt_id' => $attemptId]);
+            'billing_projection_attempt_id' => $attemptId], $checks);
         $ids = [];
         foreach ($data['items'] as $item) {
             $itemClass = $subscription->items()->getRelated()::class;
@@ -130,16 +139,16 @@ class BillingProjectionWriter
                 throw new BillingProviderFailure('projection_item_identity_collision');
             }
             $row = $existingItems->first() ?? new $itemClass(['subscription_id' => $subscription->id, 'stripe_id' => $item['id']]);
-            $this->saveChecked($row, ['stripe_price' => $item['price'], 'stripe_product' => $item['product'], 'quantity' => $item['quantity']]);
+            $this->saveChecked($row, ['stripe_price' => $item['price'], 'stripe_product' => $item['product'], 'quantity' => $item['quantity']], $checks);
             $ids[] = $row->id;
         }
-        $this->deleteItems($subscription, $ids);
+        $this->deleteItems($subscription, $ids, $checks);
         if ($user->trial_ends_at !== null) {
-            $this->saveChecked($user, ['trial_ends_at' => null]);
+            $this->saveChecked($user, ['trial_ends_at' => null], $checks);
         }
     }
 
-    private function saveChecked(Model $row, array $attributes): void
+    private function saveChecked(Model $row, array $attributes, BillingProjectionChecks $checks): void
     {
         $row->forceFill($attributes);
         $connection = $row->getConnection();
@@ -178,9 +187,10 @@ class BillingProjectionWriter
         if ($comparison->isDirty(array_keys($expected))) {
             throw new BillingProviderFailure('projection_persistence_mismatch');
         }
+        $checks->saved($planned, $row, $expected);
     }
 
-    private function deleteChecked(Model $row): void
+    private function deleteChecked(Model $row, BillingProjectionChecks $checks): void
     {
         $planned = clone $row;
         $connection = $row->getConnection();
@@ -196,10 +206,11 @@ class BillingProjectionWriter
             || $retained !== null) {
             throw new BillingProviderFailure('projection_persistence_mismatch');
         }
+        $checks->absent($planned->getTable(), $planned->getKeyName(), $key);
     }
 
     /** Query deletes intentionally bypass model events; lock and verify the bounded selected row count. */
-    private function deleteItems(Model $subscription, ?array $keep = null): void
+    private function deleteItems(Model $subscription, ?array $keep, BillingProjectionChecks $checks): void
     {
         $query = $subscription->items();
         if ($keep !== null) {
@@ -212,6 +223,12 @@ class BillingProjectionWriter
         if ($ids !== [] && $query->whereIn('id', $ids)->delete() !== count($ids)) {
             throw new BillingProviderFailure('projection_persistence_refused');
         }
+        $related = $subscription->items()->getRelated();
+        foreach ($ids as $id) {
+            $checks->absent($related->getTable(), $related->getKeyName(), $id);
+        }
+        $checks->membership($subscription->getConnection()->table($related->getTable())->where('subscription_id', $subscription->id),
+            ['id', 'subscription_id'], array_map(fn ($id) => ['id' => $id, 'subscription_id' => $subscription->id], $keep ?? []));
     }
 
     private function tier(User $user): SubscriptionTier
@@ -256,7 +273,7 @@ class BillingProjectionWriter
             ?? throw new BillingProviderFailure('projection_default_tier_missing');
     }
 
-    private function capture(User $user, array $targets, bool $deleted): array
+    private function capture(User $user, array $targets, bool $deleted, ?BillingProjectionChecks $checks = null): array
     {
         $query = $deleted ? $this->deletableSubscriptions($user) : $user->subscriptions()->without('items')->whereIn('stripe_id', $targets);
         $rows = $query->orderBy('id')->limit(101)->lockForUpdate()->get();
@@ -268,10 +285,23 @@ class BillingProjectionWriter
         };
 
         return ['user_id' => $user->id, 'stripe_id' => $user->stripe_id,
-            'subscriptions' => $rows->map(function ($row) use ($attributes): array {
+            'subscriptions' => $rows->map(function ($row) use ($attributes, $checks): array {
                 $items = $row->items()->orderBy('id')->limit(101)->lockForUpdate()->get();
                 if ($items->count() > 100) {
                     throw new BillingProviderFailure('projection_inventory_limit');
+                }
+
+                if ($checks !== null) {
+                    $checks->saved(clone $row, $row, $attributes($row, ['id', 'user_id', 'stripe_id', 'type', 'stripe_status',
+                        'stripe_price', 'quantity', 'trial_ends_at', 'ends_at', 'billing_projection_attempt_id',
+                        'billing_trial_end_epoch', 'billing_end_epoch', 'billing_created_epoch',
+                        'billing_current_period_end_epoch', 'billing_cancel_at_period_end']));
+                    foreach ($items as $item) {
+                        $checks->saved(clone $item, $item, $attributes($item, ['id', 'subscription_id', 'stripe_id', 'stripe_price', 'stripe_product', 'quantity']));
+                    }
+                    $related = $row->items()->getRelated();
+                    $checks->membership($row->getConnection()->table($related->getTable())->where('subscription_id', $row->id),
+                        ['id', 'subscription_id'], $items->map(fn ($item) => ['id' => $item->id, 'subscription_id' => $row->id])->all());
                 }
 
                 return [...$attributes($row, ['id', 'stripe_id', 'type', 'stripe_status', 'stripe_price', 'quantity', 'trial_ends_at', 'ends_at', 'created_at',

@@ -7,6 +7,7 @@ use App\Models\NFL\Game;
 use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\Elo\EloCoordinatedWriter;
 use App\Services\Sports\Elo\EloLegacyPersistence;
+use App\Services\Sports\Elo\EloLegacySourceAdmission;
 use Illuminate\Database\Eloquent\Model;
 
 abstract class AbstractEloCalculator
@@ -188,12 +189,17 @@ abstract class AbstractEloCalculator
         $pdo = $connection->getPdo();
         $id = $game->getKey();
 
-        return $connection->transaction(function () use ($game, $connection, $pdo, $id, $skipIfExists): array {
-            $current = $game->newQuery()->whereKey($id)->lockForUpdate()->firstOrFail();
+        $sources = app(EloLegacySourceAdmission::class);
+
+        return $sources->runOwned($connection, $pdo, function () use ($game, $connection, $pdo, $skipIfExists, $sources): array {
+            $sources->lockGate($game, $this->getSport(), $connection, $pdo);
+            $current = $sources->lockCurrent($game, $connection, $pdo);
             if ($current->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
                 throw new \RuntimeException('Legacy Elo database connection changed.');
             }
             if ($current->status !== 'STATUS_FINAL' || $current->home_score === null || $current->away_score === null) {
+                $sources->verifyFinal($current);
+
                 return $this->executeLegacy($current, $skipIfExists);
             }
             $team = $current->homeTeam()->getRelated();
@@ -213,14 +219,18 @@ abstract class AbstractEloCalculator
             $current->setRelation('awayTeam', $teams->get($current->away_team_id));
             if ($teams->count() !== 2) {
                 // Preserve the existing no-write missing-team result.
+                $sources->verifyFinal($current);
+
                 return $this->executeLegacy($current, $skipIfExists);
             }
+            $sources->requireWriteCohort($current);
             // Validate pair integrity even for an explicitly forced calculation.
             $already = $this->eloAlreadyCalculated($current, $current->homeTeam, $current->awayTeam);
             if (! $skipIfExists || ! $already) {
                 app(EloLegacyPersistence::class)->requireLegacyLineageAdmission($current, $this->getEloRatingModel(), $teams->keys()->all());
             }
             $result = $this->executeLegacy($current, $skipIfExists);
+            $sources->verifyFinal($current);
             if ($current->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
                 throw new EloAdmissionRefused('legacy_connection_changed', [], []);
             }

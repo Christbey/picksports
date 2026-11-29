@@ -30,7 +30,7 @@ const live = computed(() =>
     >
         <div class="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
             <div
-                class="flex min-w-0 max-w-full flex-[1_1_12rem] flex-wrap items-center gap-1.5 text-sm font-semibold"
+                class="flex max-w-full min-w-0 flex-[1_1_12rem] flex-wrap items-center gap-1.5 text-sm font-semibold"
             >
                 <img
                     v-if="game?.away_team?.logo_url"

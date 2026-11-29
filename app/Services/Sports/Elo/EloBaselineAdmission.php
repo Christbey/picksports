@@ -3,6 +3,7 @@
 namespace App\Services\Sports\Elo;
 
 use App\DataTransferObjects\ESPN\GameData;
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\SportEloEntityHead;
 use App\Models\SportEloSeasonInitialization;
 use App\Models\SportEloWriterGate;
@@ -108,6 +109,11 @@ class EloBaselineAdmission
             app(EloSqlClockPolicy::class)->assertUnchanged($clock, $connection);
 
             $persistence->verify();
+            // All source Games/entities/history ranges are already held. Never acquire an unplanned Game here.
+            $finalItems = $this->items($connection, $sport, $season, $type, $ids, $definition, true, $gameIds, eventFreeClock: true);
+            if ($this->hasher->hash($finalItems) !== $this->hasher->hash($items)) {
+                throw new EloAdmissionRefused('baseline_source_changed_after_publication', [], []);
+            }
 
             return ['fingerprint' => $current['fingerprint'], 'receipt_ids' => $receipts, 'legacy_projections_changed' => false];
         }, 3);
@@ -194,7 +200,7 @@ class EloBaselineAdmission
         }
     }
 
-    private function items(Connection $connection, string $sport, int $season, string $type, array $ids, array $definition, bool $locking = false, array $allowedGames = []): array
+    private function items(Connection $connection, string $sport, int $season, string $type, array $ids, array $definition, bool $locking = false, array $allowedGames = [], bool $eventFreeClock = false): array
     {
         $entityTable = $this->table($definition['entity_model']);
         $historyTable = $this->table($definition['history_model']);
@@ -249,7 +255,15 @@ class EloBaselineAdmission
                             throw new DomainException('Current legacy source game context is incomplete.');
                         }
                         try {
-                            $sourceModel = (new ($definition['game_model']))->newFromBuilder((array) $game, $connection->getName());
+                            if ($eventFreeClock) {
+                                // Final verification only: scalar clock parsing must not dispatch new retrieved callbacks.
+                                $sourceModel = new ($definition['game_model']);
+                                $sourceModel->setConnection($connection->getName());
+                                $sourceModel->setRawAttributes((array) $game, true);
+                                $sourceModel->exists = true;
+                            } else {
+                                $sourceModel = (new ($definition['game_model']))->newFromBuilder((array) $game, $connection->getName());
+                            }
                             $game->played_at_utc = EloSourceClock::observed($sourceModel)->format('Y-m-d H:i:s.u');
                         } catch (InvalidArgumentException) {
                             throw new DomainException('Current legacy source chronology is unavailable or invalid.');

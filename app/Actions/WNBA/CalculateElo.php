@@ -10,6 +10,7 @@ use App\Models\WNBA\Team;
 use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\Elo\EloCoordinatedWriter;
 use App\Services\Sports\Elo\EloLegacyPersistence;
+use App\Services\Sports\Elo\EloLegacySourceAdmission;
 use App\Services\WNBA\WnbaEloPublicationGate;
 use Illuminate\Database\Eloquent\Model;
 use RuntimeException;
@@ -36,12 +37,16 @@ class CalculateElo extends AbstractEloCalculator
             return app(EloCoordinatedWriter::class)->execute('wnba', $game, $this);
         }
 
-        return $connection->transaction(function () use ($connection, $pdo, $game, $skipIfExists): array {
+        $sources = app(EloLegacySourceAdmission::class);
+
+        return $sources->runOwned($connection, $pdo, function () use ($connection, $pdo, $game, $skipIfExists, $sources): array {
             app(WnbaEloPublicationGate::class)->lock($connection);
             if (app(EloAdmissionMode::class)->managed('wnba', $connection)) {
                 throw new EloAdmissionRefused('wnba_managed_admission_requires_standalone_writer', [], []);
             }
-            $current = Game::on($connection->getName())->whereKey($game->id)->lockForUpdate()->firstOrFail();
+            $sources = app(EloLegacySourceAdmission::class);
+            $sources->lockGate($game, 'wnba', $connection, $pdo);
+            $current = $sources->lockCurrent($game, $connection, $pdo);
             if ($current->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
                 throw new EloAdmissionRefused('wnba_elo_connection_changed', [], []);
             }
@@ -51,6 +56,7 @@ class CalculateElo extends AbstractEloCalculator
                 || $teams->contains(fn ($team) => $team->getConnection() !== $connection || $team->getConnection()->getPdo() !== $pdo)) {
                 throw new RuntimeException('WNBA Elo requires distinct known teams.');
             }
+            $sources->requireWriteCohort($current);
             $current->setRelation('homeTeam', $teams->get($current->home_team_id));
             $current->setRelation('awayTeam', $teams->get($current->away_team_id));
 
@@ -61,6 +67,7 @@ class CalculateElo extends AbstractEloCalculator
                 }
             }
             $result = parent::execute($current, $skipIfExists);
+            $sources->verifyFinal($current);
             if ($current->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
                 throw new EloAdmissionRefused('wnba_elo_connection_changed', [], []);
             }

@@ -13,6 +13,8 @@ use App\Models\MLB\Team;
 use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\Elo\EloCoordinatedWriter;
 use App\Services\Sports\Elo\EloLegacyPersistence;
+use App\Services\Sports\Elo\EloLegacySourceAdmission;
+use App\Services\Sports\Elo\MlbLegacySourceAdmission;
 use App\Support\ESPN\ObservedStatValue;
 use DomainException;
 use Illuminate\Database\Eloquent\Model;
@@ -66,8 +68,13 @@ class CalculateElo extends AbstractEloCalculator
         $pdo = $connection->getPdo();
         $id = $game->getKey();
 
-        return $connection->transaction(function () use ($connection, $pdo, $id, $skipIfExists): array {
-            $current = Game::on($connection->getName())->whereKey($id)->lockForUpdate()->firstOrFail();
+        $entry = app(EloLegacySourceAdmission::class);
+        $source = app(MlbLegacySourceAdmission::class);
+
+        return $entry->runOwned($connection, $pdo, function () use ($connection, $pdo, $game, $skipIfExists, $entry, $source): array {
+            $entry->lockGate($game, 'mlb', $connection, $pdo);
+            $current = $source->lockCurrent($game, $connection, $pdo);
+            $id = $current->getKey();
             if ($current->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
                 throw new EloAdmissionRefused('legacy_connection_changed', [], []);
             }
@@ -137,8 +144,17 @@ class CalculateElo extends AbstractEloCalculator
             }
             if (! $skipIfExists || ! $already) {
                 app(EloLegacyPersistence::class)->requireLegacyLineageAdmission($current, EloRating::class, $teams->keys()->all());
+                if (count($expected) === 2) {
+                    $priorPitcher = PitcherEloRating::on($connection->getName())->whereIn('player_id', array_keys($expected))
+                        ->where(fn ($query) => $query->where('game_id', '!=', $id)->orWhereNull('game_id'))
+                        ->orderBy('id')->lockForUpdate()->limit(1)->first(['id']);
+                    if ($priorPitcher !== null) {
+                        throw new EloAdmissionRefused('legacy_unreceipted_pitcher_lineage_requires_cutover', [], []);
+                    }
+                }
             }
             $result = $this->executeLegacyMlb($current, $skipIfExists);
+            $source->verifyFinal($current, $pitchers);
             if ($current->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
                 throw new EloAdmissionRefused('legacy_connection_changed', [], []);
             }

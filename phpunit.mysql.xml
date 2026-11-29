@@ -16,6 +16,7 @@
     </testsuite>
         <testsuite name="MySQL contracts">
             <!-- Legacy checked writes and rollback contracts also run against native storage. -->
+            <file>tests/Integration/SQLite/MlbFirstAdmissionCompatibilityTest.php</file>
             <file>tests/Integration/SQLite/Predictions/NflPreparedPredictionPersistenceBoundaryTest.php</file>
             <file>tests/Integration/SQLite/Predictions/PreparedPredictionPersistenceBoundaryTest.php</file>
             <file>tests/Feature/Predictions/SnapshotMetadataStorageTest.php</file>
@@ -104,6 +105,8 @@
             <file>tests/Integration/SQLite/WNBA/HistoricalEloReplayIntegrityTest.php</file>
             <file>tests/Feature/ESPN/BasketballNeutralSiteProducerTest.php</file>
             <file>tests/Integration/SQLite/EloBaselineAdmissionTest.php</file>
+            <file>tests/Integration/SQLite/EloBaselineFinalSourceBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/EloBaselineFinalHydrationBoundaryTest.php</file>
             <file>tests/Integration/SQLite/EloConcreteAdapterBoundaryTest.php</file>
             <file>tests/Integration/SQLite/EloManagedPersistenceBoundaryTest.php</file>
             <file>tests/Integration/SQLite/CBB/CbbPreparedPredictionBoundaryTest.php</file>

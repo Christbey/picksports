@@ -196,15 +196,19 @@ it('preserves native JSON object list and numeric types through legacy compactio
     $json = '{"empty_object":{},"empty_list":[],"nested":{"object":{},"list":[{},[]]},"float":1.0,"integer":1,"padding":"'.str_repeat('source', 500).'"}';
     PredictionFeatureSnapshot::query()->whereKey($snapshot->id)->toBase()->update(['model_metadata' => $json]);
     $storage = app(SnapshotMetadataStorage::class);
-    $before = $storage->jsonSignature($json);
+    // The compactor consumes the engine's stored JSON bytes, not the original INSERT representation.
+    $storedJson = $snapshot->fresh()->getRawOriginal('model_metadata');
+    expect($storage->jsonSignature($storedJson))->toBe($storage->jsonSignature($json));
+    $before = $storage->jsonSignature($storedJson);
     $options = ['--through-id' => $snapshot->id, '--apply' => true];
     expect(Artisan::call('sports:compact-snapshot-metadata', $options))->toBe(0);
     $reference = json_decode($snapshot->fresh()->getRawOriginal('model_metadata'), true);
-    expect($storage->originalJson($reference))->toBe($json)
+    expect($reference)->toBe(SnapshotMetadataStorage::REFERENCE_PREFIX.hash('sha256', $storedJson))
+        ->and($storage->originalJson($reference))->toBe($storedJson)
         ->and($storage->jsonSignature('{"value":{}}'))->not->toBe($storage->jsonSignature('{"value":[]}'))
         ->and($storage->jsonSignature('{"value":1.0}'))->not->toBe($storage->jsonSignature('{"value":1}'))
         ->and(Artisan::call('sports:compact-snapshot-metadata', [...$options, '--restore' => true]))->toBe(0)
-        ->and($snapshot->fresh()->getRawOriginal('model_metadata'))->toBe($json)
+        ->and($snapshot->fresh()->getRawOriginal('model_metadata'))->toBe($storedJson)
         ->and($storage->jsonSignature($snapshot->fresh()->getRawOriginal('model_metadata')))->toBe($before);
 });
 

@@ -424,6 +424,7 @@ it('refuses new charges before durable intent or provider work when entitlement 
 });
 
 it('keeps stored past-due billing visible and allows cancellation admission independently of access validity', function () {
+    $this->withoutVite();
     [$user, $subscription] = financialManagedUser();
     DB::table('subscriptions')->where('id', $subscription->id)->update(['stripe_status' => 'past_due']);
     config(['inertia.ssr.enabled' => false, 'billing.entitlements.enabled' => false]);

@@ -74,8 +74,9 @@ function pointInTimePairedCfbHistory(Team $home, Team $away, Game $game, float $
 function pointInTimeRepublishSyntheticHistory(EloRating $row, string $utc, bool $rebuilt): void
 {
     $facts = $row->fresh()->getAttributes();
-    $facts['rebuilt_at'] = $rebuilt ? $utc : null;
-    $facts['updated_at'] = $utc;
+    $sqlUtc = CarbonImmutable::parse($utc, 'UTC')->utc()->format('Y-m-d H:i:s');
+    $facts['rebuilt_at'] = $rebuilt ? $sqlUtc : null;
+    $facts['updated_at'] = $sqlUtc;
     $facts = pointInTimeSyntheticReceipt('history', $facts, $utc);
     unset($facts['id']);
     DB::table('cfb_elo_ratings')->where('id', $row->id)->update($facts);

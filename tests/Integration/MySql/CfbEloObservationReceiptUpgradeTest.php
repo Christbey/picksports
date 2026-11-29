@@ -36,7 +36,7 @@ it('adds nullable UTC receipts to populated legacy CFB history without inventing
             'created_at' => '2025-11-02 01:30:00', 'updated_at' => '2025-11-02 01:30:00',
         ]);
         DB::table('cfb_elo_ratings')->insert([
-            'team_id' => $team->id, 'game_id' => null, 'season' => 2025, 'week' => 10,
+            'team_id' => $team->id, 'game_id' => null, 'season' => 2025, 'week' => 10, 'season_type' => 'regular',
             'date' => '2025-11-01', 'elo_before' => 1510, 'elo_rating' => 1512, 'elo_change' => 2,
             'model_version' => 'cfb-elo-2.0.1', 'result_fingerprint' => str_repeat('a', 64),
             'season_initialization_id' => $init, 'active_slot' => 1,

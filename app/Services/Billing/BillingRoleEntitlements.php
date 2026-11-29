@@ -46,7 +46,7 @@ final class BillingRoleEntitlements
         });
     }
 
-    public function sync(User $user, SubscriptionTier $tier, BillingReconciliationAttempt $attempt): void
+    public function sync(User $user, SubscriptionTier $tier, BillingReconciliationAttempt $attempt, ?BillingProjectionChecks $checks = null): void
     {
         $enabled = config('billing.entitlements.enabled', false);
         if (! is_bool($enabled)) {
@@ -76,9 +76,35 @@ final class BillingRoleEntitlements
             throw new BillingProviderFailure('entitlement_customer_drift');
         }
         $role = app(TierPermissionSyncService::class)->syncTierRolePermissions($tier);
-        $roles = $user->roles()->orderBy('id')->lockForUpdate()->get();
-        $provenance = DB::table('billing_role_entitlements')->where('user_id', $user->id)->lockForUpdate()->get()->keyBy('role_id');
-        $tierSlugs = SubscriptionTier::query()->pluck('slug')->all();
+        $roles = $user->roles()->orderBy('id')->when($checks !== null, fn ($query) => $query->limit(101))->lockForUpdate()->get();
+        $provenance = DB::table('billing_role_entitlements')->where('user_id', $user->id)
+            ->when($checks !== null, fn ($query) => $query->orderBy('id')->limit(101))->lockForUpdate()->get()->keyBy('role_id');
+        $tierSlugs = SubscriptionTier::query()->when($checks !== null, fn ($query) => $query->orderBy('id')->limit(1001))->pluck('slug')->all();
+        if ($checks !== null && ($roles->count() > 100 || $provenance->count() > 100 || count($tierSlugs) > 1000)) {
+            throw new BillingProviderFailure('projection_inventory_limit');
+        }
+        $roleId = $role->id;
+        $tierId = $tier->id;
+        $rolePlan = clone $role;
+        $roleExpected = array_intersect_key($role->getAttributes(), array_flip(['id', 'name', 'guard_name']));
+        $expectedRoles = $checks === null ? [] : array_fill_keys($roles->modelKeys(), true);
+        $grantFields = ['user_id', 'role_id', 'origin', 'subscription_tier_id', 'billing_reconciliation_attempt_id'];
+        $expectedGrants = $checks === null ? [] : $provenance->map(fn ($grant) => array_intersect_key((array) $grant, array_flip($grantFields)))->all();
+        $relation = $user->roles();
+        $pivot = $user->getConnection()->table($relation->getTable())
+            ->where($relation->getForeignPivotKeyName(), $user->id)
+            ->where($relation->getMorphType(), $relation->getMorphClass());
+        $key = $relation->getRelatedPivotKeyName();
+        $grantQuery = $user->getConnection()->table('billing_role_entitlements')->where('user_id', $user->id);
+        $verifyPlan = function () use ($checks, $pivot, $key, $grantQuery, $rolePlan, $roleExpected, &$expectedRoles, &$expectedGrants, $grantFields): void {
+            if ($checks === null) {
+                return;
+            }
+            $checks->saved($rolePlan, $rolePlan, $roleExpected);
+            $checks->membership($pivot, [$key], array_map(fn ($id) => [$key => $id], array_keys($expectedRoles)));
+            $checks->membership($grantQuery,
+                $grantFields, array_values($expectedGrants));
+        };
         foreach ($roles as $existing) {
             if (in_array($existing->name, $tierSlugs, true)
                 && ! in_array($provenance->get($existing->id)?->origin, ['manual', 'derived', 'system_default'], true)) {
@@ -89,6 +115,7 @@ final class BillingRoleEntitlements
         if ($manual->isNotEmpty()) {
             foreach ($provenance as $grant) {
                 if ($grant->origin === 'derived') {
+                    unset($expectedRoles[$grant->role_id], $expectedGrants[$grant->role_id]);
                     $user->roles()->detach($grant->role_id);
                     DB::table('billing_role_entitlements')->where('id', $grant->id)->delete();
                     $this->audit($user, (int) $grant->role_id, (int) $grant->subscription_tier_id, (array) $grant, null, $attempt, null, 'manual_tier_overrides_billing');
@@ -98,26 +125,32 @@ final class BillingRoleEntitlements
                 $this->audit($user, (int) $grant->role_id, (int) $grant->subscription_tier_id, (array) $grant, (array) $grant, $attempt, null, 'canonical_manual_tier_preserved');
             }
             $this->invalidate($user);
+            $verifyPlan();
 
             return;
         }
         foreach ($provenance as $grant) {
-            if (in_array($grant->origin, ['derived', 'system_default'], true) && (int) $grant->role_id !== (int) $role->id) {
+            if (in_array($grant->origin, ['derived', 'system_default'], true) && (int) $grant->role_id !== (int) $roleId) {
+                unset($expectedRoles[$grant->role_id], $expectedGrants[$grant->role_id]);
                 $user->roles()->detach($grant->role_id);
                 DB::table('billing_role_entitlements')->where('id', $grant->id)->delete();
                 $this->audit($user, (int) $grant->role_id, (int) $grant->subscription_tier_id, (array) $grant, null, $attempt, null, 'canonical_tier_replaced');
             }
         }
-        if (($provenance->get($role->id)?->origin) !== 'manual') {
-            DB::table('billing_role_entitlements')->updateOrInsert(['user_id' => $user->id, 'role_id' => $role->id],
-                ['origin' => 'derived', 'subscription_tier_id' => $tier->id, 'billing_reconciliation_attempt_id' => $attempt->id,
+        if (($provenance->get($roleId)?->origin) !== 'manual') {
+            $expectedGrants[$roleId] = ['user_id' => $user->id, 'role_id' => $roleId, 'origin' => 'derived',
+                'subscription_tier_id' => $tierId, 'billing_reconciliation_attempt_id' => $attempt->id];
+            DB::table('billing_role_entitlements')->updateOrInsert(['user_id' => $user->id, 'role_id' => $roleId],
+                ['origin' => 'derived', 'subscription_tier_id' => $tierId, 'billing_reconciliation_attempt_id' => $attempt->id,
                     'created_at' => now(), 'updated_at' => now()]);
         }
-        $user->roles()->syncWithoutDetaching([$role->id]);
-        $after = (array) DB::table('billing_role_entitlements')->where('user_id', $user->id)->where('role_id', $role->id)->first();
-        $before = $provenance->get($role->id);
-        $this->audit($user, (int) $role->id, (int) $tier->id, $before ? (array) $before : null, $after, $attempt, null, 'canonical_tier_admitted');
+        $expectedRoles[$roleId] = true;
+        $user->roles()->syncWithoutDetaching([$roleId]);
+        $after = (array) DB::table('billing_role_entitlements')->where('user_id', $user->id)->where('role_id', $roleId)->first();
+        $before = $provenance->get($roleId);
+        $this->audit($user, (int) $roleId, (int) $tierId, $before ? (array) $before : null, $after, $attempt, null, 'canonical_tier_admitted');
         $this->invalidate($user);
+        $verifyPlan();
     }
 
     public function assertCanonicalAdmission(User $user, bool $lock = false): void

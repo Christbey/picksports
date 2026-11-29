@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\CFB\CalculateElo;
 use App\Actions\CFB\GenerateCanonicalPrediction;
 use App\Application\Predictions\Data\CalculationReleaseData;
 use App\Application\Predictions\Data\EventInputSnapshotData;
@@ -11,6 +12,7 @@ use App\Models\CFB\PlayerInjury;
 use App\Models\CFB\PlayerProp;
 use App\Models\CFB\PlayerStat;
 use App\Models\CFB\Team;
+use App\Models\CFB\TeamSeasonAffiliation;
 use App\Models\SportEvent;
 use App\Models\User;
 use App\Services\CFB\CfbPlayerEvidenceService;
@@ -191,6 +193,26 @@ it('publishes reproducible fallback forecasts with incomplete labels and no play
     $this->mock(ResultRatingEvidence::class)->shouldReceive('forGame')->andReturnNull();
     $this->travelTo(Carbon\Carbon::parse('2026-09-18 12:00:00', 'UTC'));
     $f = cfbWorkloadFixture();
+    // This forecast consumes the fixture's five historical results; publish their real known-clock lineage first.
+    foreach ([$f['team'], $f['game']->awayTeam] as $participant) {
+        foreach ([2025, 2026] as $season) {
+            TeamSeasonAffiliation::create(['team_id' => $participant->id, 'season' => $season,
+                'subdivision' => 'FBS', 'conference' => 'Synthetic', 'source' => 'synthetic_fallback_history']);
+        }
+    }
+    $sources = Game::whereIn('id', PlayerStat::where('player_id', $f['player']->id)->pluck('game_id'))
+        ->orderBy('game_date')->orderBy('id')->get();
+    expect($sources)->toHaveCount(5);
+    $observedSources = [];
+    foreach ($sources as $source) {
+        $source->update(['status' => 'STATUS_SCHEDULED']);
+        $source = ObservedCfbGameFixture::observe($source, $source->game_date->format('Y-m-d').'T12:00:00Z');
+        $source->update(['status' => 'STATUS_FINAL', 'home_score' => 20, 'away_score' => 10]);
+        $observedSources[] = $source->fresh();
+    }
+    foreach ($observedSources as $source) {
+        expect(app(CalculateElo::class)->execute($source)['skipped'])->toBeFalse();
+    }
     $event = SportEvent::factory()->create(['sport' => 'cfb', 'season' => 2026, 'season_type' => 'regular',
         'starts_at' => now()->addHours(11), 'status' => 'STATUS_SCHEDULED']);
     $f['game']->update(['sport_event_id' => $event->id, 'week' => 2]);

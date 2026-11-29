@@ -320,11 +320,46 @@ jobs:
       - run: php artisan key:generate --no-interaction
       - run: php artisan package:discover --ansi
       - run: npx playwright install --with-deps chromium
-      - run: npm run build
+      - id: fixture-build
+        run: npm run build
       - name: Populated slate parity and settings interactions
         run: npm run test:browser:ci
       - name: Selected 320 CSS pixel, doubled-root-text and native keyboard controls
-        run: npm run test:browser:production-accessibility
+        env:
+          REVIEW_A11Y_EVIDENCE_DIRECTORY: ${{ runner.temp }}/picksports-accessibility-profiles
+          REVIEW_A11Y_TRACE: ${{ runner.temp }}/picksports-accessibility-profiles/states.jsonl
+          REVIEW_A11Y_OUTCOMES: ${{ runner.temp }}/picksports-accessibility-profiles/outcomes.jsonl
+          REVIEW_BROWSER_NETWORK_TRACE: ${{ runner.temp }}/picksports-accessibility-profiles/network.jsonl
+        run: |
+          mkdir -m 700 -- "$REVIEW_A11Y_EVIDENCE_DIRECTORY"
+          npm run test:browser:production-accessibility
+      - name: Retain synthetic accessibility profile diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: accessibility-profile-diagnostics-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/picksports-accessibility-profiles/states.jsonl
+            ${{ runner.temp }}/picksports-accessibility-profiles/outcomes.jsonl
+            ${{ runner.temp }}/picksports-accessibility-profiles/network.jsonl
+            ${{ runner.temp }}/picksports-accessibility-profiles/failure-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Built Laravel sensitive CSP positives and blocked-script controls
+        if: ${{ !cancelled() && steps.fixture-build.outcome == 'success' }}
+        run: npm run test:browser:sensitive-csp
+      - name: Retain bounded synthetic CSP document evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sensitive-csp-built-documents-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/picksports-sensitive-csp-*/browser-results.json
+            ${{ runner.temp }}/picksports-sensitive-csp-*/capture.log
+            ${{ runner.temp }}/picksports-sensitive-csp-*/capture/documents.json
+          if-no-files-found: ignore
+          retention-days: 7
 
   standalone-frontend:
     runs-on: ubuntu-latest

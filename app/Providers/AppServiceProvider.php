@@ -8,6 +8,7 @@ use App\Actions\ESPN\NBA\SyncGamesFromScoreboard;
 use App\Actions\ESPN\NBA\SyncPlayerInjuries;
 use App\Events\GameFinalized;
 use App\Http\Controllers\Subscription\OwnedLegacyPaymentController;
+use App\Http\Middleware\AddSecurityHeaders;
 use App\Listeners\NotificationDeliverySubscriber;
 use App\Listeners\TriggerGameFinalizationGrading;
 use App\Models\BillingSubscription;
@@ -35,6 +36,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
@@ -72,6 +74,11 @@ class AppServiceProvider extends ServiceProvider
     {
         Event::listen(CommandStarting::class, ProductionMlMigrationGuard::class);
         $this->configureDefaults();
+        // Register once; resolve the current request's nonce when each tag is rendered.
+        // Do not call useCspNonce() on the long-lived Vite singleton.
+        Vite::useScriptTagAttributes(fn () => [
+            'nonce' => request()->attributes->get(AddSecurityHeaders::NONCE_ATTRIBUTE) ?? false,
+        ]);
         Cashier::useSubscriptionModel(BillingSubscription::class);
         $this->configureDeveloperApiGuard();
         $this->configurePassport();

@@ -163,7 +163,7 @@
         <meta name="color-scheme" content="light dark">
 
         {{-- Inline script to detect system dark mode preference and apply it immediately --}}
-        <script>
+        <script nonce="{{ request()->attributes->get(\App\Http\Middleware\AddSecurityHeaders::NONCE_ATTRIBUTE) }}">
             (function() {
                 const appearance = '{{ $appearance ?? "system" }}';
                 const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -240,12 +240,12 @@
             @media (min-width: 640px) { .beta-indicator { top: 0.75rem; } }
         </style>
         @if ($showAdsense)
-            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2394264248851783" crossorigin="anonymous"></script>
+            <script nonce="{{ request()->attributes->get(\App\Http\Middleware\AddSecurityHeaders::NONCE_ATTRIBUTE) }}" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2394264248851783" crossorigin="anonymous"></script>
         @endif
 
         @if (! $sensitiveDocument)
         <!-- Google Tag Manager -->
-        <script id="picksports-tag-manager" data-wait-for-board="{{ auth()->check() && request()->routeIs('cfb-predictions') ? 'true' : 'false' }}">
+        <script nonce="{{ request()->attributes->get(\App\Http\Middleware\AddSecurityHeaders::NONCE_ATTRIBUTE) }}" id="picksports-tag-manager" data-wait-for-board="{{ auth()->check() && request()->routeIs('cfb-predictions') ? 'true' : 'false' }}">
             (() => {
                 window.dataLayer = window.dataLayer || [];
                 let waitForBoard = document.currentScript.dataset.waitForBoard === 'true';
@@ -310,7 +310,7 @@
         @endif
 
         @foreach ($schemas as $schema)
-            <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+            <script nonce="{{ request()->attributes->get(\App\Http\Middleware\AddSecurityHeaders::NONCE_ATTRIBUTE) }}" type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
         @endforeach
 
         <meta name="ps-sensitive-paths" content="{{ json_encode($sensitivePaths) }}">

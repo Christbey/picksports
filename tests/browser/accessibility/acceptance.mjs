@@ -1,6 +1,7 @@
 // Selected real-component accessibility fixtures; synthetic transport, no auth or delivery.
 import assert from 'node:assert/strict';
-import { appendFileSync, readFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, mkdtempSync, lstatSync, realpathSync } from 'node:fs';
+import { isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import vue from '@vitejs/plugin-vue';
@@ -28,6 +29,21 @@ const reflowCases = {
     standalone: ['E01', 'E02'],
 };
 const profile = nativeDate ? 'native-date-keyboard' : reflow ? 'reflow-320-css-pixels' : textResize ? 'root-text-200-percent' : 'selected-accessibility';
+const evidenceDirectory = process.env.REVIEW_A11Y_EVIDENCE_DIRECTORY;
+if (group !== '--list' && evidenceDirectory) {
+    assert(isAbsolute(evidenceDirectory));
+    const directory = lstatSync(evidenceDirectory);
+    assert(directory.isDirectory() && !directory.isSymbolicLink());
+    assert.equal(realpathSync(evidenceDirectory), evidenceDirectory);
+    assert.equal(directory.mode & 0o777, 0o700);
+    for (const [key, file] of [
+        ['REVIEW_A11Y_TRACE', 'states.jsonl'],
+        ['REVIEW_A11Y_OUTCOMES', 'outcomes.jsonl'],
+        ['REVIEW_BROWSER_NETWORK_TRACE', 'network.jsonl'],
+    ]) assert.equal(process.env[key], join(evidenceDirectory, file));
+    // Preserve the existing fresh cache per process; never reuse one across profile groups.
+    process.env.REVIEW_BROWSER_CACHE_DIR = mkdtempSync(join(evidenceDirectory, 'cache-'));
+}
 if (group !== '--list') configureOwnedFixtureOutputs();
 const groups = {
     'navigation-board': [
@@ -229,7 +245,7 @@ const trace = async (page, step) => {
     }
     appendFileSync(
         process.env.REVIEW_A11Y_TRACE,
-        JSON.stringify({ id: currentId, step, aria, dom }) + '\n',
+        JSON.stringify({ group, profile, id: currentId, step, aria, dom }) + '\n',
         { mode: 0o600 },
     );
 };
@@ -984,7 +1000,18 @@ try {
             });
         } catch (e) {
             if (page) await trace(page, 'failed-before-outcome');
-            outcomes.push({
+            let screenshotError;
+            if (evidenceDirectory && page) {
+                try {
+                    await page.screenshot({
+                        path: join(evidenceDirectory, `failure-${profile}-${group}-${id}.png`),
+                        fullPage: true,
+                        animations: 'disabled',
+                        timeout: 5000,
+                    });
+                } catch (error) { screenshotError = error.message; }
+            }
+            const failure = {
                 id,
                 status: 'failed',
                 classification: !mounted
@@ -995,7 +1022,10 @@ try {
                 error: { name: e.name, message: e.message },
                 mounted,
                 errors,
-            });
+                ...(screenshotError ? { screenshotError } : {}),
+            };
+            outcomes.push(failure);
+            console.error('A11Y_CASE_FAILED', JSON.stringify({ group, profile, ...failure }));
         } finally {
             await context?.close();
         }

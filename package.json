@@ -20,7 +20,8 @@
         "frontend:build": "npm run build --workspace @picksports/frontend",
         "frontend:typecheck": "npm run typecheck --workspace @picksports/frontend",
         "test:browser:production-accessibility": "node tests/browser/accessibility/acceptance.mjs navigation-board --reflow-320 && node tests/browser/accessibility/acceptance.mjs forms-states --reflow-320 && node tests/browser/accessibility/acceptance.mjs standalone --reflow-320 && node tests/browser/accessibility/acceptance.mjs navigation-board --text-200 && node tests/browser/accessibility/acceptance.mjs forms-states --text-200 && node tests/browser/accessibility/acceptance.mjs standalone --text-200 && node tests/browser/accessibility/acceptance.mjs navigation-board --native-date",
-        "test:browser:accessibility": "node tests/browser/accessibility/acceptance.mjs navigation-board && node tests/browser/accessibility/acceptance.mjs forms-states && node tests/browser/accessibility/acceptance.mjs standalone && node tests/browser/accessibility/ownership.mjs navigation-board"
+        "test:browser:accessibility": "node tests/browser/accessibility/acceptance.mjs navigation-board && node tests/browser/accessibility/acceptance.mjs forms-states && node tests/browser/accessibility/acceptance.mjs standalone && node tests/browser/accessibility/ownership.mjs navigation-board",
+        "test:browser:sensitive-csp": "node tests/browser/security/built-documents.mjs"
     },
     "devDependencies": {
         "@eslint/js": "^9.19.0",

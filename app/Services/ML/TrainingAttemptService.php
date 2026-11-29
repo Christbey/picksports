@@ -22,6 +22,7 @@ class TrainingAttemptService
     public function claim(string $cycleId, int $leaseSeconds): ModelTrainingAttempt
     {
         [$attempt, $refusal] = DB::transaction(function () use ($cycleId, $leaseSeconds): array {
+            $writes = new TrainingPersistenceBatch(DB::connection());
             $cycle = ModelRun::query()->lockForUpdate()->findOrFail($cycleId);
             if ($cycle->run_type !== 'weekly_training_cycle' || ! in_array($cycle->status, ['running', 'failed'], true)) {
                 throw new RuntimeException('Training cycle cannot be claimed.');
@@ -34,14 +35,16 @@ class TrainingAttemptService
                 if ($latest->lease_expires_at->isFuture()) {
                     throw new RuntimeException('Training cycle already has an active attempt.');
                 }
-                $latest->update(['status' => 'abandoned', 'completed_at' => now(), 'failure_message' => 'Training attempt lease expired.']);
+                $writes->save($latest, ['status' => 'abandoned', 'completed_at' => now(), 'failure_message' => 'Training attempt lease expired.']);
             }
             if (($latest?->attempt_number ?? 0) >= max(1, (int) config('ml.training.maximum_attempts', 3))) {
-                $cycle->update(['status' => 'failed', 'completed_at' => now()]);
+                $writes->save($cycle, ['status' => 'failed', 'completed_at' => now()]);
+
+                $writes->verify();
 
                 return [null, 'Training attempt limit reached.'];
             }
-            $attempt = ModelTrainingAttempt::query()->create([
+            $attempt = $writes->create(ModelTrainingAttempt::class, [
                 'cycle_run_id' => $cycleId,
                 'attempt_number' => ($latest?->attempt_number ?? 0) + 1,
                 'owner_token' => (string) Str::uuid(),
@@ -50,10 +53,12 @@ class TrainingAttemptService
                 'started_at' => now(),
                 'lease_expires_at' => now()->addSeconds(max(1, $leaseSeconds)),
             ]);
-            $cycle->update(['status' => 'running', 'completed_at' => null, 'metadata' => [
+            $writes->save($cycle, ['status' => 'running', 'completed_at' => null, 'metadata' => [
                 ...(array) $cycle->metadata, 'stage' => 'python_training', 'attempt_id' => $attempt->id,
                 'model_run_id' => $attempt->python_run_id,
             ]]);
+
+            $writes->verify();
 
             return [$attempt, null];
         });
@@ -106,6 +111,7 @@ class TrainingAttemptService
         $nflPdo = $boundedNfl ? $connection->getPdo() : null;
 
         return $connection->transaction(function () use ($owner, $outputHash, $persist, $sourceProof, $boundedNfl, $connection, $nflPdo): array {
+            $writes = new TrainingPersistenceBatch($connection);
             if ($boundedNfl) {
                 $this->assertPreparedNflTarget($connection, $nflPdo);
             }
@@ -139,7 +145,7 @@ class TrainingAttemptService
                 $this->assertPreparedNflTarget($connection, $nflPdo);
                 NflTabularJsonBudget::inspect(json_encode($result, JSON_THROW_ON_ERROR), 2097152, 50000);
             }
-            $attempt->update(['status' => 'succeeded', 'output_hash' => $outputHash, 'result' => $result, 'completed_at' => now()]);
+            $writes->save($attempt, ['status' => 'succeeded', 'output_hash' => $outputHash, 'result' => $result, 'completed_at' => now()]);
             if ($boundedNfl) {
                 $this->assertPreparedNflTarget($connection, $nflPdo);
             }
@@ -151,7 +157,7 @@ class TrainingAttemptService
                 $this->assertPreparedNflTarget($connection, $nflPdo);
                 NflTabularJsonBudget::inspect(json_encode($metadata, JSON_THROW_ON_ERROR), 2097152, 50000);
             }
-            $cycle->update(['status' => 'completed', 'completed_at' => now(), 'metadata' => $metadata]);
+            $writes->save($cycle, ['status' => 'completed', 'completed_at' => now(), 'metadata' => $metadata]);
             if ($boundedNfl) {
                 $this->assertPreparedNflTarget($connection, $nflPdo);
             }
@@ -159,6 +165,8 @@ class TrainingAttemptService
             if ($sourceProof !== null) {
                 $this->assertMlbOwned($owner, $sourceProof);
             }
+
+            $writes->verify();
 
             return $result;
         });
@@ -186,6 +194,7 @@ class TrainingAttemptService
     public function fail(ModelTrainingAttempt $owner, Throwable $error, ?string $failedStage = null): bool
     {
         return DB::transaction(function () use ($owner, $error, $failedStage): bool {
+            $writes = new TrainingPersistenceBatch(DB::connection());
             $cycle = ModelRun::query()->lockForUpdate()->findOrFail($owner->cycle_run_id);
             $latest = $this->latest($owner->cycle_run_id);
             if ($latest?->id !== $owner->id || ! hash_equals($latest->owner_token, $owner->owner_token)
@@ -193,11 +202,13 @@ class TrainingAttemptService
                 return false;
             }
             $message = Str::limit($error->getMessage(), 8000, '');
-            $latest->update(['status' => 'failed', 'completed_at' => now(), 'failure_message' => $message]);
-            $cycle->update(['status' => 'failed', 'completed_at' => now(), 'metadata' => [
+            $writes->save($latest, ['status' => 'failed', 'completed_at' => now(), 'failure_message' => $message]);
+            $writes->save($cycle, ['status' => 'failed', 'completed_at' => now(), 'metadata' => [
                 ...(array) $cycle->metadata, 'failed_stage' => $failedStage ?? data_get($cycle->metadata, 'stage'),
                 'stage' => 'failed', 'exception' => $error::class, 'error' => $message,
             ]]);
+
+            $writes->verify();
 
             return true;
         });

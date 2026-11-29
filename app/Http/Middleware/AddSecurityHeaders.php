@@ -10,9 +10,14 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AddSecurityHeaders
 {
+    public const NONCE_ATTRIBUTE = 'picksports.sensitive_csp_nonce';
+
     public function handle(Request $request, Closure $next): Response
     {
         $sensitive = ! $request->is('api/*') && SensitiveDocument::matches($request);
+        // Request state only: no singleton/static Vite nonce survives a long-lived worker.
+        $nonce = $sensitive ? base64_encode(random_bytes(32)) : null;
+        $request->attributes->set(self::NONCE_ATTRIBUTE, $nonce);
         /** @var Response $response */
         $response = $sensitive && $request->isMethod('GET') && $request->header('X-Inertia')
             ? Inertia::location($request->fullUrl())
@@ -55,6 +60,20 @@ class AddSecurityHeaders
             ...$cspDirectives,
         ]);
         $response->headers->set('Content-Security-Policy-Report-Only', $cspReportOnly);
+
+        if ($sensitive && str_contains((string) $response->headers->get('Content-Type'), 'text/html')) {
+            $response->headers->set('Content-Security-Policy', implode('; ', [
+                "default-src 'self'", "base-uri 'self'", "object-src 'none'", "frame-ancestors 'self'",
+                "form-action 'self'", "frame-src 'self'", "script-src 'self' 'nonce-{$nonce}'",
+                "script-src-elem 'self' 'nonce-{$nonce}'", "script-src-attr 'none'",
+                // Vue/Reka use dynamic style attributes; this does not relax script execution.
+                "style-src 'self' 'unsafe-inline' https://fonts.bunny.net",
+                "style-src-elem 'self' 'unsafe-inline' https://fonts.bunny.net",
+                "font-src 'self' data: https://fonts.bunny.net https://cdn.jsdelivr.net/fontsource/fonts/instrument-sans@5.3.0/",
+                "img-src 'self' data: https:", "connect-src 'self'", "manifest-src 'self'",
+                "worker-src 'self' blob:", 'report-to csp',
+            ]));
+        }
 
         // Start in report-only mode first to avoid breaking third-party assets unexpectedly.
         $response->headers->set('Integrity-Policy-Report-Only', 'blocked-destinations=(script), endpoints=(integrity)');

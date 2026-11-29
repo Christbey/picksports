@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -22,9 +23,20 @@ class WorkerTests(unittest.TestCase):
         for sport in ("nfl", "mlb"):
             pipeline = ROOT / f"ml/{sport}/src/picksports_{sport}_ml/pipeline.py"
             function = next(node for node in ast.parse(pipeline.read_text()).body if isinstance(node, ast.FunctionDef) and node.name == "_source_hash")
-            scope = {"Path": Path, "hashlib": hashlib, "__file__": str(pipeline)}
-            exec(compile(ast.Module(body=[function], type_ignores=[]), str(pipeline), "exec"), scope)
-            self.assertEqual(scope["_source_hash"](), worker.source_hash(ROOT / "ml" / sport, sport))
+            package_name = f"picksports_{sport}_ml"
+            package_spec = importlib.util.spec_from_file_location(
+                package_name, pipeline.parent / "__init__.py",
+                submodule_search_locations=[str(pipeline.parent)],
+            )
+            package = importlib.util.module_from_spec(package_spec)
+            scope = {"Path": Path, "hashlib": hashlib, "__file__": str(pipeline),
+                     "__name__": package_name + ".pipeline", "__package__": package_name}
+            with patch.dict(sys.modules, {package_name: package}), patch.dict(
+                os.environ, {"PICKSPORTS_ML_RELEASE_ROOT": str(ROOT)},
+            ):
+                package_spec.loader.exec_module(package)
+                exec(compile(ast.Module(body=[function], type_ignores=[]), str(pipeline), "exec"), scope)
+                self.assertEqual(scope["_source_hash"](), worker.source_hash(ROOT / "ml" / sport, sport))
 
     def test_rejects_http_and_credential_bearing_origins(self):
         with tempfile.TemporaryDirectory() as directory:

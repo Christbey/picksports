@@ -1,11 +1,13 @@
 <?php
 
+use App\Actions\CFB\CalculateElo;
 use App\Application\Predictions\Data\CalculationReleaseData;
 use App\Models\CFB\Game;
 use App\Models\CFB\Player;
 use App\Models\CFB\PlayerInjury;
 use App\Models\CFB\PlayerStat;
 use App\Models\CFB\Team;
+use App\Models\CFB\TeamSeasonAffiliation;
 use App\Models\SportEvent;
 use App\Services\CFB\CfbPlayerEvidenceService;
 use App\Services\CFB\Predictions\CfbCalculationReleaseDefinition;
@@ -22,12 +24,18 @@ beforeEach(function () {
 
 function cfbTimestampedPasser(): array
 {
-    $team = Team::factory()->create();
-    $opponent = Team::factory()->create();
+    $team = Team::factory()->create(['division' => 'FBS']);
+    $opponent = Team::factory()->create(['division' => 'FBS']);
+    foreach ([$team, $opponent] as $participant) {
+        TeamSeasonAffiliation::create(['team_id' => $participant->id, 'season' => 2026,
+            'subdivision' => 'FBS', 'conference' => 'Synthetic', 'source' => 'synthetic_player_evidence']);
+    }
     $player = Player::factory()->create(['team_id' => $team->id, 'espn_id' => 'observed-qb', 'full_name' => 'Observed QB', 'position' => 'QB']);
     $past = Game::factory()->create(['home_team_id' => $team->id, 'away_team_id' => $opponent->id,
         'season' => 2026, 'season_type' => '2', 'game_date' => '2026-10-17', 'game_time' => '11:00:00',
-        'status' => 'STATUS_FINAL']);
+        'status' => 'STATUS_SCHEDULED', 'home_score' => 21, 'away_score' => 14]);
+    $past = ObservedCfbGameFixture::observe($past, '2026-10-17T11:00:00Z');
+    $past->update(['status' => 'STATUS_FINAL']);
     $stat = PlayerStat::factory()->create(['player_id' => $player->id, 'team_id' => $team->id, 'game_id' => $past->id,
         'passing_attempts' => 30, 'created_at' => '2026-10-18 10:00:00', 'updated_at' => '2026-10-18 10:00:00']);
     $target = Game::factory()->create(['home_team_id' => $team->id, 'away_team_id' => $opponent->id,
@@ -91,6 +99,7 @@ it('retains overtime game history but excludes source games dated after capture'
 
 it('passes snapshot capture through the builder even if a report arrives while the snapshot is being built', function () {
     $f = cfbTimestampedPasser();
+    expect(app(CalculateElo::class)->execute($f['past']->fresh())['skipped'])->toBeFalse();
     $event = SportEvent::factory()->create(['sport' => 'cfb', 'season' => 2026,
         'starts_at' => now()->addDays(3)]);
     $f['target']->update(['sport_event_id' => $event->id]);

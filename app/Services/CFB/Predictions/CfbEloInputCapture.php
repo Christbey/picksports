@@ -97,21 +97,21 @@ final class CfbEloInputCapture
             $calculator->requireLineageSources($sources, $planned, $worldTeams, inputTargetId: (int) $game->id);
             $game->setRelation('homeTeam', $teams->get($game->home_team_id));
             $game->setRelation('awayTeam', $teams->get($game->away_team_id));
-            $this->owner = new \stdClass;
-            $this->connection = $connection;
-            $this->pdo = $pdo;
-            $this->game = $game;
-            $this->identity = array_intersect_key($game->getAttributes(), array_flip(['id', 'season', 'season_type', 'week', 'sport_event_id', 'espn_event_id', 'kickoff_observation', 'neutral_site', 'home_team_id', 'away_team_id', 'home_score', 'away_score', 'game_date', 'game_time', 'status',
-                'venue_name', 'venue_city', 'venue_state', 'conference_game', 'postseason_round',
-                'odds_api_event_id', 'odds_updated_at', 'odds_data']));
-            $this->teams = $teams->all();
-            $this->sourceGames = $sources->all();
-            $this->ratings = $teams->map(fn ($team) => $team->getRawOriginal('elo_rating'))->all();
-            $this->configurationHash = $this->configuration();
-            $this->proof = ['policy' => 'cfb-owned-ancestor-input-cohort-v1', 'game_id' => (int) $game->getKey(),
-                'configuration_hash' => $this->configurationHash, 'history_rows' => count($planned), 'source_games' => $sources->count(),
-                'source_set_hash' => hash('sha256', json_encode($sources->map(fn ($source) => $source->getAttributes())->all(), JSON_THROW_ON_ERROR))];
             try {
+                $this->owner = new \stdClass;
+                $this->connection = $connection;
+                $this->pdo = $pdo;
+                $this->game = $game;
+                $this->identity = array_intersect_key($game->getAttributes(), array_flip(['id', 'season', 'season_type', 'week', 'sport_event_id', 'espn_event_id', 'kickoff_observation', 'neutral_site', 'home_team_id', 'away_team_id', 'home_score', 'away_score', 'game_date', 'game_time', 'status',
+                    'venue_name', 'venue_city', 'venue_state', 'conference_game', 'postseason_round',
+                    'odds_api_event_id', 'odds_updated_at', 'odds_data']));
+                $this->teams = $teams->all();
+                $this->sourceGames = $sources->all();
+                $this->ratings = $teams->map(fn ($team) => $team->getRawOriginal('elo_rating'))->all();
+                $this->configurationHash = $this->configuration();
+                $this->proof = ['policy' => 'cfb-owned-ancestor-input-cohort-v1', 'game_id' => (int) $game->getKey(),
+                    'configuration_hash' => $this->configurationHash, 'history_rows' => count($planned), 'source_games' => $sources->count(),
+                    'source_set_hash' => hash('sha256', json_encode($sources->map(fn ($source) => $source->getAttributes())->all(), JSON_THROW_ON_ERROR))];
                 $this->assertOwner($this->owner);
                 $result = $callback($game, $this->owner);
                 $this->assertOwner($this->owner);

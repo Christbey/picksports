@@ -203,3 +203,26 @@ it('preserves native JSON object list and numeric types through legacy compactio
         ->and($snapshot->fresh()->getRawOriginal('model_metadata'))->toBe($json)
         ->and($storage->jsonSignature($snapshot->fresh()->getRawOriginal('model_metadata')))->toBe($before);
 });
+
+it('refuses configured above ceiling metadata before creating any payload and still admits a small payload', function () {
+    config(['snapshot-storage.maximum_json_bytes' => 16 * 1024 * 1024]);
+    $dispatcher = SnapshotMetadataPayload::getEventDispatcher();
+    SnapshotMetadataPayload::setEventDispatcher(clone $dispatcher);
+    $hits = 0;
+    try {
+        SnapshotMetadataPayload::creating(function () use (&$hits): void {
+            $hits++;
+        });
+        $storage = app(SnapshotMetadataStorage::class);
+        expect(fn () => $storage->store(['oversized' => str_repeat('x', 8 * 1024 * 1024)]))
+            ->toThrow(RuntimeException::class)
+            ->and($hits)->toBe(0)
+            ->and(SnapshotMetadataPayload::query()->count())->toBe(0);
+        $reference = $storage->store(['small' => true]);
+        expect($storage->resolve(json_encode($reference, JSON_THROW_ON_ERROR)))->toBe(['small' => true])
+            ->and($hits)->toBe(1)
+            ->and(SnapshotMetadataPayload::query()->count())->toBe(1);
+    } finally {
+        SnapshotMetadataPayload::setEventDispatcher($dispatcher);
+    }
+});

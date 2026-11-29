@@ -40,7 +40,7 @@ class EloEligibilityPolicy
             'final_statuses' => GameData::finalStatuses(), 'unknown_final_type' => 'blocks', 'isolation' => 'mysql_repeatable_read_or_sqlite_serialized',
             'sql_clock' => EloSqlClockPolicy::policy(),
             'legacy_clock_binding' => ['timezone' => config('app.timezone'), 'carrier' => 'same_utc_second_or_refuse', 'capture_evidence' => 'exact_utc_metadata_legacy_seconds_columns'],
-            'incomplete_final_facts' => 'blocks', 'resource_preflight' => 'scalar_current_locks_before_value_materialization', 'mutable_legacy_opener_inference' => 'not_used', 'limits' => self::LIMITS, 'dependency_graph' => EloDependencyGraph::policy(),
+            'incomplete_final_facts' => 'blocks', 'resource_preflight' => 'scalar_current_locks_before_value_materialization', 'mutable_legacy_opener_inference' => 'not_used', 'limits' => self::LIMITS, 'persistence_acknowledgement' => EloPersistenceBatch::LIMITS, 'dependency_graph' => EloDependencyGraph::policy(),
             ...($sport === 'nfl' ? ['imported_clock' => EloSourceContext::NFL_IMPORT_CLOCK_POLICY] : []),
             ...($sport === 'mlb' ? ['source_clock' => EloSourceContext::MLB_CLOCK_POLICY] : [])];
     }

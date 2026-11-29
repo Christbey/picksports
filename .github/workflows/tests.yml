@@ -59,7 +59,7 @@ jobs:
               --testsuite="MySQL integration" tests/Integration/MySql/FpiSeasonAcquisitionConcurrencyTest.php tests/Integration/MySql/GenericShadowPersistenceNativeTest.php tests/Integration/MySql/NflUnknownKickoffSchemaTest.php tests/Integration/MySql/NativeCredentialEpochCurrentStateTest.php tests/Integration/MySql/MlbPeriodMaterializationLockOrderTest.php tests/Integration/MySql/SportEventIdentitySnapshotTest.php tests/Integration/MySql/TeamSeasonPhaseIntegrityTest.php
           - lane: 3
             selection: >-
-              --testsuite="MySQL integration" tests/Integration/MySql/EloTransitiveDependencySnapshotTest.php tests/Integration/MySql/FuturesSnapshotIndexRepairTest.php tests/Integration/MySql/ImmutableCoreCurrentStateTest.php tests/Integration/MySql/PasskeyCredentialSchemaTest.php tests/Integration/MySql/PlayIdentityConcurrencyTest.php tests/Integration/MySql/NativePushRegistrationSnapshotTest.php tests/Integration/MySql/StartingPitcherForecastCurrentStateTest.php tests/Feature/CBB/RosterObservationImmutabilityBoundaryTest.php
+              --testsuite="MySQL integration" tests/Integration/MySql/EloTransitiveDependencySnapshotTest.php tests/Integration/MySql/FuturesSnapshotIndexRepairTest.php tests/Integration/MySql/ImmutableCoreCurrentStateTest.php tests/Integration/MySql/PasskeyCredentialSchemaTest.php tests/Integration/MySql/PlayIdentityConcurrencyTest.php tests/Integration/MySql/NativePushRegistrationSnapshotTest.php tests/Integration/MySql/StartingPitcherForecastCurrentStateTest.php tests/Feature/CBB/RosterObservationImmutabilityBoundaryTest.php tests/Integration/MySql/CfbGlobalSourceFenceTest.php tests/Integration/MySql/CfbEloObservationReceiptUpgradeTest.php
           - lane: 4
             selection: >-
               --testsuite="MySQL integration" tests/Integration/MySql/MlbExistingArtifactStorageTest.php tests/Integration/MySql/CbbCurrentEpaSourceTest.php tests/Integration/MySql/DatasetP2NativeBoundaryTest.php tests/Integration/MySql/AiDailyCommandAcknowledgementNativeTest.php tests/Integration/MySql/CfbSourceAssessmentSnapshotTest.php tests/Integration/MySql/PublicationEffectCurrentStateTest.php tests/Integration/MySql/SubmissionPageUrlCapacityTest.php tests/Integration/MySql/IndexAuditMetadataTest.php tests/Integration/MySql/AiTelemetryEngineBoundaryTest.php
@@ -145,6 +145,8 @@ jobs:
             SELECT @@GLOBAL.time_zone AS fixture_previous_global_time_zone;
             SET GLOBAL time_zone = '+00:00';
             SELECT @@GLOBAL.time_zone AS fixture_required_global_time_zone;
+            SET GLOBAL lock_wait_timeout = 15;
+            SELECT @@GLOBAL.lock_wait_timeout AS fixture_metadata_lock_wait_timeout;
             GRANT SELECT ON performance_schema.events_transactions_current TO 'picksports_test'@'%';
             GRANT SELECT ON performance_schema.threads TO 'picksports_test'@'%';
             UPDATE performance_schema.setup_instruments SET ENABLED='YES', TIMED='YES' WHERE NAME='transaction';
@@ -492,9 +494,9 @@ jobs:
           diff --unified docs/openapi-v2.json /tmp/openapi-v2.json
 
   php-sqlite:
-    name: PHP 8.5 SQLite integration lane ${{ matrix.lane }}/7
+    name: PHP 8.5 SQLite integration lane ${{ matrix.lane }}/11
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -503,6 +505,14 @@ jobs:
             lane: 5
           - shard: 2
             lane: 6
+          - shard: 3
+            lane: 7
+          - shard: 4
+            lane: 8
+          - shard: 5
+            lane: 9
+          - shard: 6
+            lane: 10
     env:
       XDEBUG_MODE: 'off'
 
@@ -562,12 +572,12 @@ jobs:
         run: npm run build
 
       - name: Record shard test discovery
-        run: php vendor/bin/pest --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop --shard=${{ matrix.shard }}/2 --list-tests-xml=storage/framework/testing/planned-${{ matrix.lane }}.xml
+        run: php vendor/bin/pest --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop --shard=${{ matrix.shard }}/6 --list-tests-xml=storage/framework/testing/planned-${{ matrix.lane }}.xml
 
       - name: Tests
         env:
           PICKSPORTS_PHP_CI_EVENTS: storage/framework/testing/events-${{ matrix.lane }}.jsonl
-        run: composer test:ci -- --bootstrap=scripts/php-ci-bootstrap.php --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop --shard=${{ matrix.shard }}/2 --log-junit=storage/framework/testing/junit-${{ matrix.lane }}.xml --profile
+        run: composer test:ci -- --bootstrap=scripts/php-ci-bootstrap.php --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop --shard=${{ matrix.shard }}/6 --log-junit=storage/framework/testing/junit-${{ matrix.lane }}.xml --profile
 
       - name: Upload PHP test results
         if: always()
@@ -581,7 +591,7 @@ jobs:
           retention-days: 7
 
   php-isolated:
-    name: PHP 8.5 isolated interoperability lane 7
+    name: PHP 8.5 isolated interoperability lane 11
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 20
     env:
@@ -641,15 +651,15 @@ jobs:
         run: >-
           php -d memory_limit=128M vendor/bin/pest
           tests/Feature/CFB/CfbSignalArtifactRecoveryTest.php tests/Integration/SQLite/NflNumericBundleTest.php
-          --group=ci-isolated-interop --list-tests-xml=storage/framework/testing/planned-7.xml
+          --group=ci-isolated-interop --list-tests-xml=storage/framework/testing/planned-11.xml
       - name: Execute only the four isolated contracts
         env:
-          PICKSPORTS_PHP_CI_EVENTS: storage/framework/testing/events-7.jsonl
+          PICKSPORTS_PHP_CI_EVENTS: storage/framework/testing/events-11.jsonl
         run: >-
           php -d memory_limit=128M vendor/bin/pest
           tests/Feature/CFB/CfbSignalArtifactRecoveryTest.php tests/Integration/SQLite/NflNumericBundleTest.php
           --group=ci-isolated-interop --bootstrap=scripts/php-ci-bootstrap.php
-          --log-junit=storage/framework/testing/junit-7.xml --compact --display-skipped
+          --log-junit=storage/framework/testing/junit-11.xml --compact --display-skipped
       - name: Qualify complete owned PBS runtime relocation
         run: >-
           python -I -B scripts/qualify-owned-ml-relocation.py
@@ -668,10 +678,13 @@ jobs:
         run: |
           python - <<'PYTHON'
           import xml.etree.ElementTree as E
-          old = E.parse('storage/framework/testing/junit-7.xml').getroot()
+          old = E.parse('storage/framework/testing/junit-11.xml').getroot()
           new = E.parse('storage/framework/testing/owned-prefix-junit.xml').getroot()
-          cases = lambda root: [(x.get('classname'), x.get('name')) for x in root.findall('.//testcase')]
-          assert len(cases(new)) == 4 and sorted(cases(new)) == sorted(cases(old))
+          cases = lambda root: [(x.get('class'), x.get('name')) for x in root.findall('.//testcase')]
+          before, after = cases(old), cases(new)
+          assert all(isinstance(value, str) and value for pair in before + after for value in pair)
+          assert len(before) == len(set(before)) == len(after) == len(set(after)) == 4
+          assert sorted(after) == sorted(before)
           assert not any(new.findall('.//' + tag) for tag in ['failure', 'error', 'skipped'])
           PYTHON
       - name: Upload scoped complete-prefix qualification proof
@@ -693,11 +706,11 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: php-ci-results-7
+          name: php-ci-results-11
           path: |
-            storage/framework/testing/planned-7.xml
-            storage/framework/testing/junit-7.xml
-            storage/framework/testing/events-7.jsonl
+            storage/framework/testing/planned-11.xml
+            storage/framework/testing/junit-11.xml
+            storage/framework/testing/events-11.jsonl
           if-no-files-found: error
           retention-days: 7
 
@@ -723,7 +736,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          python scripts/verify-php-ci-results.py php-ci-results --shards=7 | tee -a "$GITHUB_STEP_SUMMARY"
+          python scripts/verify-php-ci-results.py php-ci-results --shards=11 | tee -a "$GITHUB_STEP_SUMMARY"
           test '${{ needs.php.result }}' = 'success'
           test '${{ needs.php-sqlite.result }}' = 'success'
           test '${{ needs.php-isolated.result }}' = 'success'

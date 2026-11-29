@@ -2,6 +2,7 @@
 
 namespace App\Models\CFB;
 
+use App\Casts\UtcEloDateTime;
 use Database\Factories\CfbEloRatingFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -29,6 +30,8 @@ class EloRating extends Model
         'season_initialization_id',
         'rebuilt_at',
         'active_slot',
+        'recorded_at_utc',
+        'receipt_hash',
     ];
 
     protected static function booted(): void
@@ -40,6 +43,7 @@ class EloRating extends Model
     {
         return [
             'date' => 'date',
+            'recorded_at_utc' => UtcEloDateTime::class,
             'rebuilt_at' => 'datetime',
             'elo_before' => 'decimal:2',
             'elo_rating' => 'decimal:1',

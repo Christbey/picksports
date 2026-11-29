@@ -83,6 +83,10 @@ class GeneratePrediction extends AbstractPredictionGenerator
             return null;
         }
 
+        if ($game->getConnection()->transactionLevel() !== 0 || $game->getConnection()->getPdo()->inTransaction()) {
+            throw new EloAdmissionRefused('mlb_input_requires_standalone_capture_before_any_source_lock', [], []);
+        }
+
         if (app(EloAdmissionMode::class)->managed('mlb', $game->getConnection())) {
             throw new EloAdmissionRefused('typed_mlb_input_admission_required', [], []);
         }

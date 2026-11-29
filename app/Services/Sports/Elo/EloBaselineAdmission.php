@@ -47,6 +47,9 @@ class EloBaselineAdmission
             throw new InvalidArgumentException('Apply requires an exact fingerprint and bounded review reference.');
         }
         $connection = $this->connection($definition, $connectionName);
+        if ($connection->transactionLevel() !== 0 || $connection->getPdo()->inTransaction()) {
+            throw new RuntimeException('Elo baseline apply requires a standalone transaction entry before any gate or source lock.');
+        }
         $clock = app(EloSqlClockPolicy::class)->capture($connection);
         $planned = $this->inspect($sport, $season, $type, $ids, $connection->getName());
         $this->assertReport($planned, $fingerprint);
@@ -54,6 +57,7 @@ class EloBaselineAdmission
         return $connection->transaction(function () use ($connection, $sport, $season, $type, $ids, $definition, $planned, $fingerprint, $reviewReference, $clock): array {
             app(EloSqlClockPolicy::class)->assertUnchanged($clock, $connection);
             $name = $connection->getName();
+            app(EloWriterProtocol::class)->lockLeagueGate($connection, $sport);
             $gate = SportEloWriterGate::on($name)->whereKey($sport)->lockForUpdate()->firstOrFail();
             if (! $this->gateCoherent($gate, $definition)) {
                 throw new RuntimeException('Elo writer mode or drain evidence is incoherent for admission.');
@@ -67,6 +71,7 @@ class EloBaselineAdmission
             $current = $this->report($sport, $season, $type, $definition, $items, $connection, $target);
             $this->assertReport($current, $fingerprint);
             $receipts = [];
+            $persistence = new EloPersistenceBatch($connection);
             foreach ($items as $item) {
                 $identity = ['sport' => $sport, 'entity_type' => $type, 'entity_id' => $item['entity_id'],
                     'season' => $season, 'calculation_version' => $definition['version']];
@@ -89,10 +94,10 @@ class EloBaselineAdmission
                     'prior_rating' => null, 'regression_factor' => null, 'prior_effect_id' => null,
                     'source_history_table' => $item['evidence']['history_table'], 'source_history_id' => $item['evidence']['history']['id'] ?? null,
                     'source_fingerprint' => $item['source_fingerprint'], 'evidence' => $item['evidence'], 'review_reference' => $reviewReference];
-                $receipt = SportEloSeasonInitialization::on($name)->create([...$payload, 'receipt_hash' => $this->hasher->hash($payload),
+                $receipt = $persistence->create(SportEloSeasonInitialization::class, [...$payload, 'receipt_hash' => $this->hasher->hash($payload),
                     'observed_at' => now(), 'recorded_at' => now()]);
                 $game = $item['evidence']['game'];
-                SportEloEntityHead::on($name)->create([...array_intersect_key($identity, array_flip(['sport', 'entity_type', 'entity_id', 'season', 'calculation_version'])),
+                $persistence->create(SportEloEntityHead::class, [...array_intersect_key($identity, array_flip(['sport', 'entity_type', 'entity_id', 'season', 'calculation_version'])),
                     'initialization_id' => $receipt->id, 'configuration_hash' => $definition['configuration_hash'],
                     'rating' => $item['rating'], 'source_fingerprint' => $item['source_fingerprint'],
                     'last_game_id' => $game['id'] ?? null, 'last_played_at' => $game === null ? null
@@ -101,6 +106,8 @@ class EloBaselineAdmission
             }
 
             app(EloSqlClockPolicy::class)->assertUnchanged($clock, $connection);
+
+            $persistence->verify();
 
             return ['fingerprint' => $current['fingerprint'], 'receipt_ids' => $receipts, 'legacy_projections_changed' => false];
         }, 3);

@@ -30,7 +30,15 @@ class ApplyOffseasonRegressionCommand extends Command
             return self::FAILURE;
         }
         try {
+            $entry = (new Team)->getConnection();
+            if ($entry->transactionLevel() !== 0 || $entry->getPdo()->inTransaction()) {
+                throw new EloAdmissionRefused('legacy_regression_requires_standalone_entry', [], []);
+            }
             $coordinated = app(EloAdmissionMode::class)->managed('mlb', (new Team)->getConnection());
+        } catch (EloAdmissionRefused $exception) {
+            $this->error(json_encode($exception->context(), JSON_THROW_ON_ERROR));
+
+            return self::FAILURE;
         } catch (\RuntimeException) {
             $this->error('Durably admitted MLB Elo cannot fall back to disabled legacy regression.');
 

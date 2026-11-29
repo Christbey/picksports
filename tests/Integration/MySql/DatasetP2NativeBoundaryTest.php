@@ -10,20 +10,19 @@ use App\Services\MLB\MlbTrainingCompletion;
 use App\Services\Predictions\ModelRunRecorder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Env;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
+use Tests\StandaloneEloTestCase;
 use Tests\Support\EloClockFixture;
 use Tests\Support\ObservedMlbDatasetFixture;
 use Tests\Support\SyntheticMlbTabularBundleFixture;
 use Tests\Support\TestDatabaseSafety;
-use Tests\TestCase;
 
-uses(TestCase::class);
+uses(StandaloneEloTestCase::class);
 
 beforeEach(function () {
     TestDatabaseSafety::assertSafe(config()->all(), app()->configurationIsCached(), Env::get('PICKSPORTS_TEST_MYSQL_DATABASE'), Env::get('PICKSPORTS_TEST_MYSQL_SOCKET'));
@@ -32,7 +31,6 @@ beforeEach(function () {
     }
     $this->nativeDefault = DB::getDefaultConnection();
     $this->travelTo(Carbon::parse('2026-06-30T06:00:00Z'));
-    expect(Artisan::call('migrate:fresh', ['--force' => true]))->toBe(0);
     Http::preventStrayRequests();
     EloClockFixture::prepare();
     config(['database.connections.completion_peer' => config('database.connections.'.$this->nativeDefault)]);

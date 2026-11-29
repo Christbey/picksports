@@ -58,12 +58,13 @@ const live = computed(() =>
                 data-matchup-heading-part="kickoff"
                 class="max-w-full shrink-0 text-xs text-muted-foreground"
                 >{{
-                view.final
-                    ? 'Final'
-                    : live
-                      ? 'In progress'
-                      : kickoffLabel(prediction)
-            }}</span>
+                    view.final
+                        ? 'Final'
+                        : live
+                          ? 'In progress'
+                          : kickoffLabel(prediction)
+                }}</span
+            >
         </div>
         <div class="mt-3 grid grid-cols-2 gap-3">
             <div>

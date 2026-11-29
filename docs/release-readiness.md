@@ -4,7 +4,12 @@ This page describes the reviewed release candidate in [PR 198](https://github.co
 
 ## Concrete changes
 
-- Legacy Elo writers check current game/target identity, failed saves and stored receipts so partial rating/history publication is refused. CFB also checks its latest predecessor fingerprint. A new additive legacy rollover ledger prevents repeating the same recorded operation; it does not create managed or historical authority.
+- Forecast, snapshot, run and supporting evidence writers verify prepared row cohorts and transaction ownership through the final commit boundary. Changed PDOs, callback managers, earlier-row corruption and unresolved failed commits refuse publication; committed external effects and ambiguous network acknowledgments still require reconciliation.
+- Legacy Elo writes retain explicit unreceipted-history cutover refusals. Managed WNBA support uses its own protocol and disabled-by-default gate; neither a mutable team rating nor a migration invents historical authority. A possible empty-history/direct-writer chronology gap outside CFB remains under controlled investigation.
+- CFB publication checks bounded source and retained-row cohorts, target-aware predecessors, candidate projection and source digests. Prospective UTC observation receipts bind their facts; retained rows receive null receipts, and older model provenance is not silently upgraded. New calculation versions remain drafts without scientific approval.
+- Additive migrations introduce the disabled WNBA gate and nullable CFB receipt fields. The final populated synthetic upgrade and native concurrency profiles must pass on the actual candidate; no production schema change is claimed.
+- Matchup headers, labels and filters wrap under enlarged text. Fresh built-browser acceptance, exact date-control measurement and formatting checks remain required on the final source.
+- Training attempt/cycle transitions require checked acknowledgments and bounded stored postconditions so observer vetoes or callback corruption cannot silently split the pair.
 - NFL local/remote training completion and generic uploads prepare bounded storage work outside SQL, then recheck current attempt/cycle/credential/pointer ownership for the SQL commit. Per-preparation namespaces protect independent prepared NFL calls; object storage and SQL are not one atomic system, and objects are not globally immutable.
 - Signed legacy subscription events cannot reopen the same locally canceled subscription or complete a stale acknowledged checkout from that terminal ID. Ordinary scheduled resumption and a different subscription ID remain supported. Broader legacy ordering and historical repair are separate obligations.
 
@@ -12,9 +17,11 @@ See [legacy Elo operations](operations/legacy-elo-persistence.md), [CFB Elo](cfb
 
 ## Remaining operational gates — OPEN / NOT ACCEPTED
 
+Use the [release and recovery procedure](operations/production-release-procedure.md) to assemble the source-bound execution decision. It is preparation, not deployment authorization.
+
 | Gate | Owner | Closure required |
 | --- | --- | --- |
-| Staging | PickSports operator | Staging creation was explicitly declined; no staging deployment or runtime acceptance is claimed. Revisit only if the user changes that decision. |
+| Qualification environment | Engineering/release reviewer | Staging creation is excluded by the user. Use existing hosted isolated services and authorized read-only production observations; close the actual rollout, capacity and recovery gates below through concrete approved procedures. No staging deployment is claimed. |
 | Manual accessibility | Accessibility/release reviewer | Complete supported assistive-technology and native keyboard checks; [automated fixture scope](operations/accessibility-fixtures.md) is narrower. |
 | Capacity/SLO/headroom | PickSports operator | Verify current-target workload, latency, resource and storage headroom. Code quotas or a provider storage alert are not benchmarks. |
 | Populated upgrade and writer drain | Database/release reviewer | Qualify the final migration set against the actual populated baseline and coordinate old writers; earlier isolated schema results are dated evidence. |
@@ -24,6 +31,6 @@ See [legacy Elo operations](operations/legacy-elo-persistence.md), [CFB Elo](cfb
 
 ## Feature and compatibility obligations
 
-Report-only CSP is not enforced CSP. Long push endpoints remain bounded/unsupported where documented. [Token policy](operations/api-token-policy.md), [native session epochs](operations/native-device-sessions.md), [billing entitlement provenance](operations/billing-entitlements.md), and durable billing need compatible fleet, policy and historical-origin decisions; source defaults do not prove effective production flags. Representative non-basketball provider layouts/history and enabled legacy Elo chronology/correction limits also remain explicit obligations. They are not implicitly accepted deviations or silently closed by a green build.
+Sensitive account and billing HTML now uses request-bound enforced CSP; public pages retain report-only policy. Fresh built-browser verification remains required; see [browser security policy](operations/browser-security-policy.md). Long push endpoints remain bounded/unsupported where documented. [Token policy](operations/api-token-policy.md), [native session epochs](operations/native-device-sessions.md), [billing entitlement provenance](operations/billing-entitlements.md), and durable billing need compatible fleet, policy and historical-origin decisions; source defaults do not prove effective production flags. Representative non-basketball provider layouts/history and enabled legacy Elo chronology/correction limits also remain explicit obligations. They are not implicitly accepted deviations or silently closed by a green build.
 
 The full dated audit history is retained separately; it is not required to navigate this tracked release source.

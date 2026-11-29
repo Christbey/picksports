@@ -9,6 +9,8 @@ class SnapshotMetadataStorage
 {
     public const REFERENCE_PREFIX = 'picksports:snapshot-metadata:gzip-v1:';
 
+    private const MAXIMUM_JSON_BYTES = 8388608;
+
     /**
      * @param  array<array-key, mixed>|null  $metadata
      * @return array<array-key, mixed>|string|null
@@ -48,13 +50,15 @@ class SnapshotMetadataStorage
         }
 
         $hash = hash('sha256', $json);
-        $payload = SnapshotMetadataPayload::query()->firstOrCreate(['sha256' => $hash], [
+        $payload = SnapshotMetadataPayload::query()->select($this->boundedColumns(strlen($json)))->firstOrCreate(['sha256' => $hash], [
             'compressed_sha256' => hash('sha256', $compressed),
             'json_bytes' => strlen($json),
             'compressed_bytes' => strlen($compressed),
             'payload' => base64_encode($compressed),
         ]);
-        if ($this->decodeJson($payload) !== $json) {
+        $this->assertBoundedMarker($payload);
+        $payload = $this->boundedPayload($hash, strlen($json));
+        if ($payload === null || $this->decodeJson($payload, strlen($json)) !== $json) {
             throw new RuntimeException('Snapshot metadata failed exact read-back verification.');
         }
 
@@ -82,19 +86,19 @@ class SnapshotMetadataStorage
         return json_decode($this->originalJson($value, $loaded), true, 512, JSON_THROW_ON_ERROR);
     }
 
-    public function originalJson(string $reference, ?SnapshotMetadataPayload $loaded = null): string
+    public function originalJson(string $reference, ?SnapshotMetadataPayload $loaded = null, ?int $maximumBytes = null): string
     {
         if (! $this->isReference($reference)) {
             throw new RuntimeException('Unsupported snapshot metadata reference.');
         }
         $hash = substr($reference, strlen(self::REFERENCE_PREFIX));
         $payload = $loaded !== null && hash_equals($hash, $loaded->sha256)
-            ? $loaded : SnapshotMetadataPayload::query()->find($hash);
+            ? $loaded : $this->boundedPayload($hash, $maximumBytes);
         if ($payload === null) {
             throw new RuntimeException('Referenced snapshot metadata is missing.');
         }
 
-        return $this->decodeJson($payload);
+        return $this->decodeJson($payload, $maximumBytes);
     }
 
     public function jsonSignature(string $json): string
@@ -137,11 +141,81 @@ class SnapshotMetadataStorage
         return $json;
     }
 
-    private function decodeJson(SnapshotMetadataPayload $payload): string
+    /** Guard the payload in the final SQL SELECT, not only with an earlier byte probe. */
+    private function boundedColumns(?int $maximumBytes): array
     {
-        if ($payload->json_bytes < 1 || $payload->json_bytes > $this->limit()
-            || $payload->compressed_bytes < 1 || $payload->compressed_bytes > $this->limit() + 65536
-            || strlen($payload->payload) > (int) ceil(($this->limit() + 65536) / 3) * 4) {
+        $limit = $this->decodeLimit($maximumBytes);
+        $base64 = (int) ceil(($limit + 65536) / 3) * 4;
+        $connection = (new SnapshotMetadataPayload)->getConnection();
+        $grammar = $connection->getQueryGrammar();
+        $length = $connection->getDriverName() === 'sqlite' ? 'LENGTH(CAST(%s AS BLOB))' : 'OCTET_LENGTH(%s)';
+        $bounds = ['sha256' => 64, 'compressed_sha256' => 64, 'json_bytes' => 32, 'compressed_bytes' => 32, 'payload' => $base64];
+        $conditions = [];
+        foreach ($bounds as $field => $bytes) {
+            $column = $grammar->wrap($field);
+            $conditions[] = '('.$column.' IS NOT NULL AND '.sprintf($length, $column).' <= '.$bytes.')';
+        }
+        $conditions[] = $grammar->wrap('json_bytes').' BETWEEN 1 AND '.$limit;
+        $conditions[] = $grammar->wrap('compressed_bytes').' BETWEEN 1 AND '.($limit + 65536);
+        $valid = implode(' AND ', $conditions);
+        $columns = [];
+        foreach ($bounds as $field => $bytes) {
+            $column = $grammar->wrap($field);
+            $columns[] = $connection->raw('CASE WHEN '.$valid.' THEN '.$column.' ELSE NULL END AS '.$column);
+        }
+        $columns[] = $connection->raw('CASE WHEN '.$valid.' THEN 0 ELSE 1 END AS __metadata_payload_oversized');
+
+        return $columns;
+    }
+
+    private function boundedPayload(string $hash, ?int $maximumBytes): ?SnapshotMetadataPayload
+    {
+        $prototype = new SnapshotMetadataPayload;
+        $connection = $prototype->getConnection();
+        $pdo = $connection->getPdo();
+        $row = $connection->table($prototype->getTable())->useWritePdo()->where('sha256', $hash)
+            ->first($this->boundedColumns($maximumBytes));
+        if ($connection->getPdo() !== $pdo) {
+            throw new RuntimeException('Snapshot metadata owner PDO changed.');
+        }
+        if ($row === null) {
+            return null;
+        }
+        $prototype->setRawAttributes((array) $row, true);
+        $this->assertBoundedMarker($prototype);
+
+        return $prototype;
+    }
+
+    private function assertBoundedMarker(SnapshotMetadataPayload $payload): void
+    {
+        $raw = $payload->getAttributes();
+        // Newly created instances have no SQL marker; the following bounded raw read verifies their stored bytes.
+        if (array_key_exists('__metadata_payload_oversized', $raw)
+            && ! in_array($raw['__metadata_payload_oversized'], [0, '0'], true)) {
+            throw new RuntimeException('Snapshot metadata stored payload exceeds its byte budget.');
+        }
+    }
+
+    private function decodeLimit(?int $maximumBytes): int
+    {
+        if ($maximumBytes !== null && $maximumBytes < 1) {
+            throw new RuntimeException('Snapshot metadata decode ceiling is invalid.');
+        }
+
+        return min($this->limit(), $maximumBytes ?? self::MAXIMUM_JSON_BYTES);
+    }
+
+    private function decodeJson(SnapshotMetadataPayload $payload, ?int $maximumBytes = null): string
+    {
+        if ($maximumBytes !== null && $maximumBytes < 1) {
+            throw new RuntimeException('Snapshot metadata decode ceiling is invalid.');
+        }
+        $this->assertBoundedMarker($payload);
+        $limit = $this->decodeLimit($maximumBytes);
+        if ($payload->json_bytes < 1 || $payload->json_bytes > $limit
+            || $payload->compressed_bytes < 1 || $payload->compressed_bytes > $limit + 65536
+            || strlen($payload->payload) > (int) ceil(($limit + 65536) / 3) * 4) {
             throw new RuntimeException('Snapshot metadata size is invalid.');
         }
 
@@ -151,7 +225,7 @@ class SnapshotMetadataStorage
             throw new RuntimeException('Snapshot metadata compressed checksum mismatch.');
         }
 
-        $json = @gzdecode($compressed, $this->limit() + 1);
+        $json = @gzdecode($compressed, $limit + 1);
         if ($json === false || strlen($json) !== $payload->json_bytes
             || ! hash_equals($payload->sha256, hash('sha256', $json))) {
             throw new RuntimeException('Snapshot metadata JSON checksum mismatch.');
@@ -164,6 +238,6 @@ class SnapshotMetadataStorage
 
     private function limit(): int
     {
-        return max(1, (int) config('snapshot-storage.maximum_json_bytes', 8 * 1024 * 1024));
+        return min(self::MAXIMUM_JSON_BYTES, max(1, (int) config('snapshot-storage.maximum_json_bytes', self::MAXIMUM_JSON_BYTES)));
     }
 }

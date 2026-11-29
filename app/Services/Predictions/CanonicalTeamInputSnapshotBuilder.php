@@ -8,6 +8,7 @@ use App\Contracts\Predictions\EventInputSnapshotBuilder;
 use App\Exceptions\EloAdmissionRefused;
 use App\Exceptions\Predictions\PredictionLifecycleException;
 use App\Models\MLB\Game;
+use App\Models\SportEloWriterGate;
 use App\Models\SportEvent;
 use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\Elo\EloInputAdmission;
@@ -36,6 +37,10 @@ abstract class CanonicalTeamInputSnapshotBuilder implements EventInputSnapshotBu
     protected function withManagedClockCapture(SportEvent $event, Closure $capture): EventInputSnapshotData
     {
         $connection = $event->getConnection();
+        if (in_array($event->sport, SportEloWriterGate::SPORTS, true)
+            && ($connection->transactionLevel() !== 0 || $connection->getPdo()->inTransaction())) {
+            throw new EloAdmissionRefused('elo_input_requires_standalone_capture_before_any_source_lock', [], []);
+        }
         if (! app(EloAdmissionMode::class)->managed($event->sport, $connection)) {
             return $capture();
         }
@@ -71,6 +76,14 @@ abstract class CanonicalTeamInputSnapshotBuilder implements EventInputSnapshotBu
         }
     }
 
+    /** The default caller resolves its stored relation; owned cohorts may supply a stricter source. */
+    protected function snapshotGame(SportEvent $event): ?Model
+    {
+        $relation = $this->gameRelation();
+
+        return $event->{$relation}()->with(['homeTeam', 'awayTeam'])->first();
+    }
+
     private function buildSnapshot(SportEvent $event, CalculationReleaseData $release): EventInputSnapshotData
     {
         $sport = $this->sport();
@@ -79,8 +92,7 @@ abstract class CanonicalTeamInputSnapshotBuilder implements EventInputSnapshotBu
             throw new PredictionLifecycleException(strtoupper($sport).' snapshot builder received an incompatible event or release.');
         }
 
-        $relation = $this->gameRelation();
-        $game = $event->{$relation}()->with(['homeTeam', 'awayTeam'])->first();
+        $game = $this->snapshotGame($event);
         $gameClass = $this->gameModel();
 
         if (! $game instanceof $gameClass

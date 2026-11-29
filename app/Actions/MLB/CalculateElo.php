@@ -31,6 +31,11 @@ class CalculateElo extends AbstractEloCalculator
         if (! $game instanceof Game || $game->getTable() !== (new Game)->getTable() || $game->getKeyName() !== 'id') {
             throw new EloAdmissionRefused('legacy_game_target_mismatch', [], []);
         }
+        if ($game->exists && $game->getKey() !== null
+            && in_array($this->getSport(), ['nfl', 'nba', 'mlb', 'cbb', 'wcbb'], true)
+            && ($game->getConnection()->transactionLevel() !== 0 || $game->getConnection()->getPdo()->inTransaction())) {
+            throw new EloAdmissionRefused('elo_foreign_transaction_requires_standalone_entry', [], []);
+        }
         if (app(EloAdmissionMode::class)->managed('mlb', $game->getConnection())) {
             return app(EloCoordinatedWriter::class)->execute('mlb', $game, $this);
         }
@@ -131,7 +136,7 @@ class CalculateElo extends AbstractEloCalculator
                 throw new EloAdmissionRefused('legacy_pitcher_history_pair_invalid', [], []);
             }
             if (! $skipIfExists || ! $already) {
-                app(EloLegacyPersistence::class)->requireNotOlder($current, EloRating::class, $teams->keys()->all());
+                app(EloLegacyPersistence::class)->requireLegacyLineageAdmission($current, EloRating::class, $teams->keys()->all());
             }
             $result = $this->executeLegacyMlb($current, $skipIfExists);
             if ($current->getConnection() !== $connection || $connection->getPdo() !== $pdo) {

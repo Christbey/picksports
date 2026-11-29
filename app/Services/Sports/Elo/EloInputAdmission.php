@@ -4,6 +4,7 @@ namespace App\Services\Sports\Elo;
 
 use App\Casts\UtcEloDateTime;
 use App\Exceptions\EloAdmissionRefused;
+use App\Models\SportEloWriterGate;
 use App\Models\SportEvent;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use Carbon\CarbonImmutable;
@@ -18,7 +19,13 @@ class EloInputAdmission
 
     public function teams(string $sport, Model $caller, ?CarbonImmutable $expectedCutoff = null, ?SportEvent $expectedEvent = null): ?array
     {
+        if (! in_array($sport, SportEloWriterGate::SPORTS, true)) {
+            return null; // These sports have no managed gate or shared admission protocol.
+        }
         $connection = $caller->getConnection();
+        if ($connection->transactionLevel() !== 0 || $connection->getPdo()->inTransaction()) {
+            throw new EloAdmissionRefused('elo_input_requires_standalone_capture_before_any_source_lock', [], []);
+        }
         if (! $this->mode->managed($sport, $connection)) {
             return null;
         }

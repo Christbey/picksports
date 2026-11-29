@@ -2,13 +2,16 @@
 
 namespace App\Console\Commands\CFB;
 
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\CFB\Team;
 use App\Models\CFB\TeamSeasonAffiliation;
 use App\Models\CfbdTeamMapping;
 use App\Services\CollegeFootballData\CollegeFootballDataService;
+use App\Support\CfbAffiliationPersistenceBatch;
 use App\Support\CfbSeasonAffiliationResolver;
 use Illuminate\Console\Command;
 use Illuminate\Http\Client\RequestException;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 class SyncSeasonAffiliationsCommand extends Command
@@ -43,7 +46,12 @@ class SyncSeasonAffiliationsCommand extends Command
             return self::FAILURE;
         }
 
-        $teams = Team::query()->get();
+        $teams = Team::query()->orderBy('id')->limit(10001)->get();
+        if ($teams->count() > 10000) {
+            $this->error('CFB affiliation synchronization exceeds its reviewed team capacity; no changes made.');
+
+            return self::FAILURE;
+        }
         $byId = $teams->filter(fn (Team $team) => $team->cfbd_team_id !== null)->keyBy('cfbd_team_id');
         $names = [];
         foreach ($teams as $team) {
@@ -102,16 +110,50 @@ class SyncSeasonAffiliationsCommand extends Command
 
             return self::FAILURE;
         }
-        DB::transaction(function () use ($teams, $resolved, $matchedIds, $season, $resolver): void {
-            foreach ($teams as $team) {
-                if (isset($matchedIds[$team->id]) && (int) $team->cfbd_team_id !== $matchedIds[$team->id]) {
-                    $team->forceFill(['cfbd_team_id' => $matchedIds[$team->id]])->saveQuietly();
-                }
-                $resolver->ensureForSeason($team, $season, $resolved[$team->id] ?? [
-                    'subdivision' => 'NON_FBS', 'conference' => null, 'division' => null, 'source' => 'cfbd_fbs_membership',
-                ]);
+        if (DB::connection()->transactionLevel() !== 0 || DB::connection()->getPdo()->inTransaction()) {
+            throw new EloAdmissionRefused('cfb_affiliation_sync_requires_standalone_entry', [], []);
+        }
+        // Provider requests and identity matching are finished before taking the Elo gate or SQL locks.
+        Cache::lock('cfb-elo-integrity-write', 600)->block(15, fn () => DB::transaction(function () use ($teams, $resolved, $matchedIds, $season, $resolver): void {
+            $locked = Team::query()->orderBy('id')->lockForUpdate()->limit(10001)->get()->keyBy('id');
+            $affiliations = TeamSeasonAffiliation::query()->orderBy('id')->lockForUpdate()->limit(20001)->get(['id']);
+            if ($locked->count() > 10000 || $affiliations->count() > 20000
+                || $locked->keys()->all() !== $teams->pluck('id')->all()) {
+                throw new EloAdmissionRefused('cfb_affiliation_sync_world_changed_or_over_capacity', [], []);
             }
-        });
+            // Re-evaluate retained provider membership after acquiring the complete source locks.
+            if (TeamSeasonAffiliation::query()->where('season', $season)->where('source', 'cfbd_fbs_membership')
+                ->where('subdivision', 'FBS')->whereNotIn('team_id', array_keys($resolved))->lockForUpdate()->first(['id']) !== null) {
+                throw new EloAdmissionRefused('cfb_affiliation_sync_verified_membership_missing', [], []);
+            }
+            $plans = [];
+            foreach ($teams as $prior) {
+                $team = $locked->get($prior->id);
+                foreach (['cfbd_team_id', 'school', 'mascot', 'abbreviation'] as $field) {
+                    if ($team->getRawOriginal($field) !== $prior->getRawOriginal($field)) {
+                        throw new EloAdmissionRefused('cfb_affiliation_sync_identity_changed_requires_retry', [], []);
+                    }
+                }
+                $plans[$team->id] = [
+                    'team' => [
+                        'cfbd_team_id' => $matchedIds[$team->id] ?? $team->cfbd_team_id,
+                        'school' => $team->getRawOriginal('school'),
+                        'mascot' => $team->getRawOriginal('mascot'),
+                        'abbreviation' => $team->getRawOriginal('abbreviation'),
+                    ],
+                    'affiliation' => $resolved[$team->id] ?? [
+                        'subdivision' => 'NON_FBS', 'conference' => null, 'division' => null, 'source' => 'cfbd_fbs_membership',
+                    ],
+                ];
+            }
+            $batch = new CfbAffiliationPersistenceBatch(DB::connection());
+            foreach ($plans as $teamId => $plan) {
+                $team = $locked->get($teamId);
+                $batch->save($team, $plan['team'], quiet: true);
+                $resolver->ensureForSeason($team, $season, $plan['affiliation'], $batch);
+            }
+            $batch->verify();
+        }));
         $this->info(sprintf('Season %d: %d/%d provider FBS teams matched; %d other local teams explicitly excluded. No unknown membership remains.', $season, count($resolved), count($rows), $teams->count() - count($resolved)));
 
         return self::SUCCESS;

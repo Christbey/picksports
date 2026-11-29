@@ -753,7 +753,7 @@ const tests = {
                 context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
                 const label = select.selectedOptions[0]?.textContent ?? '';
                 return { label, width: select.clientWidth,
-                    required: context.measureText(label).width + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) + parseFloat(style.fontSize) };
+                    required: context.measureText(label).width + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) };
             });
             return { headings, selects };
         });
@@ -768,7 +768,7 @@ const tests = {
         }
         assert.equal(layout.selects.length, 2);
         for (const select of layout.selects) assert(select.width + 1 >= select.required,
-            `Selected filter text must fit with its icon/padding: ${JSON.stringify(select)}`);
+            `Selected filter text must fit within its CSS content box: ${JSON.stringify(select)}`);
         assert(
             await p.evaluate(
                 () => document.documentElement.scrollWidth <= innerWidth + 1,

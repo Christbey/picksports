@@ -4,6 +4,7 @@ namespace App\Services\Sports\Elo;
 
 use App\Actions\MLB\CalculateElo as MlbCalculator;
 use App\Actions\Sports\AbstractEloCalculator;
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\SportEloApplication;
 use App\Models\SportEloApplicationEffect;
 use App\Services\Predictions\CanonicalPayloadHasher;
@@ -26,10 +27,14 @@ class EloCoordinatedWriter
     {
         $definition = $this->registry->resolve($sport, 'team');
         $this->protocol->requireCapability($sport);
+        app(EloWriterCapabilities::class)->assertAdapter($sport, $caller, $calculator);
         if (! $caller->exists || get_class($caller) !== $definition['game_model']) {
             throw new RuntimeException('Elo publication requires a persisted game of the exact sport.');
         }
         $connection = $caller->getConnection();
+        if ($connection->transactionLevel() !== 0 || $connection->getPdo()->inTransaction()) {
+            throw new EloAdmissionRefused('elo_foreign_transaction_requires_standalone_entry', [], []);
+        }
 
         return $connection->transaction(function () use ($sport, $caller, $calculator, $definition, $connection): array {
             $this->protocol->lockGate($connection, $sport, $definition);
@@ -175,7 +180,8 @@ class EloCoordinatedWriter
                 'calculation_version' => $definition['version'], 'configuration_hash' => $definition['configuration_hash'],
                 'source_fingerprint' => $sourceHash, 'played_at' => $playedAt->format('Y-m-d H:i:s.u'),
                 'source_snapshot' => ['observed_source' => $source, 'result' => $result, 'expected_effects' => $expectedEffects]];
-            $application = SportEloApplication::on($name)->create([...$payload, 'receipt_hash' => $this->hasher->hash($payload), 'recorded_at' => now()]);
+            $persistence = new EloPersistenceBatch($connection);
+            $application = $persistence->create(SportEloApplication::class, [...$payload, 'receipt_hash' => $this->hasher->hash($payload), 'recorded_at' => now()]);
             foreach ($entities as $key => $item) {
                 [$after, $delta] = $outputs[$key];
                 $head = $item['head'];
@@ -186,18 +192,20 @@ class EloCoordinatedWriter
                 $expected = $expectedEffects[$key];
                 if ($item['type'] === 'pitcher') {
                     $history += ['team_id' => $item['team_id'], 'games_started' => $expected['games_started_after']];
-                } elseif ($sport === 'nfl') {
+                } elseif (in_array($sport, ['nfl', 'wnba'], true)) {
                     $history['week'] = $game->week;
                 }
-                $row = $historyModel::on($name)->create($history);
-                $effect = SportEloApplicationEffect::on($name)->create([...array_diff_key($expected, ['legacy_history_delta' => true]),
+                $row = $persistence->create($historyModel, $history);
+                $effect = $persistence->create(SportEloApplicationEffect::class, [...array_diff_key($expected, ['legacy_history_delta' => true]),
                     'application_id' => $application->id,
                     'evidence' => ['history_table' => $row->getTable(), 'history_id' => $row->id,
                         'legacy_history_delta' => $expected['legacy_history_delta']], 'recorded_at' => now()]);
-                $item['entity']->forceFill(['elo_rating' => $after])->save();
-                $head->forceFill(['last_effect_id' => $effect->id, 'rating' => $this->decimals->rating($after), 'source_fingerprint' => $sourceHash,
-                    'last_played_at' => $playedAt, 'last_game_id' => $game->id, 'generation' => $head->generation + 1])->save();
+                $persistence->save($item['entity'], ['elo_rating' => $after]);
+                $persistence->save($head, ['last_effect_id' => $effect->id, 'rating' => $this->decimals->rating($after), 'source_fingerprint' => $sourceHash,
+                    'last_played_at' => $playedAt, 'last_game_id' => $game->id, 'generation' => $head->generation + 1]);
             }
+
+            $persistence->verify();
 
             return $result;
         }, 3);

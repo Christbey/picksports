@@ -34,6 +34,9 @@ class EloLegacySeasonRollover
         $prototype = new $teamClass;
         $connection = $prototype->getConnection();
         $pdo = $connection->getPdo();
+        if ($connection->transactionLevel() !== 0 || $pdo->inTransaction()) {
+            throw new EloAdmissionRefused('legacy_rollover_requires_standalone_entry', [], []);
+        }
         $dateField = $sport === 'wcbb' ? 'game_date' : 'date';
         $configuration = $this->hasher->hash(['version' => self::VERSION, 'sport' => $sport, 'default' => $default,
             'factor' => $this->persistence->decimal($factor), 'history_date' => $dateField]);

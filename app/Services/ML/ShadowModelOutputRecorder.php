@@ -7,18 +7,26 @@ use App\Models\ModelRun;
 use App\Models\PredictionFeatureSnapshot;
 use App\Models\ShadowModelOutput;
 use App\Services\Predictions\ModelRunRecorder;
+use App\Services\Predictions\PredictionPersistenceChecks;
 use Illuminate\Support\Str;
 use RuntimeException;
 
 class ShadowModelOutputRecorder
 {
-    public function record(PredictionFeatureSnapshot $snapshot): ?ShadowModelOutput
+    public function record(PredictionFeatureSnapshot $snapshot, ?PredictionPersistenceChecks $checks = null): ?ShadowModelOutput
     {
         $owner = $this->currentSnapshotContext($snapshot);
         if ($owner === null) {
             return null;
         }
+        $checks ??= new PredictionPersistenceChecks($owner['connection'], $owner['pdo']);
+        $checks->assertOwner($owner['connection']);
         $shadow = (array) data_get($snapshot->model_metadata, 'shadow_inference', []);
+        // Producers select either one pin or the active challenger plus latest champion (at most two).
+        // Historical MLB bookkeeping remains read-only and retains its previous selection contract.
+        if (! $owner['mlb'] && is_array($shadow['cohort'] ?? null) && count($shadow['cohort']) > 2) {
+            throw new RuntimeException('Generic shadow recording exceeds its two-context producer contract.');
+        }
         $contexts = $this->shadowContexts($shadow);
 
         if ($contexts === []) {
@@ -48,7 +56,7 @@ class ShadowModelOutputRecorder
         $ids = array_values(array_unique($ids));
         sort($ids, SORT_STRING);
 
-        return $owner['connection']->transaction(function () use ($snapshot, $contexts, $owner, $ids): ?ShadowModelOutput {
+        return $checks->transaction(function (int $depth) use ($snapshot, $contexts, $owner, $ids, $checks): ?ShadowModelOutput {
             if (! $this->ownsCurrentConnection($snapshot, $owner)) {
                 throw new RuntimeException('Generic shadow recording connection changed before leaf admission.');
             }
@@ -64,8 +72,12 @@ class ShadowModelOutputRecorder
                 // All artifact leaves are planned and locked in UUID order, while
                 // processing below retains the caller's original context order.
                 foreach ($ids as $id) {
-                    $artifact = (new ModelArtifact)->setConnection($owner['connection']->getName())->newModelQuery()
-                        ->useWritePdo()->whereKey($id)->lockForUpdate()->first();
+                    $prototype = (new ModelArtifact)->setConnection($owner['connection']->getName());
+                    $artifact = $prototype->newModelQuery()->useWritePdo()->whereKey($id)->lockForUpdate()
+                        ->select($checks->existingSelection($prototype))->first();
+                    if ($artifact !== null) {
+                        $checks->assertHydrated($artifact);
+                    }
                     if (! $this->ownsCurrentConnection($snapshot, $owner)) {
                         throw new RuntimeException('Generic shadow recording lost its leaf connection.');
                     }
@@ -76,12 +88,20 @@ class ShadowModelOutputRecorder
             }
             $firstOutput = null;
             foreach ($contexts as $context) {
-                $output = $this->recordContext($snapshot, $context, $current);
+                $output = $this->recordContext($snapshot, $context, $current, $current['mlb'] ? $checks : $checks->context(), $depth);
                 $firstOutput ??= $output;
             }
             if (! $this->ownsCurrentConnection($snapshot, $owner)) {
                 throw new RuntimeException('Generic shadow recording connection changed during persistence.');
             }
+
+            // Keep the caller's actual object bound as well as the explicit stored-header frame.
+            $finalSnapshot = $this->currentSnapshotContext($snapshot, true);
+            if ($finalSnapshot === null || $finalSnapshot['connection'] !== $owner['connection']
+                || $finalSnapshot['pdo'] !== $owner['pdo']) {
+                throw new RuntimeException('Generic shadow recording changed its supplied snapshot identity.');
+            }
+            $checks->verify($depth);
 
             return $firstOutput;
         });
@@ -151,6 +171,8 @@ class ShadowModelOutputRecorder
         PredictionFeatureSnapshot $snapshot,
         array $context,
         array $owner,
+        PredictionPersistenceChecks $checks,
+        int $depth,
     ): ?ShadowModelOutput {
         $artifactId = $context['artifact_id'] ?? null;
         if (! is_string($artifactId)) {
@@ -175,8 +197,17 @@ class ShadowModelOutputRecorder
                 ->where('prediction_table', $owner['header']->prediction_table)
                 ->where('prediction_id', $owner['header']->prediction_id)->orderBy('id')->value('id');
 
-            return $row === null ? null : (new ShadowModelOutput)->setConnection($owner['connection']->getName())
-                ->newModelQuery()->useWritePdo()->find($row);
+            if ($row === null) {
+                return null;
+            }
+            $prototype = (new ShadowModelOutput)->setConnection($owner['connection']->getName());
+            $retained = $prototype->newModelQuery()->useWritePdo()
+                ->select($checks->existingSelection($prototype))->find($row);
+            if ($retained !== null) {
+                $checks->assertHydrated($retained);
+            }
+
+            return $retained;
         }
         $observations = $this->structuredObservations($context);
         if ($observations === []) {
@@ -192,17 +223,41 @@ class ShadowModelOutputRecorder
         if ($current === null || $current['mlb'] || $artifact->sport !== $current['header']->sport) {
             return null;
         }
-        $identity = $owner['connection']->table('model_artifacts')->useWritePdo()->where('id', $artifact->id)
-            ->select(['id', 'sport', 'model_type', 'training_run_id', 'status'])->lockForUpdate()->first();
-        if ($identity === null) {
-            return null;
-        }
-        foreach (['id', 'sport', 'model_type', 'training_run_id', 'status'] as $field) {
-            if ((string) $identity->{$field} !== (string) $artifact->getRawOriginal($field)) {
-                return null;
-            }
-        }
+        $snapshotFrame = $checks->plan(new PredictionFeatureSnapshot, [
+            'id' => $current['header']->id, 'sport' => $current['header']->sport,
+            'prediction_table' => $current['header']->prediction_table, 'prediction_id' => $current['header']->prediction_id,
+            'game_id' => $current['header']->game_id, 'model_run_id' => $current['header']->model_run_id,
+        ]);
+        // Fresh Eloquent instances may omit nullable database-default attributes.
+        // Verify this explicit bounded stored header without relaxing generic frame hydration.
+        $snapshotHeader = (new PredictionFeatureSnapshot)->setConnection($owner['connection']->getName());
+        $snapshotHeader->setRawAttributes([
+            'id' => $current['header']->id, 'sport' => $current['header']->sport,
+            'prediction_table' => $current['header']->prediction_table, 'prediction_id' => $current['header']->prediction_id,
+            'game_id' => $current['header']->game_id, 'model_run_id' => $current['header']->model_run_id,
+        ], true);
+        $snapshotHeader->exists = true;
+        $checks->watch($snapshotFrame, $snapshotHeader, $depth);
+        $artifactFrame = $checks->planExisting($artifact);
+        $checks->watch($artifactFrame, $artifact, $depth);
 
+        $trainingConfigHash = $context['config_hash'] ?? null;
+        if ($trainingConfigHash === null) {
+            // Only a descriptive scalar is needed; never lazy-load an unbounded training-run JSON body here.
+            // This read adds no TrainingRun-after-Artifact row lock or scientific/input authority.
+            $cast = $owner['connection']->getDriverName() === 'mysql' ? 'BINARY' : 'BLOB';
+            $length = 'LENGTH(CAST(config_hash AS '.$cast.'))';
+            $trainingHeader = $owner['connection']->table('model_runs')->useWritePdo()
+                ->where('id', $artifact->training_run_id)
+                ->selectRaw('CASE WHEN '.$length.' <= 64 THEN config_hash ELSE NULL END AS config_hash, CASE WHEN '.$length.' > 64 THEN 1 ELSE 0 END AS _config_oversized')->first();
+            if ($trainingHeader !== null && (int) $trainingHeader->_config_oversized !== 0) {
+                throw new RuntimeException('Generic shadow training configuration header exceeds its byte budget.');
+            }
+            $checks->assertDepth($depth);
+            $trainingConfigHash = $trainingHeader?->config_hash;
+        }
+        $stagedGeneratedAt = $snapshot->generated_at?->toImmutable();
+        $stagedFeatureHash = $snapshot->feature_hash;
         $inferenceRun = app(ModelRunRecorder::class)->forPrediction(
             sport: $snapshot->sport,
             modelVersion: $artifact->model_version,
@@ -215,84 +270,83 @@ class ShadowModelOutputRecorder
                     'artifact_hash' => $artifact->artifact_hash,
                 ],
             ],
+            checks: $checks,
         );
 
-        $firstOutput = null;
+        $plans = [];
         foreach ($observations as $marketType => $outputs) {
             $marketPromoted = $this->marketPromotedAtInference(
                 $artifact,
                 $context,
                 $marketType,
-                $snapshot->generated_at,
+                $stagedGeneratedAt,
             );
-            $existingId = ShadowModelOutput::query()->useWritePdo()
-                ->where('model_artifact_id', $artifact->id)->where('prediction_feature_snapshot_id', $snapshot->id)
-                ->where('market_type', $marketType)->value('id');
-            $output = ShadowModelOutput::query()->firstOrCreate(
-                [
-                    'model_artifact_id' => $artifact->id,
-                    'prediction_feature_snapshot_id' => $snapshot->id,
-                    'market_type' => $marketType,
+            $prototype = new ShadowModelOutput;
+            $identity = [
+                'model_artifact_id' => $artifact->id,
+                'prediction_feature_snapshot_id' => $snapshot->id,
+                'market_type' => $marketType,
+            ];
+            $attributes = [
+                'inference_run_id' => $inferenceRun->id,
+                'sport' => $snapshot->sport,
+                'game_table' => $snapshot->sport.'_games',
+                'game_id' => $snapshot->game_id,
+                'prediction_table' => $snapshot->prediction_table,
+                'prediction_id' => $snapshot->prediction_id,
+                'baseline_output' => $outputs['baseline'],
+                'challenger_output' => $outputs['challenger'],
+                'output_delta' => $outputs['delta'],
+                'status' => $marketPromoted ? 'promoted_shadow' : 'shadow',
+                'explanation' => [
+                    'artifact_id' => $artifact->id,
+                    'artifact_hash' => $context['artifact_hash'] ?? $artifact->artifact_hash,
+                    'artifact_status' => $artifact->status,
+                    'training_run_id' => $context['training_run_id'] ?? $artifact->training_run_id,
+                    'model_run_id' => $context['model_run_id'] ?? $inferenceRun->id,
+                    'config_hash' => $trainingConfigHash,
+                    'dataset_hash' => $context['dataset_hash'] ?? $artifact->dataset_hash,
+                    'feature_hash' => $context['feature_hash'] ?? $stagedFeatureHash,
+                    'market_promoted' => $marketPromoted,
+                    'market_promotion' => $context['market_promotion'] ?? null,
+                    'multi_market_contract' => isset($context['baseline_outputs'])
+                        && isset($context['challenger_outputs'])
+                        && is_array($context['market_promotion'] ?? null),
+                    'profile' => $context['profile'] ?? null,
+                    'baseline_outputs' => $context['baseline_outputs'] ?? null,
+                    'challenger_outputs' => $context['challenger_outputs'] ?? null,
+                    'public_output_changed' => false,
+                    'reason' => $context['reason'] ?? ($marketPromoted
+                        ? 'promoted_artifact_shadow_audit'
+                        : 'challenger_not_promoted'),
                 ],
-                [
-                    'inference_run_id' => $inferenceRun->id,
-                    'sport' => $snapshot->sport,
-                    'game_table' => $snapshot->sport.'_games',
-                    'game_id' => $snapshot->game_id,
-                    'prediction_table' => $snapshot->prediction_table,
-                    'prediction_id' => $snapshot->prediction_id,
-                    'baseline_output' => $outputs['baseline'],
-                    'challenger_output' => $outputs['challenger'],
-                    'output_delta' => $outputs['delta'],
-                    'status' => $marketPromoted ? 'promoted_shadow' : 'shadow',
-                    'explanation' => [
-                        'artifact_id' => $artifact->id,
-                        'artifact_hash' => $context['artifact_hash'] ?? $artifact->artifact_hash,
-                        'artifact_status' => $artifact->status,
-                        'training_run_id' => $context['training_run_id'] ?? $artifact->training_run_id,
-                        'model_run_id' => $context['model_run_id'] ?? $inferenceRun->id,
-                        'config_hash' => $context['config_hash'] ?? $artifact->trainingRun?->config_hash,
-                        'dataset_hash' => $context['dataset_hash'] ?? $artifact->dataset_hash,
-                        'feature_hash' => $context['feature_hash'] ?? $snapshot->feature_hash,
-                        'market_promoted' => $marketPromoted,
-                        'market_promotion' => $context['market_promotion'] ?? null,
-                        'multi_market_contract' => isset($context['baseline_outputs'])
-                            && isset($context['challenger_outputs'])
-                            && is_array($context['market_promotion'] ?? null),
-                        'profile' => $context['profile'] ?? null,
-                        'baseline_outputs' => $context['baseline_outputs'] ?? null,
-                        'challenger_outputs' => $context['challenger_outputs'] ?? null,
-                        'public_output_changed' => false,
-                        'reason' => $context['reason'] ?? ($marketPromoted
-                            ? 'promoted_artifact_shadow_audit'
-                            : 'challenger_not_promoted'),
-                    ],
-                    'generated_at' => $snapshot->generated_at,
-                ],
-            );
+                'generated_at' => $stagedGeneratedAt,
+            ];
+            $existing = $prototype->newQuery()->useWritePdo()->where($identity)
+                ->select($checks->existingSelection($prototype))->first();
+            if ($existing !== null) {
+                $checks->assertHydrated($existing);
+                foreach (['sport', 'game_id', 'prediction_table', 'prediction_id'] as $field) {
+                    if ((string) $existing->getRawOriginal($field) !== (string) $attributes[$field]) {
+                        throw new RuntimeException('Generic shadow output no longer has its persisted owner.');
+                    }
+                }
+                // An immutable existing observation is not a request to rewrite it with new inference inputs.
+                $frame = $checks->planExisting($existing);
+            } else {
+                $frame = $checks->plan($prototype, [...$identity, ...$attributes]);
+            }
+            $plans[] = compact('prototype', 'identity', 'attributes', 'existing', 'frame');
+        }
+        $firstOutput = null;
+        foreach ($plans as $plan) {
+            $output = $plan['existing'] ?? $plan['prototype']->newQuery()->useWritePdo()
+                ->select($checks->existingSelection($plan['prototype']))->firstOrCreate($plan['identity'], $plan['attributes']);
             if (! $output->exists || $output->getKey() === null) {
                 throw new RuntimeException('Generic shadow output persistence was cancelled.');
             }
-            $persisted = $owner['connection']->table('shadow_model_outputs')->useWritePdo()
-                ->where('id', $output->getKey())->where('model_artifact_id', $artifact->id)
-                ->where('prediction_feature_snapshot_id', $snapshot->id)->where('market_type', $marketType)
-                ->where('sport', $owner['header']->sport)->where('game_id', $owner['header']->game_id)
-                ->where('prediction_table', $owner['header']->prediction_table)->where('prediction_id', $owner['header']->prediction_id)
-                ->first(['id', 'inference_run_id', 'baseline_output', 'challenger_output', 'output_delta']);
-            if ($persisted === null) {
-                throw new RuntimeException('Generic shadow output no longer has its persisted owner.');
-            }
-            if ($existingId === null) {
-                if ($persisted->inference_run_id !== $inferenceRun->id) {
-                    throw new RuntimeException('Generic shadow output inference owner changed during persistence.');
-                }
-                foreach (['baseline_output' => 'baseline', 'challenger_output' => 'challenger', 'output_delta' => 'delta'] as $field => $key) {
-                    if (! is_numeric($persisted->$field) || ! is_finite((float) $persisted->$field)
-                        || (float) $persisted->$field !== $outputs[$key]) {
-                        throw new RuntimeException('Generic shadow output differs from its staged requested values.');
-                    }
-                }
-            }
+            $checks->assertHydrated($output);
+            $checks->watch($plan['frame'], $output, $depth);
             $firstOutput ??= $output;
         }
 

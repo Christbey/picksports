@@ -52,6 +52,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->scoped(\App\Services\CFB\Predictions\CfbEloInputCapture::class);
         $this->app->scoped(CbbScoreMarginRatings::class);
         $this->app->scoped(CbbRosterStrength::class);
         $this->app->when(SyncPlayers::class)

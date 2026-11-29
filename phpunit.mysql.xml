@@ -16,15 +16,28 @@
     </testsuite>
         <testsuite name="MySQL contracts">
             <!-- Legacy checked writes and rollback contracts also run against native storage. -->
-            <file>tests/Feature/Sports/LegacyEloAtomicityBoundaryTest.php</file>
-            <file>tests/Feature/MLB/LegacyMlbEloAtomicityBoundaryTest.php</file>
-            <file>tests/Feature/Sports/LegacyEloRolloverBoundaryTest.php</file>
-            <file>tests/Feature/Sports/LegacyEloCancelledWriteBoundaryTest.php</file>
-            <file>tests/Feature/Sports/LegacyEloCalendarIdentityBoundaryTest.php</file>
-            <file>tests/Feature/Sports/LegacyEloRolloverReceiptBoundaryTest.php</file>
-            <file>tests/Feature/MLB/LegacyEloPostseasonRepresentationTest.php</file>
-            <file>tests/Feature/MLB/LegacyMlbRegressionCapacityBoundaryTest.php</file>
-            <file>tests/Feature/Sports/EloForecastInputAdmissionTest.php</file>
+            <file>tests/Integration/SQLite/Predictions/NflPreparedPredictionPersistenceBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/Predictions/PreparedPredictionPersistenceBoundaryTest.php</file>
+            <file>tests/Feature/Predictions/SnapshotMetadataStorageTest.php</file>
+            <file>tests/Integration/SQLite/MLB/HistoricalTrainingCommandsTest.php</file>
+            <file>tests/Integration/SQLite/DepthChartLinkPersistenceBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/ShadowOutputCohortBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/SnapshotDepthShadowCohortBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/DepthChartLinkRetainedBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/DepthShadowTwoArtifactCapacityBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/CfbEloPersistenceCohortTest.php</file>
+            <file>tests/Integration/SQLite/CfbEloObservationClockTest.php</file>
+            <file>tests/Integration/SQLite/CfbUnrecordedPredecessorBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/CfbUnrecordedCaptureBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/LegacyEloAtomicityBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/LegacyMlbEloAtomicityBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/LegacyEloRolloverBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/LegacyEloCancelledWriteBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/LegacyEloCalendarIdentityBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/LegacyEloRolloverReceiptBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/LegacyEloPostseasonRepresentationTest.php</file>
+            <file>tests/Integration/SQLite/LegacyMlbRegressionCapacityBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/EloForecastInputAdmissionTest.php</file>
             <file>tests/Feature/AI/AiGenerationRecorderTest.php</file>
             <file>tests/Feature/AI/AiGenerationRecorderIntegrityTest.php</file>
             <file>tests/Feature/Predictions/ReviewSpendAdmissionIntegrityTest.php</file>
@@ -87,20 +100,31 @@
             <file>tests/Feature/NFL/SyncMatchupTrackingCommandTest.php</file>
             <file>tests/Feature/NFL/SyncMatchupPressureCommandTest.php</file>
             <file>tests/Feature/NFL/MatchupPublicationSafetyTest.php</file>
-            <file>tests/Feature/MLB/EloObservationAdmissionTest.php</file>
-            <file>tests/Feature/WNBA/HistoricalEloReplayIntegrityTest.php</file>
+            <file>tests/Integration/SQLite/EloObservationAdmissionTest.php</file>
+            <file>tests/Integration/SQLite/WNBA/HistoricalEloReplayIntegrityTest.php</file>
             <file>tests/Feature/ESPN/BasketballNeutralSiteProducerTest.php</file>
-            <file>tests/Feature/Sports/EloBaselineAdmissionTest.php</file>
+            <file>tests/Integration/SQLite/EloBaselineAdmissionTest.php</file>
+            <file>tests/Integration/SQLite/EloConcreteAdapterBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/EloManagedPersistenceBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/CBB/CbbPreparedPredictionBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/WnbaManagedEloLifecycleTest.php</file>
+            <file>tests/Integration/SQLite/LegacyEloChronologyCorrectionBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/CfbEloAncestorClockBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/CfbEloRecoveryPersistenceBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/CfbEloOwnedCaptureBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/CfbSourceWorldAdmissionTest.php</file>
+            <file>tests/Integration/SQLite/EloIntegrityTest.php</file>
+            <file>tests/Integration/SQLite/CFB/CfbPointInTimeEloTest.php</file>
             <file>tests/Feature/Sports/EloReceiptIntegrityTest.php</file>
-            <file>tests/Feature/Sports/EloCoordinatedWriterTest.php</file>
-            <file>tests/Feature/Sports/EloSeasonRolloverTest.php</file>
+            <file>tests/Integration/SQLite/EloCoordinatedWriterTest.php</file>
+            <file>tests/Integration/SQLite/EloSeasonRolloverTest.php</file>
             <file>tests/Feature/Predictions/ImmutableCoreMutationTest.php</file>
             <file>tests/Feature/CFB/CfbClosingMarketEvidenceTest.php</file>
             <file>tests/Feature/Auth/NativeCredentialEpochTest.php</file>
             <file>tests/Feature/Api/Auth/FiniteTokenPolicyTest.php</file>
             <file>tests/Feature/Notifications/AlertReservationPersistenceBoundaryTest.php</file>
             <file>tests/Feature/CBB/TournamentRepairPersistenceBoundaryTest.php</file>
-            <file>tests/Feature/MLB/MlbCanonicalCutoverTest.php</file>
+            <file>tests/Integration/SQLite/MLB/MlbCanonicalCutoverTest.php</file>
             <file>tests/Feature/Predictions/CalculationReleasePersistenceBoundaryTest.php</file>
             <file>tests/Feature/AssetMirrorPersistenceBoundaryTest.php</file>
             <file>tests/Feature/GroupUpdatePersistenceBoundaryTest.php</file>

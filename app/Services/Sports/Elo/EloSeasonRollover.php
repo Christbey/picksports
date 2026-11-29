@@ -2,6 +2,7 @@
 
 namespace App\Services\Sports\Elo;
 
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\SportEloSeasonInitialization;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use InvalidArgumentException;
@@ -46,6 +47,9 @@ class EloSeasonRollover
         ksort($normalized);
         $definition = $this->registry->resolve($sport, 'team');
         $connection = (new ($definition['entity_model']))->getConnection();
+        if ($connection->transactionLevel() !== 0 || $connection->getPdo()->inTransaction()) {
+            throw new EloAdmissionRefused('elo_rollover_requires_standalone_entry', [], []);
+        }
 
         return $connection->transaction(function () use ($sport, $season, $normalized, $definition, $connection, $apply, $expectedFingerprint): array {
             $this->protocol->lockGate($connection, $sport, $definition);
@@ -142,6 +146,7 @@ class EloSeasonRollover
             }
             $ids = [];
             $changed = 0;
+            $persistence = new EloPersistenceBatch($connection);
             foreach ($items as $item) {
                 if (isset($item['reuse'])) {
                     $ids[] = $item['reuse']->id;
@@ -165,19 +170,21 @@ class EloSeasonRollover
                     'prior_effect_id' => $head->last_effect_id, 'source_history_table' => null, 'source_history_id' => null,
                     'source_fingerprint' => $this->hasher->hash(['evidence' => $evidence, 'factor' => $item['factor']]),
                     'evidence' => $evidence, 'review_reference' => null];
-                $receipt = SportEloSeasonInitialization::on($name)->create([...$payload, 'receipt_hash' => $this->hasher->hash($payload),
+                $receipt = $persistence->create(SportEloSeasonInitialization::class, [...$payload, 'receipt_hash' => $this->hasher->hash($payload),
                     'observed_at' => now(), 'recorded_at' => now()]);
-                $item['entity']->forceFill(['elo_rating' => (float) $after])->save();
+                $persistence->save($item['entity'], ['elo_rating' => (float) $after]);
                 if ($sport === 'nfl' && $item['type'] === 'team') {
-                    $item['definition']['history_model']::on($name)->create(['team_id' => $item['entity']->id, 'game_id' => null,
+                    $persistence->create($item['definition']['history_model'], ['team_id' => $item['entity']->id, 'game_id' => null,
                         'season' => $season, 'week' => 0, 'date' => now()->toDateString(), 'elo_rating' => (float) $after,
                         'elo_change' => round((float) $after - (float) $head->rating, 1)]);
                 }
-                $head->forceFill(['initialization_id' => $receipt->id, 'last_effect_id' => null, 'season' => $season,
-                    'rating' => $after, 'source_fingerprint' => $payload['source_fingerprint'], 'generation' => $head->generation + 1])->save();
+                $persistence->save($head, ['initialization_id' => $receipt->id, 'last_effect_id' => null, 'season' => $season,
+                    'rating' => $after, 'source_fingerprint' => $payload['source_fingerprint'], 'generation' => $head->generation + 1]);
                 $ids[] = $receipt->id;
                 $changed++;
             }
+
+            $persistence->verify();
 
             return ['fingerprint' => $fingerprint, 'receipt_ids' => $ids, 'changed_entities' => $changed, 'reused_entities' => count($items) - $changed];
         }, 3);

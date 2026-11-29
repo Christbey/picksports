@@ -166,6 +166,11 @@ abstract class AbstractEloCalculator
                 throw new EloAdmissionRefused('legacy_game_target_mismatch', [], []);
             }
         }
+        if ($game->exists && $game->getKey() !== null
+            && in_array($this->getSport(), ['nfl', 'nba', 'mlb', 'cbb', 'wcbb'], true)
+            && ($game->getConnection()->transactionLevel() !== 0 || $game->getConnection()->getPdo()->inTransaction())) {
+            throw new EloAdmissionRefused('elo_foreign_transaction_requires_standalone_entry', [], []);
+        }
         if (app(EloAdmissionMode::class)->managed($this->getSport(), $game->getConnection())) {
             return app(EloCoordinatedWriter::class)->execute($this->getSport(), $game, $this);
         }
@@ -213,7 +218,7 @@ abstract class AbstractEloCalculator
             // Validate pair integrity even for an explicitly forced calculation.
             $already = $this->eloAlreadyCalculated($current, $current->homeTeam, $current->awayTeam);
             if (! $skipIfExists || ! $already) {
-                app(EloLegacyPersistence::class)->requireNotOlder($current, $this->getEloRatingModel(), $teams->keys()->all());
+                app(EloLegacyPersistence::class)->requireLegacyLineageAdmission($current, $this->getEloRatingModel(), $teams->keys()->all());
             }
             $result = $this->executeLegacy($current, $skipIfExists);
             if ($current->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
@@ -313,7 +318,13 @@ abstract class AbstractEloCalculator
             throw new EloAdmissionRefused('legacy_history_pair_invalid', [], []);
         }
 
-        return $rows->count() === 2;
+        if ($rows->count() === 2) {
+            throw new EloAdmissionRefused('legacy_unreceipted_history_requires_cutover', [], [], [
+                'game_id' => $game->getKey(), 'action' => 'Preview current state and obtain reviewed sport-specific baseline admission; do not reset or automatically replay legacy history.',
+            ]);
+        }
+
+        return false;
     }
 
     /**

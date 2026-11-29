@@ -3,6 +3,7 @@
 namespace App\Actions\CFB;
 
 use App\Actions\Sports\AbstractAmericanFootballPredictionGenerator;
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\CFB\EloRating;
 use App\Models\CFB\FpiRating;
 use App\Models\CFB\Game;
@@ -13,6 +14,7 @@ use App\Models\CFB\TeamMetric;
 use App\Services\CFB\CfbGameContextService;
 use App\Services\CFB\CfbMarketMovementSignalService;
 use App\Services\CFB\PlayerAvailabilityImpactService;
+use App\Services\CFB\Predictions\CfbEloInputCapture;
 use App\Support\CfbSeasonAffiliationResolver;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -52,6 +54,48 @@ class GeneratePrediction extends AbstractAmericanFootballPredictionGenerator
      * @var array<string, array<string, float|int>|null>
      */
     private array $specialTeamsRatingCache = [];
+
+    private ?object $eloCaptureOwner = null;
+
+    /** Explicit nested path: the original server-created capture owns the gate and PDO. */
+    /** @return array<string, mixed>|null */
+    public function preview(Game $game): ?array
+    {
+        return $this->makePredictionData($game);
+    }
+
+    public function previewCaptured(Game $game, object $owner): ?array
+    {
+        $previous = $this->eloCaptureOwner;
+        $this->eloCaptureOwner = $owner;
+        try {
+            return $this->preview($game);
+        } finally {
+            $this->eloCaptureOwner = $previous;
+        }
+    }
+
+    protected function makePredictionData(Model $game, bool $allowCompleted = false): ?array
+    {
+        if (! $game instanceof Game) {
+            throw new EloAdmissionRefused('cfb_input_game_type_mismatch', [], []);
+        }
+
+        if (! $allowCompleted && $game->status === 'STATUS_FINAL') {
+            return null;
+        }
+
+        return app(CfbEloInputCapture::class)->capture($game,
+            function ($current, object $owner) use ($allowCompleted) {
+                $data = parent::makePredictionData($current, $allowCompleted);
+                if ($data !== null) {
+                    $data['_snapshot']['model_metadata'] = [...(array) data_get($data, '_snapshot.model_metadata', []),
+                        'cfb_elo_input_capture' => app(CfbEloInputCapture::class)->metadata($owner)];
+                }
+
+                return $data;
+            }, $this->eloCaptureOwner);
+    }
 
     protected function calculatePredictedSpread(
         int $homeElo,

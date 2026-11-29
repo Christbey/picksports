@@ -206,7 +206,7 @@ it('preserves populated deployed history through every current migration without
         $this->assertNull(DB::table('personal_access_tokens')->where('id', $legacyTokenId)->value($column), 'Legacy token must not acquire policy provenance: '.$column);
     }
     $gates = DB::table('sport_elo_writer_gates')->orderBy('sport')->get();
-    $this->assertCount(5, $gates);
+    $this->assertSame(['cbb', 'mlb', 'nba', 'nfl', 'wcbb', 'wnba'], $gates->pluck('sport')->all());
     foreach ($gates as $gate) {
         $this->assertSame('disabled', $gate->mode);
         $this->assertSame(0, $gate->generation);

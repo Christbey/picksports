@@ -8,6 +8,7 @@ use App\Models\SportEloEntityHead;
 use App\Models\SportEloSeasonInitialization;
 use App\Models\SportEloWriterGate;
 use App\Services\Predictions\CanonicalPayloadHasher;
+use App\Services\WNBA\WnbaEloPublicationGate;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Eloquent\Model;
 use RuntimeException;
@@ -32,6 +33,7 @@ class EloWriterProtocol
     public function lockGate(Connection $connection, string $sport, array $definition): SportEloWriterGate
     {
         $this->requireCapability($sport);
+        $this->lockLeagueGate($connection, $sport);
         app(EloSqlClockPolicy::class)->assertCurrent($connection);
         $gate = SportEloWriterGate::on($connection->getName())->whereKey($sport)->lockForUpdate()->first();
         $target = $this->targets->describe($connection);
@@ -57,6 +59,14 @@ class EloWriterProtocol
         }
 
         return $gate;
+    }
+
+    /** WNBA's existing league anchor precedes every managed gate/game/entity lock. */
+    public function lockLeagueGate(Connection $connection, string $sport): void
+    {
+        if ($sport === 'wnba') {
+            app(WnbaEloPublicationGate::class)->lock($connection);
+        }
     }
 
     public function lockHead(Connection $connection, string $sport, string $type, Model $entity, array $definition): SportEloEntityHead

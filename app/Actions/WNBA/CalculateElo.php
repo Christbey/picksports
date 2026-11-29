@@ -7,6 +7,8 @@ use App\Exceptions\EloAdmissionRefused;
 use App\Models\WNBA\EloRating;
 use App\Models\WNBA\Game;
 use App\Models\WNBA\Team;
+use App\Services\Sports\Elo\EloAdmissionMode;
+use App\Services\Sports\Elo\EloCoordinatedWriter;
 use App\Services\Sports\Elo\EloLegacyPersistence;
 use App\Services\WNBA\WnbaEloPublicationGate;
 use Illuminate\Database\Eloquent\Model;
@@ -26,9 +28,19 @@ class CalculateElo extends AbstractEloCalculator
         }
         $connection = $game->getConnection();
         $pdo = $connection->getPdo();
+        if ($connection->transactionLevel() !== 0 || $pdo->inTransaction()) {
+            throw new EloAdmissionRefused('wnba_foreign_transaction_requires_standalone_entry', [], []);
+        }
+
+        if (app(EloAdmissionMode::class)->managed('wnba', $connection)) {
+            return app(EloCoordinatedWriter::class)->execute('wnba', $game, $this);
+        }
 
         return $connection->transaction(function () use ($connection, $pdo, $game, $skipIfExists): array {
             app(WnbaEloPublicationGate::class)->lock($connection);
+            if (app(EloAdmissionMode::class)->managed('wnba', $connection)) {
+                throw new EloAdmissionRefused('wnba_managed_admission_requires_standalone_writer', [], []);
+            }
             $current = Game::on($connection->getName())->whereKey($game->id)->lockForUpdate()->firstOrFail();
             if ($current->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
                 throw new EloAdmissionRefused('wnba_elo_connection_changed', [], []);
@@ -45,7 +57,7 @@ class CalculateElo extends AbstractEloCalculator
             if ($current->status === 'STATUS_FINAL' && $current->home_score !== null && $current->away_score !== null) {
                 $already = $this->eloAlreadyCalculated($current, $current->homeTeam, $current->awayTeam);
                 if (! $skipIfExists || ! $already) {
-                    app(EloLegacyPersistence::class)->requireNotOlder($current, EloRating::class, $teams->keys()->all());
+                    app(EloLegacyPersistence::class)->requireLegacyLineageAdmission($current, EloRating::class, $teams->keys()->all());
                 }
             }
             $result = parent::execute($current, $skipIfExists);
@@ -75,7 +87,13 @@ class CalculateElo extends AbstractEloCalculator
             throw new EloAdmissionRefused('wnba_elo_connection_changed', [], []);
         }
 
-        return $rows->count() === 2;
+        if ($rows->count() === 2) {
+            throw new EloAdmissionRefused('legacy_unreceipted_history_requires_cutover', [], [], [
+                'game_id' => $game->getKey(), 'action' => 'Preview current state and obtain reviewed sport-specific baseline admission; do not reset or automatically replay legacy history.',
+            ]);
+        }
+
+        return false;
     }
 
     protected function saveEloHistory(Model $team, Model $game, int $newElo, float $eloChange): void

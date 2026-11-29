@@ -2,25 +2,20 @@
 
 use App\Services\CFB\Data\CfbPipelineStage;
 use Carbon\CarbonImmutable;
-use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Support\Env;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+use Tests\StandaloneEloTestCase;
 use Tests\Support\TestDatabaseSafety;
-use Tests\TestCase;
 
-uses(TestCase::class);
+uses(StandaloneEloTestCase::class);
 beforeEach(function () {
     TestDatabaseSafety::assertSafe(config()->all(), app()->configurationIsCached(), Env::get('PICKSPORTS_TEST_MYSQL_DATABASE'), Env::get('PICKSPORTS_TEST_MYSQL_SOCKET'));
     expect(DB::connection()->getDriverName())->toBe('mysql');
     expect((new ReflectionClass(CfbPipelineStage::class))->getFileName())->toBe(base_path('app/Services/CFB/Data/CfbPipelineStage.php'));
     $this->travelTo(CarbonImmutable::parse('2026-11-27T12:00:00-06:00'));
-    expect(Artisan::call('migrate:fresh', ['--force' => true]))->toBe(0);
 });
 afterEach(function () {
     $this->travelBack();
-    RefreshDatabaseState::$migrated = false;
-    RefreshDatabaseState::$inMemoryConnections = [];
 });
 
 it('preserves the newer same-input stage receipt when an expired older worker returns', function (string $newState, string $oldState) {

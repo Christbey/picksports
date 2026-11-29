@@ -18,12 +18,8 @@ const {
 <template>
     <section class="rounded-2xl border bg-card/90 p-3 shadow-sm">
         <div class="space-y-3">
-            <div
-                class="flex min-w-0 flex-wrap gap-2"
-            >
-                <div
-                    class="flex min-w-0 flex-[1_1_18rem] flex-wrap gap-2"
-                >
+            <div class="flex min-w-0 flex-wrap gap-2">
+                <div class="flex min-w-0 flex-[1_1_18rem] flex-wrap gap-2">
                     <label class="relative min-w-0 flex-[1_1_12rem]">
                         <CalendarDays
                             class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground"

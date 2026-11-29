@@ -131,6 +131,7 @@ final class TrainingPersistenceBatch
         }
         // Admit scalar byte lengths under the same row lock before transferring any postimage bodies.
         $expressions = [];
+        $boundedFields = [];
         $fields = array_keys($record['expected']);
         $grammar = $this->connection->getQueryGrammar();
         foreach ($fields as $index => $field) {
@@ -139,6 +140,9 @@ final class TrainingPersistenceBatch
                 ? 'length(CAST('.$column.' AS BLOB))'
                 : 'LENGTH('.$column.')';
             $expressions[] = $this->connection->raw($length.' AS '.$grammar->wrap('training_size_'.$index));
+            $limit = self::LIMITS[$record['types'][$field] === 'json' ? 'json_field_bytes' : 'scalar_bytes'];
+            $boundedFields[] = $this->connection->raw('CASE WHEN '.$length.' <= '.$limit.' THEN '.$column.' ELSE NULL END AS '.$column);
+            $boundedFields[] = $this->connection->raw($length.' AS '.$grammar->wrap('training_size_'.$index));
         }
         $lengths = $this->connection->table($record['table'])->useWritePdo()
             ->where($record['key_name'], $record['key'])->lockForUpdate()->first($expressions);
@@ -155,9 +159,16 @@ final class TrainingPersistenceBatch
         $this->assertTransaction();
         // A raw bounded read avoids retrieval callbacks and unrelated eager relations.
         $stored = $this->connection->table($record['table'])->useWritePdo()
-            ->where($record['key_name'], $record['key'])->lockForUpdate()->first(array_keys($record['expected']));
+            ->where($record['key_name'], $record['key'])->lockForUpdate()->first($boundedFields);
         if ($stored === null) {
             $this->refuse('training_persistence_row_missing');
+        }
+        foreach ($fields as $index => $field) {
+            $size = $stored->{'training_size_'.$index};
+            $limit = self::LIMITS[$record['types'][$field] === 'json' ? 'json_field_bytes' : 'scalar_bytes'];
+            if ($size !== null && ((! is_int($size) && ! ctype_digit((string) $size)) || (int) $size > $limit)) {
+                $this->refuse('training_persistence_postimage_byte_budget');
+            }
         }
         foreach ($record['expected'] as $field => $expected) {
             if (! property_exists($stored, $field) || $this->normalize($stored->{$field}, $record['types'][$field]) !== $expected) {

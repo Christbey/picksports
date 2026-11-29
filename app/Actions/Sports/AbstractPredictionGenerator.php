@@ -14,6 +14,7 @@ use App\Services\PlayerStats\NbaPlayerEpaCalculator;
 use App\Services\Predictions\ModelRunRecorder;
 use App\Services\Predictions\PredictionDeliverySource;
 use App\Services\Predictions\PredictionFeatureSnapshotRecorder;
+use App\Services\Predictions\PredictionPersistenceChecks;
 use App\Services\Sports\DepthChartImpactService;
 use App\Services\Sports\Elo\EloInputAdmission;
 use App\Support\MLB\MlbGameStart;
@@ -175,7 +176,9 @@ abstract class AbstractPredictionGenerator
         $knownMlbCapture = $this->getSport() === 'mlb' && $game instanceof MlbGame
             && ($snapshot['run_type'] ?? 'prediction') !== 'historical_reconstruction' && $standalone;
 
-        return $connection->transaction(function () use ($game, $predictionData, $snapshot, $dispatchNarratives, $prototype, $connection, $models, $assertConnection, $runContext, $knownMlbCapture, $standalone, $gameId): Model {
+        $checks = new PredictionPersistenceChecks($connection, $pdo);
+
+        return $checks->transaction(function (int $depth) use ($game, $predictionData, $snapshot, $dispatchNarratives, $prototype, $connection, $models, $assertConnection, $runContext, $knownMlbCapture, $standalone, $gameId, $checks): Model {
             $assertConnection($models);
             $captureGame = $game;
             if ($standalone) {
@@ -189,11 +192,14 @@ abstract class AbstractPredictionGenerator
                     $captureGame = $lockedGame;
                 }
             }
-            // firstOrCreate retains Eloquent's existing unique-conflict recovery.
-            $prediction = $prototype->newQuery()->firstOrCreate(['game_id' => $gameId], $predictionData);
+            // Freeze before creating/saving callbacks; retain Eloquent's unique-conflict recovery.
+            $predictionFrame = $checks->plan($prototype, [...$predictionData, 'game_id' => $gameId]);
+            $prediction = $prototype->newQuery()->select($checks->existingSelection($prototype))
+                ->firstOrCreate(['game_id' => $gameId], $predictionData);
+            $checks->assertHydrated($prediction);
             $predictionId = $prediction->getKey();
             if (! $prediction->exists || $predictionId === null
-                || (! $prediction->wasRecentlyCreated && ! $prediction->fill($predictionData)->save()) || $prediction->getKey() !== $predictionId) {
+                || (! $prediction->wasRecentlyCreated && $prediction->fill($predictionData)->save() !== true) || $prediction->getKey() !== $predictionId) {
                 throw new \RuntimeException('Prediction persistence was cancelled.');
             }
             if (! $connection->table($prototype->getTable())->useWritePdo()->where('id', $predictionId)
@@ -201,11 +207,12 @@ abstract class AbstractPredictionGenerator
                 throw new \RuntimeException('Prediction persistence lost its stored owner.');
             }
             $assertConnection([...$models, $prediction, $captureGame]);
+            $checks->watch($predictionFrame, $prediction, $depth);
             $recorder = app(PredictionFeatureSnapshotRecorder::class);
             if ($knownMlbCapture) {
-                $revision = $recorder->recordCurrentMlb($prediction, $captureGame, $predictionData, $snapshot, $runContext);
+                $revision = $recorder->recordCurrentMlb($prediction, $captureGame, $predictionData, $snapshot, $runContext, $checks);
             } else {
-                $revision = $recorder->record($prediction, $captureGame, $this->getSport(), $predictionData, $snapshot, $runContext);
+                $revision = $recorder->record($prediction, $captureGame, $this->getSport(), $predictionData, $snapshot, $runContext, $checks);
             }
             $assertConnection([...$models, $prediction, $captureGame, $revision]);
             if (! $revision->exists || $revision->getKey() === null) {
@@ -221,6 +228,7 @@ abstract class AbstractPredictionGenerator
                 ->where('config_hash', $runContext['config_hash'])->exists()) {
                 throw new \RuntimeException('Prediction snapshot persistence lost its stored owner.');
             }
+            $checks->verify($depth);
             if ($dispatchNarratives) {
                 // Register within this transaction: an inherited outer rollback must suppress dispatch.
                 $dispatchPrediction = clone $prediction;

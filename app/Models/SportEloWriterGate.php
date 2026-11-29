@@ -8,7 +8,7 @@ use LogicException;
 
 class SportEloWriterGate extends Model
 {
-    public const SPORTS = ['nfl', 'nba', 'mlb', 'cbb', 'wcbb'];
+    public const SPORTS = ['nfl', 'nba', 'mlb', 'cbb', 'wcbb', 'wnba'];
 
     protected $primaryKey = 'sport';
 

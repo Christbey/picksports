@@ -35,13 +35,13 @@ abstract class StandaloneDatabaseTestCase extends TestCase
             if ($connection->table('model_training_transfer_budgets')->pluck('id')->all() !== [1]) {
                 throw new RuntimeException('Standalone fixture transfer-budget singleton changed.');
             }
-            foreach (['nfl', 'nba', 'mlb', 'cbb', 'wcbb'] as $sport) {
+            foreach (['nfl', 'nba', 'mlb', 'cbb', 'wcbb', 'wnba'] as $sport) {
                 $connection->table('sport_elo_writer_gates')->insertOrIgnore([
                     'sport' => $sport, 'mode' => 'disabled', 'created_at' => now(), 'updated_at' => now(),
                 ]);
             }
             $gates = $connection->table('sport_elo_writer_gates')->orderBy('sport')->get();
-            if ($gates->pluck('sport')->all() !== ['cbb', 'mlb', 'nba', 'nfl', 'wcbb']) {
+            if ($gates->pluck('sport')->all() !== ['cbb', 'mlb', 'nba', 'nfl', 'wcbb', 'wnba']) {
                 throw new RuntimeException('Standalone fixture Elo default inventory changed.');
             }
             foreach ($gates as $gate) {

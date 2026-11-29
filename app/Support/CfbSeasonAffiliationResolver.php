@@ -2,13 +2,15 @@
 
 namespace App\Support;
 
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\CFB\Team;
 use App\Models\CFB\TeamSeasonAffiliation;
+use Illuminate\Support\Facades\DB;
 
 class CfbSeasonAffiliationResolver
 {
     /** Explicit persistence only; historical seasons require provider-scoped attributes. */
-    public function ensureForSeason(Team $team, int $season, ?array $attributes = null): TeamSeasonAffiliation
+    public function ensureForSeason(Team $team, int $season, ?array $attributes = null, ?CfbAffiliationPersistenceBatch $batch = null): TeamSeasonAffiliation
     {
         if ($attributes === null) {
             if ($season !== (int) now()->format('Y')) {
@@ -18,23 +20,36 @@ class CfbSeasonAffiliationResolver
             $attributes = $this->attributesForSeason($team, $season);
         }
 
+        if (array_diff(array_keys($attributes), ['subdivision', 'conference', 'division', 'source']) !== []) {
+            throw new EloAdmissionRefused('cfb_affiliation_persistence_attributes_invalid', [], []);
+        }
         foreach (['subdivision', 'conference', 'division', 'source'] as $field) {
             if (! array_key_exists($field, $attributes)) {
                 throw new \InvalidArgumentException("Affiliation synchronization requires {$field}.");
             }
         }
 
-        return TeamSeasonAffiliation::query()->updateOrCreate(
-            ['team_id' => $team->id, 'season' => $season],
-            $attributes,
-        );
+        if ($batch === null) {
+            return DB::connection($team->getConnectionName())->transaction(function () use ($team, $season, $attributes): TeamSeasonAffiliation {
+                $owned = new CfbAffiliationPersistenceBatch($team->getConnection());
+                $row = $this->ensureForSeason($team, $season, $attributes, $owned);
+                $owned->verify();
+
+                return $row;
+            });
+        }
+        $row = TeamSeasonAffiliation::on($team->getConnectionName())->where('team_id', $team->id)
+            ->where('season', $season)->lockForUpdate()->first() ?? new TeamSeasonAffiliation;
+        $row->setConnection($team->getConnectionName());
+
+        return $batch->save($row, ['team_id' => $team->id, 'season' => $season, ...$attributes]);
     }
 
     /** @return array{subdivision:?string,conference:?string,division:?string,source:string} */
     public function attributesForSeason(Team $team, int $season): array
     {
         // Reload partial models without mutating them, and never persist during eligibility reads.
-        if ($team->exists && array_diff(['division', 'conference', 'espn_id', 'school', 'display_name', 'abbreviation'], array_keys($team->getAttributes())) !== []) {
+        if ($team->exists && array_diff(['division', 'conference', 'espn_id', 'school', 'abbreviation'], array_keys($team->getAttributes())) !== []) {
             $team = Team::query()->find($team->getKey()) ?? $team;
         }
         $stored = $team->seasonAffiliation($season);

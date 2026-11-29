@@ -139,7 +139,15 @@ abstract class AbstractCalculateEloCommand extends Command
         $coordinatedSport = strtolower($this->getSportName());
         try {
             $teamModel = $this->getTeamModel();
+            $entry = (new $teamModel)->getConnection();
+            if ($entry->transactionLevel() !== 0 || $entry->getPdo()->inTransaction()) {
+                throw new EloAdmissionRefused('elo_command_requires_standalone_entry', [], []);
+            }
             $coordinated = app(EloAdmissionMode::class)->managed($coordinatedSport, (new $teamModel)->getConnection());
+        } catch (EloAdmissionRefused $exception) {
+            $this->error(json_encode($exception->context(), JSON_THROW_ON_ERROR));
+
+            return Command::FAILURE;
         } catch (\RuntimeException) {
             $this->error('Durably admitted Elo cannot fall back to disabled legacy writers.');
 

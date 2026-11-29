@@ -22,6 +22,7 @@ class ModelRunRecorder
         string $blendVersion,
         array $metadata = [],
         ?array $preparedContext = null,
+        ?PredictionPersistenceChecks $checks = null,
     ): ModelRun {
         $config = $this->canonicalize((array) config($sport, []));
         $configHash = hash('sha256', json_encode($config, JSON_THROW_ON_ERROR));
@@ -35,10 +36,16 @@ class ModelRunRecorder
         ]), JSON_THROW_ON_ERROR));
         $cached = $this->runs[$cacheKey] ?? null;
         if ($cached !== null) {
+            $cachedFrame = $checks?->planExisting($cached);
             // A command-scoped recorder can outlive a rolled-back transaction.
             // Check the parent on the writer connection before reusing its ID.
             if ($cached->getConnection() === (new ModelRun)->getConnection()
+                && $cached->getKey() === $cached->getRawOriginal($cached->getKeyName())
                 && ModelRun::query()->useWritePdo()->whereKey($cached->getKey())->first(['id']) !== null) {
+                if ($checks !== null) {
+                    $checks->watch($cachedFrame, $cached, $cached->getConnection()->transactionLevel());
+                }
+
                 return $cached;
             }
             unset($this->runs[$cacheKey]);
@@ -56,6 +63,7 @@ class ModelRunRecorder
             completedAt: now(),
             configHash: $configHash,
             preparedContext: $preparedContext,
+            checks: $checks,
         );
     }
 
@@ -75,12 +83,13 @@ class ModelRunRecorder
         mixed $completedAt = null,
         ?string $configHash = null,
         ?array $preparedContext = null,
+        ?PredictionPersistenceChecks $checks = null,
     ): ModelRun {
         if ($preparedContext !== null) {
             $this->assertPreparedContext($sport, $configHash ?? $this->configHash($sport), $preparedContext);
         }
 
-        return ModelRun::query()->create([
+        $attributes = [
             'id' => (string) Str::uuid(),
             'sport' => $sport,
             'run_type' => $runType,
@@ -94,7 +103,16 @@ class ModelRunRecorder
             'started_at' => now(),
             'completed_at' => $completedAt,
             'metadata' => $metadata,
-        ]);
+        ];
+        $prototype = new ModelRun;
+        $depth = $prototype->getConnection()->transactionLevel();
+        $frame = $checks?->plan($prototype, $attributes);
+        $run = ModelRun::query()->create($attributes);
+        if ($checks !== null) {
+            $checks->watch($frame, $run, $depth);
+        }
+
+        return $run;
     }
 
     /** Stage only descriptive run metadata; this does not confer input or model authority. */

@@ -15,6 +15,7 @@ use App\Models\CalculationRun;
 use App\Models\CalculationRunAttempt;
 use App\Models\CanonicalPrediction;
 use App\Models\EventInputSnapshot;
+use App\Models\SportEloWriterGate;
 use App\Models\SportEvent;
 use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\Elo\EloFixedScale;
@@ -66,6 +67,10 @@ class PredictionLifecycleOrchestrator
             throw new PredictionLifecycleException('Prediction generation requires a persisted canonical event.');
         }
 
+        if (in_array($event->sport, SportEloWriterGate::SPORTS, true)
+            && ($event->getConnection()->transactionLevel() !== 0 || $event->getConnection()->getPdo()->inTransaction())) {
+            throw new EloAdmissionRefused('prediction_input_requires_standalone_capture_before_publication', [], []);
+        }
         $clock = $this->captureManagedClock($event);
         $release = $this->releaseSelector->select($event, $phase, $effectiveAt);
         $releaseData = CalculationReleaseData::fromModel($release);

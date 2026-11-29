@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
+use Tests\Support\ObservedCfbGameFixture;
 use Tests\TestCase;
 
 uses(TestCase::class);
@@ -44,9 +45,14 @@ beforeEach(function () {
             }
         }
         $game = $gameClass::factory()->create(['home_team_id' => $home->id, 'away_team_id' => $away->id,
-            'status' => 'STATUS_FINAL', 'home_score' => 0, 'away_score' => 12,
+            'status' => $sport === 'CFB' ? 'STATUS_SCHEDULED' : 'STATUS_FINAL', 'home_score' => 0, 'away_score' => 12,
             'season' => $season, 'week' => 1, 'season_type' => $sport === 'CFB' ? 'regular' : '2',
             'game_date' => $season.'-09-05', 'game_time' => '12:00:00', 'neutral_site' => false]);
+
+        if ($sport === 'CFB') {
+            $game = ObservedCfbGameFixture::observe($game, $season.'-09-05T12:00:00Z');
+            $game->update(['status' => 'STATUS_FINAL']);
+        }
 
         return [$home, $away, $game, $sport === 'CFB' ? new CfbCalculateElo : new WnbaCalculateElo];
     };
@@ -104,9 +110,11 @@ it('rolls back full WNBA or CFB state when a meaningful model save returns false
         expect($seed['skipped'])->toBeFalse();
         expect(DB::table('cfb_elo_ratings')->count())->toBe(2);
         $game = CfbGame::factory()->create(['home_team_id' => $home->id, 'away_team_id' => $away->id,
-            'status' => 'STATUS_FINAL', 'home_score' => 0, 'away_score' => 12,
+            'status' => 'STATUS_SCHEDULED', 'home_score' => 0, 'away_score' => 12,
             'season' => 2026, 'week' => 1, 'season_type' => 'regular',
             'game_date' => '2026-09-05', 'game_time' => '12:00:00', 'neutral_site' => false]);
+        $game = ObservedCfbGameFixture::observe($game, '2026-09-05T12:00:00Z');
+        $game->update(['status' => 'STATUS_FINAL']);
     }
     $before = ($this->eloRows)($sport);
     $hits = 0;
@@ -163,15 +171,37 @@ it('preserves zero-score supported calculation and exact complete replay for the
     $afterReplay = ($this->eloRows)($sport);
     ($this->eloTrace)($sport.'-replay', ['before' => $after, 'result' => $replay, 'after' => $afterReplay]);
     expect($replay['skipped'])->toBeTrue()->and($afterReplay)->toBe($after);
-})->with(['WNBA', 'CFB']);
+})->with(['CFB']);
+
+it('retains zero-score WNBA calculation but refuses unreceipted legacy replay without changing rows', function () {
+    [$home, $away, $game, $action] = ($this->eloFixture)('WNBA');
+    $before = ($this->eloRows)('WNBA');
+    $result = $action->execute($game);
+    $after = ($this->eloRows)('WNBA');
+    ($this->eloTrace)('WNBA-first-zero-score', ['before' => $before, 'result' => $result, 'after' => $after]);
+    expect($result['skipped'])->toBeFalse()->and($after['wnba_elo_ratings'])->toHaveCount(2);
+    $caught = null;
+    try {
+        $action->execute($game);
+    } catch (EloAdmissionRefused $error) {
+        $caught = $error;
+    }
+    $afterReplay = ($this->eloRows)('WNBA');
+    ($this->eloTrace)('WNBA-unreceipted-replay', ['before' => $after, 'refusal' => $caught?->reason, 'after' => $afterReplay]);
+    expect($caught)->toBeInstanceOf(EloAdmissionRefused::class)
+        ->and($caught->reason)->toBe('legacy_unreceipted_history_requires_cutover')
+        ->and($afterReplay)->toBe($after);
+});
 
 it('refuses a changed prior CFB result before extending its recorded rating lineage', function () {
     [$home, $away, $prior, $action] = ($this->eloFixture)('CFB', 2025);
     $action->execute($prior);
     $prior->update(['away_score' => 13]);
     $next = CfbGame::factory()->create(['home_team_id' => $home->id, 'away_team_id' => $away->id,
-        'status' => 'STATUS_FINAL', 'home_score' => 0, 'away_score' => 12,
+        'status' => 'STATUS_SCHEDULED', 'home_score' => 0, 'away_score' => 12,
         'season' => 2026, 'week' => 1, 'season_type' => 'regular', 'game_date' => '2026-09-05', 'game_time' => '12:00:00']);
+    $next = ObservedCfbGameFixture::observe($next, '2026-09-05T12:00:00Z');
+    $next->update(['status' => 'STATUS_FINAL']);
     $before = ($this->eloRows)('CFB');
     $caught = null;
     try {
@@ -188,8 +218,10 @@ it('extends untouched CFB prior-season lineage through its existing initializati
     [$home, $away, $prior, $action] = ($this->eloFixture)('CFB', 2025);
     $action->execute($prior);
     $next = CfbGame::factory()->create(['home_team_id' => $home->id, 'away_team_id' => $away->id,
-        'status' => 'STATUS_FINAL', 'home_score' => 0, 'away_score' => 12,
+        'status' => 'STATUS_SCHEDULED', 'home_score' => 0, 'away_score' => 12,
         'season' => 2026, 'week' => 1, 'season_type' => 'regular', 'game_date' => '2026-09-05', 'game_time' => '12:00:00']);
+    $next = ObservedCfbGameFixture::observe($next, '2026-09-05T12:00:00Z');
+    $next->update(['status' => 'STATUS_FINAL']);
     $before = ($this->eloRows)('CFB');
     $result = $action->execute($next);
     $after = ($this->eloRows)('CFB');
@@ -278,6 +310,7 @@ it('calculates the persisted final CFB result when the supplied game still cache
         'status' => 'STATUS_SCHEDULED', 'home_score' => 0, 'away_score' => 3,
         'season' => 2026, 'week' => 1, 'season_type' => 'regular',
         'game_date' => '2026-09-05', 'game_time' => '12:00:00', 'neutral_site' => false]);
+    $cached = ObservedCfbGameFixture::observe($cached, '2026-09-05T12:00:00Z');
     $connection = $cached->getConnection();
     $connection->table($cached->getTable())->where('id', $cached->id)->update(['status' => 'STATUS_FINAL']);
     $before = ($this->eloRows)('CFB');

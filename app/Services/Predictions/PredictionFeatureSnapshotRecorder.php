@@ -6,10 +6,12 @@ use App\Models\MLB\Game as MlbGame;
 use App\Models\ModelRun;
 use App\Models\NFL\Game;
 use App\Models\PredictionFeatureSnapshot;
+use App\Models\SnapshotMetadataPayload;
 use App\Services\CFB\CfbSnapshotCaptureIntegrity;
 use App\Services\ML\ShadowModelOutputRecorder;
 use App\Services\MLB\MlbSnapshotCaptureIntegrity;
 use App\Services\NFL\GameDepthChartLinkRecorder;
+use App\Support\Json\JsonAllocationBudget;
 use App\Support\MLB\MlbGameStart;
 use App\Support\Odds\MarketSpread;
 use App\Support\Sports\LegacyTimestampCarrier;
@@ -27,11 +29,11 @@ class PredictionFeatureSnapshotRecorder
      * @param  array<string, mixed>  $predictionData
      * @param  array<string, mixed>  $snapshot
      */
-    public function record(Model $prediction, Model $game, string $sport, array $predictionData, array $snapshot = [], ?array $preparedRunContext = null): PredictionFeatureSnapshot
+    public function record(Model $prediction, Model $game, string $sport, array $predictionData, array $snapshot = [], ?array $preparedRunContext = null, ?PredictionPersistenceChecks $checks = null): PredictionFeatureSnapshot
     {
         if ($sport === 'mlb' && $game instanceof MlbGame) {
             if (($snapshot['run_type'] ?? 'prediction') !== 'historical_reconstruction' && $game->getConnection()->transactionLevel() === 0) {
-                return $this->recordCurrentMlb($prediction, $game, $predictionData, $snapshot, $preparedRunContext);
+                return $this->recordCurrentMlb($prediction, $game, $predictionData, $snapshot, $preparedRunContext, $checks);
             }
             // Do not introduce Game-after-Prediction locks into an unknown inherited/reconstruction transaction.
             $snapshot['pregame_safe'] = false;
@@ -40,15 +42,16 @@ class PredictionFeatureSnapshotRecorder
                 ? 'reconstructed_now' : 'capture_boundary_unverified';
         }
 
-        return $this->recordLocal($prediction, $game, $sport, $predictionData, $snapshot, preparedRunContext: $preparedRunContext);
+        return $this->recordLocal($prediction, $game, $sport, $predictionData, $snapshot, preparedRunContext: $preparedRunContext, checks: $checks);
     }
 
     /** Explicit known Game-first entry. Arbitrary caller-owned opposite locks are not supported. */
-    public function recordCurrentMlb(Model $prediction, MlbGame $game, array $predictionData, array $snapshot = [], ?array $preparedRunContext = null): PredictionFeatureSnapshot
+    public function recordCurrentMlb(Model $prediction, MlbGame $game, array $predictionData, array $snapshot = [], ?array $preparedRunContext = null, ?PredictionPersistenceChecks $checks = null): PredictionFeatureSnapshot
     {
         $connection = $game->getConnection();
+        $pdo = $connection->getPdo();
         foreach ([$prediction, new PredictionFeatureSnapshot, new ModelRun] as $model) {
-            if ($model->getConnection()->getName() !== $connection->getName()) {
+            if ($model->getConnection() !== $connection || $model->getConnection()->getPdo() !== $pdo) {
                 throw new InvalidArgumentException('MLB capture requires one coherent resolved database connection.');
             }
         }
@@ -56,7 +59,10 @@ class PredictionFeatureSnapshotRecorder
             throw new InvalidArgumentException('MLB capture requires persisted matching prediction and Game identities.');
         }
 
-        return $connection->transaction(function () use ($prediction, $game, $predictionData, $snapshot, $preparedRunContext): PredictionFeatureSnapshot {
+        $checks ??= new PredictionPersistenceChecks($connection, $pdo);
+        $checks->assertOwner($connection);
+
+        return $checks->transaction(function (int $depth) use ($prediction, $game, $predictionData, $snapshot, $preparedRunContext, $checks): PredictionFeatureSnapshot {
             $currentGame = $game->newQuery()->lockForUpdate()->findOrFail($game->getKey());
             if (MlbGameStart::context($currentGame) !== MlbGameStart::context($game) || $currentGame->status !== $game->status) {
                 throw new InvalidArgumentException('MLB capture Game context changed; retry the complete calculation.');
@@ -66,11 +72,14 @@ class PredictionFeatureSnapshotRecorder
                 throw new InvalidArgumentException('MLB capture prediction does not belong to its current locked Game.');
             }
 
-            return $this->recordLocal($currentPrediction, $currentGame, 'mlb', $predictionData, $snapshot, true, $preparedRunContext);
+            $result = $this->recordLocal($currentPrediction, $currentGame, 'mlb', $predictionData, $snapshot, true, $preparedRunContext, $checks);
+            $checks->verify($depth);
+
+            return $result;
         });
     }
 
-    private function recordLocal(Model $prediction, Model $game, string $sport, array $predictionData, array $snapshot, bool $captureMlb = false, ?array $preparedRunContext = null): PredictionFeatureSnapshot
+    private function recordLocal(Model $prediction, Model $game, string $sport, array $predictionData, array $snapshot, bool $captureMlb = false, ?array $preparedRunContext = null, ?PredictionPersistenceChecks $checks = null): PredictionFeatureSnapshot
     {
         $modelVersion = (string) ($snapshot['model_version'] ?? $predictionData['model_version'] ?? 'rules-v1');
         $featureVersion = (string) ($snapshot['feature_version'] ?? $predictionData['feature_version'] ?? 'core-v1');
@@ -123,47 +132,92 @@ class PredictionFeatureSnapshotRecorder
         $provenance['game_start_at'] = $startCarrier;
         $provenance['features_available_at'] = $availableCarrier;
 
-        $modelRun = app(ModelRunRecorder::class)->forPrediction(
-            $sport,
-            $modelVersion,
-            $featureVersion,
-            $blendVersion,
-            [
-                'run_type' => (string) ($snapshot['run_type'] ?? 'prediction'),
-                'parameters' => $snapshot['run_parameters'] ?? null,
-            ],
-            preparedContext: $preparedRunContext,
-        );
-        $featureSnapshot = (new PredictionFeatureSnapshot)->getConnection()->transaction(fn (): PredictionFeatureSnapshot => PredictionFeatureSnapshot::query()->create([
-            'sport' => $sport,
+        if ((is_array($features) && array_key_exists(PredictionFeatureSnapshotArchive::MARKER, $features))
+            || (is_array($modelMetadata) && array_key_exists(PredictionFeatureSnapshotArchive::MARKER, $modelMetadata))) {
+            throw new InvalidArgumentException('A new snapshot requires inline prepared inputs, not an archived descriptor.');
+        }
+        $runRecorder = app(ModelRunRecorder::class);
+        $preparedRunContext ??= $runRecorder->preparePredictionContext($sport);
+        $runType = (string) ($snapshot['run_type'] ?? 'prediction');
+        $parameters = $snapshot['run_parameters'] ?? null;
+        $runMetadata = ['run_type' => $runType, 'parameters' => $parameters];
+        $storage = app(SnapshotMetadataStorage::class);
+        // Freeze the existing JSON wire encoding, without imposing the optional sharing threshold on inline metadata.
+        $metadataJson = $modelMetadata === null ? null : json_encode($modelMetadata, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
+        if ($metadataJson !== null) {
+            JsonAllocationBudget::inspect($metadataJson, PredictionPersistenceChecks::LIMITS['json_bytes'],
+                PredictionPersistenceChecks::LIMITS['json_tokens'], PredictionPersistenceChecks::LIMITS['json_depth'], 'Prepared snapshot metadata');
+        }
+        $connection = $game->getConnection();
+        $pdo = $connection->getPdo();
+        foreach ([$prediction, new PredictionFeatureSnapshot, new ModelRun, new SnapshotMetadataPayload] as $model) {
+            if ($model->getConnection() !== $connection || $model->getConnection()->getPdo() !== $pdo) {
+                throw new InvalidArgumentException('Prediction snapshot requires one unchanged owner PDO.');
+            }
+        }
+        $checks ??= new PredictionPersistenceChecks($connection, $pdo);
+        $checks->assertOwner($connection);
+        $preparedIdentity = [
             'prediction_table' => $prediction->getTable(),
             'prediction_id' => (int) $prediction->getKey(),
             'game_id' => (int) ($prediction->game_id ?? $game->getKey()),
-            'snapshot_run_id' => (string) Str::uuid(),
-            'model_run_id' => $modelRun->id,
-            'model_version' => $modelVersion,
-            'feature_version' => $featureVersion,
-            'blend_version' => $blendVersion,
-            'features' => $features,
-            'outputs' => $outputs,
-            'market_context' => $marketContext,
-            'model_metadata' => app(SnapshotMetadataStorage::class)->prepare($modelMetadata, $sport),
-            'feature_hash' => hash('sha256', json_encode([
+        ];
+
+        return $checks->transaction(function (int $depth) use ($game, $sport, $features, $outputs, $marketContext,
+            $modelMetadata, $modelVersion, $featureVersion, $blendVersion, $generatedCarrier, $provenance, $runRecorder,
+            $preparedRunContext, $runType, $parameters, $runMetadata, $storage, $metadataJson, $checks, $preparedIdentity): PredictionFeatureSnapshot {
+            $runFrame = $checks->plan(new ModelRun, [
+                'sport' => $sport, 'run_type' => $runType, 'model_version' => $modelVersion,
+                'feature_version' => $featureVersion, 'blend_version' => $blendVersion,
+                'config_hash' => $preparedRunContext['config_hash'] ?? null, 'code_version' => $preparedRunContext['code_version'] ?? null,
+                'parameters' => $parameters, 'status' => 'completed',
+            ]);
+            $modelRun = $runRecorder->forPrediction($sport, $modelVersion, $featureVersion, $blendVersion,
+                $runMetadata, preparedContext: $preparedRunContext, checks: $checks);
+            $checks->watch($runFrame, $modelRun, $depth);
+            $preparedMetadata = $storage->prepare($modelMetadata, $sport);
+            $metadataPayload = null;
+            if (is_string($preparedMetadata) && $storage->isReference($preparedMetadata)) {
+                if ($metadataJson === null) {
+                    throw new InvalidArgumentException('Snapshot metadata reference has no frozen source.');
+                }
+                $metadataPayload = $checks->watchMetadata($preparedMetadata, hash('sha256', $metadataJson), strlen($metadataJson), $depth);
+            }
+            $checks->verify($depth);
+            $attributes = [
+                'sport' => $sport,
+                ...$preparedIdentity,
+                'snapshot_run_id' => (string) Str::uuid(),
+                'model_run_id' => $modelRun->id,
+                'model_version' => $modelVersion,
+                'feature_version' => $featureVersion,
+                'blend_version' => $blendVersion,
                 'features' => $features,
                 'outputs' => $outputs,
                 'market_context' => $marketContext,
-            ])),
-            'generated_at' => $generatedCarrier,
-            ...$provenance,
-        ]));
+                'model_metadata' => $preparedMetadata,
+                // Preserve the published hash protocol and its original prepared values.
+                'feature_hash' => hash('sha256', json_encode([
+                    'features' => $features, 'outputs' => $outputs, 'market_context' => $marketContext,
+                ])),
+                'generated_at' => $generatedCarrier,
+                ...$provenance,
+            ];
+            $snapshotFrame = $checks->plan(new PredictionFeatureSnapshot, $attributes);
+            $featureSnapshot = PredictionFeatureSnapshot::query()->create($attributes);
+            $checks->watch($snapshotFrame, $featureSnapshot, $depth);
+            if ($metadataPayload !== null) {
+                // The new snapshot's local reference was bounded/verified; avoid a later eager whole-payload read.
+                $featureSnapshot->setRelation('metadataPayload', $metadataPayload);
+            }
+            if ($sport === 'nfl' && $game instanceof Game) {
+                app(GameDepthChartLinkRecorder::class)->record($game, $featureSnapshot, checks: $checks->context());
+            }
+            app(ShadowModelOutputRecorder::class)->record($featureSnapshot, checks: $checks->context());
+            $checks->verify($depth);
 
-        if ($sport === 'nfl' && $game instanceof Game) {
-            app(GameDepthChartLinkRecorder::class)->record($game, $featureSnapshot);
-        }
-
-        app(ShadowModelOutputRecorder::class)->record($featureSnapshot);
-
-        return $featureSnapshot;
+            return $featureSnapshot;
+        });
     }
 
     private function snapshotInstant(mixed $value): CarbonImmutable

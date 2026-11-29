@@ -9,6 +9,6 @@ return [
     'write_target_fingerprints' => [],
     'calculation_versions' => [
         'nfl' => 'nfl-elo-v2-candidate', 'nba' => 'nba-elo-v2-candidate', 'mlb' => 'mlb-elo-v2-candidate',
-        'cbb' => 'cbb-elo-v2-candidate', 'wcbb' => 'wcbb-elo-v2-candidate',
+        'cbb' => 'cbb-elo-v2-candidate', 'wcbb' => 'wcbb-elo-v2-candidate', 'wnba' => 'wnba-elo-v2-candidate',
     ],
 ];

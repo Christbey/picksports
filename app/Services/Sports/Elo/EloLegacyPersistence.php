@@ -111,25 +111,26 @@ class EloLegacyPersistence
         return $id;
     }
 
-    /** Reject only an unambiguously older stored calendar day; this is not a source-fingerprint certificate. */
-    public function requireNotOlder(Model $game, string $historyClass, array $teamIds): void
+    /** Admit an initial legacy write only; unreceipted prior effects require explicit reviewed cutover. */
+    public function requireLegacyLineageAdmission(Model $game, string $historyClass, array $teamIds): void
     {
         $connection = $game->getConnection();
         $pdo = $connection->getPdo();
         $rawDay = $game->getRawOriginal('game_date');
         if (! is_string($rawDay) || preg_match('/\A([0-9]{4}-[0-9]{2}-[0-9]{2})(?: 00:00:00)?\z/', $rawDay, $parts) !== 1) {
-            return; // Unknown calendars remain an explicit release-blocking authority limit.
+            throw new EloAdmissionRefused('legacy_calendar_source_requires_review', [], []);
         }
         $prototype = (new $historyClass)->setConnection($connection->getName());
         if ($prototype->getConnection() !== $connection || $prototype->getConnection()->getPdo() !== $pdo) {
             $this->refuse();
         }
-        $dateField = in_array('game_date', $prototype->getFillable(), true) && ! in_array('date', $prototype->getFillable(), true) ? 'game_date' : 'date';
         // History locks follow the already-held Game and sorted Team locks. Never join/lock another Game here.
-        $later = $prototype->newQuery()->whereIn('team_id', $teamIds)->whereNotNull('game_id')
-            ->whereDate($dateField, '>', $parts[1])->orderBy('id')->lockForUpdate()->limit(1)->first(['id']);
-        if ($later !== null) {
-            throw new EloAdmissionRefused('legacy_older_calendar_requires_review', [], []);
+        $prior = $prototype->newQuery()->whereIn('team_id', $teamIds)
+            ->where(fn ($query) => $query->where('game_id', '!=', $game->getKey())->orWhereNull('game_id'))->orderBy('id')->lockForUpdate()->limit(1)->first(['id']);
+        if ($prior !== null) {
+            throw new EloAdmissionRefused('legacy_unreceipted_lineage_requires_cutover', [], [], [
+                'game_id' => $game->getKey(), 'action' => 'Preview current state and obtain reviewed sport-specific baseline admission; historical source truth is not inferred.',
+            ]);
         }
         if ($connection->getPdo() !== $pdo) {
             $this->refuse();

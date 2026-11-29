@@ -8,20 +8,18 @@ use App\Services\Auth\GroupMembershipAdmission;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Env;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
+use Tests\StandaloneEloTestCase;
 use Tests\Support\TestDatabaseSafety;
-use Tests\TestCase;
 
-uses(TestCase::class);
+uses(StandaloneEloTestCase::class);
 
 beforeEach(function () {
     TestDatabaseSafety::assertSafe(config()->all(), app()->configurationIsCached(), Env::get('PICKSPORTS_TEST_MYSQL_DATABASE'), Env::get('PICKSPORTS_TEST_MYSQL_SOCKET'));
     expect(DB::connection()->getDriverName())->toBe('mysql');
-    expect(Artisan::call('migrate:fresh', ['--force' => true]))->toBe(0);
     $this->travelTo('2026-11-27T12:00:00Z');
     Http::preventStrayRequests();
     $this->ownerName = DB::getDefaultConnection();

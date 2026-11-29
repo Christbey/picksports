@@ -18,21 +18,19 @@ use App\Services\Sports\Elo\EloWriteTargetIdentity;
 use App\Services\Sports\SportEventIdentitySynchronizer;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Env;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
+use Tests\StandaloneEloTestCase;
 use Tests\Support\TestDatabaseSafety;
-use Tests\TestCase;
 
-uses(TestCase::class);
+uses(StandaloneEloTestCase::class);
 
 beforeEach(function () {
     TestDatabaseSafety::assertSafe(config()->all(), app()->configurationIsCached(), Env::get('PICKSPORTS_TEST_MYSQL_DATABASE'), Env::get('PICKSPORTS_TEST_MYSQL_SOCKET'));
     if (DB::connection()->getDriverName() !== 'mysql') {
         throw new RuntimeException('SQL carrier clock controls require disposable MySQL.');
     }
-    Artisan::call('migrate:fresh', ['--force' => true]);
     DB::statement("SET SESSION time_zone = '+00:00'");
     config(['app.timezone' => 'America/Chicago', 'elo_integrity.enabled' => true,
         'database.connections.elo_clock_observer' => config('database.connections.mysql')]);

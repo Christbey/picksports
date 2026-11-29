@@ -2,7 +2,11 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PYTHON_BINARY="${ML_PYTHON_BINARY:-/home/forge/picksports-ml/.venv/bin/python}"
+PYTHON_BINARY="${ML_PYTHON_BINARY:-}"
+if [[ -z "${PYTHON_BINARY}" || "${PYTHON_BINARY}" != /* ]]; then
+    echo "Set ML_PYTHON_BINARY to the reviewed absolute interpreter in a new unactivated runtime." >&2
+    exit 78
+fi
 OPTIONAL="${1:-}"
 
 if [[ ! -x "${PYTHON_BINARY}" ]]; then

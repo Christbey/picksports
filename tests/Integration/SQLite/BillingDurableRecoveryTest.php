@@ -25,14 +25,21 @@ use App\Services\Billing\BillingWebhookAdmission;
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\ArrayStore;
 use Illuminate\Cache\Repository;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
 use Laravel\Cashier\Cashier;
 use Laravel\Cashier\Subscription;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
+use Stripe\ApiRequestor;
+use Stripe\HttpClient\ClientInterface;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
@@ -901,3 +908,328 @@ it('requires explicit configured entitlement admission recovery rather than clea
     $intent = $operator->admit($plan, 'Configured reviewed typed entitlement admission');
     expect($intent->details['entitlement_admission_resume'])->toBeTrue()->and($state->fresh()->status)->toBe('pending');
 });
+
+/** Deny both Laravel HTTP and Stripe's separate transport for these synthetic controls. */
+function billingOrderingWithoutExternalCalls(callable $control): void
+{
+    Http::preventStrayRequests();
+    Mail::fake();
+    Notification::fake();
+    Queue::fake();
+    $previous = ApiRequestor::httpClient();
+    $denied = new class implements ClientInterface
+    {
+        public int $calls = 0;
+
+        public function request($method, $absUrl, $headers, $params, $hasFile, $apiMode = 'v1', $maxNetworkRetries = null)
+        {
+            $this->calls++;
+            throw new RuntimeException('Ordering qualification forbids Stripe transport.');
+        }
+    };
+    ApiRequestor::setHttpClient($denied);
+    try {
+        $control();
+    } finally {
+        ApiRequestor::setHttpClient($previous);
+        expect($denied->calls)->toBe(0);
+    }
+}
+
+function billingOrderingBusinessRows(User $user): array
+{
+    return ['user' => (array) DB::table('users')->where('id', $user->id)->first(),
+        'subscriptions' => DB::table('subscriptions')->orderBy('id')->get()->map(fn ($row) => (array) $row)->all(),
+        'items' => DB::table('subscription_items')->orderBy('id')->get()->map(fn ($row) => (array) $row)->all(),
+        'entitlements' => DB::table('billing_role_entitlements')->orderBy('id')->get()->map(fn ($row) => (array) $row)->all(),
+        'roles' => $user->fresh()->getRoleNames()->sort()->values()->all()];
+}
+
+function billingOrderingTrace(string $case, array $before, array $after): void
+{
+    $path = getenv('REVIEW_BILLING_ORDERING_TRACE');
+    if (! is_string($path) || $path === '') {
+        return;
+    }
+    $row = json_encode(['case' => $case, 'before' => $before, 'after' => $after], JSON_THROW_ON_ERROR)."\n";
+    if (strlen($row) > 65536 || (is_file($path) && filesize($path) + strlen($row) > 4194304)
+        || file_put_contents($path, $row, FILE_APPEND | LOCK_EX) !== strlen($row)) {
+        throw new RuntimeException('Owned billing ordering trace refused.');
+    }
+}
+
+it('uses current authoritative active quantity after same-second events and an exact old-event retry', function () {
+    billingOrderingWithoutExternalCalls(function () {
+        config(['queue.default' => 'sync']);
+        $user = User::factory()->create(['stripe_id' => 'cus_billing_synthetic']);
+        billingPriorDerivedGrant($user);
+        $admission = app(BillingWebhookAdmission::class);
+        $older = durableBillingEvent('evt_ordering_durable_old', 200);
+        $prior = $admission->admit($older, $older['type']);
+        $later = durableBillingEvent('evt_ordering_durable_later', 200);
+        $later['data']['object']['items']['data'][0]['quantity'] = 2;
+        $current = $admission->admit($later, $later['type']);
+        $generation = BillingCustomerReconciliation::query()->sole()->generation;
+        $duplicate = $admission->admit($older, $older['type']);
+        expect($duplicate->id)->toBe($prior->id)
+            ->and(BillingCustomerReconciliation::query()->sole()->generation)->toBe($generation);
+        $observation = billingLeaseObservation();
+        $observation['subscriptions'][0]['status'] = 'active';
+        $observation['subscriptions'][0]['items'] = [['id' => 'si_billing_synthetic',
+            'price' => 'price_billing_synthetic', 'product' => 'prod_billing_synthetic',
+            'quantity' => 3, 'current_period_end' => BillingClock::now()->addDay()->getTimestamp()]];
+        $gateway = Mockery::mock(BillingAuthoritativeGateway::class);
+        $gateway->shouldReceive('fetch')->once()->andReturn($observation);
+        app()->instance(BillingAuthoritativeGateway::class, $gateway);
+        $before = billingOrderingBusinessRows($user);
+        $applied = app(BillingReconciler::class)->run($current->reconciliation_id);
+        $after = billingOrderingBusinessRows($user);
+        billingOrderingTrace('same-second-and-exact-retry-current-quantity', $before, $after);
+        expect($applied)->toBeTrue()->and(DB::table('subscriptions')->value('quantity'))->toBe(3)
+            ->and(DB::table('subscription_items')->value('quantity'))->toBe(3)
+            ->and($current->fresh()->status)->toBe('applied')
+            ->and($user->fresh()->hasRole('billing_synthetic'))->toBeTrue();
+    });
+});
+
+it('projects current authoritative price rather than a late active event body and keeps derived role provenance', function () {
+    billingOrderingWithoutExternalCalls(function () {
+        config(['queue.default' => 'sync']);
+        SubscriptionTier::factory()->create(['name' => 'Ordered current', 'slug' => 'ordered_current',
+            'stripe_price_id_monthly' => 'price_ordered_current', 'permissions' => [], 'features' => []]);
+        $user = User::factory()->create(['stripe_id' => 'cus_billing_synthetic']);
+        billingPriorDerivedGrant($user);
+        $late = durableBillingEvent('evt_ordering_durable_late_price', 100);
+        $receipt = app(BillingWebhookAdmission::class)->admit($late, $late['type']);
+        $observation = billingLeaseObservation();
+        $observation['subscriptions'][0]['status'] = 'active';
+        $observation['subscriptions'][0]['items'] = [['id' => 'si_billing_synthetic',
+            'price' => 'price_ordered_current', 'product' => 'prod_billing_synthetic',
+            'quantity' => 1, 'current_period_end' => BillingClock::now()->addDay()->getTimestamp()]];
+        $gateway = Mockery::mock(BillingAuthoritativeGateway::class);
+        $gateway->shouldReceive('fetch')->once()->andReturn($observation);
+        app()->instance(BillingAuthoritativeGateway::class, $gateway);
+        $before = billingOrderingBusinessRows($user);
+        $applied = app(BillingReconciler::class)->run($receipt->reconciliation_id);
+        $after = billingOrderingBusinessRows($user);
+        billingOrderingTrace('late-price-body-current-authoritative-role', $before, $after);
+        expect($applied)->toBeTrue()->and(DB::table('subscriptions')->value('stripe_price'))->toBe('price_ordered_current')
+            ->and($user->fresh()->hasRole('ordered_current'))->toBeTrue()
+            ->and($user->fresh()->hasRole('billing_synthetic'))->toBeFalse()
+            ->and(DB::table('billing_role_entitlements')->where('user_id', $user->id)->where('origin', 'derived')->count())->toBe(1)
+            ->and($receipt->fresh()->status)->toBe('applied');
+    });
+});
+
+it('keeps current business rows when authoritative ordering qualification cannot fetch provider truth', function () {
+    billingOrderingWithoutExternalCalls(function () {
+        config(['queue.default' => 'sync']);
+        $user = User::factory()->create(['stripe_id' => 'cus_billing_synthetic']);
+        billingPriorDerivedGrant($user);
+        $event = durableBillingEvent('evt_ordering_durable_unavailable', 100);
+        $event['data']['object']['items']['data'][0]['quantity'] = 8;
+        $receipt = app(BillingWebhookAdmission::class)->admit($event, $event['type']);
+        $gateway = Mockery::mock(BillingAuthoritativeGateway::class);
+        $gateway->shouldReceive('fetch')->once()->andThrow(new BillingProviderFailure('provider_timeout'));
+        app()->instance(BillingAuthoritativeGateway::class, $gateway);
+        $before = billingOrderingBusinessRows($user);
+        $applied = app(BillingReconciler::class)->run($receipt->reconciliation_id);
+        $after = billingOrderingBusinessRows($user);
+        billingOrderingTrace('provider-unavailable-no-body-fallback', $before, $after);
+        expect($applied)->toBeFalse()->and($after)->toBe($before)
+            ->and($receipt->fresh()->status)->toBe('pending')
+            ->and(BillingReconciliationAttempt::query()->orderByDesc('id')->firstOrFail()->failure_category)->toBe('provider_timeout');
+    });
+});
+
+it('refuses an ordinary canceled canonical persistence operation before acknowledging billing projection', function (string $fault) {
+    billingOrderingWithoutExternalCalls(function () use ($fault) {
+        config(['queue.default' => 'sync']);
+        $user = User::factory()->create(['stripe_id' => 'cus_billing_synthetic']);
+        if ($fault !== 'subscription create') {
+            billingPriorDerivedGrant($user);
+        }
+        $subscription = $fault === 'subscription create'
+            ? $user->subscriptions()->make()
+            : $user->fresh()->subscriptions()->sole();
+        $item = $fault === 'subscription create' ? $subscription->items()->make() : $subscription->items()->sole();
+        if ($fault === 'user trial cleanup') {
+            DB::table('users')->where('id', $user->id)->update(['trial_ends_at' => now()->addDay()->format('Y-m-d H:i:s')]);
+        }
+        $customerDeletion = in_array($fault, ['user identity cleanup', 'deleted customer subscription save'], true);
+        $event = durableBillingEvent('evt_ordering_cancel_'.str_replace(' ', '_', $fault), 100);
+        if ($customerDeletion) {
+            $event['type'] = 'customer.deleted';
+            $event['data']['object'] = ['id' => 'cus_billing_synthetic', 'object' => 'customer'];
+        }
+        $receipt = app(BillingWebhookAdmission::class)->admit($event, $event['type']);
+        $observation = billingLeaseObservation();
+        $observation['subscriptions'][0]['status'] = $fault === 'subscription delete' ? 'incomplete_expired' : 'active';
+        if ($fault !== 'subscription delete') {
+            $observation['subscriptions'][0]['items'] = [['id' => 'si_billing_synthetic',
+                'price' => 'price_billing_synthetic', 'product' => 'prod_billing_synthetic',
+                'quantity' => 3, 'current_period_end' => BillingClock::now()->addDay()->getTimestamp()]];
+        }
+        if ($fault === 'item create') {
+            $observation['subscriptions'][0]['items'][0]['id'] = 'si_billing_new';
+        }
+        if ($customerDeletion) {
+            $observation['customer_deleted'] = true;
+            $observation['subscriptions'] = [];
+            $observation['deletion_proof'] = ['event_id' => $event['id'], 'account_id' => $observation['account_id'],
+                'livemode' => false, 'customer_id' => $user->stripe_id, 'customer_object' => 'customer', 'deleted' => true];
+        }
+        $gateway = Mockery::mock(BillingAuthoritativeGateway::class);
+        $gateway->shouldReceive('fetch')->once()->andReturn($observation);
+        app()->instance(BillingAuthoritativeGateway::class, $gateway);
+        $userSave = in_array($fault, ['user identity cleanup', 'user trial cleanup'], true);
+        $subject = $userSave ? $user : (in_array($fault, ['item update', 'item create'], true) ? $item : $subscription);
+        $model = $subject::class;
+        $dispatcher = $model::getEventDispatcher();
+        expect($dispatcher)->not->toBeNull();
+        $model::setEventDispatcher(clone $dispatcher);
+        $hits = 0;
+        $key = $subject->getKey();
+        $creating = in_array($fault, ['subscription create', 'item create'], true);
+        $expectedStripeId = $fault === 'item create' ? 'si_billing_new' : 'sub_billing_synthetic';
+        $cancel = function ($row) use (&$hits, $key, $creating, $expectedStripeId) {
+            if ($creating ? $row->stripe_id === $expectedStripeId : $row->getKey() === $key) {
+                $hits++;
+
+                return false;
+            }
+
+            return null;
+        };
+        if ($fault === 'subscription delete') {
+            $model::deleting($cancel);
+        } elseif ($creating) {
+            $model::creating($cancel);
+        } else {
+            $model::updating($cancel);
+        }
+        $before = billingOrderingBusinessRows($user);
+        try {
+            $applied = app(BillingReconciler::class)->run($receipt->reconciliation_id);
+        } finally {
+            $model::setEventDispatcher($dispatcher);
+        }
+        $after = billingOrderingBusinessRows($user);
+        billingOrderingTrace('ordinary-persistence-canceled-'.$fault, $before, $after);
+        expect($hits)->toBeGreaterThan(0);
+        expect($applied)->toBeFalse()->and($after)->toBe($before)
+            ->and($receipt->fresh()->status)->toBe('pending');
+    });
+})->with(['subscription update', 'item update', 'subscription delete', 'user trial cleanup', 'user identity cleanup', 'deleted customer subscription save', 'subscription create', 'item create']);
+
+it('refuses an ordinary canonical callback rewrite of the planned value or item owner', function (string $fault) {
+    billingOrderingWithoutExternalCalls(function () use ($fault) {
+        config(['queue.default' => 'sync']);
+        $user = User::factory()->create(['stripe_id' => 'cus_billing_synthetic']);
+        billingPriorDerivedGrant($user);
+        $subscription = $user->fresh()->subscriptions()->sole();
+        $item = $subscription->items()->sole();
+        $foreign = User::factory()->create(['stripe_id' => 'cus_billing_foreign_synthetic']);
+        $foreignSubscription = billingExistingSubscription($foreign, ['type' => 'default', 'stripe_id' => 'sub_billing_foreign_synthetic',
+            'stripe_status' => 'active', 'stripe_price' => 'price_billing_synthetic', 'quantity' => 1]);
+        $event = durableBillingEvent('evt_ordering_rewrite_'.str_replace(' ', '_', $fault), 100);
+        $receipt = app(BillingWebhookAdmission::class)->admit($event, $event['type']);
+        $observation = billingLeaseObservation();
+        $observation['subscriptions'][0]['status'] = 'active';
+        $observation['subscriptions'][0]['items'] = [['id' => 'si_billing_synthetic',
+            'price' => 'price_billing_synthetic', 'product' => 'prod_billing_synthetic',
+            'quantity' => 3, 'current_period_end' => BillingClock::now()->addDay()->getTimestamp()]];
+        $gateway = Mockery::mock(BillingAuthoritativeGateway::class);
+        $gateway->shouldReceive('fetch')->once()->andReturn($observation);
+        app()->instance(BillingAuthoritativeGateway::class, $gateway);
+        $subject = $fault === 'item owner' ? $item : $subscription;
+        $model = $subject::class;
+        $dispatcher = $model::getEventDispatcher();
+        expect($dispatcher)->not->toBeNull();
+        $model::setEventDispatcher(clone $dispatcher);
+        $hits = 0;
+        $key = $subject->getKey();
+        $model::saving(function ($row) use (&$hits, $key, $fault, $foreignSubscription) {
+            if ($row->getKey() === $key) {
+                $hits++;
+                if ($fault === 'item owner') {
+                    $row->subscription_id = $foreignSubscription->id;
+                } else {
+                    $row->quantity = 8;
+                }
+            }
+        });
+        $before = billingOrderingBusinessRows($user);
+        try {
+            $applied = app(BillingReconciler::class)->run($receipt->reconciliation_id);
+        } finally {
+            $model::setEventDispatcher($dispatcher);
+        }
+        $after = billingOrderingBusinessRows($user);
+        billingOrderingTrace('ordinary-callback-rewrite-'.$fault, $before, $after);
+        expect($hits)->toBeGreaterThan(0);
+        expect($applied)->toBeFalse()->and($after)->toBe($before)
+            ->and($receipt->fresh()->status)->toBe('pending');
+    });
+})->with(['subscription quantity', 'item owner']);
+
+it('bounds local subscription item reads before refusing oversized inventory and preserves ordinary inventory', function (int $count) {
+    billingOrderingWithoutExternalCalls(function () use ($count) {
+        config(['queue.default' => 'sync']);
+        $user = User::factory()->create(['stripe_id' => 'cus_billing_synthetic']);
+        billingPriorDerivedGrant($user);
+        $subscription = $user->fresh()->subscriptions()->sole();
+        $rows = [];
+        for ($i = 1; $i < $count; $i++) {
+            $rows[] = ['subscription_id' => $subscription->id, 'stripe_id' => 'si_inventory_'.$i,
+                'stripe_product' => 'prod_billing_synthetic', 'stripe_price' => 'price_billing_synthetic', 'quantity' => 1];
+        }
+        if ($rows !== []) {
+            DB::table('subscription_items')->insert($rows);
+        }
+        $event = durableBillingEvent('evt_local_inventory_'.$count, 100);
+        $receipt = app(BillingWebhookAdmission::class)->admit($event, $event['type']);
+        $observation = billingLeaseObservation();
+        $observation['subscriptions'][0]['status'] = 'active';
+        $observation['subscriptions'][0]['items'] = [['id' => 'si_billing_synthetic',
+            'price' => 'price_billing_synthetic', 'product' => 'prod_billing_synthetic',
+            'quantity' => 3, 'current_period_end' => BillingClock::now()->addDay()->getTimestamp()]];
+        $gateway = Mockery::mock(BillingAuthoritativeGateway::class);
+        $gateway->shouldReceive('fetch')->once()->andReturn($observation);
+        app()->instance(BillingAuthoritativeGateway::class, $gateway);
+        $connection = DB::connection();
+        $dispatcher = $connection->getEventDispatcher();
+        expect($dispatcher)->not->toBeNull();
+        $ownedDispatcher = clone $dispatcher;
+        $queries = [];
+        $ownedDispatcher->listen(QueryExecuted::class, function ($event) use ($connection, &$queries) {
+            if ($event->connection === $connection && preg_match('/\bselect\b.*\bfrom\b\s+["`]?subscription_items/i', $event->sql)) {
+                if (count($queries) >= 100 || strlen($event->sql) > 4096) {
+                    throw new RuntimeException('Owned item query trace refused.');
+                }
+                $queries[] = $event->sql;
+            }
+        });
+        $before = billingOrderingBusinessRows($user);
+        $connection->setEventDispatcher($ownedDispatcher);
+        try {
+            $applied = app(BillingReconciler::class)->run($receipt->reconciliation_id);
+        } finally {
+            $connection->setEventDispatcher($dispatcher);
+        }
+        $after = billingOrderingBusinessRows($user);
+        billingOrderingTrace('local-item-inventory-'.$count, ['rows' => $before], ['rows' => $after, 'item_selects' => $queries]);
+        expect($queries)->not->toBeEmpty();
+        foreach ($queries as $query) {
+            expect(preg_match('/\bcount\s*\(/i', $query) === 1 || preg_match('/\blimit\s+[0-9]+\b/i', $query) === 1)
+                ->toBeTrue('Every item-body read must have an explicit bounded SQL limit.');
+        }
+        expect($applied)->toBe($count <= 100);
+        if ($count > 100) {
+            expect($after)->toBe($before)->and($receipt->fresh()->status)->toBe('pending');
+        } else {
+            expect(DB::table('subscriptions')->value('quantity'))->toBe(3)
+                ->and($receipt->fresh()->status)->toBe('applied');
+        }
+    });
+})->with([1, 101]);

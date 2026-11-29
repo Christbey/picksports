@@ -697,7 +697,9 @@ def _dependency_versions() -> dict[str, str]:
 
 
 def _source_hash() -> str:
-    root = Path(__file__).resolve().parents[2]
+    from .release_provenance import release_package_root
+
+    root = release_package_root(Path(__file__), "mlb")
     digest = hashlib.sha256()
     paths = [
         root / "pyproject.toml",
@@ -707,7 +709,7 @@ def _source_hash() -> str:
     ]
     for path in paths:
         if not path.is_file():
-            continue
+            raise ValueError("ML period provenance input is missing")
         digest.update(str(path.relative_to(root)).encode("utf-8"))
         digest.update(b"\0")
         digest.update(path.read_bytes())

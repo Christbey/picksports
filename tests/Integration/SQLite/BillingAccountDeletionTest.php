@@ -14,6 +14,7 @@ use Illuminate\Validation\ValidationException;
 use Laravel\Cashier\Checkout;
 use Laravel\Cashier\SubscriptionBuilder;
 use Stripe\Checkout\Session;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
 uses(TestCase::class);
@@ -105,7 +106,7 @@ it('retains the deletion hold after reservation lease expiry rather than assumin
     expect($user->fresh())->not->toBeNull();
 });
 
-it('releases only an acknowledged legacy checkout linked by exact generated subscription metadata without calling it a paid confirmation', function (bool $matchingOperation) {
+it('retains acknowledged checkout reservations when legacy mutable events are retired regardless of matching metadata', function (bool $matchingOperation) {
     $user = User::factory()->create(['stripe_id' => 'cus_legacy_link_synthetic']);
     $reservations = app(BillingCheckoutReservations::class);
     $lease = $reservations->reserve($user, 'price_legacy_link', []);
@@ -115,10 +116,11 @@ it('releases only an acknowledged legacy checkout linked by exact generated subs
         'id' => 'sub_legacy_link_synthetic', 'customer' => $user->stripe_id, 'status' => 'active', 'cancel_at_period_end' => false,
         'metadata' => ['type' => 'default', 'picksports_operation' => $matchingOperation ? $intent->operation_uuid : '11111111-1111-4111-8111-111111111111'],
         'items' => ['data' => [['id' => 'si_legacy_link_synthetic', 'quantity' => 1, 'price' => ['id' => 'price_legacy_link', 'product' => 'prod_legacy_link']]]]]]];
-    app(WebhookController::class)->handleCustomerSubscriptionCreated($event);
+    expect(fn () => app(WebhookController::class)->handleCustomerSubscriptionCreated($event))
+        ->toThrow(HttpException::class, 'Subscription synchronization requires durable billing admission.');
     $state = BillingMutationState::query()->findOrFail($lease->stateId);
-    expect($state->active_intent_id)->toBe($matchingOperation ? null : $intent->id)
-        ->and(BillingMutationReceipt::query()->where('phase', 'legacy_subscription_linked')->count())->toBe($matchingOperation ? 1 : 0)
+    expect($state->active_intent_id)->toBe($intent->id)
+        ->and(BillingMutationReceipt::query()->where('phase', 'legacy_subscription_linked')->count())->toBe(0)
         ->and(BillingMutationReceipt::query()->where('phase', 'projection_confirmed')->count())->toBe(0)
         ->and(BillingWebhookReceipt::query()->count())->toBe(0);
 })->with([true, false]);

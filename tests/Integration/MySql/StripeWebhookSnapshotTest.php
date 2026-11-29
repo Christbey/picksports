@@ -3,8 +3,8 @@
 use App\Http\Controllers\WebhookController;
 use App\Models\User;
 use App\Services\SubscriptionPeriodEndResolver;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
 uses(TestCase::class);
@@ -56,17 +56,11 @@ it('detects subscription and item drift with current locked reads despite an old
     DB::commit();
 })->with(['subscription', 'item']);
 
-it('refuses standalone cancellation when another connection changed items during provider lookup', function () {
+it('refuses retired standalone cancellation before provider lookup or another connection write', function () {
     [$user, $subscription, $item, $payload] = billingSnapshotFixture();
-    $this->mock(SubscriptionPeriodEndResolver::class)->shouldReceive('resolve')->once()
-        ->andReturnUsing(function () use ($item) {
-            expect(DB::transactionLevel())->toBe(0);
-            DB::connection('billing_snapshot_writer')->table($item->getTable())->where('id', $item->id)->update(['quantity' => 9]);
-
-            return Carbon::createFromTimestamp(2100000000);
-        });
+    config(['billing.durable.enabled' => false]);
+    $this->mock(SubscriptionPeriodEndResolver::class)->shouldReceive('resolve')->never();
     expect(fn () => app(WebhookController::class)->handleCustomerSubscriptionUpdated($payload))
-        ->toThrow(RuntimeException::class, 'Billing subscription changed during period lookup; retry required');
-    expect($subscription->fresh()->ends_at)->toBeNull()
-        ->and($item->fresh()->quantity)->toBe(9);
+        ->toThrow(HttpException::class, 'Subscription synchronization requires durable billing admission.');
+    expect($subscription->fresh()->ends_at)->toBeNull()->and($item->fresh()->quantity)->toBe(1);
 });

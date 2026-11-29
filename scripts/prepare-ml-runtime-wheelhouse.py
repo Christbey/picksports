@@ -14,12 +14,16 @@ import urllib.request
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ml_runtime_contract import (PLATFORMS, TARGET, canonical_json, canonicalize_name,
                                  dependency_graph, inspect_wheel, sha256, source_roots)
+from ml_runtime_source import committed_runtime_lock, assert_committed_records
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--production', action='store_true', help='Download only exact committed full-lock hashes; no mutable resolution')
+    mode.add_argument('--dependency-update', action='store_true', help='Prepare a new dependency proposal; never a production provisioning artifact')
     args = parser.parse_args()
     source, output = args.source.resolve(), args.output.resolve()
     output.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -53,6 +57,10 @@ def main():
         if result.returncode:
             raise RuntimeError(f'Binary wheel selection failed; retained log {log}')
 
+    if args.production:
+        committed, _ = committed_runtime_lock(source)
+        download(['--require-hashes', '-r', str(committed)])
+
     for iteration in range(12):
         records = {}
         for path in sorted(wheelhouse.glob('*.whl')):
@@ -61,6 +69,11 @@ def main():
                 raise ValueError('Multiple active versions of one package')
             records[record['name']] = record
         required, missing, edges = dependency_graph(records, roots)
+        if args.production:
+            assert_committed_records(source, records)
+            if missing or set(required) != set(records):
+                raise ValueError('Committed runtime lock is not the exact active application closure')
+            break
         if not missing:
             break
         archive = metadata / f'replaced-candidates-{iteration:02}'
@@ -110,7 +123,7 @@ def main():
     lock = ''.join(f"{name}=={record['version']} --hash=sha256:{record['sha256']}\n"
                    for name, record in sorted(records.items()))
     (output / 'requirements-linux-aarch64-cp312.lock').write_text(lock)
-    manifest = {'schema': 1, 'created_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    manifest = {'schema': 1, 'preparation_mode': 'fixed_committed_lock' if args.production else 'dependency_update', 'created_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 'target': TARGET, 'minimum_glibc': '2.28', 'platforms': PLATFORMS,
                 'source_bindings': bindings, 'projects': projects,
                 'root_requirements': [str(x) for x in roots], 'wheels': records,
@@ -124,7 +137,7 @@ def main():
                            'Production libc, shared-library availability, effective interpreter/worker binding and rollback remain deployment acceptance gates.',
                            'No advisory audit, production commands, settings, uploads, installs, fitting or pickle loading.']}
     (output / 'runtime-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
-    print(json.dumps({'packages': len(records), 'bytes': sum(x['bytes'] for x in records.values()),
+    print(json.dumps({'preparation_mode': manifest['preparation_mode'], 'packages': len(records), 'bytes': sum(x['bytes'] for x in records.values()),
                       'aarch64_elf_members': sum(x['aarch64_elf_members'] for x in records.values()),
                       'manifest_sha256': sha256(output / 'runtime-manifest.json'),
                       'lock_sha256': manifest['lock_sha256']}))

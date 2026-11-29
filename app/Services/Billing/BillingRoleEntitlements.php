@@ -332,7 +332,7 @@ final class BillingRoleEntitlements
     {
         $class = Cashier::$subscriptionModel;
         $mysql = $user->getConnection()->getDriverName() === 'mysql';
-        $rows = $class::query()->where('user_id', $user->id)
+        $rows = $class::query()->without('items')->where('user_id', $user->id)
             ->whereRaw($mysql ? 'CAST(type AS BINARY) = ?' : 'type COLLATE BINARY = ?', ['default'])->orderBy('id')->limit(101)->lockForUpdate()->get();
         if ($rows->count() > 100) {
             return null;

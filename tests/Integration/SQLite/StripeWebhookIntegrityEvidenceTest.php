@@ -8,13 +8,18 @@ use App\Services\SubscriptionPeriodEndResolver;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Events\TransactionBeginning;
 use Illuminate\Foundation\Testing\RefreshDatabaseState;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Queue;
 use Laravel\Cashier\Cashier;
 use Laravel\Cashier\Subscription;
 use Laravel\Cashier\SubscriptionItem;
 use Spatie\Permission\Models\Role;
+use Stripe\ApiRequestor;
+use Stripe\HttpClient\ClientInterface;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
 uses(TestCase::class);
@@ -39,10 +44,60 @@ function billingIntegrityPayload(string $eventId, int $created, string $status =
     ];
 }
 
+function billingIntegrityExistingProjection(User $user): void
+{
+    $row = $user->subscriptions()->create(['type' => 'default', 'stripe_id' => 'sub_integrity_synthetic',
+        'stripe_status' => 'active', 'stripe_price' => 'price_integrity_synthetic', 'quantity' => 1]);
+    $row->items()->create(['stripe_id' => 'si_integrity_synthetic', 'stripe_product' => 'prod_integrity_synthetic',
+        'stripe_price' => 'price_integrity_synthetic', 'quantity' => 1]);
+    $user->fresh()->syncRoleFromTier();
+}
+
+function billingIntegrityRetired(User $user, callable $action): void
+{
+    $snapshot = fn (): array => ['user' => (array) DB::table('users')->where('id', $user->id)->first(),
+        'subscriptions' => DB::table('subscriptions')->orderBy('id')->get()->map(fn ($row) => (array) $row)->all(),
+        'items' => DB::table('subscription_items')->orderBy('id')->get()->map(fn ($row) => (array) $row)->all(),
+        'roles' => $user->fresh()->getRoleNames()->sort()->values()->all()];
+    $before = $snapshot();
+    $caught = null;
+    try {
+        $action();
+    } catch (HttpException $error) {
+        $caught = $error;
+    }
+    $after = $snapshot();
+    $path = getenv('REVIEW_BILLING_TERMINAL_TRACE');
+    if (is_string($path) && $path !== '') {
+        $record = json_encode(['case' => 'retired-owning-integrity', 'before' => $before, 'after' => $after], JSON_THROW_ON_ERROR)."\n";
+        if (strlen($record) > 65536 || (is_file($path) && filesize($path) + strlen($record) > 4194304)
+            || file_put_contents($path, $record, FILE_APPEND | LOCK_EX) !== strlen($record)) {
+            throw new RuntimeException('Owned billing integrity trace refused.');
+        }
+    }
+    expect($caught?->getStatusCode())->toBe(503)->and($after)->toBe($before);
+}
+
 beforeEach(function () {
     expect(DB::connection()->getDriverName())->toBe('sqlite');
     $this->artisan('migrate:fresh', ['--force' => true])->assertSuccessful();
-    config()->set('founding_users.enabled', false);
+    config(['founding_users.enabled' => false, 'billing.durable.enabled' => false, 'billing.entitlements.enabled' => false]);
+    Http::preventStrayRequests();
+    Mail::fake();
+    Notification::fake();
+    Queue::fake();
+    $this->priorBillingIntegrityHttp = ApiRequestor::httpClient();
+    $this->denyBillingIntegrityHttp = new class implements ClientInterface
+    {
+        public int $calls = 0;
+
+        public function request($method, $absUrl, $headers, $params, $hasFile, $apiMode = 'v1', $maxNetworkRetries = null)
+        {
+            $this->calls++;
+            throw new RuntimeException('Legacy retirement fixture forbids Stripe transport.');
+        }
+    };
+    ApiRequestor::setHttpClient($this->denyBillingIntegrityHttp);
     SubscriptionTier::factory()->create(['name' => 'Free', 'slug' => 'free', 'is_default' => true, 'permissions' => [], 'features' => []]);
     SubscriptionTier::factory()->create([
         'name' => 'Integrity synthetic', 'slug' => 'integrity_synthetic',
@@ -56,7 +111,7 @@ it('retains terminal cancellation when an older active update arrives', function
     $user = User::factory()->create(['stripe_id' => 'cus_integrity_synthetic']);
     $controller = app(WebhookController::class);
     $older = billingIntegrityPayload('evt_integrity_older', 100);
-    $controller->handleCustomerSubscriptionCreated($older);
+    billingIntegrityExistingProjection($user);
     $newer = billingIntegrityPayload('evt_integrity_newer', 200, 'canceled');
     $controller->handleCustomerSubscriptionDeleted($newer);
     expect($user->fresh()->subscribed())->toBeFalse();
@@ -68,23 +123,14 @@ it('retains terminal cancellation when an older active update arrives', function
         ->and($user->fresh()->hasRole('integrity_synthetic'))->toBeFalse();
 });
 
-it('rolls back vendor subscription writes when role synchronization fails', function () {
+it('refuses retired legacy mutation before vendor subscription and role writes', function () {
     $user = User::factory()->create(['stripe_id' => 'cus_integrity_synthetic']);
-    $realRoleSync = app(TierPermissionSyncService::class);
-    $this->mock(TierPermissionSyncService::class)
-        ->shouldReceive('syncTierRolePermissions')->once()
-        ->andReturnUsing(function ($tier) use ($realRoleSync) {
-            $realRoleSync->syncTierRolePermissions($tier);
-            throw new RuntimeException('synthetic role synchronization failure');
-        });
-
-    expect(fn () => app(WebhookController::class)->handleCustomerSubscriptionUpdated(
+    $this->mock(TierPermissionSyncService::class)->shouldReceive('syncTierRolePermissions')->never();
+    billingIntegrityRetired($user, fn () => app(WebhookController::class)->handleCustomerSubscriptionUpdated(
         billingIntegrityPayload('evt_integrity_partial', 300)
-    ))->toThrow(RuntimeException::class, 'synthetic role synchronization failure');
-
+    ));
     expect($user->fresh()->subscriptions()->count())->toBe(0)
         ->and(SubscriptionItem::query()->count())->toBe(0)
-        ->and($user->fresh()->hasRole('integrity_synthetic'))->toBeFalse()
         ->and(Role::query()->where('name', 'integrity_synthetic')->exists())->toBeFalse();
 });
 
@@ -98,52 +144,40 @@ it('rejects ambiguous local customer identity before subscription writes', funct
     expect(Subscription::query()->count())->toBe(0);
 });
 
-it('rolls back existing subscription and item changes when role synchronization fails', function (string $operation) {
+it('preserves existing rows when mutable legacy events retire or terminal role synchronization fails', function (string $operation) {
     $user = User::factory()->create(['stripe_id' => 'cus_integrity_synthetic']);
-    app(WebhookController::class)->handleCustomerSubscriptionCreated(billingIntegrityPayload('evt_seed', 100));
+    billingIntegrityExistingProjection($user);
     $before = $user->fresh()->subscription()->getAttributes();
     $items = $user->fresh()->subscription()->items()->get()->map->getAttributes()->all();
-    $this->mock(TierPermissionSyncService::class)->shouldReceive('syncTierRolePermissions')
-        ->once()->andThrow(new RuntimeException('synthetic role synchronization failure'));
+    $role = $this->mock(TierPermissionSyncService::class)->shouldReceive('syncTierRolePermissions');
+    $operation === 'deleted'
+        ? $role->once()->andThrow(new RuntimeException('synthetic role synchronization failure'))
+        : $role->never();
     $payload = billingIntegrityPayload('evt_failure', 200);
     $payload['data']['object']['items']['data'][0]['quantity'] = 2;
     $method = 'handleCustomerSubscription'.ucfirst($operation);
-
-    expect(fn () => app(WebhookController::class)->{$method}($payload))
-        ->toThrow(RuntimeException::class, 'synthetic role synchronization failure');
-
+    if ($operation === 'deleted') {
+        expect(fn () => app(WebhookController::class)->{$method}($payload))
+            ->toThrow(RuntimeException::class, 'synthetic role synchronization failure');
+    } else {
+        billingIntegrityRetired($user, fn () => app(WebhookController::class)->{$method}($payload));
+    }
     expect($user->fresh()->subscription()->getAttributes())->toBe($before)
         ->and($user->fresh()->subscription()->items()->get()->map->getAttributes()->all())->toBe($items)
         ->and($user->fresh()->hasRole('integrity_synthetic'))->toBeTrue();
 })->with(['created', 'updated', 'deleted']);
 
-it('resolves a cancellation period before its transaction and preserves the resolved end', function (?int $trialEnd, ?int $resolvedEnd) {
+it('refuses legacy cancellation variants before period lookup without durable admission', function (?int $trialEnd, ?int $resolvedEnd) {
     $user = User::factory()->create(['stripe_id' => 'cus_integrity_synthetic']);
-    app(WebhookController::class)->handleCustomerSubscriptionCreated(billingIntegrityPayload('evt_seed', 100));
-    $baselineLevel = $user->getConnection()->transactionLevel();
-    $futureTrial = $trialEnd !== null && $trialEnd > time();
-    $resolver = $this->mock(SubscriptionPeriodEndResolver::class);
-    if ($futureTrial) {
-        $resolver->shouldNotReceive('resolve');
-    } else {
-        $resolver->shouldReceive('resolve')->once()->andReturnUsing(function () use ($user, $baselineLevel, $resolvedEnd) {
-            // RefreshDatabase itself may own an outer test transaction; the handler has not opened one.
-            expect($user->getConnection()->transactionLevel())->toBe($baselineLevel);
-
-            return $resolvedEnd === null ? null : Carbon::createFromTimestamp($resolvedEnd);
-        });
-    }
+    billingIntegrityExistingProjection($user);
+    $this->mock(SubscriptionPeriodEndResolver::class)->shouldReceive('resolve')->never();
     $payload = billingIntegrityPayload('evt_cancel', 200);
     $payload['data']['object']['cancel_at_period_end'] = true;
     if ($trialEnd !== null) {
         $payload['data']['object']['trial_end'] = $trialEnd;
     }
-    app(WebhookController::class)->handleCustomerSubscriptionUpdated($payload);
-
-    $expectedEnd = $futureTrial ? $trialEnd : $resolvedEnd;
-    expect($user->fresh()->subscription()->getRawOriginal('ends_at'))->toBe(
-        $expectedEnd === null ? null : Carbon::createFromTimestamp($expectedEnd)->format('Y-m-d H:i:s')
-    );
+    billingIntegrityRetired($user, fn () => app(WebhookController::class)->handleCustomerSubscriptionUpdated($payload));
+    expect($user->fresh()->subscription()->ends_at)->toBeNull();
 })->with([
     'normal period' => [null, 2100000000],
     'missing period' => [null, null],
@@ -151,21 +185,14 @@ it('resolves a cancellation period before its transaction and preserves the reso
     'expired trial uses current period' => [100, 2100000000],
 ]);
 
-it('refuses local drift during period lookup before applying the webhook', function () {
+it('does not invoke period lookup or permit its local drift callback for retired legacy updates', function () {
     $user = User::factory()->create(['stripe_id' => 'cus_integrity_synthetic']);
-    app(WebhookController::class)->handleCustomerSubscriptionCreated(billingIntegrityPayload('evt_seed', 100));
-    $this->mock(SubscriptionPeriodEndResolver::class)->shouldReceive('resolve')->once()
-        ->andReturnUsing(function () use ($user) {
-            $user->subscriptions()->update(['quantity' => 7]);
-
-            return Carbon::createFromTimestamp(2100000000);
-        });
+    billingIntegrityExistingProjection($user);
+    $this->mock(SubscriptionPeriodEndResolver::class)->shouldReceive('resolve')->never();
     $payload = billingIntegrityPayload('evt_drift', 200);
     $payload['data']['object']['cancel_at_period_end'] = true;
-    expect(fn () => app(WebhookController::class)->handleCustomerSubscriptionUpdated($payload))
-        ->toThrow(RuntimeException::class, 'Billing subscription changed during period lookup; retry required');
-    expect($user->fresh()->subscription()->quantity)->toBe(7)
-        ->and($user->fresh()->subscription()->ends_at)->toBeNull();
+    billingIntegrityRetired($user, fn () => app(WebhookController::class)->handleCustomerSubscriptionUpdated($payload));
+    expect($user->fresh()->subscription()->quantity)->toBe(1)->and($user->fresh()->subscription()->ends_at)->toBeNull();
 });
 
 class BillingBoundaryOtherRole extends Role
@@ -197,28 +224,28 @@ class BillingNoRemoteSubscription extends Subscription
     }
 }
 
-it('preserves non UTC trial raw dates even when the trial expires while acquiring the transaction', function () {
+it('refuses non UTC legacy trial updates before opening a transaction or invoking vendor period lookup', function () {
     $originalModel = Cashier::$subscriptionModel;
     Cashier::useSubscriptionModel(BillingNoRemoteSubscription::class);
     $user = User::factory()->create(['stripe_id' => 'cus_integrity_synthetic']);
-    $trialEnd = time() + 60;
     $payload = billingIntegrityPayload('evt_expiring_trial', 200);
-    $payload['data']['object']['trial_end'] = $trialEnd;
+    $payload['data']['object']['trial_end'] = time() + 60;
     $payload['data']['object']['cancel_at_period_end'] = true;
-    $this->mock(SubscriptionPeriodEndResolver::class)->shouldNotReceive('resolve');
-    Event::listen(TransactionBeginning::class,
-        function () use ($trialEnd) {
-            Carbon::setTestNow(Carbon::createFromTimestamp($trialEnd + 86400));
-        });
-
+    $this->mock(SubscriptionPeriodEndResolver::class)->shouldReceive('resolve')->never();
+    $connection = $user->getConnection();
+    $dispatcher = $connection->getEventDispatcher();
+    $owned = clone $dispatcher;
+    $started = 0;
+    $owned->listen(TransactionBeginning::class, function () use (&$started) {
+        $started++;
+    });
+    $connection->setEventDispatcher($owned);
     try {
         expect(config('app.timezone'))->not->toBe('UTC');
-        app(WebhookController::class)->handleCustomerSubscriptionUpdated($payload);
-        expect($user->fresh()->subscription()->getRawOriginal('ends_at'))->toBe(
-            Carbon::createFromTimestamp($trialEnd)->format('Y-m-d H:i:s')
-        );
+        billingIntegrityRetired($user, fn () => app(WebhookController::class)->handleCustomerSubscriptionUpdated($payload));
+        expect($started)->toBe(0)->and($user->fresh()->subscriptions()->count())->toBe(0);
     } finally {
-        Carbon::setTestNow();
+        $connection->setEventDispatcher($dispatcher);
         Cashier::useSubscriptionModel($originalModel);
     }
 });
@@ -238,6 +265,11 @@ it('refuses an inherited transaction before preparing or writing a webhook', fun
 
 afterEach(function () {
     // Standalone test fixtures cannot leak into a later RefreshDatabase suite.
+    if (isset($this->priorBillingIntegrityHttp)) {
+        ApiRequestor::setHttpClient($this->priorBillingIntegrityHttp);
+        expect($this->denyBillingIntegrityHttp->calls)->toBe(0);
+    }
+    DB::disconnect();
     RefreshDatabaseState::$migrated = false;
     RefreshDatabaseState::$inMemoryConnections = [];
 });

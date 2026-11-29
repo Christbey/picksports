@@ -7,8 +7,10 @@ use App\Models\SubscriptionTier;
 use App\Models\User;
 use App\Services\Billing\BillingJobHandoff;
 use App\Services\Billing\BillingLegacyCheckoutCompletion;
+use App\Services\Billing\BillingProviderFailure;
 use App\Services\Billing\BillingWebhookAdmission;
 use App\Services\SubscriptionPeriodEndResolver;
+use App\Support\SubscriptionTierCache;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Laravel\Cashier\Cashier;
@@ -18,6 +20,7 @@ use LogicException;
 use RuntimeException;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class WebhookController extends CashierController
 {
@@ -77,6 +80,11 @@ class WebhookController extends CashierController
         $this->assertLegacyProjection($user);
         $retainsTerminalCancellation = in_array($operation, ['created', 'updated'], true);
         $terminalBeforeLookup = $retainsTerminalCancellation && $this->hasTerminalCancellation($user, $payload);
+        if ($retainsTerminalCancellation && ! $terminalBeforeLookup) {
+            // Event bodies are snapshots, not ordered current provider truth.
+            // Retry only after coordinated durable admission is available; never grant from arrival order.
+            throw new HttpException(503, 'Subscription synchronization requires durable billing admission.');
+        }
         [$normalized, $expectedSnapshot] = $terminalBeforeLookup
             ? [$payload, null]
             : $this->prepareLocalPayload($user, $payload, $operation);
@@ -103,7 +111,7 @@ class WebhookController extends CashierController
                 match ($operation) {
                     'created' => parent::handleCustomerSubscriptionCreated($normalized),
                     'updated' => parent::handleCustomerSubscriptionUpdated($normalized),
-                    'deleted' => parent::handleCustomerSubscriptionDeleted($normalized),
+                    'deleted' => $this->cancelLegacySubscriptions($locked, $normalized['data']['object']['id']),
                 };
                 $this->syncUserRole($payload);
                 app(BillingLegacyCheckoutCompletion::class)->linked($locked, $payload);
@@ -140,16 +148,86 @@ class WebhookController extends CashierController
             $this->assertLegacyProjection($user, true);
             $this->lockedBillingUser = $user;
             try {
-                return parent::handleCustomerDeleted($payload);
+                $this->cancelLegacySubscriptions($user);
+                $this->saveLegacyTerminalChecked($user, ['stripe_id' => null, 'trial_ends_at' => null,
+                    'pm_type' => null, 'pm_last_four' => null]);
+                $this->syncUserRole($payload);
+
+                return $this->successMethod();
             } finally {
                 $this->lockedBillingUser = null;
             }
         });
     }
 
+    private function cancelLegacySubscriptions(User $user, ?string $subscriptionId = null): void
+    {
+        $query = $user->subscriptions()->without('items');
+        if ($subscriptionId !== null) {
+            if ($subscriptionId === '') {
+                throw new BillingProviderFailure('legacy_terminal_identity_invalid');
+            }
+            $query->where('stripe_id', $subscriptionId);
+        }
+        $subscriptions = $query->orderBy('id')->limit($subscriptionId === null ? 101 : 2)->lockForUpdate()->get();
+        if ($subscriptions->count() > ($subscriptionId === null ? 100 : 1)) {
+            throw new BillingProviderFailure('legacy_terminal_inventory_refused');
+        }
+        foreach ($subscriptions as $subscription) {
+            if ($subscription->getConnection() !== $user->getConnection()
+                || (int) $subscription->user_id !== (int) $user->id
+                || ($subscriptionId !== null && $subscription->stripe_id !== $subscriptionId)) {
+                throw new BillingProviderFailure('legacy_terminal_identity_mismatch');
+            }
+            $this->saveLegacyTerminalChecked($subscription, ['trial_ends_at' => null,
+                'stripe_status' => 'canceled', 'ends_at' => now()]);
+        }
+    }
+
+    private function saveLegacyTerminalChecked(Model $row, array $attributes): void
+    {
+        $row->forceFill($attributes);
+        $connection = $row->getConnection();
+        $pdo = $connection->getPdo();
+        $table = $row->getTable();
+        $keyName = $row->getKeyName();
+        $key = $row->getKey();
+        $planned = clone $row;
+        $fields = array_keys($attributes);
+        foreach ([$keyName, 'user_id', 'stripe_id', 'subscription_id'] as $field) {
+            if (array_key_exists($field, $planned->getAttributes())) {
+                $fields[] = $field;
+            }
+        }
+        $expected = array_intersect_key($planned->getAttributes(), array_flip($fields));
+        if ($row->save() !== true) {
+            throw new BillingProviderFailure('projection_persistence_refused');
+        }
+        if ($row->getConnection() !== $connection || $connection->getPdo() !== $pdo || $row->getTable() !== $table
+            || $row->getKeyName() !== $keyName || $row->getKey() === null || ($key !== null && $row->getKey() !== $key)) {
+            throw new BillingProviderFailure('projection_persistence_mismatch');
+        }
+        $stored = $connection->table($table)->useWritePdo()->where($keyName, $row->getKey())
+            ->lockForUpdate()->first(array_keys($expected));
+        if ($stored === null || $connection->getPdo() !== $pdo) {
+            throw new BillingProviderFailure('projection_persistence_mismatch');
+        }
+        $actual = array_intersect_key((array) $stored, $expected);
+        if (array_diff_key($expected, $actual) !== []) {
+            throw new BillingProviderFailure('projection_persistence_mismatch');
+        }
+        // Compare using this model's storage casts/date equivalence, against values frozen before callbacks.
+        $comparison = clone $planned;
+        $comparison->setRawAttributes($expected, true);
+        $comparison->setRawAttributes($actual);
+        if ($comparison->isDirty(array_keys($expected))) {
+            throw new BillingProviderFailure('projection_persistence_mismatch');
+        }
+    }
+
     private function assertLegacyProjection(User $user, bool $current = false): void
     {
-        $query = $user->subscriptions()->whereNotNull('billing_projection_attempt_id');
+        $query = $user->subscriptions()->without('items')->whereNotNull('billing_projection_attempt_id');
         if ($current) {
             $query->lockForUpdate();
         }
@@ -253,6 +331,25 @@ class WebhookController extends CashierController
 
     protected function syncUserRole(array $payload): void
     {
-        $this->lockedBillingUser?->syncRoleFromTier();
+        $user = $this->lockedBillingUser;
+        if ($user === null) {
+            return;
+        }
+        // Match the existing legacy default selection without Cashier's eager item collection.
+        $rows = $user->subscriptions()->without('items')
+            ->limit(101)->lockForUpdate()->get();
+        if ($rows->count() > 100) {
+            throw new BillingProviderFailure('legacy_terminal_inventory_refused');
+        }
+        $subscription = $rows->first(fn ($row) => $row->type === 'default');
+        $cache = app(SubscriptionTierCache::class);
+        $tier = $subscription !== null && $subscription->valid()
+            ? $cache->tierByStripePrice($subscription->stripe_price)
+            : null;
+        $tier ??= $cache->defaultTier();
+        if ($tier === null) {
+            throw new BillingProviderFailure('legacy_terminal_default_tier_missing');
+        }
+        $user->syncRoleFromTier($tier);
     }
 }

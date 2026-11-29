@@ -19,6 +19,7 @@ final class InferenceProcessEnvironment
         $environment['TMPDIR'] = sys_get_temp_dir();
         $environment['LANG'] = 'C';
         $environment['PYTHONPATH'] = $pythonPath;
+        $environment['PICKSPORTS_ML_RELEASE_ROOT'] = base_path();
         $environment['PYTHONUTF8'] = '1';
         $environment['PYTHONNOUSERSITE'] = '1';
         $environment['PYTHONDONTWRITEBYTECODE'] = '1';

@@ -16,6 +16,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--fixture-manifest', type=Path, required=True)
     parser.add_argument('--fixture-sha256', required=True)
+    parser.add_argument('--source', type=Path, default=Path(__file__).resolve().parents[1], help='Release source root, validated by installed provenance helpers')
     parser.add_argument('--output', type=Path, required=True, help='New private canary log directory')
     parser.add_argument('--execute', action='store_true')
     args = parser.parse_args()
@@ -55,7 +56,7 @@ def main():
     output.mkdir(mode=0o700)
     env = {'PATH': str(Path(sys.executable).parent) + ':/usr/bin:/bin', 'HOME': str(output),
            'LANG': 'C', 'TMPDIR': str(output), 'PYTHONNOUSERSITE': '1', 'PYTHONDONTWRITEBYTECODE': '1',
-           'AWS_EC2_METADATA_DISABLED': 'true', 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1',
+           'PICKSPORTS_ML_RELEASE_ROOT': str(args.source.resolve()), 'AWS_EC2_METADATA_DISABLED': 'true', 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1',
            'MKL_NUM_THREADS': '1', 'NUMBA_NUM_THREADS': '1'}
     import_code = '''import importlib,json,pathlib,sys
 names=['numpy','scipy','pandas','sklearn','pyarrow','xgboost','optuna','shap','picksports_mlb_ml','picksports_nfl_ml']

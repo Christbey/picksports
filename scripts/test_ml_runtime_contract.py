@@ -3,6 +3,9 @@ import contextlib
 import importlib.util
 import io
 import json
+import shutil
+import types
+import urllib.parse
 from pathlib import Path
 import sys
 import tempfile
@@ -65,6 +68,8 @@ class ReleaseSourceInventoryTest(unittest.TestCase):
             root = Path(temporary)
             (root / 'scripts').mkdir()
             (root / 'scripts/install-ml-packages.sh').write_text('installer')
+            (root / 'ml/runtime').mkdir(parents=True)
+            (root / 'ml/runtime/requirements-linux-aarch64-cp312.lock').write_text('source-binding-only-fixture\n')
             for sport in ['mlb', 'nfl']:
                 package = root / 'ml' / sport
                 package.mkdir(parents=True)
@@ -111,7 +116,9 @@ class ReleaseSourceInventoryTest(unittest.TestCase):
                 records[name] = {'version': '1', 'filename': wheel.name, 'sha256': provision.digest(wheel), 'bytes': wheel.stat().st_size}
             lock = home / 'requirements-linux-aarch64-cp312.lock'
             lock.write_text(''.join(f"{name}=={record['version']} --hash=sha256:{record['sha256']}\n" for name, record in sorted(records.items())))
-            manifest = {'target': contract.TARGET, 'wheels': records, 'lock_sha256': provision.digest(lock), 'source_bindings': contract.source_roots(source)[1]}
+            (source / 'ml/runtime').mkdir(parents=True)
+            (source / 'ml/runtime/requirements-linux-aarch64-cp312.lock').write_bytes(lock.read_bytes())
+            manifest = {'preparation_mode': 'fixed_committed_lock', 'target': contract.TARGET, 'wheels': records, 'lock_sha256': provision.digest(lock), 'source_bindings': contract.source_roots(source)[1]}
             path = home / 'runtime-manifest.json'
             path.write_text(json.dumps(manifest))
             actual = provision.verify_inputs(path, provision.digest(path), source)[0]
@@ -120,6 +127,28 @@ class ReleaseSourceInventoryTest(unittest.TestCase):
             path.write_text(json.dumps(manifest))
             with self.assertRaisesRegex(ValueError, 'exact complete'):
                 provision.verify_inputs(path, provision.digest(path), source)
+
+    def test_committed_lock_rejects_a_self_consistent_but_unreviewed_artifact(self):
+        from ml_runtime_source import committed_runtime_lock, assert_committed_records
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'ml/runtime').mkdir(parents=True)
+            records = {name: {'version': '1', 'sha256': 'a' * 64} for name in probe.REQUIRED_PACKAGES}
+            lock = root / 'ml/runtime/requirements-linux-aarch64-cp312.lock'
+            lock.write_text(''.join(f"{name}=={record['version']} --hash=sha256:{record['sha256']}\n" for name, record in sorted(records.items())))
+            self.assertEqual(committed_runtime_lock(root)[1], records)
+            self.assertEqual(assert_committed_records(root, records), lock)
+            changed = {name: dict(record) for name, record in records.items()}
+            changed['numpy']['sha256'] = 'b' * 64
+            with self.assertRaisesRegex(ValueError, 'exact committed'):
+                assert_committed_records(root, changed)
+            changed['numpy'] = dict(records['numpy'])
+            changed['numpy']['version'] = '2'
+            with self.assertRaisesRegex(ValueError, 'exact committed'):
+                assert_committed_records(root, changed)
+            lock.write_text(lock.read_text() + lock.read_text().splitlines()[0] + '\n')
+            with self.assertRaisesRegex(ValueError, 'unique canonical'):
+                committed_runtime_lock(root)
 
     def test_supported_target_is_explicit_patch_release(self):
         self.assertEqual(contract.TARGET['python_full_version'], '3.12.16')
@@ -132,6 +161,77 @@ class RuntimeContractTest(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_fixed_lock_producer_verifier_and_provision_input_round_trip_without_network(self):
+        builder_spec = importlib.util.spec_from_file_location('runtime_builder', Path(__file__).with_name('prepare-ml-runtime-wheelhouse.py'))
+        builder = importlib.util.module_from_spec(builder_spec)
+        builder_spec.loader.exec_module(builder)
+        verifier_spec = importlib.util.spec_from_file_location('runtime_verifier', Path(__file__).with_name('verify-ml-runtime-wheelhouse.py'))
+        verifier = importlib.util.module_from_spec(verifier_spec)
+        verifier_spec.loader.exec_module(verifier)
+        source, output = (self.root / 'release').resolve(), (self.root / 'artifact').resolve()
+        (source / 'scripts').mkdir(parents=True)
+        (source / 'scripts/install-ml-packages.sh').write_text('synthetic installer')
+        versions = {name: '1' for name in probe.REQUIRED_PACKAGES}
+        versions.update({'pip': '26.2.2', 'setuptools': '84.1.0', 'wheel': '0.46.2'})
+        records = {}
+        paths = {}
+        for name, version in versions.items():
+            path = self.wheel(name=name.replace('-', '_'), version=version)
+            records[name] = contract.inspect_wheel(path)
+            paths[name] = path
+        requirements = [name + '==' + version for name, version in sorted(versions.items())]
+        for sport in ['nfl', 'mlb']:
+            package = source / 'ml' / sport
+            (package / 'src').mkdir(parents=True)
+            (package / 'config').mkdir()
+            (package / 'src/__init__.py').write_text('VALUE = 1')
+            (package / 'config/schema.yaml').write_text('synthetic: true')
+            (package / 'pyproject.toml').write_text('[project]\nname="example"\nversion="1"\nrequires-python=">=3.11,<3.13"\ndependencies=' + json.dumps(requirements) + '\n[build-system]\nrequires=["setuptools==84.1.0"]\n')
+            (package / 'requirements.lock.txt').write_text('\n'.join(requirements) + '\n')
+            (package / 'README.md').write_text('synthetic')
+            (package / 'Dockerfile').write_text('synthetic')
+        (source / 'ml/runtime').mkdir()
+        lock = source / 'ml/runtime/requirements-linux-aarch64-cp312.lock'
+        lock.write_text(''.join(f"{name}=={record['version']} --hash=sha256:{record['sha256']}\n" for name, record in sorted(records.items())))
+        calls = []
+        def fake_download(command, **kwargs):
+            calls.append(command)
+            self.assertIn('--require-hashes', command)
+            self.assertIn('--no-deps', command)
+            self.assertIn('--only-binary=:all:', command)
+            self.assertEqual(command[-2:], ['-r', str(lock)])
+            for path in paths.values():
+                shutil.copyfile(path, output / 'wheelhouse' / path.name)
+            return types.SimpleNamespace(returncode=0)
+        class FakeIndex:
+            def open(inner, request, timeout):
+                name = urllib.parse.unquote(request.full_url.split('/')[-3])
+                record = records[name]
+                entry = {'filename': record['filename'], 'size': record['bytes'], 'digests': {'sha256': record['sha256']}, 'url': 'https://files.pythonhosted.org/' + record['filename']}
+                return io.BytesIO(json.dumps({'urls': [entry]}).encode())
+        with mock.patch.object(sys, 'argv', ['builder', '--production', '--source', str(source), '--output', str(output)]), mock.patch.object(builder.subprocess, 'run', side_effect=fake_download), mock.patch.object(builder.urllib.request, 'build_opener', return_value=FakeIndex()), contextlib.redirect_stdout(io.StringIO()):
+            builder.main()
+        self.assertEqual(len(calls), 1, 'production must not resolve missing mutable constraints')
+        self.assertTrue(verifier.verify(output, source)['verified'])
+        manifest = output / 'runtime-manifest.json'
+        actual = provision.verify_inputs(manifest, provision.digest(manifest), source)[0]
+        self.assertEqual(actual['preparation_mode'], 'fixed_committed_lock')
+        self.assertEqual((output / lock.name).read_bytes(), lock.read_bytes())
+        self.assertIn('ml/runtime/' + lock.name, actual['source_bindings'])
+        proposed = dict(actual)
+        proposed['preparation_mode'] = 'dependency_update'
+        manifest.write_text(json.dumps(proposed))
+        with self.assertRaisesRegex(ValueError, 'not an admitted production artifact'):
+            provision.verify_inputs(manifest, provision.digest(manifest), source)
+        manifest.write_text(json.dumps(actual))
+        # A tampered artifact lock cannot be admitted merely by updating its own manifest digest.
+        (output / lock.name).write_text((output / lock.name).read_text().replace('numpy==1 ', 'numpy==2 '))
+        changed = json.loads(manifest.read_text())
+        changed['lock_sha256'] = provision.digest(output / lock.name)
+        manifest.write_text(json.dumps(changed))
+        with self.assertRaisesRegex(ValueError, 'exact committed source lock bytes'):
+            provision.verify_inputs(manifest, provision.digest(manifest), source)
 
     def wheel(self, name='example', version='1.0', tag='py3-none-any', metadata_extra='', nested=False, machine=None):
         path = self.root / f'{name}-{version}-{tag}.whl'

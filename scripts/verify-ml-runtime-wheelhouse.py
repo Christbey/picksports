@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ml_runtime_contract import TARGET, dependency_graph, inspect_wheel, sha256, source_roots
+from ml_runtime_source import assert_committed_records
 
 
 def verify(directory, source, manifest_name='runtime-manifest.json'):
@@ -40,6 +41,11 @@ def verify(directory, source, manifest_name='runtime-manifest.json'):
                             for name, record in sorted(records.items()))
     lock = directory / 'requirements-linux-aarch64-cp312.lock'
     assert lock.read_text() == expected_lock and sha256(lock) == manifest['lock_sha256']
+    if manifest.get('preparation_mode') == 'fixed_committed_lock':
+        committed = assert_committed_records(source, records)
+        assert lock.read_bytes() == committed.read_bytes()
+    elif manifest.get('preparation_mode') != 'dependency_update':
+        raise ValueError('Unlabelled artifact preparation mode')
     assert 'xgboost-cpu' in records and 'xgboost' not in records
     assert not any(name.startswith(('nvidia-', 'cuda-')) for name in records)
     return {'verified': True, 'packages': len(records), 'requires_dist_edges': len(edges),

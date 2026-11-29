@@ -15,7 +15,7 @@ import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ml_runtime_source import TARGET, source_bindings
+from ml_runtime_source import TARGET, source_bindings, assert_committed_records
 
 
 def digest(path):
@@ -69,8 +69,15 @@ def verify_inputs(manifest_path, expected_hash, source):
     manifest = json.loads(manifest_path.read_text())
     if manifest['target'] != TARGET:
         raise ValueError('Wrong runtime target contract')
+    if manifest.get('preparation_mode') != 'fixed_committed_lock':
+        raise ValueError('Dependency-update preparation is not an admitted production artifact')
+    committed = assert_committed_records(source, manifest['wheels'])
     home = manifest_path.parent
     lock = regular_inside(home, 'requirements-linux-aarch64-cp312.lock')
+    if lock.stat().st_size > 65536:
+        raise ValueError('Artifact lock exceeds byte budget')
+    if lock.read_bytes() != committed.read_bytes():
+        raise ValueError('Artifact lock differs from the exact committed source lock bytes')
     if digest(lock) != manifest['lock_sha256']:
         raise ValueError('Runtime dependency lock hash mismatch')
     wheelhouse = home / 'wheelhouse'
@@ -187,7 +194,7 @@ def main():
            'TMPDIR': str(destination), 'PIP_CONFIG_FILE': '/dev/null', 'PIP_NO_INDEX': '1',
            'PIP_FIND_LINKS': str(wheelhouse), 'PIP_DISABLE_PIP_VERSION_CHECK': '1',
            'PYTHONNOUSERSITE': '1', 'PYTHONDONTWRITEBYTECODE': '1',
-           'ML_PYTHON_BINARY': str(venv / 'bin/python'), 'AWS_EC2_METADATA_DISABLED': 'true',
+           'ML_PYTHON_BINARY': str(venv / 'bin/python'), 'PICKSPORTS_ML_RELEASE_ROOT': str(staged), 'AWS_EC2_METADATA_DISABLED': 'true',
            'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'NUMBA_NUM_THREADS': '1'}
     try:
         for number, command in enumerate(commands):

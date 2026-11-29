@@ -72,7 +72,7 @@ See [API authentication and contracts](../api-v2-reference.md) and [database acc
 
 ## Deployment boundaries
 
-Connecting does not require deploying, migrating, restarting workers, or clearing caches. `scripts/post-deploy.sh` performs migrations, optional ML package installation, cache rebuilding, and queue restart; it is a deployment mutation, not a health check. Use [production performance](../production-performance.md) for its Forge integration.
+Connecting does not require deploying, migrating, restarting workers, or clearing caches. `scripts/post-deploy.sh` now checks enabled runtime metadata before migrations, then rebuilds caches and restarts queues; it does not install ML packages. Those are explicit separate provisioning actions. The helper is a deployment mutation, not a health check. Use [production performance](../production-performance.md) for its Forge integration.
 
 The root `deploy.sh` targets `/home/lab/docker/picksports`, resets a checkout, starts Docker containers, and runs migrations. It is a separate Docker workflow and must not be used as the Forge production access procedure.
 

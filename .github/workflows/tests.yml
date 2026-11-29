@@ -36,6 +36,7 @@ jobs:
           python-version: '3.12'
       - run: python3 -m unittest discover -s tests/scripts -p 'test_*.py'
       - run: python3 scripts/test_ml_runtime_contract.py
+      - run: python3 -B scripts/test_ml_release_provenance.py
 
   mysql-integration:
     name: MySQL 8.4 integrity and concurrency lane ${{ matrix.lane }}/13
@@ -322,6 +323,8 @@ jobs:
       - run: npm run build
       - name: Populated slate parity and settings interactions
         run: npm run test:browser:ci
+      - name: Selected 320 CSS pixel, doubled-root-text and native keyboard controls
+        run: npm run test:browser:production-accessibility
 
   standalone-frontend:
     runs-on: ubuntu-latest
@@ -593,7 +596,9 @@ jobs:
           python -m venv "$RUNNER_TEMP/nfl-ci-venv"
           "$PICKSPORTS_NFL_NUMERIC_PYTHON" -m pip --isolated install --only-binary=:all: --require-hashes --no-deps --requirement ml/runtime/requirements-linux-aarch64-cp312.lock
           "$PICKSPORTS_NFL_NUMERIC_PYTHON" -m pip --isolated install --no-deps --no-build-isolation ml/nfl ml/mlb
+          export PICKSPORTS_ML_RELEASE_ROOT="$GITHUB_WORKSPACE"
           "$PICKSPORTS_NFL_NUMERIC_PYTHON" -I -B scripts/check-ml-runtime.py --source "$GITHUB_WORKSPACE" --sport nfl --sport mlb
+          "$PICKSPORTS_NFL_NUMERIC_PYTHON" -I -B scripts/qualify-installed-ml-provenance.py --source "$GITHUB_WORKSPACE"
           "$PICKSPORTS_NFL_NUMERIC_PYTHON" -m pip check
           "$PICKSPORTS_NFL_NUMERIC_PYTHON" scripts/prepare_nfl_ci_interop.py --output "$PICKSPORTS_NFL_NUMERIC_FIXTURE_ROOT"
       - name: Record isolated lane discovery at the actual caller limit

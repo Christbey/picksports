@@ -18,6 +18,16 @@ import {
 const { chromium } = await import('playwright');
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const group = process.argv[2];
+const reflow = process.argv.includes('--reflow-320');
+const nativeDate = process.argv.includes('--native-date');
+const textResize = process.argv.includes('--text-200');
+assert([reflow, nativeDate, textResize].filter(Boolean).length <= 1, 'Profiles run separately');
+const reflowCases = {
+    'navigation-board': ['A03', 'B05'],
+    'forms-states': ['C01', 'C03'],
+    standalone: ['E01', 'E02'],
+};
+const profile = nativeDate ? 'native-date-keyboard' : reflow ? 'reflow-320-css-pixels' : textResize ? 'root-text-200-percent' : 'selected-accessibility';
 if (group !== '--list') configureOwnedFixtureOutputs();
 const groups = {
     'navigation-board': [
@@ -47,6 +57,8 @@ const groups = {
 assert(groups[group] || group === '--list');
 if (group !== '--list')
     assert(process.env.REVIEW_A11Y_TRACE && process.env.REVIEW_A11Y_OUTCOMES);
+assert(!nativeDate || group === 'navigation-board' || group === '--list');
+const selectedIds = nativeDate ? ['B01'] : reflow || textResize ? reflowCases[group] : groups[group];
 const standalone = group === 'standalone';
 const manifest = JSON.parse(
     readFileSync(root + 'public/build/manifest.json', 'utf8'),
@@ -836,12 +848,71 @@ async function standaloneRoutes(page, origin, id) {
         });
     });
 }
+
+async function nativeDateKeyboard(page) {
+    await activate(page, page.getByRole('button', { name: 'Filters', exact: true }));
+    const date = page.getByRole('combobox', { name: 'Game date', exact: true });
+    await tabTo(page, date);
+    const before = await date.evaluate((element) => ({
+        value: element.value,
+        index: element.selectedIndex,
+        options: [...element.options].map((option) => ({ value: option.value, disabled: option.disabled })),
+        focused: element === document.activeElement,
+    }));
+    assert(before.focused, 'Real date control must receive keyboard focus');
+    const direction = before.options.slice(0, before.index).some((option) => !option.disabled) ? 'ArrowUp' : 'ArrowDown';
+    await trace(page, 'native-date-before-keyboard');
+    await page.keyboard.press(direction);
+    await page.keyboard.press('Enter');
+    try {
+        await page.waitForFunction(({ element, value }) => element.value !== value,
+            { element: await date.elementHandle(), value: before.value });
+    } finally {
+        await trace(page, 'native-date-after-keyboard');
+    }
+    assert.notEqual(await date.inputValue(), before.value,
+        'Real native select must change through keyboard input alone');
+    const selected = await date.inputValue();
+    await page.waitForFunction((value) => globalThis.__a11yBoard.calls.some((call) =>
+        call.query.from_date === value && call.query.to_date === value), selected);
+    const season = page.getByLabel('Season', { exact: true });
+    await tabTo(page, season);
+    const search = page.getByRole('textbox', { name: /Search/i });
+    await tabTo(page, search);
+    await page.keyboard.type('Home');
+    assert.equal(await search.inputValue(), 'Home');
+    await trace(page, 'native-date-query-and-original-filter-follow-through');
+}
+
+async function resizeRootText(page) {
+    const baseline = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+    assert(Number.isFinite(baseline) && baseline > 0);
+    await page.addStyleTag({ content: `html { font-size: ${baseline * 2}px !important; }` });
+    const resized = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+    assert.equal(resized, baseline * 2, 'The root text preference must actually double');
+    await trace(page, 'root-text-200-percent-applied-not-browser-zoom');
+}
+
+async function assertReflow(page) {
+    const geometry = await page.evaluate(() => ({
+        viewport: innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        bodyWidth: document.body.scrollWidth,
+    }));
+    await trace(page, 'reflow-320-after-functional-controls');
+    if (reflow) assert.equal(geometry.viewport, 320);
+    assert(geometry.documentWidth <= geometry.viewport + 1,
+        `Page-level horizontal overflow in ${profile}: ${JSON.stringify(geometry)}`);
+    // Scrollable tables/diagrams may retain their own two-dimensional regions;
+    // the page itself must reflow and the original functional assertions must pass.
+}
+
 if (group === '--list') {
     const ids = Object.values(groups).flat();
     assert.equal(ids.length, 20);
     assert.equal(new Set(ids).size, 20);
     assert.deepEqual(Object.keys(tests).sort(), [...ids].sort());
-    console.log(JSON.stringify({ groups, ids }));
+    console.log(JSON.stringify({ groups, ids, profile, selectedProfileCases: nativeDate ? ['B01'] : reflow || textResize ? Object.values(reflowCases).flat() : ids }));
     process.exit(0);
 }
 try {
@@ -849,7 +920,7 @@ try {
     await listenFixtureServer(server);
     const origin = fixtureOrigin(server);
     browser = await launchFixtureBrowser(chromium);
-    for (const id of groups[group]) {
+    for (const id of selectedIds) {
         currentId = id;
         let context,
             page,
@@ -859,7 +930,7 @@ try {
             const mobile = ['A03', 'B04', 'B05', 'C03', 'E02'].includes(id);
             context = await browser.newContext({
                 viewport: {
-                    width: id === 'B04' ? 320 : mobile ? 390 : 1440,
+                    width: reflow || id === 'B04' ? 320 : mobile ? 390 : 1440,
                     height: 900,
                 },
                 serviceWorkers: 'block',
@@ -889,7 +960,10 @@ try {
                 );
             mounted = true;
             await trace(page, 'mounted-before-assertions');
-            await tests[id](page);
+            if (textResize) await resizeRootText(page);
+            if (nativeDate) await nativeDateKeyboard(page);
+            else await tests[id](page);
+            if (reflow || textResize) await assertReflow(page);
             await trace(page, 'after-controls');
             assert.deepEqual(errors, []);
             outcomes.push({
@@ -897,7 +971,7 @@ try {
                 status: 'passed',
                 mounted,
                 errors,
-                ...(id === 'B01'
+                ...(id === 'B01' && !nativeDate
                     ? {
                           coverageLimits: {
                               nativeKeyboardDateSelection: 'manual_unverified',
@@ -928,7 +1002,7 @@ try {
     }
     assert.deepEqual(
         outcomes.map((x) => x.id),
-        groups[group],
+        selectedIds,
     );
 } catch (e) {
     console.error('A11Y_PRIMARY_ERROR', e.stack ?? e);
@@ -938,14 +1012,14 @@ try {
     await server?.close();
     appendFileSync(
         process.env.REVIEW_A11Y_OUTCOMES,
-        JSON.stringify({ group, expected: groups[group], outcomes }) + '\n',
+        JSON.stringify({ group, profile, expected: selectedIds, outcomes }) + '\n',
         { mode: 0o600 },
     );
     writeFixtureNetworkReceipt();
 }
 assert(
-    outcomes.length === groups[group].length &&
+    outcomes.length === selectedIds.length &&
         outcomes.every((x) => x.status === 'passed'),
     'Accessibility assertions failed; raw states and setup classifications retained',
 );
-console.log('A11Y_GROUP_PASSED', JSON.stringify({ group, ids: groups[group] }));
+console.log('A11Y_GROUP_PASSED', JSON.stringify({ group, profile, ids: selectedIds }));

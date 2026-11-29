@@ -1,6 +1,6 @@
 # NFL ML On DigitalOcean
 
-This is the production path for training and serving Picksports NFL models.
+This is a historical DigitalOcean/Forge architecture reference, not the current Laravel Cloud deployment recipe. Use the [current runtime contract](operations/python-ci-runtime.md) for candidate provisioning and qualification.
 The prediction models are logistic regression and XGBoost. An OpenAI model is
 not required for training or inference; an LLM may summarize explanations, but
 it must not calculate probabilities or decide whether to bet.
@@ -53,58 +53,11 @@ ML_PROMOTION_MINIMUM_SETTLED_SHADOW_DECISIONS=10
 The Space must remain private. Laravel materializes an object into its local ML
 cache only after its stored SHA-256 matches the registry.
 
-## Build The Training Runtime
+## Training runtime: historical recipe retired
 
-Use Python 3.11 or 3.12:
+The former shared `.venv`, unhashed direct installation, Composer auto-installer and legacy Docker recipe are historical and must not be used as the current production provisioning path. Current source targets CPython 3.12.16 Linux aarch64 with the complete hashed offline dependency closure and exact release source bindings. The dated production command-instance observation remains 3.12.3 aarch64; this guide does not establish current worker-fleet parity.
 
-```bash
-cd /home/forge/picksports-ml/ml/nfl
-python3 -m venv /home/forge/picksports-ml/.venv
-source /home/forge/picksports-ml/.venv/bin/activate
-pip install --requirement requirements.lock.txt
-ML_PYTHON_BINARY=/home/forge/picksports-ml/.venv/bin/python \
-  /home/forge/picksports.app/current/scripts/install-ml-packages.sh
-picksports-nfl-ml --help
-```
-
-The Composer `post-autoload-dump` hook runs this installer automatically during
-normal Forge deployments when the shared virtual environment exists. The
-command remains available for manual recovery. It installs both the MLB and NFL
-packages from that exact release, verifies both imports, and runs `pip check`.
-Laravel also prepends the active release's package source directory to
-`PYTHONPATH` during inference, so a stale site-packages copy cannot silently
-serve older code.
-
-Use the repository post-deployment command as the final Forge deployment step:
-
-```bash
-cd /home/forge/picksports.app/current
-PHP_BINARY=php8.5 bash scripts/post-deploy.sh
-```
-
-It migrates the database, verifies both release-matched Python packages, builds
-Laravel's config/event/route/view caches, and restarts queue workers. Do not run
-`optimize:clear` after this step unless the release is being repaired; doing so
-leaves production requests on the uncached framework bootstrap path.
-
-If Ubuntu does not provide `ensurepip` and the deploy user cannot install
-`python3.12-venv`, create the same user-owned environment without sudo:
-
-```bash
-python3 -m pip install --user --break-system-packages virtualenv==20.28.0
-python3 -m virtualenv /home/forge/picksports-ml/.venv
-```
-
-Docker is also supported:
-
-```bash
-docker build --tag picksports-nfl-ml:0.2.0 ml/nfl
-docker run --rm --cpus=1.5 --memory=1g \
-  --volume /home/forge/picksports-ml/data:/data:ro \
-  --volume /home/forge/picksports-ml/artifacts:/artifacts \
-  picksports-nfl-ml:0.2.0 \
-  validate --input /data/nfl_training.csv
-```
+Provision a new unactivated runtime according to [the current contract](operations/python-ci-runtime.md). An explicit installer requires its reviewed absolute `ML_PYTHON_BINARY`, uses offline installation, verifies imports and `pip check`, and is not a scientific dependency provisioner. Composer no longer invokes it. The current post-deploy helper checks enabled runtimes before migrations, then builds caches and restarts workers; no package installation occurs after DDL. These are source recipes, not authorization to change actual Cloud commands, activate a runtime, or enable a feature.
 
 ## Dataset And Training
 

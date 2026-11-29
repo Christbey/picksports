@@ -58,7 +58,7 @@ it('preserves the process arguments limits and verified run directory', function
     $expectedEnvironment = [
         'OMP_NUM_THREADS' => '2', 'OPENBLAS_NUM_THREADS' => '2',
         'MKL_NUM_THREADS' => '2', 'NUMEXPR_NUM_THREADS' => '2',
-        'PYTHONPATH' => '/fixtures/package/src', 'PYTHONUNBUFFERED' => '1',
+        'PICKSPORTS_ML_RELEASE_ROOT' => base_path(), 'PYTHONPATH' => '/fixtures/package/src', 'PYTHONUNBUFFERED' => '1',
         'PYTHONUTF8' => '1', 'PYTHONNOUSERSITE' => '1', 'PYTHONDONTWRITEBYTECODE' => '1',
         'LANG' => 'C',
     ];

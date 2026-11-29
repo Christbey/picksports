@@ -169,7 +169,7 @@ it('preserves populated deployed history through every current migration without
 
     // This is a synthetic populated upgrade, not a production restore or PITR proof.
     $retainedRows = [];
-    foreach (Schema::getTableListing() as $table) {
+    foreach (Schema::getTableListing(null, false) as $table) {
         if ($table === 'migrations') {
             continue;
         }

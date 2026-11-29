@@ -103,11 +103,7 @@ picksports-nfl-ml predict \
 pytest
 ```
 
-Composer automatically runs `scripts/install-ml-packages.sh --if-available`
-during production installs. The installer refreshes both sports packages,
-verifies imports, and runs `pip check`; machines without the shared ML runtime
-skip it cleanly. Runtime inference also prepends the active release's package
-source directory to `PYTHONPATH`.
+Composer no longer installs or mutates an ML runtime automatically. Provision a new unactivated runtime using the [explicit offline runtime contract](../../docs/operations/python-ci-runtime.md), then run the package installer only with its reviewed absolute `ML_PYTHON_BINARY`. An absent runtime is a refusal, not successful readiness. Enabled production roles are checked before migrations. Runtime inference retains its release-owned source path; installed-package provenance additionally validates the explicit server-owned release root.
 
 NFL totals use a separate baseline-residual policy. XGBoost predicts a
 correction to `feature_model_predicted_total`; chronological calibration picks

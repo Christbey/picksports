@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 uses(TestCase::class);
 
-it('grants paid legacy access from the signed confirmed webhook without visiting the checkout return', function () {
+it('refuses signed mutable legacy subscription events without granting access or requiring checkout return', function () {
     $this->artisan('migrate:fresh', ['--force' => true])->assertSuccessful();
     config(['billing.durable.enabled' => false, 'billing.entitlements.enabled' => false,
         'founding_users.enabled' => false, 'cashier.webhook.secret' => 'whsec_synthetic_return_boundary']);
@@ -31,9 +31,10 @@ it('grants paid legacy access from the signed confirmed webhook without visiting
     $this->call('POST', '/stripe/webhook', [], [], [], [
         'CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json',
         'HTTP_STRIPE_SIGNATURE' => 't='.$time.',v1='.$signature,
-    ], $payload)->assertOk();
-    expect($user->fresh()->subscribed())->toBeTrue()
-        ->and($user->fresh()->hasRole('return_boundary_paid'))->toBeTrue();
+    ], $payload)->assertServiceUnavailable();
+    expect($user->fresh()->subscriptions()->count())->toBe(0)
+        ->and($user->fresh()->subscribed())->toBeFalse()
+        ->and($user->fresh()->hasRole('return_boundary_paid'))->toBeFalse();
     Http::assertNothingSent();
 });
 

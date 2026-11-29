@@ -11,9 +11,7 @@ cd /home/forge/picksports.app/current
 PHP_BINARY=php8.5 bash scripts/post-deploy.sh
 ```
 
-The command migrates the database, reinstalls the release-matched MLB and NFL
-Python packages when the shared runtime exists, builds Laravel's production
-caches, and restarts queue workers.
+Historically this helper migrated first and optionally reinstalled packages. The current source instead checks enabled runtime metadata before migrations, then builds caches and restarts workers; it never installs packages into an active runtime. Provision and qualify a separate unactivated runtime first using the [runtime contract](operations/python-ci-runtime.md). This source change does not configure or execute a Cloud deployment.
 
 Forge queue daemons should also recycle hourly so a long-running worker cannot
 remain attached to a release after the `current` symlink advances. Keep

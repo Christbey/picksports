@@ -1061,7 +1061,9 @@ def _code_version() -> str:
 
 
 def _source_hash() -> str:
-    package_root = Path(__file__).resolve().parents[2]
+    from .release_provenance import release_package_root
+
+    package_root = release_package_root(Path(__file__), "nfl")
     paths = [
         package_root / "Dockerfile",
         package_root / "pyproject.toml",

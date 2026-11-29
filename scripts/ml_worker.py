@@ -237,7 +237,7 @@ class Worker:
                 command += ["--tune" if options["tune"] else "--no-tune", "--explain" if options["explain"] else "--no-explain"]
             # Child Python receives no application, database, storage, or worker credential environment.
             environment = {key: os.environ[key] for key in ("PATH", "HOME", "TMPDIR", "LANG", "LC_ALL") if key in os.environ}
-            environment.update({"PYTHONPATH": str(package / "src"), "PYTHONUNBUFFERED": "1"})
+            environment.update({"PICKSPORTS_ML_RELEASE_ROOT": str(self.repo), "PYTHONPATH": str(package / "src"), "PYTHONUNBUFFERED": "1"})
             environment.update({key: str(options["threads"]) for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS")})
             try:
                 with (root / "training.log").open("ab") as log:

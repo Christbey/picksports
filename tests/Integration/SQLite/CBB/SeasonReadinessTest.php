@@ -11,6 +11,9 @@ use App\Services\Sports\PipelineCommandRunner;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Tests\StandaloneEloTestCase;
+
+uses(StandaloneEloTestCase::class);
 
 beforeEach(function (): void {
     $this->travelTo('2026-11-02 12:00:00');

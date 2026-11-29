@@ -61,6 +61,14 @@ const server = createServer((request, response) => {
             response.end(document.html);
             return;
         }
+        if (url.pathname === '/passkeys') {
+            assert.equal(request.method, 'GET');
+            assert(request.headers.accept?.includes('application/json'));
+            requests.push({ path: '/passkeys', synthetic: 'empty-passkey-inventory', method: request.method });
+            response.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            response.end(JSON.stringify({ passkeys: [] }));
+            return;
+        }
         const pathname = decodeURIComponent(url.pathname);
         assert(!pathname.includes('\0'));
         const publicRoot = resolve(root, 'public');

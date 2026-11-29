@@ -16,6 +16,9 @@ use App\Services\Predictions\CalculationReleaseManager;
 use App\Services\Predictions\CanonicalPredictionEvaluator;
 use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\Sanctum;
+use Tests\StandaloneEloTestCase;
+
+uses(StandaloneEloTestCase::class);
 
 beforeEach(function (): void {
     $this->travelTo('2026-11-05 12:00:00');

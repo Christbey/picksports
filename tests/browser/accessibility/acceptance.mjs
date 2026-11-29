@@ -901,13 +901,44 @@ async function nativeDateKeyboard(page) {
 }
 
 async function resizeRootText(page) {
-    const baseline = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+    const state = () => page.evaluate(() => {
+        const root = document.documentElement;
+        const computed = getComputedStyle(root);
+        return {
+            url: location.href,
+            readyState: document.readyState,
+            mounted: Boolean(document.querySelector('#app')?.__vue_app__),
+            inline: root.style.getPropertyValue('font-size'),
+            priority: root.style.getPropertyPriority('font-size'),
+            style: root.getAttribute('style'),
+            computed: computed.fontSize,
+            transitionProperty: computed.transitionProperty,
+            transitionDuration: computed.transitionDuration,
+            animationName: computed.animationName,
+            animationDuration: computed.animationDuration,
+            animations: root.getAnimations().slice(0, 20).map((animation) => ({
+                playState: animation.playState,
+                currentTime: animation.currentTime,
+            })),
+        };
+    });
+    const evidence = { before: await state() };
+    const baseline = parseFloat(evidence.before.computed);
     assert(Number.isFinite(baseline) && baseline > 0);
-    await page.evaluate((size) => {
-        document.documentElement.style.setProperty('font-size', `${size}px`, 'important');
-    }, baseline * 2);
-    const resized = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
-    assert.equal(resized, baseline * 2, 'The root text preference must actually double');
+    try {
+        await page.evaluate((size) => {
+            document.documentElement.style.setProperty('font-size', `${size}px`, 'important');
+        }, baseline * 2);
+        evidence.immediate = await state();
+        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        evidence.afterTwoFrames = await state();
+        await page.waitForFunction((size) => parseFloat(getComputedStyle(document.documentElement).fontSize) === size, baseline * 2, { timeout: 3000 });
+        evidence.settled = await state();
+        assert.equal(parseFloat(evidence.settled.computed), baseline * 2, 'The root text preference must actually double');
+    } finally {
+        evidence.final = await state();
+        appendFileSync(process.env.REVIEW_A11Y_TRACE, JSON.stringify({ group, profile, id: currentId, step: 'root-text-preference-diagnostics', evidence }) + '\n');
+    }
     await trace(page, 'root-text-200-percent-applied-not-browser-zoom');
 }
 

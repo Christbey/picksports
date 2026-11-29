@@ -13,6 +13,9 @@ use App\Models\PredictionFeatureSnapshot;
 use App\Services\CBB\CbbSeasonInitializer;
 use App\Services\CBB\CbbSeasonInputs;
 use Illuminate\Support\Carbon;
+use Tests\StandaloneEloTestCase;
+
+uses(StandaloneEloTestCase::class);
 
 uses()->group('cbb', 'predictions');
 

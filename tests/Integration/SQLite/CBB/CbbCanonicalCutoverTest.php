@@ -29,6 +29,9 @@ use App\Services\Predictions\HistoricalForecastArchive;
 use App\Services\Predictions\PredictionDeliverySource;
 use App\Services\Predictions\SportEventResultRecorder;
 use Laravel\Sanctum\Sanctum;
+use Tests\StandaloneEloTestCase;
+
+uses(StandaloneEloTestCase::class);
 
 function cbbCutoverFixture(bool $neutral = false): array
 {

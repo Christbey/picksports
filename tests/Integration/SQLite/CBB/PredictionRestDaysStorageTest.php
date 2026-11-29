@@ -2,6 +2,9 @@
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Tests\StandaloneEloTestCase;
+
+uses(StandaloneEloTestCase::class);
 
 it('persists a season-opening prediction with offseason rest', function (string $sport): void {
     $namespace = strtoupper($sport);

@@ -158,3 +158,69 @@ it('registers complete storage provenance and preserves artifact path compatibil
         ->toThrow(RuntimeException::class, 'does not match the registered SHA-256')
         ->and($artifact->refresh()->evaluation_report_hash)->toBe($registeredReportHash);
 });
+
+it('keeps prepared object namespaces independent while compacting and genuinely evicting their local caches', function () {
+    $run = app(ModelRunRecorder::class)->create(
+        sport: 'nfl', runType: 'training', modelVersion: 'xgboost-v1',
+        featureVersion: 'trusted-v1', blendVersion: 'challenger-v1',
+    );
+    $artifactId = (string) Str::uuid();
+    $source = Storage::disk('ml-source-test');
+    $source->put('model.zip', 'synthetic numeric container');
+    $source->put('dataset.csv', "feature,target\n1,1\n");
+    $source->put('report.json', '{"windows":4}');
+    $storage = app(MlArtifactStorage::class);
+    $prepared = $storage->forOwnedPreparation();
+    $stored = [
+        $prepared->storeArtifact($run, $artifactId, $source->path('model.zip')),
+        $prepared->storeDataset($run, $artifactId, $source->path('dataset.csv')),
+        $prepared->storeReport($run, $artifactId, $source->path('report.json')),
+    ];
+    foreach ($stored as $object) {
+        expect($object->objectKey)->toContain('/preparations/')
+            ->and(strlen($object->localPath))->toBeLessThanOrEqual(255)
+            ->and(pathinfo($object->localPath, PATHINFO_EXTENSION))->toBe(pathinfo($object->objectKey, PATHINFO_EXTENSION))
+            ->and(hash_file('sha256', $object->localPath))->toBe($object->sha256);
+        // Populate the old cache coordinate, then prove eviction targets the actual new file.
+        $cache = Storage::disk('ml-cache-test');
+        $bytes = Storage::disk($object->disk)->get($object->objectKey);
+        $cache->put($object->objectKey, $bytes);
+        expect(File::delete($object->localPath))->toBeTrue()
+            ->and(File::exists($object->localPath))->toBeFalse();
+        $again = $storage->materialize($object->disk, $object->objectKey, $object->sha256, $object->contentType, $object->size);
+        expect($again)->toBe($object->localPath)
+            ->and(hash_file('sha256', $again))->toBe($object->sha256)
+            ->and($cache->get($object->objectKey))->toBe($bytes);
+        expect(File::delete($again))->toBeTrue()->and(File::exists($again))->toBeFalse();
+        $unbounded = $storage->materialize($object->disk, $object->objectKey, $object->sha256, $object->contentType);
+        expect($unbounded)->toBe($again)->and(hash_file('sha256', $unbounded))->toBe($object->sha256);
+    }
+    $other = $storage->forOwnedPreparation()->storeArtifact($run, $artifactId, $source->path('model.zip'));
+    expect($other->objectKey)->not->toBe($stored[0]->objectKey)
+        ->and($other->localPath)->not->toBe($stored[0]->localPath)
+        ->and(hash_file('sha256', $stored[0]->localPath))->toBe($stored[0]->sha256);
+});
+
+it('refuses an impossible prepared cache root before creating any protected object', function () {
+    $run = app(ModelRunRecorder::class)->create(
+        sport: 'nfl', runType: 'training', modelVersion: 'xgboost-v1',
+        featureVersion: 'trusted-v1', blendVersion: 'challenger-v1',
+    );
+    $source = Storage::disk('ml-source-test');
+    $source->put('model.zip', 'synthetic numeric container');
+    $root = storage_path('framework/testing/too-deep-prepared-cache-'.str_repeat('x', 140));
+    Storage::set('ml-cache-test', Storage::build(['driver' => 'local', 'root' => $root]));
+    $before = Storage::disk('ml-object-test')->allFiles();
+    try {
+        $storage = app(MlArtifactStorage::class)->forOwnedPreparation();
+        expect(fn () => $storage->storeArtifact($run, (string) Str::uuid(), $source->path('model.zip')))
+            ->toThrow(RuntimeException::class, '255-byte persisted local-path limit');
+        expect(Storage::disk('ml-object-test')->allFiles())->toBe($before);
+        expect(fn () => $storage->storeArtifact($run, (string) Str::uuid(), $source->path('model.zip'),
+            expectedBytes: strlen('synthetic numeric container'), expectedSha256: hash('sha256', 'synthetic numeric container')))
+            ->toThrow(RuntimeException::class, '255-byte persisted local-path limit');
+        expect(Storage::disk('ml-object-test')->allFiles())->toBe($before);
+    } finally {
+        File::deleteDirectory($root);
+    }
+});

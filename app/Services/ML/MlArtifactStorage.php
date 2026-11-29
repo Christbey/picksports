@@ -65,7 +65,7 @@ class MlArtifactStorage
             return $this->materializeBounded($disk, $objectKey, $sha256, $contentType, $expectedBytes);
         }
         $cache = Storage::disk($this->cacheDisk());
-        $cacheKey = ltrim($objectKey, '/');
+        $cacheKey = $this->cacheKey($disk, $objectKey, $cache);
 
         if ($cache->exists($cacheKey)) {
             if (hash_equals($sha256, $this->hashStoredObject($cache, $cacheKey))) {
@@ -141,6 +141,8 @@ class MlArtifactStorage
             filename: basename($sourcePath),
         );
 
+        // Admit the derived local-path hint before any new protected object write.
+        $this->cacheKey($diskName, $objectKey, Storage::disk($this->cacheDisk()));
         if ($disk->exists($objectKey)) {
             if (! hash_equals($sha256, $this->hashStoredObject($disk, $objectKey))) {
                 throw new \RuntimeException("Refusing to overwrite immutable ML object: {$objectKey}");
@@ -238,7 +240,7 @@ class MlArtifactStorage
     {
         $this->assertBound($bytes, $sha256);
         $cache = Storage::disk($this->cacheDisk());
-        $cacheKey = ltrim($objectKey, '/');
+        $cacheKey = $this->cacheKey($disk, $objectKey, $cache);
         if ($cache->exists($cacheKey)) {
             try {
                 if (hash_equals($sha256, $this->hashStoredObject($cache, $cacheKey, $bytes))) {
@@ -303,6 +305,8 @@ class MlArtifactStorage
             $diskName = $this->disk();
             $disk = Storage::disk($diskName);
             $objectKey = $this->objectKey((string) $trainingRun->sport, (string) $trainingRun->getKey(), $artifactId, $kind, basename($sourcePath));
+            // Admit the derived local-path hint before any new protected object write.
+            $this->cacheKey($diskName, $objectKey, Storage::disk($this->cacheDisk()));
             if ($disk->exists($objectKey)) {
                 if (! hash_equals($sha256, $this->hashStoredObject($disk, $objectKey, $bytes))) {
                     throw new \RuntimeException('Refusing to overwrite an immutable bounded ML object.');
@@ -321,6 +325,24 @@ class MlArtifactStorage
 
         return new MlStoredObject(disk: $diskName, objectKey: $objectKey, uri: $this->uri($diskName, $objectKey), sha256: $sha256,
             size: $bytes, contentType: $contentType, localPath: $local);
+    }
+
+    /** Prepared namespaces keep their full durable identity, but not their verbose local cache pathname. */
+    private function cacheKey(string $disk, string $objectKey, FilesystemAdapter $cache): string
+    {
+        // Existing non-prepared cache coordinates and legacy persisted paths remain unchanged.
+        if (preg_match('~(?:^|/)preparations/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[^/]+$~D', $objectKey) !== 1) {
+            return ltrim($objectKey, '/');
+        }
+        $extension = strtolower(pathinfo($objectKey, PATHINFO_EXTENSION));
+        $suffix = preg_match('/\A[a-z0-9]{1,16}\z/D', $extension) === 1 ? '.'.$extension : '';
+        $key = 'prepared/'.hash('sha256', json_encode([$disk, $objectKey], JSON_THROW_ON_ERROR)).$suffix;
+        // All three persisted legacy local-path hints are VARCHAR(255), unlike durable object keys.
+        if (strlen($cache->path($key)) > 255) {
+            throw new \RuntimeException('Prepared ML cache root exceeds the 255-byte persisted local-path limit.');
+        }
+
+        return $key;
     }
 
     private function objectKey(

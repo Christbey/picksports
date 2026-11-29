@@ -286,6 +286,21 @@ it('downloads private immutable inputs replays claims and registers a complete v
     foreach (ModelTrainingUpload::query()->get() as $upload) {
         expect(Storage::disk($upload->disk)->getVisibility($upload->object_key))->toBe('private');
     }
+    if ($sport === 'nfl') {
+        $artifact = ModelArtifact::query()->sole();
+        $storage = app(MlArtifactStorage::class);
+        foreach ([['artifact', 'artifact_hash'], ['dataset', 'dataset_hash'], ['evaluation_report', 'evaluation_report_hash']] as [$kind, $hashField]) {
+            $path = $artifact->{$kind.'_path'};
+            expect(strlen($path))->toBeLessThanOrEqual(255)
+                ->and($artifact->{$kind.'_object_key'})->toContain('/preparations/')
+                ->and(File::delete($path))->toBeTrue()->and(File::exists($path))->toBeFalse();
+            $materialized = $storage->materialize($artifact->{$kind.'_disk'}, $artifact->{$kind.'_object_key'},
+                $artifact->{$hashField}, $artifact->{$kind.'_content_type'}, $artifact->{$kind.'_size'});
+            expect($materialized)->toBe($path)
+                ->and(hash_file('sha256', $materialized))->toBe($artifact->{$hashField})
+                ->and($artifact->fresh()->{$kind.'_path'})->toBe($path);
+        }
+    }
 })->with(['mlb', 'nfl']);
 
 it('rejects traversal wrong hashes oversize files and quota overflow', function () {

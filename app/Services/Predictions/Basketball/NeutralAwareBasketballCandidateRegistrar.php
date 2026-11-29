@@ -31,7 +31,7 @@ final class NeutralAwareBasketballCandidateRegistrar
         if ($release->status !== 'draft') {
             throw new PredictionLifecycleException('Neutral-aware 1.1.0 already exists in an immutable non-draft state.');
         }
-        foreach (['effective_at', 'approved_at', 'retired_at', 'invalidated_at'] as $timestamp) {
+        foreach (['effective_at', 'approved_at', 'retired_at', 'invalidated_at', 'effective_at_utc', 'approved_at_utc', 'retired_at_utc', 'invalidated_at_utc'] as $timestamp) {
             if ($release->getAttribute($timestamp) !== null) {
                 throw new PredictionLifecycleException('Neutral-aware draft has contradictory lifecycle timestamps; no changes performed.');
             }

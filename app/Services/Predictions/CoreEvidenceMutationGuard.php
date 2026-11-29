@@ -302,7 +302,7 @@ final class CoreEvidenceMutationGuard
         if ($current->status === 'draft') {
             return;
         }
-        if ($operation === 'delete' || array_diff(array_keys($patch), ['status', 'retired_at', 'invalidated_at', 'invalidation_reason', 'updated_at']) !== []) {
+        if ($operation === 'delete' || array_diff(array_keys($patch), ['status', 'retired_at', 'retired_at_utc', 'invalidated_at', 'invalidated_at_utc', 'invalidation_reason', 'updated_at']) !== []) {
             throw new LogicException('Approved calculation release definitions are immutable.');
         }
         if ($current->status === 'invalidated' && array_diff(array_keys($patch), ['updated_at']) !== []) {
@@ -311,7 +311,7 @@ final class CoreEvidenceMutationGuard
         $next = $patch['status'] ?? $current->status;
         $allowed = ['approved' => ['approved', 'retired', 'invalidated'], 'retired' => ['retired', 'invalidated'], 'invalidated' => ['invalidated']];
         if (! in_array($next, $allowed[$current->status] ?? [], true)
-            || (array_key_exists('retired_at', $patch) && ! in_array($next, ['retired', 'invalidated'], true))) {
+            || ((array_key_exists('retired_at', $patch) || array_key_exists('retired_at_utc', $patch)) && ! in_array($next, ['retired', 'invalidated'], true))) {
             throw new LogicException('Invalid calculation release transition.');
         }
     }

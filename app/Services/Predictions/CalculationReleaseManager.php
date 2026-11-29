@@ -23,11 +23,11 @@ class CalculationReleaseManager
             throw new PredictionLifecycleException('Calculation release approval requires an actor and reason.');
         }
 
-        // DATETIME columns store a local wall clock, not the Carbon object's offset.
-        // Normalize explicit instants before Eloquent drops their timezone on write.
-        $effectiveAt = ($effectiveAt ?? now()->toImmutable())->setTimezone((string) config('app.timezone', 'UTC'));
+        // Preserve legacy application-wall columns; new DATETIME(6) fields retain actual UTC instants.
+        $timezone = (string) config('app.timezone', 'UTC');
+        $effectiveAt = ($effectiveAt ?? now()->toImmutable())->setTimezone($timezone);
 
-        return $this->withinTransition($release, function () use ($release, $actor, $reason, $effectiveAt): CalculationRelease {
+        return $this->withinTransition($release, function () use ($release, $actor, $reason, $effectiveAt, $timezone): CalculationRelease {
             $release = $this->lockedRelease($release);
 
             if ($release->status !== 'draft') {
@@ -46,10 +46,14 @@ class CalculationReleaseManager
                 $this->assertMachineLearningEvidence($release);
             }
 
+            $approvedAt = CarbonImmutable::now('UTC');
+
             return $this->persistTransition($release, [
                 'status' => 'approved',
                 'effective_at' => $effectiveAt,
-                'approved_at' => now(),
+                'effective_at_utc' => $effectiveAt->utc(),
+                'approved_at' => $approvedAt->setTimezone($timezone),
+                'approved_at_utc' => $approvedAt,
                 'approved_by' => trim($actor),
                 'approval_reason' => trim($reason),
             ], ['components.modelArtifact']);
@@ -70,6 +74,7 @@ class CalculationReleaseManager
             return $this->persistTransition($release, [
                 'status' => 'retired',
                 'retired_at' => $retiredAt,
+                'retired_at_utc' => $retiredAt->utc(),
             ]);
         });
     }
@@ -87,9 +92,12 @@ class CalculationReleaseManager
                 throw new PredictionLifecycleException('Only approved or retired calculation releases can be invalidated.');
             }
 
+            $invalidatedAt = CarbonImmutable::now('UTC');
+
             return $this->persistTransition($release, [
                 'status' => 'invalidated',
-                'invalidated_at' => now(),
+                'invalidated_at' => $invalidatedAt->setTimezone((string) config('app.timezone', 'UTC')),
+                'invalidated_at_utc' => $invalidatedAt,
                 'invalidation_reason' => trim($reason),
             ]);
         });

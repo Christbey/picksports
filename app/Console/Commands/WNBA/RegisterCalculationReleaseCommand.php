@@ -53,7 +53,7 @@ class RegisterCalculationReleaseCommand extends Command
             ['Code revision', $release->code_revision],
             ['Configuration hash', $release->configuration_hash],
             ['Input schema', $release->input_schema_version],
-            ['Effective at', $release->effective_at?->toIso8601String() ?? 'not active'],
+            ['Effective at', ($release->effective_at_utc ?? $release->effective_at)?->toIso8601String() ?? 'not active'],
         ]);
 
         return self::SUCCESS;

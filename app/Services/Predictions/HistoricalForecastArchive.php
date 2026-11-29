@@ -2,6 +2,7 @@
 
 namespace App\Services\Predictions;
 
+use App\Exceptions\Predictions\PredictionLifecycleException;
 use App\Models\CalculationRelease;
 use App\Models\CanonicalPrediction;
 use App\Models\NBA\Game;
@@ -9,7 +10,6 @@ use App\Models\NBA\Prediction;
 use App\Models\PredictionFeatureSnapshot;
 use App\Services\Sports\SportsDateWindowService;
 use App\Support\MLB\MlbGameStart;
-use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 
 /** Historical display only. Never supplies active forecasts or betting evidence. */
@@ -29,9 +29,14 @@ class HistoricalForecastArchive
             return null;
         }
         $start = $sport === 'mlb' ? MlbGameStart::for($game) : app(SportsDateWindowService::class)->gameDateTimeUtc($game->game_date, $game->game_time);
-        $cutover = CalculationRelease::where('sport', $sport)->where('phase', 'pregame')
-            ->whereIn('status', ['approved', 'retired'])->whereNotNull('effective_at')->min('effective_at');
-        if (! $start || ! $cutover || $start->gte(CarbonImmutable::parse($cutover))
+        try {
+            $cutover = CalculationReleaseWindow::earliest(CalculationRelease::query()->useWritePdo()->where('sport', $sport)->where('phase', 'pregame')
+                ->whereIn('status', ['approved', 'retired']));
+        } catch (PredictionLifecycleException) {
+            // Display-only history is unavailable when its cutover instant cannot be proven.
+            return null;
+        }
+        if (! $start || ! $cutover || $start->gte($cutover)
             || ($game->sport_event_id !== null && CanonicalPrediction::where('sport', $sport)
                 ->where('sport_event_id', $game->sport_event_id)->where('phase', 'pregame')->exists())) {
             return null;

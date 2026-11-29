@@ -53,16 +53,13 @@ class CanonicalSportCutoverReadinessService
             throw new \InvalidArgumentException("Canonical cutover readiness does not support {$sport}.");
         }
 
-        $cutoverStartedAtValue = CalculationRelease::query()
+        $cutoverStartedAtQuery = CalculationRelease::query()->useWritePdo()
             ->where('sport', $sport)
             ->where('phase', 'pregame')
             ->whereIn('status', ['approved', 'retired'])
-            ->whereNotNull('effective_at')
-            ->when($releaseVersion !== null, fn ($query) => $query->where('semantic_version', $releaseVersion))
-            ->min('effective_at');
-        $cutoverStartedAt = $cutoverStartedAtValue === null
-            ? null
-            : CarbonImmutable::parse($cutoverStartedAtValue);
+            ->when($releaseVersion !== null, fn ($query) => $query->where('semantic_version', $releaseVersion));
+        $cutoverStartedAt = CalculationReleaseWindow::earliest($cutoverStartedAtQuery);
+        $cutoverBoundary = $cutoverStartedAt === null ? null : CalculationReleaseWindow::wallComparisonBoundary($cutoverStartedAt);
         $scopedGames = $gameModel::query()
             ->whereNotNull('sport_event_id')->whereNotIn('sport_event_id', $excludedEventIds)
             ->whereIn('status', [
@@ -84,7 +81,7 @@ class CanonicalSportCutoverReadinessService
         $historicalEligibleGames = (clone $scopedGames)
             ->when($cutoverStartedAt !== null, fn ($query) => $query->whereHas(
                 'sportEvent',
-                fn ($query) => $query->where('starts_at', '>=', $cutoverStartedAt),
+                fn ($query) => $query->where('starts_at', '>=', $cutoverBoundary),
             ));
         $historicalEligibleEventIds = (clone $historicalEligibleGames)
             ->pluck('sport_event_id')
@@ -114,7 +111,7 @@ class CanonicalSportCutoverReadinessService
             ], fn (mixed $value): bool => $value !== null),
         )->whereNotIn('predictions.sport_event_id', $excludedEventIds)->when(
             $cutoverStartedAt !== null,
-            fn ($query) => $query->where('sport_events.starts_at', '>=', $cutoverStartedAt),
+            fn ($query) => $query->where('sport_events.starts_at', '>=', $cutoverBoundary),
         )->when(
             $seasonTypes !== null,
             fn ($query) => $query->whereIn("{$sport}_games.season_type", $seasonTypes),
@@ -139,7 +136,7 @@ class CanonicalSportCutoverReadinessService
             ->where('publication_state', 'published')->whereNotIn('sport_event_id', $excludedEventIds)
             ->when($cutoverStartedAt !== null, fn ($query) => $query->whereHas(
                 'sportEvent',
-                fn ($query) => $query->where('starts_at', '>=', $cutoverStartedAt),
+                fn ($query) => $query->where('starts_at', '>=', $cutoverBoundary),
             ))
             ->when($season !== null || $week !== null || $seasonTypes !== null, fn ($query) => $query->whereHas(
                 'sportEvent.'.($sport.'Game'),

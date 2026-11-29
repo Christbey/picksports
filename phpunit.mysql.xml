@@ -129,6 +129,10 @@
             <file>tests/Feature/CBB/TournamentRepairPersistenceBoundaryTest.php</file>
             <file>tests/Integration/SQLite/MLB/MlbCanonicalCutoverTest.php</file>
             <file>tests/Feature/Predictions/CalculationReleasePersistenceBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/CalculationReleaseFoldBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/CalculationReleaseUtcPrecisionTest.php</file>
+            <file>tests/Integration/SQLite/CalculationReleaseUtcMigrationTest.php</file>
+            <file>tests/Integration/SQLite/CalculationReleaseUtcConsumerTest.php</file>
             <file>tests/Integration/SQLite/CalculationReleaseApprovalDefinitionBoundaryTest.php</file>
             <file>tests/Integration/SQLite/CalculationReleaseTransactionBoundaryTest.php</file>
             <file>tests/Integration/SQLite/CalculationReleaseMlApprovalCompatibilityTest.php</file>

@@ -740,6 +740,35 @@ const tests = {
             .getByRole('heading', { name: 'NFL predictions', exact: true })
             .waitFor();
         await trace(p, 'standalone-navigation');
+        const layout = await p.evaluate(() => {
+            const box = (element) => {
+                const rect = element.getBoundingClientRect();
+                return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+            };
+            const headings = [...document.querySelectorAll('button[data-game-id]')].map((card) =>
+                [...card.querySelectorAll('[data-matchup-heading-part]')].map(box));
+            const selects = [...document.querySelectorAll('select[aria-label="Game date"], select[aria-label="Season"]')].map((select) => {
+                const style = getComputedStyle(select);
+                const context = document.createElement('canvas').getContext('2d');
+                context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+                const label = select.selectedOptions[0]?.textContent ?? '';
+                return { label, width: select.clientWidth,
+                    required: context.measureText(label).width + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) + parseFloat(style.fontSize) };
+            });
+            return { headings, selects };
+        });
+        assert(layout.headings.length > 0);
+        for (const parts of layout.headings) {
+            assert.equal(parts.length, 3);
+            for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) {
+                const a = parts[i], b = parts[j];
+                assert(a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1,
+                    `Matchup team labels and kickoff must not overlap: ${JSON.stringify(parts)}`);
+            }
+        }
+        assert.equal(layout.selects.length, 2);
+        for (const select of layout.selects) assert(select.width + 1 >= select.required,
+            `Selected filter text must fit with its icon/padding: ${JSON.stringify(select)}`);
         assert(
             await p.evaluate(
                 () => document.documentElement.scrollWidth <= innerWidth + 1,

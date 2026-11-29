@@ -25,14 +25,14 @@ async function logout() {
 <template>
     <div class="min-h-screen bg-background text-foreground">
         <header
-            class="flex min-h-16 items-center justify-between gap-4 border-b px-4 sm:px-6"
+            class="flex min-h-16 min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b px-4 py-2 sm:px-6"
         >
             <RouterLink to="/nfl/predictions" class="font-semibold"
                 >PickSports</RouterLink
             >
             <nav
                 aria-label="Main navigation"
-                class="flex items-center gap-4 text-sm"
+                class="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 text-sm"
             >
                 <RouterLink to="/nfl/predictions">NFL predictions</RouterLink>
                 <button

@@ -28,9 +28,9 @@ const live = computed(() =>
         class="group w-full min-w-0 rounded-xl border bg-card p-3 text-left transition hover:border-sky-500/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 sm:p-4"
         @click="emit('select', prediction)"
     >
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
             <div
-                class="flex min-w-0 items-center gap-1.5 text-sm font-semibold"
+                class="flex min-w-0 max-w-full flex-[1_1_12rem] flex-wrap items-center gap-1.5 text-sm font-semibold"
             >
                 <img
                     v-if="game?.away_team?.logo_url"
@@ -38,7 +38,9 @@ const live = computed(() =>
                     alt=""
                     class="h-6 w-6 object-contain"
                 />
-                <span>{{ teamLabel(game?.away_team) }}</span>
+                <span data-matchup-heading-part="away-team">{{
+                    teamLabel(game?.away_team)
+                }}</span>
                 <span v-if="view.final || live">{{ game?.away_score }}</span>
                 <span class="font-normal text-muted-foreground">@</span>
                 <img
@@ -47,10 +49,15 @@ const live = computed(() =>
                     alt=""
                     class="h-6 w-6 object-contain"
                 />
-                <span>{{ teamLabel(game?.home_team) }}</span>
+                <span data-matchup-heading-part="home-team">{{
+                    teamLabel(game?.home_team)
+                }}</span>
                 <span v-if="view.final || live">{{ game?.home_score }}</span>
             </div>
-            <span class="shrink-0 text-xs text-muted-foreground">{{
+            <span
+                data-matchup-heading-part="kickoff"
+                class="max-w-full shrink-0 text-xs text-muted-foreground"
+                >{{
                 view.final
                     ? 'Final'
                     : live

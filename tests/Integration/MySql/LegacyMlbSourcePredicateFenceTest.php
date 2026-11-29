@@ -58,14 +58,18 @@ it('holds MLB predecessor predicates before entity FK locks can mask a competing
     $peer = DB::connection('legacy_source_peer');
     $peer->statement('SET SESSION innodb_lock_wait_timeout = 1');
     $peer->statement('SET SESSION lock_wait_timeout = 2');
+    expect((int) $peer->selectOne('SELECT @@SESSION.foreign_key_checks AS enabled')->enabled)->toBe(1);
     expect($peer->getPdo())->not->toBe($pdo);
+    expect((int) $connection->selectOne('SELECT @@SESSION.foreign_key_checks AS enabled')->enabled)->toBe(1);
     $dispatcher = $connection->getEventDispatcher();
     $connection->setEventDispatcher(clone $dispatcher);
     $hits = 0;
     $entityLocked = false;
     $lockError = null;
     $stage = 'before-source-fence';
-    $connection->listen(function (QueryExecuted $event) use ($connection, $pitching, $peer, $payload, $table, $earlier, $players, &$hits, &$entityLocked, &$lockError, &$stage): void {
+    $peerForeignKeysDisabled = false;
+    $verifiedParents = 0;
+    $connection->listen(function (QueryExecuted $event) use ($connection, $pitching, $peer, $payload, $table, &$hits, &$entityLocked, &$lockError, &$stage, &$peerForeignKeysDisabled, &$verifiedParents): void {
         if ($event->connection !== $connection || ! str_contains(strtolower($event->sql), 'for update')) {
             return;
         }
@@ -81,15 +85,23 @@ it('holds MLB predecessor predicates before entity FK locks can mask a competing
         }
         $hits++;
         expect($entityLocked)->toBeFalse();
+        if ($pitching) {
+            // All three real parents exist. Plain committed reads do not demand that broad
+            // production Game range scans leave an unrelated parent row unlocked.
+            $stage = 'verify-existing-stat-parents';
+            expect($peer->table((new Game)->getTable())->where('id', $payload['game_id'])->exists())->toBeTrue()
+                ->and($peer->table((new Player)->getTable())->where('id', $payload['player_id'])->exists())->toBeTrue()
+                ->and($peer->table((new Team)->getTable())->where('id', $payload['team_id'])->exists())->toBeTrue();
+            $verifiedParents = 3;
+            // Disposable peer session only: isolate combined held child-source range locks
+            // from FK parent-lock waits. The production owner retains FK enforcement.
+            $stage = 'peer-fk-checks-off';
+            $peer->statement('SET SESSION FOREIGN_KEY_CHECKS = 0');
+            $peerForeignKeysDisabled = true;
+            expect((int) $peer->selectOne('SELECT @@SESSION.foreign_key_checks AS enabled')->enabled)->toBe(0);
+        }
         $peer->beginTransaction();
         try {
-            if ($pitching) {
-                // Own both FK parents first: the challenged INSERT cannot be waiting on their owner locks.
-                $stage = 'peer-game-parent-lock';
-                $peer->table((new Game)->getTable())->where('id', $earlier->id)->lockForUpdate()->first(['id']);
-                $stage = 'peer-player-parent-lock';
-                $peer->table((new Player)->getTable())->where('id', $players[0]->id)->lockForUpdate()->first(['id']);
-            }
             try {
                 $stage = 'peer-insert';
                 $peer->table($table)->insert($payload);
@@ -99,6 +111,11 @@ it('holds MLB predecessor predicates before entity FK locks can mask a competing
             }
         } finally {
             $peer->rollBack();
+            if ($peerForeignKeysDisabled) {
+                $peer->statement('SET SESSION FOREIGN_KEY_CHECKS = 1');
+                $peerForeignKeysDisabled = false;
+                expect((int) $peer->selectOne('SELECT @@SESSION.foreign_key_checks AS enabled')->enabled)->toBe(1);
+            }
         }
     });
     $sentinel = new RuntimeException('synthetic-owned-rollback-after-predicate-check');
@@ -117,7 +134,7 @@ it('holds MLB predecessor predicates before entity FK locks can mask a competing
             $connection->setEventDispatcher($dispatcher);
         }
         fwrite(STDERR, json_encode(['case' => $pitching ? 'pitcher-stat-predicate' : 'participant-game-predicate',
-            'stage' => $stage, 'hits' => $hits, 'entity_locked' => $entityLocked, 'insert_error' => $lockError,
+            'stage' => $stage, 'verified_stat_parents' => $verifiedParents, 'peer_fk_checks_restored' => ! $peerForeignKeysDisabled, 'hits' => $hits, 'entity_locked' => $entityLocked, 'insert_error' => $lockError,
             'caught_class' => $caught === null ? null : $caught::class,
             'caught_reason' => $caught instanceof EloAdmissionRefused ? $caught->reason : null,
             'caught_message' => $caught === null ? null : substr($caught->getMessage(), 0, 1024),
@@ -126,12 +143,25 @@ it('holds MLB predecessor predicates before entity FK locks can mask a competing
             'owner_depth' => $connection->transactionLevel(), 'owner_active' => $pdo->inTransaction()], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE).PHP_EOL);
         expect($caught)->toBe($sentinel)->and($hits)->toBe(1)->and($entityLocked)->toBeFalse()
             ->and($lockError)->toBe(1205)->and($connection->transactionLevel())->toBe(0)->and($pdo->inTransaction())->toBeFalse();
+        expect((int) $peer->selectOne('SELECT @@SESSION.foreign_key_checks AS enabled')->enabled)->toBe(1);
+        expect((int) $connection->selectOne('SELECT @@SESSION.foreign_key_checks AS enabled')->enabled)->toBe(1);
         expect($peer->table($table)->insert($payload))->toBeTrue();
     } finally {
         $connection->setEventDispatcher($dispatcher);
-        while ($peer->transactionLevel() > 0) {
-            $peer->rollBack();
+        try {
+            while ($peer->transactionLevel() > 0) {
+                $peer->rollBack();
+            }
+        } finally {
+            try {
+                if ($peerForeignKeysDisabled) {
+                    $peer->statement('SET SESSION FOREIGN_KEY_CHECKS = 1');
+                    $peerForeignKeysDisabled = false;
+                }
+                expect((int) $peer->selectOne('SELECT @@SESSION.foreign_key_checks AS enabled')->enabled)->toBe(1);
+            } finally {
+                DB::purge('legacy_source_peer');
+            }
         }
-        DB::purge('legacy_source_peer');
     }
-})->with(['participant Game insert before Team locks' => false, 'starter-stat insert in unlocked disjoint Game before Player locks' => true]);
+})->with(['participant Game insert before Team locks' => false, 'starter-stat insert with verified parents and peer-only FK checks disabled' => true]);

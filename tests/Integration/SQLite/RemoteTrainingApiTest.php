@@ -27,16 +27,17 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Pest\TestSuite;
+use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\Process\Process;
 use Symfony\Component\Yaml\Yaml;
+use Tests\StandaloneTrainingTestCase;
 use Tests\Support\EloClockFixture;
 use Tests\Support\ObservedMlbDatasetFixture;
 use Tests\Support\SingleActorSqliteMlbArtifactCohortSerializer;
 use Tests\Support\TestDatabaseSafety;
-use Tests\TestCase;
 
-uses(TestCase::class);
+uses(StandaloneTrainingTestCase::class);
 
 beforeEach(function () {
     TestDatabaseSafety::assertSafe(config()->all(), app()->configurationIsCached(),
@@ -44,7 +45,7 @@ beforeEach(function () {
     if (DB::connection()->transactionLevel() !== 0) {
         throw new RuntimeException('Remote training fixture requires a standalone disposable test connection.');
     }
-    $this->artisan('migrate:fresh', ['--force' => true])->assertSuccessful();
+    $this->resetStandaloneTrainingDatabase();
     EloClockFixture::prepare();
     $this->travelTo(Carbon::parse('2026-06-30T06:00:00Z'));
     Http::preventStrayRequests();
@@ -122,8 +123,13 @@ afterEach(function () {
     File::deleteDirectory($this->root);
     @unlink($this->ownedMlbDataset['path']);
     @unlink($this->ownedMlbDataset['path'].'.manifest.json');
-    RefreshDatabaseState::$migrated = false;
+    if (DB::connection()->getDriverName() === 'sqlite') {
+        RefreshDatabaseState::$migrated = false;
+    }
     RefreshDatabaseState::$inMemoryConnections = [];
+    if (DB::connection()->getDriverName() === 'mysql') {
+        DB::disconnect();
+    }
 });
 
 function remoteAttemptUrl(array $task): string
@@ -224,6 +230,30 @@ it('enforces operation sport and assigned worker scope without exposing private 
 });
 
 it('downloads private immutable inputs replays claims and registers a complete verified run once', function (string $sport) {
+    // Observe the real completion exception before the HTTP controller deliberately maps it to a generic conflict.
+    $realTraining = app(RemoteTrainingService::class);
+    $trainingProxy = Mockery::mock($realTraining);
+    $trainingProxy->shouldReceive('complete')->andReturnUsing(function (...$arguments) use ($realTraining): array {
+        try {
+            return $realTraining->complete(...$arguments);
+        } catch (Throwable $exception) {
+            try {
+                $message = substr($exception->getMessage(), 0, 2048);
+                $message = preg_replace(['/\bBearer\s+\S+/i', '/\b[a-f0-9]{32,}\b/i', '/\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/i'],
+                    ['Bearer [redacted]', '[redacted-identifier]', '[redacted-identifier]'], $message);
+                fwrite(STDERR, 'REMOTE_COMPLETION_DIAGNOSTIC '.json_encode([
+                    'class' => substr($exception::class, 0, 256),
+                    'file' => substr($exception->getFile(), 0, 512),
+                    'line' => $exception->getLine(),
+                    'message' => $message,
+                ], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE).PHP_EOL);
+            } catch (Throwable) {
+                // Diagnostic output must never replace the original completion exception.
+            }
+            throw $exception;
+        }
+    });
+    app()->instance(RemoteTrainingService::class, $trainingProxy);
     $cycle = ($this->prepare)($sport);
     $task = ($this->claim)($cycle)->assertOk()->json();
     expect(($this->claim)($cycle)->assertOk()->json())->toBe($task)
@@ -581,7 +611,7 @@ $traceNflCompletionStorage = static function (?Closure $hook = null): object {
             $tracePath = getenv('OPS_NFL_COMPLETION_IO_TRACE');
             if (is_string($tracePath) && $tracePath !== '') {
                 $test = TestSuite::getInstance()->test;
-                if (! $test instanceof PHPUnit\Framework\TestCase) {
+                if (! $test instanceof TestCase) {
                     throw new RuntimeException('Synthetic trace requires the actual current PHPUnit test instance.');
                 }
                 $record = ['runtime_test_class' => get_class($test), 'runtime_test_method' => $test->nameWithDataSet(),

@@ -1,0 +1,63 @@
+<?php
+
+namespace Tests;
+
+use Illuminate\Foundation\Testing\DatabaseTruncation;
+use Illuminate\Support\Env;
+use Illuminate\Support\Facades\DB;
+use RuntimeException;
+use Tests\Support\TestDatabaseSafety;
+
+/** Only the dedicated disposable native training fixture process shares its migrated schema. */
+abstract class StandaloneTrainingTestCase extends TestCase
+{
+    use DatabaseTruncation {
+        truncateDatabaseTables as private truncateNativeTrainingTables;
+    }
+
+    protected array $exceptTables = ['model_training_transfer_budgets'];
+
+    protected function truncateDatabaseTables(): void
+    {
+        $connection = DB::connection();
+        $pdo = $connection->getPdo();
+        TestDatabaseSafety::assertSafe(config()->all(), app()->configurationIsCached(),
+            Env::get('PICKSPORTS_TEST_MYSQL_DATABASE'), Env::get('PICKSPORTS_TEST_MYSQL_SOCKET'));
+        if ($connection->transactionLevel() !== 0 || $pdo->inTransaction()) {
+            throw new RuntimeException('Training fixture reset requires a standalone connection.');
+        }
+        if ($connection->getDriverName() === 'mysql') {
+            $this->truncateNativeTrainingTables();
+            // These are the only fresh-schema singleton/default rows consumed by these fixtures.
+            if ($connection->table('model_training_transfer_budgets')->pluck('id')->all() !== [1]) {
+                throw new RuntimeException('Training fixture transfer-budget singleton changed.');
+            }
+            foreach (['nfl', 'nba', 'mlb', 'cbb', 'wcbb'] as $sport) {
+                $connection->table('sport_elo_writer_gates')->insertOrIgnore([
+                    'sport' => $sport, 'mode' => 'disabled', 'created_at' => now(), 'updated_at' => now(),
+                ]);
+            }
+            $gates = $connection->table('sport_elo_writer_gates')->orderBy('sport')->get();
+            if ($gates->pluck('sport')->all() !== ['cbb', 'mlb', 'nba', 'nfl', 'wcbb']) {
+                throw new RuntimeException('Training fixture Elo default inventory changed.');
+            }
+            foreach ($gates as $gate) {
+                if ($gate->mode !== 'disabled' || (int) $gate->protocol_version !== 1 || (int) $gate->generation !== 0
+                    || $gate->calculation_version !== null || $gate->configuration_hash !== null
+                    || $gate->drain_reference !== null || $gate->drain_verified_at !== null) {
+                    throw new RuntimeException('Training fixture Elo migration defaults changed.');
+                }
+            }
+        }
+        if (DB::connection() !== $connection || $connection->getPdo() !== $pdo || $connection->transactionLevel() !== 0 || $pdo->inTransaction()) {
+            throw new RuntimeException('Training fixture reset changed its original connection or PDO.');
+        }
+    }
+
+    protected function resetStandaloneTrainingDatabase(): void
+    {
+        if (DB::connection()->getDriverName() === 'sqlite') {
+            $this->artisan('migrate:fresh', ['--force' => true])->assertSuccessful();
+        }
+    }
+}

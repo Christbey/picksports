@@ -13,11 +13,11 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Tests\StandaloneTrainingTestCase;
 use Tests\Support\EloClockFixture;
 use Tests\Support\TestDatabaseSafety;
-use Tests\TestCase;
 
-uses(TestCase::class);
+uses(StandaloneTrainingTestCase::class);
 
 beforeEach(function () {
     $this->originalNflRegistrationDispatcher = ModelRun::getEventDispatcher();
@@ -28,7 +28,7 @@ beforeEach(function () {
     if ($connection->transactionLevel() !== 0) {
         throw new RuntimeException('NFL registration fixture requires a standalone disposable test connection.');
     }
-    $this->artisan('migrate:fresh', ['--force' => true])->assertSuccessful();
+    $this->resetStandaloneTrainingDatabase();
     EloClockFixture::prepare();
     $this->cleanupRoot = storage_path('framework/testing/nfl-extraction-cleanup-'.Str::uuid());
     File::ensureDirectoryExists($this->cleanupRoot, 0700, true);
@@ -43,7 +43,9 @@ beforeEach(function () {
 afterEach(function () {
     ModelRun::setEventDispatcher($this->originalNflRegistrationDispatcher);
     File::deleteDirectory($this->cleanupRoot);
-    RefreshDatabaseState::$migrated = false;
+    if (DB::connection()->getDriverName() === 'sqlite') {
+        RefreshDatabaseState::$migrated = false;
+    }
     DB::disconnect();
 });
 

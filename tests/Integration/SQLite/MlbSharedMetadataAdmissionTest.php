@@ -138,7 +138,12 @@ it('preserves the same JSON token and depth refusal after compaction', function 
             $extra = ['nested' => $extra];
         }
     }
-    [, $snapshot] = observedMlbMetadataSource($this, 8192, ['extra' => $extra]);
+    [, $snapshot] = observedMlbMetadataSource($this, 8192);
+    // Reproduce legacy persisted evidence that predates the current writer's admission limits.
+    $legacyMetadata = [...$snapshot->model_metadata, 'extra' => $extra];
+    DB::table('prediction_feature_snapshots')->where('id', $snapshot->id)->update([
+        'model_metadata' => json_encode($legacyMetadata, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION),
+    ]);
     expect(Artisan::call('mlb:export-training-data', ['--path' => $this->metadataExportPath]))->toBe(1);
     expect(Artisan::call('sports:compact-snapshot-metadata', ['--through-id' => $snapshot->id, '--limit' => 1, '--apply' => true]))->toBe(0);
     expect(Artisan::call('mlb:export-training-data', ['--path' => $this->metadataExportPath]))->toBe(1)

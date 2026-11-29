@@ -2,6 +2,7 @@
 
 use App\Actions\CFB\CalculateElo;
 use App\Actions\CFB\GenerateCanonicalPrediction;
+use App\Exceptions\EloAdmissionRefused;
 use App\Http\Resources\Api\V2\CanonicalSportPredictionResource;
 use App\Models\CalculationRun;
 use App\Models\CanonicalPrediction;
@@ -24,14 +25,18 @@ use App\Services\Api\V2\CanonicalPredictionPresentationService;
 use App\Services\Api\V2\CanonicalSportPredictionQuery;
 use App\Services\Api\V2\SportContextResolver;
 use App\Services\CFB\CfbPlayerEvidenceService;
+use App\Services\CFB\Elo\CfbEloReceipt;
 use App\Services\CFB\Predictions\CfbCalculationReleaseRegistrar;
 use App\Services\CFB\Predictions\CfbCanonicalCutoverReadinessService;
 use App\Services\CFB\Predictions\CfbCanonicalSpreadValueSignalService;
+use App\Services\CFB\Predictions\CfbEloInputCapture;
+use App\Services\CFB\Predictions\CfbPointInTimeElo;
 use App\Services\CFB\Predictions\CfbQuarterbackEvidence;
 use App\Services\NFL\Predictions\NflCalculationReleaseRegistrar;
 use App\Services\NFL\Predictions\NflCanonicalCutoverReadinessService;
 use App\Services\NFL\Predictions\NflRecommendationInputBuilder;
 use App\Services\OddsApi\GameOddsSnapshotRecorder;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\Sanctum;
@@ -78,13 +83,26 @@ function canonicalFootballFixture(array $definition): array
         'elo_rating' => 1440,
     ]);
     if ($definition['sport'] === 'cfb') {
-        foreach ([$home, $away] as $team) {
-            DB::table('cfb_elo_season_initializations')->insert([
-                'team_id' => $team->id, 'season' => 2026, 'model_version' => CalculateElo::MODEL_VERSION,
-                'prior_rating' => $team->elo_rating, 'initial_rating' => $team->elo_rating,
-                'regression_factor' => 0.3, 'active_slot' => 1,
-                'created_at' => now()->subDay(), 'updated_at' => now()->subDay(),
-            ]);
+        // Newly declared synthetic reader facts, not certification or repair of retained legacy rows.
+        $publishedAt = CarbonImmutable::now('UTC')->subDay();
+        $previousClock = CarbonImmutable::getTestNow();
+        try {
+            CarbonImmutable::setTestNow($publishedAt);
+            foreach ([[$home, 1671.43, 1620], [$away, 1414.29, 1440]] as [$team, $prior, $initial]) {
+                expect(round($prior * 0.7 + 1500 * 0.3))->toBe((float) $initial);
+                $facts = app(CfbEloReceipt::class)->initialization([
+                    'team_id' => $team->id, 'season' => 2026, 'model_version' => CalculateElo::MODEL_VERSION,
+                    'prior_rating' => $prior, 'initial_rating' => $initial,
+                    'regression_factor' => 0.3, 'source_rating_id' => null, 'active_slot' => 1,
+                    'created_at' => $publishedAt, 'updated_at' => $publishedAt,
+                ]);
+                $id = DB::table('cfb_elo_season_initializations')->insertGetId($facts);
+                $stored = DB::table('cfb_elo_season_initializations')->where('id', $id)->sole();
+                app(CfbEloReceipt::class)->requireInitialization((array) $stored);
+                expect($stored->recorded_at_utc)->not->toBeNull();
+            }
+        } finally {
+            CarbonImmutable::setTestNow($previousClock);
         }
     }
     $metricClass = $definition['metric'];
@@ -120,6 +138,14 @@ function canonicalFootballFixture(array $definition): array
 
     if ($definition['sport'] === 'cfb') {
         $game = ObservedCfbGameFixture::observe($game, $event->starts_at);
+        app(CfbEloInputCapture::class)->capture($game, function (Game $current, object $owner) use ($home, $away, $event): void {
+            foreach ([[$home, 1620.0], [$away, 1440.0]] as [$team, $expected]) {
+                $input = app(CfbPointInTimeElo::class)->forTeam($team->id, 2026,
+                    CarbonImmutable::now('UTC'), $event->starts_at->toImmutable(), owner: $owner);
+                expect($input['rating'])->toBe($expected)->and($input['evidence']['qualified'])->toBeTrue()
+                    ->and($input['evidence']['source_kind'])->toBe('season_initialization');
+            }
+        });
     }
 
     $fixture = compact('event', 'game', 'home', 'away');
@@ -185,7 +211,14 @@ function prepareNflCanonicalReadinessFixture(array $fixture): void
 it('generates reproducible canonical football predictions without legacy writes', function (array $definition) {
     $fixture = canonicalFootballFixture($definition);
     $release = app($definition['registrar'])->register(approve: true, effectiveAt: now()->subMinute()->toImmutable());
-    config()->set("{$definition['sport']}.elo.home_field_advantage", -1000);
+    if ($definition['sport'] === 'cfb') {
+        $frozenScale = (float) data_get($release->fresh()->configuration, 'elo.points_per_spread_point');
+        expect($frozenScale)->toBeGreaterThan(0);
+        config()->set('cfb.predictions.canonical.elo_points_per_spread_point', -1000);
+        expect((float) data_get($release->fresh()->configuration, 'elo.points_per_spread_point'))->toBe($frozenScale);
+    } else {
+        config()->set('nfl.elo.home_field_advantage', -1000);
+    }
     $prediction = app($definition['generator'])->execute($fixture['game']);
     $moneyline = $prediction->markets->where('market_type', 'moneyline')->where('selection', 'home')->sole();
     $spread = $prediction->markets->where('market_type', 'spread')->where('selection', 'home')->sole();
@@ -198,6 +231,9 @@ it('generates reproducible canonical football predictions without legacy writes'
         ->and((float) $moneyline->probability)->toBeGreaterThan(0.5)
         ->and((float) $spread->projected_line)->toBeLessThan(0)
         ->and($legacy::query()->count())->toBe(0);
+    if ($definition['sport'] === 'cfb') {
+        expect((float) data_get($prediction->calculationRun->release->configuration, 'elo.points_per_spread_point'))->toBe($frozenScale);
+    }
 })->with('canonical football sports');
 
 it('uses prior-season football metrics when current-season rows are empty shells', function () {
@@ -696,4 +732,51 @@ it('freezes official CFB injuries and explicitly warns when the opposing availab
     $presentation = app(CanonicalPredictionPresentationService::class)->forPrediction($loaded);
     $payload = (new CanonicalSportPredictionResource($loaded, $context, $presentation))->resolve(request());
     expect(data_get($payload, 'quarterback_adjustment.home.applied'))->toBeFalse();
+});
+
+it('refuses CFB receipt configuration drift without publishing or changing prior receipt facts', function (): void {
+    $fixture = canonicalFootballFixture([
+        'sport' => 'cfb', 'game' => Game::class, 'team' => Team::class,
+        'metric' => TeamMetric::class, 'legacy_prediction' => Prediction::class,
+        'generator' => GenerateCanonicalPrediction::class, 'registrar' => CfbCalculationReleaseRegistrar::class,
+        'readiness' => CfbCanonicalCutoverReadinessService::class,
+        'team_names' => ['school' => 'University', 'mascot' => 'Hawks'], 'metric_season_type' => false,
+    ]);
+    app(CfbCalculationReleaseRegistrar::class)->register(approve: true, effectiveAt: now()->subMinute()->toImmutable());
+    $state = static function (): array {
+        $rows = [];
+        foreach (['cfb_elo_season_initializations', 'event_input_snapshots', 'calculation_runs',
+            'calculation_run_attempts', (new CanonicalPrediction)->getTable(), (new PredictionMarket)->getTable()] as $table) {
+            $rows[$table] = DB::table($table)->orderBy('id')->limit(2001)->get()->map(fn ($row) => (array) $row)->all();
+            if (count($rows[$table]) > 2000) {
+                throw new RuntimeException('Canonical football fixture row budget exceeded.');
+            }
+        }
+
+        return $rows;
+    };
+    $before = $state();
+    config()->set('cfb.elo.home_field_advantage', -1000);
+    $error = null;
+    try {
+        app(GenerateCanonicalPrediction::class)->execute($fixture['game']);
+    } catch (EloAdmissionRefused $caught) {
+        $error = $caught;
+    }
+    $after = $state();
+    $path = getenv('REVIEW_CANONICAL_FOOTBALL_TRACE');
+    if (is_string($path) && $path !== '') {
+        $json = json_encode(['before' => $before, 'after' => $after, 'reason' => $error?->reason], JSON_THROW_ON_ERROR)."\n";
+        $directory = dirname($path);
+        if (! str_starts_with($path, '/private/tmp/frontend-production-gaps-billing-accessibility-PREP/canonical-football-synthetic-receipts-v1/')
+            || realpath($directory) !== $directory || (fileperms($directory) & 0077) !== 0
+            || is_link($path) || (file_exists($path) && ! is_file($path))
+            || strlen($json) + (is_file($path) ? filesize($path) : 0) > 4194304
+            || file_put_contents($path, $json, FILE_APPEND | LOCK_EX) !== strlen($json)) {
+            throw new RuntimeException('Canonical football fixture trace refused.');
+        }
+    }
+    expect($error)->toBeInstanceOf(EloAdmissionRefused::class)
+        ->and($error?->reason)->toBe('cfb_receipt_missing_or_changed_requires_review')
+        ->and($after)->toBe($before)->and(DB::transactionLevel())->toBe(0);
 });

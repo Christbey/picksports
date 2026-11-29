@@ -4,6 +4,10 @@ use App\Actions\WCBB\CalculateElo;
 use App\Models\WCBB\EloRating;
 use App\Models\WCBB\Game;
 use App\Models\WCBB\Team;
+use Tests\StandaloneEloTestCase;
+use Tests\Support\ManagedEloBaselineFixture;
+
+uses(StandaloneEloTestCase::class);
 
 uses()->group('wcbb', 'elo');
 
@@ -74,6 +78,8 @@ it('saves elo history records', function () {
 });
 
 it('cascades elo across multiple games', function () {
+    ManagedEloBaselineFixture::admit('wcbb', 2026, [$this->homeTeam->id, $this->awayTeam->id]);
+
     // First game: home wins
     $game1 = Game::factory()->create([
         'home_team_id' => $this->homeTeam->id,
@@ -81,8 +87,8 @@ it('cascades elo across multiple games', function () {
         'status' => 'STATUS_FINAL',
         'home_score' => 80,
         'away_score' => 70,
-        'season' => 2026,
-        'game_date' => now()->subDay()->toDateString(),
+        'season' => 2026, 'season_type' => 2,
+        'game_date' => now()->subDay()->toDateString(), 'game_time' => '12:00:00',
     ]);
 
     $action = new CalculateElo;
@@ -100,8 +106,8 @@ it('cascades elo across multiple games', function () {
         'status' => 'STATUS_FINAL',
         'home_score' => 65,
         'away_score' => 75,
-        'season' => 2026,
-        'game_date' => now()->toDateString(),
+        'season' => 2026, 'season_type' => 2,
+        'game_date' => now()->toDateString(), 'game_time' => '12:00:00',
     ]);
 
     $action->execute($game2);

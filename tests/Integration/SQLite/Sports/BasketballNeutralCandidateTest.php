@@ -14,6 +14,9 @@ use App\Services\Predictions\CalculationReleaseManager;
 use App\Services\Predictions\CalculationReleaseSelector;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Http;
+use Tests\StandaloneEloTestCase;
+
+uses(StandaloneEloTestCase::class);
 
 beforeEach(function () {
     $this->travelTo(now()->startOfSecond());

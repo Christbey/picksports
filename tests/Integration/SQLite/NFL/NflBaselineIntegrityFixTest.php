@@ -3,11 +3,15 @@
 use App\Actions\NFL\CalculateElo;
 use App\Console\Commands\NFL\CalibrateSpreadCommand;
 use App\Console\Commands\NFL\ImportNflverseSchedulesCommand;
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\NFL\EloRating;
 use App\Models\NFL\Game;
 use App\Models\NFL\Team;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+use Tests\StandaloneEloTestCase;
+
+uses(StandaloneEloTestCase::class);
 
 it('splits a tied Elo result and leaves equal neutral teams unchanged', function () {
     $home = Team::factory()->create(['elo_rating' => 1500]);
@@ -19,7 +23,12 @@ it('splits a tied Elo result and leaves equal neutral teams unchanged', function
     expect($result['home_change'])->toBe(0.0)->and($result['away_change'])->toBe(0.0)
         ->and((float) $home->fresh()->elo_rating)->toBe(1500.0)
         ->and((float) $away->fresh()->elo_rating)->toBe(1500.0)->and(EloRating::count())->toBe(2);
-    expect(app(CalculateElo::class)->execute($game)['skipped'])->toBeTrue();
+    $beforeTeams = DB::table('nfl_teams')->orderBy('id')->get()->toArray();
+    $beforeHistory = DB::table('nfl_elo_ratings')->orderBy('id')->get()->toArray();
+    expect(fn () => app(CalculateElo::class)->execute($game))
+        ->toThrow(EloAdmissionRefused::class, 'legacy_unreceipted_history_requires_cutover');
+    expect(DB::table('nfl_teams')->orderBy('id')->get()->toArray())->toEqual($beforeTeams)
+        ->and(DB::table('nfl_elo_ratings')->orderBy('id')->get()->toArray())->toEqual($beforeHistory);
 });
 
 it('moves unequal tied teams toward each other rather than rewarding an away win', function () {

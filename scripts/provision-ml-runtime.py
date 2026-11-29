@@ -141,15 +141,42 @@ def run_bounded(command, env, log_path, timeout=180, maximum=1024 * 1024):
             if result:
                 raise RuntimeError('Provisioning child failed; inspect the retained bounded log')
     finally:
+        operation_error = sys.exception()
         selector.close()
-        if process.poll() is None:
-            os.killpg(process.pid, signal.SIGTERM)
+
+        def absent():
             try:
-                process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                os.killpg(process.pid, signal.SIGKILL)
-                process.wait(timeout=5)
-        process.stdout.close()
+                os.killpg(process.pid, 0)
+                return False
+            except ProcessLookupError:
+                return True
+            # EPERM is unproven absence and must remain a refusal.
+
+        try:
+            # A reaped leader does not prove that its session descendants exited.
+            for sig, grace in [(signal.SIGTERM, 0.5), (signal.SIGKILL, 1.0)]:
+                process.poll()
+                if absent():
+                    break
+                try:
+                    os.killpg(process.pid, sig)
+                except ProcessLookupError:
+                    break
+                until = time.monotonic() + grace
+                while time.monotonic() < until:
+                    process.poll()
+                    if absent():
+                        break
+                    time.sleep(0.025)
+            process.wait(timeout=2)
+            if not absent():
+                raise RuntimeError('Owned provisioning child group absence was not proven')
+        except Exception as cleanup_error:
+            if operation_error is None:
+                raise RuntimeError('Owned provisioning child cleanup was not proven') from cleanup_error
+            operation_error.add_note('Owned provisioning child cleanup was not proven: ' + type(cleanup_error).__name__)
+        finally:
+            process.stdout.close()
 
 
 def main():

@@ -21,7 +21,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Tests\StandaloneEloTestCase;
 use Tests\Support\ObservedCfbGameFixture;
+
+uses(StandaloneEloTestCase::class);
 
 beforeEach(function () {
     $this->originalPhpTimezone = date_default_timezone_get();

@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\MLB\CalculateElo;
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\MLB\EloRating;
 use App\Models\MLB\Game;
 use App\Models\MLB\PitcherEloRating;
@@ -89,7 +90,7 @@ it('refuses MLB one-sided team history without silently skipping missing pitcher
     expect(legacyMlbRows())->toBe($before);
 });
 
-it('retains a legitimate zero-score MLB team and pitcher result on exact replay', function (): void {
+it('retains a legitimate zero-score MLB team and pitcher result then requires cutover before reuse', function (): void {
     [$home, $away, $homePitcher, $awayPitcher, $game] = legacyMlbFixture();
     $action = new CalculateElo;
     $result = $action->execute($game);
@@ -101,9 +102,19 @@ it('retains a legitimate zero-score MLB team and pitcher result on exact replay'
     expect(EloRating::query()->where('game_id', $game->id)->count())->toBe(2);
     expect(PitcherEloRating::query()->where('game_id', $game->id)->count())->toBe(2);
     $once = legacyMlbRows();
-    $replay = $action->execute($game);
-    legacyEloTrace('MLB-complete-replay', ['before' => $once, 'result' => $replay, 'after' => legacyMlbRows()]);
-    expect($replay['skipped'])->toBeTrue();
+    $replay = null;
+    $refusal = null;
+    try {
+        $replay = $action->execute($game);
+    } catch (EloAdmissionRefused $exception) {
+        $refusal = $exception;
+    }
+    legacyEloTrace('MLB-complete-replay', ['before' => $once, 'result' => $replay,
+        'refusal' => $refusal?->context(), 'after' => legacyMlbRows()]);
+    expect($refusal)->toBeInstanceOf(EloAdmissionRefused::class)
+        ->and($refusal?->reason)->toBe('legacy_unreceipted_history_requires_cutover')
+        ->and($replay)->toBeNull()->and($game->getConnection()->transactionLevel())->toBe(0)
+        ->and($game->getConnection()->getPdo()->inTransaction())->toBeFalse();
     expect(legacyMlbRows())->toBe($once);
 });
 

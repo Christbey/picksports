@@ -13,6 +13,7 @@ use App\Services\CFB\Predictions\CfbMoneylineCalibrationDataset;
 use App\Services\ESPN\CFB\EspnService;
 use App\Services\ML\ModelArtifactRegistry;
 use App\Services\ML\ShadowModelOutputRecorder;
+use App\Services\Predictions\CalculationReleaseManager;
 use App\Services\Predictions\ModelRunRecorder;
 use Illuminate\Support\Env;
 use Illuminate\Support\Facades\Artisan;
@@ -96,7 +97,14 @@ function nativeGenericSupportedCfbFixture($test): array
     ]);
     expect((new SyncGameMetadata($summary))->execute($game))->toBeTrue();
     $game->refresh();
-    app(CfbCalculationReleaseRegistrar::class)->register(effectiveAt: now()->subMinute()->toImmutable());
+    $release = app(CfbCalculationReleaseRegistrar::class)->register(effectiveAt: now()->subMinute()->toImmutable());
+    expect($release->status)->toBe('draft')->and($release->approved_at)->toBeNull();
+    // An explicit synthetic operator transition exercises the existing approved-publisher contract.
+    // This does not approve a deployed model or change the registrar's held default.
+    $release = app(CalculationReleaseManager::class)->approve($release,
+        'synthetic-native-shadow-fixture', 'Disposable fixture approval for native publication persistence only.',
+        now()->subMinute()->toImmutable());
+    expect($release->status)->toBe('approved')->and($release->approved_by)->toBe('synthetic-native-shadow-fixture');
     $prediction = app(GenerateCanonicalPrediction::class)->execute($game);
     $publishedProbability = (float) $prediction->markets
         ->where('market_type', 'moneyline')

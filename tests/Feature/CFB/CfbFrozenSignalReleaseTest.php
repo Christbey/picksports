@@ -39,7 +39,7 @@ it('rejects invalid pins before persisting a release even when approval is disab
         $artifact = 'invalid';
     }
     config(['cfb.predictions.football_signals.frozen_evidence' => $artifact]);
-    expect(fn () => app(CfbCalculationReleaseRegistrar::class)->register('pinned-candidate', approve: false))
+    expect(fn () => app(CfbCalculationReleaseRegistrar::class)->register(CfbCalculationReleaseDefinition::SEMANTIC_VERSION, approve: false))
         ->toThrow(InvalidArgumentException::class);
     $this->assertDatabaseCount('calculation_releases', 0);
 })->with(['tampered', 'future', 'malformed']);
@@ -47,7 +47,7 @@ it('rejects invalid pins before persisting a release even when approval is disab
 it('preserves exact learned evidence after release storage and later replay without promoting it', function () {
     $artifact = frozenReleaseCandidate();
     config(['cfb.predictions.football_signals.frozen_evidence' => $artifact]);
-    $release = app(CfbCalculationReleaseRegistrar::class)->register('pinned-candidate', approve: false)->fresh();
+    $release = app(CfbCalculationReleaseRegistrar::class)->register(CfbCalculationReleaseDefinition::SEMANTIC_VERSION, approve: false)->fresh();
     $before = app(CfbFrozenSignalEvidence::class)->resolve($release->configuration, now()->toImmutable());
     config(['cfb.predictions.football_signals.frozen_evidence' => null]);
     $this->travelTo(now()->addDays(2));
@@ -61,9 +61,9 @@ it('preserves exact learned evidence after release storage and later replay with
 
 it('requires a new release identity when adding a pinned model to an existing release', function () {
     $registrar = app(CfbCalculationReleaseRegistrar::class);
-    $original = $registrar->register('existing-release', approve: false);
+    $original = $registrar->register(CfbCalculationReleaseDefinition::SEMANTIC_VERSION, approve: false);
     config(['cfb.predictions.football_signals.frozen_evidence' => frozenReleaseCandidate()]);
-    expect(fn () => $registrar->register('existing-release', approve: false))
+    expect(fn () => $registrar->register(CfbCalculationReleaseDefinition::SEMANTIC_VERSION, approve: false))
         ->toThrow(PredictionLifecycleException::class);
     expect($original->fresh()->configuration)->not->toHaveKey('football_signals.frozen_evidence');
     $this->assertDatabaseCount('calculation_releases', 1);

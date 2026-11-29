@@ -1,6 +1,9 @@
 <?php
 
 use App\Services\Api\V2\SportContextResolver;
+use Tests\StandaloneEloTestCase;
+
+uses(StandaloneEloTestCase::class);
 
 it('preserves ordinary persisted rating changes when extracting shared pure Elo math', function (string $sport) {
     $context = app(SportContextResolver::class)->find($sport);

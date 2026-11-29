@@ -5,6 +5,9 @@ use App\Models\NBA\Team;
 use App\Models\NBA\TeamMetric;
 use App\Models\User;
 use App\Models\ValidationFinding;
+use Tests\StandaloneEloTestCase;
+
+uses(StandaloneEloTestCase::class);
 
 function createNbaPlayoffGame(Team $home, Team $away, array $overrides = []): Game
 {

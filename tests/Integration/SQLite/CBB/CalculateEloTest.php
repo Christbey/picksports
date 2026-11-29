@@ -4,6 +4,9 @@ use App\Actions\CBB\CalculateElo;
 use App\Models\CBB\EloRating;
 use App\Models\CBB\Game;
 use App\Models\CBB\Team;
+use Tests\StandaloneEloTestCase;
+
+uses(StandaloneEloTestCase::class);
 
 uses()->group('cbb', 'elo');
 

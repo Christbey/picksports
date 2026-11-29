@@ -202,8 +202,9 @@ it('omits provider payloads from game reads while preserving result integrity', 
     [$home, $away] = integrityTeams();
     integrityGame($home, $away, '2026-09-05');
     $queries = [];
-    DB::listen(function ($query) use (&$queries) {
-        if (str_starts_with($query->sql, 'select') && str_contains($query->sql, 'from "cfb_games"')) {
+    $gameTable = DB::connection()->getQueryGrammar()->wrapTable((new Game)->getTable());
+    DB::listen(function ($query) use (&$queries, $gameTable) {
+        if (str_starts_with($query->sql, 'select') && str_contains($query->sql, 'from '.$gameTable)) {
             $queries[] = $query->sql;
         }
     });

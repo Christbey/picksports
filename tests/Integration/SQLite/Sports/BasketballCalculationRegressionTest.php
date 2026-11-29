@@ -6,9 +6,9 @@ use App\Models\NBA\TeamStat;
 use App\Models\SportEvent;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\StandaloneEloTestCase;
 
-uses(RefreshDatabase::class);
+uses(StandaloneEloTestCase::class);
 
 beforeEach(function () {
     $this->travelTo(CarbonImmutable::parse('2026-10-20 12:00:00', 'America/Chicago'));

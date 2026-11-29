@@ -3,6 +3,9 @@
 use App\Models\WCBB\Game;
 use App\Models\WCBB\Prediction;
 use App\Models\WCBB\Team;
+use Tests\StandaloneEloTestCase;
+
+uses(StandaloneEloTestCase::class);
 
 uses()->group('wcbb', 'commands');
 

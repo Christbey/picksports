@@ -25,6 +25,9 @@ use App\Services\Predictions\PredictionLifecycleOrchestrator;
 use App\Services\Predictions\PredictionPublisher;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Queue;
+use Tests\StandaloneEloTestCase;
+
+uses(StandaloneEloTestCase::class);
 
 final class PredictionLifecycleTestSnapshotBuilder implements EventInputSnapshotBuilder
 {

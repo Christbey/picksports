@@ -149,14 +149,26 @@ it('refuses a stored partial pitcher pair instead of silently replaying a full t
     expect($after)->toBe($before);
 });
 
-it('recomputes a forced MLB game without inventing a second pitcher start', function (): void {
+it('refuses forced unreceipted MLB reuse without changing the first pitcher starts', function (): void {
     [$game, $players] = legacySourcePitcherGame();
     $action = new App\Actions\MLB\CalculateElo;
     $action->execute($game);
     $first = PitcherEloRating::where('game_id', $game->id)->orderBy('player_id')->get()->map(fn ($row) => ['id' => $row->id, 'player_id' => $row->player_id, 'games_started' => $row->games_started])->all();
-    $result = $action->execute($game, skipIfExists: false);
+    $beforeForce = legacySourceRows('MLB');
+    $result = null;
+    $refusal = null;
+    try {
+        $result = $action->execute($game, skipIfExists: false);
+    } catch (EloAdmissionRefused $exception) {
+        $refusal = $exception;
+    }
     $after = PitcherEloRating::where('game_id', $game->id)->orderBy('player_id')->get()->map(fn ($row) => ['id' => $row->id, 'player_id' => $row->player_id, 'games_started' => $row->games_started])->all();
-    legacyEloTrace('MLB-force-start-count', ['first' => $first, 'after' => $after, 'result' => $result, 'whole_rows' => legacySourceRows('MLB')]);
-    expect($result['skipped'])->toBeFalse();
-    expect($after)->toBe($first);
+    $wholeAfter = legacySourceRows('MLB');
+    legacyEloTrace('MLB-force-start-count', ['first' => $first, 'after' => $after, 'result' => $result,
+        'refusal' => $refusal?->context(), 'before' => $beforeForce, 'whole_rows' => $wholeAfter]);
+    expect($refusal)->toBeInstanceOf(EloAdmissionRefused::class)
+        ->and($refusal?->reason)->toBe('legacy_unreceipted_history_requires_cutover')
+        ->and($result)->toBeNull()->and($game->getConnection()->transactionLevel())->toBe(0)
+        ->and($game->getConnection()->getPdo()->inTransaction())->toBeFalse();
+    expect($after)->toBe($first)->and($wholeAfter)->toBe($beforeForce);
 });

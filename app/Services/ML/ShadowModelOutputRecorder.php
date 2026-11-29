@@ -345,7 +345,9 @@ class ShadowModelOutputRecorder
             if (! $output->exists || $output->getKey() === null) {
                 throw new RuntimeException('Generic shadow output persistence was cancelled.');
             }
-            $checks->assertHydrated($output);
+            if ($plan['existing'] === null) {
+                $checks->assertHydrated($output);
+            }
             $checks->watch($plan['frame'], $output, $depth);
             $firstOutput ??= $output;
         }

@@ -6,6 +6,9 @@ use App\Models\MLB\Prediction;
 use App\Models\MLB\Team;
 use App\Models\MLB\TeamMetric;
 use Illuminate\Support\Facades\Artisan;
+use Tests\StandaloneEloTestCase;
+
+uses(StandaloneEloTestCase::class);
 
 uses()->group('mlb', 'commands');
 

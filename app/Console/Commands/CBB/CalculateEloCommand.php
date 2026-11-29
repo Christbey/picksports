@@ -4,10 +4,12 @@ namespace App\Console\Commands\CBB;
 
 use App\Actions\CBB\CalculateElo;
 use App\Console\Commands\Sports\AbstractCalculateEloCommand;
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\CBB\EloRating;
 use App\Models\CBB\Game;
 use App\Models\CBB\Team;
 use App\Services\CBB\CbbSeasonInitializer;
+use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Support\BasketballSeason;
 
 class CalculateEloCommand extends AbstractCalculateEloCommand
@@ -36,7 +38,14 @@ class CalculateEloCommand extends AbstractCalculateEloCommand
         $season = (int) ($this->option('season') ?: BasketballSeason::forDate());
         $this->input->setOption('season', $season);
         if (! $this->option('reset')) {
-            app(CbbSeasonInitializer::class)->initialize($season);
+            $connection = (new Team)->getConnection();
+            $pdo = $connection->getPdo();
+            if ($connection->transactionLevel() !== 0 || $pdo->inTransaction()) {
+                throw new EloAdmissionRefused('elo_command_requires_standalone_entry', [], []);
+            }
+            if (! app(EloAdmissionMode::class)->managed('cbb', $connection)) {
+                app(CbbSeasonInitializer::class)->initialize($season);
+            }
         }
 
         return parent::handle();

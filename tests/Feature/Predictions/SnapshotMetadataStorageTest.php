@@ -158,8 +158,12 @@ it('rolls back the observation change when stored payload verification fails', f
     $first = sharedMetadataFixture();
     $before = $first->getRawOriginal();
     $storage = app(SnapshotMetadataStorage::class);
-    $storage->store($first->model_metadata);
-    SnapshotMetadataPayload::query()->update(['payload' => 'damaged']);
+    // Compaction hashes the actual stored JSON, including native JSON formatting.
+    $rawJson = $first->getRawOriginal('model_metadata');
+    $reference = $storage->storeJson($rawJson);
+    $hash = hash('sha256', $rawJson);
+    expect($reference)->toBe(SnapshotMetadataStorage::REFERENCE_PREFIX.$hash);
+    expect(SnapshotMetadataPayload::query()->where('sha256', $hash)->update(['payload' => 'damaged']))->toBe(1);
 
     expect(Artisan::call('sports:compact-snapshot-metadata', ['--through-id' => $first->id, '--apply' => true]))->toBe(1)
         ->and($first->fresh()->getRawOriginal())->toBe($before);

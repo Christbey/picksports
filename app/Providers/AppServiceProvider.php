@@ -16,6 +16,7 @@ use App\Models\DeveloperApiCredential;
 use App\Services\Billing\BillingCanonicalWriteContext;
 use App\Services\CBB\CbbRosterStrength;
 use App\Services\CBB\CbbScoreMarginRatings;
+use App\Services\CFB\Predictions\CfbEloInputCapture;
 use App\Services\CommandHeartbeatService;
 use App\Services\DeveloperPlatform\DeveloperApiCredentialAuthenticator;
 use App\Services\ESPN\BaseEspnService;
@@ -52,7 +53,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->scoped(\App\Services\CFB\Predictions\CfbEloInputCapture::class);
+        $this->app->scoped(CfbEloInputCapture::class);
         $this->app->scoped(CbbScoreMarginRatings::class);
         $this->app->scoped(CbbRosterStrength::class);
         $this->app->when(SyncPlayers::class)

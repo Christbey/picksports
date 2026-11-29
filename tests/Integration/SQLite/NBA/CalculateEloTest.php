@@ -1,9 +1,14 @@
 <?php
 
 use App\Actions\NBA\CalculateElo;
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\NBA\EloRating;
 use App\Models\NBA\Game;
 use App\Models\NBA\Team;
+use Illuminate\Support\Facades\DB;
+use Tests\StandaloneEloTestCase;
+
+uses(StandaloneEloTestCase::class);
 
 uses()->group('nba', 'elo');
 
@@ -90,14 +95,14 @@ it('applies margin of victory multiplier for close games', function () {
 
     $closeGameChange = $result['home_change'];
 
-    // Reset teams
-    $this->homeTeam->refresh()->update(['elo_rating' => 1500]);
-    $this->awayTeam->refresh()->update(['elo_rating' => 1500]);
+    // Independent equal-rating counterfactual; preserve the first result and history.
+    $comparisonHome = Team::factory()->create(['elo_rating' => 1500]);
+    $comparisonAway = Team::factory()->create(['elo_rating' => 1500]);
 
     // Same scenario but with larger margin
     $blowoutGame = Game::factory()->create([
-        'home_team_id' => $this->homeTeam->id,
-        'away_team_id' => $this->awayTeam->id,
+        'home_team_id' => $comparisonHome->id,
+        'away_team_id' => $comparisonAway->id,
         'home_score' => 125,
         'away_score' => 100,
         'status' => 'STATUS_FINAL',
@@ -132,14 +137,14 @@ it('applies playoff multiplier correctly', function () {
     $action = new CalculateElo;
     $regularResult = $action->execute($regularGame);
 
-    // Reset teams
-    $this->homeTeam->refresh()->update(['elo_rating' => 1500]);
-    $this->awayTeam->refresh()->update(['elo_rating' => 1500]);
+    // Independent equal-rating counterfactual; preserve the first result and history.
+    $comparisonHome = Team::factory()->create(['elo_rating' => 1500]);
+    $comparisonAway = Team::factory()->create(['elo_rating' => 1500]);
 
     // Playoff game (season_type = 3)
     $playoffGame = Game::factory()->create([
-        'home_team_id' => $this->homeTeam->id,
-        'away_team_id' => $this->awayTeam->id,
+        'home_team_id' => $comparisonHome->id,
+        'away_team_id' => $comparisonAway->id,
         'home_score' => 110,
         'away_score' => 100,
         'status' => 'STATUS_FINAL',
@@ -226,7 +231,7 @@ it('updates team current elo and saves history simultaneously', function () {
     expect($this->homeTeam->elo_rating)->toBe((int) $homeHistory->elo_rating);
 });
 
-it('skips games that already have elo history', function () {
+it('refuses reuse or recalculation of unreceipted legacy game history', function () {
     $game = Game::factory()->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $this->awayTeam->id,
@@ -243,24 +248,13 @@ it('skips games that already have elo history', function () {
     expect($result1['skipped'])->toBeFalse();
     expect($result1['home_change'])->toBeGreaterThan(0);
 
-    $firstHomeElo = $this->homeTeam->refresh()->elo_rating;
-    $historyCount = EloRating::count();
+    $beforeTeams = DB::table('nba_teams')->orderBy('id')->get()->toArray();
+    $beforeHistory = DB::table('nba_elo_ratings')->orderBy('id')->get()->toArray();
+    foreach ([true, false] as $skipIfExists) {
+        expect(fn () => $action->execute($game, skipIfExists: $skipIfExists))
+            ->toThrow(EloAdmissionRefused::class, 'legacy_unreceipted_history_requires_cutover');
+        expect(DB::table('nba_teams')->orderBy('id')->get()->toArray())->toEqual($beforeTeams)
+            ->and(DB::table('nba_elo_ratings')->orderBy('id')->get()->toArray())->toEqual($beforeHistory);
+    }
 
-    // Second calculation with skipIfExists=true should skip
-    $result2 = $action->execute($game, skipIfExists: true);
-    expect($result2['skipped'])->toBeTrue();
-    expect($result2['home_change'])->toBe(0);
-
-    // Elo should not change
-    expect($this->homeTeam->refresh()->elo_rating)->toBe($firstHomeElo);
-    expect(EloRating::count())->toBe($historyCount);
-
-    // Third calculation with skipIfExists=false should recalculate
-    $result3 = $action->execute($game, skipIfExists: false);
-    expect($result3['skipped'])->toBeFalse();
-    expect($result3['home_change'])->not->toBe(0);
-
-    // Elo should change and the existing per-game history should be updated in place
-    expect($this->homeTeam->refresh()->elo_rating)->not->toBe($firstHomeElo);
-    expect(EloRating::count())->toBe($historyCount);
 });

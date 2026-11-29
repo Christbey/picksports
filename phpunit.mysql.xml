@@ -43,9 +43,9 @@
             <file>tests/Feature/Predictions/ReviewSpendAdmissionIntegrityTest.php</file>
             <file>tests/Feature/Predictions/PredictionReviewExecutionTest.php</file>
             <directory>tests/Feature/ML</directory>
-            <file>tests/Feature/Predictions/CalculationRunRecoveryTest.php</file>
+            <file>tests/Integration/SQLite/Predictions/CalculationRunRecoveryTest.php</file>
             <file>tests/Feature/Predictions/CalculationRunAttemptIntegrityTest.php</file>
-            <file>tests/Feature/Predictions/PredictionCalculationLifecycleTest.php</file>
+            <file>tests/Integration/SQLite/Predictions/PredictionCalculationLifecycleTest.php</file>
             <file>tests/Feature/Api/V2/ApiV2WriteSafetyTest.php</file>
             <file>tests/Feature/Api/V2/AtomicApiIdempotencyTest.php</file>
             <file>tests/Feature/NFL/NflSignalObservationImmutabilityBoundaryTest.php</file>
@@ -96,7 +96,7 @@
             <file>tests/Feature/CFB/CfbDataAuditAdmissionTest.php</file>
             <file>tests/Feature/CFB/CfbCutoverCurrentIdentityTest.php</file>
             <file>tests/Feature/ESPN/NflPregameMetadataOwnershipTest.php</file>
-            <file>tests/Feature/ESPN/NflMetadataNeutralPropagationTest.php</file>
+            <file>tests/Integration/SQLite/ESPN/NflMetadataNeutralPropagationTest.php</file>
             <file>tests/Feature/NFL/SyncMatchupTrackingCommandTest.php</file>
             <file>tests/Feature/NFL/SyncMatchupPressureCommandTest.php</file>
             <file>tests/Feature/NFL/MatchupPublicationSafetyTest.php</file>
@@ -119,7 +119,7 @@
             <file>tests/Integration/SQLite/EloCoordinatedWriterTest.php</file>
             <file>tests/Integration/SQLite/EloSeasonRolloverTest.php</file>
             <file>tests/Feature/Predictions/ImmutableCoreMutationTest.php</file>
-            <file>tests/Feature/CFB/CfbClosingMarketEvidenceTest.php</file>
+            <file>tests/Integration/SQLite/CFB/CfbClosingMarketEvidenceTest.php</file>
             <file>tests/Feature/Auth/NativeCredentialEpochTest.php</file>
             <file>tests/Feature/Api/Auth/FiniteTokenPolicyTest.php</file>
             <file>tests/Feature/Notifications/AlertReservationPersistenceBoundaryTest.php</file>

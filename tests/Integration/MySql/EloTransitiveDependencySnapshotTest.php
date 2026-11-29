@@ -20,6 +20,8 @@ use App\Services\Sports\Elo\EloWriterCapabilities;
 use App\Services\Sports\Elo\EloWriterProtocol;
 use App\Services\Sports\Elo\EloWriteTargetIdentity;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Connection;
+use Illuminate\Database\Events\TransactionBeginning;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Env;
 use Illuminate\Support\Facades\Artisan;
@@ -82,24 +84,26 @@ function graphSnapshotGame(Team $home, Team $away, int $day, int $season = 2026)
 }
 
 it('refuses an ancestor-only source correction committed behind an old repeatable-read snapshot', function () {
-    DB::beginTransaction();
-    Game::whereKey($this->graphAncestor->id)->firstOrFail();
-    DB::connection('elo_graph_peer')->table('nfl_games')->where('id', $this->graphAncestor->id)->update(['away_score' => 40]);
-    expect(fn () => (new CalculateElo)->execute($this->graphTarget))->toThrow(EloAdmissionRefused::class, 'transitive_dependency_source_correction');
-    DB::rollBack();
+    graphOwnedSnapshotPhase(DB::connection(), function (): void {
+        Game::whereKey($this->graphAncestor->id)->firstOrFail();
+        DB::connection('elo_graph_peer')->table('nfl_games')->where('id', $this->graphAncestor->id)->update(['away_score' => 40]);
+    }, function (): void {
+        expect(fn () => (new CalculateElo)->execute($this->graphTarget))->toThrow(EloAdmissionRefused::class, 'transitive_dependency_source_correction');
+    }, 1);
     expect(SportEloApplication::count())->toBe(2)->and(EloRating::count())->toBe(4)
         ->and(SportEloEntityHead::where('last_game_id', $this->graphTarget->id)->count())->toBe(0);
 });
 
 it('discovers a newly inserted ancestor-only prior final despite an older consistent snapshot', function () {
     [$a, $b, $c] = $this->graphTeams;
-    DB::beginTransaction();
-    Game::count();
-    DB::connection('elo_graph_peer')->table('nfl_games')->insert(['espn_event_id' => 'synthetic-graph-new-prior',
-        'home_team_id' => $b->id, 'away_team_id' => $c->id, 'season' => 2026, 'week' => 1, 'season_type' => 2,
-        'status' => 'STATUS_FINAL', 'game_date' => '2026-10-01', 'game_time' => '18:00:00', 'home_score' => 0, 'away_score' => 0]);
-    expect(fn () => (new CalculateElo)->execute($this->graphTarget))->toThrow(EloAdmissionRefused::class, 'dependency_unreceipted_ancestor_final');
-    DB::rollBack();
+    graphOwnedSnapshotPhase(DB::connection(), function () use ($b, $c): void {
+        Game::count();
+        DB::connection('elo_graph_peer')->table('nfl_games')->insert(['espn_event_id' => 'synthetic-graph-new-prior',
+            'home_team_id' => $b->id, 'away_team_id' => $c->id, 'season' => 2026, 'week' => 1, 'season_type' => 2,
+            'status' => 'STATUS_FINAL', 'game_date' => '2026-10-01', 'game_time' => '18:00:00', 'home_score' => 0, 'away_score' => 0]);
+    }, function (): void {
+        expect(fn () => (new CalculateElo)->execute($this->graphTarget))->toThrow(EloAdmissionRefused::class, 'dependency_unreceipted_ancestor_final');
+    }, 1);
     expect(SportEloApplication::count())->toBe(2)->and(EloRating::count())->toBe(4);
 });
 
@@ -136,11 +140,12 @@ it('rechecks old-season opponent sources during rollover behind a stale game sna
     app(EloSeasonRollover::class)->execute('nfl', 2027, ['team' => '0.3']);
     (new CalculateElo)->execute(graphSnapshotGame($a, $b, 1, 2027));
     (new CalculateElo)->execute(graphSnapshotGame($c, $d, 8, 2027));
-    DB::beginTransaction();
-    Game::whereKey($this->graphAncestor->id)->firstOrFail();
-    DB::connection('elo_graph_peer')->table('nfl_games')->where('id', $this->graphAncestor->id)->update(['away_score' => 40]);
-    expect(fn () => app(EloSeasonRollover::class)->execute('nfl', 2028, ['team' => '0.3']))->toThrow(EloAdmissionRefused::class, 'transitive_dependency_source_correction');
-    DB::rollBack();
+    graphOwnedSnapshotPhase(DB::connection(), function (): void {
+        Game::whereKey($this->graphAncestor->id)->firstOrFail();
+        DB::connection('elo_graph_peer')->table('nfl_games')->where('id', $this->graphAncestor->id)->update(['away_score' => 40]);
+    }, function (): void {
+        expect(fn () => app(EloSeasonRollover::class)->execute('nfl', 2028, ['team' => '0.3']))->toThrow(EloAdmissionRefused::class, 'transitive_dependency_source_correction');
+    }, 1);
     expect(SportEloApplication::count())->toBe(6)->and(EloRating::count())->toBe(16)
         ->and(SportEloEntityHead::where('season', 2028)->count())->toBe(0);
 });
@@ -160,23 +165,25 @@ it('refuses corrected ancestor input during read admission behind a consistent s
     $forecast = graphSnapshotForecast($this);
     expect($forecast->getRawOriginal('game_date'))->toBe('2026-11-27 00:00:00')
         ->and(DB::table('nfl_games')->where('id', $forecast->id)->value('game_date'))->toBe('2026-11-27');
-    DB::beginTransaction();
-    Game::count();
-    DB::connection('elo_graph_peer')->table('nfl_games')->where('id', $this->graphAncestor->id)->update(['away_score' => 40]);
-    expect(fn () => app(EloInputAdmission::class)->teams('nfl', $forecast))
-        ->toThrow(EloAdmissionRefused::class, 'transitive_dependency_source_correction');
-    DB::rollBack();
+    graphOwnedSnapshotPhase(DB::connection(), function (): void {
+        Game::count();
+        DB::connection('elo_graph_peer')->table('nfl_games')->where('id', $this->graphAncestor->id)->update(['away_score' => 40]);
+    }, function () use ($forecast): void {
+        expect(fn () => app(EloInputAdmission::class)->teams('nfl', $forecast))
+            ->toThrow(EloAdmissionRefused::class, 'transitive_dependency_source_correction');
+    }, 1);
     expect(EventInputSnapshot::count())->toBe(0)->and(CanonicalPrediction::count())->toBe(0);
 });
 
 it('refuses current target identity drift during read admission behind a consistent snapshot', function () {
     $forecast = graphSnapshotForecast($this);
-    DB::beginTransaction();
-    Game::whereKey($forecast->id)->firstOrFail();
-    DB::connection('elo_graph_peer')->table('nfl_games')->where('id', $forecast->id)->update(['home_team_id' => $this->graphTeams[2]->id]);
-    expect(fn () => app(EloInputAdmission::class)->teams('nfl', $forecast))
-        ->toThrow(EloAdmissionRefused::class, 'input_target_changed_home_team_id');
-    DB::rollBack();
+    graphOwnedSnapshotPhase(DB::connection(), function () use ($forecast): void {
+        Game::whereKey($forecast->id)->firstOrFail();
+        DB::connection('elo_graph_peer')->table('nfl_games')->where('id', $forecast->id)->update(['home_team_id' => $this->graphTeams[2]->id]);
+    }, function () use ($forecast): void {
+        expect(fn () => app(EloInputAdmission::class)->teams('nfl', $forecast))
+            ->toThrow(EloAdmissionRefused::class, 'input_target_changed_home_team_id');
+    }, 1);
     expect(EventInputSnapshot::count())->toBe(0)->and(CanonicalPrediction::count())->toBe(0);
 });
 
@@ -200,13 +207,14 @@ it('uses current missing-clock metadata rather than an older observed-midnight s
     $id = 'synthetic-current-clock';
     $this->graphTarget->update(['nflverse_game_id' => $id, 'game_time' => '00:00:00',
         'odds_data' => graphImportedClockPayload($id, '2026-10-22T00:00:00Z')]);
-    DB::beginTransaction();
-    DB::table('nfl_games')->where('id', $this->graphTarget->id)->value('odds_data');
-    DB::connection('elo_graph_peer')->table('nfl_games')->where('id', $this->graphTarget->id)
-        ->update(['odds_data' => json_encode(graphImportedClockPayload($id, null), JSON_THROW_ON_ERROR)]);
-    expect(fn () => (new CalculateElo)->execute($this->graphTarget))
-        ->toThrow(EloAdmissionRefused::class, 'proven_missing_imported_clock');
-    DB::rollBack();
+    graphOwnedSnapshotPhase(DB::connection(), function () use ($id): void {
+        DB::table('nfl_games')->where('id', $this->graphTarget->id)->value('odds_data');
+        DB::connection('elo_graph_peer')->table('nfl_games')->where('id', $this->graphTarget->id)
+            ->update(['odds_data' => json_encode(graphImportedClockPayload($id, null), JSON_THROW_ON_ERROR)]);
+    }, function (): void {
+        expect(fn () => (new CalculateElo)->execute($this->graphTarget))
+            ->toThrow(EloAdmissionRefused::class, 'proven_missing_imported_clock');
+    }, 1);
     expect(SportEloApplication::count())->toBe(2)->and(EloRating::count())->toBe(4);
 });
 
@@ -214,20 +222,21 @@ it('refuses current oversized clock metadata before body transfer behind an old 
     $id = 'synthetic-current-clock-budget';
     $this->graphTarget->update(['nflverse_game_id' => $id, 'game_time' => '00:00:00',
         'odds_data' => graphImportedClockPayload($id, '2026-10-22T00:00:00Z')]);
-    DB::beginTransaction();
-    DB::table('nfl_games')->where('id', $this->graphTarget->id)->value('odds_data');
-    DB::connection('elo_graph_peer')->table('nfl_games')->where('id', $this->graphTarget->id)
-        ->update(['odds_data' => json_encode([...graphImportedClockPayload($id, null), 'padding' => str_repeat('x', 20000)], JSON_THROW_ON_ERROR)]);
     $bodyReads = 0;
-    DB::listen(function ($query) use (&$bodyReads) {
-        $sql = strtolower(str_replace(['`', '"'], '', $query->sql));
-        if (str_contains($sql, 'select odds_data from nfl_games') || str_contains($sql, 'select * from nfl_games')) {
-            $bodyReads++;
-        }
-    });
-    expect(fn () => (new CalculateElo)->execute($this->graphTarget))
-        ->toThrow(EloAdmissionRefused::class, 'import_clock_metadata_budget');
-    DB::rollBack();
+    graphOwnedSnapshotPhase(DB::connection(), function () use (&$bodyReads, $id): void {
+        DB::table('nfl_games')->where('id', $this->graphTarget->id)->value('odds_data');
+        DB::connection('elo_graph_peer')->table('nfl_games')->where('id', $this->graphTarget->id)
+            ->update(['odds_data' => json_encode([...graphImportedClockPayload($id, null), 'padding' => str_repeat('x', 20000)], JSON_THROW_ON_ERROR)]);
+        DB::listen(function ($query) use (&$bodyReads) {
+            $sql = strtolower(str_replace(['`', '"'], '', $query->sql));
+            if (str_contains($sql, 'select odds_data from nfl_games') || str_contains($sql, 'select * from nfl_games')) {
+                $bodyReads++;
+            }
+        });
+    }, function () use (&$bodyReads): void {
+        expect(fn () => (new CalculateElo)->execute($this->graphTarget))
+            ->toThrow(EloAdmissionRefused::class, 'import_clock_metadata_budget');
+    }, 1);
     expect($bodyReads)->toBe(0)->and(SportEloApplication::count())->toBe(2);
 });
 
@@ -253,3 +262,36 @@ it('distinguishes metadata-proven fractional midnight placeholders from observed
     (new CalculateElo)->execute($this->graphTarget->fresh());
     expect(SportEloApplication::count())->toBe(3)->and(EloRating::count())->toBe(6);
 });
+
+/** Prime a stale RR view only AFTER the real service owns its transaction, before its locks. */
+function graphOwnedSnapshotPhase(Connection $connection, Closure $primeAndCommitPeer, Closure $operation, int $phase = 1): void
+{
+    $original = $connection->getEventDispatcher();
+    if ($original === null || $connection->transactionLevel() !== 0 || $connection->getPdo()->inTransaction()) {
+        throw new RuntimeException('Owned snapshot fixture requires an idle connection and dispatcher.');
+    }
+    $pdo = $connection->getPdo();
+    $dispatcher = clone $original;
+    $begins = $hits = 0;
+    $dispatcher->listen(TransactionBeginning::class,
+        function ($event) use ($connection, $pdo, $phase, &$begins, &$hits, $primeAndCommitPeer): void {
+            if ($event->connection !== $connection || $connection->transactionLevel() !== 1) {
+                return;
+            }
+            if (++$begins !== $phase) {
+                return;
+            }
+            $hits++;
+            expect($connection->getPdo())->toBe($pdo)->and($pdo->inTransaction())->toBeTrue();
+            $primeAndCommitPeer();
+        });
+    $connection->setEventDispatcher($dispatcher);
+    try {
+        $operation();
+        expect($hits)->toBe(1)->and($begins)->toBe($phase)
+            ->and($connection->getPdo())->toBe($pdo)->and($connection->transactionLevel())->toBe(0)
+            ->and($pdo->inTransaction())->toBeFalse();
+    } finally {
+        $connection->setEventDispatcher($original);
+    }
+}

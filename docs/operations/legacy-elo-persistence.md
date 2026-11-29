@@ -20,6 +20,12 @@ Unreceipted history is not silently promoted into managed authority. Existing-pa
 
 The managed path requires an explicit reviewed sport-specific baseline/target before normal forward application. Source corrections and unsupported transitive reconstruction are explicit refusals, not an automatic replay implementation. The public `sports:admit-elo-baseline` command is a bounded preview; its current report does not expose an apply operation. Reviewed admission, writer/fleet drain, compatible targets and actual native/whole-candidate acceptance remain release gates. Do not force a backfill, fabricate a kickoff or source fingerprint, delete evidence, or call ratings calibrated betting probabilities.
 
+## Current-season CBB preparation
+
+CBB's automatic legacy initializer is separate from explicit managed rollover. It admits at most 1,000 Teams, reads only their IDs and rating projections, and uses each Team's latest row from exactly the previous season (date, then ID); a missing prior row uses the declared mean. It retains the existing regression arithmetic and completed initialization marker. The owned transaction checks rating saves, the final Team/ModelRun cohort and the exact prior-source selection, including an absent source that appears during callbacks. A refusal rolls back the operation rather than acknowledging partial preparation. The finite bound is an admission policy, not measured production capacity.
+
+The command and legacy forecast caller bypass this legacy initializer when managed mode is selected, then use their existing managed protocol/input admission. A process flag alone does not supply a baseline, coherent active gate, physical target or approval. Direct legacy initialization still refuses managed/durably admitted state. The command refuses caller-owned transactions before mode/source SQL and does not consume that transaction. Existing current-season history or a completed initialization marker preserves the established no-op; that marker does not certify historical source validity or create managed authority.
+
 ## Explicit legacy season rollover receipt
 
 The `sport_elo_legacy_rollovers` table records the explicit NFL/CBB/WCBB legacy season operation and its stored projection/configuration/source-history receipt. Repeating that same operation reuses its receipt rather than compounding regression. An inconsistent receipt or contradictory/partial existing history requires review. Complete pre-existing unreceipted history can be preserved without fabricating receipts or approval.

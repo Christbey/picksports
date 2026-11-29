@@ -225,7 +225,7 @@ final class PredictionPersistenceChecks
         }
         $frame['expected'][$frame['key_name']] = $normalizedKey;
         $frame['types'][$frame['key_name']] = $frame['key_type'];
-        $record = ['frame' => $frame, 'row' => $row, 'key' => $key];
+        $record = ['frame' => $frame, 'row' => $row, 'key' => $key, 'frozen_row' => clone $row];
         $this->verifyRecord($record, $depth);
         $this->records[] = $record;
     }
@@ -271,7 +271,9 @@ final class PredictionPersistenceChecks
     private function verifyRecord(array $record, int $depth): void
     {
         $this->assertDepth($depth);
-        $row = $record['row'];
+        // Writer callbacks still check the live model; an inherited commit checks our private identity.
+        // A caller may mutate its returned model without changing the original persisted forecast.
+        $row = $this->finalRead ? $record['frozen_row'] : $record['row'];
         $frame = $record['frame'];
         $this->sameOwner($row);
         if ($row::class !== $frame['class'] || $row->getTable() !== $frame['table'] || $row->getKeyName() !== $frame['key_name']

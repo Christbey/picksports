@@ -16,6 +16,7 @@ use App\Services\CBB\CbbScoreMarginRatings;
 use App\Services\CBB\CbbSeasonInitializer;
 use App\Services\CBB\CbbSeasonInputs;
 use App\Services\Predictions\PredictionDeliverySource;
+use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\SportsDateWindowService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -60,7 +61,10 @@ class GeneratePrediction extends AbstractCollegeBasketballPredictionGenerator
             || ! in_array($game->status, ['STATUS_SCHEDULED', 'STATUS_DELAYED'], true) || $start === null || $start->lte(now())) {
             return null;
         }
-        app(CbbSeasonInitializer::class)->initialize((int) $game->season);
+        // Managed inputs retain their real downstream admission; legacy initialization has no managed authority.
+        if (! app(EloAdmissionMode::class)->managed('cbb', $connection)) {
+            app(CbbSeasonInitializer::class)->initialize((int) $game->season);
+        }
         $preparedGame = Game::query()->with(['homeTeam', 'awayTeam', 'sportEvent'])->findOrFail($game->getKey());
         $this->participantIds($preparedGame);
         $preparedContext = $this->publicationContext($preparedGame);

@@ -1,5 +1,6 @@
 <?php
 
+use App\Exceptions\EloAdmissionRefused;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -103,7 +104,7 @@ it('refuses a one-sided legacy pair instead of reporting the game already calcul
     expect(legacyEloRows($home, $away, $historyClass))->toBe($before);
 })->with('legacy shared Elo sports');
 
-it('preserves the observed zero-score calculation and exact complete-pair replay', function (string $sport): void {
+it('preserves the observed zero-score calculation then requires cutover before complete-pair reuse', function (string $sport): void {
     [$home, $away, $game, $historyClass, $action] = legacyEloFixture($sport, 0, 12);
     $expected = $action->previewChanges($game, 1500, 1500);
     $first = $action->execute($game);
@@ -112,8 +113,18 @@ it('preserves the observed zero-score calculation and exact complete-pair replay
     expect($first['away_new_elo'])->toBe($expected['away_new_elo']);
     expect($historyClass::query()->where('game_id', $game->id)->count())->toBe(2);
     $beforeReplay = legacyEloRows($home, $away, $historyClass);
-    $replay = $action->execute($game);
-    legacyEloTrace('shared-complete-replay-'.$sport, ['before' => $beforeReplay, 'result' => $replay, 'after' => legacyEloRows($home, $away, $historyClass)]);
-    expect($replay['skipped'])->toBeTrue();
+    $refusal = null;
+    $replay = null;
+    try {
+        $replay = $action->execute($game);
+    } catch (EloAdmissionRefused $exception) {
+        $refusal = $exception;
+    }
+    legacyEloTrace('shared-complete-replay-'.$sport, ['before' => $beforeReplay, 'result' => $replay,
+        'refusal' => $refusal?->context(), 'after' => legacyEloRows($home, $away, $historyClass)]);
+    expect($refusal)->toBeInstanceOf(EloAdmissionRefused::class)
+        ->and($refusal?->reason)->toBe('legacy_unreceipted_history_requires_cutover')
+        ->and($replay)->toBeNull()->and($game->getConnection()->transactionLevel())->toBe(0)
+        ->and($game->getConnection()->getPdo()->inTransaction())->toBeFalse();
     expect(legacyEloRows($home, $away, $historyClass))->toBe($beforeReplay);
 })->with('legacy shared Elo sports');

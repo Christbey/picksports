@@ -5,6 +5,9 @@ use App\Models\NBA\TeamMetric;
 use App\Models\PredictionFeatureSnapshot;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Http;
+use Tests\StandaloneEloTestCase;
+
+uses(StandaloneEloTestCase::class);
 
 beforeEach(function () {
     Http::preventStrayRequests();

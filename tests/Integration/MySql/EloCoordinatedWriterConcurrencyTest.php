@@ -16,6 +16,8 @@ use App\Services\Sports\Elo\EloSportRegistry;
 use App\Services\Sports\Elo\EloWriterCapabilities;
 use App\Services\Sports\Elo\EloWriterProtocol;
 use App\Services\Sports\Elo\EloWriteTargetIdentity;
+use Illuminate\Database\Connection;
+use Illuminate\Database\Events\TransactionBeginning;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Env;
 use Illuminate\Support\Facades\Artisan;
@@ -111,11 +113,12 @@ it('refuses a previously unknown current predecessor behind an old repeatable-re
     $next = Game::factory()->create(['home_team_id' => $this->eloHome->id, 'away_team_id' => $this->eloAway->id,
         'season' => 2026, 'week' => 2, 'season_type' => '2', 'status' => 'STATUS_FINAL',
         'game_date' => '2026-10-08', 'game_time' => '18:00:00', 'home_score' => 10, 'away_score' => 20]);
-    DB::beginTransaction();
-    SportEloEntityHead::get();
-    (new CalculateElo)->execute(Game::on('elo_writer_peer')->findOrFail($this->eloFirst->id));
-    expect(fn () => (new CalculateElo)->execute($next))->toThrow(RuntimeException::class, 'planned locked source set');
-    DB::rollBack();
+    writerOwnedSnapshotPhase(DB::connection(), function (): void {
+        SportEloEntityHead::get();
+        (new CalculateElo)->execute(Game::on('elo_writer_peer')->findOrFail($this->eloFirst->id));
+    }, function () use ($next): void {
+        expect(fn () => (new CalculateElo)->execute($next))->toThrow(RuntimeException::class, 'planned locked source set');
+    }, 1);
     expect(SportEloApplication::count())->toBe(1)->and(EloRating::count())->toBe(2)
         ->and(SportEloEntityHead::where('last_game_id', $this->eloFirst->id)->count())->toBe(2);
 });
@@ -125,11 +128,12 @@ it('detects a corrected predecessor committed after an older source snapshot', f
     $next = Game::factory()->create(['home_team_id' => $this->eloHome->id, 'away_team_id' => $this->eloAway->id,
         'season' => 2026, 'week' => 2, 'season_type' => '2', 'status' => 'STATUS_FINAL',
         'game_date' => '2026-10-08', 'game_time' => '18:00:00', 'home_score' => 10, 'away_score' => 20]);
-    DB::beginTransaction();
-    Game::whereKey($this->eloFirst->id)->first();
-    DB::connection('elo_writer_peer')->table('nfl_games')->where('id', $this->eloFirst->id)->update(['away_score' => 40]);
-    expect(fn () => (new CalculateElo)->execute($next))->toThrow(RuntimeException::class, 'predecessor');
-    DB::rollBack();
+    writerOwnedSnapshotPhase(DB::connection(), function (): void {
+        Game::whereKey($this->eloFirst->id)->first();
+        DB::connection('elo_writer_peer')->table('nfl_games')->where('id', $this->eloFirst->id)->update(['away_score' => 40]);
+    }, function () use ($next): void {
+        expect(fn () => (new CalculateElo)->execute($next))->toThrow(RuntimeException::class, 'predecessor');
+    }, 1);
     expect(SportEloApplication::count())->toBe(1)->and(EloRating::count())->toBe(2);
 });
 
@@ -239,13 +243,48 @@ it('uses current rollover values after a projection repair behind an old entity 
     (new CalculateElo)->execute($this->eloFirst);
     $headRating = SportEloEntityHead::where('entity_type', 'team')->where('entity_id', $this->eloHome->id)->value('rating');
     DB::table('nfl_teams')->where('id', $this->eloHome->id)->update(['elo_rating' => 999]);
-    DB::beginTransaction();
-    DB::table('nfl_teams')->where('id', $this->eloHome->id)->first();
-    DB::connection('elo_writer_peer')->table('nfl_teams')->where('id', $this->eloHome->id)->update(['elo_rating' => (float) $headRating]);
-    $result = app(EloSeasonRollover::class)->execute('nfl', 2027, ['team' => '0.3']);
-    DB::commit();
+    $result = null;
+    writerOwnedSnapshotPhase(DB::connection(), function () use ($headRating): void {
+        DB::table('nfl_teams')->where('id', $this->eloHome->id)->first();
+        DB::connection('elo_writer_peer')->table('nfl_teams')->where('id', $this->eloHome->id)->update(['elo_rating' => (float) $headRating]);
+    }, function () use (&$result): void {
+        $result = app(EloSeasonRollover::class)->execute('nfl', 2027, ['team' => '0.3']);
+    }, 1);
     $receipt = SportEloSeasonInitialization::where(['sport' => 'nfl', 'entity_type' => 'team', 'entity_id' => $this->eloHome->id,
         'season' => 2027, 'kind' => 'season_rollover'])->sole();
     expect($result['changed_entities'])->toBe(2)->and($receipt->rating_before)->toBe(number_format((float) $headRating, 4, '.', ''))
         ->and(SportEloEntityHead::where('season', 2027)->count())->toBe(2);
 });
+
+/** Prime a stale RR view only AFTER the real service owns its transaction, before its locks. */
+function writerOwnedSnapshotPhase(Connection $connection, Closure $primeAndCommitPeer, Closure $operation, int $phase = 1): void
+{
+    $original = $connection->getEventDispatcher();
+    if ($original === null || $connection->transactionLevel() !== 0 || $connection->getPdo()->inTransaction()) {
+        throw new RuntimeException('Owned snapshot fixture requires an idle connection and dispatcher.');
+    }
+    $pdo = $connection->getPdo();
+    $dispatcher = clone $original;
+    $begins = $hits = 0;
+    $dispatcher->listen(TransactionBeginning::class,
+        function ($event) use ($connection, $pdo, $phase, &$begins, &$hits, $primeAndCommitPeer): void {
+            if ($event->connection !== $connection || $connection->transactionLevel() !== 1) {
+                return;
+            }
+            if (++$begins !== $phase) {
+                return;
+            }
+            $hits++;
+            expect($connection->getPdo())->toBe($pdo)->and($pdo->inTransaction())->toBeTrue();
+            $primeAndCommitPeer();
+        });
+    $connection->setEventDispatcher($dispatcher);
+    try {
+        $operation();
+        expect($hits)->toBe(1)->and($begins)->toBe($phase)
+            ->and($connection->getPdo())->toBe($pdo)->and($connection->transactionLevel())->toBe(0)
+            ->and($pdo->inTransaction())->toBeFalse();
+    } finally {
+        $connection->setEventDispatcher($original);
+    }
+}

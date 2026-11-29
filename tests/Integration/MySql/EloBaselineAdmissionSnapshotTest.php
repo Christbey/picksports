@@ -8,6 +8,8 @@ use App\Services\Sports\Elo\EloBaselineAdmission;
 use App\Services\Sports\Elo\EloSportRegistry;
 use App\Services\Sports\Elo\EloWriterCapabilities;
 use App\Services\Sports\Elo\EloWriteTargetIdentity;
+use Illuminate\Database\Connection;
+use Illuminate\Database\Events\TransactionBeginning;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
@@ -44,12 +46,13 @@ it('refuses current projection drift behind old default and named-connection sna
     $writer = $namedReader ? DB::connection() : DB::connection('elo_admission_peer');
     $service = app(EloBaselineAdmission::class);
     $report = $service->inspect('nfl', 2026, 'team', [$this->team->id], $reader->getName());
-    $reader->beginTransaction();
-    $reader->table('nfl_teams')->where('id', $this->team->id)->first();
-    $writer->table('nfl_teams')->where('id', $this->team->id)->update(['elo_rating' => 1600]);
-    expect(fn () => $service->apply('nfl', 2026, 'team', [$this->team->id], $report['fingerprint'], 'review-fixture', $reader->getName()))
-        ->toThrow(RuntimeException::class, 'source changed or contains unverified');
-    $reader->rollBack();
+    baselineOwnedSnapshotPhase($reader, function () use ($reader, $writer): void {
+        $reader->table('nfl_teams')->where('id', $this->team->id)->first();
+        $writer->table('nfl_teams')->where('id', $this->team->id)->update(['elo_rating' => 1600]);
+    }, function () use ($reader, $report, $service): void {
+        expect(fn () => $service->apply('nfl', 2026, 'team', [$this->team->id], $report['fingerprint'], 'review-fixture', $reader->getName()))
+            ->toThrow(RuntimeException::class, 'source changed or contains unverified');
+    }, 2);
     expect($writer->table('sport_elo_season_initializations')->count())->toBe(0)
         ->and($writer->table('sport_elo_entity_heads')->count())->toBe(0)
         ->and((int) $writer->table('nfl_teams')->where('id', $this->team->id)->value('elo_rating'))->toBe(1600);
@@ -58,12 +61,14 @@ it('refuses current projection drift behind old default and named-connection sna
 it('reuses a named writer admission committed behind an old empty receipt snapshot', function () {
     $service = app(EloBaselineAdmission::class);
     $report = $service->inspect('nfl', 2026, 'team', [$this->team->id]);
-    DB::beginTransaction();
-    DB::table('sport_elo_season_initializations')->get();
-    $other = $service->apply('nfl', 2026, 'team', [$this->team->id], $report['fingerprint'], 'named-writer-review', 'elo_admission_peer');
-    $receipt = SportEloSeasonInitialization::on('elo_admission_peer')->sole()->getAttributes();
-    $again = $service->apply('nfl', 2026, 'team', [$this->team->id], $report['fingerprint'], 'reader-review');
-    DB::commit();
+    $other = $receipt = $again = null;
+    baselineOwnedSnapshotPhase(DB::connection(), function () use ($service, $report, &$other, &$receipt): void {
+        DB::table('sport_elo_season_initializations')->get();
+        $other = $service->apply('nfl', 2026, 'team', [$this->team->id], $report['fingerprint'], 'named-writer-review', 'elo_admission_peer');
+        $receipt = SportEloSeasonInitialization::on('elo_admission_peer')->sole()->getAttributes();
+    }, function () use ($service, $report, &$again): void {
+        $again = $service->apply('nfl', 2026, 'team', [$this->team->id], $report['fingerprint'], 'reader-review');
+    }, 2);
     expect($again['receipt_ids'])->toBe($other['receipt_ids'])
         ->and(SportEloSeasonInitialization::sole()->getAttributes())->toBe($receipt)
         ->and(SportEloEntityHead::count())->toBe(1);
@@ -96,3 +101,36 @@ it('binds actual MySQL approval metadata to the same physical target across alia
         ->and($primary['scope'])->toBe('physical_database')
         ->and($primary['portable_approval'])->toBeTrue();
 });
+
+/** Prime a stale RR view only AFTER the real service owns its transaction, before its locks. */
+function baselineOwnedSnapshotPhase(Connection $connection, Closure $primeAndCommitPeer, Closure $operation, int $phase = 1): void
+{
+    $original = $connection->getEventDispatcher();
+    if ($original === null || $connection->transactionLevel() !== 0 || $connection->getPdo()->inTransaction()) {
+        throw new RuntimeException('Owned snapshot fixture requires an idle connection and dispatcher.');
+    }
+    $pdo = $connection->getPdo();
+    $dispatcher = clone $original;
+    $begins = $hits = 0;
+    $dispatcher->listen(TransactionBeginning::class,
+        function ($event) use ($connection, $pdo, $phase, &$begins, &$hits, $primeAndCommitPeer): void {
+            if ($event->connection !== $connection || $connection->transactionLevel() !== 1) {
+                return;
+            }
+            if (++$begins !== $phase) {
+                return;
+            }
+            $hits++;
+            expect($connection->getPdo())->toBe($pdo)->and($pdo->inTransaction())->toBeTrue();
+            $primeAndCommitPeer();
+        });
+    $connection->setEventDispatcher($dispatcher);
+    try {
+        $operation();
+        expect($hits)->toBe(1)->and($begins)->toBe($phase)
+            ->and($connection->getPdo())->toBe($pdo)->and($connection->transactionLevel())->toBe(0)
+            ->and($pdo->inTransaction())->toBeFalse();
+    } finally {
+        $connection->setEventDispatcher($original);
+    }
+}

@@ -17,6 +17,9 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Tests\StandaloneEloTestCase;
+
+uses(StandaloneEloTestCase::class);
 
 it('propagates a confirmed NFL neutral-site change to its canonical current event', function () {
     $this->travelTo(CarbonImmutable::parse('2026-11-27T16:00:00Z'));

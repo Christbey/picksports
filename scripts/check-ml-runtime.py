@@ -57,12 +57,26 @@ def validate_installed_closure(root, records, prefix):
         sys.path.pop(0)
 
 
-def inspect(root, sports):
+def inspect(root, sports, owned_prefix_receipt=None, owned_prefix_receipt_sha256=None):
     if (sys.implementation.name, sys.version_info[:3], platform.system(), platform.machine()) != ('cpython', (3, 12, 16), 'Linux', 'aarch64'):
         raise ValueError('unsupported_interpreter')
-    if sys.prefix == sys.base_prefix:
-        raise ValueError('isolated_versioned_venv_required')
     prefix = Path(sys.prefix).resolve()
+    if owned_prefix_receipt is None:
+        if owned_prefix_receipt_sha256 is not None or sys.prefix == sys.base_prefix:
+            raise ValueError('isolated_versioned_venv_required')
+    else:
+        if sys.prefix != sys.base_prefix or not owned_prefix_receipt_sha256:
+            raise ValueError('complete_owned_prefix_required')
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        try:
+            from ml_owned_prefix import verify
+            verify(prefix, root, owned_prefix_receipt, owned_prefix_receipt_sha256, full_inventory=True)
+        finally:
+            sys.path.pop(0)
+        import encodings
+        for origin in [sys.executable, encodings.__file__, json.__file__, __import__('pathlib').__file__]:
+            if not Path(origin).resolve().is_relative_to(prefix):
+                raise ValueError('owned_prefix_stdlib_or_interpreter_escape')
     lock = root / 'ml/runtime/requirements-linux-aarch64-cp312.lock'
     records = parse_lock(lock)
     validate_installed_closure(root, records, prefix)
@@ -92,16 +106,18 @@ def inspect(root, sports):
         if inventory(expected) != inventory(installed):
             raise ValueError('application_source_mismatch')
         count += 1
-    return {'status': 'ready', 'sports': sorted(sports), 'packages': count, 'scope': 'metadata_only_no_import_or_numeric_canary'}
+    return {'status': 'ready', 'sports': sorted(sports), 'packages': count, 'scope': 'metadata_and_receipt_bound_file_hashes_no_import_or_numeric_canary' if owned_prefix_receipt else 'metadata_only_no_import_or_numeric_canary'}
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, required=True)
     parser.add_argument('--sport', choices=['nfl', 'mlb'], action='append', required=True)
+    parser.add_argument('--owned-prefix-receipt', type=Path)
+    parser.add_argument('--owned-prefix-receipt-sha256')
     args = parser.parse_args()
     try:
-        result = inspect(args.source.resolve(), sorted(set(args.sport)))
+        result = inspect(args.source.resolve(), sorted(set(args.sport)), args.owned_prefix_receipt, args.owned_prefix_receipt_sha256)
     except Exception as error:
         # Never print paths, environment, raw exception text or installed metadata.
         reason = str(error) if isinstance(error, ValueError) and re.fullmatch('[a-z_]+', str(error)) else 'runtime_metadata_refused'

@@ -8,7 +8,7 @@ const template = readFileSync(
     'utf8',
 );
 const script = template.match(
-    /<script id="picksports-tag-manager"[^\n]*>\n([\s\S]*?)<\/script>/,
+    /<script\b(?=[^\n]*\bid="picksports-tag-manager")[^\n]*>\n([\s\S]*?)<\/script>/,
 )[1];
 
 function simulateTracking({ waitForBoard = true, idleSupported = true } = {}) {

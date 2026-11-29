@@ -3,10 +3,13 @@
 namespace App\Actions\CBB;
 
 use App\Actions\Sports\AbstractCollegeBasketballPredictionGenerator;
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\CBB\Game;
 use App\Models\CBB\Prediction;
+use App\Models\CBB\Team;
 use App\Models\CBB\TeamMetric;
 use App\Models\CBB\TeamStat;
+use App\Models\SportEvent;
 use App\Services\CBB\CbbDataQuality;
 use App\Services\CBB\CbbPregameEligibility;
 use App\Services\CBB\CbbScoreMarginRatings;
@@ -16,7 +19,6 @@ use App\Services\Predictions\PredictionDeliverySource;
 use App\Services\Sports\SportsDateWindowService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\DB;
 use LogicException;
 
 class GeneratePrediction extends AbstractCollegeBasketballPredictionGenerator
@@ -38,6 +40,20 @@ class GeneratePrediction extends AbstractCollegeBasketballPredictionGenerator
     public function execute(Model $game, bool $dispatchNarratives = true): ?Model
     {
         app(PredictionDeliverySource::class)->assertLegacyWriterAvailable('cbb');
+        if (! $game instanceof Game) {
+            throw new EloAdmissionRefused('cbb_prediction_source_identity_invalid', [], []);
+        }
+        $connection = $game->getConnection();
+        $pdo = $connection->getPdo();
+        if ($connection->transactionLevel() !== 0 || $pdo->inTransaction()) {
+            throw new EloAdmissionRefused('elo_input_requires_standalone_capture_before_any_source_lock', [], []);
+        }
+        foreach ([new Game, new Team, new SportEvent] as $model) {
+            if ($model->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
+                throw new EloAdmissionRefused('cbb_prediction_connection_changed_during_preview', [], []);
+            }
+        }
+        $this->participantIds($game);
         $start = $game->sportEvent?->starts_at ?? app(SportsDateWindowService::class)->gameDateTimeUtc($game->getRawOriginal('game_date'), $game->game_time);
         if (! ctype_digit((string) $game->espn_event_id) || ! $game->homeTeam || ! $game->awayTeam
             || ! $this->shouldGeneratePredictionForGame($game, $game->homeTeam, $game->awayTeam)
@@ -45,25 +61,98 @@ class GeneratePrediction extends AbstractCollegeBasketballPredictionGenerator
             return null;
         }
         app(CbbSeasonInitializer::class)->initialize((int) $game->season);
+        $preparedGame = Game::query()->with(['homeTeam', 'awayTeam', 'sportEvent'])->findOrFail($game->getKey());
+        $this->participantIds($preparedGame);
+        $preparedContext = $this->publicationContext($preparedGame);
+        $predictionData = $this->makePredictionData($preparedGame);
+        if ($predictionData === null) {
+            return null;
+        }
 
-        return DB::transaction(function () use ($game, $dispatchNarratives): ?Model {
-            $locked = Game::query()->with(['homeTeam', 'awayTeam', 'sportEvent'])->lockForUpdate()->findOrFail($game->getKey());
+        return $connection->transaction(function () use ($preparedGame, $preparedContext, $predictionData, $dispatchNarratives, $connection, $pdo): ?Model {
+            if ($preparedGame->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
+                throw new EloAdmissionRefused('cbb_prediction_connection_changed_during_preview', [], []);
+            }
+            $assertConnection = static function (array $models) use ($connection, $pdo): void {
+                foreach ($models as $model) {
+                    if ($model->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
+                        throw new EloAdmissionRefused('cbb_prediction_connection_changed_during_preview', [], []);
+                    }
+                }
+            };
+            $assertConnection([$preparedGame, new SportEvent, new Team]);
+            $eventId = $preparedContext['game']['sport_event_id'] ?? null;
+            $event = $eventId === null ? null : SportEvent::query()->whereKey($eventId)->lockForUpdate()->first();
+            if ($eventId !== null && $event === null) {
+                throw new EloAdmissionRefused('cbb_prediction_source_changed_during_preview', [], []);
+            }
+            $assertConnection($event === null ? [$preparedGame] : [$preparedGame, $event]);
+            $locked = Game::query()->whereKey($preparedGame->getKey())->lockForUpdate()->first();
+            if ($locked === null || $locked->getRawOriginal() !== $preparedContext['game']) {
+                throw new EloAdmissionRefused('cbb_prediction_source_changed_during_preview', [], []);
+            }
+            $assertConnection([$locked]);
+            $teamIds = $this->participantIds($preparedGame);
+            $teams = Team::query()->whereKey($teamIds)->orderBy('id')->lockForUpdate()->get()->keyBy('id');
+            if ($teams->count() !== count($teamIds)) {
+                throw new EloAdmissionRefused('cbb_prediction_source_changed_during_preview', [], []);
+            }
+            $assertConnection([$locked, ...$teams->all()]);
+            $locked->setRelation('sportEvent', $event);
+            $locked->setRelation('homeTeam', $teams->get($preparedContext['game']['home_team_id']));
+            $locked->setRelation('awayTeam', $teams->get($preparedContext['game']['away_team_id']));
+            if ($this->publicationContext($locked) !== $preparedContext) {
+                throw new EloAdmissionRefused('cbb_prediction_source_changed_during_preview', [], []);
+            }
             $start = $locked->sportEvent?->starts_at
                 ?? app(SportsDateWindowService::class)->gameDateTimeUtc($locked->getRawOriginal('game_date'), $locked->game_time);
             if (! in_array($locked->status, ['STATUS_SCHEDULED', 'STATUS_DELAYED'], true) || $start === null
-                || ($locked->sportEvent?->starts_at === null && blank($locked->game_time)) || $start->lte(now())) {
+                || ($locked->sportEvent?->starts_at === null && blank($locked->game_time))) {
                 return null;
             }
-            $prediction = parent::execute($locked, false);
             if ($start->lte(now())) {
                 throw new LogicException('CBB pregame window closed during generation; prediction was rolled back.');
             }
-            if ($prediction !== null && $dispatchNarratives) {
-                DB::afterCommit(fn () => $this->dispatchNarrativeGeneration($prediction));
+            app(PredictionDeliverySource::class)->assertLegacyWriterAvailable('cbb');
+            $prediction = $this->persistPreparedPrediction($locked, $predictionData, false);
+            if ($start->lte(now())) {
+                throw new LogicException('CBB pregame window closed during generation; prediction was rolled back.');
+            }
+            if ($dispatchNarratives) {
+                $connection->afterCommit(fn () => $this->dispatchNarrativeGeneration($prediction));
             }
 
             return $prediction;
         });
+    }
+
+    /** Exactly the two known positive participant identities, in deterministic lock order. */
+    private function participantIds(Game $game): array
+    {
+        $ids = [$game->getAttribute('home_team_id'), $game->getAttribute('away_team_id')];
+        foreach ($ids as $id) {
+            if ((! is_int($id) && ! is_string($id)) || ! ctype_digit((string) $id) || (int) $id <= 0) {
+                throw new EloAdmissionRefused('cbb_prediction_participants_invalid', [], []);
+            }
+        }
+        $ids = array_map('intval', $ids);
+        if ($ids[0] === $ids[1]) {
+            throw new EloAdmissionRefused('cbb_prediction_participants_invalid', [], []);
+        }
+        sort($ids, SORT_NUMERIC);
+
+        return $ids;
+    }
+
+    /** Source identity at admission; Elo evidence retains its original admission timestamp. */
+    private function publicationContext(Game $game): array
+    {
+        return [
+            'game' => $game->getRawOriginal(),
+            'home_team' => $game->homeTeam?->getRawOriginal(),
+            'away_team' => $game->awayTeam?->getRawOriginal(),
+            'event' => $game->sportEvent?->getRawOriginal(),
+        ];
     }
 
     public function executeHistorical(Model $game, bool $dispatchNarratives = false, array $snapshotOverrides = []): ?Model

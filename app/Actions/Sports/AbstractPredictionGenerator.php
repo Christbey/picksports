@@ -104,6 +104,12 @@ abstract class AbstractPredictionGenerator
             return null;
         }
 
+        return $this->persistPreparedPrediction($game, $predictionData, $dispatchNarratives);
+    }
+
+    /** Persist already-admitted inputs without recalculating them inside publication SQL. */
+    protected function persistPreparedPrediction(Model $game, array $predictionData, bool $dispatchNarratives): Model
+    {
         $snapshotPayload = Arr::pull($predictionData, '_snapshot', []);
 
         return $this->persistPrediction($game, $predictionData, is_array($snapshotPayload) ? $snapshotPayload : [], $dispatchNarratives);

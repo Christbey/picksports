@@ -903,7 +903,9 @@ async function nativeDateKeyboard(page) {
 async function resizeRootText(page) {
     const baseline = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
     assert(Number.isFinite(baseline) && baseline > 0);
-    await page.addStyleTag({ content: `html { font-size: ${baseline * 2}px !important; }` });
+    await page.evaluate((size) => {
+        document.documentElement.style.setProperty('font-size', `${size}px`, 'important');
+    }, baseline * 2);
     const resized = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
     assert.equal(resized, baseline * 2, 'The root text preference must actually double');
     await trace(page, 'root-text-200-percent-applied-not-browser-zoom');

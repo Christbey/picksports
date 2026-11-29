@@ -37,6 +37,7 @@ jobs:
       - run: python3 -m unittest discover -s tests/scripts -p 'test_*.py'
       - run: python3 scripts/test_ml_runtime_contract.py
       - run: python3 -B scripts/test_ml_release_provenance.py
+      - run: python3 -B scripts/test_ml_owned_prefix.py
 
   mysql-integration:
     name: MySQL 8.4 integrity and concurrency lane ${{ matrix.lane }}/13
@@ -649,6 +650,45 @@ jobs:
           tests/Feature/CFB/CfbSignalArtifactRecoveryTest.php tests/Integration/SQLite/NflNumericBundleTest.php
           --group=ci-isolated-interop --bootstrap=scripts/php-ci-bootstrap.php
           --log-junit=storage/framework/testing/junit-7.xml --compact --display-skipped
+      - name: Qualify complete owned PBS runtime relocation
+        run: >-
+          python -I -B scripts/qualify-owned-ml-relocation.py
+          --source "$GITHUB_WORKSPACE" --owner "$RUNNER_TEMP/ml-owned-runtime" --execute
+      - name: Replay the existing four contracts against the relocated prefix
+        env:
+          PICKSPORTS_NFL_NUMERIC_PYTHON: ${{ runner.temp }}/ml-owned-runtime/B/python/bin/python3.12
+          PICKSPORTS_NFL_NUMERIC_FIXTURE_ROOT: ${{ runner.temp }}/ml-owned-runtime/B/fixture
+          PICKSPORTS_PHP_CI_EVENTS: storage/framework/testing/owned-prefix-events.jsonl
+        run: >-
+          php -d memory_limit=128M vendor/bin/pest
+          tests/Feature/CFB/CfbSignalArtifactRecoveryTest.php tests/Integration/SQLite/NflNumericBundleTest.php
+          --group=ci-isolated-interop --bootstrap=scripts/php-ci-bootstrap.php
+          --log-junit=storage/framework/testing/owned-prefix-junit.xml --compact --display-skipped
+      - name: Require the unchanged four-case interoperability result
+        run: |
+          python - <<'PYTHON'
+          import xml.etree.ElementTree as E
+          old = E.parse('storage/framework/testing/junit-7.xml').getroot()
+          new = E.parse('storage/framework/testing/owned-prefix-junit.xml').getroot()
+          cases = lambda root: [(x.get('classname'), x.get('name')) for x in root.findall('.//testcase')]
+          assert len(cases(new)) == 4 and sorted(cases(new)) == sorted(cases(old))
+          assert not any(new.findall('.//' + tag) for tag in ['failure', 'error', 'skipped'])
+          PYTHON
+      - name: Upload scoped complete-prefix qualification proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: complete-owned-prefix-proof
+          path: |
+            ${{ runner.temp }}/ml-owned-runtime/result.json
+            ${{ runner.temp }}/ml-owned-runtime/B/runtime-receipt.json
+            ${{ runner.temp }}/ml-owned-runtime/artifact/runtime-manifest.json
+            ${{ runner.temp }}/ml-owned-runtime/artifact/requirements-linux-aarch64-cp312.lock
+            ${{ runner.temp }}/ml-owned-runtime/logs/*.log
+            storage/framework/testing/owned-prefix-junit.xml
+            storage/framework/testing/owned-prefix-events.jsonl
+          if-no-files-found: error
+          retention-days: 7
       - name: Upload isolated PHP test results
         if: always()
         uses: actions/upload-artifact@v4

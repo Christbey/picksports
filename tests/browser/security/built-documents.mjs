@@ -148,6 +148,9 @@ try {
         const response = await page.goto(origin + '/login');
         assert(response.headers()['content-security-policy']);
         await mounted(page, '/login');
+        const reveal = page.getByRole('button', { name: 'Use email instead', exact: true });
+        await reveal.focus();
+        await page.keyboard.press('Enter');
         const email = page.getByRole('textbox', { name: 'Email address', exact: true });
         await email.focus();
         await page.keyboard.type('csp-local@example.test');

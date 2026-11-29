@@ -416,7 +416,7 @@ it('serves the selected CFB period and compact page together with a usable live 
     config()->set('prediction_lifecycle.canonical_reads.cfb', true);
     $prediction = vueCanonicalFixture('cfb');
     $game = $prediction->sportEvent->cfbGame;
-    $game->update(['season_type' => 2, 'week' => 0, 'status' => 'STATUS_IN_PROGRESS']);
+    $game->update(['season_type' => 2, 'week' => 0, 'status' => 'STATUS_IN_PROGRESS', 'home_score' => 0]);
     $other = vueCanonicalFixture('cfb');
     $other->sportEvent->cfbGame->update(['game_date' => now()->addWeek()->toDateString(), 'season_type' => 2, 'week' => 1]);
     $this->actingAs(User::factory()->create());

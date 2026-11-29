@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\Storage;
 beforeEach(function () {
     Storage::fake('local');
     config(['cfb.data.source_disk' => 'local']);
-    $this->game = Game::factory()->create(['home_team_id' => Team::factory(), 'away_team_id' => Team::factory()]);
+    $this->game = Game::factory()->create(['home_team_id' => Team::factory(), 'away_team_id' => Team::factory(),
+        'home_score' => 28, 'away_score' => 20]);
     $this->payload = ['synthetic' => 'unchanged source bytes'];
     $this->validation = ['state' => 'complete', 'discrepancies' => [], 'evidence' => ['synthetic_observation' => 0]];
 });

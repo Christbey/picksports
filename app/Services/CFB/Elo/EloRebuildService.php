@@ -290,13 +290,17 @@ class EloRebuildService
             throw new EloAdmissionRefused('cfb_rebuild_requires_standalone_entry', [], []);
         }
 
-        return Cache::lock('cfb-elo-integrity-write', 600)->block(15, fn () => $connection->transaction(function () use ($callback, $connection, $pdo) {
+        $configuration = CfbEloRuntimeConfiguration::capture();
+
+        return Cache::lock('cfb-elo-integrity-write', 600)->block(15, fn () => $connection->transaction(function () use ($callback, $connection, $pdo, $configuration) {
+            $configuration->assertUnchanged();
             $owner = new CfbEloPersistenceBatch($connection);
 
-            return $owner->run(function () use ($callback, $connection, $pdo) {
+            return $owner->run(function () use ($callback, $connection, $pdo, $configuration) {
                 $world = app(CfbEloSourceFence::class)->lock($connection);
                 $world['connection'] = $connection;
                 $result = $callback($world);
+                $configuration->assertUnchanged();
                 if (DB::connection() !== $connection || $connection->getPdo() !== $pdo
                     || $connection->transactionLevel() !== 1 || ! $pdo->inTransaction()) {
                     throw new EloAdmissionRefused('cfb_rebuild_owned_cohort_changed', [], []);

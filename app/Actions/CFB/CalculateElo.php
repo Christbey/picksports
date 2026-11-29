@@ -10,6 +10,7 @@ use App\Models\CFB\Game;
 use App\Models\CFB\Team;
 use App\Services\CFB\Elo\CfbEloPersistenceBatch;
 use App\Services\CFB\Elo\CfbEloReceipt;
+use App\Services\CFB\Elo\CfbEloRuntimeConfiguration;
 use App\Services\CFB\Elo\CfbEloSourceFence;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Support\CFB\CfbGameStart;
@@ -143,13 +144,16 @@ class CalculateElo extends AbstractEloCalculator
             throw new EloAdmissionRefused('cfb_foreign_transaction_requires_standalone_entry', [], []);
         }
 
-        return Cache::lock('cfb-elo-integrity-write', 600)->block(15, fn () => DB::transaction(function () use ($game, $connection, $pdo) {
+        $configuration = CfbEloRuntimeConfiguration::capture();
+
+        return Cache::lock('cfb-elo-integrity-write', 600)->block(15, fn () => DB::transaction(function () use ($game, $connection, $pdo, $configuration) {
+            $configuration->assertUnchanged();
             if (DB::connection() !== $connection || $connection->getPdo() !== $pdo) {
                 throw new EloAdmissionRefused('cfb_elo_connection_changed', [], []);
             }
             $batch = new CfbEloPersistenceBatch($connection);
 
-            return $batch->run(function () use ($game, $connection, $pdo, $batch): array {
+            $result = $batch->run(function () use ($game, $connection, $pdo, $batch): array {
                 $preview = Game::query()->findOrFail($game->id, ['id', 'status']);
                 if ($preview->status !== 'STATUS_FINAL') {
                     $current = $this->sourceQuery()->lockForUpdate()->findOrFail($game->id);
@@ -242,6 +246,9 @@ class CalculateElo extends AbstractEloCalculator
 
                 return $result;
             });
+            $configuration->assertUnchanged();
+
+            return $result;
         }, 3));
     }
 

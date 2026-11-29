@@ -16,6 +16,13 @@
     </testsuite>
         <testsuite name="MySQL contracts">
             <!-- Legacy checked writes and rollback contracts also run against native storage. -->
+            <!-- WCBB missing-team admission, frozen-source recovery and historical replay parity. -->
+            <file>tests/Integration/SQLite/WCBB/TeamMetricAdmissionTest.php</file>
+            <file>tests/Integration/SQLite/WCBB/WcbbFrozenMetricSourceTest.php</file>
+            <file>tests/Integration/SQLite/WCBB/WcbbMetricPolicyCompatibilityTest.php</file>
+            <file>tests/Integration/SQLite/WCBB/WcbbCanonicalCutoverTest.php</file>
+            <file>tests/Feature/WCBB/MetricSourceIntegrityTest.php</file>
+            <file>tests/Integration/SQLite/WCBB/GeneratePredictionsCommandTest.php</file>
             <file>tests/Integration/SQLite/MlbFirstAdmissionCompatibilityTest.php</file>
             <file>tests/Integration/SQLite/Predictions/NflPreparedPredictionPersistenceBoundaryTest.php</file>
             <file>tests/Integration/SQLite/Predictions/PreparedPredictionPersistenceBoundaryTest.php</file>

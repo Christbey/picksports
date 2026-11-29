@@ -183,6 +183,16 @@ it('freezes the established WCBB prior-season fallback policy in both model capt
     $expected = app(GeneratePrediction::class)->preview($f['game']->fresh());
     $release = app(WcbbCalculationReleaseRegistrar::class)->register('1.1.0', effectiveAt: now()->subMinute()->toImmutable());
     config(['wcbb.prediction.use_previous_season_metrics_fallback' => ! $fallback]);
+    if (! $fallback) {
+        expect($expected)->toBeNull()
+            ->and($release->configuration['inputs']['use_previous_season_metrics_fallback'])->toBeFalse();
+        expect(fn () => app(GenerateCanonicalPrediction::class)->execute($f['game']->fresh()))
+            ->toThrow(PredictionLifecycleException::class, 'insufficient team data');
+        expect(CanonicalPrediction::count())->toBe(0)
+            ->and(config('wcbb.prediction.use_previous_season_metrics_fallback'))->toBeTrue();
+
+        return;
+    }
     $p = app(GenerateCanonicalPrediction::class)->execute($f['game']->fresh());
     expect((float) $p->markets->firstWhere('market_type', 'spread')->projected_line)->toBe(-(float) $expected['predicted_spread'])
         ->and((float) $p->markets->firstWhere('market_type', 'total')->projected_line)->toBe((float) $expected['predicted_total'])
@@ -211,10 +221,13 @@ it('checks WCBB input holds using the release frozen fallback policy and restore
     TeamMetric::whereIn('team_id', [$f['home']->id, $f['away']->id])->update(['season' => 2026, 'tempo' => 0]);
     $release = app(WcbbCalculationReleaseRegistrar::class)->register('1.1.0', effectiveAt: now()->subMinute()->toImmutable());
     config(['wcbb.prediction.use_previous_season_metrics_fallback' => true]);
-    expect(app(WcbbPregameInputReadiness::class)->holds($f['game']->fresh(), $release))->toBe([])
+    expect(app(WcbbPregameInputReadiness::class)->holds($f['game']->fresh(), $release))->toBe([
+        ['side' => 'home', 'metric_id' => null, 'reason' => 'missing_team_metrics'],
+        ['side' => 'away', 'metric_id' => null, 'reason' => 'missing_team_metrics'],
+    ])
         ->and(config('wcbb.prediction.use_previous_season_metrics_fallback'))->toBeTrue();
     $this->artisan('wcbb:generate-canonical-predictions', ['--season' => 2027])->assertSuccessful();
-    expect(CanonicalPrediction::count())->toBe(1);
+    expect(CanonicalPrediction::count())->toBe(0);
 });
 
 it('preserves WCBB live projections from full-model forecasts and fails closed after withdrawal', function () {

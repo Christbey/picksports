@@ -605,3 +605,19 @@ NFL --replace-active uses the same UTC-first window rules and an existing approv
 Apply 2026_11_29_030000_add_calculation_release_utc_instants.php before running these binaries. Pause release approval/retirement/invalidation operations and drain old workers during the source-bound rollout: old binaries do not produce the new facts. Keep both old and UTC columns during rollback; destructive down migration is refused. A partial expansion or conflicting UTC index requires inspected forward repair. Do not mark such a migration complete or manufacture a UTC backfill. Fresh-install and synthetic populated-upgrade CI are distinct from applying DDL, measuring its lock/capacity effects, or verifying actual worker clocks on the production target.
 
 The UTC window helpers do not establish arbitrary PDO/connection replacement safety, concurrent ML evidence ownership, future CFB profile authority, or rollout approval. Those boundaries remain governed by their owning protocols and release gates.
+
+## WCBB missing-team admission and the 1.2.0 candidate
+
+WCBB now holds newly generated forecasts when either team lacks a usable observed metric sample, even before either team has an eligible completed game in the system. This applies to new legacy writes and canonical captures through existing releases. It prevents an unobserved opponent from acquiring artificial strength through default efficiencies or ratings. Stored forecasts and historical pure calculator replay remain unchanged; no current-data lookup is added to replay.
+
+The explicit prospective `1.2.0` full-model definition freezes `wcbb-season-metrics-v1` and matching fallback/recovery settings. It preserves the established-model transport and linked-event identity checks. Its snapshot, arithmetic and readiness use the same bounded season choice and source-evidence filters: usable current-season metrics with complete source coverage, or explicitly permitted immediately prior-season recovery with retained season provenance. No global configuration key is added to historical definitions. Literal `1.0.0`, `1.1.0` and `1.1.1` definition files, hashes under the same configuration, and registration defaults remain unchanged. Unsupported registration versions refuse.
+
+To prepare the new release without approval:
+
+```sh
+php artisan wcbb:register-calculation-release --release-version=1.2.0 --draft
+```
+
+Review the frozen configuration, code revision, source coverage, held teams and any prior-season selections before an ordinary approval/cutover. This command example is documentation, not evidence that a release was registered or approved. This change does not retire an old release, regenerate predictions, activate a model, migrate production, or deploy anything. Configuration-only legacy readiness projections remain supported; opting into the new policy requires a complete stored release identity and consistent frozen binding.
+
+Regression coverage includes home/away missing and zero samples, invalid/future metrics, explicitly bounded recovery, unchanged stored forecasts, pure old replay without SQL, historical-definition preservation, nested policy restoration, fresh evidence after failure, same-world snapshot/arithmetic and frozen-filter drift. Local SQLite checks and CI fixtures do not certify production data coverage or an actual rollout.

@@ -9,6 +9,7 @@ use App\Models\WCBB\Prediction;
 use App\Models\WCBB\TeamMetric;
 use App\Models\WCBB\TeamStat;
 use App\Services\Predictions\Basketball\CollegeBasketballPregameEligibility;
+use App\Services\WCBB\Predictions\WcbbTeamMetricPolicy;
 use App\Services\WCBB\WcbbMetricSourceEvidence;
 use Carbon\CarbonInterface;
 use Closure;
@@ -16,6 +17,46 @@ use Illuminate\Database\Eloquent\Model;
 
 class GeneratePrediction extends AbstractCollegeBasketballPredictionGenerator
 {
+    private ?bool $seasonMetricPolicy = null;
+
+    /** Scope only policy selection; metric objects are never memoized across captures or games. */
+    public function usingSeasonMetricPolicy(bool $enabled, Closure $callback): mixed
+    {
+        $previous = $this->seasonMetricPolicy;
+        try {
+            $this->seasonMetricPolicy = $enabled;
+
+            return $callback();
+        } finally {
+            $this->seasonMetricPolicy = $previous;
+        }
+    }
+
+    protected function teamMetricsAreUsable(Model $game, ?Model $home, ?Model $away): bool
+    {
+        return $game instanceof Game && $this->metricInputHolds($game, ['home' => $home, 'away' => $away]) === [];
+    }
+
+    public function strictMetricForGameSeason(int $teamId, int $season, CarbonInterface $capturedAt, string $throughDate): ?TeamMetric
+    {
+        $evidence = $this->sourceEvidence();
+        $candidates = $evidence->metricCandidates($teamId, $season, $capturedAt, $throughDate);
+        $current = $candidates['current'];
+        $policy = app(WcbbTeamMetricPolicy::class);
+        $coverage = $evidence->coverage($teamId, $season, $capturedAt, $throughDate);
+        $complete = $coverage['completed_games'] === $coverage['usable_paired_games'];
+        if ($current !== null && $policy->usable($current->getAttributes()) && $complete) {
+            return $current;
+        }
+        $recover = config('wcbb.prediction.recover_invalid_team_metrics') === true;
+        if (! $this->shouldUsePriorSeasonMetricFallback() || ($current !== null && ! $recover)) {
+            return $current;
+        }
+        $prior = $candidates['previous'];
+
+        return $prior !== null && $policy->usable($prior->getAttributes()) ? $prior : $current;
+    }
+
     private ?WcbbMetricSourceEvidence $sourceEvidence = null;
 
     public function usingSourceEvidence(WcbbMetricSourceEvidence $evidence, Closure $callback): mixed
@@ -48,6 +89,15 @@ class GeneratePrediction extends AbstractCollegeBasketballPredictionGenerator
 
     protected function teamMetricsForGame(Model $game, int $homeTeamId, int $awayTeamId): array
     {
+        if ($this->seasonMetricPolicy ?? true) {
+            $capturedAt = now();
+            $throughDate = $game->game_date->toDateString();
+
+            return [
+                $this->strictMetricForGameSeason($homeTeamId, (int) $game->season, $capturedAt, $throughDate),
+                $this->strictMetricForGameSeason($awayTeamId, (int) $game->season, $capturedAt, $throughDate),
+            ];
+        }
         if (! config('wcbb.prediction.recover_invalid_team_metrics', false)) {
             return parent::teamMetricsForGame($game, $homeTeamId, $awayTeamId);
         }
@@ -100,9 +150,11 @@ class GeneratePrediction extends AbstractCollegeBasketballPredictionGenerator
                 }
             }
             if ($metric === null) {
+                $holds[] = ['side' => $side, 'metric_id' => null, 'reason' => 'missing_team_metrics'];
+
                 continue;
             }
-            foreach ($this->unusableMetricFields($metric) as $field) {
+            foreach (app(WcbbTeamMetricPolicy::class)->unusableFields($metric->getAttributes()) as $field) {
                 $holds[] = ['side' => $side, 'metric_id' => (int) $metric->getKey(), 'reason' => 'unusable_'.$field];
             }
         }

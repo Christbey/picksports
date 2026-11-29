@@ -36,7 +36,33 @@ uses(StandaloneEloTestCase::class);
 
 uses()->group('wcbb', 'predictions');
 
+/** Formula and quote controls provide actual synthetic samples; absent-team admission is tested separately. */
+function wcbbObservedMetricsFixture(Game $game): void
+{
+    foreach ([$game->home_team_id, $game->away_team_id] as $teamId) {
+        TeamMetric::query()->firstOrCreate(['team_id' => $teamId, 'season' => $game->season], [
+            'wins' => 3, 'losses' => 3, 'offensive_efficiency' => 100, 'defensive_efficiency' => 100,
+            'net_rating' => 0, 'tempo' => 70, 'strength_of_schedule' => 1500,
+            'calculation_date' => min(now()->toDateString(), $game->game_date->toDateString()),
+        ]);
+    }
+    // Existing recent-form controls deliberately create synthetic finals. Supply their paired
+    // score/possession evidence so their arithmetic does not depend on an incomplete-source hole.
+    $finals = Game::query()->where('season', $game->season)->where('status', 'STATUS_FINAL')
+        ->whereDate('game_date', '<=', $game->game_date->toDateString())
+        ->where(fn ($q) => $q->whereIn('home_team_id', [$game->home_team_id, $game->away_team_id])
+            ->orWhereIn('away_team_id', [$game->home_team_id, $game->away_team_id]))->get();
+    foreach ($finals as $final) {
+        foreach ([[$final->home_team_id, $final->home_score, 'home'], [$final->away_team_id, $final->away_score, 'away']] as [$id, $points, $side]) {
+            TeamStat::query()->firstOrCreate(['team_id' => $id, 'game_id' => $final->id], [
+                'team_type' => $side, 'points' => $points, 'possessions' => 70,
+            ]);
+        }
+    }
+}
+
 beforeEach(function () {
+    $this->travelTo('2026-11-17T12:00:00Z');
     $this->homeTeam = Team::factory()->create([
         'elo_rating' => 1550,
         'school' => 'Iowa',
@@ -50,7 +76,9 @@ beforeEach(function () {
 });
 
 it('generates prediction for an upcoming game', function () {
-    $game = Game::factory()->create([
+    $game = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $this->awayTeam->id,
         'status' => 'STATUS_SCHEDULED',
@@ -58,6 +86,7 @@ it('generates prediction for an upcoming game', function () {
     ]);
 
     $action = new GeneratePrediction;
+    wcbbObservedMetricsFixture($game);
     $prediction = $action->execute($game);
 
     expect($prediction)->toBeInstanceOf(Prediction::class)
@@ -73,7 +102,9 @@ it('calculates confidence from win probability', function () {
     $strongHome = Team::factory()->create(['elo_rating' => 1700]);
     $weakAway = Team::factory()->create(['elo_rating' => 1300]);
 
-    $game1 = Game::factory()->create([
+    $game1 = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $strongHome->id,
         'away_team_id' => $weakAway->id,
         'status' => 'STATUS_SCHEDULED',
@@ -83,7 +114,9 @@ it('calculates confidence from win probability', function () {
     $evenHome = Team::factory()->create(['elo_rating' => 1500]);
     $evenAway = Team::factory()->create(['elo_rating' => 1500]);
 
-    $game2 = Game::factory()->create([
+    $game2 = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $evenHome->id,
         'away_team_id' => $evenAway->id,
         'status' => 'STATUS_SCHEDULED',
@@ -92,7 +125,9 @@ it('calculates confidence from win probability', function () {
 
     $action = new GeneratePrediction;
 
+    wcbbObservedMetricsFixture($game1);
     $prediction1 = $action->execute($game1);
+    wcbbObservedMetricsFixture($game2);
     $prediction2 = $action->execute($game2);
 
     expect((float) $prediction1->confidence_score)->toBeGreaterThan((float) $prediction2->confidence_score);
@@ -106,7 +141,9 @@ it('calculates confidence from win probability', function () {
 });
 
 it('does not generate prediction for completed game', function () {
-    $game = Game::factory()->create([
+    $game = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $this->awayTeam->id,
         'status' => 'STATUS_FINAL',
@@ -115,13 +152,16 @@ it('does not generate prediction for completed game', function () {
     ]);
 
     $action = new GeneratePrediction;
+    wcbbObservedMetricsFixture($game);
     $prediction = $action->execute($game);
 
     expect($prediction)->toBeNull();
 });
 
 it('uses team metrics when available', function () {
-    $game = Game::factory()->create([
+    $game = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $this->awayTeam->id,
         'status' => 'STATUS_SCHEDULED',
@@ -129,6 +169,7 @@ it('uses team metrics when available', function () {
     ]);
 
     TeamMetric::create([
+        'wins' => 3, 'losses' => 3,
         'team_id' => $this->homeTeam->id,
         'season' => 2026,
         'offensive_efficiency' => 110.0,
@@ -140,6 +181,7 @@ it('uses team metrics when available', function () {
     ]);
 
     TeamMetric::create([
+        'wins' => 3, 'losses' => 3,
         'team_id' => $this->awayTeam->id,
         'season' => 2026,
         'offensive_efficiency' => 105.0,
@@ -151,6 +193,7 @@ it('uses team metrics when available', function () {
     ]);
 
     $action = new GeneratePrediction;
+    wcbbObservedMetricsFixture($game);
     $prediction = $action->execute($game);
 
     expect($prediction)->not->toBeNull();
@@ -161,7 +204,9 @@ it('uses team metrics when available', function () {
 });
 
 it('stores spread components in prediction metadata', function () {
-    $game = Game::factory()->create([
+    $game = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $this->awayTeam->id,
         'status' => 'STATUS_SCHEDULED',
@@ -169,6 +214,7 @@ it('stores spread components in prediction metadata', function () {
     ]);
 
     TeamMetric::create([
+        'wins' => 3, 'losses' => 3,
         'team_id' => $this->homeTeam->id,
         'season' => 2026,
         'offensive_efficiency' => 110.0,
@@ -180,6 +226,7 @@ it('stores spread components in prediction metadata', function () {
     ]);
 
     TeamMetric::create([
+        'wins' => 3, 'losses' => 3,
         'team_id' => $this->awayTeam->id,
         'season' => 2026,
         'offensive_efficiency' => 105.0,
@@ -191,6 +238,7 @@ it('stores spread components in prediction metadata', function () {
     ]);
 
     $action = new GeneratePrediction;
+    wcbbObservedMetricsFixture($game);
     $prediction = $action->execute($game);
 
     expect($prediction->elo_spread_component)->not->toBeNull();
@@ -207,7 +255,9 @@ it('stores spread components in prediction metadata', function () {
 it('incorporates recent form from completed games', function () {
     for ($i = 0; $i < 5; $i++) {
         $opponent = Team::factory()->create();
-        $completedGame = Game::factory()->create([
+        $completedGame = Game::factory()->state([
+            'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+        ])->create([
             'home_team_id' => $this->homeTeam->id,
             'away_team_id' => $opponent->id,
             'status' => 'STATUS_FINAL',
@@ -238,7 +288,9 @@ it('incorporates recent form from completed games', function () {
         ]);
     }
 
-    $upcomingGame = Game::factory()->create([
+    $upcomingGame = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $this->awayTeam->id,
         'status' => 'STATUS_SCHEDULED',
@@ -247,6 +299,7 @@ it('incorporates recent form from completed games', function () {
     ]);
 
     $action = new GeneratePrediction;
+    wcbbObservedMetricsFixture($upcomingGame);
     $prediction = $action->execute($upcomingGame);
 
     expect($prediction)->not->toBeNull();
@@ -257,7 +310,9 @@ it('incorporates recent form from completed games', function () {
 it('applies rest day advantage when home team is rested', function () {
     $opponent = Team::factory()->create();
 
-    Game::factory()->create([
+    $homePrevious = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $opponent->id,
         'status' => 'STATUS_FINAL',
@@ -265,7 +320,9 @@ it('applies rest day advantage when home team is rested', function () {
         'game_date' => now()->subDays(3),
     ]);
 
-    Game::factory()->create([
+    Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $opponent->id,
         'away_team_id' => $this->awayTeam->id,
         'status' => 'STATUS_FINAL',
@@ -273,7 +330,9 @@ it('applies rest day advantage when home team is rested', function () {
         'game_date' => now()->subDay(),
     ]);
 
-    $upcomingGame = Game::factory()->create([
+    $upcomingGame = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $this->awayTeam->id,
         'status' => 'STATUS_SCHEDULED',
@@ -282,20 +341,16 @@ it('applies rest day advantage when home team is rested', function () {
     ]);
 
     $action = new GeneratePrediction;
+    wcbbObservedMetricsFixture($upcomingGame);
     $prediction = $action->execute($upcomingGame);
 
     expect($prediction)->not->toBeNull();
     expect($prediction->rest_days_home)->toBeGreaterThan($prediction->rest_days_away);
 
-    $evenGame = Game::factory()->create([
-        'home_team_id' => $this->homeTeam->id,
-        'away_team_id' => $this->awayTeam->id,
-        'status' => 'STATUS_SCHEDULED',
-        'season' => 2025,
-        'game_date' => now()->addDays(2),
-    ]);
-
-    $evenPrediction = $action->execute($evenGame);
+    // Hold teams, season, scores, metrics and target kickoff fixed; remove only the rest interval difference.
+    $homePrevious->update(['game_date' => now()->subDay()->toDateString()]);
+    $evenPrediction = $action->execute($upcomingGame->fresh());
+    expect($evenPrediction->rest_days_home)->toBe($evenPrediction->rest_days_away);
 
     expect((float) $prediction->predicted_spread)->toBeGreaterThanOrEqual((float) $evenPrediction->predicted_spread);
 });
@@ -305,7 +360,9 @@ it('converts the bookmaker handicap before blending the market spread', function
     config()->set('wcbb.prediction.vegas_weight', 1.0);
     config()->set('wcbb.prediction.true_epa.enabled', false);
 
-    $game = Game::factory()->create([
+    $game = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $this->awayTeam->id,
         'status' => 'STATUS_SCHEDULED',
@@ -337,6 +394,7 @@ it('converts the bookmaker handicap before blending the market spread', function
     ]);
 
     $action = new GeneratePrediction;
+    wcbbObservedMetricsFixture($game);
     $prediction = $action->execute($game);
 
     expect($prediction)->not->toBeNull();
@@ -346,7 +404,9 @@ it('converts the bookmaker handicap before blending the market spread', function
 })->with([-4.5, 4.5]);
 
 it('generates prediction without vegas spread when no odds data', function () {
-    $game = Game::factory()->create([
+    $game = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $this->awayTeam->id,
         'status' => 'STATUS_SCHEDULED',
@@ -355,6 +415,7 @@ it('generates prediction without vegas spread when no odds data', function () {
     ]);
 
     $action = new GeneratePrediction;
+    wcbbObservedMetricsFixture($game);
     $prediction = $action->execute($game);
 
     expect($prediction)->not->toBeNull();
@@ -365,10 +426,13 @@ it('stores turnover and rebound adjustments', function () {
     for ($i = 0; $i < 3; $i++) {
         $opponent = Team::factory()->create();
 
-        $completedGame = Game::factory()->create([
+        $completedGame = Game::factory()->state([
+            'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+        ])->create([
             'home_team_id' => $this->homeTeam->id,
             'away_team_id' => $opponent->id,
             'status' => 'STATUS_FINAL',
+            'home_score' => 80, 'away_score' => 70,
             'season' => 2026,
             'game_date' => now()->subDays(5 - $i),
         ]);
@@ -376,6 +440,7 @@ it('stores turnover and rebound adjustments', function () {
         TeamStat::factory()->create([
             'team_id' => $this->homeTeam->id,
             'game_id' => $completedGame->id,
+            'points' => 80, 'possessions' => 70,
             'turnovers' => 10,
             'rebounds' => 45,
         ]);
@@ -383,12 +448,15 @@ it('stores turnover and rebound adjustments', function () {
         TeamStat::factory()->create([
             'team_id' => $opponent->id,
             'game_id' => $completedGame->id,
+            'points' => 70, 'possessions' => 70,
             'turnovers' => 18,
             'rebounds' => 33,
         ]);
     }
 
-    $upcomingGame = Game::factory()->create([
+    $upcomingGame = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $this->awayTeam->id,
         'status' => 'STATUS_SCHEDULED',
@@ -397,6 +465,7 @@ it('stores turnover and rebound adjustments', function () {
     ]);
 
     $action = new GeneratePrediction;
+    wcbbObservedMetricsFixture($upcomingGame);
     $prediction = $action->execute($upcomingGame);
 
     expect($prediction)->not->toBeNull();
@@ -412,7 +481,9 @@ it('ensemble weights sum to one', function () {
 });
 
 it('falls back gracefully when no recent form data exists', function () {
-    $game = Game::factory()->create([
+    $game = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $this->awayTeam->id,
         'status' => 'STATUS_SCHEDULED',
@@ -420,6 +491,7 @@ it('falls back gracefully when no recent form data exists', function () {
     ]);
 
     $action = new GeneratePrediction;
+    wcbbObservedMetricsFixture($game);
     $prediction = $action->execute($game);
 
     expect($prediction)->not->toBeNull();
@@ -433,7 +505,9 @@ it('applies true epa blend metadata when enabled and metrics are available', fun
     config()->set('wcbb.prediction.true_epa.blend_weight', 1.0);
     config()->set('wcbb.prediction.true_epa.spread_points_per_epa', 15.0);
 
-    $game = Game::factory()->create([
+    $game = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $this->awayTeam->id,
         'status' => 'STATUS_SCHEDULED',
@@ -441,6 +515,7 @@ it('applies true epa blend metadata when enabled and metrics are available', fun
     ]);
 
     TeamMetric::create([
+        'wins' => 3, 'losses' => 3,
         'team_id' => $this->homeTeam->id,
         'season' => 2026,
         'offensive_efficiency' => 108.0,
@@ -455,6 +530,7 @@ it('applies true epa blend metadata when enabled and metrics are available', fun
     ]);
 
     TeamMetric::create([
+        'wins' => 3, 'losses' => 3,
         'team_id' => $this->awayTeam->id,
         'season' => 2026,
         'offensive_efficiency' => 102.0,
@@ -468,6 +544,7 @@ it('applies true epa blend metadata when enabled and metrics are available', fun
         'calculation_date' => now()->toDateString(),
     ]);
 
+    wcbbObservedMetricsFixture($game);
     $prediction = (new GeneratePrediction)->execute($game);
 
     expect($prediction)->not->toBeNull();
@@ -478,7 +555,9 @@ it('applies true epa blend metadata when enabled and metrics are available', fun
 });
 
 it('updates existing prediction instead of creating duplicate', function () {
-    $game = Game::factory()->create([
+    $game = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $this->awayTeam->id,
         'status' => 'STATUS_SCHEDULED',
@@ -487,12 +566,14 @@ it('updates existing prediction instead of creating duplicate', function () {
 
     $action = new GeneratePrediction;
 
+    wcbbObservedMetricsFixture($game);
     $prediction1 = $action->execute($game);
     expect(Prediction::count())->toBe(1);
 
     $this->homeTeam->update(['elo_rating' => 1600]);
     $game->refresh();
 
+    wcbbObservedMetricsFixture($game);
     $prediction2 = $action->execute($game);
 
     expect(Prediction::count())->toBe(1);
@@ -501,7 +582,9 @@ it('updates existing prediction instead of creating duplicate', function () {
 });
 
 it('keeps later completed games out of an earlier WCBB projection', function () {
-    $game = Game::factory()->create([
+    $game = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $this->awayTeam->id,
         'status' => 'STATUS_SCHEDULED',
@@ -509,9 +592,12 @@ it('keeps later completed games out of an earlier WCBB projection', function () 
         'game_date' => '2025-11-14',
     ]);
     $action = new GeneratePrediction;
+    wcbbObservedMetricsFixture($game);
     $before = $action->execute($game);
 
-    $laterGame = Game::factory()->create([
+    $laterGame = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $this->awayTeam->id,
         'status' => 'STATUS_FINAL',
@@ -538,6 +624,7 @@ it('keeps later completed games out of an earlier WCBB projection', function () 
         'rebounds' => 20,
     ]);
 
+    wcbbObservedMetricsFixture($game);
     $after = $action->execute($game);
 
     expect($after->home_recent_form)->toBe($before->home_recent_form)
@@ -549,7 +636,9 @@ it('keeps later completed games out of an earlier WCBB projection', function () 
 
 it('omits legacy home court adjustments at a known neutral site', function () {
     $event = SportEvent::factory()->create(['sport' => 'wcbb', 'neutral_site' => true]);
-    $game = Game::factory()->create([
+    $game = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'sport_event_id' => $event->id,
         'neutral_site' => $event->neutral_site,
         'home_team_id' => $this->homeTeam->id,
@@ -558,6 +647,7 @@ it('omits legacy home court adjustments at a known neutral site', function () {
         'season' => 2026,
     ]);
 
+    wcbbObservedMetricsFixture($game);
     $prediction = (new GeneratePrediction)->execute($game);
 
     expect((float) $prediction->elo_spread_component)->toBe(
@@ -594,7 +684,9 @@ it('uses the selected team quote regardless of outcome order or overlapping scho
         ['name' => 'Iowa State Cyclones', 'point' => 5, 'price' => -115],
         ['name' => 'Iowa Hawkeyes', 'point' => -5, 'price' => -105],
     ];
-    $game = Game::factory()->create([
+    $game = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'home_team_id' => $this->homeTeam->id,
         'away_team_id' => $this->awayTeam->id,
         'status' => 'STATUS_SCHEDULED',
@@ -604,6 +696,7 @@ it('uses the selected team quote regardless of outcome order or overlapping scho
         ]]]]],
     ]);
 
+    wcbbObservedMetricsFixture($game);
     $prediction = (new GeneratePrediction)->execute($game);
     expect((float) $prediction->vegas_spread)->toBe(-5.0);
 
@@ -630,7 +723,9 @@ it('tracks and grades a canonical WCBB spread from frozen quotes and compares on
         'starts_at' => $start,
         'neutral_site' => true,
     ]);
-    $game = Game::factory()->create([
+    $game = Game::factory()->state([
+        'game_date' => now()->addDay()->toDateString(), 'game_time' => '18:00:00', 'season_type' => '2',
+    ])->create([
         'sport_event_id' => $event->id,
         'neutral_site' => $event->neutral_site,
         'home_team_id' => $this->homeTeam->id,
@@ -663,6 +758,7 @@ it('tracks and grades a canonical WCBB spread from frozen quotes and compares on
     ]);
     app(MarketQuoteRecorder::class)->record($oddsSnapshot, $odds);
 
+    wcbbObservedMetricsFixture($game);
     $legacy = (new GeneratePrediction)->execute($game, dispatchNarratives: false);
     expect(PredictionFeatureSnapshot::query()->sole()->game_start_at->getTimestamp())->toBe($start->getTimestamp())
         ->and(PredictionFeatureSnapshot::query()->sole()->pregame_safe)->toBeTrue();
@@ -724,3 +820,5 @@ it('tracks and grades a canonical WCBB spread from frozen quotes and compares on
     'away miss' => [71, 'loss', -10.0, 'away'],
     'home cover' => [62, 'win', -1.0, 'home'],
 ]);
+
+afterEach(fn () => $this->travelBack());

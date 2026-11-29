@@ -276,6 +276,9 @@ abstract class AbstractPredictionGenerator
 
         // Get team metrics for the season
         [$homeMetrics, $awayMetrics] = $this->teamMetricsForGame($game, $homeTeam->id, $awayTeam->id);
+        if (! $this->teamMetricsAreUsable($game, $homeMetrics, $awayMetrics)) {
+            return null;
+        }
 
         // Calculate predictions using sport-specific logic
         $predictedSpread = $this->calculatePredictedSpread($homeElo, $awayElo, $homeMetrics, $awayMetrics, $game);
@@ -490,6 +493,11 @@ abstract class AbstractPredictionGenerator
             $metrics->get($homeTeamId),
             $metrics->get($awayTeamId),
         ];
+    }
+
+    protected function teamMetricsAreUsable(Model $game, ?Model $home, ?Model $away): bool
+    {
+        return true;
     }
 
     protected function shouldUsePriorSeasonMetricFallback(): bool

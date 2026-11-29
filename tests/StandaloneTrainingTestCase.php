@@ -3,6 +3,7 @@
 namespace Tests;
 
 use Illuminate\Foundation\Testing\DatabaseTruncation;
+use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Support\Env;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
@@ -21,6 +22,8 @@ abstract class StandaloneTrainingTestCase extends TestCase
     {
         $connection = DB::connection();
         $pdo = $connection->getPdo();
+        $configuration = $connection->getConfig();
+        $firstNativeMigration = $connection->getDriverName() === 'mysql' && ! RefreshDatabaseState::$migrated;
         TestDatabaseSafety::assertSafe(config()->all(), app()->configurationIsCached(),
             Env::get('PICKSPORTS_TEST_MYSQL_DATABASE'), Env::get('PICKSPORTS_TEST_MYSQL_SOCKET'));
         if ($connection->transactionLevel() !== 0 || $pdo->inTransaction()) {
@@ -49,8 +52,15 @@ abstract class StandaloneTrainingTestCase extends TestCase
                 }
             }
         }
-        if (DB::connection() !== $connection || $connection->getPdo() !== $pdo || $connection->transactionLevel() !== 0 || $pdo->inTransaction()) {
-            throw new RuntimeException('Training fixture reset changed its original connection or PDO.');
+        // Laravel db:wipe intentionally disconnects the PDO during the first migrate:fresh.
+        // Subsequent truncations must retain their exact PDO; neither path may consume an open transaction.
+        $currentPdo = $connection->getPdo();
+        TestDatabaseSafety::assertSafe(config()->all(), app()->configurationIsCached(),
+            Env::get('PICKSPORTS_TEST_MYSQL_DATABASE'), Env::get('PICKSPORTS_TEST_MYSQL_SOCKET'));
+        if (DB::connection() !== $connection || $connection->getConfig() !== $configuration
+            || (! $firstNativeMigration && $currentPdo !== $pdo)
+            || $connection->transactionLevel() !== 0 || $pdo->inTransaction() || $currentPdo->inTransaction()) {
+            throw new RuntimeException('Training fixture reset changed its safe standalone connection or PDO.');
         }
     }
 

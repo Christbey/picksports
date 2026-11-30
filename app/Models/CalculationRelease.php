@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Casts\UtcEloDateTime;
 use App\Models\Concerns\HasPublicUlid;
+use App\Services\Predictions\CalculationReleaseLifecycleClockGuard;
 use App\Support\Models\GuardsCoreEvidenceMutations;
 use App\Support\SportCatalog;
 use Database\Factories\CalculationReleaseFactory;
@@ -76,6 +77,8 @@ class CalculationRelease extends Model
             if (! in_array($originalStatus, ['approved', 'retired', 'invalidated'], true)) {
                 return;
             }
+
+            CalculationReleaseLifecycleClockGuard::assertMutation($originalStatus, $release->getRawOriginal(), $release->getDirty());
 
             $allowed = ['status', 'retired_at', 'retired_at_utc', 'invalidated_at', 'invalidated_at_utc', 'invalidation_reason', 'updated_at'];
             $definitionChanges = array_diff(array_keys($release->getDirty()), $allowed);

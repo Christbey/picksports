@@ -308,6 +308,7 @@ final class CoreEvidenceMutationGuard
         if ($current->status === 'invalidated' && array_diff(array_keys($patch), ['updated_at']) !== []) {
             throw new LogicException('Invalidated calculation releases are immutable.');
         }
+        CalculationReleaseLifecycleClockGuard::assertMutation($current->status, $current->getRawOriginal(), $patch);
         $next = $patch['status'] ?? $current->status;
         $allowed = ['approved' => ['approved', 'retired', 'invalidated'], 'retired' => ['retired', 'invalidated'], 'invalidated' => ['invalidated']];
         if (! in_array($next, $allowed[$current->status] ?? [], true)

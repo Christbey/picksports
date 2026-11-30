@@ -48,12 +48,13 @@ jobs:
       max-parallel: 8
       matrix:
         include:
+          # Keep the 17 schema-heavy snapshot cases with this shorter native lane.
           - lane: 13
             selection: >-
-              --testsuite="MySQL integration" tests/Integration/SQLite/RemoteTrainingApiTest.php tests/Integration/SQLite/NflTabularModelIntegrationTest.php tests/Integration/SQLite/NflNumericBundleExtractionCleanupTest.php
+              --testsuite="MySQL integration" tests/Integration/MySql/PredictionGeneratorSnapshotBoundaryTest.php tests/Integration/SQLite/RemoteTrainingApiTest.php tests/Integration/SQLite/NflTabularModelIntegrationTest.php tests/Integration/SQLite/NflNumericBundleExtractionCleanupTest.php
           - lane: 1
             selection: >-
-              --testsuite="MySQL integration" tests/Integration/MySql/PredictionGeneratorSnapshotBoundaryTest.php tests/Integration/MySql/MlbArtifactCohortSerializationTest.php tests/Integration/MySql/CalculationRecoveryConcurrencyTest.php tests/Integration/MySql/MlbPeriodCaptureInstanceGuardTest.php tests/Integration/MySql/MlbObservedStartIntegrityTest.php tests/Integration/MySql/SettlementSnapshotTest.php tests/Integration/MySql/RestoredProductionMigrationUpgradeTest.php
+              --testsuite="MySQL integration" tests/Integration/MySql/MlbArtifactCohortSerializationTest.php tests/Integration/MySql/CalculationRecoveryConcurrencyTest.php tests/Integration/MySql/MlbPeriodCaptureInstanceGuardTest.php tests/Integration/MySql/MlbObservedStartIntegrityTest.php tests/Integration/MySql/SettlementSnapshotTest.php tests/Integration/MySql/RestoredProductionMigrationUpgradeTest.php
           - lane: 2
             selection: >-
               --testsuite="MySQL integration" tests/Integration/MySql/LegacyMlbSourcePredicateFenceTest.php tests/Integration/MySql/FpiSeasonAcquisitionConcurrencyTest.php tests/Integration/MySql/GenericShadowPersistenceNativeTest.php tests/Integration/MySql/NflUnknownKickoffSchemaTest.php tests/Integration/MySql/NativeCredentialEpochCurrentStateTest.php tests/Integration/MySql/MlbPeriodMaterializationLockOrderTest.php tests/Integration/MySql/SportEventIdentitySnapshotTest.php tests/Integration/MySql/TeamSeasonPhaseIntegrityTest.php tests/Integration/MySql/LegacySharedSourceAdmissionNativeTest.php tests/Integration/MySql/CalculationReleaseLockBoundaryTest.php tests/Integration/MySql/CalculationReleaseUtcStorageTest.php tests/Integration/MySql/CalculationReleaseUtcUpgradeTest.php

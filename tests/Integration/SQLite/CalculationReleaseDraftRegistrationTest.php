@@ -198,11 +198,15 @@ it('preserves operator metadata and the caller transaction on successful idempot
     $draft = registerSyntheticCanonicalDraft();
     $metadata = [...$draft->metadata, 'operator_note' => 'Synthetic compatibility annotation.'];
     $draft->update(['metadata' => $metadata]);
+    $before = (array) DB::table('calculation_releases')->where('id', $draft->id)->first();
     $connection = DB::connection();
     $connection->beginTransaction();
     try {
         $registered = registerSyntheticCanonicalDraft();
-        expect($registered->id)->toBe($draft->id)->and($registered->metadata)->toBe($metadata)
+        expect($registered->id)->toBe($draft->id)
+            ->and($registered->metadata['operator_note'])->toBe($metadata['operator_note'])
+            ->and(app(CanonicalPayloadHasher::class)->hash($registered->metadata))->toBe(app(CanonicalPayloadHasher::class)->hash($metadata))
+            ->and((array) DB::table('calculation_releases')->where('id', $draft->id)->first())->toBe($before)
             ->and($connection->transactionLevel())->toBe(1)->and($connection->getPdo()->inTransaction())->toBeTrue();
         $connection->rollBack();
         expect(DB::table('calculation_releases')->count())->toBe(1);

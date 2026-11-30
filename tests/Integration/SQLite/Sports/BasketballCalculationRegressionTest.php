@@ -31,6 +31,16 @@ function calculationReviewGame(string $sport): array
         'season' => 2027, 'season_type' => 2, 'status' => 'STATUS_SCHEDULED',
         'game_date' => '2026-10-21', 'game_time' => '23:00:00', 'odds_data' => null, 'odds_updated_at' => now(),
     ]);
+    // Formula controls require actual synthetic samples; absent-team admission has its own suite.
+    if ($sport === 'wcbb') {
+        foreach ([$home, $away] as $team) {
+            App\Models\WCBB\TeamMetric::factory()->create([
+                'team_id' => $team->id, 'season' => 2027, 'wins' => 3, 'losses' => 3,
+                'offensive_efficiency' => 100, 'defensive_efficiency' => 100,
+                'net_rating' => 0, 'tempo' => 70, 'calculation_date' => now()->toDateString(),
+            ]);
+        }
+    }
 
     return [$game, $home, $away, $ac];
 }
@@ -43,8 +53,9 @@ function calculationReviewStat(string $sport, string $statClass, array $attribut
             'three_point_made' => 0, 'three_point_attempted' => 0, 'free_throws_made' => $points % 2, 'free_throws_attempted' => 2];
     }
     $stat = $statClass::factory()->create($attributes);
-    if ($sport === 'cbb') {
-        $game = App\Models\CBB\Game::findOrFail($stat->game_id);
+    if (in_array($sport, ['cbb', 'wcbb'], true)) {
+        $gameClass = 'App\\Models\\'.strtoupper($sport).'\\Game';
+        $game = $gameClass::findOrFail($stat->game_id);
         $game->update(['season_type' => 2, $stat->team_id === $game->home_team_id ? 'home_score' : 'away_score' => $stat->points]);
     }
 
@@ -161,7 +172,14 @@ it('does not blend home and away venue scoring splits into a neutral site total'
                 'away_offensive_efficiency' => 140, 'away_defensive_efficiency' => 140,
             ];
         }
-        $metricClass::factory()->create($attributes);
+        if ($sport === 'wcbb') {
+            $attributes += ['wins' => 3, 'losses' => 3];
+        }
+        if ($sport === 'wcbb') {
+            $metricClass::query()->updateOrCreate(['team_id' => $team->id, 'season' => 2027], $attributes);
+        } else {
+            $metricClass::factory()->create($attributes);
+        }
     }
     if ($sport === 'nba') {
         $prior = Game::factory()->create([

@@ -13,6 +13,59 @@ class CalculationReleaseManager
 {
     public function __construct(private readonly CanonicalPayloadHasher $hasher) {}
 
+    /** Validate registration against the locked store, including callbacks that changed only the model. */
+    public function acknowledgeRegistration(
+        CalculationRelease $input,
+        array $identity,
+        array $definition,
+        bool $expectNeutralDraft,
+    ): CalculationRelease {
+        $release = $this->lockedRelease($input);
+        foreach ([$input, $release] as $candidate) {
+            foreach ([...$identity, ...array_diff_key($definition, array_flip(['configuration', 'metadata']))] as $field => $expected) {
+                if ($candidate->{$field} !== $expected) {
+                    throw new PredictionLifecycleException("Calculation release registration has conflicting {$field} evidence.");
+                }
+            }
+            if (! hash_equals($definition['configuration_hash'], $this->hasher->hash($candidate->configuration ?? []))) {
+                throw new PredictionLifecycleException('Calculation release registration has conflicting frozen configuration evidence.');
+            }
+            foreach ($definition['metadata'] as $field => $expected) {
+                if (($candidate->metadata[$field] ?? null) !== $expected) {
+                    throw new PredictionLifecycleException('Calculation release registration has conflicting implementation evidence.');
+                }
+            }
+            if ($expectNeutralDraft || $candidate->status === 'draft') {
+                if ($candidate->status !== 'draft') {
+                    throw new PredictionLifecycleException('A new calculation release must be registered as a neutral draft.');
+                }
+                foreach (['effective_at', 'approved_at', 'retired_at', 'invalidated_at', 'effective_at_utc', 'approved_at_utc', 'retired_at_utc', 'invalidated_at_utc', 'approved_by', 'approval_reason', 'invalidation_reason'] as $field) {
+                    if ($candidate->getAttribute($field) !== null) {
+                        throw new PredictionLifecycleException('A new calculation release cannot carry lifecycle approval evidence.');
+                    }
+                }
+            }
+        }
+        if ($input->status !== $release->status) {
+            throw new PredictionLifecycleException('Calculation release registration status changed during hydration.');
+        }
+        // The retrieved listener has finished. Observe its SQL effects without another model event.
+        $connection = $release->getConnection();
+        $pdo = $connection->getPdo();
+        $depth = $connection->transactionLevel();
+        $query = $connection->table('calculation_releases')->where('id', $release->getKey())->lockForUpdate()->limit(2);
+        $statement = $pdo->prepare($query->toSql());
+        $statement->execute($connection->prepareBindings($query->getBindings()));
+        $rows = $statement->fetchAll(\PDO::FETCH_ASSOC);
+        if (count($rows) !== 1 || $rows[0] !== $release->getAttributes()
+            || $connection->getRawPdo() !== $pdo || $connection->transactionLevel() !== $depth
+            || $depth < 1 || ! $pdo->inTransaction()) {
+            throw new PredictionLifecycleException('Calculation release registration changed during persistence.');
+        }
+
+        return $release;
+    }
+
     public function approve(
         CalculationRelease $release,
         string $actor,

@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\WCBB\TeamMetric;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Tests\StandaloneEloTestCase;
@@ -31,6 +32,17 @@ it('persists a season-opening prediction with offseason rest', function (string 
         'game_date' => now()->toDateString(),
         'game_time' => '23:00:00',
     ]);
+    if ($sport === 'wcbb') {
+        config(['wcbb.prediction.use_previous_season_metrics_fallback' => true]);
+        foreach ([$home, $away] as $team) {
+            // Opening-season prediction uses a real positive prior-season sample, not average defaults.
+            TeamMetric::factory()->create([
+                'team_id' => $team->id, 'season' => 2026, 'wins' => 3, 'losses' => 3,
+                'offensive_efficiency' => 100, 'defensive_efficiency' => 100,
+                'net_rating' => 0, 'tempo' => 70, 'calculation_date' => now()->subDays(212)->toDateString(),
+            ]);
+        }
+    }
 
     $prediction = app($actionClass)->execute($game, false)->fresh();
 

@@ -142,6 +142,7 @@
             <file>tests/Integration/SQLite/CalculationReleaseUtcConsumerTest.php</file>
             <file>tests/Integration/SQLite/CalculationReleaseApprovalDefinitionBoundaryTest.php</file>
             <file>tests/Integration/SQLite/CalculationReleaseTransactionBoundaryTest.php</file>
+            <file>tests/Integration/SQLite/CalculationReleaseDraftRegistrationTest.php</file>
             <file>tests/Integration/SQLite/CalculationReleaseMlApprovalCompatibilityTest.php</file>
             <file>tests/Feature/AssetMirrorPersistenceBoundaryTest.php</file>
             <file>tests/Feature/GroupUpdatePersistenceBoundaryTest.php</file>

@@ -34,6 +34,7 @@ use App\Services\NFL\Predictions\NflPregameMarketSnapshot;
 use App\Services\NFL\Predictions\NflRecommendationInputBuilder;
 use App\Services\NFL\Research\ResearchPipeline;
 use App\Services\OddsApi\GameOddsSnapshotRecorder;
+use App\Services\Predictions\CalculationReleaseManager;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Services\Predictions\CanonicalSportCutoverReadinessService;
 use App\Services\Predictions\CanonicalTeamGameEvaluator;
@@ -1312,7 +1313,7 @@ it('checks readiness against the active approved replacement rather than an inva
     recordNflMarketSnapshot($fixture);
     freezeNflRecommendationEvidence($fixture);
     $invalidated = app(NflCalculationReleaseRegistrar::class)->register(effectiveAt: now()->subHours(2)->toImmutable());
-    $invalidated->forceFill(['status' => 'invalidated', 'invalidated_at' => now()->subHour()])->save();
+    app(CalculationReleaseManager::class)->invalidate($invalidated, 'Synthetic default release replacement.');
     $replacement = app(NflCalculationReleaseRegistrar::class)->register('1.2.1', effectiveAt: now()->subMinute()->toImmutable());
     app(GenerateCanonicalPrediction::class)->execute($fixture['game']->fresh());
     $report = app(NflCanonicalCutoverReadinessService::class)->report(2026);
@@ -1328,7 +1329,7 @@ it('reports unavailable effective releases without treating coverage as release 
     if ($variant === 'ambiguous') {
         app(NflCalculationReleaseRegistrar::class)->register('1.2.1', effectiveAt: now()->subMinute()->toImmutable());
     } elseif ($variant === 'invalidated') {
-        $release->forceFill(['status' => 'invalidated', 'invalidated_at' => now()])->save();
+        app(CalculationReleaseManager::class)->invalidate($release, 'Synthetic unavailable release control.');
     }
     $report = app(NflCanonicalCutoverReadinessService::class)->report(2026);
     expect($report['ready_for_cutover'])->toBeFalse()

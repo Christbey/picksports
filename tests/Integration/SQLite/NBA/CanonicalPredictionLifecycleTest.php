@@ -304,7 +304,7 @@ it('requires the selected effective full-model release and complete bounded cove
         ->and($report['readiness_blockers'])->toBe(['canonical_pipeline_disabled']);
     config(['prediction_lifecycle.canonical_pipeline.nba' => true]);
     expect($readiness->report(2026)['ready_for_cutover'])->toBeTrue();
-    $release->forceFill(['status' => 'invalidated'])->save();
+    app(CalculationReleaseManager::class)->invalidate($release, 'Synthetic readiness release invalidation.');
     expect($readiness->report(2026)['read_transport_ready'])->toBeFalse()
         ->and($readiness->report(2026)['readiness_blockers'])->toContain('canonical_release_unavailable');
 });

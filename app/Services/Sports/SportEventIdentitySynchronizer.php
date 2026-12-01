@@ -5,10 +5,10 @@ namespace App\Services\Sports;
 use App\Models\MLB\Game;
 use App\Models\SportEvent;
 use App\Models\SportEventProviderMapping;
+use App\Services\CFB\Elo\CfbEventStart;
 use App\Services\Relationships\SportRecordResolver;
 use App\Services\Sports\Exceptions\SportEventIdentityConflict;
 use App\Services\Sports\Exceptions\SportEventIdentityRetry;
-use App\Support\CFB\CfbGameStart;
 use App\Support\MLB\MlbGameStart;
 use App\Support\Sports\GameDateTimePresenter;
 use Carbon\CarbonImmutable;
@@ -158,6 +158,9 @@ class SportEventIdentitySynchronizer
 
     private function syncLocked(string $sport, Model $game, ?bool $reportedNeutralSite): SportEvent
     {
+        $connection = $game->getConnection();
+        $pdo = $connection->getPdo();
+        $depth = $connection->transactionLevel();
         $game = $game->newQuery()->lockForUpdate()->findOrFail($game->getKey());
         $references = $this->providerReferences($game);
 
@@ -193,13 +196,14 @@ class SportEventIdentitySynchronizer
             throw new SportEventIdentityConflict('The canonical event is already linked to another sport detail row.');
         }
 
+        $projected = $this->eventAttributes($sport, $game, $reportedNeutralSite);
         if ($event === null) {
-            $event = SportEvent::query()->create($this->eventAttributes($sport, $game, $reportedNeutralSite));
+            $event = SportEvent::query()->create($projected);
         } else {
-            $attributes = array_filter($this->eventAttributes($sport, $game, $reportedNeutralSite),
+            $attributes = array_filter($projected,
                 static fn (mixed $value): bool => $value !== null);
             if ($game instanceof \App\Models\CFB\Game && $game->getRawOriginal('kickoff_observation') !== null
-                && CfbGameStart::for($game) === null) {
+                && ! isset($attributes['starts_at'])) {
                 // An explicit current CFB unknown observation invalidates its old canonical instant.
                 $attributes['starts_at'] = null;
             }
@@ -246,7 +250,39 @@ class SportEventIdentitySynchronizer
             $game->forceFill(['sport_event_id' => $event->getKey()])->saveQuietly();
         }
 
-        return $event->fresh('providerMappings');
+        $event = $event->fresh('providerMappings');
+        if ($game instanceof \App\Models\CFB\Game && $projected['starts_at'] !== null) {
+            if ($game->getConnection() !== $connection || $connection->getRawPdo() !== $pdo
+                || $connection->transactionLevel() !== $depth || $depth < 1 || ! $pdo->inTransaction()) {
+                throw new SportEventIdentityConflict('The CFB projection lost its owning transaction.');
+            }
+            // Final physical reads follow all ORM callbacks and do not emit retrieved events.
+            $query = $connection->table($game->getTable())->where('id', $game->getKey())
+                ->select(['id', 'sport_event_id', 'espn_event_id', 'season', 'status', 'home_team_id', 'away_team_id',
+                    'home_score', 'away_score', 'game_date', 'game_time', 'kickoff_observation'])->limit(2)->lockForUpdate();
+            $statement = $pdo->prepare($query->toSql());
+            $statement->execute($connection->prepareBindings($query->getBindings()));
+            $rows = $statement->fetchAll(\PDO::FETCH_ASSOC);
+            if (count($rows) !== 1 || (int) $rows[0]['sport_event_id'] !== (int) $event->getKey()) {
+                throw new SportEventIdentityConflict('The canonical CFB event link changed during synchronization.');
+            }
+            $current = new \App\Models\CFB\Game;
+            $current->setConnection($game->getConnectionName());
+            $current->setRawAttributes($rows[0], true);
+            $start = $this->startsAt($current);
+            $query = $connection->table($event->getTable())->where('id', $event->getKey())->select('starts_at')->limit(2)->lockForUpdate();
+            $statement = $pdo->prepare($query->toSql());
+            $statement->execute($connection->prepareBindings($query->getBindings()));
+            $events = $statement->fetchAll(\PDO::FETCH_ASSOC);
+            if ($start === null || ! $start->equalTo($projected['starts_at'])
+                || count($events) !== 1 || $events[0]['starts_at'] !== $start->format('Y-m-d H:i:s')
+                || $connection->getRawPdo() !== $pdo || $connection->transactionLevel() !== $depth || ! $pdo->inTransaction()
+                || $current->getRawOriginal('kickoff_observation') !== $game->getRawOriginal('kickoff_observation')) {
+                throw new SportEventIdentityConflict('The canonical CFB start changed during synchronization.');
+            }
+        }
+
+        return $event;
     }
 
     /**
@@ -339,6 +375,10 @@ class SportEventIdentitySynchronizer
 
     private function startsAt(Model $game): ?CarbonImmutable
     {
+        if ($game instanceof \App\Models\CFB\Game) {
+            return app(CfbEventStart::class)->for($game)?->setTimezone((string) config('app.timezone', 'UTC'));
+        }
+
         if ($game instanceof Game) {
             return MlbGameStart::canonical($game);
         }

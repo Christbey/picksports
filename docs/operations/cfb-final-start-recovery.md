@@ -87,3 +87,9 @@ The subsequent isolated successor reuses the bounded physical recovery-record re
 
 
 The later idempotent-apply repair also rechecks the original preview expiry and primary ownership after retrieving an already-applied receipt. The historical receipt does not waive current admission requirements or authorize rewriting later corrections. A SQLite read-time clock control reproduced the prior acknowledgment gap;50 SQLite and60 binary-log-enabled MySQL recovery/workflow/race contracts passed on the repaired source. See the [idempotent expiry evidence](../../outputs/production-readiness/resumed-idempotent-expiry-repair-state-2026-11-30.json). Complete and hosted acceptance remain separate.
+
+## Canonical Event synchronization after recovery
+
+A version-2 late-final receipt remains retrospective evidence. Canonical Event synchronization validates its hashes, complete current Game and Team identity/result facts, and exact UTC Game carriers before projecting the start. Identical provider polls and final schedule skips retain the recovered Event time and original first-observed receipt. A changed verified summary may reconcile the receipt through the existing producer policy; drift or invalid evidence refuses the transaction.
+
+The Event `starts_at` column retains the existing application-wall timestamp storage convention. Both occurrences of a repeated daylight-saving hour share that wall value; the Game receipt retains the distinct UTC instant. Final synchronization verifies physical Event serialization and revalidates current source facts before acknowledgment. This projection does not register version-2 evidence with the version-1 live/pregame reader.

@@ -1,5 +1,9 @@
 <?php
 
+use App\Actions\ESPN\CFB\SyncGameDetails;
+use App\Actions\ESPN\CFB\SyncPlayerStats;
+use App\Actions\ESPN\CFB\SyncPlays;
+use App\Actions\ESPN\CFB\SyncTeamStats;
 use App\Exceptions\EloAdmissionRefused;
 use App\Models\CalculationRelease;
 use App\Models\CanonicalPrediction;
@@ -681,3 +685,34 @@ it('requires the independently supplied preview hash before operator authorizati
     });
     expect(($this->rows)())->toBe($before)->and(CfbFinalStartRecoveryRecord::count())->toBe(0);
 });
+
+it('retains a recovered linked Event clock after an identical actual summary poll', function (string $timezone, string $date): void {
+    config(['app.timezone' => $timezone]);
+    $this->travelTo(CarbonImmutable::parse('2026-11-02T12:00:00Z'));
+    $this->payload['header']['competitions'][0]['date'] = $date;
+    [$auth, $event, $preview] = recoveryAuthorizedApplyFixture($this);
+    $applied = app(CfbFinalStartRecoveryApply::class)->apply($auth['id'], $auth['record_hash'], 'synthetic-executor', 'Execute reviewed synthetic clocks.');
+    $expected = $preview['changes'][0]['event']['after']['starts_at'];
+    $before = DB::table('sport_events')->where('id', $event->id)->value('starts_at');
+    expect($applied['status'])->toBe('applied')->and($before)->toBe($expected)
+        ->and(CfbGameStart::for($this->game->fresh()))->toBeNull();
+    $receipt = $this->game->fresh()->getRawOriginal('kickoff_observation');
+    $espn = Mockery::mock(EspnService::class);
+    $espn->shouldReceive('getGame')->once()->with('9001')->andReturn($this->payload);
+    $players = Mockery::mock(SyncPlayerStats::class);
+    $players->shouldNotReceive('execute');
+    $teams = Mockery::mock(SyncTeamStats::class);
+    $teams->shouldNotReceive('execute');
+    $plays = Mockery::mock(SyncPlays::class);
+    $plays->shouldReceive('execute')->with('9001')->zeroOrMoreTimes()->andReturn(0);
+    $updated = (new SyncGameDetails($espn, $players, $teams, $plays))->execute('9001');
+    $after = DB::table('sport_events')->where('id', $event->id)->value('starts_at');
+    expect($updated)->not->toBeNull()->and($after)->toBe($expected)
+        ->and($this->game->fresh()->getRawOriginal('kickoff_observation'))->toBe($receipt)
+        ->and(CfbGameStart::for($this->game->fresh()))->toBeNull();
+})->with([
+    'Chicago' => ['America/Chicago', '2026-09-01T12:00:00Z'],
+    'UTC' => ['UTC', '2026-09-01T12:00:00Z'],
+    'first repeated hour' => ['America/Chicago', '2026-11-01T06:30:00Z'],
+    'second repeated hour' => ['America/Chicago', '2026-11-01T07:30:00Z'],
+]);

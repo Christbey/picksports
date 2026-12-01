@@ -41,6 +41,34 @@ export function useWebPushPreferences(
         return copy.buffer;
     }
 
+    async function requireAcknowledgment(
+        response: Response,
+        message: string,
+    ): Promise<void> {
+        if (!response.ok) throw new Error(message);
+        const contentType = response.headers.get('content-type') ?? '';
+        if (
+            !/^application\/(?:[a-z0-9!#$&^_.+-]+\+)?json(?:\s*;|$)/i.test(
+                contentType,
+            )
+        ) {
+            throw new Error(message);
+        }
+        try {
+            const data: unknown = await response.json();
+            if (
+                data === null ||
+                typeof data !== 'object' ||
+                !('ok' in data) ||
+                data.ok !== true
+            ) {
+                throw new Error(message);
+            }
+        } catch {
+            throw new Error(message);
+        }
+    }
+
     async function enableWebPush() {
         webPushBusy.value = true;
         webPushError.value = null;
@@ -110,6 +138,11 @@ export function useWebPushPreferences(
                 throw new Error(message);
             }
 
+            await requireAcknowledgment(
+                response,
+                'Could not save push subscription on the server.',
+            );
+
             webPushHasSubscription.value = true;
             webPushMessage.value =
                 'Push notifications are enabled for this device.';
@@ -139,19 +172,42 @@ export function useWebPushPreferences(
                     await registration.pushManager.getSubscription();
 
                 if (subscription) {
-                    await subscription.unsubscribe();
-                    await fetch(webPushRoutes.subscriptions.destroy.url(), {
-                        method: 'DELETE',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': getCsrfToken(),
-                            Accept: 'application/json',
+                    const response = await fetch(
+                        webPushRoutes.subscriptions.destroy.url(),
+                        {
+                            method: 'DELETE',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': getCsrfToken(),
+                                Accept: 'application/json',
+                            },
+                            body: JSON.stringify({
+                                endpoint: subscription.endpoint,
+                            }),
                         },
-                        body: JSON.stringify({
-                            endpoint: subscription.endpoint,
-                        }),
-                    });
+                    );
+                    await requireAcknowledgment(
+                        response,
+                        'Could not remove push subscription from the server. Please try again.',
+                    );
+                    if (
+                        !(await subscription.unsubscribe()) &&
+                        (await registration.pushManager.getSubscription()) !==
+                            null
+                    ) {
+                        throw new Error(
+                            'Could not remove the browser push subscription. Please try again.',
+                        );
+                    }
+                } else if (webPushHasSubscription.value) {
+                    throw new Error(
+                        'No browser push subscription was found. Server removal could not be confirmed.',
+                    );
                 }
+            } else {
+                throw new Error(
+                    'This browser does not support push notifications.',
+                );
             }
 
             webPushHasSubscription.value = false;

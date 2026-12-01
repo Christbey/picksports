@@ -51,7 +51,7 @@ jobs:
           # Keep the 17 schema-heavy snapshot cases with this shorter native lane.
           - lane: 13
             selection: >-
-              --testsuite="MySQL integration" tests/Integration/MySql/PredictionGeneratorSnapshotBoundaryTest.php tests/Integration/SQLite/RemoteTrainingApiTest.php tests/Integration/SQLite/NflTabularModelIntegrationTest.php tests/Integration/SQLite/NflNumericBundleExtractionCleanupTest.php
+              --testsuite="MySQL integration" tests/Integration/MySql/PredictionGeneratorSnapshotBoundaryTest.php tests/Integration/SQLite/RemoteTrainingApiTest.php tests/Integration/SQLite/NflTabularModelIntegrationTest.php tests/Integration/SQLite/NflNumericBundleExtractionCleanupTest.php tests/Integration/MySql/BillingAdmissionIdentityTest.php
           - lane: 1
             selection: >-
               --testsuite="MySQL integration" tests/Integration/MySql/MlbArtifactCohortSerializationTest.php tests/Integration/MySql/CalculationRecoveryConcurrencyTest.php tests/Integration/MySql/MlbPeriodCaptureInstanceGuardTest.php tests/Integration/MySql/MlbObservedStartIntegrityTest.php tests/Integration/MySql/SettlementSnapshotTest.php tests/Integration/MySql/RestoredProductionMigrationUpgradeTest.php
@@ -66,10 +66,10 @@ jobs:
               --testsuite="MySQL integration" tests/Integration/MySql/MlbExistingArtifactStorageTest.php tests/Integration/MySql/CbbCurrentEpaSourceTest.php tests/Integration/MySql/DatasetP2NativeBoundaryTest.php tests/Integration/MySql/AiDailyCommandAcknowledgementNativeTest.php tests/Integration/MySql/CfbSourceAssessmentSnapshotTest.php tests/Integration/MySql/PublicationEffectCurrentStateTest.php tests/Integration/MySql/SubmissionPageUrlCapacityTest.php tests/Integration/MySql/IndexAuditMetadataTest.php tests/Integration/MySql/AiTelemetryEngineBoundaryTest.php
           - lane: 5
             selection: >-
-              --testsuite="MySQL integration" tests/Integration/MySql/BillingAdmissionIdentityTest.php tests/Integration/MySql/CfbKickoffObservationTest.php tests/Integration/MySql/EloBaselineAdmissionSnapshotTest.php tests/Integration/MySql/BillingFinancialConcurrencyTest.php tests/Integration/MySql/FiniteTokenEpochTest.php tests/Integration/MySql/StripeWebhookSnapshotTest.php tests/Integration/MySql/WnbaEloPublicationSnapshotTest.php tests/Integration/MySql/LegacyEloRolloverMigrationUpgradeTest.php tests/Integration/MySql/EloSqlSessionClockAdmissionTest.php
+              --testsuite="MySQL integration" tests/Integration/MySql/EloBaselineAdmissionSnapshotTest.php tests/Integration/MySql/BillingFinancialConcurrencyTest.php tests/Integration/MySql/FiniteTokenEpochTest.php tests/Integration/MySql/StripeWebhookSnapshotTest.php tests/Integration/MySql/WnbaEloPublicationSnapshotTest.php tests/Integration/MySql/LegacyEloRolloverMigrationUpgradeTest.php tests/Integration/MySql/EloSqlSessionClockAdmissionTest.php
           - lane: 6
             selection: >-
-              --testsuite="MySQL integration" tests/Integration/MySql/GroupMembershipAdmissionConcurrencyTest.php tests/Integration/MySql/DeveloperMeterPersistenceBoundaryTest.php tests/Integration/MySql/MlbTrainingCompletionConcurrencyTest.php tests/Integration/MySql/BillingRecoveryConcurrencyTest.php tests/Integration/MySql/GenericShadowCurrentClassificationTest.php tests/Integration/MySql/ApiIdempotencyConcurrencyTest.php tests/Integration/MySql/PlayerPropGradeSnapshotTest.php tests/Integration/MySql/BasketballLeaderboardPhaseIntegrityTest.php tests/Integration/MySql/CfbPipelineStageGenerationBoundaryTest.php
+              --testsuite="MySQL integration" tests/Integration/MySql/GroupMembershipAdmissionConcurrencyTest.php tests/Integration/MySql/DeveloperMeterPersistenceBoundaryTest.php tests/Integration/MySql/MlbTrainingCompletionConcurrencyTest.php tests/Integration/MySql/BillingRecoveryConcurrencyTest.php tests/Integration/MySql/GenericShadowCurrentClassificationTest.php tests/Integration/MySql/ApiIdempotencyConcurrencyTest.php tests/Integration/MySql/PlayerPropGradeSnapshotTest.php tests/Integration/MySql/BasketballLeaderboardPhaseIntegrityTest.php tests/Integration/MySql/CfbPipelineStageGenerationBoundaryTest.php tests/Integration/MySql/CfbKickoffObservationTest.php
           - lane: 7
             selection: >-
               --testsuite="MySQL integration" tests/Integration/MySql/MlbExistingArtifactSelectionTest.php tests/Integration/MySql/CfbClosingEvidenceCurrentStateTest.php tests/Integration/MySql/MlbCompactMetadataCurrentStateTest.php tests/Integration/MySql/LegacyProbabilityPrecisionTest.php tests/Integration/MySql/BillingEffectiveEntitlementCurrentStateTest.php tests/Integration/MySql/PublicationSnapshotConcurrencyTest.php tests/Integration/MySql/CandidateCorrectionMigrationUpgradeTest.php
@@ -504,18 +504,229 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - shard: 1
-            lane: 5
-          - shard: 2
-            lane: 6
-          - shard: 3
-            lane: 7
-          - shard: 4
-            lane: 8
-          - shard: 5
-            lane: 9
-          - shard: 6
-            lane: 10
+          - lane: 5
+            selection: >-
+              --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop
+              tests/Integration/SQLite/BillingAccountDeletionTest.php
+              tests/Integration/SQLite/BillingEffectiveEntitlementTest.php
+              tests/Integration/SQLite/BillingFinancialOperationsTest.php
+              tests/Integration/SQLite/BillingLocalManagementTest.php
+              tests/Integration/SQLite/BillingNewAccountDefaultProvenanceTest.php
+              tests/Integration/SQLite/CBB/CalculateEloTest.php
+              tests/Integration/SQLite/CBB/CbbCanonicalCutoverTest.php
+              tests/Integration/SQLite/CBB/CbbManagedCurrentSeasonCallerTest.php
+              tests/Integration/SQLite/CBB/CbbPreparedPredictionBoundaryTest.php
+              tests/Integration/SQLite/CBB/CbbSeasonInitializerAdmissionBoundaryTest.php
+              tests/Integration/SQLite/CBB/GeneratePredictionTest.php
+              tests/Integration/SQLite/CBB/PredictionRestDaysStorageTest.php
+              tests/Integration/SQLite/CBB/SeasonInputsTest.php
+              tests/Integration/SQLite/CBB/SeasonReadinessTest.php
+              tests/Integration/SQLite/CBB/SeasonRostersTest.php
+              tests/Integration/SQLite/CBB/SpreadAndMarketEvidenceTest.php
+              tests/Integration/SQLite/CFB/AdaptiveCalibrationStorageAtomicityTest.php
+              tests/Integration/SQLite/CFB/CfbCanonicalFeatureCoverageTest.php
+              tests/Integration/SQLite/CFB/CfbEarlySeasonSafeguardsTest.php
+              tests/Integration/SQLite/CFB/CfbPipelineStageGenerationBoundaryTest.php
+              tests/Integration/SQLite/CFB/CfbPlayerEvidenceServiceTest.php
+              tests/Integration/SQLite/CFB/CfbPointInTimeEloTest.php
+              tests/Integration/SQLite/CFB/CfbWeatherEvidenceTest.php
+              tests/Integration/SQLite/CFB/FpiBatchPersistenceBoundaryTest.php
+              tests/Integration/SQLite/CFB/FpiSeasonAcquisitionBoundaryTest.php
+              tests/Integration/SQLite/CFB/FpiSourceInventoryBudgetTest.php
+              tests/Integration/SQLite/CFB/FpiStorageDomainTest.php
+              tests/Integration/SQLite/CFB/GeneratePredictionPriorSeasonEloTest.php
+              tests/Integration/SQLite/CFB/GenericShadowPersistenceBoundaryTest.php
+              tests/Integration/SQLite/CFB/ImportFpiAtomicAdmissionTest.php
+              tests/Integration/SQLite/CFB/ImportFpiRequiredDataTest.php
+              tests/Integration/SQLite/CFB/MoneylineCalibrationTest.php
+              tests/Integration/SQLite/CalculationReleaseApprovalDefinitionBoundaryTest.php
+          - lane: 6
+            selection: >-
+              --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop
+              tests/Integration/SQLite/CalculationReleaseClosedClockMutationTest.php
+              tests/Integration/SQLite/CalculationReleaseDraftRegistrationTest.php
+              tests/Integration/SQLite/CalculationReleaseFoldBoundaryTest.php
+              tests/Integration/SQLite/CalculationReleaseMlApprovalCompatibilityTest.php
+              tests/Integration/SQLite/CalculationReleaseTransactionBoundaryTest.php
+              tests/Integration/SQLite/CalculationReleaseUtcConsumerTest.php
+              tests/Integration/SQLite/CalculationReleaseUtcMigrationTest.php
+              tests/Integration/SQLite/CalculationReleaseUtcPrecisionTest.php
+              tests/Integration/SQLite/CanonicalPeriodFeatureRetirementTest.php
+              tests/Integration/SQLite/CanonicalReleaseBindingRegistrationTest.php
+              tests/Integration/SQLite/CbbEpaConnectionBoundaryTest.php
+              tests/Integration/SQLite/CfbAuthorizedProfileWritersTest.php
+              tests/Integration/SQLite/CfbClockRecoveryRebuildFlowTest.php
+              tests/Integration/SQLite/CfbCurrentReleaseAuthorityTest.php
+              tests/Integration/SQLite/CfbCurrentReleaseUtcBoundaryTest.php
+              tests/Integration/SQLite/CfbDefaultReleaseWritersTest.php
+              tests/Integration/SQLite/CfbDetailsReceiptProducerTest.php
+              tests/Integration/SQLite/CfbEloAncestorClockBoundaryTest.php
+              tests/Integration/SQLite/CfbEloConfigurationBoundaryTest.php
+              tests/Integration/SQLite/CfbEloContextResolverTest.php
+              tests/Integration/SQLite/CfbEloObservationClockTest.php
+              tests/Integration/SQLite/CfbEloOwnedCaptureBoundaryTest.php
+              tests/Integration/SQLite/CfbEloPersistenceCohortTest.php
+              tests/Integration/SQLite/CfbEloRecoveryPersistenceBoundaryTest.php
+              tests/Integration/SQLite/CfbFinalStartRecoveryPlannerTest.php
+              tests/Integration/SQLite/CfbIdempotentApplyExpiryTest.php
+              tests/Integration/SQLite/CfbInputCaptureCleanupBoundaryTest.php
+              tests/Integration/SQLite/CfbLegacyReleaseBarrierTest.php
+              tests/Integration/SQLite/CfbMetricProspectiveCapacityTest.php
+              tests/Integration/SQLite/CfbMetricSourceCapacityTest.php
+              tests/Integration/SQLite/CfbMetricWriterAuthorityTest.php
+              tests/Integration/SQLite/CfbProducerExistingFinalGuardsTest.php
+              tests/Integration/SQLite/CfbProfileCaptureRoutingTest.php
+              tests/Integration/SQLite/CfbProfileDefaultConservationTest.php
+              tests/Integration/SQLite/CfbProfileLegacyPreviewTest.php
+          - lane: 7
+            selection: >-
+              --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop
+              tests/Integration/SQLite/BillingDurableRecoveryTest.php
+              tests/Integration/SQLite/CfbProfilePointInTimeEloTest.php
+              tests/Integration/SQLite/CfbProfileSnapshotRoutingTest.php
+              tests/Integration/SQLite/CfbProspectiveConsumerRoutingTest.php
+              tests/Integration/SQLite/CfbProspectiveMetricsVersionTest.php
+              tests/Integration/SQLite/CfbProspectiveRegistrationTest.php
+              tests/Integration/SQLite/CfbProspectiveReleaseApprovalTest.php
+              tests/Integration/SQLite/CfbProviderWriteCoordinationTest.php
+              tests/Integration/SQLite/CfbRebuildConfigurationBoundaryTest.php
+              tests/Integration/SQLite/CfbRecoveryAuthorizationAcknowledgementTest.php
+              tests/Integration/SQLite/CfbRecoveryAuthorizationExpiryTest.php
+              tests/Integration/SQLite/CfbRecoveryPopulatedUpgradeTest.php
+              tests/Integration/SQLite/CfbRecoveryReleaseAuthorityTest.php
+              tests/Integration/SQLite/CfbRecoverySnapshotCompatibilityTest.php
+              tests/Integration/SQLite/CfbReleaseReadStoreTest.php
+              tests/Integration/SQLite/CfbSourceWorldAdmissionTest.php
+              tests/Integration/SQLite/CfbUnrecordedCaptureBoundaryTest.php
+              tests/Integration/SQLite/CfbUnrecordedPredecessorBoundaryTest.php
+              tests/Integration/SQLite/CheckoutConfirmedWebhookRoleTest.php
+              tests/Integration/SQLite/DepthChartLinkPersistenceBoundaryTest.php
+              tests/Integration/SQLite/DepthChartLinkRetainedBoundaryTest.php
+              tests/Integration/SQLite/DepthShadowTwoArtifactCapacityBoundaryTest.php
+              tests/Integration/SQLite/ESPN/NflMetadataNeutralPropagationTest.php
+              tests/Integration/SQLite/EloBaselineAdmissionTest.php
+              tests/Integration/SQLite/EloBaselineFinalHydrationBoundaryTest.php
+              tests/Integration/SQLite/EloBaselineFinalSourceBoundaryTest.php
+              tests/Integration/SQLite/EloConcreteAdapterBoundaryTest.php
+              tests/Integration/SQLite/EloCoordinatedWriterTest.php
+              tests/Integration/SQLite/EloForecastInputAdmissionTest.php
+              tests/Integration/SQLite/EloImportedClockAdmissionTest.php
+              tests/Integration/SQLite/EloIntegrityTest.php
+              tests/Integration/SQLite/EloManagedPersistenceBoundaryTest.php
+              tests/Integration/SQLite/EloManagedSnapshotIdentityTest.php
+              tests/Integration/SQLite/EloObservationAdmissionTest.php
+              tests/Integration/SQLite/EloOwnedTargetIdentityTest.php
+              tests/Integration/SQLite/EloPersistenceDisconnectedOwnerBoundaryTest.php
+          - lane: 8
+            selection: >-
+              --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop
+              tests/Integration/SQLite/CFB/CfbClosingMarketEvidenceTest.php
+              tests/Integration/SQLite/EloSeasonRolloverTest.php
+              tests/Integration/SQLite/EloTransitiveDependencyTest.php
+              tests/Integration/SQLite/GenericMlbInferenceAuthorityBoundaryTest.php
+              tests/Integration/SQLite/LegacyCanceledSubscriptionWebhookTest.php
+              tests/Integration/SQLite/LegacyEloAtomicityBoundaryTest.php
+              tests/Integration/SQLite/LegacyEloCalendarIdentityBoundaryTest.php
+              tests/Integration/SQLite/LegacyEloCancelledWriteBoundaryTest.php
+              tests/Integration/SQLite/LegacyEloChronologyCorrectionBoundaryTest.php
+              tests/Integration/SQLite/LegacyEloPostseasonRepresentationTest.php
+              tests/Integration/SQLite/LegacyEloRolloverBoundaryTest.php
+              tests/Integration/SQLite/LegacyEloRolloverReceiptBoundaryTest.php
+              tests/Integration/SQLite/LegacyEmptyHistoryPredecessorAdmissionTest.php
+              tests/Integration/SQLite/LegacyFirstAdmissionAvailabilityTest.php
+              tests/Integration/SQLite/LegacyFirstAdmissionOwnedDepthTest.php
+              tests/Integration/SQLite/LegacyFirstAdmissionSourceCallbackTest.php
+              tests/Integration/SQLite/LegacyMlbEloAtomicityBoundaryTest.php
+              tests/Integration/SQLite/LegacyMlbEmptyHistoryPredecessorAdmissionTest.php
+              tests/Integration/SQLite/LegacyMlbPitcherOnlyPredecessorAdmissionTest.php
+              tests/Integration/SQLite/LegacyMlbRegressionCapacityBoundaryTest.php
+              tests/Integration/SQLite/LegacyPregamePeriodRetirementTest.php
+              tests/Integration/SQLite/LegacyPregameRetirementMlbShadowTest.php
+              tests/Integration/SQLite/MLB/BackfillHistoricalPredictionsCommandTest.php
+              tests/Integration/SQLite/MLB/CalculateEloTest.php
+              tests/Integration/SQLite/MLB/CanonicalPredictionLifecycleTest.php
+              tests/Integration/SQLite/MLB/GeneratePredictionTest.php
+              tests/Integration/SQLite/MLB/HistoricalTrainingCommandsTest.php
+              tests/Integration/SQLite/MLB/MlbBackendSafetyTest.php
+              tests/Integration/SQLite/MLB/MlbCanonicalCutoverTest.php
+              tests/Integration/SQLite/MLB/MlbPredictionCalculationSoundnessTest.php
+              tests/Integration/SQLite/MLB/RefreshProbablePitchersCommandTest.php
+              tests/Integration/SQLite/MlbArchiveReportOwnershipBoundaryTest.php
+              tests/Integration/SQLite/MlbArtifactTimingAdmissionTest.php
+              tests/Integration/SQLite/MlbExistingArtifactSelectionBoundaryTest.php
+              tests/Integration/SQLite/MlbFirstAdmissionCompatibilityTest.php
+              tests/Integration/SQLite/MlbInningSignalsTest.php
+          - lane: 9
+            selection: >-
+              --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop
+              tests/Integration/SQLite/MlbLegacyCumulativeSourceBudgetTest.php
+              tests/Integration/SQLite/MlbModelRunAdmissionGuardTest.php
+              tests/Integration/SQLite/MlbObservedPeriodCaptureContractTest.php
+              tests/Integration/SQLite/MlbPeriodCaptureMutationBoundaryTest.php
+              tests/Integration/SQLite/MlbPeriodMaterializationBoundaryTest.php
+              tests/Integration/SQLite/MlbPeriodRegistrationPartialBoundaryTest.php
+              tests/Integration/SQLite/MlbSelectedEloHistoryTest.php
+              tests/Integration/SQLite/MlbSharedMetadataAdmissionTest.php
+              tests/Integration/SQLite/MlbTabularModelIntegrationTest.php
+              tests/Integration/SQLite/MlbTabularSourceFenceTest.php
+              tests/Integration/SQLite/MlbTrainingCompletionIntegrityTest.php
+              tests/Integration/SQLite/NBA/CalculateEloTest.php
+              tests/Integration/SQLite/NBA/CanonicalPredictionLifecycleTest.php
+              tests/Integration/SQLite/NBA/CompletedPlayoffSeriesVisibilityTest.php
+              tests/Integration/SQLite/NBA/GeneratePredictionTest.php
+              tests/Integration/SQLite/NBA/TotalInputIntegrityTest.php
+              tests/Integration/SQLite/NBA/TotalSampleReliabilityTest.php
+              tests/Integration/SQLite/NFL/NflBaselineIntegrityFixTest.php
+              tests/Integration/SQLite/NFL/NflCanonicalMarketLifecycleTest.php
+              tests/Integration/SQLite/NflNullableClockFirstAdmissionCompatibilityTest.php
+              tests/Integration/SQLite/NflNumericBundleExtractionCleanupTest.php
+              tests/Integration/SQLite/NflNumericBundleTest.php
+              tests/Integration/SQLite/NflTabularModelIntegrationTest.php
+              tests/Integration/SQLite/PostimageTransferBoundaryTest.php
+              tests/Integration/SQLite/PredictionGeneratorSnapshotBoundaryTest.php
+              tests/Integration/SQLite/Predictions/CalculationRunRecoveryTest.php
+              tests/Integration/SQLite/Predictions/CanonicalCollegeBasketballLifecycleTest.php
+              tests/Integration/SQLite/Predictions/CanonicalFootballLifecycleTest.php
+              tests/Integration/SQLite/Predictions/NflPreparedPredictionPersistenceBoundaryTest.php
+              tests/Integration/SQLite/Predictions/PredictionCalculationLifecycleTest.php
+              tests/Integration/SQLite/Predictions/PredictionCommitManagerReplacementTest.php
+              tests/Integration/SQLite/Predictions/PredictionConnectionIncarnationTest.php
+              tests/Integration/SQLite/Predictions/PredictionNestedGuardRetirementBoundaryTest.php
+              tests/Integration/SQLite/Predictions/PredictionOwnedCommitFailureTest.php
+              tests/Integration/SQLite/Predictions/PredictionPersistenceCommittingBoundaryTest.php
+          - lane: 10
+            selection: >-
+              --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop
+              tests/Integration/SQLite/Predictions/PredictionPersistencePdoReplacementTest.php
+              tests/Integration/SQLite/Predictions/PreparedPredictionPersistenceBoundaryTest.php
+              tests/Integration/SQLite/ProfileUpdateTest.php
+              tests/Integration/SQLite/RegistryCacheWriterBoundaryTest.php
+              tests/Integration/SQLite/RegistryDatasetAllocationTest.php
+              tests/Integration/SQLite/RegistryDatasetBoundaryTest.php
+              tests/Integration/SQLite/RemoteTrainingApiTest.php
+              tests/Integration/SQLite/SeasonAffiliationOwningTest.php
+              tests/Integration/SQLite/SeasonAffiliationPersistenceBoundaryTest.php
+              tests/Integration/SQLite/ShadowOutputCohortBoundaryTest.php
+              tests/Integration/SQLite/SnapshotDepthShadowCohortBoundaryTest.php
+              tests/Integration/SQLite/Sports/BasketballCalculationRegressionTest.php
+              tests/Integration/SQLite/Sports/BasketballNeutralCandidateTest.php
+              tests/Integration/SQLite/Sports/BasketballNeutralPredictionTest.php
+              tests/Integration/SQLite/Sports/SharedEloPreviewParityTest.php
+              tests/Integration/SQLite/StripeWebhookIntegrityEvidenceTest.php
+              tests/Integration/SQLite/WCBB/CalculateEloTest.php
+              tests/Integration/SQLite/WCBB/GeneratePredictionTest.php
+              tests/Integration/SQLite/WCBB/GeneratePredictionsCommandTest.php
+              tests/Integration/SQLite/WCBB/TeamMetricAdmissionTest.php
+              tests/Integration/SQLite/WCBB/WcbbCanonicalCutoverTest.php
+              tests/Integration/SQLite/WCBB/WcbbFrozenMetricSourceTest.php
+              tests/Integration/SQLite/WCBB/WcbbMetricPolicyCompatibilityTest.php
+              tests/Integration/SQLite/WNBA/CanonicalPredictionLifecycleTest.php
+              tests/Integration/SQLite/WNBA/GeneratePredictionPregameStatusTest.php
+              tests/Integration/SQLite/WNBA/HistoricalEloReplayIntegrityTest.php
+              tests/Integration/SQLite/WNBA/WnbaCanonicalCutoverTest.php
+              tests/Integration/SQLite/WeeklyTrainingRecoveryTest.php
+              tests/Integration/SQLite/WnbaCfbEloPersistenceBoundaryTest.php
+              tests/Integration/SQLite/WnbaManagedEloLifecycleTest.php
     env:
       XDEBUG_MODE: 'off'
 
@@ -575,12 +786,12 @@ jobs:
         run: npm run build
 
       - name: Record shard test discovery
-        run: php vendor/bin/pest --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop --shard=${{ matrix.shard }}/6 --list-tests-xml=storage/framework/testing/planned-${{ matrix.lane }}.xml
+        run: php vendor/bin/pest ${{ matrix.selection }} --list-tests-xml=storage/framework/testing/planned-${{ matrix.lane }}.xml
 
       - name: Tests
         env:
           PICKSPORTS_PHP_CI_EVENTS: storage/framework/testing/events-${{ matrix.lane }}.jsonl
-        run: composer test:ci -- --bootstrap=scripts/php-ci-bootstrap.php --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop --shard=${{ matrix.shard }}/6 --log-junit=storage/framework/testing/junit-${{ matrix.lane }}.xml --profile
+        run: composer test:ci -- --bootstrap=scripts/php-ci-bootstrap.php ${{ matrix.selection }} --log-junit=storage/framework/testing/junit-${{ matrix.lane }}.xml --profile
 
       - name: Upload PHP test results
         if: always()

@@ -150,6 +150,42 @@ function ensureWebAuthnSupport(): void {
     }
 }
 
+async function responseObject(
+    response: Response,
+): Promise<Record<string, unknown>> {
+    const contentType = response.headers.get('content-type') ?? '';
+    if (
+        response.ok &&
+        !/^application\/(?:[a-z0-9!#$&^_.+-]+\+)?json(?:\s*;|$)/i.test(
+            contentType,
+        )
+    ) {
+        throw new Error(
+            'Unexpected response from the passkey service. Refresh the page and check before trying again.',
+        );
+    }
+    let value: unknown;
+    try {
+        value = await response.json();
+    } catch {
+        if (response.ok) {
+            throw new Error(
+                'Invalid response from the passkey service. Refresh the page and check before trying again.',
+            );
+        }
+        return {};
+    }
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+        if (response.ok) {
+            throw new Error(
+                'Invalid response from the passkey service. Refresh the page and check before trying again.',
+            );
+        }
+        return {};
+    }
+    return value as Record<string, unknown>;
+}
+
 async function postJson<T>(
     url: string,
     payload: Record<string, unknown> = {},
@@ -164,10 +200,7 @@ async function postJson<T>(
             body: JSON.stringify(payload),
         });
 
-        const json = (await response.json().catch(() => ({}))) as Record<
-            string,
-            unknown
-        >;
+        const json = await responseObject(response);
 
         if (response.ok) {
             return json as T;
@@ -205,12 +238,14 @@ async function deleteJson(url: string): Promise<void> {
             headers: requestHeaders(),
         });
 
-        const json = (await response.json().catch(() => ({}))) as Record<
-            string,
-            unknown
-        >;
+        const json = await responseObject(response);
 
         if (response.ok) {
+            if (typeof json.message !== 'string' || !json.message.trim()) {
+                throw new Error(
+                    'Invalid response from the passkey service. Refresh the page and check before trying again.',
+                );
+            }
             return;
         }
 
@@ -335,7 +370,18 @@ export async function registerPasskey(
         transports: response.getTransports?.() ?? [],
     };
 
-    await postJson('/passkeys/registration/verify', payload);
+    const saved = await postJson<{ passkey?: PasskeySummary }>(
+        '/passkeys/registration/verify',
+        payload,
+    );
+    if (
+        !Number.isSafeInteger(saved.passkey?.id) ||
+        (saved.passkey?.id ?? 0) <= 0
+    ) {
+        throw new Error(
+            'Invalid response from the passkey service. Refresh the page and check before trying again.',
+        );
+    }
 }
 
 export async function signInWithPasskey(email?: string): Promise<void> {
@@ -439,7 +485,12 @@ async function signInWithPasskeyAttempt(
         throw error;
     }
 
-    window.location.assign(verify.redirect ?? '/dashboard');
+    if (typeof verify.redirect !== 'string' || !verify.redirect.trim()) {
+        throw new Error(
+            'Invalid response from the passkey service. Refresh the page and check before trying again.',
+        );
+    }
+    window.location.assign(verify.redirect);
 }
 
 export function passkeyNameOrFallback(

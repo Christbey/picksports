@@ -4,11 +4,13 @@ namespace App\Http\Resources\Api\V2;
 
 use App\Models\CanonicalPrediction;
 use App\Models\CFB\Game;
+use App\Models\User;
 use App\Services\Api\V2\CanonicalPredictionPresentationData;
 use App\Services\Api\V2\NflSnapshotTeamRatings;
 use App\Services\Api\V2\SportContext;
 use App\Services\MLB\MlbRecommendationPresentation;
 use App\Services\Predictions\LivePredictionStore;
+use App\Support\PredictionFieldAccess;
 use App\Support\Sports\GameDateTimePresenter;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
@@ -38,6 +40,11 @@ class CanonicalSportPredictionResource extends JsonResource
 
     private function predictionPayload(Request $request): array
     {
+        $user = $request->user();
+        $access = app(PredictionFieldAccess::class);
+        $homeRatingAllowed = $user instanceof User && $access->canViewField($user, 'home_elo');
+        $awayRatingAllowed = $user instanceof User && $access->canViewField($user, 'away_elo');
+
         /** @var CanonicalPrediction $prediction */
         $prediction = $this->resource;
         $presentation = $this->presentation instanceof \Closure ? ($this->presentation)() : $this->presentation;
@@ -120,10 +127,10 @@ class CanonicalSportPredictionResource extends JsonResource
             'period_insights' => [],
             'cfb_signal_context' => null,
             ...($prediction->sport === 'cfb' ? ['scoring_model' => $this->cfbScoringModel($prediction)] : []),
-            'home_elo' => $ratings['home'],
-            'away_elo' => $ratings['away'],
-            'home_team_elo' => $ratings['home'],
-            'away_team_elo' => $ratings['away'],
+            'home_elo' => $homeRatingAllowed ? $ratings['home'] : null,
+            'away_elo' => $awayRatingAllowed ? $ratings['away'] : null,
+            'home_team_elo' => $homeRatingAllowed ? $ratings['home'] : null,
+            'away_team_elo' => $awayRatingAllowed ? $ratings['away'] : null,
             'home_pitcher_elo' => null,
             'away_pitcher_elo' => null,
             'home_combined_elo' => null,

@@ -55,6 +55,14 @@ Sport entitlement and resource
 ownership checks still apply after authentication. Developer credentials use the
 separate sandbox guard; they do not grant application API access.
 
+Prediction-time home and away ELO ratings also honor their corresponding field
+permissions through the shared `PredictionFieldAccess` service. Product API and
+sport access alone do not grant these fields. Withheld rating keys remain present
+with `null`, including team, pitcher, and combined aliases, canonical NFL snapshot
+aliases, and MLB `period_insights[*].starter_context.home_rating` / `away_rating`.
+This projection does not change stored predictions, snapshots, or prepared period
+data. The shared service retains its configured enforcement and bypass behavior.
+
 Send `Accept: application/json`; send `Content-Type: application/json` for JSON
 bodies. Browser session mutations require CSRF state: the shared client reads
 `XSRF-TOKEN` into `X-XSRF-TOKEN`, falls back to the page's CSRF meta token, or

@@ -3,10 +3,12 @@
 namespace App\Http\Resources\Api\V2;
 
 use App\Models\PredictionFeatureSnapshot;
+use App\Models\User;
 use App\Services\Api\V2\SportContext;
 use App\Services\Api\V2\SportPredictionPresentationData;
 use App\Services\MLB\MlbRecommendationPresentation;
 use App\Support\MLB\MlbGamePhase;
+use App\Support\PredictionFieldAccess;
 use App\Support\Sports\GameDateTimePresenter;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
@@ -31,6 +33,11 @@ class SportPredictionResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $user = $request->user();
+        $access = app(PredictionFieldAccess::class);
+        $homeRatingAllowed = $user instanceof User && $access->canViewField($user, 'home_elo');
+        $awayRatingAllowed = $user instanceof User && $access->canViewField($user, 'away_elo');
+
         return [
             'id' => $this->attribute('id'),
             'sport' => $this->context->slug,
@@ -63,16 +70,16 @@ class SportPredictionResource extends JsonResource
                     && in_array($this->gameAttribute('status'), ['STATUS_SCHEDULED', 'STATUS_DELAYED'], true)
                     && $this->nflKickoff()?->isFuture(),
             ],
-            'period_insights' => $this->context->slug === 'mlb' ? $this->presentation->periodInsights : [],
+            'period_insights' => $this->periodInsights($homeRatingAllowed, $awayRatingAllowed),
             'cfb_signal_context' => $this->cfbSignalContext(),
-            'home_elo' => $this->floatAttribute('home_elo'),
-            'away_elo' => $this->floatAttribute('away_elo'),
-            'home_team_elo' => $this->floatAttribute('home_team_elo'),
-            'away_team_elo' => $this->floatAttribute('away_team_elo'),
-            'home_pitcher_elo' => $this->floatAttribute('home_pitcher_elo'),
-            'away_pitcher_elo' => $this->floatAttribute('away_pitcher_elo'),
-            'home_combined_elo' => $this->floatAttribute('home_combined_elo'),
-            'away_combined_elo' => $this->floatAttribute('away_combined_elo'),
+            'home_elo' => $homeRatingAllowed ? $this->floatAttribute('home_elo') : null,
+            'away_elo' => $awayRatingAllowed ? $this->floatAttribute('away_elo') : null,
+            'home_team_elo' => $homeRatingAllowed ? $this->floatAttribute('home_team_elo') : null,
+            'away_team_elo' => $awayRatingAllowed ? $this->floatAttribute('away_team_elo') : null,
+            'home_pitcher_elo' => $homeRatingAllowed ? $this->floatAttribute('home_pitcher_elo') : null,
+            'away_pitcher_elo' => $awayRatingAllowed ? $this->floatAttribute('away_pitcher_elo') : null,
+            'home_combined_elo' => $homeRatingAllowed ? $this->floatAttribute('home_combined_elo') : null,
+            'away_combined_elo' => $awayRatingAllowed ? $this->floatAttribute('away_combined_elo') : null,
             'actual_spread' => $this->floatAttribute('actual_spread'),
             'actual_total' => $this->floatAttribute('actual_total'),
             'spread_error' => $this->floatAttribute('spread_error'),
@@ -96,6 +103,28 @@ class SportPredictionResource extends JsonResource
             'created_at' => $this->serializeDateValue($this->attribute('created_at')),
             'updated_at' => $this->serializeDateValue($this->attribute('updated_at')),
         ];
+    }
+
+    /** @return array<int|string, mixed> */
+    private function periodInsights(bool $homeRatingAllowed, bool $awayRatingAllowed): array
+    {
+        if ($this->context->slug !== 'mlb') {
+            return [];
+        }
+
+        $insights = $this->presentation->periodInsights;
+        foreach ($insights as $index => $insight) {
+            if (! is_array($insight) || ! is_array($insight['starter_context'] ?? null)) {
+                continue;
+            }
+            foreach (['home_rating' => $homeRatingAllowed, 'away_rating' => $awayRatingAllowed] as $key => $allowed) {
+                if (! $allowed && array_key_exists($key, $insight['starter_context'])) {
+                    $insights[$index]['starter_context'][$key] = null;
+                }
+            }
+        }
+
+        return $insights;
     }
 
     /**

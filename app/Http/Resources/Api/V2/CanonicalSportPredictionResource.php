@@ -7,6 +7,7 @@ use App\Models\CFB\Game;
 use App\Models\User;
 use App\Services\Api\V2\CanonicalPredictionPresentationData;
 use App\Services\Api\V2\NflSnapshotTeamRatings;
+use App\Services\Api\V2\PredictionPayloadFieldAccess;
 use App\Services\Api\V2\SportContext;
 use App\Services\MLB\MlbRecommendationPresentation;
 use App\Services\Predictions\LivePredictionStore;
@@ -69,7 +70,7 @@ class CanonicalSportPredictionResource extends JsonResource
             $live = LivePredictionStore::EMPTY_FIELDS;
         }
 
-        return [
+        $payload = [
             'id' => $prediction->public_id,
             'sport' => $prediction->sport,
             'spread_convention' => 'home_handicap',
@@ -177,6 +178,8 @@ class CanonicalSportPredictionResource extends JsonResource
             'created_at' => $prediction->created_at?->toIso8601String(),
             'updated_at' => $prediction->updated_at?->toIso8601String(),
         ];
+
+        return app(PredictionPayloadFieldAccess::class)->filter($payload, $request);
     }
 
     private function cfbScoringModel(CanonicalPrediction $prediction): ?array

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Resources\Api\V2\CanonicalSportPredictionResource;
 use App\Http\Resources\Api\V2\SportPredictionResource;
 use App\Models\CanonicalPrediction;
 use App\Models\CBB\Game as FieldGatingCbbGame;
@@ -28,6 +29,8 @@ use App\Models\WNBA\Game as FieldGatingWnbaGame;
 use App\Models\WNBA\Prediction as FieldGatingWnbaPrediction;
 use App\Models\WNBA\Team as FieldGatingWnbaTeam;
 use App\Services\Admin\TierPermissionSyncService;
+use App\Services\Api\V2\CanonicalPredictionPresentationData;
+use App\Services\Api\V2\PredictionPayloadFieldAccess;
 use App\Services\Api\V2\SportContextResolver;
 use App\Services\Api\V2\SportPredictionPresentationData;
 use App\Support\PredictionDataPermissions;
@@ -381,3 +384,238 @@ it('filters prepared MLB starter rating aliases per request without mutating sha
     }
     expect($presentation->periodInsights)->toBe($insights);
 })->with('v2PredictionRatingProfiles');
+
+dataset('v2PredictionCoreProfiles', [
+    'no-core-fields' => ['core-none', [], false, false, false],
+    'spread-only' => ['core-spread', ['spread'], true, false, false],
+    'probability-only' => ['core-probability', ['win_probability'], false, true, false],
+    'confidence-only' => ['core-confidence', ['confidence_score'], false, false, true],
+    'all-core-fields' => ['core-all', ['spread', 'win_probability', 'confidence_score'], true, true, true],
+]);
+
+it('enforces custom tier core field grants across legacy prediction reads', function (
+    string $slug, string $teamModel, string $gameModel, string $predictionModel,
+    string $profile, array $dataPermissions, bool $spreadAllowed, bool $probabilityAllowed, bool $confidenceAllowed,
+) {
+    v2PredictionFieldGatingActingAsProfile($profile, $dataPermissions);
+    config()->set("prediction_lifecycle.canonical_reads.{$slug}", false);
+    [$game, $prediction] = v2PredictionFieldGatingCreateGamePrediction($teamModel, $gameModel, $predictionModel);
+    $before = $prediction->fresh()->getRawOriginal();
+    foreach ([
+        "/api/v2/sports/{$slug}/predictions?season=2026",
+        "/api/v2/sports/{$slug}/predictions/{$prediction->id}",
+        "/api/v2/sports/{$slug}/games/{$game->id}/prediction",
+    ] as $uri) {
+        $payload = $this->getJson($uri)->assertOk()->json('data');
+        if (array_is_list($payload)) {
+            expect($payload)->toHaveCount(1);
+            $payload = $payload[0];
+        }
+        v2PredictionFieldGatingAssertCore($payload, $spreadAllowed, $probabilityAllowed, $confidenceAllowed,
+            ['predicted_spread' => -3.5, 'predicted_total' => 217.5, 'home_win_probability' => 0.642, 'away_win_probability' => 0.358, 'win_probability' => 0.642, 'confidence_score' => 71.25]);
+    }
+    expect($prediction->fresh()->getRawOriginal())->toBe($before);
+})->with('v2PredictionFieldGatingSports')->with('v2PredictionCoreProfiles');
+
+function v2PredictionFieldGatingAssertCore(array $payload, bool $spread, bool $probability, bool $confidence, array $expected): void
+{
+    foreach (['predicted_spread' => $spread, 'predicted_total' => $spread,
+        'home_win_probability' => $probability, 'away_win_probability' => $probability,
+        'win_probability' => $probability, 'confidence_score' => $confidence] as $key => $allowed) {
+        expect($payload)->toHaveKey($key);
+        if ($allowed) {
+            expect((float) $payload[$key])->toBe((float) $expected[$key]);
+        } else {
+            expect($payload[$key])->toBeNull();
+        }
+        if ($key !== 'win_probability') {
+            expect($payload['projection'])->toHaveKey($key)
+                ->and($payload['projection'][$key])->toBe($payload[$key]);
+        }
+    }
+}
+
+it('enforces custom tier core grants on every canonical prediction read shape', function (
+    string $profile,
+    array $dataPermissions,
+    bool $spreadAllowed,
+    bool $probabilityAllowed,
+    bool $confidenceAllowed,
+) {
+    v2PredictionFieldGatingActingAsProfile($profile, $dataPermissions);
+    config([
+        'prediction_lifecycle.canonical_reads.nfl' => true,
+        'prediction_lifecycle.canonical_pipeline.nfl' => true,
+    ]);
+    $event = SportEvent::factory()->create(['sport' => 'nfl', 'season' => 2026, 'starts_at' => now()->addDay()]);
+    $game = FieldGatingNflGame::factory()->create([
+        'sport_event_id' => $event->id,
+        'season' => 2026,
+        'home_team_id' => FieldGatingNflTeam::factory(),
+        'away_team_id' => FieldGatingNflTeam::factory(),
+        'status' => 'STATUS_SCHEDULED',
+        'game_date' => now()->addDay()->utc()->toDateString(),
+        'game_time' => now()->addDay()->utc()->toTimeString(),
+    ]);
+    $run = CanonicalReadFixture::run($event->fresh(), [
+        'home' => ['team_id' => $game->home_team_id, 'elo' => 1625],
+        'away' => ['team_id' => $game->away_team_id, 'elo' => 1590],
+    ]);
+    $prediction = CanonicalPrediction::factory()->create([
+        'sport' => 'nfl', 'sport_event_id' => $event->id,
+        'calculation_run_id' => $run->id, 'output_hash' => $run->output_hash,
+        'generated_at' => $run->inputSnapshot->captured_at,
+        'phase' => 'pregame', 'publication_state' => 'draft', 'published_at' => null,
+        'detail_source' => null, 'detail_sport' => null, 'detail_id' => null,
+    ]);
+    PredictionMarket::factory()->create(['prediction_id' => $prediction->id, 'selection' => 'home', 'probability' => 0.65, 'confidence_score' => 72.5]);
+    PredictionMarket::factory()->create(['prediction_id' => $prediction->id, 'market_type' => 'spread', 'selection' => 'home', 'projected_line' => -3.5]);
+    PredictionMarket::factory()->create(['prediction_id' => $prediction->id, 'market_type' => 'total', 'selection' => 'combined', 'projected_line' => 45.5]);
+    $prediction->update(['publication_state' => 'published', 'published_at' => now()]);
+    $before = $prediction->fresh()->getRawOriginal();
+    $snapshotBefore = $run->inputSnapshot->fresh()->getRawOriginal();
+    foreach ([
+        ['/api/v2/sports/nfl/predictions?season=2026', 'data.0'],
+        ["/api/v2/sports/nfl/predictions/{$prediction->public_id}", 'data'],
+        ["/api/v2/sports/nfl/games/{$game->id}/prediction", 'data'],
+        ["/api/v2/sports/nfl/games/{$game->id}/page", 'data.prediction'],
+    ] as [$uri, $path]) {
+        $payload = $this->getJson($uri)->assertOk()->json($path);
+        expect($payload['id'])->toBe($prediction->public_id);
+        v2PredictionFieldGatingAssertCore($payload, $spreadAllowed, $probabilityAllowed, $confidenceAllowed,
+            ['predicted_spread' => -3.5, 'predicted_total' => 45.5, 'home_win_probability' => 0.65, 'away_win_probability' => null, 'win_probability' => 0.65, 'confidence_score' => 72.5]);
+        expect($payload['model_bet_context']['model_home_spread'])->toBe($spreadAllowed ? -3.5 : null);
+    }
+    expect($prediction->fresh()->getRawOriginal())->toBe($before)
+        ->and($run->inputSnapshot->fresh()->getRawOriginal())->toBe($snapshotBefore);
+})->with('v2PredictionCoreProfiles');
+
+it('withholds prepared legacy aliases per request while preserving independent market data', function (
+    string $profile, array $dataPermissions, bool $spreadAllowed, bool $probabilityAllowed, bool $confidenceAllowed,
+) {
+    $user = v2PredictionFieldGatingActingAsProfile($profile, $dataPermissions);
+    [$game, $prediction] = v2PredictionFieldGatingCreateGamePrediction(FieldGatingMlbTeam::class, FieldGatingMlbGame::class, FieldGatingMlbPrediction::class);
+    $game->status = 'STATUS_IN_PROGRESS';
+    $prediction->setRelation('game', $game->load(['homeTeam', 'awayTeam']));
+    $prediction->total_pick_side = 'over';
+    $candidate = ['market_type' => 'moneyline', 'model_probability' => 0.642, 'market_implied_probability' => 0.52];
+    $presentation = new SportPredictionPresentationData(
+        recommendation: [...$candidate, 'public' => $candidate, 'candidate' => $candidate,
+            'candidate_recommendation' => $candidate, 'pregame_recommendation' => $candidate,
+            'all_candidates' => [$candidate, ['market_type' => 'total', 'model_probability' => 0.58]]],
+        marketAwareProjection: ['home_model_probability' => 0.642, 'away_model_probability' => 0.358,
+            'model_probability' => 0.642, 'market_probability' => 0.52, 'blended_probability' => 0.6],
+        liveFields: ['live_predicted_spread' => -2.5, 'live_predicted_total' => 8.5, 'live_win_probability' => 0.68],
+    );
+    $resource = new SportPredictionResource($prediction, app(SportContextResolver::class)->resolve('mlb'), $presentation);
+    $request = Request::create('/api/v2/sports/mlb/predictions');
+    $request->setUserResolver(fn () => $user);
+    $payload = $resource->resolve($request);
+    expect($payload['total_result']['predicted_total'])->toBe($spreadAllowed ? 217.5 : null)
+        ->and($payload['live_predicted_spread'])->toBe($spreadAllowed ? -2.5 : null)
+        ->and($payload['live_predicted_total'])->toBe($spreadAllowed ? 8.5 : null)
+        ->and($payload['live_win_probability'])->toBe($probabilityAllowed ? 0.68 : null);
+    foreach (['', 'public.', 'candidate.', 'candidate_recommendation.', 'pregame_recommendation.', 'all_candidates.0.'] as $path) {
+        expect(data_get($payload, 'recommendation.'.$path.'model_probability'))->toBe($probabilityAllowed ? 0.642 : null);
+    }
+    expect($payload['recommendation']['all_candidates'][1]['model_probability'])->toBe(0.58)
+        ->and($payload['recommendation']['public']['market_implied_probability'])->toBe(0.52);
+    foreach (['home_model_probability' => 0.642, 'away_model_probability' => 0.358, 'model_probability' => 0.642] as $key => $value) {
+        expect($payload['market_aware_projection'][$key])->toBe($probabilityAllowed ? $value : null);
+    }
+    expect($payload['market_aware_projection']['market_probability'])->toBe(0.52)
+        ->and($payload['market_aware_projection']['blended_probability'])->toBe(0.6)
+        ->and($presentation->recommendation['public']['model_probability'])->toBe(0.642);
+    config()->set('subscriptions.tier_bypass_user_ids', [$user->id]);
+    $unrestricted = $resource->resolve($request);
+    expect($unrestricted['recommendation']['public']['model_probability'])->toBe(0.642)
+        ->and($unrestricted['predicted_spread'])->toBe(-3.5);
+    $request->setUserResolver(fn () => null);
+    expect($resource->resolve($request)['recommendation']['public']['model_probability'])->toBeNull();
+})->with('v2PredictionCoreProfiles');
+
+it('filters final canonical overlays without changing distinct approval probabilities or null objects', function () {
+    $user = v2PredictionFieldGatingActingAsProfile('core-overlay', []);
+    $request = Request::create('/api/v2/sports/cfb/predictions');
+    $request->setUserResolver(fn () => $user);
+    $prediction = CanonicalPrediction::factory()->make(['sport' => 'cfb']);
+    $prediction->setRelations(['calculationRun' => null, 'sportEvent' => null, 'markets' => collect(), 'latestEvaluation' => null]);
+    $presentation = new CanonicalPredictionPresentationData(
+        confidenceContext: ['tier' => 'unavailable'], valueSignal: null,
+        recommendation: ['market_type' => 'moneyline', 'model_probability' => 0.73],
+        liveBoard: ['live_predicted_spread' => 4.5, 'live_predicted_total' => 52.5, 'live_win_probability' => 0.71],
+    );
+    // The real CFB game relation enables its late live-board overlay.
+    $game = FieldGatingCfbGame::factory()->make(['status' => 'STATUS_IN_PROGRESS']);
+    $event = SportEvent::factory()->make(['sport' => 'cfb']);
+    $event->setRelation('cfbGame', $game);
+    $prediction->setRelation('sportEvent', $event);
+    $resource = new CanonicalSportPredictionResource($prediction,
+        app(SportContextResolver::class)->resolve('cfb'), $presentation);
+    $payload = $resource->resolve($request);
+    expect($payload['live_predicted_spread'])->toBeNull()
+        ->and($payload['live_predicted_total'])->toBeNull()
+        ->and($payload['live_win_probability'])->toBeNull()
+        ->and($payload['raw_home_win_probability'])->toBeNull()
+        ->and($payload['recommendation']['model_probability'])->toBe(0.73)
+        ->and($payload['total_result'])->toBeNull();
+    config()->set('subscriptions.enforce_tiers', false);
+    $unrestricted = $resource->resolve($request);
+    expect($unrestricted['live_predicted_spread'])->toBe(4.5)
+        ->and($unrestricted['live_predicted_total'])->toBe(52.5)
+        ->and($unrestricted['live_win_probability'])->toBe(0.71)
+        ->and($presentation->liveBoard['live_win_probability'])->toBe(0.71);
+});
+
+it('filters prepared signal copies while retaining distinct approvals and shadow forecasts', function () {
+    $user = v2PredictionFieldGatingActingAsProfile('core-signals', []);
+    $request = Request::create('/api/v2/sports/mlb/predictions');
+    $request->setUserResolver(fn () => $user);
+    $filter = app(PredictionPayloadFieldAccess::class);
+    $payload = ['sport' => 'mlb',
+        'recommendation' => ['market_type' => 'moneyline', 'model_probability' => 0.72,
+            'public' => ['market_type' => 'live', 'model_probability' => 0.68],
+            'candidate' => ['market_type' => null, 'model_probability' => 0.64]],
+        'market_aware_projection' => ['home_model_probability' => 0.64, 'away_model_probability' => 0.36,
+            'model_probability' => 0.64, 'blended_probability' => 0.59],
+        'value_signal' => ['best' => ['type' => 'spread', 'model_line' => -3.5, 'model_home_line' => -3.5,
+            'side_confidence' => 75.0, 'market_line' => -2.5, 'cover_probability' => 0.55, 'confidence' => 68.0]],
+        'pro_signal_layer' => ['market_context' => ['model_spread' => -3.5, 'model_total' => 45.5, 'win_probability' => 0.64, 'market_spread' => -2.5]],
+        'scoring_model' => ['promoted' => true, 'total' => 45.5, 'home_margin' => 3.5, 'home_points' => 24.5, 'away_points' => 21.0],
+        'total_result' => ['predicted' => 45.5, 'actual' => 44.0],
+    ];
+    $filtered = $filter->filter($payload, $request);
+    expect($filtered['recommendation']['model_probability'])->toBe(0.72)
+        ->and($filtered['recommendation']['public']['model_probability'])->toBeNull()
+        ->and($filtered['recommendation']['candidate']['model_probability'])->toBeNull()
+        ->and($filtered['market_aware_projection']['home_model_probability'])->toBeNull()
+        ->and($filtered['market_aware_projection']['away_model_probability'])->toBeNull()
+        ->and($filtered['market_aware_projection']['model_probability'])->toBeNull()
+        ->and($filtered['market_aware_projection']['blended_probability'])->toBe(0.59)
+        ->and($filtered['value_signal']['best']['model_line'])->toBeNull()
+        ->and($filtered['value_signal']['best']['model_home_line'])->toBeNull()
+        ->and($filtered['value_signal']['best']['side_confidence'])->toBeNull()
+        ->and($filtered['value_signal']['best']['market_line'])->toBe(-2.5)
+        ->and($filtered['value_signal']['best']['cover_probability'])->toBe(0.55)
+        ->and($filtered['value_signal']['best']['confidence'])->toBe(68.0)
+        ->and($filtered['pro_signal_layer']['market_context']['model_spread'])->toBeNull()
+        ->and($filtered['pro_signal_layer']['market_context']['model_total'])->toBeNull()
+        ->and($filtered['pro_signal_layer']['market_context']['win_probability'])->toBeNull()
+        ->and($filtered['pro_signal_layer']['market_context']['market_spread'])->toBe(-2.5)
+        ->and($filtered['total_result']['predicted'])->toBeNull()
+        ->and($filtered['total_result']['actual'])->toBe(44.0);
+    foreach (['total', 'home_margin', 'home_points', 'away_points'] as $key) {
+        expect($filtered['scoring_model'][$key])->toBeNull();
+    }
+    $payload['scoring_model']['promoted'] = false;
+    $payload['value_signal']['best'] = ['type' => 'moneyline', 'model_probability' => 64.0, 'implied_probability' => 52.0, 'reason' => 'Model gives 64% chance', 'reasoning' => 'Model gives 64% chance'];
+    $filtered = $filter->filter($payload, $request);
+    expect($filtered['scoring_model']['total'])->toBe(45.5)
+        ->and($filtered['value_signal']['best']['model_probability'])->toBeNull()
+        ->and($filtered['value_signal']['best']['reason'])->toBeNull()
+        ->and($filtered['value_signal']['best']['reasoning'])->toBeNull()
+        ->and($filtered['value_signal']['best']['implied_probability'])->toBe(52.0)
+        ->and($payload['recommendation']['public']['model_probability'])->toBe(0.68);
+    config()->set('subscriptions.enforce_tiers', false);
+    expect($filter->filter($payload, $request))->toBe($payload);
+});

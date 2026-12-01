@@ -63,6 +63,20 @@ aliases, and MLB `period_insights[*].starter_context.home_rating` / `away_rating
 This projection does not change stored predictions, snapshots, or prepared period
 data. The shared service retains its configured enforcement and bypass behavior.
 
+The same field policy applies to custom API tiers: `spread` controls projected
+spread and total, `win_probability` controls the original home/away and live
+probabilities, and `confidence_score` controls the numeric confidence score.
+Denied values remain `null` in both root and `projection` keys and in confirmed
+copies in live fields, total grading summaries, NFL signal context, model bet
+context, and prepared market signals. MLB original-forecast probabilities in
+market-aware projections, no-play/live recommendations, and legacy moneyline
+recommendations follow the probability permission. Distinct canonical approved
+bet probabilities and market/blended probabilities retain their separate
+contracts. Promoted CFB scoring outputs follow spread permission, including team
+point forecasts that reconstruct the same total and margin; independent shadow
+forecasts remain separate. This does not assign new permissions to recommendation
+categories, market prices, or unrelated model outputs.
+
 Send `Accept: application/json`; send `Content-Type: application/json` for JSON
 bodies. Browser session mutations require CSRF state: the shared client reads
 `XSRF-TOKEN` into `X-XSRF-TOKEN`, falls back to the page's CSRF meta token, or

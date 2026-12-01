@@ -4,6 +4,7 @@ namespace App\Http\Resources\Api\V2;
 
 use App\Models\PredictionFeatureSnapshot;
 use App\Models\User;
+use App\Services\Api\V2\PredictionPayloadFieldAccess;
 use App\Services\Api\V2\SportContext;
 use App\Services\Api\V2\SportPredictionPresentationData;
 use App\Services\MLB\MlbRecommendationPresentation;
@@ -38,7 +39,7 @@ class SportPredictionResource extends JsonResource
         $homeRatingAllowed = $user instanceof User && $access->canViewField($user, 'home_elo');
         $awayRatingAllowed = $user instanceof User && $access->canViewField($user, 'away_elo');
 
-        return [
+        $payload = [
             'id' => $this->attribute('id'),
             'sport' => $this->context->slug,
             'spread_convention' => 'home_margin',
@@ -103,6 +104,8 @@ class SportPredictionResource extends JsonResource
             'created_at' => $this->serializeDateValue($this->attribute('created_at')),
             'updated_at' => $this->serializeDateValue($this->attribute('updated_at')),
         ];
+
+        return app(PredictionPayloadFieldAccess::class)->filter($payload, $request, $this->context->slug === 'mlb');
     }
 
     /** @return array<int|string, mixed> */

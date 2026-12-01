@@ -2,11 +2,11 @@
 
 namespace App\Actions\ESPN;
 
+use App\Actions\ESPN\Concerns\CoordinatesProviderGameWrites;
 use App\DataTransferObjects\ESPN\GameData;
 use App\Models\MLB\Game;
 use App\Services\ESPN\BaseEspnService;
 use App\Services\GameFinalizationDispatcher;
-use App\Services\Sports\SportEventIdentitySynchronizer;
 use App\Support\EspnBasketballNeutralSite;
 use App\Support\EspnGameStatusResolver;
 use App\Support\MLB\MlbGameStart;
@@ -15,6 +15,8 @@ use Illuminate\Database\Eloquent\Model;
 
 abstract class AbstractSyncGamesFromScoreboard
 {
+    use CoordinatesProviderGameWrites;
+
     protected const GAME_MODEL_CLASS = '';
 
     protected const TEAM_MODEL_CLASS = '';
@@ -155,6 +157,7 @@ abstract class AbstractSyncGamesFromScoreboard
 
     public function execute(string $date): int
     {
+        $this->beforeProviderWork();
         $response = $this->espnService->getScoreboard($date);
         if (! is_array($response)) {
             return 0;
@@ -207,11 +210,10 @@ abstract class AbstractSyncGamesFromScoreboard
             }
 
             $existingGame = $gameModel::query()->where($uniqueKey, $dto->espnEventId)->first();
-            $identity = app(SportEventIdentitySynchronizer::class);
             $reported = EspnBasketballNeutralSite::reported($this->sportKey(), $eventData);
             $previousStatus = null;
             if ($existingGame) {
-                $identity->mutateAndSync($this->sportKey(), $existingGame, function (Model $locked) use ($attributes, $eventData, &$previousStatus): void {
+                $this->mutateProviderGame($existingGame, $eventData, 'scoreboard', function (Model $locked) use ($attributes, $eventData, &$previousStatus): void {
                     $previousStatus = (string) $locked->status;
                     $updates = $this->preserveExistingTeamSlots($this->currentGameAttributes($locked, $attributes), $locked);
                     $updates = NflGameStateGuard::preserve($locked, $updates);
@@ -227,7 +229,7 @@ abstract class AbstractSyncGamesFromScoreboard
             } else {
                 $attributes['status'] = $this->statusResolver->resolveForCreate((string) ($attributes['status'] ?? ''), 'scoreboard', $this->sportKey());
                 $attributes = $this->guardFinalStatusForSync($attributes, null, 'scoreboard');
-                $game = $identity->createAndSync($this->sportKey(), $gameModel, $attributes, $reported);
+                $game = $this->createProviderGame($gameModel, $attributes, $eventData, $reported);
             }
             $game->getConnection()->afterCommit(fn () => app(GameFinalizationDispatcher::class)->dispatchIfFinalizedTransition($game, $previousStatus));
 
@@ -270,6 +272,7 @@ abstract class AbstractSyncGamesFromScoreboard
         $synced = 0;
 
         foreach ($orphanedGames as $game) {
+            $this->beforeProviderWork();
             $gameData = $this->espnService->getGame((string) $game->{$uniqueKey});
             if (! is_array($gameData) || ! EspnBasketballNeutralSite::valid($this->sportKey(), $gameData)) {
                 usleep(300_000);
@@ -319,6 +322,7 @@ abstract class AbstractSyncGamesFromScoreboard
         $synced = 0;
 
         foreach ($orphanedGames as $game) {
+            $this->beforeProviderWork();
             $gameData = $this->espnService->getGame((string) $game->{$uniqueKey});
             if (! is_array($gameData) || ! EspnBasketballNeutralSite::valid($this->sportKey(), $gameData)) {
                 usleep(300_000);
@@ -344,7 +348,7 @@ abstract class AbstractSyncGamesFromScoreboard
             return;
         }
         $previousStatus = null;
-        app(SportEventIdentitySynchronizer::class)->mutateAndSync($this->sportKey(), $game, function (Model $game) use ($gameData, &$previousStatus): void {
+        $this->mutateProviderGame($game, $gameData, 'scoreboard_summary', function (Model $game) use ($gameData, &$previousStatus): void {
             $previousStatus = (string) $game->status;
             $header = $gameData['header'] ?? [];
             $competition = $header['competitions'][0] ?? [];

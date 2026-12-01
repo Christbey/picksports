@@ -6,7 +6,6 @@ use App\Actions\CFB\CalculateElo;
 use App\Exceptions\EloAdmissionRefused;
 use App\Models\CFB\EloRating;
 use App\Models\CFB\EloSeasonInitialization;
-use App\Models\CFB\Team;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Support\CfbSeasonAffiliationResolver;
 use Illuminate\Database\Connection;
@@ -14,7 +13,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
-/** Replays source results without consulting mutable team Elo or changing live history. */
+/** Builds an independent source replay; only explicit, checked activation replaces live history. */
 class EloRebuildService
 {
     private const MAX_CANDIDATE_BYTES = 33554432;
@@ -28,9 +27,29 @@ class EloRebuildService
 
     public function __construct(private CalculateElo $calculator, private CfbSeasonAffiliationResolver $affiliations) {}
 
+    public function withExecutionProfile(CfbEloExecutionProfile $profile, ?array $currentReleaseExpectations = null): self
+    {
+        return new self($this->calculator->withExecutionProfile($profile, $currentReleaseExpectations), $this->affiliations);
+    }
+
+    private function resolvedCurrentService(): ?self
+    {
+        if ($this->calculator->hasExplicitExecutionProfile()) {
+            return null;
+        }
+        $context = app(CfbEloContextResolver::class)->resolve();
+
+        return $context === null ? null : $this->withExecutionProfile($context->profile, $context->expectation->toArray());
+    }
+
     /** Detect upstream corrections even when the scheduler is scoped to the current season. */
     public function assertActiveHistoryCurrent(): void
     {
+        if (($resolved = $this->resolvedCurrentService()) !== null) {
+            $resolved->assertActiveHistoryCurrent();
+
+            return;
+        }
         $this->ownedSourceWorld(function (array $world): void {
             $this->assertActiveHistoryInWorld($world);
         });
@@ -46,6 +65,7 @@ class EloRebuildService
         }
         $allGames = $this->calculator->sourceQuery()->orderBy('id')->lockForUpdate()->limit(10001)->get();
         $this->assertBoundedRows($allGames->count(), 10000);
+        $this->calculator->bindSourceTeams($allGames, $world['teams']);
         $allGames = $allGames->keyBy('id');
         if ($allGames->keys()->map(fn ($id) => (int) $id)->all() !== $world['game_ids']) {
             throw new EloAdmissionRefused('cfb_rebuild_source_inventory_changed', [], []);
@@ -81,8 +101,88 @@ class EloRebuildService
         }
     }
 
+    /** Metrics reuse the actual release/cache/source owner; this does not create or activate history. */
+    public function withMetricSources(\Closure $operation, ?\Closure $verifySources = null): mixed
+    {
+        if (($resolved = $this->resolvedCurrentService()) !== null) {
+            return $resolved->withMetricSources($operation, $verifySources);
+        }
+        $profile = $this->calculator->executionProfile();
+        if ($profile->modelVersion !== CalculateElo::MODEL_VERSION && ! $this->calculator->hasCurrentReleaseExpectation()) {
+            throw new EloAdmissionRefused('cfb_metric_requires_current_release', [], []);
+        }
+
+        return $this->ownedSourceWorld(function (array $world) use ($operation, $profile, $verifySources): mixed {
+            [$before, $games, $history] = $this->metricSourceState($world);
+            if ($profile->modelVersion !== CalculateElo::MODEL_VERSION) {
+                $this->calculator->requireLineageSources($games, $history->pluck('id')->map(fn ($id) => (int) $id)->all(), $world['teams']);
+                $latest = [];
+                foreach ($history as $row) {
+                    $key = $this->calculator->orderKey($games->get($row->game_id));
+                    if (! isset($latest[$row->team_id]) || $key > $latest[$row->team_id]['key']) {
+                        $latest[$row->team_id] = ['key' => $key, 'rating' => (float) $row->elo_rating];
+                    }
+                }
+                foreach ($world['teams'] as $team) {
+                    $expected = $latest[$team->id]['rating'] ?? (float) config('cfb.elo.default_rating', 1500);
+                    if ((float) $team->elo_rating !== $expected) {
+                        throw new EloAdmissionRefused('cfb_metric_team_endpoint_disagrees_with_history', [], []);
+                    }
+                }
+            } elseif ($history->contains(fn ($row) => $row->model_version === CfbEloExecutionProfile::prospectiveFinalRecovery()->modelVersion)) {
+                throw new EloAdmissionRefused('cfb_metric_requires_current_release', [], []);
+            }
+            $result = $operation([...$world, 'profile' => $profile, 'history' => $history]);
+            // The callback has finished; retain the digest, not two overlapping model cohorts.
+            unset($games, $history);
+            $afterWorld = app(CfbEloSourceFence::class)->lock($world['connection']);
+            $afterWorld['connection'] = $world['connection'];
+            if (! hash_equals($before, $this->metricSourceState($afterWorld)[0])) {
+                throw new EloAdmissionRefused('cfb_metric_elo_sources_changed_during_write', [], []);
+            }
+            // These model reads can dispatch callbacks after the metric's own save.
+            $verifySources?->__invoke();
+
+            return $result;
+        }, currentMutation: true);
+    }
+
+    /** Stream row encodings into a digest rather than allocate a second full JSON source world. */
+    private function metricSourceState(array $world): array
+    {
+        $games = $this->calculator->sourceQuery()->orderBy('id')->lockForUpdate()->limit(10001)->get();
+        $history = EloRating::query()->orderBy('id')->lockForUpdate()->limit(10001)->get();
+        $initializations = EloSeasonInitialization::query()->orderBy('id')->lockForUpdate()->limit(20001)->get();
+        $this->assertBoundedRows($games->count(), 10000);
+        $this->assertBoundedRows($history->count(), 10000);
+        $this->assertBoundedRows($initializations->count(), 20000);
+        if ($games->pluck('id')->map(fn ($id) => (int) $id)->all() !== $world['game_ids']) {
+            throw new EloAdmissionRefused('cfb_metric_source_inventory_changed', [], []);
+        }
+        $this->calculator->bindSourceTeams($games, $world['teams']);
+        $hash = hash_init('sha256');
+        $hasher = app(CanonicalPayloadHasher::class);
+        foreach (['games' => $games, 'teams' => $world['teams'], 'history' => $history, 'initializations' => $initializations] as $kind => $rows) {
+            hash_update($hash, $kind."\0");
+            foreach ($rows as $row) {
+                hash_update($hash, $hasher->encode($row->getAttributes())."\0");
+                if ($kind === 'teams') {
+                    foreach ($row->getRelation('seasonAffiliations') as $affiliation) {
+                        hash_update($hash, $hasher->encode($affiliation->getAttributes())."\0");
+                    }
+                }
+            }
+        }
+
+        return [hash_final($hash), $games->keyBy('id'), $history];
+    }
+
     public function build(): array
     {
+        if (($resolved = $this->resolvedCurrentService()) !== null) {
+            return $resolved->build();
+        }
+
         return $this->ownedSourceWorld(fn (array $world): array => $this->buildInWorld($world));
     }
 
@@ -97,7 +197,7 @@ class EloRebuildService
         }
         $createdAt = now()->format($connection->getQueryGrammar()->getDateFormat());
         $id = $connection->table('cfb_elo_rebuilds')->insertGetId([
-            'model_version' => CalculateElo::MODEL_VERSION, 'status' => 'candidate', 'input_digest' => $digest,
+            'model_version' => $this->calculator->executionProfile()->modelVersion, 'status' => 'candidate', 'input_digest' => $digest,
             'payload' => $payloadJson, 'comparison' => $comparisonJson, 'created_at' => $createdAt, 'updated_at' => $createdAt,
         ]);
         if (! is_int($id) || $id < 1) {
@@ -105,7 +205,7 @@ class EloRebuildService
         }
         $stored = $this->storedCandidate($connection, $id);
         $hasher = app(CanonicalPayloadHasher::class);
-        if ($stored === null || $stored->status !== 'candidate' || $stored->model_version !== CalculateElo::MODEL_VERSION
+        if ($stored === null || $stored->status !== 'candidate' || $stored->model_version !== $this->calculator->executionProfile()->modelVersion
             || $stored->input_digest !== $digest || $stored->created_at !== $createdAt || $stored->updated_at !== $createdAt
             || $hasher->hash(json_decode($stored->payload, true, 64, JSON_THROW_ON_ERROR)) !== $hasher->hash(json_decode($payloadJson, true, 64, JSON_THROW_ON_ERROR))
             || $hasher->hash(json_decode($stored->comparison, true, 64, JSON_THROW_ON_ERROR)) !== $hasher->hash(json_decode($comparisonJson, true, 64, JSON_THROW_ON_ERROR))) {
@@ -141,7 +241,7 @@ class EloRebuildService
                     $seasons[$teamId] = $game->season;
                     $initializations[$game->season.':'.$teamId] = [
                         'team_id' => $teamId, 'season' => $game->season,
-                        'model_version' => CalculateElo::MODEL_VERSION, 'prior_rating' => $prior,
+                        'model_version' => $this->calculator->executionProfile()->modelVersion, 'prior_rating' => $prior,
                         'initial_rating' => $ratings[$teamId], 'regression_factor' => $factor,
                     ];
                 }
@@ -153,7 +253,7 @@ class EloRebuildService
                     'week' => $game->week, 'season_type' => $game->season_type,
                     'date' => $game->game_date->format('Y-m-d'),
                     'elo_before' => $ratings[$teamId], 'elo_rating' => $result[$side.'_new_elo'],
-                    'elo_change' => $result[$side.'_change'], 'model_version' => CalculateElo::MODEL_VERSION,
+                    'elo_change' => $result[$side.'_change'], 'model_version' => $this->calculator->executionProfile()->modelVersion,
                     'result_fingerprint' => $this->calculator->fingerprint($game),
                 ];
                 $ratings[$teamId] = $result[$side.'_new_elo'];
@@ -169,7 +269,7 @@ class EloRebuildService
         $payload = ['ratings' => $ratings, 'rows' => $rows, 'initializations' => array_values($initializations),
             'excluded_games' => $excluded, 'source_seasons' => $games->pluck('season')->unique()->values()->all(),
             'initialization_policy' => 'Configured default at first available season; configured regression from immediately preceding season thereafter',
-            'retrospective' => true, 'elo_config' => config('cfb.elo')];
+            'retrospective' => true, 'elo_config' => $this->calculator->eloConfiguration()];
         $this->validatePayload($payload);
         $comparison = ['games' => count($rows) / 2, 'teams' => count($ratings), 'excluded_games' => count($excluded),
             'integrity_validated' => true, 'accuracy_validated' => false, 'differences' => $differences];
@@ -179,11 +279,15 @@ class EloRebuildService
 
     public function activate(int $id): array
     {
+        if (($resolved = $this->resolvedCurrentService()) !== null) {
+            return $resolved->activate($id);
+        }
+
         return $this->ownedSourceWorld(function (array $world) use ($id): array {
             $connection = $world['connection'];
             $pdo = $connection->getPdo();
             $candidate = $this->storedCandidate($connection, $id);
-            if (! $candidate || $candidate->status !== 'candidate' || $candidate->model_version !== CalculateElo::MODEL_VERSION) {
+            if (! $candidate || $candidate->status !== 'candidate' || $candidate->model_version !== $this->calculator->executionProfile()->modelVersion) {
                 throw new RuntimeException('Rebuild is missing, already activated, or uses another model version.');
             }
             $lockedTeams = $world['teams'];
@@ -230,13 +334,13 @@ class EloRebuildService
             }
             $initializationIds = [];
             foreach ($payload['initializations'] as $initialization) {
-                $initializationIds[$initialization['season'].':'.$initialization['team_id']] = $batch->create(EloSeasonInitialization::class, app(CfbEloReceipt::class)->initialization([
+                $initializationIds[$initialization['season'].':'.$initialization['team_id']] = $batch->create(EloSeasonInitialization::class, $this->calculator->receipts()->initialization([
                     ...$initialization, 'active_slot' => 1, 'created_at' => now(), 'updated_at' => now(),
                 ]))->getKey();
             }
             $newHistoryIds = [];
             foreach ($payload['rows'] as $row) {
-                $newHistoryIds[] = (int) $batch->create(EloRating::class, app(CfbEloReceipt::class)->history([...$row, 'active_slot' => 1, 'rebuilt_at' => now(),
+                $newHistoryIds[] = (int) $batch->create(EloRating::class, $this->calculator->receipts()->history([...$row, 'active_slot' => 1, 'rebuilt_at' => now(),
                     'season_initialization_id' => $initializationIds[$row['season'].':'.$row['team_id']]]))->getKey();
             }
             $knownTeamIds = $lockedTeams->pluck('id')->map(fn ($id) => (int) $id)->all();
@@ -278,11 +382,11 @@ class EloRebuildService
 
             return ['id' => $id, 'status' => 'active', 'games' => count($payload['rows']) / 2,
                 'teams' => count($payload['ratings']), 'historical_rows_preserved' => true];
-        });
+        }, currentMutation: true);
     }
 
     /** No provider, artifact, model process or remote I/O is performed in this owned cohort. */
-    private function ownedSourceWorld(\Closure $callback): mixed
+    private function ownedSourceWorld(\Closure $callback, bool $currentMutation = false): mixed
     {
         $connection = DB::connection();
         $pdo = $connection->getPdo();
@@ -291,14 +395,14 @@ class EloRebuildService
         }
 
         $configuration = CfbEloRuntimeConfiguration::capture();
-
-        return Cache::lock('cfb-elo-integrity-write', 600)->block(15, fn () => $connection->transaction(function () use ($callback, $connection, $pdo, $configuration) {
+        $operation = function () use ($callback, $connection, $pdo, $configuration) {
             $configuration->assertUnchanged();
             $owner = new CfbEloPersistenceBatch($connection);
 
-            return $owner->run(function () use ($callback, $connection, $pdo, $configuration) {
+            return $owner->run(function () use ($callback, $connection, $pdo, $configuration, $owner) {
                 $world = app(CfbEloSourceFence::class)->lock($connection);
                 $world['connection'] = $connection;
+                $world['persistence'] = $owner;
                 $result = $callback($world);
                 $configuration->assertUnchanged();
                 if (DB::connection() !== $connection || $connection->getPdo() !== $pdo
@@ -308,7 +412,15 @@ class EloRebuildService
 
                 return $result;
             });
-        }));
+        };
+        if ($this->calculator->executionProfile()->modelVersion === CalculateElo::MODEL_VERSION) {
+            return app(CfbCurrentReleaseAuthority::class)->runLegacy($operation);
+        }
+        if ($currentMutation || $this->calculator->hasCurrentReleaseExpectation()) {
+            return $this->calculator->withinCurrentRelease($operation);
+        }
+
+        return Cache::lock('cfb-elo-integrity-write', 600)->block(15, fn () => $connection->transaction($operation));
     }
 
     private function validatePayload(array $payload): void
@@ -431,6 +543,7 @@ class EloRebuildService
         if ($allGames->pluck('id')->map(fn ($id) => (int) $id)->all() !== $world['game_ids']) {
             throw new EloAdmissionRefused('cfb_rebuild_source_inventory_changed', [], []);
         }
+        $this->calculator->bindSourceTeams($allGames, $world['teams']);
         $games = $allGames->filter(fn ($game) => $game->status === 'STATUS_FINAL')
             ->sortBy(fn ($game) => sprintf('%04d|%s|%s|%020d', $game->season,
                 $game->game_date?->format('Y-m-d'), $game->game_time, $game->id))->values();
@@ -469,7 +582,7 @@ class EloRebuildService
             }
         }
         $fingerprints = $games->map(fn ($game) => $this->calculator->fingerprint($game))->all();
-        $digest = hash('sha256', json_encode([$fingerprints, $affiliationEvidence, config('cfb.elo')], JSON_THROW_ON_ERROR));
+        $digest = hash('sha256', json_encode([$fingerprints, $affiliationEvidence, $this->calculator->eloConfiguration()], JSON_THROW_ON_ERROR));
 
         return [$games, $teams, $eligibility, $digest];
     }

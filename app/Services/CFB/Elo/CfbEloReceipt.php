@@ -14,6 +14,13 @@ use Throwable;
 /** Prospective server-record time; never derives an observation from kickoff or legacy wall time. */
 final class CfbEloReceipt
 {
+    public function __construct(private readonly ?CfbEloExecutionProfile $executionProfile = null) {}
+
+    public function withExecutionProfile(CfbEloExecutionProfile $profile): self
+    {
+        return new self($profile);
+    }
+
     public const POLICY = 'cfb-elo-recorded-utc-v1';
 
     private const HISTORY = ['team_id', 'game_id', 'season', 'week', 'season_type', 'date',
@@ -66,7 +73,7 @@ final class CfbEloReceipt
 
     private function hash(array $attributes, string $kind): string
     {
-        if (($attributes['model_version'] ?? null) !== CalculateElo::MODEL_VERSION || ($attributes['recorded_at_utc'] ?? null) === null) {
+        if (($attributes['model_version'] ?? null) !== ($this->executionProfile?->modelVersion ?? CalculateElo::MODEL_VERSION) || ($attributes['recorded_at_utc'] ?? null) === null) {
             throw new EloAdmissionRefused('cfb_receipt_missing_or_changed_requires_review', [], []);
         }
         $scalar = app(EloLegacyPersistence::class);
@@ -84,7 +91,7 @@ final class CfbEloReceipt
         $time = (new UtcEloDateTime)->set(new EloRating, 'recorded_at_utc', $attributes['recorded_at_utc'], []);
 
         return app(CanonicalPayloadHasher::class)->hash(['policy' => self::POLICY, 'kind' => $kind,
-            'configuration_hash' => app(CanonicalPayloadHasher::class)->hash(config('cfb.elo')),
+            'configuration_hash' => app(CanonicalPayloadHasher::class)->hash($this->executionProfile?->ledgerConfiguration(config('cfb.elo')) ?? config('cfb.elo')),
             'recorded_at_utc' => $time, 'facts' => $facts]);
     }
 }

@@ -33,6 +33,11 @@ class PredictionPublisher
         }
 
         return DB::transaction(function () use ($prediction, $managed): CanonicalPrediction {
+            // Release admission precedes Event/Prediction locks, matching the
+            // release-first authority order used by current CFB producers.
+            $releaseId = DB::table('predictions')->join('calculation_runs', 'calculation_runs.id', '=', 'predictions.calculation_run_id')
+                ->where('predictions.id', $prediction->getKey())->value('calculation_runs.calculation_release_id');
+            $this->assertReleaseAdmitted($releaseId, $prediction->sport, $prediction->phase);
             $eventId = CanonicalPrediction::query()->whereKey($prediction->getKey())->value('sport_event_id');
             $event = SportEvent::query()->lockForUpdate()->findOrFail($eventId);
 
@@ -41,6 +46,10 @@ class PredictionPublisher
                 ->lockForUpdate()
                 ->findOrFail($prediction->getKey());
             $prediction->setRelation('sportEvent', $event);
+            if ((int) $prediction->calculationRun?->calculation_release_id !== (int) $releaseId) {
+                throw new PredictionLifecycleException('Publication calculation release changed during admission.');
+            }
+            $this->assertReleaseAdmitted($releaseId, $prediction->sport, $prediction->phase);
             $snapshot = $prediction->calculationRun?->inputSnapshot;
             $evidence = data_get($snapshot?->metadata, 'elo_input_admission');
             if ($managed || $evidence !== null) {
@@ -110,10 +119,23 @@ class PredictionPublisher
             ]);
 
             $this->effects->record($prediction);
+            // A local model callback can invalidate the release in this same
+            // transaction despite the shared lock excluding peer transitions.
+            $this->assertReleaseAdmitted($releaseId, $prediction->sport, $prediction->phase);
             DB::afterCommit(fn () => $this->effects->wakeUp($prediction->id));
 
             return $prediction->fresh(['markets', 'calculationRun.release', 'calculationRun.inputSnapshot']);
         });
+    }
+
+    private function assertReleaseAdmitted(mixed $id, string $sport, string $phase): void
+    {
+        $release = DB::table('calculation_releases')->where('id', $id)->sharedLock()->first();
+        if ($release === null || ! in_array($release->status, ['approved', 'retired'], true)
+            || $release->invalidated_at !== null || $release->invalidated_at_utc !== null
+            || $release->sport !== $sport || $release->phase !== $phase) {
+            throw new PredictionLifecycleException('Publication requires an approved, non-invalidated matching calculation release.');
+        }
     }
 
     private function storedOutputHash(CanonicalPrediction $prediction): string

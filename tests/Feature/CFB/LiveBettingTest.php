@@ -1,7 +1,6 @@
 <?php
 
 use App\Actions\CFB\UpdateLivePrediction;
-use App\Models\CanonicalPrediction;
 use App\Models\CFB\Game;
 use App\Models\CFB\LivePredictionSnapshot;
 use App\Models\CFB\Player;
@@ -25,6 +24,8 @@ use App\Support\PredictionFieldAccess;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\Sanctum;
+
+require_once __DIR__.'/../../Fixtures/cfb_qualified_live_prediction.php';
 
 beforeEach(function () {
     $this->travelTo(Carbon::parse('2026-09-12T18:00:00Z'));
@@ -200,13 +201,7 @@ test('uses the published prekickoff canonical forecast instead of a frozen legac
     app(LiveSnapshotRecorder::class)->record($this->game, $old, null, 'live');
     $event = SportEvent::factory()->create(['sport' => 'cfb', 'starts_at' => Carbon::parse('2026-09-12T17:00:00Z')->setTimezone(config('app.timezone'))]);
     $this->game->update(['sport_event_id' => $event->id]);
-    $p = CanonicalPrediction::factory()->create(['sport' => 'cfb', 'sport_event_id' => $event->id,
-        'phase' => 'pregame', 'publication_state' => 'published', 'generated_at' => now()->subHours(2),
-        'published_at' => now()->subHours(2), 'created_at' => now()->subHours(2),
-        'output_metadata' => ['input_quality' => ['qualified' => true]], 'model_version' => '1.6.2']);
-    $p->markets()->create(['market_type' => 'spread', 'selection' => 'home', 'projected_line' => -20]);
-    $p->markets()->create(['market_type' => 'total', 'selection' => 'combined', 'projected_line' => 60]);
-    $p->markets()->create(['market_type' => 'moneyline', 'selection' => 'home', 'probability' => .96]);
+    $p = cfbLiveQualifiedFixturePrediction($event);
     app(UpdateLivePrediction::class)->execute($this->game->fresh());
     $snapshot = LivePredictionSnapshot::latest('id')->first();
     expect($snapshot->pregame['source'])->toBe('canonical_pregame')->and($snapshot->pregame['spread'])->toBe(20)
@@ -311,7 +306,7 @@ test('batches live prop histories and skips them once frozen baselines are compl
     $queries = collect(DB::getQueryLog());
     DB::disableQueryLog();
     expect($rows)->toHaveCount(5)
-        ->and($queries->filter(fn ($query) => str_contains($query['query'], 'from "cfb_player_stats"')))->toHaveCount(1);
+        ->and($queries->filter(fn ($query) => str_contains($query['query'], 'from '.DB::connection()->getQueryGrammar()->wrapTable('cfb_player_stats'))))->toHaveCount(1);
     app(LiveSnapshotRecorder::class)->record($this->game, ['prediction_id' => null], null, 'live', 'live_feed', [], $baselines);
     DB::enableQueryLog();
     DB::flushQueryLog();
@@ -321,7 +316,7 @@ test('batches live prop histories and skips them once frozen baselines are compl
     expect($rows)->toHaveCount(5)
         ->and($rows[0]['pregame_mean'])->toBe(100)
         ->and($rows[0]['sample'])->toBe(5)
-        ->and($queries->filter(fn ($query) => str_contains($query['query'], 'from "cfb_player_stats"')))->toHaveCount(0);
+        ->and($queries->filter(fn ($query) => str_contains($query['query'], 'from '.DB::connection()->getQueryGrammar()->wrapTable('cfb_player_stats'))))->toHaveCount(0);
 });
 
 it('recovers unknown kickoff history into a known frozen baseline and reuses only that known identity', function () {
@@ -352,12 +347,7 @@ it('requalifies a changed known cutoff instead of reusing a forecast that was ca
 it('requalifies a cached canonical baseline when its event link changes or detaches', function (bool $detach) {
     $event = SportEvent::factory()->create(['sport' => 'cfb', 'starts_at' => Carbon::parse('2026-09-12T17:00:00Z')->setTimezone(config('app.timezone'))]);
     $this->game->update(['sport_event_id' => $event->id]);
-    $prediction = CanonicalPrediction::factory()->create(['sport' => 'cfb', 'sport_event_id' => $event->id, 'phase' => 'pregame',
-        'publication_state' => 'published', 'generated_at' => now()->subHours(2), 'published_at' => now()->subHours(2), 'created_at' => now()->subHours(2),
-        'output_metadata' => ['input_quality' => ['qualified' => true]], 'model_version' => '1.6.2']);
-    $prediction->markets()->create(['market_type' => 'spread', 'selection' => 'home', 'projected_line' => -20]);
-    $prediction->markets()->create(['market_type' => 'total', 'selection' => 'combined', 'projected_line' => 60]);
-    $prediction->markets()->create(['market_type' => 'moneyline', 'selection' => 'home', 'probability' => .96]);
+    $prediction = cfbLiveQualifiedFixturePrediction($event);
     expect(app(UpdateLivePrediction::class)->execute($this->game->fresh()))->not->toBeNull();
     $first = LivePredictionSnapshot::firstOrFail()->getRawOriginal();
     $next = $detach ? null : SportEvent::factory()->create(['sport' => 'cfb', 'starts_at' => $event->starts_at])->id;

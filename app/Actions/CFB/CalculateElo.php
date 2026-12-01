@@ -8,17 +8,21 @@ use App\Models\CFB\EloRating;
 use App\Models\CFB\EloSeasonInitialization;
 use App\Models\CFB\Game;
 use App\Models\CFB\Team;
+use App\Services\CFB\Elo\CfbCurrentReleaseAuthority;
+use App\Services\CFB\Elo\CfbCurrentReleaseExpectation;
+use App\Services\CFB\Elo\CfbEloContextResolver;
+use App\Services\CFB\Elo\CfbEloExecutionProfile;
 use App\Services\CFB\Elo\CfbEloPersistenceBatch;
 use App\Services\CFB\Elo\CfbEloReceipt;
-use App\Services\CFB\Elo\CfbEloRuntimeConfiguration;
 use App\Services\CFB\Elo\CfbEloSourceFence;
+use App\Services\CFB\Elo\CfbEloStartEvidence;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Support\CFB\CfbGameStart;
 use App\Support\CfbSeasonAffiliationResolver;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
@@ -28,9 +32,96 @@ class CalculateElo extends AbstractEloCalculator
 
     protected const ELO_RATING_MODEL = EloRating::class;
 
+    private readonly ?CfbCurrentReleaseExpectation $currentReleaseExpectation;
+
     public function __construct(
         private readonly CfbSeasonAffiliationResolver $seasonAffiliationResolver = new CfbSeasonAffiliationResolver,
-    ) {}
+        private readonly ?CfbEloExecutionProfile $selectedExecutionProfile = null,
+        ?array $currentReleaseExpectations = null,
+    ) {
+        $this->currentReleaseExpectation = $currentReleaseExpectations === null ? null
+            : CfbCurrentReleaseExpectation::fromArray($currentReleaseExpectations);
+    }
+
+    /** Each explicit profile owns a fresh immutable calculator; the container default stays unchanged. */
+    public function withExecutionProfile(CfbEloExecutionProfile $profile, ?array $currentReleaseExpectations = null): self
+    {
+        return new self($this->seasonAffiliationResolver, $profile, $currentReleaseExpectations);
+    }
+
+    public function hasCurrentReleaseExpectation(): bool
+    {
+        return $this->currentReleaseExpectation !== null;
+    }
+
+    public function hasExplicitExecutionProfile(): bool
+    {
+        return $this->selectedExecutionProfile !== null;
+    }
+
+    public function executionProfile(): CfbEloExecutionProfile
+    {
+        return $this->selectedExecutionProfile ?? CfbEloExecutionProfile::source147();
+    }
+
+    /** Source/target expectations are immutable values, never approval. Each entry rechecks the live release. */
+    public function withinCurrentRelease(\Closure $operation): mixed
+    {
+        if ($this->executionProfile()->modelVersion === self::MODEL_VERSION || $this->currentReleaseExpectation === null) {
+            throw new EloAdmissionRefused('cfb_prospective_writer_requires_current_release_authority', [], []);
+        }
+        $authority = app(CfbCurrentReleaseAuthority::class);
+        $token = $authority->prepare($this->currentReleaseExpectation->toArray(), $this->executionProfile());
+
+        return $authority->runPrepared($token, $operation);
+    }
+
+    public function eloConfiguration(): array
+    {
+        return $this->executionProfile()->ledgerConfiguration(config('cfb.elo'));
+    }
+
+    public function receipts(): CfbEloReceipt
+    {
+        $receipt = app(CfbEloReceipt::class);
+
+        return $this->executionProfile()->modelVersion === self::MODEL_VERSION ? $receipt
+            : $receipt->withExecutionProfile($this->executionProfile());
+    }
+
+    /** Bind only the Team rows already obtained by the owning source fence. Never load a relation. */
+    public function bindSourceTeams(iterable $games, Collection $teams): void
+    {
+        if ($this->executionProfile()->modelVersion === self::MODEL_VERSION) {
+            return;
+        }
+        foreach ($games as $game) {
+            $game->setRelation('homeTeam', $teams->get((int) $game->home_team_id));
+            $game->setRelation('awayTeam', $teams->get((int) $game->away_team_id));
+        }
+    }
+
+    private function startEvidence(Model $game): array
+    {
+        if (! $game instanceof Game) {
+            throw new EloAdmissionRefused('cfb_start_evidence_wrong_game_model', [], []);
+        }
+        $source = $game->getAttributes();
+        foreach (['home', 'away'] as $side) {
+            $relation = $side.'Team';
+            $team = $game->relationLoaded($relation) ? $game->getRelation($relation) : null;
+            if ($team !== null) {
+                if (! $team instanceof Team || (int) $team->getKey() !== (int) $game->getAttribute($side.'_team_id')
+                    || $team->getConnection() !== $game->getConnection()) {
+                    throw new EloAdmissionRefused('cfb_start_evidence_participant_identity_changed', [], []);
+                }
+                $source[$side.'_provider_team_id'] = $team->getRawOriginal('espn_id');
+            }
+        }
+        $profile = $this->executionProfile();
+
+        return app(CfbEloStartEvidence::class)->from($source, $profile->modelVersion, $profile->fingerprintPolicy);
+    }
 
     protected function calculateKFactor(Model $game): float
     {
@@ -76,6 +167,18 @@ class CalculateElo extends AbstractEloCalculator
     public function fingerprint(Model $game): string
     {
         $instant = $this->observedKickoff($game);
+        $profile = $this->executionProfile();
+        if ($profile->modelVersion !== self::MODEL_VERSION) {
+            return app(CanonicalPayloadHasher::class)->hash([
+                'policy' => $profile->fingerprintPolicy, 'model_version' => $profile->modelVersion,
+                'record_time_policy' => $profile->recordTimePolicy,
+                'game' => ['id' => $game->id, 'season' => $game->season, 'week' => $game->week, 'season_type' => $game->season_type,
+                    'home_team_id' => $game->home_team_id, 'away_team_id' => $game->away_team_id,
+                    'home_score' => $game->home_score, 'away_score' => $game->away_score,
+                    'neutral_site' => (bool) $game->neutral_site, 'status' => $game->status],
+                'start_evidence' => $this->startEvidence($game), 'elo_configuration' => $this->eloConfiguration(),
+            ]);
+        }
 
         return app(CanonicalPayloadHasher::class)->hash([
             'policy' => self::FINGERPRINT_POLICY, 'model_version' => self::MODEL_VERSION,
@@ -127,6 +230,15 @@ class CalculateElo extends AbstractEloCalculator
 
     public function execute(Model $game, bool $skipIfExists = true): array
     {
+        if (! $this->hasExplicitExecutionProfile()) {
+            $context = app(CfbEloContextResolver::class)->resolve();
+            if ($context !== null) {
+                return $this->withExecutionProfile($context->profile, $context->expectation->toArray())->execute($game, $skipIfExists);
+            }
+        }
+        if ($this->executionProfile()->modelVersion !== self::MODEL_VERSION && $this->currentReleaseExpectation === null) {
+            throw new EloAdmissionRefused('cfb_prospective_writer_requires_current_release_authority', [], []);
+        }
         if (! $game instanceof Game || ! $game->exists || $game->getKey() === null
             || $game->getTable() !== (new Game)->getTable() || $game->getKeyName() !== 'id') {
             throw new EloAdmissionRefused('cfb_elo_unsupported_game_target', [], []);
@@ -144,16 +256,13 @@ class CalculateElo extends AbstractEloCalculator
             throw new EloAdmissionRefused('cfb_foreign_transaction_requires_standalone_entry', [], []);
         }
 
-        $configuration = CfbEloRuntimeConfiguration::capture();
-
-        return Cache::lock('cfb-elo-integrity-write', 600)->block(15, fn () => DB::transaction(function () use ($game, $connection, $pdo, $configuration) {
-            $configuration->assertUnchanged();
+        $operation = function () use ($game, $connection, $pdo) {
             if (DB::connection() !== $connection || $connection->getPdo() !== $pdo) {
                 throw new EloAdmissionRefused('cfb_elo_connection_changed', [], []);
             }
             $batch = new CfbEloPersistenceBatch($connection);
 
-            $result = $batch->run(function () use ($game, $connection, $pdo, $batch): array {
+            return $batch->run(function () use ($game, $connection, $pdo, $batch): array {
                 $preview = Game::query()->findOrFail($game->id, ['id', 'status']);
                 if ($preview->status !== 'STATUS_FINAL') {
                     $current = $this->sourceQuery()->lockForUpdate()->findOrFail($game->id);
@@ -198,7 +307,7 @@ class CalculateElo extends AbstractEloCalculator
                     if ($existing->count() !== 2
                         || $existing->pluck('team_id')->sort()->values()->all() !== $teams->keys()->sort()->values()->all()
                         || $existing->contains(fn ($row) => $row->result_fingerprint !== $fingerprint
-                            || $row->model_version !== self::MODEL_VERSION || $row->elo_before === null
+                            || $row->model_version !== $this->executionProfile()->modelVersion || $row->elo_before === null
                             || $row->season_initialization_id === null)) {
                         throw new RuntimeException("CFB Elo history is incomplete, legacy, or corrected for game {$game->id}; run cfb:rebuild-elo and validate its candidate before activation.");
                     }
@@ -218,7 +327,7 @@ class CalculateElo extends AbstractEloCalculator
                         if ($this->observedKickoff($previousGame)->greaterThanOrEqualTo($this->observedKickoff($game))) {
                             throw new RuntimeException("Out-of-order CFB game {$game->id}; run cfb:rebuild-elo for a chronological candidate.");
                         }
-                        if ($latest->model_version !== self::MODEL_VERSION) {
+                        if ($latest->model_version !== $this->executionProfile()->modelVersion) {
                             throw new RuntimeException('Legacy CFB Elo baseline requires a validated cfb:rebuild-elo candidate.');
                         }
                         if ((float) $team->elo_rating !== (float) $latest->elo_rating) {
@@ -230,11 +339,11 @@ class CalculateElo extends AbstractEloCalculator
                 $awayInit = $this->initializeSeason($away, (int) $game->season, $batch);
                 $result = $this->calculateFromRatings($game, (float) $home->elo_rating, (float) $away->elo_rating);
                 foreach ([['home', $home, $homeInit], ['away', $away, $awayInit]] as [$side, $team, $initialization]) {
-                    $batch->create(EloRating::class, app(CfbEloReceipt::class)->history(['team_id' => $team->id, 'game_id' => $game->id,
+                    $batch->create(EloRating::class, $this->receipts()->history(['team_id' => $team->id, 'game_id' => $game->id,
                         'season' => $game->season, 'week' => $game->week,
                         'season_type' => $game->season_type, 'date' => $game->game_date,
                         'elo_before' => $team->elo_rating, 'elo_rating' => $result[$side.'_new_elo'],
-                        'elo_change' => $result[$side.'_change'], 'model_version' => self::MODEL_VERSION,
+                        'elo_change' => $result[$side.'_change'], 'model_version' => $this->executionProfile()->modelVersion,
                         'result_fingerprint' => $fingerprint, 'season_initialization_id' => $initialization, 'active_slot' => 1,
                     ]));
                     $batch->save($team, ['elo_rating' => $result[$side.'_new_elo']]);
@@ -246,10 +355,12 @@ class CalculateElo extends AbstractEloCalculator
 
                 return $result;
             });
-            $configuration->assertUnchanged();
+        };
+        if ($this->executionProfile()->modelVersion !== self::MODEL_VERSION) {
+            return $this->withinCurrentRelease($operation);
+        }
 
-            return $result;
-        }, 3));
+        return app(CfbCurrentReleaseAuthority::class)->runLegacy($operation, 3);
     }
 
     /** Full source predicate and actual affiliation rows precede every active-history read. */
@@ -260,6 +371,7 @@ class CalculateElo extends AbstractEloCalculator
         if ($games->keys()->map(fn ($id) => (int) $id)->all() !== $world['game_ids'] || ! $games->has($gameId)) {
             throw new EloAdmissionRefused('cfb_lineage_source_missing_requires_rebuild', [], []);
         }
+        $this->bindSourceTeams($games, $world['teams']);
         $ids = EloRating::query()->orderBy('id')->lockForUpdate()->limit(10001)->get(['id', 'game_id']);
         if ($ids->count() > 10000 || $ids->contains(fn ($row) => $row->game_id === null)) {
             throw new EloAdmissionRefused('cfb_lineage_source_budget_or_identity_requires_review', [], ['history_rows' => 10000]);
@@ -282,7 +394,7 @@ class CalculateElo extends AbstractEloCalculator
             throw new EloAdmissionRefused('cfb_initialization_receipt_missing_or_changed', [], []);
         }
         foreach ($initializations as $initialization) {
-            app(CfbEloReceipt::class)->requireInitialization($initialization->getAttributes());
+            $this->receipts()->requireInitialization($initialization->getAttributes());
         }
         $seenTimes = [];
         $latest = [];
@@ -292,13 +404,13 @@ class CalculateElo extends AbstractEloCalculator
             sort($expected);
             if ($source === null || $pair->count() !== 2 || count(array_unique($expected)) !== 2
                 || $pair->pluck('team_id')->map(fn ($id) => (int) $id)->sort()->values()->all() !== $expected
-                || $pair->contains(fn ($row) => $row->model_version !== self::MODEL_VERSION || $row->elo_before === null
+                || $pair->contains(fn ($row) => $row->model_version !== $this->executionProfile()->modelVersion || $row->elo_before === null
                     || $row->season_initialization_id === null || ! is_string($row->result_fingerprint)
                     || ! hash_equals($row->result_fingerprint, $this->fingerprint($source)))) {
                 throw new EloAdmissionRefused('cfb_incomplete_or_corrected_ancestor_source_requires_reviewed_rebuild', [], [], ['game_id' => (int) $gameId]);
             }
             foreach ($pair as $row) {
-                app(CfbEloReceipt::class)->requireHistory($row->getAttributes());
+                $this->receipts()->requireHistory($row->getAttributes());
                 $initialization = $initializations->get($row->season_initialization_id);
                 if ($initialization === null || (int) $initialization->team_id !== (int) $row->team_id
                     || (int) $initialization->season !== (int) $row->season || (int) $initialization->active_slot !== 1
@@ -372,6 +484,9 @@ class CalculateElo extends AbstractEloCalculator
 
     public function observedKickoff(Model $game): CarbonImmutable
     {
+        if ($this->executionProfile()->modelVersion !== self::MODEL_VERSION) {
+            return CarbonImmutable::parse($this->startEvidence($game)['utc'], 'UTC')->utc();
+        }
         $instant = $game instanceof Game ? CfbGameStart::for($game) : null;
         if ($instant === null) {
             throw new EloAdmissionRefused('cfb_lineage_clock_requires_review', [], [], ['game_id' => $game->getKey(),
@@ -391,7 +506,7 @@ class CalculateElo extends AbstractEloCalculator
         $query = EloSeasonInitialization::query()->where('team_id', $team->id)
             ->where('season', $season)->where('active_slot', 1);
         if ($existing = $query->lockForUpdate()->first()) {
-            app(CfbEloReceipt::class)->requireInitialization($existing->getAttributes());
+            $this->receipts()->requireInitialization($existing->getAttributes());
             $batch->save($existing, $existing->getAttributes());
 
             return (int) $existing->id;
@@ -407,8 +522,8 @@ class CalculateElo extends AbstractEloCalculator
         $factor = (float) config('cfb.elo.offseason_regression_factor', .3);
         $baseline = (float) ($prior?->elo_rating ?? $default);
         $initial = round($baseline * (1 - $factor) + $default * $factor);
-        $initialization = $batch->create(EloSeasonInitialization::class, app(CfbEloReceipt::class)->initialization([
-            'team_id' => $team->id, 'season' => $season, 'model_version' => self::MODEL_VERSION,
+        $initialization = $batch->create(EloSeasonInitialization::class, $this->receipts()->initialization([
+            'team_id' => $team->id, 'season' => $season, 'model_version' => $this->executionProfile()->modelVersion,
             'prior_rating' => $baseline, 'initial_rating' => $initial,
             'regression_factor' => $factor, 'source_rating_id' => $prior?->id,
             'active_slot' => 1, 'created_at' => now(), 'updated_at' => now(),

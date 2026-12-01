@@ -110,7 +110,7 @@ it('refuses a preexisting Game-first transaction before acquiring the CFB gate o
     DB::beginTransaction();
     try {
         Game::whereKey($game->id)->lockForUpdate()->firstOrFail();
-        expect(fn () => (new CalculateElo)->execute($game))->toThrow(EloAdmissionRefused::class, 'cfb_foreign_transaction_requires_standalone_entry');
+        expect(fn () => (new CalculateElo)->execute($game))->toThrow(EloAdmissionRefused::class, 'cfb_release_context_requires_fresh_original_store');
         expect(ancestor139Rows())->toBe($before);
     } finally {
         DB::rollBack();

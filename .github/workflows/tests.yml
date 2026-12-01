@@ -60,7 +60,7 @@ jobs:
               --testsuite="MySQL integration" tests/Integration/MySql/LegacyMlbSourcePredicateFenceTest.php tests/Integration/MySql/FpiSeasonAcquisitionConcurrencyTest.php tests/Integration/MySql/GenericShadowPersistenceNativeTest.php tests/Integration/MySql/NflUnknownKickoffSchemaTest.php tests/Integration/MySql/NativeCredentialEpochCurrentStateTest.php tests/Integration/MySql/MlbPeriodMaterializationLockOrderTest.php tests/Integration/MySql/SportEventIdentitySnapshotTest.php tests/Integration/MySql/TeamSeasonPhaseIntegrityTest.php tests/Integration/MySql/LegacySharedSourceAdmissionNativeTest.php tests/Integration/MySql/CalculationReleaseLockBoundaryTest.php tests/Integration/MySql/CalculationReleaseUtcStorageTest.php tests/Integration/MySql/CalculationReleaseUtcUpgradeTest.php
           - lane: 3
             selection: >-
-              --testsuite="MySQL integration" tests/Integration/MySql/EloTransitiveDependencySnapshotTest.php tests/Integration/MySql/FuturesSnapshotIndexRepairTest.php tests/Integration/MySql/ImmutableCoreCurrentStateTest.php tests/Integration/MySql/PasskeyCredentialSchemaTest.php tests/Integration/MySql/PlayIdentityConcurrencyTest.php tests/Integration/MySql/NativePushRegistrationSnapshotTest.php tests/Integration/MySql/StartingPitcherForecastCurrentStateTest.php tests/Feature/CBB/RosterObservationImmutabilityBoundaryTest.php tests/Integration/MySql/CfbGlobalSourceFenceTest.php tests/Integration/MySql/CfbEloObservationReceiptUpgradeTest.php
+              --testsuite="MySQL integration" tests/Integration/MySql/EloTransitiveDependencySnapshotTest.php tests/Integration/MySql/FuturesSnapshotIndexRepairTest.php tests/Integration/MySql/ImmutableCoreCurrentStateTest.php tests/Integration/MySql/PasskeyCredentialSchemaTest.php tests/Integration/MySql/PlayIdentityConcurrencyTest.php tests/Integration/MySql/NativePushRegistrationSnapshotTest.php tests/Integration/MySql/StartingPitcherForecastCurrentStateTest.php tests/Feature/CBB/RosterObservationImmutabilityBoundaryTest.php tests/Integration/MySql/CfbGlobalSourceFenceTest.php tests/Integration/MySql/CfbCurrentReleaseNativeBoundaryTest.php tests/Integration/MySql/CfbFinalStartRecoveryContentionTest.php tests/Integration/MySql/CfbEloObservationReceiptUpgradeTest.php
           - lane: 4
             selection: >-
               --testsuite="MySQL integration" tests/Integration/MySql/MlbExistingArtifactStorageTest.php tests/Integration/MySql/CbbCurrentEpaSourceTest.php tests/Integration/MySql/DatasetP2NativeBoundaryTest.php tests/Integration/MySql/AiDailyCommandAcknowledgementNativeTest.php tests/Integration/MySql/CfbSourceAssessmentSnapshotTest.php tests/Integration/MySql/PublicationEffectCurrentStateTest.php tests/Integration/MySql/SubmissionPageUrlCapacityTest.php tests/Integration/MySql/IndexAuditMetadataTest.php tests/Integration/MySql/AiTelemetryEngineBoundaryTest.php
@@ -147,6 +147,8 @@ jobs:
             SET GLOBAL time_zone = '+00:00';
             SELECT @@GLOBAL.time_zone AS fixture_required_global_time_zone;
             SET GLOBAL lock_wait_timeout = 15;
+            SET GLOBAL log_bin_trust_function_creators = 1;
+            SELECT @@GLOBAL.log_bin_trust_function_creators AS fixture_trigger_creation_enabled;
             SELECT @@GLOBAL.lock_wait_timeout AS fixture_metadata_lock_wait_timeout;
             GRANT SELECT ON performance_schema.events_transactions_current TO 'picksports_test'@'%';
             GRANT SELECT ON performance_schema.threads TO 'picksports_test'@'%';

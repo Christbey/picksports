@@ -2,6 +2,7 @@
 
 use App\Application\Predictions\Data\PredictionMarketOutput;
 use App\Application\Predictions\Data\PredictionOutput;
+use App\Exceptions\Predictions\PredictionLifecycleException;
 use App\Jobs\Predictions\DeliverPublicationEffect;
 use App\Models\CalculationRelease;
 use App\Models\CalculationRun;
@@ -11,6 +12,7 @@ use App\Models\NBA\Game;
 use App\Models\NBA\Team;
 use App\Models\PredictionPublicationEffect;
 use App\Models\SportEvent;
+use App\Services\Predictions\CalculationReleaseManager;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Services\Predictions\PredictionNarrativeService;
 use App\Services\Predictions\PredictionPublisher;
@@ -290,3 +292,86 @@ it('uses the supported default queue with a bounded job timeout below its worker
         ->and($job->timeout)->toBeLessThan((int) config('queue.connections.database.retry_after'))
         ->and($job->timeout)->toBeLessThan((int) config('prediction_lifecycle.publication_effects.lease_seconds'));
 });
+
+it('refuses publication after its calculation release was invalidated', function () {
+    $prediction = publicationEffectFixture(true, true);
+    $release = $prediction->calculationRun->release;
+    app(CalculationReleaseManager::class)->invalidate($release, 'Synthetic publication admission review');
+    $before = $prediction->fresh()->getAttributes();
+    expect(fn () => app(PredictionPublisher::class)->publish($prediction))
+        ->toThrow(PredictionLifecycleException::class);
+    expect($prediction->fresh()->getAttributes())->toBe($before)
+        ->and(PredictionPublicationEffect::count())->toBe(0);
+    Queue::assertNothingPushed();
+    Http::assertNothingSent();
+});
+
+it('rolls back publication when a save callback invalidates its calculation release', function () {
+    $prediction = publicationEffectFixture(true, true);
+    $release = $prediction->calculationRun->release;
+    $before = $prediction->fresh()->getAttributes();
+    $releaseBefore = $release->fresh()->getAttributes();
+    $armed = true;
+    CanonicalPrediction::updated(function (CanonicalPrediction $saved) use ($prediction, $release, &$armed): void {
+        if ($armed && $saved->id === $prediction->id && $saved->publication_state === 'published') {
+            $armed = false;
+            app(CalculationReleaseManager::class)->invalidate($release, 'Synthetic callback invalidation');
+        }
+    });
+    expect(fn () => app(PredictionPublisher::class)->publish($prediction))
+        ->toThrow(PredictionLifecycleException::class);
+    expect($armed)->toBeFalse()
+        ->and($prediction->fresh()->getAttributes())->toBe($before)
+        ->and($release->fresh()->getAttributes())->toBe($releaseBefore)
+        ->and(PredictionPublicationEffect::count())->toBe(0);
+    Queue::assertNothingPushed();
+    Http::assertNothingSent();
+});
+
+it('cancels queued provider work whose calculation release was invalidated', function (string $kind) {
+    $prediction = publicationEffectFixture(true, true);
+    app(PredictionPublisher::class)->publish($prediction);
+    $effect = PredictionPublicationEffect::where('effect', $kind)->sole();
+    app(CalculationReleaseManager::class)->invalidate($prediction->calculationRun->release, 'Synthetic queued effect invalidation');
+    $research = Mockery::mock(GameResearchService::class);
+    $research->shouldReceive('enabled')->andReturn(true);
+    $research->shouldNotReceive('assess');
+    app()->instance(GameResearchService::class, $research);
+    $narratives = Mockery::mock(PredictionNarrativeService::class);
+    $narratives->shouldNotReceive('inputHashForSport');
+    $narratives->shouldNotReceive('forSport');
+    app()->instance(PredictionNarrativeService::class, $narratives);
+    app(PublicationEffectDelivery::class)->process($effect->id, $effect->owner_token);
+    expect($effect->fresh()->state)->toBe('cancelled')
+        ->and($effect->fresh()->reason_code)->toBe('calculation_release_unavailable')
+        ->and(PredictionPublicationEffect::where('effect', 'cache')->sole()->state)->toBe('completed')
+        ->and($prediction->fresh()->publication_state)->toBe('published');
+    Http::assertNothingSent();
+})->with(['analysis', 'narrative']);
+
+it('cancels work if its running-state callback invalidates the release before handler admission', function (string $kind) {
+    $prediction = publicationEffectFixture(true, true);
+    app(PredictionPublisher::class)->publish($prediction);
+    $effect = PredictionPublicationEffect::where('effect', $kind)->sole();
+    $armed = true;
+    PredictionPublicationEffect::updated(function (PredictionPublicationEffect $saved) use ($effect, $prediction, &$armed): void {
+        if ($armed && $saved->id === $effect->id && $saved->state === 'running') {
+            $armed = false;
+            app(CalculationReleaseManager::class)->invalidate($prediction->calculationRun->release, 'Synthetic running callback invalidation');
+        }
+    });
+    $research = Mockery::mock(GameResearchService::class);
+    $research->shouldReceive('enabled')->andReturn(true);
+    $research->shouldNotReceive('assess');
+    app()->instance(GameResearchService::class, $research);
+    $narratives = Mockery::mock(PredictionNarrativeService::class);
+    $narratives->shouldNotReceive('inputHashForSport');
+    $narratives->shouldNotReceive('forSport');
+    app()->instance(PredictionNarrativeService::class, $narratives);
+    app(PublicationEffectDelivery::class)->process($effect->id, $effect->owner_token);
+    expect($armed)->toBeFalse()
+        ->and($effect->fresh()->state)->toBe('cancelled')
+        ->and($effect->fresh()->reason_code)->toBe('calculation_release_unavailable')
+        ->and($prediction->calculationRun->release->fresh()->status)->toBe('invalidated');
+    Http::assertNothingSent();
+})->with(['analysis', 'narrative']);

@@ -129,6 +129,8 @@ class PublicationEffectDelivery
             if ($reference === null) {
                 return null;
             }
+            // Acquire release admission before Event/Prediction/Effect locks.
+            $releaseAdmitted = $reference->effect === self::CACHE || $this->releaseAdmitted($reference->canonical_prediction_id);
             $eventId = CanonicalPrediction::query()->whereKey($reference->canonical_prediction_id)->value('sport_event_id');
             $event = SportEvent::query()->lockForUpdate()->findOrFail($eventId);
             $prediction = CanonicalPrediction::query()->lockForUpdate()->findOrFail($reference->canonical_prediction_id);
@@ -137,13 +139,22 @@ class PublicationEffectDelivery
                 || $effect->lease_expires_at === null || $effect->lease_expires_at->lte(now())) {
                 return null;
             }
-            $reason = $this->cancellationReason($effect, $prediction, $event);
+            $reason = ! $releaseAdmitted && $effect->effect !== self::CACHE
+                ? 'calculation_release_unavailable' : $this->cancellationReason($effect, $prediction, $event);
             if ($reason !== null) {
                 $effect->update(['state' => 'cancelled', 'reason_code' => $reason, 'completed_at' => now(), 'lease_expires_at' => null]);
 
                 return null;
             }
             $effect->update(['state' => 'running', 'lease_expires_at' => now()->addSeconds($this->leaseSeconds())]);
+            // Same-transaction callbacks can change a release despite the peer
+            // lock. Cancel before leaving the admission transaction for I/O.
+            if ($effect->effect !== self::CACHE && ! $this->releaseAdmitted($prediction->id)) {
+                $effect->update(['state' => 'cancelled', 'reason_code' => 'calculation_release_unavailable',
+                    'completed_at' => now(), 'lease_expires_at' => null]);
+
+                return null;
+            }
 
             return $effect;
         });
@@ -165,6 +176,20 @@ class PublicationEffectDelivery
             $this->fail($effectId, $token, $exception);
             $this->reportSafely($exception);
         }
+    }
+
+    private function releaseAdmitted(int $predictionId): bool
+    {
+        $prediction = DB::table('predictions')->where('id', $predictionId)->first(['sport', 'phase', 'calculation_run_id']);
+        if ($prediction === null) {
+            return false;
+        }
+        $releaseId = DB::table('calculation_runs')->where('id', $prediction->calculation_run_id)->value('calculation_release_id');
+        $release = DB::table('calculation_releases')->where('id', $releaseId)->sharedLock()->first();
+
+        return $release !== null && in_array($release->status, ['approved', 'retired'], true)
+            && $release->invalidated_at === null && $release->invalidated_at_utc === null
+            && $release->sport === $prediction->sport && $release->phase === $prediction->phase;
     }
 
     private function cancellationReason(PredictionPublicationEffect $effect, CanonicalPrediction $prediction, SportEvent $event): ?string

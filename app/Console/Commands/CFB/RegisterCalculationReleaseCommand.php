@@ -3,20 +3,23 @@
 namespace App\Console\Commands\CFB;
 
 use App\Console\Commands\Sports\Canonical\AbstractRegisterCalculationReleaseCommand;
+use App\Services\CFB\Elo\CfbEloExecutionProfile;
 use App\Services\CFB\Predictions\CfbCalculationReleaseDefinition;
 use App\Services\CFB\Predictions\CfbCalculationReleaseRegistrar;
 use Carbon\CarbonImmutable;
 
 class RegisterCalculationReleaseCommand extends AbstractRegisterCalculationReleaseCommand
 {
-    protected $signature = 'cfb:register-calculation-release {--release-version=1.11.1} {--draft} {--approve : Explicitly approve the reviewed candidate} {--effective-at=} {--actor=artisan} {--reason=CFB canonical rules release registration.}';
+    protected $signature = 'cfb:register-calculation-release {--release-version=1.11.1} {--draft} {--approve : Explicitly approve the reviewed candidate} {--release-public-id= : Stable lower-case ULID required by explicit prospective registration} {--recovery-origin= : Closed independently approved prospective origin public ID} {--effective-at=} {--actor=artisan} {--reason=CFB canonical rules release registration.}';
 
     protected $description = 'Register the frozen canonical CFB pregame calculation release';
 
     public function handle(): int
     {
-        if ($this->option('release-version') !== CfbCalculationReleaseDefinition::SEMANTIC_VERSION) {
-            $this->error('New CFB policy requires exact candidate version 1.11.1; historical releases remain immutable.');
+        $version = (string) $this->option('release-version');
+        if ($version !== CfbCalculationReleaseDefinition::SEMANTIC_VERSION
+            && ! CfbEloExecutionProfile::prospectiveFinalRecovery()->supportsReleaseVersion($version)) {
+            $this->error('Choose 1.11.1, explicit prospective 1.11.2, or 1.11.2+recovery.<own lower-case ULID>; historical releases remain immutable.');
 
             return self::INVALID;
         }
@@ -35,6 +38,8 @@ class RegisterCalculationReleaseCommand extends AbstractRegisterCalculationRelea
             approve: (bool) $this->option('approve'),
             actor: (string) $this->option('actor'),
             reason: (string) $this->option('reason'),
+            publicId: filled($this->option('release-public-id')) ? (string) $this->option('release-public-id') : null,
+            recoveryOrigin: filled($this->option('recovery-origin')) ? (string) $this->option('recovery-origin') : null,
             effectiveAt: filled($this->option('effective-at'))
                 ? CarbonImmutable::parse((string) $this->option('effective-at')) : null,
         );

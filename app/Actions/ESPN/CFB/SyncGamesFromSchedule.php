@@ -3,6 +3,7 @@
 namespace App\Actions\ESPN\CFB;
 
 use App\Actions\ESPN\AbstractSyncGamesFromSchedule;
+use App\Actions\ESPN\CFB\Concerns\CoordinatesCfbGameWrites;
 use App\DataTransferObjects\ESPN\GameData;
 use App\Models\CFB\Game;
 use App\Models\CFB\Team;
@@ -12,6 +13,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class SyncGamesFromSchedule extends AbstractSyncGamesFromSchedule
 {
+    use CoordinatesCfbGameWrites;
+
     protected const GAME_MODEL_CLASS = Game::class;
 
     protected function resolveTeams(GameData $dto, array $rawGame): array

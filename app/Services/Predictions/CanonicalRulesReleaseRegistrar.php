@@ -29,7 +29,19 @@ class CanonicalRulesReleaseRegistrar
         string $actor = 'artisan',
         string $reason = 'Canonical rules release registration.',
         ?CarbonImmutable $effectiveAt = null,
+        array $metadata = [],
+        ?string $publicId = null,
     ): CalculationRelease {
+        $implementationMetadata = ['calculator_class' => $calculatorClass, 'snapshot_builder_class' => $snapshotBuilderClass];
+        foreach ($metadata as $key => $value) {
+            if (! is_string($key) || trim($key) === ''
+                || (array_key_exists($key, $implementationMetadata) && $implementationMetadata[$key] !== $value)) {
+                throw new PredictionLifecycleException('Calculation release registration metadata cannot replace its implementation identity.');
+            }
+        }
+        if ($publicId !== null && preg_match('/\A[0-7][0-9a-hjkmnp-tv-z]{25}\z/iD', $publicId) !== 1) {
+            throw new PredictionLifecycleException('Calculation release registration requires a valid explicit public identity.');
+        }
         $sport = $releaseDefinition->sport();
         $semanticVersion = trim($semanticVersion ?: $releaseDefinition->semanticVersion());
         $configuration = $releaseDefinition->configuration();
@@ -45,11 +57,11 @@ class CanonicalRulesReleaseRegistrar
             'configuration_hash' => $this->hasher->hash($configuration),
             'input_schema_version' => $releaseDefinition->inputSchemaVersion(),
             'configuration' => $configuration,
-            'metadata' => [
-                'calculator_class' => $calculatorClass,
-                'snapshot_builder_class' => $snapshotBuilderClass,
-            ],
+            'metadata' => [...$metadata, ...$implementationMetadata],
         ];
+        if ($publicId !== null) {
+            $definition['public_id'] = $publicId;
+        }
 
         $model = new CalculationRelease;
         $connection = $model->getConnection();

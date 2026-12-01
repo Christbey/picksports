@@ -3,8 +3,8 @@
 namespace App\Actions\ESPN\CFB;
 
 use App\Models\CFB\Game;
+use App\Services\CFB\Elo\CfbGameProducerCoordinator;
 use App\Services\ESPN\CFB\EspnService;
-use App\Services\Sports\SportEventIdentitySynchronizer;
 use App\Support\CFB\CfbGameStart;
 use RuntimeException;
 
@@ -14,6 +14,7 @@ class SyncGameMetadata
 
     public function execute(Game $game): bool
     {
+        app(CfbGameProducerCoordinator::class)->preflight();
         $payload = $this->service->getGame((string) $game->espn_event_id);
         $competition = data_get($payload, 'header.competitions.0', []);
         if (! is_array($payload) || (string) data_get($payload, 'header.id') !== (string) $game->espn_event_id
@@ -38,7 +39,7 @@ class SyncGameMetadata
             $updates['neutral_site'] = (bool) $competition['neutralSite'];
         }
 
-        app(SportEventIdentitySynchronizer::class)->mutateAndSync('cfb', $game, function (Game $locked) use ($updates, $payload, $competition): void {
+        app(CfbGameProducerCoordinator::class)->mutateAndSync($game, $payload, 'details_summary', function (Game $locked) use ($updates, $payload, $competition): void {
             if ((string) $locked->espn_event_id !== (string) data_get($payload, 'header.id')
                 || (int) $locked->season !== (int) data_get($payload, 'header.season.year')
                 || ! in_array($locked->status, ['STATUS_SCHEDULED', 'STATUS_PRE_GAME', 'STATUS_DELAYED'], true)) {

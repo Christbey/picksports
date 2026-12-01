@@ -8,9 +8,9 @@ use App\Actions\GradePlayerProps;
 use App\Models\CFB\Game;
 use App\Services\CFB\Data\CfbGameDataValidator;
 use App\Services\CFB\Data\CfbSourceRevision;
+use App\Services\CFB\Elo\CfbGameProducerCoordinator;
 use App\Services\ESPN\CFB\EspnService;
 use App\Services\GameFinalizationDispatcher;
-use App\Services\Sports\SportEventIdentitySynchronizer;
 use App\Support\CFB\CfbGameStart;
 use App\Support\SportsViewCache;
 use Illuminate\Support\Facades\DB;
@@ -28,12 +28,16 @@ class SyncGameDetails extends AbstractSummaryUpdatingSyncGameDetails
     {
         $game = Game::where('espn_event_id', $eventId)->first();
         $empty = ['plays' => 0, 'player_stats' => 0, 'team_stats' => 0, 'game_updated' => false];
-        if (! $game || ! ($payload = $this->espnService->getGame($eventId))) {
+        if (! $game) {
+            return $empty;
+        }
+        app(CfbGameProducerCoordinator::class)->preflight();
+        if (! ($payload = $this->espnService->getGame($eventId))) {
             return $empty;
         }
         $result = $empty;
         $previousStatus = null;
-        app(SportEventIdentitySynchronizer::class)->mutateAndSync('cfb', $game, function (Game $locked) use ($payload, &$result, &$previousStatus): void {
+        app(CfbGameProducerCoordinator::class)->mutateAndSync($game, $payload, 'details_summary', function (Game $locked) use ($payload, &$result, &$previousStatus): void {
             $previousStatus = (string) $locked->status;
             $result['game_updated'] = $this->updateGame($payload, $locked);
             if ((string) data_get($payload, 'header.id') === (string) $locked->espn_event_id

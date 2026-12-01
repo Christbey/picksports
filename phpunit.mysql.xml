@@ -35,6 +35,8 @@
             <file>tests/Integration/SQLite/DepthShadowTwoArtifactCapacityBoundaryTest.php</file>
             <file>tests/Integration/SQLite/CfbEloPersistenceCohortTest.php</file>
             <file>tests/Integration/SQLite/CfbEloObservationClockTest.php</file>
+            <file>tests/Integration/SQLite/CfbMetricWriterAuthorityTest.php</file>
+            <file>tests/Integration/SQLite/CfbProspectiveMetricsVersionTest.php</file>
             <file>tests/Integration/SQLite/CfbUnrecordedPredecessorBoundaryTest.php</file>
             <file>tests/Integration/SQLite/CfbUnrecordedCaptureBoundaryTest.php</file>
             <file>tests/Integration/SQLite/LegacyEloAtomicityBoundaryTest.php</file>
@@ -62,6 +64,12 @@
             <file>tests/Feature/Settings/WebPushSecurityTest.php</file>
             <file>tests/Feature/Settings/WebPushSubscriptionControllerTest.php</file>
             <file>tests/Feature/Predictions/PublicationEffectDeliveryTest.php</file>
+            <file>tests/Feature/Sports/LivePredictionRetirementTest.php</file>
+            <file>tests/Feature/CFB/LiveBettingTest.php</file>
+            <file>tests/Integration/SQLite/CfbFinalStartRecoveryPlannerTest.php</file>
+            <file>tests/Integration/SQLite/CfbRecoveryAuthorizationAcknowledgementTest.php</file>
+            <file>tests/Integration/SQLite/CfbRecoveryPopulatedUpgradeTest.php</file>
+            <file>tests/Integration/SQLite/CfbClockRecoveryRebuildFlowTest.php</file>
             <file>tests/Feature/Predictions/PublicationEffectMutationAdmissionTest.php</file>
             <file>tests/Feature/Events/CanonicalGameFinalizationTest.php</file>
             <file>tests/Feature/Predictions/PredictionMarketOwnershipTest.php</file>

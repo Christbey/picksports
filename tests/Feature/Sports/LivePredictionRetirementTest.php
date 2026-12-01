@@ -13,6 +13,8 @@ use App\Models\PredictionMarket;
 use App\Models\SportEvent;
 use App\Services\Api\V2\SportContextResolver;
 use App\Services\Api\V2\SportPredictionReader;
+use App\Services\CFB\Live\LiveSnapshotRecorder;
+use App\Services\Predictions\CalculationReleaseManager;
 use App\Services\Predictions\LivePredictionStore;
 use Illuminate\Support\Facades\DB;
 use Tests\Support\ObservedCfbGameFixture;
@@ -235,3 +237,45 @@ it('rejects postkickoff canonical revisions as pinned live baselines', function 
     $store->preload($games);
     expect($store->fields($games->first())['live_win_probability'])->toBeNull();
 });
+
+it('rejects an invalidated release as a pinned live baseline in fresh single and batch reads', function (bool $batch) {
+    [$game, $prediction] = liveRetirementFixture();
+    config(['prediction_lifecycle.canonical_reads.nba' => true]);
+    $this->travel(2)->hours();
+    putGameInProgress($game, 'nba');
+    $store = app(LivePredictionStore::class);
+    expect(app(UpdateLivePrediction::class)->execute($game->fresh()))->not->toBeNull();
+    $before = $prediction->fresh()->getAttributes();
+    $history = LivePredictionSnapshot::orderBy('id')->get()->map->getAttributes()->all();
+    app(CalculationReleaseManager::class)->invalidate($prediction->calculationRun->release, 'Synthetic pinned live baseline review');
+    $fresh = $game->fresh();
+    if ($batch) {
+        $store->preload($game->newCollection([$fresh]));
+    }
+    expect($store->baseline($fresh))->toBeNull()
+        ->and($store->fields($fresh)['live_win_probability'])->toBeNull()
+        ->and(app(UpdateLivePrediction::class)->execute($game->fresh()))->toBeNull()
+        ->and($prediction->fresh()->getAttributes())->toBe($before)
+        ->and(LivePredictionSnapshot::whereIn('id', array_column($history, 'id'))->orderBy('id')->get()->map->getAttributes()->all())->toBe($history);
+})->with([false, true]);
+
+it('rejects CFB canonical live snapshots after release invalidation without rewriting history', function (bool $batch) {
+    [$game, $prediction] = liveRetirementFixture('cfb');
+    $this->travel(2)->hours();
+    putGameInProgress($game, 'cfb');
+    $action = app(App\Actions\CFB\UpdateLivePrediction::class);
+    expect($action->execute($game->fresh()))->not->toBeNull();
+    $before = $prediction->fresh()->getAttributes();
+    $history = App\Models\CFB\LivePredictionSnapshot::orderBy('id')->get()->map->getAttributes()->all();
+    app(CalculationReleaseManager::class)->invalidate($prediction->calculationRun->release, 'Synthetic CFB live invalidation');
+    $fresh = $game->fresh();
+    $store = app(LivePredictionStore::class);
+    if ($batch) {
+        $store->preload($game->newCollection([$fresh]));
+    }
+    expect($store->fields($fresh)['live_win_probability'])->toBeNull()
+        ->and(app(LiveSnapshotRecorder::class)->baseline($game->fresh())['source'])->toBe('unavailable')
+        ->and($action->execute($game->fresh()))->toBeNull()
+        ->and($prediction->fresh()->getAttributes())->toBe($before)
+        ->and(App\Models\CFB\LivePredictionSnapshot::whereIn('id', array_column($history, 'id'))->orderBy('id')->get()->map->getAttributes()->all())->toBe($history);
+})->with([false, true]);

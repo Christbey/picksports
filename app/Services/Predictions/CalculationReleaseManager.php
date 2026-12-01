@@ -6,6 +6,8 @@ use App\Exceptions\Predictions\PredictionLifecycleException;
 use App\Models\CalculationRelease;
 use App\Models\DatasetExportManifest;
 use App\Models\FeatureSchema;
+use App\Services\CFB\Elo\CfbEloRuntimeConfiguration;
+use App\Services\CFB\Predictions\CfbReleaseApprovalPolicy;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
@@ -31,7 +33,9 @@ class CalculationReleaseManager
                 throw new PredictionLifecycleException('Calculation release registration has conflicting frozen configuration evidence.');
             }
             foreach ($definition['metadata'] as $field => $expected) {
-                if (($candidate->metadata[$field] ?? null) !== $expected) {
+                $metadata = $candidate->metadata;
+                if (! is_array($metadata) || ! array_key_exists($field, $metadata)
+                    || $this->hasher->encode($metadata[$field]) !== $this->hasher->encode($expected)) {
                     throw new PredictionLifecycleException('Calculation release registration has conflicting implementation evidence.');
                 }
             }
@@ -76,11 +80,13 @@ class CalculationReleaseManager
             throw new PredictionLifecycleException('Calculation release approval requires an actor and reason.');
         }
 
+        $cfbRuntime = $release->sport === 'cfb' && $release->phase === 'pregame' ? CfbEloRuntimeConfiguration::capture() : null;
+
         // Preserve legacy application-wall columns; new DATETIME(6) fields retain actual UTC instants.
         $timezone = (string) config('app.timezone', 'UTC');
         $effectiveAt = ($effectiveAt ?? now()->toImmutable())->setTimezone($timezone);
 
-        return $this->withinTransition($release, function () use ($release, $actor, $reason, $effectiveAt, $timezone): CalculationRelease {
+        return $this->withinTransition($release, function () use ($release, $actor, $reason, $effectiveAt, $timezone, $cfbRuntime): CalculationRelease {
             $release = $this->lockedRelease($release);
 
             if ($release->status !== 'draft') {
@@ -95,13 +101,19 @@ class CalculationReleaseManager
                 throw new PredictionLifecycleException('Calculation releases require code and input-schema versions.');
             }
 
+            $cfbPolicy = app(CfbReleaseApprovalPolicy::class);
+            if ($release->sport === 'cfb' && $release->phase === 'pregame') {
+                $cfbPolicy->assertContext($cfbRuntime);
+            }
+            $cfbPolicy->assertEvidence($release);
+
             if (in_array($release->release_type, ['ml', 'hybrid'], true)) {
                 $this->assertMachineLearningEvidence($release);
             }
 
             $approvedAt = CarbonImmutable::now('UTC');
 
-            return $this->persistTransition($release, [
+            $approved = $this->persistTransition($release, [
                 'status' => 'approved',
                 'effective_at' => $effectiveAt,
                 'effective_at_utc' => $effectiveAt->utc(),
@@ -110,6 +122,13 @@ class CalculationReleaseManager
                 'approved_by' => trim($actor),
                 'approval_reason' => trim($reason),
             ], ['components.modelArtifact']);
+            if ($approved->sport === 'cfb' && $approved->phase === 'pregame') {
+                $cfbPolicy->assertContext($cfbRuntime);
+                $cfbPolicy->assertEvidence($approved);
+                $cfbPolicy->assertContext($cfbRuntime);
+            }
+
+            return $approved;
         });
     }
 

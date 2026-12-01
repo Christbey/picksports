@@ -4,6 +4,7 @@ namespace App\Services\Sports\Elo;
 
 use App\Services\Predictions\CanonicalPayloadHasher;
 use Illuminate\Database\Connection;
+use PDO;
 use RuntimeException;
 use Throwable;
 use WeakMap;
@@ -19,6 +20,31 @@ class EloWriteTargetIdentity
 
     public function describe(Connection $connection): array
     {
+        return $this->describeTarget($connection);
+    }
+
+    /** Observe the captured owner without reconnecting or dispatching Laravel query callbacks. */
+    public function describeOwned(Connection $connection, PDO $pdo): array
+    {
+        $depth = $connection->transactionLevel();
+        $environment = config('app.env');
+        $assertOwner = static function () use ($connection, $pdo, $depth, $environment): void {
+            if ($connection->getRawPdo() !== $pdo || $connection->transactionLevel() !== $depth
+                || $connection->getTablePrefix() !== '' || $pdo->inTransaction() !== ($depth > 0)
+                || $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== $connection->getDriverName()
+                || config('app.env') !== $environment) {
+                throw new RuntimeException('Authoritative Elo write-target owner changed.');
+            }
+        };
+        $assertOwner();
+        $description = $this->describeTarget($connection, $pdo);
+        $assertOwner();
+
+        return $description;
+    }
+
+    private function describeTarget(Connection $connection, ?PDO $owned = null): array
+    {
         try {
             $environment = config('app.env');
             if (! is_string($environment) || trim($environment) === ''
@@ -27,7 +53,8 @@ class EloWriteTargetIdentity
             }
             $driver = $connection->getDriverName();
             if ($driver === 'mysql') {
-                $row = $connection->selectOne('SELECT @@server_uuid AS server_uuid, DATABASE() AS database_name', [], false);
+                $row = $owned === null ? $connection->selectOne('SELECT @@server_uuid AS server_uuid, DATABASE() AS database_name', [], false)
+                    : $owned->query('SELECT @@server_uuid AS server_uuid, DATABASE() AS database_name')->fetch(PDO::FETCH_OBJ);
                 if (! is_string($row?->server_uuid) || preg_match('/\A[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\z/i', $row->server_uuid) !== 1
                     || ! is_string($row->database_name) || $row->database_name === '') {
                     throw new RuntimeException('Missing authoritative MySQL identity.');
@@ -36,7 +63,8 @@ class EloWriteTargetIdentity
                     'database' => $row->database_name, 'environment' => $environment];
                 $scope = 'physical_database';
             } elseif ($driver === 'sqlite') {
-                $rows = $connection->select('PRAGMA database_list', [], false);
+                $rows = $owned === null ? $connection->select('PRAGMA database_list', [], false)
+                    : $owned->query('PRAGMA database_list')->fetchAll(PDO::FETCH_OBJ);
                 $main = collect($rows)->first(fn ($row): bool => $row->name === 'main');
                 if ($main === null || ! is_string($main->file)) {
                     throw new RuntimeException('Missing authoritative SQLite identity.');
@@ -44,7 +72,7 @@ class EloWriteTargetIdentity
                 if ($main->file === '') {
                     self::$memoryIdentities ??= new WeakMap;
                     self::$processNonce ??= bin2hex(random_bytes(16));
-                    $pdo = $connection->getPdo();
+                    $pdo = $owned ?? $connection->getPdo();
                     self::$memoryIdentities[$pdo] ??= bin2hex(random_bytes(16));
                     $identity = ['driver' => $driver, 'environment' => $environment, 'process' => getmypid(),
                         'process_nonce' => self::$processNonce, 'pdo_nonce' => self::$memoryIdentities[$pdo]];

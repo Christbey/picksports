@@ -8,6 +8,7 @@ use App\Services\Predictions\PredictionResourcePreparer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
+use Tests\StandaloneEloTestCase;
 use Tests\TestCase;
 
 /*
@@ -21,9 +22,36 @@ use Tests\TestCase;
 |
 */
 
-pest()->extend(TestCase::class)
-    ->use(RefreshDatabase::class)
-    ->in('Feature');
+// These real producer entry points require an actual fresh connection, as their queued jobs do.
+// Keep their paths and identities; never unwind a test wrapper to simulate transaction ownership.
+$standaloneProducerFiles = [
+    'Feature/CFB/CfbScheduleClockObservationTest.php',
+    'Feature/CFB/CfbPregameMetadataTest.php',
+    'Feature/CFB/PlayerPropsPipelineTest.php',
+    'Feature/CFB/CalculateTeamMetricsTest.php',
+    // Reader fixtures below invoke the real synthetic-observation producer.
+    'Feature/CFB/CfbMetadataHorizonRecoveryTest.php',
+    'Feature/DashboardBoardSelectionTest.php',
+    'Feature/Sports/LivePredictionRetirementTest.php',
+    'Feature/Sports/GameResourceContractTest.php',
+    'Feature/Api/V2/GameObservedStartContractTest.php',
+    'Feature/Api/V2/SportPredictionEndpointContractTest.php',
+    'Feature/Api/V2/SportGameEndpointContractTest.php',
+    'Feature/Predictions/SnapshotStoredClockIntegrityTest.php',
+    'Feature/Predictions/PlayerPropCorrectionTest.php',
+];
+$featureFiles = [];
+foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(__DIR__.'/Feature', FilesystemIterator::SKIP_DOTS)) as $featureFile) {
+    if ($featureFile->isFile() && str_ends_with($featureFile->getFilename(), 'Test.php')) {
+        $relative = substr($featureFile->getPathname(), strlen(__DIR__) + 1);
+        if (! in_array($relative, $standaloneProducerFiles, true)) {
+            $featureFiles[] = $relative;
+        }
+    }
+}
+sort($featureFiles);
+pest()->extend(TestCase::class)->use(RefreshDatabase::class)->in(...$featureFiles);
+pest()->extend(StandaloneEloTestCase::class)->in(...$standaloneProducerFiles);
 
 /*
 |--------------------------------------------------------------------------

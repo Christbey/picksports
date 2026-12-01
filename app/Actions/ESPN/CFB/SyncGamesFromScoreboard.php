@@ -4,6 +4,7 @@ namespace App\Actions\ESPN\CFB;
 
 use App\Actions\CFB\UpdateLivePrediction;
 use App\Actions\ESPN\AbstractSyncGamesFromScoreboard;
+use App\Actions\ESPN\CFB\Concerns\CoordinatesCfbGameWrites;
 use App\Models\CFB\Game;
 use App\Models\CFB\Team;
 use App\Services\ESPN\CFB\EspnService;
@@ -14,6 +15,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class SyncGamesFromScoreboard extends AbstractSyncGamesFromScoreboard
 {
+    use CoordinatesCfbGameWrites;
+
     protected const GAME_MODEL_CLASS = Game::class;
 
     protected const TEAM_MODEL_CLASS = Team::class;

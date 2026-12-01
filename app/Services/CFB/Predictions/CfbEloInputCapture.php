@@ -6,6 +6,7 @@ use App\Actions\CFB\CalculateElo;
 use App\Exceptions\EloAdmissionRefused;
 use App\Models\CFB\Game;
 use App\Models\SportEvent;
+use App\Services\CFB\Elo\CfbEloExecutionProfile;
 use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Database\Connection;
@@ -17,6 +18,10 @@ use PDO;
 final class CfbEloInputCapture
 {
     private ?object $owner = null;
+
+    private ?CfbEloExecutionProfile $profile = null;
+
+    private array $teamIdentities = [];
 
     private ?Connection $connection = null;
 
@@ -38,8 +43,22 @@ final class CfbEloInputCapture
 
     public function capture(Game $caller, Closure $callback, ?object $owner = null, ?SportEvent $expectedEvent = null): mixed
     {
+        return $this->captureWithProfile($caller, $callback, CfbEloExecutionProfile::source147(), $owner, $expectedEvent);
+    }
+
+    /** Explicit read-cohort compatibility only; this method confers no release or write approval. */
+    public function captureForProfile(Game $caller, Closure $callback, CfbEloExecutionProfile $profile, ?object $owner = null, ?SportEvent $expectedEvent = null): mixed
+    {
+        return $this->captureWithProfile($caller, $callback, $profile, $owner, $expectedEvent);
+    }
+
+    private function captureWithProfile(Game $caller, Closure $callback, CfbEloExecutionProfile $profile, ?object $owner, ?SportEvent $expectedEvent): mixed
+    {
         if ($this->owner !== null) {
             $this->assertOwner($owner);
+            if ($profile->name !== $this->profile->name) {
+                throw new EloAdmissionRefused('cfb_nested_capture_profile_changed', [], []);
+            }
             if ((int) $caller->getKey() !== (int) $this->game->getKey()) {
                 throw new EloAdmissionRefused('cfb_nested_capture_target_changed', [], []);
             }
@@ -56,7 +75,7 @@ final class CfbEloInputCapture
         }
         $pdo = $connection->getPdo();
 
-        return Cache::lock('cfb-elo-integrity-write', 600)->block(15, fn () => $connection->transaction(function () use ($caller, $callback, $connection, $pdo, $expectedEvent): mixed {
+        return Cache::lock('cfb-elo-integrity-write', 600)->block(15, fn () => $connection->transaction(function () use ($caller, $callback, $connection, $pdo, $expectedEvent, $profile): mixed {
             if (DB::connection() !== $connection || $connection->getPdo() !== $pdo) {
                 throw new EloAdmissionRefused('cfb_input_connection_changed', [], []);
             }
@@ -81,9 +100,13 @@ final class CfbEloInputCapture
                 }
             }
             $calculator = app(CalculateElo::class);
+            if ($profile->modelVersion !== CalculateElo::MODEL_VERSION) {
+                $calculator = $calculator->withExecutionProfile($profile);
+            }
             [$game, $sources, $planned, $worldTeams] = $calculator->lockLineageSources((int) $caller->getKey());
             // This is the same already-locked target, not an expansion of the source lock set.
             $game = $this->inputGame($calculator, (int) $game->getKey());
+            $calculator->bindSourceTeams([$game], $worldTeams);
             $sources->put($game->getKey(), $game);
             if ((string) $game->getRawOriginal('sport_event_id') !== (string) $eventId) {
                 throw new EloAdmissionRefused('cfb_input_event_changed_outside_plan', [], []);
@@ -99,6 +122,7 @@ final class CfbEloInputCapture
             $game->setRelation('awayTeam', $teams->get($game->away_team_id));
             try {
                 $this->owner = new \stdClass;
+                $this->profile = $profile;
                 $this->connection = $connection;
                 $this->pdo = $pdo;
                 $this->game = $game;
@@ -106,12 +130,19 @@ final class CfbEloInputCapture
                     'venue_name', 'venue_city', 'venue_state', 'conference_game', 'postseason_round',
                     'odds_api_event_id', 'odds_updated_at', 'odds_data']));
                 $this->teams = $teams->all();
+                $this->teamIdentities = $profile->modelVersion === CalculateElo::MODEL_VERSION ? []
+                    : $teams->map(fn ($team) => array_intersect_key($team->getAttributes(), array_flip(['id', 'espn_id'])))->all();
                 $this->sourceGames = $sources->all();
                 $this->ratings = $teams->map(fn ($team) => $team->getRawOriginal('elo_rating'))->all();
                 $this->configurationHash = $this->configuration();
                 $this->proof = ['policy' => 'cfb-owned-ancestor-input-cohort-v1', 'game_id' => (int) $game->getKey(),
                     'configuration_hash' => $this->configurationHash, 'history_rows' => count($planned), 'source_games' => $sources->count(),
                     'source_set_hash' => hash('sha256', json_encode($sources->map(fn ($source) => $source->getAttributes())->all(), JSON_THROW_ON_ERROR))];
+                if ($profile->modelVersion !== CalculateElo::MODEL_VERSION) {
+                    $this->proof['policy'] = 'cfb-owned-ancestor-input-cohort-v2';
+                    $this->proof['execution_profile'] = $profile->integrityConfiguration();
+                    $this->proof['participant_provider_identity_hash'] = hash('sha256', json_encode($this->teamIdentities, JSON_THROW_ON_ERROR));
+                }
                 $this->assertOwner($this->owner);
                 $result = $callback($game, $this->owner);
                 $this->assertOwner($this->owner);
@@ -119,6 +150,8 @@ final class CfbEloInputCapture
                 return $result;
             } finally {
                 $this->owner = null;
+                $this->profile = null;
+                $this->teamIdentities = [];
                 $this->connection = null;
                 $this->pdo = null;
                 $this->game = null;
@@ -134,7 +167,7 @@ final class CfbEloInputCapture
 
     public function assertOwner(?object $owner, ?int $teamId = null, ?int $season = null): void
     {
-        if ($owner === null || $owner !== $this->owner || $this->connection === null || $this->game === null
+        if ($owner === null || $owner !== $this->owner || $this->profile === null || $this->connection === null || $this->game === null
             || DB::connection() !== $this->connection || $this->connection->getPdo() !== $this->pdo
             || $this->connection->transactionLevel() !== 1 || ! $this->pdo->inTransaction()
             || $this->game->getConnection() !== $this->connection || $this->configurationHash !== $this->configuration()
@@ -145,10 +178,27 @@ final class CfbEloInputCapture
         }
         foreach ($this->teams as $id => $team) {
             if ((int) $team->getKey() !== (int) $id || $team->getConnection() !== $this->connection
-                || ($team->getAttributes()['elo_rating'] ?? null) !== $this->ratings[$id]) {
+                || ($team->getAttributes()['elo_rating'] ?? null) !== $this->ratings[$id]
+                || (isset($this->teamIdentities[$id])
+                    && array_intersect_key($team->getAttributes(), array_flip(['id', 'espn_id'])) !== $this->teamIdentities[$id])) {
                 throw new EloAdmissionRefused('cfb_input_team_cohort_changed', [], []);
             }
         }
+    }
+
+    public function executionProfile(object $owner): CfbEloExecutionProfile
+    {
+        $this->assertOwner($owner);
+
+        return $this->profile;
+    }
+
+    public function calculator(object $owner): CalculateElo
+    {
+        $profile = $this->executionProfile($owner);
+        $calculator = app(CalculateElo::class);
+
+        return $profile->modelVersion === CalculateElo::MODEL_VERSION ? $calculator : $calculator->withExecutionProfile($profile);
     }
 
     public function capturedGame(object $owner): Game
@@ -200,6 +250,6 @@ final class CfbEloInputCapture
 
     private function configuration(): string
     {
-        return hash('sha256', json_encode(config('cfb.elo'), JSON_THROW_ON_ERROR));
+        return hash('sha256', json_encode(($this->profile ?? CfbEloExecutionProfile::source147())->ledgerConfiguration(config('cfb.elo')), JSON_THROW_ON_ERROR));
     }
 }

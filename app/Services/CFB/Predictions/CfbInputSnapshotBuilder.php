@@ -16,6 +16,8 @@ use App\Services\CFB\Availability\AvailabilityEvidence;
 use App\Services\CFB\CfbPlayerEvidenceService;
 use App\Services\CFB\CfbTeamEvidenceService;
 use App\Services\CFB\Data\CfbHistoricalPlayQuality;
+use App\Services\CFB\Elo\CfbEloExecutionProfile;
+use App\Services\CFB\Elo\CfbEloProfileRouter;
 use App\Services\CFB\Elo\CfbEloReceipt;
 use App\Services\CFB\Ratings\ResultRatingEvidence;
 use App\Services\CFB\Scoring\CfbScoringChallenger;
@@ -36,8 +38,18 @@ class CfbInputSnapshotBuilder extends FootballInputSnapshotBuilder
         if ($event->getConnection()->transactionLevel() !== 0 || $event->getConnection()->getPdo()->inTransaction()) {
             throw new EloAdmissionRefused('cfb_input_requires_fresh_owned_capture', [], []);
         }
+        $router = app(CfbEloProfileRouter::class);
+        $profile = $router->defaultProfile();
+        $prospectiveRelease = CfbEloExecutionProfile::prospectiveFinalRecovery()->supportsReleaseVersion($release->semanticVersion);
+        if ($prospectiveRelease) {
+            $profile = $router->forFrozenRelease([
+                'sport' => $release->sport, 'phase' => $release->phase,
+                'calculator_name' => $release->calculatorName, 'semantic_version' => $release->semanticVersion,
+                'configuration' => $release->configuration, 'configuration_hash' => $release->configurationHash,
+            ], $release->configurationHash);
+        }
         $policy = data_get($release->configuration, 'inputs.elo_integrity');
-        if (data_get($release->configuration, 'inputs.point_in_time_elo', false)
+        if (! $prospectiveRelease && data_get($release->configuration, 'inputs.point_in_time_elo', false)
             && (! is_array($policy) || count($policy) !== 3
                 || ($policy['model_version'] ?? null) !== CalculateElo::MODEL_VERSION
                 || ($policy['fingerprint_policy'] ?? null) !== CalculateElo::FINGERPRINT_POLICY
@@ -49,12 +61,16 @@ class CfbInputSnapshotBuilder extends FootballInputSnapshotBuilder
         $signals = $this->prepareSignalEvidence($release, $stagedAt);
         $game = $event->cfbGame()->firstOrFail();
         $capturedGame = null;
-        $snapshot = app(CfbEloInputCapture::class)->capture($game, function ($current, object $owner) use ($event, $release, $signals, &$capturedGame) {
+        $build = function ($current, object $owner) use ($event, $release, $signals, &$capturedGame) {
             $capturedGame = clone $current;
             $event->setRelation('cfbGame', $current);
 
             return $this->buildLocked($event, $release, $owner, $signals);
-        }, expectedEvent: $event);
+        };
+        $capture = app(CfbEloInputCapture::class);
+        $snapshot = $prospectiveRelease
+            ? $capture->captureForProfile($game, $build, $profile, expectedEvent: $event)
+            : $capture->capture($game, $build, expectedEvent: $event);
 
         // Scientific artifact I/O and simulation consume frozen inputs after the SQL cohort is released.
         return $this->finishScoring($capturedGame, $snapshot, $release);

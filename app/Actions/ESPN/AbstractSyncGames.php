@@ -2,11 +2,11 @@
 
 namespace App\Actions\ESPN;
 
+use App\Actions\ESPN\Concerns\CoordinatesProviderGameWrites;
 use App\DataTransferObjects\ESPN\GameData;
 use App\Models\MLB\Game;
 use App\Services\ESPN\BaseEspnService;
 use App\Services\GameFinalizationDispatcher;
-use App\Services\Sports\SportEventIdentitySynchronizer;
 use App\Support\EspnBasketballNeutralSite;
 use App\Support\EspnGameStatusResolver;
 use App\Support\MLB\MlbGameStart;
@@ -15,6 +15,8 @@ use Illuminate\Database\Eloquent\Model;
 
 abstract class AbstractSyncGames
 {
+    use CoordinatesProviderGameWrites;
+
     protected const GAME_MODEL_CLASS = '';
 
     protected const TEAM_MODEL_CLASS = '';
@@ -97,6 +99,7 @@ abstract class AbstractSyncGames
 
     public function execute(int $season, int $seasonType, int $week): int
     {
+        $this->beforeProviderWork();
         $response = $this->espnService->getGames($season, $seasonType, $week);
 
         if (! is_array($response)) {
@@ -155,11 +158,10 @@ abstract class AbstractSyncGames
             }
 
             $existingGame = $existingGames->get($dto->espnEventId);
-            $identity = app(SportEventIdentitySynchronizer::class);
             $reported = EspnBasketballNeutralSite::reported($this->sportKey(), $gameData);
             $previousStatus = null;
             if ($existingGame) {
-                $identity->mutateAndSync($this->sportKey(), $existingGame, function (Model $locked) use ($attributes, &$previousStatus): void {
+                $this->mutateProviderGame($existingGame, $gameData, 'core', function (Model $locked) use ($attributes, &$previousStatus): void {
                     $previousStatus = (string) $locked->status;
                     $updates = $this->preserveExistingTeamSlots($attributes, $locked);
                     $updates = NflGameStateGuard::preserve($locked, $updates);
@@ -169,7 +171,7 @@ abstract class AbstractSyncGames
                 $game = $existingGame->fresh();
             } else {
                 $attributes['status'] = $this->statusResolver->resolveForCreate((string) ($attributes['status'] ?? ''), 'games', $this->sportKey());
-                $game = $identity->createAndSync($this->sportKey(), $gameModel, $attributes, $reported);
+                $game = $this->createProviderGame($gameModel, $attributes, $gameData, $reported);
             }
             $existingGames->put($dto->espnEventId, $game);
             $game->getConnection()->afterCommit(fn () => app(GameFinalizationDispatcher::class)->dispatchIfFinalizedTransition($game, $previousStatus));
@@ -314,6 +316,7 @@ abstract class AbstractSyncGames
         }
 
         try {
+            $this->beforeProviderWork();
             $payload = $this->espnService->getByRef($url);
         } catch (\Throwable) {
             return $this->refCache[$url] = null;
@@ -325,6 +328,7 @@ abstract class AbstractSyncGames
 
         $eventId = (string) ($payload['id'] ?? '');
         if ($eventId !== '') {
+            $this->beforeProviderWork();
             $summary = $this->espnService->getGame($eventId);
             if (is_array($summary)) {
                 return $this->refCache[$url] = $summary;

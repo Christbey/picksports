@@ -18,7 +18,7 @@ use Illuminate\Support\Collection;
 #[Scoped]
 class LivePredictionStore
 {
-    /** @var \WeakMap<LivePredictionSnapshot, bool> */
+    /** @var \WeakMap<LivePredictionSnapshot|\App\Models\CFB\LivePredictionSnapshot, bool> */
     private \WeakMap $baselineValidity;
 
     private const ACTIVE_STATUSES = ['STATUS_IN_PROGRESS', 'STATUS_HALFTIME', 'STATUS_END_PERIOD', 'STATUS_SUSPENDED', 'STATUS_DELAYED', 'in_progress'];
@@ -87,6 +87,7 @@ class LivePredictionStore
         return CanonicalPrediction::query()->join('sport_events', 'sport_events.id', '=', 'predictions.sport_event_id')
             ->where('predictions.sport', $sport)->where('predictions.phase', 'pregame')
             ->whereIn('predictions.publication_state', ['published', 'superseded'])
+            ->withUsableCalculationRelease()
             ->whereColumn('predictions.generated_at', '<', 'sport_events.starts_at')
             ->whereColumn('predictions.published_at', '<', 'sport_events.starts_at')
             ->when($sport === 'nfl', fn ($query) => app(NflCanonicalPregameEvidenceBoundary::class)->apply($query));
@@ -115,6 +116,17 @@ class LivePredictionStore
         $first = $games->first();
         if ($first instanceof CfbGame) {
             (new \Illuminate\Database\Eloquent\Collection($games->all()))->loadMissing('latestLiveSnapshot');
+            $ids = $games->map(fn ($game) => data_get($game->latestLiveSnapshot?->pregame, 'canonical_prediction_id'))->filter()->unique();
+            $events = $ids->isNotEmpty() ? CanonicalPrediction::query()->where('sport', 'cfb')
+                ->whereIn('publication_state', ['published', 'superseded'])->withUsableCalculationRelease()
+                ->whereIn('id', $ids)->pluck('sport_event_id', 'id') : collect();
+            foreach ($games as $game) {
+                $snapshot = $game->latestLiveSnapshot;
+                if ($snapshot !== null && data_get($snapshot->pregame, 'source') === 'canonical_pregame') {
+                    $this->baselineValidity[$snapshot] = $events->has(data_get($snapshot->pregame, 'canonical_prediction_id'))
+                        && $events->get(data_get($snapshot->pregame, 'canonical_prediction_id')) === $game->sport_event_id;
+                }
+            }
 
             return;
         }
@@ -165,6 +177,16 @@ class LivePredictionStore
             $snapshot = $game->latestLiveSnapshot;
             if ($snapshot?->status !== 'live' || $snapshot->observed_at?->isFuture()) {
                 return self::EMPTY_FIELDS;
+            }
+
+            if (data_get($snapshot->pregame, 'source') === 'canonical_pregame') {
+                $eligible = $this->baselineValidity[$snapshot] ?? CanonicalPrediction::query()
+                    ->whereKey(data_get($snapshot->pregame, 'canonical_prediction_id'))->where('sport', 'cfb')
+                    ->where('sport_event_id', $game->sport_event_id)->whereIn('publication_state', ['published', 'superseded'])
+                    ->withUsableCalculationRelease()->exists();
+                if (! $eligible) {
+                    return self::EMPTY_FIELDS;
+                }
             }
             $projection = (array) $snapshot->projection;
 

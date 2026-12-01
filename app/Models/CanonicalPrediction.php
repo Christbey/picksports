@@ -290,6 +290,17 @@ class CanonicalPrediction extends Model
         $query->where('publication_state', 'published');
     }
 
+    /** Historical retirement is usable; invalidation withdraws release eligibility. */
+    public function scopeWithUsableCalculationRelease(Builder $query): void
+    {
+        $query->whereHas('calculationRun.release', function (Builder $release): void {
+            $release->whereIn('status', ['approved', 'retired'])
+                ->whereNull('invalidated_at')->whereNull('invalidated_at_utc')
+                ->whereColumn('calculation_releases.sport', 'predictions.sport')
+                ->whereColumn('calculation_releases.phase', 'predictions.phase');
+        });
+    }
+
     /** Keep frozen CBB selections from being relabelled by mutable matchup slots. */
     public function scopeMatchingCbbIdentity(Builder $query): void
     {

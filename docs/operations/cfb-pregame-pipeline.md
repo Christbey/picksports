@@ -79,24 +79,7 @@ Challenger training proofs also retain a separate game-feature hash for date/tim
 
 A nonempty scoring export is registered only after artifact writes succeed or existing exact bytes are verified. Data keys use the data hash; new manifest keys additionally include their own SHA-256, so different manifest bytes do not overwrite a shared manifest. Exact matching legacy manifest keys remain readable/retry-compatible. The persisted registry winner must match the current publication before success is reported; a competing different winner fails without deleting either export's objects.
 
-Empty scans retain their local manifest and exit 2 without remote dataset/registry publication. On partial publication failure, local immutable output and already written shared objects remain available for inspection; do not blindly delete content-addressed objects. Retry only with a compatible existing registry/manifest identity. Existing-object hash reads consume at most the expected local byte length plus one, require exact size/hash and close resources. Adapter transport buffering/timeouts and atomic physical visibility remain separate contracts; these checks do not claim universal object-store atomicity. See [the scoped publication evidence](../contracts/cfb-export-publication.md).
-
-
-## Scoring artifact resource admission
-
-The reviewed candidate scoring-artifact reader uses a bounded application stream read and refuses JSON above 16 MiB, one million lexical tokens or the decoder's depth-64 setting. Integrity is verified on the same admitted bytes before structural inspection/decode. Source availability must remain a real explicit-offset instant for both recorded-time and research loads; research permission does not manufacture a source clock. These are admission ceilings, not model parameters or permission to promote a challenger. Oversized or malformed artifacts require producer diagnosis and reviewed regeneration or a separately validated limit change; do not truncate, relabel or bypass admission.
-
-These limits were verified with synthetic boundary/cleanup controls in a separate candidate overlay. They do not certify existing production artifact sizes, storage-adapter buffering, total process RSS or worker capacity. Local trainer manifest/output reads remain a separate resource-review gate. The change is not deployed by this documentation, and the earlier frozen whole-suite checkpoint excludes this later overlay.
-
-
-Artifact creation cutoffs use the existing application-wall timestamp carrier before SQL comparison. UTC/offset request instants must not be compared as raw UTC wall strings against legacy stored creation times. An unrepresentable legacy cutoff is refused; this does not add UTC6 precision or certify database session configuration. Synthetic exact-row controls distinguish a model created after the requested instant from one already available.
-
-
-### Offline trainer admission — November 27 private candidate
-
-The training command admits at most 2 MiB of manifest JSON, 100,000 lexical tokens and depth 32. It stages the exact admitted manifest with a SHA-256 receipt, removes unrelated inherited credentials from the child environment, and rechecks the staged bytes after successful child exit. Artifact admission uses the reader's 16 MiB / 1,000,000-token / depth-64 ceilings and requires a matching dataset hash plus holdout and promotion-report arrays before archival. Staged manifests are removed on success and failure. Registration remains challenger-only with independent validation and prospective shadow required.
-
-The source-bound scoped verification passed 56 tests / 189 assertions using a fake child. This does not validate a scientific fit, bound total stdout/stderr capture or operating-system memory, sandbox a same-UID child, or close archive/database atomicity and evaluation-sidecar retention. Python's existing preexisting-output refusal and exclusive evaluation-sidecar creation remain intact; retain the sidecar referenced by each real artifact. Production source-shape, dependency and fit acceptance remain release gates.
+Empty scans retain their local manifest and exit 2 without remote dataset/registry publication. On partial publication failure, local immutable output and already written shared objects remain available for inspection; do not blindly delete content-addressed objects. Retry only with a compatible existing registry/manifest identity. Existing-object hash reads consume at most the expected local byte length plus one, require exact size/hash and close resources. Adapter transport buffering/timeouts and atomic physical visibility remain separate contracts; these checks do not claim universal object-store atomicity. See [the scoped publication evidence](../production-readiness/cfb-export-publication-review-2026-11-25.md).
 
 
 ## Stage receipt generations — private candidate, November 28
@@ -107,4 +90,21 @@ Inspect the newer receipt and the actual publication/source evidence before expl
 
 Existing caller-owned transactions remain supported without committing the caller's transaction. Their nested reservation is not durable before work; this slice does not certify inherited lock ordering or cross-process publication atomicity. Simultaneous first-row reservations can fail on a uniqueness/deadlock conflict before work; this is not a deadlock-free cache-plus-SQL ownership protocol. The full existing generation domain is retained through 4,294,967,295. Exhaustion returns a noncomplete `busy` receipt result before work; do not delete history or reset counters to conceal it.
 
-See the source-bound before proof (private verification record retained separately) and the final scoped receipt report for executed controls and their exact source epochs. Production deployment and arbitrary callback-output correctness remain separate gates.
+See [the source-bound before proof](../production-readiness/cfb-stage-receipt-generation-before-2026-11-28.md) and the final scoped receipt report for executed controls and their exact source epochs. Production deployment and arbitrary callback-output correctness remain separate gates.
+
+
+## Private clock-recovery authorization work
+
+The unadopted production-readiness successor adds explicit clock authorization records independently of scientific release approval. A request regenerates and checks the exact non-persisting mutation preview, then binds it to the existing current release, physical target, code and ledger under the release-first guard. Source clocks and release approval statuses remain unchanged. The new table is append-only through owned services; the read model rejects ordinary/quiet writes and deletion, while privileged bulk SQL remains an administrative boundary. Its down migration refuses evidence deletion.
+
+This is an internal, synthetic-tested service, not a deployed operator command or public authorization endpoint. Revocation, atomic source apply and durable executed-before/after receipts are still pending. Do not manually insert records or treat the preview's hash as sufficient mutation authority. No production migration, model approval, provider refresh or deployment is authorized by these notes. Current evidence and exact limits are in the [authorization foundation state](../../outputs/production-readiness/resumed-authorization-foundation-state-2026-11-30.json).
+
+
+#### Private atomic clock recovery qualification (November 30)
+
+The isolated readiness successor now includes internal apply and revocation services, qualified with 33 SQLite and 33 MySQL contract cases. They require a separately persisted exact-preview authorization; apply owns release-first locking, bounded physical pre/postimage checks and an atomic audit receipt. They do not rebuild Elo, approve a scientific release or publish forecasts. This code has no operator command or public endpoint and has not been deployed. Actual two-session contention, populated upgrade and downstream rebuild/publication coherence remain separate gates. See the [current scoped evidence](../../outputs/production-readiness/resumed-recovery-apply-state-2026-11-30.json). Earlier paragraphs describing apply/revocation as unimplemented describe the preceding private checkpoint.
+
+
+#### Private operator workflow successor (November 30)
+
+The later isolated successor now includes explicit preview/authorize/apply/revoke operations in `cfb:final-start-recovery`, qualified with47 SQLite and47 MySQL contract cases. See the [private-candidate operator guide](cfb-final-start-recovery.md) for exact file/hash/expectation requirements and retained expiry. The earlier three actor races were extended to nine overlapping native cases covering raw Event/Game/Team source SQL writers in both orders. This does not establish end-to-end apply/rebuild/metrics/publication coherence, populated upgrades or deployment. Earlier statements that no operator command exists describe the preceding checkpoint.

@@ -41,7 +41,14 @@ class LiveSnapshotRecorder
             && data_get($cached, 'kickoff_identity.game_id') === $identity['game_id']
             && data_get($cached, 'kickoff_identity.espn_event_id') === $identity['espn_event_id']
             && data_get($cached, 'kickoff_identity.starts_at_utc') === $identity['starts_at_utc']) {
-            return $cached;
+
+            if ($cached['source'] !== 'canonical_pregame' || CanonicalPrediction::query()
+                ->whereKey($cached['canonical_prediction_id'] ?? null)->where('sport', 'cfb')
+                ->where('sport_event_id', $game->sport_event_id)->whereIn('publication_state', ['published', 'superseded'])
+                ->withUsableCalculationRelease()->exists()) {
+                return $cached;
+            }
+
         }
         $base = ['baseline_contract' => 'canonical-or-closing-v2', 'kickoff_identity' => $identity, 'prediction_id' => null,
             'canonical_prediction_id' => null, 'spread' => null, 'total' => null,
@@ -52,6 +59,7 @@ class LiveSnapshotRecorder
         }
         $prediction = CanonicalPrediction::where('sport', 'cfb')->where('sport_event_id', $game->sport_event_id)
             ->where('phase', 'pregame')->where('publication_state', 'published')
+            ->withUsableCalculationRelease()
             ->where('generated_at', '<', $kickoff)->where('published_at', '<', $kickoff)
             ->where('created_at', '<', $kickoff)->with('markets')->latest('generated_at')->first();
         $base['canonical_prediction_id'] = $prediction?->id;

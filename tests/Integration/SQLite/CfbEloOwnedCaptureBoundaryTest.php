@@ -187,8 +187,10 @@ it('registers the new CFB provenance candidate as draft unless approval is expli
     expect($draft->semantic_version)->toBe('1.11.1')->and($draft->status)->toBe('draft');
     $this->artisan('cfb:register-calculation-release --release-version=1.11.0 --approve')->assertExitCode(2);
     expect(CalculationRelease::where('sport', 'cfb')->where('semantic_version', '1.11.0')->exists())->toBeFalse();
+    $beforeRefusal = CalculationRelease::orderBy('id')->get()->map->getAttributes()->all();
     expect(fn () => $registrar->register('1.11.0', approve: true))
-        ->toThrow(PredictionLifecycleException::class, 'requires exact candidate version');
+        ->toThrow(PredictionLifecycleException::class, 'Explicit prospective CFB registration requires its stable lower-case public identity');
+    expect(CalculationRelease::orderBy('id')->get()->map->getAttributes()->all())->toBe($beforeRefusal);
     $this->artisan('cfb:register-calculation-release')->assertSuccessful();
     expect($draft->fresh()->status)->toBe('draft');
     $this->artisan('cfb:register-calculation-release --draft --approve')->assertExitCode(2);

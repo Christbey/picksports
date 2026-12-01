@@ -2,7 +2,6 @@
 
 use App\Actions\ESPN\CFB\SyncGameMetadata;
 use App\Actions\ESPN\CFB\SyncGamesFromSchedule;
-use App\Models\CanonicalPrediction;
 use App\Models\CFB\Game;
 use App\Models\CFB\LivePredictionSnapshot;
 use App\Models\CFB\Player;
@@ -24,6 +23,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Tests\Support\TestDatabaseSafety;
 use Tests\TestCase;
+
+require_once __DIR__.'/../../Fixtures/cfb_qualified_live_prediction.php';
 
 uses(TestCase::class);
 
@@ -146,12 +147,7 @@ it('recovers an unavailable native live baseline and freezes only the current ex
     $event = SportEvent::factory()->create(['sport' => 'cfb', 'starts_at' => Carbon\Carbon::parse('2026-09-12T17:00:00Z')->setTimezone(config('app.timezone'))]);
     $game->update(['sport_event_id' => $event->id]);
     expect($recorder->baseline($game->fresh())['source'])->toBe('unavailable');
-    $canonical = CanonicalPrediction::factory()->create(['sport' => 'cfb', 'sport_event_id' => $event->id, 'phase' => 'pregame',
-        'publication_state' => 'published', 'generated_at' => now()->subHours(2), 'published_at' => now()->subHours(2), 'created_at' => now()->subHours(2),
-        'output_metadata' => ['input_quality' => ['qualified' => true]], 'model_version' => '1.6.2']);
-    $canonical->markets()->create(['market_type' => 'spread', 'selection' => 'home', 'projected_line' => -20]);
-    $canonical->markets()->create(['market_type' => 'total', 'selection' => 'combined', 'projected_line' => 60]);
-    $canonical->markets()->create(['market_type' => 'moneyline', 'selection' => 'home', 'probability' => .96]);
+    $canonical = cfbLiveQualifiedFixturePrediction($event);
     $linked = $recorder->baseline($game->fresh());
     expect($linked['source'])->toBe('canonical_pregame')->and($linked['canonical_prediction_id'])->toBe($canonical->id);
     $recorder->record($game, $linked, null, 'live');

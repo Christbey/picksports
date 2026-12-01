@@ -2,7 +2,7 @@
 
 namespace App\Services\CFB\Predictions;
 
-use App\Actions\CFB\CalculateElo;
+use App\Services\CFB\Elo\CfbEloExecutionProfile;
 use Carbon\CarbonImmutable;
 
 /** Fixed-coefficient diagnostics on frozen pregame evidence; never fits on held-out outcomes. */
@@ -26,17 +26,24 @@ class CfbFrozenBaselineComparison
         };
         $hfa = data_get($inputs, 'event.neutral_site', false) ? 0.0 : 2.2;
         $fpiAvailable = $eloAvailable = true;
+        $unsupportedProfile = false;
         foreach (['home', 'away'] as $side) {
             $fpiAvailable = $fpiAvailable && is_numeric(data_get($inputs, $side.'.metrics.fpi'))
                 && data_get($inputs, $side.'.rating_evidence.source') === 'cfbd_fpi'
                 && data_get($inputs, $side.'.rating_evidence.units') === 'points_above_average'
                 && (int) data_get($inputs, $side.'.rating_evidence.season') === (int) data_get($inputs, 'event.season')
                 && $safeEvidence(data_get($inputs, $side.'.rating_evidence.observed_at'));
+            $evidence = data_get($inputs, $side.'.elo_evidence');
+            $supported = $this->supportedEloEvidence($evidence);
+            $unsupportedProfile = $unsupportedProfile || (data_get($evidence, 'qualified') === true
+                && data_get($evidence, 'model_version') === 'cfb-elo-2.0.3' && ! $supported);
             $eloAvailable = $eloAvailable && is_numeric(data_get($inputs, $side.'.elo'))
                 && data_get($inputs, $side.'.elo_evidence.qualified') === true
-                && data_get($inputs, $side.'.elo_evidence.model_version') === CalculateElo::MODEL_VERSION
+                && $supported
                 && $safeEvidence(data_get($inputs, $side.'.elo_evidence.observed_at'));
         }
+        $mixedProfiles = $eloAvailable && data_get($inputs, 'home.elo_evidence.model_version') !== data_get($inputs, 'away.elo_evidence.model_version');
+        $eloAvailable = $eloAvailable && ! $mixedProfiles;
         $margins = [];
         if ($fpiAvailable) {
             $margins['fpi'] = $inputs['home']['metrics']['fpi'] - $inputs['away']['metrics']['fpi'] + $hfa;
@@ -52,7 +59,35 @@ class CfbFrozenBaselineComparison
             'paired' => $eloAvailable && $fpiAvailable,
             'evidence_coverage' => $this->evidenceCoverage($inputs, $fpiAvailable, $eloAvailable, $asOf),
             'unavailable' => array_values(array_filter([$fpiAvailable ? null : 'fpi_missing_contemporaneous_provenance',
-                $eloAvailable ? null : 'corrected_elo_missing_contemporaneous_provenance']))];
+                $eloAvailable ? null : ($mixedProfiles ? 'corrected_elo_mixed_execution_profiles'
+                    : ($unsupportedProfile ? 'corrected_elo_unsupported_execution_profile' : 'corrected_elo_missing_contemporaneous_provenance'))]))];
+    }
+
+    /** Read-only frozen compatibility, never current release or write approval. */
+    private function supportedEloEvidence(mixed $evidence): bool
+    {
+        if (! is_array($evidence)) {
+            return false;
+        }
+        if (($evidence['model_version'] ?? null) === CfbEloExecutionProfile::source147()->modelVersion) {
+            return true; // Preserve the published historical comparison contract.
+        }
+        $profile = CfbEloExecutionProfile::prospectiveFinalRecovery();
+        $policy = data_get($evidence, 'ancestor_capture.execution_profile');
+        $expected = $profile->integrityConfiguration();
+        if (($evidence['model_version'] ?? null) !== $profile->modelVersion
+            || ($evidence['record_time_policy'] ?? null) !== $profile->recordTimePolicy
+            || data_get($evidence, 'ancestor_capture.policy') !== 'cfb-owned-ancestor-input-cohort-v2'
+            || ! is_array($policy) || count($policy) !== count($expected)) {
+            return false;
+        }
+        foreach ($expected as $key => $value) {
+            if (($policy[$key] ?? null) !== $value) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /** Exclusive buckets allow totals to add up; cumulative flags intentionally overlap. */

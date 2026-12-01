@@ -2,10 +2,10 @@
 
 namespace App\Actions\ESPN;
 
+use App\Actions\ESPN\Concerns\CoordinatesProviderGameWrites;
 use App\DataTransferObjects\ESPN\GameData;
 use App\Models\MLB\Game;
 use App\Services\ESPN\BaseEspnService;
-use App\Services\Sports\SportEventIdentitySynchronizer;
 use App\Support\EspnBasketballNeutralSite;
 use App\Support\EspnGameStatusResolver;
 use App\Support\MLB\MlbGameStart;
@@ -14,6 +14,8 @@ use Illuminate\Database\Eloquent\Model;
 
 abstract class AbstractSyncGamesFromSchedule
 {
+    use CoordinatesProviderGameWrites;
+
     protected const GAME_MODEL_CLASS = Model::class;
 
     public function __construct(
@@ -25,6 +27,7 @@ abstract class AbstractSyncGamesFromSchedule
 
     public function execute(string $teamEspnId, ?int $season = null): int
     {
+        $this->beforeProviderWork();
         $response = $this->espnService->getSchedule($teamEspnId, $season);
 
         if (! $response || ! isset($response['events']) || ! is_array($response['events'])) {
@@ -75,10 +78,9 @@ abstract class AbstractSyncGamesFromSchedule
 
             $lookup = $this->gameLookupAttributes($dto);
             $existingGame = $gameModel::query()->where($lookup)->first();
-            $identity = app(SportEventIdentitySynchronizer::class);
             $reported = EspnBasketballNeutralSite::reported($this->sportKey(), $game);
             if ($existingGame) {
-                $identity->mutateAndSync($this->sportKey(), $existingGame, function (Model $locked) use ($dto, $game, $homeTeam, $awayTeam, $attributes): void {
+                $this->mutateProviderGame($existingGame, $game, 'schedule', function (Model $locked) use ($dto, $game, $homeTeam, $awayTeam, $attributes): void {
                     if ($this->shouldUpdateExistingGame($locked, $dto, $game)) {
                         $updates = $homeTeam && $awayTeam
                             ? $this->existingGameAttributes($dto, $game, $homeTeam, $awayTeam, $locked)
@@ -94,7 +96,7 @@ abstract class AbstractSyncGamesFromSchedule
                 }, $reported);
             } else {
                 $attributes['status'] = $this->statusResolver->resolveForCreate((string) ($attributes['status'] ?? ''), 'schedule', $this->sportKey());
-                $identity->createAndSync($this->sportKey(), $gameModel, $attributes, $reported);
+                $this->createProviderGame($gameModel, $attributes, $game, $reported);
             }
             $synced++;
         }

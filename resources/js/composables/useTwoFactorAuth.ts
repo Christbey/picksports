@@ -17,7 +17,10 @@ export type UseTwoFactorAuthReturn = {
     fetchRecoveryCodes: () => Promise<void>;
 };
 
-const fetchJson = async <T>(url: string, signal: AbortSignal): Promise<T> => {
+const fetchJson = async (
+    url: string,
+    signal: AbortSignal,
+): Promise<unknown> => {
     const response = await fetch(url, {
         headers: { Accept: 'application/json' },
         signal,
@@ -27,6 +30,14 @@ const fetchJson = async <T>(url: string, signal: AbortSignal): Promise<T> => {
         throw new Error(`Failed to fetch: ${response.status}`);
     }
 
+    const contentType = response.headers.get('content-type') ?? '';
+    if (
+        !/^application\/(?:[a-z0-9!#$&^_.+-]+\+)?json(?:\s*;|$)/i.test(
+            contentType,
+        )
+    ) {
+        throw new Error('Invalid two-factor response.');
+    }
     return response.json();
 };
 
@@ -47,10 +58,10 @@ function cancelRequest(kind: SecretKind): void {
     requests.delete(kind);
 }
 
-async function loadSecret<T>(
+async function loadSecret(
     kind: SecretKind,
     url: string,
-    apply: (value: T) => void,
+    apply: (value: unknown) => void,
     fail: () => void,
 ): Promise<void> {
     cancelRequest(kind);
@@ -59,7 +70,7 @@ async function loadSecret<T>(
     const current = () =>
         requests.get(kind) === controller && !controller.signal.aborted;
     try {
-        const value = await fetchJson<T>(url, controller.signal);
+        const value = await fetchJson(url, controller.signal);
         // Also fence delayed JSON parsing and transports that ignore cancellation.
         if (current()) apply(value);
     } catch {
@@ -90,10 +101,19 @@ export const useTwoFactorAuth = (): UseTwoFactorAuthReturn => {
     if (getCurrentScope()) onScopeDispose(clearTwoFactorAuthData);
 
     const fetchQrCode = (): Promise<void> =>
-        loadSecret<{ svg: string }>(
+        loadSecret(
             'qr',
             qrCode.url(),
             (value) => {
+                if (
+                    value === null ||
+                    typeof value !== 'object' ||
+                    !('svg' in value) ||
+                    typeof value.svg !== 'string' ||
+                    !value.svg.trim()
+                ) {
+                    throw new Error('Invalid two-factor QR code.');
+                }
                 qrCodeSvg.value = value.svg;
             },
             () => {
@@ -102,10 +122,19 @@ export const useTwoFactorAuth = (): UseTwoFactorAuthReturn => {
             },
         );
     const fetchSetupKey = (): Promise<void> =>
-        loadSecret<{ secretKey: string }>(
+        loadSecret(
             'key',
             secretKey.url(),
             (value) => {
+                if (
+                    value === null ||
+                    typeof value !== 'object' ||
+                    !('secretKey' in value) ||
+                    typeof value.secretKey !== 'string' ||
+                    !value.secretKey.trim()
+                ) {
+                    throw new Error('Invalid two-factor setup key.');
+                }
                 manualSetupKey.value = value.secretKey;
             },
             () => {
@@ -115,10 +144,18 @@ export const useTwoFactorAuth = (): UseTwoFactorAuthReturn => {
         );
     const fetchRecoveryCodes = (): Promise<void> => {
         clearErrors();
-        return loadSecret<string[]>(
+        return loadSecret(
             'recovery',
             recoveryCodes.url(),
             (value) => {
+                if (
+                    !Array.isArray(value) ||
+                    !value.every(
+                        (code) => typeof code === 'string' && code.trim(),
+                    )
+                ) {
+                    throw new Error('Invalid two-factor recovery codes.');
+                }
                 recoveryCodesList.value = value;
             },
             () => {

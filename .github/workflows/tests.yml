@@ -47,6 +47,8 @@ jobs:
       - run: python3 -B scripts/test_ml_release_provenance.py
       - run: python3 -B scripts/test_ml_owned_prefix.py
       - run: python3 -B scripts/test_package_owned_ml_runtime.py
+      - run: python3 -B scripts/test_extract_owned_ml_runtime.py
+      - run: python3 -B scripts/test_owned_runtime_envelope.py
 
   production-schema-runtime:
     name: Production ML schema runtime
@@ -930,6 +932,15 @@ jobs:
           --source "$GITHUB_WORKSPACE"
           --qualification-result "$RUNNER_TEMP/ml-owned-runtime/result.json"
           --output "$RUNNER_TEMP/ml-owned-runtime-release"
+      - name: Replay exact archive with the original prefix unavailable
+        if: github.event_name == 'workflow_dispatch' && inputs.package_owned_runtime
+        run: >-
+          python -I -B scripts/qualify-owned-runtime-archive.py
+          --source "$GITHUB_WORKSPACE"
+          --qualification-result "$RUNNER_TEMP/ml-owned-runtime/result.json"
+          --package "$RUNNER_TEMP/ml-owned-runtime-release"
+          --destination "$RUNNER_TEMP/ml-owned-runtime-extracted"
+          --logs "$RUNNER_TEMP/ml-owned-runtime-archive-checks"
       - name: Upload the inert owned runtime release candidate
         if: github.event_name == 'workflow_dispatch' && inputs.package_owned_runtime
         uses: actions/upload-artifact@v4
@@ -938,6 +949,8 @@ jobs:
           path: |
             ${{ runner.temp }}/ml-owned-runtime-release/runtime.tar.gz
             ${{ runner.temp }}/ml-owned-runtime-release/runtime-manifest.json
+            ${{ runner.temp }}/ml-owned-runtime-archive-checks/*.json
+            ${{ runner.temp }}/ml-owned-runtime-archive-checks/*.log
           if-no-files-found: error
           compression-level: 0
           retention-days: 7

@@ -17,7 +17,8 @@ return [
     'process' => [
         'package_directory' => base_path('ml/nfl'),
         'command' => [
-            env('NFL_ML_PYTHON_BINARY', 'python3'),
+            env('NFL_ML_PYTHON_BINARY', (bool) env('ML_OWNED_RUNTIME_ENABLED', false)
+                ? base_path('.ml-runtime/python/bin/python3.12') : 'python3'),
             '-m',
             env('NFL_ML_PYTHON_MODULE', 'picksports_nfl_ml'),
         ],

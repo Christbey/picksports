@@ -13,7 +13,7 @@ ADMISSION_INPUTS = ['scripts/check-ml-runtime.py', 'scripts/ml_owned_prefix.py',
                     'scripts/seal-owned-ml-prefix.py', 'scripts/ml_runtime_source.py',
                     'scripts/ml_runtime_contract.py', 'scripts/provision-ml-runtime.py',
                     'scripts/prepare-ml-runtime-wheelhouse.py', 'scripts/verify-ml-runtime-wheelhouse.py',
-                    'scripts/inspect-pbs-archive.py']
+                    'scripts/inspect-pbs-archive.py', 'scripts/ml_runtime_tar.py']
 
 
 def sha_file(path, limit, deadline=None):

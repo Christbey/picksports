@@ -76,7 +76,7 @@ class TrustedSnapshotDataset
         $selected = $snapshots
             ->filter(fn (PredictionFeatureSnapshot $snapshot): bool => $games->has($snapshot->game_id))
             ->groupBy('game_id')
-            ->map(fn (Collection $group): PredictionFeatureSnapshot => $group->sortByDesc('generated_at')->first())
+            ->map(fn (Collection $group): PredictionFeatureSnapshot => $group->sortBy([['generated_at', 'desc'], ['id', 'desc']])->first())
             ->when($requireBinaryTarget, fn (Collection $rows): Collection => $rows->filter(
                 fn (PredictionFeatureSnapshot $snapshot): bool => (int) $games->get($snapshot->game_id)->home_score
                     !== (int) $games->get($snapshot->game_id)->away_score

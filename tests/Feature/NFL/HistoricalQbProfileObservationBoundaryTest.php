@@ -10,10 +10,12 @@ use App\Models\NFL\PlayerStat;
 use App\Models\NFL\Prediction;
 use App\Models\NFL\Team;
 use App\Models\PredictionFeatureSnapshot;
+use App\Services\Api\V2\SportPredictionFeatureSnapshotQuery;
 use App\Services\ESPN\NFL\EspnService;
 use App\Services\ML\TrustedSnapshotDataset;
 use App\Services\NFL\NflPredictionProfileConfigurator;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 
 function historicalProfileQbFixtureGame(): Game
@@ -276,6 +278,14 @@ it('requires more than a historical QB profile name to attest late imported NFLv
         if (! $expectedVerified) {
             expect($snapshot->availability_status)->not->toBe('verified_reconstruction');
         }
+        if ($profile === 'qb-form' && $mode !== 'no-sample') {
+            $beforeCapture = $prediction->getRawOriginal();
+            $capture = $generator->captureHistoricalTraining($game->fresh(['homeTeam', 'awayTeam']), $profile);
+            expect($capture->availability_status)->toBe('unverified_reconstruction')
+                ->and($capture->pregame_safe)->toBeFalse()
+                ->and(data_get($capture->lineage_metadata, 'point_in_time_verified'))->toBeFalse()
+                ->and($prediction->fresh()->getRawOriginal())->toBe($beforeCapture);
+        }
     } finally {
         $this->travelBack();
     }
@@ -313,3 +323,86 @@ it('exports verified NFL reconstructions with availability bound to the actual U
     'winter UTC date differs from Central date' => ['2026-11-06', '01:15:00'],
     'winter afternoon kickoff' => ['2026-11-29', '21:25:00'],
 ]);
+
+it('appends historical training evidence without altering the forecast or its earlier snapshots', function () {
+    $this->travelTo('2026-12-02 08:00:00');
+    try {
+        Http::preventStrayRequests();
+        $game = historicalProfileQbFixtureGame();
+        $game->update(['status' => 'STATUS_FINAL', 'home_score' => 21, 'away_score' => 14]);
+        $generator = app(GeneratePredictionFromHistoricalElo::class);
+        app(NflPredictionProfileConfigurator::class)->withProfile('elo-only', fn () => $generator->execute($game->fresh(['homeTeam', 'awayTeam'])));
+        $prediction = Prediction::query()->where('game_id', $game->id)->sole();
+        $prediction->update(['predicted_spread' => 37.5]);
+        $before = $prediction->fresh()->getRawOriginal();
+        $old = PredictionFeatureSnapshot::query()->where('game_id', $game->id)->sole();
+        $oldBytes = $old->getRawOriginal();
+        config(['prediction_lifecycle.canonical_pipeline.nfl' => true, 'prediction_lifecycle.canonical_reads.nfl' => true]);
+        $capture = $generator->captureHistoricalTraining($game->fresh(['homeTeam', 'awayTeam']), 'elo-only');
+        expect($capture)->toBeInstanceOf(PredictionFeatureSnapshot::class)
+            ->and($capture->id)->not->toBe($old->id)
+            ->and($capture->generated_at->equalTo($old->generated_at))->toBeTrue()
+            ->and($capture->prediction_table)->toBe('nfl_games')
+            ->and($capture->prediction_id)->toBe($game->id)
+            ->and($capture->outputs['predicted_spread'])->not->toBe(37.5)
+            ->and(data_get($capture->model_metadata, 'training_capture.public_forecast_changed'))->toBeFalse()
+            ->and($capture->features_available_at->equalTo($capture->game_start_at))->toBeTrue()
+            ->and($prediction->fresh()->getRawOriginal())->toBe($before)
+            ->and($old->fresh()->getRawOriginal())->toBe($oldBytes)
+            ->and(PredictionFeatureSnapshot::query()->where('game_id', $game->id)->count())->toBe(2);
+        $visible = app(SportPredictionFeatureSnapshotQuery::class)->latestForPredictions(collect([$prediction->fresh()]));
+        expect($visible->get($prediction->id)?->id)->toBe($old->id);
+        $training = app(TrustedSnapshotDataset::class)->rows('nfl', season: (int) $game->season, historicalProfile: 'elo-only');
+        expect($training->sole()['snapshot_run_id'])->toBe($capture->snapshot_run_id);
+    } finally {
+        $this->travelBack();
+    }
+});
+
+it('refuses historical training capture for future games or absent forecast identities', function () {
+    Http::preventStrayRequests();
+    $game = historicalProfileQbFixtureGame();
+    $generator = app(GeneratePredictionFromHistoricalElo::class);
+    expect(fn () => $generator->captureHistoricalTraining($game))->toThrow(RuntimeException::class, 'persisted final game');
+    $game->update(['status' => 'STATUS_FINAL', 'home_score' => 21, 'away_score' => 14]);
+    expect(fn () => $generator->captureHistoricalTraining($game->fresh(['homeTeam', 'awayTeam']), 'elo-only'))
+        ->toThrow(RuntimeException::class, 'existing forecast identity');
+    expect(Prediction::query()->count())->toBe(0)
+        ->and(PredictionFeatureSnapshot::query()->count())->toBe(0);
+});
+
+it('rolls training capture back when a snapshot callback rewrites the existing forecast', function () {
+    Http::preventStrayRequests();
+    $game = historicalProfileQbFixtureGame();
+    $game->update(['status' => 'STATUS_FINAL', 'home_score' => 21, 'away_score' => 14]);
+    $generator = app(GeneratePredictionFromHistoricalElo::class);
+    app(NflPredictionProfileConfigurator::class)->withProfile('elo-only', fn () => $generator->execute($game->fresh(['homeTeam', 'awayTeam'])));
+    $prediction = Prediction::query()->where('game_id', $game->id)->sole();
+    $before = $prediction->getRawOriginal();
+    $callbackRan = false;
+    Event::listen('eloquent.created: '.PredictionFeatureSnapshot::class, function () use ($prediction, &$callbackRan) {
+        $callbackRan = true;
+        DB::table('nfl_predictions')->where('id', $prediction->id)->update(['predicted_spread' => 99]);
+    });
+    expect(fn () => $generator->captureHistoricalTraining($game->fresh(['homeTeam', 'awayTeam']), 'elo-only'))
+        ->toThrow(RuntimeException::class, 'stored prepared values changed');
+    expect($callbackRan)->toBeTrue();
+    expect($prediction->fresh()->getRawOriginal())->toBe($before)
+        ->and(PredictionFeatureSnapshot::query()->where('game_id', $game->id)->count())->toBe(1);
+});
+
+it('refuses training capture after the prepared completed-game clock changes', function () {
+    Http::preventStrayRequests();
+    $game = historicalProfileQbFixtureGame();
+    $game->update(['status' => 'STATUS_FINAL', 'home_score' => 21, 'away_score' => 14]);
+    $generator = app(GeneratePredictionFromHistoricalElo::class);
+    app(NflPredictionProfileConfigurator::class)->withProfile('elo-only', fn () => $generator->execute($game->fresh(['homeTeam', 'awayTeam'])));
+    $prepared = $game->fresh(['homeTeam', 'awayTeam']);
+    $prediction = Prediction::query()->where('game_id', $game->id)->sole();
+    $before = $prediction->getRawOriginal();
+    DB::table('nfl_games')->where('id', $game->id)->update(['game_time' => '23:00:00']);
+    expect(fn () => $generator->captureHistoricalTraining($prepared, 'elo-only'))
+        ->toThrow(RuntimeException::class, 'callback changed prepared values');
+    expect($prediction->fresh()->getRawOriginal())->toBe($before)
+        ->and(PredictionFeatureSnapshot::query()->where('game_id', $game->id)->count())->toBe(1);
+});

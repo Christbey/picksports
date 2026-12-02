@@ -19,10 +19,12 @@ use App\Services\Api\V2\SportGameQuery;
 use App\Services\Api\V2\SportPredictionReader;
 use App\Services\OddsApi\GameOddsSnapshotRecorder;
 use App\Services\PerformanceStatistics;
+use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
+use Spatie\Permission\Models\Permission;
 use Tests\Support\CanonicalReadFixture;
 use Tests\Support\ObservedMlbGameFixture;
 
@@ -284,7 +286,12 @@ it('decodes frozen inputs once during API preparation and releases the document 
         expect((new ReflectionProperty($class, 'decodedJsonArrays'))->getValue($model))->toBeEmpty()
             ->and($model->isDirty())->toBeFalse();
     }
-    $first = $resource->resolve();
+    config(['subscriptions.enforce_tiers' => true, 'subscriptions.tier_bypass_user_ids' => []]);
+    $viewer = User::factory()->create();
+    $viewer->givePermissionTo(Permission::findOrCreate('view-prediction-spread', 'web'));
+    $resourceRequest = Request::create('/api/v2/sports/predictions');
+    $resourceRequest->setUserResolver(fn () => $viewer);
+    $first = $resource->resolve($resourceRequest);
     expect($tracked->inputDecodes)->toBe(1)
         ->and($first['id'])->toBe($prediction->public_id)
         ->and($first['predicted_spread'])->toBe(4.5);
@@ -293,7 +300,7 @@ it('decodes frozen inputs once during API preparation and releases the document 
         expect((new ReflectionProperty($class, 'decodedJsonArrays'))->getValue($model))->toBeEmpty()
             ->and($model->isDirty())->toBeFalse();
     }
-    expect($resource->resolve())->toBe($first)
+    expect($resource->resolve($resourceRequest))->toBe($first)
         ->and($tracked->inputDecodes)->toBe(1);
 });
 

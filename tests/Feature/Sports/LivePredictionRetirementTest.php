@@ -11,12 +11,15 @@ use App\Models\LivePredictionSnapshot;
 use App\Models\MLB\Game;
 use App\Models\PredictionMarket;
 use App\Models\SportEvent;
+use App\Models\User;
 use App\Services\Api\V2\SportContextResolver;
 use App\Services\Api\V2\SportPredictionReader;
 use App\Services\CFB\Live\LiveSnapshotRecorder;
 use App\Services\Predictions\CalculationReleaseManager;
 use App\Services\Predictions\LivePredictionStore;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Spatie\Permission\Models\Permission;
 use Tests\Support\ObservedCfbGameFixture;
 use Tests\Support\ObservedMlbGameFixture;
 
@@ -95,7 +98,12 @@ it('preserves sport live calculations while writing neither legacy nor canonical
         ->and($snapshot->baseline['pinned'])->toBeTrue();
     $store = app(LivePredictionStore::class);
     expect($store->fields($game->fresh())['live_win_probability'])->toBe($nativeOutput['live_win_probability']);
-    $resource = app(SportPredictionReader::class)->resource(app(SportContextResolver::class)->resolve($sport), $native)->resolve(request());
+    config(['subscriptions.enforce_tiers' => true, 'subscriptions.tier_bypass_user_ids' => []]);
+    $viewer = User::factory()->create();
+    $viewer->givePermissionTo(Permission::findOrCreate('view-prediction-spread', 'web'));
+    $resourceRequest = Request::create('/api/v2/sports/predictions');
+    $resourceRequest->setUserResolver(fn () => $viewer);
+    $resource = app(SportPredictionReader::class)->resource(app(SportContextResolver::class)->resolve($sport), $native)->resolve($resourceRequest);
     expect($resource['live_predicted_spread'])->toBe($nativeOutput['live_predicted_spread']);
     $game->update(['status' => 'STATUS_FINAL']);
     expect($action->execute($game->fresh()))->toBeNull()

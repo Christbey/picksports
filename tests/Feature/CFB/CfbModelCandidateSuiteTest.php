@@ -15,6 +15,7 @@ use App\Models\PredictionEvaluation;
 use App\Models\PredictionMarket;
 use App\Models\SportEvent;
 use App\Models\SportEventResult;
+use App\Models\User;
 use App\Services\Api\V2\CanonicalPredictionPresentationService;
 use App\Services\Api\V2\CanonicalSportPredictionQuery;
 use App\Services\Api\V2\SportContextResolver;
@@ -28,7 +29,9 @@ use App\Services\CFB\Predictions\CfbOpponentAdjustedTotals;
 use App\Services\CFB\Signals\CfbFootballSignalEvidence;
 use App\Services\Predictions\CanonicalPredictionEvaluator;
 use Carbon\CarbonImmutable;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
+use Spatie\Permission\Models\Permission;
 
 function candidateGame(): array
 {
@@ -189,8 +192,13 @@ it('presents CFB probability as an uncalibrated estimate without a confidence pe
     config()->set('prediction_lifecycle.canonical_reads.cfb', true);
     $context = app(SportContextResolver::class)->resolve('cfb');
     $loaded = app(CanonicalSportPredictionQuery::class)->find($context, $f['prediction']->public_id);
+    config(['subscriptions.enforce_tiers' => true, 'subscriptions.tier_bypass_user_ids' => []]);
+    $viewer = User::factory()->create();
+    $viewer->givePermissionTo(Permission::findOrCreate('view-prediction-win-probability', 'web'));
+    $resourceRequest = Request::create('/api/v2/sports/predictions');
+    $resourceRequest->setUserResolver(fn () => $viewer);
     $data = (new CanonicalSportPredictionResource($loaded, $context,
-        app(CanonicalPredictionPresentationService::class)->forPrediction($loaded)))->resolve();
+        app(CanonicalPredictionPresentationService::class)->forPrediction($loaded)))->resolve($resourceRequest);
     expect($data['home_win_probability'])->toBe(.75)->and($data['confidence_score'])->toBeNull()
         ->and($data['confidence_context']['probability_status'])->toBe('uncalibrated_model_estimate');
 });

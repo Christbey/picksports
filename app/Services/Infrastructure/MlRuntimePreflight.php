@@ -12,6 +12,7 @@ class MlRuntimePreflight
     public function verify(): void
     {
         $roles = [
+            ['nfl_ml.private_shadow.enabled', 'nfl_ml.process.command', 'nfl'],
             ['nfl_ml.shadow.enabled', 'nfl_ml.process.command', 'nfl'],
             ['nfl_ml.weekly_training.enabled', 'nfl_ml.weekly_training.python_command', 'nfl'],
             ['mlb_ml.shadow.enabled', 'mlb_ml.process.command', 'mlb'],

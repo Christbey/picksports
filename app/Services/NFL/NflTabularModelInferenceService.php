@@ -6,6 +6,7 @@ use App\Models\ModelArtifact;
 use App\Services\Infrastructure\MlRuntimeProbe;
 use App\Services\Infrastructure\OwnedMlRuntimeRelease;
 use App\Services\ML\ModelArtifactRegistry;
+use App\Services\NFL\Predictions\NflShadowCapacity;
 use App\Support\Processes\InferenceProcessEnvironment;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -51,8 +52,9 @@ class NflTabularModelInferenceService
      *     feature_hash: string
      * }
      */
-    public function predict(ModelArtifact $artifact, array $features): array
+    public function predict(ModelArtifact $artifact, array $features, ?NflShadowCapacity $capacity = null): array
     {
+        $capacity?->assertExecutionAllowed();
         $this->assertRegisteredArtifact($artifact);
         $features = $this->validatedFeatures($features);
         $command = config('nfl_ml.process.command');
@@ -64,7 +66,12 @@ class NflTabularModelInferenceService
         $owned = app(OwnedMlRuntimeRelease::class)->admission($command[0]) !== null;
         if ($owned) {
             // Verify interpreter/stdlib bytes through the trusted bootstrap before executing any owned code.
-            app(MlRuntimeProbe::class)->verify($command[0], ['nfl']);
+            if ($capacity === null) {
+                app(MlRuntimeProbe::class)->verify($command[0], ['nfl']);
+            } else {
+                app(MlRuntimeProbe::class)->verify($command[0], ['nfl'], $capacity->watchProcess(...));
+                $capacity->assertExecutionAllowed();
+            }
             $command = [$command[0], '-I', '-B', ...array_slice($command, 1)];
         }
         $bundlePath = $this->artifacts->materializeArtifact($artifact, persistCachePath: false, maximumBytes: 205598720);
@@ -103,6 +110,7 @@ class NflTabularModelInferenceService
             $output = '';
             $bytes = 0;
             try {
+                $capacity?->watchProcess($process);
                 $process->run(function (string $type, string $buffer) use ($process, &$output, &$bytes): void {
                     $bytes += strlen($buffer);
                     if ($bytes > 65536) {
@@ -122,12 +130,16 @@ class NflTabularModelInferenceService
                 $process->stop(0);
             }
 
+            $capacity?->assertExecutionAllowed();
             $outputs = $this->decodeOutput($output);
             if (count($outputs) !== 1 || ! is_array($outputs[0])) {
                 throw new RuntimeException('NFL tabular model inference must return exactly one output row.');
             }
 
-            return $this->validatedOutput($outputs[0], $artifact->refresh());
+            $validated = $this->validatedOutput($outputs[0], $artifact->refresh());
+            $capacity?->assertExecutionAllowed();
+
+            return $validated;
         } finally {
             File::delete($inputPath);
         }

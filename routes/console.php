@@ -1202,6 +1202,13 @@ $scheduleDailySeasonJob(
     $nflInSeason,
     'NFL: Settle Model Decisions'
 );
+// Cache scheduler mutexes are advisory; persistent SQL capacity owns actual private execution.
+$nflPrivateShadowCommand = 'nfl:collect-private-shadow --limit=3';
+$nflPrivateShadowEvent = Schedule::command($nflPrivateShadowCommand)->everyFiveMinutes()
+    ->when(fn (): bool => (bool) config('nfl_ml.private_shadow.enabled', false))
+    ->name('NFL: Collect Private Canonical Shadow')->onOneServer()->withoutOverlapping(10);
+$attachCommandHeartbeat($nflPrivateShadowEvent, $nflPrivateShadowCommand, 'NFL: Collect Private Canonical Shadow');
+
 $nflEvidenceCaptureCommand = "nfl:materialize-signal-observations --capture-evidence --season={$fallSeasonYear} --limit=16";
 $nflEvidenceCaptureEvent = Schedule::command($nflEvidenceCaptureCommand)
     ->cron('35 6-23 * * *')->when($nflInSeason)

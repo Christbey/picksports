@@ -5,6 +5,8 @@ namespace App\Services\Predictions;
 use App\Models\SnapshotMetadataPayload;
 use App\Support\Json\JsonAllocationBudget;
 use Brick\Math\BigDecimal;
+use Carbon\CarbonImmutable;
+use DateTimeInterface;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\Builder;
@@ -32,6 +34,8 @@ final class PredictionPersistenceChecks
     private self $root;
 
     private bool $finalRead = false;
+
+    private ?CarbonImmutable $deadline = null;
 
     public function __construct(private readonly Connection $connection, ?PDO $expectedPdo = null)
     {
@@ -105,6 +109,23 @@ final class PredictionPersistenceChecks
             throw $error;
         } finally {
             $boundary->exitedScope();
+        }
+    }
+
+    /** A declared cutoff can only tighten, and is checked again by the physical commit boundary. */
+    public function mustCommitBefore(DateTimeInterface $deadline): void
+    {
+        $candidate = CarbonImmutable::instance($deadline)->utc();
+        if ($this->deadline === null || $candidate->lt($this->deadline)) {
+            $this->deadline = $candidate;
+        }
+        $this->assertBeforeDeadline();
+    }
+
+    private function assertBeforeDeadline(): void
+    {
+        if ($this->deadline !== null && ! CarbonImmutable::now()->lt($this->deadline)) {
+            throw new RuntimeException('Prediction persistence deadline reached; refuse late evidence commit.');
         }
     }
 
@@ -252,6 +273,7 @@ final class PredictionPersistenceChecks
     /** Recheck earlier rows after later model callbacks, before the owning scope can commit or queue narratives. */
     public function verify(int $depth, bool $directFinalRead = false): void
     {
+        $this->assertBeforeDeadline();
         $prior = $this->finalRead;
         $this->finalRead = $directFinalRead;
         try {
@@ -265,6 +287,7 @@ final class PredictionPersistenceChecks
                 $context->verify($depth, $directFinalRead);
             }
             $this->assertDepth($depth);
+            $this->assertBeforeDeadline();
         } finally {
             $this->finalRead = $prior;
         }

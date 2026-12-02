@@ -11,6 +11,8 @@ use App\Models\CanonicalPrediction;
 use App\Models\EventInputSnapshot;
 use App\Models\GameOddsSnapshot;
 use App\Models\MarketQuote;
+use App\Models\ModelArtifact;
+use App\Models\ModelRun;
 use App\Models\NFL\Game;
 use App\Models\NFL\Prediction;
 use App\Models\NFL\ResearchRevision;
@@ -18,20 +20,33 @@ use App\Models\NFL\Team;
 use App\Models\NFL\TeamMetric;
 use App\Models\PredictionEvaluation;
 use App\Models\PredictionFeatureSnapshot;
+use App\Models\ShadowModelOutput;
 use App\Models\SportEvent;
 use App\Models\SportsGameContextReport;
 use App\Services\Api\V2\CanonicalPredictionPresentationService;
 use App\Services\Api\V2\CanonicalSportPredictionQuery;
+use App\Services\Infrastructure\OwnedMlRuntimeRelease;
+use App\Services\ML\LiveShadowEvidenceEvaluator;
+use App\Services\ML\ModelArtifactRegistry;
+use App\Services\ML\RemoteTrainingPreparation;
+use App\Services\ML\TrustedSnapshotDataset;
 use App\Services\NFL\NflEvidenceForecastSource;
 use App\Services\NFL\NflPredictionBoardContext;
 use App\Services\NFL\NflPredictionDispositionRecorder;
+use App\Services\NFL\NflPredictionProfileConfigurator;
 use App\Services\NFL\NflPregamePipelineRunner;
 use App\Services\NFL\NflReleasedBetDecisionRecorder;
+use App\Services\NFL\NflTabularInputCapture;
+use App\Services\NFL\NflTabularModelBundle;
+use App\Services\NFL\NflTabularModelInferenceService;
 use App\Services\NFL\Predictions\NflCalculationReleaseRegistrar;
 use App\Services\NFL\Predictions\NflCanonicalCutoverReadinessService;
 use App\Services\NFL\Predictions\NflCanonicalDecisionRecorder;
 use App\Services\NFL\Predictions\NflPregameMarketSnapshot;
+use App\Services\NFL\Predictions\NflPrivateShadowCollector;
 use App\Services\NFL\Predictions\NflRecommendationInputBuilder;
+use App\Services\NFL\Predictions\NflShadowBaselineSource;
+use App\Services\NFL\Predictions\NflShadowCapacity;
 use App\Services\NFL\Research\ResearchPipeline;
 use App\Services\OddsApi\GameOddsSnapshotRecorder;
 use App\Services\Predictions\CalculationReleaseManager;
@@ -40,9 +55,15 @@ use App\Services\Predictions\CanonicalSportCutoverReadinessService;
 use App\Services\Predictions\CanonicalTeamGameEvaluator;
 use App\Services\Predictions\ModelRunRecorder;
 use App\Services\Predictions\PredictionFeatureSnapshotRecorder;
+use App\Services\Predictions\PredictionPersistenceChecks;
+use Carbon\CarbonImmutable;
+use Illuminate\Database\Events\TransactionCommitting;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
+use Symfony\Component\Yaml\Yaml;
 use Tests\StandaloneEloTestCase;
 
 uses(StandaloneEloTestCase::class);
@@ -1106,7 +1127,12 @@ it('preserves decision provenance while skipping unused feature snapshot payload
                 ->and($decision->model_run_id)->toBe($snapshot->model_run_id)
                 ->and(data_get($decision->feature_snapshot, 'feature_hash'))->toBe($snapshot->feature_hash);
             if ($kind === 'disposition') {
-                expect(data_get($decision->feature_snapshot, 'outputs'))->toBe($snapshot->outputs);
+                // JSON object key order is not preserved by native MySQL storage. Keep exact scalar comparisons.
+                $actualOutputs = data_get($decision->feature_snapshot, 'outputs');
+                $expectedOutputs = $snapshot->outputs;
+                ksort($actualOutputs);
+                ksort($expectedOutputs);
+                expect($actualOutputs)->toBe($expectedOutputs);
             } else {
                 expect(data_get($decision->feature_snapshot, 'snapshot_run_id'))->toBe($snapshot->snapshot_run_id)
                     ->and($decision->status)->toBe($kind === 'held' ? 'held_candidate' : 'released_tracking_bet');
@@ -1572,4 +1598,423 @@ it('freezes the optional training frame and its observation time in a real canon
     expect(data_get($snapshot->fresh()->inputs, 'recommendation_context.training_capture'))->toBe($original)
         ->and($snapshot->fresh()->content_hash)->toBe($hash)
         ->and(Prediction::query()->where('game_id', $fixture['game']->id)->count())->toBe(0);
+});
+
+it('preserves equivalent public publication identity across a later training observation', function (bool $enabled) {
+    $this->travelTo(Carbon::parse('2026-12-02T18:00:00Z'));
+    config(['nfl_ml.training_capture.enabled' => $enabled]);
+    $fixture = nflCanonicalMarketFixture();
+    $start = $fixture['event']->starts_at->copy()->utc();
+    $fixture['game']->update(['game_date' => $start->toDateString(), 'game_time' => $start->format('H:i:s')]);
+    recordNflMarketSnapshot($fixture);
+    app(NflCalculationReleaseRegistrar::class)->register(effectiveAt: now()->subMinutes(2)->toImmutable());
+    $first = app(GenerateCanonicalPrediction::class)->execute($fixture['game']->fresh());
+    $effects = DB::table('prediction_publication_effects')->count();
+    $this->travel(1)->minutes();
+    $second = app(GenerateCanonicalPrediction::class)->execute($fixture['game']->fresh());
+    expect($second->id)->toBe($first->id)
+        ->and(DB::table('prediction_publication_effects')->count())->toBe($effects);
+    if ($enabled) {
+        $original = data_get($first->calculationRun->inputSnapshot->inputs, 'recommendation_context.training_capture');
+        expect(data_get($second->calculationRun->inputSnapshot->inputs, 'recommendation_context.training_capture'))->toBe($original);
+        $fixture['home']->update(['elo_rating' => 1750]);
+        $preview = app(GeneratePredictionFromHistoricalElo::class)->previewTrainingInputs($fixture['game']->fresh());
+        $preview['tabular_features']['feature_home_elo'] = (float) ($preview['tabular_features']['feature_home_elo'] ?? 1500) + 10;
+        $calculator = Mockery::mock(GeneratePredictionFromHistoricalElo::class)->makePartial();
+        $calculator->__construct();
+        $calculator->shouldReceive('previewTrainingInputs')->once()->andReturn($preview);
+        app()->instance(GeneratePredictionFromHistoricalElo::class, $calculator);
+        $this->travel(1)->minutes();
+        $changed = app(GenerateCanonicalPrediction::class)->execute($fixture['game']->fresh());
+        $newFrame = data_get($changed->calculationRun->inputSnapshot->inputs, 'recommendation_context.training_capture');
+        expect($changed->id)->not->toBe($first->id)
+            ->and($newFrame['observed_at_utc'])->not->toBe($original['observed_at_utc'])
+            ->and($newFrame['features'])->not->toBe($original['features'])
+            ->and(data_get($first->calculationRun->inputSnapshot->fresh()->inputs, 'recommendation_context.training_capture'))->toBe($original);
+    }
+    $this->travelBack();
+})->with(['capture disabled' => false, 'capture enabled' => true]);
+
+it('does not borrow availability from an inadmissible published training frame', function (string $variant) {
+    $this->travelTo(Carbon::parse('2026-12-02T18:00:00Z'));
+    config(['nfl_ml.training_capture.enabled' => true]);
+    $fixture = nflCanonicalMarketFixture();
+    $start = $fixture['event']->starts_at->copy()->utc();
+    $fixture['game']->update(['game_date' => $start->toDateString(), 'game_time' => $start->format('H:i:s')]);
+    recordNflMarketSnapshot($fixture);
+    app(NflCalculationReleaseRegistrar::class)->register(effectiveAt: now()->subMinutes(2)->toImmutable());
+    $published = app(GenerateCanonicalPrediction::class)->execute($fixture['game']->fresh());
+    $input = $published->calculationRun->inputSnapshot;
+    $inputs = $input->inputs;
+    $times = $input->source_timestamps;
+    $frame = &$inputs['recommendation_context']['training_capture'];
+    if ($variant === 'invalidated') {
+        DB::table('calculation_releases')->where('id', $published->calculationRun->calculation_release_id)->update(['invalidated_at' => now()]);
+    } elseif ($variant === 'withdrawn') {
+        DB::table('predictions')->where('id', $published->id)->update(['publication_state' => 'withdrawn']);
+    } elseif ($variant === 'source_time') {
+        $times['tabular_training_capture'] = '2026-12-02T17:59:00.000000Z';
+    } elseif ($variant === 'frame_hash') {
+        $frame['content_hash'] = str_repeat('0', 64);
+    } else {
+        if ($variant === 'future_time') {
+            $frame['observed_at_utc'] = '2026-12-02T19:00:00.000000Z';
+            $times['tabular_training_capture'] = $frame['observed_at_utc'];
+        } else {
+            $frame['source_hash'] = str_repeat('0', 64);
+        }
+        unset($frame['content_hash']);
+        $frame['content_hash'] = app(CanonicalPayloadHasher::class)->hash($frame);
+    }
+    DB::table('event_input_snapshots')->where('id', $input->id)->update([
+        'inputs' => json_encode($inputs, JSON_THROW_ON_ERROR), 'source_timestamps' => json_encode($times, JSON_THROW_ON_ERROR),
+    ]);
+    $before = (array) DB::table('event_input_snapshots')->where('id', $input->id)->first();
+    $this->travel(1)->minutes();
+    $fresh = app(NflTabularInputCapture::class)->capture($fixture['game']->fresh());
+    expect($fresh['status'])->toBe('captured')
+        ->and($fresh['observed_at_utc'])->toBe('2026-12-02T18:01:00.000000Z')
+        ->and((array) DB::table('event_input_snapshots')->where('id', $input->id)->first())->toBe($before)
+        ->and(CanonicalPrediction::count())->toBe(1);
+    $this->travelBack();
+})->with(['frame_hash', 'source_time', 'future_time', 'source_hash', 'invalidated', 'withdrawn']);
+
+function nflPrivateShadowBaselineFixture(): array
+{
+    $fixture = nflCanonicalMarketFixture();
+    // Production imported NFL date/clock carriers are UTC; this helper otherwise builds application-wall clocks.
+    $utcStart = $fixture['event']->starts_at->utc();
+    DB::table('nfl_games')->where('id', $fixture['game']->id)->update(['game_date' => $utcStart->toDateString(), 'game_time' => $utcStart->format('H:i:s')]);
+    $fixture['game']->refresh();
+    recordNflMarketSnapshot($fixture);
+    freezeNflRecommendationEvidence($fixture);
+    $records = app('nfl-test-recommendation-evidence');
+    $records[$fixture['game']->id]['evidence_source_version'] = NflEvidenceForecastSource::VERSION;
+    $records[$fixture['game']->id]['runtime_configuration_hash'] = app(ModelRunRecorder::class)->configHash('nfl');
+    app()->instance('nfl-test-recommendation-evidence', $records);
+    app(NflCalculationReleaseRegistrar::class)->register(semanticVersion: '1.3.2', effectiveAt: now()->subMinutes(2)->toImmutable());
+    $fixture['canonical'] = app(GenerateCanonicalPrediction::class)->execute($fixture['game']->fresh());
+    DB::table(NflShadowCapacity::TABLE)->insertOrIgnore(['slot_key' => NflShadowCapacity::KEY]);
+
+    return $fixture;
+}
+
+it('admits actual canonical public baseline margins and watches its source through physical commit', function () {
+    $fixture = nflPrivateShadowBaselineFixture();
+    $capacity = new NflShadowCapacity;
+    $capacity->claim();
+    try {
+        $source = app(NflShadowBaselineSource::class);
+        $frame = $source->capture($fixture['game']->id, $capacity);
+        expect($frame['baseline_outputs'])->toBe(['win_probability' => 0.65, 'predicted_spread' => 6.5, 'predicted_total' => 45.0]);
+        $checks = new PredictionPersistenceChecks(DB::connection());
+        $checks->transaction(function (int $depth) use ($source, $frame, $capacity, $checks): void {
+            expect($source->lockAndWatch($frame, $capacity, $checks, $depth)['source_hash'])->toBe($frame['source_hash']);
+        });
+        expect(ShadowModelOutput::query()->count())->toBe(0);
+    } finally {
+        $capacity->release();
+    }
+});
+
+it('refuses changed or corrupted canonical baseline sources before any shadow evidence commit', function (string $change) {
+    $fixture = nflPrivateShadowBaselineFixture();
+    $capacity = new NflShadowCapacity;
+    $capacity->claim();
+    try {
+        $source = app(NflShadowBaselineSource::class);
+        $frame = $source->capture($fixture['game']->id, $capacity);
+        $prediction = $fixture['canonical'];
+        match ($change) {
+            'release' => DB::table('calculation_releases')->where('id', $frame['release_id'])->update(['status' => 'invalidated', 'invalidated_at' => now()]),
+            'withdrawal' => DB::table('predictions')->where('id', $prediction->id)->update(['publication_state' => 'withdrawn', 'withdrawn_at' => now()]),
+            'kickoff' => DB::table('sport_events')->where('id', $frame['event_id'])->update(['starts_at' => now()->subMinute()]),
+            'output' => DB::table('prediction_markets')->where('prediction_id', $prediction->id)->where('market_type', 'spread')->update(['projected_line' => -99]),
+            'input_hash' => DB::table('event_input_snapshots')->where('id', $frame['input_id'])->update(['content_hash' => str_repeat('a', 64)]),
+            'oversized_input' => DB::table('event_input_snapshots')->where('id', $frame['input_id'])->update(['inputs' => json_encode(['oversized' => str_repeat('x', 2097153)])]),
+            'configuration' => config(['nfl.predictions.home_field_advantage' => 999]),
+        };
+        if (in_array($change, ['output', 'input_hash', 'oversized_input'], true)) {
+            // Refuse corruption on a first read as well, without relying on the previous frame's hash.
+            expect(fn () => $source->capture($fixture['game']->id, $capacity))->toThrow(RuntimeException::class);
+        }
+        $checks = new PredictionPersistenceChecks(DB::connection());
+        expect(fn () => $checks->transaction(fn (int $depth) => $source->lockAndWatch($frame, $capacity, $checks, $depth)))
+            ->toThrow(RuntimeException::class);
+        expect(ShadowModelOutput::query()->count())->toBe(0);
+    } finally {
+        $capacity->release();
+    }
+})->with(['release', 'withdrawal', 'kickoff', 'output', 'input_hash', 'oversized_input', 'configuration']);
+
+it('rolls back same-transaction source rewrites after canonical shadow baseline admission', function () {
+    $fixture = nflPrivateShadowBaselineFixture();
+    $capacity = new NflShadowCapacity;
+    $capacity->claim();
+    try {
+        $source = app(NflShadowBaselineSource::class);
+        $frame = $source->capture($fixture['game']->id, $capacity);
+        $checks = new PredictionPersistenceChecks(DB::connection());
+        expect(fn () => $checks->transaction(function (int $depth) use ($source, $frame, $capacity, $checks): void {
+            $source->lockAndWatch($frame, $capacity, $checks, $depth);
+            DB::table('calculation_releases')->where('id', $frame['release_id'])->update(['status' => 'invalidated']);
+        }))->toThrow(RuntimeException::class);
+        expect(DB::table('calculation_releases')->where('id', $frame['release_id'])->value('status'))->toBe('approved');
+    } finally {
+        $capacity->release();
+    }
+});
+
+it('rolls back late private evidence when kickoff passes after canonical source admission', function (string $phase) {
+    $fixture = nflPrivateShadowBaselineFixture();
+    $capacity = new NflShadowCapacity;
+    $capacity->claim();
+    $before = ModelRun::query()->count();
+    $connection = DB::connection();
+    $dispatcher = $connection->getEventDispatcher();
+    $owned = clone $dispatcher;
+    $connection->setEventDispatcher($owned);
+    $armed = false;
+    try {
+        $source = app(NflShadowBaselineSource::class);
+        $frame = $source->capture($fixture['game']->id, $capacity);
+        $deadline = CarbonImmutable::parse($frame['game_start_at_utc']);
+        $owned->listen(TransactionCommitting::class, function ($event) use ($connection, $phase, $deadline, &$armed): void {
+            if ($event->connection === $connection && $phase === 'committing_listener' && $armed) {
+                $this->travelTo($deadline);
+            }
+        });
+        $checks = new PredictionPersistenceChecks($connection);
+        expect(function () use ($source, $frame, $capacity, $checks, $phase, $deadline, &$armed): void {
+            if ($phase === 'outer_commit') {
+                DB::beginTransaction();
+            }
+            $checks->transaction(function (int $depth) use ($source, $frame, $capacity, $checks, $phase, $deadline, &$armed): void {
+                $source->lockAndWatch($frame, $capacity, $checks, $depth);
+                // A later callback cannot relax the source's already-declared kickoff cutoff.
+                $checks->mustCommitBefore($deadline->addHour());
+                app(ModelRunRecorder::class)->create(sport: 'nfl', runType: 'shadow_inference', modelVersion: 'late-private-control',
+                    featureVersion: 'nfl-pregame-ml-v3', blendVersion: 'private-shadow-control', status: 'completed');
+                $armed = true;
+                if ($phase === 'body') {
+                    $this->travelTo($deadline);
+                }
+            });
+            if ($phase === 'outer_commit') {
+                $this->travelTo($deadline);
+                DB::commit();
+            }
+        })->toThrow(RuntimeException::class, 'deadline reached');
+        expect(ModelRun::query()->count())->toBe($before)
+            ->and($connection->getPdo()->inTransaction())->toBeFalse()
+            ->and($connection->transactionLevel())->toBe(0);
+    } finally {
+        $this->travelBack();
+        $connection->setEventDispatcher($dispatcher);
+        $capacity->release();
+    }
+})->with(['body', 'committing_listener', 'outer_commit']);
+
+function nflPrivateCollectorFixture(?Closure $duringInference = null, array $outputOverrides = []): array
+{
+    $fixture = nflPrivateShadowBaselineFixture();
+    $collectorClass = NflPrivateShadowCollector::class;
+    $training = app(ModelRunRecorder::class)->create(sport: 'nfl', runType: 'training', modelVersion: 'synthetic-private-model',
+        featureVersion: 'nfl-pregame-ml-v3', blendVersion: 'synthetic-private', status: 'completed',
+        metadata: ['python_model_run_id' => (string) Str::uuid()]);
+    $artifact = ModelArtifact::query()->create(['sport' => 'nfl', 'training_run_id' => $training->id,
+        'market_type' => 'multi_market', 'model_type' => 'nfl_tabular_bundle', 'model_version' => 'synthetic-private-model',
+        'feature_version' => 'nfl-pregame-ml-v3', 'dataset_hash' => hash('sha256', 'synthetic-private-dataset'),
+        'artifact_hash' => hash('sha256', 'synthetic-private-artifact'), 'artifact_path' => '/inert-private-artifact', 'status' => 'promotion_eligible']);
+    config(['nfl_ml.private_shadow.enabled' => true, 'nfl_ml.private_shadow.artifact_id' => $artifact->id,
+        'nfl_ml.private_shadow.producer_sha256' => $collectorClass::producerHash(),
+        'nfl_ml.process.command' => ['/inert-owned-fixture/python', '-m', 'picksports_nfl_ml']]);
+    $release = Mockery::mock(OwnedMlRuntimeRelease::class);
+    $release->shouldReceive('admission')->with('/inert-owned-fixture/python')->andReturn(['selection' => []]);
+    app()->instance(OwnedMlRuntimeRelease::class, $release);
+    $features = ['feature_home_elo' => 1532, 'feature_away_elo' => 1470, 'feature_elo_diff' => 62,
+        'feature_market_home_spread' => null, 'feature_market_total' => null,
+        'feature_model_predicted_spread' => 3.2, 'feature_model_predicted_total' => 43.5, 'feature_model_win_probability' => 0.58];
+    $calculator = Mockery::mock(GeneratePredictionFromHistoricalElo::class);
+    $calculator->shouldReceive('previewTrainingInputs')->once()->andReturnUsing(function () use ($features): array {
+        return ['historical_profile' => 'full-historical', 'feature_version' => 'nfl-pregame-ml-v3', 'model_version' => 'synthetic-profile-v1',
+            'profile_configuration_hash' => app(NflPredictionProfileConfigurator::class)->withProfile('full-historical', fn () => app(ModelRunRecorder::class)->configHash('nfl')),
+            'tabular_features' => $features, 'outputs' => ['win_probability' => 0.58, 'predicted_spread' => 3.2, 'predicted_total' => 43.5],
+            'model_metadata' => ['qb_form' => []]];
+    });
+    app()->instance(GeneratePredictionFromHistoricalElo::class, $calculator);
+    $root = sys_get_temp_dir().'/nfl-private-collector-'.Str::uuid();
+    mkdir($root, 0700);
+    $schema = config('nfl_ml.weekly_training.schema_path');
+    file_put_contents($root.'/feature_schema.json', json_encode(Yaml::parseFile($schema, Yaml::PARSE_OBJECT_FOR_MAP), JSON_THROW_ON_ERROR));
+    file_put_contents($root.'/manifest.json', json_encode(['artifact_id' => $artifact->id, 'model_run_id' => data_get($training->metadata, 'python_model_run_id'),
+        'dataset_hash' => $artifact->dataset_hash, 'feature_schema_version' => 'nfl-pregame-ml-v3',
+        'source_hash' => app(RemoteTrainingPreparation::class)->sourceHash('nfl', base_path('ml/nfl'))], JSON_THROW_ON_ERROR));
+    // Inert transport/execution fixture only. Actual archive, envelope and scientific execution have separate native/runtime controls.
+    $registry = Mockery::mock(ModelArtifactRegistry::class);
+    $registry->shouldReceive('materializeArtifact')->once()->andReturnUsing(function () use ($root): string {
+        expect(DB::connection()->transactionLevel())->toBe(0);
+
+        return $root.'/inert-bundle';
+    });
+    app()->instance(ModelArtifactRegistry::class, $registry);
+    $bundles = Mockery::mock(NflTabularModelBundle::class);
+    $bundles->shouldReceive('extractAndVerify')->once()->andReturn($root);
+    app()->instance(NflTabularModelBundle::class, $bundles);
+    $inference = Mockery::mock(NflTabularModelInferenceService::class);
+    $inference->shouldReceive('predict')->once()->andReturnUsing(function ($current, $input, $capacity) use ($artifact, $training, $features, $duringInference, $fixture, $outputOverrides): array {
+        expect(DB::connection()->transactionLevel())->toBe(0)->and(DB::connection()->getPdo()->inTransaction())->toBeFalse()
+            ->and($input)->toBe($features);
+        $capacity->assertExecutionAllowed();
+        if ($duringInference !== null) {
+            $duringInference($fixture, $artifact);
+        }
+
+        return ['home_win_probability' => 0.614, 'expected_home_margin' => 3.8, 'expected_total' => 44.7,
+            'home_cover_probability' => null, 'over_probability' => null, 'uncertainty' => 0.08,
+            'artifact_id' => $artifact->id, 'dataset_hash' => $artifact->dataset_hash,
+            'model_run_id' => data_get($training->metadata, 'python_model_run_id'), 'feature_hash' => hash('sha256', json_encode($features)), ...$outputOverrides];
+    });
+    app()->instance(NflTabularModelInferenceService::class, $inference);
+
+    return [...$fixture, 'artifact' => $artifact, 'root' => $root, 'features' => $features];
+}
+
+it('collects one immutable private cohort without renewing clocks or changing the public baseline', function (bool $sharedMetadata) {
+    config(['snapshot-storage.share_metadata' => $sharedMetadata, 'snapshot-storage.sports' => ['nfl'], 'snapshot-storage.minimum_json_bytes' => 1]);
+    $fixture = nflPrivateCollectorFixture();
+    $legacyCount = Prediction::query()->count();
+    $publicationCount = CanonicalPrediction::query()->count();
+    try {
+        $collector = app(NflPrivateShadowCollector::class);
+        $result = $collector->collect($fixture['game']->id);
+        expect($result['status'])->toBe('recorded')->and($result['output_ids'])->toHaveCount(2);
+        $snapshot = PredictionFeatureSnapshot::query()->findOrFail($result['snapshot_id']);
+        $before = $snapshot->getRawOriginal();
+        expect($snapshot->prediction_table)->toBe('nfl_games')->and($snapshot->pregame_safe)->toBeTrue()
+            ->and($snapshot->availability_status)->toBe('observed_pregame')
+            ->and($snapshot->outputs['win_probability'])->toBe(0.58)
+            ->and(data_get($snapshot->model_metadata, 'shadow_inference.baseline_outputs.win_probability'))->toBe(0.65);
+        $this->travel(1)->minutes();
+        $retained = $collector->collect($fixture['game']->id);
+        expect($retained['status'])->toBe('retained')->and($retained['snapshot_id'])->toBe($result['snapshot_id'])
+            ->and($snapshot->fresh()->getRawOriginal())->toBe($before)
+            ->and(Prediction::query()->count())->toBe($legacyCount)
+            ->and(CanonicalPrediction::query()->count())->toBe($publicationCount);
+        $this->artisan('sports:record-shadow-bet-decisions', ['--sport' => 'nfl', '--artifact' => $fixture['artifact']->id])->assertSuccessful();
+        expect(BetDecision::query()->where('model_artifact_id', $fixture['artifact']->id)->count())->toBe(2);
+        $output = ShadowModelOutput::query()->findOrFail($result['output_ids'][0]);
+        expect(fn () => $output->update(['challenger_output' => 99]))->toThrow(LogicException::class, 'immutable');
+        $decisions = BetDecision::query()->where('model_artifact_id', $fixture['artifact']->id)->get();
+        expect($decisions)->toHaveCount(2);
+        foreach ($decisions as $decision) {
+            expect($decision->is_bet)->toBeFalse()->and($decision->is_public)->toBeFalse()
+                ->and($decision->is_tracking_only)->toBeTrue()->and($decision->pregame_safe)->toBeTrue()
+                ->and($decision->edge)->toBeNull();
+            if ($decision->market_type === 'spread') {
+                expect($decision->model_probability)->toBeNull();
+            }
+            expect(fn () => $decision->update(['is_bet' => true]))->toThrow(LogicException::class, 'immutable');
+        }
+        $fixture['game']->update(['status' => 'STATUS_FINAL', 'home_score' => 24, 'away_score' => 17]);
+        $exported = app(TrustedSnapshotDataset::class)->rows('nfl', season: 2026, historicalProfile: 'full-historical', featureVersion: 'nfl-pregame-ml-v3')->sole();
+        foreach ($fixture['features'] as $key => $value) {
+            expect($exported[$key])->toEqual($value);
+        }
+        expect(collect(array_keys($exported))->contains(fn ($key) => str_starts_with($key, 'feature_feature_')))->toBeFalse();
+        $this->travel(9)->hours();
+        $this->artisan('sports:settle-bet-decisions', ['--sport' => 'nfl'])->assertSuccessful();
+        $evidence = app(LiveShadowEvidenceEvaluator::class)->evaluate($fixture['artifact'], ['win_probability', 'spread']);
+        expect($evidence['passed'])->toBeFalse();
+        foreach ($evidence['markets'] as $market) {
+            expect($market['live_pregame_safe_observations'])->toBe(1)
+                ->and($market['settled_pregame_safe_decisions'])->toBe(1)
+                ->and($market['minimum_live_pregame_safe_observations'])->toBe(25)
+                ->and($market['minimum_settled_pregame_safe_decisions'])->toBe(10);
+        }
+    } finally {
+        $this->travelBack();
+        File::deleteDirectory($fixture['root']);
+    }
+})->with([false, true]);
+
+it('never lets generic fallback invent missing private directions', function (string $case) {
+    $fixture = nflPrivateCollectorFixture(outputOverrides: $case === 'tie' ? ['home_win_probability' => 0.5, 'expected_home_margin' => 3.0] : []);
+    if ($case === 'stale_quotes') {
+        config(['nfl_research.market_freshness_minutes' => 1]);
+    }
+    try {
+        $result = app(NflPrivateShadowCollector::class)->collect($fixture['game']->id);
+        expect($result['decisions'])->toBe(0)->and($result['output_ids'])->toHaveCount(2);
+        foreach ($result['decision_status'] as $status) {
+            expect($status)->toBe($case === 'tie' ? 'projection_tie' : 'fresh_paired_quote_missing');
+        }
+        $this->artisan('sports:record-shadow-bet-decisions', ['--sport' => 'nfl', '--artifact' => $fixture['artifact']->id])->assertSuccessful();
+        expect(BetDecision::query()->where('model_artifact_id', $fixture['artifact']->id)->count())->toBe(0);
+    } finally {
+        File::deleteDirectory($fixture['root']);
+    }
+})->with(['tie', 'stale_quotes']);
+
+it('refuses changed private inference sources without leaving a partial cohort', function (string $case) {
+    $fixture = nflPrivateCollectorFixture(function ($fixture, $artifact) use ($case): void {
+        match ($case) {
+            'artifact' => DB::table('model_artifacts')->where('id', $artifact->id)->update(['artifact_hash' => str_repeat('b', 64)]),
+            'kickoff' => DB::table('sport_events')->where('id', $fixture['event']->id)->update(['starts_at' => now()->subMinute()]),
+            'disabled' => config(['nfl_ml.private_shadow.enabled' => false]),
+        };
+    });
+    $counts = [PredictionFeatureSnapshot::query()->count(), ShadowModelOutput::query()->count(), BetDecision::query()->count()];
+    try {
+        expect(fn () => app(NflPrivateShadowCollector::class)->collect($fixture['game']->id))->toThrow(RuntimeException::class);
+        expect([PredictionFeatureSnapshot::query()->count(), ShadowModelOutput::query()->count(), BetDecision::query()->count()])->toBe($counts)
+            ->and(DB::table(NflShadowCapacity::TABLE)->value('owner_token'))->toBeNull();
+    } finally {
+        File::deleteDirectory($fixture['root']);
+    }
+})->with(['artifact', 'kickoff', 'disabled']);
+
+it('rolls back the complete private cohort and deferred effects if a creating callback changes a decision', function () {
+    $fixture = nflPrivateCollectorFixture();
+    $counts = [PredictionFeatureSnapshot::query()->count(), ShadowModelOutput::query()->count(), BetDecision::query()->count(), ModelRun::query()->count()];
+    $dispatcher = BetDecision::getEventDispatcher();
+    BetDecision::setEventDispatcher(clone $dispatcher);
+    $effects = 0;
+    BetDecision::creating(function (BetDecision $decision) use (&$effects): void {
+        if (data_get($decision->explanation, 'authority') === NflPrivateShadowCollector::VERSION) {
+            DB::connection()->afterCommit(function () use (&$effects): void {
+                $effects++;
+            });
+            $decision->is_bet = true;
+        }
+    });
+    try {
+        expect(fn () => app(NflPrivateShadowCollector::class)->collect($fixture['game']->id))->toThrow(RuntimeException::class);
+        expect([PredictionFeatureSnapshot::query()->count(), ShadowModelOutput::query()->count(), BetDecision::query()->count(), ModelRun::query()->count()])->toBe($counts)
+            ->and($effects)->toBe(0)->and(DB::table(NflShadowCapacity::TABLE)->value('owner_token'))->toBeNull();
+    } finally {
+        BetDecision::setEventDispatcher($dispatcher);
+        File::deleteDirectory($fixture['root']);
+    }
+});
+
+it('operates private collection through the bounded command and skips retained games in slate selection', function () {
+    $fixture = nflPrivateCollectorFixture();
+    try {
+        $this->artisan('nfl:collect-private-shadow', ['--game' => $fixture['game']->id])->expectsOutputToContain('"recorded":1')->assertSuccessful();
+        // Additional publications need no inference merely to inspect the next bounded slate batch.
+        $later = [];
+        for ($index = 0; $index < 4; $index++) {
+            $later[] = nflPrivateShadowBaselineFixture()['game']->id;
+        }
+        $before = [PredictionFeatureSnapshot::query()->count(), ShadowModelOutput::query()->count(), BetDecision::query()->count()];
+        config(['nfl_ml.private_shadow.enabled' => false]);
+        Artisan::call('nfl:collect-private-shadow', ['--inspect' => true, '--limit' => 3]);
+        $inspection = json_decode(Artisan::output(), true, flags: JSON_THROW_ON_ERROR);
+        expect($inspection['status'])->toBe('inspection_only')->and($inspection['game_ids'])->toBe(array_slice($later, 0, 3))
+            ->and($inspection['source_admission'])->toBe('required_by_collector')
+            ->and([PredictionFeatureSnapshot::query()->count(), ShadowModelOutput::query()->count(), BetDecision::query()->count()])->toBe($before);
+    } finally {
+        File::deleteDirectory($fixture['root']);
+    }
 });

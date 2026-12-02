@@ -4,10 +4,13 @@ namespace App\Services\NFL;
 
 use App\Actions\NFL\GeneratePredictionFromHistoricalElo;
 use App\Models\NFL\Game;
+use App\Services\Api\V2\CanonicalSportPredictionQuery;
 use App\Services\ML\RemoteTrainingPreparation;
 use App\Services\MLB\MlbTabularJsonBudget;
 use App\Services\Predictions\CanonicalPayloadHasher;
+use App\Services\Predictions\CanonicalShadowInputs;
 use App\Services\Predictions\SnapshotProvenanceResolver;
+use App\Support\Json\JsonAllocationBudget;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use RuntimeException;
@@ -25,12 +28,24 @@ final class NflTabularInputCapture
         if (! config('nfl_ml.training_capture.enabled', false)) {
             return null;
         }
+
+        return $this->observe($game, true);
+    }
+
+    /** Fresh private observation only; the separate collector owns source admission and persistence. */
+    public function captureForShadow(Game $game): array
+    {
+        return $this->observe($game, false);
+    }
+
+    private function observe(Game $game, bool $reusePublished): array
+    {
         $kickoff = app(SnapshotProvenanceResolver::class)->gameStartAt($game);
         if (! $game->exists || $game->status !== 'STATUS_SCHEDULED' || ! in_array((string) $game->season_type, ['2', 'regular'], true)
             || $kickoff === null || now()->gte($kickoff)) {
             return $this->unavailable('game_not_eligible');
         }
-        $context = $this->gameContext($game);
+        $context = self::gameContext($game);
         $prepared = clone $game;
         foreach ($game->getRelations() as $name => $relation) {
             if ($relation instanceof Model) {
@@ -59,8 +74,8 @@ final class NflTabularInputCapture
                 throw new RuntimeException('Training schema cannot be admitted.');
             }
             $captured = CarbonImmutable::now();
-            if ($captured->gte($kickoff) || $context !== $this->gameContext($prepared)
-                || $context !== $this->gameContext($game)) {
+            if ($captured->gte($kickoff) || $context !== self::gameContext($prepared)
+                || $context !== self::gameContext($game)) {
                 return $this->unavailable('capture_context_changed');
             }
             $payload = ['version' => self::VERSION, 'status' => 'captured', 'profile' => 'full-historical',
@@ -77,19 +92,76 @@ final class NflTabularInputCapture
             MlbTabularJsonBudget::encode($payload, 131072, 20000, 16);
             $payload['content_hash'] = $this->hashes->hash($payload);
             // Source hashing and payload admission can take time; publication must still precede kickoff.
-            if (now()->gte($kickoff) || $context !== $this->gameContext($prepared)
-                || $context !== $this->gameContext($game)) {
+            if (now()->gte($kickoff) || $context !== self::gameContext($prepared)
+                || $context !== self::gameContext($game)) {
                 return $this->unavailable('capture_context_changed');
             }
 
-            return $payload;
+            $observation = $reusePublished ? ($this->reusePublishedObservation($game, $payload) ?? $payload) : $payload;
+            if (now()->gte($kickoff) || $context !== self::gameContext($game)) {
+                return $this->unavailable('capture_context_changed');
+            }
+
+            return $observation;
         } catch (Throwable) {
             // Optional evidence refusal must not replace or block the independently calculated public forecast.
             return $this->unavailable('feature_capture_refused');
         }
     }
 
-    private function gameContext(Game $game): array
+    /** Reuse a genuinely recorded equivalent observation; never renew its availability clock. */
+    private function reusePublishedObservation(Game $game, array $current): ?array
+    {
+        $query = app(CanonicalSportPredictionQuery::class)->queryForSport('nfl', ['game_id' => $game->id]);
+        if ($query->getModel()->getConnection() !== $game->getConnection()) {
+            return null;
+        }
+        $prediction = $query->whereHas('calculationRun.inputSnapshot', fn ($query) => $query
+            ->whereRaw('LENGTH(inputs) <= ?', [2097152]))
+            ->withOnly(['markets', 'calculationRun.inputSnapshot', 'calculationRun.release', 'sportEvent.nflGame'])
+            ->first();
+        if ($prediction === null) {
+            return null;
+        }
+        $input = $prediction->calculationRun?->inputSnapshot;
+        $raw = $input?->getRawOriginal('inputs');
+        if (! is_string($raw)) {
+            return null;
+        }
+        JsonAllocationBudget::inspect($raw, 2097152, 50000, 24);
+        $admitted = app(CanonicalShadowInputs::class)->fromPrediction($prediction);
+        if ($admitted === null || $admitted->game_id !== (int) $game->id
+            || $prediction->calculationRun?->release?->invalidated_at !== null
+            || $prediction->calculationRun?->release?->invalidated_at_utc !== null) {
+            return null;
+        }
+        $previous = data_get($input->inlineInputs(), 'recommendation_context.training_capture');
+        if (! is_array($previous) || ($previous['status'] ?? null) !== 'captured'
+            || ! is_string($previous['observed_at_utc'] ?? null) || ! is_string($previous['content_hash'] ?? null)
+            || data_get($input->source_timestamps, 'tabular_training_capture') !== $previous['observed_at_utc']) {
+            return null;
+        }
+        MlbTabularJsonBudget::encode($previous, 131072, 20000, 16);
+        $oldTime = CarbonImmutable::parse($previous['observed_at_utc']);
+        if ($oldTime->gt($input->captured_at) || $oldTime->gt($prediction->generated_at)
+            || $oldTime->gt(CarbonImmutable::parse($current['observed_at_utc']))
+            || $oldTime->gte(CarbonImmutable::parse($current['game_start_at_utc']))) {
+            return null;
+        }
+        $oldHash = $previous['content_hash'];
+        $oldPayload = $previous;
+        unset($oldPayload['content_hash']);
+        if (! hash_equals($oldHash, $this->hashes->hash($oldPayload))) {
+            return null;
+        }
+        $newPayload = $current;
+        unset($oldPayload['observed_at_utc'], $newPayload['observed_at_utc'], $newPayload['content_hash']);
+
+        return hash_equals($this->hashes->hash($oldPayload), $this->hashes->hash($newPayload)) ? $previous : null;
+    }
+
+    /** Pure context projection; source authority remains with the final coordinator. */
+    public static function gameContext(Game $game): array
     {
         return ['game_id' => (int) $game->id, 'home_team_id' => (int) $game->home_team_id,
             'away_team_id' => (int) $game->away_team_id, 'season' => (int) $game->season,

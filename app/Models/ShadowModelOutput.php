@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\NFL\Predictions\NflPrivateShadowCollector;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -31,8 +32,12 @@ class ShadowModelOutput extends Model
     {
         $protect = function (self $output): void {
             $original = $output->getRawOriginal('explanation');
-            if (data_get(is_string($original) ? json_decode($original, true) : $original, 'evidence_trial')) {
+            $explanation = is_string($original) ? json_decode($original, true) : $original;
+            if (data_get($explanation, 'evidence_trial')) {
                 throw new \LogicException('Evidence trial outputs are immutable.');
+            }
+            if (data_get($explanation, 'reason') === NflPrivateShadowCollector::VERSION) {
+                throw new \LogicException('Private NFL cohort outputs are immutable.');
             }
         };
         static::updating($protect);

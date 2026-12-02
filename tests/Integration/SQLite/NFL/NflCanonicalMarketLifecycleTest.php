@@ -59,6 +59,7 @@ use App\Services\Predictions\PredictionPersistenceChecks;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Events\TransactionCommitting;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -1993,6 +1994,27 @@ it('rolls back the complete private cohort and deferred effects if a creating ca
             ->and($effects)->toBe(0)->and(DB::table(NflShadowCapacity::TABLE)->value('owner_token'))->toBeNull();
     } finally {
         BetDecision::setEventDispatcher($dispatcher);
+        File::deleteDirectory($fixture['root']);
+    }
+});
+
+it('operates private collection through the bounded command and skips retained games in slate selection', function () {
+    $fixture = nflPrivateCollectorFixture();
+    try {
+        $this->artisan('nfl:collect-private-shadow', ['--game' => $fixture['game']->id])->expectsOutputToContain('"recorded":1')->assertSuccessful();
+        // Additional publications need no inference merely to inspect the next bounded slate batch.
+        $later = [];
+        for ($index = 0; $index < 4; $index++) {
+            $later[] = nflPrivateShadowBaselineFixture()['game']->id;
+        }
+        $before = [PredictionFeatureSnapshot::query()->count(), ShadowModelOutput::query()->count(), BetDecision::query()->count()];
+        config(['nfl_ml.private_shadow.enabled' => false]);
+        Artisan::call('nfl:collect-private-shadow', ['--inspect' => true, '--limit' => 3]);
+        $inspection = json_decode(Artisan::output(), true, flags: JSON_THROW_ON_ERROR);
+        expect($inspection['status'])->toBe('inspection_only')->and($inspection['game_ids'])->toBe(array_slice($later, 0, 3))
+            ->and($inspection['source_admission'])->toBe('required_by_collector')
+            ->and([PredictionFeatureSnapshot::query()->count(), ShadowModelOutput::query()->count(), BetDecision::query()->count()])->toBe($before);
+    } finally {
         File::deleteDirectory($fixture['root']);
     }
 });

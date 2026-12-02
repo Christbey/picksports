@@ -221,3 +221,11 @@ it('leaves disabled private collection inert before runtime or database admissio
     app()->instance(OwnedMlRuntimeRelease::class, $release);
     expect(app(NflPrivateShadowCollector::class)->collect(1))->toBe(['status' => 'disabled']);
 });
+
+it('keeps the private operating command disabled and rejects unbounded batches', function (): void {
+    config(['nfl_ml.private_shadow.enabled' => false]);
+    $this->artisan('nfl:collect-private-shadow')->expectsOutputToContain('disabled')->assertSuccessful();
+    $this->artisan('nfl:collect-private-shadow', ['--limit' => 4])->assertFailed();
+    $this->artisan('nfl:collect-private-shadow', ['--limit' => 0])->assertFailed();
+    $this->artisan('nfl:collect-private-shadow', ['--game' => 0])->assertFailed();
+});

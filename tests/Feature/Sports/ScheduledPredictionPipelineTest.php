@@ -224,3 +224,14 @@ it('keeps sport pipelines closed in their offseason', function (string $sport, s
     ['NFL', '2026-04-15'],
     ['CFB', '2026-05-15'],
 ]);
+
+it('dispatches private NFL collection to existing workers only behind its separate disabled flag', function () {
+    $event = collect(app(Schedule::class)->events())->first(fn ($event) => str_contains($event->command ?? '', 'nfl:collect-private-shadow --limit=3'));
+    expect($event)->not->toBeNull()->and($event->expression)->toBe('*/5 * * * *')
+        ->and($event->command)->toContain('ops:dispatch-scheduled')->and($event->runInBackground)->toBeFalse()->and($event->withoutOverlapping)->toBeTrue()
+        ->and($event->onOneServer)->toBeTrue();
+    config(['nfl_ml.private_shadow.enabled' => false]);
+    expect($event->filtersPass(app()))->toBeFalse();
+    config(['nfl_ml.private_shadow.enabled' => true]);
+    expect($event->filtersPass(app()))->toBeTrue();
+});

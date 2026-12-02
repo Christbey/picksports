@@ -10,6 +10,7 @@ use App\Models\PredictionFeatureSnapshot;
 use App\Services\NFL\NflTabularInputCapture;
 use App\Services\NFL\Predictions\NflRecommendationInputBuilder;
 use App\Services\Predictions\CanonicalPayloadHasher;
+use App\Services\Predictions\PredictionDeliverySource;
 use Carbon\CarbonImmutable;
 
 beforeEach(function () {
@@ -88,7 +89,7 @@ test('capture refuses a preview that crosses kickoff or changes its game context
 })->with(['late', 'changed_clock']);
 
 test('optional training capture preserves the canonical recommendation and retires no writer guards', function () {
-    config(['predictions.canonical_pipeline.nfl' => true, 'predictions.canonical_reads.nfl' => true,
+    config(['prediction_lifecycle.canonical_pipeline.nfl' => true, 'prediction_lifecycle.canonical_reads.nfl' => true,
         'nfl.predictions.true_epa.custom_epa_quarantined' => true,
         'nfl_ml.training_capture.enabled' => false]);
     $builder = app(NflRecommendationInputBuilder::class);
@@ -100,6 +101,8 @@ test('optional training capture preserves the canonical recommendation and retir
     expect($captured)->toBe($baseline)
         ->and(Prediction::count())->toBe(0)
         ->and(PredictionFeatureSnapshot::count())->toBe(0);
+    expect(app(PredictionDeliverySource::class)->legacyWriterRetired('nfl'))->toBeTrue();
+    expect(fn () => app(GeneratePredictionFromHistoricalElo::class)->execute($this->captureGame))->toThrow(LogicException::class, 'Legacy pregame writes are retired');
 });
 
 test('capture freezes prior QB form so later mutable statistics cannot rewrite the observation', function () {

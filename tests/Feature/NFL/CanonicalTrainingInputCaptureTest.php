@@ -55,6 +55,23 @@ test('disabled capture performs no preview', function () {
     expect((new NflTabularInputCapture($calculator, app(CanonicalPayloadHasher::class)))->capture($this->captureGame))->toBeNull();
 });
 
+test('explicit private observation leaves public capture disabled and persists no forecast or evidence', function () {
+    config(['nfl_ml.training_capture.enabled' => false]);
+    $before = config('nfl.predictions');
+    $capture = app(NflTabularInputCapture::class);
+    expect($capture->capture($this->captureGame))->toBeNull();
+    $first = $capture->captureForShadow($this->captureGame);
+    $this->travel(1)->minutes();
+    $second = $capture->captureForShadow($this->captureGame);
+    expect($first['status'])->toBe('captured')->and($second['status'])->toBe('captured')
+        ->and($second['features'])->toBe($first['features'])
+        ->and($second['observed_at_utc'])->not->toBe($first['observed_at_utc'])
+        ->and(config('nfl_ml.training_capture.enabled'))->toBeFalse()
+        ->and(config('nfl.predictions'))->toBe($before)
+        ->and($capture->capture($this->captureGame))->toBeNull()
+        ->and(Prediction::count())->toBe(0)->and(PredictionFeatureSnapshot::count())->toBe(0);
+});
+
 test('capture refuses observations at or after canonical UTC kickoff', function () {
     $this->travelTo(CarbonImmutable::parse('2026-12-04T01:15:00Z'));
     expect(app(NflTabularInputCapture::class)->capture($this->captureGame)['reason'])->toBe('game_not_eligible');

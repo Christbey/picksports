@@ -28,6 +28,18 @@ final class NflTabularInputCapture
         if (! config('nfl_ml.training_capture.enabled', false)) {
             return null;
         }
+
+        return $this->observe($game, true);
+    }
+
+    /** Fresh private observation only; the separate collector owns source admission and persistence. */
+    public function captureForShadow(Game $game): array
+    {
+        return $this->observe($game, false);
+    }
+
+    private function observe(Game $game, bool $reusePublished): array
+    {
         $kickoff = app(SnapshotProvenanceResolver::class)->gameStartAt($game);
         if (! $game->exists || $game->status !== 'STATUS_SCHEDULED' || ! in_array((string) $game->season_type, ['2', 'regular'], true)
             || $kickoff === null || now()->gte($kickoff)) {
@@ -85,7 +97,7 @@ final class NflTabularInputCapture
                 return $this->unavailable('capture_context_changed');
             }
 
-            $observation = $this->reusePublishedObservation($game, $payload) ?? $payload;
+            $observation = $reusePublished ? ($this->reusePublishedObservation($game, $payload) ?? $payload) : $payload;
             if (now()->gte($kickoff) || $context !== $this->gameContext($game)) {
                 return $this->unavailable('capture_context_changed');
             }

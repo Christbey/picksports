@@ -14,6 +14,14 @@ on:
       - master
       - workos
 
+  workflow_dispatch:
+    inputs:
+      package_owned_runtime:
+        description: Package the qualified owned runtime for explicit release review
+        required: false
+        type: boolean
+        default: false
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
 
@@ -38,6 +46,7 @@ jobs:
       - run: python3 scripts/test_ml_runtime_contract.py
       - run: python3 -B scripts/test_ml_release_provenance.py
       - run: python3 -B scripts/test_ml_owned_prefix.py
+      - run: python3 -B scripts/test_package_owned_ml_runtime.py
 
   production-schema-runtime:
     name: Production ML schema runtime
@@ -914,6 +923,24 @@ jobs:
           assert sorted(after) == sorted(before)
           assert not any(new.findall('.//' + tag) for tag in ['failure', 'error', 'skipped'])
           PYTHON
+      - name: Package the qualified owned runtime for explicit release review
+        if: github.event_name == 'workflow_dispatch' && inputs.package_owned_runtime
+        run: >-
+          python -I -B scripts/package-owned-ml-runtime.py
+          --source "$GITHUB_WORKSPACE"
+          --qualification-result "$RUNNER_TEMP/ml-owned-runtime/result.json"
+          --output "$RUNNER_TEMP/ml-owned-runtime-release"
+      - name: Upload the inert owned runtime release candidate
+        if: github.event_name == 'workflow_dispatch' && inputs.package_owned_runtime
+        uses: actions/upload-artifact@v4
+        with:
+          name: qualified-owned-runtime-candidate
+          path: |
+            ${{ runner.temp }}/ml-owned-runtime-release/runtime.tar.gz
+            ${{ runner.temp }}/ml-owned-runtime-release/runtime-manifest.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
       - name: Upload scoped complete-prefix qualification proof
         if: always()
         uses: actions/upload-artifact@v4

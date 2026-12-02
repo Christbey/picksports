@@ -19,6 +19,21 @@ spec.loader.exec_module(worker)
 
 
 class WorkerTests(unittest.TestCase):
+    def test_identifies_all_authenticated_transport_requests(self):
+        with tempfile.TemporaryDirectory() as directory:
+            client = worker.Worker("https://example.com", "test-secret", ROOT, Path(directory))
+            for method in ("GET", "POST", "PUT"):
+                with self.subTest(method=method):
+                    def receive(request, timeout):
+                        self.assertEqual(request.get_header("User-agent"), "PickSports-ML-Worker/1")
+                        self.assertEqual(request.get_header("Authorization"), "Bearer test-secret")
+                        self.assertEqual(request.get_header("X-training-owner"), "owner")
+                        self.assertEqual(request.get_method(), method)
+                        return io.BytesIO(b"ok")
+                    with patch.object(client.opener, "open", side_effect=receive):
+                        with client.request(method, "/fixture", headers={"X-Training-Owner": "owner"}) as response:
+                            self.assertEqual(response.read(), b"ok")
+
     def test_source_identity_matches_existing_pipelines(self):
         for sport in ("nfl", "mlb"):
             pipeline = ROOT / f"ml/{sport}/src/picksports_{sport}_ml/pipeline.py"

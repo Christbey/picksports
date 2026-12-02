@@ -219,6 +219,8 @@ final class NflTrainingCompletion
                     throw new RuntimeException('NFL prepared artifact decision persistence was cancelled.');
                 }
 
+                $this->registrar->assertArtifactCallback($prepared->registration, $artifact, $publishedChanges);
+
                 // Preserve the actual verified remote input/cache path without restoring stale frozen metadata.
                 $cycleMetadata = [...$owner['metadata'], 'dataset_path' => $owner['dataset_path'],
                     'artifact_id' => $artifact->id, 'model_run_id' => $prepared->pythonRunId, 'stage' => 'offline_promotion_evaluation'];

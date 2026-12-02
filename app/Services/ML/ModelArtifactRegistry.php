@@ -228,6 +228,9 @@ class ModelArtifactRegistry
         unset($updates['metadata']['inference_alias_path']);
         $updates['completed_at'] = null; // Commit time is generated only by SQL publication, never a mutable staged Carbon.
         // The carrier is authenticated by this exact registry instance, not by caller arrays.
+        if ($trainingRun->getConnection() !== $connection || (new ModelArtifact)->getConnection() !== $connection || $connection->getPdo() !== $pdo) {
+            throw new \RuntimeException('NFL originating JSON owner changed during object preparation.');
+        }
         $prepared = new MlPreparedArtifactRegistration((string) $trainingRun->id, $id,
             $this->nflRunContext($trainingRun), $attributes, $updates, []);
         $this->preparedNfl ??= new \WeakMap;
@@ -253,16 +256,21 @@ class ModelArtifactRegistry
             throw new \RuntimeException('NFL prepared registration owner, PDO, payload or target changed.');
         }
         $expectedInitialRun = (new ModelRun)->setRawAttributes($owner['initial_run_attributes']);
+        $this->nflCallbackJson($expectedInitialRun, $trainingRun, ['parameters' => 65536, 'metadata' => 2097152]);
         $current = $this->nflExactRecord($expectedInitialRun, array_keys($owner['initial_run_attributes']), ['parameters' => 65536, 'metadata' => 2097152]);
-        if (! hash_equals($prepared->runContextHash, $this->nflRunContext($current))) {
+        if (! hash_equals($prepared->runContextHash, $this->nflRunContext($current, true))) {
             throw new \RuntimeException('NFL persisted training-run context changed before artifact insertion.');
         }
         $artifact = ModelArtifact::query()->create($prepared->artifactAttributes);
         if (! $artifact->exists || (string) $artifact->getKey() !== $prepared->artifactId) {
             throw new \RuntimeException('NFL artifact persistence was cancelled or reassigned.');
         }
+        if ($connection->getRawPdo() !== $owner['pdo'] || $artifact->getConnection() !== $connection || $trainingRun->getConnection() !== $connection) {
+            throw new \RuntimeException('NFL artifact callback changed the owned PDO.');
+        }
         $expectedArtifact = new ModelArtifact($prepared->artifactAttributes);
         $expectedArtifact->exists = true;
+        $this->nflCallbackJson($expectedArtifact, $artifact, ['metrics' => 262144]);
         $verifiedArtifact = $this->nflExactRecord($expectedArtifact, array_keys($prepared->artifactAttributes), ['metrics' => 262144]);
         $updates = [...$prepared->runUpdates, 'completed_at' => now()];
         $expectedRun = clone $current;
@@ -270,6 +278,10 @@ class ModelArtifactRegistry
         if ($current->forceFill($updates)->save() !== true) {
             throw new \RuntimeException('NFL training run persistence was cancelled.');
         }
+        if ($connection->getRawPdo() !== $owner['pdo'] || $current->getConnection() !== $connection || (new ModelArtifact)->getConnection() !== $connection) {
+            throw new \RuntimeException('NFL run callback changed the owned PDO.');
+        }
+        $this->nflCallbackJson($expectedRun, $current, ['metadata' => 2097152, 'parameters' => 65536]);
         $this->nflExactRecord($expectedRun, ['id', ...array_keys($updates)], ['metadata' => 2097152]);
         $owner['persisted_run_attributes'] = $expectedRun->getAttributes();
         $this->preparedNfl[$prepared] = $owner;
@@ -304,6 +316,77 @@ class ModelArtifactRegistry
         $this->nflExactRecord($expectedRun, array_keys($owner['persisted_run_attributes']), ['metadata' => 2097152, 'parameters' => 65536]);
     }
 
+    /** Preserve original callback values even when MySQL stores an adjacent floating representation. */
+    public function assertPreparedNflArtifactCallback(MlPreparedArtifactRegistration $prepared, ModelArtifact $artifact, array $changes): void
+    {
+        $owner = $this->preparedNfl[$prepared] ?? null;
+        if ($owner === null || $owner['connection']->getPdo() !== $owner['pdo']
+            || $artifact->getConnection() !== $owner['connection'] || $owner['connection']->transactionLevel() < 1
+            || ! hash_equals($owner['payload_hash'], $this->nflPreparedPayload($prepared))) {
+            throw new \RuntimeException('NFL callback acknowledgement lost its prepared owner.');
+        }
+        $expected = new ModelArtifact([...$prepared->artifactAttributes, ...$changes]);
+        $this->nflCallbackJson($expected, $artifact, ['metrics' => 262144, 'promotion_criteria' => 262144, 'promotion_decision' => 262144]);
+    }
+
+    private function nflCallbackJson(Model $expected, Model $actual, array $limits): void
+    {
+        if ($expected::class !== $actual::class || $expected->getTable() !== $actual->getTable()
+            || $expected->getKey() !== $actual->getKey() || $expected->getConnection() !== $actual->getConnection()) {
+            throw new \RuntimeException('NFL callback target changed.');
+        }
+        foreach ($limits as $field => $maximum) {
+            if (! array_key_exists($field, $expected->getAttributes())) {
+                continue;
+            }
+            foreach ([$expected, $actual] as $row) {
+                $raw = $row->getAttributes()[$field] ?? null;
+                if ($raw !== null) {
+                    if (! is_string($raw)) {
+                        throw new \RuntimeException('NFL callback JSON storage value is invalid.');
+                    }
+                    NflTabularJsonBudget::inspect($raw, $maximum, 50000);
+                }
+            }
+            if (app(CanonicalPayloadHasher::class)->hash($expected->getAttribute($field)) !== app(CanonicalPayloadHasher::class)->hash($actual->getAttribute($field))) {
+                throw new \RuntimeException('NFL callback changed prepared JSON.');
+            }
+        }
+    }
+
+    private function nflNativeJsonValue(Model $expected, string $field, int $maximum): mixed
+    {
+        $raw = $expected->getAttributes()[$field] ?? null;
+        if ($raw === null) {
+            return null;
+        }
+        if (! is_string($raw)) {
+            throw new \RuntimeException('NFL expected JSON storage value is invalid.');
+        }
+        NflTabularJsonBudget::inspect($raw, $maximum, 50000);
+        $connection = $expected->getConnection();
+        if ($connection->getDriverName() !== 'mysql') {
+            return $expected->getAttribute($field);
+        }
+        $pdo = $connection->getPdo();
+        $statement = $pdo->prepare('SELECT CAST(? AS JSON)');
+        try {
+            $statement->bindValue(1, $raw, \PDO::PARAM_STR);
+            $statement->execute();
+            $native = $statement->fetchColumn();
+            if (! is_string($native) || $connection->getRawPdo() !== $pdo) {
+                throw new \RuntimeException('NFL native JSON owner or value changed.');
+            }
+            NflTabularJsonBudget::inspect($native, $maximum, 50000);
+            $view = clone $expected;
+            $view->setRawAttributes([...$expected->getAttributes(), $field => $native], true);
+
+            return $view->getAttribute($field);
+        } finally {
+            $statement->closeCursor();
+        }
+    }
+
     private function nflPreparedPayload(MlPreparedArtifactRegistration $prepared): string
     {
         return app(CanonicalPayloadHasher::class)->hash([
@@ -318,12 +401,16 @@ class ModelArtifactRegistry
     {
         $fields = array_values(array_unique(['id', ...$fields]));
         $connection = $expected->getConnection();
+        $pdo = $connection->getPdo();
         $query = $expected->newModelQuery()->useWritePdo()->select($fields)->whereKey($expected->getKey());
         $driver = $connection->getDriverName();
         if (! in_array($driver, ['mysql', 'sqlite'], true) || $query->getQuery()->getConnection() !== $connection) {
             throw new \RuntimeException('NFL prepared persistence target connection is unsupported.');
         }
+        $expectedHashes = [];
         foreach ($fields as $field) {
+            $expectedHashes[$field] = app(CanonicalPayloadHasher::class)->hash(isset($jsonLimits[$field])
+                ? $this->nflNativeJsonValue($expected, $field, $jsonLimits[$field]) : $expected->getAttribute($field));
             if (isset($jsonLimits[$field])) {
                 $column = $connection->getQueryGrammar()->wrap($field);
                 $length = $driver === 'mysql' ? "COALESCE(OCTET_LENGTH($column), 0)" : "COALESCE(length(CAST($column AS BLOB)), 0)";
@@ -341,15 +428,19 @@ class ModelArtifactRegistry
             if (isset($jsonLimits[$field]) && $actual->getRawOriginal($field) !== null) {
                 NflTabularJsonBudget::inspect((string) $actual->getRawOriginal($field), $jsonLimits[$field], 50000);
             }
-            if (app(CanonicalPayloadHasher::class)->hash($actual->getAttribute($field)) !== app(CanonicalPayloadHasher::class)->hash($expected->getAttribute($field))) {
+            if (app(CanonicalPayloadHasher::class)->hash($actual->getAttribute($field)) !== $expectedHashes[$field]) {
                 throw new \RuntimeException('NFL acknowledged persisted field differs from its immutable expected value.');
             }
+        }
+
+        if ($connection->getRawPdo() !== $pdo || $expected->getConnection() !== $connection) {
+            throw new \RuntimeException('NFL persisted JSON read changed its owned PDO.');
         }
 
         return $actual;
     }
 
-    private function nflRunContext(ModelRun $run): string
+    private function nflRunContext(ModelRun $run, bool $stored = false): string
     {
         foreach (['metadata' => 2097152, 'parameters' => 65536] as $field => $maximum) {
             $raw = $run->getAttributes()[$field] ?? null;
@@ -362,8 +453,8 @@ class ModelArtifactRegistry
             'id' => (string) $run->id, 'sport' => $run->sport, 'run_type' => $run->run_type,
             'model_version' => $run->model_version, 'feature_version' => $run->feature_version,
             'blend_version' => $run->blend_version, 'config_hash' => $run->config_hash,
-            'code_version' => $run->code_version, 'parameters' => $run->parameters,
-            'metadata' => $run->metadata,
+            'code_version' => $run->code_version, 'parameters' => $stored ? $run->parameters : $this->nflNativeJsonValue($run, 'parameters', 65536),
+            'metadata' => $stored ? $run->metadata : $this->nflNativeJsonValue($run, 'metadata', 2097152),
         ]);
     }
 

@@ -655,3 +655,92 @@ it('retains a published NFL artifact when an independent preparation resumes a s
         ->and($after->getAttributes())->toBe($publishedBefore)
         ->and(ModelArtifact::query()->count())->toBe(1)->and(ModelRun::query()->count())->toBe(1);
 })->group('nfl-prepared-storage-ownership');
+
+function nflNativeJsonMetricFixture(string $directory): array
+{
+    $fixture = nflTabularRunFixture($directory);
+    $reportPath = $fixture['run_directory'].'/evaluation.json';
+    $report = json_decode(File::get($reportPath), true, 64, JSON_THROW_ON_ERROR);
+    $report['walk_forward']['summary']['mean_home_margin_mae'] = 1.3139849999999997;
+    $report['walk_forward']['summary']['integer_identity'] = 9007199254740993;
+    File::put($reportPath, json_encode($report, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION));
+    $manifestPath = $fixture['run_directory'].'/manifest.json';
+    $manifest = json_decode(File::get($manifestPath), true, 64, JSON_THROW_ON_ERROR);
+    $manifest['runtime_seconds'] = 1.3139849999999997;
+    $manifest['artifacts']['evaluation.json'] = ['sha256' => hash_file('sha256', $reportPath), 'bytes' => filesize($reportPath)];
+    File::put($manifestPath, json_encode($manifest, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION));
+
+    return $fixture;
+}
+
+it('registers native JSON metric serialization with exact report identity', function () {
+    $fixture = nflNativeJsonMetricFixture($this->nflMlTestRoot.'/native-metrics');
+    $reportPath = $fixture['run_directory'].'/evaluation.json';
+    $artifact = app(NflTabularModelRunRegistrar::class)->register($fixture['run_directory'], $fixture['dataset_path']);
+    expect($artifact->status)->toBe('challenger')->and($artifact->promoted_at)->toBeNull()
+        ->and($artifact->evaluation_report_hash)->toBe(hash_file('sha256', $reportPath))
+        ->and(data_get($artifact->metrics, 'walk_forward.integer_identity'))->toBe(9007199254740993);
+});
+
+it('refuses JSON callback and stored rewrites around native metric serialization', function (string $mutation) {
+    $fixture = nflNativeJsonMetricFixture($this->nflMlTestRoot.'/native-mutation');
+    $dispatcher = ModelRun::getEventDispatcher();
+    ModelRun::setEventDispatcher(clone $dispatcher);
+    if ($mutation === 'run-callback-native') {
+        ModelRun::creating(function (ModelRun $run) {
+            if ($run->sport === 'nfl' && $run->run_type === 'training') {
+                $metadata = $run->metadata;
+                $metadata['python_manifest']['runtime_seconds'] = 1.3139849999999995;
+                $run->metadata = $metadata;
+            }
+        });
+    } else {
+        $change = function (ModelArtifact $artifact) use ($mutation) {
+            $metrics = $artifact->metrics;
+            if (in_array($mutation, ['artifact-callback-native', 'artifact-updating-native'], true)) {
+                $metrics['walk_forward']['mean_home_margin_mae'] = 1.3139849999999995;
+                $artifact->metrics = $metrics;
+            } else {
+                if ($mutation === 'stored-integer-unit') {
+                    $metrics['walk_forward']['integer_identity'] = 9007199254740992;
+                } elseif ($mutation === 'stored-numeric-string') {
+                    $metrics['walk_forward']['mean_home_margin_mae'] = '1.3139849999999997';
+                } else {
+                    $metrics['walk_forward']['mean_home_margin_mae'] = 1.3139849999999993;
+                }
+                DB::table('model_artifacts')->where('id', $artifact->id)->update(['metrics' => json_encode($metrics, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION)]);
+            }
+        };
+        if ($mutation === 'artifact-updating-native') {
+            ModelArtifact::updating($change);
+        } elseif ($mutation === 'artifact-callback-native') {
+            ModelArtifact::creating($change);
+        } else {
+            ModelArtifact::created($change);
+        }
+    }
+    try {
+        $register = function () use ($fixture, $mutation) {
+            $registrar = app(NflTabularModelRunRegistrar::class);
+            if ($mutation !== 'artifact-updating-native') {
+                return $registrar->register($fixture['run_directory'], $fixture['dataset_path']);
+            }
+            $prepared = $registrar->prepare($fixture['run_directory'], $fixture['dataset_path']);
+
+            return DB::transaction(function () use ($registrar, $prepared) {
+                $artifact = $registrar->persistPrepared($prepared);
+                $changes = ['metrics' => [...$prepared->registration->artifactAttributes['metrics'], 'fixture_phase' => 'decision_update']];
+                $artifact->forceFill($changes)->save();
+                $registrar->assertArtifactCallback($prepared, $artifact, $changes);
+
+                return $artifact;
+            });
+        };
+        expect($register)->toThrow(RuntimeException::class);
+    } finally {
+        ModelRun::setEventDispatcher($dispatcher);
+    }
+    expect(ModelArtifact::query()->whereKey($fixture['artifact_id'])->exists())->toBeFalse()
+        ->and(ModelRun::query()->whereKey($fixture['model_run_id'])->exists())->toBeFalse()
+        ->and(DB::transactionLevel())->toBe(0);
+})->with(['run-callback-native', 'artifact-callback-native', 'artifact-updating-native', 'stored-nearby-float', 'stored-integer-unit', 'stored-numeric-string']);

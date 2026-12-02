@@ -26,7 +26,8 @@
         "league/flysystem-aws-s3-v3": "^3.32",
         "spatie/laravel-permission": "^6.24",
         "symfony/http-client": "^7.4",
-        "symfony/mailgun-mailer": "^7.4"
+        "symfony/mailgun-mailer": "^7.4",
+        "symfony/yaml": "^8.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

@@ -1,8 +1,12 @@
 <?php
 
+use App\Models\ModelArtifact;
 use App\Services\Infrastructure\MlRuntimeProbe;
 use App\Services\Infrastructure\OwnedMlRuntimeInstaller;
 use App\Services\Infrastructure\OwnedMlRuntimeRelease;
+use App\Services\ML\ModelArtifactRegistry;
+use App\Services\NFL\NflTabularModelBundle;
+use App\Services\NFL\NflTabularModelInferenceService;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -182,6 +186,23 @@ test('real probe refuses an unverified envelope before executing the selected ru
         ->and(file_exists($marker))->toBeFalse();
 });
 
+test('registered NFL inference refuses an unverified owned interpreter before artifact transport', function (): void {
+    inertRuntimeInstaller($this->runtimeRelease)->install();
+    $binary = $this->runtimeRoot.'/.ml-runtime/python/bin/python3.12';
+    $marker = $this->runtimeRoot.'/inference-must-not-execute';
+    file_put_contents($binary, '#!/bin/sh'."\n".'touch '.escapeshellarg($marker)."\n".'exit 0'."\n");
+    config(['nfl_ml.process.command' => [$binary, '-m', 'picksports_nfl_ml']]);
+    $artifact = new ModelArtifact(['id' => (string) Str::uuid(), 'sport' => 'nfl',
+        'model_type' => 'nfl_tabular_bundle', 'training_run_id' => (string) Str::uuid()]);
+    $artifact->exists = true;
+    $registry = Mockery::mock(ModelArtifactRegistry::class);
+    $registry->shouldNotReceive('materializeArtifact');
+    $inference = new NflTabularModelInferenceService($registry, app(NflTabularModelBundle::class));
+    expect(fn () => $inference->predict($artifact, ['feature_home_elo' => 1530]))
+        ->toThrow(RuntimeException::class, 'envelope refused before interpreter execution')
+        ->and(file_exists($marker))->toBeFalse();
+});
+
 test('a redirected runtime root is refused before receipt or interpreter admission', function (): void {
     inertRuntimeInstaller($this->runtimeRelease)->install();
     rename($this->runtimeRoot.'/.ml-runtime', $this->runtimeRoot.'/redirected');
@@ -197,6 +218,52 @@ test('registered install command is a disabled no-op without an interpreter or a
     $exit = Artisan::call('ml:install-owned-runtime', [], $output);
     expect($exit)->toBe(0)->and($output->fetch())->toContain('"status":"disabled"')
         ->and(runtimeWorkPaths($this->runtimeRoot))->toBe([]);
+});
+
+test('build-only command admits the inert installed prefix and restores runtime selection', function (): void {
+    config(['ml.runtime.owned.enabled' => false]);
+    $flags = [config('nfl_ml.shadow.enabled'), config('nfl_ml.shadow.auto_select'), config('nfl_ml.weekly_training.auto_promote')];
+    app()->instance(OwnedMlRuntimeInstaller::class, inertRuntimeInstaller($this->runtimeRelease));
+    $output = new BufferedOutput;
+    $exit = Artisan::call('ml:install-owned-runtime', ['--for-build' => true], $output);
+    expect($exit)->toBe(0)->and($output->fetch())->toContain('installed_metadata_admitted_not_activated')
+        ->and(config('ml.runtime.owned.enabled'))->toBeFalse()
+        ->and([config('nfl_ml.shadow.enabled'), config('nfl_ml.shadow.auto_select'), config('nfl_ml.weekly_training.auto_promote')])->toBe($flags);
+});
+
+test('build-only command restores selection and masks unexpected failure details', function (): void {
+    config(['ml.runtime.owned.enabled' => false]);
+    $installer = Mockery::mock(OwnedMlRuntimeInstaller::class);
+    $installer->shouldReceive('install')->once()->andReturnUsing(function (): never {
+        expect(config('ml.runtime.owned.enabled'))->toBeTrue();
+        throw new LogicException('SYNTHETIC_BUILD_PRIVATE_DETAIL');
+    });
+    app()->instance(OwnedMlRuntimeInstaller::class, $installer);
+    $output = new BufferedOutput;
+    $exit = Artisan::call('ml:install-owned-runtime', ['--for-build' => true], $output);
+    expect($exit)->toBe(1)->and($output->fetch())->not->toContain('SYNTHETIC_BUILD_PRIVATE_DETAIL')
+        ->and(config('ml.runtime.owned.enabled'))->toBeFalse();
+});
+
+test('build-only command refuses a cached release before calling the installer', function (): void {
+    config(['ml.runtime.owned.enabled' => false]);
+    $installer = Mockery::mock(OwnedMlRuntimeInstaller::class);
+    $installer->shouldNotReceive('install');
+    app()->instance(OwnedMlRuntimeInstaller::class, $installer);
+    $original = app()->bootstrapPath();
+    mkdir($this->runtimeRoot.'/bootstrap/cache', 0700, true);
+    file_put_contents($this->runtimeRoot.'/bootstrap/cache/config.php', '<?php return [];');
+    app()->useBootstrapPath($this->runtimeRoot.'/bootstrap');
+    app()->forgetInstance('config_loaded_from_cache');
+    try {
+        $output = new BufferedOutput;
+        $exit = Artisan::call('ml:install-owned-runtime', ['--for-build' => true], $output);
+        expect($exit)->toBe(1)->and($output->fetch())->toContain('requires uncached release configuration')
+            ->and(config('ml.runtime.owned.enabled'))->toBeFalse();
+    } finally {
+        app()->useBootstrapPath($original);
+        app()->forgetInstance('config_loaded_from_cache');
+    }
 });
 
 test('install command masks unexpected storage or process exception detail', function (): void {

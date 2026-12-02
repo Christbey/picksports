@@ -21,6 +21,7 @@ use App\Services\Predictions\ModelRunRecorder;
 use App\Services\Predictions\RecordedShadowInputSource;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\Support\HistoricalMlbShadowFeedbackFixture;
@@ -998,3 +999,44 @@ function recordRetainedShadowFeedback(PredictionFeatureSnapshot $snapshot): ?Sha
 
     return app(ShadowModelOutputRecorder::class)->record($snapshot);
 }
+
+it('reports probability calibration separately from spread and total forecasts', function () {
+    Carbon::setTestNow('2026-07-29 12:00:00');
+    [$artifact, $game, $snapshot] = createStructuredMlbShadowFeedbackFixture();
+    recordRetainedShadowFeedback($snapshot);
+    foreach ([['h2h', 'home', null], ['spreads', 'home', -2.0], ['totals', 'over', 8.0]] as [$market, $side, $line]) {
+        createShadowFeedbackQuote($game, $market, $side, $line, -110, 0.5, '2026-08-01 16:50:00');
+    }
+    $this->artisan('sports:record-shadow-bet-decisions', ['--sport' => 'mlb', '--artifact' => $artifact->id])->assertSuccessful();
+    $game->update(['status' => 'STATUS_FINAL', 'home_score' => 5, 'away_score' => 3]);
+    Carbon::setTestNow('2026-08-02 04:30:00');
+    $this->artisan('sports:settle-bet-decisions', ['--sport' => 'mlb'])->assertSuccessful();
+    expect(BetDecision::query()->where('model_artifact_id', $artifact->id)->whereHas('settlement')->count())->toBe(3);
+    expect(Artisan::call('sports:report-model-feedback', ['artifact' => $artifact->id]))->toBe(0);
+    $report = Artisan::output();
+    expect($report)->toContain('0.1444')->toContain('0.2116');
+    expect($report)->toMatch('/Calibration observations\s*\|\s*1\s*\|/');
+});
+
+it('omits calibration when settled feedback is not a valid full game probability', function (string $case) {
+    Carbon::setTestNow('2026-07-29 12:00:00');
+    [$artifact, $game, $snapshot] = createStructuredMlbShadowFeedbackFixture(
+        $case === 'invalid_probability' ? ['baseline_outputs' => ['win_probability' => 1.5]] : [],
+    );
+    recordRetainedShadowFeedback($snapshot);
+    createShadowFeedbackQuote($game, 'h2h', 'home', null, -110, 0.5, '2026-08-01 16:50:00');
+    $this->artisan('sports:record-shadow-bet-decisions', ['--sport' => 'mlb', '--artifact' => $artifact->id])->assertSuccessful();
+    $game->update(['status' => 'STATUS_FINAL', 'home_score' => 5, 'away_score' => $case === 'tie' ? 5 : 3]);
+    Carbon::setTestNow('2026-08-02 04:30:00');
+    $this->artisan('sports:settle-bet-decisions', ['--sport' => 'mlb'])->assertSuccessful();
+    if ($case === 'period_market') {
+        // Model a stored period-market decision whose output incorrectly references a full-game probability.
+        DB::table('bet_decisions')->where('model_artifact_id', $artifact->id)->where('market_type', 'moneyline')
+            ->update(['market_type' => 'first_3_moneyline', 'market_key' => 'h2h_1st_3_innings']);
+    }
+    expect(Artisan::call('sports:report-model-feedback', ['artifact' => $artifact->id]))->toBe(0);
+    $report = Artisan::output();
+    expect($report)->toMatch('/Calibration observations\s*\|\s*0\s*\|/')
+        ->toMatch('/Baseline Brier\s*\|\s*N\/A\s*\|/')
+        ->toMatch('/Challenger Brier\s*\|\s*N\/A\s*\|/');
+})->with(['invalid_probability', 'tie', 'period_market']);

@@ -27,17 +27,39 @@ class ReportModelFeedbackCommand extends Command
         $shadowProfit = (float) $pricedShadow->sum(
             fn (BetDecision $decision): float => (float) data_get($decision->settlement?->metadata, 'shadow_profit_units', 0.0)
         );
-        $brierRows = $settled->filter(fn (BetDecision $decision): bool => $decision->shadowOutput !== null
-            && (float) $decision->settlement->result_value !== 0.0);
+        $brierRows = $settled->filter(function (BetDecision $decision): bool {
+            $output = $decision->shadowOutput;
+            $market = strtolower(trim((string) $decision->market_type));
+            $key = strtolower(trim((string) $decision->market_key));
+            if ($output === null || ModelArtifact::normalizeMarketType((string) $output->market_type) !== 'win_probability'
+                || in_array($market, ['first_3_moneyline', 'first_5_moneyline'], true)
+                || in_array($key, ['h2h_1st_3_innings', 'h2h_1st_5_innings'], true)
+                || (! in_array($market, ['moneyline', 'winner', 'win_probability'], true) && $key !== 'h2h')
+                || ! in_array($decision->settlement->result_status, ['win', 'loss'], true)) {
+                return false;
+            }
+            foreach (['baseline_output', 'challenger_output'] as $attribute) {
+                // Inspect stored scalars before model float casts can turn malformed text into zero.
+                $value = $output->getAttributes()[$attribute] ?? null;
+                if (! is_numeric($value) || ! is_finite((float) $value) || (float) $value < 0.0 || (float) $value > 1.0) {
+                    return false;
+                }
+            }
+            $result = $decision->settlement->result_value;
+
+            return is_numeric($result) && is_finite((float) $result) && (float) $result !== 0.0;
+        });
         $clvRows = $settled->filter(
             fn (BetDecision $decision): bool => $decision->settlement?->clv !== null
         );
-        $brier = $brierRows->isEmpty() ? null : $brierRows->avg(function (BetDecision $decision): float {
-            $homeProbability = (float) $decision->shadowOutput->challenger_output;
+        $score = fn (string $attribute): ?float => $brierRows->isEmpty() ? null : (float) $brierRows->avg(function (BetDecision $decision) use ($attribute): float {
+            $homeProbability = (float) $decision->shadowOutput->{$attribute};
             $homeWon = (float) $decision->settlement->result_value > 0 ? 1.0 : 0.0;
 
             return ($homeProbability - $homeWon) ** 2;
         });
+        $baselineBrier = $score('baseline_output');
+        $brier = $score('challenger_output');
         $noBetReasons = $decisions
             ->where('is_bet', false)
             ->flatMap(fn (BetDecision $decision): array => (array) $decision->eligibility_reasons)
@@ -59,6 +81,8 @@ class ReportModelFeedbackCommand extends Command
                 ['Average CLV probability', $clvRows->isEmpty()
                     ? 'N/A'
                     : number_format((float) $clvRows->avg(fn (BetDecision $decision): ?float => $decision->settlement?->clv), 4)],
+                ['Calibration observations', (string) $brierRows->count()],
+                ['Baseline Brier', $baselineBrier === null ? 'N/A' : number_format($baselineBrier, 4)],
                 ['Challenger Brier', $brier === null ? 'N/A' : number_format((float) $brier, 4)],
             ],
         );

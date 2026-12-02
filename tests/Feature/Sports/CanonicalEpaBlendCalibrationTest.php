@@ -10,6 +10,7 @@ use App\Models\NFL\Team;
 use App\Models\PredictionMarket;
 use App\Models\SportEvent;
 use App\Services\NFL\Predictions\NflRecommendationInputBuilder;
+use App\Services\Predictions\CalculationReleaseManager;
 use App\Services\Predictions\EpaBlendCalibrationSource;
 use App\Support\NflModelVersion;
 use Illuminate\Support\Facades\DB;
@@ -174,10 +175,14 @@ it('retains explicit not-applied flags and their precedence', function (string $
 it('retains approved historical releases but excludes invalidated releases', function (string $sport) {
     [, $prediction, , $input] = epaReportForecast($sport);
     $release = $prediction->calculationRun->release;
-    $release->update(['status' => 'retired', 'retired_at' => now()]);
+    $release = app(CalculationReleaseManager::class)->retire($release);
     $row = collect(app(EpaBlendCalibrationSource::class)->rows($sport, 'canonical', 2026))->sole();
     expect($row->canonical_prediction_id)->toBe($prediction->id)->and($row->canonical_lineage['event_input_snapshot_id'])->toBe($input->id);
-    $release->update(['status' => 'invalidated', 'invalidated_at' => now(), 'invalidation_reason' => 'Fixture invalidation']);
+    $release = app(CalculationReleaseManager::class)->invalidate($release, 'Fixture invalidation');
+    expect($release->status)->toBe('invalidated')
+        ->and($release->getRawOriginal('retired_at_utc'))->not->toBeNull()
+        ->and($release->getRawOriginal('invalidated_at_utc'))->not->toBeNull()
+        ->and($release->invalidation_reason)->toBe('Fixture invalidation');
     expect(collect(app(EpaBlendCalibrationSource::class)->rows($sport, 'canonical', 2026)))->toBeEmpty();
 })->with(['nfl', 'nba', 'cbb', 'wcbb']);
 

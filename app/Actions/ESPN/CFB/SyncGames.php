@@ -3,16 +3,20 @@
 namespace App\Actions\ESPN\CFB;
 
 use App\Actions\ESPN\AbstractSyncGames;
+use App\Actions\ESPN\CFB\Concerns\CoordinatesCfbGameWrites;
 use App\DataTransferObjects\ESPN\GameData;
 use App\Models\CFB\Game;
 use App\Models\CFB\Team;
 use App\Services\ESPN\CFB\EspnService;
+use App\Support\CFB\CfbGameStart;
 use App\Support\CFB\CfbWeek;
 use App\Support\CfbPostseasonRoundResolver;
 use Illuminate\Database\Eloquent\Model;
 
 class SyncGames extends AbstractSyncGames
 {
+    use CoordinatesCfbGameWrites;
+
     protected const GAME_MODEL_CLASS = Game::class;
 
     protected const TEAM_MODEL_CLASS = Team::class;
@@ -31,6 +35,9 @@ class SyncGames extends AbstractSyncGames
         return array_merge(
             parent::buildGameAttributes($dto, $gameData, $homeTeam, $awayTeam),
             [
+                ...CfbGameStart::attributes($gameData['date'] ?? null,
+                    array_replace_recursive(['status' => $gameData['status'] ?? []], $gameData['competitions'][0] ?? []),
+                    'espn_schedule', $dto->espnEventId),
                 'week' => CfbWeek::productWeekForGame(
                     $dto->season,
                     $dto->seasonType,

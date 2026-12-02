@@ -121,7 +121,7 @@ it('preserves separate recorder observations and provenance while sharing their 
     expect($first->snapshot_run_id)->not->toBe($second->snapshot_run_id)
         ->and($first->game_id)->toBe(1)->and($second->game_id)->toBe(2)
         ->and($first->generated_at->toDateTimeString())->toBe('2026-10-16 10:00:00')
-        ->and($second->source_timestamps)->toBe(['source' => 'second'])
+        ->and($second->source_timestamps)->toBe(['scheduled_start_observed_at_utc' => null, 'supplied' => ['source' => 'second']])
         ->and($first->model_metadata)->toBe($metadata)->and($second->fresh()->model_metadata)->toBe($metadata)
         ->and($first->feature_hash)->toBe($second->feature_hash)
         ->and(PredictionFeatureSnapshot::query()->count())->toBe(2)
@@ -158,8 +158,12 @@ it('rolls back the observation change when stored payload verification fails', f
     $first = sharedMetadataFixture();
     $before = $first->getRawOriginal();
     $storage = app(SnapshotMetadataStorage::class);
-    $storage->store($first->model_metadata);
-    SnapshotMetadataPayload::query()->update(['payload' => 'damaged']);
+    // Compaction hashes the actual stored JSON, including native JSON formatting.
+    $rawJson = $first->getRawOriginal('model_metadata');
+    $reference = $storage->storeJson($rawJson);
+    $hash = hash('sha256', $rawJson);
+    expect($reference)->toBe(SnapshotMetadataStorage::REFERENCE_PREFIX.$hash);
+    expect(SnapshotMetadataPayload::query()->where('sha256', $hash)->update(['payload' => 'damaged']))->toBe(1);
 
     expect(Artisan::call('sports:compact-snapshot-metadata', ['--through-id' => $first->id, '--apply' => true]))->toBe(1)
         ->and($first->fresh()->getRawOriginal())->toBe($before);
@@ -192,14 +196,41 @@ it('preserves native JSON object list and numeric types through legacy compactio
     $json = '{"empty_object":{},"empty_list":[],"nested":{"object":{},"list":[{},[]]},"float":1.0,"integer":1,"padding":"'.str_repeat('source', 500).'"}';
     PredictionFeatureSnapshot::query()->whereKey($snapshot->id)->toBase()->update(['model_metadata' => $json]);
     $storage = app(SnapshotMetadataStorage::class);
-    $before = $storage->jsonSignature($json);
+    // The compactor consumes the engine's stored JSON bytes, not the original INSERT representation.
+    $storedJson = $snapshot->fresh()->getRawOriginal('model_metadata');
+    expect($storage->jsonSignature($storedJson))->toBe($storage->jsonSignature($json));
+    $before = $storage->jsonSignature($storedJson);
     $options = ['--through-id' => $snapshot->id, '--apply' => true];
     expect(Artisan::call('sports:compact-snapshot-metadata', $options))->toBe(0);
     $reference = json_decode($snapshot->fresh()->getRawOriginal('model_metadata'), true);
-    expect($storage->originalJson($reference))->toBe($json)
+    expect($reference)->toBe(SnapshotMetadataStorage::REFERENCE_PREFIX.hash('sha256', $storedJson))
+        ->and($storage->originalJson($reference))->toBe($storedJson)
         ->and($storage->jsonSignature('{"value":{}}'))->not->toBe($storage->jsonSignature('{"value":[]}'))
         ->and($storage->jsonSignature('{"value":1.0}'))->not->toBe($storage->jsonSignature('{"value":1}'))
         ->and(Artisan::call('sports:compact-snapshot-metadata', [...$options, '--restore' => true]))->toBe(0)
-        ->and($snapshot->fresh()->getRawOriginal('model_metadata'))->toBe($json)
+        ->and($snapshot->fresh()->getRawOriginal('model_metadata'))->toBe($storedJson)
         ->and($storage->jsonSignature($snapshot->fresh()->getRawOriginal('model_metadata')))->toBe($before);
+});
+
+it('refuses configured above ceiling metadata before creating any payload and still admits a small payload', function () {
+    config(['snapshot-storage.maximum_json_bytes' => 16 * 1024 * 1024]);
+    $dispatcher = SnapshotMetadataPayload::getEventDispatcher();
+    SnapshotMetadataPayload::setEventDispatcher(clone $dispatcher);
+    $hits = 0;
+    try {
+        SnapshotMetadataPayload::creating(function () use (&$hits): void {
+            $hits++;
+        });
+        $storage = app(SnapshotMetadataStorage::class);
+        expect(fn () => $storage->store(['oversized' => str_repeat('x', 8 * 1024 * 1024)]))
+            ->toThrow(RuntimeException::class)
+            ->and($hits)->toBe(0)
+            ->and(SnapshotMetadataPayload::query()->count())->toBe(0);
+        $reference = $storage->store(['small' => true]);
+        expect($storage->resolve(json_encode($reference, JSON_THROW_ON_ERROR)))->toBe(['small' => true])
+            ->and($hits)->toBe(1)
+            ->and(SnapshotMetadataPayload::query()->count())->toBe(1);
+    } finally {
+        SnapshotMetadataPayload::setEventDispatcher($dispatcher);
+    }
 });

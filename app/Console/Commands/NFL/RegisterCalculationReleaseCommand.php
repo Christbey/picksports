@@ -6,6 +6,8 @@ use App\Console\Commands\Sports\Canonical\AbstractRegisterCalculationReleaseComm
 use App\Models\CalculationRelease;
 use App\Services\NFL\Predictions\NflCalculationReleaseRegistrar;
 use App\Services\Predictions\CalculationReleaseManager;
+use App\Services\Predictions\CalculationReleaseWindow;
+use App\Services\Predictions\LegacyCalculationReleaseClock;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 
@@ -60,21 +62,21 @@ class RegisterCalculationReleaseCommand extends AbstractRegisterCalculationRelea
 
             $activationAt = $release->status === 'draft'
                 ? $effectiveAt
-                : $release->effective_at?->toImmutable();
+                : ($release->effective_at_utc ?? ($release->getRawOriginal('effective_at') === null
+                    ? null : LegacyCalculationReleaseClock::uniqueInstant($release->getRawOriginal('effective_at'))));
             if ($activationAt === null) {
                 throw new \LogicException('An existing approved NFL release must have an effective timestamp.');
             }
 
-            $active = CalculationRelease::query()
+            $activeQuery = CalculationRelease::query()->useWritePdo()
                 ->where('sport', 'nfl')
                 ->where('phase', 'pregame')
                 ->where('status', 'approved')
-                ->whereNotNull('effective_at')
-                ->where('effective_at', '<=', $activationAt)
-                ->whereNull('retired_at')
-                ->whereKeyNot($release->getKey())
-                ->lockForUpdate()
-                ->get();
+                ->whereNull('retired_at')->whereNull('retired_at_utc')
+                ->whereNull('invalidated_at')->whereNull('invalidated_at_utc')
+                ->whereKeyNot($release->getKey());
+            CalculationReleaseWindow::constrain($activeQuery, $activationAt);
+            $active = $activeQuery->orderBy('id')->lockForUpdate()->get();
             foreach ($active as $existing) {
                 app(CalculationReleaseManager::class)->retire($existing, $activationAt);
             }

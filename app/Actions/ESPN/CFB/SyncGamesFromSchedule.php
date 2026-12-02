@@ -3,14 +3,18 @@
 namespace App\Actions\ESPN\CFB;
 
 use App\Actions\ESPN\AbstractSyncGamesFromSchedule;
+use App\Actions\ESPN\CFB\Concerns\CoordinatesCfbGameWrites;
 use App\DataTransferObjects\ESPN\GameData;
 use App\Models\CFB\Game;
 use App\Models\CFB\Team;
+use App\Support\CFB\CfbGameStart;
 use App\Support\CFB\CfbWeek;
 use Illuminate\Database\Eloquent\Model;
 
 class SyncGamesFromSchedule extends AbstractSyncGamesFromSchedule
 {
+    use CoordinatesCfbGameWrites;
+
     protected const GAME_MODEL_CLASS = Game::class;
 
     protected function resolveTeams(GameData $dto, array $rawGame): array
@@ -34,6 +38,7 @@ class SyncGamesFromSchedule extends AbstractSyncGamesFromSchedule
         Model $existingGame
     ): array {
         return [
+            ...CfbGameStart::attributes($rawGame['date'] ?? null, array_replace_recursive(['status' => $rawGame['status'] ?? []], $rawGame['competitions'][0] ?? []), 'espn_schedule', $dto->espnEventId),
             'week' => $this->productWeek($dto, $rawGame),
             'status' => $this->effectiveStatus($dto, $rawGame),
             'home_score' => $dto->homeScore,
@@ -57,6 +62,7 @@ class SyncGamesFromSchedule extends AbstractSyncGamesFromSchedule
             'season_type' => $dto->seasonType,
             'game_date' => $dateParts['game_date'],
             'game_time' => $dateParts['game_time'],
+            ...CfbGameStart::attributes($rawGame['date'] ?? null, array_replace_recursive(['status' => $rawGame['status'] ?? []], $rawGame['competitions'][0] ?? []), 'espn_schedule', $dto->espnEventId),
             'name' => $dto->name,
             'short_name' => $dto->shortName,
             'home_team_id' => $homeTeam->id,
@@ -85,6 +91,7 @@ class SyncGamesFromSchedule extends AbstractSyncGamesFromSchedule
     protected function extraPartialGameAttributes(GameData $dto, array $rawGame, ?Model $homeTeam, ?Model $awayTeam): array
     {
         return [
+            ...CfbGameStart::attributes($rawGame['date'] ?? null, array_replace_recursive(['status' => $rawGame['status'] ?? []], $rawGame['competitions'][0] ?? []), 'espn_schedule', $dto->espnEventId),
             'week' => $this->productWeek($dto, $rawGame),
         ];
     }

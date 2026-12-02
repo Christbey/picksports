@@ -151,7 +151,7 @@ Source:
   - `app/Actions/CBB/CalculateTeamMetrics.php`
   - `app/Actions/WCBB/CalculateTeamMetrics.php`
 
-WCBB additionally requires complete paired scoring and possession evidence before replacing a team metric. An empty box-score row does not establish zero points or zero possessions. Each side must have observed scoring consistent with an available final score, and either positive observed possessions or all fields needed by the existing possession estimate. Invalid replacements preserve the prior stored rows and metrics. Current-season inputs with incomplete source coverage remain held; an approved release may use its explicitly permitted valid prior-season fallback. Preseason defaults before any eligible completed game are unchanged. These checks change input eligibility, not the metric formulas or previously published forecasts.
+WCBB additionally requires complete paired scoring and possession evidence before replacing a team metric. An empty box-score row does not establish zero points or zero possessions. Each side must have observed scoring consistent with an available final score, and either positive observed possessions or all fields needed by the existing possession estimate. Invalid replacements preserve the prior stored rows and metrics. Current-season inputs with incomplete source coverage remain held; an approved release may use its explicitly permitted valid prior-season fallback. New WCBB forecasts require usable team metrics even before their first eligible completed game; no-data teams remain held rather than receiving an average-default strength. These checks change input eligibility, not the metric formulas or previously published forecasts.
 
 Raw formulas are the same as pro basketball:
 - offensive efficiency
@@ -295,40 +295,33 @@ CFP rating is then derived from normalized power and resume inputs in the same a
 Source:
 - `app/Actions/MLB/CalculateTeamMetrics.php`
 
-MLB uses custom composite formulas.
-
-Offensive rating:
+MLB uses custom composite indices, not standard OPS+, FIP or calibrated win probabilities. The following equations show `config/mlb.php` defaults, verified against the current implementation on November 25, 2026; configured overrides change the coefficients.
 
 ```text
-offensive_rating =
-  (runs_per_game * runs_multiplier)
-  + (batting_average * batting_avg_multiplier)
-  + (home_run_rate * home_run_multiplier)
+offensive_rating = clamp(100
+  + (runs_per_game - 4.40) * 12
+  + (OPS - 0.720) * 120
+  + (home_runs_per_game - 1.10) * 5, 50, 180)
+
+pitching_rating = clamp(100
+  + (4.40 - runs_allowed_per_game) * 8
+  + (4.20 - ERA) * 7
+  + (1.30 - WHIP) * 35
+  + (strikeouts_minus_walks_per_game - 5.20) * 3
+  + (1.10 - home_runs_allowed_per_game) * 4, 50, 180)
 ```
 
-Pitching rating:
+Higher values mean stronger offense/run prevention within these custom definitions. OPS uses OBP plus total bases/at-bats. The offensive index includes HBP/SF in its OBP denominator when any input row supplies either field, treating absent values as zero; otherwise it uses the hits/walks approximation. This branch does not prove complete official component coverage. ERA and WHIP use normalized innings, not arithmetic on baseball's outs notation. Runs allowed comes from opponent runs where supplied, otherwise earned runs/game. No games returns zero; pitching also returns zero without innings, and nonfinite index values return zero rather than the normal clamp.
 
-```text
-era = (earned_runs / innings_pitched) * 9
-era_component = max(0, era_max - (era * era_scale))
-
-pitching_rating =
-  era_component
-  + strikeouts_per_game
-  - walks_per_game
-```
-
-Defensive rating:
+The defensive implementation retains its existing custom fielding proxy:
 
 ```text
 fielding_pct = (putouts + assists - errors) / (putouts + assists + errors)
-
-defensive_rating =
-  (fielding_pct * fielding_pct_multiplier)
-  + putouts_per_game
-  + assists_per_game
-  - (errors_per_game * errors_multiplier)
+defensive_rating = fielding_pct * 100
+  + putouts_per_game + assists_per_game - errors_per_game * 10
 ```
+
+The fielding fraction is zero when putouts+assists is not positive; no games returns zero. This is the application's proxy, not the conventional fielding-percentage definition or a validated measure of range. These source-matching descriptions do not establish predictive accuracy or justify changing coefficients.
 
 Additional MLB metrics:
 - `runs_per_game`
@@ -469,6 +462,8 @@ The total model is similar as well, but includes additional college-basketball p
 
 CBB season readiness (`cbb-season-v2`) initializes the current season once from the latest prior-season Elo history with the configured offseason regression (30% by default); teams without history start at the configured mean. Initialization is locked and recorded as a completed `season_initialization` model run, and existing current-season Elo history prevents retroactive rollover. It then uses `CbbSeasonInputs` to build inputs from completed, scoreboard-reconciled box scores before the target game date. It excludes incomplete historical snapshots, preseason games, and neutral-site games from venue splits. Prior-season efficiencies and tempo regress halfway toward defaults, and current-season evidence replaces the prior over eight validated games. These are explicit provisional transition settings, not fitted or calibrated probabilities. Persisted summary metrics remain available for display; unverified summaries do not enter this CBB input path. Missing efficiency/form components receive zero spread weight, and available component weights are normalized.
 
+The legacy CBB generator prepares its admitted inputs before publication SQL. Publication locks the already-known linked event (when present), game, and two distinct participant teams in that order, then refuses changed source context or a closed tipoff window before storing the prepared forecast. Elo evidence keeps its original admission timestamp; it is not recaptured under game locks or represented as a fresh publication-time head. Forecast and snapshot rows commit together, and narrative dispatch follows commit. Foreign caller transactions or database targets are refused.
+
 CBB box-score reconciliation can account for an explicit, unattributed two-point team tip-in in stored play-by-play. `TeamScoringCredit` requires start/end coverage and all made scoring events to sum to both official final scores. It preserves player points and shooting totals, adds the verified team credit only to team points, and retains the scoring play as evidence. Unknown discrepancies and incomplete scoring coverage remain rejected.
 
 
@@ -488,14 +483,26 @@ CBB canonical snapshots now freeze pregame quote IDs, sportsbook lines, both-sid
 
 Normal CBB generation freezes at tipoff. Historical reconstruction remains explicit, timestamped at execution, and marked `pregame_safe=false`. CBB spread and total backtests default to stored observed pregame forecasts; `--cohort=reconstruction` selects reconstructions, `--cohort=all` includes unverified history, and `--recompute` explicitly labels a current-model retrospective exercise. Pregame total comparisons require the frozen market total. API audit fields expose provenance and provisional input status. The CBB betting-value adapter withholds recommendations for provisional/missing statistical inputs or odds over 36 hours old. Existing probability-calibration artifacts cannot activate output for the new model version without a validation change.
 
+#### WCBB metric admission and explicit season policy
+
+New WCBB captures and legacy forecast writes require usable metrics for both teams. Missing rows, a zero or invalid completed-game sample, nonfinite net rating, or missing/nonpositive offensive efficiency, defensive efficiency or tempo hold the forecast. A team with no observed sample does not receive average efficiency or default Elo as a substitute for strength evidence. Minimum admission runs on the actual selected metric objects before arithmetic; the canonical builder also validates raw metrics before numeric snapshot conversion. A hold creates no new forecast, snapshot or market and does not rewrite an existing stored forecast.
+
+The opt-in full-model `1.2.0` release freezes `wcbb-season-metrics-v1` in both its input contract and established-model configuration. It retains the `1.1.1` source-recovery behavior: requested-season metrics take precedence when usable and supported by complete paired source evidence. Explicit fallback is limited to the immediately previous season, observed by capture and calculated by capture/kickoff. An invalid or incompletely sourced current row may use a usable prior row only under the frozen recovery and fallback settings. A prior row is retained with its actual `record_season`; its presence does not certify complete current-season coverage.
+
+Capture primes one source-evidence world under the release's frozen season filters and uses that same world for selected snapshot metrics and established-model arithmetic. Readiness uses the same release policy and filters. Policy and evidence scopes restore prior context on failure; later captures and different games load fresh evidence. Old `1.0.0`, `1.1.0` and `1.1.1` definition hashes and registration defaults remain unchanged, and pure replay of old stored outputs does not query current metrics. The stronger minimum admission applies when producing new forecasts, including through old active releases.
+
+The new version is a draft candidate until the normal release process approves it. No stored forecast, active release, or deployment is changed by introducing this code. See the [release lifecycle guide](model-lifecycle.md#wcbb-missing-team-admission-and-the-120-candidate).
+
+Sources: `app/Services/WCBB/Predictions/WcbbTeamMetricPolicy.php`, `WcbbSeasonMetricReleaseDefinition.php`, `WcbbInputSnapshotBuilder.php`, `WcbbCalculator.php`, `WcbbPregameInputReadiness.php`, and `app/Actions/WCBB/GeneratePrediction.php`.
+
+
 ### NFL and CFB prediction model
 
 The shared model below is not a complete description of the NFL historical-Elo
 forecast pipeline. For that path, use the September 21, 2026
 [NFL formula reference](operations/nfl-prediction-formulas.md), covering all 18
-steps from Elo through output/grading, and its
-[review ledger](operations/nfl-prediction-review-ledger.md). Local safeguards and
-observed production behavior are explicitly distinguished there.
+steps from Elo through output/grading. Confirm behavior against the current
+calculator and regression tests; the dated review ledger has been retired.
 
 Source:
 - `app/Actions/Sports/AbstractAmericanFootballPredictionGenerator.php`
@@ -852,7 +859,7 @@ Source:
 | --- | --- |
 | Filtering | `season.analytics_types` |
 | Elo | `elo.default_rating`, `elo.base_k_factor`, `elo.playoff_multiplier`, `elo.home_field_advantage`, `elo.team_weight`, `elo.pitcher_weight`, `elo.recent_starts_limit`, `elo.average_runs_per_game`, `elo.team_regression_factor`, `elo.pitcher_regression_factor`, `elo.pitcher_k_factor`, `elo.pitcher_margin_dampening`, `elo.pitcher_home_field_advantage`, `elo.margin_multipliers.*` |
-| Team metrics | `metrics.offensive_rating.runs_multiplier`, `metrics.offensive_rating.batting_avg_multiplier`, `metrics.offensive_rating.home_run_multiplier`, `metrics.pitching_rating.era_scale`, `metrics.pitching_rating.era_max`, `metrics.defensive_rating.fielding_pct_multiplier`, `metrics.defensive_rating.errors_multiplier` |
+| Team metrics | `metrics.offensive_rating` (baseline/bounds, league RPG/OPS/HRG references and `runs_per_game_weight` / `ops_weight` / `home_run_rate_weight`), `metrics.pitching_rating` (baseline/bounds, league references and `runs_allowed_weight` / `era_weight` / `whip_weight` / `k_minus_walk_weight` / `home_runs_allowed_weight`), `metrics.defensive_rating.fielding_pct_multiplier`, `metrics.defensive_rating.errors_multiplier` |
 | Prediction | `prediction.use_previous_season_metrics_fallback`, `prediction.spread_to_probability_coefficient`, `prediction.elo_diff_to_spread_divisor`, `prediction.total_model.base_runs`, `prediction.total_model.average_elo_baseline`, `prediction.total_model.average_elo_divisor`, `prediction.early_season.*` |
 | Injury model | `prediction.injury_out_spread_penalty`, `prediction.injury_questionable_spread_penalty`, `prediction.injury_out_total_penalty`, `prediction.injury_questionable_total_penalty`, `prediction.probable_pitcher_out_spread_penalty`, `prediction.probable_pitcher_questionable_spread_penalty`, `prediction.probable_pitcher_out_total_boost`, `prediction.probable_pitcher_questionable_total_boost`, `prediction.depth_chart.*` |
 | Forecasting | `playoff_forecast.regression.*`, `playoff_forecast.selection_weights.*` and related playoff forecast keys |
@@ -1030,8 +1037,8 @@ Source:
 | Column | Formula / meaning | Source |
 | --- | --- | --- |
 | `wins`, `losses` | Win-loss record from completed games | `calculateWinLossRecord()` in `app/Concerns/FiltersTeamGames.php` |
-| `offensive_rating` | `(runs_per_game * runs_multiplier) + (batting_average * batting_avg_multiplier) + (home_run_rate * home_run_multiplier)` | `calculateOffensiveRating()` |
-| `pitching_rating` | `max(0, era_max - (era * era_scale)) + strikeouts_per_game - walks_per_game` | `calculatePitchingRating()` |
+| `offensive_rating` | 100-centered runs/game, OPS and HR/game deviations; default equation in [MLB team metrics](#mlb-team-metrics) | `calculateOffensiveRating()` |
+| `pitching_rating` | 100-centered runs-allowed, ERA, WHIP, K-minus-walk and HR-allowed deviations; default equation [above](#mlb-team-metrics) | `calculatePitchingRating()` |
 | `defensive_rating` | `(fielding_pct * fielding_pct_multiplier) + putouts_per_game + assists_per_game - (errors_per_game * errors_multiplier)` | `calculateDefensiveRating()` |
 | `runs_per_game` | Average runs scored | `calculateRunsPerGame()` |
 | `runs_allowed_per_game` | Average runs allowed | `calculateRunsAllowedPerGame()` |

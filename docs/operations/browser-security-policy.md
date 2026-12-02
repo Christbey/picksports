@@ -1,0 +1,13 @@
+# Browser security policy
+
+Sensitive HTML documents use an enforced Content Security Policy. The sensitive route/query catalog covers authentication, invitations, settings, billing and selected administration pages. Each response receives a fresh 32-byte nonce before Blade renders; inline bootstrap and JSON-LD scripts and Vite-generated script tags carry that nonce. Inline event-handler attributes are denied. Script execution has no `unsafe-inline` fallback. The Vite tag resolver reads the current request rather than retaining a nonce on a singleton.
+
+Vue/Reka dynamic style attributes remain allowed explicitly. Same-origin application assets, the configured Bunny/Instrument Sans font sources and HTTPS images retain their stated policy allowances. These allowances are not evidence that third-party delivery has been tested.
+
+Entering or leaving a sensitive page requires a full document navigation. A sensitive Inertia GET requests a location response instead of treating an XHR policy header as a replacement for the current document policy. This removes already-loaded public tags at the document boundary.
+
+Public pages retain report-only CSP while the actual analytics/advertising container destinations remain unqualified. Sensitive pages omit those public tags. Do not treat public reporting as blanket enforcement, or widen script origins merely to silence a report. The retired public Cashier payment page is not an approved embedded Stripe/Vue flow; see [billing webhook and cutover boundaries](billing-webhooks.md).
+
+The selected fixture command is `npm run test:browser:sensitive-csp`, run only in a clean synthetic test checkout after the normal `npm run build`, PHP dependencies and preinstalled Playwright Chromium. It captures real Laravel Blade HTML and headers with fresh in-memory SQLite and one synthetic user, then replays the documents and current build on an owned loopback origin. Provider, mail and queue transports are denied/faked. The shell heartbeat receives a synthetic acknowledgement, not a user-state write.
+
+The browser controls check built login/profile behavior, blocked unnonced scripts and handler attributes, a nonced positive, and full-document enter/leave behavior. Captures test nonce freshness in Laravel; replayed snapshots are not a live HTTP-server freshness test. External fonts, advertising and GTM are blocked by the fixture. Actual provider OAuth/payment continuations, deployed response/proxy headers and configured worker behavior require their own scoped acceptance. These controls do not establish manual screen-reader or general WCAG conformance.

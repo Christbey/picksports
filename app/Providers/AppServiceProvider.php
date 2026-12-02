@@ -7,20 +7,27 @@ use App\Actions\ESPN\CFB\SyncPlayers;
 use App\Actions\ESPN\NBA\SyncGamesFromScoreboard;
 use App\Actions\ESPN\NBA\SyncPlayerInjuries;
 use App\Events\GameFinalized;
+use App\Http\Controllers\Subscription\OwnedLegacyPaymentController;
+use App\Http\Middleware\AddSecurityHeaders;
 use App\Listeners\NotificationDeliverySubscriber;
 use App\Listeners\TriggerGameFinalizationGrading;
+use App\Models\BillingSubscription;
 use App\Models\DeveloperApiCredential;
+use App\Services\Billing\BillingCanonicalWriteContext;
 use App\Services\CBB\CbbRosterStrength;
 use App\Services\CBB\CbbScoreMarginRatings;
+use App\Services\CFB\Predictions\CfbEloInputCapture;
 use App\Services\CommandHeartbeatService;
 use App\Services\DeveloperPlatform\DeveloperApiCredentialAuthenticator;
 use App\Services\ESPN\BaseEspnService;
 use App\Services\ESPN\NBA\EspnService;
+use App\Services\Infrastructure\ProductionMlMigrationGuard;
 use App\Services\Infrastructure\QueueJobTiming;
 use App\Services\Predictions\ModelRunRecorder;
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Events\CommandFinished;
+use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -30,9 +37,12 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
+use Laravel\Cashier\Cashier;
+use Laravel\Cashier\Http\Controllers\PaymentController;
 use Laravel\Passport\Passport;
 use Symfony\Component\Console\Input\InputInterface;
 
@@ -43,6 +53,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->scoped(CfbEloInputCapture::class);
         $this->app->scoped(CbbScoreMarginRatings::class);
         $this->app->scoped(CbbRosterStrength::class);
         $this->app->when(SyncPlayers::class)
@@ -52,6 +63,8 @@ class AppServiceProvider extends ServiceProvider
             ->needs(BaseEspnService::class)
             ->give(\App\Services\ESPN\CFB\EspnService::class);
         $this->app->singleton(ModelRunRecorder::class);
+        $this->app->scoped(BillingCanonicalWriteContext::class);
+        $this->app->bind(PaymentController::class, OwnedLegacyPaymentController::class);
         $this->registerEspnScoreboardSyncActions();
         $this->registerEspnPlayerInjurySyncActions();
     }
@@ -61,7 +74,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Event::listen(CommandStarting::class, ProductionMlMigrationGuard::class);
         $this->configureDefaults();
+        // Register once; resolve the current request's nonce when each tag is rendered.
+        // Do not call useCspNonce() on the long-lived Vite singleton.
+        Vite::useScriptTagAttributes(fn () => [
+            'nonce' => request()->attributes->get(AddSecurityHeaders::NONCE_ATTRIBUTE) ?? false,
+        ]);
+        Cashier::useSubscriptionModel(BillingSubscription::class);
         $this->configureDeveloperApiGuard();
         $this->configurePassport();
         $this->configureApiRateLimiters();

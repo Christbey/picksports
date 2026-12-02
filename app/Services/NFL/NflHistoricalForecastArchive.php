@@ -2,12 +2,13 @@
 
 namespace App\Services\NFL;
 
+use App\Exceptions\Predictions\PredictionLifecycleException;
 use App\Models\CalculationRelease;
 use App\Models\CanonicalPrediction;
 use App\Models\NFL\Game;
 use App\Models\PredictionFeatureSnapshot;
+use App\Services\Predictions\CalculationReleaseWindow;
 use App\Services\Sports\SportsDateWindowService;
-use Carbon\CarbonImmutable;
 
 class NflHistoricalForecastArchive
 {
@@ -19,9 +20,14 @@ class NflHistoricalForecastArchive
             return null;
         }
         $start = app(SportsDateWindowService::class)->gameDateTimeUtc($game->game_date, $game->game_time);
-        $cutover = CalculationRelease::where('sport', 'nfl')->where('phase', 'pregame')
-            ->whereIn('status', ['approved', 'retired'])->whereNotNull('effective_at')->min('effective_at');
-        if (! $start || ! $cutover || $start->gte(CarbonImmutable::parse($cutover))
+        try {
+            $cutover = CalculationReleaseWindow::earliest(CalculationRelease::query()->useWritePdo()->where('sport', 'nfl')->where('phase', 'pregame')
+                ->whereIn('status', ['approved', 'retired']));
+        } catch (PredictionLifecycleException) {
+            // Display-only history is unavailable when its cutover instant cannot be proven.
+            return null;
+        }
+        if (! $start || ! $cutover || $start->gte($cutover)
             || ($game->sport_event_id !== null && CanonicalPrediction::where('sport', 'nfl')
                 ->where('sport_event_id', $game->sport_event_id)->where('phase', 'pregame')->exists())) {
             return null;

@@ -2,11 +2,13 @@
 
 namespace App\Services\CFB\Predictions;
 
+use App\Actions\CFB\CalculateElo;
 use App\Services\CFB\Data\CfbDriveBuilder;
 use App\Services\CFB\Data\CfbGameDataValidator;
 use App\Services\CFB\Data\CfbOfficialBoxscoreRepair;
 use App\Services\CFB\Data\CfbOfficialPlayTailRepair;
 use App\Services\CFB\Data\CfbScoringLedger;
+use App\Services\CFB\Elo\CfbEloReceipt;
 use App\Services\CFB\Signals\CfbFootballSignalCatalog;
 use App\Services\Predictions\Football\FootballCalculationReleaseDefinition;
 
@@ -16,7 +18,7 @@ class CfbCalculationReleaseDefinition extends FootballCalculationReleaseDefiniti
 
     public const INPUT_SCHEMA_VERSION = 'cfb-pregame-v1';
 
-    public const SEMANTIC_VERSION = '1.11.0';
+    public const SEMANTIC_VERSION = '1.11.1';
 
     /** @return array<string, mixed> */
     public function configuration(): array
@@ -38,6 +40,11 @@ class CfbCalculationReleaseDefinition extends FootballCalculationReleaseDefiniti
         $configuration['inputs']['official_boxscore_policy'] = CfbOfficialBoxscoreRepair::VERSION;
         $configuration['inputs']['official_play_tail_policy'] = CfbOfficialPlayTailRepair::VERSION;
         $configuration['inputs']['point_in_time_elo'] = true;
+        $configuration['inputs']['elo_integrity'] = [
+            'model_version' => CalculateElo::MODEL_VERSION,
+            'fingerprint_policy' => CalculateElo::FINGERPRINT_POLICY,
+            'record_time_policy' => CfbEloReceipt::POLICY,
+        ];
         $configuration['inputs']['auditable_feature_coverage'] = true;
         $configuration['inputs']['preserve_missing_metrics'] = true;
         $configuration['inputs']['personnel_evidence'] = true;
@@ -48,6 +55,9 @@ class CfbCalculationReleaseDefinition extends FootballCalculationReleaseDefiniti
             'feature_policy' => 'early_season_prior_v1', 'training_policy' => 'replay_frozen_baseline_v1', 'historical_training' => true, 'weighting' => 'joint_ridge_v1',
             'maximum_spread_adjustment' => 2.0, 'maximum_total_adjustment' => 3.0,
             'catalog' => CfbFootballSignalCatalog::all()];
+        if (($artifact = config('cfb.predictions.football_signals.frozen_evidence')) !== null) {
+            $configuration['football_signals']['frozen_evidence'] = $artifact;
+        }
 
         return $configuration;
     }

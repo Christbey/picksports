@@ -2,12 +2,34 @@
 
 namespace App\Services\CFB;
 
+use App\Services\CFB\Elo\CfbMetricSourceReads;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 class PlayerAvailabilityImpactService
 {
+    private ?CfbMetricSourceReads $currentSources = null;
+
+    public function withCurrentSources(CfbMetricSourceReads $sources, \Closure $operation): mixed
+    {
+        $prior = $this->currentSources;
+        $this->currentSources = $sources;
+        try {
+            return $operation();
+        } finally {
+            $this->currentSources = $prior;
+        }
+    }
+
+    private function readAvailabilityRows(Builder $query, array $columns): Collection
+    {
+        $query->select($columns);
+
+        return $this->currentSources?->readRaw($query) ?? $query->get();
+    }
+
     /**
      * @return array{
      *   available:bool,
@@ -56,7 +78,7 @@ class PlayerAvailabilityImpactService
                 });
         }
 
-        $rows = $query->get([
+        $rows = $this->readAvailabilityRows($query->orderBy('i.id'), [
             'i.player_id',
             'i.status',
             'i.detail',
@@ -240,11 +262,11 @@ class PlayerAvailabilityImpactService
         }
 
         /** @var Collection<int, object> $rows */
-        $rows = $query
+        $rows = $this->readAvailabilityRows($query
             ->orderByDesc('g.game_date')
             ->orderByDesc('ps.game_id')
-            ->limit($lookback)
-            ->get([
+            ->orderByDesc('ps.id')
+            ->limit($lookback), [
                 'ps.passing_attempts',
                 'ps.passing_yards',
                 'ps.passing_touchdowns',

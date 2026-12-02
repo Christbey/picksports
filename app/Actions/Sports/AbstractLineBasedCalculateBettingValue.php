@@ -4,6 +4,7 @@ namespace App\Actions\Sports;
 
 use App\Actions\Sports\Concerns\InteractsWithBettingMarkets;
 use App\Support\BettingRecommendationGrader;
+use App\Support\Odds\TeamMarketQuotes;
 
 abstract class AbstractLineBasedCalculateBettingValue
 {
@@ -20,9 +21,9 @@ abstract class AbstractLineBasedCalculateBettingValue
 
         $recommendations = [];
 
-        $spreadsMarket = $this->extractMarket($oddsData, 'spreads');
+        $spreadsMarket = app(TeamMarketQuotes::class)->firstTeamMarket($game, 'spreads');
         $totalsMarket = $this->extractMarket($oddsData, 'totals');
-        $moneylineMarket = $this->extractMarket($oddsData, 'h2h');
+        $moneylineMarket = app(TeamMarketQuotes::class)->firstTeamMarket($game, 'h2h');
 
         if ($spreadsMarket && $prediction->predicted_spread !== null) {
             $spreadRec = $this->analyzeSpread($game, $prediction, $spreadsMarket);
@@ -52,8 +53,6 @@ abstract class AbstractLineBasedCalculateBettingValue
 
     abstract protected function getTeamDisplayName(object $team): string;
 
-    abstract protected function teamMatchesOutcome(object $team, string $outcomeName, string $oddsApiTeamName): bool;
-
     /**
      * @param  array<string, mixed>  $recommendation
      * @return array<string, mixed>
@@ -68,24 +67,9 @@ abstract class AbstractLineBasedCalculateBettingValue
         $homeTeam = $this->getTeamDisplayName($game->homeTeam);
         $awayTeam = $this->getTeamDisplayName($game->awayTeam);
 
-        $homeSpread = null;
-        $homePrice = null;
-        $awayPrice = null;
-
-        foreach ($market['outcomes'] ?? [] as $outcome) {
-            if (! is_array($outcome)) {
-                continue;
-            }
-
-            $outcomeName = (string) ($outcome['name'] ?? '');
-
-            if ($this->teamMatchesOutcome($game->homeTeam, $outcomeName, '')) {
-                $homeSpread = $outcome['point'] ?? null;
-                $homePrice = $outcome['price'] ?? -110;
-            } else {
-                $awayPrice = $outcome['price'] ?? -110;
-            }
-        }
+        $homeSpread = $market['home']['point'];
+        $homePrice = $market['home']['price'];
+        $awayPrice = $market['away']['price'];
 
         if ($homeSpread === null) {
             return null;
@@ -174,22 +158,8 @@ abstract class AbstractLineBasedCalculateBettingValue
         $homeTeam = $this->getTeamDisplayName($game->homeTeam);
         $awayTeam = $this->getTeamDisplayName($game->awayTeam);
 
-        $homePrice = null;
-        $awayPrice = null;
-
-        foreach ($market['outcomes'] ?? [] as $outcome) {
-            if (! is_array($outcome)) {
-                continue;
-            }
-
-            $outcomeName = (string) ($outcome['name'] ?? '');
-
-            if ($this->teamMatchesOutcome($game->homeTeam, $outcomeName, '')) {
-                $homePrice = $outcome['price'] ?? null;
-            } else {
-                $awayPrice = $outcome['price'] ?? null;
-            }
-        }
+        $homePrice = $market['home']['price'];
+        $awayPrice = $market['away']['price'];
 
         if (! is_numeric($homePrice) || ! is_numeric($awayPrice)) {
             return null;

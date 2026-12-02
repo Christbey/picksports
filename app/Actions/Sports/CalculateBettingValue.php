@@ -4,6 +4,8 @@ namespace App\Actions\Sports;
 
 use App\Actions\Sports\Concerns\InteractsWithBettingMarkets;
 use App\Support\BettingRecommendationGrader;
+use App\Support\Odds\TeamMarketQuotes;
+use App\Support\Odds\WcbbMarketQuotes;
 
 class CalculateBettingValue
 {
@@ -24,9 +26,10 @@ class CalculateBettingValue
 
         $recommendations = [];
 
-        $spreadsMarket = $this->extractMarket($oddsData, 'spreads');
+        $teamMarkets = $sportKey === 'wcbb' ? app(WcbbMarketQuotes::class) : app(TeamMarketQuotes::class);
+        $spreadsMarket = $teamMarkets->firstTeamMarket($game, 'spreads');
         $totalsMarket = $this->extractMarket($oddsData, 'totals');
-        $moneylineMarket = $this->extractMarket($oddsData, 'h2h');
+        $moneylineMarket = $teamMarkets->firstTeamMarket($game, 'h2h');
 
         if ($spreadsMarket && $prediction->predicted_spread !== null) {
             $spreadRec = $this->analyzeSpread($game, $prediction, $spreadsMarket, $sportKey);
@@ -73,24 +76,10 @@ class CalculateBettingValue
         $homeTeam = $this->getTeamDisplayName($game->homeTeam);
         $awayTeam = $this->getTeamDisplayName($game->awayTeam);
 
-        $homeSpread = null;
-        $homePrice = null;
-        $awayPrice = null;
-
-        foreach ($market['outcomes'] ?? [] as $outcome) {
-            if (! is_array($outcome)) {
-                continue;
-            }
-
-            $outcomeName = (string) ($outcome['name'] ?? '');
-
-            if ($this->teamMatchesOutcome($game->homeTeam, $outcomeName, '')) {
-                $homeSpread = $outcome['point'] ?? null;
-                $homePrice = $outcome['price'] ?? -110;
-            } else {
-                $awayPrice = $outcome['price'] ?? -110;
-            }
-        }
+        $quotes = $sportKey === 'wcbb' ? $market : null;
+        $homeSpread = $market['home']['point'];
+        $homePrice = $market['home']['price'];
+        $awayPrice = $market['away']['price'];
 
         if ($homeSpread === null) {
             return null;
@@ -105,13 +94,14 @@ class CalculateBettingValue
 
         $betHome = (float) $prediction->predicted_spread > (float) $marketSpreadModelConvention;
         $selectedOdds = $betHome ? ($homePrice ?? -110) : ($awayPrice ?? -110);
-        $betLine = $betHome ? (float) $homeSpread : (float) (-$homeSpread);
+        $betLine = $betHome ? (float) $homeSpread : (float) ($quotes['away']['point'] ?? -$homeSpread);
 
         return [
             'type' => 'spread',
             'game_id' => $game->id,
             'recommendation' => ($betHome ? "Bet {$homeTeam}" : "Bet {$awayTeam}").' '.$this->formatLine($betLine),
             'bet_team' => $betHome ? $homeTeam : $awayTeam,
+            ...($quotes !== null ? ['line' => $betLine, 'pick_side' => $betHome ? 'home' : 'away', 'bookmaker' => $quotes['bookmaker']] : []),
             // Display both lines in sportsbook convention (favorite negative, underdog positive)
             'model_line' => round($modelSpreadMarketConvention, 1),
             'market_line' => round((float) $homeSpread, 1),
@@ -184,22 +174,8 @@ class CalculateBettingValue
         $homeTeam = $this->getTeamDisplayName($game->homeTeam);
         $awayTeam = $this->getTeamDisplayName($game->awayTeam);
 
-        $homePrice = null;
-        $awayPrice = null;
-
-        foreach ($market['outcomes'] ?? [] as $outcome) {
-            if (! is_array($outcome)) {
-                continue;
-            }
-
-            $outcomeName = (string) ($outcome['name'] ?? '');
-
-            if ($this->teamMatchesOutcome($game->homeTeam, $outcomeName, '')) {
-                $homePrice = $outcome['price'] ?? null;
-            } else {
-                $awayPrice = $outcome['price'] ?? null;
-            }
-        }
+        $homePrice = $market['home']['price'];
+        $awayPrice = $market['away']['price'];
 
         if (! is_numeric($homePrice) || ! is_numeric($awayPrice)) {
             return null;
@@ -281,25 +257,5 @@ class CalculateBettingValue
         ])));
 
         return $display !== '' ? $display : ($team->abbreviation ?? 'Unknown');
-    }
-
-    protected function teamMatchesOutcome(object $team, string $outcomeName, string $oddsApiTeamName): bool
-    {
-        $outcome = strtolower($outcomeName);
-        $oddsApi = strtolower($oddsApiTeamName);
-
-        foreach ([
-            strtolower((string) ($team->school ?? '')),
-            strtolower((string) ($team->location ?? '')),
-            strtolower((string) ($team->name ?? '')),
-            strtolower((string) ($team->mascot ?? '')),
-            strtolower((string) ($team->abbreviation ?? '')),
-        ] as $token) {
-            if ($token !== '' && (str_contains($outcome, $token) || str_contains($oddsApi, $token))) {
-                return true;
-            }
-        }
-
-        return $outcome === $oddsApi;
     }
 }

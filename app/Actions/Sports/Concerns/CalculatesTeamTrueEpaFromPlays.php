@@ -2,6 +2,7 @@
 
 namespace App\Actions\Sports\Concerns;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
@@ -48,7 +49,11 @@ trait CalculatesTeamTrueEpaFromPlays
             $query->where('is_epa_eligible', true);
         }
 
-        $rows = $query->get();
+        if ($this->requiresCurrentTeamTrueEpaRead()) {
+            $query->orderBy('id')->lockForUpdate();
+        }
+
+        $rows = $this->readTeamTrueEpaRows($query);
 
         if ($rows->isEmpty()) {
             return $this->emptyTrueEpaMetrics();
@@ -68,6 +73,16 @@ trait CalculatesTeamTrueEpaFromPlays
             'defensive_true_epa_per_play' => $defensiveAvg,
             'net_true_epa_per_play' => $net,
         ];
+    }
+
+    protected function readTeamTrueEpaRows(Builder $query): Collection
+    {
+        return $query->get();
+    }
+
+    protected function requiresCurrentTeamTrueEpaRead(): bool
+    {
+        return false;
     }
 
     /**

@@ -56,15 +56,20 @@ it('keeps completed teams with only empty sources held even when no metric was c
     expect(app(CalculateTeamMetrics::class)->execute($home, 2027))->toBeNull()
         ->and(app(GeneratePrediction::class)->metricInputHolds($upcoming))->toBe([
             ['side' => 'home', 'metric_id' => null, 'reason' => 'incomplete_metric_source_stats'],
+            ['side' => 'home', 'metric_id' => null, 'reason' => 'missing_team_metrics'],
             ['side' => 'away', 'metric_id' => null, 'reason' => 'incomplete_metric_source_stats'],
+            ['side' => 'away', 'metric_id' => null, 'reason' => 'missing_team_metrics'],
         ]);
 });
 
-it('preserves existing preseason defaults before any eligible completed game', function () {
+it('holds teams with no observed metrics even before their first eligible completed game', function () {
     $home = Team::factory()->create();
     $away = Team::factory()->create();
     $game = wcbbSourceGame($home, $away, ['game_date' => now()->addDay()->toDateString(), 'status' => 'STATUS_SCHEDULED']);
-    expect(app(GeneratePrediction::class)->metricInputHolds($game))->toBe([]);
+    expect(app(GeneratePrediction::class)->metricInputHolds($game))->toBe([
+        ['side' => 'home', 'metric_id' => null, 'reason' => 'missing_team_metrics'],
+        ['side' => 'away', 'metric_id' => null, 'reason' => 'missing_team_metrics'],
+    ]);
 });
 
 it('rejects partial possession estimates without inventing missing zero counts', function () {
@@ -98,9 +103,9 @@ it('uses a valid prior metric for incomplete current inputs only under the froze
     wcbbEmptySourcePair(wcbbSourceGame($home, $away));
     $game = wcbbSourceGame($home, $away, ['game_date' => now()->addDay()->toDateString(), 'status' => 'STATUS_SCHEDULED']);
     foreach ([$home, $away] as $team) {
-        TeamMetric::query()->create(['team_id' => $team->id, 'season' => 2027, 'offensive_efficiency' => 90,
+        TeamMetric::query()->create(['team_id' => $team->id, 'season' => 2027, 'wins' => 3, 'losses' => 2, 'net_rating' => -5, 'offensive_efficiency' => 90,
             'defensive_efficiency' => 95, 'tempo' => 30, 'calculation_date' => now()->toDateString()]);
-        TeamMetric::query()->create(['team_id' => $team->id, 'season' => 2026, 'offensive_efficiency' => 100,
+        TeamMetric::query()->create(['team_id' => $team->id, 'season' => 2026, 'wins' => 3, 'losses' => 2, 'net_rating' => 2, 'offensive_efficiency' => 100,
             'defensive_efficiency' => 98, 'tempo' => 70, 'calculation_date' => now()->subMonth()->toDateString()]);
     }
     $release = new CalculationRelease(['configuration' => ['forecast' => ['source' => WcbbFullModelReleaseDefinition::FORECAST_SOURCE,
@@ -140,7 +145,7 @@ it('batches readiness at season scale without caching across later evaluations',
     foreach ([[$home, 80], [$away, 75]] as [$team, $points]) {
         TeamStat::query()->create(['team_id' => $team->id, 'game_id' => $history->id,
             'team_type' => $team->id === $home->id ? 'home' : 'away', 'points' => $points, 'possessions' => 70]);
-        TeamMetric::query()->create(['team_id' => $team->id, 'season' => 2027, 'offensive_efficiency' => 100,
+        TeamMetric::query()->create(['team_id' => $team->id, 'season' => 2027, 'wins' => 3, 'losses' => 2, 'net_rating' => 2, 'offensive_efficiency' => 100,
             'defensive_efficiency' => 98, 'tempo' => 70, 'calculation_date' => now()->toDateString()]);
     }
     $games = collect();

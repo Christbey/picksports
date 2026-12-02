@@ -25,33 +25,6 @@ class CalculateBettingValue extends AbstractLineBasedCalculateBettingValue
         return $fullName !== '' ? $fullName : (string) ($team->abbreviation ?? 'Unknown');
     }
 
-    protected function teamMatchesOutcome(object $team, string $outcomeName, string $oddsApiTeamName): bool
-    {
-        $haystack = $this->normalizeTeamName(trim("{$outcomeName} {$oddsApiTeamName}"));
-        if ($haystack === '') {
-            return false;
-        }
-
-        $candidates = array_filter([
-            $team->display_name ?? null,
-            trim((string) ($team->location ?? $team->school ?? '').' '.(string) ($team->name ?? $team->mascot ?? '')),
-            $team->location ?? $team->school ?? null,
-            $team->name ?? $team->mascot ?? null,
-            $team->short_display_name ?? null,
-            $team->abbreviation ?? null,
-        ], fn (mixed $value): bool => trim((string) $value) !== '');
-
-        foreach ($candidates as $candidate) {
-            $normalized = $this->normalizeTeamName((string) $candidate);
-
-            if ($normalized !== '' && ($haystack === $normalized || str_contains($haystack, $normalized))) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
     protected function analyzeSpread(object $game, object $prediction, array $market): ?array
     {
         $recommendation = parent::analyzeSpread($game, $prediction, $market);
@@ -133,22 +106,5 @@ class CalculateBettingValue extends AbstractLineBasedCalculateBettingValue
                 $selectedNetRatingEdge !== null && $selectedNetRatingEdge > 4.0 ? 'positive_four_factor_form' : null,
             ]))),
         ];
-    }
-
-    private function normalizeTeamName(string $value): string
-    {
-        $normalized = strtolower(trim($value));
-        $normalized = str_replace(['.', '-', '_'], ' ', $normalized);
-        $normalized = preg_replace('/\s+/', ' ', $normalized) ?? $normalized;
-
-        return str_replace([
-            'la sparks',
-            'ny liberty',
-            'lv aces',
-        ], [
-            'los angeles sparks',
-            'new york liberty',
-            'las vegas aces',
-        ], $normalized);
     }
 }

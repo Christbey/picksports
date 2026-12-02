@@ -3,6 +3,7 @@
 namespace App\Actions\CFB;
 
 use App\Actions\Sports\AbstractAmericanFootballPredictionGenerator;
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\CFB\EloRating;
 use App\Models\CFB\FpiRating;
 use App\Models\CFB\Game;
@@ -13,7 +14,10 @@ use App\Models\CFB\TeamMetric;
 use App\Services\CFB\CfbGameContextService;
 use App\Services\CFB\CfbMarketMovementSignalService;
 use App\Services\CFB\PlayerAvailabilityImpactService;
+use App\Services\CFB\Predictions\CfbEloInputCapture;
+use App\Services\CFB\Predictions\CfbPointInTimeElo;
 use App\Support\CfbSeasonAffiliationResolver;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -52,6 +56,76 @@ class GeneratePrediction extends AbstractAmericanFootballPredictionGenerator
      * @var array<string, array<string, float|int>|null>
      */
     private array $specialTeamsRatingCache = [];
+
+    private ?object $eloCaptureOwner = null;
+
+    private array $profileEloEvidence = [];
+
+    /** Explicit nested path: the original server-created capture owns the gate and PDO. */
+    /** @return array<string, mixed>|null */
+    public function preview(Game $game): ?array
+    {
+        return $this->makePredictionData($game);
+    }
+
+    public function previewCaptured(Game $game, object $owner): ?array
+    {
+        $previous = $this->eloCaptureOwner;
+        $this->eloCaptureOwner = $owner;
+        try {
+            return $this->preview($game);
+        } finally {
+            $this->eloCaptureOwner = $previous;
+        }
+    }
+
+    protected function makePredictionData(Model $game, bool $allowCompleted = false): ?array
+    {
+        if (! $game instanceof Game) {
+            throw new EloAdmissionRefused('cfb_input_game_type_mismatch', [], []);
+        }
+
+        if (! $allowCompleted && $game->status === 'STATUS_FINAL') {
+            return null;
+        }
+
+        $capture = app(CfbEloInputCapture::class);
+        $profile = $this->eloCaptureOwner === null ? null : $capture->executionProfile($this->eloCaptureOwner);
+        $build = function ($current, object $owner) use ($allowCompleted, $capture) {
+            $previous = $this->eloCaptureOwner;
+            $previousEvidence = $this->profileEloEvidence;
+            $this->eloCaptureOwner = $owner;
+            $this->profileEloEvidence = [];
+            try {
+                $data = parent::makePredictionData($current, $allowCompleted);
+                if ($data !== null) {
+                    $data['_snapshot']['model_metadata'] = [...(array) data_get($data, '_snapshot.model_metadata', []),
+                        'cfb_elo_input_capture' => $capture->metadata($owner)];
+                    if ($this->profileEloEvidence !== []) {
+                        $data['_snapshot']['model_metadata']['cfb_elo_point_in_time'] = $this->profileEloEvidence;
+                    }
+                }
+
+                return $data;
+            } finally {
+                $this->eloCaptureOwner = $previous;
+                $this->profileEloEvidence = $previousEvidence;
+            }
+        };
+
+        return $profile === null || $profile->modelVersion === CalculateElo::MODEL_VERSION
+            ? $capture->capture($game, $build, $this->eloCaptureOwner)
+            : $capture->captureForProfile($game, $build, $profile, $this->eloCaptureOwner);
+    }
+
+    protected function modelVersion(): string
+    {
+        $profile = $this->eloCaptureOwner === null ? null
+            : app(CfbEloInputCapture::class)->executionProfile($this->eloCaptureOwner);
+
+        return $profile === null || $profile->modelVersion === CalculateElo::MODEL_VERSION
+            ? parent::modelVersion() : parent::modelVersion().'+'.$profile->modelVersion;
+    }
 
     protected function calculatePredictedSpread(
         int $homeElo,
@@ -2123,6 +2197,26 @@ class GeneratePrediction extends AbstractAmericanFootballPredictionGenerator
      */
     protected function eloRatingsForGame(Model $game, Model $homeTeam, Model $awayTeam, int $defaultElo): array
     {
+        if ($this->eloCaptureOwner !== null) {
+            $capture = app(CfbEloInputCapture::class);
+            $profile = $capture->executionProfile($this->eloCaptureOwner);
+            if ($profile->modelVersion !== CalculateElo::MODEL_VERSION) {
+                $capturedAt = CarbonImmutable::now('UTC');
+                $cutoff = $capture->calculator($this->eloCaptureOwner)->observedKickoff($game);
+                $reader = app(CfbPointInTimeElo::class);
+
+                $ratings = [];
+                foreach (['home' => $homeTeam, 'away' => $awayTeam] as $side => $team) {
+                    $result = $reader->forTeam((int) $team->id, (int) $game->season,
+                        $capturedAt, $cutoff, $defaultElo, $this->eloCaptureOwner);
+                    $ratings[] = (int) round($result['rating']);
+                    $this->profileEloEvidence[$side] = $result['evidence'];
+                }
+
+                return $ratings;
+            }
+        }
+
         if (! (bool) config('cfb.predictions.use_previous_season_elo_fallback', true)) {
             return parent::eloRatingsForGame($game, $homeTeam, $awayTeam, $defaultElo);
         }

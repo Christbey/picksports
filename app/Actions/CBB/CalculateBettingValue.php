@@ -4,6 +4,7 @@ namespace App\Actions\CBB;
 
 use App\Actions\Sports\Concerns\InteractsWithBettingMarkets;
 use App\Models\CBB\Game;
+use App\Support\Odds\TeamMarketQuotes;
 
 class CalculateBettingValue
 {
@@ -27,9 +28,9 @@ class CalculateBettingValue
         $recommendations = [];
 
         // Extract markets from odds data
-        $spreadsMarket = $this->extractMarket($oddsData, 'spreads');
+        $spreadsMarket = app(TeamMarketQuotes::class)->firstTeamMarket($game, 'spreads');
         $totalsMarket = $this->extractMarket($oddsData, 'totals');
-        $moneylineMarket = $this->extractMarket($oddsData, 'h2h');
+        $moneylineMarket = app(TeamMarketQuotes::class)->firstTeamMarket($game, 'h2h');
 
         // 1. SPREAD VALUE ANALYSIS
         if ($spreadsMarket && $prediction->predicted_spread !== null) {
@@ -63,19 +64,9 @@ class CalculateBettingValue
         $homeTeam = $game->homeTeam->school;
         $awayTeam = $game->awayTeam->school;
 
-        // Find home team spread
-        $homeSpread = null;
-        $homePrice = null;
-        $awayPrice = null;
-
-        foreach ($market['outcomes'] as $outcome) {
-            if (str_contains($outcome['name'], $homeTeam) || $outcome['name'] === $game->odds_data['home_team']) {
-                $homeSpread = $outcome['point'] ?? null;
-                $homePrice = $outcome['price'] ?? -110;
-            } else {
-                $awayPrice = $outcome['price'] ?? -110;
-            }
-        }
+        $homeSpread = $market['home']['point'];
+        $homePrice = $market['home']['price'];
+        $awayPrice = $market['away']['price'];
 
         if ($homeSpread === null) {
             return null;
@@ -211,29 +202,8 @@ class CalculateBettingValue
     {
         $homeTeam = $game->homeTeam->school;
         $awayTeam = $game->awayTeam->school;
-        $oddsHomeTeam = (string) ($game->odds_data['home_team'] ?? '');
-        $oddsAwayTeam = (string) ($game->odds_data['away_team'] ?? '');
-
-        // Find home and away moneyline prices
-        $homePrice = null;
-        $awayPrice = null;
-
-        foreach ($market['outcomes'] as $outcome) {
-            $outcomeName = (string) ($outcome['name'] ?? '');
-            $price = $outcome['price'] ?? null;
-
-            if (! is_numeric($price)) {
-                continue;
-            }
-
-            $price = (float) $price;
-
-            if (str_contains($outcomeName, $homeTeam) || $outcomeName === $oddsHomeTeam) {
-                $homePrice = $price;
-            } elseif (str_contains($outcomeName, $awayTeam) || $outcomeName === $oddsAwayTeam) {
-                $awayPrice = $price;
-            }
-        }
+        $homePrice = (float) $market['home']['price'];
+        $awayPrice = (float) $market['away']['price'];
 
         // Moneyline recommendation requires valid prices for both sides.
         if ($homePrice === null || $awayPrice === null) {

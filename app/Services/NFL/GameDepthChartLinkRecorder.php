@@ -6,24 +6,35 @@ use App\Models\NFL\DepthChartSnapshot;
 use App\Models\NFL\Game;
 use App\Models\NFL\GameDepthChartLink;
 use App\Models\PredictionFeatureSnapshot;
-use App\Services\Sports\SportsDateWindowService;
+use App\Services\Predictions\PredictionPersistenceChecks;
+use App\Support\NFL\NflGameStart;
 use Carbon\CarbonImmutable;
 use Carbon\Exceptions\InvalidFormatException;
+use RuntimeException;
 
 class GameDepthChartLinkRecorder
 {
-    public function record(Game $game, PredictionFeatureSnapshot $revision): void
+    public function record(Game $game, PredictionFeatureSnapshot $revision, ?PredictionPersistenceChecks $checks = null): void
     {
         if ($revision->sport !== 'nfl' || (int) $revision->game_id !== (int) $game->id
             || $revision->generated_at === null) {
             return;
         }
 
-        $kickoff = $game->sportEvent?->starts_at;
-        if (! $kickoff && $game->game_date && $game->game_time) {
-            $kickoff = app(SportsDateWindowService::class)->gameDateTimeUtc($game->getRawOriginal('game_date'), $game->game_time);
+        $connection = $game->getConnection();
+        $checks ??= new PredictionPersistenceChecks($connection);
+        foreach ([$revision, new DepthChartSnapshot, new GameDepthChartLink] as $model) {
+            $checks->assertOwner($model->getConnection());
         }
-        if (! $kickoff) {
+        $checks->assertOwner($connection);
+
+        // Current stored observation owns kickoff availability; a cached event cannot supply a missing clock.
+        $kickoff = NflGameStart::for($game);
+        if ($kickoff === null) {
+            return;
+        }
+        $canonicalStart = $game->sportEvent?->starts_at;
+        if ($canonicalStart !== null && ! $canonicalStart->equalTo($kickoff)) {
             return;
         }
 
@@ -35,6 +46,7 @@ class GameDepthChartLinkRecorder
             }
         }
 
+        $plans = [];
         foreach ($bySide as $side => $candidates) {
             $evidence = $candidates[0];
             // Repeated identical evidence is harmless; conflicting selections are not.
@@ -65,10 +77,10 @@ class GameDepthChartLinkRecorder
             }
 
             // A depth chart is projection evidence, never proof of who actually started.
-            GameDepthChartLink::firstOrCreate([
+            $plans[] = ['identity' => [
                 'prediction_feature_snapshot_id' => $revision->id,
                 'side' => $side,
-            ], [
+            ], 'attributes' => [
                 'game_id' => $game->id,
                 'team_id' => $snapshot->team_id,
                 'snapshot_id' => $snapshot->id,
@@ -79,8 +91,44 @@ class GameDepthChartLinkRecorder
                 'identity_status' => 'projected_not_confirmed_starter',
                 'selection_mode' => now()->gte($kickoff) ? 'historical_reconstruction' : 'observed_pregame',
                 'evidence' => $evidence,
-            ]);
+            ]];
         }
+        if ($plans === []) {
+            return;
+        }
+        $checks->transaction(function (int $depth) use ($checks, $plans): void {
+            $prototype = new GameDepthChartLink;
+            // Freeze both sides and legitimate retained selection clocks before the first creating callback.
+            foreach ($plans as &$plan) {
+                $existing = $prototype->newQuery()->useWritePdo()->where($plan['identity'])->lockForUpdate()
+                    ->select($checks->existingSelection($prototype))->first();
+                $attributes = [...$plan['identity'], ...$plan['attributes']];
+                if ($existing !== null) {
+                    $checks->assertHydrated($existing);
+                    $mode = $existing->getRawOriginal('selection_mode');
+                    if (! in_array($mode, ['observed_pregame', 'historical_reconstruction'], true)) {
+                        throw new RuntimeException('Depth chart link retained selection mode is invalid.');
+                    }
+                    $attributes['selected_at'] = $existing->getRawOriginal('selected_at');
+                    $attributes['selection_mode'] = $mode;
+                }
+                $plan['existing'] = $existing;
+                $plan['frame'] = $checks->plan($prototype, $attributes);
+            }
+            unset($plan);
+            foreach ($plans as $plan) {
+                $row = $plan['existing'] ?? $prototype->newQuery()->useWritePdo()
+                    ->select($checks->existingSelection($prototype))->firstOrCreate($plan['identity'], $plan['attributes']);
+                if (! $row->exists || $row->getKey() === null) {
+                    throw new RuntimeException('Depth chart link persistence was cancelled.');
+                }
+                if ($plan['existing'] === null) {
+                    $checks->assertHydrated($row);
+                }
+                $checks->watch($plan['frame'], $row, $depth);
+            }
+            $checks->verify($depth);
+        });
     }
 
     private function links(array $metadata): iterable

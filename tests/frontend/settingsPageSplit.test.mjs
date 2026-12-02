@@ -138,6 +138,7 @@ function browser(t) {
         calls.push({ url, options });
         return {
             ok: true,
+            headers: new Headers({ 'Content-Type': 'application/json' }),
             json: async () => ({ ok: true, message: 'Test fixture sent' }),
         };
     };
@@ -268,8 +269,9 @@ test('web push enable, test and disable preserve browser sequence, routes and CS
     assert.equal(s.webPushMessage.value, 'Test fixture sent');
     await s.disableWebPush();
     assert.equal(s.webPushHasSubscription.value, false);
-    assert.equal(env.calls.at(-1).options.method, 'DELETE');
-    assert.deepEqual(JSON.parse(env.calls.at(-1).options.body), {
+    const removal = env.calls.findLast((c) => c.options?.method === 'DELETE');
+    assert.equal(env.calls.at(-1), 'unsubscribe');
+    assert.deepEqual(JSON.parse(removal.options.body), {
         endpoint: 'https://fixture.invalid/endpoint',
     });
     assert.equal(s.webPushBusy.value, false);
@@ -307,4 +309,150 @@ test('notification labels normalize stored channel names and existing subscripti
     await s.enableWebPush();
     await s.enableWebPush();
     assert.equal(env.calls.filter((c) => c.subscribe).length, 1);
+});
+
+test('push registration displays ownership reset and endpoint validation guidance without claiming success', async (t) => {
+    browser(t);
+    const s = mount(useAlertPreferences, alertProps('phone'), t);
+    for (const [status, body, expected] of [
+        [
+            409,
+            {
+                message:
+                    'Reset browser push permissions and create a new subscription.',
+            },
+            /Reset browser push permissions/,
+        ],
+        [
+            422,
+            {
+                message: 'Validation failed.',
+                errors: {
+                    endpoint: [
+                        'This browser subscription exceeds the server storage limit.',
+                    ],
+                },
+            },
+            /storage limit/,
+        ],
+        [
+            500,
+            { message: 'private SQL diagnostic must stay hidden' },
+            /Could not save push subscription/,
+        ],
+    ]) {
+        globalThis.fetch = async () => ({
+            ok: false,
+            status,
+            json: async () => body,
+        });
+        await s.enableWebPush();
+        assert.match(s.webPushError.value, expected);
+        assert.equal(s.webPushHasSubscription.value, false);
+        assert.equal(s.selectedNotificationTypes.value.includes('push'), false);
+        assert.equal(s.webPushBusy.value, false);
+    }
+});
+
+for (const status of [401, 419, 500]) {
+    test(`push removal retains its retryable subscription after HTTP ${status}`, async (t) => {
+        const env = browser(t);
+        const s = mount(useAlertPreferences, alertProps(), t);
+        await s.enableWebPush();
+        const successfulFetch = globalThis.fetch;
+        globalThis.fetch = async () => new Response('{}', { status });
+        await s.disableWebPush();
+        assert.equal(s.webPushHasSubscription.value, true);
+        assert.equal(s.webPushMessage.value, null);
+        assert.match(
+            s.webPushError.value,
+            /Could not remove push subscription/,
+        );
+        assert.equal(env.calls.includes('unsubscribe'), false);
+        assert.equal(s.webPushBusy.value, false);
+        globalThis.fetch = successfulFetch;
+        await s.disableWebPush();
+        assert.equal(s.webPushHasSubscription.value, false);
+        assert.equal(env.calls.at(-1), 'unsubscribe');
+    });
+}
+for (const [label, body, status, contentType] of [
+    ['HTML login', '<html>Login</html>', 200, 'text/html'],
+    ['invalid JSON', '{', 200, 'application/json'],
+    ['missing acknowledgment', '{}', 200, 'application/json'],
+    ['false acknowledgment', '{"ok":false}', 200, 'application/json'],
+    ['nonboolean acknowledgment', '{"ok":"true"}', 200, 'application/json'],
+    ['null JSON', 'null', 200, 'application/json'],
+    ['empty response', null, 204, 'application/json'],
+]) {
+    for (const operation of ['enable', 'disable']) {
+        test(`push ${operation} refuses ${label} without a success claim`, async (t) => {
+            const env = browser(t);
+            const s = mount(useAlertPreferences, alertProps('phone'), t);
+            if (operation === 'disable') await s.enableWebPush();
+            globalThis.fetch = async () =>
+                new Response(body, {
+                    status,
+                    headers: { 'Content-Type': contentType },
+                });
+            await (operation === 'enable'
+                ? s.enableWebPush()
+                : s.disableWebPush());
+            assert.equal(
+                s.webPushHasSubscription.value,
+                operation === 'disable',
+            );
+            assert.equal(s.webPushMessage.value, null);
+            assert.match(
+                s.webPushError.value,
+                /Could not (save|remove) push subscription/,
+            );
+            assert.equal(env.calls.includes('unsubscribe'), false);
+            assert.equal(s.webPushBusy.value, false);
+            if (operation === 'enable')
+                assert.equal(
+                    s.selectedNotificationTypes.value.includes('push'),
+                    false,
+                );
+        });
+    }
+}
+test('push removal does not acknowledge a failed browser unsubscribe', async (t) => {
+    browser(t);
+    const s = mount(useAlertPreferences, alertProps(), t);
+    await s.enableWebPush();
+    const registration = await navigator.serviceWorker.ready;
+    const subscription = await registration.pushManager.getSubscription();
+    subscription.unsubscribe = async () => false;
+    await s.disableWebPush();
+    assert.equal(s.webPushHasSubscription.value, true);
+    assert.equal(s.webPushMessage.value, null);
+    assert.match(s.webPushError.value, /browser push subscription/);
+});
+
+test('a missing local subscription cannot acknowledge removal of a known server subscription', async (t) => {
+    browser(t);
+    const props = alertProps();
+    props.webPush.hasSubscription = true;
+    const s = mount(useAlertPreferences, props, t);
+    await s.disableWebPush();
+    assert.equal(s.webPushHasSubscription.value, true);
+    assert.equal(s.webPushMessage.value, null);
+    assert.match(s.webPushError.value, /Server removal could not be confirmed/);
+});
+
+test('push removal accepts an already absent browser subscription after server acknowledgment', async (t) => {
+    browser(t);
+    const s = mount(useAlertPreferences, alertProps(), t);
+    await s.enableWebPush();
+    const registration = await navigator.serviceWorker.ready;
+    const subscription = await registration.pushManager.getSubscription();
+    subscription.unsubscribe = async () => {
+        registration.pushManager.getSubscription = async () => null;
+        return false;
+    };
+    await s.disableWebPush();
+    assert.equal(s.webPushHasSubscription.value, false);
+    assert.equal(s.webPushError.value, null);
+    assert.match(s.webPushMessage.value, /disabled/);
 });

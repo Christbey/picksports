@@ -2,8 +2,10 @@
 
 namespace App\Services\CFB\Predictions;
 
+use App\Actions\CFB\CalculateElo;
 use App\Application\Predictions\Data\CalculationReleaseData;
 use App\Application\Predictions\Data\EventInputSnapshotData;
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\CFB\FpiRating;
 use App\Models\CFB\Game;
 use App\Models\CFB\GameWeather;
@@ -14,9 +16,13 @@ use App\Services\CFB\Availability\AvailabilityEvidence;
 use App\Services\CFB\CfbPlayerEvidenceService;
 use App\Services\CFB\CfbTeamEvidenceService;
 use App\Services\CFB\Data\CfbHistoricalPlayQuality;
+use App\Services\CFB\Elo\CfbEloExecutionProfile;
+use App\Services\CFB\Elo\CfbEloProfileRouter;
+use App\Services\CFB\Elo\CfbEloReceipt;
 use App\Services\CFB\Ratings\ResultRatingEvidence;
 use App\Services\CFB\Scoring\CfbScoringChallenger;
 use App\Services\CFB\Signals\CfbFootballSignalEvidence;
+use App\Services\CFB\Signals\CfbFrozenSignalEvidence;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Services\Predictions\Football\FootballInputSnapshotBuilder;
 use Carbon\CarbonImmutable;
@@ -25,15 +31,94 @@ use Illuminate\Support\Facades\Cache;
 
 class CfbInputSnapshotBuilder extends FootballInputSnapshotBuilder
 {
+    private ?object $snapshotOwner = null;
+
     public function build(SportEvent $event, CalculationReleaseData $release): EventInputSnapshotData
     {
-        return Cache::lock('cfb-elo-integrity-write', 600)->block(15,
-            fn () => $this->buildLocked($event, $release));
+        if ($event->getConnection()->transactionLevel() !== 0 || $event->getConnection()->getPdo()->inTransaction()) {
+            throw new EloAdmissionRefused('cfb_input_requires_fresh_owned_capture', [], []);
+        }
+        $router = app(CfbEloProfileRouter::class);
+        $profile = $router->defaultProfile();
+        $prospectiveRelease = CfbEloExecutionProfile::prospectiveFinalRecovery()->supportsReleaseVersion($release->semanticVersion);
+        if ($prospectiveRelease) {
+            $profile = $router->forFrozenRelease([
+                'sport' => $release->sport, 'phase' => $release->phase,
+                'calculator_name' => $release->calculatorName, 'semantic_version' => $release->semanticVersion,
+                'configuration' => $release->configuration, 'configuration_hash' => $release->configurationHash,
+            ], $release->configurationHash);
+        }
+        $policy = data_get($release->configuration, 'inputs.elo_integrity');
+        if (! $prospectiveRelease && data_get($release->configuration, 'inputs.point_in_time_elo', false)
+            && (! is_array($policy) || count($policy) !== 3
+                || ($policy['model_version'] ?? null) !== CalculateElo::MODEL_VERSION
+                || ($policy['fingerprint_policy'] ?? null) !== CalculateElo::FINGERPRINT_POLICY
+                || ($policy['record_time_policy'] ?? null) !== CfbEloReceipt::POLICY)) {
+            throw new EloAdmissionRefused('cfb_release_elo_policy_requires_review', [], []);
+        }
+        // Cache/object reads and learned-artifact preparation must finish before SQL source locks.
+        $stagedAt = CarbonImmutable::now('UTC');
+        $signals = $this->prepareSignalEvidence($release, $stagedAt);
+        $game = $event->cfbGame()->firstOrFail();
+        $capturedGame = null;
+        $build = function ($current, object $owner) use ($event, $release, $signals, &$capturedGame) {
+            $capturedGame = clone $current;
+            $event->setRelation('cfbGame', $current);
+
+            return $this->buildLocked($event, $release, $owner, $signals);
+        };
+        $capture = app(CfbEloInputCapture::class);
+        $snapshot = $prospectiveRelease
+            ? $capture->captureForProfile($game, $build, $profile, expectedEvent: $event)
+            : $capture->capture($game, $build, expectedEvent: $event);
+
+        // Scientific artifact I/O and simulation consume frozen inputs after the SQL cohort is released.
+        return $this->finishScoring($capturedGame, $snapshot, $release);
     }
 
-    private function buildLocked(SportEvent $event, CalculationReleaseData $release): EventInputSnapshotData
+    protected function snapshotGame(SportEvent $event): ?Model
     {
-        $snapshot = parent::build($event, $release);
+        if ($this->snapshotOwner === null) {
+            throw new EloAdmissionRefused('cfb_snapshot_requires_original_capture_owner', [], []);
+        }
+        $game = app(CfbEloInputCapture::class)->capturedGame($this->snapshotOwner);
+        if ((int) $game->sport_event_id !== (int) $event->getKey() || $game->getConnection() !== $event->getConnection()) {
+            throw new EloAdmissionRefused('cfb_snapshot_capture_event_changed', [], []);
+        }
+
+        return $game;
+    }
+
+    private function prepareSignalEvidence(CalculationReleaseData $release, CarbonImmutable $capturedAt): ?array
+    {
+        if (! data_get($release->configuration, 'football_signals.enabled', false)) {
+            return null;
+        }
+        $evidence = app(CfbFrozenSignalEvidence::class)->resolve($release->configuration, $capturedAt);
+        if ($evidence !== null) {
+            return $evidence;
+        }
+        $key = 'cfb:football-signal-evidence:'.app(CanonicalPayloadHasher::class)->hash($release->configuration).':'.$release->semanticVersion;
+        $evidence = Cache::get($key);
+        if (! is_array($evidence) || ! isset($evidence['as_of']) || CarbonImmutable::parse($evidence['as_of'])->gt($capturedAt)) {
+            $evidence = app(CfbFootballSignalEvidence::class)->build($capturedAt, $release->configuration);
+            Cache::put($key, $evidence, 900);
+        }
+
+        return $evidence;
+    }
+
+    private function buildLocked(SportEvent $event, CalculationReleaseData $release, object $owner, ?array $stagedSignals): EventInputSnapshotData
+    {
+        $previousOwner = $this->snapshotOwner;
+        $this->snapshotOwner = $owner;
+        try {
+            $snapshot = parent::build($event, $release);
+        } finally {
+            $this->snapshotOwner = $previousOwner;
+        }
+        $snapshot = new EventInputSnapshotData(...[...(array) $snapshot, 'metadata' => [...$snapshot->metadata,
+            'cfb_elo_input_capture' => app(CfbEloInputCapture::class)->metadata($owner)]]);
         if (! data_get($release->configuration, 'inputs.sample_aware_context', false)) {
             return $snapshot;
         }
@@ -61,7 +146,7 @@ class CfbInputSnapshotBuilder extends FootballInputSnapshotBuilder
             }
             if ($inputs['require_versioned_elo']) {
                 $elo = app(CfbPointInTimeElo::class)->forTeam($inputs[$side]['team_id'], (int) $event->season,
-                    $snapshot->capturedAt, $snapshot->cutoffAt, (float) data_get($release->configuration, 'elo.default', 1500));
+                    $snapshot->capturedAt, $snapshot->cutoffAt, (float) data_get($release->configuration, 'elo.default', 1500), $owner);
                 $inputs[$side]['elo'] = $elo['rating'];
                 $inputs[$side]['elo_evidence'] = $elo['evidence'];
                 $sourceTimestamps[$side.'_elo'] = $elo['evidence']['observed_at'];
@@ -80,6 +165,9 @@ class CfbInputSnapshotBuilder extends FootballInputSnapshotBuilder
                     $snapshot->capturedAt, $snapshot->cutoffAt);
                 $sourceTimestamps[$side.'_quarterback_replacement'] = $inputs[$side]['quarterback_replacement']['source_available_at'] ?? null;
             }
+            $sourceTimestamps[$side.'_quarterback_history'] = $inputs[$side]['availability']['history_record_updated_at'] ?? null;
+            $sourceTimestamps[$side.'_availability_injury_records'] = $inputs[$side]['availability']['injury_records_updated_at'] ?? null;
+            $sourceTimestamps[$side.'_availability_injury_source'] = $inputs[$side]['availability']['injury_source_updated_at'] ?? null;
             $prior = TeamMetric::where('team_id', $inputs[$side]['team_id'])
                 ->where('season', $event->season - 1)
                 ->where('updated_at', '<=', $snapshot->capturedAt)
@@ -181,15 +269,13 @@ class CfbInputSnapshotBuilder extends FootballInputSnapshotBuilder
                 $sourceTimestamps['signal_'.$key] = $quote?->created_at?->toIso8601String();
             }
             $sourceTimestamps['signal_weather'] = $weather?->updated_at?->toIso8601String();
-            $evidenceKey = 'cfb:football-signal-evidence:'.app(CanonicalPayloadHasher::class)->hash($release->configuration).':'.$release->semanticVersion;
-            $evidence = Cache::get($evidenceKey);
-            if (! is_array($evidence) || ! isset($evidence['as_of'])
-                || CarbonImmutable::parse($evidence['as_of'])->gt($snapshot->capturedAt)) {
-                $evidence = app(CfbFootballSignalEvidence::class)->build($snapshot->capturedAt, $release->configuration);
-                Cache::put($evidenceKey, $evidence, 900);
+            $evidence = $stagedSignals;
+            if (! is_array($evidence) || (isset($evidence['as_of']) && CarbonImmutable::parse($evidence['as_of'])->gt($snapshot->capturedAt))) {
+                throw new EloAdmissionRefused('cfb_staged_signal_evidence_unavailable_at_capture', [], []);
             }
             $inputs['football_signal_evidence'] = $evidence;
-            $sourceTimestamps['football_signal_evidence'] = $inputs['football_signal_evidence']['latest_source_observed_at'];
+            $sourceTimestamps['football_signal_evidence'] = $inputs['football_signal_evidence']['latest_source_observed_at'] ?? null;
+            $sourceTimestamps['football_signal_artifact'] = data_get($evidence, 'frozen_artifact.available_at');
         }
 
         if (data_get($release->configuration, 'candidate_suite.enabled', false)) {
@@ -201,12 +287,28 @@ class CfbInputSnapshotBuilder extends FootballInputSnapshotBuilder
             $sourceTimestamps['candidate_market'] = $snapshot->capturedAt->toIso8601String();
         }
 
+        return new EventInputSnapshotData(
+            schemaVersion: $snapshot->schemaVersion, inputs: $inputs,
+            capturedAt: $snapshot->capturedAt, cutoffAt: $snapshot->cutoffAt,
+            latestSourceAvailableAt: collect($sourceTimestamps)->filter()->map(fn ($date) => CarbonImmutable::parse($date))->max() ?? $snapshot->latestSourceAvailableAt,
+            sourceTimestamps: $sourceTimestamps,
+            pregameSafetyStatus: $snapshot->pregameSafetyStatus, metadata: [...$snapshot->metadata, 'cfb_elo_input_capture' => app(CfbEloInputCapture::class)->metadata($owner)],
+        );
+    }
+
+    private function finishScoring($game, EventInputSnapshotData $snapshot, CalculationReleaseData $release): EventInputSnapshotData
+    {
+        if (empty($release->configuration['scoring_challenger']['artifact_id'])) {
+            return $snapshot;
+        }
+        $inputs = $snapshot->inputs;
+        $sourceTimestamps = $snapshot->sourceTimestamps;
         if (! empty($release->configuration['scoring_challenger']['artifact_id'])) {
             $playHistoryHeld = collect(['home', 'away'])->contains(fn ($side) => data_get($inputs, $side.'.historical_play_quality.state') === 'incomplete');
             $inputs['scoring_challenger'] = $playHistoryHeld
                 ? ['state' => 'unavailable', 'reason' => 'incomplete_historical_play_evidence', 'promoted' => false]
                 : app(CfbScoringChallenger::class)->capture(
-                    $event->cfbGame, $snapshot, $inputs, $release->configuration['scoring_challenger']);
+                    $game, $snapshot, $inputs, $release->configuration['scoring_challenger']);
             $sourceTimestamps['scoring_artifact'] = $inputs['scoring_challenger']['artifact_available_at'] ?? null;
         }
 
@@ -214,8 +316,7 @@ class CfbInputSnapshotBuilder extends FootballInputSnapshotBuilder
             schemaVersion: $snapshot->schemaVersion, inputs: $inputs,
             capturedAt: $snapshot->capturedAt, cutoffAt: $snapshot->cutoffAt,
             latestSourceAvailableAt: collect($sourceTimestamps)->filter()->map(fn ($date) => CarbonImmutable::parse($date))->max() ?? $snapshot->latestSourceAvailableAt,
-            sourceTimestamps: $sourceTimestamps,
-            pregameSafetyStatus: $snapshot->pregameSafetyStatus, metadata: $snapshot->metadata,
+            sourceTimestamps: $sourceTimestamps, pregameSafetyStatus: $snapshot->pregameSafetyStatus, metadata: $snapshot->metadata,
         );
     }
 

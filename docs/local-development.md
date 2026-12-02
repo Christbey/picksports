@@ -18,7 +18,7 @@ Verify `php -v`, `composer --version`, and `node --version`. The helper `bash sc
    ```bash
    mkdir -p bootstrap/cache storage/framework/cache storage/framework/sessions storage/framework/testing storage/framework/views storage/logs
    ```
-2. Install dependencies with `composer install` and `npm ci`. Composer hooks run package discovery and may install optional ML packages if their runtime is available.
+2. Install dependencies with `composer install` and `npm ci`. Composer hooks run package discovery; they do not install or mutate an ML runtime. Optional ML development setup is explicit and separate from Composer, and enabled production runtimes require the [runtime contract](operations/python-ci-runtime.md).
 3. Set local `APP_URL`, database, cache, session, and queue values. The example uses database-backed cache, sessions, and queues, whose tables are installed by migrations. Confirm no production connection or inherited `DB_URL` is active. See [database access](operations/database-access.md).
 4. For a new local environment, run `php artisan key:generate` once. Create `database/database.sqlite` if using SQLite and the file is absent.
 5. Run `php artisan migrate` against the verified local database.

@@ -6,7 +6,6 @@ use App\Actions\WCBB\GeneratePrediction;
 use App\Application\Predictions\Data\CalculationReleaseData;
 use App\Application\Predictions\Data\EventInputSnapshotData;
 use App\Exceptions\Predictions\PredictionLifecycleException;
-use App\Exceptions\Predictions\WcbbUnusableMetricsException;
 use App\Models\SportEvent;
 use App\Models\WCBB\Game;
 use App\Models\WCBB\PlayerInjury;
@@ -14,11 +13,14 @@ use App\Models\WCBB\TeamMetric;
 use App\Services\Predictions\Basketball\BasketballInputSnapshotBuilder;
 use App\Services\Predictions\Basketball\CollegeBasketballPregameEligibility;
 use App\Services\Predictions\EstablishedModelTransport;
+use App\Services\WCBB\WcbbMetricSourceEvidence;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 
 class WcbbInputSnapshotBuilder extends BasketballInputSnapshotBuilder
 {
+    private ?WcbbMetricSourceEvidence $metricEvidence = null;
+
     public function build(SportEvent $event, CalculationReleaseData $release): EventInputSnapshotData
     {
         $game = $event->wcbbGame()->with(['homeTeam', 'awayTeam'])->first();
@@ -32,17 +34,35 @@ class WcbbInputSnapshotBuilder extends BasketballInputSnapshotBuilder
             throw new PredictionLifecycleException('WCBB canonical kickoff and neutral-site identity must match the linked game.');
         }
 
-        return app(EstablishedModelTransport::class)->capture(
-            parent::build($event, $release), $release, 'wcbb', WcbbFullModelReleaseDefinition::INPUT_SCHEMA_VERSION,
-            WcbbFullModelReleaseDefinition::FORECAST_SOURCE, WcbbFullModelReleaseDefinition::configurationKeys(),
-            function () use ($game): ?array {
-                if (app(GeneratePrediction::class)->metricInputHolds($game) !== []) {
-                    throw new WcbbUnusableMetricsException('WCBB pregame forecast held: unusable efficiency or tempo inputs.');
-                }
-
-                return app(GeneratePrediction::class)->preview($game);
-            },
+        $strict = app(WcbbTeamMetricPolicy::class)->strictRelease($release);
+        $evidence = new WcbbMetricSourceEvidence;
+        app(EstablishedModelTransport::class)->usingConfiguration(
+            (array) data_get($release->configuration, 'forecast.configuration', []),
+            fn () => $evidence->prime(collect([$game]), now()->toImmutable()),
         );
+        $previous = $this->metricEvidence;
+        $this->metricEvidence = $evidence;
+        try {
+            $snapshot = parent::build($event, $release);
+            app(WcbbTeamMetricPolicy::class)->assertSnapshot($snapshot->inputs,
+                (bool) data_get($release->configuration, 'inputs.use_previous_season_metrics_fallback', false),
+                $strict);
+
+            return app(EstablishedModelTransport::class)->capture(
+                $snapshot, $release, 'wcbb', WcbbFullModelReleaseDefinition::INPUT_SCHEMA_VERSION,
+                WcbbFullModelReleaseDefinition::FORECAST_SOURCE, WcbbFullModelReleaseDefinition::configurationKeys(),
+                function () use ($game, $strict, $evidence): ?array {
+                    $generator = app(GeneratePrediction::class);
+
+                    return $generator->usingSourceEvidence($evidence, fn () => $generator->usingSeasonMetricPolicy(
+                        $strict,
+                        fn () => $generator->preview($game),
+                    ));
+                },
+            );
+        } finally {
+            $this->metricEvidence = $previous;
+        }
     }
 
     protected function metricFor(
@@ -52,19 +72,43 @@ class WcbbInputSnapshotBuilder extends BasketballInputSnapshotBuilder
         CarbonImmutable $cutoffAt,
         CalculationReleaseData $release,
     ): ?Model {
-        if (data_get($release->configuration, 'inputs.recover_invalid_team_metrics') !== true) {
-            return parent::metricFor($game, $team, $capturedAt, $cutoffAt, $release);
+        $generator = app(GeneratePrediction::class);
+        $evidence = $this->metricEvidence ?? new WcbbMetricSourceEvidence;
+        $strict = app(WcbbTeamMetricPolicy::class)->strictRelease($release);
+        if ($strict) {
+            $metric = app(EstablishedModelTransport::class)->usingConfiguration(
+                (array) data_get($release->configuration, 'forecast.configuration', []),
+                fn () => $generator->usingSourceEvidence($evidence, fn () => $generator->strictMetricForGameSeason(
+                    (int) $team->getKey(), (int) $game->season, $capturedAt,
+                    $capturedAt->min($cutoffAt)->toDateString(),
+                )),
+            );
+        } elseif (data_get($release->configuration, 'inputs.recover_invalid_team_metrics') === true) {
+            $metric = app(EstablishedModelTransport::class)->usingConfiguration(
+                (array) data_get($release->configuration, 'forecast.configuration', []),
+                fn () => $generator->usingSourceEvidence($evidence, fn () => $generator->metricWithPreviousSeasonFallback(
+                    (int) $team->getKey(), (int) $game->season, $capturedAt, $game->game_date->toDateString(),
+                )),
+            );
+        } else {
+            $metric = parent::metricFor($game, $team, $capturedAt, $cutoffAt, $release);
+        }
+        if ($metric !== null) {
+            app(WcbbTeamMetricPolicy::class)->assertMetrics($metric->getAttributes(),
+                (int) $team->getKey() === (int) $game->home_team_id ? 'home' : 'away');
         }
 
-        return app(EstablishedModelTransport::class)->usingConfiguration(
-            (array) data_get($release->configuration, 'forecast.configuration', []),
-            fn () => app(GeneratePrediction::class)->metricWithPreviousSeasonFallback(
-                (int) $team->getKey(),
-                (int) $game->season,
-                $capturedAt,
-                $game->game_date->toDateString(),
-            ),
-        );
+        return $metric;
+    }
+
+    protected function additionalInputs(
+        SportEvent $event,
+        Model $game,
+        CarbonImmutable $capturedAt,
+        CarbonImmutable $cutoffAt,
+        CalculationReleaseData $release,
+    ): array {
+        return ['pregame_market' => app(WcbbPregameSpread::class)->capture($game, $capturedAt, $cutoffAt)];
     }
 
     protected function sport(): string

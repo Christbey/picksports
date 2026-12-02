@@ -5,6 +5,7 @@ namespace App\Actions\CFB;
 use App\Actions\Sports\Concerns\CalculatesGridironTeamMetrics;
 use App\Actions\Sports\Concerns\CalculatesTeamTrueEpaFromPlays;
 use App\Concerns\FiltersTeamGames;
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\CFB\EloRating;
 use App\Models\CFB\FpiRating;
 use App\Models\CFB\Game;
@@ -13,11 +14,21 @@ use App\Models\CFB\Team;
 use App\Models\CFB\TeamMetric;
 use App\Models\CFB\TeamStat;
 use App\Models\CfbdTeamMapping;
+use App\Services\CFB\Elo\CfbEloContextResolver;
+use App\Services\CFB\Elo\CfbEloExecutionProfile;
+use App\Services\CFB\Elo\CfbEloPersistenceBatch;
+use App\Services\CFB\Elo\CfbEloReceipt;
+use App\Services\CFB\Elo\CfbEloRuntimeConfiguration;
+use App\Services\CFB\Elo\CfbMetricSourceReads;
+use App\Services\CFB\Elo\EloRebuildService;
 use App\Services\CFB\PlayerAvailabilityImpactService;
 use App\Services\CollegeFootballData\CollegeFootballDataService;
 use App\Support\CfbSeasonAffiliationResolver;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Client\RequestException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class CalculateTeamMetrics
@@ -41,6 +52,18 @@ class CalculateTeamMetrics
 
     private array $providerFailures = [];
 
+    private array $providerRowsCache = [];
+
+    private ?CfbEloPersistenceBatch $metricBatch = null;
+
+    private ?CfbMetricSourceReads $metricSourceReads = null;
+
+    private ?Collection $metricWorldTeams = null;
+
+    private ?Collection $metricHistory = null;
+
+    private ?CfbEloExecutionProfile $metricExecutionProfile = null;
+
     /**
      * @var array<string, int>|null
      */
@@ -54,10 +77,15 @@ class CalculateTeamMetrics
 
     public function refreshExternalMetrics(Team $team, int $season): ?TeamMetric
     {
+        return $this->writeMetric($team, $season, fn (Team $current) => $this->refreshStoredExternalMetric($current, $season), existingOnly: true);
+    }
+
+    private function refreshStoredExternalMetric(Team $team, int $season): ?TeamMetric
+    {
         if (! $this->seasonAffiliationResolver->isFbs($team, $season)) {
             return null;
         }
-        $metric = TeamMetric::query()->where('team_id', $team->id)->where('season', $season)->first();
+        $metric = TeamMetric::query()->where('team_id', $team->id)->where('season', $season)->lockForUpdate()->first();
         if (! $metric) {
             return null;
         }
@@ -66,16 +94,21 @@ class CalculateTeamMetrics
         $advanced = $this->advancedStatsForTeam($team, $season);
         $payload = $advanced['payload'];
         unset($advanced['payload']);
-        $metric->fill([...$advanced,
+        $this->metricBatch->save($metric, [...$advanced,
             'cfbd_wepa_offense' => $wepa['offense'], 'cfbd_wepa_defense' => $wepa['defense'],
             'cfbd_wepa_net' => $wepa['net'], 'cfbd_wepa_payload' => $wepa['payload'],
             'cfbd_advanced_payload' => $payload,
-        ])->save();
+        ]);
 
         return $metric;
     }
 
     public function execute(Team $team, int $season): ?TeamMetric
+    {
+        return $this->writeMetric($team, $season, fn (Team $current) => $this->calculateMetric($current, $season));
+    }
+
+    private function calculateMetric(Team $team, int $season): ?TeamMetric
     {
         if (! $this->seasonAffiliationResolver->isFbs($team, $season)) {
             return null;
@@ -233,6 +266,100 @@ class CalculateTeamMetrics
         ]);
     }
 
+    /** Acquire external inputs before entering the existing CFB release and source-world fence. */
+    private function writeMetric(Team $team, int $season, \Closure $operation, bool $existingOnly = false): ?TeamMetric
+    {
+        $connection = DB::connection();
+        $pdo = $connection->getPdo();
+        $configuration = CfbEloRuntimeConfiguration::capture();
+        $context = app(CfbEloContextResolver::class)->resolve();
+        if (! $team->exists || $team->getConnection() !== $connection || $team->getTable() !== 'cfb_teams'
+            || $team->getKeyName() !== 'id' || ! is_int($team->getKey()) || $team->getKey() < 1) {
+            throw new EloAdmissionRefused('cfb_metric_team_target_invalid', [], []);
+        }
+        $current = Team::query()->findOrFail($team->getKey());
+        $preimage = $current->getAttributes();
+        if (! $this->seasonAffiliationResolver->isFbs($current, $season)
+            || ($existingOnly && ! TeamMetric::query()->where('team_id', $current->id)->where('season', $season)->exists())) {
+            return null;
+        }
+        $this->wepaForTeam($current, $season);
+        $this->advancedStatsForTeam($current, $season);
+        $configuration->assertUnchanged();
+        if (DB::connection() !== $connection || $connection->getRawPdo() !== $pdo
+            || $connection->transactionLevel() !== 0 || $pdo->inTransaction()) {
+            throw new EloAdmissionRefused('cfb_metric_acquisition_store_changed', [], []);
+        }
+        $service = app(EloRebuildService::class)->withExecutionProfile(
+            $context?->profile ?? CfbEloExecutionProfile::source147(), $context?->expectation->toArray());
+
+        $sourceReads = new CfbMetricSourceReads;
+
+        return $service->withMetricSources(function (array $world) use ($current, $season, $preimage, $operation, $configuration, $sourceReads): ?TeamMetric {
+            $configuration->assertUnchanged();
+            $locked = $world['teams']->get($current->id);
+            if ($locked === null || $locked->getAttributes() !== $preimage) {
+                throw new EloAdmissionRefused('cfb_metric_team_changed_during_acquisition', [], []);
+            }
+            if (! $this->seasonAffiliationResolver->isFbs($locked, $season)) {
+                throw new EloAdmissionRefused('cfb_metric_membership_changed_during_acquisition', [], []);
+            }
+            // Recompute local derivations and mapping decisions inside the fence, from cached raw responses.
+            unset($this->seasonWepaIndex[$season], $this->seasonAdvancedStatsIndex[$season], $this->seasonBasicStatsIndex[$season]);
+            $this->cfbdMappingIndex = null;
+            $prior = [$this->metricBatch, $this->metricWorldTeams, $this->metricHistory, $this->metricExecutionProfile, $this->metricSourceReads];
+            $this->metricSourceReads = $sourceReads;
+            $this->metricBatch = $world['persistence'];
+            $this->metricWorldTeams = $world['teams'];
+            $this->metricHistory = $world['history'];
+            $this->metricExecutionProfile = $world['profile'];
+            try {
+                $result = $season >= (int) now()->format('Y') && (bool) config('cfb.predictions.player_availability.enabled', true)
+                    ? $this->playerAvailabilityImpactService->withCurrentSources($sourceReads, fn () => $operation($locked))
+                    : $operation($locked);
+                $this->metricBatch->verify();
+                $this->metricSourceReads->verify();
+
+                return $result;
+            } finally {
+                [$this->metricBatch, $this->metricWorldTeams, $this->metricHistory, $this->metricExecutionProfile, $this->metricSourceReads] = $prior;
+            }
+        }, verifySources: fn () => $sourceReads->verify());
+    }
+
+    protected function getCompletedGamesForTeam(Model $team, int $season, string $sport, int|string|null $seasonType = null): Collection
+    {
+        $types = $seasonType === null ? $this->resolveAnalyticsSeasonTypeCandidates('cfb') : $this->resolveSeasonTypeCandidates('cfb', $seasonType);
+        $games = Game::query()->where('season', $season)->where('status', config('cfb.statuses.final'))
+            ->when($types !== [], fn ($query) => $query->whereIn('season_type', $types))
+            ->where(fn ($query) => $query->where('home_team_id', $team->id)->orWhere('away_team_id', $team->id))
+            ->orderBy('id')->lockForUpdate()->get();
+        $stats = $this->readMetricSources(TeamStat::query()->whereIn('game_id', $games->pluck('id'))
+            ->orderBy('id')->lockForUpdate())->groupBy('game_id');
+        foreach ($games as $game) {
+            $game->setRelation('teamStats', $stats->get($game->id, new Collection));
+            $game->setRelation('homeTeam', $this->metricWorldTeams?->get($game->home_team_id));
+            $game->setRelation('awayTeam', $this->metricWorldTeams?->get($game->away_team_id));
+            if ($this->metricExecutionProfile?->modelVersion === CfbEloExecutionProfile::prospectiveFinalRecovery()->modelVersion
+                && $game->homeTeam && $game->awayTeam
+                && $this->seasonAffiliationResolver->isFbs($game->homeTeam, $season)
+                && $this->seasonAffiliationResolver->isFbs($game->awayTeam, $season)
+                && $this->metricHistory?->where('game_id', $game->id)->count() !== 2) {
+                throw new EloAdmissionRefused('cfb_metric_unapplied_result_requires_elo_update', [], []);
+            }
+        }
+
+        return $games;
+    }
+
+    protected function loadPerGameEloRatings(Collection $games, Model $team): array
+    {
+        return EloRating::query()->whereIn('game_id', $games->pluck('id'))->where('team_id', '!=', $team->id)
+            ->orderBy('id')->lockForUpdate()->get()->mapWithKeys(fn ($row) => [
+                $row->game_id.'-'.$row->team_id => (float) $row->elo_rating - (float) $row->elo_change,
+            ])->all();
+    }
+
     public function executeForAllTeams(int $season): int
     {
         $this->purgeNonFbsMetrics($season);
@@ -252,32 +379,39 @@ class CalculateTeamMetrics
 
     public function purgeNonFbsMetrics(int $season): int
     {
-        $nonFbsIds = Team::query()
-            ->get()
-            ->filter(function (Team $team) use ($season): bool {
+        $context = app(CfbEloContextResolver::class)->resolve();
+        $service = app(EloRebuildService::class)->withExecutionProfile(
+            $context?->profile ?? CfbEloExecutionProfile::source147(), $context?->expectation->toArray());
+
+        return $service->withMetricSources(function (array $world) use ($season): int {
+            $ids = $world['teams']->filter(function (Team $team) use ($season): bool {
                 $attributes = $this->seasonAffiliationResolver->attributesForSeason($team, $season);
 
                 return in_array($attributes['subdivision'], ['FCS', 'NON_FBS'], true);
-            })
-            ->pluck('id');
+            })->keys()->all();
+            if ($ids === []) {
+                return 0;
+            }
+            $query = $world['connection']->table('cfb_team_metrics')->where('season', $season)->whereIn('team_id', $ids);
+            $selected = (clone $query)->orderBy('id')->lockForUpdate()->limit(10001)->pluck('id');
+            if ($selected->count() > 10000) {
+                throw new EloAdmissionRefused('cfb_metric_cleanup_budget', [], []);
+            }
+            $deleted = (clone $query)->delete();
+            if ($deleted !== $selected->count() || (clone $query)->exists()) {
+                throw new EloAdmissionRefused('cfb_metric_cleanup_acknowledgement_failed', [], []);
+            }
 
-        if ($nonFbsIds->isEmpty()) {
-            return 0;
-        }
-
-        return TeamMetric::query()
-            ->where('season', $season)
-            ->whereIn('team_id', $nonFbsIds)
-            ->delete();
+            return $deleted;
+        });
     }
 
     protected function latestFpiForTeam(Team $team, int $season): ?float
     {
-        $rating = FpiRating::query()
+        $rating = $this->readMetricSources(FpiRating::query()
             ->where('team_id', $team->id)
             ->where('season', $season)
-            ->orderByDesc('week')
-            ->first();
+            ->orderByDesc('week')->orderByDesc('id')->sharedLock()->limit(1))->first();
 
         $value = data_get($rating, 'fpi');
 
@@ -354,15 +488,14 @@ class CalculateTeamMetrics
      */
     protected function persistMetric(Team $team, int $season, array $attributes): TeamMetric
     {
-        return TeamMetric::updateOrCreate(
-            [
-                'team_id' => $team->id,
-                'season' => $season,
-            ],
-            array_merge($attributes, [
-                'calculation_date' => now()->toDateString(),
-            ])
-        );
+        if ($this->metricBatch === null) {
+            throw new EloAdmissionRefused('cfb_metric_requires_owned_writer', [], []);
+        }
+        $row = TeamMetric::query()->where('team_id', $team->id)->where('season', $season)->lockForUpdate()->first() ?? new TeamMetric;
+        $this->metricBatch->save($row, [...$attributes, 'team_id' => $team->id, 'season' => $season,
+            'calculation_date' => now()->toDateString()]);
+
+        return $row;
     }
 
     protected function playerAvailabilityAdjustedTeamRating(Team $team, int $season): ?float
@@ -636,8 +769,6 @@ class CalculateTeamMetrics
                 continue;
             }
 
-            $team->forceFill(['cfbd_team_id' => $cfbdTeamId])->saveQuietly();
-
             return $cfbdTeamId;
         }
 
@@ -700,6 +831,19 @@ class CalculateTeamMetrics
     }
 
     private function providerRows(string $source, int $season): array
+    {
+        $key = $source.':'.$season;
+        if (array_key_exists($key, $this->providerRowsCache)) {
+            return $this->providerRowsCache[$key];
+        }
+        if (DB::connection()->transactionLevel() !== 0 || DB::connection()->getPdo()->inTransaction()) {
+            throw new EloAdmissionRefused('cfb_metric_provider_input_not_acquired_before_writer', [], []);
+        }
+
+        return $this->providerRowsCache[$key] = $this->fetchProviderRows($source, $season);
+    }
+
+    private function fetchProviderRows(string $source, int $season): array
     {
         $key = $source.':'.$season;
         if (isset($this->providerFailures[$key])) {
@@ -788,11 +932,12 @@ class CalculateTeamMetrics
 
     private function observedSackRate(Team $team, int $season): array
     {
-        $stats = TeamStat::query()->where('team_id', $team->id)
-            ->whereHas('game', fn ($query) => $query->where('season', $season)->where('status', 'STATUS_FINAL'))
-            ->get();
-        $games = Game::query()->where('season', $season)->where('status', 'STATUS_FINAL')
-            ->where(fn ($query) => $query->where('home_team_id', $team->id)->orWhere('away_team_id', $team->id))->count();
+        $gameIds = Game::query()->where('season', $season)->where('status', 'STATUS_FINAL')
+            ->where(fn ($query) => $query->where('home_team_id', $team->id)->orWhere('away_team_id', $team->id))
+            ->orderBy('id')->lockForUpdate()->pluck('id');
+        $stats = $this->readMetricSources(TeamStat::query()->where('team_id', $team->id)->whereIn('game_id', $gameIds)
+            ->orderBy('id')->lockForUpdate());
+        $games = $gameIds->count();
         $complete = $games > 0 && $stats->count() === $games && $stats->every(fn ($stat) => is_numeric($stat->sacks_allowed)
             && is_numeric($stat->passing_attempts) && $stat->sacks_allowed >= 0 && $stat->passing_attempts >= 0);
         $sacks = $complete ? (float) $stats->sum('sacks_allowed') : null;
@@ -814,8 +959,8 @@ class CalculateTeamMetrics
             return $this->cfbdMappingIndex;
         }
 
-        $this->cfbdMappingIndex = CfbdTeamMapping::query()
-            ->get(['espn_team_name', 'cfbd_team_name', 'alternate_names', 'cfbd_team_id'])
+        $this->cfbdMappingIndex = $this->readMetricSources(CfbdTeamMapping::query()->orderBy('id')->sharedLock()
+            ->select(['espn_team_name', 'cfbd_team_name', 'alternate_names', 'cfbd_team_id']))
             ->mapWithKeys(function (CfbdTeamMapping $mapping): array {
                 $names = array_filter([$mapping->espn_team_name, $mapping->cfbd_team_name, ...(array) $mapping->alternate_names], 'is_string');
 
@@ -947,6 +1092,28 @@ class CalculateTeamMetrics
         return $weight > 0 ? max(-1.0, min(1.0, $score / $weight)) : null;
     }
 
+    /** Historical metric input only; stored model identity does not confer current release authority. */
+    private function historicalConsensusElo(Team $team, int $season): mixed
+    {
+        $query = EloRating::query()->where('cfb_elo_ratings.team_id', $team->id)
+            ->where('cfb_elo_ratings.season', $season)
+            ->join('cfb_games', 'cfb_games.id', '=', 'cfb_elo_ratings.game_id')
+            ->orderByDesc('cfb_games.game_date')->orderByDesc('cfb_games.game_time')->orderByDesc('cfb_games.id')->lockForUpdate();
+        $profile = CfbEloExecutionProfile::prospectiveFinalRecovery();
+        if (! (clone $query)->where('cfb_elo_ratings.model_version', $profile->modelVersion)->exists()) {
+            // Preserve the original literal historical query when there is no prospective cohort.
+            return (clone $query)->where('cfb_elo_ratings.model_version', CalculateElo::MODEL_VERSION)
+                ->value('cfb_elo_ratings.elo_rating');
+        }
+        $latest = (clone $query)->first(['cfb_elo_ratings.*']);
+        if ($latest === null || $latest->model_version !== $profile->modelVersion) {
+            throw new EloAdmissionRefused('cfb_metric_historical_elo_profile_conflict', [], []);
+        }
+        app(CfbEloReceipt::class)->withExecutionProfile($profile)->requireHistory($latest->getAttributes());
+
+        return $latest->elo_rating;
+    }
+
     /**
      * @param  array<string, mixed>  $ratings
      * @return array{rating:?float,sources:array<string,array{value:float,weight:float}>}
@@ -958,11 +1125,7 @@ class CalculateTeamMetrics
         $defaultElo = (float) config('cfb.elo.default_rating', 1500);
 
         $elo = $season < (int) now()->format('Y')
-            ? EloRating::query()->where('team_id', $team->id)->where('cfb_elo_ratings.season', $season)
-                ->where('model_version', CalculateElo::MODEL_VERSION)
-                ->join('cfb_games', 'cfb_games.id', '=', 'cfb_elo_ratings.game_id')
-                ->orderByDesc('cfb_games.game_date')->orderByDesc('cfb_games.game_time')->orderByDesc('cfb_games.id')
-                ->value('cfb_elo_ratings.elo_rating')
+            ? $this->historicalConsensusElo($team, $season)
             : ($team->elo_rating ?? $defaultElo);
 
         $sourceValues = [
@@ -1146,7 +1309,7 @@ class CalculateTeamMetrics
 
         return EloRating::query()
             ->whereIn('game_id', $games->pluck('id'))
-            ->get()
+            ->orderBy('id')->lockForUpdate()->get()
             ->mapWithKeys(function ($record): array {
                 $preGameElo = $record->elo_before !== null ? (float) $record->elo_before : (float) $record->elo_rating - (float) $record->elo_change;
 
@@ -1299,5 +1462,29 @@ class CalculateTeamMetrics
     protected function conferenceForSeason(Team $team, int $season): ?string
     {
         return $this->seasonAffiliationResolver->attributesForSeason($team, $season)['conference'];
+    }
+
+    protected function readInjuryMetricRows(\Illuminate\Database\Query\Builder $query): \Illuminate\Support\Collection
+    {
+        $query->orderBy('id')->select(['player_id', 'status']);
+
+        return $this->metricSourceReads?->readRaw($query) ?? $query->get();
+    }
+
+    private function readMetricSources(Builder $query): Collection
+    {
+        return $this->metricSourceReads?->read($query) ?? $query->get();
+    }
+
+    protected function readTeamTrueEpaRows(Builder $query): \Illuminate\Support\Collection
+    {
+        return $this->readMetricSources($query);
+    }
+
+    protected function requiresCurrentTeamTrueEpaRead(): bool
+    {
+        // Recovery-origin provenance can establish an older RR snapshot before
+        // the source-world locks. Derive EPA from the current locked Play rows.
+        return true;
     }
 }

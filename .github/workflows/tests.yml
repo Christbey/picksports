@@ -21,16 +21,382 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+permissions:
+  contents: read
+
 jobs:
-  standalone-frontend:
+  inventory-provenance:
+    name: Review inventory provenance
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest discover -s tests/scripts -p 'test_*.py'
+      - run: python3 scripts/test_ml_runtime_contract.py
+      - run: python3 -B scripts/test_ml_release_provenance.py
+      - run: python3 -B scripts/test_ml_owned_prefix.py
+
+  mysql-integration:
+    name: MySQL 8.4 integrity and concurrency lane ${{ matrix.lane }}/13
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          # Keep the 17 schema-heavy snapshot cases with this shorter native lane.
+          - lane: 13
+            selection: >-
+              --testsuite="MySQL integration" tests/Integration/MySql/PredictionGeneratorSnapshotBoundaryTest.php tests/Integration/SQLite/RemoteTrainingApiTest.php tests/Integration/SQLite/NflTabularModelIntegrationTest.php tests/Integration/SQLite/NflNumericBundleExtractionCleanupTest.php tests/Integration/MySql/BillingAdmissionIdentityTest.php
+          - lane: 1
+            selection: >-
+              --testsuite="MySQL integration" tests/Integration/MySql/MlbArtifactCohortSerializationTest.php tests/Integration/MySql/CalculationRecoveryConcurrencyTest.php tests/Integration/MySql/MlbPeriodCaptureInstanceGuardTest.php tests/Integration/MySql/MlbObservedStartIntegrityTest.php tests/Integration/MySql/SettlementSnapshotTest.php tests/Integration/MySql/RestoredProductionMigrationUpgradeTest.php
+          - lane: 2
+            selection: >-
+              --testsuite="MySQL integration" tests/Integration/MySql/LegacyMlbSourcePredicateFenceTest.php tests/Integration/MySql/FpiSeasonAcquisitionConcurrencyTest.php tests/Integration/MySql/GenericShadowPersistenceNativeTest.php tests/Integration/MySql/NflUnknownKickoffSchemaTest.php tests/Integration/MySql/NativeCredentialEpochCurrentStateTest.php tests/Integration/MySql/MlbPeriodMaterializationLockOrderTest.php tests/Integration/MySql/SportEventIdentitySnapshotTest.php tests/Integration/MySql/TeamSeasonPhaseIntegrityTest.php tests/Integration/MySql/LegacySharedSourceAdmissionNativeTest.php tests/Integration/MySql/CalculationReleaseLockBoundaryTest.php tests/Integration/MySql/CalculationReleaseUtcStorageTest.php tests/Integration/MySql/CalculationReleaseUtcUpgradeTest.php
+          - lane: 3
+            selection: >-
+              --testsuite="MySQL integration" tests/Integration/MySql/EloTransitiveDependencySnapshotTest.php tests/Integration/MySql/FuturesSnapshotIndexRepairTest.php tests/Integration/MySql/ImmutableCoreCurrentStateTest.php tests/Integration/MySql/PasskeyCredentialSchemaTest.php tests/Integration/MySql/PlayIdentityConcurrencyTest.php tests/Integration/MySql/NativePushRegistrationSnapshotTest.php tests/Integration/MySql/StartingPitcherForecastCurrentStateTest.php tests/Feature/CBB/RosterObservationImmutabilityBoundaryTest.php tests/Integration/MySql/CfbGlobalSourceFenceTest.php tests/Integration/MySql/CfbCurrentReleaseNativeBoundaryTest.php tests/Integration/MySql/CfbFinalStartRecoveryContentionTest.php tests/Integration/MySql/CfbEloObservationReceiptUpgradeTest.php
+          - lane: 4
+            selection: >-
+              --testsuite="MySQL integration" tests/Integration/MySql/MlbExistingArtifactStorageTest.php tests/Integration/MySql/CbbCurrentEpaSourceTest.php tests/Integration/MySql/DatasetP2NativeBoundaryTest.php tests/Integration/MySql/AiDailyCommandAcknowledgementNativeTest.php tests/Integration/MySql/CfbSourceAssessmentSnapshotTest.php tests/Integration/MySql/PublicationEffectCurrentStateTest.php tests/Integration/MySql/SubmissionPageUrlCapacityTest.php tests/Integration/MySql/IndexAuditMetadataTest.php tests/Integration/MySql/AiTelemetryEngineBoundaryTest.php
+          - lane: 5
+            selection: >-
+              --testsuite="MySQL integration" tests/Integration/MySql/EloBaselineAdmissionSnapshotTest.php tests/Integration/MySql/BillingFinancialConcurrencyTest.php tests/Integration/MySql/FiniteTokenEpochTest.php tests/Integration/MySql/StripeWebhookSnapshotTest.php tests/Integration/MySql/WnbaEloPublicationSnapshotTest.php tests/Integration/MySql/LegacyEloRolloverMigrationUpgradeTest.php tests/Integration/MySql/EloSqlSessionClockAdmissionTest.php
+          - lane: 6
+            selection: >-
+              --testsuite="MySQL integration" tests/Integration/MySql/GroupMembershipAdmissionConcurrencyTest.php tests/Integration/MySql/DeveloperMeterPersistenceBoundaryTest.php tests/Integration/MySql/MlbTrainingCompletionConcurrencyTest.php tests/Integration/MySql/BillingRecoveryConcurrencyTest.php tests/Integration/MySql/GenericShadowCurrentClassificationTest.php tests/Integration/MySql/ApiIdempotencyConcurrencyTest.php tests/Integration/MySql/PlayerPropGradeSnapshotTest.php tests/Integration/MySql/BasketballLeaderboardPhaseIntegrityTest.php tests/Integration/MySql/CfbPipelineStageGenerationBoundaryTest.php tests/Integration/MySql/CfbKickoffObservationTest.php
+          - lane: 7
+            selection: >-
+              --testsuite="MySQL integration" tests/Integration/MySql/MlbExistingArtifactSelectionTest.php tests/Integration/MySql/CfbClosingEvidenceCurrentStateTest.php tests/Integration/MySql/MlbCompactMetadataCurrentStateTest.php tests/Integration/MySql/LegacyProbabilityPrecisionTest.php tests/Integration/MySql/BillingEffectiveEntitlementCurrentStateTest.php tests/Integration/MySql/PublicationSnapshotConcurrencyTest.php tests/Integration/MySql/CandidateCorrectionMigrationUpgradeTest.php
+          - lane: 8
+            selection: >-
+              --testsuite="MySQL integration" tests/Integration/MySql/ProviderRefreshConcurrencyTest.php tests/Integration/MySql/EloCoordinatedWriterConcurrencyTest.php tests/Integration/MySql/CfbGenericWindowRecoveryTest.php tests/Integration/MySql/MlbInferenceOutputCommitTest.php tests/Integration/MySql/MatchupPublicationSnapshotTest.php tests/Integration/MySql/MlbCandidateSettlementSnapshotTest.php tests/Integration/MySql/ResultCorrectionSnapshotTest.php tests/Integration/MySql/PublicationEffectUpgradeTest.php
+          - lane: 9
+            selection: >-
+              --testsuite="MySQL contracts" --shard=1/4
+          - lane: 10
+            selection: >-
+              --testsuite="MySQL contracts" --shard=2/4
+          - lane: 11
+            selection: >-
+              --testsuite="MySQL contracts" --shard=3/4
+          - lane: 12
+            selection: >-
+              --testsuite="MySQL contracts" --shard=4/4
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: picksports_test_readiness
+          MYSQL_USER: picksports_test
+          MYSQL_PASSWORD: testing-disposable
+          MYSQL_ROOT_PASSWORD: testing-root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: mysql
+      DB_URL: ''
+      DB_HOST: 127.0.0.1
+      DB_PORT: '3306'
+      DB_SOCKET: ''
+      DB_DATABASE: picksports_test_readiness
+      DB_USERNAME: picksports_test
+      DB_PASSWORD: testing-disposable
+      PICKSPORTS_TEST_MYSQL_DATABASE: picksports_test_readiness
+      PICKSPORTS_TEST_MYSQL_AUX_SCHEMA: picksports_test_readiness_ai_aux
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_mysql
+          tools: composer:v2
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
           cache: npm
+      - run: composer install --no-interaction --no-scripts --prefer-dist --optimize-autoloader
       - run: npm ci
+      - run: cp .env.example .env.testing
+      - run: mkdir -p bootstrap/cache storage/framework/{cache,sessions,testing,views} storage/logs
+      - run: php artisan key:generate --env=testing --no-interaction
+      - run: php artisan package:discover --ansi
+      - name: Prepare disposable transaction observation and explicit UTC defaults
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Scope: the per-job disposable MySQL service only.
+          docker exec -e MYSQL_PWD=testing-root '${{ job.services.mysql.id }}' \
+            mysql --user=root --batch --execute="
+            SELECT @@GLOBAL.time_zone AS fixture_previous_global_time_zone;
+            SET GLOBAL time_zone = '+00:00';
+            SELECT @@GLOBAL.time_zone AS fixture_required_global_time_zone;
+            SET GLOBAL lock_wait_timeout = 15;
+            SET GLOBAL log_bin_trust_function_creators = 1;
+            SELECT @@GLOBAL.log_bin_trust_function_creators AS fixture_trigger_creation_enabled;
+            SELECT @@GLOBAL.lock_wait_timeout AS fixture_metadata_lock_wait_timeout;
+            GRANT SELECT ON performance_schema.events_transactions_current TO 'picksports_test'@'%';
+            GRANT SELECT ON performance_schema.threads TO 'picksports_test'@'%';
+            UPDATE performance_schema.setup_instruments SET ENABLED='YES', TIMED='YES' WHERE NAME='transaction';
+            UPDATE performance_schema.setup_consumers SET ENABLED='YES' WHERE NAME='events_transactions_current';"
+          fixture_session_timezone="$(docker exec -e MYSQL_PWD=testing-disposable '${{ job.services.mysql.id }}' \
+            mysql --user=picksports_test --batch --skip-column-names --execute='SELECT @@SESSION.time_zone')"
+          test "$fixture_session_timezone" = '+00:00'
+          printf 'Fresh disposable app connection uses explicit %s\n' "$fixture_session_timezone"
+      - name: Provision only the declared lane-four auxiliary routing schema
+        if: matrix.lane == 4
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$APP_ENV" = testing
+          test "$DB_DATABASE" = picksports_test_readiness
+          test "$DB_USERNAME" = picksports_test
+          test "$PICKSPORTS_TEST_MYSQL_DATABASE" = picksports_test_readiness
+          test "$PICKSPORTS_TEST_MYSQL_AUX_SCHEMA" = picksports_test_readiness_ai_aux
+          # A fresh per-job owned service is mandatory; never reuse or drop an existing schema.
+          auxiliary_count="$(docker exec -e MYSQL_PWD=testing-root '${{ job.services.mysql.id }}' \
+            mysql --user=root --batch --skip-column-names --execute="SELECT COUNT(*) FROM information_schema.schemata WHERE schema_name = 'picksports_test_readiness_ai_aux'")"
+          test "$auxiliary_count" = 0
+          docker exec -e MYSQL_PWD=testing-root '${{ job.services.mysql.id }}' \
+            mysql --user=root --batch --execute="
+            CREATE DATABASE picksports_test_readiness_ai_aux;
+            GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP ON picksports_test_readiness_ai_aux.* TO 'picksports_test'@'%';"
+      - name: Build real main assets for native HTML response contracts
+        run: npm run build
+      - name: Record complete native discovery
+        if: matrix.lane == 1
+        run: |
+          mkdir -p storage/framework/testing/mysql-results
+          # Four existing SQLite-only storage/auxiliary fixtures remain in the default PHP suite.
+          # Save BOTH the original native catalog and the explicit engine-applicable profile.
+          php -d memory_limit=1536M vendor/bin/pest --configuration=phpunit.mysql.xml --list-tests-xml=storage/framework/testing/mysql-results/full-unfiltered.xml --do-not-cache-result
+          php -d memory_limit=1536M vendor/bin/pest --configuration=phpunit.mysql.xml --exclude-group=sqlite-engine-only-contract --list-tests-xml=storage/framework/testing/mysql-results/full.xml --do-not-cache-result
+          php -d memory_limit=1536M vendor/bin/pest --configuration=phpunit.mysql.xml --group=sqlite-engine-only-contract --list-tests-xml=storage/framework/testing/mysql-results/sqlite-only-contracts.xml --do-not-cache-result
+          python3 - <<'PYPROFILE'
+          import xml.etree.ElementTree as E
+          from pathlib import Path
+          d = Path('storage/framework/testing/mysql-results')
+          def ids(name):
+              values = [n.attrib['id'] for n in E.parse(d / name).getroot().iter() if n.tag.rsplit('}', 1)[-1] == 'testMethod']
+              assert len(values) == len(set(values))
+              return set(values)
+          whole, native, sqlite = ids('full-unfiltered.xml'), ids('full.xml'), ids('sqlite-only-contracts.xml')
+          expected = {"P\\Tests\\Feature\\AI\\AiGenerationRecorderIntegrityTest::__pest_evaluable_it_updates_the_supplied_generation_on_its_named_connection_without_changing_the_default_row#('complete')", 'P\\Tests\\Feature\\Predictions\\ReviewSpendAdmissionIntegrityTest::__pest_evaluable_it_bounds_an_invalid_stored_cost_scalar_before_transferring_a_usage_document', "P\\Tests\\Feature\\AI\\AiGenerationRecorderIntegrityTest::__pest_evaluable_it_updates_the_supplied_generation_on_its_named_connection_without_changing_the_default_row#('fail')", 'P\\Tests\\Feature\\Predictions\\ReviewSpendAdmissionIntegrityTest::__pest_evaluable_it_does_not_treat_invalid_historical_metadata_as_an_empty_valid_record'}
+          assert sqlite == expected and native == whole - expected
+          assert len(whole) == len(native) + len(expected)
+          print(f'Explicit engine profile: {len(native)} native-applicable; {len(expected)} SQLite-only contracts retained in default PHP full suite; unfiltered {len(whole)}.')
+          PYPROFILE
+      - name: Record native partition discovery
+        run: |
+          mkdir -p storage/framework/testing/mysql-results storage/framework/testing/mysql-preflight
+          php -d memory_limit=1536M vendor/bin/pest --configuration=phpunit.mysql.xml ${{ matrix.selection }} --exclude-group=mysql-schema-preflight --exclude-group=sqlite-engine-only-contract --list-tests-xml=storage/framework/testing/mysql-results/planned-${{ matrix.lane }}.xml --do-not-cache-result
+          php -d memory_limit=1536M vendor/bin/pest --configuration=phpunit.mysql.xml --group=mysql-schema-preflight --list-tests-xml=storage/framework/testing/mysql-preflight/full.xml --do-not-cache-result
+          cp storage/framework/testing/mysql-preflight/full.xml storage/framework/testing/mysql-preflight/planned-1.xml
+      - name: Fail fast on native migration installation with strict safety proof
+        env:
+          PICKSPORTS_PHP_CI_EVENTS: storage/framework/testing/mysql-preflight/events-1.jsonl
+        run: |
+          php -d memory_limit=1536M vendor/bin/pest --configuration=phpunit.mysql.xml --group=mysql-schema-preflight --bootstrap=scripts/php-ci-bootstrap.php --log-junit=storage/framework/testing/mysql-preflight/junit-1.xml --stop-on-error --stop-on-failure --fail-on-empty-test-suite --do-not-cache-result --compact
+          python3 scripts/verify-php-ci-results.py storage/framework/testing/mysql-preflight --shards=1
+      - name: Credit the repeated schema safety contract once in the global catalog
+        if: matrix.lane == 1
+        run: |
+          cp storage/framework/testing/mysql-preflight/planned-1.xml storage/framework/testing/mysql-results/planned-14.xml
+          cp storage/framework/testing/mysql-preflight/events-1.jsonl storage/framework/testing/mysql-results/events-14.jsonl
+          cp storage/framework/testing/mysql-preflight/junit-1.xml storage/framework/testing/mysql-results/junit-14.xml
+      - name: Disposable MySQL partition with incremental canonical evidence
+        env:
+          PICKSPORTS_PHP_CI_EVENTS: storage/framework/testing/mysql-results/events-${{ matrix.lane }}.jsonl
+        run: php -d memory_limit=1536M vendor/bin/pest --configuration=phpunit.mysql.xml ${{ matrix.selection }} --exclude-group=mysql-schema-preflight --exclude-group=sqlite-engine-only-contract --bootstrap=scripts/php-ci-bootstrap.php --log-junit=storage/framework/testing/mysql-results/junit-${{ matrix.lane }}.xml --log-events-text=storage/framework/testing/mysql-results/phpunit-events-${{ matrix.lane }}.txt --stop-on-error --stop-on-failure --do-not-cache-result --profile --display-skipped
+      - name: Upload native canonical results even after failure or timeout
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mysql-ci-results-${{ matrix.lane }}
+          path: storage/framework/testing/mysql-results/*
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain repeated schema-safety observations without extra unique credit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mysql-preflight-${{ matrix.lane }}
+          path: storage/framework/testing/mysql-preflight/*
+          if-no-files-found: error
+          retention-days: 7
+
+  mysql-ci:
+    name: MySQL integrity completeness
+    needs: [mysql-integration]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mysql-ci-results-*
+          path: mysql-ci-results
+          merge-multiple: true
+      - name: Verify all native contracts with one unique schema-preflight credit
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/verify-php-ci-results.py mysql-ci-results --shards=14 | tee -a "$GITHUB_STEP_SUMMARY"
+          test '${{ needs.mysql-integration.result }}' = 'success'
+
+  redis-pruning:
+    name: Redis queue pruning contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ':memory:'
+      DB_URL: ''
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: redis, pdo_sqlite
+          tools: composer:v2
+      - name: Install isolated fixture binaries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y redis-server
+          redis-server --version
+      - run: composer install --no-interaction --no-scripts --prefer-dist --optimize-autoloader
+      - run: cp .env.example .env
+      - run: mkdir -p bootstrap/cache storage/framework/{cache,sessions,testing,views} storage/logs
+      - run: php artisan key:generate --no-interaction
+      - run: php artisan package:discover --ansi
+      - name: Owned socket-only Redis fixture and real Lua contracts
+        run: python3 scripts/test-redis-pruning.py
+
+  browser-fixtures:
+    name: Chromium synthetic user flows
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ':memory:'
+      DB_URL: ''
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          tools: composer:v2
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: composer install --no-interaction --no-scripts --prefer-dist --optimize-autoloader
+      - run: npm ci
+      - run: cp .env.example .env
+      - run: mkdir -p bootstrap/cache storage/framework/{cache,sessions,testing,views} storage/logs
+      - run: php artisan key:generate --no-interaction
+      - run: php artisan package:discover --ansi
+      - run: npx playwright install --with-deps chromium
+      - id: fixture-build
+        run: npm run build
+      - name: Populated slate parity and settings interactions
+        run: npm run test:browser:ci
+      - name: Selected 320 CSS pixel, doubled-root-text and native keyboard controls
+        env:
+          REVIEW_A11Y_EVIDENCE_DIRECTORY: ${{ runner.temp }}/picksports-accessibility-profiles
+          REVIEW_A11Y_TRACE: ${{ runner.temp }}/picksports-accessibility-profiles/states.jsonl
+          REVIEW_A11Y_OUTCOMES: ${{ runner.temp }}/picksports-accessibility-profiles/outcomes.jsonl
+          REVIEW_BROWSER_NETWORK_TRACE: ${{ runner.temp }}/picksports-accessibility-profiles/network.jsonl
+        run: |
+          mkdir -m 700 -- "$REVIEW_A11Y_EVIDENCE_DIRECTORY"
+          npm run test:browser:production-accessibility
+      - name: Retain synthetic accessibility profile diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: accessibility-profile-diagnostics-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/picksports-accessibility-profiles/states.jsonl
+            ${{ runner.temp }}/picksports-accessibility-profiles/outcomes.jsonl
+            ${{ runner.temp }}/picksports-accessibility-profiles/network.jsonl
+            ${{ runner.temp }}/picksports-accessibility-profiles/failure-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Built Laravel sensitive CSP positives and blocked-script controls
+        if: ${{ !cancelled() && steps.fixture-build.outcome == 'success' }}
+        run: npm run test:browser:sensitive-csp
+      - name: Retain bounded synthetic CSP document evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sensitive-csp-built-documents-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/picksports-sensitive-csp-*/browser-results.json
+            ${{ runner.temp }}/picksports-sensitive-csp-*/capture.log
+            ${{ runner.temp }}/picksports-sensitive-csp-*/capture/documents.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  standalone-frontend:
+    runs-on: ubuntu-latest
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ':memory:'
+      DB_URL: ''
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          tools: composer:v2
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: composer install --no-interaction --no-scripts --prefer-dist --optimize-autoloader
+      - run: npm ci
+      - name: Generate Laravel route helpers for root component tests
+        run: |
+          cp .env.example .env
+          mkdir -p bootstrap/cache storage/framework/{cache,sessions,testing,views} storage/logs
+          php artisan key:generate --no-interaction
+          php artisan package:discover --ansi
+          php artisan wayfinder:generate --with-form
       - run: npm run frontend:typecheck
       - run: npm run frontend:build
       - run: node --experimental-strip-types --test tests/frontend/*.test.mjs
@@ -56,6 +422,7 @@ jobs:
           php-version: '8.5'
           tools: composer:v2
           coverage: none
+          ini-values: memory_limit=1536M, post_max_size=16M
 
       - name: Locate Composer cache
         id: composer-cache
@@ -105,17 +472,21 @@ jobs:
         run: php vendor/bin/pest --list-tests-xml=storage/framework/testing/full.xml
 
       - name: Record shard test discovery
-        run: php vendor/bin/pest --shard=${{ matrix.shard }}/4 --list-tests-xml=storage/framework/testing/planned-${{ matrix.shard }}.xml
+        run: php vendor/bin/pest --testsuite=Architecture,Unit,Feature --exclude-group=ci-isolated-interop --shard=${{ matrix.shard }}/4 --list-tests-xml=storage/framework/testing/planned-${{ matrix.shard }}.xml
 
       - name: Tests
-        run: composer test:ci -- --shard=${{ matrix.shard }}/4 --log-junit=storage/framework/testing/junit-${{ matrix.shard }}.xml --profile
+        env:
+          PICKSPORTS_PHP_CI_EVENTS: storage/framework/testing/events-${{ matrix.shard }}.jsonl
+        run: composer test:ci -- --bootstrap=scripts/php-ci-bootstrap.php --testsuite=Architecture,Unit,Feature --exclude-group=ci-isolated-interop --shard=${{ matrix.shard }}/4 --log-junit=storage/framework/testing/junit-${{ matrix.shard }}.xml --profile
 
       - name: Upload PHP test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: php-ci-results-${{ matrix.shard }}
-          path: storage/framework/testing/*.xml
+          path: |
+            storage/framework/testing/*.xml
+            storage/framework/testing/events-*.jsonl
           if-no-files-found: error
           retention-days: 7
 
@@ -125,9 +496,441 @@ jobs:
           php artisan api:v2-openapi-generate --output=/tmp/openapi-v2.json
           diff --unified docs/openapi-v2.json /tmp/openapi-v2.json
 
+  php-sqlite:
+    name: PHP 8.5 SQLite integration lane ${{ matrix.lane }}/11
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: 5
+            selection: >-
+              --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop
+              tests/Integration/SQLite/BillingAccountDeletionTest.php
+              tests/Integration/SQLite/BillingEffectiveEntitlementTest.php
+              tests/Integration/SQLite/BillingFinancialOperationsTest.php
+              tests/Integration/SQLite/BillingLocalManagementTest.php
+              tests/Integration/SQLite/BillingNewAccountDefaultProvenanceTest.php
+              tests/Integration/SQLite/CBB/CalculateEloTest.php
+              tests/Integration/SQLite/CBB/CbbCanonicalCutoverTest.php
+              tests/Integration/SQLite/CBB/CbbManagedCurrentSeasonCallerTest.php
+              tests/Integration/SQLite/CBB/CbbPreparedPredictionBoundaryTest.php
+              tests/Integration/SQLite/CBB/CbbSeasonInitializerAdmissionBoundaryTest.php
+              tests/Integration/SQLite/CBB/GeneratePredictionTest.php
+              tests/Integration/SQLite/CBB/PredictionRestDaysStorageTest.php
+              tests/Integration/SQLite/CBB/SeasonInputsTest.php
+              tests/Integration/SQLite/CBB/SeasonReadinessTest.php
+              tests/Integration/SQLite/CBB/SeasonRostersTest.php
+              tests/Integration/SQLite/CBB/SpreadAndMarketEvidenceTest.php
+              tests/Integration/SQLite/CFB/AdaptiveCalibrationStorageAtomicityTest.php
+              tests/Integration/SQLite/CFB/CfbCanonicalFeatureCoverageTest.php
+              tests/Integration/SQLite/CFB/CfbEarlySeasonSafeguardsTest.php
+              tests/Integration/SQLite/CFB/CfbPipelineStageGenerationBoundaryTest.php
+              tests/Integration/SQLite/CFB/CfbPlayerEvidenceServiceTest.php
+              tests/Integration/SQLite/CFB/CfbPointInTimeEloTest.php
+              tests/Integration/SQLite/CFB/CfbWeatherEvidenceTest.php
+              tests/Integration/SQLite/CFB/FpiBatchPersistenceBoundaryTest.php
+              tests/Integration/SQLite/CFB/FpiSeasonAcquisitionBoundaryTest.php
+              tests/Integration/SQLite/CFB/FpiSourceInventoryBudgetTest.php
+              tests/Integration/SQLite/CFB/FpiStorageDomainTest.php
+              tests/Integration/SQLite/CFB/GeneratePredictionPriorSeasonEloTest.php
+              tests/Integration/SQLite/CFB/GenericShadowPersistenceBoundaryTest.php
+              tests/Integration/SQLite/CFB/ImportFpiAtomicAdmissionTest.php
+              tests/Integration/SQLite/CFB/ImportFpiRequiredDataTest.php
+              tests/Integration/SQLite/CFB/MoneylineCalibrationTest.php
+              tests/Integration/SQLite/CalculationReleaseApprovalDefinitionBoundaryTest.php
+          - lane: 6
+            selection: >-
+              --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop
+              tests/Integration/SQLite/CalculationReleaseClosedClockMutationTest.php
+              tests/Integration/SQLite/CalculationReleaseDraftRegistrationTest.php
+              tests/Integration/SQLite/CalculationReleaseFoldBoundaryTest.php
+              tests/Integration/SQLite/CalculationReleaseMlApprovalCompatibilityTest.php
+              tests/Integration/SQLite/CalculationReleaseTransactionBoundaryTest.php
+              tests/Integration/SQLite/CalculationReleaseUtcConsumerTest.php
+              tests/Integration/SQLite/CalculationReleaseUtcMigrationTest.php
+              tests/Integration/SQLite/CalculationReleaseUtcPrecisionTest.php
+              tests/Integration/SQLite/CanonicalPeriodFeatureRetirementTest.php
+              tests/Integration/SQLite/CanonicalReleaseBindingRegistrationTest.php
+              tests/Integration/SQLite/CbbEpaConnectionBoundaryTest.php
+              tests/Integration/SQLite/CfbAuthorizedProfileWritersTest.php
+              tests/Integration/SQLite/CfbClockRecoveryRebuildFlowTest.php
+              tests/Integration/SQLite/CfbCurrentReleaseAuthorityTest.php
+              tests/Integration/SQLite/CfbCurrentReleaseUtcBoundaryTest.php
+              tests/Integration/SQLite/CfbDefaultReleaseWritersTest.php
+              tests/Integration/SQLite/CfbDetailsReceiptProducerTest.php
+              tests/Integration/SQLite/CfbEloAncestorClockBoundaryTest.php
+              tests/Integration/SQLite/CfbEloConfigurationBoundaryTest.php
+              tests/Integration/SQLite/CfbEloContextResolverTest.php
+              tests/Integration/SQLite/CfbEloObservationClockTest.php
+              tests/Integration/SQLite/CfbEloOwnedCaptureBoundaryTest.php
+              tests/Integration/SQLite/CfbEloPersistenceCohortTest.php
+              tests/Integration/SQLite/CfbEloRecoveryPersistenceBoundaryTest.php
+              tests/Integration/SQLite/CfbFinalStartRecoveryPlannerTest.php
+              tests/Integration/SQLite/CfbIdempotentApplyExpiryTest.php
+              tests/Integration/SQLite/CfbInputCaptureCleanupBoundaryTest.php
+              tests/Integration/SQLite/CfbLegacyReleaseBarrierTest.php
+              tests/Integration/SQLite/CfbMetricProspectiveCapacityTest.php
+              tests/Integration/SQLite/CfbMetricSourceCapacityTest.php
+              tests/Integration/SQLite/CfbMetricWriterAuthorityTest.php
+              tests/Integration/SQLite/CfbProducerExistingFinalGuardsTest.php
+              tests/Integration/SQLite/CfbProfileCaptureRoutingTest.php
+              tests/Integration/SQLite/CfbProfileDefaultConservationTest.php
+              tests/Integration/SQLite/CfbProfileLegacyPreviewTest.php
+          - lane: 7
+            selection: >-
+              --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop
+              tests/Integration/SQLite/BillingDurableRecoveryTest.php
+              tests/Integration/SQLite/CfbProfilePointInTimeEloTest.php
+              tests/Integration/SQLite/CfbProfileSnapshotRoutingTest.php
+              tests/Integration/SQLite/CfbProspectiveConsumerRoutingTest.php
+              tests/Integration/SQLite/CfbProspectiveMetricsVersionTest.php
+              tests/Integration/SQLite/CfbProspectiveRegistrationTest.php
+              tests/Integration/SQLite/CfbProspectiveReleaseApprovalTest.php
+              tests/Integration/SQLite/CfbProviderWriteCoordinationTest.php
+              tests/Integration/SQLite/CfbRebuildConfigurationBoundaryTest.php
+              tests/Integration/SQLite/CfbRecoveryAuthorizationAcknowledgementTest.php
+              tests/Integration/SQLite/CfbRecoveryAuthorizationExpiryTest.php
+              tests/Integration/SQLite/CfbRecoveryPopulatedUpgradeTest.php
+              tests/Integration/SQLite/CfbRecoveryReleaseAuthorityTest.php
+              tests/Integration/SQLite/CfbRecoverySnapshotCompatibilityTest.php
+              tests/Integration/SQLite/CfbReleaseReadStoreTest.php
+              tests/Integration/SQLite/CfbSourceWorldAdmissionTest.php
+              tests/Integration/SQLite/CfbUnrecordedCaptureBoundaryTest.php
+              tests/Integration/SQLite/CfbUnrecordedPredecessorBoundaryTest.php
+              tests/Integration/SQLite/CheckoutConfirmedWebhookRoleTest.php
+              tests/Integration/SQLite/DepthChartLinkPersistenceBoundaryTest.php
+              tests/Integration/SQLite/DepthChartLinkRetainedBoundaryTest.php
+              tests/Integration/SQLite/DepthShadowTwoArtifactCapacityBoundaryTest.php
+              tests/Integration/SQLite/ESPN/NflMetadataNeutralPropagationTest.php
+              tests/Integration/SQLite/EloBaselineAdmissionTest.php
+              tests/Integration/SQLite/EloBaselineFinalHydrationBoundaryTest.php
+              tests/Integration/SQLite/EloBaselineFinalSourceBoundaryTest.php
+              tests/Integration/SQLite/EloConcreteAdapterBoundaryTest.php
+              tests/Integration/SQLite/EloCoordinatedWriterTest.php
+              tests/Integration/SQLite/EloForecastInputAdmissionTest.php
+              tests/Integration/SQLite/EloImportedClockAdmissionTest.php
+              tests/Integration/SQLite/EloIntegrityTest.php
+              tests/Integration/SQLite/EloManagedPersistenceBoundaryTest.php
+              tests/Integration/SQLite/EloManagedSnapshotIdentityTest.php
+              tests/Integration/SQLite/EloObservationAdmissionTest.php
+              tests/Integration/SQLite/EloOwnedTargetIdentityTest.php
+              tests/Integration/SQLite/EloPersistenceDisconnectedOwnerBoundaryTest.php
+          - lane: 8
+            selection: >-
+              --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop
+              tests/Integration/SQLite/CFB/CfbClosingMarketEvidenceTest.php
+              tests/Integration/SQLite/EloSeasonRolloverTest.php
+              tests/Integration/SQLite/EloTransitiveDependencyTest.php
+              tests/Integration/SQLite/GenericMlbInferenceAuthorityBoundaryTest.php
+              tests/Integration/SQLite/LegacyCanceledSubscriptionWebhookTest.php
+              tests/Integration/SQLite/LegacyEloAtomicityBoundaryTest.php
+              tests/Integration/SQLite/LegacyEloCalendarIdentityBoundaryTest.php
+              tests/Integration/SQLite/LegacyEloCancelledWriteBoundaryTest.php
+              tests/Integration/SQLite/LegacyEloChronologyCorrectionBoundaryTest.php
+              tests/Integration/SQLite/LegacyEloPostseasonRepresentationTest.php
+              tests/Integration/SQLite/LegacyEloRolloverBoundaryTest.php
+              tests/Integration/SQLite/LegacyEloRolloverReceiptBoundaryTest.php
+              tests/Integration/SQLite/LegacyEmptyHistoryPredecessorAdmissionTest.php
+              tests/Integration/SQLite/LegacyFirstAdmissionAvailabilityTest.php
+              tests/Integration/SQLite/LegacyFirstAdmissionOwnedDepthTest.php
+              tests/Integration/SQLite/LegacyFirstAdmissionSourceCallbackTest.php
+              tests/Integration/SQLite/LegacyMlbEloAtomicityBoundaryTest.php
+              tests/Integration/SQLite/LegacyMlbEmptyHistoryPredecessorAdmissionTest.php
+              tests/Integration/SQLite/LegacyMlbPitcherOnlyPredecessorAdmissionTest.php
+              tests/Integration/SQLite/LegacyMlbRegressionCapacityBoundaryTest.php
+              tests/Integration/SQLite/LegacyPregamePeriodRetirementTest.php
+              tests/Integration/SQLite/LegacyPregameRetirementMlbShadowTest.php
+              tests/Integration/SQLite/MLB/BackfillHistoricalPredictionsCommandTest.php
+              tests/Integration/SQLite/MLB/CalculateEloTest.php
+              tests/Integration/SQLite/MLB/CanonicalPredictionLifecycleTest.php
+              tests/Integration/SQLite/MLB/GeneratePredictionTest.php
+              tests/Integration/SQLite/MLB/HistoricalTrainingCommandsTest.php
+              tests/Integration/SQLite/MLB/MlbBackendSafetyTest.php
+              tests/Integration/SQLite/MLB/MlbCanonicalCutoverTest.php
+              tests/Integration/SQLite/MLB/MlbPredictionCalculationSoundnessTest.php
+              tests/Integration/SQLite/MLB/RefreshProbablePitchersCommandTest.php
+              tests/Integration/SQLite/MlbArchiveReportOwnershipBoundaryTest.php
+              tests/Integration/SQLite/MlbArtifactTimingAdmissionTest.php
+              tests/Integration/SQLite/MlbExistingArtifactSelectionBoundaryTest.php
+              tests/Integration/SQLite/MlbFirstAdmissionCompatibilityTest.php
+              tests/Integration/SQLite/MlbInningSignalsTest.php
+          - lane: 9
+            selection: >-
+              --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop
+              tests/Integration/SQLite/MlbLegacyCumulativeSourceBudgetTest.php
+              tests/Integration/SQLite/MlbModelRunAdmissionGuardTest.php
+              tests/Integration/SQLite/MlbObservedPeriodCaptureContractTest.php
+              tests/Integration/SQLite/MlbPeriodCaptureMutationBoundaryTest.php
+              tests/Integration/SQLite/MlbPeriodMaterializationBoundaryTest.php
+              tests/Integration/SQLite/MlbPeriodRegistrationPartialBoundaryTest.php
+              tests/Integration/SQLite/MlbSelectedEloHistoryTest.php
+              tests/Integration/SQLite/MlbSharedMetadataAdmissionTest.php
+              tests/Integration/SQLite/MlbTabularModelIntegrationTest.php
+              tests/Integration/SQLite/MlbTabularSourceFenceTest.php
+              tests/Integration/SQLite/MlbTrainingCompletionIntegrityTest.php
+              tests/Integration/SQLite/NBA/CalculateEloTest.php
+              tests/Integration/SQLite/NBA/CanonicalPredictionLifecycleTest.php
+              tests/Integration/SQLite/NBA/CompletedPlayoffSeriesVisibilityTest.php
+              tests/Integration/SQLite/NBA/GeneratePredictionTest.php
+              tests/Integration/SQLite/NBA/TotalInputIntegrityTest.php
+              tests/Integration/SQLite/NBA/TotalSampleReliabilityTest.php
+              tests/Integration/SQLite/NFL/NflBaselineIntegrityFixTest.php
+              tests/Integration/SQLite/NFL/NflCanonicalMarketLifecycleTest.php
+              tests/Integration/SQLite/NflNullableClockFirstAdmissionCompatibilityTest.php
+              tests/Integration/SQLite/NflNumericBundleExtractionCleanupTest.php
+              tests/Integration/SQLite/NflNumericBundleTest.php
+              tests/Integration/SQLite/NflTabularModelIntegrationTest.php
+              tests/Integration/SQLite/PostimageTransferBoundaryTest.php
+              tests/Integration/SQLite/PredictionGeneratorSnapshotBoundaryTest.php
+              tests/Integration/SQLite/Predictions/CalculationRunRecoveryTest.php
+              tests/Integration/SQLite/Predictions/CanonicalCollegeBasketballLifecycleTest.php
+              tests/Integration/SQLite/Predictions/CanonicalFootballLifecycleTest.php
+              tests/Integration/SQLite/Predictions/NflPreparedPredictionPersistenceBoundaryTest.php
+              tests/Integration/SQLite/Predictions/PredictionCalculationLifecycleTest.php
+              tests/Integration/SQLite/Predictions/PredictionCommitManagerReplacementTest.php
+              tests/Integration/SQLite/Predictions/PredictionConnectionIncarnationTest.php
+              tests/Integration/SQLite/Predictions/PredictionNestedGuardRetirementBoundaryTest.php
+              tests/Integration/SQLite/Predictions/PredictionOwnedCommitFailureTest.php
+              tests/Integration/SQLite/Predictions/PredictionPersistenceCommittingBoundaryTest.php
+          - lane: 10
+            selection: >-
+              --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop
+              tests/Integration/SQLite/Predictions/PredictionPersistencePdoReplacementTest.php
+              tests/Integration/SQLite/Predictions/PreparedPredictionPersistenceBoundaryTest.php
+              tests/Integration/SQLite/ProfileUpdateTest.php
+              tests/Integration/SQLite/RegistryCacheWriterBoundaryTest.php
+              tests/Integration/SQLite/RegistryDatasetAllocationTest.php
+              tests/Integration/SQLite/RegistryDatasetBoundaryTest.php
+              tests/Integration/SQLite/RemoteTrainingApiTest.php
+              tests/Integration/SQLite/SeasonAffiliationOwningTest.php
+              tests/Integration/SQLite/SeasonAffiliationPersistenceBoundaryTest.php
+              tests/Integration/SQLite/ShadowOutputCohortBoundaryTest.php
+              tests/Integration/SQLite/SnapshotDepthShadowCohortBoundaryTest.php
+              tests/Integration/SQLite/Sports/BasketballCalculationRegressionTest.php
+              tests/Integration/SQLite/Sports/BasketballNeutralCandidateTest.php
+              tests/Integration/SQLite/Sports/BasketballNeutralPredictionTest.php
+              tests/Integration/SQLite/Sports/SharedEloPreviewParityTest.php
+              tests/Integration/SQLite/StripeWebhookIntegrityEvidenceTest.php
+              tests/Integration/SQLite/WCBB/CalculateEloTest.php
+              tests/Integration/SQLite/WCBB/GeneratePredictionTest.php
+              tests/Integration/SQLite/WCBB/GeneratePredictionsCommandTest.php
+              tests/Integration/SQLite/WCBB/TeamMetricAdmissionTest.php
+              tests/Integration/SQLite/WCBB/WcbbCanonicalCutoverTest.php
+              tests/Integration/SQLite/WCBB/WcbbFrozenMetricSourceTest.php
+              tests/Integration/SQLite/WCBB/WcbbMetricPolicyCompatibilityTest.php
+              tests/Integration/SQLite/WNBA/CanonicalPredictionLifecycleTest.php
+              tests/Integration/SQLite/WNBA/GeneratePredictionPregameStatusTest.php
+              tests/Integration/SQLite/WNBA/HistoricalEloReplayIntegrityTest.php
+              tests/Integration/SQLite/WNBA/WnbaCanonicalCutoverTest.php
+              tests/Integration/SQLite/WeeklyTrainingRecoveryTest.php
+              tests/Integration/SQLite/WnbaCfbEloPersistenceBoundaryTest.php
+              tests/Integration/SQLite/WnbaManagedEloLifecycleTest.php
+    env:
+      XDEBUG_MODE: 'off'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          tools: composer:v2
+          coverage: none
+          ini-values: memory_limit=1536M, post_max_size=16M
+
+      - name: Locate Composer cache
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-php85-${{ hashFiles('composer.lock') }}
+
+      - name: Verify Xdebug is disabled
+        run: php -r 'if (extension_loaded("xdebug")) { fwrite(STDERR, "Xdebug must be disabled in the PHP test shards.\n"); exit(1); }'
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install Node Dependencies
+        run: npm ci
+
+      - name: Install Dependencies
+        run: composer install --no-interaction --no-scripts --prefer-dist --optimize-autoloader
+
+      - name: Copy Environment File
+        run: cp .env.example .env
+
+      - name: Prepare Laravel Runtime Directories
+        run: mkdir -p bootstrap/cache storage/framework/{cache,sessions,testing,views} storage/logs
+
+      - name: Generate Application Key
+        run: php artisan key:generate
+
+      - name: Discover Laravel Packages
+        run: php artisan package:discover --ansi
+
+      - name: Generate Wayfinder Types
+        run: php artisan wayfinder:generate --with-form
+
+      - name: Build Assets
+        run: npm run build
+
+      - name: Record shard test discovery
+        run: php vendor/bin/pest ${{ matrix.selection }} --list-tests-xml=storage/framework/testing/planned-${{ matrix.lane }}.xml
+
+      - name: Tests
+        env:
+          PICKSPORTS_PHP_CI_EVENTS: storage/framework/testing/events-${{ matrix.lane }}.jsonl
+        run: composer test:ci -- --bootstrap=scripts/php-ci-bootstrap.php ${{ matrix.selection }} --log-junit=storage/framework/testing/junit-${{ matrix.lane }}.xml --profile
+
+      - name: Upload PHP test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: php-ci-results-${{ matrix.lane }}
+          path: |
+            storage/framework/testing/*.xml
+            storage/framework/testing/events-*.jsonl
+          if-no-files-found: error
+          retention-days: 7
+
+  php-isolated:
+    name: PHP 8.5 isolated interoperability lane 11
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    env:
+      XDEBUG_MODE: 'off'
+      APP_ENV: testing
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ':memory:'
+      DB_URL: ''
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+      PYTHONNOUSERSITE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_sqlite, zip
+          tools: composer:v2
+          coverage: none
+          ini-values: memory_limit=128M, post_max_size=16M
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+          architecture: arm64
+      - name: Bind owned interoperability paths
+        run: |
+          printf 'PICKSPORTS_NFL_NUMERIC_FIXTURE_ROOT=%s\n' "$RUNNER_TEMP/nfl-ci-interop" >> "$GITHUB_ENV"
+          printf 'PICKSPORTS_NFL_NUMERIC_PYTHON=%s\n' "$RUNNER_TEMP/nfl-ci-venv/bin/python" >> "$GITHUB_ENV"
+      - name: Verify isolated PHP platform contract
+        run: |
+          php -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 5 && extension_loaded("pdo_sqlite") && extension_loaded("zip") ? 0 : 1);'
+      - run: composer install --no-interaction --no-scripts --prefer-dist --optimize-autoloader
+      - run: cp .env.example .env
+      - run: mkdir -p bootstrap/cache storage/framework/{cache,sessions,testing,views} storage/logs
+      - run: php artisan key:generate --no-interaction
+      - run: php artisan package:discover --ansi
+      - name: Test portable fixture admission without scientific imports
+        run: python -m unittest discover -s scripts -p test_prepare_nfl_ci_interop.py
+      - name: Prepare tiny synthetic numeric interoperability fixture
+        run: |
+          test ! -e "$RUNNER_TEMP/nfl-ci-venv"
+          python -m venv "$RUNNER_TEMP/nfl-ci-venv"
+          "$PICKSPORTS_NFL_NUMERIC_PYTHON" -m pip --isolated install --only-binary=:all: --require-hashes --no-deps --requirement ml/runtime/requirements-linux-aarch64-cp312.lock
+          "$PICKSPORTS_NFL_NUMERIC_PYTHON" -m pip --isolated install --no-deps --no-build-isolation ml/nfl ml/mlb
+          export PICKSPORTS_ML_RELEASE_ROOT="$GITHUB_WORKSPACE"
+          "$PICKSPORTS_NFL_NUMERIC_PYTHON" -I -B scripts/check-ml-runtime.py --source "$GITHUB_WORKSPACE" --sport nfl --sport mlb
+          "$PICKSPORTS_NFL_NUMERIC_PYTHON" -I -B scripts/qualify-installed-ml-provenance.py --source "$GITHUB_WORKSPACE"
+          "$PICKSPORTS_NFL_NUMERIC_PYTHON" -m pip check
+          "$PICKSPORTS_NFL_NUMERIC_PYTHON" scripts/prepare_nfl_ci_interop.py --output "$PICKSPORTS_NFL_NUMERIC_FIXTURE_ROOT"
+      - name: Record isolated lane discovery at the actual caller limit
+        run: >-
+          php -d memory_limit=128M vendor/bin/pest
+          tests/Feature/CFB/CfbSignalArtifactRecoveryTest.php tests/Integration/SQLite/NflNumericBundleTest.php
+          --group=ci-isolated-interop --list-tests-xml=storage/framework/testing/planned-11.xml
+      - name: Execute only the four isolated contracts
+        env:
+          PICKSPORTS_PHP_CI_EVENTS: storage/framework/testing/events-11.jsonl
+        run: >-
+          php -d memory_limit=128M vendor/bin/pest
+          tests/Feature/CFB/CfbSignalArtifactRecoveryTest.php tests/Integration/SQLite/NflNumericBundleTest.php
+          --group=ci-isolated-interop --bootstrap=scripts/php-ci-bootstrap.php
+          --log-junit=storage/framework/testing/junit-11.xml --compact --display-skipped
+      - name: Qualify complete owned PBS runtime relocation
+        run: >-
+          python -I -B scripts/qualify-owned-ml-relocation.py
+          --source "$GITHUB_WORKSPACE" --owner "$RUNNER_TEMP/ml-owned-runtime" --execute
+      - name: Replay the existing four contracts against the relocated prefix
+        env:
+          PICKSPORTS_NFL_NUMERIC_PYTHON: ${{ runner.temp }}/ml-owned-runtime/B/python/bin/python3.12
+          PICKSPORTS_NFL_NUMERIC_FIXTURE_ROOT: ${{ runner.temp }}/ml-owned-runtime/B/fixture
+          PICKSPORTS_PHP_CI_EVENTS: storage/framework/testing/owned-prefix-events.jsonl
+        run: >-
+          php -d memory_limit=128M vendor/bin/pest
+          tests/Feature/CFB/CfbSignalArtifactRecoveryTest.php tests/Integration/SQLite/NflNumericBundleTest.php
+          --group=ci-isolated-interop --bootstrap=scripts/php-ci-bootstrap.php
+          --log-junit=storage/framework/testing/owned-prefix-junit.xml --compact --display-skipped
+      - name: Require the unchanged four-case interoperability result
+        run: |
+          python - <<'PYTHON'
+          import xml.etree.ElementTree as E
+          old = E.parse('storage/framework/testing/junit-11.xml').getroot()
+          new = E.parse('storage/framework/testing/owned-prefix-junit.xml').getroot()
+          cases = lambda root: [(x.get('class'), x.get('name')) for x in root.findall('.//testcase')]
+          before, after = cases(old), cases(new)
+          assert all(isinstance(value, str) and value for pair in before + after for value in pair)
+          assert len(before) == len(set(before)) == len(after) == len(set(after)) == 4
+          assert sorted(after) == sorted(before)
+          assert not any(new.findall('.//' + tag) for tag in ['failure', 'error', 'skipped'])
+          PYTHON
+      - name: Upload scoped complete-prefix qualification proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: complete-owned-prefix-proof
+          path: |
+            ${{ runner.temp }}/ml-owned-runtime/result.json
+            ${{ runner.temp }}/ml-owned-runtime/B/runtime-receipt.json
+            ${{ runner.temp }}/ml-owned-runtime/artifact/runtime-manifest.json
+            ${{ runner.temp }}/ml-owned-runtime/artifact/requirements-linux-aarch64-cp312.lock
+            ${{ runner.temp }}/ml-owned-runtime/logs/*.log
+            storage/framework/testing/owned-prefix-junit.xml
+            storage/framework/testing/owned-prefix-events.jsonl
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload isolated PHP test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: php-ci-results-11
+          path: |
+            storage/framework/testing/planned-11.xml
+            storage/framework/testing/junit-11.xml
+            storage/framework/testing/events-11.jsonl
+          if-no-files-found: error
+          retention-days: 7
+
   ci:
     name: ci (8.5)
-    needs: php
+    needs: [php, php-sqlite, php-isolated]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -144,13 +947,17 @@ jobs:
       - name: Test suite-completeness guard
         run: python -m unittest discover -s scripts -p 'test_verify_php_ci_results.py'
       - name: Verify complete PHP execution
+        shell: bash
         run: |
-          python scripts/verify-php-ci-results.py php-ci-results --shards=4 | tee -a "$GITHUB_STEP_SUMMARY"
+          set -o pipefail
+          python scripts/verify-php-ci-results.py php-ci-results --shards=11 | tee -a "$GITHUB_STEP_SUMMARY"
           test '${{ needs.php.result }}' = 'success'
+          test '${{ needs.php-sqlite.result }}' = 'success'
+          test '${{ needs.php-isolated.result }}' = 'success'
 
   ml:
     name: ${{ matrix.package }} ML tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     strategy:
       fail-fast: false
       matrix:
@@ -163,14 +970,16 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-          cache: pip
-          cache-dependency-path: ml/${{ matrix.package }}/requirements.lock.txt
+          python-version: '3.12.16'
+          architecture: arm64
 
       - name: Install ML dependencies
         run: |
-          python -m pip install --requirement ml/${{ matrix.package }}/requirements.lock.txt
-          python -m pip install --no-deps --editable ml/${{ matrix.package }}
+          test ! -e "$RUNNER_TEMP/ml-ci-${{ matrix.package }}"
+          python -m venv "$RUNNER_TEMP/ml-ci-${{ matrix.package }}"
+          "$RUNNER_TEMP/ml-ci-${{ matrix.package }}/bin/python" -m pip --isolated install --only-binary=:all: --require-hashes --no-deps --requirement ml/runtime/requirements-linux-aarch64-cp312.lock
+          "$RUNNER_TEMP/ml-ci-${{ matrix.package }}/bin/python" -m pip --isolated install --no-deps --no-build-isolation --editable ml/${{ matrix.package }}
+          "$RUNNER_TEMP/ml-ci-${{ matrix.package }}/bin/python" -m pip check
 
       - name: Run ML tests
-        run: python -m pytest ml/${{ matrix.package }}/tests
+        run: '"$RUNNER_TEMP/ml-ci-${{ matrix.package }}/bin/python" -m pytest ml/${{ matrix.package }}/tests'

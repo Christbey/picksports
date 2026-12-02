@@ -1,3 +1,5 @@
+# DEVELOPMENT ONLY: unqualified legacy image; do not use for production.
+# Production contract: docs/operations/python-ci-runtime.md (offline qualified CPython 3.12.16 ARM runtime).
 FROM python:3.11.11-slim-bookworm
 
 ENV PYTHONDONTWRITEBYTECODE=1 \

@@ -10,6 +10,7 @@ PickSports is a Laravel 12 application for sports data, predictions, betting ana
 | Connect to production or call its API | [Production access](docs/operations/production-access.md) |
 | Connect to the database | [Database access](docs/operations/database-access.md) |
 | Find application and operational references | [Documentation index](docs/README.md) |
+| Review release scope and current checks | [Release readiness](docs/release-readiness.md) |
 | Contribute code | [Engineering conventions](docs/engineering.md) |
 | Work with a coding assistant | [Project instructions](AGENTS.md) |
 

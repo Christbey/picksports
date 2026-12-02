@@ -2,7 +2,10 @@
 
 namespace App\Models;
 
+use App\Casts\UtcEloDateTime;
 use App\Models\Concerns\HasPublicUlid;
+use App\Services\Predictions\CalculationReleaseLifecycleClockGuard;
+use App\Support\Models\GuardsCoreEvidenceMutations;
 use App\Support\SportCatalog;
 use Database\Factories\CalculationReleaseFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +16,8 @@ use LogicException;
 
 class CalculationRelease extends Model
 {
+    use GuardsCoreEvidenceMutations;
+
     /** @use HasFactory<CalculationReleaseFactory> */
     use HasFactory, HasPublicUlid;
 
@@ -38,6 +43,10 @@ class CalculationRelease extends Model
         'approved_at',
         'retired_at',
         'invalidated_at',
+        'effective_at_utc',
+        'approved_at_utc',
+        'retired_at_utc',
+        'invalidated_at_utc',
         'approved_by',
         'approval_reason',
         'invalidation_reason',
@@ -53,6 +62,10 @@ class CalculationRelease extends Model
             'approved_at' => 'immutable_datetime',
             'retired_at' => 'immutable_datetime',
             'invalidated_at' => 'immutable_datetime',
+            'effective_at_utc' => UtcEloDateTime::class,
+            'approved_at_utc' => UtcEloDateTime::class,
+            'retired_at_utc' => UtcEloDateTime::class,
+            'invalidated_at_utc' => UtcEloDateTime::class,
         ];
     }
 
@@ -65,7 +78,9 @@ class CalculationRelease extends Model
                 return;
             }
 
-            $allowed = ['status', 'retired_at', 'invalidated_at', 'invalidation_reason', 'updated_at'];
+            CalculationReleaseLifecycleClockGuard::assertMutation($originalStatus, $release->getRawOriginal(), $release->getDirty());
+
+            $allowed = ['status', 'retired_at', 'retired_at_utc', 'invalidated_at', 'invalidated_at_utc', 'invalidation_reason', 'updated_at'];
             $definitionChanges = array_diff(array_keys($release->getDirty()), $allowed);
 
             if ($definitionChanges !== []) {
@@ -88,13 +103,13 @@ class CalculationRelease extends Model
                 throw new LogicException("Invalid calculation release transition from {$originalStatus} to {$newStatus}.");
             }
 
-            if ($release->isDirty('retired_at') && ! in_array($newStatus, ['retired', 'invalidated'], true)) {
+            if ($release->isDirty(['retired_at', 'retired_at_utc']) && ! in_array($newStatus, ['retired', 'invalidated'], true)) {
                 throw new LogicException('A calculation release must be retired when retired_at is set.');
             }
         });
 
         static::deleting(function (self $release): void {
-            if ($release->status !== 'draft') {
+            if ($release->getOriginal('status') !== 'draft') {
                 throw new LogicException('Approved calculation releases cannot be deleted.');
             }
         });

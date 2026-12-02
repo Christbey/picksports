@@ -11,20 +11,27 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Spatie\Permission\Models\Permission;
 use Tests\Support\CanonicalReadFixture;
+use Tests\Support\ObservedCfbGameFixture;
+use Tests\Support\ObservedMlbGameFixture;
 
 beforeEach(function () {
     $this->withoutVite();
-    config(['sports.business_timezone' => 'America/Chicago', 'app.timezone' => 'UTC', 'subscriptions.enforce_tiers' => false]);
+    config(['sports.business_timezone' => 'America/Chicago', 'app.timezone' => 'UTC', 'subscriptions.enforce_tiers' => false, 'inertia.ssr.enabled' => false]);
 });
 
 /** Create the same stored schedule shape used by sport boards. */
-function selectionGame(string $sport, string $date, ?string $time, bool $canonical, bool $published = true): Model
+function selectionGame(string $sport, string $date, ?string $time, bool $canonical, bool $published = true, bool $observeCfbClock = false, ?array &$deferred = null): Model
 {
     $namespace = strtoupper($sport);
     $gameClass = "App\\Models\\{$namespace}\\Game";
     $teamClass = "App\\Models\\{$namespace}\\Team";
     $predictionClass = "App\\Models\\{$namespace}\\Prediction";
     $startsAt = Carbon::parse($date.' '.($time ?? '18:00:00'), 'UTC');
+    $originalClock = Carbon::getTestNow();
+    if ($sport === 'mlb' && $time !== null) {
+        // Admit this synthetic source before kickoff, not at the later dashboard query time.
+        Carbon::setTestNow($startsAt->copy()->subDay());
+    }
     $event = $canonical ? SportEvent::factory()->create(['sport' => $sport, 'season' => 2026, 'starts_at' => $startsAt]) : null;
     $game = $gameClass::factory()->create([
         'sport_event_id' => $event?->id,
@@ -39,22 +46,42 @@ function selectionGame(string $sport, string $date, ?string $time, bool $canonic
     // Preserve split UTC date/time rather than a model's datetime serialization.
     DB::table($game->getTable())->where('id', $game->id)->update(['game_date' => $date, 'game_time' => $time]);
 
-    if ($canonical) {
-        $run = CanonicalReadFixture::run($event, ['home' => ['team_id' => $game->home_team_id], 'away' => ['team_id' => $game->away_team_id]]);
-        CanonicalPrediction::factory()->create([
-            'sport' => $sport, 'sport_event_id' => $event->id, 'calculation_run_id' => $run->id, 'output_hash' => $run->output_hash, 'generated_at' => $run->inputSnapshot->captured_at,
-            'phase' => 'pregame', 'publication_state' => $published ? 'published' : 'draft',
-            'published_at' => $published ? $startsAt->copy()->subDay() : null,
-            'detail_source' => null, 'detail_sport' => null, 'detail_id' => null,
-        ]);
-    } elseif ($published) {
-        $attributes = [
-            'game_id' => $game->id, 'season' => 2026, 'season_type' => '2',
-            'home_elo' => 1510, 'away_elo' => 1490, 'home_team_elo' => 1510, 'away_team_elo' => 1490,
-            'predicted_spread' => 2.5, 'predicted_total' => 45.5, 'win_probability' => 0.6, 'confidence_score' => 60,
-        ];
-        $predictionClass::query()->create(array_intersect_key($attributes, array_flip(Schema::getColumnListing((new $predictionClass)->getTable()))));
+    if ($sport === 'mlb' && $time !== null) {
+        $game = ObservedMlbGameFixture::observe($game, $startsAt);
     }
+
+    if ($sport === 'cfb' && $observeCfbClock) {
+        $game = ObservedCfbGameFixture::observe($game, $startsAt);
+    }
+
+    $publish = function () use ($canonical, $event, $game, $sport, $time, $published, $startsAt, $predictionClass): void {
+        if ($canonical) {
+            $inputs = ['home' => ['team_id' => $game->home_team_id], 'away' => ['team_id' => $game->away_team_id]];
+            $run = CanonicalReadFixture::run($event->fresh(), $inputs, $sport === 'mlb' && $time !== null ? ObservedMlbGameFixture::snapshotAttributes($game, $inputs) : []);
+            CanonicalPrediction::factory()->create([
+                'sport' => $sport, 'sport_event_id' => $event->id, 'calculation_run_id' => $run->id, 'output_hash' => $run->output_hash, 'generated_at' => $run->inputSnapshot->captured_at,
+                'phase' => 'pregame', 'publication_state' => $published ? 'published' : 'draft',
+                'published_at' => $published ? $startsAt->copy()->subDay() : null,
+                'detail_source' => null, 'detail_sport' => null, 'detail_id' => null,
+            ]);
+        } elseif ($published) {
+            $attributes = [
+                'game_id' => $game->id, 'season' => 2026, 'season_type' => '2',
+                'home_elo' => 1510, 'away_elo' => 1490, 'home_team_elo' => 1510, 'away_team_elo' => 1490,
+                'predicted_spread' => 2.5, 'predicted_total' => 45.5, 'win_probability' => 0.6, 'confidence_score' => 60,
+            ];
+            $predictionClass::query()->create(array_intersect_key($attributes, array_flip(Schema::getColumnListing((new $predictionClass)->getTable()))));
+        }
+    };
+    if ($deferred !== null && $canonical && $sport === 'cfb' && $observeCfbClock) {
+        // Complete real source observations before adding synthetic reader-only
+        // approved releases, which must never authorize a subsequent producer.
+        $deferred[] = $publish;
+    } else {
+        $publish();
+    }
+
+    Carbon::setTestNow($originalClock);
 
     return $game;
 }
@@ -65,14 +92,18 @@ it('selects identical dashboard and board games across local midnight and DST', 
     $this->travelTo(Carbon::parse($date.' 23:30:00', 'America/Chicago'));
     $window = app(SportsDateWindowService::class)->forDate($date);
     $expected = [];
+    $deferred = [];
     foreach ([$window->utcStart->subSecond(), $window->utcStart, $window->utcStart->addHours(12), $window->utcEnd->startOfSecond(), $window->utcEnd->addSecond()->startOfSecond()] as $index => $start) {
-        $game = selectionGame($sport, $start->toDateString(), $start->toTimeString(), $canonical);
+        $game = selectionGame($sport, $start->toDateString(), $start->toTimeString(), $canonical, observeCfbClock: $sport === 'cfb', deferred: $deferred);
         if (in_array($index, [0, 3], true)) {
             DB::table($game->getTable())->where('id', $game->id)->update(['game_date' => $start->toDateTimeString()]);
         }
         if (in_array($index, [1, 2, 3], true)) {
             $expected[] = $game->id;
         }
+    }
+    foreach ($deferred as $publish) {
+        $publish();
     }
     selectionGame($sport, $date, '18:30:00', $canonical, false);
     // Canonical mode must not fill gaps with legacy predictions.

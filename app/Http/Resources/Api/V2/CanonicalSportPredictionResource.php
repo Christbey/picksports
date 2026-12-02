@@ -4,12 +4,16 @@ namespace App\Http\Resources\Api\V2;
 
 use App\Models\CanonicalPrediction;
 use App\Models\CFB\Game;
+use App\Models\User;
 use App\Services\Api\V2\CanonicalPredictionPresentationData;
 use App\Services\Api\V2\NflSnapshotTeamRatings;
+use App\Services\Api\V2\PredictionPayloadFieldAccess;
 use App\Services\Api\V2\SportContext;
 use App\Services\MLB\MlbRecommendationPresentation;
 use App\Services\Predictions\LivePredictionStore;
+use App\Support\PredictionFieldAccess;
 use App\Support\Sports\GameDateTimePresenter;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -37,6 +41,11 @@ class CanonicalSportPredictionResource extends JsonResource
 
     private function predictionPayload(Request $request): array
     {
+        $user = $request->user();
+        $access = app(PredictionFieldAccess::class);
+        $homeRatingAllowed = $user instanceof User && $access->canViewField($user, 'home_elo');
+        $awayRatingAllowed = $user instanceof User && $access->canViewField($user, 'away_elo');
+
         /** @var CanonicalPrediction $prediction */
         $prediction = $this->resource;
         $presentation = $this->presentation instanceof \Closure ? ($this->presentation)() : $this->presentation;
@@ -53,15 +62,18 @@ class CanonicalSportPredictionResource extends JsonResource
         $confidence = $prediction->sport === 'cfb' ? null : $this->number($homeMoneyline?->confidence_score);
         $evaluation = $prediction->latestEvaluation;
         $confidenceContext = $presentation->confidenceContext;
-        $valueSignal = $presentation->valueSignal;
+        $valueSignal = $prediction->sport === 'wcbb' && ! $request->user()?->can('view-prediction-spread')
+            ? null
+            : $presentation->valueSignal;
         $live = $presentation->liveFields + LivePredictionStore::EMPTY_FIELDS;
         if (! in_array($game?->status, ['STATUS_IN_PROGRESS', 'STATUS_HALFTIME', 'STATUS_END_PERIOD', 'STATUS_SUSPENDED', 'STATUS_DELAYED'], true)) {
             $live = LivePredictionStore::EMPTY_FIELDS;
         }
 
-        return [
+        $payload = [
             'id' => $prediction->public_id,
             'sport' => $prediction->sport,
+            'spread_convention' => 'home_handicap',
             'game_id' => $game?->getKey(),
             'sport_event_id' => $prediction->sportEvent?->public_id,
             'revision' => $prediction->revision,
@@ -111,15 +123,15 @@ class CanonicalSportPredictionResource extends JsonResource
                 ...$presentation->nflBoard,
                 'can_retry_research' => (bool) $request->user()?->isAdmin()
                     && in_array($game?->status, ['STATUS_SCHEDULED', 'STATUS_DELAYED'], true)
-                    && $prediction->sportEvent?->starts_at?->isFuture(),
+                    && ($this->nflKickoff($game)?->isFuture() ?? false),
             ],
             'period_insights' => [],
             'cfb_signal_context' => null,
             ...($prediction->sport === 'cfb' ? ['scoring_model' => $this->cfbScoringModel($prediction)] : []),
-            'home_elo' => $ratings['home'],
-            'away_elo' => $ratings['away'],
-            'home_team_elo' => $ratings['home'],
-            'away_team_elo' => $ratings['away'],
+            'home_elo' => $homeRatingAllowed ? $ratings['home'] : null,
+            'away_elo' => $awayRatingAllowed ? $ratings['away'] : null,
+            'home_team_elo' => $homeRatingAllowed ? $ratings['home'] : null,
+            'away_team_elo' => $awayRatingAllowed ? $ratings['away'] : null,
             'home_pitcher_elo' => null,
             'away_pitcher_elo' => null,
             'home_combined_elo' => null,
@@ -166,6 +178,8 @@ class CanonicalSportPredictionResource extends JsonResource
             'created_at' => $prediction->created_at?->toIso8601String(),
             'updated_at' => $prediction->updated_at?->toIso8601String(),
         ];
+
+        return app(PredictionPayloadFieldAccess::class)->filter($payload, $request);
     }
 
     private function cfbScoringModel(CanonicalPrediction $prediction): ?array
@@ -194,7 +208,7 @@ class CanonicalSportPredictionResource extends JsonResource
             return null;
         }
 
-        $dateTime = GameDateTimePresenter::forSport($this->context->slug, $game->game_date, $game->game_time);
+        $dateTime = GameDateTimePresenter::forGame($this->context->slug, $game);
 
         return [
             'id' => $game->getKey(),
@@ -206,6 +220,10 @@ class CanonicalSportPredictionResource extends JsonResource
             'short_name' => $game->short_name,
             'game_date' => $dateTime['game_date'],
             'game_time' => $dateTime['game_time'],
+            'starts_at' => GameDateTimePresenter::startsAtForGame($this->context->slug, $game),
+            'kickoff_at' => $this->context->slug === 'nfl'
+                ? GameDateTimePresenter::startsAtForGame('nfl', $game)
+                : null,
             'status' => $game->status,
             'home_score' => $game->home_score,
             'away_score' => $game->away_score,
@@ -280,6 +298,16 @@ class CanonicalSportPredictionResource extends JsonResource
     private function number(mixed $value): ?float
     {
         return is_numeric($value) ? (float) $value : null;
+    }
+
+    private function nflKickoff(?Model $game): ?CarbonImmutable
+    {
+        if ($game === null) {
+            return null;
+        }
+        $start = GameDateTimePresenter::startsAtForGame('nfl', $game);
+
+        return $start === null ? null : CarbonImmutable::parse($start);
     }
 
     private function gameModel(CanonicalPrediction $prediction): ?Model

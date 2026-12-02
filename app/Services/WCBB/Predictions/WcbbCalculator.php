@@ -12,6 +12,11 @@ class WcbbCalculator extends CanonicalBasketballCalculator
 {
     public function calculate(EventInputSnapshotData $snapshot, CalculationReleaseData $release): PredictionOutput
     {
+        if (app(WcbbTeamMetricPolicy::class)->strictRelease($release)) {
+            app(WcbbTeamMetricPolicy::class)->assertSnapshot($snapshot->inputs,
+                (bool) data_get($release->configuration, 'inputs.use_previous_season_metrics_fallback', false));
+        }
+
         $source = data_get($release->configuration, 'forecast.source');
         if ($source === null) {
             return parent::calculate($snapshot, $release);

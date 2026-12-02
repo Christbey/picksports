@@ -113,6 +113,16 @@ class NflTabularModelRunRegistrar
         $this->artifacts->assertPreparedNflPersisted($prepared->registration, $artifactChanges);
     }
 
+    public function assertArtifactCallback(PreparedNflModelRegistration $prepared, ModelArtifact $artifact, array $changes): void
+    {
+        $owner = $this->owned[$prepared] ?? null;
+        if ($owner === null || $owner['connection']->getPdo() !== $owner['pdo']
+            || ! hash_equals($owner['payload_hash'], app(CanonicalPayloadHasher::class)->hash(get_object_vars($prepared)))) {
+            throw new RuntimeException('NFL artifact callback lost its prepared owner.');
+        }
+        $this->artifacts->assertPreparedNflArtifactCallback($prepared->registration, $artifact, $changes);
+    }
+
     /** Current DB identity and unique target checks remain inside the caller-owned short transaction. */
     public function persistPrepared(PreparedNflModelRegistration $prepared): ModelArtifact
     {

@@ -92,6 +92,14 @@ final class NflShadowCapacity
         }
     }
 
+    public function assertExecutionAllowed(): void
+    {
+        $this->assertHeld();
+        if ($this->connection->transactionLevel() !== 0 || $this->pdo->inTransaction()) {
+            throw new RuntimeException('Private NFL scientific execution requires capacity outside SQL transactions.');
+        }
+    }
+
     /** Register only this invocation's not-yet-started child; no SQL lock may span execution. */
     public function watchProcess(Process $process): void
     {

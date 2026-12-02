@@ -13,8 +13,10 @@ use App\Services\ML\ModelArtifactRegistry;
 use App\Services\ML\ShadowArtifactSelector;
 use App\Services\ML\ShadowModelOutputRecorder;
 use App\Services\NFL\NflFullHistoricalShadowInferenceService;
+use App\Services\NFL\NflTabularModelBundle;
 use App\Services\NFL\NflTabularModelInferenceService;
 use App\Services\NFL\NflTabularModelRunRegistrar;
+use App\Services\NFL\Predictions\NflShadowCapacity;
 use App\Services\Predictions\ModelRunRecorder;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Foundation\Testing\RefreshDatabaseState;
@@ -240,6 +242,83 @@ it('passes isolated arguments and fixed thread limits through the owned inferenc
             ->and(File::glob(config('nfl_ml.bundle.input_directory').'/*.json'))->toBe([]);
     } finally {
         putenv($before === false ? 'OMP_NUM_THREADS' : 'OMP_NUM_THREADS='.$before);
+    }
+});
+
+it('requires owned standalone capacity before private inference can touch artifact transport', function () {
+    $registry = Mockery::mock(ModelArtifactRegistry::class);
+    $registry->shouldNotReceive('materializeArtifact');
+    $service = new NflTabularModelInferenceService($registry, app(NflTabularModelBundle::class));
+    $capacity = new NflShadowCapacity;
+    DB::table(NflShadowCapacity::TABLE)->insertOrIgnore(['slot_key' => NflShadowCapacity::KEY]);
+    expect(fn () => $service->predict(new ModelArtifact, ['x' => 1], $capacity))
+        ->toThrow(RuntimeException::class, 'current capacity ownership');
+    $capacity->claim();
+    DB::beginTransaction();
+    try {
+        expect(fn () => $service->predict(new ModelArtifact, ['x' => 1], $capacity))
+            ->toThrow(RuntimeException::class, 'outside SQL transactions');
+    } finally {
+        DB::rollBack();
+        $capacity->release();
+    }
+});
+
+it('keeps private capacity through real inference and cleanup without releasing the caller slot', function () {
+    $fixture = nflTabularRunFixture($this->nflMlTestRoot.'/capacity-process-run');
+    $artifact = app(NflTabularModelRunRegistrar::class)->register($fixture['run_directory'], $fixture['dataset_path']);
+    $cli = nflTabularFakeCli($this->nflMlTestRoot.'/capacity-process-cli.php');
+    config(['nfl_ml.process.command' => [PHP_BINARY, $cli]]);
+    DB::table(NflShadowCapacity::TABLE)->insertOrIgnore(['slot_key' => NflShadowCapacity::KEY]);
+    $capacity = new NflShadowCapacity;
+    $capacity->claim();
+    try {
+        $output = app(NflTabularModelInferenceService::class)->predict($artifact, ['feature_home_elo' => 1532], $capacity);
+        expect($output['artifact_id'])->toBe($artifact->id)
+            ->and((new NflShadowCapacity)->claim())->toBeFalse()
+            ->and(File::glob(config('nfl_ml.bundle.input_directory').'/*.json'))->toBe([]);
+        $children = (new ReflectionProperty($capacity, 'processes'))->getValue($capacity);
+        expect($children)->toHaveCount(1);
+        foreach ($children as $child) {
+            expect($child->isStarted())->toBeTrue()->and($child->isRunning())->toBeFalse();
+        }
+    } finally {
+        $capacity->release();
+    }
+    expect(DB::table(NflShadowCapacity::TABLE)->value('owner_token'))->toBeNull();
+});
+
+it('refuses an otherwise valid private result if capacity changes during final artifact admission', function () {
+    $fixture = nflTabularRunFixture($this->nflMlTestRoot.'/capacity-final-run');
+    $artifact = app(NflTabularModelRunRegistrar::class)->register($fixture['run_directory'], $fixture['dataset_path']);
+    $cli = nflTabularFakeCli($this->nflMlTestRoot.'/capacity-final-cli.php');
+    $marker = $this->nflMlTestRoot.'/child-executed';
+    File::put($cli, str_replace('<?php', '<?php '.'file_put_contents('.var_export($marker, true).", 'executed');", File::get($cli)));
+    config(['nfl_ml.process.command' => [PHP_BINARY, $cli]]);
+    DB::table(NflShadowCapacity::TABLE)->insertOrIgnore(['slot_key' => NflShadowCapacity::KEY]);
+    $capacity = new NflShadowCapacity;
+    $capacity->claim();
+    $token = DB::table(NflShadowCapacity::TABLE)->value('owner_token');
+    $replacement = (string) Str::uuid();
+    $original = ModelArtifact::getEventDispatcher();
+    ModelArtifact::setEventDispatcher(clone $original);
+    ModelArtifact::retrieved(function (ModelArtifact $current) use ($artifact, $marker, $replacement): void {
+        if ($current->id === $artifact->id && is_file($marker)) {
+            DB::table(NflShadowCapacity::TABLE)->update(['owner_token' => $replacement]);
+        }
+    });
+    try {
+        expect(fn () => app(NflTabularModelInferenceService::class)->predict($artifact, ['feature_home_elo' => 1532], $capacity))
+            ->toThrow(RuntimeException::class, 'ownership changed');
+        expect(is_file($marker))->toBeTrue()
+            ->and(DB::table(NflShadowCapacity::TABLE)->value('owner_token'))->toBe($replacement)
+            ->and(File::glob(config('nfl_ml.bundle.input_directory').'/*.json'))->toBe([]);
+        expect(fn () => $capacity->release())->toThrow(RuntimeException::class, 'ownership changed');
+    } finally {
+        ModelArtifact::setEventDispatcher($original);
+        // Synthetic corruption fixture only: restore the original token for teardown, never a production recovery path.
+        DB::table(NflShadowCapacity::TABLE)->update(['owner_token' => $token]);
+        $capacity->release();
     }
 });
 

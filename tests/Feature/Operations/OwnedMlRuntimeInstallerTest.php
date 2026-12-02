@@ -56,7 +56,7 @@ function inertRuntimeInstaller(OwnedMlRuntimeRelease $release): OwnedMlRuntimeIn
 {
     $probe = new class extends MlRuntimeProbe
     {
-        protected function verifyOwnedEnvelope(array $selected): void
+        protected function verifyOwnedEnvelope(array $selected, ?Closure $beforeStart = null): void
         {
             expect($selected['manifest']['receipt_sha256'])->toBe(hash('sha256', 'INERT RECEIPT'));
         }

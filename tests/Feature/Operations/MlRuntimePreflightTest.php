@@ -2,6 +2,7 @@
 
 use App\Services\Infrastructure\MlRuntimePreflight;
 use App\Services\Infrastructure\MlRuntimeProbe;
+use App\Services\Infrastructure\OwnedMlRuntimeRelease;
 use App\Services\Infrastructure\ProductionMlMigrationGuard;
 use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Contracts\Console\Kernel;
@@ -81,6 +82,7 @@ it('admits a real bounded subprocess response and passes isolated no-bytecode fl
     file_put_contents($path, <<<'SH'
 #!/bin/sh
 [ "$1" = "-I" ] && [ "$2" = "-B" ] || exit 9
+[ "$OMP_NUM_THREADS" = "1" ] && [ "$OPENBLAS_NUM_THREADS" = "1" ] && [ "$NUMBA_NUM_THREADS" = "1" ] || exit 8
 printf '%s\n' '{"status":"ready","sports":["nfl"]}'
 SH);
     chmod($path, 0700);
@@ -144,4 +146,62 @@ it('still verifies enabled local inference when weekly training is remote', func
     $probe = Mockery::mock(MlRuntimeProbe::class);
     $probe->shouldReceive('verify')->once()->with('/owned/python', ['nfl']);
     (new MlRuntimePreflight($probe))->verify();
+});
+
+it('registers the runtime probe child before start and leaves it terminated on refusal', function (): void {
+    $path = tempnam(sys_get_temp_dir(), 'ml-owned-probe-');
+    file_put_contents($path, '#!/bin/sh'."\n".'exec /bin/sleep 3'."\n");
+    chmod($path, 0700);
+    $child = null;
+    try {
+        expect(function () use ($path, &$child): void {
+            (new MlRuntimeProbe)->verify($path, ['nfl'], function ($process) use (&$child): void {
+                $child = $process;
+                expect($process->isStarted())->toBeFalse();
+                throw new RuntimeException('Synthetic ownership refusal before start.');
+            });
+        })->toThrow(RuntimeException::class, 'preflight refused');
+        expect($child)->not->toBeNull()
+            ->and($child->isStarted())->toBeFalse()
+            ->and($child->isRunning())->toBeFalse();
+    } finally {
+        unlink($path);
+    }
+});
+
+it('registers both envelope and scientific preflight children before either owned interpreter starts', function (): void {
+    $bootstrap = tempnam(sys_get_temp_dir(), 'ml-envelope-owner-');
+    $binary = tempnam(sys_get_temp_dir(), 'ml-science-owner-');
+    $receipt = str_repeat('a', 64);
+    file_put_contents($bootstrap, str_replace('RECEIPT_PIN', $receipt, <<<'SH'
+#!/bin/sh
+printf '%s\n' '{"status":"envelope_verified_without_runtime_execution","receipt_sha256":"RECEIPT_PIN"}'
+SH));
+    file_put_contents($binary, <<<'SH'
+#!/bin/sh
+printf '%s\n' '{"status":"ready","sports":["nfl"]}'
+SH);
+    chmod($bootstrap, 0700);
+    chmod($binary, 0700);
+    config(['ml.runtime.owned.bootstrap_python' => $bootstrap]);
+    $release = Mockery::mock(OwnedMlRuntimeRelease::class);
+    $release->shouldReceive('admission')->once()->with($binary)->andReturn([
+        'selection' => ['source' => base_path(), 'root' => '/inert-test-root', 'manifest' => ['receipt_sha256' => $receipt]],
+        'arguments' => [],
+    ]);
+    app()->instance(OwnedMlRuntimeRelease::class, $release);
+    $children = [];
+    try {
+        (new MlRuntimeProbe)->verify($binary, ['nfl'], function ($process) use (&$children): void {
+            expect($process->isStarted())->toBeFalse();
+            $children[] = $process;
+        });
+        expect($children)->toHaveCount(2);
+        foreach ($children as $child) {
+            expect($child->isStarted())->toBeTrue()->and($child->isRunning())->toBeFalse();
+        }
+    } finally {
+        unlink($bootstrap);
+        unlink($binary);
+    }
 });

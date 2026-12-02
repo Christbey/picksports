@@ -61,6 +61,7 @@
             <file>tests/Feature/NFL/NflSignalObservationImmutabilityBoundaryTest.php</file>
             <file>tests/Feature/NFL/HistoricalQbProfileObservationBoundaryTest.php</file>
             <file>tests/Feature/NFL/TrainingTimestampRepairTest.php</file>
+            <file>tests/Feature/NFL/CanonicalTrainingInputCaptureTest.php</file>
             <file>tests/Feature/Api/V2/IdempotencyReceiptPersistenceBoundaryTest.php</file>
             <file>tests/Feature/GroupApiTest.php</file>
             <file>tests/Feature/Settings/WebPushSecurityTest.php</file>

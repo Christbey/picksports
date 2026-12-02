@@ -1552,3 +1552,24 @@ it('uses the activation instant rather than its UTC wall clock when retiring act
     expect($future->fresh()->status)->toBe('approved')->and($future->fresh()->retired_at)->toBeNull()
         ->and($current->effective_at->equalTo($instant))->toBeTrue();
 });
+
+it('freezes the optional training frame and its observation time in a real canonical publication', function () {
+    config(['nfl_ml.training_capture.enabled' => true]);
+    $fixture = nflCanonicalMarketFixture();
+    $start = $fixture['event']->starts_at->copy()->utc();
+    $fixture['game']->update(['game_date' => $start->toDateString(), 'game_time' => $start->format('H:i:s')]);
+    recordNflMarketSnapshot($fixture);
+    app(NflCalculationReleaseRegistrar::class)->register(effectiveAt: now()->subMinutes(2)->toImmutable());
+    $prediction = app(GenerateCanonicalPrediction::class)->execute($fixture['game']->fresh());
+    $snapshot = $prediction->calculationRun->inputSnapshot;
+    $capture = data_get($snapshot->inputs, 'recommendation_context.training_capture');
+    expect($capture['status'])->toBe('captured')
+        ->and($capture['features'])->toHaveKey('feature_model_win_probability')
+        ->and(data_get($snapshot->source_timestamps, 'tabular_training_capture'))->toBe($capture['observed_at_utc']);
+    $hash = $snapshot->content_hash;
+    $original = $capture;
+    $fixture['home']->update(['elo_rating' => 1700]);
+    expect(data_get($snapshot->fresh()->inputs, 'recommendation_context.training_capture'))->toBe($original)
+        ->and($snapshot->fresh()->content_hash)->toBe($hash)
+        ->and(Prediction::query()->where('game_id', $fixture['game']->id)->count())->toBe(0);
+});

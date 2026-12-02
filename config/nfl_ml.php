@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'training_capture' => [
+        'enabled' => (bool) env('NFL_ML_TRAINING_CAPTURE_ENABLED', false),
+    ],
+
     'shadow' => [
         'enabled' => (bool) env('NFL_ML_SHADOW_ENABLED', true),
         'artifact_id' => env('NFL_ML_SHADOW_ARTIFACT_ID'),

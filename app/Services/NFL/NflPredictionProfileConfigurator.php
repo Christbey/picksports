@@ -2,6 +2,7 @@
 
 namespace App\Services\NFL;
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Config;
 
 class NflPredictionProfileConfigurator
@@ -61,9 +62,13 @@ class NflPredictionProfileConfigurator
     {
         $overrides = $this->overrides($profile);
         $original = [];
+        $missing = [];
 
         foreach (array_keys($overrides) as $key) {
             $original[$key] = Config::get($key);
+            if (! Config::has($key)) {
+                $missing[] = $key;
+            }
         }
 
         Config::set($overrides);
@@ -72,6 +77,12 @@ class NflPredictionProfileConfigurator
             return $callback();
         } finally {
             Config::set($original);
+            foreach ($missing as $key) {
+                [$root, $path] = explode('.', $key, 2);
+                $values = Config::get($root, []);
+                Arr::forget($values, $path);
+                Config::set($root, $values);
+            }
         }
     }
 

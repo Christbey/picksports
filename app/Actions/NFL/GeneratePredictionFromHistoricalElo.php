@@ -35,6 +35,7 @@ use App\Services\NFL\PlayerPositionGradeService;
 use App\Services\NFL\Predictions\NflMarketQuoteLines;
 use App\Services\NFL\QuarterbackAvailability;
 use App\Services\NFL\Research\RecommendationEligibility;
+use App\Services\Predictions\ModelRunRecorder;
 use App\Services\Predictions\PredictionDeliverySource;
 use App\Services\Predictions\SnapshotProvenanceResolver;
 use App\Services\Sports\DepthChartImpactService;
@@ -59,6 +60,8 @@ class GeneratePredictionFromHistoricalElo
     protected array $lastModelMetadata = [];
 
     private bool $trainingCaptureOnly = false;
+
+    private bool $tabularPreviewRequested = false;
 
     protected ?NflTeamHistory $teamHistory = null;
 
@@ -151,6 +154,25 @@ class GeneratePredictionFromHistoricalElo
         }
     }
 
+    /** Pure full-historical input preview; this does not attest past availability or publish a forecast. */
+    public function previewTrainingInputs(Game $game): ?array
+    {
+        if ($this->tabularPreviewRequested) {
+            throw new \RuntimeException('Nested tabular input previews are unsupported.');
+        }
+        $this->tabularPreviewRequested = true;
+        try {
+            return app(NflPredictionProfileConfigurator::class)->withProfile('full-historical', function () use ($game): ?array {
+                $preview = $this->preview($game);
+
+                return $preview === null ? null : [...$preview,
+                    'profile_configuration_hash' => app(ModelRunRecorder::class)->configHash('nfl')];
+            });
+        } finally {
+            $this->tabularPreviewRequested = false;
+        }
+    }
+
     /** Calculate current pregame recommendation evidence without publishing a legacy row. */
     public function previewPregame(Game $game): ?array
     {
@@ -239,16 +261,17 @@ class GeneratePredictionFromHistoricalElo
             'model_metadata' => $this->lastModelMetadata,
         ];
 
-        if (! $persist) {
-            return [
-                'prediction_data' => $predictionData,
-                'outputs' => $baselineOutputs,
-                'model_metadata' => $this->lastModelMetadata,
-                'model_version' => $modelVersion,
-                'feature_version' => $featureVersion,
-                'blend_version' => $blendVersion,
-                'historical_profile' => $historicalProfile,
-            ];
+        $previewPayload = [
+            'prediction_data' => $predictionData,
+            'outputs' => $baselineOutputs,
+            'model_metadata' => $this->lastModelMetadata,
+            'model_version' => $modelVersion,
+            'feature_version' => $featureVersion,
+            'blend_version' => $blendVersion,
+            'historical_profile' => $historicalProfile,
+        ];
+        if (! $persist && ! $this->tabularPreviewRequested) {
+            return $previewPayload;
         }
 
         $marketSpread = data_get($this->lastModelMetadata, 'market_blend.market_spread');
@@ -288,6 +311,10 @@ class GeneratePredictionFromHistoricalElo
                 'feature_market_total' => $marketContext['total'],
             ])
             ->all();
+
+        if (! $persist) {
+            return [...$previewPayload, 'features' => $mlFeatures, 'tabular_features' => $tabularFeatures];
+        }
 
         // Mutable QB form rows carry no immutable pregame observation receipt.
         // Keep reconstruction outputs, but do not attest their historical availability.

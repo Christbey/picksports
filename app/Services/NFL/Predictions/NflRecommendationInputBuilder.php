@@ -6,6 +6,7 @@ use App\Actions\NFL\GeneratePredictionFromHistoricalElo;
 use App\Exceptions\Predictions\PredictionLifecycleException;
 use App\Models\NFL\Game;
 use App\Services\NFL\NflEvidenceForecastSource;
+use App\Services\NFL\NflTabularInputCapture;
 use App\Services\NFL\NflTrueEpaReadinessService;
 use App\Services\NFL\QuarterbackAvailability;
 use App\Services\NFL\Research\RecommendationEligibility;
@@ -78,6 +79,7 @@ class NflRecommendationInputBuilder
                         array_flip(['qb_id', 'identity_status'])),
                 ])->all(),
             ],
+            ...(($training = app(NflTabularInputCapture::class)->capture($game)) === null ? [] : ['training_capture' => $training]),
             'configuration' => $configuration,
             'configuration_hash' => $this->hasher->hash($configuration),
         ];

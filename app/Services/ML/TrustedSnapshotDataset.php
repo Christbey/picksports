@@ -39,6 +39,7 @@ class TrustedSnapshotDataset
         }
 
         $query = PredictionFeatureSnapshot::query()
+            ->without('metadataPayload')
             ->where('sport', $sport)
             ->when($strictPregame, fn ($builder) => $builder
                 ->where('pregame_safe', true)
@@ -70,32 +71,33 @@ class TrustedSnapshotDataset
             ->whereNotNull('away_score')
             ->get()
             ->keyBy('id');
-        $runs = ModelRun::query()
-            ->whereIn('id', $snapshots->pluck('model_run_id')->filter()->unique())
-            ->get()
-            ->keyBy('id');
-
-        $rows = $snapshots
+        // Select the same latest row and chronological cohort before reading archives.
+        // Archived payloads also contain metadata that training does not consume.
+        $selected = $snapshots
             ->filter(fn (PredictionFeatureSnapshot $snapshot): bool => $games->has($snapshot->game_id))
             ->groupBy('game_id')
-            ->map(function (Collection $group) use ($games, $runs): array {
-                /** @var PredictionFeatureSnapshot $snapshot */
-                $snapshot = $group->sortByDesc('generated_at')->first();
-                /** @var Model $game */
-                $game = $games->get($snapshot->game_id);
-
-                return $this->transform($snapshot, $game, $runs->get($snapshot->model_run_id));
-            })
-            ->when(
-                $requireBinaryTarget,
-                fn (Collection $rows): Collection => $rows->filter(
-                    fn (array $row): bool => $row['target_home_win'] !== null
-                )
-            )
-            ->sortBy(fn (array $row): array => [$row['game_start_at'], $row['game_id']])
+            ->map(fn (Collection $group): PredictionFeatureSnapshot => $group->sortByDesc('generated_at')->first())
+            ->when($requireBinaryTarget, fn (Collection $rows): Collection => $rows->filter(
+                fn (PredictionFeatureSnapshot $snapshot): bool => (int) $games->get($snapshot->game_id)->home_score
+                    !== (int) $games->get($snapshot->game_id)->away_score
+            ))
+            ->sortBy(fn (PredictionFeatureSnapshot $snapshot): array => [$snapshot->game_start_at?->toIso8601String(), (int) $snapshot->game_id])
             ->values();
+        if ($limit > 0) {
+            $selected = $selected->take($limit)->values();
+        }
+        $runs = ModelRun::query()
+            ->whereIn('id', $selected->pluck('model_run_id')->filter()->unique())
+            ->get(['id', 'config_hash', 'code_version'])
+            ->keyBy('id');
 
-        return $limit > 0 ? $rows->take($limit)->values() : $rows;
+        return $selected->map(function (PredictionFeatureSnapshot $snapshot) use ($games, $runs): array {
+            try {
+                return $this->transform($snapshot, $games->get($snapshot->game_id), $runs->get($snapshot->model_run_id));
+            } finally {
+                $snapshot->releaseArchivePayload();
+            }
+        })->values();
     }
 
     /**

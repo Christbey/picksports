@@ -1,8 +1,12 @@
 <?php
 
+use App\Models\ModelArtifact;
 use App\Services\Infrastructure\MlRuntimeProbe;
 use App\Services\Infrastructure\OwnedMlRuntimeInstaller;
 use App\Services\Infrastructure\OwnedMlRuntimeRelease;
+use App\Services\ML\ModelArtifactRegistry;
+use App\Services\NFL\NflTabularModelBundle;
+use App\Services\NFL\NflTabularModelInferenceService;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -179,6 +183,23 @@ test('real probe refuses an unverified envelope before executing the selected ru
     $marker = $this->runtimeRoot.'/must-not-execute';
     file_put_contents($binary, '#!/bin/sh'."\n".'touch '.escapeshellarg($marker)."\n".'printf \'{"status":"ready","sports":["nfl"]}\''."\n");
     expect(fn () => (new MlRuntimeProbe)->verify($binary, ['nfl']))->toThrow(RuntimeException::class, 'envelope refused before interpreter execution')
+        ->and(file_exists($marker))->toBeFalse();
+});
+
+test('registered NFL inference refuses an unverified owned interpreter before artifact transport', function (): void {
+    inertRuntimeInstaller($this->runtimeRelease)->install();
+    $binary = $this->runtimeRoot.'/.ml-runtime/python/bin/python3.12';
+    $marker = $this->runtimeRoot.'/inference-must-not-execute';
+    file_put_contents($binary, '#!/bin/sh'."\n".'touch '.escapeshellarg($marker)."\n".'exit 0'."\n");
+    config(['nfl_ml.process.command' => [$binary, '-m', 'picksports_nfl_ml']]);
+    $artifact = new ModelArtifact(['id' => (string) Str::uuid(), 'sport' => 'nfl',
+        'model_type' => 'nfl_tabular_bundle', 'training_run_id' => (string) Str::uuid()]);
+    $artifact->exists = true;
+    $registry = Mockery::mock(ModelArtifactRegistry::class);
+    $registry->shouldNotReceive('materializeArtifact');
+    $inference = new NflTabularModelInferenceService($registry, app(NflTabularModelBundle::class));
+    expect(fn () => $inference->predict($artifact, ['feature_home_elo' => 1530]))
+        ->toThrow(RuntimeException::class, 'envelope refused before interpreter execution')
         ->and(file_exists($marker))->toBeFalse();
 });
 

@@ -3,6 +3,8 @@
 namespace App\Services\NFL;
 
 use App\Models\ModelArtifact;
+use App\Services\Infrastructure\MlRuntimeProbe;
+use App\Services\Infrastructure\OwnedMlRuntimeRelease;
 use App\Services\ML\ModelArtifactRegistry;
 use App\Support\Processes\InferenceProcessEnvironment;
 use Illuminate\Support\Facades\File;
@@ -53,6 +55,18 @@ class NflTabularModelInferenceService
     {
         $this->assertRegisteredArtifact($artifact);
         $features = $this->validatedFeatures($features);
+        $command = config('nfl_ml.process.command');
+        if (! is_array($command) || $command === []
+            || collect($command)->contains(fn (mixed $argument): bool => ! is_string($argument) || $argument === '')) {
+            throw new RuntimeException('NFL tabular model process command is not configured.');
+        }
+        $command = array_values($command);
+        $owned = app(OwnedMlRuntimeRelease::class)->admission($command[0]) !== null;
+        if ($owned) {
+            // Verify interpreter/stdlib bytes through the trusted bootstrap before executing any owned code.
+            app(MlRuntimeProbe::class)->verify($command[0], ['nfl']);
+            $command = [$command[0], '-I', '-B', ...array_slice($command, 1)];
+        }
         $bundlePath = $this->artifacts->materializeArtifact($artifact, persistCachePath: false, maximumBytes: 205598720);
         $runDirectory = $this->bundles->extractAndVerify($artifact->refresh(), $bundlePath);
         $inputDirectory = rtrim((string) config(
@@ -70,13 +84,6 @@ class NflTabularModelInferenceService
             );
             @chmod($inputPath, 0600);
 
-            $command = config('nfl_ml.process.command');
-            if (! is_array($command)
-                || $command === []
-                || collect($command)->contains(fn (mixed $argument): bool => ! is_string($argument) || $argument === '')) {
-                throw new RuntimeException('NFL tabular model process command is not configured.');
-            }
-
             $process = new Process([
                 ...array_values($command),
                 'predict',
@@ -85,16 +92,37 @@ class NflTabularModelInferenceService
                 '--input',
                 $inputPath,
             ]);
-            $process->setEnv(InferenceProcessEnvironment::forPython($this->pythonPath()));
+            $environment = InferenceProcessEnvironment::forPython($this->pythonPath());
+            if ($owned) {
+                foreach (['OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS', 'NUMBA_NUM_THREADS'] as $key) {
+                    $environment[$key] = '1';
+                }
+            }
+            $process->setEnv($environment);
             $process->setTimeout((float) config('nfl_ml.process.timeout_seconds', 30));
-            $process->run();
-
-            if (! $process->isSuccessful()) {
-                $error = trim($process->getErrorOutput());
-                throw new RuntimeException('NFL tabular model inference failed'.($error !== '' ? ': '.$error : '.'));
+            $output = '';
+            $bytes = 0;
+            try {
+                $process->run(function (string $type, string $buffer) use ($process, &$output, &$bytes): void {
+                    $bytes += strlen($buffer);
+                    if ($bytes > 65536) {
+                        $process->stop(0);
+                        throw new RuntimeException('NFL tabular inference output exceeded its byte budget.');
+                    }
+                    if ($type === Process::OUT) {
+                        $output .= $buffer;
+                    }
+                    $process->clearOutput();
+                    $process->clearErrorOutput();
+                });
+                if (! $process->isSuccessful()) {
+                    throw new RuntimeException('NFL tabular model inference failed.');
+                }
+            } finally {
+                $process->stop(0);
             }
 
-            $outputs = $this->decodeOutput($process->getOutput());
+            $outputs = $this->decodeOutput($output);
             if (count($outputs) !== 1 || ! is_array($outputs[0])) {
                 throw new RuntimeException('NFL tabular model inference must return exactly one output row.');
             }

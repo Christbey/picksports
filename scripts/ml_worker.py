@@ -162,7 +162,8 @@ class Worker:
 
     def request(self, method: str, route: str, headers=None, data=None, timeout=300):
         request = urllib.request.Request(self.base + route, method=method, data=data, headers={
-            "Accept": "application/json", "Authorization": "Bearer " + self.token, **(headers or {}),
+            "Accept": "application/json", "User-Agent": "PickSports-ML-Worker/1",
+            "Authorization": "Bearer " + self.token, **(headers or {}),
         })
         try:
             return self.opener.open(request, timeout=timeout)

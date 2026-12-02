@@ -174,7 +174,7 @@ final class PredictionPersistenceChecks
         if ($raw === [] || count($raw) > self::LIMITS['fields']) {
             throw new RuntimeException('Prediction persistence field budget exceeded.');
         }
-        $expected = $types = [];
+        $expected = $storedExpected = $types = [];
         foreach ($raw as $field => $value) {
             if (preg_match('/\A[A-Za-z_][A-Za-z0-9_]*\z/', $field) !== 1) {
                 throw new RuntimeException('Prediction persistence field is unsupported.');
@@ -182,10 +182,12 @@ final class PredictionPersistenceChecks
             $this->reserveBytes(is_string($value) ? strlen($value) : 16);
             $types[$field] = $this->type($planned, $field, $value);
             $expected[$field] = $this->normalize($value, $types[$field]);
+            $storedExpected[$field] = $types[$field] === 'json' && $value !== null && $this->connection->getDriverName() === 'mysql'
+                ? $this->nativeJsonExpectation($value) : $expected[$field];
         }
 
         return ['class' => $planned::class, 'table' => $planned->getTable(), 'key_name' => $planned->getKeyName(),
-            'key_type' => $planned->getKeyType() === 'int' ? 'number' : 'string', 'expected' => $expected, 'types' => $types];
+            'key_type' => $planned->getKeyType() === 'int' ? 'number' : 'string', 'expected' => $expected, 'stored_expected' => $storedExpected, 'types' => $types];
     }
 
     /** Bound every selected existing attribute in SQL, retaining firstOrCreate recovery and returned fields. */
@@ -297,7 +299,7 @@ final class PredictionPersistenceChecks
         if ($stored === null) {
             throw new RuntimeException('Prediction persistence stored row is missing.');
         }
-        foreach ($frame['expected'] as $field => $expected) {
+        foreach ($frame['stored_expected'] as $field => $expected) {
             if (! property_exists($stored, $field) || $this->normalize($stored->{$field}, $frame['types'][$field]) !== $expected) {
                 throw new RuntimeException('Prediction persistence stored prepared values changed.');
             }
@@ -458,6 +460,27 @@ final class PredictionPersistenceChecks
         }
 
         return 'string';
+    }
+
+    /** Freeze MySQL's exact JSON codec result before writer callbacks; memory keeps its original expectation. */
+    private function nativeJsonExpectation(string $json): ?string
+    {
+        $this->assertOwner($this->connection);
+        // Use the owned PDO so normalizing a constant cannot dispatch application query callbacks.
+        $statement = $this->pdo->prepare('SELECT CAST(? AS JSON)');
+        try {
+            $statement->bindValue(1, $json, PDO::PARAM_STR);
+            $statement->execute();
+            $stored = $statement->fetchColumn();
+            $this->assertOwner($this->connection);
+            if (! is_string($stored)) {
+                throw new RuntimeException('Prediction persistence native JSON normalization failed.');
+            }
+
+            return $this->normalize($stored, 'json');
+        } finally {
+            $statement->closeCursor();
+        }
     }
 
     private function normalize(mixed $value, string $type): ?string

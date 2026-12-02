@@ -44,15 +44,15 @@ afterEach(function () {
     RefreshDatabaseState::$inMemoryConnections = [];
 });
 
-function nativeControlledCbbGenerator(string $generatedAt): AbstractPredictionGenerator
+function nativeControlledCbbGenerator(string $generatedAt, array $metadata = []): AbstractPredictionGenerator
 {
-    return new class($generatedAt) extends AbstractPredictionGenerator
+    return new class($generatedAt, $metadata) extends AbstractPredictionGenerator
     {
         protected const SPORT_KEY = 'cbb';
 
         protected const PREDICTION_MODEL = Prediction::class;
 
-        public function __construct(private readonly string $generatedAt) {}
+        public function __construct(private readonly string $generatedAt, private readonly array $metadata) {}
 
         protected function calculatePredictedSpread(int $homeElo, int $awayElo, ?Model $homeMetrics, ?Model $awayMetrics, Model $game): float
         {
@@ -69,6 +69,7 @@ function nativeControlledCbbGenerator(string $generatedAt): AbstractPredictionGe
             return ['home_elo' => 1500, 'away_elo' => 1490, 'predicted_spread' => 3.5, 'predicted_total' => 140.5,
                 'win_probability' => 0.6, 'confidence_score' => 60, 'model_version' => 'synthetic-generator',
                 'feature_version' => 'synthetic-core', 'blend_version' => 'synthetic-baseline',
+                ...($this->metadata === [] ? [] : ['model_metadata' => $this->metadata]),
                 '_snapshot' => ['generated_at' => $this->generatedAt]];
         }
     };
@@ -300,3 +301,55 @@ it('owns the Game row before the Prediction saving event and SQL insert', functi
         DB::purge('generator_native_peer');
     }
 });
+
+it('accepts native JSON floating serialization without losing integer or string identity', function () {
+    $metadata = ['value' => 1.3139849999999997, 'integer' => 9007199254740993, 'string' => '1.3139849999999997'];
+    $encoded = json_encode($metadata, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
+    $native = DB::selectOne('SELECT CAST(? AS JSON) AS value', [$encoded])->value;
+    $expected = json_decode($native, true, 64, JSON_THROW_ON_ERROR);
+    expect($expected['integer'])->toBe(9007199254740993)->and($expected['string'])->toBe($metadata['string']);
+    $game = nativeGeneratorBoundaryGame(false);
+    $prediction = nativeControlledCbbGenerator('2026-11-27T12:00:00-06:00', $metadata)->execute($game, false);
+    expect($prediction)->not->toBeNull()
+        ->and($prediction->fresh()->model_metadata)->toBe($expected)
+        ->and(PredictionFeatureSnapshot::where('prediction_id', $prediction->id)->count())->toBe(1)
+        ->and(DB::transactionLevel())->toBe(0);
+});
+
+it('retains exact callback and stored JSON checks across native floating serialization', function (string $mutation) {
+    $metadata = ['value' => 1.3139849999999997, 'integer' => 9007199254740993, 'string' => '1.3139849999999997'];
+    $dispatcher = Prediction::getEventDispatcher();
+    Prediction::setEventDispatcher(clone $dispatcher);
+    $change = function (Prediction $row) use ($mutation): void {
+        $changed = $row->model_metadata;
+        if ($mutation === 'callback-native-value') {
+            // This is the same value MySQL stores, but it is still a forbidden callback rewrite.
+            $changed['value'] = 1.3139849999999995;
+            $row->model_metadata = $changed;
+        } else {
+            if ($mutation === 'stored-nearby-float') {
+                $changed['value'] = 1.3139849999999993;
+            } elseif ($mutation === 'stored-integer-unit') {
+                $changed['integer'] = 9007199254740992;
+            } else {
+                $changed['value'] = (string) $changed['value'];
+            }
+            DB::table('cbb_predictions')->where('id', $row->id)->update(['model_metadata' => json_encode($changed, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION)]);
+        }
+    };
+    if ($mutation === 'callback-native-value') {
+        Prediction::creating($change);
+    } else {
+        Prediction::created($change);
+    }
+    try {
+        $game = nativeGeneratorBoundaryGame(false);
+        expect(fn () => nativeControlledCbbGenerator('2026-11-27T12:00:00-06:00', $metadata)->execute($game, false))
+            ->toThrow(RuntimeException::class, 'Prediction persistence');
+    } finally {
+        Prediction::setEventDispatcher($dispatcher);
+    }
+    expect(Prediction::count())->toBe(0)->and(PredictionFeatureSnapshot::count())->toBe(0)
+        ->and(ModelRun::count())->toBe(0)->and(DB::transactionLevel())->toBe(0);
+    Queue::assertNothingPushed();
+})->with(['callback-native-value', 'stored-nearby-float', 'stored-integer-unit', 'stored-numeric-string']);

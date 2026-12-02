@@ -1,6 +1,6 @@
 # Legacy prediction and snapshot persistence
 
-Source qualification: 2026-11-28, private integration candidate only. Shared application code and production settings are unchanged by this guide.
+This guide describes the shared prediction/snapshot transaction and prepared-value checks. Deployment and runtime qualification are recorded separately.
 
 `AbstractPredictionGenerator::execute` and `executeHistorical` persist their prediction, real ModelRun parent, and feature snapshot in one coherent owning database transaction. New prediction creation retains Eloquent `firstOrCreate` unique-conflict recovery; existing saves must acknowledge success. An ordinary cancelled prediction save or snapshot creation refuses the operation and rolls back its rows. The returned snapshot and its run must have matching persisted owner headers before narrative dispatch is scheduled.
 
@@ -9,6 +9,12 @@ For a known standalone entry, the Game row is locked before the legacy Predictio
 Descriptive config/code-version metadata is staged before the newly owned persistence transaction and checked against its sport/config binding. A caller may already own an outer transaction. Existing metadata compression/resolution and inherited IO are not certified as occurring outside all SQL transactions. No global configuration is changed to stage a run.
 
 Narrative dispatch is registered through `afterCommit` inside the owning transaction. An outer rollback suppresses it; a relation-detached cloned prediction preserves the dispatch class/key if the caller later changes the returned model. Tests use Queue::fake and Http::preventStrayRequests. They do not exercise notification transports or real AI jobs, and a failure after the database commit is not converted into a safe automatic replay claim.
+
+## Prepared JSON and native MySQL storage
+
+`PredictionPersistenceChecks` freezes the original normalized JSON before writer callbacks and a separate expected storage representation. MySQL binary JSON can serialize a decimal floating value to an adjacent representation. The storage expectation therefore uses MySQL's `CAST(? AS JSON)` on the already owned PDO, before callbacks. The bounded final SQL read compares against that native expectation; callback validation continues to compare against the original prepared value. Both comparisons use exact tagged numeric and scalar types, including large integers.
+
+The constant codec query dispatches no application query callbacks. Connection ownership, allocation bounds, row identity and final physical-commit checks retain their existing fences. Prepared feature hashes remain identities of the original input; exported dataset hashes identify the actual CSV bytes consumed by training.
 
 ## Qualified evidence
 

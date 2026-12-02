@@ -4,10 +4,13 @@ namespace App\Services\NFL;
 
 use App\Actions\NFL\GeneratePredictionFromHistoricalElo;
 use App\Models\NFL\Game;
+use App\Services\Api\V2\CanonicalSportPredictionQuery;
 use App\Services\ML\RemoteTrainingPreparation;
 use App\Services\MLB\MlbTabularJsonBudget;
 use App\Services\Predictions\CanonicalPayloadHasher;
+use App\Services\Predictions\CanonicalShadowInputs;
 use App\Services\Predictions\SnapshotProvenanceResolver;
+use App\Support\Json\JsonAllocationBudget;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use RuntimeException;
@@ -82,11 +85,67 @@ final class NflTabularInputCapture
                 return $this->unavailable('capture_context_changed');
             }
 
-            return $payload;
+            $observation = $this->reusePublishedObservation($game, $payload) ?? $payload;
+            if (now()->gte($kickoff) || $context !== $this->gameContext($game)) {
+                return $this->unavailable('capture_context_changed');
+            }
+
+            return $observation;
         } catch (Throwable) {
             // Optional evidence refusal must not replace or block the independently calculated public forecast.
             return $this->unavailable('feature_capture_refused');
         }
+    }
+
+    /** Reuse a genuinely recorded equivalent observation; never renew its availability clock. */
+    private function reusePublishedObservation(Game $game, array $current): ?array
+    {
+        $query = app(CanonicalSportPredictionQuery::class)->queryForSport('nfl', ['game_id' => $game->id]);
+        if ($query->getModel()->getConnection() !== $game->getConnection()) {
+            return null;
+        }
+        $prediction = $query->whereHas('calculationRun.inputSnapshot', fn ($query) => $query
+            ->whereRaw('LENGTH(inputs) <= ?', [2097152]))
+            ->withOnly(['markets', 'calculationRun.inputSnapshot', 'calculationRun.release', 'sportEvent.nflGame'])
+            ->first();
+        if ($prediction === null) {
+            return null;
+        }
+        $input = $prediction->calculationRun?->inputSnapshot;
+        $raw = $input?->getRawOriginal('inputs');
+        if (! is_string($raw)) {
+            return null;
+        }
+        JsonAllocationBudget::inspect($raw, 2097152, 50000, 24);
+        $admitted = app(CanonicalShadowInputs::class)->fromPrediction($prediction);
+        if ($admitted === null || $admitted->game_id !== (int) $game->id
+            || $prediction->calculationRun?->release?->invalidated_at !== null
+            || $prediction->calculationRun?->release?->invalidated_at_utc !== null) {
+            return null;
+        }
+        $previous = data_get($input->inlineInputs(), 'recommendation_context.training_capture');
+        if (! is_array($previous) || ($previous['status'] ?? null) !== 'captured'
+            || ! is_string($previous['observed_at_utc'] ?? null) || ! is_string($previous['content_hash'] ?? null)
+            || data_get($input->source_timestamps, 'tabular_training_capture') !== $previous['observed_at_utc']) {
+            return null;
+        }
+        MlbTabularJsonBudget::encode($previous, 131072, 20000, 16);
+        $oldTime = CarbonImmutable::parse($previous['observed_at_utc']);
+        if ($oldTime->gt($input->captured_at) || $oldTime->gt($prediction->generated_at)
+            || $oldTime->gt(CarbonImmutable::parse($current['observed_at_utc']))
+            || $oldTime->gte(CarbonImmutable::parse($current['game_start_at_utc']))) {
+            return null;
+        }
+        $oldHash = $previous['content_hash'];
+        $oldPayload = $previous;
+        unset($oldPayload['content_hash']);
+        if (! hash_equals($oldHash, $this->hashes->hash($oldPayload))) {
+            return null;
+        }
+        $newPayload = $current;
+        unset($oldPayload['observed_at_utc'], $newPayload['observed_at_utc'], $newPayload['content_hash']);
+
+        return hash_equals($this->hashes->hash($oldPayload), $this->hashes->hash($newPayload)) ? $previous : null;
     }
 
     private function gameContext(Game $game): array

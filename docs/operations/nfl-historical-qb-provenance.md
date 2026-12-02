@@ -20,6 +20,12 @@ Verified NFL reconstructions must derive feature availability from the same cano
 
 Trusted export resolves equally timed snapshots by descending snapshot ID after descending generation time. This makes a new append-only capture the selected training revision even when legacy timestamp storage truncates both generations to the same second. Public forecast snapshot selection remains bound to the original prediction identity.
 
+## Optional canonical pregame frame
+
+`NFL_ML_TRAINING_CAPTURE_ENABLED` defaults to false. Its full-historical frame freezes the numeric feature vector, profile outputs, configuration/schema/source hashes and actual observation instant inside a canonical input. The frame alone grants no verified provenance or live shadow credit; the consuming collector must admit the published canonical lineage and record its own bounded inference and decision evidence. Full-historical profile outputs and the actual canonical public forecast are separate comparison baselines.
+
+When the current numeric inputs and every frame context/hash match an already published, source-admitted frame, capture reuses that immutable frame and its original observation timestamp. It does not renew availability merely because a scheduler ran later. This preserves equivalent public calculation identity and publication-effect counts. A changed vector or context creates a new observation. Reuse refuses withdrawn or invalidated sources, mismatched or future timestamps, changed source hashes and invalid frame hashes; reads are bounded to one current published input of at most 2 MiB. Original observations are never rewritten. Keep capture disabled until the complete shadow consumer and its operational safeguards are qualified; capture enablement itself is not model activation.
+
 ## Bounded timestamp repair operator
 
 `nfl:repair-training-snapshot-time` is a standalone, explicit-ID repair for verified inline `full-historical` parents matching the demonstrated UTC/application-wall offset. Supply one season and 1–20 distinct `--snapshot-id` values. The default is inspection: it prints a stable plan and `plan_sha256` without writes. Applying requires both `--apply` and `--expected-plan-sha256` from that exact reviewed plan. There is no force option or automatic broad scan.

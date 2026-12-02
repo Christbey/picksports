@@ -27,6 +27,7 @@ use App\Services\NFL\NflPredictionBoardContext;
 use App\Services\NFL\NflPredictionDispositionRecorder;
 use App\Services\NFL\NflPregamePipelineRunner;
 use App\Services\NFL\NflReleasedBetDecisionRecorder;
+use App\Services\NFL\NflTabularInputCapture;
 use App\Services\NFL\Predictions\NflCalculationReleaseRegistrar;
 use App\Services\NFL\Predictions\NflCanonicalCutoverReadinessService;
 use App\Services\NFL\Predictions\NflCanonicalDecisionRecorder;
@@ -1573,3 +1574,82 @@ it('freezes the optional training frame and its observation time in a real canon
         ->and($snapshot->fresh()->content_hash)->toBe($hash)
         ->and(Prediction::query()->where('game_id', $fixture['game']->id)->count())->toBe(0);
 });
+
+it('preserves equivalent public publication identity across a later training observation', function (bool $enabled) {
+    $this->travelTo(Carbon::parse('2026-12-02T18:00:00Z'));
+    config(['nfl_ml.training_capture.enabled' => $enabled]);
+    $fixture = nflCanonicalMarketFixture();
+    $start = $fixture['event']->starts_at->copy()->utc();
+    $fixture['game']->update(['game_date' => $start->toDateString(), 'game_time' => $start->format('H:i:s')]);
+    recordNflMarketSnapshot($fixture);
+    app(NflCalculationReleaseRegistrar::class)->register(effectiveAt: now()->subMinutes(2)->toImmutable());
+    $first = app(GenerateCanonicalPrediction::class)->execute($fixture['game']->fresh());
+    $effects = DB::table('prediction_publication_effects')->count();
+    $this->travel(1)->minutes();
+    $second = app(GenerateCanonicalPrediction::class)->execute($fixture['game']->fresh());
+    expect($second->id)->toBe($first->id)
+        ->and(DB::table('prediction_publication_effects')->count())->toBe($effects);
+    if ($enabled) {
+        $original = data_get($first->calculationRun->inputSnapshot->inputs, 'recommendation_context.training_capture');
+        expect(data_get($second->calculationRun->inputSnapshot->inputs, 'recommendation_context.training_capture'))->toBe($original);
+        $fixture['home']->update(['elo_rating' => 1750]);
+        $preview = app(GeneratePredictionFromHistoricalElo::class)->previewTrainingInputs($fixture['game']->fresh());
+        $preview['tabular_features']['feature_home_elo'] = (float) ($preview['tabular_features']['feature_home_elo'] ?? 1500) + 10;
+        $calculator = Mockery::mock(GeneratePredictionFromHistoricalElo::class)->makePartial();
+        $calculator->__construct();
+        $calculator->shouldReceive('previewTrainingInputs')->once()->andReturn($preview);
+        app()->instance(GeneratePredictionFromHistoricalElo::class, $calculator);
+        $this->travel(1)->minutes();
+        $changed = app(GenerateCanonicalPrediction::class)->execute($fixture['game']->fresh());
+        $newFrame = data_get($changed->calculationRun->inputSnapshot->inputs, 'recommendation_context.training_capture');
+        expect($changed->id)->not->toBe($first->id)
+            ->and($newFrame['observed_at_utc'])->not->toBe($original['observed_at_utc'])
+            ->and($newFrame['features'])->not->toBe($original['features'])
+            ->and(data_get($first->calculationRun->inputSnapshot->fresh()->inputs, 'recommendation_context.training_capture'))->toBe($original);
+    }
+    $this->travelBack();
+})->with(['capture disabled' => false, 'capture enabled' => true]);
+
+it('does not borrow availability from an inadmissible published training frame', function (string $variant) {
+    $this->travelTo(Carbon::parse('2026-12-02T18:00:00Z'));
+    config(['nfl_ml.training_capture.enabled' => true]);
+    $fixture = nflCanonicalMarketFixture();
+    $start = $fixture['event']->starts_at->copy()->utc();
+    $fixture['game']->update(['game_date' => $start->toDateString(), 'game_time' => $start->format('H:i:s')]);
+    recordNflMarketSnapshot($fixture);
+    app(NflCalculationReleaseRegistrar::class)->register(effectiveAt: now()->subMinutes(2)->toImmutable());
+    $published = app(GenerateCanonicalPrediction::class)->execute($fixture['game']->fresh());
+    $input = $published->calculationRun->inputSnapshot;
+    $inputs = $input->inputs;
+    $times = $input->source_timestamps;
+    $frame = &$inputs['recommendation_context']['training_capture'];
+    if ($variant === 'invalidated') {
+        DB::table('calculation_releases')->where('id', $published->calculationRun->calculation_release_id)->update(['invalidated_at' => now()]);
+    } elseif ($variant === 'withdrawn') {
+        DB::table('predictions')->where('id', $published->id)->update(['publication_state' => 'withdrawn']);
+    } elseif ($variant === 'source_time') {
+        $times['tabular_training_capture'] = '2026-12-02T17:59:00.000000Z';
+    } elseif ($variant === 'frame_hash') {
+        $frame['content_hash'] = str_repeat('0', 64);
+    } else {
+        if ($variant === 'future_time') {
+            $frame['observed_at_utc'] = '2026-12-02T19:00:00.000000Z';
+            $times['tabular_training_capture'] = $frame['observed_at_utc'];
+        } else {
+            $frame['source_hash'] = str_repeat('0', 64);
+        }
+        unset($frame['content_hash']);
+        $frame['content_hash'] = app(CanonicalPayloadHasher::class)->hash($frame);
+    }
+    DB::table('event_input_snapshots')->where('id', $input->id)->update([
+        'inputs' => json_encode($inputs, JSON_THROW_ON_ERROR), 'source_timestamps' => json_encode($times, JSON_THROW_ON_ERROR),
+    ]);
+    $before = (array) DB::table('event_input_snapshots')->where('id', $input->id)->first();
+    $this->travel(1)->minutes();
+    $fresh = app(NflTabularInputCapture::class)->capture($fixture['game']->fresh());
+    expect($fresh['status'])->toBe('captured')
+        ->and($fresh['observed_at_utc'])->toBe('2026-12-02T18:01:00.000000Z')
+        ->and((array) DB::table('event_input_snapshots')->where('id', $input->id)->first())->toBe($before)
+        ->and(CanonicalPrediction::count())->toBe(1);
+    $this->travelBack();
+})->with(['frame_hash', 'source_time', 'future_time', 'source_hash', 'invalidated', 'withdrawn']);

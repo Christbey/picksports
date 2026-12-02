@@ -130,25 +130,4 @@ class CalculateBettingValue extends AbstractLineBasedCalculateBettingValue
 
         return is_numeric($trust) ? (float) $trust : (float) ($prediction->confidence_score ?? 0);
     }
-
-    protected function teamMatchesOutcome(object $team, string $outcomeName, string $oddsApiTeamName): bool
-    {
-        $outcomeLower = strtolower($outcomeName);
-        $oddsApiLower = strtolower($oddsApiTeamName);
-
-        $outcomeLower = str_replace('los angeles', 'la', $outcomeLower);
-        $oddsApiLower = str_replace('los angeles', 'la', $oddsApiLower);
-
-        $teamLocation = strtolower($team->location ?? '');
-        if (! empty($teamLocation) && (str_contains($outcomeLower, $teamLocation) || str_contains($oddsApiLower, $teamLocation))) {
-            return true;
-        }
-
-        $teamName = strtolower($team->name ?? '');
-        if (! empty($teamName) && str_contains($outcomeLower, $teamName)) {
-            return true;
-        }
-
-        return $outcomeLower === $oddsApiLower;
-    }
 }

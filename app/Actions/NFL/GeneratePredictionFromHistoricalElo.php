@@ -15,12 +15,14 @@ use App\Models\NFL\PlayerStat;
 use App\Models\NFL\Prediction;
 use App\Models\NFL\TeamCoachSeason;
 use App\Models\NFL\TeamMetric;
+use App\Models\PredictionFeatureSnapshot;
 use App\Services\NFL\GameWeatherService;
 use App\Services\NFL\NflCalibrationHistory;
 use App\Services\NFL\NflEvidenceForecastSource;
 use App\Services\NFL\NflInjuryTotalAdjustment;
 use App\Services\NFL\NflMlFeatureVectorBuilder;
 use App\Services\NFL\NflOddsHistory;
+use App\Services\NFL\NflPredictionProfileConfigurator;
 use App\Services\NFL\NflPredictionPublisher;
 use App\Services\NFL\NflProSignalLayer;
 use App\Services\NFL\NflQuarterbackStatsSummary;
@@ -34,6 +36,7 @@ use App\Services\NFL\Predictions\NflMarketQuoteLines;
 use App\Services\NFL\QuarterbackAvailability;
 use App\Services\NFL\Research\RecommendationEligibility;
 use App\Services\Predictions\PredictionDeliverySource;
+use App\Services\Predictions\SnapshotProvenanceResolver;
 use App\Services\Sports\DepthChartImpactService;
 use App\Services\Sports\SportsDateWindowService;
 use App\Support\NflBetRuleEngine;
@@ -54,6 +57,8 @@ class GeneratePredictionFromHistoricalElo
      * @var array<string,mixed>
      */
     protected array $lastModelMetadata = [];
+
+    private bool $trainingCaptureOnly = false;
 
     protected ?NflTeamHistory $teamHistory = null;
 
@@ -126,6 +131,23 @@ class GeneratePredictionFromHistoricalElo
         } finally {
             $this->researchAvailability = [];
             $this->researchPlayers = [];
+        }
+    }
+
+    /** Append training evidence for a completed game without rewriting its published forecast. */
+    public function captureHistoricalTraining(Game $game, string $profile = 'full-historical'): ?PredictionFeatureSnapshot
+    {
+        if (! $game->exists || $game->isDirty() || $game->status !== 'STATUS_FINAL' || $this->trainingCaptureOnly
+            || in_array($profile, ['configured', 'pregame'], true)) {
+            throw new \RuntimeException('Training reconstruction requires a clean persisted final game and a named historical profile.');
+        }
+        $this->trainingCaptureOnly = true;
+        try {
+            $result = app(NflPredictionProfileConfigurator::class)->withProfile($profile, fn () => $this->generate($game, true));
+
+            return is_array($result) ? ($result['training_snapshot'] ?? null) : null;
+        } finally {
+            $this->trainingCaptureOnly = false;
         }
     }
 
@@ -272,7 +294,8 @@ class GeneratePredictionFromHistoricalElo
         $qbFormObservationUnverified = $isFinal && $historicalProfile !== 'configured'
             && data_get($this->lastModelMetadata, 'qb_form.applied') === true;
         $pointInTimeVerified = $isFinal && $historicalProfile !== 'configured' && ! $qbFormObservationUnverified;
-        [$prediction, $snapshot] = app(NflPredictionPublisher::class)->publish(
+        $publication = $this->trainingCaptureOnly ? 'captureHistoricalTraining' : 'publish';
+        [$prediction, $snapshot] = app(NflPredictionPublisher::class)->{$publication}(
             $game,
             $predictionData,
             [
@@ -291,7 +314,7 @@ class GeneratePredictionFromHistoricalElo
                     ? 'verified_reconstruction'
                     : ($isFinal ? 'unverified_reconstruction' : 'observed_pregame'),
                 'features_available_at' => $pointInTimeVerified
-                    ? $game->game_date?->copy()->setTimeFromTimeString((string) $game->game_time)
+                    ? app(SnapshotProvenanceResolver::class)->gameStartAt($game)
                     : now(),
                 'verification_method' => $pointInTimeVerified
                     ? 'profile_contract_uses_only_sources_as_of_game_start'
@@ -338,6 +361,10 @@ class GeneratePredictionFromHistoricalElo
             } catch (\Throwable $exception) {
                 report($exception);
             }
+        }
+
+        if ($this->trainingCaptureOnly) {
+            return ['training_snapshot' => $snapshot];
         }
 
         return $prediction->wasRecentlyCreated ? 'created' : 'updated';

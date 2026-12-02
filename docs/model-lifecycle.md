@@ -170,6 +170,8 @@ php artisan nfl:register-tabular-model-run /artifacts/<model-run-id> \
 NFL rolling evaluation uses complete held-out seasons by default. The optional
 `--row-windows` flag restores fixed-size expanding windows for research.
 
+NFL tabular report window wins require both positive Brier and log-loss improvements, matching the PHP promotion evaluator. Brier-only wins remain separately labeled diagnostics and do not count toward the joint-metric win-rate gate. Existing stored reports retain their original contents.
+
 The registered full-history profile always runs as a shadow challenger for
 future games. Promotion makes its outputs eligible for tracking decisions but
 does not replace the public NFL prediction. Each pregame snapshot stores both

@@ -33,6 +33,7 @@ $standaloneProducerFiles = [
     'Feature/CFB/CfbMetadataHorizonRecoveryTest.php',
     'Feature/DashboardBoardSelectionTest.php',
     'Feature/Sports/LivePredictionRetirementTest.php',
+    'Feature/NFL/TrainingTimestampRepairTest.php',
     'Feature/Sports/GameResourceContractTest.php',
     'Feature/Api/V2/GameObservedStartContractTest.php',
     'Feature/Api/V2/SportPredictionEndpointContractTest.php',

@@ -13,6 +13,46 @@ use RuntimeException;
 
 class NflPredictionPublisher
 {
+    /** Append-only Game-owned training capture; the existing forecast remains frozen and reader selection is unchanged. */
+    public function captureHistoricalTraining(Game $game, array $predictionData, array $snapshotData): array
+    {
+        if (! $game->exists || $game->isDirty() || $game->status !== 'STATUS_FINAL'
+            || ($snapshotData['run_type'] ?? null) !== 'historical_reconstruction') {
+            throw new RuntimeException('Training capture requires a persisted completed historical game.');
+        }
+        $prototype = new Prediction;
+        $connection = $game->getConnection();
+        $pdo = $connection->getPdo();
+        if ($prototype->getConnection() !== $connection || $prototype->getConnection()->getPdo() !== $pdo) {
+            throw new RuntimeException('Training capture requires one unchanged owner PDO.');
+        }
+        $runContext = app(ModelRunRecorder::class)->preparePredictionContext('nfl');
+        $checks = new PredictionPersistenceChecks($connection, $pdo);
+        $gameFrame = $checks->planExisting($game);
+
+        return $checks->transaction(function (int $depth) use ($game, $gameFrame, $prototype, $predictionData, $snapshotData, $checks, $runContext): array {
+            $owner = $game->newQuery()->select($checks->existingSelection($game))->lockForUpdate()->findOrFail($game->getKey());
+            $checks->assertHydrated($owner);
+            $checks->watch($gameFrame, $owner, $depth);
+            $prediction = $prototype->newQuery()->select($checks->existingSelection($prototype))
+                ->where('game_id', $owner->getKey())->lockForUpdate()->first();
+            if ($prediction === null) {
+                throw new RuntimeException('Training capture requires an existing forecast identity; no forecast is created.');
+            }
+            $checks->assertHydrated($prediction);
+            $checks->watch($checks->planExisting($prediction), $prediction, $depth);
+            $snapshotData['run_parameters'] = [...(array) ($snapshotData['run_parameters'] ?? []), 'capture_purpose' => 'training_only'];
+            $snapshotData['model_metadata'] = [...(array) ($snapshotData['model_metadata'] ?? []),
+                'training_capture' => ['forecast_id' => $prediction->getKey(), 'public_forecast_changed' => false]];
+            $snapshot = app(PredictionFeatureSnapshotRecorder::class)->record(
+                $owner, $owner, 'nfl', $predictionData, $snapshotData, $runContext, $checks,
+            );
+            $checks->verify($depth);
+
+            return [$prediction, $snapshot];
+        });
+    }
+
     /** @return array{0: Prediction, 1: PredictionFeatureSnapshot} */
     public function publish(Game $game, array $predictionData, array $snapshotData): array
     {

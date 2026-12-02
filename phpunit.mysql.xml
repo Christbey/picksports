@@ -59,6 +59,8 @@
             <file>tests/Feature/Api/V2/ApiV2WriteSafetyTest.php</file>
             <file>tests/Feature/Api/V2/AtomicApiIdempotencyTest.php</file>
             <file>tests/Feature/NFL/NflSignalObservationImmutabilityBoundaryTest.php</file>
+            <file>tests/Feature/NFL/HistoricalQbProfileObservationBoundaryTest.php</file>
+            <file>tests/Feature/NFL/TrainingTimestampRepairTest.php</file>
             <file>tests/Feature/Api/V2/IdempotencyReceiptPersistenceBoundaryTest.php</file>
             <file>tests/Feature/GroupApiTest.php</file>
             <file>tests/Feature/Settings/WebPushSecurityTest.php</file>

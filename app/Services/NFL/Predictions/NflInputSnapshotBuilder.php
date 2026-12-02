@@ -139,6 +139,9 @@ class NflInputSnapshotBuilder extends FootballInputSnapshotBuilder
     /** @return array<string, string|null> */
     protected function additionalSourceTimestamps(SportEvent $event, Model $game): array
     {
-        return ['pregame_market' => $this->marketCapturedAt];
+        $observedAt = data_get($this->recommendationContext, 'training_capture.observed_at_utc');
+
+        return ['pregame_market' => $this->marketCapturedAt,
+            ...(is_string($observedAt) ? ['tabular_training_capture' => $observedAt] : [])];
     }
 }

@@ -34,6 +34,7 @@ use App\Services\NFL\Predictions\NflMarketQuoteLines;
 use App\Services\NFL\QuarterbackAvailability;
 use App\Services\NFL\Research\RecommendationEligibility;
 use App\Services\Predictions\PredictionDeliverySource;
+use App\Services\Predictions\SnapshotProvenanceResolver;
 use App\Services\Sports\DepthChartImpactService;
 use App\Services\Sports\SportsDateWindowService;
 use App\Support\NflBetRuleEngine;
@@ -291,7 +292,7 @@ class GeneratePredictionFromHistoricalElo
                     ? 'verified_reconstruction'
                     : ($isFinal ? 'unverified_reconstruction' : 'observed_pregame'),
                 'features_available_at' => $pointInTimeVerified
-                    ? $game->game_date?->copy()->setTimeFromTimeString((string) $game->game_time)
+                    ? app(SnapshotProvenanceResolver::class)->gameStartAt($game)
                     : now(),
                 'verification_method' => $pointInTimeVerified
                     ? 'profile_contract_uses_only_sources_as_of_game_start'

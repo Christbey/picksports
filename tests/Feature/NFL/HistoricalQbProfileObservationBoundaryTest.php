@@ -11,6 +11,7 @@ use App\Models\NFL\Prediction;
 use App\Models\NFL\Team;
 use App\Models\PredictionFeatureSnapshot;
 use App\Services\ESPN\NFL\EspnService;
+use App\Services\ML\TrustedSnapshotDataset;
 use App\Services\NFL\NflPredictionProfileConfigurator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -284,4 +285,31 @@ it('requires more than a historical QB profile name to attest late imported NFLv
     'existing elo-only ordered reconstruction contract remains diagnostic positive' => [null, 'elo-only', true],
     'real observed depth identity does not certify mutable form observations' => [null, 'qb-form', false, 'observed-identity'],
     'nonapplied QB form retains existing reconstruction contract' => [null, 'qb-form', true, 'no-sample'],
+]);
+
+it('exports verified NFL reconstructions with availability bound to the actual UTC kickoff', function (string $date, string $clock) {
+    Http::preventStrayRequests();
+    config(['app.timezone' => 'America/Chicago', 'nfl_ml.shadow.enabled' => false]);
+    $this->travelTo('2026-12-02 08:00:00');
+    try {
+        $game = historicalProfileQbFixtureGame();
+        $game->update([
+            'season' => 2026, 'season_type' => '2', 'game_date' => $date, 'game_time' => $clock,
+            'status' => 'STATUS_FINAL', 'home_score' => 21, 'away_score' => 14,
+        ]);
+        app(NflPredictionProfileConfigurator::class)->withProfile('elo-only', fn () => app(GeneratePredictionFromHistoricalElo::class)
+            ->execute($game->fresh(['homeTeam', 'awayTeam'])));
+        $snapshot = PredictionFeatureSnapshot::query()->where('sport', 'nfl')->where('game_id', $game->id)->sole();
+        expect($snapshot->availability_status)->toBe('verified_reconstruction')
+            ->and($snapshot->pregame_safe)->toBeTrue()
+            ->and($snapshot->getRawOriginal('features_available_at'))->toBe($snapshot->getRawOriginal('game_start_at'));
+        $rows = app(TrustedSnapshotDataset::class)->rows('nfl', season: 2026, historicalProfile: 'elo-only');
+        expect($rows->pluck('game_id')->all())->toContain($game->id);
+    } finally {
+        $this->travelBack();
+    }
+})->with([
+    'summer kickoff' => ['2026-09-13', '17:00:00'],
+    'winter UTC date differs from Central date' => ['2026-11-06', '01:15:00'],
+    'winter afternoon kickoff' => ['2026-11-29', '21:25:00'],
 ]);

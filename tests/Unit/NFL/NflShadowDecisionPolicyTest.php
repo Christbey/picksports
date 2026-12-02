@@ -10,14 +10,18 @@ function privateShadowQuotes(string $market = 'spread'): array
             'line' => $market === 'spread' ? 3.5 : null, 'price' => -110, 'bookmaker_key' => 'fixture-book']];
 }
 
-test('private spread tracking follows the predicted margin without inventing cover probability', function (float $margin, string $side, float $line) {
+test('private spread tracking follows the predicted margin without inventing cover probability', function (float $margin, string $side, float $line, float $homeHandicap = -3.5) {
     $output = ['expected_home_margin' => $margin, 'home_cover_probability' => null];
-    $decision = (new NflShadowDecisionPolicy)->project('spread', $output, privateShadowQuotes());
+    $quotes = privateShadowQuotes();
+    $quotes['home']['line'] = $homeHandicap;
+    $quotes['away']['line'] = -$homeHandicap;
+    $decision = (new NflShadowDecisionPolicy)->project('spread', $output, $quotes);
     expect($decision['side'])->toBe($side)->and($decision['line'])->toBe($line)
         ->and($decision['model_probability'])->toBeNull()->and($decision['edge'])->toBeNull()
         ->and($decision['is_bet'])->toBeFalse()->and($decision['is_public'])->toBeFalse()
         ->and($decision['is_tracking_only'])->toBeTrue();
-})->with([[6.0, 'home', -3.5], [1.0, 'away', 3.5], [-7.0, 'away', 3.5]]);
+})->with([[6.0, 'home', -3.5], [1.0, 'away', 3.5], [-7.0, 'away', 3.5],
+    [-1.0, 'home', 3.5, 3.5], [-7.0, 'away', -3.5, 3.5]]);
 
 test('private winner tracking retains the chosen side model probability and stays a no bet', function (float $probability, string $side, float $chosen) {
     $decision = (new NflShadowDecisionPolicy)->project('win_probability', ['home_win_probability' => $probability], privateShadowQuotes('winner'));

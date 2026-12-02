@@ -30,6 +30,16 @@ When the current numeric inputs and every frame context/hash match an already pu
 
 The private `NflShadowDecisionPolicy` is likewise a pure direction calculation, not source admission. Winner direction uses the supplied model probability. Spread direction compares predicted home margin with the frozen home handicap and uses the matching side of a consistent paired quote. It does not replace null fitted market features with a quote, invent a cover probability or estimate a betting edge. An exactly tied projection produces no arbitrary home-side decision. Its results are private tracking candidates with `is_bet=false`; the offline-failing total market is excluded. Source admission, immutable persistence, prevention of generic fallback decisions and actual pregame settlement collection still require the complete collector.
 
+## Private inference capacity ownership
+
+`NflShadowCapacity` uses the dedicated `nfl_shadow_execution_slots` singleton, initialized by an additive forward-only migration. It does not use the application's evictable cache for ownership: the December 2 production read found Redis `allkeys-lru`, which can remove even a key without an expiry. Existing cache policy remains unchanged.
+
+Claims require a standalone primary connection and retain one owner across all callers. An occupied or missing singleton never causes automatic recreation, expiry or takeover. Ownership remains stored after a claimant process exits. A lost/replaced PDO refuses release and retains the slot for inspection. The control row records the claimant PID, host hash, caller hash and explicit UTC operational clocks; these are capacity diagnostics, not game-observation timestamps or model evidence.
+
+Register each owned child before starting it, outside SQL transactions. Release stops only those registered children before conditionally clearing the same owner token; it cannot clear a successor or unknown owner. Collector integration must retain this ownership across capture, inference and final evidence persistence, and re-admit it inside the final SQL transaction. Never hold SQL locks across scientific or storage I/O.
+
+After an abnormal exit, inspect the retained owner and authoritative process/deployment state. Recovery requires proof that the owning process and its children have terminated, followed by a separately reviewed owner-specific operation. There is no force or age-based recovery option. Do not delete the singleton, flush caches, or drop the table to bypass ownership. Binary rollback retains this additive control state. The capacity component alone does not enable collection, inference or model selection.
+
 ## Bounded timestamp repair operator
 
 `nfl:repair-training-snapshot-time` is a standalone, explicit-ID repair for verified inline `full-historical` parents matching the demonstrated UTC/application-wall offset. Supply one season and 1–20 distinct `--snapshot-id` values. The default is inspection: it prints a stable plan and `plan_sha256` without writes. Applying requires both `--apply` and `--expected-plan-sha256` from that exact reviewed plan. There is no force option or automatic broad scan.

@@ -12,6 +12,7 @@
             <file>tests/Feature/CBB/RosterObservationImmutabilityBoundaryTest.php</file>
             <file>tests/Integration/SQLite/RemoteTrainingApiTest.php</file>
             <file>tests/Integration/SQLite/NflTabularModelIntegrationTest.php</file>
+            <file>tests/Integration/SQLite/NflShadowCapacityTest.php</file>
             <file>tests/Integration/SQLite/NflNumericBundleExtractionCleanupTest.php</file>
     </testsuite>
         <testsuite name="MySQL contracts">

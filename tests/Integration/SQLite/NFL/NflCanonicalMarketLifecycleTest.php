@@ -11,6 +11,7 @@ use App\Models\CanonicalPrediction;
 use App\Models\EventInputSnapshot;
 use App\Models\GameOddsSnapshot;
 use App\Models\MarketQuote;
+use App\Models\ModelRun;
 use App\Models\NFL\Game;
 use App\Models\NFL\Prediction;
 use App\Models\NFL\ResearchRevision;
@@ -45,6 +46,8 @@ use App\Services\Predictions\CanonicalTeamGameEvaluator;
 use App\Services\Predictions\ModelRunRecorder;
 use App\Services\Predictions\PredictionFeatureSnapshotRecorder;
 use App\Services\Predictions\PredictionPersistenceChecks;
+use Carbon\CarbonImmutable;
+use Illuminate\Database\Events\TransactionCommitting;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -1748,3 +1751,53 @@ it('rolls back same-transaction source rewrites after canonical shadow baseline 
         $capacity->release();
     }
 });
+
+it('rolls back late private evidence when kickoff passes after canonical source admission', function (string $phase) {
+    $fixture = nflPrivateShadowBaselineFixture();
+    $capacity = new NflShadowCapacity;
+    $capacity->claim();
+    $before = ModelRun::query()->count();
+    $connection = DB::connection();
+    $dispatcher = $connection->getEventDispatcher();
+    $owned = clone $dispatcher;
+    $connection->setEventDispatcher($owned);
+    $armed = false;
+    try {
+        $source = app(NflShadowBaselineSource::class);
+        $frame = $source->capture($fixture['game']->id, $capacity);
+        $deadline = CarbonImmutable::parse($frame['game_start_at_utc']);
+        $owned->listen(TransactionCommitting::class, function ($event) use ($connection, $phase, $deadline, &$armed): void {
+            if ($event->connection === $connection && $phase === 'committing_listener' && $armed) {
+                $this->travelTo($deadline);
+            }
+        });
+        $checks = new PredictionPersistenceChecks($connection);
+        expect(function () use ($source, $frame, $capacity, $checks, $phase, $deadline, &$armed): void {
+            if ($phase === 'outer_commit') {
+                DB::beginTransaction();
+            }
+            $checks->transaction(function (int $depth) use ($source, $frame, $capacity, $checks, $phase, $deadline, &$armed): void {
+                $source->lockAndWatch($frame, $capacity, $checks, $depth);
+                // A later callback cannot relax the source's already-declared kickoff cutoff.
+                $checks->mustCommitBefore($deadline->addHour());
+                app(ModelRunRecorder::class)->create(sport: 'nfl', runType: 'shadow_inference', modelVersion: 'late-private-control',
+                    featureVersion: 'nfl-pregame-ml-v3', blendVersion: 'private-shadow-control', status: 'completed');
+                $armed = true;
+                if ($phase === 'body') {
+                    $this->travelTo($deadline);
+                }
+            });
+            if ($phase === 'outer_commit') {
+                $this->travelTo($deadline);
+                DB::commit();
+            }
+        })->toThrow(RuntimeException::class, 'deadline reached');
+        expect(ModelRun::query()->count())->toBe($before)
+            ->and($connection->getPdo()->inTransaction())->toBeFalse()
+            ->and($connection->transactionLevel())->toBe(0);
+    } finally {
+        $this->travelBack();
+        $connection->setEventDispatcher($dispatcher);
+        $capacity->release();
+    }
+})->with(['body', 'committing_listener', 'outer_commit']);

@@ -46,6 +46,7 @@ final class NflShadowBaselineSource
         if (! hash_equals($captured['source_hash'], $current['source_hash'])) {
             throw new RuntimeException('Private NFL canonical baseline changed; retry the entire observation.');
         }
+        $checks->mustCommitBefore(CarbonImmutable::parse($current['game_start_at_utc']));
         // Dedicated contexts keep source frames separate from the collector's new evidence frames.
         $context = $checks->context();
         foreach ($rows as $index => $row) {

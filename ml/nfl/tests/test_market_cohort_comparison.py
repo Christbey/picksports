@@ -103,7 +103,10 @@ def test_market_comparison_uses_the_same_observed_games(
         return
     paired = classification_metrics(actual[valid], probabilities[valid])
     reference = evaluation["baselines"]["classifiers"]["market_favorite"]
-    expected_wins = 3 if paired["brier"] < reference["brier"] else 0
+    expected_wins = 3 if (
+        paired["brier"] < reference["brier"]
+        and paired["log_loss"] < reference["log_loss"]
+    ) else 0
     assert comparison["wins"] == expected_wins
     assert comparison["avg_brier_delta"] == pytest.approx(
         reference["brier"] - paired["brier"]
@@ -111,3 +114,40 @@ def test_market_comparison_uses_the_same_observed_games(
     assert comparison["avg_log_loss_delta"] == pytest.approx(
         reference["log_loss"] - paired["log_loss"]
     )
+
+
+def test_promotion_window_wins_require_brier_and_log_loss_improvement() -> None:
+    windows = []
+    for log_loss in (0.61, 0.61, 0.30):
+        reference = {"available": True, "count": 20, "brier": 0.25, "log_loss": 0.60}
+        windows.append({
+            "champion_classifier": "blend",
+            "classifiers": {"blend": {"test_calibrated": {
+                "available": True, "count": 20, "brier": 0.24, "log_loss": log_loss,
+            }}},
+            "baselines": {"classifiers": {
+                "elo_only": reference,
+                "current_picksports": reference,
+                "market_favorite": {"available": False, "count": 0},
+            }},
+        })
+    result = pipeline._promotion_summary(windows)
+    comparison = result["baseline_comparisons"]["current_picksports"]
+    assert comparison["avg_brier_delta"] > 0
+    assert comparison["avg_log_loss_delta"] > 0
+    assert comparison["latest_window_win"] is True
+    assert comparison["wins"] == 1
+    assert comparison["win_rate"] == pytest.approx(1 / 3)
+    assert comparison["brier_only_wins"] == 3
+    assert result["policy"]["window_win_criteria"] == "positive_brier_and_log_loss_deltas"
+    assert result["offline_challenger_gate_passed"] is False
+
+    for index, window in enumerate(windows):
+        window["test_season"] = 2022 + index
+        window["regressors"] = {"home_margin": {"mae": 1.0}, "total_points": {"mae": 1.0}}
+        window["baselines"]["regressors"] = {"current_picksports_total_points": {"mae": 1.0}}
+        window["total_model"] = {"selected_residual_weight": 0.0}
+    summary = pipeline._summarize_walk_forward(windows)
+    assert summary["challenger_better_window_count"] == 1
+    assert summary["brier_only_better_window_count"] == 3
+    assert summary["window_win_criteria"] == result["policy"]["window_win_criteria"]

@@ -296,3 +296,21 @@ it('registers identical protocols once and rejects attempts to weaken gates', fu
     expect(ModelArtifact::where('model_type', NflEvidenceTrialService::TYPE)->count())->toBe(1);
     expect(fn () => $service->register([...$spec, 'minimum_games_per_period' => 1]))->toThrow(InvalidArgumentException::class);
 });
+
+it('requires joint Brier and log-loss improvement for promotion window wins', function () {
+    $windows = array_map(fn (float $logLoss): array => [
+        'champion_classifier' => 'blend',
+        'classifiers' => ['blend' => ['test_calibrated' => ['count' => 20, 'brier' => 0.24, 'log_loss' => $logLoss]]],
+        'baselines' => ['classifiers' => ['current_picksports' => ['count' => 20, 'brier' => 0.25, 'log_loss' => 0.60]]],
+    ], [0.61, 0.61, 0.30]);
+    $artifact = new ModelArtifact(['sport' => 'nfl', 'market_type' => 'win_probability', 'model_type' => 'nfl_tabular_bundle']);
+    $decision = app(ModelPromotionEvaluator::class)->evaluateReport($artifact, ['walk_forward' => ['windows' => $windows]]);
+    $market = $decision['markets']['win_probability'];
+    expect($market['window_count'])->toBe(3)
+        ->and($market['challenger_better_window_count'])->toBe(1)
+        ->and($market['challenger_better_window_rate'])->toBe(1 / 3)
+        ->and($market['average_primary_improvement'])->toBeGreaterThan(0)
+        ->and($market['average_secondary_improvement'])->toBeGreaterThan(0)
+        ->and($market['checks']['better_window_rate'])->toBeFalse()
+        ->and($decision['eligible'])->toBeFalse();
+});

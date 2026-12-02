@@ -840,7 +840,12 @@ def _summarize_walk_forward(windows: list[dict[str, Any]]) -> dict[str, Any]:
     ]
     return {
         "window_count": len(windows),
-        "challenger_better_window_count": sum(delta > 0 for delta in brier_deltas),
+        "challenger_better_window_count": sum(
+            brier > 0 and log_loss > 0
+            for brier, log_loss in zip(brier_deltas, log_loss_deltas, strict=True)
+        ),
+        "brier_only_better_window_count": sum(delta > 0 for delta in brier_deltas),
+        "window_win_criteria": "positive_brier_and_log_loss_deltas",
         "avg_brier_delta": float(np.mean(brier_deltas)),
         "avg_log_loss_delta": float(np.mean(log_loss_deltas)),
         "test_seasons": [window["test_season"] for window in windows],
@@ -915,6 +920,10 @@ def _promotion_summary(windows: list[dict[str, Any]]) -> dict[str, Any]:
                     metric_key
                 ]["brier"]
                 < window["baselines"]["classifiers"][baseline]["brier"]
+                and window["classifiers"][window["champion_classifier"]][
+                    metric_key
+                ]["log_loss"]
+                < window["baselines"]["classifiers"][baseline]["log_loss"]
             )
             for window in baseline_windows
         ]
@@ -937,6 +946,7 @@ def _promotion_summary(windows: list[dict[str, Any]]) -> dict[str, Any]:
             "available": True,
             "windows": len(outcomes),
             "wins": wins,
+            "brier_only_wins": sum(delta > 0 for delta in brier_deltas),
             "win_rate": float(wins / len(outcomes)) if outcomes else 0.0,
             "latest_window_win": bool(outcomes[-1]) if outcomes else False,
             "avg_brier_delta": float(np.mean(brier_deltas)),
@@ -958,6 +968,7 @@ def _promotion_summary(windows: list[dict[str, Any]]) -> dict[str, Any]:
         "policy": {
             "minimum_chronological_windows": minimum_windows,
             "required_baseline_win_rate": required_win_rate,
+            "window_win_criteria": "positive_brier_and_log_loss_deltas",
             "requires_positive_average_brier_delta": True,
             "requires_positive_average_log_loss_delta": True,
             "requires_latest_window_win": True,

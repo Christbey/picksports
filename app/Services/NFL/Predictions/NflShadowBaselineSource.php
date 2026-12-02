@@ -11,6 +11,7 @@ use App\Models\PredictionMarket;
 use App\Models\SportEvent;
 use App\Services\Api\V2\CanonicalSportPredictionQuery;
 use App\Services\NFL\NflEvidenceForecastSource;
+use App\Services\NFL\NflTabularInputCapture;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Services\Predictions\ModelRunRecorder;
 use App\Services\Predictions\PredictionPersistenceChecks;
@@ -170,7 +171,7 @@ final class NflShadowBaselineSource
         }
         $rows = [$release, $event, $game, $prediction, $run, $input, ...$markets];
         $source = array_map(fn (Model $row): array => ['table' => $row->getTable(), 'attributes' => $row->getRawOriginal()], $rows);
-        $frame = ['game_id' => $gameId, 'event_id' => (int) $event->id, 'prediction_id' => (int) $prediction->id,
+        $frame = ['game_context' => NflTabularInputCapture::gameContext($game), 'game_id' => $gameId, 'event_id' => (int) $event->id, 'prediction_id' => (int) $prediction->id,
             'release_id' => (int) $release->id, 'input_id' => (int) $input->id, 'run_id' => (string) $run->id,
             'source_hash' => $hasher->hash($source), 'game_start_at_utc' => $start->utc()->format('Y-m-d\TH:i:s.u\Z'),
             'baseline_outputs' => ['win_probability' => (float) $home, 'predicted_spread' => -(float) $spread, 'predicted_total' => (float) $total],

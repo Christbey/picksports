@@ -4,6 +4,7 @@ use App\Services\Infrastructure\MlRuntimePreflight;
 use App\Services\Infrastructure\MlRuntimeProbe;
 use App\Services\Infrastructure\OwnedMlRuntimeRelease;
 use App\Services\Infrastructure\ProductionMlMigrationGuard;
+use App\Services\NFL\Predictions\NflPrivateShadowCollector;
 use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Database\Migrations\Migrator;
@@ -13,7 +14,7 @@ use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\NullOutput;
 
 beforeEach(function (): void {
-    foreach (['nfl_ml.shadow.enabled', 'nfl_ml.weekly_training.enabled', 'mlb_ml.shadow.enabled', 'mlb_ml.weekly_training.enabled', 'mlb_ml.period_models.enabled'] as $flag) {
+    foreach (['nfl_ml.private_shadow.enabled', 'nfl_ml.shadow.enabled', 'nfl_ml.weekly_training.enabled', 'mlb_ml.shadow.enabled', 'mlb_ml.weekly_training.enabled', 'mlb_ml.period_models.enabled'] as $flag) {
         config([$flag => false]);
     }
 });
@@ -204,4 +205,19 @@ SH);
         unlink($bootstrap);
         unlink($binary);
     }
+});
+
+it('requires a qualified local runtime for private NFL collection while public shadow and remote training stay disabled', function (): void {
+    config(['nfl_ml.private_shadow.enabled' => true, 'nfl_ml.process.command' => ['/owned/python', '-m', 'picksports_nfl_ml']]);
+    $probe = Mockery::mock(MlRuntimeProbe::class);
+    $probe->shouldReceive('verify')->once()->with('/owned/python', ['nfl']);
+    (new MlRuntimePreflight($probe))->verify();
+});
+
+it('leaves disabled private collection inert before runtime or database admission', function (): void {
+    config(['nfl_ml.private_shadow.enabled' => false]);
+    $release = Mockery::mock(OwnedMlRuntimeRelease::class);
+    $release->shouldNotReceive('admission');
+    app()->instance(OwnedMlRuntimeRelease::class, $release);
+    expect(app(NflPrivateShadowCollector::class)->collect(1))->toBe(['status' => 'disabled']);
 });

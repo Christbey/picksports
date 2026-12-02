@@ -1,6 +1,12 @@
 <?php
 
 return [
+    'private_shadow' => [
+        'enabled' => (bool) env('NFL_ML_PRIVATE_SHADOW_ENABLED', false),
+        'artifact_id' => env('NFL_ML_PRIVATE_SHADOW_ARTIFACT_ID'),
+        'producer_sha256' => env('NFL_ML_PRIVATE_SHADOW_PRODUCER_SHA256'),
+    ],
+
     'training_capture' => [
         'enabled' => (bool) env('NFL_ML_TRAINING_CAPTURE_ENABLED', false),
     ],

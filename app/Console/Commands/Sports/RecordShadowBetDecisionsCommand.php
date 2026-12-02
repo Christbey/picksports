@@ -9,6 +9,7 @@ use App\Models\ModelArtifact;
 use App\Models\PredictionFeatureSnapshot;
 use App\Models\ShadowModelOutput;
 use App\Services\NFL\NflEvidenceTrialService;
+use App\Services\NFL\Predictions\NflPrivateShadowCollector;
 use App\Services\Predictions\RecordedShadowInputSource;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
@@ -30,6 +31,7 @@ class RecordShadowBetDecisionsCommand extends Command
         $query = ShadowModelOutput::query()
             ->with('artifact')
             ->where('sport', $sport)
+            ->where(fn ($q) => $q->whereNull('explanation->reason')->orWhere('explanation->reason', '!=', NflPrivateShadowCollector::VERSION))
             ->whereDoesntHave('betDecisions')
             ->when($this->option('artifact'), fn ($builder) => $builder->where('model_artifact_id', $this->option('artifact')))
             ->orderBy('id');

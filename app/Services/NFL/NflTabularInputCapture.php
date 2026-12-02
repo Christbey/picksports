@@ -45,7 +45,7 @@ final class NflTabularInputCapture
             || $kickoff === null || now()->gte($kickoff)) {
             return $this->unavailable('game_not_eligible');
         }
-        $context = $this->gameContext($game);
+        $context = self::gameContext($game);
         $prepared = clone $game;
         foreach ($game->getRelations() as $name => $relation) {
             if ($relation instanceof Model) {
@@ -74,8 +74,8 @@ final class NflTabularInputCapture
                 throw new RuntimeException('Training schema cannot be admitted.');
             }
             $captured = CarbonImmutable::now();
-            if ($captured->gte($kickoff) || $context !== $this->gameContext($prepared)
-                || $context !== $this->gameContext($game)) {
+            if ($captured->gte($kickoff) || $context !== self::gameContext($prepared)
+                || $context !== self::gameContext($game)) {
                 return $this->unavailable('capture_context_changed');
             }
             $payload = ['version' => self::VERSION, 'status' => 'captured', 'profile' => 'full-historical',
@@ -92,13 +92,13 @@ final class NflTabularInputCapture
             MlbTabularJsonBudget::encode($payload, 131072, 20000, 16);
             $payload['content_hash'] = $this->hashes->hash($payload);
             // Source hashing and payload admission can take time; publication must still precede kickoff.
-            if (now()->gte($kickoff) || $context !== $this->gameContext($prepared)
-                || $context !== $this->gameContext($game)) {
+            if (now()->gte($kickoff) || $context !== self::gameContext($prepared)
+                || $context !== self::gameContext($game)) {
                 return $this->unavailable('capture_context_changed');
             }
 
             $observation = $reusePublished ? ($this->reusePublishedObservation($game, $payload) ?? $payload) : $payload;
-            if (now()->gte($kickoff) || $context !== $this->gameContext($game)) {
+            if (now()->gte($kickoff) || $context !== self::gameContext($game)) {
                 return $this->unavailable('capture_context_changed');
             }
 
@@ -160,7 +160,8 @@ final class NflTabularInputCapture
         return hash_equals($this->hashes->hash($oldPayload), $this->hashes->hash($newPayload)) ? $previous : null;
     }
 
-    private function gameContext(Game $game): array
+    /** Pure context projection; source authority remains with the final coordinator. */
+    public static function gameContext(Game $game): array
     {
         return ['game_id' => (int) $game->id, 'home_team_id' => (int) $game->home_team_id,
             'away_team_id' => (int) $game->away_team_id, 'season' => (int) $game->season,

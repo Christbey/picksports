@@ -1,7 +1,7 @@
 # Remote model training transfer
 
-Status: local implementation, disabled by default. No production deployment,
-credentials, migration, Mac installation, or live network verification is implied.
+Status: disabled by default. Source installation, worker enrollment, remote routing,
+and an observed training round trip are separate operational acceptance steps.
 
 ## Responsibilities
 
@@ -16,6 +16,16 @@ Enablement is explicit: `ML_REMOTE_TRAINING_ENABLED=false` is the default.
 the scheduler or automatically move other work. Prepared cycles are bound to one
 worker UUID and sport. Existing local cycles cannot be claimed remotely, and
 local `--resume` refuses remote cycles.
+
+For scheduled offload, configure `ML_REMOTE_NFL_WORKER_UUID` and/or
+`ML_REMOTE_MLB_WORKER_UUID` with the enrolled worker UUID, and enable remote
+admission. Ordinary weekly commands then prepare work for that worker instead
+of starting local Python. Invalid routing or disabled remote admission refuses
+execution; it never falls back to local training. Remote preparation never
+promotes an earlier challenger, even when `--no-promote` is omitted. Explicit
+local recovery remains separate. The production runtime preflight excludes
+these remote compute roles while still checking every enabled local inference
+role. The weekly sport enablement flag still controls whether a cycle is made.
 
 ## Credentials
 
@@ -48,6 +58,21 @@ Artifacts are executable serialization: an issued worker is a trusted artifact
 producer. Hash checks detect corruption and lineage mismatch, not malicious
 behavior by a compromised trusted training machine.
 
+## Enroll without transferring plaintext
+
+An operator may generate a 48-byte random token on the worker and keep its
+96-character lowercase hex representation in a new 0600 file under an owned
+0700 directory. Transfer only its SHA-256 to the authorized production operator:
+
+```bash
+php artisan ml:worker-credential enroll --name=home-mini --sport=nfl --sport=mlb --days=30 --token-sha256=WORKER_GENERATED_SHA256
+```
+
+This enrolls the same narrow abilities as issuance, including reporting. Replaying
+an identical active enrollment returns the existing UUID without extending expiry
+or changing scope. Conflicting, expired and revoked enrollments are refused.
+Never put the plaintext token in shell arguments, Cloud command output, Git or logs.
+
 ## Prepare and run
 
 After an independently reviewed deployment/activation, an authorized operator can
@@ -75,10 +100,23 @@ code or shell commands.
 python3.11 scripts/ml_worker.py --url=https://YOUR_PICKSPORTS_HOST --token-file=/private/worker-directory/mini.token --repo=/absolute/path/to/picksports --workdir=/private/worker-directory/runs
 ```
 
-This is a one-shot client, processing at most one assigned cycle. `--cycle=UUID`
-selects a particular assignment or retrieves its completion receipt. Automatic
-startup, polling supervision, heartbeats and a worker dashboard are separate
-work; this change does not install a service on the Mac.
+This is a one-shot client, processing at most one assigned cycle. A private OS
+file lock prevents simultaneous training in the same worker directory. `--cycle=UUID`
+selects a particular assignment or retrieves its completion receipt.
+
+For supervised operation, launch `scripts/ml_worker_service.py` with the same
+URL, token-file, repo and workdir arguments. A user LaunchAgent should use a
+60-second StartInterval, RunAtLoad, a 60-second ThrottleInterval, absolute paths,
+private stdout/stderr files and no KeepAlive busy loop. launchd owns cadence;
+this client performs one poll and one cycle at most. It needs the user's login
+session after a reboot; enrollment does not bypass FileVault or enable auto-login.
+
+The supervisor persists the assigned cycle before claiming work. A lost reply is
+recovered against that same cycle before discovering another assignment. A final
+refusal for a cycle no longer offered is retained as private operator-review
+metadata; it is never forced or replayed as new work. Expired credentials preserve
+pending state until operator rotation. SIGTERM/SIGINT terminates only the worker's
+still-running owned training process group; partial files remain retryable.
 
 The token file must be owned by the current user and private (0600). The work
 directory must be owned by the current user and private (0700). The client
@@ -145,15 +183,30 @@ replace infrastructure timeouts or OS disk monitoring. Expired-slot cleanup
 cannot reclaim an OS-open file while its process is blocked in a read; request
 and read deadlines must terminate those processes before admission is enabled.
 
-The 512 MiB setting is an **upload reservation budget, not a hard limit on all
-staging disk usage**. Completion separately materializes and copies up to the
-1 GiB per-attempt artifact limit into the staging root while holding its worker's
-completion locks. Completions for different workers can overlap and are not
-covered by the global upload reservation. Until completion also has an aggregate
-reservation, or independently verified infrastructure capacity/concurrency limits
-bound this work, aggregate completion staging remains an explicit resource gate
-for enabling this disabled feature. Include verified artifact caches, retained
-objects, expired/open transfers and overlapping completions in disk sizing.
+The upload reservation budget is separate from completion copies. Completion now
+holds one non-expiring OS file lock per host across materialization, validation
+and registration; a stalled owner keeps further completions refused (429) until
+its process exits. The lock is independent of database transactions and cannot
+expire into concurrent copies. Durable completed receipts bypass admission and
+perform no materialization again.
+
+Admission requires owned private staging and a local materialization cache. Each
+filesystem must have free space for four artifact-budget copies, three input-budget
+copies, all upload reservations and a remaining disk floor. The input budget is
+also checked before input downloads and completion copies. Existing caches and
+unreferenced objects already reduce observed free space. This is admission
+headroom, not an OS quota or a garbage collector; other workload storage must
+remain monitored. `ML_REMOTE_MAXIMUM_FILE_BYTES`, `ML_REMOTE_MAXIMUM_TOTAL_BYTES`,
+`ML_REMOTE_MAXIMUM_INPUT_BYTES`, and `ML_REMOTE_MINIMUM_FREE_DISK_BYTES` permit a
+smaller reviewed deployment budget. The defaults retain a 1 GiB artifact attempt,
+256 MiB input cap and 1 GiB remaining disk floor.
+
+Verify the effective web body buffering/idle deadline and PHP-FPM hard request
+termination on the actual deployment, not CLI `max_execution_time`. The process
+termination deadline must be below the 600-second upload reservation. A proxy
+response timeout alone is insufficient evidence that a blocked PHP process was
+terminated. Qualify real storage/network retry and per-cycle runtime before
+admission is enabled.
 
 Attempt leases and retry limits remain governed by the Step 2 implementation:
 training timeout plus 600 seconds, three attempts by default, no automatic lease
@@ -196,8 +249,7 @@ Before any future deployment: apply the Step 2 attempt migration and additive
 `2026_11_26_020000_create_ml_worker_transfer_tables.php`; drain old training code;
 verify private ML storage, HTTPS/proxy settings, upload/request size limits and
 request timeouts; benchmark server completion and Mac memory/runtime; and verify
-MySQL concurrency plus real object storage/network retries. Close the aggregate
-completion-staging capacity/concurrency gate and verify blocked-read termination
+MySQL concurrency plus real object storage/network retries. Verify completion admission headroom and lock behavior, and blocked-read termination
 before enabling remote admission. Configure any request
 header/body collectors to exclude worker credentials, owner headers and task
 responses. Leave the feature disabled until those checks and deployment review.
@@ -268,6 +320,5 @@ of job status; lease expiry is shown as needing recovery, not proof of terminati
 Failed dashboard refreshes mark reachability unknown rather than continuing to
 present an old online status as current. No alerts/messages are sent by this step.
 
-Step 3's disabled-remote resource and infrastructure gates remain open. This UI
-and telemetry work does not close aggregate completion staging, blocked-read
-termination, live storage/network retry or Mac performance acceptance conditions.
+Telemetry does not itself certify storage/network retries, blocked-read termination
+or Mac performance. Retain actual deployment and training receipts separately.

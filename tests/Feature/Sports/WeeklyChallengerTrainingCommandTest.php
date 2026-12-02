@@ -1,6 +1,7 @@
 <?php
 
 use App\Services\ML\WeeklyChallengerTrainingService;
+use Illuminate\Support\Str;
 
 uses()->group('sports');
 
@@ -71,3 +72,32 @@ it('prepares an explicitly assigned remote cycle without changing ordinary comma
         'sport' => 'nfl', '--worker' => 'worker-id', '--no-promote' => true,
     ])->expectsOutputToContain('Status: prepared')->assertSuccessful();
 });
+
+it('routes an ordinary scheduled command to its configured worker without promotion', function () {
+    $worker = (string) Str::uuid();
+    config(['ml.remote.enabled' => true, 'ml.remote.workers.nfl' => $worker]);
+    $service = Mockery::mock(WeeklyChallengerTrainingService::class);
+    $service->shouldReceive('run')->once()->with('nfl', false, false, false, $worker)
+        ->andReturn(['status' => 'prepared']);
+    app()->instance(WeeklyChallengerTrainingService::class, $service);
+    $this->artisan('sports:train-weekly-model-challenger', ['sport' => 'nfl'])->assertSuccessful();
+});
+
+it('never promotes an earlier challenger when an explicit remote worker is selected', function () {
+    $service = Mockery::mock(WeeklyChallengerTrainingService::class);
+    $service->shouldReceive('run')->once()->with('nfl', false, false, false, 'worker-id')
+        ->andReturn(['status' => 'prepared']);
+    app()->instance(WeeklyChallengerTrainingService::class, $service);
+    $this->artisan('sports:train-weekly-model-challenger', ['sport' => 'nfl', '--worker' => 'worker-id'])->assertSuccessful();
+});
+
+it('refuses disabled or malformed configured remote routing without a local fallback', function ($worker, $enabled) {
+    config(['ml.remote.enabled' => $enabled, 'ml.remote.workers.nfl' => $worker]);
+    $service = Mockery::mock(WeeklyChallengerTrainingService::class);
+    $service->shouldNotReceive('run');
+    app()->instance(WeeklyChallengerTrainingService::class, $service);
+    $this->artisan('sports:train-weekly-model-challenger', ['sport' => 'nfl'])->assertFailed();
+})->with([
+    ['not-a-uuid', true],
+    ['cf0b273e-eeb3-488b-b56b-51dceba71691', false],
+]);

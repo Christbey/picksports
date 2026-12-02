@@ -2,6 +2,7 @@
 
 namespace App\Services\Infrastructure;
 
+use App\Services\ML\RemoteTrainingRouting;
 use RuntimeException;
 
 class MlRuntimePreflight
@@ -21,6 +22,9 @@ class MlRuntimePreflight
         foreach ($roles as [$flag, $key, $sport]) {
             if (! config($flag, false)) {
                 continue;
+            }
+            if (str_contains($flag, '.weekly_training.') && app(RemoteTrainingRouting::class)->workerFor($sport) !== null) {
+                continue; // Only compute is remote; enabled local inference still requires its runtime.
             }
             $command = config($key);
             if (! is_array($command) || array_values($command) !== $command || count($command) !== 3 || ! is_string($command[0]) || $command[1] !== '-m' || $command[2] !== 'picksports_'.$sport.'_ml') {

@@ -11,10 +11,11 @@ use Throwable;
 
 class TrainingWorkerCredentialCommand extends Command
 {
-    protected $signature = 'ml:worker-credential {action : issue, rotate, or revoke}
+    protected $signature = 'ml:worker-credential {action : issue, enroll, rotate, or revoke}
         {--worker= : Existing worker UUID for rotate or revoke}
-        {--name= : Worker display name when issuing}
-        {--sport=* : Allowed sports when issuing (nfl or mlb)}
+        {--name= : Worker display name when issuing or enrolling}
+        {--sport=* : Allowed sports when issuing or enrolling (nfl or mlb)}
+        {--token-sha256= : Enroll a worker-generated token hash; plaintext stays on the worker}
         {--report : Add reporting permission when rotating an existing worker credential}
         {--days=30 : Credential lifetime, 1 through 365 days}
         {--output= : New private token file; must not already exist}';
@@ -27,11 +28,11 @@ class TrainingWorkerCredentialCommand extends Command
         $written = false;
         try {
             $action = (string) $this->argument('action');
-            if (! in_array($action, ['issue', 'rotate', 'revoke'], true)) {
-                throw new RuntimeException('Choose issue, rotate, or revoke.');
+            if (! in_array($action, ['issue', 'enroll', 'rotate', 'revoke'], true)) {
+                throw new RuntimeException('Choose issue, enroll, rotate, or revoke.');
             }
             $id = $this->option('worker');
-            if ($action !== 'issue' && (! is_string($id) || ! Str::isUuid($id))) {
+            if (in_array($action, ['rotate', 'revoke'], true) && (! is_string($id) || ! Str::isUuid($id))) {
                 throw new RuntimeException('A worker UUID is required.');
             }
             if ($action === 'revoke') {
@@ -46,8 +47,38 @@ class TrainingWorkerCredentialCommand extends Command
             }
             $sports = array_values(array_unique((array) $this->option('sport')));
             $name = (string) $this->option('name');
-            if ($action === 'issue' && ($sports === [] || array_diff($sports, ['nfl', 'mlb']) !== [] || trim($name) === '' || strlen($name) > 100)) {
+            if (in_array($action, ['issue', 'enroll'], true) && ($sports === [] || array_diff($sports, ['nfl', 'mlb']) !== [] || trim($name) === '' || strlen($name) > 100)) {
                 throw new RuntimeException('Issue requires a name and explicit nfl/mlb sports.');
+            }
+            if ($action === 'enroll') {
+                $hash = $this->option('token-sha256');
+                if (! is_string($hash) || preg_match('/\A[a-f0-9]{64}\z/D', $hash) !== 1 || $id || $this->option('output')) {
+                    throw new RuntimeException('Enrollment requires only a token SHA-256 and explicit worker scope.');
+                }
+                sort($sports, SORT_STRING);
+                $abilities = ['training:read', 'training:claim', 'training:upload', 'training:complete', 'training:report'];
+                $worker = DB::transaction(function () use ($hash, $name, $sports, $abilities, $days): ModelTrainingWorker {
+                    $existing = ModelTrainingWorker::query()->where('token_hash', $hash)->lockForUpdate()->first();
+                    if ($existing !== null) {
+                        $existingSports = $existing->sports;
+                        sort($existingSports, SORT_STRING);
+                        if ($existing->name !== $name || $existingSports !== $sports || $existing->abilities !== $abilities
+                            || $existing->revoked_at !== null || ! $existing->expires_at->isFuture()) {
+                            throw new RuntimeException('Enrollment conflicts with the existing credential.');
+                        }
+
+                        return $existing; // Ambiguous replies do not extend lifetime or change scope.
+                    }
+
+                    return ModelTrainingWorker::query()->create([
+                        'id' => (string) Str::uuid(), 'name' => $name, 'sports' => $sports, 'abilities' => $abilities,
+                        'token_hash' => $hash, 'expires_at' => now()->addDays($days), 'revoked_at' => null,
+                    ]);
+                });
+                $this->info('Worker: '.$worker->id);
+                $this->line('Credential enrolled by hash. Plaintext remains on the worker.');
+
+                return self::SUCCESS;
             }
             $path = $this->option('output');
             if (! is_string($path) || ! str_starts_with($path, '/')) {

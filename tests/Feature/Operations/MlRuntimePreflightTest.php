@@ -7,6 +7,7 @@ use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Database\Migrations\Migrator;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Str;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\NullOutput;
 
@@ -126,4 +127,21 @@ it('terminates a real child at the configured hard timeout', function (): void {
     } finally {
         unlink($path);
     }
+});
+
+it('does not require a production Python runtime for explicitly routed remote training', function () {
+    config(['nfl_ml.weekly_training.enabled' => true, 'ml.remote.enabled' => true,
+        'ml.remote.workers.nfl' => (string) Str::uuid()]);
+    $probe = Mockery::mock(MlRuntimeProbe::class);
+    $probe->shouldNotReceive('verify');
+    (new MlRuntimePreflight($probe))->verify();
+});
+
+it('still verifies enabled local inference when weekly training is remote', function () {
+    config(['nfl_ml.weekly_training.enabled' => true, 'nfl_ml.shadow.enabled' => true,
+        'ml.remote.enabled' => true, 'ml.remote.workers.nfl' => (string) Str::uuid(),
+        'nfl_ml.process.command' => ['/owned/python', '-m', 'picksports_nfl_ml']]);
+    $probe = Mockery::mock(MlRuntimeProbe::class);
+    $probe->shouldReceive('verify')->once()->with('/owned/python', ['nfl']);
+    (new MlRuntimePreflight($probe))->verify();
 });

@@ -7,6 +7,8 @@ use App\Models\NFL\Game;
 use App\Models\NFL\Team;
 use App\Models\PredictionFeatureSnapshot;
 use App\Models\ShadowModelOutput;
+use App\Services\Infrastructure\MlRuntimeProbe;
+use App\Services\Infrastructure\OwnedMlRuntimeRelease;
 use App\Services\ML\ModelArtifactRegistry;
 use App\Services\ML\ShadowArtifactSelector;
 use App\Services\ML\ShadowModelOutputRecorder;
@@ -199,6 +201,45 @@ it('isolates a registered NFL fake inference child from ambient environment and 
                 unset($_SERVER[$name]);
             }
         }
+    }
+});
+
+it('bounds combined subprocess output and cleans the owned inference input', function (string $stream) {
+    $fixture = nflTabularRunFixture($this->nflMlTestRoot.'/output-budget-run');
+    $artifact = app(NflTabularModelRunRegistrar::class)->register($fixture['run_directory'], $fixture['dataset_path']);
+    $cli = $this->nflMlTestRoot.'/output-budget-cli.php';
+    File::put($cli, '<?php fwrite('.$stream.', str_repeat("x", 70000));');
+    config(['nfl_ml.process.command' => [PHP_BINARY, $cli]]);
+    expect(fn () => app(NflTabularModelInferenceService::class)->predict($artifact, ['feature_home_elo' => 1532]))
+        ->toThrow(RuntimeException::class, 'output exceeded its byte budget')
+        ->and(File::glob(config('nfl_ml.bundle.input_directory').'/*.json'))->toBe([]);
+})->with(['STDOUT', 'STDERR']);
+
+it('passes isolated arguments and fixed thread limits through the owned inference process boundary', function () {
+    $fixture = nflTabularRunFixture($this->nflMlTestRoot.'/owned-process-run');
+    $artifact = app(NflTabularModelRunRegistrar::class)->register($fixture['run_directory'], $fixture['dataset_path']);
+    $cli = nflTabularFakeCli($this->nflMlTestRoot.'/owned-process-cli.php');
+    $binary = $this->nflMlTestRoot.'/inert-owned-python';
+    File::put($binary, '#!/bin/sh'."\n".'[ "$1" = "-I" ] && [ "$2" = "-B" ] || exit 9'."\n"
+        .'[ "$OMP_NUM_THREADS" = "1" ] && [ "$OPENBLAS_NUM_THREADS" = "1" ] && [ "$NUMBA_NUM_THREADS" = "1" ] || exit 8'."\n"
+        .'shift 2'."\n".'exec '.escapeshellarg(PHP_BINARY).' '.escapeshellarg($cli).' "$@"'."\n");
+    chmod($binary, 0700);
+    // Inert process-contract fixture only; real envelope/metadata refusal and ARM execution have separate controls.
+    $release = Mockery::mock(OwnedMlRuntimeRelease::class);
+    $release->shouldReceive('admission')->once()->with($binary)->andReturn(['selection' => []]);
+    app()->instance(OwnedMlRuntimeRelease::class, $release);
+    $probe = Mockery::mock(MlRuntimeProbe::class);
+    $probe->shouldReceive('verify')->once()->with($binary, ['nfl']);
+    app()->instance(MlRuntimeProbe::class, $probe);
+    config(['nfl_ml.process.command' => [$binary]]);
+    $before = getenv('OMP_NUM_THREADS');
+    putenv('OMP_NUM_THREADS=99');
+    try {
+        $output = app(NflTabularModelInferenceService::class)->predict($artifact, ['feature_home_elo' => 1532]);
+        expect($output['artifact_id'])->toBe($artifact->id)
+            ->and(File::glob(config('nfl_ml.bundle.input_directory').'/*.json'))->toBe([]);
+    } finally {
+        putenv($before === false ? 'OMP_NUM_THREADS' : 'OMP_NUM_THREADS='.$before);
     }
 });
 

@@ -1,6 +1,13 @@
 <?php
 
 return [
+    'runtime' => [
+        'owned' => [
+            'enabled' => (bool) env('ML_OWNED_RUNTIME_ENABLED', false),
+            'bootstrap_python' => env('ML_RUNTIME_BOOTSTRAP_PYTHON', '/usr/bin/python3'),
+        ],
+    ],
+
     'storage' => [
         'disk' => env('ML_FILESYSTEM_DISK', 'ml-local'),
         'prefix' => env('ML_STORAGE_PREFIX', 'ml'),

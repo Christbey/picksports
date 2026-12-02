@@ -9,6 +9,10 @@ import os
 from pathlib import Path, PurePosixPath
 import posixpath
 import tarfile
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ml_runtime_tar import BoundedRuntimeTarInfo
 
 EXPECTED_BYTES = 29463499
 EXPECTED_SHA256 = '518e24b37e356775d82d5609cd9d48e27e211381a39ae416381ba696bf76c25c'
@@ -17,14 +21,8 @@ MAX_TOTAL = 536870912
 MAX_FILE = 67108864
 
 
-class BoundedTarInfo(tarfile.TarInfo):
-    @classmethod
-    def frombuf(cls, buf, encoding, errors):
-        member = super().frombuf(buf, encoding, errors)
-        if member.type in [tarfile.XHDTYPE, tarfile.XGLTYPE, tarfile.GNUTYPE_LONGNAME, tarfile.GNUTYPE_LONGLINK] and member.size > 65536:
-            raise ValueError('extended header budget')
-        return member
-
+class BoundedTarInfo(BoundedRuntimeTarInfo):
+    extended_error = 'extended header budget'
 
 @contextmanager
 def open_tar(payload):

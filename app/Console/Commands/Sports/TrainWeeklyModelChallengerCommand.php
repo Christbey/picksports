@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands\Sports;
 
+use App\Services\ML\RemoteTrainingRouting;
 use App\Services\ML\WeeklyChallengerTrainingService;
 use Illuminate\Console\Command;
 use Throwable;
@@ -24,13 +25,17 @@ class TrainWeeklyModelChallengerCommand extends Command
             if ($this->option('worker') && $this->option('resume')) {
                 throw new \RuntimeException('Choose either --worker or --resume.');
             }
-            if ($this->option('worker')) {
+            $worker = $this->option('worker');
+            if (! $worker && ! $this->option('resume')) {
+                $worker = app(RemoteTrainingRouting::class)->workerFor(strtolower((string) $this->argument('sport')));
+            }
+            if ($worker) {
                 $result = $training->run(
                     strtolower((string) $this->argument('sport')),
                     (bool) $this->option('force'),
-                    ! (bool) $this->option('no-promote'),
+                    false, // Remote preparation never promotes an earlier challenger.
                     (bool) $this->option('retain-workdir'),
-                    (string) $this->option('worker'),
+                    (string) $worker,
                 );
             } elseif ($this->option('resume')) {
                 $result = $training->resume(

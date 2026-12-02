@@ -206,7 +206,7 @@ final class NflTrainingCompletion
                     'trained_at' => now()->toIso8601String()];
                 $decision = $this->withLiveEvidence($artifact, $prepared->decision);
                 $status = $decision['eligible'] ? 'promotion_eligible' : 'challenger';
-                if ($selected === null && $status === 'promotion_eligible') {
+                if ($selected === null && $status === 'promotion_eligible' && data_get($cycle->metadata, 'remote_worker_id') === null) {
                     $metrics['shadow_selection'] = ['active' => true, 'activated_at' => now()->toIso8601String(),
                         'deactivated_at' => null, 'deactivation_reason' => null,
                         'metadata' => ['reason' => 'offline_gates_passed', 'cycle_run_id' => $prepared->cycleId,

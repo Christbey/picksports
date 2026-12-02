@@ -9,6 +9,8 @@ use App\Models\ModelTrainingWorker;
 use App\Services\ML\LocalTrainingExecutor;
 use App\Services\ML\MlArtifactStorage;
 use App\Services\ML\MlStoredObject;
+use App\Services\ML\ModelPromotionEvaluator;
+use App\Services\ML\RemoteTrainingCompletionBudget;
 use App\Services\ML\RemoteTrainingPreparation;
 use App\Services\ML\RemoteTrainingService;
 use App\Services\ML\ShadowArtifactSelector;
@@ -275,6 +277,9 @@ it('downloads private immutable inputs replays claims and registers a complete v
     ($this->putArtifact)($task, 'preprocessor.json', 'conflict')->assertConflict();
     $headers = [...$ownerHeaders, 'X-Result-SHA256' => remoteResultHash($files)];
     $result = $this->postJson(remoteAttemptUrl($task).'/complete', [], $headers)->assertOk()->json();
+    $budget = Mockery::mock(RemoteTrainingCompletionBudget::class);
+    $budget->shouldNotReceive('run'); // Durable replay needs no disk, copy, or completion slot.
+    app()->instance(RemoteTrainingCompletionBudget::class, $budget);
     $this->postJson(remoteAttemptUrl($task).'/complete', [], $headers)->assertOk()->assertExactJson($result);
     ($this->claim)($cycle)->assertOk()->assertJsonPath('status', 'completed')->assertJsonPath('result.artifact_id', $result['artifact_id']);
     $this->postJson(remoteAttemptUrl($task).'/complete', [], [...$ownerHeaders, 'X-Result-SHA256' => str_repeat('a', 64)])->assertConflict();
@@ -966,3 +971,26 @@ it('refuses an NFL upload whose pointer save is cancelled or rewritten', functio
         ModelTrainingUpload::setEventDispatcher($dispatcher);
     }
 })->with(['cancel', 'rewrite'])->group('nfl-upload-staging-control');
+
+it('registers an offline eligible remote model without selecting or promoting it', function (string $sport) {
+    $evaluator = Mockery::mock(ModelPromotionEvaluator::class);
+    $evaluator->shouldReceive('evaluateReport')->andReturn([
+        'eligible' => true, 'eligible_markets' => [], 'available_markets' => [], 'markets' => [],
+        'checks' => [], 'window_count' => 3, 'delta_convention' => [], 'promotion_summary' => [], 'criteria' => [],
+    ]);
+    app()->instance(ModelPromotionEvaluator::class, $evaluator);
+    $cycle = ($this->prepare)($sport);
+    $task = ($this->claim)($cycle)->assertOk()->json();
+    $files = remoteFiles($task, File::get(config($sport.'_ml.weekly_training.schema_path')));
+    foreach ($files as $path => $content) {
+        ($this->putArtifact)($task, $path, $content)->assertOk();
+    }
+    $receipt = $this->postJson(remoteAttemptUrl($task).'/complete', [], [...$this->headers,
+        'X-Training-Owner' => $task['owner_token'], 'X-Result-SHA256' => remoteResultHash($files),
+    ])->assertOk()->json();
+    $artifact = ModelArtifact::query()->findOrFail($receipt['artifact_id']);
+    expect($artifact->status)->toBe('promotion_eligible')
+        ->and(data_get($artifact->metrics, 'shadow_selection.active', false))->toBeFalse()
+        ->and($artifact->promoted_at)->toBeNull()
+        ->and($receipt['shadow_artifact_id'])->toBeNull();
+})->with(['mlb', 'nfl']);

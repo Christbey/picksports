@@ -445,7 +445,6 @@ class WeeklyChallengerTrainingService
             '--season-type' => 2,
             '--profile' => (string) $specification['profile'],
             '--only-missing-profile' => true,
-            '--regrade' => true,
         ]);
         if ($exitCode !== 0) {
             throw new RuntimeException('NFL current-season historical reconstruction failed: '.Artisan::output());

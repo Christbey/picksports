@@ -13,8 +13,14 @@ return [
 
     'remote' => [
         'enabled' => (bool) env('ML_REMOTE_TRAINING_ENABLED', false),
-        'maximum_file_bytes' => 268_435_456,
-        'maximum_total_bytes' => 1_073_741_824,
+        'workers' => [
+            'nfl' => env('ML_REMOTE_NFL_WORKER_UUID'),
+            'mlb' => env('ML_REMOTE_MLB_WORKER_UUID'),
+        ],
+        'maximum_file_bytes' => (int) env('ML_REMOTE_MAXIMUM_FILE_BYTES', 268_435_456),
+        'maximum_total_bytes' => (int) env('ML_REMOTE_MAXIMUM_TOTAL_BYTES', 1_073_741_824),
+        'maximum_input_bytes' => (int) env('ML_REMOTE_MAXIMUM_INPUT_BYTES', 268_435_456),
+        'minimum_free_disk_bytes' => (int) env('ML_REMOTE_MINIMUM_FREE_DISK_BYTES', 1_073_741_824),
         'maximum_files' => 64,
         'maximum_manifest_bytes' => 262_144,
         'maximum_report_bytes' => 2_097_152,

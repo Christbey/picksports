@@ -91,6 +91,9 @@ class RemoteTrainingService
         $descriptor = $this->within($worker, $cycleId, $attemptId, $owner,
             fn (ModelRun $cycle): array => (array) data_get($cycle->metadata, 'remote_inputs.'.$kind), ability: 'read');
 
+        abort_unless(is_int($descriptor['bytes'] ?? null) && $descriptor['bytes'] >= 0
+            && $descriptor['bytes'] <= (int) config('ml.remote.maximum_input_bytes'), 413, 'Training input exceeds the configured transfer budget.');
+
         return $this->materialize($descriptor);
     }
 
@@ -246,7 +249,18 @@ class RemoteTrainingService
 
             return NflTrainingCompletionState::decode($attempt, 'result');
         }
+
+        return app(RemoteTrainingCompletionBudget::class)->run(
+            fn (): array => $this->completeNflAdmitted($worker, $cycleId, $attemptId, $owner, $expectedHash, $snapshot),
+        );
+    }
+
+    private function completeNflAdmitted(ModelTrainingWorker $worker, string $cycleId, int $attemptId, string $owner, string $expectedHash, array $snapshot): array
+    {
+        $cycle = $snapshot['cycle'];
+        $attempt = $snapshot['attempt'];
         $metadata = $snapshot['metadata'];
+        $this->assertInputBudget($metadata);
         $specification = $metadata['training_specification'];
         $uploads = collect(array_map(static fn (array $row): object => (object) $row, $snapshot['uploads']));
         foreach ($uploads as $upload) {
@@ -315,7 +329,16 @@ class RemoteTrainingService
         if ($snapshot['attempt']->status === 'succeeded') {
             return $snapshot['attempt']->result;
         }
+
+        return app(RemoteTrainingCompletionBudget::class)->run(
+            fn (): array => $this->completeMlbAdmitted($worker, $cycleId, $attemptId, $owner, $expectedHash, $snapshot),
+        );
+    }
+
+    private function completeMlbAdmitted(ModelTrainingWorker $worker, string $cycleId, int $attemptId, string $owner, string $expectedHash, array $snapshot): array
+    {
         $cycle = $snapshot['cycle'];
+        $this->assertInputBudget((array) $cycle->metadata);
         app(MlbArtifactCohortSerializer::class)->assertSupported($cycle->getConnection());
         if (data_get($cycle->metadata, 'mlb_remote_protocol') !== MlbTrainingCompletion::REMOTE_PROTOCOL
             || ! is_array(data_get($cycle->metadata, 'remote_inputs.dataset_proof'))) {
@@ -636,6 +659,14 @@ class RemoteTrainingService
             'sha256' => (string) data_get($cycle->metadata, 'remote_inputs.'.$kind.'.sha256'),
             'bytes' => (int) data_get($cycle->metadata, 'remote_inputs.'.$kind.'.bytes'),
         ];
+    }
+
+    private function assertInputBudget(array $metadata): void
+    {
+        foreach ((array) ($metadata['remote_inputs'] ?? []) as $descriptor) {
+            abort_unless(is_array($descriptor) && is_int($descriptor['bytes'] ?? null) && $descriptor['bytes'] >= 0
+                && $descriptor['bytes'] <= (int) config('ml.remote.maximum_input_bytes'), 413, 'Training input exceeds the configured completion budget.');
+        }
     }
 
     private function temporaryDirectory(): string

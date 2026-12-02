@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+import fcntl
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import stat
 import subprocess
 import sys
@@ -20,7 +23,26 @@ from uuid import UUID
 
 
 class WorkerError(RuntimeError):
-    pass
+    def __init__(self, message, http_status=None):
+        super().__init__(message)
+        self.http_status = http_status
+
+
+@contextmanager
+def private_lock(path: Path):
+    descriptor = os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    try:
+        info = os.fstat(descriptor)
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o077:
+            raise WorkerError("Worker lock must be an owned private file")
+        try:
+            fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise WorkerError("Worker is already running", 429) from None
+        yield
+    finally:
+        os.close(descriptor)
+
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -145,7 +167,7 @@ class Worker:
         try:
             return self.opener.open(request, timeout=timeout)
         except urllib.error.HTTPError as error:
-            raise WorkerError(f"Worker API refused request (HTTP {error.code})") from None
+            raise WorkerError(f"Worker API refused request (HTTP {error.code})", error.code) from None
         except urllib.error.URLError:
             raise WorkerError("Worker API connection failed; rerun to recover the attempt") from None
 
@@ -186,12 +208,22 @@ class Worker:
                 json.load(response)
 
     def run(self, cycle: str | None = None):
-        self.reporter = Reporter(self)
-        self.reporter.start()
-        try:
-            return self._run(cycle)
-        finally:
-            self.reporter.stop()
+        with private_lock(self.workdir / ".worker.lock"):
+            self.reporter = Reporter(self)
+            self.reporter.start()
+            try:
+                return self._run(cycle)
+            finally:
+                self.reporter.stop()
+
+    def cancel(self):
+        process = getattr(self, "training_process", None)
+        if process is not None and process.poll() is None:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        raise WorkerError("Worker interrupted; the assigned attempt can be recovered")
 
     def _run(self, cycle: str | None = None):
         if cycle is None:
@@ -247,6 +279,7 @@ class Worker:
                     with subprocess.Popen(command, cwd=package, env=environment, stdout=log, stderr=subprocess.STDOUT,
                                           start_new_session=True) as process:
                         self.reporter.pid = process.pid
+                        self.training_process = process
                         try:
                             code = process.wait(timeout=options["timeout_seconds"])
                         except subprocess.TimeoutExpired:
@@ -255,6 +288,7 @@ class Worker:
                             raise
                         finally:
                             self.reporter.pid = None
+                            self.training_process = None
                         if code:
                             raise subprocess.CalledProcessError(code, command)
             except (subprocess.CalledProcessError, subprocess.TimeoutExpired):

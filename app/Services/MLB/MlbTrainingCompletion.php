@@ -124,7 +124,7 @@ final class MlbTrainingCompletion
                     || ! hash_equals($attempt->owner_token, $prepared->ownerToken) || $attempt->python_run_id !== $prepared->pythonRunId) {
                     throw new RuntimeException('MLB completion latest attempt owner changed.');
                 }
-                $result = $this->attempts->completeMlb($attempt, $prepared->outputHash, $proof, function () use ($prepared, $active, $cohort): array {
+                $result = $this->attempts->completeMlb($attempt, $prepared->outputHash, $proof, function () use ($prepared, $active, $cohort, $ownership): array {
                     if ($cohort->count() >= 1000) {
                         throw new RuntimeException('MLB completion would exceed the reviewed cohort capacity.');
                     }
@@ -134,7 +134,7 @@ final class MlbTrainingCompletion
                         'training_fingerprint' => $prepared->fingerprint, 'dataset_hash' => $prepared->datasetHash,
                         'trained_at' => now()->toIso8601String()];
                     $selected = $active?->id;
-                    if ($selected === null && $decision['eligible']) {
+                    if ($selected === null && $decision['eligible'] && $ownership['remote_worker_id'] === null) {
                         $metrics['shadow_selection'] = ['active' => true, 'activated_at' => now()->toIso8601String(),
                             'deactivated_at' => null, 'deactivation_reason' => null,
                             'metadata' => ['reason' => 'offline_gates_passed', 'cycle_run_id' => $prepared->cycleId,

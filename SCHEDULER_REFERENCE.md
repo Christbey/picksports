@@ -379,3 +379,13 @@ The NFL pregame pipeline and canonical-readiness commands now share a worker exe
 Locks use owner-aware release in `finally`. The lease is the job timeout plus 60 seconds and must be shorter than the Redis queue reservation (currently configured fallback 2,100 seconds); the intended sync lease is 1,760 seconds. All workers must use the same shared lock-capable cache and enforce the job hard timeout. A process that outlives its lease is outside this guarantee. Scheduler mutexes protect dispatch and cannot alone establish completed-worker ordering.
 
 Controlled local checks exercise contention retries, terminal exceptions, deadline expiry and successor-owner protection using a deterministic local transport/cache. They do not certify actual Redis or fleet concurrency, deployed worker liveness, effective configuration or recovery latency. Verify those operating conditions on the approved target before relying on the execution boundary.
+
+## Remote weekly training routing
+
+The existing NFL/MLB weekly challenger command resolves an explicitly configured
+`ML_REMOTE_NFL_WORKER_UUID` / `ML_REMOTE_MLB_WORKER_UUID` before dispatching training.
+A configured worker requires remote admission and a valid UUID; it cannot silently
+fall back to local Python. Sport enablement and season guards still apply. Remote
+preparation and registration do not promote or activate a model. See
+[remote training operations](docs/operations/remote-model-training.md) for enrollment,
+supervision, resource bounds and actual round-trip acceptance.

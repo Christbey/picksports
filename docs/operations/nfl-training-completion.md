@@ -12,7 +12,7 @@ NFL run-context and stored JSON comparisons use the owned MySQL connection’s e
 
 Direct NFL `register` callers must enter without an existing SQL transaction. The prepared APIs require their creating registrar/registry instance and original connection; serializing or reconstructing a prepared value does not transfer authority. The completion coordinator requires one coherent default connection. Its supported SQL paths are SQLite for portable tests and MySQL with repeatable-read isolation for artifact-cohort publication. The explicit disposable MySQL test profile uses the existing database-safety guard; it is not production authorization.
 
-This uses the existing training, worker, transfer and artifact tables; it introduces no schema migration. Required schema, runtime, storage permissions and activation checks remain deployment prerequisites.
+This uses the existing training, worker, transfer and artifact tables; it introduces no schema migration. Required schema, runtime, storage permissions and activation checks remain deployment prerequisites. The YAML parser is a production Composer dependency because both NFL and MLB remote completion validate the requested schema. Run `php scripts/check-ml-schema-runtime.php` after `composer install --no-dev --no-scripts`; a development install can hide a missing production parser.
 
 ## Uploads and retry behavior
 

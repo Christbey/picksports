@@ -8,6 +8,7 @@ use App\Models\DatasetExportManifest;
 use App\Models\FeatureSchema;
 use App\Services\CFB\Elo\CfbEloRuntimeConfiguration;
 use App\Services\CFB\Predictions\CfbReleaseApprovalPolicy;
+use App\Services\NFL\Predictions\NflPregameReleaseAuthority;
 use App\Services\NFL\Predictions\NflTabularReleaseReadiness;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -190,8 +191,51 @@ class CalculationReleaseManager
         if ($pdo->inTransaction() !== ($entryDepth > 0)) {
             throw new PredictionLifecycleException('Calculation release transaction ownership is invalid.');
         }
+        $query = $connection->table('calculation_releases')->where('id', $release->getKey())->limit(2)->select(['sport', 'phase']);
+        $statement = $pdo->prepare($query->toSql());
+        $statement->execute($connection->prepareBindings($query->getBindings()));
+        $identities = $statement->fetchAll(\PDO::FETCH_OBJ);
+        $identity = count($identities) === 1 ? $identities[0] : null;
+        $nfl = $identity?->sport === 'nfl' && $identity?->phase === 'pregame';
+        $checks = $nfl ? new PredictionPersistenceChecks($connection, $pdo) : null;
+        $write = function () use ($connection, $operation, $checks, $identity, $release): CalculationRelease {
+            $fence = null;
+            if ($checks !== null) {
+                $authority = app(NflPregameReleaseAuthority::class);
+                $authority->guardContext($connection, $checks);
+                $locked = $authority->lock($connection);
+                $authority->assertOrdinaryTransition($locked);
+                $fence = $authority->guardOrdinaryTransition($connection, $checks, $locked);
+            }
+            $current = $connection->table('calculation_releases')->where('id', $release->getKey())->lockForUpdate()->first(['sport', 'phase']);
+            if ($current?->sport !== $identity?->sport || $current?->phase !== $identity?->phase) {
+                throw new PredictionLifecycleException('Calculation release scope changed during transition admission.');
+            }
+            $result = $operation();
+            if ($fence !== null) {
+                $checks->watch($checks->planExisting($result), $result, $connection->transactionLevel());
+                $fence->complete = true;
+            }
+
+            return $result;
+        };
         try {
-            return $connection->transaction($operation);
+            if ($checks === null) {
+                return $connection->transaction($write);
+            }
+            $completed = (object) ['value' => false];
+            $checks->guardCommit(function () use ($completed): void {
+                if (! $completed->value) {
+                    throw new PredictionLifecycleException('NFL transition cannot physically commit before its owning operation completes.');
+                }
+            });
+
+            return $checks->transaction(function () use ($write, $completed): CalculationRelease {
+                $result = $write();
+                $completed->value = true;
+
+                return $result;
+            });
         } catch (\Throwable $error) {
             // Laravel unwinds one frame. Extra callback frames must also end before the caller resumes.
             // Do not issue rollback against a substituted PDO or below the caller's original depth.

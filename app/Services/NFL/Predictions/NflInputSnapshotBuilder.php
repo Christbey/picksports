@@ -38,6 +38,7 @@ class NflInputSnapshotBuilder extends FootballInputSnapshotBuilder
                 $this->tabularPreparation = null;
                 $this->marketCapturedAt = null;
                 try {
+                    app(NflBaselineRecoveryRuntime::class)->assertCurrent($release);
                     $game = $event->nflGame()->with(['homeTeam', 'awayTeam'])->first();
                     if ($event->sport === 'nfl' && $release->sport === 'nfl' && $release->phase === 'pregame'
                         && $game instanceof Game && $game->homeTeam !== null && $game->awayTeam !== null && in_array($game->status, ['STATUS_SCHEDULED', 'STATUS_DELAYED'], true)
@@ -159,6 +160,7 @@ class NflInputSnapshotBuilder extends FootballInputSnapshotBuilder
                 throw new PredictionLifecycleException('NFL model selected a market without matching fresh paired quote evidence.');
             }
         }
+        app(NflBaselineRecoveryRuntime::class)->assertCurrent($release, $context);
         unset($context['captured_at']);
 
         $tabular = $this->tabularPreparation;

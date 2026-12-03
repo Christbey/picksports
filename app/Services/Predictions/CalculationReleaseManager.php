@@ -8,6 +8,7 @@ use App\Models\DatasetExportManifest;
 use App\Models\FeatureSchema;
 use App\Services\CFB\Elo\CfbEloRuntimeConfiguration;
 use App\Services\CFB\Predictions\CfbReleaseApprovalPolicy;
+use App\Services\NFL\Predictions\NflBaselineRecoveryReleaseDefinition;
 use App\Services\NFL\Predictions\NflPregameReleaseAuthority;
 use App\Services\NFL\Predictions\NflTabularReleaseReadiness;
 use Carbon\CarbonImmutable;
@@ -106,6 +107,10 @@ class CalculationReleaseManager
             // A source/report assessment is not serialized publication/activation authority.
             if (NflTabularReleaseReadiness::marked($release)) {
                 throw new PredictionLifecycleException('NFL tabular approval requires bound activation and publication authority; readiness assessment is not approval.');
+            }
+
+            if (NflBaselineRecoveryReleaseDefinition::marked($release)) {
+                throw new PredictionLifecycleException('NFL recovery approval requires its bound activation and recovery coordinator.');
             }
 
             $cfbPolicy = app(CfbReleaseApprovalPolicy::class);

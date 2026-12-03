@@ -11,6 +11,7 @@ use App\Models\SportEvent;
 use App\Services\Infrastructure\OwnedMlRuntimeRelease;
 use App\Services\NFL\NflCanonicalTrainingLineage;
 use App\Services\NFL\NflTabularModelInferenceService;
+use App\Services\NFL\Predictions\NflBaselineRecoveryRegistrar;
 use App\Services\NFL\Predictions\NflCalculationReleaseRegistrar;
 use App\Services\NFL\Predictions\NflCalculator;
 use App\Services\NFL\Predictions\NflInputSnapshotBuilder;
@@ -23,6 +24,7 @@ use App\Services\OddsApi\GameOddsSnapshotRecorder;
 use App\Services\Predictions\CalculationReleaseManager;
 use App\Services\Predictions\CalculationReleaseSelector;
 use App\Services\Predictions\CanonicalPayloadHasher;
+use App\Services\Predictions\ModelRunRecorder;
 use App\Services\Predictions\PredictionLifecycleOrchestrator;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Carbon;
@@ -83,7 +85,7 @@ beforeEach(function () {
         $recommendation = Mockery::mock(NflRecommendationInputBuilder::class);
         $recommendation->shouldReceive('capture')->andReturnUsing(function ($game) {
             return ['version' => NflRecommendationInputBuilder::VERSION, 'numeric_contract' => NflRecommendationInputBuilder::NUMERIC_CONTRACT,
-                'model_version' => 'synthetic-public-baseline', 'market_input_payload_hash' => app(CanonicalPayloadHasher::class)->hash($game->odds_data),
+                'model_version' => 'synthetic-public-baseline', 'runtime_configuration_hash' => app(ModelRunRecorder::class)->configHash('nfl'), 'market_input_payload_hash' => app(CanonicalPayloadHasher::class)->hash($game->odds_data),
                 'market_input_selection' => [], 'outputs' => ['predicted_spread' => 1.0, 'predicted_total' => 46.0,
                     'win_probability' => 0.55, 'confidence_score' => 70], 'model_metadata' => [], 'captured_at' => now()->toIso8601String()];
         });
@@ -277,4 +279,30 @@ it('freezes candidate and retained baseline markets against real stored two-side
         ->and($snapshot->inputs['pregame_market']['model_input_payload_hash'])->toBe($snapshot->inputs['tabular_forecast']['capture']['canonical_market_binding']['payload_sha256'])
         ->and(collect($output->markets)->firstWhere('marketType', 'spread')->projectedLine)->toBe(-3.0)
         ->and(collect($output->markets)->firstWhere('marketType', 'total')->projectedLine)->toBe(46.0);
+});
+
+it('recomputes the qualified recovery baseline without executing the challenger or using rules fallback projections', function () {
+    $event = ($this->canonicalInputs)();
+    $service = app(NflBaselineRecoveryRegistrar::class);
+    $plan = $service->inspect($this->release->id);
+    $registered = $service->register($this->release->id, $plan['plan_sha256']);
+    $recovery = CalculationRelease::query()->findOrFail($registered['release_id']);
+    $snapshot = app(NflInputSnapshotBuilder::class)->build($event, CalculationReleaseData::fromModel($recovery));
+    $output = app(NflCalculator::class)->calculate($snapshot, CalculationReleaseData::fromModel($recovery));
+    expect($output->metadata['forecast_model_version'])->toBe('synthetic-public-baseline')
+        ->and(collect($output->markets)->firstWhere('marketType', 'spread')->projectedLine)->toBe(-1.0)
+        ->and(collect($output->markets)->firstWhere('marketType', 'total')->projectedLine)->toBe(46.0)
+        ->and($this->inferenceCalls)->toBe(0)->and($snapshot->inputs)->not->toHaveKey('tabular_forecast');
+});
+
+it('refuses recovery capture after its qualified runtime configuration drifts', function () {
+    $event = ($this->canonicalInputs)();
+    $service = app(NflBaselineRecoveryRegistrar::class);
+    $plan = $service->inspect($this->release->id);
+    $registered = $service->register($this->release->id, $plan['plan_sha256']);
+    $recovery = CalculationRelease::query()->findOrFail($registered['release_id']);
+    config(['nfl.elo.default_rating' => config('nfl.elo.default_rating') + 1]);
+    expect(fn () => app(NflInputSnapshotBuilder::class)->build($event, CalculationReleaseData::fromModel($recovery)))
+        ->toThrow(PredictionLifecycleException::class, 'bound configuration and producer');
+    expect(EventInputSnapshot::query()->count())->toBe(0)->and($this->inferenceCalls)->toBe(0);
 });

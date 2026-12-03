@@ -17,6 +17,10 @@ class NflCalculationReleaseRegistrar
             throw new PredictionLifecycleException('NFL tabular releases require explicit bound hybrid registration, not rules registration.');
         }
 
+        if (preg_match('/\Av?1\.5(?:\.|\z)/iD', $semanticVersion) === 1) {
+            throw new PredictionLifecycleException('NFL recovery releases require explicit frozen-baseline registration.');
+        }
+
         return $this->registrar->register(in_array($semanticVersion, ['1.3.0', '1.3.2', NflFullModelReleaseDefinition::SEMANTIC_VERSION], true)
             ? new NflFullModelReleaseDefinition : $this->definition, NflCalculator::class, NflInputSnapshotBuilder::class, $semanticVersion, $approve, $actor, $reason, $effectiveAt);
     }

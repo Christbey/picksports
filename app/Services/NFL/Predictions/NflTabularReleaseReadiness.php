@@ -8,6 +8,7 @@ use App\Models\ModelArtifact;
 use App\Services\ML\LiveShadowEvidenceEvaluator;
 use App\Services\ML\MlArtifactStorage;
 use App\Services\ML\ModelPromotionEvaluator;
+use App\Services\Predictions\CalculationReleaseWindow;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Services\Predictions\PredictionPersistenceChecks;
 use App\Support\Json\JsonAllocationBudget;
@@ -51,7 +52,8 @@ final class NflTabularReleaseReadiness
         $context = ['pdo' => $connection->getPdo(), 'configuration' => $connection->getConfig(), 'prefix' => $connection->getTablePrefix(),
             'default' => DB::getDefaultConnection(), 'promotion' => config('ml.promotion'), 'code' => config('app.code_version')];
         $before = $this->hashes->hash($release->getRawOriginal());
-        $inspection = $this->drafts->inspect($binding['artifact_id'], $binding['baseline_release_public_id'], $binding['markets'], $release->semantic_version);
+        $this->assertCurrentBaseline($binding['baseline_release_public_id']);
+        $inspection = $this->drafts->inspectRegistered($releaseId);
         if ($inspection['existing_release_id'] !== $release->id) {
             throw new RuntimeException('NFL tabular readiness draft source identity differs.');
         }
@@ -103,7 +105,8 @@ final class NflTabularReleaseReadiness
             $markets[$market] = ['passed' => ! in_array(false, $gate, true), 'checks' => $gate,
                 'offline' => data_get($offline, 'markets.'.$market), 'live' => data_get($live, 'markets.'.$market)];
         }
-        $again = $this->drafts->inspect($binding['artifact_id'], $binding['baseline_release_public_id'], $binding['markets'], $release->semantic_version);
+        $again = $this->drafts->inspectRegistered($releaseId);
+        $this->assertCurrentBaseline($binding['baseline_release_public_id']);
         $fresh = CalculationRelease::query()->useWritePdo()->whereKey($releaseId)
             ->select($checks->existingSelection(new CalculationRelease))->firstOrFail();
         $checks->assertHydrated($fresh);
@@ -117,9 +120,20 @@ final class NflTabularReleaseReadiness
 
         return ['status' => 'read_only_activation_assessment', 'observed_at_utc' => now('UTC')->toIso8601String(),
             'release_id' => $releaseId, 'release_public_id' => $release->public_id, 'artifact_id' => $artifact->id,
+            'qualified_code_revision' => $context['code'],
             'report_sha256' => $binding['evaluation_report_sha256'], 'inspection_plan_sha256' => $inspection['plan_sha256'],
             'eligible_for_activation_review' => ! collect($markets)->contains(fn ($market) => ! $market['passed']),
             'markets' => $markets, 'criteria' => $criteria, 'approved' => false, 'mutations' => false];
+    }
+
+    private function assertCurrentBaseline(string $publicId): void
+    {
+        $query = CalculationRelease::query()->useWritePdo()->where('sport', 'nfl')->where('phase', 'pregame')
+            ->whereIn('status', ['approved', 'retired'])->whereNull('invalidated_at')->whereNull('invalidated_at_utc');
+        CalculationReleaseWindow::constrain($query, now('UTC')->toImmutable());
+        if ($query->limit(2)->pluck('public_id')->all() !== [$publicId]) {
+            throw new RuntimeException('NFL tabular readiness requires its pinned baseline to be the unique current release.');
+        }
     }
 
     private function assertReport(array $report, array $binding, array $lineage, array $features): void

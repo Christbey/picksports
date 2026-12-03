@@ -158,12 +158,13 @@ final class NflPregameReleaseAuthority
         if ($alreadyPublished) {
             return; // Existing immutable publications retain their idempotent receipt wake-up path after retirement.
         }
-        $tabular = $release['calculator_name'] === NflTabularCanonicalForecast::CALCULATOR
+        $managedDefinition = $release['calculator_name'] === NflTabularCanonicalForecast::CALCULATOR
             || preg_match('/\Av?1\.4(?:\.|\z)/iD', $release['semantic_version']) === 1
+            || preg_match('/\Av?1\.5(?:\.|\z)/iD', $release['semantic_version']) === 1
             || $release['forecast_source'] === NflTabularCanonicalForecast::SOURCE;
         if ((int) $authority['managed'] === 0) {
-            if ($tabular) {
-                throw new PredictionLifecycleException('NFL tabular publication requires explicit managed release authority.');
+            if ($managedDefinition) {
+                throw new PredictionLifecycleException('NFL tabular and recovery publication requires explicit managed release authority.');
             }
 
             return;

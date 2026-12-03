@@ -97,12 +97,13 @@ it('retains the managed fence after a recovery generation and refuses the previo
         ->and((int) DB::table(NflPregameReleaseAuthority::TABLE)->value('generation'))->toBe(2);
 });
 
-it('refuses tabular publication in legacy mode even if a trusted fixture changes a release marker', function () {
+it('refuses managed-definition publication in legacy mode even if a trusted fixture changes a release marker', function (string $kind) {
     $draft = ($this->draft)($this->baseline);
-    DB::table('calculation_releases')->where('id', $this->baseline->id)->update(['calculator_name' => NflTabularCanonicalForecast::CALCULATOR]);
+    DB::table('calculation_releases')->where('id', $this->baseline->id)->update($kind === 'tabular'
+        ? ['calculator_name' => NflTabularCanonicalForecast::CALCULATOR] : ['semantic_version' => '1.5.0']);
     expect(fn () => app(PredictionPublisher::class)->publish($draft))->toThrow(PredictionLifecycleException::class, 'explicit managed release authority');
     expect($draft->fresh()->publication_state)->toBe('draft');
-});
+})->with(['tabular', 'recovery']);
 
 it('uses stored sport and phase rather than caller labels to admit publication', function () {
     $draft = ($this->draft)($this->baseline);

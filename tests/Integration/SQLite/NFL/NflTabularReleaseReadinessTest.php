@@ -5,10 +5,14 @@ use App\Models\CalculationRelease;
 use App\Models\FeatureSchema;
 use App\Services\ML\LiveShadowEvidenceEvaluator;
 use App\Services\NFL\NflCanonicalTrainingLineage;
+use App\Services\NFL\Predictions\NflBaselineRecoveryRegistrar;
 use App\Services\NFL\Predictions\NflCalculationReleaseRegistrar;
+use App\Services\NFL\Predictions\NflTabularActivationPlan;
 use App\Services\NFL\Predictions\NflTabularReleaseReadiness;
 use App\Services\NFL\Predictions\NflTabularReleaseRegistrar;
 use App\Services\Predictions\CalculationReleaseManager;
+use Illuminate\Database\Events\TransactionCommitting;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Tests\StandaloneEloTestCase;
 use Tests\Support\NflCanonicalTrainingLineageFixture;
@@ -156,3 +160,155 @@ it('does not let ordinary approval bypass the unfinished serialized activation a
         ->toThrow(PredictionLifecycleException::class, 'bound activation and publication authority');
     expect($release->fresh()->status)->toBe('draft')->and($release->fresh()->approved_at_utc)->toBeNull();
 })->with(['hybrid', 'rules']);
+
+it('registers a neutral separately identified full-model recovery draft without approving or promoting anything', function () {
+    $candidate = ($this->registerDraft)(['spread']);
+    $service = app(NflBaselineRecoveryRegistrar::class);
+    $preview = $service->inspect($candidate->id);
+    $artifact = $this->artifact->fresh()->getRawOriginal();
+    $result = $service->register($candidate->id, $preview['plan_sha256']);
+    $recovery = CalculationRelease::query()->findOrFail($result['release_id']);
+    expect($result['approved'])->toBeFalse()->and($result['selected'])->toBeFalse()
+        ->and($recovery->status)->toBe('draft')->and($recovery->public_id)->not->toBe($this->baseline->public_id)
+        ->and($recovery->configuration)->toBe($this->baseline->configuration)
+        ->and($recovery->configuration_hash)->toBe($this->baseline->configuration_hash)
+        ->and($recovery->approved_at_utc)->toBeNull()->and($recovery->effective_at_utc)->toBeNull()
+        ->and($recovery->components()->count())->toBe(0)
+        ->and(data_get($recovery->metadata, 'recovery.candidate_public_id'))->toBe($candidate->public_id)
+        ->and($candidate->fresh()->status)->toBe('draft')->and($this->baseline->fresh()->status)->toBe('approved')
+        ->and($this->artifact->fresh()->getRawOriginal())->toBe($artifact);
+});
+
+it('retains the exact recovery draft and operator annotations across a later qualified source revision', function () {
+    $candidate = ($this->registerDraft)(['spread']);
+    $service = app(NflBaselineRecoveryRegistrar::class);
+    $preview = $service->inspect($candidate->id);
+    $created = $service->register($candidate->id, $preview['plan_sha256']);
+    $recovery = CalculationRelease::query()->findOrFail($created['release_id']);
+    $recovery->update(['metadata' => [...$recovery->metadata, 'operator_note' => 'Synthetic review annotation']]);
+    $before = $recovery->fresh()->getRawOriginal();
+    config(['app.code_version' => str_repeat('b', 40)]);
+    $again = $service->inspect($candidate->id);
+    $result = $service->register($candidate->id, $again['plan_sha256']);
+    expect($result['status'])->toBe('retained')->and($result['release_id'])->toBe($recovery->id)
+        ->and($recovery->fresh()->getRawOriginal())->toBe($before);
+});
+
+it('refuses a stale recovery plan after runtime configuration changes', function () {
+    $candidate = ($this->registerDraft)(['spread']);
+    $service = app(NflBaselineRecoveryRegistrar::class);
+    $preview = $service->inspect($candidate->id);
+    config(['nfl.elo.default_rating' => config('nfl.elo.default_rating') + 1]);
+    expect(fn () => $service->register($candidate->id, $preview['plan_sha256']))->toThrow(RuntimeException::class, 'inspected source changed');
+    expect(CalculationRelease::query()->count())->toBe(2);
+});
+
+it('rolls back a recovery draft when a late component appears before physical commit', function () {
+    $candidate = ($this->registerDraft)(['spread']);
+    $service = app(NflBaselineRecoveryRegistrar::class);
+    $preview = $service->inspect($candidate->id);
+    $connection = DB::connection();
+    $dispatcher = $connection->getEventDispatcher();
+    $connection->setEventDispatcher(clone $dispatcher);
+    $connection->getEventDispatcher()->listen(TransactionCommitting::class, function ($event) use ($connection) {
+        if ($event->connection === $connection && $connection->transactionLevel() === 1) {
+            $id = DB::table('calculation_releases')->where('semantic_version', '1.5.0')->value('id');
+            if ($id !== null) {
+                DB::table('calculation_release_components')->insert(['calculation_release_id' => $id, 'component_type' => 'rules',
+                    'role' => 'unexpected', 'market_type' => 'total', 'weight' => 1]);
+            }
+        }
+    });
+    try {
+        expect(fn () => $service->register($candidate->id, $preview['plan_sha256']))->toThrow(RuntimeException::class, 'unexpected components');
+    } finally {
+        $connection->setEventDispatcher($dispatcher);
+    }
+    expect(CalculationRelease::query()->count())->toBe(2)->and($candidate->fresh()->status)->toBe('draft');
+});
+
+it('refuses generic version registration and ordinary recovery approval', function () {
+    $candidate = ($this->registerDraft)(['spread']);
+    expect(fn () => app(NflCalculationReleaseRegistrar::class)->register('1.5.0'))
+        ->toThrow(PredictionLifecycleException::class, 'explicit frozen-baseline registration');
+    $service = app(NflBaselineRecoveryRegistrar::class);
+    $preview = $service->inspect($candidate->id);
+    $result = $service->register($candidate->id, $preview['plan_sha256']);
+    $recovery = CalculationRelease::query()->findOrFail($result['release_id']);
+    expect(fn () => app(CalculationReleaseManager::class)->approve($recovery, 'synthetic-test', 'Synthetic refused recovery approval'))
+        ->toThrow(PredictionLifecycleException::class, 'bound activation and recovery coordinator');
+    expect($recovery->fresh()->status)->toBe('draft')->and($this->baseline->fresh()->status)->toBe('approved');
+});
+
+it('produces a stable concrete activation and recovery plan while retaining unmet live evidence holds', function () {
+    $candidate = ($this->registerDraft)(['spread']);
+    $recovery = app(NflBaselineRecoveryRegistrar::class);
+    $preview = $recovery->inspect($candidate->id);
+    $registered = $recovery->register($candidate->id, $preview['plan_sha256']);
+    $this->liveObservations = 1;
+    $this->settledDecisions = 0;
+    $service = app(NflTabularActivationPlan::class);
+    $first = $service->inspect($candidate->id, $registered['release_id']);
+    $second = $service->inspect($candidate->id, $registered['release_id']);
+    expect($first['plan_sha256'])->toBe($second['plan_sha256'])->and($first['eligible_for_activation_review'])->toBeFalse()
+        ->and($first['plan']['activation']['approve'])->toBe($candidate->public_id)
+        ->and($first['plan']['recovery']['approve'])->toBe($registered['release_public_id'])
+        ->and($first['plan']['recovery']['retain_managed_authority'])->toBeTrue()
+        ->and($first['plan']['requires_explicit_user_approval'])->toBeTrue()->and($first['plan']['approval_granted'])->toBeFalse()
+        ->and($first['mutations'])->toBeFalse()->and($first['public_activation_performed'])->toBeFalse()
+        ->and($candidate->fresh()->status)->toBe('draft');
+});
+
+it('retains registered candidate identity across a deployment while binding readiness to the current qualification revision', function () {
+    $candidate = ($this->registerDraft)(['spread']);
+    $before = $candidate->getRawOriginal();
+    config(['app.code_version' => str_repeat('b', 40)]);
+    $result = app(NflTabularReleaseReadiness::class)->assess($candidate->id);
+    expect($result['eligible_for_activation_review'])->toBeTrue()->and($result['qualified_code_revision'])->toBe(str_repeat('b', 40))
+        ->and($candidate->fresh()->getRawOriginal())->toBe($before)->and($candidate->fresh()->code_revision)->toBe(str_repeat('a', 40));
+});
+
+it('does not assess a registered candidate as ready once its pinned baseline window has closed', function () {
+    $candidate = ($this->registerDraft)(['spread']);
+    app(CalculationReleaseManager::class)->retire($this->baseline);
+    expect(fn () => app(NflTabularReleaseReadiness::class)->assess($candidate->id))
+        ->toThrow(RuntimeException::class, 'unique current release');
+    expect($candidate->fresh()->status)->toBe('draft');
+});
+
+it('refuses a combined activation plan if market eligibility is withdrawn between readiness and recovery inspection', function () {
+    $candidate = ($this->registerDraft)(['spread']);
+    $recovery = app(NflBaselineRecoveryRegistrar::class);
+    $preview = $recovery->inspect($candidate->id);
+    $registered = $recovery->register($candidate->id, $preview['plan_sha256']);
+    $dispatcher = CalculationRelease::getEventDispatcher();
+    CalculationRelease::setEventDispatcher(clone $dispatcher);
+    $changed = false;
+    CalculationRelease::retrieved(function ($row) use ($registered, &$changed) {
+        if (! $changed && $row->id === $registered['release_id']) {
+            $changed = true;
+            $this->artifact->update(['promotion_decision' => ['promoted_markets' => []]]);
+        }
+    });
+    try {
+        expect(fn () => app(NflTabularActivationPlan::class)->inspect($candidate->id, $registered['release_id']))
+            ->toThrow(RuntimeException::class, 'registered bound definition');
+    } finally {
+        CalculationRelease::setEventDispatcher($dispatcher);
+    }
+    expect($changed)->toBeTrue()->and($candidate->fresh()->status)->toBe('draft')
+        ->and(CalculationRelease::query()->findOrFail($registered['release_id'])->status)->toBe('draft');
+});
+
+it('refuses to review a recovery draft that acquired an unexpected model component', function () {
+    $candidate = ($this->registerDraft)(['spread']);
+    $service = app(NflBaselineRecoveryRegistrar::class);
+    $preview = $service->inspect($candidate->id);
+    $registered = $service->register($candidate->id, $preview['plan_sha256']);
+    DB::table('calculation_release_components')->insert(['calculation_release_id' => $registered['release_id'],
+        'model_artifact_id' => $this->artifact->id, 'component_type' => 'ml', 'role' => 'primary', 'market_type' => 'spread', 'weight' => 1]);
+    expect(fn () => app(NflTabularActivationPlan::class)->inspect($candidate->id, $registered['release_id']))
+        ->toThrow(RuntimeException::class, 'unexpected components');
+    expect($candidate->fresh()->status)->toBe('draft')
+        ->and(CalculationRelease::query()->findOrFail($registered['release_id'])->status)->toBe('draft');
+});

@@ -68,6 +68,8 @@ Review the exact report/dataset/schema/package/producer bindings, current qualif
 
 ### Separate artifact promotion and activation
 
+Verify cached `app.code_version` matches the current deployed commit before registering or qualifying a release. Cloud uses its validated `LARAVEL_CLOUD_COMMIT_SHA`; non-Cloud environments retain the existing source-version fallbacks. Missing or malformed Cloud metadata must not be replaced with a guessed manual value. Recheck both web and worker deployment/configuration after rollout.
+
 Keep `NFL_ML_CANONICAL_ACTIVATION_ENABLED=false` and the qualified-code pin unset during ordinary deployment and private evidence collection. Neither an enabled flag nor a passing report selects a release. `eligible_for_promotion_review` separates scientific/live evidence from actual artifact promotion; `eligible_for_activation_review` additionally requires the selected markets to be promoted.
 
 The existing `sports:evaluate-model-promotion` command **writes evaluation/cache/status state even without `--promote`**. Do not use it for read-only inspection. After the concrete scientific review passes and explicit user approval names the exact artifact and markets, the existing promotion action is:

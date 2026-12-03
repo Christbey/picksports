@@ -36,7 +36,7 @@ trait NflManagedPublicationFixture
     use NflActivationLiveWitnessFixture;
     use NflCanonicalTrainingLineageFixture;
 
-    public function prepareNflManagedPublicationFixture(array $markets = ['win_probability', 'spread']): void
+    public function prepareNflManagedPublicationFixture(array $markets = ['win_probability', 'spread'], bool $activate = true): void
     {
         $this->travelTo(CarbonImmutable::parse('2026-12-03T04:00:00.125000Z'));
         config(['app.code_version' => str_repeat('a', 40)]);
@@ -151,9 +151,11 @@ trait NflManagedPublicationFixture
         $result = $recovery->register($this->release->id, $plan['plan_sha256']);
         $this->recoveryRelease = CalculationRelease::query()->findOrFail($result['release_id']);
         $this->seedNflActivationLiveWitnesses($markets);
-        $transitions = app(NflTabularReleaseTransitions::class);
-        $plan = $transitions->inspectActivation($this->release->id, $this->recoveryRelease->id);
-        $transitions->activate($this->release->id, $this->recoveryRelease->id, $plan['plan_sha256'], 'synthetic-operator', 'Synthetic local protocol test', 'synthetic-local-approval');
+        if ($activate) {
+            $transitions = app(NflTabularReleaseTransitions::class);
+            $plan = $transitions->inspectActivation($this->release->id, $this->recoveryRelease->id);
+            $transitions->activate($this->release->id, $this->recoveryRelease->id, $plan['plan_sha256'], 'synthetic-operator', 'Synthetic local protocol test', 'synthetic-local-approval');
+        }
         $this->release->refresh();
         $this->generateDraft = function ($release = null) {
             $event = $this->publicationEvent ??= ($this->canonicalInputs)();

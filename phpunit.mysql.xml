@@ -24,6 +24,7 @@
             <file>tests/Integration/SQLite/NFL/NflTabularInferencePreparationTest.php</file>
             <file>tests/Integration/SQLite/NFL/NflPublicationSourceAdmissionTest.php</file>
             <file>tests/Integration/SQLite/NFL/NflSelectedForecastConsumersTest.php</file>
+            <file>tests/Integration/SQLite/NFL/NflTabularReleaseOperatorTest.php</file>
             <file>tests/Integration/SQLite/NFL/NflPregameReleaseAuthorityTest.php</file>
             <file>tests/Unit/Predictions/PredictionPersistenceContextGuardTest.php</file>
             <!-- Legacy checked writes and rollback contracts also run against native storage. -->

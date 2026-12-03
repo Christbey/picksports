@@ -12,9 +12,11 @@ Publication must retain immutable input, calculation, market and prediction iden
 
 A successful command or deployment is not sufficient: verify target-game completeness, safe published revision, correct release/source metadata, freshness, evaluation coverage, and retained research revision links. Confirm both queues have workers and distinguish dispatch from completed execution. Repeated forecast runs must not multiply independent game samples.
 
-## Rollback
+## Legacy rollback before managed release authority
 
-If generation or API smoke tests fail:
+The following historical procedure applies only before managed NFL release authority is enabled and after verifying the legacy reader remains qualified. For managed tabular activation, use the bound recovery procedure below; changing reader flags or downgrading to code that ignores authority is not a release rollback.
+
+If generation or API smoke tests fail before managed authority:
 
 1. Keep or restore `PREDICTION_LIFECYCLE_NFL_CANONICAL_READS=false`; this returns
    reads to the legacy path without deleting audit data.
@@ -29,3 +31,80 @@ If generation or API smoke tests fail:
    environment configuration instead.
 5. Do not reverse additive lineage migrations as an incident shortcut; retain the
    audit data while restoring a compatible release/configuration.
+
+
+## Bound tabular release workflow
+
+Source contract reviewed December 3, 2026. This describes the implementation, not a claim that it is deployed or that a candidate is ready. Use the [release procedure](production-release-procedure.md) for source/schema/runtime qualification and [production access](production-access.md) for the approved execution target. Preserve the approved baseline, original reports and real shadow evidence.
+
+`nfl:tabular-release` prints JSON. With no operation it defaults to read-only `assess` and requires an explicit candidate public ULID. Inspection can materialize verified files in private cache but does not write approval, lifecycle or training state. A successful inspection exits zero even when eligibility is false: inspect the result fields. An apply failure is not a success receipt. If transport observation expires, inspect the same command and authoritative receipt rather than resubmitting an accepted mutation.
+
+Candidate versions are explicitly bound `1.4.x` hybrids; recovery versions are separate `1.5.x` copies of the original full-model configuration. Do not use the generic rules registration/approval path for either. Each mutating operation requires the exact hash from its corresponding fresh inspection. Unexpected options are rejected; there are no threshold overrides, provider refreshes, training jobs, customer messages or artifact promotion actions in this command.
+
+### Neutral registration and read-only review
+
+Resolve the exact artifact UUID and original baseline release public ULID from current registered evidence. The following variables stand for inspected identities and hashes; do not guess them. Registering drafts does not select them or change customer forecasts.
+
+```bash
+php artisan nfl:tabular-release inspect-draft \
+  --artifact="$NFL_ARTIFACT_UUID" --baseline="$NFL_BASELINE_PUBLIC_ID" \
+  --market=win_probability --market=spread --release-version=1.4.0
+php artisan nfl:tabular-release register-draft \
+  --artifact="$NFL_ARTIFACT_UUID" --baseline="$NFL_BASELINE_PUBLIC_ID" \
+  --market=win_probability --market=spread --release-version=1.4.0 \
+  --plan-sha256="$NFL_DRAFT_PLAN_SHA256"
+php artisan nfl:tabular-release inspect-recovery-draft \
+  --candidate="$NFL_CANDIDATE_PUBLIC_ID" --release-version=1.5.0
+php artisan nfl:tabular-release register-recovery-draft \
+  --candidate="$NFL_CANDIDATE_PUBLIC_ID" --release-version=1.5.0 \
+  --plan-sha256="$NFL_RECOVERY_DRAFT_PLAN_SHA256"
+php artisan nfl:tabular-release inspect-source --candidate="$NFL_CANDIDATE_PUBLIC_ID"
+php artisan nfl:tabular-release assess --candidate="$NFL_CANDIDATE_PUBLIC_ID"
+php artisan nfl:tabular-release review-activation \
+  --candidate="$NFL_CANDIDATE_PUBLIC_ID" --recovery="$NFL_RECOVERY_PUBLIC_ID"
+```
+
+Review the exact report/dataset/schema/package/producer bindings, current qualified code, at least three valid chronological windows, unchanged per-market performance thresholds, and actual source-matched live witnesses. Existing minimums are 25 distinct qualified pregame observations and 10 settled decisions per selected market; stored criteria may be stricter. Synthetic fixture controls, repeated observations of one game and future settlements supply no credit. Total remains on its original baseline. Selected forecasts do not inherit baseline confidence or betting approval; their separate betting policy remains explicitly unqualified.
+
+### Separate artifact promotion and activation
+
+Keep `NFL_ML_CANONICAL_ACTIVATION_ENABLED=false` and the qualified-code pin unset during ordinary deployment and private evidence collection. Neither an enabled flag nor a passing report selects a release. `eligible_for_promotion_review` separates scientific/live evidence from actual artifact promotion; `eligible_for_activation_review` additionally requires the selected markets to be promoted.
+
+The existing `sports:evaluate-model-promotion` command **writes evaluation/cache/status state even without `--promote`**. Do not use it for read-only inspection. After the concrete scientific review passes and explicit user approval names the exact artifact and markets, the existing promotion action is:
+
+```bash
+php artisan sports:evaluate-model-promotion "$NFL_ARTIFACT_UUID" \
+  --market=win_probability --market=spread --promote
+```
+
+Use only the approved passing markets and unchanged criteria; do not supply report replacements or threshold overrides. This action can retire overlapping promoted markets on other artifacts: include those exact affected identities in the approval review and preserve their prior evidence. A zero exit code is not proof of promotion; verify actual per-market status. It does not activate the canonical release.
+
+Then re-inspect after promotion/cache changes. Under separately qualified final deployment configuration, set `NFL_ML_CANONICAL_QUALIFIED_CODE_REVISION` to the exact running application revision and explicitly enable the activation action. Configuration changes invalidate old review hashes: perform a fresh `review-activation` under the final configuration, present that concrete plan and recovery identity for explicit user approval, and apply only its reviewed hash/reference.
+
+```bash
+php artisan nfl:tabular-release review-activation \
+  --candidate="$NFL_CANDIDATE_PUBLIC_ID" --recovery="$NFL_RECOVERY_PUBLIC_ID"
+php artisan nfl:tabular-release activate \
+  --candidate="$NFL_CANDIDATE_PUBLIC_ID" --recovery="$NFL_RECOVERY_PUBLIC_ID" \
+  --plan-sha256="$NFL_ACTIVATION_PLAN_SHA256" \
+  --actor="$NFL_OPERATOR" --reason="$NFL_ACTIVATION_REASON" \
+  --approval-reference="$NFL_ACTIVATION_APPROVAL_REFERENCE"
+php artisan nfl:tabular-release receipt
+```
+
+Activation atomically retires the original baseline, approves the selected hybrid, advances managed authority and appends the exact transition receipt. It neither promotes an artifact nor generates a forecast. Verify receipt generation/source/target and active release, then verify fresh pregame revisions from the existing approved pipeline: selected values and per-market provenance, actual baseline total, SQL/UTC6 chronology, frozen quotes, API/dashboard visibility and grading. Do not add provider refreshes or research retries. Preserve public shadow/auto-selection/auto-promotion safeguards. Keep the qualified-code pin valid while the selected candidate publishes; the activation-enable flag alone is not a runtime stop switch.
+
+### Bound recovery after managed activation
+
+Retain the managed authority fence and use the pre-registered recovery identity. Do not resurrect the retired baseline row, clear authority, delete evidence, roll back additive migrations, or restore binaries that cannot honor the managed protocol. The recovery path does not need candidate files, reports, live-evidence counts or activation enablement; it still requires the original baseline configuration and numeric producer to match the qualified runtime. Restore compatible authority-aware code/configuration first if that binding has drifted.
+
+```bash
+php artisan nfl:tabular-release review-recovery
+php artisan nfl:tabular-release recover \
+  --plan-sha256="$NFL_RECOVERY_PLAN_SHA256" \
+  --actor="$NFL_OPERATOR" --reason="$NFL_RECOVERY_REASON" \
+  --approval-reference="$NFL_RECOVERY_APPROVAL_REFERENCE"
+php artisan nfl:tabular-release receipt
+```
+
+Obtain explicit approval of the concrete recovery plan, then verify the new receipt, incremented generation, retired candidate and approved distinct recovery release. Existing published history stays immutable and readable; fresh pipeline revisions must establish restored baseline coverage. Clearing the candidate qualified-code pin refuses new candidate publications while investigating, but does not restore forecasts by itself. Keep canonical reads and the shared authority fencing intact, and verify baseline publication, health and queue/scheduler behavior before closing recovery.

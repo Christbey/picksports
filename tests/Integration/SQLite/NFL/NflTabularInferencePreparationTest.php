@@ -14,6 +14,7 @@ use App\Services\NFL\NflTabularModelInferenceService;
 use App\Services\NFL\Predictions\NflBaselineRecoveryRegistrar;
 use App\Services\NFL\Predictions\NflCalculationReleaseRegistrar;
 use App\Services\NFL\Predictions\NflCalculator;
+use App\Services\NFL\Predictions\NflFrozenInputSnapshot;
 use App\Services\NFL\Predictions\NflInputSnapshotBuilder;
 use App\Services\NFL\Predictions\NflPregameMarketSnapshot;
 use App\Services\NFL\Predictions\NflRecommendationInputBuilder;
@@ -305,4 +306,28 @@ it('refuses recovery capture after its qualified runtime configuration drifts', 
     expect(fn () => app(NflInputSnapshotBuilder::class)->build($event, CalculationReleaseData::fromModel($recovery)))
         ->toThrow(PredictionLifecycleException::class, 'bound configuration and producer');
     expect(EventInputSnapshot::query()->count())->toBe(0)->and($this->inferenceCalls)->toBe(0);
+});
+
+it('replays the exact microsecond capture from stored immutable inputs without inventing precision in SQL clocks', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-12-03T04:00:00.125000Z'));
+    $event = ($this->canonicalInputs)();
+    $this->duringInference = fn () => $this->travelTo(CarbonImmutable::parse('2026-12-03T04:00:00.875000Z'));
+    $selector = Mockery::mock(CalculationReleaseSelector::class);
+    $selector->shouldReceive('select')->once()->andReturn($this->release);
+    app()->instance(CalculationReleaseSelector::class, $selector);
+    $prediction = app(PredictionLifecycleOrchestrator::class)->generate($event, app(NflInputSnapshotBuilder::class), app(NflCalculator::class));
+    $stored = $prediction->calculationRun->inputSnapshot->fresh();
+    $restored = app(NflFrozenInputSnapshot::class)->restore($stored);
+    $output = app(NflCalculator::class)->calculate($restored, CalculationReleaseData::fromModel($this->release));
+    expect($stored->captured_at->micro)->toBe(0)->and($restored->capturedAt->micro)->toBe(875000)
+        ->and(data_get($restored->inputs, 'tabular_forecast.capture.observed_at_utc'))->toBe('2026-12-03T04:00:00.125000Z')
+        ->and(app(CanonicalPayloadHasher::class)->hash($output->hashablePayload()))->toBe($prediction->output_hash);
+    $wrongWall = clone $stored;
+    $wrongWall->setRawAttributes([...$stored->getRawOriginal(), 'captured_at' => '2026-12-03 04:00:01'], true);
+    expect(fn () => app(NflFrozenInputSnapshot::class)->restore($wrongWall))->toThrow(RuntimeException::class, 'wall clock differs');
+    $inputs = $stored->inlineInputs();
+    $inputs['nfl_snapshot_clock']['captured_at_utc'] = '2026-12-03T04:00:00.975000Z';
+    $wrongFact = clone $stored;
+    $wrongFact->setRawAttributes([...$stored->getRawOriginal(), 'inputs' => json_encode($inputs, JSON_THROW_ON_ERROR)], true);
+    expect(fn () => app(NflFrozenInputSnapshot::class)->restore($wrongFact))->toThrow(RuntimeException::class, 'content hash');
 });

@@ -8,6 +8,7 @@ use App\Models\CanonicalPrediction;
 use App\Models\PredictionMarket;
 use App\Models\SportEvent;
 use App\Services\NFL\Predictions\NflPregameReleaseAuthority;
+use App\Services\NFL\Predictions\NflPublicationSourceAdmission;
 use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\Elo\EloSqlClockPolicy;
 use App\Services\Sports\Elo\EloWriterProtocol;
@@ -49,7 +50,9 @@ class PredictionPublisher
             app(EloSqlClockPolicy::class)->assertCurrent($prediction->getConnection(), true);
         }
 
-        $write = function () use ($prediction, $managed, $identity, $checks): CanonicalPrediction {
+        $sourceAdmission = $nfl ? app(NflPublicationSourceAdmission::class)->prepare((int) $prediction->id) : null;
+
+        $write = function () use ($prediction, $managed, $identity, $checks, $sourceAdmission): CanonicalPrediction {
             // Release admission precedes Event/Prediction locks, matching the
             // release-first authority order used by current CFB producers.
             $releaseId = DB::table('predictions')->join('calculation_runs', 'calculation_runs.id', '=', 'predictions.calculation_run_id')
@@ -60,6 +63,9 @@ class PredictionPublisher
                 $authority->guardContext(DB::connection(), $checks);
                 $locked = $authority->lock(DB::connection());
                 $authority->admitPublication(DB::connection(), $locked, (int) $releaseId, $identity->publication_state === 'published');
+                if ($sourceAdmission !== null) {
+                    app(NflPublicationSourceAdmission::class)->admit($sourceAdmission, $checks, DB::connection()->transactionLevel(), $locked);
+                }
                 $fence = $authority->guardPublication(DB::connection(), $checks, $locked,
                     (int) $releaseId, (int) $prediction->id, $identity->publication_state === 'published');
             }

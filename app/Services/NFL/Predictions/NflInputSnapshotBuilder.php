@@ -9,6 +9,7 @@ use App\Models\NFL\Game;
 use App\Models\NFL\PlayerInjury;
 use App\Models\NFL\TeamMetric;
 use App\Models\SportEvent;
+use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Services\Predictions\Football\FootballInputSnapshotBuilder;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
@@ -22,6 +23,8 @@ class NflInputSnapshotBuilder extends FootballInputSnapshotBuilder
     private ?array $tabularPreparation = null;
 
     private bool $building = false;
+
+    private ?string $recoveryGameHash = null;
 
     public function __construct(private readonly NflPregameMarketSnapshot $marketSnapshot, private readonly NflRecommendationInputBuilder $recommendations,
         private readonly NflTabularInferencePreparation $tabular) {}
@@ -37,12 +40,16 @@ class NflInputSnapshotBuilder extends FootballInputSnapshotBuilder
                 $this->recommendationContext = null;
                 $this->tabularPreparation = null;
                 $this->marketCapturedAt = null;
+                $this->recoveryGameHash = null;
                 try {
                     app(NflBaselineRecoveryRuntime::class)->assertCurrent($release);
                     $game = $event->nflGame()->with(['homeTeam', 'awayTeam'])->first();
                     if ($event->sport === 'nfl' && $release->sport === 'nfl' && $release->phase === 'pregame'
                         && $game instanceof Game && $game->homeTeam !== null && $game->awayTeam !== null && in_array($game->status, ['STATUS_SCHEDULED', 'STATUS_DELAYED'], true)
                         && $event->starts_at?->isFuture()) {
+                        if (data_get($release->metadata, 'registration_authority') === NflBaselineRecoveryReleaseDefinition::AUTHORITY) {
+                            $this->recoveryGameHash = app(CanonicalPayloadHasher::class)->hash($game->getRawOriginal());
+                        }
                         $this->recommendationContext = $this->recommendations->capture($game);
                     }
                     if (data_get($release->configuration, 'forecast.source') === NflTabularCanonicalForecast::SOURCE) {
@@ -56,11 +63,15 @@ class NflInputSnapshotBuilder extends FootballInputSnapshotBuilder
                         $this->tabularPreparation = $this->tabular->prepare($game->id, $release, $marketHash);
                     }
 
-                    return parent::build($event, $release);
+                    $data = parent::build($event, $release);
+
+                    return $this->tabularPreparation !== null || $this->recoveryGameHash !== null
+                        ? app(NflFrozenInputSnapshot::class)->record($data) : $data;
                 } finally {
                     $this->recommendationContext = null;
                     $this->tabularPreparation = null;
                     $this->marketCapturedAt = null;
+                    $this->recoveryGameHash = null;
                 }
             });
         } finally {
@@ -171,8 +182,14 @@ class NflInputSnapshotBuilder extends FootballInputSnapshotBuilder
             throw new PredictionLifecycleException('NFL tabular inputs do not match the linked game, canonical cutoff and frozen market payload.');
         }
 
+        if ($this->recoveryGameHash !== null && $this->recoveryGameHash !== app(CanonicalPayloadHasher::class)->hash($game->getRawOriginal())) {
+            throw new PredictionLifecycleException('NFL recovery game source changed while freezing its baseline.');
+        }
+
         return ['pregame_market' => $market, 'recommendation_context' => $context,
-            ...($tabular === null ? [] : ['tabular_forecast' => $tabular['frozen_forecast'], 'tabular_preparation' => $tabular['preparation']])];
+            ...($tabular === null ? [] : ['tabular_forecast' => $tabular['frozen_forecast'], 'tabular_preparation' => $tabular['preparation']]),
+            ...($this->recoveryGameHash === null ? [] : ['recovery_source' => ['version' => 'nfl-frozen-recovery-source-v1',
+                'game_id' => (int) $game->id, 'game_rows_sha256' => $this->recoveryGameHash]])];
     }
 
     /** @return array<string, string|null> */

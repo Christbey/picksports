@@ -55,6 +55,17 @@ final class NflTabularReleaseTransitions
         return $this->review($this->prepareRecovery());
     }
 
+    /** Verified read-only receipt for the current managed generation; no candidate materialization. */
+    public function currentReceipt(): array
+    {
+        $authority = $this->readAuthority();
+        if ((int) $authority['managed'] !== 1) {
+            throw new RuntimeException('NFL publication requires an existing managed transition receipt.');
+        }
+
+        return $this->receiptForGeneration((int) $authority['generation']);
+    }
+
     public function recover(string $expectedPlanHash, string $actor, string $reason, string $approvalReference): array
     {
         $this->assertRequest($expectedPlanHash, $actor, $reason, $approvalReference);

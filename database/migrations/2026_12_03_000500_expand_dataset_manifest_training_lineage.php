@@ -30,6 +30,12 @@ return new class extends Migration
             || $legacy['columns'] !== ['dataset', 'sport', 'season', 'format', 'sha256']) {
             throw new RuntimeException('Dataset lineage expansion requires the unchanged legacy partition identity.');
         }
+        $utc = $columns->get('exported_at_utc');
+        if ($utc !== null && (strtolower($utc['type']) !== ($driver === 'mysql' ? 'datetime(6)' : 'datetime')
+            || ! $utc['nullable'] || $utc['default'] !== null || $utc['auto_increment']
+            || ! in_array($utc['comment'] ?? null, [null, ''], true) || ($utc['generation'] ?? null) !== null)) {
+            throw new RuntimeException('Existing dataset lineage UTC clock differs.');
+        }
         $identity = $columns->get('identity_hash');
         $index = $indexes->get('dataset_exports_identity_unique');
         if ($identity !== null && (strtolower($identity['type']) !== ($driver === 'mysql' ? 'char(64)' : 'varchar')
@@ -53,6 +59,10 @@ return new class extends Migration
         }
         if (! $columns['source_max_id']['nullable']) {
             Schema::table('dataset_export_manifests', fn (Blueprint $table) => $table->unsignedBigInteger('source_max_id')->nullable()->change());
+        }
+        if ($utc === null) {
+            // Known new archive instants only; legacy export clocks are never backfilled.
+            Schema::table('dataset_export_manifests', fn (Blueprint $table) => $table->dateTime('exported_at_utc', 6)->nullable());
         }
         if ($identity === null) {
             Schema::table('dataset_export_manifests', fn (Blueprint $table) => $table->char('identity_hash', 64)->nullable());

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\UtcEloDateTime;
 use App\Models\Concerns\HasPublicUlid;
 use App\Models\Concerns\RejectsPersistedModelMutation;
 use Database\Factories\DatasetExportManifestFactory;
@@ -17,6 +18,7 @@ class DatasetExportManifest extends Model
     protected $fillable = [
         'public_id',
         'dataset',
+        'identity_hash',
         'sport',
         'season',
         'format',
@@ -33,6 +35,7 @@ class DatasetExportManifest extends Model
         'source_table',
         'source_max_id',
         'exported_at',
+        'exported_at_utc',
         'metadata',
     ];
 
@@ -44,6 +47,7 @@ class DatasetExportManifest extends Model
             'size_bytes' => 'integer',
             'source_max_id' => 'integer',
             'exported_at' => 'immutable_datetime',
+            'exported_at_utc' => UtcEloDateTime::class,
             'metadata' => 'array',
         ];
     }

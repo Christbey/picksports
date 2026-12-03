@@ -98,6 +98,7 @@ final class NflCanonicalLineageEvidence
         }
 
         return ['artifact_id' => $manifest->artifact_id, 'model_run_id' => $manifest->model_run_id,
+            'source_hash' => $manifest->source_hash ?? null, 'config_hash' => $manifest->config_hash ?? null,
             'manifest_sha256' => hash('sha256', $manifestBytes), 'schema_file_sha256' => hash('sha256', $schemaBytes),
             'schema_hash' => $schemaHash, 'schema_version' => $manifest->feature_schema_version,
             'ordered_features' => $ordered, 'ordered_feature_hash' => $manifest->ordered_feature_hash,

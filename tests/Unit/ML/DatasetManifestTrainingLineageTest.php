@@ -50,7 +50,7 @@ it('preserves every legacy manifest value and unsigned capacity during expansion
     $this->expansion->up();
     $after = (array) DB::table('dataset_export_manifests')->first();
     expect($after['identity_hash'])->toBeNull();
-    unset($after['identity_hash']);
+    unset($after['identity_hash'], $after['exported_at_utc']);
     expect($after)->toBe($before);
     $expanded = collect(Schema::getColumns('dataset_export_manifests'))->keyBy('name');
     foreach (['season', 'source_max_id'] as $name) {
@@ -118,7 +118,7 @@ it('safely completes an interrupted additive expansion without renewing legacy v
     $row = (array) DB::table('dataset_export_manifests')->first();
     $this->expansion->up();
     $after = (array) DB::table('dataset_export_manifests')->first();
-    unset($after['identity_hash']);
+    unset($after['identity_hash'], $after['exported_at_utc']);
     expect($after)->toBe($row)
         ->and(collect(Schema::getColumns('dataset_export_manifests'))->firstWhere('name', 'source_max_id')['nullable'])->toBeTrue();
 });

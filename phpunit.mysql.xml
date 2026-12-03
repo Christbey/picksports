@@ -18,6 +18,8 @@
     </testsuite>
         <testsuite name="MySQL contracts">
             <file>tests/Unit/ML/DatasetManifestTrainingLineageTest.php</file>
+            <file>tests/Feature/NFL/CanonicalTrainingLineageRegistrationTest.php</file>
+            <file>tests/Unit/Predictions/PredictionPersistenceContextGuardTest.php</file>
             <!-- Legacy checked writes and rollback contracts also run against native storage. -->
             <!-- WCBB missing-team admission, frozen-source recovery and historical replay parity. -->
             <file>tests/Integration/SQLite/WCBB/TeamMetricAdmissionTest.php</file>

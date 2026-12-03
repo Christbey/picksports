@@ -11123,6 +11123,27 @@
                         ],
                         "format": "date-time"
                     },
+                    "forecast_sources": {
+                        "type": "object",
+                        "required": [
+                            "moneyline",
+                            "spread",
+                            "total"
+                        ],
+                        "properties": {
+                            "moneyline": {
+                                "$ref": "#/components/schemas/NflForecastMarketSource"
+                            },
+                            "spread": {
+                                "$ref": "#/components/schemas/NflForecastMarketSource"
+                            },
+                            "total": {
+                                "$ref": "#/components/schemas/NflForecastMarketSource"
+                            }
+                        },
+                        "additionalProperties": false,
+                        "description": "Present for selected NFL tabular forecasts. Identifies each market source; forecast promotion does not transfer baseline confidence or betting-policy approval."
+                    },
                     "comparison_forecasts": {
                         "type": [
                             "object",
@@ -11149,6 +11170,66 @@
                             "number",
                             "null"
                         ]
+                    }
+                },
+                "additionalProperties": false
+            },
+            "NflForecastMarketSource": {
+                "type": "object",
+                "required": [
+                    "source",
+                    "model_version",
+                    "betting_policy_status",
+                    "confidence_status"
+                ],
+                "properties": {
+                    "source": {
+                        "type": "string",
+                        "enum": [
+                            "frozen_nfl_model_v1",
+                            "frozen_nfl_tabular_v1"
+                        ]
+                    },
+                    "model_version": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "betting_policy_status": {
+                        "type": "string",
+                        "enum": [
+                            "baseline_policy_retained",
+                            "tabular_betting_policy_unqualified"
+                        ]
+                    },
+                    "confidence_status": {
+                        "type": "string",
+                        "enum": [
+                            "baseline_confidence_retained",
+                            "unavailable"
+                        ]
+                    },
+                    "probability_status": {
+                        "type": "string",
+                        "enum": [
+                            "model_estimate"
+                        ]
+                    },
+                    "artifact_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "artifact_sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "python_model_run_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "release_public_id": {
+                        "type": "string"
                     }
                 },
                 "additionalProperties": false

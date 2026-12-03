@@ -7,6 +7,8 @@ use App\Exceptions\Predictions\PredictionLifecycleException;
 use App\Models\CanonicalPrediction;
 use App\Models\PredictionMarket;
 use App\Models\SportEvent;
+use App\Services\NFL\Predictions\NflPregameReleaseAuthority;
+use App\Services\NFL\Predictions\NflPublicationSourceAdmission;
 use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\Elo\EloSqlClockPolicy;
 use App\Services\Sports\Elo\EloWriterProtocol;
@@ -23,21 +25,58 @@ class PredictionPublisher
 
     public function publish(CanonicalPrediction $prediction): CanonicalPrediction
     {
-        $managed = app(EloAdmissionMode::class)->managed($prediction->sport, $prediction->getConnection());
+        if (! $prediction->exists || $prediction->getTable() !== 'predictions' || $prediction->getKeyName() !== 'id'
+            || $prediction->getConnection() !== DB::connection()) {
+            throw new PredictionLifecycleException('Publication requires its persisted prediction on the primary connection.');
+        }
+        $connection = DB::connection();
+        $query = $connection->table('predictions')->where('id', $prediction->getKey())->limit(2)
+            ->select(['sport', 'phase', 'publication_state', 'calculation_run_id']);
+        $statement = $connection->getPdo()->prepare($query->toSql());
+        $statement->execute($connection->prepareBindings($query->getBindings()));
+        $identities = $statement->fetchAll(\PDO::FETCH_OBJ);
+        if (count($identities) !== 1) {
+            throw new PredictionLifecycleException('Publication prediction is missing.');
+        }
+        $identity = $identities[0];
+        $nfl = $identity->sport === 'nfl' && $identity->phase === 'pregame';
+        $checks = $nfl ? new PredictionPersistenceChecks(DB::connection()) : null;
+        $managed = app(EloAdmissionMode::class)->managed($identity->sport, $prediction->getConnection());
         if ($managed) {
-            app(EloWriterProtocol::class)->requireCapability($prediction->sport);
+            app(EloWriterProtocol::class)->requireCapability($identity->sport);
             if ($prediction->getConnection() !== DB::connection()) {
                 throw new EloAdmissionRefused('sql_clock_mixed_source_connection', [], []);
             }
             app(EloSqlClockPolicy::class)->assertCurrent($prediction->getConnection(), true);
         }
 
-        return DB::transaction(function () use ($prediction, $managed): CanonicalPrediction {
+        $sourceAdmission = $nfl ? app(NflPublicationSourceAdmission::class)->prepare((int) $prediction->id) : null;
+
+        $write = function () use ($prediction, $managed, $identity, $checks, $sourceAdmission): CanonicalPrediction {
             // Release admission precedes Event/Prediction locks, matching the
             // release-first authority order used by current CFB producers.
             $releaseId = DB::table('predictions')->join('calculation_runs', 'calculation_runs.id', '=', 'predictions.calculation_run_id')
                 ->where('predictions.id', $prediction->getKey())->value('calculation_runs.calculation_release_id');
-            $this->assertReleaseAdmitted($releaseId, $prediction->sport, $prediction->phase);
+            $fence = null;
+            if ($checks !== null) {
+                $authority = app(NflPregameReleaseAuthority::class);
+                $authority->guardContext(DB::connection(), $checks);
+                $locked = $authority->lock(DB::connection());
+                $authority->admitPublication(DB::connection(), $locked, (int) $releaseId, $identity->publication_state === 'published');
+                if ($sourceAdmission !== null) {
+                    app(NflPublicationSourceAdmission::class)->admit($sourceAdmission, $checks, DB::connection()->transactionLevel(), $locked);
+                }
+                $fence = $authority->guardPublication(DB::connection(), $checks, $locked,
+                    (int) $releaseId, (int) $prediction->id, $identity->publication_state === 'published');
+            }
+            $this->assertReleaseAdmitted($releaseId, $identity->sport, $identity->phase);
+            if ($checks !== null) {
+                // Recovery owns Run before Event; acquire the known run without joining/locking Prediction early.
+                $run = DB::table('calculation_runs')->where('id', $identity->calculation_run_id)->lockForUpdate()->first(['calculation_release_id']);
+                if ($run === null || (int) $run->calculation_release_id !== (int) $releaseId) {
+                    throw new PredictionLifecycleException('NFL publication run identity changed during admission.');
+                }
+            }
             $eventId = CanonicalPrediction::query()->whereKey($prediction->getKey())->value('sport_event_id');
             $event = SportEvent::query()->lockForUpdate()->findOrFail($eventId);
 
@@ -46,6 +85,14 @@ class PredictionPublisher
                 ->lockForUpdate()
                 ->findOrFail($prediction->getKey());
             $prediction->setRelation('sportEvent', $event);
+            if ($prediction->sport !== $identity->sport || $prediction->phase !== $identity->phase
+                || $prediction->publication_state !== $identity->publication_state) {
+                throw new PredictionLifecycleException('Publication stored identity changed during admission.');
+            }
+            if ($fence !== null) {
+                $fence->event_id = (int) $event->id;
+                $fence->event_start = $event->getRawOriginal('starts_at');
+            }
             if ((int) $prediction->calculationRun?->calculation_release_id !== (int) $releaseId) {
                 throw new PredictionLifecycleException('Publication calculation release changed during admission.');
             }
@@ -64,6 +111,9 @@ class PredictionPublisher
             }
 
             if ($prediction->publication_state === 'published') {
+                if ($fence !== null) {
+                    $fence->complete = true;
+                }
                 DB::afterCommit(fn () => $this->effects->wakeUp($prediction->id));
 
                 return $prediction;
@@ -86,6 +136,10 @@ class PredictionPublisher
             if ($prediction->phase === 'pregame'
                 && ($admittedStart === null || now()->greaterThanOrEqualTo($admittedStart) || ! CanonicalEventStart::snapshot($event, $prediction->calculationRun?->inputSnapshot, true))) {
                 throw new PredictionLifecycleException('Pregame canonical predictions must be published before the event starts.');
+            }
+
+            if ($fence !== null) {
+                $fence->cutoff_utc = $admittedStart->utc()->format('Y-m-d\TH:i:s.u\Z');
             }
 
             if (CanonicalPrediction::query()
@@ -124,7 +178,29 @@ class PredictionPublisher
             $this->assertReleaseAdmitted($releaseId, $prediction->sport, $prediction->phase);
             DB::afterCommit(fn () => $this->effects->wakeUp($prediction->id));
 
-            return $prediction->fresh(['markets', 'calculationRun.release', 'calculationRun.inputSnapshot']);
+            $result = $prediction->fresh(['markets', 'calculationRun.release', 'calculationRun.inputSnapshot']);
+            if ($fence !== null) {
+                $fence->complete = true;
+            }
+
+            return $result;
+        };
+
+        if ($checks === null) {
+            return DB::transaction($write);
+        }
+        $completed = (object) ['value' => false];
+        $checks->guardCommit(function () use ($completed): void {
+            if (! $completed->value) {
+                throw new PredictionLifecycleException('NFL publication cannot physically commit before its owning operation completes.');
+            }
+        });
+
+        return $checks->transaction(function () use ($write, $completed): CanonicalPrediction {
+            $result = $write();
+            $completed->value = true;
+
+            return $result;
         });
     }
 

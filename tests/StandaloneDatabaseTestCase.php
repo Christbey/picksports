@@ -31,6 +31,7 @@ abstract class StandaloneDatabaseTestCase extends TestCase
         }
         if ($connection->getDriverName() === 'mysql') {
             $this->truncateNativeFixtureTables();
+            $connection->table('nfl_pregame_release_authority')->insertOrIgnore(['id' => 1, 'managed' => false, 'generation' => 0]);
             // These are the only fresh-schema singleton/default rows consumed by these fixtures.
             if ($connection->table('model_training_transfer_budgets')->pluck('id')->all() !== [1]) {
                 throw new RuntimeException('Standalone fixture transfer-budget singleton changed.');

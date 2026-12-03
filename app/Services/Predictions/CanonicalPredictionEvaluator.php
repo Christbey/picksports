@@ -12,6 +12,7 @@ use App\Services\CBB\Predictions\CbbForecastResultIdentity;
 use App\Services\CBB\Predictions\CbbPregameMarketSnapshot;
 use App\Services\CFB\Predictions\CfbCandidateReview;
 use App\Services\CFB\Predictions\CfbForecastCandidates;
+use App\Services\NFL\Predictions\NflCanonicalForecastSources;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -180,6 +181,7 @@ class CanonicalPredictionEvaluator
             'home_spread_line' => round($homeLine, 4),
             'predicted_total' => round($predictedTotal, 4),
             'spread_convention' => $spreadConvention,
+            ...(($sources = app(NflCanonicalForecastSources::class)->forPrediction($prediction)) === null ? [] : ['forecast_sources' => $sources]),
         ];
 
         if (in_array($prediction->sport, ['nfl', 'cbb'], true)) {

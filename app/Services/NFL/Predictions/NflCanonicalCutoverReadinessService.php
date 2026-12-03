@@ -30,7 +30,7 @@ class NflCanonicalCutoverReadinessService
         $releaseBlockers = [];
         try {
             $release = $this->releases->select(new SportEvent(['sport' => 'nfl']), 'pregame');
-            if ($release->calculator_name !== NflCalculationReleaseDefinition::CALCULATOR_NAME
+            if (! in_array($release->calculator_name, [NflCalculationReleaseDefinition::CALCULATOR_NAME, NflTabularCanonicalForecast::CALCULATOR], true)
                 || $release->input_schema_version !== NflCalculationReleaseDefinition::INPUT_SCHEMA_VERSION) {
                 $releaseBlockers[] = 'canonical_release_incompatible';
             }
@@ -122,8 +122,9 @@ class NflCanonicalCutoverReadinessService
         $displayReady = (bool) $report['ready_for_cutover']
             && array_values(array_diff($blockers, ['custom_epa_quarantined'])) === [];
         $fullModel = data_get($release?->configuration, 'forecast.source') === NflFullModelReleaseDefinition::FORECAST_SOURCE;
-        $transportReady = $displayReady && $fullModel
-            && (int) $slateCoverage['full_model_forecast_event_count'] === $slateEventCount;
+        $tabular = data_get($release?->configuration, 'forecast.source') === NflTabularCanonicalForecast::SOURCE;
+        $transportReady = $displayReady && ($fullModel || $tabular)
+            && (int) $slateCoverage['qualified_forecast_event_count'] === $slateEventCount;
 
         return [
             ...$report,
@@ -131,7 +132,7 @@ class NflCanonicalCutoverReadinessService
             ...$slateCoverage,
             'selected_release_id' => $release?->id,
             'true_epa_authority' => 'canonical_frozen_recommendation_context',
-            'canonical_true_epa_role' => $fullModel ? 'frozen_full_model_disposition' : 'not_applied_to_canonical_forecast',
+            'canonical_true_epa_role' => $tabular ? 'baseline_context_with_selected_tabular_markets' : ($fullModel ? 'frozen_full_model_disposition' : 'not_applied_to_canonical_forecast'),
             'horizon_date' => $horizon['date'],
             'horizon_days_forward' => $horizon['days_forward'],
             'data_ready_for_cutover' => $dataReady,
@@ -217,10 +218,11 @@ class NflCanonicalCutoverReadinessService
             ])
             ->where('predictions.published_at', '<=', now())
             ->whereIn('predictions.sport_event_id', $eventIds)
-            ->select(['predictions.id', 'predictions.sport_event_id', 'predictions.calculation_run_id', 'predictions.generated_at', 'predictions.published_at', 'predictions.output_metadata'])
+            ->select(['predictions.id', 'predictions.sport', 'predictions.sport_event_id', 'predictions.calculation_run_id', 'predictions.generated_at', 'predictions.published_at', 'predictions.output_metadata'])
             ->get()->unique('sport_event_id')->keyBy('sport_event_id');
 
         $fullModelEvents = [];
+        $tabularEvents = [];
         $epaApplied = [];
         $epaHeld = [];
         $epaQuarantined = [];
@@ -253,6 +255,10 @@ class NflCanonicalCutoverReadinessService
             $canonical = $canonicalByEvent->get($game->sport_event_id);
             if (data_get($canonical?->output_metadata, 'forecast_source') === NflFullModelReleaseDefinition::FORECAST_SOURCE) {
                 $fullModelEvents[] = (int) $game->getKey();
+            }
+            $sources = $canonical === null ? null : app(NflCanonicalForecastSources::class)->forPrediction($canonical);
+            if ($sources !== null) {
+                $tabularEvents[] = (int) $game->getKey();
             }
             $inputSnapshot = $canonical?->calculationRun?->inputSnapshot;
             $context = (array) $inputSnapshot?->getAttribute('recommendation_context');
@@ -315,7 +321,11 @@ class NflCanonicalCutoverReadinessService
                 $immutableMarket[] = (int) $game->getKey();
             }
 
-            $candidateKeys = $this->decisionPolicy->candidateRecommendations((array) ($metadata['analysis_layer'] ?? []), (array) ($context['configuration'] ?? []))->keys()->all();
+            $candidateKeys = $this->decisionPolicy->candidateRecommendations((array) ($metadata['analysis_layer'] ?? []), (array) ($context['configuration'] ?? []))
+                ->reject(fn ($candidate, $key) => data_get($sources, match ($key) {
+                    'h2h' => 'moneyline.source', 'spreads' => 'spread.source', default => 'total.source'
+                }) === NflTabularCanonicalForecast::SOURCE)
+                ->keys()->all();
             if ($candidateKeys === []) {
                 continue;
             }
@@ -353,6 +363,9 @@ class NflCanonicalCutoverReadinessService
         return [
             'slate_event_count' => $games->count(),
             'full_model_forecast_event_count' => count($fullModelEvents),
+            'tabular_forecast_event_count' => count($tabularEvents),
+            'qualified_forecast_event_count' => count(array_unique([...$fullModelEvents, ...$tabularEvents])),
+            'missing_qualified_forecast_game_ids' => collect($gameIds)->diff([...$fullModelEvents, ...$tabularEvents])->values()->all(),
             'missing_full_model_forecast_game_ids' => collect($gameIds)->diff($fullModelEvents)->values()->all(),
             'slate_game_ids' => $games->modelKeys(),
             'canonical_prediction_event_count' => $canonicalByEvent->count(),

@@ -210,13 +210,13 @@ it('keeps configured build provenance after a cache is loaded under different pr
         .'file_put_contents('.var_export($cache, true).', "<?php return ".var_export(["app" => ["code_version" => $settings["code_version"]]], true).";");';
     try {
         $process = new Process([PHP_BINARY, '-r', $capture], base_path(), [
-            'SOURCE_VERSION' => '  ', 'APP_COMMIT_SHA' => ' commit-priority ', 'GIT_COMMIT' => 'third-choice',
+            'LARAVEL_CLOUD_COMMIT_SHA' => false, 'SOURCE_VERSION' => '  ', 'APP_COMMIT_SHA' => ' commit-priority ', 'GIT_COMMIT' => 'third-choice',
         ]);
         $process->mustRun();
         $read = $bootstrap.'app()->instance("config", new Illuminate\\Config\\Repository(require '.var_export($cache, true).')); '
             .'echo (new App\\Services\\Predictions\\ModelRunRecorder)->codeVersion();';
         $process = new Process([PHP_BINARY, '-r', $read], base_path(), [
-            'SOURCE_VERSION' => 'changed-after-cache', 'APP_COMMIT_SHA' => 'also-changed',
+            'LARAVEL_CLOUD_COMMIT_SHA' => false, 'SOURCE_VERSION' => 'changed-after-cache', 'APP_COMMIT_SHA' => 'also-changed',
         ]);
         $process->mustRun();
         expect($process->getOutput())->toBe('commit-priority');
@@ -224,3 +224,34 @@ it('keeps configured build provenance after a cache is loaded under different pr
         unlink($cache);
     }
 });
+
+it('uses the actual Cloud release identity rather than a stale manual revision and preserves it through config caching', function () {
+    $cache = tempnam(sys_get_temp_dir(), 'picksports-cloud-version-');
+    $bootstrap = 'require '.var_export(base_path('vendor/autoload.php'), true).'; new Illuminate\\Foundation\\Application('.var_export(base_path(), true).'); ';
+    $capture = $bootstrap.'$settings = require '.var_export(config_path('app.php'), true).'; '
+        .'file_put_contents('.var_export($cache, true).', "<?php return ".var_export(["app" => ["code_version" => $settings["code_version"]]], true).";");';
+    try {
+        (new Process([PHP_BINARY, '-r', $capture], base_path(), [
+            'LARAVEL_CLOUD_COMMIT_SHA' => str_repeat('A', 40), 'SOURCE_VERSION' => str_repeat('b', 40),
+        ]))->mustRun();
+        $read = $bootstrap.'app()->instance("config", new Illuminate\\Config\\Repository(require '.var_export($cache, true).')); '
+            .'echo (new App\\Services\\Predictions\\ModelRunRecorder)->codeVersion();';
+        $process = new Process([PHP_BINARY, '-r', $read], base_path(), [
+            'LARAVEL_CLOUD_COMMIT_SHA' => str_repeat('c', 40), 'SOURCE_VERSION' => str_repeat('d', 40),
+        ]);
+        $process->mustRun();
+        expect($process->getOutput())->toBe(str_repeat('a', 40));
+    } finally {
+        unlink($cache);
+    }
+});
+
+it('does not substitute a manual revision for present but invalid Cloud release metadata', function (string $revision) {
+    $script = 'require '.var_export(base_path('vendor/autoload.php'), true).'; new Illuminate\\Foundation\\Application('.var_export(base_path(), true).'); '
+        .'$settings = require '.var_export(config_path('app.php'), true).'; echo json_encode($settings["code_version"], JSON_THROW_ON_ERROR);';
+    $process = new Process([PHP_BINARY, '-r', $script], base_path(), [
+        'LARAVEL_CLOUD_COMMIT_SHA' => $revision, 'SOURCE_VERSION' => str_repeat('b', 40),
+    ]);
+    $process->mustRun();
+    expect($process->getOutput())->toBe('null');
+})->with(['not-a-commit', '', 'null', '(null)', str_repeat('a', 39), str_repeat('g', 40)]);

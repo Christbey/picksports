@@ -14,6 +14,8 @@ use App\Services\CFB\Predictions\CfbPredictionInputQuality;
 use App\Services\MLB\MlbMarketAwareProjectionService;
 use App\Services\MLB\MlbPredictionRecommendationService;
 use App\Services\MLB\MlbRecommendationPresentation;
+use App\Services\NFL\Predictions\NflCanonicalForecastSources;
+use App\Services\NFL\Predictions\NflTabularCanonicalForecast;
 use App\Services\Predictions\BettingForecastSource;
 use App\Services\Predictions\LivePredictionStore;
 use App\Services\Predictions\PredictionDeliverySource;
@@ -112,6 +114,12 @@ class CanonicalPredictionPresentationService
     private function confidenceContext(CanonicalPrediction $prediction, ?float $confidence): array
     {
         $level = $this->confidenceLevel($confidence);
+        $sources = app(NflCanonicalForecastSources::class)->forPrediction($prediction);
+        if (data_get($sources, 'moneyline.source') === NflTabularCanonicalForecast::SOURCE) {
+            return ['label' => 'Model estimate', 'tier' => 'unavailable', 'model_level' => 'unavailable',
+                'reason_codes' => ['tabular_confidence_unavailable'], 'sample_games' => null,
+                'probability_status' => 'model_estimate', 'calibrated' => false];
+        }
         if ($prediction->sport === 'cfb') {
             $quality = CfbPredictionInputQuality::assess((array) ($prediction->calculationRun?->inputSnapshot?->inputs ?? []));
             if ($quality['qualified']) {

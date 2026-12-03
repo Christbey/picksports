@@ -39,6 +39,8 @@ final class PredictionPersistenceChecks
 
     private array $contextGuards = [];
 
+    private array $commitGuards = [];
+
     public function __construct(private readonly Connection $connection, ?PDO $expectedPdo = null)
     {
         $this->root = $this;
@@ -140,6 +142,28 @@ final class PredictionPersistenceChecks
         }
         foreach ($this->contextGuards as $assertion) {
             $assertion();
+        }
+    }
+
+    /** Trusted bounded final predicates use the original PDO directly; no framework callbacks, object transport or writes. */
+    public function guardCommit(\Closure $assertion): void
+    {
+        if ($this->root !== $this) {
+            $this->root->guardCommit($assertion);
+
+            return;
+        }
+        if (count($this->commitGuards) >= 8) {
+            throw new RuntimeException('Prediction persistence commit guard budget exceeded.');
+        }
+        $this->commitGuards[] = $assertion;
+    }
+
+    private function assertCommit(): void
+    {
+        foreach ($this->commitGuards as $assertion) {
+            $assertion($this->pdo);
+            $this->assertOwner($this->connection);
         }
     }
 
@@ -306,6 +330,9 @@ final class PredictionPersistenceChecks
     {
         $this->assertContext();
         $this->assertBeforeDeadline();
+        if ($directFinalRead && $this->root === $this) {
+            $this->assertCommit();
+        }
         $prior = $this->finalRead;
         $this->finalRead = $directFinalRead;
         try {
@@ -321,6 +348,9 @@ final class PredictionPersistenceChecks
             $this->assertDepth($depth);
             $this->assertContext();
             $this->assertBeforeDeadline();
+            if ($directFinalRead && $this->root === $this) {
+                $this->assertCommit();
+            }
         } finally {
             $this->finalRead = $prior;
         }

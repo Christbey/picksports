@@ -14,6 +14,9 @@ class NflCalculator extends CanonicalFootballCalculator
     public function calculate(EventInputSnapshotData $snapshot, CalculationReleaseData $release): PredictionOutput
     {
         $source = data_get($release->configuration, 'forecast.source');
+        if ($source === NflTabularCanonicalForecast::SOURCE) {
+            return (new NflTabularCanonicalForecast)->calculate($snapshot, $release);
+        }
         if ($source === null) {
             return parent::calculate($snapshot, $release);
         }

@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Env;
+
 return [
 
     /*
@@ -109,6 +111,12 @@ return [
     */
 
     'code_version' => (static function (): ?string {
+        // Cloud release images omit .git. Prefer their per-deployment identity over stale manual pins.
+        $cloudRevision = Env::getRepository()->get('LARAVEL_CLOUD_COMMIT_SHA');
+        if ($cloudRevision !== null) {
+            return is_string($cloudRevision) && preg_match('/\A(?:[a-f0-9]{40}|[a-f0-9]{64})\z/iD', trim($cloudRevision)) === 1
+                ? strtolower(trim($cloudRevision)) : null;
+        }
         foreach (['SOURCE_VERSION', 'APP_COMMIT_SHA', 'GIT_COMMIT'] as $key) {
             $version = env($key);
             if (is_string($version) && trim($version) !== '') {

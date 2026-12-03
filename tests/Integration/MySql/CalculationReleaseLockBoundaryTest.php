@@ -7,12 +7,12 @@ use Tests\StandaloneEloTestCase;
 
 uses(StandaloneEloTestCase::class);
 
-it('fences an actual peer approval on the release row and allows it after owner rollback', function (): void {
+it('fences an actual peer approval through transition locks and allows it after owner rollback', function (string $sport): void {
     $connection = DB::connection();
     if ($connection->getDriverName() !== 'mysql') {
         throw new RuntimeException('Native release-lock control requires owned disposable MySQL.');
     }
-    $release = CalculationRelease::factory()->create(['release_type' => 'rules', 'status' => 'draft']);
+    $release = CalculationRelease::factory()->create(['sport' => $sport, 'phase' => 'pregame', 'release_type' => 'rules', 'status' => 'draft']);
     $original = $release->fresh()->getAttributes();
     $alias = 'release_lock_boundary_peer';
     $peerConfiguration = $connection->getConfig();
@@ -71,4 +71,52 @@ it('fences an actual peer approval on the release row and allows it after owner 
         }
         DB::purge($alias);
     }
-});
+})->with(['NFL authority and release locks' => ['nfl'], 'NBA release lock' => ['nba']]);
+
+it('rolls back a named NFL transition when its default connection or clock context changes', function (string $mutation): void {
+    $owner = DB::connection();
+    if ($owner->getDriverName() !== 'mysql') {
+        throw new RuntimeException('Native release context control requires owned disposable MySQL.');
+    }
+    $release = CalculationRelease::factory()->create(['sport' => 'nfl', 'phase' => 'pregame', 'release_type' => 'rules', 'status' => 'draft']);
+    $original = $release->fresh()->getAttributes();
+    $alias = 'release_lock_context_peer';
+    $configuration = $owner->getConfig();
+    unset($configuration['name']);
+    config(['database.connections.'.$alias => $configuration]);
+    $peer = DB::connection($alias);
+    $pdo = $peer->getPdo();
+    $input = CalculationRelease::on($alias)->findOrFail($release->id);
+    $default = DB::getDefaultConnection();
+    $timezone = config('app.timezone');
+    $dispatcher = CalculationRelease::getEventDispatcher();
+    CalculationRelease::setEventDispatcher(clone $dispatcher);
+    $calls = 0;
+    CalculationRelease::updated(function (CalculationRelease $row) use ($release, $peer, $alias, $timezone, $mutation, &$calls): void {
+        if ($row->id !== $release->id || $row->getConnection() !== $peer) {
+            return;
+        }
+        $calls++;
+        if ($mutation === 'default') {
+            DB::setDefaultConnection($alias);
+        } else {
+            config(['app.timezone' => $timezone === 'UTC' ? 'America/Chicago' : 'UTC']);
+        }
+    });
+    try {
+        try {
+            expect(fn () => app(CalculationReleaseManager::class)->approve($input, 'synthetic-peer', 'Context mutation must roll back.'))
+                ->toThrow(RuntimeException::class, 'NFL release authority SQL target or clock context changed.');
+        } finally {
+            CalculationRelease::setEventDispatcher($dispatcher);
+            DB::setDefaultConnection($default);
+            config(['app.timezone' => $timezone]);
+        }
+        expect($calls)->toBe(1)->and($release->fresh()->getAttributes())->toBe($original)
+            ->and($peer->transactionLevel())->toBe(0)->and($pdo->inTransaction())->toBeFalse()
+            ->and($owner->transactionLevel())->toBe(0)->and($owner->getPdo()->inTransaction())->toBeFalse();
+    } finally {
+        DB::purge($alias);
+        config(['database.connections.'.$alias => null]);
+    }
+})->with(['default connection' => ['default'], 'timezone' => ['timezone']]);

@@ -316,7 +316,27 @@ export interface PredictionListGame {
     away_team: PredictionListGameTeam;
 }
 
+export interface NflForecastMarketSource {
+    source: 'frozen_nfl_model_v1' | 'frozen_nfl_tabular_v1';
+    model_version: string | null;
+    betting_policy_status:
+        | 'baseline_policy_retained'
+        | 'tabular_betting_policy_unqualified';
+    confidence_status: 'baseline_confidence_retained' | 'unavailable';
+    probability_status?: 'model_estimate';
+    artifact_id?: string;
+    artifact_sha256?: string;
+    python_model_run_id?: string;
+    release_public_id?: string;
+}
+
+export type NflForecastSources = Record<
+    'moneyline' | 'spread' | 'total',
+    NflForecastMarketSource
+>;
+
 export interface PredictionListItem {
+    forecast_sources?: NflForecastSources;
     spread_convention?: string | null;
     comparison_forecasts?: CfbComparisonForecasts | null;
     forecast_coordination?: Record<string, unknown> | null;
@@ -450,6 +470,7 @@ export interface GamePageGame {
 }
 
 export interface PredictionSummary {
+    forecast_sources?: NflForecastSources;
     spread_convention?: 'home_margin' | 'home_handicap';
     sport?: string;
     away_win_probability: number | null;
@@ -716,6 +737,7 @@ export interface NflHistoricalPrediction {
 }
 
 export interface NflPagePrediction {
+    forecast_sources?: NflForecastSources;
     weather_forecast?: unknown;
     source_updated_at?: string | null;
     comparison_forecasts?: CfbComparisonForecasts | null;

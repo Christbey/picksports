@@ -97,3 +97,44 @@ it('bounds context guards across all child contexts of one checked cohort', func
     }
     expect(fn () => $child->guardContext(static function () {}))->toThrow(RuntimeException::class, 'context guard budget');
 });
+
+it('allows nested checked writes while the logical cohort is unfinished and tests readiness only at physical commit', function () {
+    $checks = new PredictionPersistenceChecks(DB::connection());
+    $ready = false;
+    $called = 0;
+    $checks->guardCommit(function (PDO $pdo) use (&$ready, &$called) {
+        $called++;
+        if (! $ready || ! $pdo->inTransaction()) {
+            throw new RuntimeException('Synthetic logical cohort is incomplete.');
+        }
+    });
+    $checks->transaction(function () use ($checks, &$ready) {
+        DB::table($this->table)->insert(['value' => 1]);
+        $checks->context()->transaction(function () {
+            DB::table($this->table)->insert(['value' => 2]);
+        });
+        $ready = true;
+    });
+    expect(DB::table($this->table)->count())->toBe(2)->and($called)->toBeGreaterThan(0);
+});
+
+it('refuses a callback physical commit before its logical cohort is ready', function () {
+    $checks = new PredictionPersistenceChecks(DB::connection());
+    $checks->guardCommit(function () {
+        throw new RuntimeException('Synthetic logical cohort is incomplete.');
+    });
+    expect(fn () => $checks->transaction(function () {
+        DB::table($this->table)->insert(['value' => 3]);
+        DB::commit();
+    }))->toThrow(RuntimeException::class, 'logical cohort is incomplete');
+    expect(DB::table($this->table)->count())->toBe(0)->and(DB::transactionLevel())->toBe(0);
+});
+
+it('bounds physical commit predicates across child contexts', function () {
+    $checks = new PredictionPersistenceChecks(DB::connection());
+    $child = $checks->context();
+    for ($i = 0; $i < 8; $i++) {
+        $child->guardCommit(static function () {});
+    }
+    expect(fn () => $checks->guardCommit(static function () {}))->toThrow(RuntimeException::class, 'commit guard budget');
+});

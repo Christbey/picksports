@@ -35,6 +35,25 @@ final class NflTabularReleaseRegistrar
             'existing_release_id' => $state['existing']?->id, 'model_approval_changed' => false];
     }
 
+    /** Verify an existing immutable definition after its baseline window has closed; grants no lifecycle authority. */
+    public function inspectRegistered(int $releaseId): array
+    {
+        $checks = new PredictionPersistenceChecks(DB::connection());
+        $release = $this->row(new CalculationRelease, $releaseId, $checks);
+        $binding = data_get($release->configuration, 'forecast.tabular');
+        if (! is_array($binding)) {
+            throw new RuntimeException('NFL registered tabular source binding is missing.');
+        }
+        (new NflTabularCanonicalForecast)->assertBinding($binding);
+        $state = $this->prepare($binding['artifact_id'], $binding['baseline_release_public_id'], $binding['markets'], $release->semantic_version, $release);
+        if ($state['existing']?->id !== $releaseId) {
+            throw new RuntimeException('NFL registered tabular source identity differs.');
+        }
+
+        return ['status' => 'registered_source_inspection_only', 'plan' => $state['plan'], 'plan_sha256' => $state['plan_hash'],
+            'existing_release_id' => $releaseId, 'model_approval_changed' => false];
+    }
+
     public function register(string $artifactId, string $baselinePublicId, array $markets, string $expectedPlanHash, string $version = '1.4.0'): array
     {
         if (preg_match('/\A[a-f0-9]{64}\z/D', $expectedPlanHash) !== 1) {
@@ -112,7 +131,7 @@ final class NflTabularReleaseRegistrar
         });
     }
 
-    private function prepare(string $artifactId, string $baselinePublicId, array $markets, string $version): array
+    private function prepare(string $artifactId, string $baselinePublicId, array $markets, string $version, ?CalculationRelease $registered = null): array
     {
         $connection = DB::connection();
         if ($connection->transactionLevel() !== 0 || $connection->getPdo()->inTransaction()) {
@@ -135,7 +154,7 @@ final class NflTabularReleaseRegistrar
             throw new RuntimeException('NFL tabular draft baseline identity is missing or ambiguous.');
         }
         $baseline = $this->row(new CalculationRelease, $ids[0], $checks);
-        $this->assertBaseline($baseline);
+        $this->assertBaseline($baseline, $registered === null);
         $artifact = $this->row(new ModelArtifact, $artifactId, $checks);
         $training = $this->row(new ModelRun, $artifact->training_run_id, $checks);
         $schema = $this->row(new FeatureSchema, $inspection['existing_schema_id'], $checks);
@@ -158,7 +177,7 @@ final class NflTabularReleaseRegistrar
         $specification = new NflTabularReleaseDefinition($binding, $baseline->configuration, $version);
         $configuration = $specification->configuration();
         $identity = ['sport' => 'nfl', 'phase' => 'pregame', 'calculator_name' => $specification->calculatorName(), 'semantic_version' => $version];
-        $definition = ['release_type' => 'hybrid', 'code_revision' => $code, 'input_schema_version' => $specification->inputSchemaVersion(),
+        $definition = ['release_type' => 'hybrid', 'code_revision' => $registered?->code_revision ?? $code, 'input_schema_version' => $specification->inputSchemaVersion(),
             'configuration' => $configuration, 'configuration_hash' => $this->hashes->hash($configuration),
             'metadata' => ['registration_authority' => self::VERSION, 'calculator_class' => NflCalculator::class,
                 'snapshot_builder_class' => NflInputSnapshotBuilder::class]];
@@ -194,13 +213,16 @@ final class NflTabularReleaseRegistrar
         return $state;
     }
 
-    private function assertBaseline(CalculationRelease $baseline): void
+    private function assertBaseline(CalculationRelease $baseline, bool $requireCurrent = true): void
     {
         if ($baseline->sport !== 'nfl' || $baseline->phase !== 'pregame' || ! in_array($baseline->status, ['approved', 'retired'], true)
             || $baseline->invalidated_at !== null || $baseline->invalidated_at_utc !== null
             || data_get($baseline->configuration, 'forecast.source') !== NflFullModelReleaseDefinition::FORECAST_SOURCE
             || $baseline->configuration_hash !== $this->hashes->hash($baseline->configuration)) {
             throw new RuntimeException('NFL tabular draft requires an admitted frozen full-model baseline.');
+        }
+        if (! $requireCurrent) {
+            return;
         }
         $query = CalculationRelease::query()->useWritePdo()->where('sport', 'nfl')->where('phase', 'pregame')
             ->whereIn('status', ['approved', 'retired'])->whereNull('invalidated_at')->whereNull('invalidated_at_utc');

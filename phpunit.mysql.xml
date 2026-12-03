@@ -21,6 +21,7 @@
             <file>tests/Feature/NFL/CanonicalTrainingLineageRegistrationTest.php</file>
             <file>tests/Integration/SQLite/NFL/NflTabularReleaseRegistrationTest.php</file>
             <file>tests/Integration/SQLite/NFL/NflTabularReleaseReadinessTest.php</file>
+            <file>tests/Integration/SQLite/NFL/NflTabularInferencePreparationTest.php</file>
             <file>tests/Unit/Predictions/PredictionPersistenceContextGuardTest.php</file>
             <!-- Legacy checked writes and rollback contracts also run against native storage. -->
             <!-- WCBB missing-team admission, frozen-source recovery and historical replay parity. -->

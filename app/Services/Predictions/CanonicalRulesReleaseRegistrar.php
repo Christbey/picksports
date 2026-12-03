@@ -3,6 +3,7 @@
 namespace App\Services\Predictions;
 
 use App\Contracts\Predictions\CanonicalReleaseDefinition;
+use App\Contracts\Predictions\TypedCanonicalReleaseDefinition;
 use App\Exceptions\Predictions\PredictionLifecycleException;
 use App\Models\CalculationRelease;
 use Carbon\CarbonImmutable;
@@ -32,6 +33,9 @@ class CanonicalRulesReleaseRegistrar
         array $metadata = [],
         ?string $publicId = null,
     ): CalculationRelease {
+        if ($releaseDefinition instanceof TypedCanonicalReleaseDefinition && $releaseDefinition->releaseType() !== 'rules') {
+            throw new PredictionLifecycleException('Rules registration cannot relabel an explicit ML or hybrid release definition.');
+        }
         $implementationMetadata = ['calculator_class' => $calculatorClass, 'snapshot_builder_class' => $snapshotBuilderClass];
         foreach ($metadata as $key => $value) {
             if (! is_string($key) || trim($key) === ''

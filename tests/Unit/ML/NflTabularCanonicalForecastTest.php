@@ -3,11 +3,18 @@
 use App\Application\Predictions\Data\CalculationReleaseData;
 use App\Application\Predictions\Data\EventInputSnapshotData;
 use App\Exceptions\Predictions\PredictionLifecycleException;
+use App\Services\NFL\Predictions\NflCalculationReleaseDefinition;
+use App\Services\NFL\Predictions\NflCalculationReleaseRegistrar;
 use App\Services\NFL\Predictions\NflCalculator;
 use App\Services\NFL\Predictions\NflFullModelReleaseDefinition;
+use App\Services\NFL\Predictions\NflInputSnapshotBuilder;
 use App\Services\NFL\Predictions\NflRecommendationInputBuilder;
 use App\Services\NFL\Predictions\NflTabularCanonicalForecast;
+use App\Services\NFL\Predictions\NflTabularReleaseDefinition;
+use App\Services\Predictions\CalculationReleaseManager;
 use App\Services\Predictions\CanonicalPayloadHasher;
+use App\Services\Predictions\CanonicalRulesReleaseRegistrar;
+use App\Services\Predictions\ModelRunRecorder;
 use Carbon\CarbonImmutable;
 
 function canonicalTabularProjectionFixture(array $markets = ['win_probability', 'spread'], ?Closure $change = null): array
@@ -17,8 +24,8 @@ function canonicalTabularProjectionFixture(array $markets = ['win_probability', 
         'feature_version' => 'nfl-pregame-ml-v3', 'model_version' => 'synthetic-nfl-tabular-control',
         'artifact_id' => '00000000-0000-4000-8000-000000000001', 'training_run_id' => '00000000-0000-4000-8000-000000000002',
         'python_model_run_id' => '00000000-0000-4000-8000-000000000003',
-        'feature_schema_public_id' => '01m8wq2c000000000000000001', 'dataset_manifest_public_id' => '01m8wq2c000000000000000002'];
-    foreach (['artifact_sha256', 'dataset_sha256', 'schema_hash', 'schema_file_sha256', 'ordered_feature_hash', 'package_source_sha256', 'producer_sha256', 'training_config_sha256'] as $name) {
+        'baseline_release_public_id' => '01m8wq2c000000000000000004', 'feature_schema_public_id' => '01m8wq2c000000000000000001', 'dataset_manifest_public_id' => '01m8wq2c000000000000000002'];
+    foreach (['artifact_sha256', 'dataset_sha256', 'schema_hash', 'schema_file_sha256', 'artifact_schema_sha256', 'evaluation_report_sha256', 'ordered_feature_hash', 'package_source_sha256', 'producer_sha256', 'training_config_sha256'] as $name) {
         $binding[$name] = hash('sha256', 'synthetic-'.$name);
     }
     $capture = ['version' => 'nfl-tabular-input-capture-v1', 'status' => 'captured', 'profile' => 'full-historical', 'features' => ['feature_control' => 1.25], 'feature_version' => $binding['feature_version'],
@@ -125,3 +132,69 @@ it('does not accept a self-consistent capture from the wrong teams, season or fe
     });
     expect(fn () => (new NflCalculator)->calculate($snapshot, $release))->toThrow(PredictionLifecycleException::class);
 })->with(['team', 'season', 'profile', 'feature-string', 'features-absent', 'market-payload', 'old-unbound-capture']);
+
+it('declares an explicit hybrid definition with one bound primary component per market', function (array $selected, array $expectedTypes) {
+    [, $release] = canonicalTabularProjectionFixture($selected);
+    $baseline = ['forecast' => ['source' => NflFullModelReleaseDefinition::FORECAST_SOURCE], 'synthetic_baseline_setting' => 2.5];
+    $definition = new NflTabularReleaseDefinition($release->configuration['forecast']['tabular'], $baseline);
+    $configuration = $definition->configuration();
+    $specs = $definition->componentSpecifications();
+    expect($definition->releaseType())->toBe('hybrid')->and($definition->semanticVersion())->toBe('1.4.0')
+        ->and($definition->calculatorName())->toBe(NflTabularCanonicalForecast::CALCULATOR)
+        ->and($definition->inputSchemaVersion())->toBe('nfl-pregame-v3')
+        ->and(array_column($specs, 'market_type'))->toBe(['win_probability', 'spread', 'total'])
+        ->and(array_column($specs, 'component_type'))->toBe($expectedTypes)
+        ->and($specs[2]['model_artifact_id'])->toBeNull()
+        ->and($configuration['forecast']['baseline']['configuration_sha256'])->toBe((new CanonicalPayloadHasher)->hash($baseline))
+        ->and($configuration['synthetic_baseline_setting'])->toBe(2.5);
+    foreach ($specs as $spec) {
+        expect($spec['role'])->toBe('primary')->and($spec['weight'])->toBe(1.0);
+    }
+})->with([[['win_probability', 'spread'], ['ml', 'ml', 'rules']], [['win_probability'], ['ml', 'rules', 'rules']], [['spread'], ['rules', 'ml', 'rules']]]);
+
+it('refuses an implicit rules baseline for a hybrid definition', function () {
+    [, $release] = canonicalTabularProjectionFixture();
+    expect(fn () => new NflTabularReleaseDefinition($release->configuration['forecast']['tabular'], ['elo' => ['default' => 1500]]))
+        ->toThrow(PredictionLifecycleException::class, 'explicit frozen full-model baseline');
+});
+
+it('does not let the generic rules registrar relabel an explicit hybrid definition', function () {
+    [, $release] = canonicalTabularProjectionFixture();
+    $definition = new NflTabularReleaseDefinition($release->configuration['forecast']['tabular'], ['forecast' => ['source' => NflFullModelReleaseDefinition::FORECAST_SOURCE]]);
+    $manager = Mockery::mock(CalculationReleaseManager::class);
+    $manager->shouldNotReceive('approve');
+    $recorder = Mockery::mock(ModelRunRecorder::class);
+    $recorder->shouldNotReceive('codeVersion');
+    $registrar = new CanonicalRulesReleaseRegistrar(new CanonicalPayloadHasher, $manager, $recorder);
+    try {
+        expect(fn () => $registrar->register($definition, NflCalculator::class, NflInputSnapshotBuilder::class))
+            ->toThrow(PredictionLifecycleException::class, 'cannot relabel');
+    } finally {
+        Mockery::close();
+    }
+});
+
+it('refuses a tabular version bump through the unbound NFL rules registration entry point', function () {
+    $rules = Mockery::mock(CanonicalRulesReleaseRegistrar::class);
+    $rules->shouldNotReceive('register');
+    $registrar = new NflCalculationReleaseRegistrar(new NflCalculationReleaseDefinition, $rules);
+    try {
+        expect(fn () => $registrar->register('1.4.0'))->toThrow(PredictionLifecycleException::class, 'explicit bound hybrid registration');
+    } finally {
+        Mockery::close();
+    }
+});
+
+it('replays the explicit hybrid definition through the actual pure calculator and preserves baseline provenance', function () {
+    [$snapshot, $original] = canonicalTabularProjectionFixture(['spread']);
+    $definition = new NflTabularReleaseDefinition($original->configuration['forecast']['tabular'], ['forecast' => ['source' => NflFullModelReleaseDefinition::FORECAST_SOURCE]]);
+    $configuration = $definition->configuration();
+    $release = new CalculationReleaseData($original->publicId, $definition->sport(), 'pregame', $definition->calculatorName(),
+        $definition->releaseType(), $definition->semanticVersion(), $original->codeRevision, (new CanonicalPayloadHasher)->hash($configuration),
+        $definition->inputSchemaVersion(), $configuration);
+    $output = (new NflCalculator)->calculate($snapshot, $release);
+    expect($output->markets[0]->probability)->toBe(0.48)->and($output->markets[2]->projectedLine)->toBe(-2.7138)
+        ->and($output->markets[3]->projectedLine)->toBe(44.5)
+        ->and($output->metadata['market_provenance']['moneyline']['release_public_id'])->toBe($configuration['forecast']['baseline']['release_public_id'])
+        ->and($output->metadata['market_provenance']['spread']['artifact_id'])->toBe($configuration['forecast']['tabular']['artifact_id']);
+});

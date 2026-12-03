@@ -127,7 +127,7 @@ final class NflTabularCanonicalForecast
             } else {
                 $markets[] = $market;
                 $provenance[$market->marketType] = ['source' => NflFullModelReleaseDefinition::FORECAST_SOURCE,
-                    'model_version' => $baseline->metadata['forecast_model_version']];
+                    'model_version' => $baseline->metadata['forecast_model_version'], 'release_public_id' => $binding['baseline_release_public_id']];
             }
         }
 
@@ -155,12 +155,14 @@ final class NflTabularCanonicalForecast
                 $this->refuse('artifact or training UUID');
             }
         }
-        foreach (['artifact_sha256', 'dataset_sha256', 'schema_hash', 'schema_file_sha256', 'ordered_feature_hash', 'package_source_sha256', 'producer_sha256', 'training_config_sha256'] as $field) {
+        // schema_file_sha256 identifies the compiled YAML consumed by current capture;
+        // artifact_schema_sha256 separately identifies the archived JSON schema.
+        foreach (['artifact_sha256', 'dataset_sha256', 'schema_hash', 'schema_file_sha256', 'artifact_schema_sha256', 'ordered_feature_hash', 'package_source_sha256', 'producer_sha256', 'training_config_sha256', 'evaluation_report_sha256'] as $field) {
             if (! $this->isHash($binding[$field] ?? null)) {
                 $this->refuse('immutable content hash');
             }
         }
-        foreach (['feature_schema_public_id', 'dataset_manifest_public_id'] as $field) {
+        foreach (['feature_schema_public_id', 'dataset_manifest_public_id', 'baseline_release_public_id'] as $field) {
             if (! is_string($binding[$field] ?? null) || preg_match('/\A[0-7][0-9a-hjkmnp-tv-z]{25}\z/iD', $binding[$field]) !== 1) {
                 $this->refuse('canonical lineage identity');
             }

@@ -53,6 +53,9 @@ final class NflTabularActivationPlan
             'recovery_public_id' => $target->public_id, 'baseline_public_id' => data_get($candidate->configuration, 'forecast.tabular.baseline_release_public_id'),
             'selected_markets' => data_get($candidate->configuration, 'forecast.tabular.markets'),
             'assessment' => $assessment, 'recovery_draft_plan_sha256' => $recovery['plan_sha256'],
+            'artifact_promotion' => ['artifact_id' => $assessment['artifact_id'],
+                'markets' => data_get($candidate->configuration, 'forecast.tabular.markets'), 'requires_explicit_user_approval' => true,
+                'performed' => false],
             'activation' => ['approve' => $candidate->public_id, 'retire' => data_get($candidate->configuration, 'forecast.tabular.baseline_release_public_id'),
                 'enable_managed_authority' => true],
             'recovery' => ['approve' => $target->public_id, 'retire' => $candidate->public_id, 'retain_managed_authority' => true, 'increment_generation' => true],
@@ -61,6 +64,7 @@ final class NflTabularActivationPlan
         return ['status' => 'activation_transition_review_only', 'assessment_observed_at_utc' => $observed,
             'plan' => $plan, 'plan_sha256' => $this->hashes->hash($plan),
             'eligible_for_activation_review' => $assessment['eligible_for_activation_review'], 'mutations' => false,
-            'apply_implemented' => false, 'public_activation_performed' => false];
+            'eligible_for_promotion_review' => $assessment['eligible_for_promotion_review'],
+            'apply_implemented' => true, 'apply_service' => NflTabularReleaseTransitions::class, 'public_activation_performed' => false];
     }
 }

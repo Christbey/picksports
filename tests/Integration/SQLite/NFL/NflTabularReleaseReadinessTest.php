@@ -10,14 +10,17 @@ use App\Services\NFL\Predictions\NflCalculationReleaseRegistrar;
 use App\Services\NFL\Predictions\NflTabularActivationPlan;
 use App\Services\NFL\Predictions\NflTabularReleaseReadiness;
 use App\Services\NFL\Predictions\NflTabularReleaseRegistrar;
+use App\Services\NFL\Predictions\NflTabularReleaseTransitions;
 use App\Services\Predictions\CalculationReleaseManager;
 use Illuminate\Database\Events\TransactionCommitting;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Tests\StandaloneEloTestCase;
+use Tests\Support\NflActivationLiveWitnessFixture;
 use Tests\Support\NflCanonicalTrainingLineageFixture;
 
-uses(StandaloneEloTestCase::class, NflCanonicalTrainingLineageFixture::class);
+uses(StandaloneEloTestCase::class, NflCanonicalTrainingLineageFixture::class, NflActivationLiveWitnessFixture::class);
 
 beforeEach(function () {
     config(['app.code_version' => str_repeat('a', 40)]);
@@ -311,4 +314,159 @@ it('refuses to review a recovery draft that acquired an unexpected model compone
         ->toThrow(RuntimeException::class, 'unexpected components');
     expect($candidate->fresh()->status)->toBe('draft')
         ->and(CalculationRelease::query()->findOrFail($registered['release_id'])->status)->toBe('draft');
+});
+
+function nflSyntheticTransitionTargets($test, array $markets = ['spread']): array
+{
+    config(['nfl_ml.canonical_activation.enabled' => true, 'nfl_ml.canonical_activation.qualified_code_revision' => config('app.code_version')]);
+    $candidate = ($test->registerDraft)($markets);
+    $recovery = app(NflBaselineRecoveryRegistrar::class);
+    $plan = $recovery->inspect($candidate->id);
+    $registered = $recovery->register($candidate->id, $plan['plan_sha256']);
+
+    return [$candidate, CalculationRelease::query()->findOrFail($registered['release_id'])];
+}
+
+it('does not accept a positive live evaluator flag without actual distinct source-matched witness rows', function () {
+    [$candidate, $recovery] = nflSyntheticTransitionTargets($this);
+    expect(fn () => app(NflTabularReleaseTransitions::class)->inspectActivation($candidate->id, $recovery->id))
+        ->toThrow(RuntimeException::class, 'actual source-matched live witnesses');
+    expect($candidate->fresh()->status)->toBe('draft')->and($this->baseline->fresh()->status)->toBe('approved')
+        ->and(DB::table(NflTabularReleaseTransitions::RECEIPTS)->count())->toBe(0);
+});
+
+it('atomically activates only an explicitly reviewed passing candidate with actual SQL witnesses and an immutable receipt', function () {
+    [$candidate, $recovery] = nflSyntheticTransitionTargets($this);
+    $this->seedNflActivationLiveWitnesses();
+    $service = app(NflTabularReleaseTransitions::class);
+    $view = $service->inspectActivation($candidate->id, $recovery->id);
+    $artifact = $this->artifact->fresh()->getRawOriginal();
+    $result = $service->activate($candidate->id, $recovery->id, $view['plan_sha256'], 'synthetic-operator', 'Synthetic protocol test', 'synthetic-local-approval-control');
+    expect($result['status'])->toBe('applied_activation')->and($result['generation'])->toBe(1)
+        ->and($candidate->fresh()->status)->toBe('approved')->and($this->baseline->fresh()->status)->toBe('retired')
+        ->and($recovery->fresh()->status)->toBe('draft')->and(DB::table(NflTabularReleaseTransitions::RECEIPTS)->count())->toBe(1)
+        ->and($this->artifact->fresh()->getRawOriginal())->toBe($artifact)->and($result['artifact_promotion_changed'])->toBeFalse();
+});
+
+it('recovers the distinct baseline release after activation is disabled and candidate files become unavailable', function () {
+    [$candidate, $recovery] = nflSyntheticTransitionTargets($this);
+    $this->seedNflActivationLiveWitnesses();
+    $service = app(NflTabularReleaseTransitions::class);
+    $view = $service->inspectActivation($candidate->id, $recovery->id);
+    $service->activate($candidate->id, $recovery->id, $view['plan_sha256'], 'synthetic-operator', 'Synthetic activation', 'synthetic-local-approval-control');
+    $original = $this->baseline->fresh()->getRawOriginal();
+    config(['nfl_ml.canonical_activation.enabled' => false, 'nfl_ml.canonical_activation.qualified_code_revision' => null]);
+    rename($this->root.'/owned.zip', $this->root.'/unavailable.zip');
+    try {
+        $rollback = $service->inspectRecovery();
+        $result = $service->recover($rollback['plan_sha256'], 'synthetic-operator', 'Synthetic recovery', 'synthetic-local-recovery-control');
+    } finally {
+        rename($this->root.'/unavailable.zip', $this->root.'/owned.zip');
+    }
+    expect($result['status'])->toBe('applied_recovery')->and($result['generation'])->toBe(2)
+        ->and($candidate->fresh()->status)->toBe('retired')->and($recovery->fresh()->status)->toBe('approved')
+        ->and($this->baseline->fresh()->getRawOriginal())->toBe($original)
+        ->and((int) DB::table('nfl_pregame_release_authority')->value('managed'))->toBe(1)
+        ->and(DB::table(NflTabularReleaseTransitions::RECEIPTS)->count())->toBe(2);
+});
+
+it('rolls back every activation write if a committing callback withdraws a live witness or rewrites its receipt', function (string $mutation) {
+    [$candidate, $recovery] = nflSyntheticTransitionTargets($this);
+    $this->seedNflActivationLiveWitnesses();
+    $service = app(NflTabularReleaseTransitions::class);
+    $view = $service->inspectActivation($candidate->id, $recovery->id);
+    $connection = DB::connection();
+    $dispatcher = $connection->getEventDispatcher();
+    $connection->setEventDispatcher(clone $dispatcher);
+    $connection->getEventDispatcher()->listen(TransactionCommitting::class, function ($event) use ($connection, $mutation) {
+        if ($event->connection === $connection && $connection->transactionLevel() === 1) {
+            if ($mutation === 'witness') {
+                DB::table('prediction_feature_snapshots')->where('game_id', 10000)->update(['pregame_safe' => false]);
+            } elseif ($mutation === 'receipt') {
+                DB::table(NflTabularReleaseTransitions::RECEIPTS)->update(['evidence' => '{}']);
+            } else {
+                $extra = $this->baseline->fresh()->getRawOriginal();
+                unset($extra['id']);
+                $extra = [...$extra, 'public_id' => (string) Str::ulid(), 'semantic_version' => '9.9.9',
+                    'status' => 'approved', 'retired_at' => null, 'retired_at_utc' => null];
+                DB::table('calculation_releases')->insert($extra);
+            }
+        }
+    });
+    try {
+        expect(fn () => $service->activate($candidate->id, $recovery->id, $view['plan_sha256'], 'synthetic-operator', 'Synthetic refused transition', 'synthetic-local-approval-control'))
+            ->toThrow(RuntimeException::class);
+    } finally {
+        $connection->setEventDispatcher($dispatcher);
+    }
+    expect($candidate->fresh()->status)->toBe('draft')->and($this->baseline->fresh()->status)->toBe('approved')
+        ->and($recovery->fresh()->status)->toBe('draft')->and(DB::table(NflTabularReleaseTransitions::RECEIPTS)->count())->toBe(0)
+        ->and((int) DB::table('nfl_pregame_release_authority')->value('generation'))->toBe(0);
+})->with(['witness', 'receipt', 'extra_current_release']);
+
+it('refuses an early physical lifecycle commit before authority and receipt are complete', function () {
+    [$candidate, $recovery] = nflSyntheticTransitionTargets($this);
+    $this->seedNflActivationLiveWitnesses();
+    $service = app(NflTabularReleaseTransitions::class);
+    $view = $service->inspectActivation($candidate->id, $recovery->id);
+    $dispatcher = CalculationRelease::getEventDispatcher();
+    CalculationRelease::setEventDispatcher(clone $dispatcher);
+    CalculationRelease::updated(function ($row) use ($candidate) {
+        if ($row->id === $candidate->id && $row->status === 'approved') {
+            DB::commit();
+        }
+    });
+    try {
+        expect(fn () => $service->activate($candidate->id, $recovery->id, $view['plan_sha256'], 'synthetic-operator', 'Synthetic early commit refusal', 'synthetic-local-approval-control'))
+            ->toThrow(RuntimeException::class);
+    } finally {
+        CalculationRelease::setEventDispatcher($dispatcher);
+    }
+    expect($candidate->fresh()->status)->toBe('draft')->and($this->baseline->fresh()->status)->toBe('approved')
+        ->and(DB::table(NflTabularReleaseTransitions::RECEIPTS)->count())->toBe(0);
+});
+
+it('requires an explicitly qualified source enablement and preserves all source rows when activation is disabled', function () {
+    [$candidate, $recovery] = nflSyntheticTransitionTargets($this);
+    config(['nfl_ml.canonical_activation.enabled' => false]);
+    expect(fn () => app(NflTabularReleaseTransitions::class)->activate($candidate->id, $recovery->id, str_repeat('a', 64), 'synthetic-operator', 'Synthetic disabled activation', 'synthetic-local-approval-control'))
+        ->toThrow(RuntimeException::class, 'explicitly enabled');
+    expect($candidate->fresh()->status)->toBe('draft')->and(DB::table(NflTabularReleaseTransitions::RECEIPTS)->count())->toBe(0);
+});
+
+it('requires independent live witnesses for both selected markets in a two-market atomic activation', function () {
+    [$candidate, $recovery] = nflSyntheticTransitionTargets($this, ['win_probability', 'spread']);
+    $this->seedNflActivationLiveWitnesses(['win_probability', 'spread']);
+    $service = app(NflTabularReleaseTransitions::class);
+    $view = $service->inspectActivation($candidate->id, $recovery->id);
+    expect(array_keys($view['plan']['live_witnesses']))->toBe(['win_probability', 'spread']);
+    $result = $service->activate($candidate->id, $recovery->id, $view['plan_sha256'], 'synthetic-operator', 'Synthetic two-market activation', 'synthetic-local-approval-control');
+    expect($result['status'])->toBe('applied_activation')->and($candidate->fresh()->status)->toBe('approved');
+    $stored = DB::table(NflTabularReleaseTransitions::RECEIPTS)->where('id', $result['receipt_id'])->first();
+    $envelope = json_decode($stored->evidence, true, 32, JSON_THROW_ON_ERROR);
+    expect(hash('sha256', $envelope['document_json']))->toBe($view['plan_sha256'])
+        ->and(json_decode($envelope['document_json'], true, 32, JSON_THROW_ON_ERROR))->toEqual($view['plan']);
+});
+
+it('makes a passing promotion review concrete without promoting an artifact or allowing premature activation', function () {
+    [$candidate, $recovery] = nflSyntheticTransitionTargets($this);
+    $this->seedNflActivationLiveWitnesses();
+    $this->artifact->update(['status' => 'promotion_eligible', 'promoted_at' => null, 'promotion_decision' => ['promoted_markets' => []]]);
+    $before = $this->artifact->fresh()->getRawOriginal();
+    $service = app(NflTabularReleaseTransitions::class);
+    $view = $service->inspectActivation($candidate->id, $recovery->id);
+    expect($view['eligible'])->toBeFalse()->and($view['plan']['eligible_for_promotion_review'])->toBeTrue()
+        ->and($view['plan']['live_witnesses']['spread']['observations']['minimum'])->toBe(25);
+    expect(fn () => $service->activate($candidate->id, $recovery->id, $view['plan_sha256'], 'synthetic-operator', 'Synthetic premature activation refusal', 'synthetic-local-approval-control'))
+        ->toThrow(RuntimeException::class, 'unmet selected-market');
+    expect($this->artifact->fresh()->getRawOriginal())->toBe($before)->and($candidate->fresh()->status)->toBe('draft')
+        ->and(DB::table(NflTabularReleaseTransitions::RECEIPTS)->count())->toBe(0);
+});
+
+it('refuses transition mutation without an explicit user approval reference', function () {
+    [$candidate, $recovery] = nflSyntheticTransitionTargets($this);
+    expect(fn () => app(NflTabularReleaseTransitions::class)->activate($candidate->id, $recovery->id, str_repeat('a', 64),
+        'synthetic-operator', 'Synthetic missing approval reference', ''))
+        ->toThrow(RuntimeException::class, 'explicit user approval reference');
+    expect($candidate->fresh()->status)->toBe('draft')->and(DB::table(NflTabularReleaseTransitions::RECEIPTS)->count())->toBe(0);
 });

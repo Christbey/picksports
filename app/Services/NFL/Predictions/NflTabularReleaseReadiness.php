@@ -103,6 +103,7 @@ final class NflTabularReleaseReadiness
                     && data_get($report, 'promotion_summary.baseline_comparisons.current_picksports.latest_window_win') === true;
             }
             $markets[$market] = ['passed' => ! in_array(false, $gate, true), 'checks' => $gate,
+                'eligible_for_promotion_review' => ! in_array(false, array_diff_key($gate, ['artifact_promoted_for_market' => true]), true),
                 'offline' => data_get($offline, 'markets.'.$market), 'live' => data_get($live, 'markets.'.$market)];
         }
         $again = $this->drafts->inspectRegistered($releaseId);
@@ -123,6 +124,7 @@ final class NflTabularReleaseReadiness
             'qualified_code_revision' => $context['code'],
             'report_sha256' => $binding['evaluation_report_sha256'], 'inspection_plan_sha256' => $inspection['plan_sha256'],
             'eligible_for_activation_review' => ! collect($markets)->contains(fn ($market) => ! $market['passed']),
+            'eligible_for_promotion_review' => ! collect($markets)->contains(fn ($market) => ! $market['eligible_for_promotion_review']),
             'markets' => $markets, 'criteria' => $criteria, 'approved' => false, 'mutations' => false];
     }
 

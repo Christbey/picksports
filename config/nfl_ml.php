@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'canonical_activation' => [
+        'enabled' => (bool) env('NFL_ML_CANONICAL_ACTIVATION_ENABLED', false),
+        'qualified_code_revision' => env('NFL_ML_CANONICAL_QUALIFIED_CODE_REVISION'),
+    ],
+
     'private_shadow' => [
         'enabled' => (bool) env('NFL_ML_PRIVATE_SHADOW_ENABLED', false),
         'artifact_id' => env('NFL_ML_PRIVATE_SHADOW_ARTIFACT_ID'),

@@ -23,7 +23,7 @@ final class NflTabularInferencePreparation
         private readonly NflTabularModelInferenceService $inference, private readonly OwnedMlRuntimeRelease $runtime,
         private readonly CanonicalPayloadHasher $hashes) {}
 
-    public function prepare(int $gameId, CalculationReleaseData $requested): array
+    public function prepare(int $gameId, CalculationReleaseData $requested, ?string $expectedMarketHash = null): array
     {
         $connection = DB::connection();
         $pdo = $connection->getPdo();
@@ -68,6 +68,10 @@ final class NflTabularInferencePreparation
             $identity = $this->hashes->hash([$release->getRawOriginal(), $game->getRawOriginal(), $artifact->getRawOriginal()]);
             $capture = $this->captures->captureForCanonical($game);
             $this->assertCapture($capture, $binding);
+            if ($expectedMarketHash !== null && (! preg_match('/\A[a-f0-9]{64}\z/D', $expectedMarketHash)
+                || data_get($capture, 'canonical_market_binding.payload_sha256') !== $expectedMarketHash)) {
+                throw new RuntimeException('NFL tabular preparation market differs from the frozen recommendation payload.');
+            }
             $assertContext();
             $capacity->assertExecutionAllowed();
             $output = $this->inference->predict($artifact, $capture['features'], $capacity);

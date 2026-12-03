@@ -19,24 +19,52 @@ class NflInputSnapshotBuilder extends FootballInputSnapshotBuilder
 
     private ?array $recommendationContext = null;
 
-    public function __construct(private readonly NflPregameMarketSnapshot $marketSnapshot, private readonly NflRecommendationInputBuilder $recommendations) {}
+    private ?array $tabularPreparation = null;
+
+    private bool $building = false;
+
+    public function __construct(private readonly NflPregameMarketSnapshot $marketSnapshot, private readonly NflRecommendationInputBuilder $recommendations,
+        private readonly NflTabularInferencePreparation $tabular) {}
 
     public function build(SportEvent $event, CalculationReleaseData $release): EventInputSnapshotData
     {
-        return $this->withManagedClockCapture($event, function () use ($event, $release): EventInputSnapshotData {
-            $this->recommendationContext = null;
-            $game = $event->nflGame()->with(['homeTeam', 'awayTeam'])->first();
-            if ($event->sport === 'nfl' && $release->sport === 'nfl' && $release->phase === 'pregame'
-                && $game instanceof Game && $game->homeTeam !== null && $game->awayTeam !== null && in_array($game->status, ['STATUS_SCHEDULED', 'STATUS_DELAYED'], true)
-                && $event->starts_at?->isFuture()) {
-                $this->recommendationContext = $this->recommendations->capture($game);
-            }
-            try {
-                return parent::build($event, $release);
-            } finally {
+        if ($this->building) {
+            throw new PredictionLifecycleException('Nested NFL snapshot capture is unsupported.');
+        }
+        $this->building = true;
+        try {
+            return $this->withManagedClockCapture($event, function () use ($event, $release): EventInputSnapshotData {
                 $this->recommendationContext = null;
-            }
-        });
+                $this->tabularPreparation = null;
+                $this->marketCapturedAt = null;
+                try {
+                    $game = $event->nflGame()->with(['homeTeam', 'awayTeam'])->first();
+                    if ($event->sport === 'nfl' && $release->sport === 'nfl' && $release->phase === 'pregame'
+                        && $game instanceof Game && $game->homeTeam !== null && $game->awayTeam !== null && in_array($game->status, ['STATUS_SCHEDULED', 'STATUS_DELAYED'], true)
+                        && $event->starts_at?->isFuture()) {
+                        $this->recommendationContext = $this->recommendations->capture($game);
+                    }
+                    if (data_get($release->configuration, 'forecast.source') === NflTabularCanonicalForecast::SOURCE) {
+                        if (! $game instanceof Game || $this->recommendationContext === null) {
+                            throw new PredictionLifecycleException('NFL tabular capture requires a current linked pregame and frozen baseline context.');
+                        }
+                        $marketHash = $this->recommendationContext['market_input_payload_hash'] ?? null;
+                        if (! is_string($marketHash) || preg_match('/\A[a-f0-9]{64}\z/D', $marketHash) !== 1) {
+                            throw new PredictionLifecycleException('NFL tabular capture requires an exact frozen recommendation market hash.');
+                        }
+                        $this->tabularPreparation = $this->tabular->prepare($game->id, $release, $marketHash);
+                    }
+
+                    return parent::build($event, $release);
+                } finally {
+                    $this->recommendationContext = null;
+                    $this->tabularPreparation = null;
+                    $this->marketCapturedAt = null;
+                }
+            });
+        } finally {
+            $this->building = false;
+        }
     }
 
     protected function sport(): string
@@ -133,7 +161,16 @@ class NflInputSnapshotBuilder extends FootballInputSnapshotBuilder
         }
         unset($context['captured_at']);
 
-        return ['pregame_market' => $market, 'recommendation_context' => $context];
+        $tabular = $this->tabularPreparation;
+        if ($tabular !== null && (data_get($tabular, 'frozen_forecast.capture.canonical_market_binding.payload_sha256') !== $modelMarketHash
+            || $modelMarketHash !== ($market['model_input_payload_hash'] ?? null)
+            || data_get($tabular, 'frozen_forecast.capture.game_context.game_id') !== (int) $game->id
+            || data_get($tabular, 'frozen_forecast.capture.game_start_at_utc') !== $cutoffAt->utc()->format('Y-m-d\TH:i:s.u\Z'))) {
+            throw new PredictionLifecycleException('NFL tabular inputs do not match the linked game, canonical cutoff and frozen market payload.');
+        }
+
+        return ['pregame_market' => $market, 'recommendation_context' => $context,
+            ...($tabular === null ? [] : ['tabular_forecast' => $tabular['frozen_forecast'], 'tabular_preparation' => $tabular['preparation']])];
     }
 
     /** @return array<string, string|null> */
@@ -142,6 +179,9 @@ class NflInputSnapshotBuilder extends FootballInputSnapshotBuilder
         $observedAt = data_get($this->recommendationContext, 'training_capture.observed_at_utc');
 
         return ['pregame_market' => $this->marketCapturedAt,
-            ...(is_string($observedAt) ? ['tabular_training_capture' => $observedAt] : [])];
+            ...(is_string($observedAt) ? ['tabular_training_capture' => $observedAt] : []),
+            ...($this->tabularPreparation === null ? [] : [
+                'tabular_canonical_capture' => data_get($this->tabularPreparation, 'frozen_forecast.capture.observed_at_utc'),
+                'tabular_inference' => data_get($this->tabularPreparation, 'frozen_forecast.inferred_at_utc')])];
     }
 }

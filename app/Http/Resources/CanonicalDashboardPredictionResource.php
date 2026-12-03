@@ -8,6 +8,7 @@ use App\Services\Api\V2\CanonicalPredictionPresentationData;
 use App\Services\Api\V2\PredictionModelBetContext;
 use App\Services\Api\V2\SportContext;
 use App\Services\MLB\MlbRecommendationPresentation;
+use App\Services\NFL\Predictions\NflCanonicalForecastSources;
 use App\Services\Predictions\LivePredictionStore;
 use App\Support\Sports\GameDateTimePresenter;
 use Illuminate\Database\Eloquent\Model;
@@ -87,6 +88,7 @@ class CanonicalDashboardPredictionResource extends JsonResource
             'id' => $prediction->public_id,
             'game_id' => $game->getKey(),
             'status' => $game->status,
+            ...(($sources = app(NflCanonicalForecastSources::class)->forPrediction($prediction)) === null ? [] : ['forecast_sources' => $sources]),
             'win_probability' => $this->number($prediction->marketFor('moneyline', 'home')?->probability),
             'predicted_spread' => $spread,
             'predicted_total' => $this->number($prediction->marketFor('total', 'combined')?->projected_line),

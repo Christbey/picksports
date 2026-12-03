@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\NFL\Predictions\NflCanonicalForecastSources;
 use App\Services\NFL\Predictions\NflPrivateShadowCollector;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -80,6 +81,10 @@ class BetDecision extends Model
             if ($decision->getOriginal('sport') === 'nfl'
                 && data_get($decision->getOriginal('explanation'), 'authority') === NflPrivateShadowCollector::VERSION) {
                 throw new \LogicException('Private NFL decisions are immutable.');
+            }
+            if ($decision->getOriginal('sport') === 'nfl'
+                && data_get($decision->getOriginal('explanation'), 'authority') === NflCanonicalForecastSources::DECISION_AUTHORITY) {
+                throw new \LogicException('Selected NFL forecast decisions are immutable; use a fresh prediction revision for reassessment.');
             }
             if ($decision->getOriginal('sport') === 'cfb'
                 && data_get($decision->getOriginal('explanation'), 'authority') === 'cfb_canonical_prospective_decision') {

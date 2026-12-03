@@ -10,6 +10,7 @@ use App\Services\Api\V2\NflSnapshotTeamRatings;
 use App\Services\Api\V2\PredictionPayloadFieldAccess;
 use App\Services\Api\V2\SportContext;
 use App\Services\MLB\MlbRecommendationPresentation;
+use App\Services\NFL\Predictions\NflCanonicalForecastSources;
 use App\Services\Predictions\LivePredictionStore;
 use App\Support\PredictionFieldAccess;
 use App\Support\Sports\GameDateTimePresenter;
@@ -79,6 +80,7 @@ class CanonicalSportPredictionResource extends JsonResource
             'revision' => $prediction->revision,
             'phase' => $prediction->phase,
             'publication_state' => $prediction->publication_state,
+            ...(($sources = app(NflCanonicalForecastSources::class)->forPrediction($prediction)) === null ? [] : ['forecast_sources' => $sources]),
             'home_team_id' => $game?->home_team_id,
             'away_team_id' => $game?->away_team_id,
             'game' => $this->game($game),

@@ -1005,6 +1005,22 @@ class V2OpenApiGenerateCommand extends Command
             'created_at' => $nullableDateTime,
             'updated_at' => $nullableDateTime,
         ]);
+        $nflForecastMarketSource = $this->objectSchemaWithOptionalFields(
+            ['source', 'model_version', 'betting_policy_status', 'confidence_status'], [
+                'source' => ['type' => 'string', 'enum' => ['frozen_nfl_model_v1', 'frozen_nfl_tabular_v1']],
+                'model_version' => $nullableString,
+                'betting_policy_status' => ['type' => 'string', 'enum' => ['baseline_policy_retained', 'tabular_betting_policy_unqualified']],
+                'confidence_status' => ['type' => 'string', 'enum' => ['baseline_confidence_retained', 'unavailable']],
+                'probability_status' => ['type' => 'string', 'enum' => ['model_estimate']],
+                'artifact_id' => ['type' => 'string', 'format' => 'uuid'],
+                'artifact_sha256' => ['type' => 'string', 'pattern' => '^[a-f0-9]{64}$'],
+                'python_model_run_id' => ['type' => 'string', 'format' => 'uuid'],
+                'release_public_id' => ['type' => 'string'],
+            ],
+        );
+        $sportPrediction['properties']['forecast_sources'] = $this->fixedObjectSchema(
+            ['moneyline', 'spread', 'total'], array_fill_keys(['moneyline', 'spread', 'total'], ['$ref' => '#/components/schemas/NflForecastMarketSource']),
+        ) + ['description' => 'Present for selected NFL tabular forecasts. Identifies each market source; forecast promotion does not transfer baseline confidence or betting-policy approval.'];
         $sportPrediction['properties']['comparison_forecasts'] = $nullableOpenObject;
         $sportPrediction['properties']['market_evaluation'] = $nullableOpenObject;
         $sportPrediction['properties']['forecast_coordination'] = $nullableOpenObject;
@@ -1225,6 +1241,7 @@ class V2OpenApiGenerateCommand extends Command
             'SportPlayerProp' => $sportPlayerProp,
             'SportPlayerPropCollectionResponse' => $this->sportCollectionEnvelope('SportPlayerProp'),
             'SportPrediction' => $sportPrediction,
+            'NflForecastMarketSource' => $nflForecastMarketSource,
             'CfbClosingMarketEvidence' => $this->cfbClosingMarketEvidenceSchema(),
             'SportPredictionResponse' => $this->sportItemEnvelope('SportPrediction', true),
             'SportPredictionCollectionResponse' => $this->sportCollectionEnvelope('SportPrediction'),

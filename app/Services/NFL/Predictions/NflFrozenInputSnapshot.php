@@ -21,14 +21,20 @@ final class NflFrozenInputSnapshot
             throw new RuntimeException('NFL managed capture requires complete original clocks and no existing clock overlay.');
         }
 
+        // Legacy SQL predicates compare application wall clocks. Preserve the exact instant separately,
+        // but never mix a UTC availability wall value with an application-zone capture wall value.
+        $captured = $data->capturedAt->setTimezone((string) config('app.timezone'));
+        $cutoff = $data->cutoffAt->setTimezone((string) config('app.timezone'));
+        $latest = $data->latestSourceAvailableAt->setTimezone((string) config('app.timezone'));
+
         return new EventInputSnapshotData($data->schemaVersion, [...$data->inputs, 'nfl_snapshot_clock' => [
             'version' => self::CLOCK, 'application_timezone' => config('app.timezone'),
-            'sql_wall' => ['captured_at' => $data->capturedAt->format('Y-m-d H:i:s'),
-                'cutoff_at' => $data->cutoffAt->format('Y-m-d H:i:s'),
-                'latest_source_available_at' => $data->latestSourceAvailableAt->format('Y-m-d H:i:s')], 'captured_at_utc' => $data->capturedAt->utc()->format('Y-m-d\TH:i:s.u\Z'),
+            'sql_wall' => ['captured_at' => $captured->format('Y-m-d H:i:s'),
+                'cutoff_at' => $cutoff->format('Y-m-d H:i:s'),
+                'latest_source_available_at' => $latest->format('Y-m-d H:i:s')], 'captured_at_utc' => $data->capturedAt->utc()->format('Y-m-d\TH:i:s.u\Z'),
             'cutoff_at_utc' => $data->cutoffAt->utc()->format('Y-m-d\TH:i:s.u\Z'),
             'latest_source_available_at_utc' => $data->latestSourceAvailableAt->utc()->format('Y-m-d\TH:i:s.u\Z')]],
-            $data->capturedAt, $data->cutoffAt, $data->latestSourceAvailableAt, $data->sourceTimestamps,
+            $captured, $cutoff, $latest, $data->sourceTimestamps,
             $data->pregameSafetyStatus, $data->objectUri, $data->metadata, $data->sqlClockToken);
     }
 

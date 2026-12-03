@@ -1,0 +1,30 @@
+{
+  "schema_version": "nfl-pregame-ml-v3",
+  "dataset": {
+    "required_provenance_columns": [
+      "snapshot_run_id",
+      "game_id",
+      "season"
+    ]
+  },
+  "features": {
+    "feature_z": {
+      "nullable": true
+    },
+    "feature_a": {
+      "nullable": true
+    }
+  },
+  "targets": {
+    "home_win": "target_home_win",
+    "home_margin": "target_home_margin",
+    "total_points": "target_total_points"
+  },
+  "training": {
+    "blend": {
+      "weight": 0.5,
+      "limit": 4.0
+    },
+    "empty": {}
+  }
+}

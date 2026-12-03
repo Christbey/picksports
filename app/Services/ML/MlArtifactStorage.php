@@ -12,6 +12,11 @@ class MlArtifactStorage
 {
     private ?string $preparationScope = null;
 
+    public function ownedPreparationScope(): ?string
+    {
+        return $this->preparationScope;
+    }
+
     /** Server-owned fresh namespace; cloning preserves delegated storage instrumentation. */
     public function forOwnedPreparation(): static
     {

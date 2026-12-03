@@ -37,6 +37,8 @@ final class PredictionPersistenceChecks
 
     private ?CarbonImmutable $deadline = null;
 
+    private array $contextGuards = [];
+
     public function __construct(private readonly Connection $connection, ?PDO $expectedPdo = null)
     {
         $this->root = $this;
@@ -80,6 +82,7 @@ final class PredictionPersistenceChecks
     public function transaction(callable $write): mixed
     {
         $this->assertOwner($this->connection);
+        $this->assertContext();
         $entry = $this->connection->transactionLevel();
         if (($entry === 0 && $this->pdo->inTransaction()) || ($entry > 0 && ! $this->pdo->inTransaction())) {
             throw new RuntimeException('Prediction persistence transaction ownership is inconsistent.');
@@ -91,6 +94,7 @@ final class PredictionPersistenceChecks
                 try {
                     $this->assertDepth($depth);
                     $boundary->register($this, $depth);
+                    $this->assertContext();
                     $result = $write($depth);
                     $this->verify($depth);
                     $this->assertDepth($depth);
@@ -109,6 +113,33 @@ final class PredictionPersistenceChecks
             throw $error;
         } finally {
             $boundary->exitedScope();
+        }
+    }
+
+    /** Opt-in trusted, synchronous context assertions; no transport or state mutation belongs in a guard. */
+    public function guardContext(\Closure $assertion): void
+    {
+        if ($this->root !== $this) {
+            $this->root->guardContext($assertion);
+
+            return;
+        }
+        if (count($this->contextGuards) >= 8) {
+            throw new RuntimeException('Prediction persistence context guard budget exceeded.');
+        }
+        $assertion();
+        $this->contextGuards[] = $assertion;
+    }
+
+    private function assertContext(): void
+    {
+        if ($this->root !== $this) {
+            $this->root->assertContext();
+
+            return;
+        }
+        foreach ($this->contextGuards as $assertion) {
+            $assertion();
         }
     }
 
@@ -273,6 +304,7 @@ final class PredictionPersistenceChecks
     /** Recheck earlier rows after later model callbacks, before the owning scope can commit or queue narratives. */
     public function verify(int $depth, bool $directFinalRead = false): void
     {
+        $this->assertContext();
         $this->assertBeforeDeadline();
         $prior = $this->finalRead;
         $this->finalRead = $directFinalRead;
@@ -287,6 +319,7 @@ final class PredictionPersistenceChecks
                 $context->verify($depth, $directFinalRead);
             }
             $this->assertDepth($depth);
+            $this->assertContext();
             $this->assertBeforeDeadline();
         } finally {
             $this->finalRead = $prior;

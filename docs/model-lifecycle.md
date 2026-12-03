@@ -645,3 +645,22 @@ Fresh pinned live-baseline reads require an approved or retired calculation rele
 Release invalidation removes eligibility without editing canonical predictions or existing live snapshot history. A later live calculation can append an unavailable/missing-pregame observation. Batch preload records a bounded request cohort; the eligibility cache is scoped to those loaded snapshots. It is not a subscription that detects a later concurrent release transition; reload the cohort for a fresh observation. This read contract does not claim serialization against changes committed after the read or alter the publication/effect admission lock protocol.
 
 The live-retirement contract file is explicitly included in MySQL contracts to exercise release relations and CFB JSON snapshot paths on both supported engines. Retired-release history is retained; invalidation is a separate lifecycle transition.
+
+## NFL verified training lineage registration
+
+`nfl:register-canonical-training-lineage {artifact}` inspects an existing registered NFL numeric bundle and completed training run. Inspection verifies the exact compiled feature schema, ordered feature list, source package and immutable CSV content. It materializes verified local cache files but does not upload archives, write registry rows, train, approve, promote, or activate a model.
+
+After reviewing the returned plan, append lineage with the same artifact and exact inspected hash:
+
+```sh
+php artisan nfl:register-canonical-training-lineage ARTIFACT_UUID
+php artisan nfl:register-canonical-training-lineage ARTIFACT_UUID --apply --expected-plan-sha256=INSPECTED_SHA256
+```
+
+Apply requires migration `2026_12_03_000500_expand_dataset_manifest_training_lineage.php`. The expansion preserves unsigned integer capacities and existing rows/indexes, permits an honestly unknown season or numeric source cutoff, and adds a unique explicit dataset identity plus a nullable UTC archive clock. It never backfills old export times. Retain this additive schema during a binary rollback; destructive down migration is refused.
+
+Registration stores the actual schema definition and feature order. For a multi-season UUID-sourced CSV, `season` and `source_max_id` remain null. It archives a fresh byte-identical copy under a server-owned preparation namespace and records the new acknowledged archive instant in `exported_at_utc`; the original export instant remains unknown. This is an archive receipt, not a claim that historical features were available before kickoff. Original training objects, availability clocks, artifact cache paths, promotion decisions and customer forecasts remain unchanged.
+
+All object IO and file/source verification occurs before SQL locks. Apply then locks the source identities and uses current registry reads plus the checked physical-commit boundary to insert schema and dataset lineage atomically. Conflicting or incomplete immutable records refuse rather than being overwritten. A concurrent loser must inspect again; successful reuse preserves the existing receipt, clocks and object keys without another upload. Objects staged before a refusal are retained as unreferenced evidence; do not delete unknown objects or automatically repeat a timed-out mutation. Inspect its actual database outcome first.
+
+The command redacts underlying transport exception text because it may contain signed URLs. Operational investigation must use private logs and exact object hashes without exposing credentials. Registration does not establish model readiness: market-specific offline/live gates, explicit canonical calculator integration, tested activation/rollback, and operator promotion approval remain separate requirements.

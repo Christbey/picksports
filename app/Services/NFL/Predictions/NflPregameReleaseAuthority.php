@@ -45,7 +45,7 @@ final class NflPregameReleaseAuthority
     {
         $context = [$connection->getConfig(), $connection->getTablePrefix(), DB::getDefaultConnection(), config('app.timezone')];
         $checks->guardContext(function () use ($connection, $context): void {
-            if (DB::connection() !== $connection || $context !== [$connection->getConfig(), $connection->getTablePrefix(), DB::getDefaultConnection(), config('app.timezone')]) {
+            if (DB::connection($connection->getName()) !== $connection || $context !== [$connection->getConfig(), $connection->getTablePrefix(), DB::getDefaultConnection(), config('app.timezone')]) {
                 throw new PredictionLifecycleException('NFL release authority SQL target or clock context changed.');
             }
         });

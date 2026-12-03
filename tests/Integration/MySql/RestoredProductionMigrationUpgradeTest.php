@@ -11,6 +11,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 // Committed fixtures are visible to migration transactions; no RefreshDatabase wrapper.
@@ -167,6 +168,8 @@ it('preserves populated deployed history through every current migration without
         'abilities' => '["mobile:read"]',
     ]);
 
+    $legacyNflRelease = CalculationRelease::factory()->approved()->create(['sport' => 'nfl']);
+
     // This is a synthetic populated upgrade, not a production restore or PITR proof.
     $retainedRows = [];
     foreach (Schema::getTableListing(null, false) as $table) {
@@ -214,7 +217,37 @@ it('preserves populated deployed history through every current migration without
         $this->assertNull($gate->calculation_version);
         $this->assertNull($gate->drain_verified_at);
     }
+    // New NFL protocol starts closed, without manufacturing historical activation receipts.
+    $authorityRows = DB::table('nfl_pregame_release_authority')->get();
+    $this->assertCount(1, $authorityRows);
+    $this->assertSame(1, $authorityRows[0]->id);
+    $this->assertSame(0, (int) $authorityRows[0]->managed);
+    $this->assertSame(0, $authorityRows[0]->generation);
+    foreach (['calculation_release_id', 'changed_at_utc', 'actor', 'reason'] as $column) {
+        $this->assertNull($authorityRows[0]->{$column});
+    }
+    $this->assertSame(0, DB::table('nfl_release_transition_receipts')->count());
+
+    // Synthetic retention shape only, not an executable activation or real approval receipt.
+    DB::table('nfl_pregame_release_authority')->where('id', 1)->update([
+        'managed' => true, 'generation' => 7, 'calculation_release_id' => $legacyNflRelease->id,
+        'changed_at_utc' => '2026-12-03 06:00:00.123456', 'actor' => 'synthetic-migration-retention',
+        'reason' => 'Retain existing authority during migration no-op replay.',
+    ]);
+    DB::table('nfl_release_transition_receipts')->insert([
+        'public_id' => (string) Str::ulid(), 'operation' => 'activation', 'generation' => 7,
+        'from_release_id' => $legacyNflRelease->id, 'to_release_id' => $legacyNflRelease->id,
+        'recovery_release_id' => $legacyNflRelease->id, 'plan_sha256' => str_repeat('a', 64),
+        'source_revision' => str_repeat('b', 40), 'approval_reference' => 'synthetic-migration-retention-only',
+        'actor' => 'synthetic-migration-retention', 'reason' => 'Not a valid runtime approval.',
+        'occurred_at_utc' => '2026-12-03 06:00:00.123456', 'evidence' => '{"synthetic_migration_control":true}',
+        'receipt_sha256' => str_repeat('c', 64),
+    ]);
+    $retainedAuthority = (array) DB::table('nfl_pregame_release_authority')->sole();
+    $retainedNflReceipt = (array) DB::table('nfl_release_transition_receipts')->sole();
     $ledger = DB::table('migrations')->orderBy('migration')->get()->map(fn ($row) => (array) $row)->all();
     $this->artisan('migrate', ['--force' => true])->assertSuccessful();
     $this->assertSame($ledger, DB::table('migrations')->orderBy('migration')->get()->map(fn ($row) => (array) $row)->all(), 'A repeated upgrade must not create another migration batch.');
+    $this->assertSame($retainedAuthority, (array) DB::table('nfl_pregame_release_authority')->sole(), 'Migration replay must not reset managed authority.');
+    $this->assertSame($retainedNflReceipt, (array) DB::table('nfl_release_transition_receipts')->sole(), 'Migration replay must not rewrite retained receipts.');
 });

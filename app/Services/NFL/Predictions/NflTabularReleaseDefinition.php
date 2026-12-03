@@ -9,9 +9,12 @@ use App\Services\Predictions\CanonicalPayloadHasher;
 /** Explicit immutable hybrid definition. Registration and approval remain separate authorities. */
 final readonly class NflTabularReleaseDefinition implements TypedCanonicalReleaseDefinition
 {
-    public function __construct(private array $binding, private array $baselineConfiguration)
+    public function __construct(private array $binding, private array $baselineConfiguration, private string $version = NflTabularCanonicalForecast::SEMANTIC_VERSION)
     {
         (new NflTabularCanonicalForecast)->assertBinding($binding);
+        if (! self::supportsSemanticVersion($version)) {
+            throw new PredictionLifecycleException('NFL tabular definitions require an explicit supported 1.4.x release version.');
+        }
         if (data_get($baselineConfiguration, 'forecast.source') !== NflFullModelReleaseDefinition::FORECAST_SOURCE) {
             throw new PredictionLifecycleException('NFL tabular releases require an explicit frozen full-model baseline.');
         }
@@ -34,7 +37,12 @@ final readonly class NflTabularReleaseDefinition implements TypedCanonicalReleas
 
     public function semanticVersion(): string
     {
-        return NflTabularCanonicalForecast::SEMANTIC_VERSION;
+        return $this->version;
+    }
+
+    public static function supportsSemanticVersion(string $version): bool
+    {
+        return preg_match('/\A1\.4\.(?:0|[1-9][0-9]{0,5})\z/D', $version) === 1;
     }
 
     public function releaseType(): string

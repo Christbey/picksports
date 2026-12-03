@@ -28,7 +28,7 @@ final class NflTabularCanonicalForecast
         $binding = data_get($release->configuration, 'forecast.tabular');
         $frozen = data_get($snapshot->inputs, 'tabular_forecast');
         if ($release->sport !== 'nfl' || $release->phase !== 'pregame' || $release->releaseType !== 'hybrid'
-            || $release->semanticVersion !== self::SEMANTIC_VERSION || $release->calculatorName !== self::CALCULATOR
+            || ! NflTabularReleaseDefinition::supportsSemanticVersion($release->semanticVersion) || $release->calculatorName !== self::CALCULATOR
             || $snapshot->schemaVersion !== NflCalculationReleaseDefinition::INPUT_SCHEMA_VERSION
             || $release->inputSchemaVersion !== $snapshot->schemaVersion
             || data_get($release->configuration, 'forecast.source') !== self::SOURCE
@@ -137,7 +137,9 @@ final class NflTabularCanonicalForecast
             'market_provenance' => $provenance, 'tabular_binding_sha256' => $hashes->hash($binding),
             'tabular_capture_sha256' => $capture['content_hash'], 'tabular_python_feature_sha256' => $inference['feature_hash'],
             'selected_tabular_markets' => $selected,
-        ], [...$baseline->diagnostics, 'frozen_tabular_outputs_preserved' => true], $snapshot->capturedAt);
+        ], [...$baseline->diagnostics, 'frozen_model_outputs_preserved' => false,
+            'frozen_tabular_outputs_preserved' => true,
+            'baseline_markets_preserved' => array_values(array_diff(['win_probability', 'spread', 'total'], $selected))], $snapshot->capturedAt);
     }
 
     public function assertBinding(array $binding): void

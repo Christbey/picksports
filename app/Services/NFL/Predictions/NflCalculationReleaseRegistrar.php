@@ -13,8 +13,8 @@ class NflCalculationReleaseRegistrar
 
     public function register(string $semanticVersion = NflCalculationReleaseDefinition::SEMANTIC_VERSION, bool $approve = true, string $actor = 'artisan', string $reason = 'NFL canonical rules release registration.', ?CarbonImmutable $effectiveAt = null): CalculationRelease
     {
-        if ($semanticVersion === NflTabularCanonicalForecast::SEMANTIC_VERSION) {
-            throw new PredictionLifecycleException('NFL tabular release 1.4.0 requires explicit bound hybrid registration, not rules registration.');
+        if (preg_match('/\Av?1\.4(?:\.|\z)/iD', $semanticVersion) === 1) {
+            throw new PredictionLifecycleException('NFL tabular releases require explicit bound hybrid registration, not rules registration.');
         }
 
         return $this->registrar->register(in_array($semanticVersion, ['1.3.0', '1.3.2', NflFullModelReleaseDefinition::SEMANTIC_VERSION], true)

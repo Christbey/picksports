@@ -174,16 +174,16 @@ it('does not let the generic rules registrar relabel an explicit hybrid definiti
     }
 });
 
-it('refuses a tabular version bump through the unbound NFL rules registration entry point', function () {
+it('refuses a tabular version bump through the unbound NFL rules registration entry point', function (string $version) {
     $rules = Mockery::mock(CanonicalRulesReleaseRegistrar::class);
     $rules->shouldNotReceive('register');
     $registrar = new NflCalculationReleaseRegistrar(new NflCalculationReleaseDefinition, $rules);
     try {
-        expect(fn () => $registrar->register('1.4.0'))->toThrow(PredictionLifecycleException::class, 'explicit bound hybrid registration');
+        expect(fn () => $registrar->register($version))->toThrow(PredictionLifecycleException::class, 'explicit bound hybrid registration');
     } finally {
         Mockery::close();
     }
-});
+})->with(['1.4.0', '1.4.1', '1.4.01', 'v1.4.0']);
 
 it('replays the explicit hybrid definition through the actual pure calculator and preserves baseline provenance', function () {
     [$snapshot, $original] = canonicalTabularProjectionFixture(['spread']);
@@ -198,3 +198,15 @@ it('replays the explicit hybrid definition through the actual pure calculator an
         ->and($output->metadata['market_provenance']['moneyline']['release_public_id'])->toBe($configuration['forecast']['baseline']['release_public_id'])
         ->and($output->metadata['market_provenance']['spread']['artifact_id'])->toBe($configuration['forecast']['tabular']['artifact_id']);
 });
+
+it('replays separately identified patch releases under the same explicit tabular protocol', function (string $version) {
+    [$snapshot, $original] = canonicalTabularProjectionFixture(['spread']);
+    $definition = new NflTabularReleaseDefinition($original->configuration['forecast']['tabular'], ['forecast' => ['source' => NflFullModelReleaseDefinition::FORECAST_SOURCE]], $version);
+    $configuration = $definition->configuration();
+    $release = new CalculationReleaseData($original->publicId, 'nfl', 'pregame', $definition->calculatorName(), 'hybrid',
+        $definition->semanticVersion(), $original->codeRevision, (new CanonicalPayloadHasher)->hash($configuration), 'nfl-pregame-v3', $configuration);
+    $output = (new NflCalculator)->calculate($snapshot, $release);
+    expect($release->semanticVersion)->toBe($version)->and($output->markets[2]->projectedLine)->toBe(-2.7138)
+        ->and($output->diagnostics['frozen_model_outputs_preserved'])->toBeFalse()
+        ->and($output->diagnostics['baseline_markets_preserved'])->toBe(['win_probability', 'total']);
+})->with(['1.4.0', '1.4.1']);

@@ -53,11 +53,21 @@ beforeEach(function () {
         'game_date' => '2026-12-04', 'game_time' => '01:15:00', 'status' => 'STATUS_SCHEDULED',
         'home_score' => null, 'away_score' => null, 'odds_data' => ['bookmakers' => []]]);
     $this->featureValue = 1500;
+    $this->qbFormOverrides = [];
     $preview = Mockery::mock(GeneratePredictionFromHistoricalElo::class);
     $preview->shouldReceive('previewTrainingInputs')->andReturnUsing(fn () => ['historical_profile' => 'full-historical',
         'feature_version' => 'nfl-pregame-ml-v3', 'model_version' => 'synthetic-profile',
         'profile_configuration_hash' => str_repeat('b', 64), 'tabular_features' => ['feature_home_elo' => $this->featureValue],
-        'outputs' => ['win_probability' => 0.5], 'model_metadata' => []]);
+        'outputs' => ['win_probability' => 0.5], 'model_metadata' => ['qb_form' => array_replace_recursive([
+            'home' => ['qb_id' => 101, 'depth_chart_game_link' => ['snapshot_id' => 11,
+                'snapshot_uuid' => 'synthetic-home-snapshot', 'observed_at' => '2026-12-03T03:00:00+00:00',
+                'as_of' => now()->toIso8601String(), 'source' => 'append_only_snapshot'],
+                'depth_chart_updated_at' => '2026-12-03 02:00:00', 'availability_exclusions' => []],
+            'away' => ['qb_id' => 102, 'depth_chart_game_link' => ['snapshot_id' => 12,
+                'snapshot_uuid' => 'synthetic-away-snapshot', 'observed_at' => '2026-12-03T03:00:00+00:00',
+                'as_of' => now()->toIso8601String(), 'source' => 'append_only_snapshot'],
+                'depth_chart_updated_at' => '2026-12-03 02:00:00', 'availability_exclusions' => []],
+        ], $this->qbFormOverrides)]]);
     app()->instance(GeneratePredictionFromHistoricalElo::class, $preview);
     $this->runtimeIdentity = ['synthetic_test_admission' => true];
     $runtime = Mockery::mock(OwnedMlRuntimeRelease::class);
@@ -114,6 +124,8 @@ it('prepares an exact fresh frozen forecast outside SQL without granting publica
         ->and($result['frozen_forecast']['capture']['observed_at_utc'])->toBe('2026-12-03T04:00:00.000000Z')
         ->and($result['frozen_forecast']['inferred_at_utc'])->toBe('2026-12-03T04:00:01.000000Z')
         ->and($result['frozen_forecast']['capture']['features'])->toBe(['feature_home_elo' => 1500])
+        ->and(data_get($result, 'frozen_forecast.capture.qb_form_context.home.depth_chart_game_link.as_of'))->toBe('2026-12-02T22:00:00-06:00')
+        ->and(data_get($result, 'frozen_forecast.capture.qb_form_context.away.depth_chart_game_link.observed_at'))->toBe('2026-12-03T03:00:00+00:00')
         ->and($this->artifact->fresh()->getRawOriginal())->toBe($before)->and($this->release->fresh()->status)->toBe('draft')
         ->and(DB::table(NflShadowCapacity::TABLE)->value('owner_token'))->toBeNull();
 });
@@ -143,6 +155,43 @@ it('refuses a changed frame, stored game, source artifact, runtime or cutoff dur
     expect(DB::table(NflShadowCapacity::TABLE)->value('owner_token'))->toBeNull()
         ->and($this->release->fresh()->status)->toBe('draft');
 })->with(['frame', 'game', 'artifact', 'runtime', 'cutoff']);
+
+it('refuses changed QB source facts even when the query clock advances', function (string $side, string $path, mixed $changed) {
+    $before = [$this->release->fresh()->getRawOriginal(), $this->artifact->fresh()->getRawOriginal(), $this->game->fresh()->getRawOriginal()];
+    $this->duringInference = function () use ($side, $path, $changed) {
+        $this->travel(1)->seconds();
+        data_set($this->qbFormOverrides, $side.'.'.$path, $changed);
+    };
+    expect(fn () => app(NflTabularInferencePreparation::class)->prepare($this->game->id, CalculationReleaseData::fromModel($this->release)))
+        ->toThrow(RuntimeException::class, 'source, runtime or pregame cutoff changed');
+    expect([$this->release->fresh()->getRawOriginal(), $this->artifact->fresh()->getRawOriginal(), $this->game->fresh()->getRawOriginal()])->toBe($before)
+        ->and(DB::table(NflShadowCapacity::TABLE)->value('owner_token'))->toBeNull();
+})->with(['home', 'away'])->with([
+    'QB identity' => ['qb_id', 103],
+    'snapshot identity' => ['depth_chart_game_link.snapshot_id', 99],
+    'snapshot UUID' => ['depth_chart_game_link.snapshot_uuid', 'different-source-snapshot'],
+    'provider observation' => ['depth_chart_game_link.observed_at', '2026-12-03T03:30:00+00:00'],
+    'source kind' => ['depth_chart_game_link.source', 'live_mutable_depth_chart'],
+    'provider update' => ['depth_chart_updated_at', '2026-12-03 03:00:00'],
+    'availability' => ['availability_exclusions', [101, 102]],
+]);
+
+it('refuses invalid or backwards QB query clocks instead of removing them unchecked', function (string $side, mixed $clock) {
+    $this->duringInference = function () use ($side, $clock) {
+        $this->travel(1)->seconds();
+        data_set($this->qbFormOverrides, $side.'.depth_chart_game_link.as_of', $clock);
+    };
+    expect(fn () => app(NflTabularInferencePreparation::class)->prepare($this->game->id, CalculationReleaseData::fromModel($this->release)))
+        ->toThrow(RuntimeException::class, 'source, runtime or pregame cutoff changed');
+    expect($this->release->fresh()->status)->toBe('draft')
+        ->and(DB::table(NflShadowCapacity::TABLE)->value('owner_token'))->toBeNull();
+})->with(['home', 'away'])->with([
+    'future query' => ['2026-12-03T04:01:00+00:00'],
+    'backwards query' => ['2026-12-03T03:59:59+00:00'],
+    'relative date' => ['now'],
+    'invalid calendar date' => ['2026-11-33T04:00:00+00:00'],
+    'null query' => [null],
+]);
 
 it('refuses busy capacity without starting inference or taking over the owner', function () {
     $owner = new NflShadowCapacity;

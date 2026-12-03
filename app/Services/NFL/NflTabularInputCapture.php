@@ -38,7 +38,13 @@ final class NflTabularInputCapture
         return $this->observe($game, false);
     }
 
-    private function observe(Game $game, bool $reusePublished): array
+    /** Fresh canonical input must bind its exact market payload; old observations are never supplemented. */
+    public function captureForCanonical(Game $game): array
+    {
+        return $this->observe($game, false, true);
+    }
+
+    private function observe(Game $game, bool $reusePublished, bool $bindMarket = false): array
     {
         $kickoff = app(SnapshotProvenanceResolver::class)->gameStartAt($game);
         if (! $game->exists || $game->status !== 'STATUS_SCHEDULED' || ! in_array((string) $game->season_type, ['2', 'regular'], true)
@@ -53,6 +59,14 @@ final class NflTabularInputCapture
             }
         }
         try {
+            if ($bindMarket) {
+                $rawMarket = $game->getAttributes()['odds_data'] ?? null;
+                if (! is_string($rawMarket) || $rawMarket === '') {
+                    throw new RuntimeException('Canonical feature capture requires a bounded market payload.');
+                }
+                JsonAllocationBudget::inspect($rawMarket, 2097152, 50000, 24);
+            }
+            $marketHash = $bindMarket ? $this->hashes->hash($game->odds_data) : null;
             $preview = $this->calculator->previewTrainingInputs($prepared);
             if ($preview === null || ($preview['historical_profile'] ?? null) !== 'full-historical'
                 || ($preview['feature_version'] ?? null) !== config('nfl_ml.weekly_training.feature_version')) {
@@ -75,7 +89,9 @@ final class NflTabularInputCapture
             }
             $captured = CarbonImmutable::now();
             if ($captured->gte($kickoff) || $context !== self::gameContext($prepared)
-                || $context !== self::gameContext($game)) {
+                || $context !== self::gameContext($game)
+                || ($bindMarket && ($this->hashes->hash($prepared->odds_data) !== $marketHash
+                    || $this->hashes->hash($game->odds_data) !== $marketHash))) {
                 return $this->unavailable('capture_context_changed');
             }
             $payload = ['version' => self::VERSION, 'status' => 'captured', 'profile' => 'full-historical',
@@ -87,18 +103,23 @@ final class NflTabularInputCapture
                 'source_hash' => app(RemoteTrainingPreparation::class)->sourceHash('nfl', base_path('ml/nfl')),
                 'features' => $features, 'profile_outputs' => $preview['outputs'],
                 'qb_form_context' => (array) data_get($preview, 'model_metadata.qb_form', []),
+                ...($bindMarket ? ['canonical_market_binding' => ['version' => 'nfl-canonical-market-binding-v1', 'payload_sha256' => $marketHash]] : []),
                 'public_forecast_changed' => false];
             // Pure allocation admission only; this helper grants no MLB or NFL source authority.
             MlbTabularJsonBudget::encode($payload, 131072, 20000, 16);
             $payload['content_hash'] = $this->hashes->hash($payload);
             // Source hashing and payload admission can take time; publication must still precede kickoff.
             if (now()->gte($kickoff) || $context !== self::gameContext($prepared)
-                || $context !== self::gameContext($game)) {
+                || $context !== self::gameContext($game)
+                || ($bindMarket && ($this->hashes->hash($prepared->odds_data) !== $marketHash
+                    || $this->hashes->hash($game->odds_data) !== $marketHash))) {
                 return $this->unavailable('capture_context_changed');
             }
 
             $observation = $reusePublished ? ($this->reusePublishedObservation($game, $payload) ?? $payload) : $payload;
-            if (now()->gte($kickoff) || $context !== self::gameContext($game)) {
+            if (now()->gte($kickoff) || $context !== self::gameContext($game)
+                || ($bindMarket && ($this->hashes->hash($prepared->odds_data) !== $marketHash
+                    || $this->hashes->hash($game->odds_data) !== $marketHash))) {
                 return $this->unavailable('capture_context_changed');
             }
 

@@ -2018,3 +2018,60 @@ it('operates private collection through the bounded command and skips retained g
         File::deleteDirectory($fixture['root']);
     }
 });
+
+it('binds fresh canonical tabular features to the exact market payload without publishing or supplementing private observations', function () {
+    $this->travelTo(Carbon::parse('2026-12-03T16:00:00Z'));
+    config(['nfl_ml.training_capture.enabled' => false]);
+    $fixture = nflCanonicalMarketFixture();
+    $start = $fixture['event']->starts_at->copy()->utc();
+    $fixture['game']->update(['game_date' => $start->toDateString(), 'game_time' => $start->format('H:i:s')]);
+    recordNflMarketSnapshot($fixture);
+    $game = $fixture['game']->fresh();
+    $capture = app(NflTabularInputCapture::class)->captureForCanonical($game);
+    $private = app(NflTabularInputCapture::class)->captureForShadow($game);
+    expect($capture['status'])->toBe('captured')->and($capture['features'])->toHaveKey('feature_model_win_probability')
+        ->and(data_get($capture, 'canonical_market_binding.payload_sha256'))->toBe(app(CanonicalPayloadHasher::class)->hash($game->odds_data))
+        ->and($private['features'])->toBe($capture['features'])->and($private)->not->toHaveKey('canonical_market_binding')
+        ->and(CanonicalPrediction::query()->count())->toBe(0)->and(PredictionFeatureSnapshot::query()->count())->toBe(0)
+        ->and(ShadowModelOutput::query()->count())->toBe(0);
+    $payload = $capture;
+    unset($payload['content_hash']);
+    expect(app(CanonicalPayloadHasher::class)->hash($payload))->toBe($capture['content_hash']);
+    $this->travelBack();
+});
+
+it('refuses a canonical tabular preview that rewrites its market payload instead of claiming the old source', function () {
+    $fixture = nflCanonicalMarketFixture();
+    $start = $fixture['event']->starts_at->copy()->utc();
+    $fixture['game']->update(['game_date' => $start->toDateString(), 'game_time' => $start->format('H:i:s')]);
+    recordNflMarketSnapshot($fixture);
+    $game = $fixture['game']->fresh();
+    $original = $game->getRawOriginal('odds_data');
+    $preview = app(GeneratePredictionFromHistoricalElo::class)->previewTrainingInputs($game);
+    $calculator = Mockery::mock(GeneratePredictionFromHistoricalElo::class);
+    $calculator->shouldReceive('previewTrainingInputs')->once()->andReturnUsing(function ($copy) use ($preview) {
+        $odds = $copy->odds_data;
+        $odds['synthetic_control_mutation'] = true;
+        $copy->odds_data = $odds;
+
+        return $preview;
+    });
+    app()->instance(GeneratePredictionFromHistoricalElo::class, $calculator);
+    $capture = app(NflTabularInputCapture::class)->captureForCanonical($game);
+    expect($capture['status'])->toBe('unavailable')->and($capture['reason'])->toBe('capture_context_changed')
+        ->and($game->getRawOriginal('odds_data'))->toBe($original)->and($game->fresh()->getRawOriginal('odds_data'))->toBe($original)
+        ->and(CanonicalPrediction::query()->count())->toBe(0)->and(PredictionFeatureSnapshot::query()->count())->toBe(0);
+});
+
+it('refuses an oversized canonical market payload before invoking the feature calculator', function () {
+    $fixture = nflCanonicalMarketFixture();
+    $start = $fixture['event']->starts_at->copy()->utc();
+    $fixture['game']->update(['game_date' => $start->toDateString(), 'game_time' => $start->format('H:i:s')]);
+    $game = $fixture['game']->fresh();
+    $game->setRawAttributes([...$game->getAttributes(), 'odds_data' => '{"synthetic":"'.str_repeat('x', 2097152).'"}'], true);
+    $calculator = Mockery::mock(GeneratePredictionFromHistoricalElo::class);
+    $calculator->shouldNotReceive('previewTrainingInputs');
+    app()->instance(GeneratePredictionFromHistoricalElo::class, $calculator);
+    expect(app(NflTabularInputCapture::class)->captureForCanonical($game)['status'])->toBe('unavailable')
+        ->and(CanonicalPrediction::query()->count())->toBe(0);
+});

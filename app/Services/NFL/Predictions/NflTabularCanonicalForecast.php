@@ -55,6 +55,10 @@ final class NflTabularCanonicalForecast
             || ($capture['feature_version'] ?? null) !== $binding['feature_version']
             || ($capture['schema_sha256'] ?? null) !== $binding['schema_file_sha256']
             || ($capture['source_hash'] ?? null) !== $binding['package_source_sha256']
+            || data_get($capture, 'canonical_market_binding.version') !== 'nfl-canonical-market-binding-v1'
+            || ! $this->isHash(data_get($capture, 'canonical_market_binding.payload_sha256'))
+            || data_get($capture, 'canonical_market_binding.payload_sha256') !== data_get($snapshot->inputs, 'pregame_market.model_input_payload_hash')
+            || data_get($capture, 'canonical_market_binding.payload_sha256') !== data_get($snapshot->inputs, 'recommendation_context.market_input_payload_hash')
             || data_get($capture, 'game_context.game_id') !== data_get($snapshot->inputs, 'event.game_id')
             || ($inference['artifact_id'] ?? null) !== $binding['artifact_id']
             || ($inference['model_run_id'] ?? null) !== $binding['python_model_run_id']

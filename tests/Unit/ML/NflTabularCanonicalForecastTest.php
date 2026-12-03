@@ -22,6 +22,7 @@ function canonicalTabularProjectionFixture(array $markets = ['win_probability', 
         $binding[$name] = hash('sha256', 'synthetic-'.$name);
     }
     $capture = ['version' => 'nfl-tabular-input-capture-v1', 'status' => 'captured', 'profile' => 'full-historical', 'features' => ['feature_control' => 1.25], 'feature_version' => $binding['feature_version'],
+        'canonical_market_binding' => ['version' => 'nfl-canonical-market-binding-v1', 'payload_sha256' => hash('sha256', 'synthetic-odds-payload')],
         'schema_sha256' => $binding['schema_file_sha256'], 'source_hash' => $binding['package_source_sha256'],
         'game_context' => ['game_id' => 11, 'home_team_id' => 21, 'away_team_id' => 22, 'season' => 2026, 'season_type' => '2'], 'observed_at_utc' => '2026-12-03T16:00:00.000000Z',
         'game_start_at_utc' => '2026-12-04T01:15:00.000000Z'];
@@ -41,9 +42,9 @@ function canonicalTabularProjectionFixture(array $markets = ['win_probability', 
         $state['type'], NflTabularCanonicalForecast::SEMANTIC_VERSION, 'synthetic-code', $hashes->hash($configuration), 'nfl-pregame-v3', $configuration);
     $snapshot = new EventInputSnapshotData('nfl-pregame-v3', ['event' => ['game_id' => 11, 'season' => 2026, 'season_type' => '2'], 'home' => ['team_id' => 21], 'away' => ['team_id' => 22],
         'recommendation_context' => ['version' => NflRecommendationInputBuilder::VERSION,
-            'numeric_contract' => NflRecommendationInputBuilder::NUMERIC_CONTRACT, 'model_version' => 'baseline-control',
+            'market_input_payload_hash' => hash('sha256', 'synthetic-odds-payload'), 'numeric_contract' => NflRecommendationInputBuilder::NUMERIC_CONTRACT, 'model_version' => 'baseline-control',
             'outputs' => ['win_probability' => 0.48, 'predicted_spread' => -0.5, 'predicted_total' => 44.5, 'confidence_score' => 77.0]],
-        'tabular_forecast' => $state['frozen']], CarbonImmutable::parse($state['captured']), CarbonImmutable::parse($state['cutoff']),
+        'pregame_market' => ['model_input_payload_hash' => hash('sha256', 'synthetic-odds-payload')], 'tabular_forecast' => $state['frozen']], CarbonImmutable::parse($state['captured']), CarbonImmutable::parse($state['cutoff']),
         CarbonImmutable::parse('2026-12-03T16:00:00.000000Z'), pregameSafetyStatus: 'verified');
 
     return [$snapshot, $release];
@@ -116,9 +117,11 @@ it('does not accept a self-consistent capture from the wrong teams, season or fe
             'profile' => $state['frozen']['capture']['profile'] = 'different-profile',
             'feature-string' => $state['frozen']['capture']['features']['feature_control'] = '1.25',
             'features-absent' => $state['frozen']['capture']['features'] = [],
+            'market-payload' => $state['frozen']['capture']['canonical_market_binding']['payload_sha256'] = hash('sha256', 'different-market'),
+            'old-unbound-capture' => $state['frozen']['capture']['canonical_market_binding'] = null,
         };
         unset($state['frozen']['capture']['content_hash']);
         $state['frozen']['capture']['content_hash'] = (new CanonicalPayloadHasher)->hash($state['frozen']['capture']);
     });
     expect(fn () => (new NflCalculator)->calculate($snapshot, $release))->toThrow(PredictionLifecycleException::class);
-})->with(['team', 'season', 'profile', 'feature-string', 'features-absent']);
+})->with(['team', 'season', 'profile', 'feature-string', 'features-absent', 'market-payload', 'old-unbound-capture']);

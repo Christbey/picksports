@@ -41,6 +41,8 @@ Source contract reviewed December 3, 2026. This describes the implementation, no
 
 Candidate versions are explicitly bound `1.4.x` hybrids; recovery versions are separate `1.5.x` copies of the original full-model configuration. Do not use the generic rules registration/approval path for either. Each mutating operation requires the exact hash from its corresponding fresh inspection. Unexpected options are rejected; there are no threshold overrides, provider refreshes, training jobs, customer messages or artifact promotion actions in this command.
 
+Standalone inference rechecks the fresh numeric frame after execution. The home/away depth-chart `as_of` values are advancing query cutoffs, not provider observation times: valid query clocks may advance no later than their respective capture clocks. The comparison still requires identical features, outputs, QB identities, source observation/update timestamps, source snapshots, availability and market binding. The original capture, query clocks and content hash remain intact in the frozen forecast. Invalid or backwards clocks, source changes, runtime changes and reaching kickoff refuse preparation; a passing preview grants neither publication authority nor live evidence credit.
+
 ### Neutral registration and read-only review
 
 Resolve the exact artifact UUID and original baseline release public ULID from current registered evidence. The following variables stand for inspected identities and hashes; do not guess them. Registering drafts does not select them or change customer forecasts.

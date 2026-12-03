@@ -15,6 +15,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
+use Throwable;
 
 /** Standalone scientific preparation only. Publication must separately admit this source at physical commit. */
 final class NflTabularInferencePreparation
@@ -88,12 +89,11 @@ final class NflTabularInferencePreparation
             $freshGame = $this->row(new Game, $gameId, $checks);
             $freshCapture = $this->captures->captureForCanonical($freshGame);
             $this->assertCapture($freshCapture, $binding);
-            $sameFrame = fn (array $frame): string => $this->hashes->hash(array_diff_key($frame, ['content_hash' => true, 'observed_at_utc' => true]));
             $again = $this->sources->inspectRegistered($release->id);
             $freshRelease = $this->row(new CalculationRelease, $releaseId, $checks);
             $freshArtifact = $this->row(new ModelArtifact, $binding['artifact_id'], $checks);
             if ($identity !== $this->hashes->hash([$freshRelease->getRawOriginal(), $freshGame->getRawOriginal(), $freshArtifact->getRawOriginal()])
-                || $inspection['plan_sha256'] !== $again['plan_sha256'] || $sameFrame($capture) !== $sameFrame($freshCapture)
+                || $inspection['plan_sha256'] !== $again['plan_sha256'] || ! $this->sameFrame($capture, $freshCapture)
                 || $runtimeHash !== $this->hashes->hash($this->runtime->admission($command[0]))
                 || $inferredAt->lt(CarbonImmutable::parse($capture['observed_at_utc']))
                 || now()->gte(CarbonImmutable::parse($capture['game_start_at_utc']))) {
@@ -110,6 +110,51 @@ final class NflTabularInferencePreparation
                     'runtime_admission_sha256' => $runtimeHash, 'publication_authorized' => false]];
         } finally {
             $capacity->release();
+        }
+    }
+
+    private function sameFrame(array $original, array $fresh): bool
+    {
+        $observed = CarbonImmutable::parse($original['observed_at_utc']);
+        $observedAgain = CarbonImmutable::parse($fresh['observed_at_utc']);
+        if ($observedAgain->lt($observed)) {
+            return false;
+        }
+        foreach (['home', 'away'] as $side) {
+            $path = 'qb_form_context.'.$side.'.depth_chart_game_link';
+            $link = data_get($original, $path);
+            $linkAgain = data_get($fresh, $path);
+            if (! is_array($link) || ! is_array($linkAgain)
+                || ! array_key_exists('as_of', $link) || ! array_key_exists('as_of', $linkAgain)) {
+                continue;
+            }
+            $queryAt = $this->queryClock($link['as_of']);
+            $queryAgainAt = $this->queryClock($linkAgain['as_of']);
+            if ($queryAt === null || $queryAgainAt === null || $queryAt->gt($observed)
+                || $queryAgainAt->gt($observedAgain) || $queryAgainAt->lt($queryAt)) {
+                return false;
+            }
+            // These are moving query cutoffs, not provider observation clocks. Keep every source
+            // identity/timestamp and numeric value in the comparison, and retain the original capture verbatim.
+            unset($original['qb_form_context'][$side]['depth_chart_game_link']['as_of'],
+                $fresh['qb_form_context'][$side]['depth_chart_game_link']['as_of']);
+        }
+        unset($original['content_hash'], $original['observed_at_utc'], $fresh['content_hash'], $fresh['observed_at_utc']);
+
+        return $this->hashes->hash($original) === $this->hashes->hash($fresh);
+    }
+
+    private function queryClock(mixed $value): ?CarbonImmutable
+    {
+        if (! is_string($value) || preg_match('/\A\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}\z/D', $value) !== 1) {
+            return null;
+        }
+        try {
+            $clock = CarbonImmutable::parse($value);
+
+            return $clock->format('Y-m-d\TH:i:sP') === $value ? $clock : null;
+        } catch (Throwable) {
+            return null;
         }
     }
 

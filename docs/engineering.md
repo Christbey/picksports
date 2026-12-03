@@ -6,6 +6,8 @@ Reviewed against repository configuration on November 17, 2026. Dependency manif
 
 ## Runtime and layout
 
+Cloud serving-code provenance uses the validated `LARAVEL_CLOUD_COMMIT_SHA`. `CloudCodeRevision` normalizes the platform value for configuration and application service registration reconciles that single field after the configuration cache loads, because the build cache can predate runtime metadata injection. Ordinary settings retain their cached configuration behavior. A present malformed platform revision fails closed; source-version fallbacks outside Cloud retain their existing behavior. Verify effective provenance after application bootstrap rather than inspecting only the cached file.
+
 - PHP **8.5.x** is required by `composer.json`. Use `scripts/php85.sh` when the default PHP executable differs; it supports `PHP_BINARY`.
 - The backend uses Laravel 12. The primary frontend uses Inertia 2, Vue 3, TypeScript, Tailwind CSS 4, and Vite. CI uses Node.js 24. Check `composer.lock` and `package-lock.json` for installed package versions rather than maintaining a duplicate package inventory here.
 - `bootstrap/app.php` owns middleware, exception handling, and route wiring. `bootstrap/providers.php` registers providers. Scheduled work lives in `routes/console.php`.

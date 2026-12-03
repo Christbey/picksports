@@ -29,9 +29,11 @@ use App\Services\Predictions\ModelRunRecorder;
 use App\Services\Predictions\PredictionDeliverySource;
 use App\Services\Settings\CfbdTeamMappingIndexDataService;
 use Carbon\CarbonInterface;
+use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\LazyLoadingViolationException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Mail;
 use Symfony\Component\Process\Process;
 
@@ -225,7 +227,7 @@ it('keeps configured build provenance after a cache is loaded under different pr
     }
 });
 
-it('uses the actual Cloud release identity rather than a stale manual revision and preserves it through config caching', function () {
+it('normalizes Cloud build metadata in the stored configuration snapshot', function () {
     $cache = tempnam(sys_get_temp_dir(), 'picksports-cloud-version-');
     $bootstrap = 'require '.var_export(base_path('vendor/autoload.php'), true).'; new Illuminate\\Foundation\\Application('.var_export(base_path(), true).'); ';
     $capture = $bootstrap.'$settings = require '.var_export(config_path('app.php'), true).'; '
@@ -255,3 +257,46 @@ it('does not substitute a manual revision for present but invalid Cloud release 
     $process->mustRun();
     expect($process->getOutput())->toBe('null');
 })->with(['not-a-commit', '', 'null', '(null)', str_repeat('a', 39), str_repeat('g', 40)]);
+
+it('reconciles runtime Cloud commit metadata in console and HTTP boot after a real build configuration cache', function (string|false $buildRevision, string|false $runtimeRevision, ?string $expected) {
+    $directory = sys_get_temp_dir().'/picksports-cloud-bootstrap-'.bin2hex(random_bytes(8));
+    mkdir($directory, 0700);
+    $cache = $directory.'/config.php';
+    $environment = [
+        'APP_ENV' => 'testing', 'APP_KEY' => 'base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=',
+        'APP_CONFIG_CACHE' => $cache, 'APP_SERVICES_CACHE' => $directory.'/services.php', 'APP_PACKAGES_CACHE' => $directory.'/packages.php',
+        'DB_URL' => false, 'DB_CONNECTION' => 'sqlite', 'DB_DATABASE' => ':memory:',
+        'LARAVEL_CLOUD_COMMIT_SHA' => $buildRevision, 'SOURCE_VERSION' => false, 'APP_COMMIT_SHA' => false, 'GIT_COMMIT' => false,
+    ];
+    try {
+        (new Process([PHP_BINARY, 'artisan', 'config:cache', '--no-interaction'], base_path(), $environment))->mustRun();
+        chmod($cache, 0600);
+        $before = hash_file('sha256', $cache);
+        $cached = require $cache;
+        foreach ([Kernel::class, Illuminate\Contracts\Http\Kernel::class] as $kernel) {
+            $script = 'require '.var_export(base_path('vendor/autoload.php'), true).'; $app=require '.var_export(base_path('bootstrap/app.php'), true).'; '
+                .'$app->instance("request",Illuminate\\Http\\Request::create("/up")); '
+                .'$app->make('.var_export($kernel, true).')->bootstrap(); '
+                .'echo json_encode(["cached"=>$app->configurationIsCached(),"configured"=>config("app.code_version"),'
+                .'"recorded"=>app(App\\Services\\Predictions\\ModelRunRecorder::class)->codeVersion()],JSON_THROW_ON_ERROR);';
+            $process = new Process([PHP_BINARY, '-r', $script], base_path(), [...$environment, 'LARAVEL_CLOUD_COMMIT_SHA' => $runtimeRevision]);
+            $process->mustRun();
+            $result = json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR);
+            expect($result['cached'])->toBeTrue()->and($result['configured'])->toBe($expected)
+                ->and($cached['app']['code_version'])->toBe($buildRevision === false ? null : strtolower(trim($buildRevision)))
+                ->and(hash_file('sha256', $cache))->toBe($before);
+            if ($expected !== null) {
+                expect($result['recorded'])->toBe($expected);
+            }
+        }
+    } finally {
+        File::deleteDirectory($directory);
+    }
+})->with([
+    'commit absent while building' => [false, str_repeat('c', 40), str_repeat('c', 40)],
+    'runtime replaces cached Cloud commit' => [str_repeat('a', 40), str_repeat('c', 40), str_repeat('c', 40)],
+    'normalized SHA256 runtime identity' => [false, ' '.str_repeat('B', 64).' ', str_repeat('b', 64)],
+    'invalid runtime metadata fails closed' => [str_repeat('a', 40), 'null', null],
+    'blank runtime metadata fails closed' => [str_repeat('a', 40), '', null],
+    'non Cloud boot retains cached provenance' => [str_repeat('a', 40), false, str_repeat('a', 40)],
+]);

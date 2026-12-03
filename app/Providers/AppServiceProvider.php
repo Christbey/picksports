@@ -24,6 +24,7 @@ use App\Services\ESPN\NBA\EspnService;
 use App\Services\Infrastructure\ProductionMlMigrationGuard;
 use App\Services\Infrastructure\QueueJobTiming;
 use App\Services\Predictions\ModelRunRecorder;
+use App\Support\CloudCodeRevision;
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Events\CommandFinished;
@@ -53,6 +54,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        // Cloud injects its commit at runtime, after a build may have cached a missing revision.
+        $cloud = CloudCodeRevision::fromEnvironment();
+        if ($cloud['present']) {
+            $this->app['config']->set('app.code_version', $cloud['revision']);
+        }
         $this->app->scoped(CfbEloInputCapture::class);
         $this->app->scoped(CbbScoreMarginRatings::class);
         $this->app->scoped(CbbRosterStrength::class);

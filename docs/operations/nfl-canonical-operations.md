@@ -70,6 +70,8 @@ Review the exact report/dataset/schema/package/producer bindings, current qualif
 
 Verify cached `app.code_version` matches the current deployed commit before registering or qualifying a release. Cloud uses its validated `LARAVEL_CLOUD_COMMIT_SHA`; non-Cloud environments retain the existing source-version fallbacks. Missing or malformed Cloud metadata must not be replaced with a guessed manual value. Recheck both web and worker deployment/configuration after rollout.
 
+Cloud may inject its commit after build-time configuration caching. Application service registration reconciles this one provenance value with raw, validated platform metadata after loading the cache. A present invalid value clears the effective revision; absent platform metadata retains the cached non-Cloud behavior. Verify `config('app.code_version')` after full application bootstrap on CLI, web and managed workers. Reading the generated cache file alone does not verify the effective serving revision. This reconciliation does not rewrite the cache file or alter model approval.
+
 Keep `NFL_ML_CANONICAL_ACTIVATION_ENABLED=false` and the qualified-code pin unset during ordinary deployment and private evidence collection. Neither an enabled flag nor a passing report selects a release. `eligible_for_promotion_review` separates scientific/live evidence from actual artifact promotion; `eligible_for_activation_review` additionally requires the selected markets to be promoted.
 
 The existing `sports:evaluate-model-promotion` command **writes evaluation/cache/status state even without `--promote`**. Do not use it for read-only inspection. After the concrete scientific review passes and explicit user approval names the exact artifact and markets, the existing promotion action is:

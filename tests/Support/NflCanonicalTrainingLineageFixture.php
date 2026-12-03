@@ -45,7 +45,8 @@ trait NflCanonicalTrainingLineageFixture
             ...array_keys(get_object_vars($schema->features)), ...array_values(get_object_vars($schema->targets))]));
         $file = fopen($this->root.'/dataset/training-data.csv', 'xb');
         fputcsv($file, $header, ',', '"', '');
-        foreach ([2024, 2025] as $index => $season) {
+        $fixtureSeasons = $this->lineageFixtureSeasons ?? [2024, 2025];
+        foreach ($fixtureSeasons as $index => $season) {
             $row = array_fill_keys($header, 0);
             $row = [...$row, 'snapshot_run_id' => (string) Str::uuid(), 'model_run_id' => $this->training->id,
                 'config_hash' => $configHash, 'code_version' => 'synthetic', 'game_id' => $index + 11,
@@ -75,7 +76,7 @@ trait NflCanonicalTrainingLineageFixture
             'ordered_feature_hash' => '2663220a04300e742f7cc9e01e1af20556d3e78eeddbbb92bcf1429d01455dde',
             'dataset_hash' => $this->artifact->dataset_hash,
             'artifacts' => ['feature_schema.json' => ['bytes' => strlen($schemaBytes), 'sha256' => hash('sha256', $schemaBytes)]],
-            'deployment_refit' => ['row_count' => 2, 'seasons' => [2024, 2025], 'rows_by_season' => (object) ['2024' => 1, '2025' => 1]],
+            'deployment_refit' => ['row_count' => count($fixtureSeasons), 'seasons' => $fixtureSeasons, 'rows_by_season' => (object) array_fill_keys($fixtureSeasons, 1)],
         ];
         file_put_contents($this->root.'/run/manifest.json', json_encode($manifest, JSON_THROW_ON_ERROR));
         // Inert materialization/extraction seams isolate SQL/transport coordination; no native model execution is claimed.

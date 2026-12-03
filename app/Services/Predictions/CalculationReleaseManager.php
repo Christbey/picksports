@@ -8,6 +8,7 @@ use App\Models\DatasetExportManifest;
 use App\Models\FeatureSchema;
 use App\Services\CFB\Elo\CfbEloRuntimeConfiguration;
 use App\Services\CFB\Predictions\CfbReleaseApprovalPolicy;
+use App\Services\NFL\Predictions\NflTabularReleaseReadiness;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
@@ -99,6 +100,11 @@ class CalculationReleaseManager
 
             if (blank($release->code_revision) || blank($release->input_schema_version)) {
                 throw new PredictionLifecycleException('Calculation releases require code and input-schema versions.');
+            }
+
+            // A source/report assessment is not serialized publication/activation authority.
+            if (NflTabularReleaseReadiness::marked($release)) {
+                throw new PredictionLifecycleException('NFL tabular approval requires bound activation and publication authority; readiness assessment is not approval.');
             }
 
             $cfbPolicy = app(CfbReleaseApprovalPolicy::class);

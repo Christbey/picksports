@@ -180,6 +180,7 @@ final class NflTabularReleaseRegistrar
         }
         $sources = [$baseline, $training, $artifact, $schema, $dataset];
         $plan = ['version' => self::VERSION, 'identity' => $identity, 'definition' => $definition,
+            'lineage' => array_intersect_key($inspection['plan'], array_flip(['dataset_sha256', 'rows', 'seasons', 'source_identifier_digest'])),
             'components' => $specifications, 'source_fingerprint' => $this->hashes->hash(array_map(fn ($row) => $row->getRawOriginal(), $sources)),
             'lineage_plan_sha256' => $inspection['plan_sha256'], 'database_target' => [$connection->getDriverName(), $connection->getDatabaseName(), $target['prefix']]];
         $state = compact('target', 'checks', 'sources', 'identity', 'definition', 'specifications', 'existing');

@@ -702,6 +702,13 @@ jobs:
               tests/Integration/SQLite/NBA/TotalSampleReliabilityTest.php
               tests/Integration/SQLite/NFL/NflBaselineIntegrityFixTest.php
               tests/Integration/SQLite/NFL/NflCanonicalMarketLifecycleTest.php
+              tests/Integration/SQLite/NFL/NflPregameReleaseAuthorityTest.php
+              tests/Integration/SQLite/NFL/NflPublicationSourceAdmissionTest.php
+              tests/Integration/SQLite/NFL/NflSelectedForecastConsumersTest.php
+              tests/Integration/SQLite/NFL/NflTabularInferencePreparationTest.php
+              tests/Integration/SQLite/NFL/NflTabularReleaseOperatorTest.php
+              tests/Integration/SQLite/NFL/NflTabularReleaseReadinessTest.php
+              tests/Integration/SQLite/NFL/NflTabularReleaseRegistrationTest.php
               tests/Integration/SQLite/NflNullableClockFirstAdmissionCompatibilityTest.php
               tests/Integration/SQLite/NflNumericBundleExtractionCleanupTest.php
               tests/Integration/SQLite/NflNumericBundleTest.php

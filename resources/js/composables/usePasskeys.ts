@@ -129,13 +129,14 @@ function requestHeaders(): HeadersInit {
     const headers: Record<string, string> = {
         Accept: 'application/json',
         'Content-Type': 'application/json',
-        'X-CSRF-TOKEN': csrfToken(),
         'X-Requested-With': 'XMLHttpRequest',
     };
 
     const xsrf = xsrfCookieToken();
     if (xsrf) {
         headers['X-XSRF-TOKEN'] = xsrf;
+    } else {
+        headers['X-CSRF-TOKEN'] = csrfToken();
     }
 
     return headers;

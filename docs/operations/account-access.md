@@ -2,6 +2,14 @@
 
 Source contract reviewed November 25, 2026. This guide describes the readiness candidate, not a claim that production runs it. Use [production access](production-access.md) for host/deployment authorization and [database access](database-access.md) for connection procedures. No mail, billing, account reconciliation or production mutations are authorized merely by reading this runbook.
 
+## Passkey availability and session recovery
+
+`PASSKEYS_ENABLED` controls web registration and authentication, and API passkey authentication. When false, options and verification endpoints return 404. The example environment intentionally leaves passkeys off; enabling the feature requires setting `PASSKEYS_ENABLED=true` in the target environment and deploying through the [production release workflow](production-access.md#deployment-boundaries) so every instance receives the updated cached configuration.
+
+For same-origin browser requests, use the current `XSRF-TOKEN` cookie as `X-XSRF-TOKEN`. Use the page's CSRF meta token as `X-CSRF-TOKEN` only when the cookie is absent. Laravel prioritizes `X-CSRF-TOKEN`, so sending both can prevent recovery after a session changes. On a 419 response the passkey client refreshes the CSRF cookie and retries once.
+
+After release, verify the effective feature flag and request authentication options from the canonical HTTPS domain with a fresh session. Then verify enrollment and sign-in with a browser authenticator. Keep `PASSKEYS_RP_ID` and `PASSKEYS_ORIGIN` consistent with the intended domain; empty values derive from the current request. Do not reset existing credentials or loosen origin/signature checks to recover availability.
+
 ## Email verification rollout and recovery
 
 `User` implements Laravel's `MustVerifyEmail` contract. Fortify already enables email verification; the contract makes its registration notification listener and explicitly `verified` middleware effective. New registrations receive the verification notification. Existing accounts with `email_verified_at = null` must complete verification when opening a protected web route. An authenticated HTML request is redirected to the verification notice; a JSON request to the same protected route is denied with 403.

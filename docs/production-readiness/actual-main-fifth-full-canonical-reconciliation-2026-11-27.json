@@ -1,0 +1,129 @@
+{
+  "schema": "failure-aware-full5-identity-reconciliation-v1",
+  "observed_at_utc": "2026-11-27T15:19:19.236725+00:00",
+  "identity_reconciliation_passed": true,
+  "checkpoint_passed": false,
+  "full_planned": 9556,
+  "exact_disjoint_plan_union": true,
+  "every_canonical_identity_outcome_and_finished_once": true,
+  "canonical_outcomes": {
+    "passed": 9555,
+    "unsuccessful": 1
+  },
+  "junit_cases": 9556,
+  "junit_outcomes": {
+    "passed": 9555,
+    "failure": 1,
+    "error": 0,
+    "skipped": 0
+  },
+  "assertions": 61712,
+  "shards": [
+    {
+      "shard": 1,
+      "planned": 2057,
+      "canonical_outcomes": {
+        "passed": 2057
+      },
+      "finished": 2057,
+      "junit_cases": 2057,
+      "junit_outcomes": {
+        "passed": 2057
+      }
+    },
+    {
+      "shard": 2,
+      "planned": 2383,
+      "canonical_outcomes": {
+        "passed": 2383
+      },
+      "finished": 2383,
+      "junit_cases": 2383,
+      "junit_outcomes": {
+        "passed": 2383
+      }
+    },
+    {
+      "shard": 3,
+      "planned": 2233,
+      "canonical_outcomes": {
+        "passed": 2233
+      },
+      "finished": 2233,
+      "junit_cases": 2233,
+      "junit_outcomes": {
+        "passed": 2233
+      }
+    },
+    {
+      "shard": 4,
+      "planned": 2879,
+      "canonical_outcomes": {
+        "passed": 2878,
+        "unsuccessful": 1
+      },
+      "finished": 2879,
+      "junit_cases": 2879,
+      "junit_outcomes": {
+        "passed": 2878,
+        "failure": 1
+      }
+    },
+    {
+      "shard": 5,
+      "planned": 4,
+      "canonical_outcomes": {
+        "passed": 4
+      },
+      "finished": 4,
+      "junit_cases": 4,
+      "junit_outcomes": {
+        "passed": 4
+      }
+    }
+  ],
+  "failed_canonical_ids": [
+    "P\\Tests\\Feature\\Sports\\LegacyPregameRetirementTest::__pest_evaluable_it_records_native_shadow_lineage_idempotently_and_keeps_unvalidated_native_shadow_decisions_on_hold"
+  ],
+  "junit_failure_cases": [
+    {
+      "shard": 4,
+      "class": "Tests\\Feature\\Sports\\LegacyPregameRetirementTest",
+      "junit_name": "it records native shadow lineage idempotently and keeps unvalidated native shadow decisions on hold",
+      "file": "tests/Feature/Sports/LegacyPregameRetirementTest.php::it records native shadow lineage idempotently and keeps unvalidated native shadow decisions on hold",
+      "outcome": "failure",
+      "assertions": 2,
+      "detail": "it records native shadow lineage idempotently and keeps unvalidated native shadow decisions on holdFailed asserting that 0 is identical to 3.\nat tests/Feature/Sports/LegacyPregameRetirementTest.php:117"
+    }
+  ],
+  "mapping_limit": "Canonical IDs are exact discovery/event identities. JUnit unique class/name identities, per-shard class counts and unsuccessful-class counts are checked independently; no arbitrary TestDox name is reverse-inferred. Sole failure pairs by uniquely matching failing class/outcome only.",
+  "strict_verifier": "Unmodified frozen verifier hash matches captured source; its failed/unsuccessful rejection and accepted=false finalgate remain unchanged, not bypassed or relabeled.",
+  "strict_verifier_sha256": "1a3eb7508a29cd54027664d64d84c7f0d684f0c9d96a6acbb674628e62d04207",
+  "canonical_outcomes_file": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/ops-full5-canonical-outcomes.json",
+  "canonical_outcomes_sha256": "c71db0a5d1b307cf76708cf188950738913e79a71dd9b965d3bd0f2f58275f9c",
+  "source_manifest_sha256": "a30f1bdf9a72d6434503604c4ac9c259804f4c39920316d3f51844e40b8f762e",
+  "raw_outcome_receipt_sha256": "3ae9862f0b3fa0d5e62ca69b4468e0c558ddf44f28dbed3c4784820000f13ace",
+  "raw_final_gate_sha256": "0cb6f51d5fce2e1c49504ce56b4a2b34b9fdf83f11d6c611b7826d0343c22d16",
+  "evidence": {
+    "full.xml": "7eba8dd9f6be430252f8e70d668f44ca45e377a69af6c7b3660a4782aaa70d22",
+    "pre-execution-plan.json": "81703f5d03e0ab7498c6cc0f36249f8a18bc2e34780fd28e52adcad8d5ff3e3a",
+    "strict-verifier.log": "4eb2313e0a7eda465f6e7c43c9db994a941fec98341bd1becf44b4b825015737",
+    "planned-1.xml": "397a70373c7f11bc7b2dae96fe2d4e790c646612dcd54439e68fc037b828ade4",
+    "events-1.jsonl": "fe4f6baa68c283f76d1d2d3fd5ae1e726c003919b29b5bfc67ad73963ec57f98",
+    "junit-1.xml": "73c5b162fb1bd34ae7285d9954db07b69eb84b9da9b1691f669cc8d9dae2350e",
+    "planned-2.xml": "8dbb4ac2e7e802afde3e828a19a9584b6dd30e3880217d31878b870d91cda761",
+    "events-2.jsonl": "5e952701953257bbde26c9ea9d66086c0a08cb47f9d584555ea1c910330e36ba",
+    "junit-2.xml": "1d5ce643a6df34a961ef553b4fb8653eb27ea9429d4c923b2c8b41c0fd6aae3f",
+    "planned-3.xml": "5f6706b6c78d592481766f8ef21e1bf78babb6c33608322ea202572bcb9bd9ae",
+    "events-3.jsonl": "166dfe3fb080c020d2f08b07f2f3ff5b84ce51fa9448f4726033863b784ac8e4",
+    "junit-3.xml": "057eb98f8f081a197ecf160e960e18e52670d7e6ae39f121528c22940175d1ca",
+    "planned-4.xml": "45ebfad6f2c8e47c66217fea60704244f69a8f02f8683e34cbfac270c7dcce60",
+    "events-4.jsonl": "3fdc4a43e8df98feb0a6a349b07660faaa6964cb98f1cf57574a0b0bf889269d",
+    "junit-4.xml": "273b72784798ddbe9ade0b20f69767b5fdbb07ef4d429437962d1b3c0344e626",
+    "planned-5.xml": "c3313c1fc8f890a4775c3bb301c8cb12e204675ae02130e71c6d9d48747141bc",
+    "events-5.jsonl": "6cb4d0a907f40fb3e20631a2a681e5a8b8630d09cea2d3198d72fecdf43f873f",
+    "junit-5.xml": "ecdb8250bf38b4e33f1e779ce7ff749c92d164ca369ce5436b853ab560e758da"
+  },
+  "review_script_sha256": "7a00a7b8deed7e6b9cfbba945c4c34e51188185f7183880a09da53bfdd990483",
+  "limits": "Read-only Python/XML/JSON evidence reconciliation only, no test/application/native execution or source/dependency mutation. Does not certify runtime repair, hosted CI, production or release."
+}

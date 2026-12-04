@@ -1,0 +1,6 @@
+path,sha256,status,review_scope
+app/Services/Sports/Elo/MlbEloSelectedHistories.php,9013b9ec397bc78988a6950b482df0060c17a4aa894583f8bddcd125bd435798,reviewed,Typed selected-history integration/new contract review; local18/53 + shared compatibility115/453; native pending; producers remain disabled
+app/Services/Sports/Elo/EloDependencyGraph.php,5561a15c7f388da2f50df4e07b85d731178f0a452024036b39e711209e6295ff,reviewed,Typed selected-history integration/new contract review; local18/53 + shared compatibility115/453; native pending; producers remain disabled
+app/Services/Sports/Elo/EloSourceContext.php,dffeca6831fb31ac0af95dbe1156c164e079e9085ebb9e619aafeca7e4029c22,reviewed,Typed selected-history integration/new contract review; local18/53 + shared compatibility115/453; native pending; producers remain disabled
+tests/Feature/Sports/MlbSelectedEloHistoryTest.php,609691d5c58e1d8b06152f378dc621874f42b29a2068c7979e7db1dae5bd187e,reviewed,Typed selected-history integration/new contract review; local18/53 + shared compatibility115/453; native pending; producers remain disabled
+tests/Unit/MlbEloSelectedHistoriesTest.php,51948d55b2dfe32304d7e6abe4d258ffea092465e70c664bbd7c314f3c37bfb5,reviewed,Typed selected-history integration/new contract review; local18/53 + shared compatibility115/453; native pending; producers remain disabled

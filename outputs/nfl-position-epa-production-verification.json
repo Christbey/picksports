@@ -1,0 +1,27 @@
+{
+  "queried_at": "2026-10-25T21:20:57-05:00",
+  "source_hashes": {
+    "app/Console/Commands/NFL/PropProbabilityExperimentCommand.php": "4a4b4b6777a23c631446b99c4997d557076f4a266892bfe53f54ceda3b83774f",
+    "app/Models/PredictionFeatureSnapshot.php": "944cf742e6ce8dffab2fd7a80864e65d2c1202933a03cd495e63b351732cb38a",
+    "app/Services/BettingRecommendations/NflPropMatchupAdjustment.php": "d82f708197562b8ddbfc7afea5bf7bc87543396c83fd265f059b3ffa0782fa58",
+    "app/Services/NFL/Matchups/NflMatchupSignalService.php": "3a48084aa9adf34b3cbe5aac5a840128a22254bcd4d9d0848aea12c7cb5c926d",
+    "app/Services/NFL/Matchups/NflPositionEpaMatchups.php": "6c5a4fb0b3016867d32fb971c76027c37ce2f723c915d4ee5d15daf59218e74f",
+    "app/Services/NFL/NflPropProbabilityExperiment.php": "7b6011b2e8a49433c120afd919f469ff2bc809c6f727bc0ac8085f0c79062065",
+    "app/Services/NFL/PlayerPositionGradeService.php": "dae2d4d3bc567269928ae33d737a535a0ab94f6aa202ddb3809696355b649454",
+    "config/nfl.php": "fd0d37e8aa9fd71b5891101dfd4b2f7da5f94f36616937ee8fb330cc61a53f6c",
+    "resources/js/components/game-page/NflMatchupCatalog.vue": "debf5b3cbd5149847877a620d1680b38bb572832958486b63b8e9205f79463ad",
+    "resources/js/components/game-page/NflPositionEpaMatchups.vue": "47b643225999162f310513db8c8510e4e8ffbf486ae04ecb9121d97b6f09e329",
+    "resources/js/lib/nflMatchupSignals.ts": "d8c8ddffe3be2c756c4c52d4f5ef39a72612c8c9506b204af2d087ef3d52d10c",
+    "routes/console.php": "b56117fdb9bdbb0687523e27b01c629a00ddebd83e199d7775f95469b6e46a3c",
+    "app/Services/BettingRecommendations/PlayerPropAnalyzer.php": "446399a3b56300405f8badd43489164f9be187ffdaa24f33a55a020dfae49a8f"
+  },
+  "published_prop_model": "nfl-player-prop-v4-integrity",
+  "collector_enabled": true,
+  "position_epa_version": "nfl-position-epa-v1",
+  "position_epa_directions": 2,
+  "grade_basis": "current_season_completed_regular_season_only",
+  "prior_season_fallback": false,
+  "assets": [
+    "NflMarketHistory.vue_vue_type_script_setup_true_lang-CiL-g0E2.js"
+  ]
+}

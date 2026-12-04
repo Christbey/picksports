@@ -1,0 +1,13 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/nfl-market-cohort-private-proof-20261128.tar.gz",
+  "sha256": "d43072f088f4b14846d99fa0f6f52eac30809c044e9abbfcf4cf048d356c48e5",
+  "bytes": 54702,
+  "entries": 51,
+  "all_members_readback": true,
+  "sources_unchanged": true,
+  "adopted_two_postimages_unchanged": true,
+  "both_indexes_unchanged_sha256": "0a24dd331b3f2f056830376bdb371445dcc7ef2ef760499c5dfba954fe66c621",
+  "adoption_sha256": "ceb7db67faf175d107fb8cddf77cf11ab1a85459162b7de3d47344a679779aea",
+  "mode": "0600",
+  "scope": "Scoped no-fit proof, not complete Python suite/Linux/release/performance certification."
+}

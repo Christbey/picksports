@@ -1,0 +1,8 @@
+{
+  "status": "ROOT_INDEPENDENT_STREAM_READBACK_PASS",
+  "archive_sha256": "1fb22c2cf896ec9a5a2bfc586b11f3115d99f399e93c989730015956969573e9",
+  "members": 102,
+  "literal_payloads": 101,
+  "no_extraction": true,
+  "scope": "Scoped calibration110 proof only; failed fixture/temporary PHAR/style epochs retained. No environment bodies/vendor/Git/runtime archives. Literal payload barriers, not entire tree."
+}

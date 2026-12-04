@@ -1,0 +1,17 @@
+{
+  "files": 40,
+  "lines": 3851,
+  "coverage_sha256": "74e8dbdce65f5c02b20a9472fb6a28b063d5636baebc7928d5193526f153d601",
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "decision": "COMPLETE_SOURCE_REVIEW_NO_NEW_ESTABLISHED_DEFECT",
+  "qualification_questions": [
+    "TeamRosterCard player.name and numeric-zero jersey truthiness require exact owning caller/serialized DTO reproduction; not inferred from type alone.",
+    "Typed numeric comparison and schema event status are not runtime malformed payload or source freshness certification."
+  ],
+  "limits": [
+    "No tests/browser/provider/native/application mutation.",
+    "Current matching complete CSV receipts excluded at initial component selection; explicit owner-reviewed prior files are not counted as novel discoveries.",
+    "Truncated initial middle-file output was followed by full TopPerformers reread before complete credit.",
+    "Imports/consumers outside these40 not automatically full-read credited."
+  ]
+}

@@ -47,6 +47,7 @@ class CanonicalSportPredictionResource extends JsonResource
         return [
             'id' => $prediction->public_id,
             'sport' => $prediction->sport,
+            'spread_convention' => 'home_handicap',
             'game_id' => $game?->getKey(),
             'sport_event_id' => $prediction->sportEvent?->public_id,
             'revision' => $prediction->revision,
@@ -176,7 +177,7 @@ class CanonicalSportPredictionResource extends JsonResource
             return null;
         }
 
-        $dateTime = GameDateTimePresenter::forSport($this->context->slug, $game->game_date, $game->game_time);
+        $dateTime = GameDateTimePresenter::forGame($this->context->slug, $game);
 
         return [
             'id' => $game->getKey(),
@@ -188,6 +189,10 @@ class CanonicalSportPredictionResource extends JsonResource
             'short_name' => $game->short_name,
             'game_date' => $dateTime['game_date'],
             'game_time' => $dateTime['game_time'],
+            'starts_at' => GameDateTimePresenter::startsAtForGame($this->context->slug, $game),
+            'kickoff_at' => $this->context->slug === 'nfl'
+                ? GameDateTimePresenter::startsAtForGame('nfl', $game)
+                : null,
             'status' => $game->status,
             'home_score' => $game->home_score,
             'away_score' => $game->away_score,

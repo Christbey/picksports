@@ -9,6 +9,7 @@ use App\Services\CollegeFootballData\CollegeFootballDataService;
 use App\Support\CfbSeasonAffiliationResolver;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
+use Throwable;
 
 class ImportFpiRatingsCommand extends Command
 {
@@ -38,6 +39,39 @@ class ImportFpiRatingsCommand extends Command
             return ($this->option('require-data') || $this->option('require-complete')) ? self::FAILURE : self::SUCCESS;
         }
 
+        // Fetching is deliberately outside the transaction. Rejected required batches must not
+        // retain either rating writes or identity bindings inferred during local resolution.
+        $connection = (new FpiRating)->getConnection();
+        $initialLevel = $connection->transactionLevel();
+        $connection->beginTransaction();
+        try {
+            $result = $this->applyRows($rows, $season, $week, $seasonAffiliationResolver);
+            if ($result !== self::SUCCESS) {
+                $connection->rollBack($initialLevel);
+                $this->warn('FPI batch rejected; local changes rolled back.');
+
+                return $result;
+            }
+            $connection->commit();
+        } catch (Throwable $exception) {
+            if ($connection->transactionLevel() > $initialLevel) {
+                $connection->rollBack($initialLevel);
+            }
+            throw $exception;
+        }
+
+        if ($this->option('recalculate-metrics')) {
+            $this->newLine();
+
+            return $this->call('cfb:calculate-team-metrics', ['--season' => $season]);
+        }
+
+        return self::SUCCESS;
+    }
+
+    /** @param array<int, array<string, mixed>> $rows */
+    private function applyRows(array $rows, int $season, int $week, CfbSeasonAffiliationResolver $seasonAffiliationResolver): int
+    {
         $teams = Team::query()->get();
         $fbsTeams = $teams->filter(fn (Team $team): bool => $seasonAffiliationResolver->isFbs($team, $season))->values();
         $teamByCfbdId = $fbsTeams
@@ -90,7 +124,7 @@ class ImportFpiRatingsCommand extends Command
             }
         }
 
-        $this->info("Matched {$matched} rows. Created {$created}, updated {$updated}, skipped {$skipped}.");
+        $this->info("Matched {$matched} rows. Proposed creates {$created}, updates {$updated}, skipped {$skipped}.");
 
         if ($this->option('require-data') && $usable === 0) {
             $this->error('No usable FPI ratings imported.');
@@ -106,12 +140,6 @@ class ImportFpiRatingsCommand extends Command
                 ($missing->pluck('school')->implode(', ') ?: 'unmatched or unusable provider rows'));
 
             return self::FAILURE;
-        }
-
-        if ($this->option('recalculate-metrics')) {
-            $this->newLine();
-
-            return $this->call('cfb:calculate-team-metrics', ['--season' => $season]);
         }
 
         return self::SUCCESS;
@@ -153,7 +181,7 @@ class ImportFpiRatingsCommand extends Command
         $index = [];
         $rowsByCfbdId = [];
 
-        foreach (CfbdTeamMapping::query()->get() as $mapping) {
+        foreach (CfbdTeamMapping::query()->whereIn('sport', ['cfb', 'americanfootball_ncaaf'])->get() as $mapping) {
             $rowsByCfbdId[(int) $mapping->cfbd_team_id] = $mapping;
 
             foreach (array_filter([

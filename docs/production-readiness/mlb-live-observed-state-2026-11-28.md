@@ -1,0 +1,5 @@
+# MLB observed live state - private adoption
+
+Live projection requires both observed nonnegative integer scores, a positive observed inning and a supported Top/Bottom/Bot state. Missing or malformed current input withholds and clears the current projection while preserving historical snapshots. Supported ordinal labels are normalized locally for existing projection methods; raw stored labels and all downstream formulas remain unchanged.
+
+Expanded portable22 showed 18 related failures and 4 positives, then 22/277; the owning historical 53/491 passed. Candidate 108 with new dependencies passed native 55/531 and strict verifier 0, covering the 53 owning cases plus 2 private carrier checks. The initial native schema10 assumption was refuted: the existing 384-migration schema already has VARCHAR50. That run stopped at setup with 2 failures, not a capacity defect; no migration was added. Private capacity diagnostics are not shipped or part of default SQLite discovery. No current whole-release or production/provider/concurrency/model approval claim.

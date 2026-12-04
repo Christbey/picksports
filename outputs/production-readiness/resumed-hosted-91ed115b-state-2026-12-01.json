@@ -1,0 +1,266 @@
+{
+  "preparation": "/private/tmp/root-cfb-resumed157-PREP/ci-balance-successor-preparation.json",
+  "sha256": "d4c0ac6710644426772a18eb9de31c422757a3a2d79ee38ca4a3d345fbc1764d",
+  "work": "/private/tmp/psb-epvee9m6/w",
+  "status": "HOSTED_FULLY_RECONCILED_INDEPENDENT_AND_OPERATIONAL_ACCEPTANCE_OPEN",
+  "pushed": false,
+  "metadata_validated": false,
+  "metadata_execution": {
+    "status": "COMPLETE_EXACT_UNCHANGED_IDENTITIES_NOT_BODY_PASS",
+    "proof": "/private/tmp/root-cfb-resumed157-PREP/ci-balance-metadata-reconciliation.json",
+    "sha256": "cceabcda521195b1302012aad897a0885ff6c4891adb5d4ea364b895a9e73696"
+  },
+  "affected_local_execution": {
+    "status": "BOTH_AFFECTED_RUNS_TERMINAL_RECONCILED_NOT_WHOLE_HOSTED_ACCEPTANCE",
+    "portable_binding": "/private/tmp/root-cfb-resumed157-PREP/ci-balance-portable-affected-binding.json",
+    "native_binding": "/private/tmp/root-cfb-resumed157-PREP/ci-balance-native-affected-binding.json",
+    "planned_portable": 1142,
+    "planned_native": 153,
+    "limits": "Live runs; completed-scope receipt counts provisional until independent exact-ID/source/cleanup reconciliation. No whole-suite credit.",
+    "last_observed_utc": "2026-12-01T06:44:04.946696+00:00",
+    "native_completed_scopes_provisional": [
+      {
+        "plan": 14,
+        "expected": 1,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_sha256": "1bc825903b3b7a06b84fa47c3eaa59c24da51bf8e2ef8cb80974b662b6f0b576",
+        "executed": 1,
+        "assertions": 4,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 5,
+        "expected": 27,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_sha256": "81a38069a30564e7c06255ae65b20f8d21a3de41d625f46414e3303534ea7360",
+        "executed": 27,
+        "assertions": 270,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 6,
+        "expected": 44,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_sha256": "7fc58028a45036ade582287b666c15dabd9dd50024b6f98da83c2fefede70ddf",
+        "executed": 44,
+        "assertions": 514,
+        "unsuccessful": 0
+      }
+    ],
+    "native_current_plan": 13,
+    "portable_completed_scopes_provisional": [
+      {
+        "plan": 5,
+        "expected": 404,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "23a640caafbfeb8f44d2b19c835fdea81707813446a3de7d2cd44746a5345f20",
+        "limits": "1536M",
+        "executed": 404,
+        "assertions": 2710,
+        "unsuccessful": 0
+      }
+    ],
+    "portable_current_plan": 8,
+    "live_handle_verification": "Same tool sessions18612 and2829 repolled successfully; neither terminal. No restart.",
+    "native_status": "TERMINAL_RECONCILED_153_CASES_1850_ASSERTIONS_ZERO_UNSUCCESSFUL",
+    "native_handle_terminal": 2829,
+    "native_proof": {
+      "path": "/private/tmp/root-cfb-resumed157-PREP/ci-balance-native-affected-reconciliation.json",
+      "sha256": "636a818e815efe84f67f92519776e8c21d60deedbbde510f5103734093ea7656"
+    },
+    "native_archive": {
+      "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-ci-balance-native-dyadksxo",
+      "manifest_sha256": "c4e039691c02139c8880341810180a0d826dfd6de736ef8c6ab5137f17b904b9",
+      "files": 44,
+      "cases": 153,
+      "assertions": 1850
+    },
+    "native_data_cleanup": {
+      "status": "REMOVED_ONLY_OWNED_TERMINAL_DISPOSABLE_DATADIR",
+      "path": "/private/tmp/psbn-8cxdqlxu/native-affected-attempt1/data",
+      "fresh_groups_actual_ESRCH": [
+        54354,
+        53488,
+        53909,
+        53522,
+        53490,
+        53491,
+        53489
+      ],
+      "archive": {
+        "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-ci-balance-native-dyadksxo",
+        "manifest_sha256": "c4e039691c02139c8880341810180a0d826dfd6de736ef8c6ab5137f17b904b9",
+        "files": 44,
+        "cases": 153,
+        "assertions": 1850
+      },
+      "limits": "No production or shared database touched; source and evidence retained."
+    },
+    "portable_handle_terminal": 18612,
+    "portable_status": "TERMINAL_RECONCILED_1142_CASES_7623_ASSERTIONS_ZERO_UNSUCCESSFUL",
+    "portable_proof": {
+      "path": "/private/tmp/root-cfb-resumed157-PREP/ci-balance-portable-affected-reconciliation.json",
+      "sha256": "1173c57d37067116c15bfb72b2e28e96bd1e2a2ae172b44722440c99a7f4103a"
+    },
+    "portable_archive": {
+      "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-ci-balance-portable-gehnzum0",
+      "manifest_sha256": "d5df0c6bf2dcccaee9008a479966786723f7c8cb17a72c575be7481b3f8a178c",
+      "files": 32,
+      "cases": 1142,
+      "assertions": 7623
+    }
+  },
+  "metadata_archive": {
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-ci-balance-metadata-6d22124h",
+    "manifest_sha256": "f8f89461cde861ce209e78243f20d05067daafe13c42614dc3c873bdb32130b4",
+    "files": 133
+  },
+  "primary_workflow_review": "/private/tmp/root-cfb-resumed157-PREP/ci-balance-workflow-primary-review.json",
+  "release_decision_packet": "outputs/production-readiness/resumed-release-decision-91ed115b-2026-12-01.json",
+  "local_commit": {
+    "status": "LOCAL_SUCCESSOR_COMMITTED_NOT_PUSHED_NOT_HOSTED_ACCEPTED",
+    "commit": "91ed115bb2eec8426edfbf028f3088620c24d6e0",
+    "tree": "d093863404a5f8a1db935bd63eacdc196ae2fa8b",
+    "parent": "cdf5c7972de42f47abaf76bcc4e024d3bb9457a1",
+    "work": "/private/tmp/psb-epvee9m6/w",
+    "source_paths": 5366,
+    "source_bytes": 32714654,
+    "review_freeze_sha256": "c3b7a401d3ded4bfd251606656d42a712928fd783a34642871d58ae0fc6dff9e",
+    "changed_paths": [
+      ".github/workflows/tests.yml",
+      "docs/production-readiness/continuing-remediation-2026-11-29.md",
+      "docs/production-readiness/scope-of-work.md"
+    ]
+  },
+  "source_readback": "/private/tmp/root-cfb-resumed157-PREP/ci-balance-commit-source-readback.json",
+  "hosted": {
+    "observed_utc": "2026-12-01T06:59:44.283659+00:00",
+    "expected_head": "91ed115bb2eec8426edfbf028f3088620c24d6e0",
+    "pr": {
+      "baseRefOid": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+      "headRefName": "codex/production-readiness-final-pass-20261128",
+      "headRefOid": "91ed115bb2eec8426edfbf028f3088620c24d6e0",
+      "state": "OPEN",
+      "url": "https://github.com/Christbey/picksports/pull/198"
+    },
+    "runs": [
+      {
+        "conclusion": "",
+        "createdAt": "2026-12-01T06:59:33Z",
+        "databaseId": 46594748599,
+        "event": "pull_request",
+        "headSha": "91ed115bb2eec8426edfbf028f3088620c24d6e0",
+        "status": "in_progress",
+        "url": "https://github.com/Christbey/picksports/actions/runs/46594748599",
+        "workflowName": "SDK Contracts"
+      },
+      {
+        "conclusion": "",
+        "createdAt": "2026-12-01T06:59:33Z",
+        "databaseId": 46594748868,
+        "event": "pull_request",
+        "headSha": "91ed115bb2eec8426edfbf028f3088620c24d6e0",
+        "status": "queued",
+        "url": "https://github.com/Christbey/picksports/actions/runs/46594748868",
+        "workflowName": "tests"
+      },
+      {
+        "conclusion": "",
+        "createdAt": "2026-12-01T06:59:33Z",
+        "databaseId": 46594748635,
+        "event": "pull_request",
+        "headSha": "91ed115bb2eec8426edfbf028f3088620c24d6e0",
+        "status": "in_progress",
+        "url": "https://github.com/Christbey/picksports/actions/runs/46594748635",
+        "workflowName": "quality"
+      }
+    ],
+    "push": "Normal SSH fast-forward fromCDF to91ed; no force/merge/deploy."
+  },
+  "next_action": "Audit all original25 work packages against exact current evidence; independent reviewer choice and owner RPO/RTO/SLO decisions remain pending. Do not create staging, merge, deploy, activate writers or mutate production.",
+  "commit_archive": {
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-ci-balance-commit-78warqss",
+    "manifest_sha256": "fc13a38f3b91496ec8fa2d8128ae8cf612474542060ecab598c3dbd3591d22e8",
+    "files": 13,
+    "commit": "91ed115bb2eec8426edfbf028f3088620c24d6e0"
+  },
+  "expected_tested_merge": {
+    "status": "EXPECTED_PR_MERGE_TREE_MATCHES_SUCCESSOR_ACTUAL_CHECKOUT_LOGS_STILL_REQUIRED",
+    "merge": "ca709421e50921a3a2714e043bc08f8281e16241",
+    "parents": [
+      "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+      "91ed115bb2eec8426edfbf028f3088620c24d6e0"
+    ],
+    "tree": "d093863404a5f8a1db935bd63eacdc196ae2fa8b"
+  },
+  "independent_review_packet": "outputs/production-readiness/resumed-independent-review-91ed115b.json",
+  "sdk_terminal_archive": {
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-91ed-sdk-terminal-9ms31puu",
+    "manifest_sha256": "f21da3479e3d39c442b9ed8673876c6916ed48baede9971d6d3a9264bea4af67",
+    "files": 11,
+    "proof": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/sdk-terminal/source-terminal-reconciliation.json",
+    "proof_sha256": "3e3945b435b09b1f110ddfb097c0e8fdc3fcda00fcd64b970175d22ff3998e17"
+  },
+  "quality_terminal_archive": {
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-91ed-quality-terminal-xstjcvuq",
+    "manifest_sha256": "17d4eb9e73d0d1a5bc1b7c205b8e674ced72513173755876c6205c22008bef2f",
+    "files": 9,
+    "proof": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/quality-terminal/source-terminal-reconciliation.json",
+    "proof_sha256": "42ddfc8f861d10c88bf72ce6af03102b34955613404e83d013cf4ba375504a3a"
+  },
+  "core_latest_view": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/46594748868-current-view.json",
+  "supplemental_terminal_archive": {
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-91ed-supplemental-terminal-5pfneq87",
+    "manifest_sha256": "5d2ecd4e44548dad7b075ff7a1595656aa0ea226abf2e1ac203b8812748a42c9",
+    "files": 27,
+    "proof": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/supplemental-terminal/source-terminal-reconciliation.json",
+    "proof_sha256": "7dc5ed492827fd806ffb75681c8e1a6be736dcab04163657c3d0b4697d36dbeb"
+  },
+  "core_last_observed_counts": {
+    "completed/success": 32
+  },
+  "terminal_preparation": {
+    "collection": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/core-terminal/prepare-terminal-collection.py",
+    "cases": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/core-terminal/reconcile-complete-epoch.py",
+    "raw_source": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/core-terminal/reconcile-raw-source.py",
+    "status": "EXECUTED_COMPLETE_AND_ARCHIVED"
+  },
+  "core_terminal": {
+    "status": "ALL32_HOSTED_JOBS_SUCCESS_FULL11_14_CASE_UNIONS_RECONCILED_NOT_PRODUCTION_ACCEPTANCE",
+    "head": "91ed115bb2eec8426edfbf028f3088620c24d6e0",
+    "tree": "d093863404a5f8a1db935bd63eacdc196ae2fa8b",
+    "checkout": "ca709421e50921a3a2714e043bc08f8281e16241",
+    "portable": {
+      "tests": 11207,
+      "assertions": 76257,
+      "unsuccessful": 0,
+      "unexecuted": 0
+    },
+    "native": {
+      "tests": 2413,
+      "assertions": 15800,
+      "unsuccessful": 0,
+      "unexecuted": 0
+    },
+    "case_proof": {
+      "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/core-terminal/complete-epoch-case-reconciliation.json",
+      "sha256": "cf4f62f03e3f90c6896c801afb411b268fc62104e73bfdab55f2ddbfd104f1e0"
+    },
+    "raw_source_proof": {
+      "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/core-terminal/raw-source-terminal-reconciliation.json",
+      "sha256": "91760853b3668012c3adc3d2b23684a35805cbe9ca6ab216ed814a921fe0e262"
+    },
+    "archive": {
+      "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-91ed-core-terminal-rpxh_4q0",
+      "manifest_sha256": "adf5c09b3bdf7aba5400a7a4e6e3dc0c12cac8e12c8c2d6d0e6585793cd7c1a8",
+      "files": 74,
+      "proof": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/core-terminal/raw-source-terminal-reconciliation.json",
+      "proof_sha256": "91760853b3668012c3adc3d2b23684a35805cbe9ca6ab216ed814a921fe0e262"
+    },
+    "limits": "Independent review and all operational acceptance remain open; no production/staging/merge/deployment."
+  }
+}

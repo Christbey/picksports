@@ -1,0 +1,46 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T14:17:25.817173+00:00",
+  "manifest": "/private/tmp/frontend-followups-2026-11-27/team-overlay/manifest.json",
+  "manifest_sha256": "8f0fc99d05bb52e4e9afbe5e1c1494c251891bb3f79973742b20089b6d2fa8f8",
+  "peer": "/private/tmp/ops-team-source-evidence-peer-2026-11-27.json",
+  "peer_sha256": "586f6e930c57527d4594a1e1f5182555004fd284b4219d280611cbe1bb8bb17f",
+  "changes": [
+    {
+      "path": "app/Http/Controllers/Api/V2/SportGameController.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/team-overlay/app/Http/Controllers/Api/V2/SportGameController.php",
+      "sha256": "21448776b8a9fbb6918dbe5f4c49ddc6a90b034c4811897d1b93812a47e7ec6c",
+      "expected_preimage_sha256": "538592282cf8641ff5e5c5638e9a3bcacb8a8daf7a098734581c27a0dc58ccb7",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/team-overlay/preimages/app/Http/Controllers/Api/V2/SportGameController.php"
+    },
+    {
+      "path": "app/Http/Controllers/Api/V2/SportPlayerController.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/team-overlay/app/Http/Controllers/Api/V2/SportPlayerController.php",
+      "sha256": "4b34ca7c90e092403576effb8c0372f68b39a42315239bea43436e284f6774c6",
+      "expected_preimage_sha256": "d174991414f41297e0d98039379dd9be304e5ec14fe8acb9a262013919c4e916",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/team-overlay/preimages/app/Http/Controllers/Api/V2/SportPlayerController.php"
+    },
+    {
+      "path": "tests/Feature/Api/V2/TeamRouteIdentifierBoundaryTest.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/team-overlay/tests/Feature/Api/V2/TeamRouteIdentifierBoundaryTest.php",
+      "sha256": "eda7c3b7b725382cd4b24e92a5dbd5575b864eb33429f6127978c53da0fc481a",
+      "expected_preimage_sha256": null,
+      "preimage_source": null
+    },
+    {
+      "path": "app/Services/Api/V2/SportPlayerQuery.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/team-overlay/app/Services/Api/V2/SportPlayerQuery.php",
+      "sha256": "a28fc5ad23b8f67913b6b0a6f09dd5b497cf4613a36246dcc6cc972da22f31c4",
+      "expected_preimage_sha256": "78145682b1b076a177750e393f30420140e31cca3c06618c96382dc93e44c77d",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/team-overlay/preimages/app/Services/Api/V2/SportPlayerQuery.php"
+    }
+  ],
+  "full_four_excludes_these_changes": true,
+  "shared_application_changed": false,
+  "production_changed": false,
+  "limits": [
+    "Route boundaries reject malformed/overflow/zero identifiers; positive zero-padded and prior unknown-team empty-list behavior retained.",
+    "Shared query changes explicit team_id=0 from unscoped to scoped; absent/null remain unscoped. This is a four-file delta, not only two controllers.",
+    "Owner evidence: initial 16 failures/4 positives, helper zero 2 failures; final 92 tests/1306 assertions. No reviewer execution/native/concurrency/all-caller certificate."
+  ]
+}

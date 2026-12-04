@@ -1,0 +1,187 @@
+{
+  "status": "HOSTED126_TERMINAL_PHP_PASS_NATIVE_REFUSED_NOT_RELEASE_ACCEPTED",
+  "tested_source": {
+    "run_head_association": "6d9aa75a7570656093d88c4016c2d3f38c722476",
+    "actual_checkout": "0b1ade3182d58e5031da1299e996a9e6e10360b3",
+    "tree": "402a29c5c78b6697809239d3da8809088622b628",
+    "identical_tree_proof_sha256": "6fce3bbd2e83cacb1177a7b3351c603ca74fc92e1d20ad1f92f45e2e09e60230"
+  },
+  "PHP": {
+    "tests": 10344,
+    "assertions": 66675,
+    "shards": 7,
+    "strict_gate": "PASS"
+  },
+  "native": {
+    "status": "NATIVE_COMPLETE_OBSERVED_BUT_STRICT_REFUSED",
+    "lanes": [
+      {
+        "lane": 1,
+        "cases": 32,
+        "assertions": 438,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "lane": 2,
+        "cases": 32,
+        "assertions": 335,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "lane": 3,
+        "cases": 46,
+        "assertions": 215,
+        "failures": 0,
+        "errors": 10,
+        "skips": 0
+      },
+      {
+        "lane": 4,
+        "cases": 32,
+        "assertions": 500,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "lane": 5,
+        "cases": 31,
+        "assertions": 485,
+        "failures": 2,
+        "errors": 1,
+        "skips": 0
+      },
+      {
+        "lane": 6,
+        "cases": 31,
+        "assertions": 398,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "lane": 7,
+        "cases": 31,
+        "assertions": 645,
+        "failures": 5,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "lane": 8,
+        "cases": 31,
+        "assertions": 228,
+        "failures": 0,
+        "errors": 12,
+        "skips": 0
+      },
+      {
+        "lane": 9,
+        "cases": 254,
+        "assertions": 1384,
+        "failures": 0,
+        "errors": 0,
+        "skips": 4
+      },
+      {
+        "lane": 10,
+        "cases": 457,
+        "assertions": 1999,
+        "failures": 2,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "lane": 11,
+        "cases": 250,
+        "assertions": 988,
+        "failures": 1,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "lane": 12,
+        "cases": 549,
+        "assertions": 1852,
+        "failures": 0,
+        "errors": 1,
+        "skips": 0
+      }
+    ],
+    "nonpreflight_totals": {
+      "cases": 1776,
+      "assertions": 9467,
+      "failures": 10,
+      "errors": 24,
+      "skips": 4
+    },
+    "unique_preflight": {
+      "cases": 1,
+      "assertions": 4,
+      "passed": true
+    },
+    "repeated_preflights_not_extra_unique_credit": 12,
+    "scope": "JUnit classification separate from Pest console failed count; canonical strict aggregate refused events-3 unsuccessful.",
+    "no_native_acceptance": true
+  },
+  "other_successful_scopes": {
+    "SDK": {
+      "adapter_tests": 8,
+      "nullable_date_controls": 6,
+      "languages": [
+        "TypeScript CJS/ESM",
+        "Swift",
+        "Kotlin"
+      ]
+    },
+    "Node": {
+      "passed": 673,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "browser": "28+10+20 printed; unchanged ownership4 command normal exit, no new per-ID artifact",
+    "science": {
+      "NFL": 154,
+      "MLB": 99
+    },
+    "inventory": 19,
+    "runtime_contracts_separate": 20,
+    "Redis_separate_cohorts": [
+      {
+        "cases": 9,
+        "assertions": 54
+      },
+      {
+        "cases": 9,
+        "assertions": 37
+      }
+    ],
+    "quality": "success"
+  },
+  "source_followup127": {
+    "adoption_receipt_sha256": "429d2da41653617d95570b44a24551e226333e64c1ded29130d2d952c67f3d48",
+    "scope": "Disposable native workflow UTC prerequisite and parallelism only; no application policy/test ID change or hosted after transfer."
+  },
+  "diagnoses_are_separate_from_original_outcome": true,
+  "later_pending_source_repairs_excluded": [
+    "CFB three-source proposal",
+    "publication diagnostic and worker proposal"
+  ],
+  "evidence_sha256": {
+    "backend_terminal": "50b6af87e4dcf9ef99522e006d92d60dc27cef69d6f59d8c2d01752dc6a54df0",
+    "native_JUnit_classification": "a37d4bea411d25911f50494a73c15f05c6dbf809a9d8610b20c146ba15f78365",
+    "SDK": "1544a3f42b6d3689ced368848f38b6dabae5839895c13884833aa699db0899a1",
+    "fast": "c9f69d0bd501c850d4442ac80c392b080a4165eb057c08a82e5b953e69a2cf49"
+  },
+  "manual_and_production_limits": [
+    "Native completeness still refused",
+    "Manual native-select keyboard and assistive technology unverified",
+    "Measured capacity and isolated staging/controlled rollout/recovery separate"
+  ],
+  "no_production_deployment_claim": true
+}

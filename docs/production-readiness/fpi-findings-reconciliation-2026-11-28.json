@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-28T00:24:12.017602+00:00",
+  "finding": "FPI-FENCE-01",
+  "receipt_sha256": "12ca3b9306f36a2687942375e4aef6a6c50aa91f8150aa2fd77d1728e3f7f3d9",
+  "all19posts_and2moved_absences_checked": true,
+  "backup": "/private/tmp/root-fpi-findings-before-9m78zfv7",
+  "limits": "Portable89/420 andnative6/101 scoped; explicitactivation/drain/size/account/upgrade andfreshfull gates open; full9oldsource9741/62794 unchanged."
+}

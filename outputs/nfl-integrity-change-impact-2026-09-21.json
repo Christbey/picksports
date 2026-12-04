@@ -1,0 +1,509 @@
+{
+  "source_audited_at": "2026-09-21T17:02:14-05:00",
+  "calibration_extracted_at": "2026-09-21T18:03:27-05:00",
+  "production_modified": false,
+  "live_model_rerun": false,
+  "line_policy": "Only line signs change; margins fixed. Re-select side and grade against each convention. Wrong-sign results are invalid diagnostics, not prior published performance.",
+  "tie_policy": "Two fresh simulations start in 2009 with identical fixed inputs, season regression and rounding; only tie credit differs. Not a repair or exact replay of stored Elo history.",
+  "line_sign_2021_2025": {
+    "stored_elo_baseline": {
+      "before": {
+        "games": 1343,
+        "win": 992,
+        "loss": 330,
+        "push": 18,
+        "no_pick": 3,
+        "missing_line": 0,
+        "winner_correct": 808,
+        "winner_games": 1335,
+        "actual_ties": 4,
+        "ats_win_rate": 0.7503782148260212,
+        "mae": 10.964408041697673,
+        "bias": -0.20967982129560686
+      },
+      "after": {
+        "games": 1343,
+        "win": 653,
+        "loss": 643,
+        "push": 33,
+        "no_pick": 14,
+        "missing_line": 0,
+        "winner_correct": 808,
+        "winner_games": 1335,
+        "actual_ties": 4,
+        "ats_win_rate": 0.503858024691358,
+        "mae": 10.964408041697673,
+        "bias": -0.20967982129560686
+      },
+      "changes": {
+        "margin_changed": 0,
+        "pick_changed": 625,
+        "result_changed": 610,
+        "max_margin_change": 0
+      }
+    },
+    "snapshot_model": {
+      "before": {
+        "games": 1343,
+        "win": 1004,
+        "loss": 318,
+        "push": 18,
+        "no_pick": 3,
+        "missing_line": 0,
+        "winner_correct": 830,
+        "winner_games": 1337,
+        "actual_ties": 4,
+        "ats_win_rate": 0.7594553706505295,
+        "mae": 10.558749069247938,
+        "bias": -0.13507073715562123
+      },
+      "after": {
+        "games": 1343,
+        "win": 637,
+        "loss": 663,
+        "push": 32,
+        "no_pick": 11,
+        "missing_line": 0,
+        "winner_correct": 830,
+        "winner_games": 1337,
+        "actual_ties": 4,
+        "ats_win_rate": 0.49,
+        "mae": 10.558749069247938,
+        "bias": -0.13507073715562123
+      },
+      "changes": {
+        "margin_changed": 0,
+        "pick_changed": 583,
+        "result_changed": 634,
+        "max_margin_change": 0
+      }
+    }
+  },
+  "tie_games": [
+    {
+      "id": 2922,
+      "season": 2012,
+      "date": "2012-11-11",
+      "home": 28,
+      "away": 19
+    },
+    {
+      "id": 3212,
+      "season": 2013,
+      "date": "2013-11-24",
+      "home": 12,
+      "away": 21
+    },
+    {
+      "id": 3391,
+      "season": 2014,
+      "date": "2014-10-12",
+      "home": 7,
+      "away": 5
+    },
+    {
+      "id": 3952,
+      "season": 2016,
+      "date": "2016-10-23",
+      "home": 1,
+      "away": 29
+    },
+    {
+      "id": 3955,
+      "season": 2016,
+      "date": "2016-10-30",
+      "home": 7,
+      "away": 32
+    },
+    {
+      "id": 4383,
+      "season": 2018,
+      "date": "2018-09-09",
+      "home": 8,
+      "away": 27
+    },
+    {
+      "id": 4400,
+      "season": 2018,
+      "date": "2018-09-16",
+      "home": 12,
+      "away": 21
+    },
+    {
+      "id": 4658,
+      "season": 2019,
+      "date": "2019-09-08",
+      "home": 1,
+      "away": 11
+    },
+    {
+      "id": 4954,
+      "season": 2020,
+      "date": "2020-09-27",
+      "home": 26,
+      "away": 7
+    },
+    {
+      "id": 1192,
+      "season": 2021,
+      "date": "2021-11-14",
+      "home": 27,
+      "away": 11
+    },
+    {
+      "id": 727,
+      "season": 2022,
+      "date": "2022-09-11",
+      "home": 13,
+      "away": 14
+    },
+    {
+      "id": 903,
+      "season": 2022,
+      "date": "2022-12-04",
+      "home": 24,
+      "away": 32
+    },
+    {
+      "id": 1444,
+      "season": 2025,
+      "date": "2025-09-28",
+      "home": 9,
+      "away": 12
+    }
+  ],
+  "ties": {
+    "2010_2025": {
+      "before": {
+        "games": 4175,
+        "win": 2025,
+        "loss": 2015,
+        "push": 105,
+        "no_pick": 30,
+        "missing_line": 0,
+        "winner_correct": 2642,
+        "winner_games": 4150,
+        "actual_ties": 13,
+        "ats_win_rate": 0.5012376237623762,
+        "mae": 10.822227544910167,
+        "bias": -0.04560479041916143
+      },
+      "after": {
+        "games": 4175,
+        "win": 2024,
+        "loss": 2010,
+        "push": 105,
+        "no_pick": 36,
+        "missing_line": 0,
+        "winner_correct": 2634,
+        "winner_games": 4146,
+        "actual_ties": 13,
+        "ats_win_rate": 0.5017352503718394,
+        "mae": 10.819904191616756,
+        "bias": -0.04898203592814327
+      },
+      "changes": {
+        "margin_changed": 1625,
+        "pick_changed": 41,
+        "result_changed": 40,
+        "max_margin_change": 1.4
+      }
+    },
+    "2021_2025": {
+      "before": {
+        "games": 1359,
+        "win": 667,
+        "loss": 650,
+        "push": 32,
+        "no_pick": 10,
+        "missing_line": 0,
+        "winner_correct": 849,
+        "winner_games": 1351,
+        "actual_ties": 4,
+        "ats_win_rate": 0.5064540622627183,
+        "mae": 10.54194260485651,
+        "bias": -0.03995584988962475
+      },
+      "after": {
+        "games": 1359,
+        "win": 667,
+        "loss": 646,
+        "push": 32,
+        "no_pick": 14,
+        "missing_line": 0,
+        "winner_correct": 849,
+        "winner_games": 1351,
+        "actual_ties": 4,
+        "ats_win_rate": 0.507996953541508,
+        "mae": 10.541648270787352,
+        "bias": -0.04481236203090468
+      },
+      "changes": {
+        "margin_changed": 703,
+        "pick_changed": 13,
+        "result_changed": 12,
+        "max_margin_change": 1.2999999999999998
+      }
+    },
+    "2026_partial": {
+      "before": {
+        "games": 31,
+        "win": 12,
+        "loss": 18,
+        "push": 1,
+        "no_pick": 0,
+        "missing_line": 0,
+        "winner_correct": 18,
+        "winner_games": 31,
+        "actual_ties": 0,
+        "ats_win_rate": 0.4,
+        "mae": 12.916129032258066,
+        "bias": 3.496774193548387
+      },
+      "after": {
+        "games": 31,
+        "win": 11,
+        "loss": 18,
+        "push": 1,
+        "no_pick": 1,
+        "missing_line": 0,
+        "winner_correct": 18,
+        "winner_games": 31,
+        "actual_ties": 0,
+        "ats_win_rate": 0.3793103448275862,
+        "mae": 12.89032258064516,
+        "bias": 3.5354838709677416
+      },
+      "changes": {
+        "margin_changed": 10,
+        "pick_changed": 1,
+        "result_changed": 1,
+        "max_margin_change": 0.40000000000000036
+      }
+    }
+  },
+  "calibration_all": {
+    "games_seen": 1359,
+    "matched_games": 1343,
+    "excluded_missing_prior": 16,
+    "same_game_rating_used_by_old_lookup": 1359,
+    "scope": "Same regular-season games; original command also included postseason. No factor promoted. Best grid results are in-sample, not forecast accuracy.",
+    "old_same_day_uncapped": {
+      "at_current_factor": {
+        "factor": 0.09,
+        "mae": 9.651414743112435
+      },
+      "best_in_sample": {
+        "factor": 0.065,
+        "mae": 9.504352196574848
+      }
+    },
+    "prior_only_uncapped": {
+      "at_current_factor": {
+        "factor": 0.09,
+        "mae": 11.131362620997757
+      },
+      "best_in_sample": {
+        "factor": 0.045,
+        "mae": 10.575822784810134
+      }
+    },
+    "prior_capped_rounded": {
+      "at_current_factor": {
+        "factor": 0.09,
+        "mae": 10.964556962025286
+      },
+      "best_in_sample": {
+        "factor": 0.045,
+        "mae": 10.57580044676099
+      }
+    }
+  },
+  "calibration_by_season": {
+    "2021": {
+      "games_seen": 272,
+      "matched_games": 256,
+      "excluded_missing_prior": 16,
+      "same_game_rating_used_by_old_lookup": 272,
+      "scope": "Same regular-season games; original command also included postseason. No factor promoted. Best grid results are in-sample, not forecast accuracy.",
+      "old_same_day_uncapped": {
+        "at_current_factor": {
+          "factor": 0.09,
+          "mae": 9.892734374999996
+        },
+        "best_in_sample": {
+          "factor": 0.15,
+          "mae": 9.107421875
+        }
+      },
+      "prior_only_uncapped": {
+        "at_current_factor": {
+          "factor": 0.09,
+          "mae": 12.020390624999997
+        },
+        "best_in_sample": {
+          "factor": 0.06,
+          "mae": 11.96359375
+        }
+      },
+      "prior_capped_rounded": {
+        "at_current_factor": {
+          "factor": 0.09,
+          "mae": 12.02109375000001
+        },
+        "best_in_sample": {
+          "factor": 0.06,
+          "mae": 11.963281249999998
+        }
+      }
+    },
+    "2022": {
+      "games_seen": 271,
+      "matched_games": 271,
+      "excluded_missing_prior": 0,
+      "same_game_rating_used_by_old_lookup": 271,
+      "scope": "Same regular-season games; original command also included postseason. No factor promoted. Best grid results are in-sample, not forecast accuracy.",
+      "old_same_day_uncapped": {
+        "at_current_factor": {
+          "factor": 0.09,
+          "mae": 8.393505535055358
+        },
+        "best_in_sample": {
+          "factor": 0.065,
+          "mae": 8.26357933579336
+        }
+      },
+      "prior_only_uncapped": {
+        "at_current_factor": {
+          "factor": 0.09,
+          "mae": 9.44084870848709
+        },
+        "best_in_sample": {
+          "factor": 0.055,
+          "mae": 9.172158671586718
+        }
+      },
+      "prior_capped_rounded": {
+        "at_current_factor": {
+          "factor": 0.09,
+          "mae": 9.416605166051665
+        },
+        "best_in_sample": {
+          "factor": 0.055,
+          "mae": 9.16974169741697
+        }
+      }
+    },
+    "2023": {
+      "games_seen": 272,
+      "matched_games": 272,
+      "excluded_missing_prior": 0,
+      "same_game_rating_used_by_old_lookup": 272,
+      "scope": "Same regular-season games; original command also included postseason. No factor promoted. Best grid results are in-sample, not forecast accuracy.",
+      "old_same_day_uncapped": {
+        "at_current_factor": {
+          "factor": 0.09,
+          "mae": 9.60595588235294
+        },
+        "best_in_sample": {
+          "factor": 0.07,
+          "mae": 9.506764705882347
+        }
+      },
+      "prior_only_uncapped": {
+        "at_current_factor": {
+          "factor": 0.09,
+          "mae": 11.3077205882353
+        },
+        "best_in_sample": {
+          "factor": 0.045,
+          "mae": 10.812499999999991
+        }
+      },
+      "prior_capped_rounded": {
+        "at_current_factor": {
+          "factor": 0.09,
+          "mae": 11.323529411764714
+        },
+        "best_in_sample": {
+          "factor": 0.045,
+          "mae": 10.812867647058816
+        }
+      }
+    },
+    "2024": {
+      "games_seen": 272,
+      "matched_games": 272,
+      "excluded_missing_prior": 0,
+      "same_game_rating_used_by_old_lookup": 272,
+      "scope": "Same regular-season games; original command also included postseason. No factor promoted. Best grid results are in-sample, not forecast accuracy.",
+      "old_same_day_uncapped": {
+        "at_current_factor": {
+          "factor": 0.09,
+          "mae": 9.857426470588237
+        },
+        "best_in_sample": {
+          "factor": 0.065,
+          "mae": 9.526176470588236
+        }
+      },
+      "prior_only_uncapped": {
+        "at_current_factor": {
+          "factor": 0.09,
+          "mae": 10.721874999999986
+        },
+        "best_in_sample": {
+          "factor": 0.05,
+          "mae": 10.143198529411771
+        }
+      },
+      "prior_capped_rounded": {
+        "at_current_factor": {
+          "factor": 0.09,
+          "mae": 10.386397058823528
+        },
+        "best_in_sample": {
+          "factor": 0.05,
+          "mae": 10.143014705882354
+        }
+      }
+    },
+    "2025": {
+      "games_seen": 272,
+      "matched_games": 272,
+      "excluded_missing_prior": 0,
+      "same_game_rating_used_by_old_lookup": 272,
+      "scope": "Same regular-season games; original command also included postseason. No factor promoted. Best grid results are in-sample, not forecast accuracy.",
+      "old_same_day_uncapped": {
+        "at_current_factor": {
+          "factor": 0.09,
+          "mae": 10.517022058823528
+        },
+        "best_in_sample": {
+          "factor": 0.05,
+          "mae": 9.727757352941168
+        }
+      },
+      "prior_only_uncapped": {
+        "at_current_factor": {
+          "factor": 0.09,
+          "mae": 12.21205882352942
+        },
+        "best_in_sample": {
+          "factor": 0.03,
+          "mae": 10.684779411764705
+        }
+      },
+      "prior_capped_rounded": {
+        "at_current_factor": {
+          "factor": 0.09,
+          "mae": 11.731617647058828
+        },
+        "best_in_sample": {
+          "factor": 0.025,
+          "mae": 10.684558823529407
+        }
+      }
+    }
+  }
+}

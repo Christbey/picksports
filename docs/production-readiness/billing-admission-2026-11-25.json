@@ -1,0 +1,25 @@
+{
+  "recorded_at_utc": "2026-11-26T02:27:56.216437+00:00",
+  "production_deployed": false,
+  "checks": {
+    "focused": {
+      "local_log": "/tmp/picksports-subscription-integrity-final.log",
+      "sha256": "903e1e4ff0cf75cb7a6275376b943c75fe0ac682935fbd347fb775b6a1a21050",
+      "summary": "44 passed / 140 assertions",
+      "scope": "Subscription suite, tier lifecycle, subscription middleware and API browser CSRF"
+    },
+    "mysql_billing_relationships": {
+      "local_log": "/tmp/picksports-billing-relationships-mysql-clean.log",
+      "sha256": "6a21b9edd34c26cfd7e1cd0b42ba8cd62f0567c2147b55f50b28f602430bf437",
+      "summary": "20 passed / 50 assertions; 77.61 seconds; exit 0",
+      "scope": "Relationship audit boundaries and three billing admission files; disposable actual MySQL"
+    },
+    "mysql_prior_runner_warning": {
+      "summary": "Same20 tests passed; Artisan duplicate configuration option warning caused nonzero status; direct Pest replay above resolves runner warning."
+    }
+  },
+  "limits": [
+    "No Stripe calls, production configuration changes or live deliveries",
+    "No replay/order or external billing reconciliation guarantee"
+  ]
+}

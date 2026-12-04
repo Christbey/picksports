@@ -1,0 +1,201 @@
+{
+  "schema": "complete-source-review-v1",
+  "observed_at_utc": "2026-11-27T23:50:02.304222+00:00",
+  "files": 20,
+  "lines": 1399,
+  "rows": [
+    {
+      "path": "app/Http/Controllers/Api/V2/NflLiveSnapshotController.php",
+      "sha256": "65df52cffd4deaaa11afad9aab820bafbd3958b05be9bdd679cacf465f52a3ad",
+      "lines": 42,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Controllers/Api/V2/NflMarketHistoryController.php",
+      "sha256": "11aba32d7d7ccda2104ed6b035b4f43fff74c9e04993fdeda7091c8e34331526",
+      "lines": 36,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Controllers/DashboardController.php",
+      "sha256": "2a0aed5aecf94a0b33ea8e36f04bd22fbd0f9d8e45c97ba9e2c8bb69c720128f",
+      "lines": 213,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/Admin/AdminUserSubscriptionResource.php",
+      "sha256": "1f29d9d7b822d6ce8ed1c021d792321cf30806cb90507779fd2b84d18d5fcdee",
+      "lines": 35,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/AuthUserResource.php",
+      "sha256": "6c550269ffb6092734b0a2e4053fd95378cab4acbcad149cbfa08a1edf924829",
+      "lines": 38,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/CBB/GameResource.php",
+      "sha256": "891d7e4143ba33caafa5360b670efa55ab4f0c1eb4e5168e5ff2367a9c77df66",
+      "lines": 65,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/CBB/PredictionResource.php",
+      "sha256": "c9b5a94a58af0de065bca7a08b49abe74a00f095c1ad6a984403c5d404344d0d",
+      "lines": 78,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/CFB/PredictionResource.php",
+      "sha256": "67fe7d614324ab26c497539309b26220b1f44888278a1582e258bc408a15bdff",
+      "lines": 54,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/MLB/PredictionResource.php",
+      "sha256": "61e67a155bffd076d448cda9744861fb6b7424b1133d8c54a9c6ed66ca7fef6a",
+      "lines": 58,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/NBA/GameResource.php",
+      "sha256": "1b8c54c56bc76077917f8b81a2c8e37799298beca3a5b5f5cf00f953532c8b06",
+      "lines": 49,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/NBA/PredictionResource.php",
+      "sha256": "135a5dbbb22da1bf1907670d64d22525c692dffbfa2cafae3ddbcf9de9c95a70",
+      "lines": 77,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/NFL/GameResource.php",
+      "sha256": "01fb2f553b0106766d53839dc0f448403c959de7ae76806735a07f9415f5ccb5",
+      "lines": 54,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/NFL/PredictionResource.php",
+      "sha256": "e42a6278d2b65d3538c280e17a0392e4ed6c0341d45dcb7436d85b09c48ef2ac",
+      "lines": 66,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/Sports/AbstractPredictionResource.php",
+      "sha256": "3c61b71e4c9942431b8dc38790978152feee79d84e4512109f0643ca58cd9931",
+      "lines": 230,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/SubscriptionResource.php",
+      "sha256": "6a3c9aafa5dc35afab700b0ebf9e8938643fb5e79d92ce4fd581bbca5bcbcf48",
+      "lines": 30,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/UpcomingPlayerPropResource.php",
+      "sha256": "03de25216f82e5e4f0f7d4087e8078697ef0306ec67d2da511e7b2807eba16a4",
+      "lines": 54,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/WCBB/GameResource.php",
+      "sha256": "71659a09190928f28c7b67c024da230aaa972e28b529f849dffbc6c426100ca4",
+      "lines": 48,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/WCBB/PredictionResource.php",
+      "sha256": "646e3c1bd234e1e439215ab8911f22efda73bc8b37299961df8e00d3b1907ef2",
+      "lines": 63,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/WNBA/GameResource.php",
+      "sha256": "44067b85acd7e31e5f3b0df48953919727162bf5d321faaed41a9111bcc8e5ad",
+      "lines": 48,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Http/Resources/WNBA/PredictionResource.php",
+      "sha256": "149945e1b96eb4fdc9f06092efb0a7791abefd4a162d87ae76a289f32417be12",
+      "lines": 61,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    }
+  ],
+  "observations": [
+    "Whole20current controllers/resources read, exactT2330inventory-only selection. Imported query/authorization/permission/services not automatically full-review credit; no HTTPexecution in this batch.",
+    "NFLlive snapshot endpoint is preview-only/private-no-store, explicitlyscore-clockheuristic/calibratedfalse and recordclockunverified, neverpretendsquerytimeprovidertimestamp. Transactiondoesnotitselfcertifyrepeatablereads/modelaccuracy/routeaccess.",
+    "NFLmarkethistory validatesbounded since/halfpointline, resolves actualNFLgame and caches120seconds withparameters; storage timestamps/historicalquote authority/role are owningevidencecontracts, not inferredhere.",
+    "Dashboard groups userviewable sports, canonicalslate usesIDbatches and compactprojection; rows retainedacrossbatches, legacyquerystillmaterializesdaycohort. Cachekeyincludesdate/sports/canonicalreadmode, not independent proof of everyconsumerprincipal field policy.",
+    "Dashboard fresh-failing exists elsepassing conflates nofreshhealthrecords withpassing. Assigned actualroute controls toOperations agent; sourceconcern only at thisreceipt, no fixed/livefailureclaim.",
+    "Abstractprediction resource centralizespreparedpermission/live/narrative/AIpresentation. It treatsunloadedgameaslive bylegacycontract, so preloader/store mustprevent stale/unavailable projections. Defaultprepareddata and importedstore/permission lifecycle not independentlycertifiedby wrappers.",
+    "Sportprediction wrappers preserve many historicalfloat/null/truthiness differences (CFBzeroFPI\u2192null, othersmissingfloat\u21920). Earlier V2 resource trace foundrawV2bag bypasseslegacyderivedvalues; no newreachableV2defect claimedhere. Probabilities inlegacyresources areoutputs, not calibrated certifications.",
+    "Game resources use distinctdate contracts (CBBUTC\u2192Eastern constructeddate/time, WNBAISO,othersdate-only), nullableCBBgame_date dereference/unknownclock inference requires realcaller/schema control before correction. No silenttimezoneunification.",
+    "AuthUserResource explicitlyselects identity/tier/role/permission fields, no secrets. Adminsubscription resource exposes administrativereferences andfirstloadedsubscription, rawSubscriptionResource canserializewhenLoadeduser; callerprincipal/loading andUserhidden attributes still required.",
+    "UpcomingPlayerPropResource hasnoapplicationusagesfoundoutsideitsdeclaration, so null-linefloatcoercion notedasunusedlegacy carrier concern rather than reachablecurrentroutebug. Related game/player hydration/allocation delegated."
+  ],
+  "changes": "None. No provider, forecast generation, database mutation, jobs or fits executed."
+}

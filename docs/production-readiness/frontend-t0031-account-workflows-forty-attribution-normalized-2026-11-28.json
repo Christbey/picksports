@@ -1,0 +1,10 @@
+{
+  "status": "EXISTING_REVIEW_ATTRIBUTION_NORMALIZED_NOT_NEW_FIRST_READ",
+  "original_csv": "docs/production-readiness/frontend-t0031-account-workflows-forty-complete-review-2026-11-28-coverage.csv",
+  "original_sha256": "f01148c3c645863cb64b67ad15cf454dcdbcd2d3f752cae0f77fab3cd8a018ba",
+  "rows": 40,
+  "current_matching": 40,
+  "new_complete_reads": 0,
+  "normalization_coverage_sha256": "dbc68f9e9b997a7763c650d995a8436d32c18158df23efcf9d6802c6188ff884",
+  "scope": "Adds explicit reviewed status and normalized complete-file depth while preserving original path/hash/semanticnote/recordline provenance. OriginalCSV unchanged;stalehash rows remainhistorical andmustnotcountascurrent. No testsorapp/index change."
+}

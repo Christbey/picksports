@@ -1,0 +1,14 @@
+path,sha256,status,review_scope
+app/Http/Controllers/Api/V2/NativeDeviceSessionController.php,0d2fcb87244daf374d3d0cb4645d368276bd8f89505a3fef7d33d4299504772d,reviewed,2026-11-25 independent read-only native token/push review; full file
+app/Http/Requests/Api/V2/NativeDeviceSessionStorePushRegistrationRequest.php,2ea93e64010a2c0e51db6a9ce87fea7996ca2bc584c5845b15bdd9b72fc63b24,reviewed,2026-11-25 independent read-only native token/push review; full file
+app/Models/DevicePushRegistration.php,9645ec40f8ea47eb28d170f9bc93c4b607fe84dd7c71771f3aca82b7f71f39e7,reviewed,2026-11-25 independent read-only native token/push review; full file
+app/Models/DeviceSession.php,63edab20ec94d7dc0d8cde0b8f98513f552b80f9e3f969c6f0fe1ab180422cbb,reviewed,2026-11-25 independent read-only native token/push review; full file
+app/Models/DeviceSessionRefreshToken.php,ba2d9f617d245c981cf92d97452d03eeacfc87654d3a4015b2298add06e7fe62,reviewed,2026-11-25 independent read-only native token/push review; full file
+app/Services/Auth/Native/DevicePushRegistrationService.php,4bde720e5d3cda704069c7c82312597691930231fbf66699613dc52c0f68a015,reviewed,2026-11-25 independent read-only native token/push review; full file
+app/Services/Auth/Native/DeviceSessionTokenService.php,3206a3aae6a71ba1109366f4f553d3e510d9db9107880963b6552197686f04a5,reviewed,2026-11-25 independent read-only native token/push review; full file
+database/migrations/2026_08_12_170000_create_native_device_session_tables.php,f6b7ba59b8159e53bb0c6c769e9e36f3e36a26798ec0ecccf9890307de2be12e,inspected_excerpt,2026-11-25 native auth routes / native table constraint excerpts only
+routes/api-v2.php,dbb62196fdbfef51fd003099a93b01a745892831700a7408faca7802e83a36aa,inspected_excerpt,2026-11-25 native auth routes / native table constraint excerpts only
+tests/Feature/Auth/NativeDeviceSessionApiTest.php,e557a55b5f88ebaa3141cbb967e2705186ca8ddd87748b02126e0493b08c912d,reviewed,2026-11-25 independent read-only native token/push review; full file
+tests/Feature/Auth/NativeDeviceSessionTokenServiceTest.php,f4236338993fdd2ead3d6c6306bc32820cdafc79db33a1dfd232257d065a4603,reviewed,2026-11-25 independent read-only native token/push review; full file
+tests/Feature/Auth/NativePushRegistrationIntegrityTest.php,ddf546e4f44daeaf40fccf5050da59d2509cf70250e97ff059e230ff0bef3cf4,reviewed,2026-11-25 independent read-only native token/push review; full file
+tests/Integration/MySql/NativePushRegistrationSnapshotTest.php,28681765707c311ccd72cc98ca088a6571955810dcfc56a4147d68d9b97db5d5,reviewed,2026-11-25 independent read-only native token/push review; full file

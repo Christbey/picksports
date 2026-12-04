@@ -1,0 +1,26 @@
+{
+  "captured_at_utc": "2026-11-26T10:52:31.187707+00:00",
+  "base_path": "/private/tmp/picksports-provider-verification-xzrlmyp3",
+  "copy_path": "/private/tmp/picksports-elo-transitive-verification-5xs9oim0",
+  "base_source_paths": 4271,
+  "base_source_unchanged_during_capture": true,
+  "declared_overlay_paths": {
+    "app/Services/Sports/Elo/EloDependencyGraph.php": "bbaeadfefb6e7a0f058023474843b574cb9198da6e3bd18dc7600c0087aabc66",
+    "app/Services/Sports/Elo/EloSourceContext.php": "8d2d0f4744c6ca7752dac1dad2d0525b18c4366214233516baaa8bcdd748726f",
+    "app/Services/Sports/Elo/EloEligibilityPolicy.php": "0596f5e8c06eb3d3754c8dc05685cf6ab0ed3573a32b120975eb4fe3a4f927a7",
+    "app/Services/Sports/Elo/EloCoordinatedWriter.php": "affabb74ac7fd37693b87a0b5701b3402fa390e057818b5bab5ba32284aec02f",
+    "app/Services/Sports/Elo/EloSeasonRollover.php": "3c501101cfbdb5bc3e1628294b38066874aa33682589ed83a5b8f80889522fbf",
+    "tests/Feature/Sports/EloTransitiveDependencyTest.php": "52e9c11bb063be22548eba29334bccf8f8d1f551cdca32d0d6e7222d415e0af5",
+    "tests/Integration/MySql/EloTransitiveDependencySnapshotTest.php": "bdc3fa6947f17c2a87cc174767de1c0bf09f10ae6a0f30b32baf3aecd00862bc"
+  },
+  "actual_vendor_cloned_files": 15861,
+  "vendor_dependency_bytes_match": true,
+  "vendor_bytes_match_including_generated_cache": true,
+  "allowed_generated_vendor_path": "vendor/pestphp/pest/.temp/test-results",
+  "generated_vendor_differences_during_capture": [],
+  "external_symlinks": false,
+  "real_environment_copied": false,
+  "configuration_cache_present": false,
+  "scope": "Verified scoped21 provider copy plus seven declared current Elo graph overlays; excludes150/170/current23 schema acceptance and whole-current-application certification",
+  "base_capture_receipt_sha256": "84766e77e4930a251c65d66c107b8d3622183c1b2d328243f3a150469c17c3b4"
+}

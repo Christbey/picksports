@@ -1,0 +1,4 @@
+path,sha256,status,review_depth,lines,scope
+app/Services/CFB/Elo/EloRebuildService.php,a93e637851dc3ec2e1a2cb39d8bf6a044d1b193f0413290ea05b6166a456174e,reviewed,complete_file_source_review,247,"Complete source/callee entry contracts, not transitive models/helpers/science/concurrency or allocation certification. No real service execution."
+app/Services/CFB/Data/CfbDriveBuilder.php,f3d1da37cd0a54acf738e66179fec498f9d3388816d26ee8036f3edea1a0f234,reviewed,complete_file_source_review,188,"Complete source/callee entry contracts, not transitive models/helpers/science/concurrency or allocation certification. No real service execution."
+app/Actions/CBB/RepairTournamentStructure.php,c66b0898b244fadcc71ec903157d006b9ead2356c14dc5cd0ee037b6bda4eeac,reviewed,complete_file_source_review,266,"Complete source/callee entry contracts, not transitive models/helpers/science/concurrency or allocation certification. No real service execution."

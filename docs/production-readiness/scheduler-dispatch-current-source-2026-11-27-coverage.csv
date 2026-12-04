@@ -1,0 +1,4 @@
+path,sha256,status,review_depth,limits
+routes/console.php,f97fa33ffba538319be83e25397bd7acc4688e5199fbdef7d14da1de4ab50610,reviewed,complete_source_file,"Command callee locks, deployed worker/cache settings and lifecycle timing require separate controls"
+app/Console/Commands/DispatchScheduledCommand.php,280c91e7b0cedc04503e20f538bcfeea20079ab6e876a86028042b9c1aa0a894,reviewed,complete_source_file,"Command callee locks, deployed worker/cache settings and lifecycle timing require separate controls"
+app/Jobs/RunScheduledCommand.php,00c783b93c960459a13884fc9e254248cae4eec04898535719b1ce92086c057b,reviewed,complete_source_file,"Command callee locks, deployed worker/cache settings and lifecycle timing require separate controls"

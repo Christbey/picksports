@@ -1,0 +1,3 @@
+{"command_id":"comm-a2d6dc2c-cef9-41ea-b34c-013a7b0a2d2b","status":"command.running","message":"Running"}
+{"command_id":"comm-a2d6dc2c-cef9-41ea-b34c-013a7b0a2d2b","status":"command.success","message":"Success"}
+{"id":"comm-a2d6dc2c-cef9-41ea-b34c-013a7b0a2d2b","status":"command.success","output":"{\"status\":\"ready\",\"release_id\":13,\"games\":3064}\n","exitCode":0}

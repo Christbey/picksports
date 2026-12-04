@@ -1,0 +1,5925 @@
+{
+  "disk": "provider-object-storage",
+  "path": "cfb/reports/2026-09-26/daily-board.json",
+  "date": "2026-09-26",
+  "timezone": "America/Chicago",
+  "generated_at": "2026-09-26T10:39:30-05:00",
+  "probability_status": "uncalibrated",
+  "coverage": {
+    "games": 94,
+    "forecasts": 94,
+    "current_prop_quotes": 351,
+    "linked_prop_quotes": 333,
+    "fresh_prop_quotes": 351,
+    "games_with_prop_quotes": 32,
+    "latest_prop_fetch": "2026-09-26T10:01:55-05:00",
+    "eligible_props_in_report": 5,
+    "prop_report_limit": 150,
+    "hold_reasons": {
+      "ineligible_quote_or_insufficient_evidence": 81,
+      "material_workload_change": 14,
+      "teammate_workload_unresolved": 5,
+      "missing_player_context": 18
+    }
+  },
+  "games": [
+    {
+      "game_id": 267,
+      "away": "South Carolina",
+      "home": "Alabama",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8494,
+      "forecast_generated_at": "2026-09-26T10:36:40-05:00",
+      "home_spread": -9.4,
+      "total": 57.6,
+      "away_points": 24.1,
+      "home_points": 33.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 43,
+        "version": "cfb-football-signals-1",
+        "triggered": 59,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 31,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 12,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 268,
+      "away": "Vanderbilt",
+      "home": "Auburn",
+      "kickoff": "2026-09-26T15:15:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8495,
+      "forecast_generated_at": "2026-09-26T10:36:41-05:00",
+      "home_spread": -10.1,
+      "total": 55.7,
+      "away_points": 22.8,
+      "home_points": 32.9,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 32,
+        "version": "cfb-football-signals-1",
+        "triggered": 49,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 22,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 12,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 269,
+      "away": "Ole Miss",
+      "home": "Florida",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8496,
+      "forecast_generated_at": "2026-09-26T10:36:43-05:00",
+      "home_spread": -2.9,
+      "total": 60.3,
+      "away_points": 28.7,
+      "home_points": 31.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 36,
+        "version": "cfb-football-signals-1",
+        "triggered": 57,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 35,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 17,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 270,
+      "away": "Oklahoma",
+      "home": "Georgia",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8497,
+      "forecast_generated_at": "2026-09-26T10:36:44-05:00",
+      "home_spread": -14.9,
+      "total": 51.7,
+      "away_points": 18.4,
+      "home_points": 33.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 38,
+        "version": "cfb-football-signals-1",
+        "triggered": 53,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 31,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 16,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 271,
+      "away": "Texas A&M",
+      "home": "LSU",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8498,
+      "forecast_generated_at": "2026-09-26T10:36:46-05:00",
+      "home_spread": -5.9,
+      "total": 55.1,
+      "away_points": 24.6,
+      "home_points": 30.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 38,
+        "version": "cfb-football-signals-1",
+        "triggered": 54,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 29,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 13,
+      "eligible_prop_count": 1,
+      "prop_status": "available"
+    },
+    {
+      "game_id": 272,
+      "away": "Missouri",
+      "home": "Mississippi State",
+      "kickoff": "2026-09-26T18:45:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8499,
+      "forecast_generated_at": "2026-09-26T10:36:48-05:00",
+      "home_spread": -7.2,
+      "total": 59.5,
+      "away_points": 26.2,
+      "home_points": 33.4,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 36,
+        "version": "cfb-football-signals-1",
+        "triggered": 53,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 58,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 273,
+      "away": "Sam Houston",
+      "home": "Texas Tech",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8500,
+      "forecast_generated_at": "2026-09-26T10:36:49-05:00",
+      "home_spread": -21.7,
+      "total": 53.9,
+      "away_points": 16.1,
+      "home_points": 37.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 35,
+        "version": "cfb-football-signals-1",
+        "triggered": 49,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 24,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 5,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 274,
+      "away": "Houston",
+      "home": "Georgia Southern",
+      "kickoff": "2026-09-26T15:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8501,
+      "forecast_generated_at": "2026-09-26T10:36:50-05:00",
+      "home_spread": 18,
+      "total": 54.9,
+      "away_points": 36.5,
+      "home_points": 18.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 35,
+        "version": "cfb-football-signals-1",
+        "triggered": 45,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 51,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 275,
+      "away": "Colorado",
+      "home": "Baylor",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8502,
+      "forecast_generated_at": "2026-09-26T10:36:51-05:00",
+      "home_spread": -9.7,
+      "total": 53.5,
+      "away_points": 21.9,
+      "home_points": 31.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 41,
+        "version": "cfb-football-signals-1",
+        "triggered": 55,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 28,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -1.425123,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 10,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 276,
+      "away": "Kansas State",
+      "home": "Cincinnati",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8503,
+      "forecast_generated_at": "2026-09-26T10:36:53-05:00",
+      "home_spread": 5.1,
+      "total": 59.1,
+      "away_points": 32.1,
+      "home_points": 27,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 40,
+        "version": "cfb-football-signals-1",
+        "triggered": 60,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 35,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 15,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 277,
+      "away": "TCU",
+      "home": "UCF",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8504,
+      "forecast_generated_at": "2026-09-26T10:36:54-05:00",
+      "home_spread": -0.4,
+      "total": 53.8,
+      "away_points": 26.7,
+      "home_points": 27.1,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 39,
+        "version": "cfb-football-signals-1",
+        "triggered": 59,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 36,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 0.663946,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 11,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 278,
+      "away": "Utah",
+      "home": "Iowa State",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8505,
+      "forecast_generated_at": "2026-09-26T10:36:55-05:00",
+      "home_spread": 8.9,
+      "total": 55,
+      "away_points": 32,
+      "home_points": 23.1,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 37,
+        "version": "cfb-football-signals-1",
+        "triggered": 56,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 35,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 0.662864,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 13,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 279,
+      "away": "Oklahoma State",
+      "home": "West Virginia",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8506,
+      "forecast_generated_at": "2026-09-26T10:36:57-05:00",
+      "home_spread": -1.6,
+      "total": 55.3,
+      "away_points": 26.8,
+      "home_points": 28.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 44,
+        "version": "cfb-football-signals-1",
+        "triggered": 59,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 37,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -0.755466,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 13,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 280,
+      "away": "Central Arkansas",
+      "home": "Florida State",
+      "kickoff": "2026-09-26T14:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8507,
+      "forecast_generated_at": "2026-09-26T10:36:58-05:00",
+      "home_spread": -28.9,
+      "total": 57.4,
+      "away_points": 14.3,
+      "home_points": 43.2,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 281,
+      "away": "Delaware",
+      "home": "Virginia",
+      "kickoff": "2026-09-26T17:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8508,
+      "forecast_generated_at": "2026-09-26T10:36:59-05:00",
+      "home_spread": -12.5,
+      "total": 56.1,
+      "away_points": 21.8,
+      "home_points": 34.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 41,
+        "version": "cfb-football-signals-1",
+        "triggered": 53,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 34,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 8,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 282,
+      "away": "Missouri State",
+      "home": "SMU",
+      "kickoff": "2026-09-26T20:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8574,
+      "forecast_generated_at": "2026-09-26T10:38:39-05:00",
+      "home_spread": -27.5,
+      "total": 56.4,
+      "away_points": 14.5,
+      "home_points": 42,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 37,
+        "version": "cfb-football-signals-1",
+        "triggered": 53,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 28,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 6,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 283,
+      "away": "Virginia Tech",
+      "home": "Boston College",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8509,
+      "forecast_generated_at": "2026-09-26T10:37:03-05:00",
+      "home_spread": 17.1,
+      "total": 56.6,
+      "away_points": 36.9,
+      "home_points": 19.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 35,
+        "version": "cfb-football-signals-1",
+        "triggered": 44,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 34,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 8,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 284,
+      "away": "Wake Forest",
+      "home": "Louisville",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8510,
+      "forecast_generated_at": "2026-09-26T10:37:07-05:00",
+      "home_spread": -9.3,
+      "total": 58.6,
+      "away_points": 24.7,
+      "home_points": 34,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 38,
+        "version": "cfb-football-signals-1",
+        "triggered": 58,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 32,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 15,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 285,
+      "away": "UCLA",
+      "home": "Maryland",
+      "kickoff": "2026-09-26T12:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8511,
+      "forecast_generated_at": "2026-09-26T10:37:09-05:00",
+      "home_spread": -2.4,
+      "total": 57.5,
+      "away_points": 27.6,
+      "home_points": 30,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 43,
+        "version": "cfb-football-signals-1",
+        "triggered": 64,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 35,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 13,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 286,
+      "away": "Iowa",
+      "home": "Michigan",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8512,
+      "forecast_generated_at": "2026-09-26T10:37:10-05:00",
+      "home_spread": -1.6,
+      "total": 47.2,
+      "away_points": 22.8,
+      "home_points": 24.4,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 38,
+        "version": "cfb-football-signals-1",
+        "triggered": 53,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 22,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 9,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 287,
+      "away": "Nebraska",
+      "home": "Michigan State",
+      "kickoff": "2026-09-26T16:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8513,
+      "forecast_generated_at": "2026-09-26T10:37:11-05:00",
+      "home_spread": 7.6,
+      "total": 54,
+      "away_points": 30.8,
+      "home_points": 23.2,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 34,
+        "version": "cfb-football-signals-1",
+        "triggered": 47,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 26,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 0.934036,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 11,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 288,
+      "away": "Illinois",
+      "home": "Ohio State",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8514,
+      "forecast_generated_at": "2026-09-26T10:37:13-05:00",
+      "home_spread": -22.4,
+      "total": 55.1,
+      "away_points": 16.4,
+      "home_points": 38.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 35,
+        "version": "cfb-football-signals-1",
+        "triggered": 56,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 34,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -1.021022,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 11,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 289,
+      "away": "Wisconsin",
+      "home": "Penn State",
+      "kickoff": "2026-09-26T16:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8515,
+      "forecast_generated_at": "2026-09-26T10:37:14-05:00",
+      "home_spread": -12.9,
+      "total": 51.1,
+      "away_points": 19.1,
+      "home_points": 32,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 41,
+        "version": "cfb-football-signals-1",
+        "triggered": 63,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 33,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 11,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 290,
+      "away": "Notre Dame",
+      "home": "Purdue",
+      "kickoff": "2026-09-26T13:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8516,
+      "forecast_generated_at": "2026-09-26T10:37:15-05:00",
+      "home_spread": 23.3,
+      "total": 58.9,
+      "away_points": 41.1,
+      "home_points": 17.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 36,
+        "version": "cfb-football-signals-1",
+        "triggered": 55,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 33,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 13,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 291,
+      "away": "Oregon",
+      "home": "USC",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8517,
+      "forecast_generated_at": "2026-09-26T10:37:17-05:00",
+      "home_spread": -0.2,
+      "total": 63.3,
+      "away_points": 31.5,
+      "home_points": 31.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 4
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 37,
+        "version": "cfb-football-signals-1",
+        "triggered": 61,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 32,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 14,
+      "eligible_prop_count": 4,
+      "prop_status": "available"
+    },
+    {
+      "game_id": 292,
+      "away": "Minnesota",
+      "home": "Washington",
+      "kickoff": "2026-09-26T22:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8575,
+      "forecast_generated_at": "2026-09-26T10:38:40-05:00",
+      "home_spread": -4.4,
+      "total": 51.8,
+      "away_points": 23.7,
+      "home_points": 28.1,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 39,
+        "version": "cfb-football-signals-1",
+        "triggered": 55,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 27,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 13,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 293,
+      "away": "San Diego State",
+      "home": "Toledo",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8518,
+      "forecast_generated_at": "2026-09-26T10:37:18-05:00",
+      "home_spread": -6.1,
+      "total": 52.4,
+      "away_points": 23.2,
+      "home_points": 29.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 26,
+        "version": "cfb-football-signals-1",
+        "triggered": 41,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 24,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 294,
+      "away": "Colorado State",
+      "home": "UTSA",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8519,
+      "forecast_generated_at": "2026-09-26T10:37:19-05:00",
+      "home_spread": -3.2,
+      "total": 57.1,
+      "away_points": 27,
+      "home_points": 30.2,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 46,
+        "version": "cfb-football-signals-1",
+        "triggered": 63,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 27,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 295,
+      "away": "Boise State",
+      "home": "Western Michigan",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8520,
+      "forecast_generated_at": "2026-09-26T10:37:21-05:00",
+      "home_spread": 4.3,
+      "total": 52.2,
+      "away_points": 28.3,
+      "home_points": 24,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 34,
+        "version": "cfb-football-signals-1",
+        "triggered": 50,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 18,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 0.932346,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 10,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 296,
+      "away": "UConn",
+      "home": "Miami (OH)",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8521,
+      "forecast_generated_at": "2026-09-26T10:37:22-05:00",
+      "home_spread": 3.3,
+      "total": 58.4,
+      "away_points": 30.8,
+      "home_points": 27.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 34,
+        "version": "cfb-football-signals-1",
+        "triggered": 53,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 29,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 297,
+      "away": "Louisiana",
+      "home": "Charlotte",
+      "kickoff": "2026-09-26T17:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8522,
+      "forecast_generated_at": "2026-09-26T10:37:23-05:00",
+      "home_spread": 5.5,
+      "total": 54.9,
+      "away_points": 30.2,
+      "home_points": 24.7,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 41,
+        "version": "cfb-football-signals-1",
+        "triggered": 51,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 30,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 298,
+      "away": "Florida Atlantic",
+      "home": "UL Monroe",
+      "kickoff": "2026-09-26T19:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8576,
+      "forecast_generated_at": "2026-09-26T10:38:42-05:00",
+      "home_spread": 7.7,
+      "total": 58.2,
+      "away_points": 33,
+      "home_points": 25.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 40,
+        "version": "cfb-football-signals-1",
+        "triggered": 58,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 23,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 299,
+      "away": "Southern Miss",
+      "home": "Tulane",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8523,
+      "forecast_generated_at": "2026-09-26T10:37:25-05:00",
+      "home_spread": -12.9,
+      "total": 51.9,
+      "away_points": 19.5,
+      "home_points": 32.4,
+      "input_quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_quarterback_unresolved"
+        ],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 18,
+        "version": "cfb-football-signals-1",
+        "triggered": 35,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 28,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -0.735528,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 300,
+      "away": "South Florida",
+      "home": "Bowling Green",
+      "kickoff": "2026-09-26T16:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8524,
+      "forecast_generated_at": "2026-09-26T10:37:26-05:00",
+      "home_spread": 24.5,
+      "total": 53.6,
+      "away_points": 39.1,
+      "home_points": 14.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 29,
+        "version": "cfb-football-signals-1",
+        "triggered": 46,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 34,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 301,
+      "away": "Air Force",
+      "home": "Nevada",
+      "kickoff": "2026-09-26T21:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8577,
+      "forecast_generated_at": "2026-09-26T10:38:43-05:00",
+      "home_spread": 1.9,
+      "total": 52.6,
+      "away_points": 27.3,
+      "home_points": 25.4,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 40,
+        "version": "cfb-football-signals-1",
+        "triggered": 51,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 26,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -1.013746,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 9,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 302,
+      "away": "Northern Illinois",
+      "home": "Georgia State",
+      "kickoff": "2026-09-26T13:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8525,
+      "forecast_generated_at": "2026-09-26T10:37:27-05:00",
+      "home_spread": -12.8,
+      "total": 53.3,
+      "away_points": 20.3,
+      "home_points": 33.1,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 40,
+        "version": "cfb-football-signals-1",
+        "triggered": 53,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 24,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 303,
+      "away": "UNLV",
+      "home": "Akron",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8526,
+      "forecast_generated_at": "2026-09-26T10:37:29-05:00",
+      "home_spread": 6.6,
+      "total": 52,
+      "away_points": 29.3,
+      "home_points": 22.7,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 32,
+        "version": "cfb-football-signals-1",
+        "triggered": 50,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 22,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 304,
+      "away": "App State",
+      "home": "NC State",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8527,
+      "forecast_generated_at": "2026-09-26T10:37:30-05:00",
+      "home_spread": -6,
+      "total": 57.3,
+      "away_points": 25.7,
+      "home_points": 31.7,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 44,
+        "version": "cfb-football-signals-1",
+        "triggered": 58,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 32,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 4,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 305,
+      "away": "Ball State",
+      "home": "Kent State",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8528,
+      "forecast_generated_at": "2026-09-26T10:37:31-05:00",
+      "home_spread": 1.9,
+      "total": 53,
+      "away_points": 27.5,
+      "home_points": 25.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 34,
+        "version": "cfb-football-signals-1",
+        "triggered": 47,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 37,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -1.886825,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 306,
+      "away": "Massachusetts",
+      "home": "Sacramento State",
+      "kickoff": "2026-09-26T20:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8578,
+      "forecast_generated_at": "2026-09-26T10:38:45-05:00",
+      "home_spread": 14.4,
+      "total": 51.8,
+      "away_points": 33.1,
+      "home_points": 18.7,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 4
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 43,
+        "version": "cfb-football-signals-1",
+        "triggered": 62,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 33,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 307,
+      "away": "James Madison",
+      "home": "Old Dominion",
+      "kickoff": "2026-09-26T17:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8529,
+      "forecast_generated_at": "2026-09-26T10:37:33-05:00",
+      "home_spread": 11.4,
+      "total": 53.5,
+      "away_points": 32.5,
+      "home_points": 21.1,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 30,
+        "version": "cfb-football-signals-1",
+        "triggered": 46,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 31,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 308,
+      "away": "Texas",
+      "home": "Tennessee",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8530,
+      "forecast_generated_at": "2026-09-26T10:37:34-05:00",
+      "home_spread": 4.4,
+      "total": 59,
+      "away_points": 31.7,
+      "home_points": 27.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 36,
+        "version": "cfb-football-signals-1",
+        "triggered": 52,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 29,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 15,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 309,
+      "away": "Bucknell",
+      "home": "Pittsburgh",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8531,
+      "forecast_generated_at": "2026-09-26T10:37:36-05:00",
+      "home_spread": -34,
+      "total": 51.9,
+      "away_points": 9,
+      "home_points": 43,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 310,
+      "away": "South Alabama",
+      "home": "Kentucky",
+      "kickoff": "2026-09-26T11:45:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8532,
+      "forecast_generated_at": "2026-09-26T10:37:37-05:00",
+      "home_spread": -15.9,
+      "total": 56.3,
+      "away_points": 20.2,
+      "home_points": 36.1,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 41,
+        "version": "cfb-football-signals-1",
+        "triggered": 55,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 24,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 0.001245,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 7,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 311,
+      "away": "Lindenwood",
+      "home": "Eastern Michigan",
+      "kickoff": "2026-09-26T12:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8533,
+      "forecast_generated_at": "2026-09-26T10:37:39-05:00",
+      "home_spread": -7.2,
+      "total": 52.7,
+      "away_points": 22.8,
+      "home_points": 30,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 4
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 312,
+      "away": "Hawai'i",
+      "home": "Wyoming",
+      "kickoff": "2026-09-26T14:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8534,
+      "forecast_generated_at": "2026-09-26T10:37:40-05:00",
+      "home_spread": 6.6,
+      "total": 45.4,
+      "away_points": 26,
+      "home_points": 19.4,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 34,
+        "version": "cfb-football-signals-1",
+        "triggered": 43,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 23,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 313,
+      "away": "William & Mary",
+      "home": "Duke",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8535,
+      "forecast_generated_at": "2026-09-26T10:37:42-05:00",
+      "home_spread": -27,
+      "total": 56.1,
+      "away_points": 14.6,
+      "home_points": 41.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 13
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 314,
+      "away": "New Mexico",
+      "home": "New Mexico State",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8536,
+      "forecast_generated_at": "2026-09-26T10:37:43-05:00",
+      "home_spread": 13.2,
+      "total": 52.3,
+      "away_points": 32.8,
+      "home_points": 19.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 35,
+        "version": "cfb-football-signals-1",
+        "triggered": 49,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 25,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 315,
+      "away": "Robert Morris",
+      "home": "Buffalo",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8537,
+      "forecast_generated_at": "2026-09-26T10:37:44-05:00",
+      "home_spread": -15,
+      "total": 46.6,
+      "away_points": 15.8,
+      "home_points": 30.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 316,
+      "away": "Stonehill",
+      "home": "Ohio",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8538,
+      "forecast_generated_at": "2026-09-26T10:37:46-05:00",
+      "home_spread": -24.3,
+      "total": 49.7,
+      "away_points": 12.7,
+      "home_points": 37,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 317,
+      "away": "Gardner-Webb",
+      "home": "Marshall",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8539,
+      "forecast_generated_at": "2026-09-26T10:37:47-05:00",
+      "home_spread": -11,
+      "total": 55.2,
+      "away_points": 22.1,
+      "home_points": 33.1,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 318,
+      "away": "North Carolina Central",
+      "home": "East Carolina",
+      "kickoff": "2026-09-26T15:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8540,
+      "forecast_generated_at": "2026-09-26T10:37:48-05:00",
+      "home_spread": -22.4,
+      "total": 54.7,
+      "away_points": 16.2,
+      "home_points": 38.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 319,
+      "away": "Incarnate Word",
+      "home": "Texas State",
+      "kickoff": "2026-09-26T17:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8541,
+      "forecast_generated_at": "2026-09-26T10:37:49-05:00",
+      "home_spread": -11.7,
+      "total": 60.7,
+      "away_points": 24.5,
+      "home_points": 36.2,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 320,
+      "away": "Long Island University",
+      "home": "Florida International",
+      "kickoff": "2026-09-26T17:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8542,
+      "forecast_generated_at": "2026-09-26T10:37:51-05:00",
+      "home_spread": -24.5,
+      "total": 47,
+      "away_points": 11.3,
+      "home_points": 35.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 321,
+      "away": "Central Michigan",
+      "home": "Miami",
+      "kickoff": "2026-09-26T17:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8543,
+      "forecast_generated_at": "2026-09-26T10:37:52-05:00",
+      "home_spread": -41.8,
+      "total": 50.6,
+      "away_points": 4.4,
+      "home_points": 46.2,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 38,
+        "version": "cfb-football-signals-1",
+        "triggered": 58,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 31,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 4,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 322,
+      "away": "Kennesaw State",
+      "home": "Arkansas State",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8544,
+      "forecast_generated_at": "2026-09-26T10:37:54-05:00",
+      "home_spread": -2.4,
+      "total": 52.4,
+      "away_points": 25,
+      "home_points": 27.4,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 27,
+        "version": "cfb-football-signals-1",
+        "triggered": 44,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 20,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -0.482206,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 323,
+      "away": "Mercyhurst",
+      "home": "Western Kentucky",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8545,
+      "forecast_generated_at": "2026-09-26T10:37:55-05:00",
+      "home_spread": -22,
+      "total": 54.3,
+      "away_points": 16.2,
+      "home_points": 38.2,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 324,
+      "away": "Middle Tennessee",
+      "home": "Jacksonville State",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8546,
+      "forecast_generated_at": "2026-09-26T10:37:57-05:00",
+      "home_spread": -3.7,
+      "total": 53.7,
+      "away_points": 25,
+      "home_points": 28.7,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 4
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 44,
+        "version": "cfb-football-signals-1",
+        "triggered": 53,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 16,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 325,
+      "away": "Arizona",
+      "home": "Washington State",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8547,
+      "forecast_generated_at": "2026-09-26T10:37:58-05:00",
+      "home_spread": 12.1,
+      "total": 48.6,
+      "away_points": 30.4,
+      "home_points": 18.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 30,
+        "version": "cfb-football-signals-1",
+        "triggered": 44,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 23,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 11,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 326,
+      "away": "Troy",
+      "home": "Utah State",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8548,
+      "forecast_generated_at": "2026-09-26T10:37:59-05:00",
+      "home_spread": 3.7,
+      "total": 48.9,
+      "away_points": 26.3,
+      "home_points": 22.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 27,
+        "version": "cfb-football-signals-1",
+        "triggered": 45,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 23,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 327,
+      "away": "Houston Christian",
+      "home": "North Texas",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8549,
+      "forecast_generated_at": "2026-09-26T10:38:00-05:00",
+      "home_spread": -31.9,
+      "total": 59.2,
+      "away_points": 13.7,
+      "home_points": 45.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 13
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 328,
+      "away": "Tulsa",
+      "home": "Arkansas",
+      "kickoff": "2026-09-26T19:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8579,
+      "forecast_generated_at": "2026-09-26T10:38:46-05:00",
+      "home_spread": 2.5,
+      "total": 53.4,
+      "away_points": 28,
+      "home_points": 25.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 30,
+        "version": "cfb-football-signals-1",
+        "triggered": 39,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 24,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 13,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 329,
+      "away": "Oregon State",
+      "home": "UTEP",
+      "kickoff": "2026-09-26T20:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8580,
+      "forecast_generated_at": "2026-09-26T10:38:48-05:00",
+      "home_spread": 15.2,
+      "total": 55.2,
+      "away_points": 35.2,
+      "home_points": 20,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 35,
+        "version": "cfb-football-signals-1",
+        "triggered": 48,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 30,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": -1.579944,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 330,
+      "away": "Rice",
+      "home": "Fresno State",
+      "kickoff": "2026-09-26T21:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8581,
+      "forecast_generated_at": "2026-09-26T10:38:49-05:00",
+      "home_spread": -16.9,
+      "total": 48.1,
+      "away_points": 15.6,
+      "home_points": 32.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 36,
+        "version": "cfb-football-signals-1",
+        "triggered": 45,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 18,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 1.987782,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 331,
+      "away": "Georgia Tech",
+      "home": "Stanford",
+      "kickoff": "2026-09-26T21:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8582,
+      "forecast_generated_at": "2026-09-26T10:38:51-05:00",
+      "home_spread": 6.2,
+      "total": 52.4,
+      "away_points": 29.3,
+      "home_points": 23.1,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 34,
+        "version": "cfb-football-signals-1",
+        "triggered": 51,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 26,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 2,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 9,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 5720,
+      "away": "Southern Illinois",
+      "home": "Murray State",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8550,
+      "forecast_generated_at": "2026-09-26T10:38:07-05:00",
+      "home_spread": 3.8,
+      "total": 54.1,
+      "away_points": 29,
+      "home_points": 25.2,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 2,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 5761,
+      "away": "Montana",
+      "home": "UC Davis",
+      "kickoff": "2026-09-26T21:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8583,
+      "forecast_generated_at": "2026-09-26T10:38:52-05:00",
+      "home_spread": -5.7,
+      "total": 59,
+      "away_points": 26.7,
+      "home_points": 32.4,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 1,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 5781,
+      "away": "North Dakota",
+      "home": "Indiana State",
+      "kickoff": "2026-09-26T12:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8551,
+      "forecast_generated_at": "2026-09-26T10:38:10-05:00",
+      "home_spread": 2.9,
+      "total": 55.8,
+      "away_points": 29.3,
+      "home_points": 26.5,
+      "input_quality": {
+        "qualified": false,
+        "risk_flags": [
+          "home_quarterback_unresolved"
+        ],
+        "prior_games": {
+          "away": 2,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "home_quarterback_unresolved",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 5799,
+      "away": "South Dakota",
+      "home": "Youngstown State",
+      "kickoff": "2026-09-26T13:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8552,
+      "forecast_generated_at": "2026-09-26T10:38:11-05:00",
+      "home_spread": -16,
+      "total": 59.8,
+      "away_points": 21.9,
+      "home_points": 37.9,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 2,
+          "home": 4
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 5837,
+      "away": "Maine",
+      "home": "Elon",
+      "kickoff": "2026-09-26T13:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8553,
+      "forecast_generated_at": "2026-09-26T10:38:12-05:00",
+      "home_spread": -15.9,
+      "total": 49.1,
+      "away_points": 16.6,
+      "home_points": 32.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 4,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 1
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 5855,
+      "away": "Cal Poly",
+      "home": "Eastern Washington",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8554,
+      "forecast_generated_at": "2026-09-26T10:38:14-05:00",
+      "home_spread": -2.6,
+      "total": 58.2,
+      "away_points": 27.8,
+      "home_points": 30.4,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 2,
+          "home": 3
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 5918,
+      "away": "Towson",
+      "home": "Delaware State",
+      "kickoff": "2026-09-26T17:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8555,
+      "forecast_generated_at": "2026-09-26T10:38:15-05:00",
+      "home_spread": -18.6,
+      "total": 53.9,
+      "away_points": 17.7,
+      "home_points": 36.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 1,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6011,
+      "away": "Mercer",
+      "home": "Abilene Christian",
+      "kickoff": "2026-09-26T19:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8584,
+      "forecast_generated_at": "2026-09-26T10:38:53-05:00",
+      "home_spread": -17.9,
+      "total": 52.9,
+      "away_points": 17.5,
+      "home_points": 35.4,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 1,
+          "home": 4
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6061,
+      "away": "Lamar",
+      "home": "Nicholls",
+      "kickoff": "2026-09-26T15:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8556,
+      "forecast_generated_at": "2026-09-26T10:38:16-05:00",
+      "home_spread": -0.7,
+      "total": 52.7,
+      "away_points": 26,
+      "home_points": 26.7,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 3,
+          "home": 4
+        },
+        "sample_games": {
+          "away": 1,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6074,
+      "away": "Illinois State",
+      "home": "Northern Iowa",
+      "kickoff": "2026-09-26T16:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8557,
+      "forecast_generated_at": "2026-09-26T10:38:17-05:00",
+      "home_spread": 0.3,
+      "total": 54.9,
+      "away_points": 27.6,
+      "home_points": 27.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 3,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6085,
+      "away": "Portland State",
+      "home": "Weber State",
+      "kickoff": "2026-09-26T19:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8585,
+      "forecast_generated_at": "2026-09-26T10:38:55-05:00",
+      "home_spread": -18.9,
+      "total": 63.4,
+      "away_points": 22.3,
+      "home_points": 41.2,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 3,
+          "home": 3
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6113,
+      "away": "SE Louisiana",
+      "home": "Northwestern State",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8558,
+      "forecast_generated_at": "2026-09-26T10:38:18-05:00",
+      "home_spread": 13.7,
+      "total": 57.5,
+      "away_points": 35.6,
+      "home_points": 21.9,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 4,
+          "home": 4
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6128,
+      "away": "UT Martin",
+      "home": "Austin Peay",
+      "kickoff": "2026-09-26T13:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8559,
+      "forecast_generated_at": "2026-09-26T10:38:20-05:00",
+      "home_spread": -27.9,
+      "total": 52.6,
+      "away_points": 12.4,
+      "home_points": 40.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 5,
+          "home": 3
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6209,
+      "away": "UAlbany",
+      "home": "Princeton",
+      "kickoff": "2026-09-26T14:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8560,
+      "forecast_generated_at": "2026-09-26T10:38:21-05:00",
+      "home_spread": -8.9,
+      "total": 47.2,
+      "away_points": 19.2,
+      "home_points": 28.1,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 2,
+          "home": 0
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 1
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6263,
+      "away": "Campbell",
+      "home": "Hampton",
+      "kickoff": "2026-09-26T17:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8561,
+      "forecast_generated_at": "2026-09-26T10:38:22-05:00",
+      "home_spread": 2.3,
+      "total": 57.6,
+      "away_points": 30,
+      "home_points": 27.7,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 3,
+          "home": 1
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6348,
+      "away": "East Texas A&M",
+      "home": "McNeese",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8562,
+      "forecast_generated_at": "2026-09-26T10:38:23-05:00",
+      "home_spread": -15.5,
+      "total": 54.8,
+      "away_points": 19.7,
+      "home_points": 35.2,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 5,
+          "home": 3
+        },
+        "sample_games": {
+          "away": 1,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6358,
+      "away": "Norfolk State",
+      "home": "Chicago State",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8563,
+      "forecast_generated_at": "2026-09-26T10:38:25-05:00",
+      "home_spread": -2,
+      "total": 56,
+      "away_points": 27,
+      "home_points": 29,
+      "input_quality": {
+        "qualified": false,
+        "risk_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 0
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 0,
+        "version": "cfb-football-signals-1",
+        "triggered": 3,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 228,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 0,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6369,
+      "away": "Utah Tech",
+      "home": "Northern Colorado",
+      "kickoff": "2026-09-26T19:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8586,
+      "forecast_generated_at": "2026-09-26T10:38:56-05:00",
+      "home_spread": -18.1,
+      "total": 51.1,
+      "away_points": 16.5,
+      "home_points": 34.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 1,
+          "home": 3
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6391,
+      "away": "New Hampshire",
+      "home": "Sacred Heart",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8564,
+      "forecast_generated_at": "2026-09-26T10:38:26-05:00",
+      "home_spread": -13.7,
+      "total": 51.5,
+      "away_points": 18.9,
+      "home_points": 32.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 3,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6443,
+      "away": "Monmouth",
+      "home": "Dartmouth",
+      "kickoff": "2026-09-26T12:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8565,
+      "forecast_generated_at": "2026-09-26T10:38:27-05:00",
+      "home_spread": -12.3,
+      "total": 53.6,
+      "away_points": 20.7,
+      "home_points": 33,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 1,
+          "home": 0
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 1
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6455,
+      "away": "New Haven",
+      "home": "Merrimack",
+      "kickoff": "2026-09-26T12:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8566,
+      "forecast_generated_at": "2026-09-26T10:38:29-05:00",
+      "home_spread": -21,
+      "total": 44,
+      "away_points": 11.5,
+      "home_points": 32.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 2,
+          "home": 3
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6483,
+      "away": "Columbia",
+      "home": "Georgetown",
+      "kickoff": "2026-09-26T11:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8567,
+      "forecast_generated_at": "2026-09-26T10:38:30-05:00",
+      "home_spread": -9.1,
+      "total": 55.7,
+      "away_points": 23.3,
+      "home_points": 32.4,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 0,
+          "home": 1
+        },
+        "sample_games": {
+          "away": 1,
+          "home": 1
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6515,
+      "away": "Lehigh",
+      "home": "Pennsylvania",
+      "kickoff": "2026-09-26T12:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8568,
+      "forecast_generated_at": "2026-09-26T10:38:31-05:00",
+      "home_spread": -6.7,
+      "total": 49.8,
+      "away_points": 21.5,
+      "home_points": 28.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 1,
+          "home": 1
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 1
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6525,
+      "away": "Yale",
+      "home": "Cornell",
+      "kickoff": "2026-09-26T12:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8569,
+      "forecast_generated_at": "2026-09-26T10:38:32-05:00",
+      "home_spread": -0.5,
+      "total": 49.4,
+      "away_points": 24.5,
+      "home_points": 25,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 1,
+          "home": 1
+        },
+        "sample_games": {
+          "away": 0,
+          "home": 1
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6561,
+      "away": "Stony Brook",
+      "home": "Fordham",
+      "kickoff": "2026-09-26T12:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8570,
+      "forecast_generated_at": "2026-09-26T10:38:33-05:00",
+      "home_spread": -8,
+      "total": 56.7,
+      "away_points": 24.4,
+      "home_points": 32.4,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 2,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6577,
+      "away": "Presbyterian",
+      "home": "Marist",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8571,
+      "forecast_generated_at": "2026-09-26T10:38:35-05:00",
+      "home_spread": -2,
+      "total": 56,
+      "away_points": 27,
+      "home_points": 29,
+      "input_quality": {
+        "qualified": false,
+        "risk_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 0
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "signal_summary": {
+        "applied": 0,
+        "version": "cfb-football-signals-1",
+        "triggered": 2,
+        "weighting": "joint_ridge_v1",
+        "catalog_count": 200,
+        "missing_inputs": 341,
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated",
+        "model_validation": {
+          "total": {
+            "method": "ridge_joint_residual_v1",
+            "status": "no_validation_improvement",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 12.850323,
+            "validation_baseline_mae": 12.836129,
+            "validation_standard_error": 0.016726,
+            "validation_mae_improvement": -0.014194
+          },
+          "spread": {
+            "method": "ridge_joint_residual_v1",
+            "status": "validated_joint_residual",
+            "penalty": 100,
+            "training_games": 2149,
+            "validation_games": 930,
+            "validation_scope": "whole_capped_model_not_individual_rule_significance",
+            "validation_adjusted_mae": 13.378387,
+            "validation_baseline_mae": 13.782581,
+            "validation_standard_error": 0.057666,
+            "validation_mae_improvement": 0.404194
+          }
+        },
+        "total_adjustment": 0,
+        "spread_adjustment": 0,
+        "evaluated_team_conditions": 400,
+        "historical_training_games": 3064,
+        "historical_training_status": "loaded"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6619,
+      "away": "Furman",
+      "home": "Richmond",
+      "kickoff": "2026-09-26T13:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8572,
+      "forecast_generated_at": "2026-09-26T10:38:36-05:00",
+      "home_spread": -3.4,
+      "total": 52.5,
+      "away_points": 24.6,
+      "home_points": 28,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 2,
+          "home": 3
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6633,
+      "away": "Idaho State",
+      "home": "Southern Utah",
+      "kickoff": "2026-09-26T19:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8587,
+      "forecast_generated_at": "2026-09-26T10:38:57-05:00",
+      "home_spread": 10.3,
+      "total": 57.2,
+      "away_points": 33.8,
+      "home_points": 23.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 2,
+          "home": 1
+        },
+        "sample_games": {
+          "away": 1,
+          "home": 1
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6645,
+      "away": "Eastern Illinois",
+      "home": "South Dakota State",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8573,
+      "forecast_generated_at": "2026-09-26T10:38:38-05:00",
+      "home_spread": -27.5,
+      "total": 52.4,
+      "away_points": 12.5,
+      "home_points": 40,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 3,
+          "home": 3
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 1
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "signal_summary": {
+        "reason": "Weights trained on the FPI baseline do not transfer to the independent result baseline.",
+        "applied": 0
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    }
+  ],
+  "player_props": [
+    {
+      "quote_id": 905,
+      "game_id": 291,
+      "player_id": 5117,
+      "player": "Dierre Hill Jr.",
+      "market": "player_rush_yds",
+      "side": "Under",
+      "line": 57.5,
+      "price": -112,
+      "bookmaker": "fanduel",
+      "fetched_at": "2026-09-26T10:01:50-05:00",
+      "source_updated_at": "2026-09-26T15:01:33Z",
+      "score": 69,
+      "score_is_probability": false,
+      "evidence": {
+        "windows": {
+          "last_5": {
+            "games": 5,
+            "average": 35.6,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              189,
+              111,
+              51,
+              1548,
+              1025
+            ]
+          },
+          "last_10": {
+            "games": 8,
+            "average": 34.1,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              189,
+              111,
+              51,
+              1548,
+              1025,
+              1277,
+              1661,
+              1556
+            ]
+          },
+          "historical": {
+            "games": 5,
+            "average": 30.4,
+            "seasons": [
+              2025
+            ],
+            "game_ids": [
+              1548,
+              1025,
+              1277,
+              1661,
+              1556
+            ]
+          },
+          "this_season": {
+            "games": 3,
+            "average": 40.3,
+            "seasons": [
+              2026
+            ],
+            "game_ids": [
+              189,
+              111,
+              51
+            ]
+          }
+        },
+        "workload": {
+          "field": "rushing_attempts",
+          "recent_games": 2,
+          "baseline_games": 3,
+          "relative_change": 0.2749999999999999
+        },
+        "hold_reasons": [],
+        "starter_status": "not_confirmed",
+        "teammate_workload_adjusted": false
+      },
+      "cover_record": {
+        "last_5": {
+          "hits": 1,
+          "over": 1,
+          "wins": 4,
+          "games": 5,
+          "under": 4,
+          "losses": 1,
+          "pushes": 0,
+          "record": "1-4",
+          "win_rate": 80,
+          "recommendation": "Under",
+          "recommendation_record": "4-1"
+        },
+        "season": {
+          "hits": 1,
+          "over": 1,
+          "wins": 7,
+          "games": 8,
+          "under": 7,
+          "losses": 1,
+          "pushes": 0,
+          "record": "1-7",
+          "win_rate": 87.5,
+          "recommendation": "Under",
+          "recommendation_record": "7-1"
+        },
+        "last_10": {
+          "hits": 1,
+          "over": 1,
+          "wins": 7,
+          "games": 8,
+          "under": 7,
+          "losses": 1,
+          "pushes": 0,
+          "record": "1-7",
+          "win_rate": 87.5,
+          "recommendation": "Under",
+          "recommendation_record": "7-1"
+        },
+        "home_away": {
+          "hits": 1,
+          "over": 1,
+          "wins": 2,
+          "games": 3,
+          "under": 2,
+          "losses": 1,
+          "pushes": 0,
+          "record": "1-2",
+          "win_rate": 66.7,
+          "recommendation": "Under",
+          "recommendation_record": "2-1"
+        },
+        "vs_opponent": {
+          "hits": 0,
+          "over": 0,
+          "wins": 1,
+          "games": 1,
+          "under": 1,
+          "losses": 0,
+          "pushes": 0,
+          "record": "0-1",
+          "win_rate": 100,
+          "recommendation": "Under",
+          "recommendation_record": "1-0"
+        }
+      }
+    },
+    {
+      "quote_id": 892,
+      "game_id": 291,
+      "player_id": 626,
+      "player": "Jayden Maiava",
+      "market": "player_pass_yds",
+      "side": "Over",
+      "line": 263.5,
+      "price": -114,
+      "bookmaker": "fanduel",
+      "fetched_at": "2026-09-26T10:01:50-05:00",
+      "source_updated_at": "2026-09-26T15:01:33Z",
+      "score": 66,
+      "score_is_probability": false,
+      "evidence": {
+        "windows": {
+          "last_5": {
+            "games": 5,
+            "average": 286,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              215,
+              184,
+              27,
+              2,
+              1014
+            ]
+          },
+          "last_10": {
+            "games": 8,
+            "average": 286.1,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              215,
+              184,
+              27,
+              2,
+              1014,
+              1025,
+              1024,
+              1023
+            ]
+          },
+          "historical": {
+            "games": 4,
+            "average": 279,
+            "seasons": [
+              2025
+            ],
+            "game_ids": [
+              1014,
+              1025,
+              1024,
+              1023
+            ]
+          },
+          "this_season": {
+            "games": 4,
+            "average": 293.3,
+            "seasons": [
+              2026
+            ],
+            "game_ids": [
+              215,
+              184,
+              27,
+              2
+            ]
+          }
+        },
+        "workload": {
+          "field": "passing_attempts",
+          "recent_games": 2,
+          "baseline_games": 3,
+          "relative_change": 0.1024096385542168
+        },
+        "hold_reasons": [],
+        "starter_status": "not_confirmed",
+        "teammate_workload_adjusted": false
+      },
+      "cover_record": {
+        "last_5": {
+          "hits": 3,
+          "over": 3,
+          "wins": 3,
+          "games": 5,
+          "under": 2,
+          "losses": 2,
+          "pushes": 0,
+          "record": "3-2",
+          "win_rate": 60,
+          "recommendation": "Over",
+          "recommendation_record": "3-2"
+        },
+        "season": {
+          "hits": 5,
+          "over": 5,
+          "wins": 5,
+          "games": 8,
+          "under": 3,
+          "losses": 3,
+          "pushes": 0,
+          "record": "5-3",
+          "win_rate": 62.5,
+          "recommendation": "Over",
+          "recommendation_record": "5-3"
+        },
+        "last_10": {
+          "hits": 5,
+          "over": 5,
+          "wins": 5,
+          "games": 8,
+          "under": 3,
+          "losses": 3,
+          "pushes": 0,
+          "record": "5-3",
+          "win_rate": 62.5,
+          "recommendation": "Over",
+          "recommendation_record": "5-3"
+        },
+        "home_away": {
+          "hits": 3,
+          "over": 3,
+          "wins": 3,
+          "games": 6,
+          "under": 3,
+          "losses": 3,
+          "pushes": 0,
+          "record": "3-3",
+          "win_rate": 50,
+          "recommendation": "Over",
+          "recommendation_record": "3-3"
+        },
+        "vs_opponent": {
+          "hits": 1,
+          "over": 1,
+          "wins": 1,
+          "games": 1,
+          "under": 0,
+          "losses": 0,
+          "pushes": 0,
+          "record": "1-0",
+          "win_rate": 100,
+          "recommendation": "Over",
+          "recommendation_record": "1-0"
+        }
+      }
+    },
+    {
+      "quote_id": 901,
+      "game_id": 291,
+      "player_id": 633,
+      "player": "King Miller",
+      "market": "player_rush_yds",
+      "side": "Over",
+      "line": 72.5,
+      "price": -114,
+      "bookmaker": "fanduel",
+      "fetched_at": "2026-09-26T10:01:50-05:00",
+      "source_updated_at": "2026-09-26T15:01:33Z",
+      "score": 64,
+      "score_is_probability": false,
+      "evidence": {
+        "windows": {
+          "last_5": {
+            "games": 5,
+            "average": 92.4,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              215,
+              184,
+              27,
+              2,
+              1014
+            ]
+          },
+          "last_10": {
+            "games": 8,
+            "average": 87.8,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              215,
+              184,
+              27,
+              2,
+              1014,
+              1025,
+              1024,
+              1023
+            ]
+          },
+          "historical": {
+            "games": 4,
+            "average": 91,
+            "seasons": [
+              2025
+            ],
+            "game_ids": [
+              1014,
+              1025,
+              1024,
+              1023
+            ]
+          },
+          "this_season": {
+            "games": 4,
+            "average": 84.5,
+            "seasons": [
+              2026
+            ],
+            "game_ids": [
+              215,
+              184,
+              27,
+              2
+            ]
+          }
+        },
+        "workload": {
+          "field": "rushing_attempts",
+          "recent_games": 2,
+          "baseline_games": 3,
+          "relative_change": 0.08510638297872353
+        },
+        "hold_reasons": [],
+        "starter_status": "not_confirmed",
+        "teammate_workload_adjusted": false
+      },
+      "cover_record": {
+        "last_5": {
+          "hits": 3,
+          "over": 3,
+          "wins": 3,
+          "games": 5,
+          "under": 2,
+          "losses": 2,
+          "pushes": 0,
+          "record": "3-2",
+          "win_rate": 60,
+          "recommendation": "Over",
+          "recommendation_record": "3-2"
+        },
+        "season": {
+          "hits": 5,
+          "over": 5,
+          "wins": 5,
+          "games": 8,
+          "under": 3,
+          "losses": 3,
+          "pushes": 0,
+          "record": "5-3",
+          "win_rate": 62.5,
+          "recommendation": "Over",
+          "recommendation_record": "5-3"
+        },
+        "last_10": {
+          "hits": 5,
+          "over": 5,
+          "wins": 5,
+          "games": 8,
+          "under": 3,
+          "losses": 3,
+          "pushes": 0,
+          "record": "5-3",
+          "win_rate": 62.5,
+          "recommendation": "Over",
+          "recommendation_record": "5-3"
+        },
+        "home_away": {
+          "hits": 4,
+          "over": 4,
+          "wins": 4,
+          "games": 6,
+          "under": 2,
+          "losses": 2,
+          "pushes": 0,
+          "record": "4-2",
+          "win_rate": 66.7,
+          "recommendation": "Over",
+          "recommendation_record": "4-2"
+        },
+        "vs_opponent": {
+          "hits": 0,
+          "over": 0,
+          "wins": 0,
+          "games": 1,
+          "under": 1,
+          "losses": 1,
+          "pushes": 0,
+          "record": "0-1",
+          "win_rate": 0,
+          "recommendation": "Over",
+          "recommendation_record": "0-1"
+        }
+      }
+    },
+    {
+      "quote_id": 791,
+      "game_id": 271,
+      "player_id": 3239,
+      "player": "Marcel Reed",
+      "market": "player_rush_yds",
+      "side": "Over",
+      "line": 27.5,
+      "price": -118,
+      "bookmaker": "fanduel",
+      "fetched_at": "2026-09-26T10:01:46-05:00",
+      "source_updated_at": "2026-09-26T15:01:31Z",
+      "score": 62,
+      "score_is_probability": false,
+      "evidence": {
+        "windows": {
+          "last_5": {
+            "games": 5,
+            "average": 38.4,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              209,
+              109,
+              64,
+              1502,
+              1501
+            ]
+          },
+          "last_10": {
+            "games": 8,
+            "average": 42.8,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              209,
+              109,
+              64,
+              1502,
+              1501,
+              1500,
+              1285,
+              1224
+            ]
+          },
+          "historical": {
+            "games": 5,
+            "average": 45,
+            "seasons": [
+              2025
+            ],
+            "game_ids": [
+              1502,
+              1501,
+              1500,
+              1285,
+              1224
+            ]
+          },
+          "this_season": {
+            "games": 3,
+            "average": 39,
+            "seasons": [
+              2026
+            ],
+            "game_ids": [
+              209,
+              109,
+              64
+            ]
+          }
+        },
+        "workload": {
+          "field": "rushing_attempts",
+          "recent_games": 2,
+          "baseline_games": 3,
+          "relative_change": 0.2749999999999999
+        },
+        "hold_reasons": [],
+        "starter_status": "not_confirmed",
+        "teammate_workload_adjusted": false
+      },
+      "cover_record": {
+        "last_5": {
+          "hits": 2,
+          "over": 2,
+          "wins": 2,
+          "games": 5,
+          "under": 3,
+          "losses": 3,
+          "pushes": 0,
+          "record": "2-3",
+          "win_rate": 40,
+          "recommendation": "Over",
+          "recommendation_record": "2-3"
+        },
+        "season": {
+          "hits": 4,
+          "over": 4,
+          "wins": 4,
+          "games": 8,
+          "under": 4,
+          "losses": 4,
+          "pushes": 0,
+          "record": "4-4",
+          "win_rate": 50,
+          "recommendation": "Over",
+          "recommendation_record": "4-4"
+        },
+        "last_10": {
+          "hits": 4,
+          "over": 4,
+          "wins": 4,
+          "games": 8,
+          "under": 4,
+          "losses": 4,
+          "pushes": 0,
+          "record": "4-4",
+          "win_rate": 50,
+          "recommendation": "Over",
+          "recommendation_record": "4-4"
+        },
+        "home_away": {
+          "hits": 3,
+          "over": 3,
+          "wins": 3,
+          "games": 3,
+          "under": 0,
+          "losses": 0,
+          "pushes": 0,
+          "record": "3-0",
+          "win_rate": 100,
+          "recommendation": "Over",
+          "recommendation_record": "3-0"
+        },
+        "vs_opponent": {
+          "hits": 1,
+          "over": 1,
+          "wins": 1,
+          "games": 1,
+          "under": 0,
+          "losses": 0,
+          "pushes": 0,
+          "record": "1-0",
+          "win_rate": 100,
+          "recommendation": "Over",
+          "recommendation_record": "1-0"
+        }
+      }
+    },
+    {
+      "quote_id": 904,
+      "game_id": 291,
+      "player_id": 5110,
+      "player": "Jordon Davison",
+      "market": "player_rush_yds",
+      "side": "Under",
+      "line": 69.5,
+      "price": -114,
+      "bookmaker": "fanduel",
+      "fetched_at": "2026-09-26T10:01:50-05:00",
+      "source_updated_at": "2026-09-26T15:01:33Z",
+      "score": 62,
+      "score_is_probability": false,
+      "evidence": {
+        "windows": {
+          "last_5": {
+            "games": 5,
+            "average": 53.6,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              189,
+              111,
+              51,
+              1548,
+              1025
+            ]
+          },
+          "last_10": {
+            "games": 8,
+            "average": 59.9,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              189,
+              111,
+              51,
+              1548,
+              1025,
+              1277,
+              1661,
+              1556
+            ]
+          },
+          "historical": {
+            "games": 5,
+            "average": 57,
+            "seasons": [
+              2025
+            ],
+            "game_ids": [
+              1548,
+              1025,
+              1277,
+              1661,
+              1556
+            ]
+          },
+          "this_season": {
+            "games": 3,
+            "average": 64.7,
+            "seasons": [
+              2026
+            ],
+            "game_ids": [
+              189,
+              111,
+              51
+            ]
+          }
+        },
+        "workload": {
+          "field": "rushing_attempts",
+          "recent_games": 2,
+          "baseline_games": 3,
+          "relative_change": -0.07352941176470595
+        },
+        "hold_reasons": [],
+        "starter_status": "not_confirmed",
+        "teammate_workload_adjusted": false
+      },
+      "cover_record": {
+        "last_5": {
+          "hits": 2,
+          "over": 2,
+          "wins": 3,
+          "games": 5,
+          "under": 3,
+          "losses": 2,
+          "pushes": 0,
+          "record": "2-3",
+          "win_rate": 60,
+          "recommendation": "Under",
+          "recommendation_record": "3-2"
+        },
+        "season": {
+          "hits": 3,
+          "over": 3,
+          "wins": 5,
+          "games": 8,
+          "under": 5,
+          "losses": 3,
+          "pushes": 0,
+          "record": "3-5",
+          "win_rate": 62.5,
+          "recommendation": "Under",
+          "recommendation_record": "5-3"
+        },
+        "last_10": {
+          "hits": 3,
+          "over": 3,
+          "wins": 5,
+          "games": 8,
+          "under": 5,
+          "losses": 3,
+          "pushes": 0,
+          "record": "3-5",
+          "win_rate": 62.5,
+          "recommendation": "Under",
+          "recommendation_record": "5-3"
+        },
+        "home_away": {
+          "hits": 0,
+          "over": 0,
+          "wins": 3,
+          "games": 3,
+          "under": 3,
+          "losses": 0,
+          "pushes": 0,
+          "record": "0-3",
+          "win_rate": 100,
+          "recommendation": "Under",
+          "recommendation_record": "3-0"
+        },
+        "vs_opponent": {
+          "hits": 0,
+          "over": 0,
+          "wins": 1,
+          "games": 1,
+          "under": 1,
+          "losses": 0,
+          "pushes": 0,
+          "record": "0-1",
+          "win_rate": 100,
+          "recommendation": "Under",
+          "recommendation_record": "1-0"
+        }
+      }
+    }
+  ]
+}

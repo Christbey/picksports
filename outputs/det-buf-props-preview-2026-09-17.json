@@ -1,0 +1,3646 @@
+{
+  "source": "Fresh Odds API DraftKings player markets and FanDuel team_totals, via existing production OddsApiService; production PlayerPropAnalyzer read-only unsaved preview. Mapping persistence and prediction snapshot writes disabled. No recommendations published.",
+  "game_id": 1722,
+  "game_forecast": {
+    "as_of": "2026-09-17T18:30:56-05:00",
+    "updated_at": "2026-09-17T23:20:14Z",
+    "home": "BUF",
+    "away": "DET",
+    "home_margin": 7.3,
+    "total": 45,
+    "home_win_probability": 0.72,
+    "derived_home_points": 26.15,
+    "derived_away_points": 18.85,
+    "spread_market": -5.5,
+    "spread_price": -108,
+    "total_market": 54.5,
+    "under_price": -102,
+    "classification": "research_hold",
+    "spread_tier": "pass",
+    "total_tier": "watchlist"
+  },
+  "as_of": "2026-09-17T18:34:07-05:00",
+  "mode": "read_only_unsaved_preview",
+  "props": [
+    {
+      "player": "Jared Goff",
+      "market": "player_pass_yds",
+      "line": 258.5,
+      "over": -112,
+      "under": -112,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": -112,
+        "confidence": 72,
+        "season_avg": 260,
+        "recent_avg": 280,
+        "last5_avg": 278.3,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 8,
+            "under": 9,
+            "pushes": 0,
+            "hits": 8,
+            "recommendation": "Over",
+            "wins": 8,
+            "losses": 9,
+            "win_rate": 47.1,
+            "record": "8-9",
+            "recommendation_record": "8-9"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 6,
+            "under": 4,
+            "pushes": 0,
+            "hits": 6,
+            "recommendation": "Over",
+            "wins": 6,
+            "losses": 4,
+            "win_rate": 60,
+            "record": "6-4",
+            "recommendation_record": "6-4"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 3,
+            "under": 2,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Over",
+            "wins": 3,
+            "losses": 2,
+            "win_rate": 60,
+            "record": "3-2",
+            "recommendation_record": "3-2"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 9,
+            "under": 11,
+            "pushes": 0,
+            "hits": 9,
+            "recommendation": "Over",
+            "wins": 9,
+            "losses": 11,
+            "win_rate": 45,
+            "record": "9-11",
+            "recommendation_record": "9-11"
+          },
+          "vs_opponent": {
+            "games": 2,
+            "over": 1,
+            "under": 1,
+            "pushes": 0,
+            "hits": 1,
+            "recommendation": "Over",
+            "wins": 1,
+            "losses": 1,
+            "win_rate": 50,
+            "record": "1-1",
+            "recommendation_record": "1-1"
+          }
+        },
+        "model_over_probability": 84.9,
+        "market_over_probability": 50,
+        "edge_probability": 34.9,
+        "reasoning": [
+          "Model over probability 84.9% vs market implied 50.0%.",
+          "Probability blend: parametric 84.9%, simulation 85.0%.",
+          "Projection 313.7 vs line 258.5 (edge 55.2).",
+          "Context multiplier 1.150 (pace 1.000, opponent 1.099, passing volume trend 1.092).",
+          "High volatility profile reduces confidence.",
+          "Uncertainty penalty applied: -8.",
+          "Outlier grade: edge and data quality both clear elite thresholds.",
+          "Season cover record is below break-even for the recommendation (47.1%).",
+          "NFL availability: unsupported usage market; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1.099,
+          "minutes_factor": 1.092,
+          "usage_factor": 1.092,
+          "usage_context": "passing_volume_trend",
+          "combined_factor": 1.15,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "unsupported_usage_market",
+            "absences": [],
+            "player_statuses": [],
+            "fingerprint": "64b064803e3b094b2483b1c5f6d61e32d785a5a7ced1c098e5e04c2dfe300e58"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Josh Allen",
+      "market": "player_pass_yds",
+      "line": 253.5,
+      "over": -111,
+      "under": -113,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": -111,
+        "confidence": 54,
+        "season_avg": 249.5,
+        "recent_avg": 242.3,
+        "last5_avg": 242,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 6,
+            "under": 11,
+            "pushes": 0,
+            "hits": 6,
+            "recommendation": "Over",
+            "wins": 6,
+            "losses": 11,
+            "win_rate": 35.3,
+            "record": "6-11",
+            "recommendation_record": "6-11"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 5,
+            "under": 5,
+            "pushes": 0,
+            "hits": 5,
+            "recommendation": "Over",
+            "wins": 5,
+            "losses": 5,
+            "win_rate": 50,
+            "record": "5-5",
+            "recommendation_record": "5-5"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 2,
+            "under": 3,
+            "pushes": 0,
+            "hits": 2,
+            "recommendation": "Over",
+            "wins": 2,
+            "losses": 3,
+            "win_rate": 40,
+            "record": "2-3",
+            "recommendation_record": "2-3"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 8,
+            "under": 12,
+            "pushes": 0,
+            "hits": 8,
+            "recommendation": "Over",
+            "wins": 8,
+            "losses": 12,
+            "win_rate": 40,
+            "record": "8-12",
+            "recommendation_record": "8-12"
+          },
+          "vs_opponent": {
+            "games": 2,
+            "over": 1,
+            "under": 1,
+            "pushes": 0,
+            "hits": 1,
+            "recommendation": "Over",
+            "wins": 1,
+            "losses": 1,
+            "win_rate": 50,
+            "record": "1-1",
+            "recommendation_record": "1-1"
+          }
+        },
+        "model_over_probability": 62.3,
+        "market_over_probability": 49.8,
+        "edge_probability": 12.5,
+        "reasoning": [
+          "Model over probability 62.3% vs market implied 49.8%.",
+          "Probability blend: parametric 62.3%, simulation 62.3%.",
+          "Projection 275.5 vs line 253.5 (edge 22.0).",
+          "Context multiplier 1.116 (pace 1.000, opponent 1.100, passing volume trend 1.015).",
+          "High volatility profile reduces confidence.",
+          "Uncertainty penalty applied: -8.",
+          "Season cover record is weak for the recommendation (35.3%); signal capped.",
+          "NFL availability: unsupported usage market; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1.1,
+          "minutes_factor": 1.015,
+          "usage_factor": 1.015,
+          "usage_context": "passing_volume_trend",
+          "combined_factor": 1.116,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "unsupported_usage_market",
+            "absences": [],
+            "player_statuses": [],
+            "fingerprint": "64b064803e3b094b2483b1c5f6d61e32d785a5a7ced1c098e5e04c2dfe300e58"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Amon-Ra St. Brown",
+      "market": "player_reception_yds",
+      "line": 80.5,
+      "over": -112,
+      "under": -112,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": -112,
+        "confidence": 40,
+        "season_avg": 76.8,
+        "recent_avg": 86.9,
+        "last5_avg": 95.4,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 8,
+            "under": 9,
+            "pushes": 0,
+            "hits": 8,
+            "recommendation": "Over",
+            "wins": 8,
+            "losses": 9,
+            "win_rate": 47.1,
+            "record": "8-9",
+            "recommendation_record": "8-9"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 4,
+            "under": 6,
+            "pushes": 0,
+            "hits": 4,
+            "recommendation": "Over",
+            "wins": 4,
+            "losses": 6,
+            "win_rate": 40,
+            "record": "4-6",
+            "recommendation_record": "4-6"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 2,
+            "under": 3,
+            "pushes": 0,
+            "hits": 2,
+            "recommendation": "Over",
+            "wins": 2,
+            "losses": 3,
+            "win_rate": 40,
+            "record": "2-3",
+            "recommendation_record": "2-3"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 6,
+            "under": 14,
+            "pushes": 0,
+            "hits": 6,
+            "recommendation": "Over",
+            "wins": 6,
+            "losses": 14,
+            "win_rate": 30,
+            "record": "6-14",
+            "recommendation_record": "6-14"
+          },
+          "vs_opponent": {
+            "games": 2,
+            "over": 2,
+            "under": 0,
+            "pushes": 0,
+            "hits": 2,
+            "recommendation": "Over",
+            "wins": 2,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "2-0",
+            "recommendation_record": "2-0"
+          }
+        },
+        "model_over_probability": 59,
+        "market_over_probability": 50,
+        "edge_probability": 9,
+        "reasoning": [
+          "Model over probability 59.0% vs market implied 50.0%.",
+          "Probability blend: parametric 59.0%, simulation 59.0%.",
+          "Projection 91.8 vs line 80.5 (edge 11.3).",
+          "Context multiplier 1.068 (pace 1.000, opponent 1.000, target volume trend 1.068).",
+          "High volatility profile reduces confidence.",
+          "Uncertainty penalty applied: -8.",
+          "Season cover record is below break-even for the recommendation (47.1%).",
+          "Last 10 cover record is below break-even for the recommendation (40.0%).",
+          "NFL availability: no new confirmed absence; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 1.068,
+          "usage_factor": 1.068,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 1.068,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "no_new_confirmed_absence",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 2769,
+                "rank": 1
+              },
+              {
+                "player_id": 2772,
+                "rank": 2
+              },
+              {
+                "player_id": 2770,
+                "rank": 3
+              },
+              {
+                "player_id": 2747,
+                "rank": 4
+              },
+              {
+                "player_id": 2936,
+                "rank": 5
+              },
+              {
+                "player_id": 2750,
+                "rank": 6
+              }
+            ],
+            "baseline_usage": 11.5,
+            "usage_field": "receiving_targets",
+            "fingerprint": "b2001a787ad87f4004ceb7a80c2eaaa837ff67dbef42fe3227e89a1086e82414"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "DJ Moore",
+      "market": "player_reception_yds",
+      "line": 64.5,
+      "over": -114,
+      "under": -110,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Under",
+        "odds": -110,
+        "confidence": 46,
+        "season_avg": 58,
+        "recent_avg": 44.4,
+        "last5_avg": 56.6,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 5,
+            "under": 12,
+            "pushes": 0,
+            "hits": 5,
+            "recommendation": "Under",
+            "wins": 12,
+            "losses": 5,
+            "win_rate": 70.6,
+            "record": "5-12",
+            "recommendation_record": "12-5"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 3,
+            "under": 7,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Under",
+            "wins": 7,
+            "losses": 3,
+            "win_rate": 70,
+            "record": "3-7",
+            "recommendation_record": "7-3"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 3,
+            "under": 2,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Under",
+            "wins": 2,
+            "losses": 3,
+            "win_rate": 40,
+            "record": "3-2",
+            "recommendation_record": "2-3"
+          },
+          "home_away": {
+            "games": 1,
+            "over": 0,
+            "under": 1,
+            "pushes": 0,
+            "hits": 0,
+            "recommendation": "Under",
+            "wins": 1,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "0-1",
+            "recommendation_record": "1-0"
+          },
+          "vs_opponent": {
+            "games": 7,
+            "over": 5,
+            "under": 2,
+            "pushes": 0,
+            "hits": 5,
+            "recommendation": "Under",
+            "wins": 2,
+            "losses": 5,
+            "win_rate": 28.6,
+            "record": "5-2",
+            "recommendation_record": "2-5"
+          }
+        },
+        "model_over_probability": 39.1,
+        "market_over_probability": 50.4,
+        "edge_probability": 11.3,
+        "reasoning": [
+          "Model under probability 60.9% vs market implied 49.6%.",
+          "Probability blend: parametric 39.2%, simulation 39.0%.",
+          "Projection 54.0 vs line 64.5 (edge -10.5).",
+          "Context multiplier 1.018 (pace 1.000, opponent 1.000, target volume trend 1.018).",
+          "Vs opponent hit rate over 64.5: 5/7 (71%).",
+          "High volatility profile reduces confidence.",
+          "Uncertainty penalty applied: -8.",
+          "Season and last 10 cover records both confirm the recommendation.",
+          "Season and recent cover records conflict; uncertainty penalty applied.",
+          "NFL availability: insufficient usage history; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 1.018,
+          "usage_factor": 1.018,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 1.018,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "insufficient_usage_history",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 1033,
+                "rank": 1
+              },
+              {
+                "player_id": 1037,
+                "rank": 2
+              },
+              {
+                "player_id": 1014,
+                "rank": 3
+              },
+              {
+                "player_id": 1034,
+                "rank": 4
+              },
+              {
+                "player_id": 2740,
+                "rank": 5
+              },
+              {
+                "player_id": 1007,
+                "rank": 6
+              },
+              {
+                "player_id": 1038,
+                "rank": 7
+              }
+            ],
+            "fingerprint": "407eafb8d3402828200db4d89c66f4d1f30821118b622e67f422fb3420f9f598"
+          }
+        },
+        "data_quality_score": 94,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Jameson Williams",
+      "market": "player_reception_yds",
+      "line": 57.5,
+      "over": -110,
+      "under": -114,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": -110,
+        "confidence": 50,
+        "season_avg": 50.2,
+        "recent_avg": 74.5,
+        "last5_avg": 67.1,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 10,
+            "under": 7,
+            "pushes": 0,
+            "hits": 10,
+            "recommendation": "Over",
+            "wins": 10,
+            "losses": 7,
+            "win_rate": 58.8,
+            "record": "10-7",
+            "recommendation_record": "10-7"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 7,
+            "under": 3,
+            "pushes": 0,
+            "hits": 7,
+            "recommendation": "Over",
+            "wins": 7,
+            "losses": 3,
+            "win_rate": 70,
+            "record": "7-3",
+            "recommendation_record": "7-3"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 3,
+            "under": 2,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Over",
+            "wins": 3,
+            "losses": 2,
+            "win_rate": 60,
+            "record": "3-2",
+            "recommendation_record": "3-2"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 10,
+            "under": 10,
+            "pushes": 0,
+            "hits": 10,
+            "recommendation": "Over",
+            "wins": 10,
+            "losses": 10,
+            "win_rate": 50,
+            "record": "10-10",
+            "recommendation_record": "10-10"
+          },
+          "vs_opponent": {
+            "games": 1,
+            "over": 0,
+            "under": 1,
+            "pushes": 0,
+            "hits": 0,
+            "recommendation": "Over",
+            "wins": 0,
+            "losses": 1,
+            "win_rate": 0,
+            "record": "0-1",
+            "recommendation_record": "0-1"
+          }
+        },
+        "model_over_probability": 60.4,
+        "market_over_probability": 49.6,
+        "edge_probability": 10.8,
+        "reasoning": [
+          "Model over probability 60.4% vs market implied 49.6%.",
+          "Probability blend: parametric 60.4%, simulation 60.3%.",
+          "Projection 68.9 vs line 57.5 (edge 11.4).",
+          "Context multiplier 1.100 (pace 1.000, opponent 1.000, target volume trend 1.100).",
+          "High volatility profile reduces confidence.",
+          "Uncertainty penalty applied: -8.",
+          "NFL availability: not primary replacement; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 1.1,
+          "usage_factor": 1.1,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 1.1,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "not_primary_replacement",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 2769,
+                "rank": 1
+              },
+              {
+                "player_id": 2772,
+                "rank": 2
+              },
+              {
+                "player_id": 2770,
+                "rank": 3
+              },
+              {
+                "player_id": 2747,
+                "rank": 4
+              },
+              {
+                "player_id": 2936,
+                "rank": 5
+              },
+              {
+                "player_id": 2750,
+                "rank": 6
+              }
+            ],
+            "fingerprint": "0b0e49409eddfa267cd5f35ae4be6c37aa336b584c4e396af373a566218a1892"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Dalton Kincaid",
+      "market": "player_reception_yds",
+      "line": 53.5,
+      "over": -111,
+      "under": -113,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Under",
+        "odds": -113,
+        "confidence": 37,
+        "season_avg": 43.4,
+        "recent_avg": 57.7,
+        "last5_avg": 56.9,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 4,
+            "under": 13,
+            "pushes": 0,
+            "hits": 4,
+            "recommendation": "Under",
+            "wins": 13,
+            "losses": 4,
+            "win_rate": 76.5,
+            "record": "4-13",
+            "recommendation_record": "13-4"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 3,
+            "under": 7,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Under",
+            "wins": 7,
+            "losses": 3,
+            "win_rate": 70,
+            "record": "3-7",
+            "recommendation_record": "7-3"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 1,
+            "under": 4,
+            "pushes": 0,
+            "hits": 1,
+            "recommendation": "Under",
+            "wins": 4,
+            "losses": 1,
+            "win_rate": 80,
+            "record": "1-4",
+            "recommendation_record": "4-1"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 5,
+            "under": 15,
+            "pushes": 0,
+            "hits": 5,
+            "recommendation": "Under",
+            "wins": 15,
+            "losses": 5,
+            "win_rate": 75,
+            "record": "5-15",
+            "recommendation_record": "15-5"
+          },
+          "vs_opponent": {
+            "games": 1,
+            "over": 0,
+            "under": 1,
+            "pushes": 0,
+            "hits": 0,
+            "recommendation": "Under",
+            "wins": 1,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "0-1",
+            "recommendation_record": "1-0"
+          }
+        },
+        "model_over_probability": 44.1,
+        "market_over_probability": 49.8,
+        "edge_probability": 5.7,
+        "reasoning": [
+          "Model under probability 55.9% vs market implied 50.2%.",
+          "Probability blend: parametric 44.1%, simulation 44.0%.",
+          "Projection 47.5 vs line 53.5 (edge -6.0).",
+          "Context multiplier 0.921 (pace 1.000, opponent 1.000, target volume trend 0.921).",
+          "High volatility profile reduces confidence.",
+          "Uncertainty penalty applied: -8.",
+          "Season and last 10 cover records both confirm the recommendation.",
+          "Last 5 cover record also confirms the recommendation.",
+          "NFL availability: no new confirmed absence; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 0.921,
+          "usage_factor": 0.921,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 0.921,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "no_new_confirmed_absence",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 1027,
+                "rank": 1
+              },
+              {
+                "player_id": 1028,
+                "rank": 2
+              },
+              {
+                "player_id": 1025,
+                "rank": 3
+              },
+              {
+                "player_id": 1029,
+                "rank": 4
+              }
+            ],
+            "baseline_usage": 3.875,
+            "usage_field": "receiving_targets",
+            "fingerprint": "d69f8781df2f9527b38bb6b9635fcb2c330a04b0dfc5f30178c629723498db51"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Sam LaPorta",
+      "market": "player_reception_yds",
+      "line": 46.5,
+      "over": -112,
+      "under": -112,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": null
+    },
+    {
+      "player": "Khalil Shakir",
+      "market": "player_reception_yds",
+      "line": 42.5,
+      "over": -110,
+      "under": -114,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": null
+    },
+    {
+      "player": "Jahmyr Gibbs",
+      "market": "player_reception_yds",
+      "line": 31.5,
+      "over": -112,
+      "under": -112,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": -112,
+        "confidence": 46,
+        "season_avg": 29.6,
+        "recent_avg": 40.8,
+        "last5_avg": 33.9,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 8,
+            "under": 9,
+            "pushes": 0,
+            "hits": 8,
+            "recommendation": "Over",
+            "wins": 8,
+            "losses": 9,
+            "win_rate": 47.1,
+            "record": "8-9",
+            "recommendation_record": "8-9"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 5,
+            "under": 5,
+            "pushes": 0,
+            "hits": 5,
+            "recommendation": "Over",
+            "wins": 5,
+            "losses": 5,
+            "win_rate": 50,
+            "record": "5-5",
+            "recommendation_record": "5-5"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 2,
+            "under": 3,
+            "pushes": 0,
+            "hits": 2,
+            "recommendation": "Over",
+            "wins": 2,
+            "losses": 3,
+            "win_rate": 40,
+            "record": "2-3",
+            "recommendation_record": "2-3"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 8,
+            "under": 12,
+            "pushes": 0,
+            "hits": 8,
+            "recommendation": "Over",
+            "wins": 8,
+            "losses": 12,
+            "win_rate": 40,
+            "record": "8-12",
+            "recommendation_record": "8-12"
+          },
+          "vs_opponent": {
+            "games": 1,
+            "over": 1,
+            "under": 0,
+            "pushes": 0,
+            "hits": 1,
+            "recommendation": "Over",
+            "wins": 1,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "1-0",
+            "recommendation_record": "1-0"
+          }
+        },
+        "model_over_probability": 60,
+        "market_over_probability": 50,
+        "edge_probability": 10,
+        "reasoning": [
+          "Model over probability 60.0% vs market implied 50.0%.",
+          "Probability blend: parametric 60.0%, simulation 60.0%.",
+          "Projection 38.5 vs line 31.5 (edge 7.0).",
+          "Context multiplier 1.100 (pace 1.000, opponent 1.000, target volume trend 1.100).",
+          "High volatility profile reduces confidence.",
+          "Uncertainty penalty applied: -8.",
+          "Season cover record is below break-even for the recommendation (47.1%).",
+          "NFL availability: no new confirmed absence; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 1.1,
+          "usage_factor": 1.1,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 1.1,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "no_new_confirmed_absence",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 2742,
+                "rank": 1
+              },
+              {
+                "player_id": 2771,
+                "rank": 2
+              },
+              {
+                "player_id": 2764,
+                "rank": 3
+              },
+              {
+                "player_id": 2760,
+                "rank": 4
+              }
+            ],
+            "baseline_usage": 7,
+            "usage_field": "receiving_targets",
+            "fingerprint": "79cd82050205746e8585a4b47aff57638af11b1d71362b83be541318caf98b52"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "James Cook",
+      "market": "player_reception_yds",
+      "line": 18.5,
+      "over": -113,
+      "under": -111,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": null
+    },
+    {
+      "player": "Isaac TeSlaa",
+      "market": "player_reception_yds",
+      "line": 16.5,
+      "over": -116,
+      "under": -108,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": -116,
+        "confidence": 32,
+        "season_avg": 15.9,
+        "recent_avg": 20,
+        "last5_avg": 22.4,
+        "cover_record": {
+          "season": {
+            "games": 15,
+            "over": 6,
+            "under": 9,
+            "pushes": 0,
+            "hits": 6,
+            "recommendation": "Over",
+            "wins": 6,
+            "losses": 9,
+            "win_rate": 40,
+            "record": "6-9",
+            "recommendation_record": "6-9"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 5,
+            "under": 5,
+            "pushes": 0,
+            "hits": 5,
+            "recommendation": "Over",
+            "wins": 5,
+            "losses": 5,
+            "win_rate": 50,
+            "record": "5-5",
+            "recommendation_record": "5-5"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 3,
+            "under": 2,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Over",
+            "wins": 3,
+            "losses": 2,
+            "win_rate": 60,
+            "record": "3-2",
+            "recommendation_record": "3-2"
+          },
+          "home_away": {
+            "games": 8,
+            "over": 2,
+            "under": 6,
+            "pushes": 0,
+            "hits": 2,
+            "recommendation": "Over",
+            "wins": 2,
+            "losses": 6,
+            "win_rate": 25,
+            "record": "2-6",
+            "recommendation_record": "2-6"
+          },
+          "vs_opponent": null
+        },
+        "model_over_probability": 56.7,
+        "market_over_probability": 50.8,
+        "edge_probability": 5.9,
+        "reasoning": [
+          "Model over probability 56.7% vs market implied 50.8%.",
+          "Probability blend: parametric 56.7%, simulation 56.7%.",
+          "Projection 20.6 vs line 16.5 (edge 4.1).",
+          "Context multiplier 1.100 (pace 1.000, opponent 1.000, target volume trend 1.100).",
+          "High volatility profile reduces confidence.",
+          "Uncertainty penalty applied: -9.",
+          "Season cover record is weak for the recommendation (40.0%); signal capped.",
+          "Season and recent cover records conflict; uncertainty penalty applied.",
+          "NFL availability: not primary replacement; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 1.1,
+          "usage_factor": 1.1,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 1.1,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "not_primary_replacement",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 2769,
+                "rank": 1
+              },
+              {
+                "player_id": 2772,
+                "rank": 2
+              },
+              {
+                "player_id": 2770,
+                "rank": 3
+              },
+              {
+                "player_id": 2747,
+                "rank": 4
+              },
+              {
+                "player_id": 2936,
+                "rank": 5
+              },
+              {
+                "player_id": 2750,
+                "rank": 6
+              }
+            ],
+            "fingerprint": "0b0e49409eddfa267cd5f35ae4be6c37aa336b584c4e396af373a566218a1892"
+          }
+        },
+        "data_quality_score": 87,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Keon Coleman",
+      "market": "player_reception_yds",
+      "line": 13.5,
+      "over": -115,
+      "under": -109,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": -115,
+        "confidence": 74,
+        "season_avg": 37,
+        "recent_avg": 23.1,
+        "last5_avg": 22.7,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 14,
+            "under": 3,
+            "pushes": 0,
+            "hits": 14,
+            "recommendation": "Over",
+            "wins": 14,
+            "losses": 3,
+            "win_rate": 82.4,
+            "record": "14-3",
+            "recommendation_record": "14-3"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 7,
+            "under": 3,
+            "pushes": 0,
+            "hits": 7,
+            "recommendation": "Over",
+            "wins": 7,
+            "losses": 3,
+            "win_rate": 70,
+            "record": "7-3",
+            "recommendation_record": "7-3"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 3,
+            "under": 2,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Over",
+            "wins": 3,
+            "losses": 2,
+            "win_rate": 60,
+            "record": "3-2",
+            "recommendation_record": "3-2"
+          },
+          "home_away": {
+            "games": 13,
+            "over": 13,
+            "under": 0,
+            "pushes": 0,
+            "hits": 13,
+            "recommendation": "Over",
+            "wins": 13,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "13-0",
+            "recommendation_record": "13-0"
+          },
+          "vs_opponent": {
+            "games": 1,
+            "over": 1,
+            "under": 0,
+            "pushes": 0,
+            "hits": 1,
+            "recommendation": "Over",
+            "wins": 1,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "1-0",
+            "recommendation_record": "1-0"
+          }
+        },
+        "model_over_probability": 70.6,
+        "market_over_probability": 50.6,
+        "edge_probability": 20,
+        "reasoning": [
+          "Model over probability 70.6% vs market implied 50.6%.",
+          "Probability blend: parametric 70.6%, simulation 70.7%.",
+          "Projection 26.5 vs line 13.5 (edge 13.0).",
+          "Context multiplier 0.900 (pace 1.000, opponent 1.000, target volume trend 0.900).",
+          "High volatility profile reduces confidence.",
+          "Uncertainty penalty applied: -8.",
+          "Season and last 10 cover records both confirm the recommendation.",
+          "Last 5 cover record also confirms the recommendation.",
+          "NFL availability: not primary replacement; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 0.9,
+          "usage_factor": 0.9,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 0.9,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "not_primary_replacement",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 1033,
+                "rank": 1
+              },
+              {
+                "player_id": 1037,
+                "rank": 2
+              },
+              {
+                "player_id": 1014,
+                "rank": 3
+              },
+              {
+                "player_id": 1034,
+                "rank": 4
+              },
+              {
+                "player_id": 2740,
+                "rank": 5
+              },
+              {
+                "player_id": 1007,
+                "rank": 6
+              },
+              {
+                "player_id": 1038,
+                "rank": 7
+              }
+            ],
+            "fingerprint": "49cbb35dde2f18c4cf1d8f865ebd1fa1b07023d06886290436c4218018c681ef"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Dawson Knox",
+      "market": "player_reception_yds",
+      "line": 11.5,
+      "over": -117,
+      "under": -107,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": -117,
+        "confidence": 80,
+        "season_avg": 28.5,
+        "recent_avg": 27.7,
+        "last5_avg": 20.2,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 14,
+            "under": 3,
+            "pushes": 0,
+            "hits": 14,
+            "recommendation": "Over",
+            "wins": 14,
+            "losses": 3,
+            "win_rate": 82.4,
+            "record": "14-3",
+            "recommendation_record": "14-3"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 8,
+            "under": 2,
+            "pushes": 0,
+            "hits": 8,
+            "recommendation": "Over",
+            "wins": 8,
+            "losses": 2,
+            "win_rate": 80,
+            "record": "8-2",
+            "recommendation_record": "8-2"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 3,
+            "under": 2,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Over",
+            "wins": 3,
+            "losses": 2,
+            "win_rate": 60,
+            "record": "3-2",
+            "recommendation_record": "3-2"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 14,
+            "under": 6,
+            "pushes": 0,
+            "hits": 14,
+            "recommendation": "Over",
+            "wins": 14,
+            "losses": 6,
+            "win_rate": 70,
+            "record": "14-6",
+            "recommendation_record": "14-6"
+          },
+          "vs_opponent": {
+            "games": 2,
+            "over": 2,
+            "under": 0,
+            "pushes": 0,
+            "hits": 2,
+            "recommendation": "Over",
+            "wins": 2,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "2-0",
+            "recommendation_record": "2-0"
+          }
+        },
+        "model_over_probability": 76.8,
+        "market_over_probability": 51.1,
+        "edge_probability": 25.8,
+        "reasoning": [
+          "Model over probability 76.8% vs market implied 51.1%.",
+          "Probability blend: parametric 76.8%, simulation 77.0%.",
+          "Projection 29.0 vs line 11.5 (edge 17.5).",
+          "Context multiplier 1.100 (pace 1.000, opponent 1.000, target volume trend 1.100).",
+          "High volatility profile reduces confidence.",
+          "Uncertainty penalty applied: -8.",
+          "Outlier grade: edge and data quality both clear elite thresholds.",
+          "Season and last 10 cover records both confirm the recommendation.",
+          "Last 5 cover record also confirms the recommendation.",
+          "NFL availability: not primary replacement; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 1.1,
+          "usage_factor": 1.1,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 1.1,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "not_primary_replacement",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 1027,
+                "rank": 1
+              },
+              {
+                "player_id": 1028,
+                "rank": 2
+              },
+              {
+                "player_id": 1025,
+                "rank": 3
+              },
+              {
+                "player_id": 1029,
+                "rank": 4
+              }
+            ],
+            "fingerprint": "9dc6d2b8f232672dcd19a3e44979f77369938b2e5b229571033ffe08ba64303b"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Joshua Palmer",
+      "market": "player_reception_yds",
+      "line": 9.5,
+      "over": -115,
+      "under": -109,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": -115,
+        "confidence": 72,
+        "season_avg": 38,
+        "recent_avg": 19.5,
+        "last5_avg": 14.2,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 14,
+            "under": 3,
+            "pushes": 0,
+            "hits": 14,
+            "recommendation": "Over",
+            "wins": 14,
+            "losses": 3,
+            "win_rate": 82.4,
+            "record": "14-3",
+            "recommendation_record": "14-3"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 8,
+            "under": 2,
+            "pushes": 0,
+            "hits": 8,
+            "recommendation": "Over",
+            "wins": 8,
+            "losses": 2,
+            "win_rate": 80,
+            "record": "8-2",
+            "recommendation_record": "8-2"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 3,
+            "under": 2,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Over",
+            "wins": 3,
+            "losses": 2,
+            "win_rate": 60,
+            "record": "3-2",
+            "recommendation_record": "3-2"
+          },
+          "home_away": {
+            "games": 7,
+            "over": 5,
+            "under": 2,
+            "pushes": 0,
+            "hits": 5,
+            "recommendation": "Over",
+            "wins": 5,
+            "losses": 2,
+            "win_rate": 71.4,
+            "record": "5-2",
+            "recommendation_record": "5-2"
+          },
+          "vs_opponent": null
+        },
+        "model_over_probability": 72,
+        "market_over_probability": 50.6,
+        "edge_probability": 21.3,
+        "reasoning": [
+          "Model over probability 72.0% vs market implied 50.6%.",
+          "Probability blend: parametric 72.0%, simulation 72.0%.",
+          "Projection 23.5 vs line 9.5 (edge 14.0).",
+          "Context multiplier 0.900 (pace 1.000, opponent 1.000, target volume trend 0.900).",
+          "High volatility profile reduces confidence.",
+          "Uncertainty penalty applied: -8.",
+          "Season and last 10 cover records both confirm the recommendation.",
+          "Last 5 cover record also confirms the recommendation.",
+          "NFL availability: not primary replacement; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 0.9,
+          "usage_factor": 0.9,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 0.9,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "not_primary_replacement",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 1033,
+                "rank": 1
+              },
+              {
+                "player_id": 1037,
+                "rank": 2
+              },
+              {
+                "player_id": 1014,
+                "rank": 3
+              },
+              {
+                "player_id": 1034,
+                "rank": 4
+              },
+              {
+                "player_id": 2740,
+                "rank": 5
+              },
+              {
+                "player_id": 1007,
+                "rank": 6
+              },
+              {
+                "player_id": 1038,
+                "rank": 7
+              }
+            ],
+            "fingerprint": "49cbb35dde2f18c4cf1d8f865ebd1fa1b07023d06886290436c4218018c681ef"
+          }
+        },
+        "data_quality_score": 87,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Brock Wright",
+      "market": "player_reception_yds",
+      "line": 5.5,
+      "over": -120,
+      "under": -105,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": -120,
+        "confidence": 57,
+        "season_avg": 13.3,
+        "recent_avg": 12.5,
+        "last5_avg": 11.1,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 11,
+            "under": 6,
+            "pushes": 0,
+            "hits": 11,
+            "recommendation": "Over",
+            "wins": 11,
+            "losses": 6,
+            "win_rate": 64.7,
+            "record": "11-6",
+            "recommendation_record": "11-6"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 7,
+            "under": 3,
+            "pushes": 0,
+            "hits": 7,
+            "recommendation": "Over",
+            "wins": 7,
+            "losses": 3,
+            "win_rate": 70,
+            "record": "7-3",
+            "recommendation_record": "7-3"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 3,
+            "under": 2,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Over",
+            "wins": 3,
+            "losses": 2,
+            "win_rate": 60,
+            "record": "3-2",
+            "recommendation_record": "3-2"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 14,
+            "under": 6,
+            "pushes": 0,
+            "hits": 14,
+            "recommendation": "Over",
+            "wins": 14,
+            "losses": 6,
+            "win_rate": 70,
+            "record": "14-6",
+            "recommendation_record": "14-6"
+          },
+          "vs_opponent": {
+            "games": 1,
+            "over": 1,
+            "under": 0,
+            "pushes": 0,
+            "hits": 1,
+            "recommendation": "Over",
+            "wins": 1,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "1-0",
+            "recommendation_record": "1-0"
+          }
+        },
+        "model_over_probability": 63.3,
+        "market_over_probability": 51.6,
+        "edge_probability": 11.7,
+        "reasoning": [
+          "Model over probability 63.3% vs market implied 51.6%.",
+          "Probability blend: parametric 63.3%, simulation 63.3%.",
+          "Projection 13.6 vs line 5.5 (edge 8.1).",
+          "Context multiplier 1.100 (pace 1.000, opponent 1.000, target volume trend 1.100).",
+          "High volatility profile reduces confidence.",
+          "Uncertainty penalty applied: -8.",
+          "Season and last 10 cover records both confirm the recommendation.",
+          "Last 5 cover record also confirms the recommendation.",
+          "NFL availability: not primary replacement; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 1.1,
+          "usage_factor": 1.1,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 1.1,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "not_primary_replacement",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 2749,
+                "rank": 1
+              },
+              {
+                "player_id": 2773,
+                "rank": 2
+              },
+              {
+                "player_id": 2738,
+                "rank": 3
+              },
+              {
+                "player_id": 2756,
+                "rank": 4
+              }
+            ],
+            "fingerprint": "543f7f271c6d0815f8e8c4d0cc35bcd5009966fe03091dff46aed153a8a8bc82"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Amon-Ra St. Brown",
+      "market": "player_receptions",
+      "line": 7.5,
+      "over": -106,
+      "under": -120,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": -106,
+        "confidence": 64,
+        "season_avg": 6.8,
+        "recent_avg": 7.7,
+        "last5_avg": 9.3,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 9,
+            "under": 8,
+            "pushes": 0,
+            "hits": 9,
+            "recommendation": "Over",
+            "wins": 9,
+            "losses": 8,
+            "win_rate": 52.9,
+            "record": "9-8",
+            "recommendation_record": "9-8"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 5,
+            "under": 5,
+            "pushes": 0,
+            "hits": 5,
+            "recommendation": "Over",
+            "wins": 5,
+            "losses": 5,
+            "win_rate": 50,
+            "record": "5-5",
+            "recommendation_record": "5-5"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 4,
+            "under": 1,
+            "pushes": 0,
+            "hits": 4,
+            "recommendation": "Over",
+            "wins": 4,
+            "losses": 1,
+            "win_rate": 80,
+            "record": "4-1",
+            "recommendation_record": "4-1"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 8,
+            "under": 12,
+            "pushes": 0,
+            "hits": 8,
+            "recommendation": "Over",
+            "wins": 8,
+            "losses": 12,
+            "win_rate": 40,
+            "record": "8-12",
+            "recommendation_record": "8-12"
+          },
+          "vs_opponent": {
+            "games": 2,
+            "over": 2,
+            "under": 0,
+            "pushes": 0,
+            "hits": 2,
+            "recommendation": "Over",
+            "wins": 2,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "2-0",
+            "recommendation_record": "2-0"
+          }
+        },
+        "model_over_probability": 57.9,
+        "market_over_probability": 48.5,
+        "edge_probability": 9.4,
+        "reasoning": [
+          "Model over probability 57.9% vs market implied 48.5%.",
+          "Probability blend: parametric 57.9%, simulation 58.0%.",
+          "Projection 8.3 vs line 7.5 (edge 0.8).",
+          "Context multiplier 1.068 (pace 1.000, opponent 1.000, target volume trend 1.068).",
+          "Uncertainty penalty applied: -2.",
+          "NFL availability: no new confirmed absence; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 1.068,
+          "usage_factor": 1.068,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 1.068,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "no_new_confirmed_absence",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 2769,
+                "rank": 1
+              },
+              {
+                "player_id": 2772,
+                "rank": 2
+              },
+              {
+                "player_id": 2770,
+                "rank": 3
+              },
+              {
+                "player_id": 2747,
+                "rank": 4
+              },
+              {
+                "player_id": 2936,
+                "rank": 5
+              },
+              {
+                "player_id": 2750,
+                "rank": 6
+              }
+            ],
+            "baseline_usage": 11.5,
+            "usage_field": "receiving_targets",
+            "fingerprint": "b2001a787ad87f4004ceb7a80c2eaaa837ff67dbef42fe3227e89a1086e82414"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "DJ Moore",
+      "market": "player_receptions",
+      "line": 4.5,
+      "over": -130,
+      "under": 102,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Under",
+        "odds": 102,
+        "confidence": 88,
+        "season_avg": 4.6,
+        "recent_avg": 2.7,
+        "last5_avg": 3.2,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 4,
+            "under": 13,
+            "pushes": 0,
+            "hits": 4,
+            "recommendation": "Under",
+            "wins": 13,
+            "losses": 4,
+            "win_rate": 76.5,
+            "record": "4-13",
+            "recommendation_record": "13-4"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 3,
+            "under": 7,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Under",
+            "wins": 7,
+            "losses": 3,
+            "win_rate": 70,
+            "record": "3-7",
+            "recommendation_record": "7-3"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 2,
+            "under": 3,
+            "pushes": 0,
+            "hits": 2,
+            "recommendation": "Under",
+            "wins": 3,
+            "losses": 2,
+            "win_rate": 60,
+            "record": "2-3",
+            "recommendation_record": "3-2"
+          },
+          "home_away": {
+            "games": 1,
+            "over": 1,
+            "under": 0,
+            "pushes": 0,
+            "hits": 1,
+            "recommendation": "Under",
+            "wins": 0,
+            "losses": 1,
+            "win_rate": 0,
+            "record": "1-0",
+            "recommendation_record": "0-1"
+          },
+          "vs_opponent": {
+            "games": 7,
+            "over": 6,
+            "under": 1,
+            "pushes": 0,
+            "hits": 6,
+            "recommendation": "Under",
+            "wins": 1,
+            "losses": 6,
+            "win_rate": 14.3,
+            "record": "6-1",
+            "recommendation_record": "1-6"
+          }
+        },
+        "model_over_probability": 35,
+        "market_over_probability": 53.3,
+        "edge_probability": 18.3,
+        "reasoning": [
+          "Model under probability 65.0% vs market implied 46.7%.",
+          "Probability blend: parametric 34.9%, simulation 35.0%.",
+          "Projection 3.7 vs line 4.5 (edge -0.8).",
+          "Context multiplier 1.018 (pace 1.000, opponent 1.000, target volume trend 1.018).",
+          "Vs opponent hit rate over 4.5: 6/7 (86%).",
+          "Low volatility profile supports confidence.",
+          "Positive odds (+102) improve expected value.",
+          "Outlier grade: edge and data quality both clear elite thresholds.",
+          "Signal cap applied at 88 for market volatility, edge, sample, and data quality.",
+          "Season and last 10 cover records both confirm the recommendation.",
+          "Last 5 cover record also confirms the recommendation.",
+          "NFL availability: insufficient usage history; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 1.018,
+          "usage_factor": 1.018,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 1.018,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "insufficient_usage_history",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 1033,
+                "rank": 1
+              },
+              {
+                "player_id": 1037,
+                "rank": 2
+              },
+              {
+                "player_id": 1014,
+                "rank": 3
+              },
+              {
+                "player_id": 1034,
+                "rank": 4
+              },
+              {
+                "player_id": 2740,
+                "rank": 5
+              },
+              {
+                "player_id": 1007,
+                "rank": 6
+              },
+              {
+                "player_id": 1038,
+                "rank": 7
+              }
+            ],
+            "fingerprint": "407eafb8d3402828200db4d89c66f4d1f30821118b622e67f422fb3420f9f598"
+          }
+        },
+        "data_quality_score": 94,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Sam LaPorta",
+      "market": "player_receptions",
+      "line": 4.5,
+      "over": 100,
+      "under": -127,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": null
+    },
+    {
+      "player": "Jahmyr Gibbs",
+      "market": "player_receptions",
+      "line": 4.5,
+      "over": 110,
+      "under": -140,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": 110,
+        "confidence": 68,
+        "season_avg": 3.7,
+        "recent_avg": 5.1,
+        "last5_avg": 4.7,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 6,
+            "under": 11,
+            "pushes": 0,
+            "hits": 6,
+            "recommendation": "Over",
+            "wins": 6,
+            "losses": 11,
+            "win_rate": 35.3,
+            "record": "6-11",
+            "recommendation_record": "6-11"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 5,
+            "under": 5,
+            "pushes": 0,
+            "hits": 5,
+            "recommendation": "Over",
+            "wins": 5,
+            "losses": 5,
+            "win_rate": 50,
+            "record": "5-5",
+            "recommendation_record": "5-5"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 2,
+            "under": 3,
+            "pushes": 0,
+            "hits": 2,
+            "recommendation": "Over",
+            "wins": 2,
+            "losses": 3,
+            "win_rate": 40,
+            "record": "2-3",
+            "recommendation_record": "2-3"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 3,
+            "under": 17,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Over",
+            "wins": 3,
+            "losses": 17,
+            "win_rate": 15,
+            "record": "3-17",
+            "recommendation_record": "3-17"
+          },
+          "vs_opponent": {
+            "games": 1,
+            "over": 1,
+            "under": 0,
+            "pushes": 0,
+            "hits": 1,
+            "recommendation": "Over",
+            "wins": 1,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "1-0",
+            "recommendation_record": "1-0"
+          }
+        },
+        "model_over_probability": 54.4,
+        "market_over_probability": 44.9,
+        "edge_probability": 9.5,
+        "reasoning": [
+          "Model over probability 54.4% vs market implied 44.9%.",
+          "Probability blend: parametric 54.4%, simulation 54.3%.",
+          "Projection 4.8 vs line 4.5 (edge 0.3).",
+          "Context multiplier 1.100 (pace 1.000, opponent 1.000, target volume trend 1.100).",
+          "Low volatility profile supports confidence.",
+          "Positive odds (+110) improve expected value.",
+          "Season cover record is weak for the recommendation (35.3%); signal capped.",
+          "NFL availability: no new confirmed absence; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 1.1,
+          "usage_factor": 1.1,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 1.1,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "no_new_confirmed_absence",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 2742,
+                "rank": 1
+              },
+              {
+                "player_id": 2771,
+                "rank": 2
+              },
+              {
+                "player_id": 2764,
+                "rank": 3
+              },
+              {
+                "player_id": 2760,
+                "rank": 4
+              }
+            ],
+            "baseline_usage": 7,
+            "usage_field": "receiving_targets",
+            "fingerprint": "79cd82050205746e8585a4b47aff57638af11b1d71362b83be541318caf98b52"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Dalton Kincaid",
+      "market": "player_receptions",
+      "line": 4.5,
+      "over": 122,
+      "under": -157,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Under",
+        "odds": -157,
+        "confidence": 88,
+        "season_avg": 3.8,
+        "recent_avg": 3.1,
+        "last5_avg": 3.1,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 4,
+            "under": 13,
+            "pushes": 0,
+            "hits": 4,
+            "recommendation": "Under",
+            "wins": 13,
+            "losses": 4,
+            "win_rate": 76.5,
+            "record": "4-13",
+            "recommendation_record": "13-4"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 3,
+            "under": 7,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Under",
+            "wins": 7,
+            "losses": 3,
+            "win_rate": 70,
+            "record": "3-7",
+            "recommendation_record": "7-3"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 1,
+            "under": 4,
+            "pushes": 0,
+            "hits": 1,
+            "recommendation": "Under",
+            "wins": 4,
+            "losses": 1,
+            "win_rate": 80,
+            "record": "1-4",
+            "recommendation_record": "4-1"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 6,
+            "under": 14,
+            "pushes": 0,
+            "hits": 6,
+            "recommendation": "Under",
+            "wins": 14,
+            "losses": 6,
+            "win_rate": 70,
+            "record": "6-14",
+            "recommendation_record": "14-6"
+          },
+          "vs_opponent": {
+            "games": 1,
+            "over": 0,
+            "under": 1,
+            "pushes": 0,
+            "hits": 0,
+            "recommendation": "Under",
+            "wins": 1,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "0-1",
+            "recommendation_record": "1-0"
+          }
+        },
+        "model_over_probability": 25.1,
+        "market_over_probability": 42.4,
+        "edge_probability": 17.4,
+        "reasoning": [
+          "Model under probability 74.9% vs market implied 57.6%.",
+          "Probability blend: parametric 25.1%, simulation 25.0%.",
+          "Projection 3.2 vs line 4.5 (edge -1.3).",
+          "Context multiplier 0.921 (pace 1.000, opponent 1.000, target volume trend 0.921).",
+          "Low volatility profile supports confidence.",
+          "Season and last 10 cover records both confirm the recommendation.",
+          "Last 5 cover record also confirms the recommendation.",
+          "NFL availability: no new confirmed absence; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 0.921,
+          "usage_factor": 0.921,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 0.921,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "no_new_confirmed_absence",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 1027,
+                "rank": 1
+              },
+              {
+                "player_id": 1028,
+                "rank": 2
+              },
+              {
+                "player_id": 1025,
+                "rank": 3
+              },
+              {
+                "player_id": 1029,
+                "rank": 4
+              }
+            ],
+            "baseline_usage": 3.875,
+            "usage_field": "receiving_targets",
+            "fingerprint": "d69f8781df2f9527b38bb6b9635fcb2c330a04b0dfc5f30178c629723498db51"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Jameson Williams",
+      "market": "player_receptions",
+      "line": 4.5,
+      "over": 126,
+      "under": -161,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": 126,
+        "confidence": 61,
+        "season_avg": 3,
+        "recent_avg": 4.8,
+        "last5_avg": 4.7,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 7,
+            "under": 10,
+            "pushes": 0,
+            "hits": 7,
+            "recommendation": "Over",
+            "wins": 7,
+            "losses": 10,
+            "win_rate": 41.2,
+            "record": "7-10",
+            "recommendation_record": "7-10"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 6,
+            "under": 4,
+            "pushes": 0,
+            "hits": 6,
+            "recommendation": "Over",
+            "wins": 6,
+            "losses": 4,
+            "win_rate": 60,
+            "record": "6-4",
+            "recommendation_record": "6-4"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 3,
+            "under": 2,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Over",
+            "wins": 3,
+            "losses": 2,
+            "win_rate": 60,
+            "record": "3-2",
+            "recommendation_record": "3-2"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 8,
+            "under": 12,
+            "pushes": 0,
+            "hits": 8,
+            "recommendation": "Over",
+            "wins": 8,
+            "losses": 12,
+            "win_rate": 40,
+            "record": "8-12",
+            "recommendation_record": "8-12"
+          },
+          "vs_opponent": {
+            "games": 1,
+            "over": 0,
+            "under": 1,
+            "pushes": 0,
+            "hits": 0,
+            "recommendation": "Over",
+            "wins": 0,
+            "losses": 1,
+            "win_rate": 0,
+            "record": "0-1",
+            "recommendation_record": "0-1"
+          }
+        },
+        "model_over_probability": 48.1,
+        "market_over_probability": 41.8,
+        "edge_probability": 6.3,
+        "reasoning": [
+          "Model over probability 48.1% vs market implied 41.8%.",
+          "Probability blend: parametric 48.1%, simulation 48.0%.",
+          "Projection 4.4 vs line 4.5 (edge -0.1).",
+          "Context multiplier 1.100 (pace 1.000, opponent 1.000, target volume trend 1.100).",
+          "Low volatility profile supports confidence.",
+          "Positive odds (+126) improve expected value.",
+          "Season cover record is weak for the recommendation (41.2%); signal capped.",
+          "NFL availability: not primary replacement; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 1.1,
+          "usage_factor": 1.1,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 1.1,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "not_primary_replacement",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 2769,
+                "rank": 1
+              },
+              {
+                "player_id": 2772,
+                "rank": 2
+              },
+              {
+                "player_id": 2770,
+                "rank": 3
+              },
+              {
+                "player_id": 2747,
+                "rank": 4
+              },
+              {
+                "player_id": 2936,
+                "rank": 5
+              },
+              {
+                "player_id": 2750,
+                "rank": 6
+              }
+            ],
+            "fingerprint": "0b0e49409eddfa267cd5f35ae4be6c37aa336b584c4e396af373a566218a1892"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Khalil Shakir",
+      "market": "player_receptions",
+      "line": 4.5,
+      "over": 126,
+      "under": -161,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": null
+    },
+    {
+      "player": "James Cook",
+      "market": "player_receptions",
+      "line": 2.5,
+      "over": -115,
+      "under": -111,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Under",
+        "odds": -111,
+        "confidence": 68,
+        "season_avg": 2,
+        "recent_avg": 2,
+        "last5_avg": 1.4,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 7,
+            "under": 10,
+            "pushes": 0,
+            "hits": 7,
+            "recommendation": "Under",
+            "wins": 10,
+            "losses": 7,
+            "win_rate": 58.8,
+            "record": "7-10",
+            "recommendation_record": "10-7"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 5,
+            "under": 5,
+            "pushes": 0,
+            "hits": 5,
+            "recommendation": "Under",
+            "wins": 5,
+            "losses": 5,
+            "win_rate": 50,
+            "record": "5-5",
+            "recommendation_record": "5-5"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 1,
+            "under": 4,
+            "pushes": 0,
+            "hits": 1,
+            "recommendation": "Under",
+            "wins": 4,
+            "losses": 1,
+            "win_rate": 80,
+            "record": "1-4",
+            "recommendation_record": "4-1"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 10,
+            "under": 10,
+            "pushes": 0,
+            "hits": 10,
+            "recommendation": "Under",
+            "wins": 10,
+            "losses": 10,
+            "win_rate": 50,
+            "record": "10-10",
+            "recommendation_record": "10-10"
+          },
+          "vs_opponent": {
+            "games": 2,
+            "over": 0,
+            "under": 2,
+            "pushes": 0,
+            "hits": 0,
+            "recommendation": "Under",
+            "wins": 2,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "0-2",
+            "recommendation_record": "2-0"
+          }
+        },
+        "model_over_probability": 42.4,
+        "market_over_probability": 50.4,
+        "edge_probability": 8,
+        "reasoning": [
+          "Model under probability 57.6% vs market implied 49.6%.",
+          "Probability blend: parametric 42.5%, simulation 42.3%.",
+          "Projection 2.1 vs line 2.5 (edge -0.4).",
+          "Context multiplier 1.150 (pace 1.000, opponent 1.000, target volume trend 1.245).",
+          "Low volatility profile supports confidence.",
+          "NFL availability: confirmed teammate absence; workload multiplier 1.150."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 1.245,
+          "usage_factor": 1.245,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 1.15,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1.15,
+            "unavailable": false,
+            "reason": "confirmed_teammate_absence",
+            "absences": [
+              {
+                "player_id": 1026,
+                "status": "Out",
+                "injury_date": "2026-09-17",
+                "average_usage": 3
+              }
+            ],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 1015,
+                "rank": 1
+              },
+              {
+                "player_id": 1018,
+                "rank": 2
+              },
+              {
+                "player_id": 1026,
+                "rank": 3
+              },
+              {
+                "player_id": 1021,
+                "rank": 4
+              }
+            ],
+            "baseline_usage": 3,
+            "usage_field": "receiving_targets",
+            "fingerprint": "a67aa325fb38f2bc1a34cdfee8d8fda893d3faacc48bf1c87cba023cff5636a5"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Isaac TeSlaa",
+      "market": "player_receptions",
+      "line": 1.5,
+      "over": -108,
+      "under": -118,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": null
+    },
+    {
+      "player": "Dawson Knox",
+      "market": "player_receptions",
+      "line": 1.5,
+      "over": 127,
+      "under": -162,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": 127,
+        "confidence": 88,
+        "season_avg": 2.5,
+        "recent_avg": 2.7,
+        "last5_avg": 2.3,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 10,
+            "under": 7,
+            "pushes": 0,
+            "hits": 10,
+            "recommendation": "Over",
+            "wins": 10,
+            "losses": 7,
+            "win_rate": 58.8,
+            "record": "10-7",
+            "recommendation_record": "10-7"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 7,
+            "under": 3,
+            "pushes": 0,
+            "hits": 7,
+            "recommendation": "Over",
+            "wins": 7,
+            "losses": 3,
+            "win_rate": 70,
+            "record": "7-3",
+            "recommendation_record": "7-3"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 3,
+            "under": 2,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Over",
+            "wins": 3,
+            "losses": 2,
+            "win_rate": 60,
+            "record": "3-2",
+            "recommendation_record": "3-2"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 11,
+            "under": 9,
+            "pushes": 0,
+            "hits": 11,
+            "recommendation": "Over",
+            "wins": 11,
+            "losses": 9,
+            "win_rate": 55,
+            "record": "11-9",
+            "recommendation_record": "11-9"
+          },
+          "vs_opponent": {
+            "games": 2,
+            "over": 2,
+            "under": 0,
+            "pushes": 0,
+            "hits": 2,
+            "recommendation": "Over",
+            "wins": 2,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "2-0",
+            "recommendation_record": "2-0"
+          }
+        },
+        "model_over_probability": 73.5,
+        "market_over_probability": 41.6,
+        "edge_probability": 31.9,
+        "reasoning": [
+          "Model over probability 73.5% vs market implied 41.6%.",
+          "Probability blend: parametric 73.4%, simulation 73.7%.",
+          "Projection 2.8 vs line 1.5 (edge 1.3).",
+          "Context multiplier 1.100 (pace 1.000, opponent 1.000, target volume trend 1.100).",
+          "Low volatility profile supports confidence.",
+          "Positive odds (+127) improve expected value.",
+          "Outlier grade: edge and data quality both clear elite thresholds.",
+          "Signal cap applied at 88 for market volatility, edge, sample, and data quality.",
+          "NFL availability: not primary replacement; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 1.1,
+          "usage_factor": 1.1,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 1.1,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "not_primary_replacement",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 1027,
+                "rank": 1
+              },
+              {
+                "player_id": 1028,
+                "rank": 2
+              },
+              {
+                "player_id": 1025,
+                "rank": 3
+              },
+              {
+                "player_id": 1029,
+                "rank": 4
+              }
+            ],
+            "fingerprint": "9dc6d2b8f232672dcd19a3e44979f77369938b2e5b229571033ffe08ba64303b"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Keon Coleman",
+      "market": "player_receptions",
+      "line": 1.5,
+      "over": 132,
+      "under": -169,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": 132,
+        "confidence": 88,
+        "season_avg": 2.6,
+        "recent_avg": 2.2,
+        "last5_avg": 1.9,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 14,
+            "under": 3,
+            "pushes": 0,
+            "hits": 14,
+            "recommendation": "Over",
+            "wins": 14,
+            "losses": 3,
+            "win_rate": 82.4,
+            "record": "14-3",
+            "recommendation_record": "14-3"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 9,
+            "under": 1,
+            "pushes": 0,
+            "hits": 9,
+            "recommendation": "Over",
+            "wins": 9,
+            "losses": 1,
+            "win_rate": 90,
+            "record": "9-1",
+            "recommendation_record": "9-1"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 4,
+            "under": 1,
+            "pushes": 0,
+            "hits": 4,
+            "recommendation": "Over",
+            "wins": 4,
+            "losses": 1,
+            "win_rate": 80,
+            "record": "4-1",
+            "recommendation_record": "4-1"
+          },
+          "home_away": {
+            "games": 13,
+            "over": 10,
+            "under": 3,
+            "pushes": 0,
+            "hits": 10,
+            "recommendation": "Over",
+            "wins": 10,
+            "losses": 3,
+            "win_rate": 76.9,
+            "record": "10-3",
+            "recommendation_record": "10-3"
+          },
+          "vs_opponent": {
+            "games": 1,
+            "over": 0,
+            "under": 1,
+            "pushes": 0,
+            "hits": 0,
+            "recommendation": "Over",
+            "wins": 0,
+            "losses": 1,
+            "win_rate": 0,
+            "record": "0-1",
+            "recommendation_record": "0-1"
+          }
+        },
+        "model_over_probability": 61.3,
+        "market_over_probability": 40.7,
+        "edge_probability": 20.6,
+        "reasoning": [
+          "Model over probability 61.3% vs market implied 40.7%.",
+          "Probability blend: parametric 61.3%, simulation 61.3%.",
+          "Projection 2.1 vs line 1.5 (edge 0.6).",
+          "Context multiplier 0.900 (pace 1.000, opponent 1.000, target volume trend 0.900).",
+          "Low volatility profile supports confidence.",
+          "Positive odds (+132) improve expected value.",
+          "Signal cap applied at 88 for market volatility, edge, sample, and data quality.",
+          "Season and last 10 cover records both confirm the recommendation.",
+          "Last 5 cover record also confirms the recommendation.",
+          "NFL availability: not primary replacement; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 0.9,
+          "usage_factor": 0.9,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 0.9,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "not_primary_replacement",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 1033,
+                "rank": 1
+              },
+              {
+                "player_id": 1037,
+                "rank": 2
+              },
+              {
+                "player_id": 1014,
+                "rank": 3
+              },
+              {
+                "player_id": 1034,
+                "rank": 4
+              },
+              {
+                "player_id": 2740,
+                "rank": 5
+              },
+              {
+                "player_id": 1007,
+                "rank": 6
+              },
+              {
+                "player_id": 1038,
+                "rank": 7
+              }
+            ],
+            "fingerprint": "49cbb35dde2f18c4cf1d8f865ebd1fa1b07023d06886290436c4218018c681ef"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Joshua Palmer",
+      "market": "player_receptions",
+      "line": 0.5,
+      "over": -210,
+      "under": 163,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": -210,
+        "confidence": 74,
+        "season_avg": 3,
+        "recent_avg": 1.3,
+        "last5_avg": 1,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 17,
+            "under": 0,
+            "pushes": 0,
+            "hits": 17,
+            "recommendation": "Over",
+            "wins": 17,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "17-0",
+            "recommendation_record": "17-0"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 10,
+            "under": 0,
+            "pushes": 0,
+            "hits": 10,
+            "recommendation": "Over",
+            "wins": 10,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "10-0",
+            "recommendation_record": "10-0"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 5,
+            "under": 0,
+            "pushes": 0,
+            "hits": 5,
+            "recommendation": "Over",
+            "wins": 5,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "5-0",
+            "recommendation_record": "5-0"
+          },
+          "home_away": {
+            "games": 7,
+            "over": 7,
+            "under": 0,
+            "pushes": 0,
+            "hits": 7,
+            "recommendation": "Over",
+            "wins": 7,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "7-0",
+            "recommendation_record": "7-0"
+          },
+          "vs_opponent": null
+        },
+        "model_over_probability": 73.5,
+        "market_over_probability": 64,
+        "edge_probability": 9.5,
+        "reasoning": [
+          "Model over probability 73.5% vs market implied 64.0%.",
+          "Probability blend: parametric 73.5%, simulation 73.7%.",
+          "Projection 1.8 vs line 0.5 (edge 1.3).",
+          "Context multiplier 0.900 (pace 1.000, opponent 1.000, target volume trend 0.900).",
+          "Low volatility profile supports confidence.",
+          "Season and last 10 cover records both confirm the recommendation.",
+          "Last 5 cover record also confirms the recommendation.",
+          "NFL availability: not primary replacement; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 0.9,
+          "usage_factor": 0.9,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 0.9,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "not_primary_replacement",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 1033,
+                "rank": 1
+              },
+              {
+                "player_id": 1037,
+                "rank": 2
+              },
+              {
+                "player_id": 1014,
+                "rank": 3
+              },
+              {
+                "player_id": 1034,
+                "rank": 4
+              },
+              {
+                "player_id": 2740,
+                "rank": 5
+              },
+              {
+                "player_id": 1007,
+                "rank": 6
+              },
+              {
+                "player_id": 1038,
+                "rank": 7
+              }
+            ],
+            "fingerprint": "49cbb35dde2f18c4cf1d8f865ebd1fa1b07023d06886290436c4218018c681ef"
+          }
+        },
+        "data_quality_score": 87,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Brock Wright",
+      "market": "player_receptions",
+      "line": 0.5,
+      "over": -179,
+      "under": 140,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": -179,
+        "confidence": 79,
+        "season_avg": 1.5,
+        "recent_avg": 1.6,
+        "last5_avg": 1.5,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 14,
+            "under": 3,
+            "pushes": 0,
+            "hits": 14,
+            "recommendation": "Over",
+            "wins": 14,
+            "losses": 3,
+            "win_rate": 82.4,
+            "record": "14-3",
+            "recommendation_record": "14-3"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 8,
+            "under": 2,
+            "pushes": 0,
+            "hits": 8,
+            "recommendation": "Over",
+            "wins": 8,
+            "losses": 2,
+            "win_rate": 80,
+            "record": "8-2",
+            "recommendation_record": "8-2"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 4,
+            "under": 1,
+            "pushes": 0,
+            "hits": 4,
+            "recommendation": "Over",
+            "wins": 4,
+            "losses": 1,
+            "win_rate": 80,
+            "record": "4-1",
+            "recommendation_record": "4-1"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 17,
+            "under": 3,
+            "pushes": 0,
+            "hits": 17,
+            "recommendation": "Over",
+            "wins": 17,
+            "losses": 3,
+            "win_rate": 85,
+            "record": "17-3",
+            "recommendation_record": "17-3"
+          },
+          "vs_opponent": {
+            "games": 1,
+            "over": 1,
+            "under": 0,
+            "pushes": 0,
+            "hits": 1,
+            "recommendation": "Over",
+            "wins": 1,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "1-0",
+            "recommendation_record": "1-0"
+          }
+        },
+        "model_over_probability": 72.6,
+        "market_over_probability": 60.6,
+        "edge_probability": 11.9,
+        "reasoning": [
+          "Model over probability 72.6% vs market implied 60.6%.",
+          "Probability blend: parametric 72.5%, simulation 72.7%.",
+          "Projection 1.7 vs line 0.5 (edge 1.2).",
+          "Context multiplier 1.100 (pace 1.000, opponent 1.000, target volume trend 1.100).",
+          "Low volatility profile supports confidence.",
+          "Season and last 10 cover records both confirm the recommendation.",
+          "Last 5 cover record also confirms the recommendation.",
+          "NFL availability: not primary replacement; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1,
+          "minutes_factor": 1.1,
+          "usage_factor": 1.1,
+          "usage_context": "target_volume_trend",
+          "combined_factor": 1.1,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "not_primary_replacement",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 2749,
+                "rank": 1
+              },
+              {
+                "player_id": 2773,
+                "rank": 2
+              },
+              {
+                "player_id": 2738,
+                "rank": 3
+              },
+              {
+                "player_id": 2756,
+                "rank": 4
+              }
+            ],
+            "fingerprint": "543f7f271c6d0815f8e8c4d0cc35bcd5009966fe03091dff46aed153a8a8bc82"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Jahmyr Gibbs",
+      "market": "player_rush_yds",
+      "line": 88.5,
+      "over": -114,
+      "under": -110,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": null
+    },
+    {
+      "player": "James Cook",
+      "market": "player_rush_yds",
+      "line": 79.5,
+      "over": -112,
+      "under": -112,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": null
+    },
+    {
+      "player": "Josh Allen",
+      "market": "player_rush_yds",
+      "line": 33.5,
+      "over": -111,
+      "under": -113,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": -111,
+        "confidence": 57,
+        "season_avg": 38.3,
+        "recent_avg": 33.4,
+        "last5_avg": 34.9,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 8,
+            "under": 9,
+            "pushes": 0,
+            "hits": 8,
+            "recommendation": "Over",
+            "wins": 8,
+            "losses": 9,
+            "win_rate": 47.1,
+            "record": "8-9",
+            "recommendation_record": "8-9"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 4,
+            "under": 6,
+            "pushes": 0,
+            "hits": 4,
+            "recommendation": "Over",
+            "wins": 4,
+            "losses": 6,
+            "win_rate": 40,
+            "record": "4-6",
+            "recommendation_record": "4-6"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 2,
+            "under": 3,
+            "pushes": 0,
+            "hits": 2,
+            "recommendation": "Over",
+            "wins": 2,
+            "losses": 3,
+            "win_rate": 40,
+            "record": "2-3",
+            "recommendation_record": "2-3"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 8,
+            "under": 12,
+            "pushes": 0,
+            "hits": 8,
+            "recommendation": "Over",
+            "wins": 8,
+            "losses": 12,
+            "win_rate": 40,
+            "record": "8-12",
+            "recommendation_record": "8-12"
+          },
+          "vs_opponent": {
+            "games": 2,
+            "over": 2,
+            "under": 0,
+            "pushes": 0,
+            "hits": 2,
+            "recommendation": "Over",
+            "wins": 2,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "2-0",
+            "recommendation_record": "2-0"
+          }
+        },
+        "model_over_probability": 64.7,
+        "market_over_probability": 49.8,
+        "edge_probability": 14.9,
+        "reasoning": [
+          "Model over probability 64.7% vs market implied 49.8%.",
+          "Probability blend: parametric 64.8%, simulation 64.7%.",
+          "Projection 41.8 vs line 33.5 (edge 8.3).",
+          "Context multiplier 1.150 (pace 1.000, opponent 1.095, rushing volume trend 1.100).",
+          "High volatility profile reduces confidence.",
+          "Uncertainty penalty applied: -8.",
+          "Outlier grade: edge and data quality both clear elite thresholds.",
+          "Season cover record is below break-even for the recommendation (47.1%).",
+          "Last 10 cover record is below break-even for the recommendation (40.0%).",
+          "NFL availability: unsupported usage market; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1.095,
+          "minutes_factor": 1.1,
+          "usage_factor": 1.1,
+          "usage_context": "rushing_volume_trend",
+          "combined_factor": 1.15,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "unsupported_usage_market",
+            "absences": [],
+            "player_statuses": [],
+            "fingerprint": "64b064803e3b094b2483b1c5f6d61e32d785a5a7ced1c098e5e04c2dfe300e58"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Ray Davis",
+      "market": "player_rush_yds",
+      "line": 7.5,
+      "over": -107,
+      "under": -117,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": -107,
+        "confidence": 67,
+        "season_avg": 20.6,
+        "recent_avg": 30.4,
+        "last5_avg": 38.3,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 5,
+            "under": 12,
+            "pushes": 0,
+            "hits": 5,
+            "recommendation": "Over",
+            "wins": 5,
+            "losses": 12,
+            "win_rate": 29.4,
+            "record": "5-12",
+            "recommendation_record": "5-12"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 3,
+            "under": 7,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Over",
+            "wins": 3,
+            "losses": 7,
+            "win_rate": 30,
+            "record": "3-7",
+            "recommendation_record": "3-7"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 2,
+            "under": 3,
+            "pushes": 0,
+            "hits": 2,
+            "recommendation": "Over",
+            "wins": 2,
+            "losses": 3,
+            "win_rate": 40,
+            "record": "2-3",
+            "recommendation_record": "2-3"
+          },
+          "home_away": {
+            "games": 17,
+            "over": 9,
+            "under": 8,
+            "pushes": 0,
+            "hits": 9,
+            "recommendation": "Over",
+            "wins": 9,
+            "losses": 8,
+            "win_rate": 52.9,
+            "record": "9-8",
+            "recommendation_record": "9-8"
+          },
+          "vs_opponent": {
+            "games": 1,
+            "over": 1,
+            "under": 0,
+            "pushes": 0,
+            "hits": 1,
+            "recommendation": "Over",
+            "wins": 1,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "1-0",
+            "recommendation_record": "1-0"
+          }
+        },
+        "model_over_probability": 70.2,
+        "market_over_probability": 48.9,
+        "edge_probability": 21.3,
+        "reasoning": [
+          "Model over probability 70.2% vs market implied 48.9%.",
+          "Probability blend: parametric 70.2%, simulation 70.3%.",
+          "Projection 32.1 vs line 7.5 (edge 24.6).",
+          "Context multiplier 1.150 (pace 1.000, opponent 1.095, rushing volume trend 1.100).",
+          "High volatility profile reduces confidence.",
+          "Uncertainty penalty applied: -8.",
+          "Outlier grade: edge and data quality both clear elite thresholds.",
+          "Season cover record is weak for the recommendation (29.4%); signal capped.",
+          "Last 10 cover record is poor for the recommendation (30.0%).",
+          "NFL availability: not primary replacement; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1.095,
+          "minutes_factor": 1.1,
+          "usage_factor": 1.1,
+          "usage_context": "rushing_volume_trend",
+          "combined_factor": 1.15,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "not_primary_replacement",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 1015,
+                "rank": 1
+              },
+              {
+                "player_id": 1018,
+                "rank": 2
+              },
+              {
+                "player_id": 1026,
+                "rank": 3
+              },
+              {
+                "player_id": 1021,
+                "rank": 4
+              }
+            ],
+            "fingerprint": "c021cec4a2e9ddbf8c81244184433a152ee04fa7bca918d0cce97e686231da35"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Sione Vaki",
+      "market": "player_rush_yds",
+      "line": 5.5,
+      "over": -104,
+      "under": -121,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Under",
+        "odds": -121,
+        "confidence": 59,
+        "season_avg": 1.4,
+        "recent_avg": 1.5,
+        "last5_avg": 1.9,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 2,
+            "under": 15,
+            "pushes": 0,
+            "hits": 2,
+            "recommendation": "Under",
+            "wins": 15,
+            "losses": 2,
+            "win_rate": 88.2,
+            "record": "2-15",
+            "recommendation_record": "15-2"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 1,
+            "under": 9,
+            "pushes": 0,
+            "hits": 1,
+            "recommendation": "Under",
+            "wins": 9,
+            "losses": 1,
+            "win_rate": 90,
+            "record": "1-9",
+            "recommendation_record": "9-1"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 1,
+            "under": 4,
+            "pushes": 0,
+            "hits": 1,
+            "recommendation": "Under",
+            "wins": 4,
+            "losses": 1,
+            "win_rate": 80,
+            "record": "1-4",
+            "recommendation_record": "4-1"
+          },
+          "home_away": {
+            "games": 10,
+            "over": 0,
+            "under": 10,
+            "pushes": 0,
+            "hits": 0,
+            "recommendation": "Under",
+            "wins": 10,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "0-10",
+            "recommendation_record": "10-0"
+          },
+          "vs_opponent": {
+            "games": 1,
+            "over": 0,
+            "under": 1,
+            "pushes": 0,
+            "hits": 0,
+            "recommendation": "Under",
+            "wins": 1,
+            "losses": 0,
+            "win_rate": 100,
+            "record": "0-1",
+            "recommendation_record": "1-0"
+          }
+        },
+        "model_over_probability": 42.8,
+        "market_over_probability": 48.2,
+        "edge_probability": 5.5,
+        "reasoning": [
+          "Model under probability 57.2% vs market implied 51.8%.",
+          "Probability blend: parametric 42.8%, simulation 42.7%.",
+          "Projection 1.5 vs line 5.5 (edge -4.0).",
+          "Context multiplier 1.004 (pace 1.000, opponent 1.100, rushing volume trend 0.913).",
+          "Low volatility profile supports confidence.",
+          "Season and last 10 cover records both confirm the recommendation.",
+          "Last 5 cover record also confirms the recommendation.",
+          "NFL availability: not primary replacement; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1.1,
+          "minutes_factor": 0.913,
+          "usage_factor": 0.913,
+          "usage_context": "rushing_volume_trend",
+          "combined_factor": 1.004,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "not_primary_replacement",
+            "absences": [],
+            "player_statuses": [],
+            "depth": [
+              {
+                "player_id": 2742,
+                "rank": 1
+              },
+              {
+                "player_id": 2771,
+                "rank": 2
+              },
+              {
+                "player_id": 2764,
+                "rank": 3
+              },
+              {
+                "player_id": 2760,
+                "rank": 4
+              }
+            ],
+            "fingerprint": "c02668b8938ac273edfa9d7d873cad85f0196b38cc0ac192beb995b091b9f524"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    },
+    {
+      "player": "Jared Goff",
+      "market": "player_rush_yds",
+      "line": 0.5,
+      "over": 127,
+      "under": -160,
+      "quote_updated": "2026-09-17T23:33:03Z",
+      "analysis": {
+        "recommendation": "Over",
+        "odds": 127,
+        "confidence": 47,
+        "season_avg": 3.3,
+        "recent_avg": 2,
+        "last5_avg": 0.8,
+        "cover_record": {
+          "season": {
+            "games": 17,
+            "over": 7,
+            "under": 10,
+            "pushes": 0,
+            "hits": 7,
+            "recommendation": "Over",
+            "wins": 7,
+            "losses": 10,
+            "win_rate": 41.2,
+            "record": "7-10",
+            "recommendation_record": "7-10"
+          },
+          "last_10": {
+            "games": 10,
+            "over": 3,
+            "under": 7,
+            "pushes": 0,
+            "hits": 3,
+            "recommendation": "Over",
+            "wins": 3,
+            "losses": 7,
+            "win_rate": 30,
+            "record": "3-7",
+            "recommendation_record": "3-7"
+          },
+          "last_5": {
+            "games": 5,
+            "over": 2,
+            "under": 3,
+            "pushes": 0,
+            "hits": 2,
+            "recommendation": "Over",
+            "wins": 2,
+            "losses": 3,
+            "win_rate": 40,
+            "record": "2-3",
+            "recommendation_record": "2-3"
+          },
+          "home_away": {
+            "games": 20,
+            "over": 6,
+            "under": 14,
+            "pushes": 0,
+            "hits": 6,
+            "recommendation": "Over",
+            "wins": 6,
+            "losses": 14,
+            "win_rate": 30,
+            "record": "6-14",
+            "recommendation_record": "6-14"
+          },
+          "vs_opponent": {
+            "games": 2,
+            "over": 1,
+            "under": 1,
+            "pushes": 0,
+            "hits": 1,
+            "recommendation": "Over",
+            "wins": 1,
+            "losses": 1,
+            "win_rate": 50,
+            "record": "1-1",
+            "recommendation_record": "1-1"
+          }
+        },
+        "model_over_probability": 53.4,
+        "market_over_probability": 41.7,
+        "edge_probability": 11.7,
+        "reasoning": [
+          "Model over probability 53.4% vs market implied 41.7%.",
+          "Probability blend: parametric 53.5%, simulation 53.3%.",
+          "Projection 2.4 vs line 0.5 (edge 1.9).",
+          "Context multiplier 1.062 (pace 1.000, opponent 1.100, rushing volume trend 0.965).",
+          "High volatility profile reduces confidence.",
+          "Uncertainty penalty applied: -6.",
+          "Positive odds (+127) improve expected value.",
+          "Season cover record is weak for the recommendation (41.2%); signal capped.",
+          "Last 10 cover record is poor for the recommendation (30.0%).",
+          "NFL availability: unsupported usage market; workload multiplier 1.000."
+        ],
+        "context": {
+          "pace_factor": 1,
+          "opponent_factor": 1.1,
+          "minutes_factor": 0.965,
+          "usage_factor": 0.965,
+          "usage_context": "rushing_volume_trend",
+          "combined_factor": 1.062,
+          "availability": {
+            "version": "nfl-availability-v1",
+            "factor": 1,
+            "unavailable": false,
+            "reason": "unsupported_usage_market",
+            "absences": [],
+            "player_statuses": [],
+            "fingerprint": "64b064803e3b094b2483b1c5f6d61e32d785a5a7ced1c098e5e04c2dfe300e58"
+          }
+        },
+        "data_quality_score": 100,
+        "match_quality_score": 95
+      }
+    }
+  ],
+  "fanduel_team_totals": {
+    "id": "56e8897681915f7ec92baeee952bb1ae",
+    "sport_key": "americanfootball_nfl",
+    "sport_title": "NFL",
+    "commence_time": "2026-09-18T00:15:00Z",
+    "home_team": "Buffalo Bills",
+    "away_team": "Detroit Lions",
+    "bookmakers": [
+      {
+        "key": "fanduel",
+        "title": "FanDuel",
+        "markets": [
+          {
+            "key": "team_totals",
+            "last_update": "2026-09-17T23:33:12Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "description": "Buffalo Bills",
+                "price": -113,
+                "point": 30.5
+              },
+              {
+                "name": "Under",
+                "description": "Buffalo Bills",
+                "price": -113,
+                "point": 30.5
+              },
+              {
+                "name": "Over",
+                "description": "Detroit Lions",
+                "price": -113,
+                "point": 24.5
+              },
+              {
+                "name": "Under",
+                "description": "Detroit Lions",
+                "price": -113,
+                "point": 24.5
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

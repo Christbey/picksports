@@ -1,0 +1,73 @@
+{
+  "created_at": "2026-11-27T22:21:19.532129+00:00",
+  "status": "strict_private_adoption_complete",
+  "source_manifest_sha256": "e909fb13704562228ae74383044fd792e2b2cd699046647a3e8a3609c5b0b4df",
+  "source_report_sha256": "f7e51c42a9f0f4fd8654d6b9c612f6f6165781135ea51d53da5071afe0b558b0",
+  "independent_peer_sha256": "e77dcac13cdbe17b6c3856d9df48bfd0a59275c356e718ddf36dc97d5e38ff5e",
+  "target": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "changes": [
+    {
+      "path": "app/Actions/CBB/RepairTournamentStructure.php",
+      "pre_sha256": "c66b0898b244fadcc71ec903157d006b9ead2356c14dc5cd0ee037b6bda4eeac",
+      "post_sha256": "8dd2f288b2d948a78b24747e679acca68e9ee5565ae5af27660573d1f3fae94c",
+      "source": "/private/tmp/ops-cbb-tournament-persistence-z2qabyki/native-qualified-overlay/app/Actions/CBB/RepairTournamentStructure.php"
+    },
+    {
+      "path": "tests/Feature/CBB/TournamentRepairPersistenceBoundaryTest.php",
+      "pre_sha256": null,
+      "post_sha256": "51ed1b35d5475078c276b875185ccb098e028b5ed50fa7cc9384711c5c82a3a3",
+      "source": "/private/tmp/ops-cbb-tournament-persistence-z2qabyki/native-qualified-overlay/tests/Feature/CBB/TournamentRepairPersistenceBoundaryTest.php"
+    }
+  ],
+  "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cbb-tournament-persistence-adoption-backup",
+  "backup_hashes": {
+    "evidence/run-after.py": "cf645be654034a1ebfb957e38206c1fd357d39e69db3081772ca5f6eb4519e54",
+    "evidence/corrected-normal-positive-receipt.json": "561ede1809d1fceab4c6e8aea6753c258b6c6a77000df7c69c1e6c0b2cae40c7",
+    "evidence/frontend-cbb-repair-two-final-peer-2026-11-27.json": "e77dcac13cdbe17b6c3856d9df48bfd0a59275c356e718ddf36dc97d5e38ff5e",
+    "evidence/run-expanded-before.py": "adaab85c1b1afe9e9c6963e9343a14162011b44169601f23857dffff79c953dd",
+    "evidence/reference-before-receipt.json": "340dad83ab4a2e0ae883d467e1b1d37bd6731b49b5946deea07a689bb1b50e58",
+    "evidence/report.json": "8533570bba4e606921cc3e8e8241c58a3e3a0d5a379cf708b25b2b2e11f20006",
+    "evidence/native-state.json": "ae6a458b1b7b85bf02a17e79821f1eb225aff976d89f04ca92fe8da7c143f2c5",
+    "evidence/run-draft-pk-before.py": "acb5bdb299e35144b65416075d3fa011e1baccb14c6f8b9a21eb48cb567d5960",
+    "evidence/run-reference-before.py": "e9d7902dbf7cd51b5ac7b9daf37c535ef7dd3d9df9c04d0a484fdc3151561d9a",
+    "evidence/pk-corrected-compatibility.log": "3138bc15c01e70675846b802f6ae0152f122fff4827492b219c91ca4eaad6b8b",
+    "evidence/native-cbb12-archive.log": "7e1fa70ea98b43299a4c291b3a1b0eacb534759e5de06032191d138fdbc96fe2",
+    "evidence/verification-effective-source-manifest.json": "ec59522cd56c9457578cdf079200198f23b9c8b73ca66ad7c0c1d52c8ab71ab9",
+    "evidence/run-formatted-compatibility.py": "0685e228f7d8815d0de39cb83b03563dc3df78b66f027265249f54e875870435",
+    "evidence/draft-pk-before-receipt.json": "3d83f23979bcb39f9bdeac19d3af766a6007aa3497a4060b20ae0bc48dfc8d34",
+    "evidence/after-receipt.json": "7e3070ee01527b38f1d1974c23835520baf74d3eb601d6b1249334bb3a5a2a5d",
+    "evidence/expanded-before.log": "13aff21f6ac6e6912e9bf66a5c0eae35a30a4227134f95adfed1633bfbc9db86",
+    "evidence/normal-positive.log": "bf1a763c2f472dc3c36ee5caf4a0a78697b3eec88046578c6cdf62c17952e24f",
+    "evidence/before-receipt.json": "adc10320f6bcc32857e1a32cb4c14aa1d89f9a17948894e1face6a1062672408",
+    "evidence/verification-build-fixture.json": "b9c60b2937cfb988309ad0c99e82997ebaafb0c1616b0d8b82e0df81b1974b54",
+    "evidence/draft-pk-before.log": "afcabcf4c37a58f75955dceb35ebf28faaae61264757419aa9d41a8064b4a0bb",
+    "evidence/manifest.json": "e909fb13704562228ae74383044fd792e2b2cd699046647a3e8a3609c5b0b4df",
+    "evidence/run-corrected-normal-positive.py": "5f3937379f35fdb7377edd6c657564192dff366390c8765a8905b6eeac466f6f",
+    "evidence/pk-corrected-report.json": "b334d2b5464ed5c7ba58b3e12bfa7f5ad6ac3a5640b1b77ecb6c0532d69014ef",
+    "evidence/source-receipt.json": "ca086350dac5de6cd2a344aa098d0bfa963ed7a124e2c82de1278671a099748b",
+    "evidence/expanded-before-receipt.json": "c0efe1093f9d19d82f88d14506cc0b27e4f4bc64b33ec28b6cb443ebc20ebea2",
+    "evidence/before.log": "db49d84600031c0b932edc7a87c222f5240ee26ea5241453c4da756b85abf609",
+    "evidence/run-before.py": "1a36eae6bff7f0c7480607fd7350e755609f2022ee31f9f6e28f37e7991b4c14",
+    "evidence/formatted-compatibility-receipt.json": "fa8b69323e3498d0f7c22d96e4602864645bacdfbcbf4269124ce7863b7ad99a",
+    "evidence/native-qualified-report.json": "f7e51c42a9f0f4fd8654d6b9c612f6f6165781135ea51d53da5071afe0b558b0",
+    "evidence/normal-positive-receipt.json": "9f1695ae6dff8f0116a59df19eb679c19a9873ee1864b835bcbbc35b43f0ac68",
+    "evidence/native-cbb12-cleanup.json": "83d9e3aca01f56e2b3f72c14df1370640221a1a26aef878468174e6bee2409ed",
+    "evidence/run-normal-positive.py": "5aeb3111f44cf9067aca1e72bd2c4b08cce848a9af90f8c60027e1ac522bc105",
+    "evidence/run-pk-corrected-compatibility.py": "6527a44dc16d2ec29bddf04c7ce8ae2af1aa79a0e7381bb88b2d35c3d286addc",
+    "evidence/formatted-compatibility.log": "6ee132e5924feadacddb31c46b59988fe04d583694b30b17d35f50bf8e9eef47",
+    "evidence/run-native-cbb12.py": "cf59ef9d6dcae2d8c474f5db6ab0b685bc55d259fb9fc539bcadb6de1621d50d",
+    "evidence/reference-before.log": "3dd3236fd1c9f8084a890ae85900ebd2ac2482d9a8c38471ca008d6da1b017da",
+    "evidence/pk-corrected-compatibility-receipt.json": "9f168f17762fc311fe5be77d26c58f3915bcb85dab64c99b252f080c643c6bd7",
+    "evidence/corrected-normal-positive.log": "fbb31e9057cad3466ba11bdb61f6a2f71a196c2ee0eaa46f9fe34f070ac99334",
+    "evidence/after.log": "24aec2d098c08fc91aa5b1179d92c9f3d43671f73a491db89bbe9a7b9c6b332e",
+    "preimages/app/Actions/CBB/RepairTournamentStructure.php": "c66b0898b244fadcc71ec903157d006b9ead2356c14dc5cd0ee037b6bda4eeac"
+  },
+  "proof": "Original9fail2positive34assert; draftPKbefore1fail2assert; correctedportable13/81 and sameFeature12/72native128M; exact2Pint",
+  "limits": [
+    "Initial source game/team collection reads remain unbounded",
+    "No global tournament allocator or concurrent writer certificate",
+    "Native after-only synthetic fixture; no approval/science/provider changes",
+    "Excluded immutable Full9; shared application unchanged"
+  ],
+  "tests_rerun_for_adoption": false
+}

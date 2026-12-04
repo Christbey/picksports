@@ -1,0 +1,68 @@
+{
+  "reviewed_small_files": 4,
+  "structurally_parsed_large_files": 2,
+  "files": [
+    {
+      "path": "database/data/nfl/2025-sf-lar-context.json",
+      "sha256": "fc07bd0f13c883257d4053ab97dd01f45ee2728ba3cbe47d1688767b43d2a61d",
+      "rows": 12,
+      "disposition": "Retain historical source input pending distribution rights/provenance acceptance, do not promote as independently verified live/pregame evidence."
+    },
+    {
+      "path": "database/data/nfl/2026-ne-sea-context.json",
+      "sha256": "f45f2b8611594aff16085c7a8ce69a4702db0106dee46f95b48080a14c80649d",
+      "rows": 6,
+      "disposition": "Retain historical source input pending distribution rights/provenance acceptance, do not promote as independently verified live/pregame evidence."
+    },
+    {
+      "path": "database/data/nfl/2026-ne-sea-schedule.csv",
+      "sha256": "717f87f62e9660e5c3a47a1ac40f54ab0bbf80a6f9479efa516dfc725a420203",
+      "rows": 1,
+      "disposition": "Retain historical source input pending distribution rights/provenance acceptance, do not promote as independently verified live/pregame evidence."
+    },
+    {
+      "path": "database/data/nfl/nfl-com-injury-manifest.json",
+      "sha256": "e3e94cd88988c5b829a4aa50e09742b28329201baa95f80449617187f7f8abcd",
+      "rows": 25,
+      "disposition": "Retain historical source input pending distribution rights/provenance acceptance, do not promote as independently verified live/pregame evidence."
+    },
+    {
+      "path": "nfl_box_scores.json",
+      "sha256": "17a60656656cbe395c023a0471aa2c0bdcd0fe4bd5804b87c67a6251bb3f43be",
+      "bytes": 484005,
+      "root_type": "list",
+      "root_count": 723,
+      "parsed_nodes": 11569,
+      "type_counts": {
+        "list": 1,
+        "dict": 723,
+        "str": 6902,
+        "NoneType": 328,
+        "int": 3615
+      },
+      "review_depth": "bounded_full_structure_parse_only_not_manual_semantic_read",
+      "disposition": "Retain private historical artifact; corresponding two legacy import commands are explicitly retired and perform no file/database operations. No deletion or public redistribution approval inferred."
+    },
+    {
+      "path": "nfl_team_schedules.json",
+      "sha256": "a599ffcc03394676872058ef1a853cda0f01deb89d8c42b19ebd9620d2544995",
+      "bytes": 395865,
+      "root_type": "list",
+      "root_count": 364,
+      "parsed_nodes": 12741,
+      "type_counts": {
+        "list": 1,
+        "dict": 364,
+        "str": 5493,
+        "int": 4381,
+        "NoneType": 2480,
+        "float": 22
+      },
+      "review_depth": "bounded_full_structure_parse_only_not_manual_semantic_read",
+      "disposition": "Retain private historical artifact; corresponding two legacy import commands are explicitly retired and perform no file/database operations. No deletion or public redistribution approval inferred."
+    }
+  ],
+  "no_network_or_imports": true,
+  "no_large_file_manual_credit": true,
+  "limits": "Stored sports facts are not externally corroborated. Hashes provide integrity, not provenance truth/privacy/license/production certification."
+}

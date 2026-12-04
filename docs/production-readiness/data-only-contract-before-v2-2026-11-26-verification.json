@@ -1,0 +1,28 @@
+{
+  "started_at_utc": "2026-11-26T19:16:44.769902+00:00",
+  "scope": "Exact30-source desired before proof; old package +SHA-bound desired test; no malicious payload/app/DB/provider workflow",
+  "source_files": 30,
+  "manifest_sha256": "888c603a04926c0d5210d064ad404a7dda867a2d9929236e92773e79b437934a",
+  "environment_allowlist_names": [
+    "HOME",
+    "LANG",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONNOUSERSITE",
+    "PYTHONPATH",
+    "PYTHONUTF8",
+    "TMPDIR",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "production_accessed": false,
+  "exit_code": 1,
+  "seconds": 2.32,
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T19:16:47.093446+00:00",
+  "log_sha256": "3f60acef010a95b7b01562d37fc410d8fbb1bd2eaaf9ea2b481f7774a67c4e1a",
+  "terminal_summary": "025-11-05T11:00:00+00:00', 'test_start_at': '2025-10-28T17:00:00+00:00', ...}, ...}.get\n\ntests/test_data_only_contract.py:13: AssertionError\n_____ test_missing_execution_format_refuses_before_executable_deserializer _____\n\nsynthetic_csv = PosixPath('/private/tmp/picksports-data-only-working-before-cpwct8qh/pytest-temp/test_missing_execution_format_0/mlb.csv')\nschema_path = PosixPath('/private/tmp/picksports-data-only-working-before-cpwct8qh/pytest-temp/test_missing_execution_format_0/feature_schema.yaml')\ntmp_path = PosixPath('/private/tmp/picksports-data-only-working-before-cpwct8qh/pytest-temp/test_missing_execution_format_0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11a728b90>\n\n    def test_missing_execution_format_refuses_before_executable_deserializer(synthetic_csv, schema_path, tmp_path, monkeypatch):\n        result = train(synthetic_csv, schema_path, tmp_path / 'artifacts', run_id='legacy-format-refusal')\n        root = Path(result['run_dir'])\n        path = root / 'manifest.json'\n        manifest = json.loads(path.read_text())\n        manifest.pop('execution_format', None)\n        path.write_text(json.dumps(manifest))\n    \n        def forbidden_load(*args, **kwargs):\n            raise AssertionError('Executable model deserializer was reached')\n    \n        monkeypatch.setattr(joblib, 'load', forbidden_load)\n        with pytest.raises(ValueError, match='execution format'):\n>           InferenceBundle.load(root)\n\ntests/test_data_only_contract.py:29: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/picksports_mlb_ml/inference.py:53: in load\n    f\"{model}:{method}\": joblib.load(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nargs = (PosixPath('/private/tmp/picksports-data-only-working-before-cpwct8qh/pytest-temp/test_missing_execution_format_0/artifacts/legacy-format-refusal/calibrators/logistic_regression_platt.joblib'),)\nkwargs = {}\n\n    def forbidden_load(*args, **kwargs):\n>       raise AssertionError('Executable model deserializer was reached')\nE       AssertionError: Executable model deserializer was reached\n\ntests/test_data_only_contract.py:25: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_data_only_contract.py::test_new_artifacts_declare_data_only_execution_format\nFAILED tests/test_data_only_contract.py::test_missing_execution_format_refuses_before_executable_deserializer\n2 failed in 1.94s\n"
+}

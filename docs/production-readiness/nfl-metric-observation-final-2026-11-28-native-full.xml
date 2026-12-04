@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<testSuite xmlns="https://xml.phpunit.de/testSuite">
+ <tests>
+  <testClass name="P\Tests\Feature\NFL\MetricCaptureObservationClockTest" file="/private/tmp/nfl-metric-native-ygszlkwg/work/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(170) : eval()'d code">
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_does_not_admit_a_newly_observed_current_metric_as_an_old_point_in_time_snapshot" name="__pest_evaluable_it_does_not_admit_a_newly_observed_current_metric_as_an_old_point_in_time_snapshot"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_does_not_replace_an_earlier_cutoff_snapshot_with_a_later_current_metric_correction" name="__pest_evaluable_it_does_not_replace_an_earlier_cutoff_snapshot_with_a_later_current_metric_correction"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_captures_a_current_observation_by_default_and_retains_genuine_zero_fields" name="__pest_evaluable_it_captures_a_current_observation_by_default_and_retains_genuine_zero_fields"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_captures_only_the_owning_regular_season_metric_when_another_phase_exists" name="__pest_evaluable_it_captures_only_the_owning_regular_season_metric_when_another_phase_exists"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_keeps_an_exact_retry_receipt_immutable_and_admits_it_only_after_observation" name="__pest_evaluable_it_keeps_an_exact_retry_receipt_immutable_and_admits_it_only_after_observation"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_rolls_back_a_cancelled_snapshot_save_without_acknowledging_success" name="__pest_evaluable_it_rolls_back_a_cancelled_snapshot_save_without_acknowledging_success"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_labels_a_current_fallback_as_mutable_unverified_even_without_an_as_of_date" name="__pest_evaluable_it_labels_a_current_fallback_as_mutable_unverified_even_without_an_as_of_date"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_leaves_a_legacy_row_unchanged_and_excludes_it_only_from_strict_receipt_admission" name="__pest_evaluable_it_leaves_a_legacy_row_unchanged_and_excludes_it_only_from_strict_receipt_admission"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_altered_receipt_values_and_an_oversized_descriptor_without_inventing_lineage" name="__pest_evaluable_it_refuses_altered_receipt_values_and_an_oversized_descriptor_without_inventing_lineage"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_labels_reconstruction_separately_from_a_current_receipt_at_the_same_cutoff" name="__pest_evaluable_it_labels_reconstruction_separately_from_a_current_receipt_at_the_same_cutoff"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_does_not_move_observation_time_to_a_requested_future_cutoff" name="__pest_evaluable_it_does_not_move_observation_time_to_a_requested_future_cutoff"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_checks_every_receipt_again_after_the_final_creating_observer" name="__pest_evaluable_it_checks_every_receipt_again_after_the_final_creating_observer"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_keeps_an_empty_season_empty_without_manufacturing_a_receipt" name="__pest_evaluable_it_keeps_an_empty_season_empty_without_manufacturing_a_receipt"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('relative-clock')" name="__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('source-identity')" name="__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('extra-source-field')" name="__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('cutoff-identity')" name="__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('mode-identity')" name="__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_round_trips_the_declared_application_wall_carrier_including_real_local_midnight#('2026-11-28T12:00:00Z', '2026-11-28 06:00:00')" name="__pest_evaluable_it_round_trips_the_declared_application_wall_carrier_including_real_local_midnight"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_round_trips_the_declared_application_wall_carrier_including_real_local_midnight#('2026-11-28T06:00:00Z', '2026-11-28 00:00:00')" name="__pest_evaluable_it_round_trips_the_declared_application_wall_carrier_including_real_local_midnight"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_does_not_admit_an_observation_from_later_in_the_same_stored_second" name="__pest_evaluable_it_does_not_admit_an_observation_from_later_in_the_same_stored_second"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_retains_actual_observation_microseconds_and_admits_only_at_or_after_that_instant" name="__pest_evaluable_it_retains_actual_observation_microseconds_and_admits_only_at_or_after_that_instant"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_an_explicitly_fractional_cutoff_rather_than_silently_truncating_it" name="__pest_evaluable_it_refuses_an_explicitly_fractional_cutoff_rather_than_silently_truncating_it"/>
+  </testClass>
+  <testClass name="P\Tests\Feature\NFL\SnapshotTeamMetricsCommandTest" file="/private/tmp/nfl-metric-native-ygszlkwg/work/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(170) : eval()'d code">
+   <testMethod id="P\Tests\Feature\NFL\SnapshotTeamMetricsCommandTest::__pest_evaluable_it_captures_nfl_team_metric_snapshots_for_a_season" name="__pest_evaluable_it_captures_nfl_team_metric_snapshots_for_a_season"/>
+   <testMethod id="P\Tests\Feature\NFL\SnapshotTeamMetricsCommandTest::__pest_evaluable_it_can_backfill_nfl_team_metric_snapshots_from_game_records_across_dates" name="__pest_evaluable_it_can_backfill_nfl_team_metric_snapshots_from_game_records_across_dates"/>
+  </testClass>
+  <testClass name="P\Tests\Feature\NFL\TeamFuturesProjectionServiceTest" file="/private/tmp/nfl-metric-native-ygszlkwg/work/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(170) : eval()'d code">
+   <testMethod id="P\Tests\Feature\NFL\TeamFuturesProjectionServiceTest::__pest_evaluable_it_prefers_historical_team_metric_snapshots_for_as_of_team_futures_projections" name="__pest_evaluable_it_prefers_historical_team_metric_snapshots_for_as_of_team_futures_projections"/>
+   <testMethod id="P\Tests\Feature\NFL\TeamFuturesProjectionServiceTest::__pest_evaluable_it_can_require_historical_team_metric_snapshots_for_as_of_projections" name="__pest_evaluable_it_can_require_historical_team_metric_snapshots_for_as_of_projections"/>
+   <testMethod id="P\Tests\Feature\NFL\TeamFuturesProjectionServiceTest::__pest_evaluable_it_produces_different_preseason_win_projections_for_teams_with_different_historical_strengths" name="__pest_evaluable_it_produces_different_preseason_win_projections_for_teams_with_different_historical_strengths"/>
+  </testClass>
+  <testClass name="P\Tests\Feature\NFL\ReportTeamFuturesBetsCommandTest" file="/private/tmp/nfl-metric-native-ygszlkwg/work/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(170) : eval()'d code">
+   <testMethod id="P\Tests\Feature\NFL\ReportTeamFuturesBetsCommandTest::__pest_evaluable_it_writes_an_nfl_team_futures_bets_report_with_ranked_edges" name="__pest_evaluable_it_writes_an_nfl_team_futures_bets_report_with_ranked_edges"/>
+  </testClass>
+  <testClass name="P\Tests\Feature\NFL\ReportTeamFuturesBacktestCommandTest" file="/private/tmp/nfl-metric-native-ygszlkwg/work/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(170) : eval()'d code">
+   <testMethod id="P\Tests\Feature\NFL\ReportTeamFuturesBacktestCommandTest::__pest_evaluable_it_writes_an_nfl_team_futures_backtest_report" name="__pest_evaluable_it_writes_an_nfl_team_futures_backtest_report"/>
+   <testMethod id="P\Tests\Feature\NFL\ReportTeamFuturesBacktestCommandTest::__pest_evaluable_it_can_require_historical_team_metric_snapshots_in_the_backtest_command" name="__pest_evaluable_it_can_require_historical_team_metric_snapshots_in_the_backtest_command"/>
+  </testClass>
+ </tests>
+ <groups>
+  <group name="default">
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_does_not_admit_a_newly_observed_current_metric_as_an_old_point_in_time_snapshot"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_does_not_replace_an_earlier_cutoff_snapshot_with_a_later_current_metric_correction"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_captures_a_current_observation_by_default_and_retains_genuine_zero_fields"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_captures_only_the_owning_regular_season_metric_when_another_phase_exists"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_keeps_an_exact_retry_receipt_immutable_and_admits_it_only_after_observation"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_rolls_back_a_cancelled_snapshot_save_without_acknowledging_success"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_labels_a_current_fallback_as_mutable_unverified_even_without_an_as_of_date"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_leaves_a_legacy_row_unchanged_and_excludes_it_only_from_strict_receipt_admission"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_altered_receipt_values_and_an_oversized_descriptor_without_inventing_lineage"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_labels_reconstruction_separately_from_a_current_receipt_at_the_same_cutoff"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_does_not_move_observation_time_to_a_requested_future_cutoff"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_checks_every_receipt_again_after_the_final_creating_observer"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_keeps_an_empty_season_empty_without_manufacturing_a_receipt"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('relative-clock')"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('source-identity')"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('extra-source-field')"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('cutoff-identity')"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('mode-identity')"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_round_trips_the_declared_application_wall_carrier_including_real_local_midnight#('2026-11-28T12:00:00Z', '2026-11-28 06:00:00')"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_round_trips_the_declared_application_wall_carrier_including_real_local_midnight#('2026-11-28T06:00:00Z', '2026-11-28 00:00:00')"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_does_not_admit_an_observation_from_later_in_the_same_stored_second"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_retains_actual_observation_microseconds_and_admits_only_at_or_after_that_instant"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_an_explicitly_fractional_cutoff_rather_than_silently_truncating_it"/>
+   <test id="P\Tests\Feature\NFL\SnapshotTeamMetricsCommandTest::__pest_evaluable_it_captures_nfl_team_metric_snapshots_for_a_season"/>
+   <test id="P\Tests\Feature\NFL\SnapshotTeamMetricsCommandTest::__pest_evaluable_it_can_backfill_nfl_team_metric_snapshots_from_game_records_across_dates"/>
+   <test id="P\Tests\Feature\NFL\TeamFuturesProjectionServiceTest::__pest_evaluable_it_prefers_historical_team_metric_snapshots_for_as_of_team_futures_projections"/>
+   <test id="P\Tests\Feature\NFL\TeamFuturesProjectionServiceTest::__pest_evaluable_it_can_require_historical_team_metric_snapshots_for_as_of_projections"/>
+   <test id="P\Tests\Feature\NFL\TeamFuturesProjectionServiceTest::__pest_evaluable_it_produces_different_preseason_win_projections_for_teams_with_different_historical_strengths"/>
+   <test id="P\Tests\Feature\NFL\ReportTeamFuturesBetsCommandTest::__pest_evaluable_it_writes_an_nfl_team_futures_bets_report_with_ranked_edges"/>
+   <test id="P\Tests\Feature\NFL\ReportTeamFuturesBacktestCommandTest::__pest_evaluable_it_writes_an_nfl_team_futures_backtest_report"/>
+   <test id="P\Tests\Feature\NFL\ReportTeamFuturesBacktestCommandTest::__pest_evaluable_it_can_require_historical_team_metric_snapshots_in_the_backtest_command"/>
+  </group>
+ </groups>
+</testSuite>

@@ -2,7 +2,7 @@
 
 ## Preservation
 
-`cfb_live_prediction_snapshots` stores timestamped, append-only game-state snapshots. The first capture freezes the existing `cfb_predictions` pregame spread, total and win probability as its baseline; subsequent snapshots reuse that baseline. This is a capture of the existing pregame forecast, not a reconstruction of a missing pregame forecast. The live updater changes only the legacy `live_*` fields. Pregame forecasts, `cfb_player_props` quotes and their prediction fields are never overwritten by live captures.
+`cfb_live_prediction_snapshots` stores timestamped, append-only game-state snapshots. The current private candidate selects a qualified published canonical pregame forecast first, then an explicitly labeled stored closing-market prior, and only for games without a canonical event link an eligible legacy pregame forecast. It does not reconstruct missing pregame evidence. A baseline is reused only for its exact current qualified kickoff identity; older unavailable or changed-cutoff captures remain history. The live updater changes only the legacy `live_*` fields. Pregame forecasts, `cfb_player_props` quotes and their prediction fields are never overwritten by live captures.
 
 Scoreboard changes and complete live-feed captures are both recorded. Identical captures in the same minute are deduplicated. Final game results are appended and live display columns are cleared; previous snapshots remain available. Eloquent rejects snapshot updates/deletes. Snapshot rows retain model inputs and outputs, market lines and player estimates for audit.
 
@@ -36,3 +36,9 @@ The CFB game page includes a separate pregame/live panel, sportsbook comparisons
 ## Validation
 
 `tests/Feature/CFB/LiveBettingTest.php` covers pregame preservation, immutable history, baseline freezing, finalization, missing clocks/scores, college overtime, quote freshness, spread signs, player projection arithmetic, API failures, read-time expiry, final pending stats, authentication and field permissions. Existing NFL updater and CFB pregame prop tests provide regression coverage.
+
+## Dated current-source clarification — November 27 private candidate
+
+The earlier first-legacy-capture description has been corrected to the current `canonical-or-closing-v2` baseline contract. An unknown kickoff returns an unavailable baseline; a later genuinely observed known kickoff can qualify a new baseline rather than being trapped by an old unavailable capture. Reuse binds the game, provider event, nullable canonical event, and exact kickoff instant. A stored closing-market prior remains market-derived, not independent model evidence. Existing snapshots and original proof epochs are retained.
+
+The [source-bound clock review](../production-readiness/cfb-current-clock-review-2026-11-27.json) records portable152/1443 and native6/73 at128MiB; the acceptance receipt separately binds the final45-source adoption. This baseline source also occurs unchanged in the successful frozen Full9 snapshot. Neither proof establishes production observation/reingestion, all provider availability, every transitive reader, or all current post-Full9 changes. No provider, live sync, deployment or history rewrite was performed for this documentation correction.

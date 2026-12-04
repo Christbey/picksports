@@ -1,0 +1,24 @@
+{
+  "files": 2,
+  "lines": 241,
+  "coverage_sha256": "8c75b1700cd893884d6e89effb378facd0fca0282e8432ea98369e0b6d690dac",
+  "rows": [
+    {
+      "path": "resources/js/pages/settings/Password.vue",
+      "sha256": "c7934d91cca20d9065560245d6a1103837ffe32af25020f0a492b156f0880be2",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 116,
+      "semantic_notes": "Generated update method/form, current/new/confirmation fields, sensitive-field clearing on error/success and processing guard; server policy validation retained, no passwords read or update executed."
+    },
+    {
+      "path": "resources/js/pages/settings/TwoFactor.vue",
+      "sha256": "68dff09eacb1cfe67a5dab757506f340bfb360a490fd5e563cee9f652c5e4167",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 125,
+      "semantic_notes": "Server enabled/confirmation props, resumable local setup state, generated enable/disable forms and pending controls; owned setup data cleared on unmount, recovery/modal delegated without duplicate credit. No 2FA mutation or OTP/security policy certification."
+    }
+  ],
+  "scope": "Private current complete source only; imported auth helpers already reviewed separately without duplicate credit."
+}

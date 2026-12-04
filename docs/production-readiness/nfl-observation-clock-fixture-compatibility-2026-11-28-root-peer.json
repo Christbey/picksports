@@ -1,0 +1,17 @@
+{
+  "reviewed_at_utc": "2026-11-28T04:14:55.157804+00:00",
+  "scope": "Root whole final-v5 diff and strict adoption script source read; current test/support10-only postimages, original source/value/assertion semantics and 45old+8new identities reconciled with independent full-source peer.",
+  "pins": {
+    "portable_manifest": "3e896fe38d03788e3fdc30e0096559f03480c1609fb1f2259cdfd25f603e2dc6",
+    "final_diff": "8baea899befc21a6a33d5d6d42cc9a05eb2f528f054bf829a8d4c3f47809f2ea",
+    "adoption_script": "2a51aaceab4377d71dd5c9efb74aa5f4e2da98a1847629f5cd4ba4f472b94ad1",
+    "portable_peer": "8934382cd7dce2b91c79a8ff5534bff96573fbfad053b0e87557fa54f1b17712",
+    "native_peer": "efbcc365e336fea54857b2eef6a2783bb14f57206c548dedd344fc9cf4569c26"
+  },
+  "accepted_private_only": true,
+  "scope_limits": [
+    "53/670 portable; only8matrix/68 native subset within22/364.",
+    "No runtime/model/default/approval/PIT guard changes, no Full11 failure relabel.",
+    "Clock and fixture compatibility with explicit nonempty descriptive injury comparison, not a new runtime defect claim."
+  ]
+}

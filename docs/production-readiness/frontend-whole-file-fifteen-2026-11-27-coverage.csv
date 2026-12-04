@@ -1,0 +1,16 @@
+path,sha256,status,depth,scope,lines
+resources/js/composables/usePayloadInspector.ts,dbaaee92a47a3c8434c5a153b661849344f658aa16b6508a3fe31192b3349c30,reviewed,complete,Frontend source/flow contract; no runtime or full-feature certification,124
+resources/js/composables/usePredictionList.ts,974d02affc63d3e854a9f87ce0eeed3c0329e3a6b619f70f3a7893804572a33f,reviewed,complete,Frontend source/flow contract; no runtime or full-feature certification,80
+resources/js/composables/useMlbMonitoring.ts,1bd1ab951f21d6faaed228b405e2458c506d45ab7f006236b2da6d7b0c472daa,reviewed,complete,Frontend source/flow contract; no runtime or full-feature certification,93
+resources/js/composables/useTrendsComparison.ts,af077d7aa6079c120037aa818d5801d134b3d950e5fb6a8a57b50870c1f76843,reviewed,complete,Frontend source/flow contract; no runtime or full-feature certification,227
+resources/js/components/SeasonSelect.vue,371f2426e0b48e575b8137cf3931e5f3a6300993e873f982939a49e9c6c94792,reviewed,complete,Frontend source/flow contract; no runtime or full-feature certification,55
+resources/js/components/SportPredictions.vue,3eaccf9072e834966c631dbbbb0a0a2d3bf3a338d5d01b60009e471230976799,reviewed,complete,Frontend source/flow contract; no runtime or full-feature certification,54
+resources/js/components/SubscriptionBanner.vue,211a68d75ad7ca7e6d25d0038bf1888976677c92256733d6c7ae1c81ed4c09f6,reviewed,complete,Frontend source/flow contract; no runtime or full-feature certification,142
+resources/js/components/UpgradeCard.vue,03b97758c2e5f9bde9cd1594ef2bb6b93a52855b4327dd5053ac19b79c03a516,reviewed,complete,Frontend source/flow contract; no runtime or full-feature certification,94
+resources/js/components/UserMenuContent.vue,f96c917b42e10809681bb28e28a902853329fd60a868785179142781439507e7,reviewed,complete,Frontend source/flow contract; no runtime or full-feature certification,74
+resources/js/components/NavCollapsible.vue,4267ae02344659ca19ddfe88b4133eb3386e9fee17d6a2ae1f7f7d19069ec679,reviewed,complete,Frontend source/flow contract; no runtime or full-feature certification,194
+resources/js/components/AppContent.vue,49e1cf13afe4c39620919ecdb15fe82bbb16b1eabfff3c1c56124443b4cb13ff,reviewed,complete,Frontend source/flow contract; no runtime or full-feature certification,25
+resources/js/components/AppShell.vue,4f380c24a58e3c3294194006a0f48fa01f24aaa615540ed9e5999e494c55e820,reviewed,complete,Frontend source/flow contract; no runtime or full-feature certification,22
+resources/js/components/AppSidebar.vue,0f89abb21a83e549dfcd6a12c61341a61c1ae1fb4779954d0bce0aa18e41f95f,reviewed,complete,Frontend source/flow contract; no runtime or full-feature certification,70
+resources/js/components/NavFooter.vue,19a1ad2d4edd950bb117205a47de081ba49013d41e9752bc4a14729dd1a5a4f8,reviewed,complete,Frontend source/flow contract; no runtime or full-feature certification,44
+resources/js/components/NavMain.vue,d594c4189a3756dc10dc8ebdf948dcff836ca36fb1a289352166b26d40c091b5,reviewed,complete,Frontend source/flow contract; no runtime or full-feature certification,52

@@ -1,0 +1,29 @@
+{
+  "status": "fixed_private_pending_full_release",
+  "scope": "Applied historical QB form retains numeric reconstruction but does not attest PIT without supported consumed-form observation provenance.",
+  "manifest": "/private/tmp/ops-nfl-qb-profile-before-plan-4e_tr_75/final-overlay/manifest.json",
+  "manifest_sha256": "4863b06dd26652518f3d6c5619b9c378e24ab9272fec1553e5021e47637d8961",
+  "source_peer": "/private/tmp/backend-nfl-qb-profile-two-portable-source-peer-20261128.json",
+  "source_peer_sha256": "5c1e47d375f3b47e17f781f6e01499231bedfa92b47c791aaba1fe33b5e1bd55",
+  "before": "Original3:2genuinefailures1positive9assertions; corrected strengthened5:3genuinefailures2positives31assertions.",
+  "after": "Same5pass34assertions; final40/271 including existing generator/provenance tests,2Pint. All five cases retain six numeric prediction fields and entire snapshot outputs exactly.",
+  "limits": "SQLite only, no native/production/all-input PIT guarantee. Full12 excludes this later repair. Real observed depth identity remains unverified form; no old history/approval/numeric changes.",
+  "files": [
+    {
+      "path": "app/Actions/NFL/GeneratePredictionFromHistoricalElo.php",
+      "source": "/private/tmp/ops-nfl-qb-profile-before-plan-4e_tr_75/final-overlay/source/app/Actions/NFL/GeneratePredictionFromHistoricalElo.php",
+      "preimage_sha256": "57f05a4a04a42590b393b9930a4746d8a87cac006825e176d17d2a634ae2dd90",
+      "postimage_sha256": "30dbce95f1788d77bfc8cd5b29724990771795c8700d7a0cce8b34e83d5bbcf0"
+    },
+    {
+      "path": "tests/Feature/NFL/HistoricalQbProfileObservationBoundaryTest.php",
+      "source": "/private/tmp/ops-nfl-qb-profile-before-plan-4e_tr_75/final-overlay/source/tests/Feature/NFL/HistoricalQbProfileObservationBoundaryTest.php",
+      "preimage_sha256": null,
+      "postimage_sha256": "ca0cb129d3a45be181ab4b5a70abbf8496a2421caca9487f6fcde36248fae518"
+    }
+  ],
+  "prior_index_count": 105,
+  "new_index_count": 106,
+  "prior_index_sha256": "f05cb20560d7e54a4d71c436e911d33541dfce20266a2fcdaa9723a8b602d533",
+  "guide_sha256": "e6763c89b48614a2e3ef7976653db3c2f161a3f97ca8c92f56421c9f27f0c26a"
+}

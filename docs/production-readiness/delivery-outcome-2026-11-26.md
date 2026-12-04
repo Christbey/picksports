@@ -1,0 +1,17 @@
+# Notification outcome uncertainty — November 26, 2026
+
+The installed framework dispatches `NotificationFailed` for arbitrary transport exceptions. Such an exception does not prove the recipient/provider received nothing. NotificationDeliveryService marked it failed and admitted the same key again. Its generic dispatch/suppression updates could also change a sending record and permit another claim. The admin report independently retried historical failed records. [Six before cases](delivery-outcome-before-2026-11-26.json) failed nine assertions, reproducing these state transitions without contacting a provider.
+
+## Local correction
+
+Only planned/dispatched deliveries may acquire the atomic one-attempt claim. Generic failures retain `outcome_unknown` and the original error reason/time; historical failed and suppressed records cannot be automatically reopened. Dispatch can advance only planned rows; pre-send suppression cannot overwrite an in-flight attempt. Confirmed transport acceptance may settle unknown/older local states, including direct mail first observed after sending, and accepted timestamps remain immutable across duplicate/late callbacks. No row history was rewritten and the existing VARCHAR status column needs no migration.
+
+Admin mail now uses the same central claim. Unresolved sending, unknown and historical failed records remain visible in its current backlog; the mail distinguishes transport errors from proof of non-delivery. It explicitly explains that uncertain same-key outcomes are not automatically retried. Sending state can remain unresolved if a process dies: this is conservative duplicate prevention, not a completed provider-reconciliation product. A genuinely new password-reset request has a new notification identity; this change blocks automatic replay of an old identity.
+
+## Evidence and limits
+
+The [first after run](delivery-outcome-after-2026-11-26.json) passed58/212. The [final scoped replay](delivery-outcome-after-v2-2026-11-26.json) passed **60 tests / 222 assertions** in3.18 seconds, covering alert safety, direct-mail accounting, admin mail and digests. The actual framework sender used a fake channel that accepted once then threw a lost-reply exception; retry did not invoke it again. Controls retain a late positive receipt, nested/duplicate events, new planned claims, historical failed/suppressed refusal, admin no-send/backlog visibility and ordinary successful delivery accounting. Existing tests deliberately permitting ambiguous retry were updated to the corrected contract; successful acceptance/idempotence assertions remain. Five-file Pint passed.
+
+Runs used the older private5503-source checkpoint with [explicit source/test/view overlays](delivery-outcome-overlays-2026-11-26.json), cloned unchanged dependencies, synthetic environment and SQLite memory. No customer message, provider HTTP, production database, native concurrency certification or deployment occurred. The [coverage receipt](delivery-outcome-2026-11-26-coverage.csv) distinguishes full small-file reads from targeted large command/view reviews. Existing record/current-source timestamps retain their separately documented native-time limitations.
+
+Provider-specific proof of non-send, safe operator reconciliation, partial multi-endpoint push acceptance and effective retries require separate reviewed receipts. This change does not manufacture those proofs or guarantee inbox delivery. Release requires a coherent candidate, worker transition plan and the remaining acceptance gates.

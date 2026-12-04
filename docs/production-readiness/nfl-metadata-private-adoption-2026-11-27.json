@@ -1,0 +1,47 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T17:06:14.981313+00:00",
+  "manifest": "/private/tmp/nfl-metadata-owner-2h5u__y5/native-final-overlay/manifest.json",
+  "manifest_sha256": "daa0c8fd984974411e1eb1843d6a6138ed45aa11745d907d38ad6dff78b15481",
+  "peer": "/private/tmp/frontend-nfl-neutral-five-source-evidence-peer-2026-11-27.json",
+  "peer_sha256": "d68b62dce5b76bfa83a05bacb14faefe871e3fc203e5585a8ddcdd815b7452d7",
+  "changes": [
+    {
+      "path": "app/Actions/ESPN/NFL/SyncGameMetadata.php",
+      "source": "/private/tmp/nfl-metadata-owner-2h5u__y5/native-final-overlay/source/app/Actions/ESPN/NFL/SyncGameMetadata.php",
+      "sha256": "f15ae589c2b158c659395e2fa6e2bfb512b21b1c21b17bc4484e5f98733f7012",
+      "expected_preimage_sha256": "3ffb387ab0e46c0fc97c34e368cadaaa956c1b622abb42d16cacb15ff2d4da5a"
+    },
+    {
+      "path": "app/Console/Commands/ESPN/NFL/SyncPregameMetadataCommand.php",
+      "source": "/private/tmp/nfl-metadata-owner-2h5u__y5/native-final-overlay/source/app/Console/Commands/ESPN/NFL/SyncPregameMetadataCommand.php",
+      "sha256": "fef8c38ec4d3a8e3e5db99ceb13f3431dd9324238484d1cf416f39272ab81a42",
+      "expected_preimage_sha256": "9c38b5ba16d42957561255c0daed6d7af35a23e8ce5e3f9de9f4ddf777cddb70"
+    },
+    {
+      "path": "tests/Feature/ESPN/NflPregameMetadataOwnershipTest.php",
+      "source": "/private/tmp/nfl-metadata-owner-2h5u__y5/native-final-overlay/source/tests/Feature/ESPN/NflPregameMetadataOwnershipTest.php",
+      "sha256": "68306dfc2c7d638d5eab58d97aa62a33dfd3d0f9c9fd062e985efdcd89b10a83",
+      "expected_preimage_sha256": null
+    },
+    {
+      "path": "tests/Feature/ESPN/NflMetadataNeutralPropagationTest.php",
+      "source": "/private/tmp/nfl-metadata-owner-2h5u__y5/native-final-overlay/source/tests/Feature/ESPN/NflMetadataNeutralPropagationTest.php",
+      "sha256": "76ee9bbfa2427828f9227262ed0cb8a0e8d3a939f7639f33bacb01ba6832971c",
+      "expected_preimage_sha256": null
+    },
+    {
+      "path": "phpunit.mysql.xml",
+      "source": "/private/tmp/nfl-metadata-owner-2h5u__y5/native-final-overlay/source/phpunit.mysql.xml",
+      "sha256": "c8f3f5038fe13d7b9034eaef8d569beae1aeaad8680cf3968e30458e5f972283",
+      "expected_preimage_sha256": "0b67a0fcd76c2bb7833042245e240b65777ccb0124d473ef7245d2c09b8bac6c"
+    }
+  ],
+  "proof": "Portable24/115 at128M; separately after-onlynative15/72 at128M11.17Pest11.33wrapper, exact382/269/source/dependencies/assets/env stable/no grants/cleanup; oldbefore/hybridtypedneutral failures retained",
+  "full_seventh_excludes_these_changes": true,
+  "frontend623_static_build_epoch_excludes_these_later_PHP_only_paths": true,
+  "shared_application_changed": false,
+  "production_changed": false,
+  "scope": "Current owner/selector/type/save acknowledgement and neutral-site Event/currentinput propagation; frozen prior forecasts unchanged",
+  "limits": "No nativebefore, universaldirtyapply/inheritedIO/concurrency/PDO transplant/allobserver/currentforecast-retirement/fleet guarantee"
+}

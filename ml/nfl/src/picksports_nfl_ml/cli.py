@@ -8,9 +8,7 @@ from typing import Sequence
 import pandas as pd
 
 from picksports_nfl_ml.data import load_immutable_dataset
-from picksports_nfl_ml.experiments import diagnose
 from picksports_nfl_ml.inference import InferenceBundle
-from picksports_nfl_ml.pipeline import train
 from picksports_nfl_ml.schema import FeatureSchema
 
 
@@ -118,6 +116,20 @@ def build_parser() -> argparse.ArgumentParser:
         help="Enable or disable feature-group removal experiments.",
     )
 
+    props_parser = subparsers.add_parser("props-benchmark", help="Offline chronological comparison of player-prop models.")
+    props_parser.add_argument("--input", required=True, help="Trusted prop benchmark JSON samples.")
+    props_parser.add_argument("--output", required=True, help="Aggregate report JSON destination.")
+    props_parser.add_argument("--minimum-training-rows", type=int, default=50)
+    props_parser.add_argument("--seed", type=int, default=42)
+    props_parser.add_argument("--expected-dataset-sha256")
+
+    freeze_parser = subparsers.add_parser("props-freeze", help="Freeze shortlisted prop candidates for prospective PHP shadow inference.")
+    freeze_parser.add_argument("--input", required=True)
+    freeze_parser.add_argument("--output", required=True)
+    freeze_parser.add_argument("--minimum-training-rows", type=int, default=50)
+    freeze_parser.add_argument("--seed", type=int, default=42)
+    freeze_parser.add_argument("--expected-dataset-sha256")
+
     predict_parser = subparsers.add_parser(
         "predict",
         help="Load a saved run and emit the NFL model output contract.",
@@ -139,6 +151,18 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser = build_parser()
     arguments = parser.parse_args(argv)
     try:
+        if arguments.command == "props-freeze":
+            from picksports_nfl_ml.prop_shadow import freeze
+
+            _print_json(freeze(arguments.input, arguments.output, arguments.minimum_training_rows,
+                               arguments.seed, arguments.expected_dataset_sha256))
+            return
+        if arguments.command == "props-benchmark":
+            from picksports_nfl_ml.props import run_benchmark
+
+            _print_json(run_benchmark(arguments.input, arguments.output, arguments.minimum_training_rows,
+                                      arguments.seed, arguments.expected_dataset_sha256))
+            return
         if arguments.command == "validate":
             schema = FeatureSchema.load(arguments.schema)
             frame, dataset_hash = load_immutable_dataset(
@@ -160,6 +184,8 @@ def main(argv: Sequence[str] | None = None) -> None:
             )
             return
         if arguments.command == "train":
+            from picksports_nfl_ml.pipeline import train
+
             _print_json(
                 train(
                     input_path=arguments.input,
@@ -177,6 +203,8 @@ def main(argv: Sequence[str] | None = None) -> None:
             )
             return
         if arguments.command == "diagnose":
+            from picksports_nfl_ml.experiments import diagnose
+
             _print_json(
                 diagnose(
                     input_path=arguments.input,
@@ -221,9 +249,12 @@ def _read_prediction_input(path: str | Path) -> pd.DataFrame:
     resolved = Path(path).expanduser().resolve()
     suffix = resolved.suffix.lower()
     if suffix == ".json":
-        with resolved.open("r", encoding="utf-8") as handle:
-            payload = json.load(handle)
-        return pd.DataFrame(payload if isinstance(payload, list) else [payload])
+        from picksports_nfl_ml.numeric_artifacts import read_json, MAX_METADATA_BYTES
+        payload = read_json(resolved, max_bytes=MAX_METADATA_BYTES, max_tokens=50000)
+        rows = payload if isinstance(payload, list) else [payload]
+        if not rows or len(rows) > 1000 or any(type(row) is not dict for row in rows):
+            raise ValueError("Prediction JSON requires one to 1000 feature objects.")
+        return pd.DataFrame(rows)
     if suffix == ".csv":
         return pd.read_csv(resolved)
     if suffix in {".parquet", ".pq"}:
@@ -232,7 +263,7 @@ def _read_prediction_input(path: str | Path) -> pd.DataFrame:
 
 
 def _print_json(value: object) -> None:
-    print(json.dumps(value, indent=2, sort_keys=True))
+    print(json.dumps(value, indent=2, sort_keys=True, allow_nan=False))
 
 
 def _parse_training_windows(value: str) -> list[int | None]:

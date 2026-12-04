@@ -1,0 +1,17 @@
+{
+  "files": 40,
+  "lines": 3391,
+  "coverage_sha256": "b9a18ad9e6c8c22011fb0831ec8cd44563982c36b110809926ec88e13ae7b102",
+  "decision": "COMPLETE_SOURCE_READ_WITH_REPRO_QUESTIONS_NO_RUNTIME_CERTIFICATE",
+  "pending_questions": [
+    "CFB GameResearchController can_retry and GameAnalysisRetryController use sportEvent starts_at before currentGame helper; check currentunknown-staleEvent actual request/job path.",
+    "Player team endpoint metadata rosterEvidence merge ordering versus query-owned route; inspect FormRequest preparation before actual HTTP control.",
+    "OddsApiPlayerMapping controller ignores update false return; read current mapping service/policy/tests before before-control."
+  ],
+  "limits": [
+    "No PHP/Node/native/provider/message execution; no app/index mutations.",
+    "Route middleware previously reviewed but not newly all-registered-route certification.",
+    "References/imports not full source credit for dependencies.",
+    "Publication HOLD honored; sibling receipts only until Root releases."
+  ]
+}

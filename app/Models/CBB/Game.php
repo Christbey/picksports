@@ -47,6 +47,7 @@ class Game extends Model
         'home_seed',
         'away_seed',
         'play_in_target_seed',
+        'neutral_site',
         'venue_name',
         'venue_city',
         'venue_state',
@@ -66,6 +67,7 @@ class Game extends Model
     protected function casts(): array
     {
         return [
+            'neutral_site' => 'boolean',
             'game_date' => 'date',
             'completed_at' => 'datetime',
             'is_ncaa_tournament' => 'boolean',

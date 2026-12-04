@@ -1,0 +1,105 @@
+{
+  "status": "ACCEPTED_SCOPED_PORTABLE_SOURCE_EVIDENCE",
+  "manifest": "/private/tmp/ops-cbb-possession-cli-k340atd6/final-overlay/manifest.json",
+  "manifest_sha256": "d89de0f3d1017cb52fd2e309d58715ca9a6c363d2b43855394a76a74d229f233",
+  "report_sha256": "a186aec853c6a259a7f82810c88ab6386a0ebceb9ad2c26a6b1b45eb960ca427",
+  "full_read": [
+    "app/Console/Commands/CBB/CalculatePossessionMetricsCommand.php",
+    "tests/Feature/Actions/CBB/PossessionMetricSelectorBoundaryTest.php"
+  ],
+  "diff_and_runners_read": [
+    "proposed-command.diff",
+    "prepare.py",
+    "run-final-twentynine.py",
+    "run-final-formatted.py"
+  ],
+  "evidence_hashes_verified": 32,
+  "pins": {
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/final-overlay/manifest.json": "d89de0f3d1017cb52fd2e309d58715ca9a6c363d2b43855394a76a74d229f233",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/final-overlay/report.json": "a186aec853c6a259a7f82810c88ab6386a0ebceb9ad2c26a6b1b45eb960ca427",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/expanded-after-evidence-test.php": "23ca219c2e697c81160d37c0fb8fc60192f0b4b86f0916cd4737e6d3963bb44b",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/before-junit.xml": "701e4f65e41fa5749598c3b54229fc57a931849591d4428a8e6f15c908c49739",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/before-report.json": "5a53547e19cb00a67a407cb0eb869a028ea2c95bcdfc27091a49aecd8f419baf",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/final-formatted-receipt.json": "e728ce0a3c871766969eb33c41fc62f1a62da7623e3e9aa5a3e9ada2d825a7a5",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/run-expanded-before.py": "16d8a04d99dcc2155ded4c04e05b86ca4a6b7e4d9e68f0017ccc89df8853cd49",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/run-final-twentynine.py": "edae4917e027d084ad7936d4382dd4891ae6ecc5c51c69f5880c31ecb9db5fc4",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/final-twentynine.log": "c7190dd68d1b324e0a7cca11f7467aea19944e939fe252e4b0b8d2186b158f9c",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/run-expanded-after.py": "5b28a030b26c40de46b5da1e0b5490f348cc3c003a71f628695c70619d1cf658",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/expanded-after-junit.xml": "d158151e1e888bf99dbcf8ab4713be50b26134537ad85248eccacecc945065bb",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/expanded-before-test.php": "c7667d4ced0ea99e7d2611d739438c42e1caf747d2b0c5ec8ed3707db6db9ae6",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/expanded-after.log": "b474440433deda0030cbff2f19b74e82f22397f6e50ff063608d20ee6d2ffc25",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/capture.json": "e84bb2fa8d933e62da18fcc8b5914e908a72f2bd9e87f13e108377829616bcb5",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/expanded-before-report.json": "cb7a24fa49932f4e2ed9a7ef569d9294b526b6d385fd533032e1962e868a07f4",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/final-formatted.log": "9c21887dcb9394bcaf876bcdb4914227b9e9f8f9629a87b55e34032b34a510b2",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/final-pint.log": "1e01d02d2cb94fb59b56f79e03119ad172f19f4014e72ffc4c2de02625ba631e",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/expanded-actual-after.jsonl": "b0d864a90aeeb398b7080eea70a0ff27863d182ef0c9d35af931d4f3bd2f4d77",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/final-formatted-junit.xml": "472a924c2f0c94137f1fe601fc700cc45ae660d8e6d9a75757d10d056143bdd9",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/actual-before.jsonl": "2cfa695569473dcf2dac0b4f3c45d177d2e87a1b954fd7fab8871c42781ca43f",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/run-final-formatted.py": "08119a23593ae0d08dfa20a68b2dfbefd77d0c52e87a3b868b7320e0d60fbcff",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/expanded-before.log": "1e80c224cb9ed12aac5ab99f6c83d91aabdf25f7132672bdd0c8aeae0d61fabf",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/before-receipt.json": "9523daa482679d782c6c3f31d17639909eec33bb11b4af5d8ad090bc84c549cd",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/9277b762e7a2de642856b6a22631cbca.php": "1ee9f71449eacb18990b51f76d878e8e1da6ef76937feb1a3e861355010bc6a2",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/final-twentynine-receipt.json": "d698c54669243325504cc628c4c3c688771ada0f601c0a1678443a02603e84ae",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/expanded-before-junit.xml": "c06c40ac9766cff495af076cf28adc408e31d7fbd8e7eb5fd90631bed3fa6e97",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/expanded-before-receipt.json": "51002ee88e58a6b5a3f73231fffe1f091421dfde83964d5d2ca2a164defd22dc",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/before.log": "5a966e8f6f2beb942d12d8458213f16b7d493fc246f87456e6ff436cc4283037",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/expanded-actual-before.jsonl": "d88c4d546cbbc8e5cb666577c6922716c8703a932e24c7610d1f8c256cafc2b6",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/original-sixteen-test.php": "3b66e6b38b8b10cc44f117abfc4856b42fc247664b62935de5a75bde4fc2dccc",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/final-twentynine-junit.xml": "3da8134fbe40a8cd444354b38e102faa687bb665f084b1e9f382a5657c34e5c1",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/proposed-command.diff": "3d578453bd37e87625b44ce6beb9c7f13dd7e03b0dada0463ff35b478a25d6fa",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/expanded-after-receipt.json": "fd57344ce24e7e9f5bfeac4e5184327fb34bacdbf1586477bfaa79912349a650",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/prepare.py": "99ebb8b28a84306e5c080303e1cd5d2326a3f30aa753325cf001f08336626654",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/final-overlay/source/app/Console/Commands/CBB/CalculatePossessionMetricsCommand.php": "6bb2890faa9f6542f8e551bb152d43c6d16547d53054caa7feff414968f93a90",
+    "/private/tmp/ops-cbb-possession-cli-k340atd6/final-overlay/source/tests/Feature/Actions/CBB/PossessionMetricSelectorBoundaryTest.php": "be4dc8fff6c1767e2f6f0a85dd43217de835d50076dd1e7dfc4ff68c5fed5fbd",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/app/Actions/CBB/CalculatePossessionMetrics.php": "f45b8cd34e6e4119f53ea77a5f9d44f1d4802c8947776ef95b3cddd14af3485d"
+  },
+  "current_preimage_and_new_absence_verified": true,
+  "current_qualification_dependency": {
+    "path": "app/Actions/CBB/CalculatePossessionMetrics.php",
+    "sha256": "f45b8cd34e6e4119f53ea77a5f9d44f1d4802c8947776ef95b3cddd14af3485d",
+    "scope": "Exact current accepted chronological action matches owner work/runtime runner pin; not part of2overlay and not a new whole-read credit."
+  },
+  "actual_junit": {
+    "original_before": {
+      "cases": 16,
+      "failed": 11,
+      "positive": 5,
+      "assertions": 26
+    },
+    "expanded_before": {
+      "cases": 23,
+      "failed": 16,
+      "positive": 7,
+      "assertions": 37
+    },
+    "expanded_after": {
+      "cases": 23,
+      "assertions": 52,
+      "failed": 0
+    },
+    "final_formatted": {
+      "cases": 29,
+      "assertions": 96,
+      "failed": 0,
+      "errors": 0
+    }
+  },
+  "identity_conservation": {
+    "original16_subset_expanded23": true,
+    "expanded23_subset_final29": true,
+    "existing6_preserved": true
+  },
+  "actual_final_command_memory_limit": "512M",
+  "actual_final_Pest_seconds": 2.32,
+  "actual_final_wrapper_seconds": 2.661028375,
+  "meaningful_controls": "Actual Artisan call malformed explicit selectors with --rebuild preserve whole prior metricrows and refuse; omitted/default/narrow/unknownvalidID/rebuild/limit0/positive retain intended real-action behavior. Raw original malformedgamejunk exit0 plus deleted priorrows inspected. No action/provider mocks or guard weakening in shipped test.",
+  "limits": [
+    "PortableSQLite ArrayInput explicitnull/empty, not shellargv/native/storage/concurrent/production/fleet/fullrelease proof.",
+    "Runner hashes current source-at-start for the twochanged paths rather than literalexpectedpost; sealed final currentposts/hash+actualformattedfinal rerun checked separately.",
+    "Vendor map checked before each runner; source-selected/PHPbinary after true. No post-run exhaustive vendor mutation claim added by reviewer.",
+    "Evidence-copy to shippedtest diff read: evidence JSONL dump removed plus Pint style; actualfinalformatted29 rerun binds final bytes.",
+    "No formulas/defaults/approval/provider-policy changes; chunkclamp and configuredseason/BasketballSeason fallback preserved."
+  ],
+  "reviewer_execution": false,
+  "adoption": false
+}

@@ -1,0 +1,154 @@
+{
+  "snapshot_root": "/private/tmp/picksports-current19-nr46r5_3",
+  "started_at_utc": "2026-11-26T08:45:20.768962+00:00",
+  "source_files": 5481,
+  "dependency_files": 15860,
+  "source_manifest_sha256": "8a9144db3ea5169d09700728425072cea80730e9e526d96ea83ba6a2a1d6a804",
+  "production_accessed": false,
+  "environment_allowlist": true,
+  "memory_limit": "128M",
+  "chunks": [
+    {
+      "name": "schema-preflight",
+      "path": "tests/Integration/MySql/SchemaInstallPreflightTest.php",
+      "exit_code": 0,
+      "seconds": 10.08,
+      "summary": "1 passed (4 assertions)",
+      "log_sha256": "56476baa17b329c9418e62cc5c58828ceaa885ca544533e4f5a970002ccd5400",
+      "passed": 1,
+      "assertions": 4
+    },
+    {
+      "name": "nineteen-upgrade",
+      "path": "tests/Integration/MySql/CandidateCorrectionMigrationUpgradeTest.php",
+      "exit_code": 0,
+      "seconds": 9.69,
+      "summary": "1 passed (138 assertions)",
+      "log_sha256": "5daf0935a5baa08af1f28b861ec76f7ad35c4001ee2b1a3a7587eec66725b4e7",
+      "passed": 1,
+      "assertions": 138
+    },
+    {
+      "name": "native-epochs",
+      "path": "tests/Integration/MySql/NativeCredentialEpochCurrentStateTest.php",
+      "exit_code": 0,
+      "seconds": 28.3,
+      "summary": "3 passed (16 assertions)",
+      "log_sha256": "df375b1134352ece7fd837435dcbdf4812ab801bab17f5767f60904b414506d8",
+      "passed": 3,
+      "assertions": 16
+    },
+    {
+      "name": "effective-entitlements",
+      "path": "tests/Integration/MySql/BillingEffectiveEntitlementCurrentStateTest.php",
+      "exit_code": 0,
+      "seconds": 19.27,
+      "summary": "2 passed (16 assertions)",
+      "log_sha256": "bc28b5528f55d00ed79c7f1d930c2a1d96e995d0a49a959239d641d412384c9b",
+      "passed": 2,
+      "assertions": 16
+    },
+    {
+      "name": "cfb-closing-current",
+      "path": "tests/Integration/MySql/CfbClosingEvidenceCurrentStateTest.php",
+      "exit_code": 0,
+      "seconds": 39.66,
+      "summary": "4 passed (30 assertions)",
+      "log_sha256": "ba37b5a9b3c4f0efe426719d71413ab76dfcbb0db69dc904fc6e31cc39b867e8",
+      "passed": 4,
+      "assertions": 30
+    },
+    {
+      "name": "api-token-epochs",
+      "path": "tests/Integration/MySql/FiniteTokenEpochTest.php",
+      "exit_code": 0,
+      "seconds": 29.65,
+      "summary": "3 passed (36 assertions)",
+      "log_sha256": "467ff29f5c838be8ade95af4399d988be9a140f989bdfcfd1e4c204ec4d56576",
+      "passed": 3,
+      "assertions": 36
+    },
+    {
+      "name": "financial-concurrency",
+      "path": "tests/Integration/MySql/BillingFinancialConcurrencyTest.php",
+      "exit_code": 0,
+      "seconds": 52.53,
+      "summary": "3 passed (83 assertions)",
+      "log_sha256": "83c6762ba90bb4381bada411fabdb729268a9ac4aa4acb858f1d47d35a3199de",
+      "passed": 3,
+      "assertions": 83
+    },
+    {
+      "name": "billing-identity",
+      "path": "tests/Integration/MySql/BillingAdmissionIdentityTest.php",
+      "exit_code": 0,
+      "seconds": 158.2,
+      "summary": "9 passed (237 assertions)",
+      "log_sha256": "af9370a3d9bb702bf988925a1353ed52cc28b23f36a29f720d81c91a1dd8ff9b",
+      "passed": 9,
+      "assertions": 237
+    },
+    {
+      "name": "billing-recovery",
+      "path": "tests/Integration/MySql/BillingRecoveryConcurrencyTest.php",
+      "exit_code": 0,
+      "seconds": 53.78,
+      "summary": "3 passed (80 assertions)",
+      "log_sha256": "5e297f538f0cd22075404c55dc2b17c1f10549f95c49125e2a57851ef90059e7",
+      "passed": 3,
+      "assertions": 80
+    },
+    {
+      "name": "legacy-webhook",
+      "path": "tests/Integration/MySql/StripeWebhookSnapshotTest.php",
+      "exit_code": 0,
+      "seconds": 56.12,
+      "summary": "3 passed (16 assertions)",
+      "log_sha256": "f273e5c1437328833349e6be83204588dfb111adf622aad40c06f0c080c5f670",
+      "passed": 3,
+      "assertions": 16
+    }
+  ],
+  "identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "identity_after": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "migration_rows": 375,
+  "tables": 267,
+  "shutdown_identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "server_stopped": true,
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "source_unchanged": true,
+  "dependencies_unchanged_except_declared_generated_cache": true,
+  "synthetic_environment_unchanged": true,
+  "completed_at_utc": "2026-11-26T08:53:02.159452+00:00",
+  "total_passed": 32,
+  "total_assertions": 656,
+  "acceptance_scope": "Frozen5481-source copy with19additive migrations; later job/injury/rollout/UI/billing refinements explicitly excluded; focused engine checkpoint, not full application certification."
+}

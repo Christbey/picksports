@@ -1,0 +1,61 @@
+{
+  "scope": "Six assigned integration files plus CFB wiring and compiled summary semantics; no whole-application certification",
+  "environment": "APP_ENV=testing; DB_URL empty; SQLite in-memory; array cache; sync queue; no providers",
+  "runs": [
+    {
+      "log": "/private/tmp/picksports-owned-integration-current-before.log",
+      "sha256": "6a60a19ff209a3c7aa1d3f1eb1cb45b7124c888674f220e221d925a94a681959"
+    },
+    {
+      "log": "/private/tmp/picksports-owned-integration-after1.log",
+      "sha256": "2e01b2fd06889fe71445626da3fdb77cbcc3929c6d6a5693d437d1677ad4f7e8"
+    },
+    {
+      "log": "/private/tmp/picksports-owned-integration-after2.log",
+      "sha256": "0770765d8f2213ffb9e21f3959b4087175b55b4653c01c8996341a32c84cf5a0"
+    },
+    {
+      "log": "/private/tmp/picksports-owned-integration-pint.log",
+      "sha256": "4f3e96e178fa797e89abaa5d38d2e9b6a883d040ca7f34a6e19433d9d48366bf"
+    },
+    {
+      "log": "/private/tmp/picksports-integration-sign-component.log",
+      "sha256": "fcb386c125f3db8435b133d6f35148999e750b04f5b37ab56c02ecdeb61fea05"
+    },
+    {
+      "log": "/private/tmp/picksports-integration-frontend-full.log",
+      "sha256": "0bf680cd92bac69e9d15409f7e8e22523f177623c4ea583b6c6890494840d6e4"
+    }
+  ],
+  "results": {
+    "current_before": {
+      "passed": 97,
+      "failed": 13,
+      "assertions": 2229,
+      "seconds": 5.34
+    },
+    "first_after": {
+      "passed": 114,
+      "failed": 1,
+      "assertions": 2429,
+      "seconds": 7.07
+    },
+    "final_php": {
+      "passed": 115,
+      "failed": 0,
+      "assertions": 2434,
+      "seconds": 5.7
+    },
+    "compiled_summary_file": {
+      "passed": 17,
+      "failed": 0,
+      "seconds": 1.02
+    },
+    "full_frontend": {
+      "passed": 496,
+      "failed": 0,
+      "seconds": 5.06
+    }
+  },
+  "formatting": "Exact seven owned PHP paths only; scoped component-test Prettier. PHP Pint changed imports only after successful replay."
+}

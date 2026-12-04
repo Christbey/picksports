@@ -1,0 +1,1039 @@
+{
+  "queried_at": "2026-10-25T20:25:26-05:00",
+  "game_id": 1811,
+  "baseline": {
+    "mode": "last_complete_week",
+    "through_week": 6,
+    "through_date": "2026-10-20",
+    "games": 93,
+    "label": "2026 season through Week 6 (2026-10-20)"
+  },
+  "result": {
+    "version": "nfl-position-epa-v1",
+    "season": 2026,
+    "mode": "descriptive_only",
+    "directions": [
+      {
+        "offense_team_id": 16,
+        "defense_team_id": 29,
+        "splits": [
+          {
+            "split": "pass",
+            "offense": {
+              "eligible": true,
+              "epa_per_play": 0.1799,
+              "offensive_success_rate": 0.5061,
+              "plays": 164,
+              "candidate_plays": 164,
+              "games": 5,
+              "expected_team_games": 5,
+              "games_with_any_plays": 5,
+              "game_ids": [
+                1721,
+                1736,
+                1743,
+                1765,
+                1795
+              ],
+              "target_mapping": {
+                "non_sack_passes": 158,
+                "named_targets": 147,
+                "classified_targets": 147,
+                "unmapped_named_targets": 0,
+                "unassigned_passes": 11
+              },
+              "target_mapping_coverage": 1,
+              "rank": 8,
+              "reason": null,
+              "league_teams": 32
+            },
+            "defense": {
+              "eligible": true,
+              "epa_per_play": -0.1358,
+              "offensive_success_rate": 0.3827,
+              "plays": 196,
+              "candidate_plays": 196,
+              "games": 6,
+              "expected_team_games": 6,
+              "games_with_any_plays": 6,
+              "game_ids": [
+                1706,
+                1734,
+                1746,
+                1767,
+                1782,
+                1785
+              ],
+              "target_mapping": {
+                "non_sack_passes": 180,
+                "named_targets": 169,
+                "classified_targets": 168,
+                "unmapped_named_targets": 1,
+                "unassigned_passes": 11
+              },
+              "target_mapping_coverage": 0.9940828402366864,
+              "rank": 2,
+              "reason": null,
+              "league_teams": 32
+            },
+            "previous_opponents": {
+              "games": 5,
+              "weighted_epa_allowed": 0.0681,
+              "comparison_games": [
+                {
+                  "opponent_team_id": 10,
+                  "epa_allowed": -0.1014,
+                  "rank": 4,
+                  "plays": 29
+                },
+                {
+                  "opponent_team_id": 14,
+                  "epa_allowed": 0.0574,
+                  "rank": 22,
+                  "plays": 49
+                },
+                {
+                  "opponent_team_id": 20,
+                  "epa_allowed": 0.2997,
+                  "rank": 31,
+                  "plays": 24
+                },
+                {
+                  "opponent_team_id": 17,
+                  "epa_allowed": 0.1247,
+                  "rank": 25,
+                  "plays": 32
+                },
+                {
+                  "opponent_team_id": 18,
+                  "epa_allowed": 0.0038,
+                  "rank": 16,
+                  "plays": 30
+                }
+              ],
+              "basis": "Play-weighted current-season defensive profiles of previous opponents; descriptive, not a fitted adjustment."
+            }
+          },
+          {
+            "split": "run",
+            "offense": {
+              "eligible": true,
+              "epa_per_play": 0.1339,
+              "offensive_success_rate": 0.482,
+              "plays": 139,
+              "candidate_plays": 139,
+              "games": 5,
+              "expected_team_games": 5,
+              "games_with_any_plays": 5,
+              "game_ids": [
+                1721,
+                1736,
+                1743,
+                1765,
+                1795
+              ],
+              "target_mapping": {
+                "non_sack_passes": 158,
+                "named_targets": 147,
+                "classified_targets": 147,
+                "unmapped_named_targets": 0,
+                "unassigned_passes": 11
+              },
+              "target_mapping_coverage": 1,
+              "rank": 2,
+              "reason": null,
+              "league_teams": 32
+            },
+            "defense": {
+              "eligible": true,
+              "epa_per_play": -0.1412,
+              "offensive_success_rate": 0.3459,
+              "plays": 159,
+              "candidate_plays": 159,
+              "games": 6,
+              "expected_team_games": 6,
+              "games_with_any_plays": 6,
+              "game_ids": [
+                1706,
+                1734,
+                1746,
+                1767,
+                1782,
+                1785
+              ],
+              "target_mapping": {
+                "non_sack_passes": 180,
+                "named_targets": 169,
+                "classified_targets": 168,
+                "unmapped_named_targets": 1,
+                "unassigned_passes": 11
+              },
+              "target_mapping_coverage": 0.9940828402366864,
+              "rank": 3,
+              "reason": null,
+              "league_teams": 32
+            },
+            "previous_opponents": {
+              "games": 5,
+              "weighted_epa_allowed": -0.0211,
+              "comparison_games": [
+                {
+                  "opponent_team_id": 10,
+                  "epa_allowed": 0.0393,
+                  "rank": 28,
+                  "plays": 35
+                },
+                {
+                  "opponent_team_id": 14,
+                  "epa_allowed": 0.0811,
+                  "rank": 32,
+                  "plays": 29
+                },
+                {
+                  "opponent_team_id": 20,
+                  "epa_allowed": -0.0945,
+                  "rank": 10,
+                  "plays": 25
+                },
+                {
+                  "opponent_team_id": 17,
+                  "epa_allowed": -0.0827,
+                  "rank": 14,
+                  "plays": 25
+                },
+                {
+                  "opponent_team_id": 18,
+                  "epa_allowed": -0.0891,
+                  "rank": 12,
+                  "plays": 25
+                }
+              ],
+              "basis": "Play-weighted current-season defensive profiles of previous opponents; descriptive, not a fitted adjustment."
+            }
+          },
+          {
+            "split": "WR",
+            "offense": {
+              "eligible": true,
+              "epa_per_play": 0.2067,
+              "offensive_success_rate": 0.5263,
+              "plays": 76,
+              "candidate_plays": 76,
+              "games": 5,
+              "expected_team_games": 5,
+              "games_with_any_plays": 5,
+              "game_ids": [
+                1721,
+                1736,
+                1743,
+                1765,
+                1795
+              ],
+              "target_mapping": {
+                "non_sack_passes": 158,
+                "named_targets": 147,
+                "classified_targets": 147,
+                "unmapped_named_targets": 0,
+                "unassigned_passes": 11
+              },
+              "target_mapping_coverage": 1,
+              "rank": 20,
+              "reason": null,
+              "league_teams": 32
+            },
+            "defense": {
+              "eligible": true,
+              "epa_per_play": 0.0233,
+              "offensive_success_rate": 0.4639,
+              "plays": 97,
+              "candidate_plays": 97,
+              "games": 6,
+              "expected_team_games": 6,
+              "games_with_any_plays": 6,
+              "game_ids": [
+                1706,
+                1734,
+                1746,
+                1767,
+                1782,
+                1785
+              ],
+              "target_mapping": {
+                "non_sack_passes": 180,
+                "named_targets": 169,
+                "classified_targets": 168,
+                "unmapped_named_targets": 1,
+                "unassigned_passes": 11
+              },
+              "target_mapping_coverage": 0.9940828402366864,
+              "rank": 4,
+              "reason": null,
+              "league_teams": 32
+            },
+            "previous_opponents": {
+              "games": 5,
+              "weighted_epa_allowed": 0.2603,
+              "comparison_games": [
+                {
+                  "opponent_team_id": 10,
+                  "epa_allowed": 0.1336,
+                  "rank": 9,
+                  "plays": 10
+                },
+                {
+                  "opponent_team_id": 14,
+                  "epa_allowed": 0.1871,
+                  "rank": 14,
+                  "plays": 19
+                },
+                {
+                  "opponent_team_id": 20,
+                  "epa_allowed": 0.2688,
+                  "rank": 19,
+                  "plays": 14
+                },
+                {
+                  "opponent_team_id": 17,
+                  "epa_allowed": 0.3862,
+                  "rank": 26,
+                  "plays": 18
+                },
+                {
+                  "opponent_team_id": 18,
+                  "epa_allowed": 0.2787,
+                  "rank": 21,
+                  "plays": 15
+                }
+              ],
+              "basis": "Play-weighted current-season defensive profiles of previous opponents; descriptive, not a fitted adjustment."
+            }
+          },
+          {
+            "split": "TE",
+            "offense": {
+              "eligible": true,
+              "epa_per_play": 0.593,
+              "offensive_success_rate": 0.65,
+              "plays": 40,
+              "candidate_plays": 40,
+              "games": 5,
+              "expected_team_games": 5,
+              "games_with_any_plays": 5,
+              "game_ids": [
+                1721,
+                1736,
+                1743,
+                1765,
+                1795
+              ],
+              "target_mapping": {
+                "non_sack_passes": 158,
+                "named_targets": 147,
+                "classified_targets": 147,
+                "unmapped_named_targets": 0,
+                "unassigned_passes": 11
+              },
+              "target_mapping_coverage": 1,
+              "rank": 2,
+              "reason": null,
+              "league_teams": 32
+            },
+            "defense": {
+              "eligible": true,
+              "epa_per_play": -0.0552,
+              "offensive_success_rate": 0.3714,
+              "plays": 35,
+              "candidate_plays": 35,
+              "games": 6,
+              "expected_team_games": 6,
+              "games_with_any_plays": 6,
+              "game_ids": [
+                1706,
+                1734,
+                1746,
+                1767,
+                1782,
+                1785
+              ],
+              "target_mapping": {
+                "non_sack_passes": 180,
+                "named_targets": 169,
+                "classified_targets": 168,
+                "unmapped_named_targets": 1,
+                "unassigned_passes": 11
+              },
+              "target_mapping_coverage": 0.9940828402366864,
+              "rank": 4,
+              "reason": null,
+              "league_teams": 32
+            },
+            "previous_opponents": {
+              "games": 5,
+              "weighted_epa_allowed": 0.2957,
+              "comparison_games": [
+                {
+                  "opponent_team_id": 10,
+                  "epa_allowed": 0.2722,
+                  "rank": 20,
+                  "plays": 7
+                },
+                {
+                  "opponent_team_id": 14,
+                  "epa_allowed": 0.1112,
+                  "rank": 12,
+                  "plays": 12
+                },
+                {
+                  "opponent_team_id": 20,
+                  "epa_allowed": 0.7916,
+                  "rank": 32,
+                  "plays": 6
+                },
+                {
+                  "opponent_team_id": 17,
+                  "epa_allowed": 0.2598,
+                  "rank": 19,
+                  "plays": 7
+                },
+                {
+                  "opponent_team_id": 18,
+                  "epa_allowed": 0.2523,
+                  "rank": 18,
+                  "plays": 8
+                }
+              ],
+              "basis": "Play-weighted current-season defensive profiles of previous opponents; descriptive, not a fitted adjustment."
+            }
+          },
+          {
+            "split": "RB",
+            "offense": {
+              "eligible": true,
+              "epa_per_play": 0.1852,
+              "offensive_success_rate": 0.5484,
+              "plays": 31,
+              "candidate_plays": 31,
+              "games": 5,
+              "expected_team_games": 5,
+              "games_with_any_plays": 5,
+              "game_ids": [
+                1721,
+                1736,
+                1743,
+                1765,
+                1795
+              ],
+              "target_mapping": {
+                "non_sack_passes": 158,
+                "named_targets": 147,
+                "classified_targets": 147,
+                "unmapped_named_targets": 0,
+                "unassigned_passes": 11
+              },
+              "target_mapping_coverage": 1,
+              "rank": null,
+              "reason": null,
+              "league_teams": 31
+            },
+            "defense": {
+              "eligible": true,
+              "epa_per_play": 0.2941,
+              "offensive_success_rate": 0.4722,
+              "plays": 36,
+              "candidate_plays": 36,
+              "games": 6,
+              "expected_team_games": 6,
+              "games_with_any_plays": 6,
+              "game_ids": [
+                1706,
+                1734,
+                1746,
+                1767,
+                1782,
+                1785
+              ],
+              "target_mapping": {
+                "non_sack_passes": 180,
+                "named_targets": 169,
+                "classified_targets": 168,
+                "unmapped_named_targets": 1,
+                "unassigned_passes": 11
+              },
+              "target_mapping_coverage": 0.9940828402366864,
+              "rank": 30,
+              "reason": null,
+              "league_teams": 32
+            },
+            "previous_opponents": {
+              "games": 5,
+              "weighted_epa_allowed": 0.0834,
+              "comparison_games": [
+                {
+                  "opponent_team_id": 10,
+                  "epa_allowed": -0.171,
+                  "rank": 9,
+                  "plays": 8
+                },
+                {
+                  "opponent_team_id": 14,
+                  "epa_allowed": 0.2909,
+                  "rank": 29,
+                  "plays": 12
+                },
+                {
+                  "opponent_team_id": 20,
+                  "epa_allowed": 0.3212,
+                  "rank": 31,
+                  "plays": 3
+                },
+                {
+                  "opponent_team_id": 17,
+                  "epa_allowed": 0.5133,
+                  "rank": 32,
+                  "plays": 2
+                },
+                {
+                  "opponent_team_id": 18,
+                  "epa_allowed": -0.2547,
+                  "rank": 4,
+                  "plays": 6
+                }
+              ],
+              "basis": "Play-weighted current-season defensive profiles of previous opponents; descriptive, not a fitted adjustment."
+            }
+          }
+        ]
+      },
+      {
+        "offense_team_id": 29,
+        "defense_team_id": 16,
+        "splits": [
+          {
+            "split": "pass",
+            "offense": {
+              "eligible": true,
+              "epa_per_play": 0.0026,
+              "offensive_success_rate": 0.434,
+              "plays": 212,
+              "candidate_plays": 212,
+              "games": 6,
+              "expected_team_games": 6,
+              "games_with_any_plays": 6,
+              "game_ids": [
+                1706,
+                1734,
+                1746,
+                1767,
+                1782,
+                1785
+              ],
+              "target_mapping": {
+                "non_sack_passes": 196,
+                "named_targets": 188,
+                "classified_targets": 188,
+                "unmapped_named_targets": 0,
+                "unassigned_passes": 8
+              },
+              "target_mapping_coverage": 1,
+              "rank": 19,
+              "reason": null,
+              "league_teams": 32
+            },
+            "defense": {
+              "eligible": true,
+              "epa_per_play": -0.1086,
+              "offensive_success_rate": 0.418,
+              "plays": 189,
+              "candidate_plays": 189,
+              "games": 5,
+              "expected_team_games": 5,
+              "games_with_any_plays": 5,
+              "game_ids": [
+                1721,
+                1736,
+                1743,
+                1765,
+                1795
+              ],
+              "target_mapping": {
+                "non_sack_passes": 181,
+                "named_targets": 176,
+                "classified_targets": 176,
+                "unmapped_named_targets": 0,
+                "unassigned_passes": 5
+              },
+              "target_mapping_coverage": 1,
+              "rank": 3,
+              "reason": null,
+              "league_teams": 32
+            },
+            "previous_opponents": {
+              "games": 6,
+              "weighted_epa_allowed": 0.0272,
+              "comparison_games": [
+                {
+                  "opponent_team_id": 22,
+                  "epa_allowed": 0.0235,
+                  "rank": 18,
+                  "plays": 26
+                },
+                {
+                  "opponent_team_id": 1,
+                  "epa_allowed": 0.2631,
+                  "rank": 30,
+                  "plays": 27
+                },
+                {
+                  "opponent_team_id": 32,
+                  "epa_allowed": 0.074,
+                  "rank": 23,
+                  "plays": 46
+                },
+                {
+                  "opponent_team_id": 18,
+                  "epa_allowed": 0.0038,
+                  "rank": 16,
+                  "plays": 25
+                },
+                {
+                  "opponent_team_id": 28,
+                  "epa_allowed": 0.0008,
+                  "rank": 14,
+                  "plays": 34
+                },
+                {
+                  "opponent_team_id": 10,
+                  "epa_allowed": -0.1014,
+                  "rank": 4,
+                  "plays": 54
+                }
+              ],
+              "basis": "Play-weighted current-season defensive profiles of previous opponents; descriptive, not a fitted adjustment."
+            }
+          },
+          {
+            "split": "run",
+            "offense": {
+              "eligible": true,
+              "epa_per_play": -0.1854,
+              "offensive_success_rate": 0.3765,
+              "plays": 162,
+              "candidate_plays": 162,
+              "games": 6,
+              "expected_team_games": 6,
+              "games_with_any_plays": 6,
+              "game_ids": [
+                1706,
+                1734,
+                1746,
+                1767,
+                1782,
+                1785
+              ],
+              "target_mapping": {
+                "non_sack_passes": 196,
+                "named_targets": 188,
+                "classified_targets": 188,
+                "unmapped_named_targets": 0,
+                "unassigned_passes": 8
+              },
+              "target_mapping_coverage": 1,
+              "rank": 30,
+              "reason": null,
+              "league_teams": 32
+            },
+            "defense": {
+              "eligible": true,
+              "epa_per_play": -0.1014,
+              "offensive_success_rate": 0.328,
+              "plays": 125,
+              "candidate_plays": 125,
+              "games": 5,
+              "expected_team_games": 5,
+              "games_with_any_plays": 5,
+              "game_ids": [
+                1721,
+                1736,
+                1743,
+                1765,
+                1795
+              ],
+              "target_mapping": {
+                "non_sack_passes": 181,
+                "named_targets": 176,
+                "classified_targets": 176,
+                "unmapped_named_targets": 0,
+                "unassigned_passes": 5
+              },
+              "target_mapping_coverage": 1,
+              "rank": 9,
+              "reason": null,
+              "league_teams": 32
+            },
+            "previous_opponents": {
+              "games": 6,
+              "weighted_epa_allowed": -0.068,
+              "comparison_games": [
+                {
+                  "opponent_team_id": 22,
+                  "epa_allowed": -0.0622,
+                  "rank": 16,
+                  "plays": 21
+                },
+                {
+                  "opponent_team_id": 1,
+                  "epa_allowed": -0.125,
+                  "rank": 8,
+                  "plays": 40
+                },
+                {
+                  "opponent_team_id": 32,
+                  "epa_allowed": 0.0563,
+                  "rank": 31,
+                  "plays": 18
+                },
+                {
+                  "opponent_team_id": 18,
+                  "epa_allowed": -0.0891,
+                  "rank": 12,
+                  "plays": 31
+                },
+                {
+                  "opponent_team_id": 28,
+                  "epa_allowed": -0.1533,
+                  "rank": 2,
+                  "plays": 26
+                },
+                {
+                  "opponent_team_id": 10,
+                  "epa_allowed": 0.0393,
+                  "rank": 28,
+                  "plays": 26
+                }
+              ],
+              "basis": "Play-weighted current-season defensive profiles of previous opponents; descriptive, not a fitted adjustment."
+            }
+          },
+          {
+            "split": "WR",
+            "offense": {
+              "eligible": true,
+              "epa_per_play": 0.3687,
+              "offensive_success_rate": 0.5354,
+              "plays": 127,
+              "candidate_plays": 127,
+              "games": 6,
+              "expected_team_games": 6,
+              "games_with_any_plays": 6,
+              "game_ids": [
+                1706,
+                1734,
+                1746,
+                1767,
+                1782,
+                1785
+              ],
+              "target_mapping": {
+                "non_sack_passes": 196,
+                "named_targets": 188,
+                "classified_targets": 188,
+                "unmapped_named_targets": 0,
+                "unassigned_passes": 8
+              },
+              "target_mapping_coverage": 1,
+              "rank": 8,
+              "reason": null,
+              "league_teams": 32
+            },
+            "defense": {
+              "eligible": true,
+              "epa_per_play": -0.1758,
+              "offensive_success_rate": 0.4138,
+              "plays": 87,
+              "candidate_plays": 87,
+              "games": 5,
+              "expected_team_games": 5,
+              "games_with_any_plays": 5,
+              "game_ids": [
+                1721,
+                1736,
+                1743,
+                1765,
+                1795
+              ],
+              "target_mapping": {
+                "non_sack_passes": 181,
+                "named_targets": 176,
+                "classified_targets": 176,
+                "unmapped_named_targets": 0,
+                "unassigned_passes": 5
+              },
+              "target_mapping_coverage": 1,
+              "rank": 1,
+              "reason": null,
+              "league_teams": 32
+            },
+            "previous_opponents": {
+              "games": 6,
+              "weighted_epa_allowed": 0.2698,
+              "comparison_games": [
+                {
+                  "opponent_team_id": 22,
+                  "epa_allowed": 0.3079,
+                  "rank": 22,
+                  "plays": 17
+                },
+                {
+                  "opponent_team_id": 1,
+                  "epa_allowed": 0.5769,
+                  "rank": 31,
+                  "plays": 19
+                },
+                {
+                  "opponent_team_id": 32,
+                  "epa_allowed": 0.2207,
+                  "rank": 15,
+                  "plays": 25
+                },
+                {
+                  "opponent_team_id": 18,
+                  "epa_allowed": 0.2787,
+                  "rank": 21,
+                  "plays": 12
+                },
+                {
+                  "opponent_team_id": 28,
+                  "epa_allowed": 0.2663,
+                  "rank": 18,
+                  "plays": 15
+                },
+                {
+                  "opponent_team_id": 10,
+                  "epa_allowed": 0.1336,
+                  "rank": 9,
+                  "plays": 39
+                }
+              ],
+              "basis": "Play-weighted current-season defensive profiles of previous opponents; descriptive, not a fitted adjustment."
+            }
+          },
+          {
+            "split": "TE",
+            "offense": {
+              "eligible": true,
+              "epa_per_play": -0.471,
+              "offensive_success_rate": 0.3667,
+              "plays": 30,
+              "candidate_plays": 30,
+              "games": 6,
+              "expected_team_games": 6,
+              "games_with_any_plays": 6,
+              "game_ids": [
+                1706,
+                1734,
+                1746,
+                1767,
+                1782,
+                1785
+              ],
+              "target_mapping": {
+                "non_sack_passes": 196,
+                "named_targets": 188,
+                "classified_targets": 188,
+                "unmapped_named_targets": 0,
+                "unassigned_passes": 8
+              },
+              "target_mapping_coverage": 1,
+              "rank": 32,
+              "reason": null,
+              "league_teams": 32
+            },
+            "defense": {
+              "eligible": true,
+              "epa_per_play": 0.1542,
+              "offensive_success_rate": 0.4737,
+              "plays": 57,
+              "candidate_plays": 57,
+              "games": 5,
+              "expected_team_games": 5,
+              "games_with_any_plays": 5,
+              "game_ids": [
+                1721,
+                1736,
+                1743,
+                1765,
+                1795
+              ],
+              "target_mapping": {
+                "non_sack_passes": 181,
+                "named_targets": 176,
+                "classified_targets": 176,
+                "unmapped_named_targets": 0,
+                "unassigned_passes": 5
+              },
+              "target_mapping_coverage": 1,
+              "rank": 16,
+              "reason": null,
+              "league_teams": 32
+            },
+            "previous_opponents": {
+              "games": 6,
+              "weighted_epa_allowed": 0.2675,
+              "comparison_games": [
+                {
+                  "opponent_team_id": 22,
+                  "epa_allowed": -0.0498,
+                  "rank": 5,
+                  "plays": 2
+                },
+                {
+                  "opponent_team_id": 1,
+                  "epa_allowed": 0.4435,
+                  "rank": 28,
+                  "plays": 3
+                },
+                {
+                  "opponent_team_id": 32,
+                  "epa_allowed": 0.4892,
+                  "rank": 30,
+                  "plays": 11
+                },
+                {
+                  "opponent_team_id": 18,
+                  "epa_allowed": 0.2523,
+                  "rank": 18,
+                  "plays": 3
+                },
+                {
+                  "opponent_team_id": 28,
+                  "epa_allowed": -0.1176,
+                  "rank": 2,
+                  "plays": 6
+                },
+                {
+                  "opponent_team_id": 10,
+                  "epa_allowed": 0.2722,
+                  "rank": 20,
+                  "plays": 5
+                }
+              ],
+              "basis": "Play-weighted current-season defensive profiles of previous opponents; descriptive, not a fitted adjustment."
+            }
+          },
+          {
+            "split": "RB",
+            "offense": {
+              "eligible": true,
+              "epa_per_play": -0.0595,
+              "offensive_success_rate": 0.3871,
+              "plays": 31,
+              "candidate_plays": 31,
+              "games": 6,
+              "expected_team_games": 6,
+              "games_with_any_plays": 6,
+              "game_ids": [
+                1706,
+                1734,
+                1746,
+                1767,
+                1782,
+                1785
+              ],
+              "target_mapping": {
+                "non_sack_passes": 196,
+                "named_targets": 188,
+                "classified_targets": 188,
+                "unmapped_named_targets": 0,
+                "unassigned_passes": 8
+              },
+              "target_mapping_coverage": 1,
+              "rank": null,
+              "reason": null,
+              "league_teams": 31
+            },
+            "defense": {
+              "eligible": true,
+              "epa_per_play": 0.0276,
+              "offensive_success_rate": 0.5,
+              "plays": 32,
+              "candidate_plays": 32,
+              "games": 5,
+              "expected_team_games": 5,
+              "games_with_any_plays": 5,
+              "game_ids": [
+                1721,
+                1736,
+                1743,
+                1765,
+                1795
+              ],
+              "target_mapping": {
+                "non_sack_passes": 181,
+                "named_targets": 176,
+                "classified_targets": 176,
+                "unmapped_named_targets": 0,
+                "unassigned_passes": 5
+              },
+              "target_mapping_coverage": 1,
+              "rank": 18,
+              "reason": null,
+              "league_teams": 32
+            },
+            "previous_opponents": {
+              "games": 6,
+              "weighted_epa_allowed": -0.0149,
+              "comparison_games": [
+                {
+                  "opponent_team_id": 22,
+                  "epa_allowed": 0.1697,
+                  "rank": 26,
+                  "plays": 5
+                },
+                {
+                  "opponent_team_id": 1,
+                  "epa_allowed": -0.0424,
+                  "rank": 14,
+                  "plays": 4
+                },
+                {
+                  "opponent_team_id": 32,
+                  "epa_allowed": -0.029,
+                  "rank": 15,
+                  "plays": 9
+                },
+                {
+                  "opponent_team_id": 18,
+                  "epa_allowed": -0.2547,
+                  "rank": 4,
+                  "plays": 5
+                },
+                {
+                  "opponent_team_id": 28,
+                  "epa_allowed": 0.1225,
+                  "rank": 21,
+                  "plays": 6
+                },
+                {
+                  "opponent_team_id": 10,
+                  "epa_allowed": -0.171,
+                  "rank": 9,
+                  "plays": 2
+                }
+              ],
+              "basis": "Play-weighted current-season defensive profiles of previous opponents; descriptive, not a fitted adjustment."
+            }
+          }
+        ]
+      }
+    ],
+    "source": "nflverse_pbp_plays and season/team/GSIS-matched nflverse_rosters",
+    "definition": "EPA is from the offense perspective: higher offense and lower defense EPA allowed are better. Pass includes sacks; target splits include incomplete and intercepted targets with known identities. Zero EPA remains an observation.",
+    "limitations": [
+      "Position totals describe targeted-play outcomes, not individual defender responsibility.",
+      "Targets without unambiguous season/team roster positions are excluded and counted.",
+      "League ranks require all 32 qualified defenses/offenses for that split.",
+      "Previous opponents are measured through the same cutoff; historical source revisions are not verified pregame inputs.",
+      "These splits do not change predictions, approval status, prop probabilities or expected target volume."
+    ]
+  }
+}

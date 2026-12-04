@@ -1,0 +1,48 @@
+{
+  "recorded_at_utc": "2026-11-28T04:38:18.600072+00:00",
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "file_count": 20,
+  "lines": 1314,
+  "csv_sha256": "e1dfde147dad82ee3f5afd68fd15a9e31381c680f5112333e5bb9a2a0910bf66",
+  "selection": "T0433 exact-hash inventoried-only command leaves; no repeated complete-file credit. Root CBB direct-command14 and CFBmetrics/generator excluded.",
+  "depth": "Twenty entire primary command files read; targeted consumer trace does not imply whole dependency review.",
+  "dependency_targeted_trace": {
+    "app/Console/Commands/ESPN/Concerns/ResolvesJobClass.php": "3addc6aac6fa1fbe0af8d8e2982784b81b01e74f6e82adf4c86c40de963c00ab",
+    "app/Services/Validation/HeartbeatHealthService.php": "2e660cc63f3289822265dfaf6af63b99cb2ce2cc2636ed22a5a6b9b388f14eb8",
+    "app/Services/ML/CsvDataset.php": "6c0ba03a40b095d467df3ca172b98863e207d6c86fb86a288ba669f6fee0f185",
+    "app/Jobs/ESPN/CBB/FetchPlays.php": "14484049294ffd6467b509047d2a208aef8f0c35fc0a2358cdf92e1bd921c805",
+    "app/Jobs/ESPN/CBB/FetchTeamSchedule.php": "f968a6478e1e9b261fd1e940456a3e2d08ac14417f737955ff9fc3220101fe66",
+    "routes/console.php": "466fa96f74af491945341859798778e2d08bb03cbde01e9e246f2aad93499a80"
+  },
+  "findings_source_only_not_reproduced": [
+    {
+      "path": "app/Console/Commands/AI/ReconcileStaleGenerationsCommand.php",
+      "question": "Reconciler final update rechecks running status but not captured started_at or metadata. A still-running reused row or concurrent metadata update could be marked/overwritten from stale selection; actual supported lifecycle control required before defect claim."
+    },
+    {
+      "path": "app/Console/Commands/HealthcheckRun.php",
+      "question": "Healthcheck create return value/persisted row is unchecked inside transaction; ordinary save cancellation could leave successful summary without recorded observation. Need actual service positive and supported cancellation before any repair; no test executed here."
+    },
+    {
+      "path": "app/Console/Commands/ESPN/CBB/SyncAllPlaysCommand.php",
+      "question": "All final games across seasons are fully hydrated before dispatch; SyncAllTeamSchedules similarly loads every team. Source inventory is not an allocation or queue-capacity qualification."
+    },
+    {
+      "path": "app/Console/Commands/NFL/SplitSnapshotDatasetCommand.php",
+      "question": "Percentages use float casts; three output files publish separately through CsvDataset and empty partition write returns0 without replacing prior output. Existing artifact/split contract and actual stale-output control needed before claiming corruption."
+    },
+    {
+      "path": "app/Console/Commands/NFL/PrepareInjuryArchiveCommand.php",
+      "question": "URL validates initial HTTPS nfl.com authority, then normal HTTP client defaults apply. Redirect/response budget behavior remains unqualified; no HTTP executed."
+    }
+  ],
+  "contracts_confirmed_source_only": [
+    "Dispatch wrappers report dispatched rather than provider completion; FetchPlays and FetchTeamSchedule execute provider action later.",
+    "NFL research cost command explicitly labels estimates/unpriced reservations; research evaluation reports descriptive/noncausal returns and limited reference-check meaning.",
+    "Injury snapshot archival defaults preview, bounds ID/record batch and retains inline data; per-row locked raw/hash/archive recheck present, not whole-batch atomicity.",
+    "Pilot feature archive bounds25 snapshots, compares replay with inline values, requires production S3-compatible disk; no production pilot executed.",
+    "MLB sentinel performs scoreboard sync and grading before optional data validation; it is an operational write command, not read-only analysis."
+  ],
+  "semantic_complete": false,
+  "execution": "No PHP/test/native/provider/model/build/VM execution, no app/index/default/approval changes."
+}

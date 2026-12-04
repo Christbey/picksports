@@ -1,0 +1,32 @@
+{
+  "files": 3,
+  "lines": 671,
+  "coverage_sha256": "826de229089b22ccb80f611ebfae32ebd1eb6f2fc312a63fe9931cc59680a5ef",
+  "rows": [
+    {
+      "path": "resources/js/components/game-page/GameResearchPanel.vue",
+      "sha256": "db4564afa6049e764f004b0b69fca51936dc0484ef921e16ebdecfc57c5e69fb",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 348,
+      "semantic_notes": "Stored summary read with abort/sequence guards; explicit can_retry user action and bounded6 polls, stale/archive/applicability copy and current-only AI review. Qualified question: retry catch does not use success identity guard, so delayed rejected retry after same-instance game change needs actual supported component control before finding."
+    },
+    {
+      "path": "resources/js/components/game-page/NflResearchBrief.vue",
+      "sha256": "204c86e90c27b49cb542962bf3995ca52849667cd60e7338ed7219f5bb857113",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 275,
+      "semantic_notes": "Mounted stored revision read with unavailable/empty distinction, HTTPS credential-free reference URLs, verified document lineup qualification and stored completed-game evidence attribution. No retry/provider action; same-instance identity reload remains unqualified until actual navigation lifecycle proves reachable."
+    },
+    {
+      "path": "resources/js/lib/researchDecision.ts",
+      "sha256": "38d26634ab7f07b0c3a9686e6439617b7b90cfc44452dd164799fd276e9454c7",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 48,
+      "semantic_notes": "Exact status/reason copy distinguishes no approved bet, candidate, readiness, budget/cooldown/expired/unlinked/changed inputs and fallback reasons. Labels do not create server approvals or refresh evidence."
+    }
+  ],
+  "scope": "Private current whole source only. Existing GameResearchSection and NFL page parent snippets reused targeted trace without new whole-file credit. No provider/browser/control execution or confirmed new finding."
+}

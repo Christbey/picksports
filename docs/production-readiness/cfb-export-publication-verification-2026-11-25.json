@@ -1,0 +1,45 @@
+{
+  "candidate": "B2",
+  "date": "2026-11-25",
+  "before_B1": {
+    "failed": 4,
+    "passed": 2,
+    "assertions": 23,
+    "seconds": 2.09
+  },
+  "after_B1": {
+    "passed": 13,
+    "assertions": 104,
+    "seconds": 2.66
+  },
+  "before_B2": {
+    "failed": 2,
+    "assertions": 8,
+    "seconds": 1.78
+  },
+  "after_B2": {
+    "passed": 19,
+    "assertions": 134,
+    "seconds": 2.67
+  },
+  "pint": "passed",
+  "diff_check": "passed",
+  "scope": [
+    "tests/Feature/CFB/CfbExportPublicationIntegrityTest.php",
+    "tests/Feature/CFB/CfbScoringExportTest.php",
+    "tests/Feature/CFB/CfbScoringExportBatchTest.php"
+  ],
+  "existing_object_stream_limit": "expected local byte length + 1; exact length/EOF/SHA required",
+  "remaining": [
+    "adapter-specific same-byte concurrent physical visibility",
+    "adapter internal buffering/materialization and transport timeouts",
+    "new whole-run and actual-engine candidate verification",
+    "deployment"
+  ],
+  "production_calls": false,
+  "provider_calls": false,
+  "files": {
+    "app/Console/Commands/CFB/ExportScoringTrainingCommand.php": "785126b7a45b43359e92fbab9af31f25f1065a34261cbf25ef81d34023908a2a",
+    "tests/Feature/CFB/CfbExportPublicationIntegrityTest.php": "1a001db03d2b2dc4c31df0d247116e8468db84b4b230bf9a06e90ea266ef0ce9"
+  }
+}

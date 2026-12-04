@@ -1,0 +1,379 @@
+{
+  "dataset_audit": {
+    "format": "nfl-prop-prospective-dataset-v1",
+    "season": 2026,
+    "checked_at": "2026-11-25T20:55:23-06:00",
+    "captured": 3158,
+    "exclusions": {
+      "fingerprint_version": 106
+    },
+    "pending": {
+      "player_rush_yds": {
+        "missing_market_actual_or_participation": 20,
+        "missing_player_stat": 3,
+        "game_not_final": 22
+      },
+      "player_reception_yds": {
+        "missing_market_actual_or_participation": 24,
+        "missing_player_stat": 34,
+        "game_not_final": 50
+      },
+      "player_receptions": {
+        "missing_market_actual_or_participation": 23,
+        "missing_player_stat": 33,
+        "game_not_final": 50
+      },
+      "player_rush_attempts": {
+        "missing_market_actual_or_participation": 3,
+        "missing_player_stat": 2,
+        "game_not_final": 12
+      },
+      "player_anytime_td": {
+        "missing_market_actual_or_participation": 21,
+        "missing_player_stat": 12,
+        "game_not_final": 29
+      },
+      "player_pass_attempts": {
+        "game_not_final": 7
+      },
+      "player_pass_completions": {
+        "game_not_final": 7
+      },
+      "player_pass_interceptions": {
+        "game_not_final": 7
+      },
+      "player_pass_tds": {
+        "game_not_final": 7
+      },
+      "player_pass_yds": {
+        "game_not_final": 7
+      }
+    },
+    "production_promotion": false,
+    "eligible_labeled_rows": 2679
+  },
+  "experiment": {
+    "format": "nfl-prop-calibration-experiment-v1",
+    "dataset_hash": "c8cea90e95f35250edcc3b9bdf56dc2d96c1091f765ac5ec80aa1a8f27b7e495",
+    "policy": {
+      "holdout": "last_whole_week_per_code_cohort",
+      "ridge": 1,
+      "identity_prior": true,
+      "fit_min_rows": 100,
+      "fit_min_games": 20,
+      "fit_min_each_class": 20,
+      "holdout_min_rows": 50,
+      "holdout_min_games": 10,
+      "bootstrap_game_resamples": 500,
+      "bet_min_ev": 0.05,
+      "bet_min_probability_edge": 0.03
+    },
+    "groups": [
+      {
+        "code_market": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233:player_reception_yds",
+        "model_version": "nfl-player-prop-v5-matchup",
+        "training_n": 0,
+        "training_games": 0,
+        "training_over": 0,
+        "test_week": 7,
+        "test_n": 13,
+        "test_games": 1,
+        "training_labels_before": "2026-10-26T00:20:00+00:00",
+        "status": "insufficient_training",
+        "fits": [],
+        "metrics": []
+      },
+      {
+        "code_market": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233:player_receptions",
+        "model_version": "nfl-player-prop-v5-matchup",
+        "training_n": 0,
+        "training_games": 0,
+        "training_over": 0,
+        "test_week": 7,
+        "test_n": 13,
+        "test_games": 1,
+        "training_labels_before": "2026-10-26T00:20:00+00:00",
+        "status": "insufficient_training",
+        "fits": [],
+        "metrics": []
+      },
+      {
+        "code_market": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a:player_reception_yds",
+        "model_version": "nfl-player-prop-v5-matchup-shadow",
+        "training_n": 330,
+        "training_games": 30,
+        "training_over": 168,
+        "test_week": 10,
+        "test_n": 12,
+        "test_games": 1,
+        "training_labels_before": "2026-11-13T01:15:00+00:00",
+        "status": "insufficient_holdout",
+        "fits": {
+          "logistic": {
+            "method": "logistic",
+            "weights": [
+              0.02233255520328108,
+              0.044757226976529806
+            ],
+            "ridge": 1,
+            "training_n": 330,
+            "approved": false
+          },
+          "beta": {
+            "method": "beta",
+            "weights": [
+              0.10555132130358791,
+              0.16488237337194958,
+              0.028986435619468346
+            ],
+            "ridge": 1,
+            "training_n": 330,
+            "approved": false
+          }
+        },
+        "metrics": {
+          "raw": {
+            "n": 12,
+            "brier": 0.26633325,
+            "log_loss": 0.7263051353082552,
+            "mean_probability": 0.58825,
+            "actual_over_rate": 0.5833333333333334,
+            "nonpush_bets": 9,
+            "nonpush_units": -1.3779867549313103,
+            "nonpush_roi": -0.15310963943681224,
+            "brier_delta_vs_market_95_interval": null
+          },
+          "market": {
+            "n": 12,
+            "brier": 0.25354581528432085,
+            "log_loss": 0.7002392083843,
+            "mean_probability": 0.5003508918963911,
+            "actual_over_rate": 0.5833333333333334,
+            "nonpush_bets": 0,
+            "nonpush_units": 0,
+            "nonpush_roi": null,
+            "brier_delta_vs_market_95_interval": null
+          },
+          "base_rate": {
+            "n": 12,
+            "brier": 0.2485674931129476,
+            "log_loss": 0.6902818601284649,
+            "mean_probability": 0.5090909090909089,
+            "actual_over_rate": 0.5833333333333334,
+            "nonpush_bets": 0,
+            "nonpush_units": 0,
+            "nonpush_roi": null,
+            "brier_delta_vs_market_95_interval": null
+          },
+          "logistic": {
+            "n": 12,
+            "brier": 0.2491904024331604,
+            "log_loss": 0.6915274598885507,
+            "mean_probability": 0.5096719132763942,
+            "actual_over_rate": 0.5833333333333334,
+            "nonpush_bets": 0,
+            "nonpush_units": 0,
+            "nonpush_roi": null,
+            "brier_delta_vs_market_95_interval": null
+          },
+          "beta": {
+            "n": 12,
+            "brier": 0.2500138063329268,
+            "log_loss": 0.6931736492556876,
+            "mean_probability": 0.5105838123968215,
+            "actual_over_rate": 0.5833333333333334,
+            "nonpush_bets": 0,
+            "nonpush_units": 0,
+            "nonpush_roi": null,
+            "brier_delta_vs_market_95_interval": null
+          }
+        }
+      },
+      {
+        "code_market": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a:player_receptions",
+        "model_version": "nfl-player-prop-v5-matchup-shadow",
+        "training_n": 328,
+        "training_games": 30,
+        "training_over": 162,
+        "test_week": 10,
+        "test_n": 12,
+        "test_games": 1,
+        "training_labels_before": "2026-11-13T01:15:00+00:00",
+        "status": "insufficient_holdout",
+        "fits": {
+          "logistic": {
+            "method": "logistic",
+            "weights": [
+              0.017477145381568325,
+              0.19694845117387078
+            ],
+            "ridge": 1,
+            "training_n": 328,
+            "approved": false
+          },
+          "beta": {
+            "method": "beta",
+            "weights": [
+              -0.27117922131368516,
+              0.03819898076983349,
+              0.4406364613262845
+            ],
+            "ridge": 1,
+            "training_n": 328,
+            "approved": false
+          }
+        },
+        "metrics": {
+          "raw": {
+            "n": 12,
+            "brier": 0.2400519166666667,
+            "log_loss": 0.6730854487165464,
+            "mean_probability": 0.48058333333333336,
+            "actual_over_rate": 0.6666666666666666,
+            "nonpush_bets": 10,
+            "nonpush_units": 1.1217446584004938,
+            "nonpush_roi": 0.11217446584004938,
+            "brier_delta_vs_market_95_interval": null
+          },
+          "market": {
+            "n": 12,
+            "brier": 0.24073405727975983,
+            "log_loss": 0.6743963249351168,
+            "mean_probability": 0.49836102645004576,
+            "actual_over_rate": 0.6666666666666666,
+            "nonpush_bets": 0,
+            "nonpush_units": 0,
+            "nonpush_roi": null,
+            "brier_delta_vs_market_95_interval": null
+          },
+          "base_rate": {
+            "n": 12,
+            "brier": 0.25206970057505446,
+            "log_loss": 0.6972867887770399,
+            "mean_probability": 0.4939024390243904,
+            "actual_over_rate": 0.6666666666666666,
+            "nonpush_bets": 6,
+            "nonpush_units": -1.42,
+            "nonpush_roi": -0.23666666666666666,
+            "brier_delta_vs_market_95_interval": null
+          },
+          "logistic": {
+            "n": 12,
+            "brier": 0.2421198823003655,
+            "log_loss": 0.6773453828992566,
+            "mean_probability": 0.5005183922261061,
+            "actual_over_rate": 0.6666666666666666,
+            "nonpush_bets": 6,
+            "nonpush_units": 0.6300000000000001,
+            "nonpush_roi": 0.10500000000000002,
+            "brier_delta_vs_market_95_interval": null
+          },
+          "beta": {
+            "n": 12,
+            "brier": 0.24047132168287597,
+            "log_loss": 0.6739790859871935,
+            "mean_probability": 0.5029182525962876,
+            "actual_over_rate": 0.6666666666666666,
+            "nonpush_bets": 5,
+            "nonpush_units": 1.6300000000000003,
+            "nonpush_roi": 0.32600000000000007,
+            "brier_delta_vs_market_95_interval": null
+          }
+        }
+      },
+      {
+        "code_market": "75fa54d7bdbcdc2a163d065e1d013388e4201c92c8bc5cc4acc145be294bbe0b:player_reception_yds",
+        "model_version": "nfl-player-prop-v5-matchup-shadow",
+        "training_n": 0,
+        "training_games": 0,
+        "training_over": 0,
+        "test_week": 10,
+        "test_n": 142,
+        "test_games": 13,
+        "training_labels_before": "2026-11-15T14:30:00+00:00",
+        "status": "insufficient_training",
+        "fits": [],
+        "metrics": []
+      },
+      {
+        "code_market": "75fa54d7bdbcdc2a163d065e1d013388e4201c92c8bc5cc4acc145be294bbe0b:player_receptions",
+        "model_version": "nfl-player-prop-v5-matchup-shadow",
+        "training_n": 0,
+        "training_games": 0,
+        "training_over": 0,
+        "test_week": 10,
+        "test_n": 142,
+        "test_games": 13,
+        "training_labels_before": "2026-11-15T14:30:00+00:00",
+        "status": "insufficient_training",
+        "fits": [],
+        "metrics": []
+      },
+      {
+        "code_market": "8ff34641f222d65893fb271a761c9a1802c887e61ec72facfca66442a2b2ef81:player_reception_yds",
+        "model_version": "nfl-player-prop-v5-matchup-shadow",
+        "training_n": 13,
+        "training_games": 1,
+        "training_over": 9,
+        "test_week": 11,
+        "test_n": 13,
+        "test_games": 1,
+        "training_labels_before": "2026-11-20T01:15:00+00:00",
+        "status": "insufficient_training",
+        "fits": [],
+        "metrics": []
+      },
+      {
+        "code_market": "8ff34641f222d65893fb271a761c9a1802c887e61ec72facfca66442a2b2ef81:player_receptions",
+        "model_version": "nfl-player-prop-v5-matchup-shadow",
+        "training_n": 13,
+        "training_games": 1,
+        "training_over": 9,
+        "test_week": 11,
+        "test_n": 13,
+        "test_games": 1,
+        "training_labels_before": "2026-11-20T01:15:00+00:00",
+        "status": "insufficient_training",
+        "fits": [],
+        "metrics": []
+      },
+      {
+        "code_market": "053a082eb503b79b0a1dfa693d83f56653e1e0654c0277678224310ab89b8ff2:player_reception_yds",
+        "model_version": "nfl-player-prop-v5-matchup-shadow",
+        "training_n": 0,
+        "training_games": 0,
+        "training_over": 0,
+        "test_week": 11,
+        "test_n": 138,
+        "test_games": 12,
+        "training_labels_before": "2026-11-22T18:00:00+00:00",
+        "status": "insufficient_training",
+        "fits": [],
+        "metrics": []
+      },
+      {
+        "code_market": "053a082eb503b79b0a1dfa693d83f56653e1e0654c0277678224310ab89b8ff2:player_receptions",
+        "model_version": "nfl-player-prop-v5-matchup-shadow",
+        "training_n": 0,
+        "training_games": 0,
+        "training_over": 0,
+        "test_week": 11,
+        "test_n": 138,
+        "test_games": 12,
+        "training_labels_before": "2026-11-22T18:00:00+00:00",
+        "status": "insufficient_training",
+        "fits": [],
+        "metrics": []
+      }
+    ],
+    "production_promotion": false,
+    "limitations": [
+      "Single chronological holdout per cohort; preliminary feasibility experiment, not model selection approval.",
+      "Game-cluster intervals do not establish robustness across weeks; only five prospective weeks exist.",
+      "Configuration fingerprints were not frozen historically; code cohorts are never pooled.",
+      "Stat discrepancies and ambiguous labels excluded; no missing outcomes imputed."
+    ]
+  },
+  "production_command_id": "comm-a35081bc-6313-4e02-96d1-9dca282556e3",
+  "execution": "New read-only audit/experiment classes evaluated alongside deployed classes; no production classes replaced or data modified."
+}

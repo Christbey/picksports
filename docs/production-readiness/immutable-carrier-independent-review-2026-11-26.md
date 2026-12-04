@@ -1,0 +1,7 @@
+# Immutable carrier instance-method peer review — November 26, 2026
+
+Read all six files listed in the hash-bound coverage ledger: shared mutation guard, CFB LivePredictionSnapshot, CFB ResultRatingRun, DatasetExportManifest, generic canonical LivePredictionSnapshot, and their model-method test matrix. No independent tests were executed. Owner before-proof reports 12 quiet bypass failures and 12 ordinary positive controls after correcting raw-attribute ordering; owner reports the subsequent four-model matrix and archive/export/CFB live/cleanup/retirement consumer scope passed81 tests/331 assertions in private SQLite at128MiB. This reviewer only reread source.
+
+The shared trait refuses persisted save (including saveQuietly/updateQuietly paths), delete/deleteQuietly and the shared numeric mutation entry point. Installed Eloquent forceDelete delegates to delete; saveOrFail/touch delegate to save. New inserts remain available. No new compatibility or security defect was established for these four scoped models. Raw builder mutations and database cascades remain separate boundaries; this is not a global immutable-model certificate.
+
+The separate generic App\Models\LivePredictionSnapshot event-only gap was reported to root. Root added the same trait; its complete class and new canonical_live test branch were reread, and the hash ledger now includes it. Candidate source disposition is closed for that additional scoped class. No broader immutable-model/database enforcement claim follows.

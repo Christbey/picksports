@@ -1,0 +1,5 @@
+path,sha256,lines,review_status,review_depth,reviewer,notes
+app/Support/HealthcheckOutcome.php,f925b4acc141cc6703dfad3fab76190669756b8480c166f273032e6cc94782c5,22,reviewed,complete_file_source_review,root,"Full current source read; no runtime or delegated route/principal/config certificate, no unique-first-review claim."
+app/Support/TierAccessBypass.php,335e61370f08ad2664821e036c07f547712f460e2c8bd52e71cf55477f813913,40,reviewed,complete_file_source_review,root,"Full current source read; no runtime or delegated route/principal/config certificate, no unique-first-review claim."
+app/Support/Privacy/SensitiveDocument.php,1401fbdc029ca4fe3d9b736d19511c66cf331c8e9f92fb99f3062e3d7ca102e4,37,reviewed,complete_file_source_review,root,"Full current source read; no runtime or delegated route/principal/config certificate, no unique-first-review claim."
+app/Support/Api/ApiV2ErrorResponse.php,031a4a1f3c8512354cd5f11ba19767d0e402d94181940aed3814c8b948fe102d,247,reviewed,complete_file_source_review,root,"Full current source read; no runtime or delegated route/principal/config certificate, no unique-first-review claim."

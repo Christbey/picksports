@@ -1,0 +1,13 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/cfb-stage-private-proof-20261128T0110Z.tar.gz",
+  "sha256": "a0df5b2f1f5b640669d1a5580a8739d4840e9325bdf92e56b62f0515417eadc2",
+  "bytes": 71905,
+  "entries": 58,
+  "full_readback_match": true,
+  "source_preimages_unchanged": true,
+  "environment_credentials_original_native_secret_state_excluded": true,
+  "omission_count": 5,
+  "initial_archive_preserved_sha256": "8f676f7b81c704da48d64e8366d1cc18d997ab87911bc397c1156c272608c723",
+  "adoption_receipt_sha256": "f9cc2a7f74a1294fe7a7daa2d27938427c2acf2feb27c85b21cb8ea6d1c4cf4e",
+  "scope": "Stage receipt generation only: portable7/52+existing4/14, nativeAFTERONLY7/59 strict1zero, descriptorerratum preserved; no production or callback sideeffect rollback claim"
+}

@@ -1,0 +1,168 @@
+{
+  "status": "reviewed",
+  "review_depth": "complete_file_source_review",
+  "files": 20,
+  "lines": 2011,
+  "selection": "T0200 noncomplete/stale current hashes plus fresh exact complete receipts excluded. No eligible non-NFL Jobs remained under conservative NFL-owner exclusion, so20 substantive Actions>=60lines selected; this is not all-Jobs/fleet completeness claim. Initial shortest-wrapper selection was not reviewed/published.",
+  "execution": "Full text reads and hashes only; no PHP/Node/DB/native/provider/model execution and no app edits.",
+  "limits": [
+    "Prior targeted/adoption semantic reviews may overlap; only current full-file receipt gaps filled.",
+    "No transitive shared abstract parent/helper or whole workflow acceptance. No supported failure demonstrated during source-only read.",
+    "Ordinary model save/create calls cannot be treated as universal persisted-success guarantees; cancellation/current-source/observer controls require separate isolated genuine evidence.",
+    "Strict source clocks, final scoring credit and selected authority preserve existing policy; no inference of approval from current rows or observed flags."
+  ],
+  "source_questions": [
+    {
+      "path": "app/Actions/MLB/ReconcileGameScoreFromTeamStats.php",
+      "question": "Ignored Game save return might acknowledge updated after observer cancellation; current source only, unproven.",
+      "owning_cli": "app/Console/Commands/MLB/ReconcileFinalScoresCommand.php",
+      "existing_tests": [
+        "tests/Feature/MLB/MlbFinalScoreReconciliationTest.php",
+        "tests/Feature/MLB/ReconcileTeamScoreIdentityTest.php"
+      ],
+      "next": "Trace whole command/current identity contract then actual synthetic before control, not speculative fix."
+    }
+  ],
+  "files_reviewed": [
+    {
+      "path": "app/Actions/ESPN/WCBB/SyncGamesFromScoreboard.php",
+      "sha256": "dac0c4fb21ad09443b431915f2c9a16a7209bfcd3953022ff03e3bf76301d60f",
+      "lines": 64,
+      "prior_coverage_status": "reviewed_targeted",
+      "semantic_notes": "WCBB scoreboard opts into missing-team creation and orphan sync; raster mirror IO and Team create are explicit side effects; shared parent behavior not transitive review credit."
+    },
+    {
+      "path": "app/Actions/ESPN/CBB/SyncGamesFromScoreboard.php",
+      "sha256": "4c0d59aaf06f90158cf7ec352ce922984035bc82806db954db1d8030ae95a4b9",
+      "lines": 70,
+      "prior_coverage_status": "inventoried_only",
+      "semantic_notes": "CBB scoreboard merges tournament resolver metadata with existing game and delegates missing team sync; separate provider calls may occur, not a read-only adapter."
+    },
+    {
+      "path": "app/Actions/ESPN/CBB/SyncTeamStats.php",
+      "sha256": "14d398b5e46735f24eb4aa30bd3c99ea02a9834be0d11777fb0b86e77c204401",
+      "lines": 76,
+      "prior_coverage_status": "requires_recheck_hash_mismatch",
+      "semantic_notes": "CBB final team boxscore scoring credit must reconcile shooting+credit to stored final; parent transaction plus final CbbDataQuality gate; possession coefficient unchanged and missing fields remain null."
+    },
+    {
+      "path": "app/Actions/ESPN/CBB/SyncPlayers.php",
+      "sha256": "b5d3ce0280176b8b0cd42a5fb08a49a50f0a7ce3b2824141f6cb4b590f2de5e6",
+      "lines": 78,
+      "prior_coverage_status": "requires_recheck_hash_mismatch",
+      "semantic_notes": "CBB roster validates provider season/team/count/IDs/completeness before snapshot transaction; current-season profiles update, historical membership snapshot entries preserved; create/update persistence acknowledgements remain owning writer concern."
+    },
+    {
+      "path": "app/Actions/MLB/CalculateTeamTrends.php",
+      "sha256": "8773f11786589de36774e9566e1ce4dd3e2204f706c531c482777de96ba32faa",
+      "lines": 79,
+      "prior_coverage_status": "inventoried_only",
+      "semantic_notes": "MLB trends explicitly exclude quarter/drive collectors and require both known scores or home/away team run observations; analytics season-type policy retained."
+    },
+    {
+      "path": "app/Actions/ESPN/WNBA/SyncGamesFromScoreboard.php",
+      "sha256": "23c6c92be979135e34b89d66143efb77f5a4933c7f0d2b2f749d762e0a8053fe",
+      "lines": 82,
+      "prior_coverage_status": "inventoried_only",
+      "semantic_notes": "WNBA final-status guard requires zero/empty clock and90min after parsed scheduled tip when known; otherwise restores prior status/scores; missing schedule deliberately delegates without this guard."
+    },
+    {
+      "path": "app/Actions/ESPN/CBB/SyncPlayerStats.php",
+      "sha256": "9119a47e96a2b7b7006c054ffe7ff12c96094d1b0afaf08397085420c5ae683e",
+      "lines": 87,
+      "prior_coverage_status": "requires_recheck_hash_mismatch",
+      "semantic_notes": "CBB player boxscore validates all required aliases and reorders values, skips DNP, locks game and checks final team-point sums with explicit scoring credit; no generic null-to-zero completion."
+    },
+    {
+      "path": "app/Actions/ESPN/WCBB/SyncTeamStats.php",
+      "sha256": "b5b032ac39ab4eab236bdef5adf031404f59322adbab95d2cdadc8e6088ac6f6",
+      "lines": 92,
+      "prior_coverage_status": "requires_recheck_hash_mismatch",
+      "semantic_notes": "WCBB team stats require two distinct matchup IDs, finite/nonnegative known source values and usable metric evidence; optional points derived only from observed shooting; final score agreement before replacement."
+    },
+    {
+      "path": "app/Actions/ESPN/CBB/SyncPlays.php",
+      "sha256": "0cf8c6a97f5db64f1aeadc12b3ed7ec93210b3aa23d065eb24ff10b725f35d61",
+      "lines": 98,
+      "prior_coverage_status": "requires_recheck_hash_mismatch",
+      "semantic_notes": "CBB play ingestion checks matchup possession identity and final scoreboard/reconciler, then may calculate EPA only after pending plays and both possession teams; strict downstream terminal-context policy separate."
+    },
+    {
+      "path": "app/Actions/ESPN/WCBB/SyncGamesFromSchedule.php",
+      "sha256": "39a7ec8c3c5f09418b3481c4028f95389f60ce3d5b95b9eea0fd094d2f7860db",
+      "lines": 99,
+      "prior_coverage_status": "requires_recheck_hash_mismatch",
+      "semantic_notes": "WCBB schedule resolves/create teams only positive provider IDs, deterministic abbreviation collision fallback and raster mirror; DTO attributes bind observed team IDs, no event lock/transitive parent certificate."
+    },
+    {
+      "path": "app/Actions/Validation/Checks/PredictionCompletenessCheck.php",
+      "sha256": "8806959b37155bb22add17c57116f22dcbb60a80fe207a2d19eb1ffa72c9d560",
+      "lines": 99,
+      "prior_coverage_status": "requires_recheck_hash_mismatch",
+      "semantic_notes": "Prediction completeness shares selected canonical/legacy authority and expected-placeholder holds; stale published canonical24h fails, missing percentages/counts/sample IDs explicit."
+    },
+    {
+      "path": "app/Actions/ESPN/MLB/SyncGames.php",
+      "sha256": "760996587f44e59f5b2a9348f11e8b5ad6a3fc74840becb67c0bd5886a4e4628",
+      "lines": 107,
+      "prior_coverage_status": "reviewed_targeted",
+      "semantic_notes": "MLB weekly game DTO omits absent raw source clock and derives strict observation+venue walls; retains season-type normalization and only supplied probable pitchers."
+    },
+    {
+      "path": "app/Actions/ESPN/MLB/SyncGamesFromScoreboard.php",
+      "sha256": "366765c60c8b2b0945958f8b2da42566969de6331cbf757eaad6c89bc8edaa33",
+      "lines": 112,
+      "prior_coverage_status": "reviewed_targeted",
+      "semantic_notes": "MLB scoreboard omission preserves existing probable pitchers and schedule; explicit dates pass strict observed parser, summary path prevalidates date; final parent mutation rules unchanged."
+    },
+    {
+      "path": "app/Actions/Validation/Checks/PastScheduledGameStatusCheck.php",
+      "sha256": "a89fad1c09f68e3ed44f03edd014b24674ba65625df27fbc899906eda84769a3",
+      "lines": 112,
+      "prior_coverage_status": "reviewed_targeted",
+      "semantic_notes": "Past scheduled check applies local lookback/grace, NBA completed-series placeholder exclusion, marks unknown clocks stale and reports bounded samples; candidate body scan itself is not a hard resource certificate."
+    },
+    {
+      "path": "app/Actions/ESPN/MLB/SyncGamesFromSchedule.php",
+      "sha256": "dd1e6078e562a487b9bbecab1cc82c19217c8783699e90dbedddc818f109eda8",
+      "lines": 118,
+      "prior_coverage_status": "reviewed_targeted",
+      "semantic_notes": "MLB schedule uses strict source observation+venue walls and preserves existing final known scores/linescores; partial attributes retain timing fields; normal season normalization unchanged."
+    },
+    {
+      "path": "app/Actions/MLB/ReconcileGameScoreFromTeamStats.php",
+      "sha256": "d752c4bb31cc5dc2c900b697978d79fc5f7828303a865e212ac80012b7eb9a6b",
+      "lines": 120,
+      "prior_coverage_status": "inventoried_only",
+      "semantic_notes": "MLB final-score reconciliation uses exact game/team/type run rows, conflicts require force, dry-run returns proposed update flag explicitly; save return ignored merits supported cancellation control before any defect claim."
+    },
+    {
+      "path": "app/Actions/ESPN/CBB/SyncTeamSchedule.php",
+      "sha256": "5f55828fefe6a7a5713d1a2eeb3be0aa4131485d83a68a437e04de78c75b21ff",
+      "lines": 124,
+      "prior_coverage_status": "inventoried_only",
+      "semantic_notes": "CBB team schedule resolves missing provider teams, avoids updating existing final game, merges tournament fields into new/existing/partial; parent handles actual commit identity."
+    },
+    {
+      "path": "app/Actions/CBB/GradeBrackets.php",
+      "sha256": "577d4b35f2d974163608bfdfba9b2c643d645993f2f1800f207a58bc259cc0cc",
+      "lines": 128,
+      "prior_coverage_status": "requires_recheck_hash_mismatch",
+      "semantic_notes": "CBB bracket grading omits prediction hydration, grades only distinct valid integer teams/known non-tied final scores; rounds/scoring defaults unchanged; save acknowledgement not certified by source read."
+    },
+    {
+      "path": "app/Actions/ESPN/MLB/Concerns/ResolvesMlbGameDateParts.php",
+      "sha256": "fcf3ec76a76826c228ea02a4f92bcb619c79206e0c427d5d8605c2a7f8937882",
+      "lines": 133,
+      "prior_coverage_status": "reviewed_targeted",
+      "semantic_notes": "MLB date trait refuses supplied blank/invalid offsets through observed parser, derives venue civil split from signed epoch and explicit city/state map, default UTC remains display fallback not source clock invention."
+    },
+    {
+      "path": "app/Actions/Validation/Checks/FuturesOddsFreshnessCheck.php",
+      "sha256": "b54bdf405c53ff531fe61da66039d1036e507df0569a8bb843a4c6380ea22037",
+      "lines": 133,
+      "prior_coverage_status": "requires_recheck_hash_mismatch",
+      "semantic_notes": "Futures health uses sport/current-or-null season latest fetched/count; preseason/offseason missing/stale waived only without active-window games; configured thresholds retained, not a playable-line freshness certificate."
+    }
+  ]
+}

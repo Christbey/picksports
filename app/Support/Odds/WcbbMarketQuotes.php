@@ -37,8 +37,9 @@ class WcbbMarketQuotes
 
             $side = $isHome ? 'home' : 'away';
             if (isset($quotes[$side]) || ! is_numeric($outcome['price'] ?? null)
+                || ! is_finite((float) $outcome['price'])
                 || abs((float) $outcome['price']) < 100
-                || ($key === 'spreads' && ! is_numeric($outcome['point'] ?? null))) {
+                || ($key === 'spreads' && (! is_numeric($outcome['point'] ?? null) || ! is_finite((float) $outcome['point'])))) {
                 return null;
             }
             $quotes[$side] = $outcome;

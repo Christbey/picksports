@@ -1,0 +1,2 @@
+path,sha256,status,review_depth,lines,notes
+docs/mlb_prediction_review_and_tuning_work_order.md,7922c2de44be73b8d0788f146b420b35e435b7f85d7b51b32dc99f5b2354cb0b,reviewed,complete_file_documentation_review,2181,Whole2181-line historical worklog including all dated audit/formula/implementation/research tables read. Superseded mutable-live/snapshot findings distinguished later implemented notes and currentcanonical docs; historical production/local samples not refreshed. Commands never executed; promotion/calibration/PIT/source obligations remain open per owning evidence.

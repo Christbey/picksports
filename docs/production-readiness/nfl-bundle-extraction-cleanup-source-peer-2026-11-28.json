@@ -1,0 +1,44 @@
+{
+  "status": "ACCEPTED_SCOPED_SOURCE_AND_EVIDENCE",
+  "manifest": "/private/tmp/nfl-bundle-cleanup-boundary-20261128/final-overlay/manifest.json",
+  "manifest_sha256": "c2cba3047f0bdcf33488308245a68873e4c5de8f06e41e43caf7df79fde2e153",
+  "report_sha256": "07cdac442b5fbc8466842c4a2dc739a466d6dc48e154db810a41692a7b9802e5",
+  "checked_evidence": 71,
+  "source": [
+    {
+      "path": "app/Services/NFL/NflTabularModelBundle.php",
+      "source": "/private/tmp/nfl-bundle-cleanup-boundary-20261128/final-overlay/source/app/Services/NFL/NflTabularModelBundle.php",
+      "post_sha256": "ccc2ce581e19c2eb4fb71755d863412c5135f62fac38cac5d0979c8c0c09a8f8",
+      "pre_sha256": "f7ad8b8291c92ce106e5886c0e868d0a62b0f7bd14930a56dc948846cad7882f"
+    },
+    {
+      "path": "tests/Feature/NFL/NflNumericBundleExtractionCleanupTest.php",
+      "source": "/private/tmp/nfl-bundle-cleanup-boundary-20261128/final-overlay/source/tests/Feature/NFL/NflNumericBundleExtractionCleanupTest.php",
+      "post_sha256": "eadacf161056d0c285b2d9602d19c46b588efebc5203174153faee4a810bc00f",
+      "pre_sha256": null
+    }
+  ],
+  "whole_files_read": [
+    "runtime complete 1..end in bounded chunks",
+    "new test complete including fixture helper",
+    "complete runtime diff and guide append"
+  ],
+  "checks": [
+    "All71 evidence hashes and manifest file hashes match",
+    "Both current source preimages and guide preimages match; exact additive guide bytes",
+    "Exact runtime change is global Throwable import and two equivalent existing catch aliases",
+    "Raw before JUnit2/14 one failure one positive and physical temporary leak; original wrapper refusal retained",
+    "Final raw JUnit4/49 no failures/errors/skips; four opaque canonical passed/finished exactly once and strict0; Pint2 exit0",
+    "Original exception and unrelated sentinel retained; extraction temporary absent after reached injected failure"
+  ],
+  "limits": [
+    "Opaque synthetic numeric container only, not numerical model/training authority.",
+    "No Python/model import/inference/fit, real provider/API/network, native database, production or fullsuite qualification.",
+    "Local filesystem failure injection confirms only reached owned extraction cleanup and retained original exception/sentinel.",
+    "No arbitrary-process/global filesystem transaction, concurrent cleanup/cache publication or all exception-path certificate.",
+    "Previously passed Full12 frozen102 and later dependency108/native109 epochs remain distinct."
+  ],
+  "reviewer_execution": false,
+  "adoption": false,
+  "utc": "2026-11-28T07:08:08.384107+00:00"
+}

@@ -1,0 +1,58 @@
+{
+  "scope": "repository-owned nonignored config/bootstrap/scripts/.github; no credential/runtime/dependency reads",
+  "coverage_rows": 109,
+  "target_rows": 93,
+  "target_counts": {
+    "config": 65,
+    "bootstrap": 3,
+    "scripts": 21,
+    ".github": 4
+  },
+  "other_related_rows": 16,
+  "missing_target_paths": [
+    "config/provider_refresh.php"
+  ],
+  "hash_mismatches": [],
+  "all65_configuration_files_classified": true,
+  "semantic_depth": "Full target-file source reads with selected actual consumer traces; partial external app boundaries explicitly labeled. Not complete application call graph/runtime certification.",
+  "proofs": {
+    "OB01_infrastructure": {
+      "passed": 15,
+      "assertions": 68,
+      "seconds": 1.88
+    },
+    "OB02_worker_inventory": {
+      "stdlib_tests": 17,
+      "seconds": 0.152
+    },
+    "OB03_empty_audit": {
+      "passed": 3,
+      "assertions": 17,
+      "seconds": 0.04
+    },
+    "OB04_wcbb_GET_combined": {
+      "passed": 14,
+      "assertions": 118,
+      "seconds": 6.05
+    },
+    "OB05_preflight": {
+      "passed": 13,
+      "assertions": 23,
+      "seconds": 0.05
+    },
+    "OB05_origin_followup": {
+      "passed": 16,
+      "assertions": 26,
+      "seconds": 0.05,
+      "after_root5503_full_suite_capture": true
+    }
+  },
+  "followup_proofs": [
+    "nfl-static-combo-provenance-verification-2026-11-26.json",
+    "nfl-player-futures-schedule-verification-2026-11-26.json"
+  ],
+  "coverage_sha256": "56fb3cf604ef492401fec05ed12f1800e7084059b644742b767a016bcec5acfa",
+  "classification_sha256": "950dec8706932d111bcb8c616934086a58a0d74cdb3328b1ece07eef3c18ecb0",
+  "production_or_provider_execution": false,
+  "public_dependency_audit": "Not performed; separate explicit metadata consent gate remains."
+}

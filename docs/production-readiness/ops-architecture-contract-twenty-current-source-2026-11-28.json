@@ -1,0 +1,31 @@
+{
+  "recorded_at_utc": "2026-11-28T04:53:42.407097+00:00",
+  "read_files": 20,
+  "lines": 2312,
+  "csv_sha256": "0d3ec9e74ccd2ff81df6841530571799fe08367e151dbfe08a072faff2fdc2e7",
+  "new_unique_review_count": null,
+  "dedup_qualification": "Selected from remaining current-hash inventory-only/nonmatching whole CSVs, but first six ADR/continuity/disposition docs have explicit earlier Root prose reviews. These current whole rereads corroborate depth, not six new unique files. No inventory correction automatically performed.",
+  "documentation_contracts": [
+    "ADR constraints retained while decision-continuity disclaims universal architecture/SDK compliance. Historical plans carry non-operational headers and unfulfilled obligations.",
+    "AGENTS analysis checklist uses production API/read-only fallback and no refresh authorization, separates no-data from unknown and leans from approvals.",
+    "CFB kickoff guide explicitly states private candidate/unknown observation/current descriptor vs immutable historical evidence, production upgrade gates open; dated382ledger is not permanent.",
+    "MLB generic bookkeeping/period capability refusal distinguishes retained historical return from new execution/training authority.",
+    "GTM guide forbids confirmed-purchase inference from intent/navigation and retains sensitive-page suppression."
+  ],
+  "source_backed_questions_not_automatic_edits": [
+    {
+      "path": "docs/nfl-ml-digitalocean.md",
+      "question": "Opening calls Droplet/Forge layout the production path, while production-performance labels Forge historical and current Cloud. Later Linux/package qualification lives in separate receipts. Preserve dated historical model results, but current-topology/provisioning instruction scope needs owner reconciliation before using this guide operationally."
+    },
+    {
+      "path": "docs/team-metrics-architecture.md",
+      "question": "Dated February overview includes outdated future API/ML goals and suggests increasing adjustment thresholds as troubleshooting. Actual scientific defaults/activation need separate approved validation; document is not authorization to retune or refresh providers for analysis."
+    },
+    {
+      "path": "docs/api-v2-modernization-plan.md",
+      "question": "Retained original V1 coexistence instructions are intentionally historical under explicit top banner; do not read those old phases as current runtime requirement or duplicate legacy restoration."
+    }
+  ],
+  "semantic_complete": false,
+  "execution": "No PHP/native/VM/providers/build/scientific changes; no app/index writes. Whole-doc source review only."
+}

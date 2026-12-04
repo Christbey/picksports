@@ -1,0 +1,65 @@
+{
+  "recorded_at_utc": "2026-11-28T04:42:27.180488+00:00",
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "count": 20,
+  "lines": 1339,
+  "csv_sha256": "6f5d32b1074357bca71771c2f1c5d1ed8f3c64e33b912a1daf5d7bc095d44742",
+  "selection": "T0433 inventory-only exact current hashes, excluding Root metrics/generator review. All twenty primary files read entirely in four bounded batches.",
+  "dependency_targeted_only": {
+    "app/Services/CFB/Predictions/CfbCandidateReview.php": "a3881b53fac7c22925392bc5f1a5ea465fff4047d26e9ed7202e3bc18860dde2",
+    "app/Services/CFB/Signals/CfbFrozenSignalEvidence.php": "5a82dff8693a55744492f54c3782fe110206ec9d6eb41740a58327a30a612aed",
+    "app/Console/Commands/Sports/Canonical/AbstractGenerateCanonicalPredictionsCommand.php": "41ae9efd05ac39b4694d7c564c456b8fd8a4a3e93e3c0a216df6008bf78d2bb7",
+    "app/Services/CFB/Data/CfbDataReadiness.php": "b00d05eb957d80a469987bbec6a768927d790974e54a1a52f6fb27e0366e7ec6",
+    "routes/console.php": "466fa96f74af491945341859798778e2d08bb03cbde01e9e246f2aad93499a80"
+  },
+  "source_contracts": [
+    "Frozen decision/contribution reports label correlated retrospective evidence and no automatic weight/approval changes; missing price denominators remain explicit.",
+    "Availability command reports source failures, partial reports and uncovered teams and returns nonzero for incomplete coverage.",
+    "Live betting command validates bounded game/limit scope, preserves pregame path and counts failed capture states.",
+    "Canonical generator isolates multi-game child lifetimes sequentially at192M/300seconds and passes draft flag; base pipeline contracts are delegated, not newly certified.",
+    "Historical spread importer labels retrospective source, archives/imports except dry-run; dry-run without file can still call provider to obtain rows."
+  ],
+  "unreproduced_source_questions": [
+    {
+      "paths": [
+        "app/Console/Commands/CFB/FreezeSignalEvidenceCommand.php",
+        "app/Console/Commands/CFB/AuditWinnersCommand.php",
+        "app/Console/Commands/CFB/EvaluateForecastCoordinationCommand.php"
+      ],
+      "question": "File::put return values are not checked; frozen output existence guard is a separate check before write. Actual supported cancellation/write-failure/overwrite controls required before any acknowledgement or immutability defect claim."
+    },
+    {
+      "paths": [
+        "app/Console/Commands/CFB/BackfillPostseasonRoundsCommand.php",
+        "app/Console/Commands/CFB/NormalizeRegularSeasonWeeksCommand.php",
+        "app/Console/Commands/CFB/PopulateCfbdTeamMappingsCommand.php",
+        "app/Console/Commands/CFB/SyncGameWeatherCommand.php"
+      ],
+      "question": "Save/saveQuietly/updateOrCreate acknowledgement and counts are not independently checked; ordinary cancellation/current postimage controls remain unexecuted."
+    },
+    {
+      "paths": [
+        "app/Console/Commands/CFB/BackfillPlayPossessionCommand.php",
+        "app/Console/Commands/CFB/SyncGameWeatherCommand.php",
+        "app/Console/Commands/CFB/SyncOfficialAvailabilityCommand.php"
+      ],
+      "question": "Some optional season/game/limit selectors still use truthy/coercing scope. Actual public mocked-provider/no-write controls needed; no scope-widening defect inferred solely from pattern."
+    },
+    {
+      "paths": [
+        "app/Console/Commands/CFB/ReportSignalContributionsCommand.php",
+        "app/Console/Commands/CFB/ScoringReportCommand.php"
+      ],
+      "question": "Stored event starts_at comparisons/derived quote timing are used directly in command. Need owning current-vs-historical kickoff contract and actual observation-invalidated fixture before alleging stale clock authority."
+    },
+    {
+      "paths": [
+        "app/Console/Commands/CFB/ReportPropScoringValidationCommand.php",
+        "app/Console/Commands/CFB/ReportFrozenDecisionPerformanceCommand.php"
+      ],
+      "question": "Whole report populations/payloads accumulate despite some lazy inputs; this source review is not an allocation/row-budget qualification."
+    }
+  ],
+  "semantic_complete": false,
+  "execution": "No PHP/tests/providers/native/model fitting/build/VM/application/index/default changes."
+}

@@ -2,12 +2,16 @@
 
 namespace App\Models;
 
+use App\Support\Models\GuardsCoreEvidenceMutations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use LogicException;
 
 class PredictionFeatureSnapshot extends Model
 {
+    use GuardsCoreEvidenceMutations;
+
     protected $fillable = [
         'sport',
         'prediction_table',
@@ -46,6 +50,17 @@ class PredictionFeatureSnapshot extends Model
             'source_timestamps' => 'array',
             'lineage_metadata' => 'array',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        $immutable = function (self $snapshot): void {
+            if (in_array($snapshot->getOriginal('blend_version'), ['nfl-prop-shadow-v1', 'nfl-game-simulation-shadow-v1', 'nfl-prop-probability-v1'], true)) {
+                throw new LogicException('NFL shadow snapshots are immutable.');
+            }
+        };
+        static::updating($immutable);
+        static::deleting($immutable);
     }
 
     public function modelRun(): BelongsTo

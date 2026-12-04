@@ -1,0 +1,89 @@
+{
+  "scope": "After-only SAME7 finalFeature actualMySQL8.4.6/default; no nativebefore or concurrency claim; initialbefore6 remains5fail1positive, seventh retry added afterward",
+  "changes": [
+    {
+      "path": "app/Http/Controllers/Api/GroupController.php",
+      "source": "/private/tmp/group-update-ack-rf870wfl/overlay/source/app/Http/Controllers/Api/GroupController.php",
+      "sha256": "178316120e5facadf0e6e45ba04c7296e6b25e703f580e9f2b44e52ee236a1cb",
+      "expected_preimage_sha256": "bb7bfeba6aa5eefe54615ba0a3218af44294c4d726b9b1aba6723893aaa275dc"
+    },
+    {
+      "path": "tests/Feature/GroupUpdatePersistenceBoundaryTest.php",
+      "source": "/private/tmp/group-update-ack-rf870wfl/overlay/source/tests/Feature/GroupUpdatePersistenceBoundaryTest.php",
+      "sha256": "143c956152a48ff0a0fb877cd582f161b870e912603b0f2d33ed87854b419447",
+      "expected_preimage_sha256": null
+    }
+  ],
+  "cleanup": {
+    "stage": "after",
+    "snapshot_root": "/private/tmp/group-update-ack-rf870wfl/native-work",
+    "started_at_utc": "2026-11-27T22:33:49.598085+00:00",
+    "source_files": 6761,
+    "dependency_files": 15859,
+    "source_manifest_sha256": "de93507b4c98b458c8666890acc9a120567649ce28fd5e087d7b681690437e6e",
+    "production_accessed": false,
+    "environment_allowlist": true,
+    "memory_limit": "128M",
+    "identity_before": {
+      "datadir_verified": true,
+      "socket_verified": true,
+      "port": 0,
+      "skip_networking": true,
+      "version": "8.4.6",
+      "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989"
+    },
+    "instrumentation_before": "transaction\tYES\tYES\nevents_transactions_current\tYES",
+    "fixture_only_pfs_capability": {
+      "account_verified_owned_synthetic": true,
+      "original_direct_select_tables": [],
+      "temporary_added_exact_tables": [],
+      "no_instrumentation_enabled": true,
+      "no_credentials_changed": true
+    },
+    "result": {
+      "exit_code": 0,
+      "seconds": 12.17,
+      "summary": "7 passed (40 assertions)",
+      "log_sha256": "763a814e35f90ef0a4a384db30e3c59d0629277c0f2b5e90a6cad2d1370f06f7"
+    },
+    "scope": "Group PATCH SAME finalFeature7 after-only MySQL;5reached cancellation/rewrite/delete/key/owner cases+ownerpositive+samekey retry, frozen9-derived exact2posts, no nativebefore/concurrency/provider claim",
+    "instrumentation_after": "transaction\tYES\tYES\nevents_transactions_current\tYES",
+    "identity_after": {
+      "datadir_verified": true,
+      "socket_verified": true,
+      "port": 0,
+      "skip_networking": true,
+      "version": "8.4.6",
+      "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989"
+    },
+    "migration_rows": 382,
+    "tables": 269,
+    "fixture_pfs_grants_restored": true,
+    "shutdown_identity": {
+      "datadir_verified": true,
+      "socket_verified": true,
+      "port": 0,
+      "skip_networking": true,
+      "version": "8.4.6",
+      "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989"
+    },
+    "server_stopped": true,
+    "socket_absent": true,
+    "pid_file_absent": true,
+    "source_unchanged": true,
+    "dependencies_unchanged": true,
+    "synthetic_environment_unchanged": true,
+    "assets_unchanged": true,
+    "completed_at_utc": "2026-11-27T22:34:05.910875+00:00"
+  },
+  "evidence": {
+    "native-group7-cleanup.json": "ff8eac617d75f09a555a267b2632a178d753d2d12c79e228a236b19164b06b54",
+    "native-group7-archive.log": "763a814e35f90ef0a4a384db30e3c59d0629277c0f2b5e90a6cad2d1370f06f7",
+    "run-native-group7.py": "9f54e90b64a9da941d747a510899f9393fdf2896f99e2011b3682b3402377c9b",
+    "native-state.json": "05d0ca31a264bc24f8aa71ef8a9bf4faa49093f4a18aef5504fb2b0899c02d8b"
+  },
+  "effective_source_manifest": {
+    "path": "/private/tmp/group-update-ack-rf870wfl/native-work/verification-effective-source-manifest.json",
+    "sha256": "de93507b4c98b458c8666890acc9a120567649ce28fd5e087d7b681690437e6e"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "scope": "Ten public raster/icon assets; full structural bytes+CRC/bounds, not visual or provenance/license certification",
+  "rows": [
+    {
+      "path": "public/android-chrome-192x192.png",
+      "sha256": "cfee4de7fcef592aef2e8fdb60c83d5d023dc4bde1f4a613e8532f6728a703a1",
+      "bytes": 32663,
+      "dimensions": [
+        192,
+        192
+      ],
+      "png_crc_and_chunk_bounds": true,
+      "review_depth": "structured_binary_asset_integrity_not_manual_visual_review"
+    },
+    {
+      "path": "public/android-chrome-512x512.png",
+      "sha256": "6a8fb1066aaf76d8d555bbf60cc4a4d175f72df424decb058a3128de1d97d16b",
+      "bytes": 125604,
+      "dimensions": [
+        512,
+        512
+      ],
+      "png_crc_and_chunk_bounds": true,
+      "review_depth": "structured_binary_asset_integrity_not_manual_visual_review"
+    },
+    {
+      "path": "public/apple-touch-icon.png",
+      "sha256": "ad47c541688e554b1f79f77aae66a77e8cfc73de00e987f6f7994a5cf7c2503e",
+      "bytes": 11586,
+      "dimensions": [
+        512,
+        512
+      ],
+      "png_crc_and_chunk_bounds": true,
+      "review_depth": "structured_binary_asset_integrity_not_manual_visual_review"
+    },
+    {
+      "path": "public/favicon-16x16.png",
+      "sha256": "192125be917c1be091588fc54a08110ceed797fa5072c4bd4bcc315affec7e02",
+      "bytes": 689,
+      "dimensions": [
+        16,
+        16
+      ],
+      "png_crc_and_chunk_bounds": true,
+      "review_depth": "structured_binary_asset_integrity_not_manual_visual_review"
+    },
+    {
+      "path": "public/favicon-32x32.png",
+      "sha256": "de32e2b5a5b4fceced8b8f968c2d2f9d8e17328fe172ff0460f8e83eeef28912",
+      "bytes": 1614,
+      "dimensions": [
+        32,
+        32
+      ],
+      "png_crc_and_chunk_bounds": true,
+      "review_depth": "structured_binary_asset_integrity_not_manual_visual_review"
+    },
+    {
+      "path": "public/icon-192.png",
+      "sha256": "5192742f34e63eaddf58c86eea70386c4a6ea29272fb77e0c161f66642051717",
+      "bytes": 2909,
+      "dimensions": [
+        192,
+        192
+      ],
+      "png_crc_and_chunk_bounds": true,
+      "review_depth": "structured_binary_asset_integrity_not_manual_visual_review"
+    },
+    {
+      "path": "public/icon-512-maskable.png",
+      "sha256": "ad47c541688e554b1f79f77aae66a77e8cfc73de00e987f6f7994a5cf7c2503e",
+      "bytes": 11586,
+      "dimensions": [
+        512,
+        512
+      ],
+      "png_crc_and_chunk_bounds": true,
+      "review_depth": "structured_binary_asset_integrity_not_manual_visual_review"
+    },
+    {
+      "path": "public/icon-512.png",
+      "sha256": "ad47c541688e554b1f79f77aae66a77e8cfc73de00e987f6f7994a5cf7c2503e",
+      "bytes": 11586,
+      "dimensions": [
+        512,
+        512
+      ],
+      "png_crc_and_chunk_bounds": true,
+      "review_depth": "structured_binary_asset_integrity_not_manual_visual_review"
+    },
+    {
+      "path": "public/picksports-share.png",
+      "sha256": "1f8bd99152ab693debc5348f31d2bacdb8d00d8630e955969578038d2572eb91",
+      "bytes": 84498,
+      "dimensions": [
+        1200,
+        630
+      ],
+      "png_crc_and_chunk_bounds": true,
+      "review_depth": "structured_binary_asset_integrity_not_manual_visual_review"
+    },
+    {
+      "path": "public/favicon.ico",
+      "sha256": "74c9ae9b84caa6c9330c97bb949990a357ad40c48988865b39431d5e449fdf8c",
+      "bytes": 15406,
+      "bounded_ico_entries": 3,
+      "review_depth": "structured_binary_asset_integrity_not_manual_visual_review"
+    }
+  ],
+  "manifest_mismatch": {
+    "path": "public/site.webmanifest",
+    "icon": "/apple-touch-icon.png",
+    "declared": "180x180",
+    "actual": "512x512",
+    "status": "confirmed_metadata_correction_pending"
+  },
+  "push_source_question": {
+    "status": "no_supported_user_controlled_external_target_found",
+    "evidence": "All app sendToUser/Subscription callers traced; test controller uses alert-preferences route; betting channel formatter uses app URL plus lowercased sport and stored game key. Templates change title/body only. SW is permissive but no unsupported exploit/defect asserted."
+  }
+}

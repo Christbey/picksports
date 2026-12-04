@@ -1,0 +1,5 @@
+# Web push registration persistence - private adoption
+
+The final locked subscription update must save successfully and match the staged owner, endpoint, keys, encoding, user-agent and expiry in the literal persisted row before success. NULL and an explicitly empty user-agent remain distinct. Existing endpoint reservation and matching-key account transfer remain supported. Refusal uses a user-readable422 message.
+
+Current copy-only74/383 portable and SAME17/143 after-only MySQL8.4.6 tests passed with strict canonical accounting. All earlier supported false-ack failures and the intermediateNULL/empty comparison epoch remain immutable. Initial pre-transaction endpoint reservation is not rolled back by this final transaction; arbitrary foreign-observer side effects, physicalPDO replacement, concurrent transfers, provider delivery and Full10 certification remain outside this proof. No runtime/bootstrap/DB/model/provider execution occurred during adoption. Shared application and both XML files remain unchanged.

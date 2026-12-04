@@ -1,0 +1,33 @@
+{
+  "schema": "strict-private-nfl-total-rule-direction-adoption-v1",
+  "at_utc": "2026-11-27T23:38:51.699854+00:00",
+  "manifest": "/private/tmp/ops-nfl-total-direction-E4CYEl/overlay/manifest.json",
+  "manifest_sha256": "b5c790b7cafa4a6f9d90b2187a6d9aa0bbac9a2be2996092b596c04a9f06862a",
+  "report_sha256": "5e99db942349fed937d008abaec9f1e87a28b9c87bfb2332b402d4c9decca492",
+  "changes": [
+    {
+      "path": "app/Services/NFL/NflTotalRuleSupport.php",
+      "source": "/private/tmp/ops-nfl-total-direction-E4CYEl/overlay/app/Services/NFL/NflTotalRuleSupport.php",
+      "expected_preimage_sha256": "93ad94c9f4adc40b60f85a3c62f0a89b2b8921779afdd0a1cc310cc96d0403f5",
+      "sha256": "0100c9f03709d97550549a93752edfcc1d3eba785d8b23bf893e153c94fedc74"
+    },
+    {
+      "path": "tests/Unit/NFL/NflTotalRuleDirectionBoundaryTest.php",
+      "source": "/private/tmp/ops-nfl-total-direction-E4CYEl/overlay/tests/Unit/NFL/NflTotalRuleDirectionBoundaryTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "e8e50b1c65facfc200b313caeb34e33a3aaa93f8659e02b24c396e751bddf2fd"
+    }
+  ],
+  "peer": {
+    "path": "/private/tmp/root-nfl-total-rule-two-final-peer-2026-11-27.json",
+    "sha256": "71f40d3f000001b41b01c02eeffc3297f8d9b93deae325ea1617b88f27feac9b"
+  },
+  "proof": "Actualcurrentengine/config3fail5positive14; final4file130/849PASS256M5.66Pest,18newcases/2RootPint0. First SOURCE_VERSIONsetupfailure preserved, testenvironment corrected only.",
+  "scope": "Rule-local standalone opposite totaldirection refuses, ambiguousbothrefuses; neutral rules retain existingglobalmatchingedge prerequisite. No engine/schema/probability/approvalchange.",
+  "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-total-rule-direction-adoption-backup",
+  "limits": [
+    "No provider/native/concurrency/calibration/production or wholecurrent suite certificate",
+    "Full9 excludeslater source; onlyprivateapplication adopted,sharedapplication unchanged"
+  ],
+  "source_posts_verified": true
+}

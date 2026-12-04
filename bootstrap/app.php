@@ -4,6 +4,7 @@ use App\Http\Middleware\AddSecurityHeaders;
 use App\Http\Middleware\AddServerTiming;
 use App\Http\Middleware\AuthenticateApiV2Client;
 use App\Http\Middleware\EnforceDeveloperApiEntitlement;
+use App\Http\Middleware\EnsureEmailIsVerified;
 use App\Http\Middleware\EnsureIdempotentApiRequest;
 use App\Http\Middleware\EnsureUserCompletedOnboarding;
 use App\Http\Middleware\EnsureUserHasPermission;
@@ -36,6 +37,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
         $middleware->validateCsrfTokens(except: [
+            'stripe/webhook',
             'api/v2/security/reports/csp',
             'api/v2/security/reports/integrity',
         ]);
@@ -43,8 +45,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             AddServerTiming::class,
             HandleAppearance::class,
-            HandleInertiaRequests::class,
             AddSecurityHeaders::class,
+            HandleInertiaRequests::class,
             UpdateUserLastActive::class,
         ]);
 
@@ -62,6 +64,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->prependToPriorityList(SubstituteBindings::class, EnsureIdempotentApiRequest::class);
 
         $middleware->alias([
+            'verified' => EnsureEmailIsVerified::class,
             'admin' => EnsureUserIsAdmin::class,
             'onboarded' => EnsureUserCompletedOnboarding::class,
             'subscribed' => EnsureUserIsSubscribed::class,

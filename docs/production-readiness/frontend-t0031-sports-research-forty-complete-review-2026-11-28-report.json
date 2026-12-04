@@ -1,0 +1,19 @@
+{
+  "scope": "40 complete current sports/research test files, 4495 lines, no execution",
+  "selection": "Current matching T0031 inventory-only queue excluding exact complete CSV rows. Inventory-only classification does not establish never read by another owner; existing author/peer evidence is retained, no blanket unique-first-read claim.",
+  "coverage_sha256": "66f0f8f773e2860efd88557b0c0a1b65cb8bab0c1743e9899899734dc778ac3d",
+  "stable_after_read": true,
+  "depth": "complete_file_source_review",
+  "findings": [
+    "GameAnalysisAuthoritativeStartTest is NBA-only; it does not qualify explicit unknown CFB research admission. Queued actual ingestion/service controls still required.",
+    "Odds input rejection tests monitor only selected table SQL (mlb_games for regular and nfl_games for historical); no-action mock assertions are broader than those narrow discovery-query assertions. Do not label all sport discovery queries proven absent.",
+    "Several tests intentionally mock calculation/training/analyzer runners: reported persisted/trained counts do not prove actual outputs, fit or activation.",
+    "Props-only Inertia retirement tests explicitly disable SSR, while JS compiled template contracts are separately scoped."
+  ],
+  "limits": [
+    "No PHP/application/database/native/Node/provider/test invocation during this review.",
+    "No test pass/zero-skip/current full-suite claim from static assertions.",
+    "Existing accepted fixtures, guards and scientific policy unchanged; no global observation backstamp or runtime mutation.",
+    "Reading tests does not credit full delegated services/commands/models."
+  ]
+}

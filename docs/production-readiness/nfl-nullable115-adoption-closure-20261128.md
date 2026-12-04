@@ -1,0 +1,5 @@
+# Private nullable NFL pregame display repair adopted
+
+Root adopted the live-page adapter and its permanent four-case test,380 client/SSR outputs and172 obsolete-output deletions. Independent readback verifies all569 targets/preimage backups, both115 indexes and unchanged114-receipt prefix; all prior274 finding rows remain unchanged with one scoped new finding. Shared application source2 matches pinned preimages.
+
+Two genuine consumer-boundary before failures/two positives are preserved. Actual same4 after and27 existing compatibility bodies passed; the original after verifier refusal remains false, with a separate pure offline reconciliation of its missed three source-defined test titles. Fresh672 preserves668 prior identities and135 prior test/helper hashes, with project quality/static builds. No formula, model/default/approval changes. The producer-shaped API/mounted-composable/compiled-SSR boundary does not establish a paired real PHP lifecycle, browser/SSR-server, production incidence or whole-current release. No standalone dist adoption or success-pointer change.

@@ -1,0 +1,33 @@
+{
+  "schema": "strict-private-nba-live-input-adoption-v1",
+  "at_utc": "2026-11-27T23:34:06.518114+00:00",
+  "manifest": "/private/tmp/nba-live-state-2uiwb1fx/overlay/manifest.json",
+  "manifest_sha256": "39f9e479d05cc221586d4483727fa36a66b2d78d0ba9a9ebcf34d17f4ce0d851",
+  "report_sha256": "0f289a90823a2ca987a8048701dd3a840cc4dbfb984cd90439dbf0d20a13904e",
+  "changes": [
+    {
+      "path": "app/Actions/NBA/UpdateLivePrediction.php",
+      "source": "/private/tmp/nba-live-state-2uiwb1fx/overlay/source/app/Actions/NBA/UpdateLivePrediction.php",
+      "sha256": "a384860e2957fcc991f5221a49f033ffd17e3e39121d906c0d3d6dc08ead4709",
+      "expected_preimage_sha256": "ec4cef81bad9e0ee89c450d07940fe7d472d43590f2b5fc16ab11dad7782a5ee"
+    },
+    {
+      "path": "tests/Feature/NBA/LivePredictionInputBoundaryTest.php",
+      "source": "/private/tmp/nba-live-state-2uiwb1fx/overlay/source/tests/Feature/NBA/LivePredictionInputBoundaryTest.php",
+      "sha256": "cc4bbfa69c6175b6927ba5a0aeeb6f33385cdf857ae4f8cce6fb55b53a05abc4",
+      "expected_preimage_sha256": null
+    }
+  ],
+  "peer": {
+    "path": "/private/tmp/root-nba-live-input-two-final-peer-2026-11-27.json",
+    "sha256": "3fb7dc5bd3a8b357a7fc110efcce080f5abb6e3788efae1b51466e5e9c7c42d6"
+  },
+  "proof": "Before16fail5positive46; final4file62/297PASS256M3.51Pest3.604wrapper,23newcontrols,6valid old/new arrays equal;2independentRootPint0.",
+  "scope": "NBA current rawinteger score/period/clock admission beforecoercion/baseline; invalidstateclear; exactmathtail/defaults unchanged, overflow-only max, no inventedOTcount.",
+  "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nba-live-input-adoption-backup",
+  "limits": [
+    "No provider/native/concurrency/calibration/production or wholecurrent suite certificate",
+    "Full9 excludeslater source; onlyprivateapplication adopted,sharedapplication unchanged"
+  ],
+  "source_posts_verified": true
+}

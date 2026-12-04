@@ -1,0 +1,42 @@
+{
+  "decision": "ACCEPTED_QUALIFIED_SOURCE_PORTABLE_NATIVE",
+  "checks": {
+    "/private/tmp/root-roster-quiet-v8t0jg3l/overlay/manifest.json": "f96d191601d24d10131969d82f682c70bc954a3fd50549b9c4db060e18ccb3cb",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/report.json": "a4d112906959c269099000ae6b7b950358244d3e5377e73a79840ef3dc36d328",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/work/verification-effective-source-manifest.json": "0c65022f229dc6fc39f1d4f523a514cdc241acc9088a5e56439f4cbf4fbb8f14",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/overlay/source/app/Models/CBB/RosterEntry.php": "c38a19157b0ae0b49757182fabac91b1291b12addf9edb8b759386d4029c7643",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/app/Models/CBB/RosterEntry.php": "873acde0b975c96168c62e75fa23159933815643a1e1c36dc95dfdaabdcb5bd0",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/overlay/source/app/Models/CBB/RosterSnapshot.php": "4211ccbfbf9929e8c4aca79498425719af0ec37fd722b1d1fb218141bf38b9b5",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/app/Models/CBB/RosterSnapshot.php": "00bb85360aba21e6c2910681352800e3e658ac8b6e8ccb1a7d9bed8a256e488c",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/overlay/source/tests/Feature/CBB/RosterObservationImmutabilityBoundaryTest.php": "140a57622c0b880a838a8388c0d4fcb0ef72b62d9933be2721cbbcacb41c306a",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/tests/Feature/CBB/RosterObservationImmutabilityBoundaryTest.php": null,
+    "/private/tmp/root-roster-quiet-v8t0jg3l/work/app/Models/Concerns/RejectsPersistedModelMutation.php": "0ad94a03509bd57b84c711253903b084723239f91b3a95731caf4d390be2a540",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/formatted-after.log": "cfda46f3a1fc30af35df5106295818dda6e6520ef1034678b68d7ef86d8f10a3",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/run.py": "c98ca281f95a699b170c970998a419672b31451355b63bad20ffa4de0ae06fa0",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/format.log": "ec039a5f3788e0f8ab7d2535ddf26d2ab34b3df193a1aa4cfa8a37e4cac1c373",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/native-roster15-archive.log": "c674bc3198ce44503daa5d4a1606ab8e0b86d018f299e3ad4618bb798ac2c1d0",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/final-pint-receipt.json": "7259e0b76a27d7007435195537c703eb325b6b1ea7d0118732485f41d84ca2d8",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/native-state.json": "13381ba2944c4038e7b182e113040b84eac187fb2e2b68bd6550eaa5143f74ec",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/capture-native.py": "45a54886c809accb7dfd737b46763b83ac1d90edc9d6c18bb8218337a339d2ed",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/format.py": "6a9a5c62f998ce9d0c8e930b37454381dbf40f407798d64012e6bdb139963c46",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/pint-test.py": "c04ccfd5433111f91d63d88ab9250eadeaf48a7b2dc6b2b5ca73b47cf84a332b",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/native-roster15-cleanup.json": "140361f628f6abc2372b6de191aff9caeba45f4b010cc6db24b5868681b26119",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/formatted-after-receipt.json": "86e81c75c69115cc420c888e602df9976a87dafa2d90a8aac82f344ef72ae984",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/final-pint.log": "d7a9f081a6d08077e54a6db2a436d50423f29b44b4a1c648761353d84f245659",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/format-receipt.json": "94b89f9b0f5b6ccfe9a630cd9a2ee9b4f108df1d428bfe06acf8de5b1ef6dd91",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/after-receipt.json": "407aa400a2a836eff06c804389201ae7595d5d7028f84a30859f63f7a2418498",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/before-receipt.json": "89bcc720c826570a0e7529e48c42c8b8c4249812f042db061bf2ef4839f6ad7e",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/run-native-roster15.py": "179bb02624d3c3c756083522bc03ae761304244371e3b9e5ae8355364d6116df",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/before.log": "b1a5e24c7167469db6b53206b72b4276422f300fe3c2adf693483628bc8044be",
+    "/private/tmp/root-roster-quiet-v8t0jg3l/after.log": "e74c86ad76951b14ca2e5684f673face45f094100d26fe5315187398ee05a1b1"
+  },
+  "read_scope": "Complete bothmodels/new15caseFeature/sharedtrait; complete modeldiffs vsactual currentpreimages; targeted owning SyncPlayers firstOrCreate/caller and knownAt read path.",
+  "proof": "Original10quietfail+4ordinary1creationpositive29assert; final74/775portable256M; SAME15/49native128M11.25Pest11.37wrapper,6763/15859/206/envstable,382/269/no grants or instruments/stopped.",
+  "assessment": "Trait independently intercepts save/delete/incrementOrDecrement, so quiet variants cannot bypass event-only guards. New creation delegates parent save. Same original error strings, fields/casts/knownAt unchanged. Existing acquisition firstOrCreate return/entries create remains compatible.",
+  "limits": [
+    "Persisted no-op save and unsaved delete now refuse per explicit sharedtrait policy.",
+    "Instance method boundary only; rawquery/admin/cascades/existsflag tampering privileged paths not certified.",
+    "Nativeafteronly, no concurrency/capacity/PITscientific or whole-current-epoch certificate.",
+    "No reviewer execution/adoption."
+  ]
+}

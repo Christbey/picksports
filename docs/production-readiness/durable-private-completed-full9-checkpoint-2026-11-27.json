@@ -1,0 +1,40 @@
+{
+  "published_at": "2026-11-27T22:23:41.094927+00:00",
+  "scope": "Completed passing frozen Full9 plus separately captured current accepted private source backup",
+  "owner_receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/durable-private-checkpoint-latest.json",
+  "owner_receipt_sha256": "d8316f61b025bd66955646dfe334a36bac16dbf46134593803ebc8e88598a751",
+  "backup": {
+    "schema": "durable-private-completed-full9-checkpoint-v1",
+    "created_utc": "2026-11-27T22:21:47.765859+00:00",
+    "script_sha256": "39096baa766e1f6950c40aa78b12487fb1b4fdc7380f877959015e2b9141f38f",
+    "full9_accepted": true,
+    "full9_outcomes": {
+      "passed": 9741,
+      "assertions": 62794,
+      "unsuccessful": 0,
+      "junit_failures": 0,
+      "junit_errors": 0,
+      "skipped": 0,
+      "planned": 9741
+    },
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/accepted-private-candidate-20261127T222145Z.tar.gz",
+    "archive_sha256": "b58ca5cc3df0cc26f861272662a159c94090a220c7f6eec03ed61b172d6c8d91",
+    "archive_bytes": 51523656,
+    "source_files": 6792,
+    "entries": 7115,
+    "archive_readback_verified": true,
+    "source_unchanged_during_archive": true,
+    "manifest_sha256": "a5b4c45bf6f5dba778729dd0f4db41660e84410ec6ddb004f609d2a113f4eb07",
+    "scope": "Durable local private integrated source/evidence backup. Includes current accepted private source and completed passing ninth-full raw evidence, strict gate and exact-ID reconciliation:9741 passed/62794 assertions/zero failed,error,skipped or unsuccessful. Later accepted CLI/legacy/input/OpenAPI/Release/Asset/CI fixes are included only if present in current accepted source/index, explicitly excluded from frozen9 proof. Exact hashes control scope; not a release or production-readiness certificate."
+  },
+  "independent_checks": [
+    "Archive SHA256,size and0700parent/0600file independently checked",
+    "Full member readback and source-stability flags attributed to owner backup receipt"
+  ],
+  "limits": [
+    "Frozen Full9 alone passed9741/62794 withzero failures/skips; current accepted source includes later changes not rerun in Full9",
+    "Later CLI/legacy/input/OpenAPI/Release/Asset/CI/CBB fixes are included only by exact current archive source manifest, not as retroactive Full9 pass",
+    "No dependencies,secrets,real env,customer data,private Git or unadopted sibling prototypes claimed archived",
+    "Not deployment/production/every-file-review/model-quality/release certification"
+  ]
+}

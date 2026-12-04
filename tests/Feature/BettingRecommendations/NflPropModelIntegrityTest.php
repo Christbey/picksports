@@ -13,8 +13,11 @@ use App\Services\BettingRecommendations\PlayerPropAnalyzer;
 use App\Services\NFL\NflPlayerPropCoverage;
 use App\Services\OddsApi\OddsApiService;
 use App\Support\SportsViewCache;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 beforeEach(function () {
+    config(['nfl.props.opportunity_projection_enabled' => true]);
     $this->travelTo('2026-09-20 10:00:00');
     $this->team = Team::factory()->create();
     $this->opponent = Team::factory()->create();
@@ -71,7 +74,7 @@ test('model history excludes missing preseason future old season and transferred
         ->and(data_get($meta, 'stat_summary.season_avg'))->toEqual(20);
 });
 
-test('defensive evidence uses the other offense and exactly the latest twelve regular season games', function () {
+test('current season positional adjustments do not reuse prior season team totals', function () {
     for ($i = 1; $i <= 13; $i++) {
         $g = ($this->history)(2025, sprintf('2025-10-%02d', $i), 10);
         TeamStat::factory()->create(['game_id' => $g->id, 'team_id' => $this->team->id, 'rushing_attempts' => $i === 1 ? 100 : 20]);
@@ -79,11 +82,11 @@ test('defensive evidence uses the other offense and exactly the latest twelve re
     }
     $config = ($this->invoke)('getSportConfig', 'NFL');
     $context = ($this->invoke)('buildContextAdjustments', $this->game, $this->player->id, $this->team->id, $this->opponent->id, 'player_rush_attempts', $config);
-    expect($context['opponent_evidence']['games'])->toBe(12)
-        ->and($context['opponent_evidence']['allowed_average'])->toEqual(20);
+    expect($context['opponent_evidence']['reason'])->toBe('missing_position_coverage')
+        ->and($context['opponent_factor'])->toEqual(1);
     TeamStat::where('team_id', $this->opponent->id)->update(['rushing_attempts' => 80]);
     $changed = ($this->invoke)('buildContextAdjustments', $this->game, $this->player->id, $this->team->id, $this->opponent->id, 'player_rush_attempts', $config);
-    expect($changed['opponent_evidence']['allowed_average'])->toEqual(20);
+    expect($changed['opponent_factor'])->toEqual(1);
 });
 
 test('a favorable no-vig comparison cannot approve a negative expected value price', function () {
@@ -154,7 +157,7 @@ test('a missing depth chart cannot retain a strong confidence label', function (
 });
 
 test('calibration can isolate the new model from old predictions and exclude pushes', function () {
-    $this->prop->update(['graded_at' => now(), 'hit_over' => true, 'predicted_over_probability' => 80, 'confidence_decomposition' => ['schema_version' => PlayerPropAnalyzer::NFL_MODEL_VERSION]]);
+    $this->prop->update(['graded_at' => now(), 'hit_over' => true, 'predicted_over_probability' => 80, 'confidence_decomposition' => ['schema_version' => PlayerPropAnalyzer::nflModelVersion()]]);
     $old = $this->prop->replicate();
     $old->bookmaker = 'oldbook';
     $old->predicted_over_probability = 1;
@@ -164,7 +167,7 @@ test('calibration can isolate the new model from old predictions and exclude pus
     $push->bookmaker = 'pushbook';
     $push->hit_over = null;
     $push->save();
-    $this->artisan('sports:report-player-props-calibration', ['sport' => 'nfl', '--season' => 2026, '--model-version' => PlayerPropAnalyzer::NFL_MODEL_VERSION, '--min-sample' => 1])
+    $this->artisan('sports:report-player-props-calibration', ['sport' => 'nfl', '--season' => 2026, '--model-version' => PlayerPropAnalyzer::nflModelVersion(), '--min-sample' => 1])
         ->expectsTable(['Sample', 'Brier', 'LogLoss', 'ECE(10-bin)', 'MAE Prob'], [['1', '0.0400', '0.2231', '0.2000', '0.2000']])
         ->assertSuccessful();
 });
@@ -187,3 +190,151 @@ test('quote sync preserves existing NFL snapshots at or after kickoff', function
     expect($action->execute(null, 'americanfootball_nfl'))->toBe(0)
         ->and($this->prop->fresh()->getAttributes())->toBe($before);
 })->with([false, true]);
+
+test('opportunity projections exclude future games and retain their evidence even with no betting edge', function () {
+    for ($i = 1; $i <= 4; $i++) {
+        ($this->history)(2026, sprintf('2026-09-%02d', $i), 15);
+    }
+    $this->prop->update(['over_price' => null, 'under_price' => null, 'narrative_json' => ['summary' => 'Old Over recommendation']]);
+    ($this->analyze)();
+    $before = $this->prop->fresh()->confidence_decomposition;
+    ($this->history)(2026, '2026-09-27', 100);
+    ($this->analyze)();
+    $meta = $this->prop->fresh()->confidence_decomposition;
+    expect(data_get($meta, 'projected_mean'))->toEqual(15)
+        ->and(data_get($meta, 'projection_context.projection.method'))->toBe('recency_weighted_opportunities')
+        ->and(data_get($meta, 'projection_context.projection.games'))->toBe(4)
+        ->and(data_get($meta, 'projected_mean'))->toBe(data_get($before, 'projected_mean'))
+        ->and($this->prop->fresh()->narrative_json)->toBeNull()
+        ->and(data_get($meta, 'analysis_disposition.status'))->toBe('hold')
+        ->and(data_get($meta, 'analysis_disposition.reason'))->toBe('no_edge')
+        ->and(data_get($meta, 'probability_method'))->toBe('overdispersed_count_uncalibrated');
+});
+
+test('partial opportunity fields trigger an explicit full-stat fallback rather than selecting complete high-volume games', function () {
+    $this->prop->update(['market' => 'player_rush_yds', 'line' => 50.5]);
+    for ($i = 1; $i <= 4; $i++) {
+        $game = ($this->history)(2026, sprintf('2026-09-%02d', $i), $i === 4 ? null : 20);
+        PlayerStat::where('game_id', $game->id)->update(['rushing_yards' => $i === 4 ? 0 : 80]);
+    }
+    ($this->analyze)();
+    $meta = $this->prop->fresh()->confidence_decomposition;
+    expect(data_get($meta, 'projection_context.projection.method'))->toBe('recency_weighted_stat_fallback')
+        ->and(data_get($meta, 'projection_context.projection.reason'))->toBe('incomplete_opportunities')
+        ->and(data_get($meta, 'projection_context.projection.games'))->toBe(4)
+        ->and(data_get($meta, 'projected_mean'))->toBeLessThan(60);
+});
+
+test('quarterback rushing does not inherit the opponents team rushing defense multiplier', function () {
+    $this->player->update(['position' => 'QB']);
+    $config = ($this->invoke)('getSportConfig', 'NFL');
+    $context = ($this->invoke)('buildContextAdjustments', $this->game, $this->player->id, $this->team->id, $this->opponent->id, 'player_rush_yds', $config);
+    expect($context['opponent_factor'])->toEqual(1)
+        ->and($context['opponent_evidence']['reason'])->toBe('missing_position_coverage');
+});
+
+test('opportunity projections remain experimental unless explicitly enabled and switching modes invalidates the evaluation', function () {
+    config(['nfl.props.opportunity_projection_enabled' => false]);
+    foreach (['2026-09-01', '2026-09-02', '2026-09-03'] as $date) {
+        ($this->history)(2026, $date, 20);
+    }
+    ($this->analyze)();
+    $meta = $this->prop->fresh()->confidence_decomposition;
+    expect(data_get($meta, 'schema_version'))->toBe(PlayerPropAnalyzer::NFL_MODEL_VERSION)
+        ->and(data_get($meta, 'projection_context.projection.method'))->toBe('legacy_weighted_baseline')
+        ->and(data_get($meta, 'projection_context.opportunity_candidate.status'))->toBe('experimental_not_validated');
+    config(['nfl.props.opportunity_projection_enabled' => true]);
+    expect(PlayerPropAnalyzer::nflModelVersion())->toBe(PlayerPropAnalyzer::NFL_OPPORTUNITY_MODEL_VERSION)
+        ->and(app(NflPlayerPropCoverage::class)->forGame($this->game->id)['unprocessed_quotes'])->toBe(1);
+    ($this->analyze)();
+    expect(data_get($this->prop->fresh()->confidence_decomposition, 'schema_version'))->toBe(PlayerPropAnalyzer::NFL_OPPORTUNITY_MODEL_VERSION);
+});
+
+test('quarterback starter baselines exclude known relief appearances without dropping a low volume actual start', function () {
+    $this->player->update(['position' => 'QB']);
+    $this->prop->update(['market' => 'player_pass_yds', 'line' => 200.5]);
+    foreach (['2025-10-01', '2025-10-08', '2026-09-13'] as $date) {
+        $game = ($this->history)(str_starts_with($date, '2025') ? 2025 : 2026, $date, 5, ['home_qb_name' => $this->player->full_name]);
+        PlayerStat::where('game_id', $game->id)->update(['passing_attempts' => 5, 'passing_yards' => 250]);
+    }
+    $relief = ($this->history)(2026, '2026-09-06', 0, ['home_qb_name' => 'Other Starter']);
+    PlayerStat::where('game_id', $relief->id)->update(['passing_attempts' => 2, 'passing_yards' => 10]);
+    ($this->analyze)();
+    $meta = $this->prop->fresh()->confidence_decomposition;
+    expect(data_get($meta, 'history.current_season_games'))->toBe(1)
+        ->and(data_get($meta, 'history.eligible_history_games'))->toBe(3)
+        ->and(data_get($meta, 'history.role.excluded_game_ids'))->toBe([$relief->id])
+        ->and(data_get($meta, 'stat_summary.season_avg'))->toEqual(250);
+});
+
+test('shared NFL history matches uncached calculations while reducing reads and refreshing each run', function (bool $opportunityEnabled) {
+    config(['nfl.props.opportunity_projection_enabled' => $opportunityEnabled]);
+    ($this->history)(2025, '2025-10-01', 7);
+    ($this->history)(2026, '2026-09-01', 9);
+    ($this->history)(2026, '2026-09-06', 18);
+    ($this->history)(2026, '2026-09-13', 21);
+    $otherBook = $this->prop->replicate();
+    $otherBook->bookmaker = 'second-book';
+    $otherBook->line = 15.5;
+    $otherBook->save();
+    $otherMarket = $this->prop->replicate();
+    $otherMarket->market = 'player_rush_yds';
+    $otherMarket->line = 40.5;
+    $otherMarket->save();
+    PlayerStat::query()->update(['rushing_yards' => 75]);
+    $reference = new class extends PlayerPropAnalyzer
+    {
+        protected function finalizedPlayerStats(
+            int $playerId,
+            string $playerStatModel,
+            ?int $limit = null,
+            ?int $opponentId = null,
+            ?int $venueTeamId = null,
+            bool $isHome = true
+        ): Collection {
+            $query = $this->finalizedPlayerStatsQuery($playerId, $playerStatModel);
+            if ($opponentId !== null) {
+                $query->whereHas('game', fn ($game) => $game->where(fn ($teams) => $teams
+                    ->where('home_team_id', $opponentId)->orWhere('away_team_id', $opponentId)));
+            }
+            if ($venueTeamId !== null) {
+                $query->whereHas('game', fn ($game) => $game->where($isHome ? 'home_team_id' : 'away_team_id', $venueTeamId));
+            }
+            if ($limit !== null) {
+                $query->take($limit);
+            }
+
+            return $query->with('game')->get();
+        }
+    };
+    $snapshots = fn () => PlayerProp::where('game_id', $this->game->id)->orderBy('id')->get()->map->only([
+        'recommended_side', 'predicted_over_probability', 'market_over_probability', 'edge_probability',
+        'confidence_score', 'data_quality_score', 'confidence_decomposition',
+    ])->all();
+    $run = function (PlayerPropAnalyzer $analyzer) {
+        DB::enableQueryLog();
+        DB::flushQueryLog();
+        try {
+            $analyzer->analyzeProps('NFL', gameFilter: $this->game->id, attachNarratives: false);
+
+            return collect(DB::getQueryLog())
+                ->filter(fn ($query) => str_starts_with(strtolower($query['query']), 'select')
+                    && str_contains($query['query'], 'from "nfl_player_stats"'))->count();
+        } finally {
+            DB::disableQueryLog();
+        }
+    };
+    $referenceReads = $run($reference);
+    $expected = $snapshots();
+    $optimizedReads = $run($this->analyzer);
+    expect($snapshots())->toBe($expected)
+        ->and($optimizedReads)->toBe(6)
+        ->and($referenceReads)->toBeGreaterThan($optimizedReads);
+
+    PlayerStat::query()->update(['rushing_attempts' => 3]);
+    $run($this->analyzer);
+    expect(data_get($this->prop->fresh()->confidence_decomposition, 'stat_summary.season_avg'))->toEqual(3);
+})->with([
+    'legacy model' => false,
+    'opportunity model' => true,
+]);

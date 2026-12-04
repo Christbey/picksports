@@ -1,0 +1,14 @@
+{
+  "scope": "# Nullable NFL pregame display boundary\n\nThe public live-page adapter preserves missing/empty pregame probability, spread and total as null so the existing consumer shows pregame unavailable. Genuine zero and ordinary observed values remain unchanged. No formula, model/default/approval changes.\n\nActual producer-shaped saved API boundary controls use the real mounted composable and compiled consumer SSR:2 genuine before failures/2 positives; same4 after and separate27 compatibility bodies pass. The initial after verifier was refused for an incomplete lexical title collector; its original receipt remains false, and a separate offline reconciliation verifies the24 literal+3 source-loop identities and full positive raw payload equality. Fresh672/globalquality/static builds separately passed. This does not establish a paired real PHP producer lifecycle, browser/SSR-server runtime, production incidence or full-current release. Standalone build outputs are proof only.\n",
+  "qualified_base": 114,
+  "adopted_index": 115,
+  "source_asset_records": 554,
+  "asset_outputs": 380,
+  "obsolete_deletes": 172,
+  "standalone_dist_adopted": false,
+  "final_manifest_sha256": "2fbf721fba75be8a622e602aab7e915271d877a04f2925f244d6c73837ebf3dc",
+  "peer_path": "/private/tmp/nfl-null-pregame-unavailable-before-preparation-20261128/combined672/root-final-adoption115-peer.json",
+  "peer_sha256": "ce6d0b7a6463952d30421f281ca1ee17b93eeda08b8ed391570f0629ff7c8234",
+  "backups": "/private/tmp/nfl-nullable115-adoption-7sdq4o6l",
+  "no_bootstrap_schema_deployment": true
+}

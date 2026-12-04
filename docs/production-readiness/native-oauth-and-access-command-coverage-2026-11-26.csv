@@ -1,0 +1,6 @@
+path,sha256,status,depth,disposition,evidence
+app/Console/Commands/Auth/ConfigureNativeOAuthClientCommand.php,0a0c32f09728ef1995ed914d3671ea12a043787ebe9344aa5b5b478498544293,reviewed,full source read,OAuth identity guards verified 7/27,native-oauth-and-access-command-review-2026-11-26.md
+tests/Feature/Auth/NativeOAuthClientIdentityTest.php,33f7b18afc5cce8f42cba7289726fec0906bf56b4c9cd1b94bffe9e5514224c3,reviewed,full source read,OAuth identity guards verified 7/27,native-oauth-and-access-command-review-2026-11-26.md
+app/Console/Commands/SyncTiersFromConfig.php,d04ba63840cbe40576a3992f0828fe99fd454a6cdfd8485f932b6b1525e0e3a3,reviewed,full source read,Static review only; no mutation executed; remaining limits in report,native-oauth-and-access-command-review-2026-11-26.md
+app/Console/Commands/SyncUserRoles.php,a31609aba0230ad93cd7c66666309525ade7cb7e06677886e28cec596c07d010,reviewed,full source read,Static review only; no mutation executed; remaining limits in report,native-oauth-and-access-command-review-2026-11-26.md
+app/Services/Admin/TierPermissionSyncService.php,0884ff3c6d7c66c85ff6a00be1d3e6a57372b1c644e3603d55f8d8cfdf3e1afe,reviewed,full source read,Static review only; no mutation executed; remaining limits in report,native-oauth-and-access-command-review-2026-11-26.md

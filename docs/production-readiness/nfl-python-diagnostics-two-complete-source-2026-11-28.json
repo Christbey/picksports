@@ -1,0 +1,7 @@
+{
+  "files": 2,
+  "lines": 778,
+  "runtime_execution": false,
+  "scope": "Whole source only; no diagnosis/fits/ablation/Optuna/modelactivation/providercalls",
+  "queued_control": "CLI diagnose --output input/schema (includingresolvedaliases) mustnot destroy immutableinputs; prove actual currentbehavior with nofit boundedstubs afterFull10 beforefix. Not productionincidence claim."
+}

@@ -1,0 +1,28 @@
+{
+  "started_at_utc": "2026-11-26T14:41:48.077055+00:00",
+  "scope": "Unchanged MLB Python package baseline; synthetic test data/models only, no app/DB/provider/training workflow or untrusted payload",
+  "source_files": 29,
+  "manifest_sha256": "3759c72de95b384d1c7a2c38c6690a2adbc9398751379ae7ad11d9408bf800aa",
+  "environment_allowlist_names": [
+    "HOME",
+    "LANG",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONNOUSERSITE",
+    "PYTHONPATH",
+    "PYTHONUTF8",
+    "TMPDIR",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "production_accessed": false,
+  "exit_code": 0,
+  "seconds": 7.71,
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T14:41:55.791604+00:00",
+  "log_sha256": "16a881bd092c13b11039e480e733fb1bcabe6005c0b2d131df97fd1822f53ede",
+  "terminal_summary": "........................................                                 [100%]\n40 passed in 7.16s\n"
+}

@@ -1,0 +1,11 @@
+team normal: passed
+team player: passed
+team empty: passed
+team cfbd: passed
+alerts normal: passed
+alerts defaults: passed
+alerts phone: passed
+alerts subscribed: passed
+alerts unconfigured: passed
+alerts validation: passed
+Exact screenshot comparisons: 0

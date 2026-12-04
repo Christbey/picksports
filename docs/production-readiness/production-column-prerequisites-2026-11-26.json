@@ -1,0 +1,71 @@
+{
+  "environment_id": "env-a27d3483-e0d2-445f-9993-e61fffd04683",
+  "before": {
+    "id": "env-a27d3483-e0d2-445f-9993-e61fffd04683",
+    "name": "production",
+    "status": "running",
+    "currentDeploymentId": "depl-a3520bf3-045b-49e3-8fac-8bc491150648"
+  },
+  "after": {
+    "id": "env-a27d3483-e0d2-445f-9993-e61fffd04683",
+    "name": "production",
+    "status": "running",
+    "currentDeploymentId": "depl-a3520bf3-045b-49e3-8fac-8bc491150648"
+  },
+  "targets": {
+    "submissions.page_url": {
+      "command": {
+        "id": "comm-a352c0d7-5ddd-4bea-9bf5-3a920d75c358",
+        "status": "command.success",
+        "exitCode": 0,
+        "startedAt": "2026-11-27T05:42:59.000000Z",
+        "finishedAt": "2026-11-27T05:43:01.000000Z",
+        "environment": {
+          "id": "env-a27d3483-e0d2-445f-9993-e61fffd04683"
+        }
+      },
+      "column": {
+        "column": "page_url",
+        "attributes": {
+          "0": "varchar",
+          "3": "nullable",
+          "4": "utf8mb4_unicode_ci"
+        },
+        "default": null,
+        "type": "varchar(255)"
+      },
+      "table_collation": "utf8mb4_unicode_ci",
+      "receipt_sha256": "deda86f10c75e8c27992e85ce9b228d4d98f7b9a15b26b3796dcf3c6cdec8aa7",
+      "received_output_bytes": 1881
+    },
+    "nfl_games.game_time": {
+      "command": {
+        "id": "comm-a352c0d6-dc07-4982-b4f7-d8731c13db3e",
+        "status": "command.success",
+        "exitCode": 0,
+        "startedAt": "2026-11-27T05:42:59.000000Z",
+        "finishedAt": "2026-11-27T05:43:00.000000Z",
+        "environment": {
+          "id": "env-a27d3483-e0d2-445f-9993-e61fffd04683"
+        }
+      },
+      "column": {
+        "column": "game_time",
+        "attributes": [
+          "time"
+        ],
+        "default": null,
+        "type": "time"
+      },
+      "table_collation": "utf8mb4_unicode_ci",
+      "receipt_sha256": "6e9c0901ce7cd4e5db22490b4a33dc587b38e8340f139bd0d328fe118e3d7636",
+      "received_output_bytes": 7767
+    }
+  },
+  "local_framework_source_sha256": {
+    "vendor/laravel/framework/src/Illuminate/Database/Console/TableCommand.php": "9a66736d07fd372e18fff031df099d53e6fd0469634be21d137ca05cde6d67ac",
+    "vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php": "758bed354739cc8cb4fcc80b18302d1131d7edb6902ad18a32e45b609a806556",
+    "vendor/laravel/framework/src/Illuminate/Database/Schema/Grammars/MySqlGrammar.php": "1869f1075d11d2e8381eb775f20d1e144ca62d17d36d5e635a970f5e0cee791c"
+  },
+  "production_mutated": false
+}

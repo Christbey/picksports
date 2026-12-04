@@ -1,0 +1,953 @@
+{
+  "audited_at": "2026-09-19T11:32:51-05:00",
+  "read_only": true,
+  "failures": [],
+  "affiliations": {
+    "2021": {
+      "total": 817,
+      "fbs": 130,
+      "non_fbs": 687,
+      "sources": {
+        "cfbd_fbs_membership": 817
+      },
+      "fbs_conferences": {
+        "SEC": 14,
+        "Conference USA": 14,
+        "Sun Belt": 10,
+        "Pac-12": 12,
+        "Mountain West": 12,
+        "FBS Independents": 7,
+        "ACC": 14,
+        "American Athletic": 11,
+        "Big 12": 10,
+        "Big Ten": 14,
+        "Mid-American": 12
+      }
+    },
+    "2022": {
+      "total": 817,
+      "fbs": 131,
+      "non_fbs": 686,
+      "sources": {
+        "cfbd_fbs_membership": 817
+      },
+      "fbs_conferences": {
+        "SEC": 14,
+        "Conference USA": 11,
+        "Sun Belt": 14,
+        "Pac-12": 12,
+        "Mountain West": 12,
+        "FBS Independents": 7,
+        "ACC": 14,
+        "American Athletic": 11,
+        "Big 12": 10,
+        "Big Ten": 14,
+        "Mid-American": 12
+      }
+    },
+    "2023": {
+      "total": 817,
+      "fbs": 133,
+      "non_fbs": 684,
+      "sources": {
+        "cfbd_fbs_membership": 817
+      },
+      "fbs_conferences": {
+        "SEC": 14,
+        "American Athletic": 14,
+        "Sun Belt": 14,
+        "Pac-12": 12,
+        "Mountain West": 12,
+        "FBS Independents": 4,
+        "ACC": 14,
+        "Conference USA": 9,
+        "Big 12": 14,
+        "Big Ten": 14,
+        "Mid-American": 12
+      }
+    },
+    "2024": {
+      "total": 817,
+      "fbs": 134,
+      "non_fbs": 683,
+      "sources": {
+        "cfbd_fbs_membership": 817
+      },
+      "fbs_conferences": {
+        "SEC": 16,
+        "American Athletic": 14,
+        "Sun Belt": 14,
+        "Big 12": 16,
+        "Mountain West": 12,
+        "ACC": 17,
+        "Big Ten": 18,
+        "FBS Independents": 3,
+        "Conference USA": 10,
+        "Mid-American": 12,
+        "Pac-12": 2
+      }
+    },
+    "2025": {
+      "total": 817,
+      "fbs": 136,
+      "non_fbs": 681,
+      "sources": {
+        "cfbd_fbs_membership": 817
+      },
+      "fbs_conferences": {
+        "SEC": 16,
+        "American Athletic": 14,
+        "Sun Belt": 14,
+        "Big 12": 16,
+        "Mountain West": 12,
+        "ACC": 17,
+        "Big Ten": 18,
+        "FBS Independents": 2,
+        "Conference USA": 12,
+        "Mid-American": 13,
+        "Pac-12": 2
+      }
+    },
+    "2026": {
+      "total": 817,
+      "fbs": 138,
+      "non_fbs": 679,
+      "sources": {
+        "cfbd_fbs_membership": 817
+      },
+      "fbs_conferences": {
+        "SEC": 16,
+        "American Athletic": 14,
+        "Sun Belt": 14,
+        "Big 12": 16,
+        "Mid-American": 13,
+        "Pac-12": 8,
+        "Mountain West": 10,
+        "ACC": 17,
+        "Big Ten": 18,
+        "FBS Independents": 2,
+        "Conference USA": 10
+      }
+    }
+  },
+  "elo": {
+    "active_rows": 8004,
+    "archived_rows": 6892,
+    "active_models": {
+      "cfb-elo-2.0.1": 8004
+    },
+    "active_seasons": {
+      "2021": 1540,
+      "2022": 1552,
+      "2023": 1584,
+      "2024": 1596,
+      "2025": 1526,
+      "2026": 206
+    },
+    "active_initializations": 801,
+    "rebuilds": [
+      {
+        "id": 1,
+        "model_version": "cfb-elo-2.0.0",
+        "status": "candidate",
+        "input_digest": "c7adbdfd4563ab8c4ce19dbd9e9ede24552ff465f476b0e554b778eac1d73c9a",
+        "updated_at": "2026-09-19 11:20:28"
+      },
+      {
+        "id": 2,
+        "model_version": "cfb-elo-2.0.1",
+        "status": "active",
+        "input_digest": "1b3978faa9d2411c329df4841a54d5f456e6b3ef8a5362202bcfcef1a8b1d8db",
+        "updated_at": "2026-09-19 11:28:57"
+      }
+    ],
+    "eligible_final_games": 4002,
+    "excluded_non_fbs_final_games": 978,
+    "active_source_assertion": "passed_independent_checks"
+  },
+  "approved_releases": [
+    {
+      "semantic_version": "1.3.0",
+      "approved_at": "2026-09-19T01:47:39.000000Z"
+    }
+  ],
+  "saturday": {
+    "games": 71,
+    "statuses": {
+      "STATUS_END_PERIOD": 1,
+      "STATUS_IN_PROGRESS": 10,
+      "STATUS_SCHEDULED": 60
+    },
+    "releases": {
+      "1.3.0": 71
+    },
+    "eligible_spreads": [
+      {
+        "game_id": 208,
+        "home": "Alabama",
+        "away": "Florida State",
+        "kickoff": "2026-09-19T14:30:00-05:00",
+        "release": "1.3.0",
+        "generated_at": "2026-09-19T10:46:14-05:00",
+        "best": {
+          "type": "spread",
+          "label": "Bet FSU +19.5 to cover",
+          "side": "away",
+          "edge": 3,
+          "market_line": 19.5,
+          "model_line": 16.5,
+          "market_home_line": -19.5,
+          "model_home_line": -16.5,
+          "grade": "Playable",
+          "risk_level": "low",
+          "is_key_edge": false,
+          "stats_supported": true,
+          "reason": "Model: ALA -16.5; market: ALA -19.5. FSU has a 3.0-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+          "risk_flags": [],
+          "statistical_support": {
+            "supported": true,
+            "model_inputs_qualified": true,
+            "support_path": "early_season_prior_and_fpi",
+            "early_season_support": {
+              "eligible": true,
+              "path": "early_season_prior_and_fpi",
+              "current_games": {
+                "home": 2,
+                "away": 2
+              },
+              "prior_games": {
+                "home": 13,
+                "away": 12
+              },
+              "minimum_prior_games": 8,
+              "risk_flags": []
+            },
+            "home_sample_games": 2,
+            "away_sample_games": 2,
+            "minimum_sample_games": 6,
+            "metric_reliability": 0.333,
+            "minimum_metric_reliability": 0.75,
+            "home_record_season": 2026,
+            "away_record_season": 2026,
+            "risk_flags": []
+          },
+          "market_evidence": {
+            "source": "market_quotes_consensus",
+            "captured_at": "2026-09-19T08:46:20-05:00",
+            "observed_at": "2026-09-19T08:46:20-05:00",
+            "book_count": 1,
+            "bookmaker_home_line_range": 0
+          }
+        }
+      },
+      {
+        "game_id": 209,
+        "home": "Texas A&M",
+        "away": "Kentucky",
+        "kickoff": "2026-09-19T14:30:00-05:00",
+        "release": "1.3.0",
+        "generated_at": "2026-09-19T10:46:14-05:00",
+        "best": {
+          "type": "spread",
+          "label": "Bet TA&M -16.5 to cover",
+          "side": "home",
+          "edge": 3.8,
+          "market_line": -16.5,
+          "model_line": -20.3,
+          "market_home_line": -16.5,
+          "model_home_line": -20.3,
+          "grade": "Playable",
+          "risk_level": "low",
+          "is_key_edge": false,
+          "stats_supported": true,
+          "reason": "Model: TA&M -20.3; market: TA&M -16.5. TA&M has a 3.8-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+          "risk_flags": [],
+          "statistical_support": {
+            "supported": true,
+            "model_inputs_qualified": true,
+            "support_path": "early_season_prior_and_fpi",
+            "early_season_support": {
+              "eligible": true,
+              "path": "early_season_prior_and_fpi",
+              "current_games": {
+                "home": 2,
+                "away": 2
+              },
+              "prior_games": {
+                "home": 12,
+                "away": 12
+              },
+              "minimum_prior_games": 8,
+              "risk_flags": []
+            },
+            "home_sample_games": 2,
+            "away_sample_games": 2,
+            "minimum_sample_games": 6,
+            "metric_reliability": 0.333,
+            "minimum_metric_reliability": 0.75,
+            "home_record_season": 2026,
+            "away_record_season": 2026,
+            "risk_flags": []
+          },
+          "market_evidence": {
+            "source": "market_quotes_consensus",
+            "captured_at": "2026-09-19T08:15:11-05:00",
+            "observed_at": "2026-09-19T08:15:11-05:00",
+            "book_count": 1,
+            "bookmaker_home_line_range": 0
+          }
+        }
+      },
+      {
+        "game_id": 211,
+        "home": "Utah",
+        "away": "Utah State",
+        "kickoff": "2026-09-19T14:30:00-05:00",
+        "release": "1.3.0",
+        "generated_at": "2026-09-19T10:46:15-05:00",
+        "best": {
+          "type": "spread",
+          "label": "Bet USU +27.5 to cover",
+          "side": "away",
+          "edge": 4,
+          "market_line": 27.5,
+          "model_line": 23.5,
+          "market_home_line": -27.5,
+          "model_home_line": -23.5,
+          "grade": "Playable",
+          "risk_level": "low",
+          "is_key_edge": false,
+          "stats_supported": true,
+          "reason": "Model: UTAH -23.5; market: UTAH -27.5. USU has a 4.0-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+          "risk_flags": [],
+          "statistical_support": {
+            "supported": true,
+            "model_inputs_qualified": true,
+            "support_path": "early_season_prior_and_fpi",
+            "early_season_support": {
+              "eligible": true,
+              "path": "early_season_prior_and_fpi",
+              "current_games": {
+                "home": 2,
+                "away": 2
+              },
+              "prior_games": {
+                "home": 12,
+                "away": 12
+              },
+              "minimum_prior_games": 8,
+              "risk_flags": []
+            },
+            "home_sample_games": 2,
+            "away_sample_games": 2,
+            "minimum_sample_games": 6,
+            "metric_reliability": 0.333,
+            "minimum_metric_reliability": 0.75,
+            "home_record_season": 2026,
+            "away_record_season": 2026,
+            "risk_flags": []
+          },
+          "market_evidence": {
+            "source": "market_quotes_consensus",
+            "captured_at": "2026-09-19T08:46:21-05:00",
+            "observed_at": "2026-09-19T08:46:21-05:00",
+            "book_count": 1,
+            "bookmaker_home_line_range": 0
+          }
+        }
+      },
+      {
+        "game_id": 219,
+        "home": "Indiana",
+        "away": "Western Kentucky",
+        "kickoff": "2026-09-19T15:00:00-05:00",
+        "release": "1.3.0",
+        "generated_at": "2026-09-19T10:46:17-05:00",
+        "best": {
+          "type": "spread",
+          "label": "Bet WKU +44.5 to cover",
+          "side": "away",
+          "edge": 4.3,
+          "market_line": 44.5,
+          "model_line": 40.2,
+          "market_home_line": -44.5,
+          "model_home_line": -40.2,
+          "grade": "Playable",
+          "risk_level": "low",
+          "is_key_edge": false,
+          "stats_supported": true,
+          "reason": "Model: IU -40.2; market: IU -44.5. WKU has a 4.3-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+          "risk_flags": [],
+          "statistical_support": {
+            "supported": true,
+            "model_inputs_qualified": true,
+            "support_path": "early_season_prior_and_fpi",
+            "early_season_support": {
+              "eligible": true,
+              "path": "early_season_prior_and_fpi",
+              "current_games": {
+                "home": 2,
+                "away": 2
+              },
+              "prior_games": {
+                "home": 13,
+                "away": 12
+              },
+              "minimum_prior_games": 8,
+              "risk_flags": []
+            },
+            "home_sample_games": 2,
+            "away_sample_games": 2,
+            "minimum_sample_games": 6,
+            "metric_reliability": 0.333,
+            "minimum_metric_reliability": 0.75,
+            "home_record_season": 2026,
+            "away_record_season": 2026,
+            "risk_flags": []
+          },
+          "market_evidence": {
+            "source": "market_quotes_consensus",
+            "captured_at": "2026-09-19T08:15:13-05:00",
+            "observed_at": "2026-09-19T08:15:13-05:00",
+            "book_count": 1,
+            "bookmaker_home_line_range": 0
+          }
+        }
+      },
+      {
+        "game_id": 226,
+        "home": "Florida Atlantic",
+        "away": "Florida International",
+        "kickoff": "2026-09-19T17:00:00-05:00",
+        "release": "1.3.0",
+        "generated_at": "2026-09-19T10:46:18-05:00",
+        "best": {
+          "type": "spread",
+          "label": "Bet FIU +6.5 to cover",
+          "side": "away",
+          "edge": 6.4,
+          "market_line": 6.5,
+          "model_line": 0.1,
+          "market_home_line": -6.5,
+          "model_home_line": -0.1,
+          "grade": "Playable",
+          "risk_level": "low",
+          "is_key_edge": false,
+          "stats_supported": true,
+          "reason": "Model: FAU2226 -0.1; market: FAU2226 -6.5. FIU has a 6.4-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+          "risk_flags": [],
+          "statistical_support": {
+            "supported": true,
+            "model_inputs_qualified": true,
+            "support_path": "early_season_prior_and_fpi",
+            "early_season_support": {
+              "eligible": true,
+              "path": "early_season_prior_and_fpi",
+              "current_games": {
+                "home": 2,
+                "away": 2
+              },
+              "prior_games": {
+                "home": 12,
+                "away": 12
+              },
+              "minimum_prior_games": 8,
+              "risk_flags": []
+            },
+            "home_sample_games": 2,
+            "away_sample_games": 2,
+            "minimum_sample_games": 6,
+            "metric_reliability": 0.333,
+            "minimum_metric_reliability": 0.75,
+            "home_record_season": 2026,
+            "away_record_season": 2026,
+            "risk_flags": []
+          },
+          "market_evidence": {
+            "source": "market_quotes_consensus",
+            "captured_at": "2026-09-19T08:15:14-05:00",
+            "observed_at": "2026-09-19T08:15:14-05:00",
+            "book_count": 1,
+            "bookmaker_home_line_range": 0
+          }
+        }
+      },
+      {
+        "game_id": 234,
+        "home": "Rice",
+        "away": "Western Michigan",
+        "kickoff": "2026-09-19T18:00:00-05:00",
+        "release": "1.3.0",
+        "generated_at": "2026-09-19T10:46:20-05:00",
+        "best": {
+          "type": "spread",
+          "label": "Bet WMU -8.5 to cover",
+          "side": "away",
+          "edge": 4.7,
+          "market_line": -8.5,
+          "model_line": -13.2,
+          "market_home_line": 8.5,
+          "model_home_line": 13.2,
+          "grade": "Playable",
+          "risk_level": "low",
+          "is_key_edge": false,
+          "stats_supported": true,
+          "reason": "Model: RICE +13.2; market: RICE +8.5. WMU has a 4.7-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+          "risk_flags": [],
+          "statistical_support": {
+            "supported": true,
+            "model_inputs_qualified": true,
+            "support_path": "early_season_prior_and_fpi",
+            "early_season_support": {
+              "eligible": true,
+              "path": "early_season_prior_and_fpi",
+              "current_games": {
+                "home": 2,
+                "away": 2
+              },
+              "prior_games": {
+                "home": 12,
+                "away": 13
+              },
+              "minimum_prior_games": 8,
+              "risk_flags": []
+            },
+            "home_sample_games": 2,
+            "away_sample_games": 2,
+            "minimum_sample_games": 6,
+            "metric_reliability": 0.333,
+            "minimum_metric_reliability": 0.75,
+            "home_record_season": 2026,
+            "away_record_season": 2026,
+            "risk_flags": []
+          },
+          "market_evidence": {
+            "source": "market_quotes_consensus",
+            "captured_at": "2026-09-19T08:15:17-05:00",
+            "observed_at": "2026-09-19T08:15:17-05:00",
+            "book_count": 1,
+            "bookmaker_home_line_range": 0
+          }
+        }
+      },
+      {
+        "game_id": 236,
+        "home": "Middle Tennessee",
+        "away": "Nevada",
+        "kickoff": "2026-09-19T18:00:00-05:00",
+        "release": "1.3.0",
+        "generated_at": "2026-09-19T10:46:20-05:00",
+        "best": {
+          "type": "spread",
+          "label": "Bet NEV -3.5 to cover",
+          "side": "away",
+          "edge": 3.7,
+          "market_line": -3.5,
+          "model_line": -7.2,
+          "market_home_line": 3.5,
+          "model_home_line": 7.2,
+          "grade": "Playable",
+          "risk_level": "low",
+          "is_key_edge": false,
+          "stats_supported": true,
+          "reason": "Model: MTSU +7.2; market: MTSU +3.5. NEV has a 3.7-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+          "risk_flags": [],
+          "statistical_support": {
+            "supported": true,
+            "model_inputs_qualified": true,
+            "support_path": "early_season_prior_and_fpi",
+            "early_season_support": {
+              "eligible": true,
+              "path": "early_season_prior_and_fpi",
+              "current_games": {
+                "home": 2,
+                "away": 2
+              },
+              "prior_games": {
+                "home": 12,
+                "away": 12
+              },
+              "minimum_prior_games": 8,
+              "risk_flags": []
+            },
+            "home_sample_games": 2,
+            "away_sample_games": 2,
+            "minimum_sample_games": 6,
+            "metric_reliability": 0.333,
+            "minimum_metric_reliability": 0.75,
+            "home_record_season": 2026,
+            "away_record_season": 2026,
+            "risk_flags": []
+          },
+          "market_evidence": {
+            "source": "market_quotes_consensus",
+            "captured_at": "2026-09-19T08:15:16-05:00",
+            "observed_at": "2026-09-19T08:15:16-05:00",
+            "book_count": 1,
+            "bookmaker_home_line_range": 0
+          }
+        }
+      },
+      {
+        "game_id": 245,
+        "home": "Northwestern",
+        "away": "Colorado",
+        "kickoff": "2026-09-19T18:30:00-05:00",
+        "release": "1.3.0",
+        "generated_at": "2026-09-19T10:46:23-05:00",
+        "best": {
+          "type": "spread",
+          "label": "Bet COLO +3.5 to cover",
+          "side": "away",
+          "edge": 3.6,
+          "market_line": 3.5,
+          "model_line": -0.1,
+          "market_home_line": -3.5,
+          "model_home_line": 0.1,
+          "grade": "Playable",
+          "risk_level": "low",
+          "is_key_edge": false,
+          "stats_supported": true,
+          "reason": "Model: NU +0.1; market: NU -3.5. COLO has a 3.6-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+          "risk_flags": [],
+          "statistical_support": {
+            "supported": true,
+            "model_inputs_qualified": true,
+            "support_path": "early_season_prior_and_fpi",
+            "early_season_support": {
+              "eligible": true,
+              "path": "early_season_prior_and_fpi",
+              "current_games": {
+                "home": 1,
+                "away": 2
+              },
+              "prior_games": {
+                "home": 12,
+                "away": 12
+              },
+              "minimum_prior_games": 8,
+              "risk_flags": []
+            },
+            "home_sample_games": 1,
+            "away_sample_games": 2,
+            "minimum_sample_games": 6,
+            "metric_reliability": 0.167,
+            "minimum_metric_reliability": 0.75,
+            "home_record_season": 2026,
+            "away_record_season": 2026,
+            "risk_flags": []
+          },
+          "market_evidence": {
+            "source": "market_quotes_consensus",
+            "captured_at": "2026-09-19T08:15:18-05:00",
+            "observed_at": "2026-09-19T08:15:18-05:00",
+            "book_count": 1,
+            "bookmaker_home_line_range": 0
+          }
+        }
+      },
+      {
+        "game_id": 248,
+        "home": "Notre Dame",
+        "away": "Michigan State",
+        "kickoff": "2026-09-19T18:30:00-05:00",
+        "release": "1.3.0",
+        "generated_at": "2026-09-19T10:46:23-05:00",
+        "best": {
+          "type": "spread",
+          "label": "Bet MSU +28.5 to cover",
+          "side": "away",
+          "edge": 3.7,
+          "market_line": 28.5,
+          "model_line": 24.8,
+          "market_home_line": -28.5,
+          "model_home_line": -24.8,
+          "grade": "Playable",
+          "risk_level": "low",
+          "is_key_edge": false,
+          "stats_supported": true,
+          "reason": "Model: ND -24.8; market: ND -28.5. MSU has a 3.7-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+          "risk_flags": [],
+          "statistical_support": {
+            "supported": true,
+            "model_inputs_qualified": true,
+            "support_path": "early_season_prior_and_fpi",
+            "early_season_support": {
+              "eligible": true,
+              "path": "early_season_prior_and_fpi",
+              "current_games": {
+                "home": 2,
+                "away": 2
+              },
+              "prior_games": {
+                "home": 12,
+                "away": 12
+              },
+              "minimum_prior_games": 8,
+              "risk_flags": []
+            },
+            "home_sample_games": 2,
+            "away_sample_games": 2,
+            "minimum_sample_games": 6,
+            "metric_reliability": 0.333,
+            "minimum_metric_reliability": 0.75,
+            "home_record_season": 2026,
+            "away_record_season": 2026,
+            "risk_flags": []
+          },
+          "market_evidence": {
+            "source": "market_quotes_consensus",
+            "captured_at": "2026-09-19T08:46:25-05:00",
+            "observed_at": "2026-09-19T08:46:25-05:00",
+            "book_count": 1,
+            "bookmaker_home_line_range": 0
+          }
+        }
+      },
+      {
+        "game_id": 249,
+        "home": "Tennessee",
+        "away": "Kennesaw State",
+        "kickoff": "2026-09-19T18:45:00-05:00",
+        "release": "1.3.0",
+        "generated_at": "2026-09-19T10:46:24-05:00",
+        "best": {
+          "type": "spread",
+          "label": "Bet KENN +35.5 to cover",
+          "side": "away",
+          "edge": 7.3,
+          "market_line": 35.5,
+          "model_line": 28.2,
+          "market_home_line": -35.5,
+          "model_home_line": -28.2,
+          "grade": "Key",
+          "risk_level": "low",
+          "is_key_edge": true,
+          "stats_supported": true,
+          "reason": "Model: TENN -28.2; market: TENN -35.5. KENN has a 7.3-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+          "risk_flags": [],
+          "statistical_support": {
+            "supported": true,
+            "model_inputs_qualified": true,
+            "support_path": "early_season_prior_and_fpi",
+            "early_season_support": {
+              "eligible": true,
+              "path": "early_season_prior_and_fpi",
+              "current_games": {
+                "home": 2,
+                "away": 2
+              },
+              "prior_games": {
+                "home": 12,
+                "away": 13
+              },
+              "minimum_prior_games": 8,
+              "risk_flags": []
+            },
+            "home_sample_games": 2,
+            "away_sample_games": 2,
+            "minimum_sample_games": 6,
+            "metric_reliability": 0.333,
+            "minimum_metric_reliability": 0.75,
+            "home_record_season": 2026,
+            "away_record_season": 2026,
+            "risk_flags": []
+          },
+          "market_evidence": {
+            "source": "market_quotes_consensus",
+            "captured_at": "2026-09-19T08:15:19-05:00",
+            "observed_at": "2026-09-19T08:15:19-05:00",
+            "book_count": 1,
+            "bookmaker_home_line_range": 0
+          }
+        }
+      },
+      {
+        "game_id": 250,
+        "home": "Texas",
+        "away": "UTSA",
+        "kickoff": "2026-09-19T19:00:00-05:00",
+        "release": "1.3.0",
+        "generated_at": "2026-09-19T10:46:24-05:00",
+        "best": {
+          "type": "spread",
+          "label": "Bet TEX -29.5 to cover",
+          "side": "home",
+          "edge": 3.1,
+          "market_line": -29.5,
+          "model_line": -32.6,
+          "market_home_line": -29.5,
+          "model_home_line": -32.6,
+          "grade": "Playable",
+          "risk_level": "low",
+          "is_key_edge": false,
+          "stats_supported": true,
+          "reason": "Model: TEX -32.6; market: TEX -29.5. TEX has a 3.1-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+          "risk_flags": [],
+          "statistical_support": {
+            "supported": true,
+            "model_inputs_qualified": true,
+            "support_path": "early_season_prior_and_fpi",
+            "early_season_support": {
+              "eligible": true,
+              "path": "early_season_prior_and_fpi",
+              "current_games": {
+                "home": 2,
+                "away": 2
+              },
+              "prior_games": {
+                "home": 12,
+                "away": 12
+              },
+              "minimum_prior_games": 8,
+              "risk_flags": []
+            },
+            "home_sample_games": 2,
+            "away_sample_games": 2,
+            "minimum_sample_games": 6,
+            "metric_reliability": 0.333,
+            "minimum_metric_reliability": 0.75,
+            "home_record_season": 2026,
+            "away_record_season": 2026,
+            "risk_flags": []
+          },
+          "market_evidence": {
+            "source": "market_quotes_consensus",
+            "captured_at": "2026-09-19T08:46:26-05:00",
+            "observed_at": "2026-09-19T08:46:26-05:00",
+            "book_count": 1,
+            "bookmaker_home_line_range": 0
+          }
+        }
+      },
+      {
+        "game_id": 256,
+        "home": "Arizona",
+        "away": "Northern Illinois",
+        "kickoff": "2026-09-19T21:30:00-05:00",
+        "release": "1.3.0",
+        "generated_at": "2026-09-19T10:46:25-05:00",
+        "best": {
+          "type": "spread",
+          "label": "Bet NIU +33.5 to cover",
+          "side": "away",
+          "edge": 9.3,
+          "market_line": 33.5,
+          "model_line": 24.2,
+          "market_home_line": -33.5,
+          "model_home_line": -24.2,
+          "grade": "Key",
+          "risk_level": "low",
+          "is_key_edge": true,
+          "stats_supported": true,
+          "reason": "Model: ARIZ -24.2; market: ARIZ -33.5. NIU has a 9.3-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+          "risk_flags": [],
+          "statistical_support": {
+            "supported": true,
+            "model_inputs_qualified": true,
+            "support_path": "early_season_prior_and_fpi",
+            "early_season_support": {
+              "eligible": true,
+              "path": "early_season_prior_and_fpi",
+              "current_games": {
+                "home": 2,
+                "away": 2
+              },
+              "prior_games": {
+                "home": 12,
+                "away": 12
+              },
+              "minimum_prior_games": 8,
+              "risk_flags": []
+            },
+            "home_sample_games": 2,
+            "away_sample_games": 2,
+            "minimum_sample_games": 6,
+            "metric_reliability": 0.333,
+            "minimum_metric_reliability": 0.75,
+            "home_record_season": 2026,
+            "away_record_season": 2026,
+            "risk_flags": []
+          },
+          "market_evidence": {
+            "source": "market_quotes_consensus",
+            "captured_at": "2026-09-19T08:15:21-05:00",
+            "observed_at": "2026-09-19T08:15:21-05:00",
+            "book_count": 1,
+            "bookmaker_home_line_range": 0
+          }
+        }
+      },
+      {
+        "game_id": 258,
+        "home": "UCLA",
+        "away": "Purdue",
+        "kickoff": "2026-09-19T22:00:00-05:00",
+        "release": "1.3.0",
+        "generated_at": "2026-09-19T10:46:26-05:00",
+        "best": {
+          "type": "spread",
+          "label": "Bet PUR +14 to cover",
+          "side": "away",
+          "edge": 5.2,
+          "market_line": 14,
+          "model_line": 8.8,
+          "market_home_line": -14,
+          "model_home_line": -8.8,
+          "grade": "Playable",
+          "risk_level": "low",
+          "is_key_edge": false,
+          "stats_supported": true,
+          "reason": "Model: UCLA -8.8; market: UCLA -14. PUR has a 5.2-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+          "risk_flags": [],
+          "statistical_support": {
+            "supported": true,
+            "model_inputs_qualified": true,
+            "support_path": "early_season_prior_and_fpi",
+            "early_season_support": {
+              "eligible": true,
+              "path": "early_season_prior_and_fpi",
+              "current_games": {
+                "home": 2,
+                "away": 2
+              },
+              "prior_games": {
+                "home": 12,
+                "away": 12
+              },
+              "minimum_prior_games": 8,
+              "risk_flags": []
+            },
+            "home_sample_games": 2,
+            "away_sample_games": 2,
+            "minimum_sample_games": 6,
+            "metric_reliability": 0.333,
+            "minimum_metric_reliability": 0.75,
+            "home_record_season": 2026,
+            "away_record_season": 2026,
+            "risk_flags": []
+          },
+          "market_evidence": {
+            "source": "market_quotes_consensus",
+            "captured_at": "2026-09-19T08:15:22-05:00",
+            "observed_at": "2026-09-19T08:15:22-05:00",
+            "book_count": 1,
+            "bookmaker_home_line_range": 0
+          }
+        }
+      }
+    ],
+    "assessment_counts": {
+      "unavailable_or_not_pregame": 12,
+      "underdog_cover": 14,
+      "favorite_cover": 10,
+      "insufficient_evidence": 35
+    },
+    "missing_predictions": [],
+    "generated_at_min": "2026-09-18T21:06:26-05:00",
+    "generated_at_max": "2026-09-19T10:46:26-05:00",
+    "eligible_spread_count": 13
+  },
+  "memory_peak_mb": 76,
+  "integrity_passed": true
+}

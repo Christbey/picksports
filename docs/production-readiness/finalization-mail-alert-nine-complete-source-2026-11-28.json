@@ -1,0 +1,80 @@
+{
+  "generated_at_utc": "2026-11-28T02:14:33.921779+00:00",
+  "files": 9,
+  "lines": 871,
+  "scope": "Complete manual source reads only. No send, bootstrap, database, test, network or code change.",
+  "rows": [
+    {
+      "path": "app/Events/GameFinalized.php",
+      "sha256": "86ea73739efee3ec93290008dfda5580fd692a3932c2e92017f0f29835a4eaa2",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 18,
+      "notes": "Entire immutable scalar event payload read; event does not itself prove final status or perform grading."
+    },
+    {
+      "path": "app/Listeners/TriggerGameFinalizationGrading.php",
+      "sha256": "dc1a86dd76dc33dce3e66b334bc50411e330f35042ba97f0fe5b0a7edbce3097",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 88,
+      "notes": "Entire queued unique listener read: sport/game uniqueness86400, overlap lock180, sport-specific prediction and supported prop graders, canonical feature toggle plus resolver/model-class binding, WCBB-specific evaluation. Sequential grader calls can partially complete before later failure; no cross-grader transaction promised. Actual retry/regrading idempotency requires owning-action controls."
+    },
+    {
+      "path": "app/Mail/AdminDailyEmailReportMail.php",
+      "sha256": "d455321e82599088035b8ddc17dd55e602922678d7985d597b006d203934878c",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 39,
+      "notes": "Entire mailable read: report date fallback subject, Markdown report and healthcheck URL. No actual send/provider execution or template rendering performed."
+    },
+    {
+      "path": "app/Mail/DailyPredictionsDigestMail.php",
+      "sha256": "b9a471b040f83fe6ccaa2f0bf14bd69ebe4918e37863cbdff79ba4f1818d6bf1",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 57,
+      "notes": "Entire mailable read: first supplied prediction drives subject; supplied user/summary/predictions/props go to Markdown dashboard view. Queueable trait does not itself establish a queued send or entitlement refresh; upstream delivery remains separate."
+    },
+    {
+      "path": "app/Notifications/BettingValueAlertChannelResolver.php",
+      "sha256": "a3ac5eae71f54c30ea10a52646be4c74996132986a8cf6e788b05d4f08bef281",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 36,
+      "notes": "Entire preference channel resolver read: email feature flag+email preference, push selects database and WebPush, SMS selects Vonage, WhatsApp its custom channel. Preference selection is separate from dispatch-time entitlement/eligibility recheck."
+    },
+    {
+      "path": "app/Notifications/Channels/WebPushChannel.php",
+      "sha256": "e181c86a7f538fa87a2729f415f3430122780ec053c00aa13a57c65cf51c9f19",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 34,
+      "notes": "Entire channel read: unsupported notifiable/notification/nonarray payload returns; service sent0 throws, any accepted subscription counts as success. Does not certify push provider transport or browser receipt."
+    },
+    {
+      "path": "app/Notifications/ValidationRegressionAlert.php",
+      "sha256": "5225630d1ea28c30c17e0c1c36f8a293204da42c0aeabd458a824b59579d9d46",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 61,
+      "notes": "Entire queued mail notification read: scope and AI-summary fallback, signed deltas, at most3 nonblank recommended actions, healthcheck validation-run link. Actual admin recipient selection and escaped template rendering are separate boundaries."
+    },
+    {
+      "path": "app/Notifications/BettingValueAlert.php",
+      "sha256": "f0f6ef8be0a1d0a6fdf0c270cdeadc6021f05e5914d77742c5056365084cde03",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 194,
+      "notes": "Entire queued betting alert read: canonical source and current playable decision re-resolution, legacy source/start/36h source-observed quote gate, current recipient+template+eligibility reload, suppression delivery identity, channel delegation. No notification sent. Canonical freshness depends on recommendation service; legacy selection currency/quote correspondence requires producer controls, not assumed solely from this file."
+    },
+    {
+      "path": "app/Notifications/BettingValueAlertFormatter.php",
+      "sha256": "67c97e71a7222f4bc1fc1b4606f9be73ce76c39bb167b088ca13baad7ed5fb99",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 344,
+      "notes": "Entire formatter read: typed delivery context/sport binding; mail/database/WhatsApp/Vonage/WebPush shapes; selection market/price/bookmaker/source-clock display; incompatible EV/duplicate-percent templates bypassed; numeric confidence and kickoff fallbacks; sport/game URL. Source question: toArray missing selection confidence falls back to forecast confidence, whereas mail/template confidence labels it unavailable; supported nullable-selection consumer control pending before defect classification. No template render, message transmission, browser or provider execution."
+    }
+  ]
+}

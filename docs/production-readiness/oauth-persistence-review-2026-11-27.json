@@ -1,0 +1,46 @@
+{
+  "utc": "2026-11-27T14:24:06.295156+00:00",
+  "manifest_sha256": "f2f28aa3c380ac3ba58570e228689c83358b1d12f67a40f727c390e252118592",
+  "before": "Corrected full-row fixture before2:2 genuine failures,1 positive14assert1.59Pestseconds256M; cancelled creating/updating nevertheless authenticated",
+  "after": "Formatted exactsource focused3/23PASS1.64s; finalcompat14/107PASS1.83s256M (ownership/currentemail positive, existingOAuth/onboarding/serialization/impersonation)",
+  "repair": [
+    "Wrap identity lookup/provisioning/entitlement/account save in one outer transaction; existing inner provisioning savepoint retained",
+    "Current identity row locked; save must returntrue and actual primary identity/user/provider header must match",
+    "Authenticate/regenerate session only after successful transaction; validation refusal redirects login with generic oauth_error",
+    "Existing provider identity owner remains authoritative if provider email changes"
+  ],
+  "limitations": [
+    "Mocked Socialite provider response; no external OAuth/state transport/hardware/native concurrency certification",
+    "Does not repair provider ID validation/collation, simultaneous new-account unique races, connection reconfiguration, or token encryption at rest",
+    "Persisted identity header asserted; no full credential-attribute protection against arbitrary trusted model observers",
+    "Inherited transaction/session lifetime outside this handler and actual frontend error rendering require separate controls"
+  ],
+  "historical_errors": [
+    "First after had fresh-vs-partial model fixture comparison failure, correctedfixture only; retained after.log/firsttestepoch",
+    "First Pint invocation lacked TMPDIR and failed PHAR extraction; retry with explicit private TMPDIR passed; compat unformatted14/107 passed separately",
+    "Runner first refused absent synthetic .env.testing before PHP; comment-only environment asserted then added in owned COW"
+  ],
+  "evidence": {
+    "/private/tmp/picksports-oauth-boundary-co7731m1/OauthController.before.php": "d340ce08ea69e9e2baad5af267ea79a76bf6902dc690b46060005dcac51b819b",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/OauthController.repair.php": "e5a70c9d96b0f2f595035c8770b1a531a6584f68f399529071d3f13489d1eef3",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/after.json": "b92895f4aa8c8f6c370c0f0f8d4cc3a2dda9cf385e325671e14ea23488a7775b",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/after.log": "1189603f8288b087f879b257c00cdde2a6b82c66a86cb9c9ccf52ebf40a9f765",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/after2.json": "ff27f1e21b1a7882c9bc88041a0afd4a4501606cba71013024cf85634055a144",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/after2.log": "7f7151d553caeeb9100979467e6d1d6ddf4bb8d61b29f66845031621050c1ce4",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/before.json": "398e4746c54995d695ca59873ad36256fc523ca592cf8ca58481a906710fa847",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/before.log": "69c22e24fb0fcd3c1e3b73c220a0658ec8c0dbf1c9fc7360e826f87509ce91f2",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/before2.json": "b39e886a433be0a09850cade4498a44091c942e550cb040d177e67bed44f7ba4",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/before2.log": "599a0725b539e3544c99a1125555d0812a27c234cefe76c8d954328de19e26c2",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/compat.json": "b409dce9cccb901828d8f19ea13647438c61692519d20266989c346cbafb64cd",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/compat.log": "635f215f21085d621c351eb1fbf6d7b4928500b2f1ecb763e4773e001d71b877",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/compat2.json": "e4234533a21b00838cb13536e83a572366a8b3bd9c110b3a94647c3d75826b3d",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/compat2.log": "6a1467220932ff7e99464a15e4cf5feceacd428daf5e8dbe0e04ceb2132740be",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/manifest.json": "f2f28aa3c380ac3ba58570e228689c83358b1d12f67a40f727c390e252118592",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/pint.log": "871f1b1ad633222ec3043e487333f85304096f1f7eea08b1a5d0ffcc3b878bef",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/pint2.log": "4b7b0be671deed8bb171e7f5fb40c619579094ec954803fe0c7ce2e8cfeea291",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/state.json": "1053dca481e900a2235fbb80638ed11b6cbc80b578d3e8c752a0530d4dc7c54a",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/test-first-epoch.php": "ad5e12c12c7b3a52b29986ddf160a466f445b200875676cc3fdf05beaeae57ff"
+  },
+  "production_changed": false,
+  "shared_changed": false
+}

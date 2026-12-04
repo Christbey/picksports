@@ -1,0 +1,4054 @@
+{
+  "2021": {
+    "provider": 130,
+    "matched": 130,
+    "failures": [],
+    "teams": [
+      {
+        "cfbd_id": 2005,
+        "team_id": 300,
+        "school": "Air Force"
+      },
+      {
+        "cfbd_id": 2006,
+        "team_id": 301,
+        "school": "Akron"
+      },
+      {
+        "cfbd_id": 333,
+        "team_id": 217,
+        "school": "Alabama"
+      },
+      {
+        "cfbd_id": 2026,
+        "team_id": 313,
+        "school": "App State"
+      },
+      {
+        "cfbd_id": 12,
+        "team_id": 8,
+        "school": "Arizona"
+      },
+      {
+        "cfbd_id": 9,
+        "team_id": 6,
+        "school": "Arizona State"
+      },
+      {
+        "cfbd_id": 8,
+        "team_id": 5,
+        "school": "Arkansas"
+      },
+      {
+        "cfbd_id": 2032,
+        "team_id": 317,
+        "school": "Arkansas State"
+      },
+      {
+        "cfbd_id": 349,
+        "team_id": 225,
+        "school": "Army"
+      },
+      {
+        "cfbd_id": 2,
+        "team_id": 1,
+        "school": "Auburn"
+      },
+      {
+        "cfbd_id": 2050,
+        "team_id": 330,
+        "school": "Ball State"
+      },
+      {
+        "cfbd_id": 239,
+        "team_id": 157,
+        "school": "Baylor"
+      },
+      {
+        "cfbd_id": 68,
+        "team_id": 45,
+        "school": "Boise State"
+      },
+      {
+        "cfbd_id": 103,
+        "team_id": 67,
+        "school": "Boston College"
+      },
+      {
+        "cfbd_id": 189,
+        "team_id": 123,
+        "school": "Bowling Green"
+      },
+      {
+        "cfbd_id": 2084,
+        "team_id": 349,
+        "school": "Buffalo"
+      },
+      {
+        "cfbd_id": 252,
+        "team_id": 166,
+        "school": "BYU"
+      },
+      {
+        "cfbd_id": 25,
+        "team_id": 16,
+        "school": "California"
+      },
+      {
+        "cfbd_id": 2117,
+        "team_id": 372,
+        "school": "Central Michigan"
+      },
+      {
+        "cfbd_id": 2429,
+        "team_id": 537,
+        "school": "Charlotte"
+      },
+      {
+        "cfbd_id": 2132,
+        "team_id": 386,
+        "school": "Cincinnati"
+      },
+      {
+        "cfbd_id": 228,
+        "team_id": 150,
+        "school": "Clemson"
+      },
+      {
+        "cfbd_id": 324,
+        "team_id": 211,
+        "school": "Coastal Carolina"
+      },
+      {
+        "cfbd_id": 38,
+        "team_id": 23,
+        "school": "Colorado"
+      },
+      {
+        "cfbd_id": 36,
+        "team_id": 22,
+        "school": "Colorado State"
+      },
+      {
+        "cfbd_id": 150,
+        "team_id": 101,
+        "school": "Duke"
+      },
+      {
+        "cfbd_id": 151,
+        "team_id": 102,
+        "school": "East Carolina"
+      },
+      {
+        "cfbd_id": 2199,
+        "team_id": 419,
+        "school": "Eastern Michigan"
+      },
+      {
+        "cfbd_id": 57,
+        "team_id": 35,
+        "school": "Florida"
+      },
+      {
+        "cfbd_id": 2226,
+        "team_id": 435,
+        "school": "Florida Atlantic"
+      },
+      {
+        "cfbd_id": 2229,
+        "team_id": 436,
+        "school": "Florida International"
+      },
+      {
+        "cfbd_id": 52,
+        "team_id": 32,
+        "school": "Florida State"
+      },
+      {
+        "cfbd_id": 278,
+        "team_id": 187,
+        "school": "Fresno State"
+      },
+      {
+        "cfbd_id": 61,
+        "team_id": 39,
+        "school": "Georgia"
+      },
+      {
+        "cfbd_id": 290,
+        "team_id": 192,
+        "school": "Georgia Southern"
+      },
+      {
+        "cfbd_id": 2247,
+        "team_id": 447,
+        "school": "Georgia State"
+      },
+      {
+        "cfbd_id": 59,
+        "team_id": 37,
+        "school": "Georgia Tech"
+      },
+      {
+        "cfbd_id": 62,
+        "team_id": 40,
+        "school": "Hawai'i"
+      },
+      {
+        "cfbd_id": 248,
+        "team_id": 163,
+        "school": "Houston"
+      },
+      {
+        "cfbd_id": 356,
+        "team_id": 229,
+        "school": "Illinois"
+      },
+      {
+        "cfbd_id": 84,
+        "team_id": 55,
+        "school": "Indiana"
+      },
+      {
+        "cfbd_id": 2294,
+        "team_id": 470,
+        "school": "Iowa"
+      },
+      {
+        "cfbd_id": 66,
+        "team_id": 43,
+        "school": "Iowa State"
+      },
+      {
+        "cfbd_id": 2305,
+        "team_id": 475,
+        "school": "Kansas"
+      },
+      {
+        "cfbd_id": 2306,
+        "team_id": 476,
+        "school": "Kansas State"
+      },
+      {
+        "cfbd_id": 2309,
+        "team_id": 477,
+        "school": "Kent State"
+      },
+      {
+        "cfbd_id": 96,
+        "team_id": 62,
+        "school": "Kentucky"
+      },
+      {
+        "cfbd_id": 2335,
+        "team_id": 490,
+        "school": "Liberty"
+      },
+      {
+        "cfbd_id": 309,
+        "team_id": 203,
+        "school": "Louisiana"
+      },
+      {
+        "cfbd_id": 2348,
+        "team_id": 494,
+        "school": "Louisiana Tech"
+      },
+      {
+        "cfbd_id": 97,
+        "team_id": 63,
+        "school": "Louisville"
+      },
+      {
+        "cfbd_id": 99,
+        "team_id": 65,
+        "school": "LSU"
+      },
+      {
+        "cfbd_id": 276,
+        "team_id": 185,
+        "school": "Marshall"
+      },
+      {
+        "cfbd_id": 120,
+        "team_id": 78,
+        "school": "Maryland"
+      },
+      {
+        "cfbd_id": 113,
+        "team_id": 74,
+        "school": "Massachusetts"
+      },
+      {
+        "cfbd_id": 235,
+        "team_id": 153,
+        "school": "Memphis"
+      },
+      {
+        "cfbd_id": 2390,
+        "team_id": 514,
+        "school": "Miami"
+      },
+      {
+        "cfbd_id": 193,
+        "team_id": 126,
+        "school": "Miami (OH)"
+      },
+      {
+        "cfbd_id": 130,
+        "team_id": 86,
+        "school": "Michigan"
+      },
+      {
+        "cfbd_id": 127,
+        "team_id": 83,
+        "school": "Michigan State"
+      },
+      {
+        "cfbd_id": 2393,
+        "team_id": 516,
+        "school": "Middle Tennessee"
+      },
+      {
+        "cfbd_id": 135,
+        "team_id": 91,
+        "school": "Minnesota"
+      },
+      {
+        "cfbd_id": 344,
+        "team_id": 222,
+        "school": "Mississippi State"
+      },
+      {
+        "cfbd_id": 142,
+        "team_id": 94,
+        "school": "Missouri"
+      },
+      {
+        "cfbd_id": 2426,
+        "team_id": 535,
+        "school": "Navy"
+      },
+      {
+        "cfbd_id": 152,
+        "team_id": 103,
+        "school": "NC State"
+      },
+      {
+        "cfbd_id": 158,
+        "team_id": 107,
+        "school": "Nebraska"
+      },
+      {
+        "cfbd_id": 2440,
+        "team_id": 541,
+        "school": "Nevada"
+      },
+      {
+        "cfbd_id": 167,
+        "team_id": 114,
+        "school": "New Mexico"
+      },
+      {
+        "cfbd_id": 166,
+        "team_id": 113,
+        "school": "New Mexico State"
+      },
+      {
+        "cfbd_id": 153,
+        "team_id": 104,
+        "school": "North Carolina"
+      },
+      {
+        "cfbd_id": 2459,
+        "team_id": 551,
+        "school": "Northern Illinois"
+      },
+      {
+        "cfbd_id": 249,
+        "team_id": 164,
+        "school": "North Texas"
+      },
+      {
+        "cfbd_id": 77,
+        "team_id": 50,
+        "school": "Northwestern"
+      },
+      {
+        "cfbd_id": 87,
+        "team_id": 57,
+        "school": "Notre Dame"
+      },
+      {
+        "cfbd_id": 195,
+        "team_id": 128,
+        "school": "Ohio"
+      },
+      {
+        "cfbd_id": 194,
+        "team_id": 127,
+        "school": "Ohio State"
+      },
+      {
+        "cfbd_id": 201,
+        "team_id": 133,
+        "school": "Oklahoma"
+      },
+      {
+        "cfbd_id": 197,
+        "team_id": 130,
+        "school": "Oklahoma State"
+      },
+      {
+        "cfbd_id": 295,
+        "team_id": 196,
+        "school": "Old Dominion"
+      },
+      {
+        "cfbd_id": 145,
+        "team_id": 96,
+        "school": "Ole Miss"
+      },
+      {
+        "cfbd_id": 2483,
+        "team_id": 558,
+        "school": "Oregon"
+      },
+      {
+        "cfbd_id": 204,
+        "team_id": 136,
+        "school": "Oregon State"
+      },
+      {
+        "cfbd_id": 213,
+        "team_id": 140,
+        "school": "Penn State"
+      },
+      {
+        "cfbd_id": 221,
+        "team_id": 145,
+        "school": "Pittsburgh"
+      },
+      {
+        "cfbd_id": 2509,
+        "team_id": 566,
+        "school": "Purdue"
+      },
+      {
+        "cfbd_id": 242,
+        "team_id": 159,
+        "school": "Rice"
+      },
+      {
+        "cfbd_id": 164,
+        "team_id": 112,
+        "school": "Rutgers"
+      },
+      {
+        "cfbd_id": 21,
+        "team_id": 13,
+        "school": "San Diego State"
+      },
+      {
+        "cfbd_id": 23,
+        "team_id": 14,
+        "school": "San Jos\u00e9 State"
+      },
+      {
+        "cfbd_id": 2567,
+        "team_id": 586,
+        "school": "SMU"
+      },
+      {
+        "cfbd_id": 6,
+        "team_id": 3,
+        "school": "South Alabama"
+      },
+      {
+        "cfbd_id": 2579,
+        "team_id": 592,
+        "school": "South Carolina"
+      },
+      {
+        "cfbd_id": 2572,
+        "team_id": 591,
+        "school": "Southern Miss"
+      },
+      {
+        "cfbd_id": 58,
+        "team_id": 36,
+        "school": "South Florida"
+      },
+      {
+        "cfbd_id": 24,
+        "team_id": 15,
+        "school": "Stanford"
+      },
+      {
+        "cfbd_id": 183,
+        "team_id": 120,
+        "school": "Syracuse"
+      },
+      {
+        "cfbd_id": 2628,
+        "team_id": 614,
+        "school": "TCU"
+      },
+      {
+        "cfbd_id": 218,
+        "team_id": 143,
+        "school": "Temple"
+      },
+      {
+        "cfbd_id": 2633,
+        "team_id": 616,
+        "school": "Tennessee"
+      },
+      {
+        "cfbd_id": 251,
+        "team_id": 165,
+        "school": "Texas"
+      },
+      {
+        "cfbd_id": 245,
+        "team_id": 160,
+        "school": "Texas A&M"
+      },
+      {
+        "cfbd_id": 326,
+        "team_id": 212,
+        "school": "Texas State"
+      },
+      {
+        "cfbd_id": 2641,
+        "team_id": 624,
+        "school": "Texas Tech"
+      },
+      {
+        "cfbd_id": 2649,
+        "team_id": 628,
+        "school": "Toledo"
+      },
+      {
+        "cfbd_id": 2653,
+        "team_id": 632,
+        "school": "Troy"
+      },
+      {
+        "cfbd_id": 2655,
+        "team_id": 634,
+        "school": "Tulane"
+      },
+      {
+        "cfbd_id": 202,
+        "team_id": 134,
+        "school": "Tulsa"
+      },
+      {
+        "cfbd_id": 5,
+        "team_id": 2,
+        "school": "UAB"
+      },
+      {
+        "cfbd_id": 2116,
+        "team_id": 371,
+        "school": "UCF"
+      },
+      {
+        "cfbd_id": 26,
+        "team_id": 17,
+        "school": "UCLA"
+      },
+      {
+        "cfbd_id": 41,
+        "team_id": 25,
+        "school": "UConn"
+      },
+      {
+        "cfbd_id": 2433,
+        "team_id": 538,
+        "school": "UL Monroe"
+      },
+      {
+        "cfbd_id": 2439,
+        "team_id": 540,
+        "school": "UNLV"
+      },
+      {
+        "cfbd_id": 30,
+        "team_id": 19,
+        "school": "USC"
+      },
+      {
+        "cfbd_id": 254,
+        "team_id": 168,
+        "school": "Utah"
+      },
+      {
+        "cfbd_id": 328,
+        "team_id": 213,
+        "school": "Utah State"
+      },
+      {
+        "cfbd_id": 2638,
+        "team_id": 621,
+        "school": "UTEP"
+      },
+      {
+        "cfbd_id": 2636,
+        "team_id": 619,
+        "school": "UTSA"
+      },
+      {
+        "cfbd_id": 238,
+        "team_id": 156,
+        "school": "Vanderbilt"
+      },
+      {
+        "cfbd_id": 258,
+        "team_id": 172,
+        "school": "Virginia"
+      },
+      {
+        "cfbd_id": 259,
+        "team_id": 173,
+        "school": "Virginia Tech"
+      },
+      {
+        "cfbd_id": 154,
+        "team_id": 105,
+        "school": "Wake Forest"
+      },
+      {
+        "cfbd_id": 264,
+        "team_id": 176,
+        "school": "Washington"
+      },
+      {
+        "cfbd_id": 265,
+        "team_id": 177,
+        "school": "Washington State"
+      },
+      {
+        "cfbd_id": 98,
+        "team_id": 64,
+        "school": "Western Kentucky"
+      },
+      {
+        "cfbd_id": 2711,
+        "team_id": 670,
+        "school": "Western Michigan"
+      },
+      {
+        "cfbd_id": 277,
+        "team_id": 186,
+        "school": "West Virginia"
+      },
+      {
+        "cfbd_id": 275,
+        "team_id": 184,
+        "school": "Wisconsin"
+      },
+      {
+        "cfbd_id": 2751,
+        "team_id": 691,
+        "school": "Wyoming"
+      }
+    ]
+  },
+  "2022": {
+    "provider": 131,
+    "matched": 131,
+    "failures": [],
+    "teams": [
+      {
+        "cfbd_id": 2005,
+        "team_id": 300,
+        "school": "Air Force"
+      },
+      {
+        "cfbd_id": 2006,
+        "team_id": 301,
+        "school": "Akron"
+      },
+      {
+        "cfbd_id": 333,
+        "team_id": 217,
+        "school": "Alabama"
+      },
+      {
+        "cfbd_id": 2026,
+        "team_id": 313,
+        "school": "App State"
+      },
+      {
+        "cfbd_id": 12,
+        "team_id": 8,
+        "school": "Arizona"
+      },
+      {
+        "cfbd_id": 9,
+        "team_id": 6,
+        "school": "Arizona State"
+      },
+      {
+        "cfbd_id": 8,
+        "team_id": 5,
+        "school": "Arkansas"
+      },
+      {
+        "cfbd_id": 2032,
+        "team_id": 317,
+        "school": "Arkansas State"
+      },
+      {
+        "cfbd_id": 349,
+        "team_id": 225,
+        "school": "Army"
+      },
+      {
+        "cfbd_id": 2,
+        "team_id": 1,
+        "school": "Auburn"
+      },
+      {
+        "cfbd_id": 2050,
+        "team_id": 330,
+        "school": "Ball State"
+      },
+      {
+        "cfbd_id": 239,
+        "team_id": 157,
+        "school": "Baylor"
+      },
+      {
+        "cfbd_id": 68,
+        "team_id": 45,
+        "school": "Boise State"
+      },
+      {
+        "cfbd_id": 103,
+        "team_id": 67,
+        "school": "Boston College"
+      },
+      {
+        "cfbd_id": 189,
+        "team_id": 123,
+        "school": "Bowling Green"
+      },
+      {
+        "cfbd_id": 2084,
+        "team_id": 349,
+        "school": "Buffalo"
+      },
+      {
+        "cfbd_id": 252,
+        "team_id": 166,
+        "school": "BYU"
+      },
+      {
+        "cfbd_id": 25,
+        "team_id": 16,
+        "school": "California"
+      },
+      {
+        "cfbd_id": 2117,
+        "team_id": 372,
+        "school": "Central Michigan"
+      },
+      {
+        "cfbd_id": 2429,
+        "team_id": 537,
+        "school": "Charlotte"
+      },
+      {
+        "cfbd_id": 2132,
+        "team_id": 386,
+        "school": "Cincinnati"
+      },
+      {
+        "cfbd_id": 228,
+        "team_id": 150,
+        "school": "Clemson"
+      },
+      {
+        "cfbd_id": 324,
+        "team_id": 211,
+        "school": "Coastal Carolina"
+      },
+      {
+        "cfbd_id": 38,
+        "team_id": 23,
+        "school": "Colorado"
+      },
+      {
+        "cfbd_id": 36,
+        "team_id": 22,
+        "school": "Colorado State"
+      },
+      {
+        "cfbd_id": 150,
+        "team_id": 101,
+        "school": "Duke"
+      },
+      {
+        "cfbd_id": 151,
+        "team_id": 102,
+        "school": "East Carolina"
+      },
+      {
+        "cfbd_id": 2199,
+        "team_id": 419,
+        "school": "Eastern Michigan"
+      },
+      {
+        "cfbd_id": 57,
+        "team_id": 35,
+        "school": "Florida"
+      },
+      {
+        "cfbd_id": 2226,
+        "team_id": 435,
+        "school": "Florida Atlantic"
+      },
+      {
+        "cfbd_id": 2229,
+        "team_id": 436,
+        "school": "Florida International"
+      },
+      {
+        "cfbd_id": 52,
+        "team_id": 32,
+        "school": "Florida State"
+      },
+      {
+        "cfbd_id": 278,
+        "team_id": 187,
+        "school": "Fresno State"
+      },
+      {
+        "cfbd_id": 61,
+        "team_id": 39,
+        "school": "Georgia"
+      },
+      {
+        "cfbd_id": 290,
+        "team_id": 192,
+        "school": "Georgia Southern"
+      },
+      {
+        "cfbd_id": 2247,
+        "team_id": 447,
+        "school": "Georgia State"
+      },
+      {
+        "cfbd_id": 59,
+        "team_id": 37,
+        "school": "Georgia Tech"
+      },
+      {
+        "cfbd_id": 62,
+        "team_id": 40,
+        "school": "Hawai'i"
+      },
+      {
+        "cfbd_id": 248,
+        "team_id": 163,
+        "school": "Houston"
+      },
+      {
+        "cfbd_id": 356,
+        "team_id": 229,
+        "school": "Illinois"
+      },
+      {
+        "cfbd_id": 84,
+        "team_id": 55,
+        "school": "Indiana"
+      },
+      {
+        "cfbd_id": 2294,
+        "team_id": 470,
+        "school": "Iowa"
+      },
+      {
+        "cfbd_id": 66,
+        "team_id": 43,
+        "school": "Iowa State"
+      },
+      {
+        "cfbd_id": 256,
+        "team_id": 170,
+        "school": "James Madison"
+      },
+      {
+        "cfbd_id": 2305,
+        "team_id": 475,
+        "school": "Kansas"
+      },
+      {
+        "cfbd_id": 2306,
+        "team_id": 476,
+        "school": "Kansas State"
+      },
+      {
+        "cfbd_id": 2309,
+        "team_id": 477,
+        "school": "Kent State"
+      },
+      {
+        "cfbd_id": 96,
+        "team_id": 62,
+        "school": "Kentucky"
+      },
+      {
+        "cfbd_id": 2335,
+        "team_id": 490,
+        "school": "Liberty"
+      },
+      {
+        "cfbd_id": 309,
+        "team_id": 203,
+        "school": "Louisiana"
+      },
+      {
+        "cfbd_id": 2348,
+        "team_id": 494,
+        "school": "Louisiana Tech"
+      },
+      {
+        "cfbd_id": 97,
+        "team_id": 63,
+        "school": "Louisville"
+      },
+      {
+        "cfbd_id": 99,
+        "team_id": 65,
+        "school": "LSU"
+      },
+      {
+        "cfbd_id": 276,
+        "team_id": 185,
+        "school": "Marshall"
+      },
+      {
+        "cfbd_id": 120,
+        "team_id": 78,
+        "school": "Maryland"
+      },
+      {
+        "cfbd_id": 113,
+        "team_id": 74,
+        "school": "Massachusetts"
+      },
+      {
+        "cfbd_id": 235,
+        "team_id": 153,
+        "school": "Memphis"
+      },
+      {
+        "cfbd_id": 2390,
+        "team_id": 514,
+        "school": "Miami"
+      },
+      {
+        "cfbd_id": 193,
+        "team_id": 126,
+        "school": "Miami (OH)"
+      },
+      {
+        "cfbd_id": 130,
+        "team_id": 86,
+        "school": "Michigan"
+      },
+      {
+        "cfbd_id": 127,
+        "team_id": 83,
+        "school": "Michigan State"
+      },
+      {
+        "cfbd_id": 2393,
+        "team_id": 516,
+        "school": "Middle Tennessee"
+      },
+      {
+        "cfbd_id": 135,
+        "team_id": 91,
+        "school": "Minnesota"
+      },
+      {
+        "cfbd_id": 344,
+        "team_id": 222,
+        "school": "Mississippi State"
+      },
+      {
+        "cfbd_id": 142,
+        "team_id": 94,
+        "school": "Missouri"
+      },
+      {
+        "cfbd_id": 2426,
+        "team_id": 535,
+        "school": "Navy"
+      },
+      {
+        "cfbd_id": 152,
+        "team_id": 103,
+        "school": "NC State"
+      },
+      {
+        "cfbd_id": 158,
+        "team_id": 107,
+        "school": "Nebraska"
+      },
+      {
+        "cfbd_id": 2440,
+        "team_id": 541,
+        "school": "Nevada"
+      },
+      {
+        "cfbd_id": 167,
+        "team_id": 114,
+        "school": "New Mexico"
+      },
+      {
+        "cfbd_id": 166,
+        "team_id": 113,
+        "school": "New Mexico State"
+      },
+      {
+        "cfbd_id": 153,
+        "team_id": 104,
+        "school": "North Carolina"
+      },
+      {
+        "cfbd_id": 2459,
+        "team_id": 551,
+        "school": "Northern Illinois"
+      },
+      {
+        "cfbd_id": 249,
+        "team_id": 164,
+        "school": "North Texas"
+      },
+      {
+        "cfbd_id": 77,
+        "team_id": 50,
+        "school": "Northwestern"
+      },
+      {
+        "cfbd_id": 87,
+        "team_id": 57,
+        "school": "Notre Dame"
+      },
+      {
+        "cfbd_id": 195,
+        "team_id": 128,
+        "school": "Ohio"
+      },
+      {
+        "cfbd_id": 194,
+        "team_id": 127,
+        "school": "Ohio State"
+      },
+      {
+        "cfbd_id": 201,
+        "team_id": 133,
+        "school": "Oklahoma"
+      },
+      {
+        "cfbd_id": 197,
+        "team_id": 130,
+        "school": "Oklahoma State"
+      },
+      {
+        "cfbd_id": 295,
+        "team_id": 196,
+        "school": "Old Dominion"
+      },
+      {
+        "cfbd_id": 145,
+        "team_id": 96,
+        "school": "Ole Miss"
+      },
+      {
+        "cfbd_id": 2483,
+        "team_id": 558,
+        "school": "Oregon"
+      },
+      {
+        "cfbd_id": 204,
+        "team_id": 136,
+        "school": "Oregon State"
+      },
+      {
+        "cfbd_id": 213,
+        "team_id": 140,
+        "school": "Penn State"
+      },
+      {
+        "cfbd_id": 221,
+        "team_id": 145,
+        "school": "Pittsburgh"
+      },
+      {
+        "cfbd_id": 2509,
+        "team_id": 566,
+        "school": "Purdue"
+      },
+      {
+        "cfbd_id": 242,
+        "team_id": 159,
+        "school": "Rice"
+      },
+      {
+        "cfbd_id": 164,
+        "team_id": 112,
+        "school": "Rutgers"
+      },
+      {
+        "cfbd_id": 21,
+        "team_id": 13,
+        "school": "San Diego State"
+      },
+      {
+        "cfbd_id": 23,
+        "team_id": 14,
+        "school": "San Jos\u00e9 State"
+      },
+      {
+        "cfbd_id": 2567,
+        "team_id": 586,
+        "school": "SMU"
+      },
+      {
+        "cfbd_id": 6,
+        "team_id": 3,
+        "school": "South Alabama"
+      },
+      {
+        "cfbd_id": 2579,
+        "team_id": 592,
+        "school": "South Carolina"
+      },
+      {
+        "cfbd_id": 2572,
+        "team_id": 591,
+        "school": "Southern Miss"
+      },
+      {
+        "cfbd_id": 58,
+        "team_id": 36,
+        "school": "South Florida"
+      },
+      {
+        "cfbd_id": 24,
+        "team_id": 15,
+        "school": "Stanford"
+      },
+      {
+        "cfbd_id": 183,
+        "team_id": 120,
+        "school": "Syracuse"
+      },
+      {
+        "cfbd_id": 2628,
+        "team_id": 614,
+        "school": "TCU"
+      },
+      {
+        "cfbd_id": 218,
+        "team_id": 143,
+        "school": "Temple"
+      },
+      {
+        "cfbd_id": 2633,
+        "team_id": 616,
+        "school": "Tennessee"
+      },
+      {
+        "cfbd_id": 251,
+        "team_id": 165,
+        "school": "Texas"
+      },
+      {
+        "cfbd_id": 245,
+        "team_id": 160,
+        "school": "Texas A&M"
+      },
+      {
+        "cfbd_id": 326,
+        "team_id": 212,
+        "school": "Texas State"
+      },
+      {
+        "cfbd_id": 2641,
+        "team_id": 624,
+        "school": "Texas Tech"
+      },
+      {
+        "cfbd_id": 2649,
+        "team_id": 628,
+        "school": "Toledo"
+      },
+      {
+        "cfbd_id": 2653,
+        "team_id": 632,
+        "school": "Troy"
+      },
+      {
+        "cfbd_id": 2655,
+        "team_id": 634,
+        "school": "Tulane"
+      },
+      {
+        "cfbd_id": 202,
+        "team_id": 134,
+        "school": "Tulsa"
+      },
+      {
+        "cfbd_id": 5,
+        "team_id": 2,
+        "school": "UAB"
+      },
+      {
+        "cfbd_id": 2116,
+        "team_id": 371,
+        "school": "UCF"
+      },
+      {
+        "cfbd_id": 26,
+        "team_id": 17,
+        "school": "UCLA"
+      },
+      {
+        "cfbd_id": 41,
+        "team_id": 25,
+        "school": "UConn"
+      },
+      {
+        "cfbd_id": 2433,
+        "team_id": 538,
+        "school": "UL Monroe"
+      },
+      {
+        "cfbd_id": 2439,
+        "team_id": 540,
+        "school": "UNLV"
+      },
+      {
+        "cfbd_id": 30,
+        "team_id": 19,
+        "school": "USC"
+      },
+      {
+        "cfbd_id": 254,
+        "team_id": 168,
+        "school": "Utah"
+      },
+      {
+        "cfbd_id": 328,
+        "team_id": 213,
+        "school": "Utah State"
+      },
+      {
+        "cfbd_id": 2638,
+        "team_id": 621,
+        "school": "UTEP"
+      },
+      {
+        "cfbd_id": 2636,
+        "team_id": 619,
+        "school": "UTSA"
+      },
+      {
+        "cfbd_id": 238,
+        "team_id": 156,
+        "school": "Vanderbilt"
+      },
+      {
+        "cfbd_id": 258,
+        "team_id": 172,
+        "school": "Virginia"
+      },
+      {
+        "cfbd_id": 259,
+        "team_id": 173,
+        "school": "Virginia Tech"
+      },
+      {
+        "cfbd_id": 154,
+        "team_id": 105,
+        "school": "Wake Forest"
+      },
+      {
+        "cfbd_id": 264,
+        "team_id": 176,
+        "school": "Washington"
+      },
+      {
+        "cfbd_id": 265,
+        "team_id": 177,
+        "school": "Washington State"
+      },
+      {
+        "cfbd_id": 98,
+        "team_id": 64,
+        "school": "Western Kentucky"
+      },
+      {
+        "cfbd_id": 2711,
+        "team_id": 670,
+        "school": "Western Michigan"
+      },
+      {
+        "cfbd_id": 277,
+        "team_id": 186,
+        "school": "West Virginia"
+      },
+      {
+        "cfbd_id": 275,
+        "team_id": 184,
+        "school": "Wisconsin"
+      },
+      {
+        "cfbd_id": 2751,
+        "team_id": 691,
+        "school": "Wyoming"
+      }
+    ]
+  },
+  "2023": {
+    "provider": 133,
+    "matched": 133,
+    "failures": [],
+    "teams": [
+      {
+        "cfbd_id": 2005,
+        "team_id": 300,
+        "school": "Air Force"
+      },
+      {
+        "cfbd_id": 2006,
+        "team_id": 301,
+        "school": "Akron"
+      },
+      {
+        "cfbd_id": 333,
+        "team_id": 217,
+        "school": "Alabama"
+      },
+      {
+        "cfbd_id": 2026,
+        "team_id": 313,
+        "school": "App State"
+      },
+      {
+        "cfbd_id": 12,
+        "team_id": 8,
+        "school": "Arizona"
+      },
+      {
+        "cfbd_id": 9,
+        "team_id": 6,
+        "school": "Arizona State"
+      },
+      {
+        "cfbd_id": 8,
+        "team_id": 5,
+        "school": "Arkansas"
+      },
+      {
+        "cfbd_id": 2032,
+        "team_id": 317,
+        "school": "Arkansas State"
+      },
+      {
+        "cfbd_id": 349,
+        "team_id": 225,
+        "school": "Army"
+      },
+      {
+        "cfbd_id": 2,
+        "team_id": 1,
+        "school": "Auburn"
+      },
+      {
+        "cfbd_id": 2050,
+        "team_id": 330,
+        "school": "Ball State"
+      },
+      {
+        "cfbd_id": 239,
+        "team_id": 157,
+        "school": "Baylor"
+      },
+      {
+        "cfbd_id": 68,
+        "team_id": 45,
+        "school": "Boise State"
+      },
+      {
+        "cfbd_id": 103,
+        "team_id": 67,
+        "school": "Boston College"
+      },
+      {
+        "cfbd_id": 189,
+        "team_id": 123,
+        "school": "Bowling Green"
+      },
+      {
+        "cfbd_id": 2084,
+        "team_id": 349,
+        "school": "Buffalo"
+      },
+      {
+        "cfbd_id": 252,
+        "team_id": 166,
+        "school": "BYU"
+      },
+      {
+        "cfbd_id": 25,
+        "team_id": 16,
+        "school": "California"
+      },
+      {
+        "cfbd_id": 2117,
+        "team_id": 372,
+        "school": "Central Michigan"
+      },
+      {
+        "cfbd_id": 2429,
+        "team_id": 537,
+        "school": "Charlotte"
+      },
+      {
+        "cfbd_id": 2132,
+        "team_id": 386,
+        "school": "Cincinnati"
+      },
+      {
+        "cfbd_id": 228,
+        "team_id": 150,
+        "school": "Clemson"
+      },
+      {
+        "cfbd_id": 324,
+        "team_id": 211,
+        "school": "Coastal Carolina"
+      },
+      {
+        "cfbd_id": 38,
+        "team_id": 23,
+        "school": "Colorado"
+      },
+      {
+        "cfbd_id": 36,
+        "team_id": 22,
+        "school": "Colorado State"
+      },
+      {
+        "cfbd_id": 150,
+        "team_id": 101,
+        "school": "Duke"
+      },
+      {
+        "cfbd_id": 151,
+        "team_id": 102,
+        "school": "East Carolina"
+      },
+      {
+        "cfbd_id": 2199,
+        "team_id": 419,
+        "school": "Eastern Michigan"
+      },
+      {
+        "cfbd_id": 57,
+        "team_id": 35,
+        "school": "Florida"
+      },
+      {
+        "cfbd_id": 2226,
+        "team_id": 435,
+        "school": "Florida Atlantic"
+      },
+      {
+        "cfbd_id": 2229,
+        "team_id": 436,
+        "school": "Florida International"
+      },
+      {
+        "cfbd_id": 52,
+        "team_id": 32,
+        "school": "Florida State"
+      },
+      {
+        "cfbd_id": 278,
+        "team_id": 187,
+        "school": "Fresno State"
+      },
+      {
+        "cfbd_id": 61,
+        "team_id": 39,
+        "school": "Georgia"
+      },
+      {
+        "cfbd_id": 290,
+        "team_id": 192,
+        "school": "Georgia Southern"
+      },
+      {
+        "cfbd_id": 2247,
+        "team_id": 447,
+        "school": "Georgia State"
+      },
+      {
+        "cfbd_id": 59,
+        "team_id": 37,
+        "school": "Georgia Tech"
+      },
+      {
+        "cfbd_id": 62,
+        "team_id": 40,
+        "school": "Hawai'i"
+      },
+      {
+        "cfbd_id": 248,
+        "team_id": 163,
+        "school": "Houston"
+      },
+      {
+        "cfbd_id": 356,
+        "team_id": 229,
+        "school": "Illinois"
+      },
+      {
+        "cfbd_id": 84,
+        "team_id": 55,
+        "school": "Indiana"
+      },
+      {
+        "cfbd_id": 2294,
+        "team_id": 470,
+        "school": "Iowa"
+      },
+      {
+        "cfbd_id": 66,
+        "team_id": 43,
+        "school": "Iowa State"
+      },
+      {
+        "cfbd_id": 55,
+        "team_id": 33,
+        "school": "Jacksonville State"
+      },
+      {
+        "cfbd_id": 256,
+        "team_id": 170,
+        "school": "James Madison"
+      },
+      {
+        "cfbd_id": 2305,
+        "team_id": 475,
+        "school": "Kansas"
+      },
+      {
+        "cfbd_id": 2306,
+        "team_id": 476,
+        "school": "Kansas State"
+      },
+      {
+        "cfbd_id": 2309,
+        "team_id": 477,
+        "school": "Kent State"
+      },
+      {
+        "cfbd_id": 96,
+        "team_id": 62,
+        "school": "Kentucky"
+      },
+      {
+        "cfbd_id": 2335,
+        "team_id": 490,
+        "school": "Liberty"
+      },
+      {
+        "cfbd_id": 309,
+        "team_id": 203,
+        "school": "Louisiana"
+      },
+      {
+        "cfbd_id": 2348,
+        "team_id": 494,
+        "school": "Louisiana Tech"
+      },
+      {
+        "cfbd_id": 97,
+        "team_id": 63,
+        "school": "Louisville"
+      },
+      {
+        "cfbd_id": 99,
+        "team_id": 65,
+        "school": "LSU"
+      },
+      {
+        "cfbd_id": 276,
+        "team_id": 185,
+        "school": "Marshall"
+      },
+      {
+        "cfbd_id": 120,
+        "team_id": 78,
+        "school": "Maryland"
+      },
+      {
+        "cfbd_id": 113,
+        "team_id": 74,
+        "school": "Massachusetts"
+      },
+      {
+        "cfbd_id": 235,
+        "team_id": 153,
+        "school": "Memphis"
+      },
+      {
+        "cfbd_id": 2390,
+        "team_id": 514,
+        "school": "Miami"
+      },
+      {
+        "cfbd_id": 193,
+        "team_id": 126,
+        "school": "Miami (OH)"
+      },
+      {
+        "cfbd_id": 130,
+        "team_id": 86,
+        "school": "Michigan"
+      },
+      {
+        "cfbd_id": 127,
+        "team_id": 83,
+        "school": "Michigan State"
+      },
+      {
+        "cfbd_id": 2393,
+        "team_id": 516,
+        "school": "Middle Tennessee"
+      },
+      {
+        "cfbd_id": 135,
+        "team_id": 91,
+        "school": "Minnesota"
+      },
+      {
+        "cfbd_id": 344,
+        "team_id": 222,
+        "school": "Mississippi State"
+      },
+      {
+        "cfbd_id": 142,
+        "team_id": 94,
+        "school": "Missouri"
+      },
+      {
+        "cfbd_id": 2426,
+        "team_id": 535,
+        "school": "Navy"
+      },
+      {
+        "cfbd_id": 152,
+        "team_id": 103,
+        "school": "NC State"
+      },
+      {
+        "cfbd_id": 158,
+        "team_id": 107,
+        "school": "Nebraska"
+      },
+      {
+        "cfbd_id": 2440,
+        "team_id": 541,
+        "school": "Nevada"
+      },
+      {
+        "cfbd_id": 167,
+        "team_id": 114,
+        "school": "New Mexico"
+      },
+      {
+        "cfbd_id": 166,
+        "team_id": 113,
+        "school": "New Mexico State"
+      },
+      {
+        "cfbd_id": 153,
+        "team_id": 104,
+        "school": "North Carolina"
+      },
+      {
+        "cfbd_id": 2459,
+        "team_id": 551,
+        "school": "Northern Illinois"
+      },
+      {
+        "cfbd_id": 249,
+        "team_id": 164,
+        "school": "North Texas"
+      },
+      {
+        "cfbd_id": 77,
+        "team_id": 50,
+        "school": "Northwestern"
+      },
+      {
+        "cfbd_id": 87,
+        "team_id": 57,
+        "school": "Notre Dame"
+      },
+      {
+        "cfbd_id": 195,
+        "team_id": 128,
+        "school": "Ohio"
+      },
+      {
+        "cfbd_id": 194,
+        "team_id": 127,
+        "school": "Ohio State"
+      },
+      {
+        "cfbd_id": 201,
+        "team_id": 133,
+        "school": "Oklahoma"
+      },
+      {
+        "cfbd_id": 197,
+        "team_id": 130,
+        "school": "Oklahoma State"
+      },
+      {
+        "cfbd_id": 295,
+        "team_id": 196,
+        "school": "Old Dominion"
+      },
+      {
+        "cfbd_id": 145,
+        "team_id": 96,
+        "school": "Ole Miss"
+      },
+      {
+        "cfbd_id": 2483,
+        "team_id": 558,
+        "school": "Oregon"
+      },
+      {
+        "cfbd_id": 204,
+        "team_id": 136,
+        "school": "Oregon State"
+      },
+      {
+        "cfbd_id": 213,
+        "team_id": 140,
+        "school": "Penn State"
+      },
+      {
+        "cfbd_id": 221,
+        "team_id": 145,
+        "school": "Pittsburgh"
+      },
+      {
+        "cfbd_id": 2509,
+        "team_id": 566,
+        "school": "Purdue"
+      },
+      {
+        "cfbd_id": 242,
+        "team_id": 159,
+        "school": "Rice"
+      },
+      {
+        "cfbd_id": 164,
+        "team_id": 112,
+        "school": "Rutgers"
+      },
+      {
+        "cfbd_id": 2534,
+        "team_id": 574,
+        "school": "Sam Houston"
+      },
+      {
+        "cfbd_id": 21,
+        "team_id": 13,
+        "school": "San Diego State"
+      },
+      {
+        "cfbd_id": 23,
+        "team_id": 14,
+        "school": "San Jos\u00e9 State"
+      },
+      {
+        "cfbd_id": 2567,
+        "team_id": 586,
+        "school": "SMU"
+      },
+      {
+        "cfbd_id": 6,
+        "team_id": 3,
+        "school": "South Alabama"
+      },
+      {
+        "cfbd_id": 2579,
+        "team_id": 592,
+        "school": "South Carolina"
+      },
+      {
+        "cfbd_id": 2572,
+        "team_id": 591,
+        "school": "Southern Miss"
+      },
+      {
+        "cfbd_id": 58,
+        "team_id": 36,
+        "school": "South Florida"
+      },
+      {
+        "cfbd_id": 24,
+        "team_id": 15,
+        "school": "Stanford"
+      },
+      {
+        "cfbd_id": 183,
+        "team_id": 120,
+        "school": "Syracuse"
+      },
+      {
+        "cfbd_id": 2628,
+        "team_id": 614,
+        "school": "TCU"
+      },
+      {
+        "cfbd_id": 218,
+        "team_id": 143,
+        "school": "Temple"
+      },
+      {
+        "cfbd_id": 2633,
+        "team_id": 616,
+        "school": "Tennessee"
+      },
+      {
+        "cfbd_id": 251,
+        "team_id": 165,
+        "school": "Texas"
+      },
+      {
+        "cfbd_id": 245,
+        "team_id": 160,
+        "school": "Texas A&M"
+      },
+      {
+        "cfbd_id": 326,
+        "team_id": 212,
+        "school": "Texas State"
+      },
+      {
+        "cfbd_id": 2641,
+        "team_id": 624,
+        "school": "Texas Tech"
+      },
+      {
+        "cfbd_id": 2649,
+        "team_id": 628,
+        "school": "Toledo"
+      },
+      {
+        "cfbd_id": 2653,
+        "team_id": 632,
+        "school": "Troy"
+      },
+      {
+        "cfbd_id": 2655,
+        "team_id": 634,
+        "school": "Tulane"
+      },
+      {
+        "cfbd_id": 202,
+        "team_id": 134,
+        "school": "Tulsa"
+      },
+      {
+        "cfbd_id": 5,
+        "team_id": 2,
+        "school": "UAB"
+      },
+      {
+        "cfbd_id": 2116,
+        "team_id": 371,
+        "school": "UCF"
+      },
+      {
+        "cfbd_id": 26,
+        "team_id": 17,
+        "school": "UCLA"
+      },
+      {
+        "cfbd_id": 41,
+        "team_id": 25,
+        "school": "UConn"
+      },
+      {
+        "cfbd_id": 2433,
+        "team_id": 538,
+        "school": "UL Monroe"
+      },
+      {
+        "cfbd_id": 2439,
+        "team_id": 540,
+        "school": "UNLV"
+      },
+      {
+        "cfbd_id": 30,
+        "team_id": 19,
+        "school": "USC"
+      },
+      {
+        "cfbd_id": 254,
+        "team_id": 168,
+        "school": "Utah"
+      },
+      {
+        "cfbd_id": 328,
+        "team_id": 213,
+        "school": "Utah State"
+      },
+      {
+        "cfbd_id": 2638,
+        "team_id": 621,
+        "school": "UTEP"
+      },
+      {
+        "cfbd_id": 2636,
+        "team_id": 619,
+        "school": "UTSA"
+      },
+      {
+        "cfbd_id": 238,
+        "team_id": 156,
+        "school": "Vanderbilt"
+      },
+      {
+        "cfbd_id": 258,
+        "team_id": 172,
+        "school": "Virginia"
+      },
+      {
+        "cfbd_id": 259,
+        "team_id": 173,
+        "school": "Virginia Tech"
+      },
+      {
+        "cfbd_id": 154,
+        "team_id": 105,
+        "school": "Wake Forest"
+      },
+      {
+        "cfbd_id": 264,
+        "team_id": 176,
+        "school": "Washington"
+      },
+      {
+        "cfbd_id": 265,
+        "team_id": 177,
+        "school": "Washington State"
+      },
+      {
+        "cfbd_id": 98,
+        "team_id": 64,
+        "school": "Western Kentucky"
+      },
+      {
+        "cfbd_id": 2711,
+        "team_id": 670,
+        "school": "Western Michigan"
+      },
+      {
+        "cfbd_id": 277,
+        "team_id": 186,
+        "school": "West Virginia"
+      },
+      {
+        "cfbd_id": 275,
+        "team_id": 184,
+        "school": "Wisconsin"
+      },
+      {
+        "cfbd_id": 2751,
+        "team_id": 691,
+        "school": "Wyoming"
+      }
+    ]
+  },
+  "2024": {
+    "provider": 134,
+    "matched": 134,
+    "failures": [],
+    "teams": [
+      {
+        "cfbd_id": 2005,
+        "team_id": 300,
+        "school": "Air Force"
+      },
+      {
+        "cfbd_id": 2006,
+        "team_id": 301,
+        "school": "Akron"
+      },
+      {
+        "cfbd_id": 333,
+        "team_id": 217,
+        "school": "Alabama"
+      },
+      {
+        "cfbd_id": 2026,
+        "team_id": 313,
+        "school": "App State"
+      },
+      {
+        "cfbd_id": 12,
+        "team_id": 8,
+        "school": "Arizona"
+      },
+      {
+        "cfbd_id": 9,
+        "team_id": 6,
+        "school": "Arizona State"
+      },
+      {
+        "cfbd_id": 8,
+        "team_id": 5,
+        "school": "Arkansas"
+      },
+      {
+        "cfbd_id": 2032,
+        "team_id": 317,
+        "school": "Arkansas State"
+      },
+      {
+        "cfbd_id": 349,
+        "team_id": 225,
+        "school": "Army"
+      },
+      {
+        "cfbd_id": 2,
+        "team_id": 1,
+        "school": "Auburn"
+      },
+      {
+        "cfbd_id": 2050,
+        "team_id": 330,
+        "school": "Ball State"
+      },
+      {
+        "cfbd_id": 239,
+        "team_id": 157,
+        "school": "Baylor"
+      },
+      {
+        "cfbd_id": 68,
+        "team_id": 45,
+        "school": "Boise State"
+      },
+      {
+        "cfbd_id": 103,
+        "team_id": 67,
+        "school": "Boston College"
+      },
+      {
+        "cfbd_id": 189,
+        "team_id": 123,
+        "school": "Bowling Green"
+      },
+      {
+        "cfbd_id": 2084,
+        "team_id": 349,
+        "school": "Buffalo"
+      },
+      {
+        "cfbd_id": 252,
+        "team_id": 166,
+        "school": "BYU"
+      },
+      {
+        "cfbd_id": 25,
+        "team_id": 16,
+        "school": "California"
+      },
+      {
+        "cfbd_id": 2117,
+        "team_id": 372,
+        "school": "Central Michigan"
+      },
+      {
+        "cfbd_id": 2429,
+        "team_id": 537,
+        "school": "Charlotte"
+      },
+      {
+        "cfbd_id": 2132,
+        "team_id": 386,
+        "school": "Cincinnati"
+      },
+      {
+        "cfbd_id": 228,
+        "team_id": 150,
+        "school": "Clemson"
+      },
+      {
+        "cfbd_id": 324,
+        "team_id": 211,
+        "school": "Coastal Carolina"
+      },
+      {
+        "cfbd_id": 38,
+        "team_id": 23,
+        "school": "Colorado"
+      },
+      {
+        "cfbd_id": 36,
+        "team_id": 22,
+        "school": "Colorado State"
+      },
+      {
+        "cfbd_id": 150,
+        "team_id": 101,
+        "school": "Duke"
+      },
+      {
+        "cfbd_id": 151,
+        "team_id": 102,
+        "school": "East Carolina"
+      },
+      {
+        "cfbd_id": 2199,
+        "team_id": 419,
+        "school": "Eastern Michigan"
+      },
+      {
+        "cfbd_id": 57,
+        "team_id": 35,
+        "school": "Florida"
+      },
+      {
+        "cfbd_id": 2226,
+        "team_id": 435,
+        "school": "Florida Atlantic"
+      },
+      {
+        "cfbd_id": 2229,
+        "team_id": 436,
+        "school": "Florida International"
+      },
+      {
+        "cfbd_id": 52,
+        "team_id": 32,
+        "school": "Florida State"
+      },
+      {
+        "cfbd_id": 278,
+        "team_id": 187,
+        "school": "Fresno State"
+      },
+      {
+        "cfbd_id": 61,
+        "team_id": 39,
+        "school": "Georgia"
+      },
+      {
+        "cfbd_id": 290,
+        "team_id": 192,
+        "school": "Georgia Southern"
+      },
+      {
+        "cfbd_id": 2247,
+        "team_id": 447,
+        "school": "Georgia State"
+      },
+      {
+        "cfbd_id": 59,
+        "team_id": 37,
+        "school": "Georgia Tech"
+      },
+      {
+        "cfbd_id": 62,
+        "team_id": 40,
+        "school": "Hawai'i"
+      },
+      {
+        "cfbd_id": 248,
+        "team_id": 163,
+        "school": "Houston"
+      },
+      {
+        "cfbd_id": 356,
+        "team_id": 229,
+        "school": "Illinois"
+      },
+      {
+        "cfbd_id": 84,
+        "team_id": 55,
+        "school": "Indiana"
+      },
+      {
+        "cfbd_id": 2294,
+        "team_id": 470,
+        "school": "Iowa"
+      },
+      {
+        "cfbd_id": 66,
+        "team_id": 43,
+        "school": "Iowa State"
+      },
+      {
+        "cfbd_id": 55,
+        "team_id": 33,
+        "school": "Jacksonville State"
+      },
+      {
+        "cfbd_id": 256,
+        "team_id": 170,
+        "school": "James Madison"
+      },
+      {
+        "cfbd_id": 2305,
+        "team_id": 475,
+        "school": "Kansas"
+      },
+      {
+        "cfbd_id": 2306,
+        "team_id": 476,
+        "school": "Kansas State"
+      },
+      {
+        "cfbd_id": 338,
+        "team_id": 219,
+        "school": "Kennesaw State"
+      },
+      {
+        "cfbd_id": 2309,
+        "team_id": 477,
+        "school": "Kent State"
+      },
+      {
+        "cfbd_id": 96,
+        "team_id": 62,
+        "school": "Kentucky"
+      },
+      {
+        "cfbd_id": 2335,
+        "team_id": 490,
+        "school": "Liberty"
+      },
+      {
+        "cfbd_id": 309,
+        "team_id": 203,
+        "school": "Louisiana"
+      },
+      {
+        "cfbd_id": 2348,
+        "team_id": 494,
+        "school": "Louisiana Tech"
+      },
+      {
+        "cfbd_id": 97,
+        "team_id": 63,
+        "school": "Louisville"
+      },
+      {
+        "cfbd_id": 99,
+        "team_id": 65,
+        "school": "LSU"
+      },
+      {
+        "cfbd_id": 276,
+        "team_id": 185,
+        "school": "Marshall"
+      },
+      {
+        "cfbd_id": 120,
+        "team_id": 78,
+        "school": "Maryland"
+      },
+      {
+        "cfbd_id": 113,
+        "team_id": 74,
+        "school": "Massachusetts"
+      },
+      {
+        "cfbd_id": 235,
+        "team_id": 153,
+        "school": "Memphis"
+      },
+      {
+        "cfbd_id": 2390,
+        "team_id": 514,
+        "school": "Miami"
+      },
+      {
+        "cfbd_id": 193,
+        "team_id": 126,
+        "school": "Miami (OH)"
+      },
+      {
+        "cfbd_id": 130,
+        "team_id": 86,
+        "school": "Michigan"
+      },
+      {
+        "cfbd_id": 127,
+        "team_id": 83,
+        "school": "Michigan State"
+      },
+      {
+        "cfbd_id": 2393,
+        "team_id": 516,
+        "school": "Middle Tennessee"
+      },
+      {
+        "cfbd_id": 135,
+        "team_id": 91,
+        "school": "Minnesota"
+      },
+      {
+        "cfbd_id": 344,
+        "team_id": 222,
+        "school": "Mississippi State"
+      },
+      {
+        "cfbd_id": 142,
+        "team_id": 94,
+        "school": "Missouri"
+      },
+      {
+        "cfbd_id": 2426,
+        "team_id": 535,
+        "school": "Navy"
+      },
+      {
+        "cfbd_id": 152,
+        "team_id": 103,
+        "school": "NC State"
+      },
+      {
+        "cfbd_id": 158,
+        "team_id": 107,
+        "school": "Nebraska"
+      },
+      {
+        "cfbd_id": 2440,
+        "team_id": 541,
+        "school": "Nevada"
+      },
+      {
+        "cfbd_id": 167,
+        "team_id": 114,
+        "school": "New Mexico"
+      },
+      {
+        "cfbd_id": 166,
+        "team_id": 113,
+        "school": "New Mexico State"
+      },
+      {
+        "cfbd_id": 153,
+        "team_id": 104,
+        "school": "North Carolina"
+      },
+      {
+        "cfbd_id": 2459,
+        "team_id": 551,
+        "school": "Northern Illinois"
+      },
+      {
+        "cfbd_id": 249,
+        "team_id": 164,
+        "school": "North Texas"
+      },
+      {
+        "cfbd_id": 77,
+        "team_id": 50,
+        "school": "Northwestern"
+      },
+      {
+        "cfbd_id": 87,
+        "team_id": 57,
+        "school": "Notre Dame"
+      },
+      {
+        "cfbd_id": 195,
+        "team_id": 128,
+        "school": "Ohio"
+      },
+      {
+        "cfbd_id": 194,
+        "team_id": 127,
+        "school": "Ohio State"
+      },
+      {
+        "cfbd_id": 201,
+        "team_id": 133,
+        "school": "Oklahoma"
+      },
+      {
+        "cfbd_id": 197,
+        "team_id": 130,
+        "school": "Oklahoma State"
+      },
+      {
+        "cfbd_id": 295,
+        "team_id": 196,
+        "school": "Old Dominion"
+      },
+      {
+        "cfbd_id": 145,
+        "team_id": 96,
+        "school": "Ole Miss"
+      },
+      {
+        "cfbd_id": 2483,
+        "team_id": 558,
+        "school": "Oregon"
+      },
+      {
+        "cfbd_id": 204,
+        "team_id": 136,
+        "school": "Oregon State"
+      },
+      {
+        "cfbd_id": 213,
+        "team_id": 140,
+        "school": "Penn State"
+      },
+      {
+        "cfbd_id": 221,
+        "team_id": 145,
+        "school": "Pittsburgh"
+      },
+      {
+        "cfbd_id": 2509,
+        "team_id": 566,
+        "school": "Purdue"
+      },
+      {
+        "cfbd_id": 242,
+        "team_id": 159,
+        "school": "Rice"
+      },
+      {
+        "cfbd_id": 164,
+        "team_id": 112,
+        "school": "Rutgers"
+      },
+      {
+        "cfbd_id": 2534,
+        "team_id": 574,
+        "school": "Sam Houston"
+      },
+      {
+        "cfbd_id": 21,
+        "team_id": 13,
+        "school": "San Diego State"
+      },
+      {
+        "cfbd_id": 23,
+        "team_id": 14,
+        "school": "San Jos\u00e9 State"
+      },
+      {
+        "cfbd_id": 2567,
+        "team_id": 586,
+        "school": "SMU"
+      },
+      {
+        "cfbd_id": 6,
+        "team_id": 3,
+        "school": "South Alabama"
+      },
+      {
+        "cfbd_id": 2579,
+        "team_id": 592,
+        "school": "South Carolina"
+      },
+      {
+        "cfbd_id": 2572,
+        "team_id": 591,
+        "school": "Southern Miss"
+      },
+      {
+        "cfbd_id": 58,
+        "team_id": 36,
+        "school": "South Florida"
+      },
+      {
+        "cfbd_id": 24,
+        "team_id": 15,
+        "school": "Stanford"
+      },
+      {
+        "cfbd_id": 183,
+        "team_id": 120,
+        "school": "Syracuse"
+      },
+      {
+        "cfbd_id": 2628,
+        "team_id": 614,
+        "school": "TCU"
+      },
+      {
+        "cfbd_id": 218,
+        "team_id": 143,
+        "school": "Temple"
+      },
+      {
+        "cfbd_id": 2633,
+        "team_id": 616,
+        "school": "Tennessee"
+      },
+      {
+        "cfbd_id": 251,
+        "team_id": 165,
+        "school": "Texas"
+      },
+      {
+        "cfbd_id": 245,
+        "team_id": 160,
+        "school": "Texas A&M"
+      },
+      {
+        "cfbd_id": 326,
+        "team_id": 212,
+        "school": "Texas State"
+      },
+      {
+        "cfbd_id": 2641,
+        "team_id": 624,
+        "school": "Texas Tech"
+      },
+      {
+        "cfbd_id": 2649,
+        "team_id": 628,
+        "school": "Toledo"
+      },
+      {
+        "cfbd_id": 2653,
+        "team_id": 632,
+        "school": "Troy"
+      },
+      {
+        "cfbd_id": 2655,
+        "team_id": 634,
+        "school": "Tulane"
+      },
+      {
+        "cfbd_id": 202,
+        "team_id": 134,
+        "school": "Tulsa"
+      },
+      {
+        "cfbd_id": 5,
+        "team_id": 2,
+        "school": "UAB"
+      },
+      {
+        "cfbd_id": 2116,
+        "team_id": 371,
+        "school": "UCF"
+      },
+      {
+        "cfbd_id": 26,
+        "team_id": 17,
+        "school": "UCLA"
+      },
+      {
+        "cfbd_id": 41,
+        "team_id": 25,
+        "school": "UConn"
+      },
+      {
+        "cfbd_id": 2433,
+        "team_id": 538,
+        "school": "UL Monroe"
+      },
+      {
+        "cfbd_id": 2439,
+        "team_id": 540,
+        "school": "UNLV"
+      },
+      {
+        "cfbd_id": 30,
+        "team_id": 19,
+        "school": "USC"
+      },
+      {
+        "cfbd_id": 254,
+        "team_id": 168,
+        "school": "Utah"
+      },
+      {
+        "cfbd_id": 328,
+        "team_id": 213,
+        "school": "Utah State"
+      },
+      {
+        "cfbd_id": 2638,
+        "team_id": 621,
+        "school": "UTEP"
+      },
+      {
+        "cfbd_id": 2636,
+        "team_id": 619,
+        "school": "UTSA"
+      },
+      {
+        "cfbd_id": 238,
+        "team_id": 156,
+        "school": "Vanderbilt"
+      },
+      {
+        "cfbd_id": 258,
+        "team_id": 172,
+        "school": "Virginia"
+      },
+      {
+        "cfbd_id": 259,
+        "team_id": 173,
+        "school": "Virginia Tech"
+      },
+      {
+        "cfbd_id": 154,
+        "team_id": 105,
+        "school": "Wake Forest"
+      },
+      {
+        "cfbd_id": 264,
+        "team_id": 176,
+        "school": "Washington"
+      },
+      {
+        "cfbd_id": 265,
+        "team_id": 177,
+        "school": "Washington State"
+      },
+      {
+        "cfbd_id": 98,
+        "team_id": 64,
+        "school": "Western Kentucky"
+      },
+      {
+        "cfbd_id": 2711,
+        "team_id": 670,
+        "school": "Western Michigan"
+      },
+      {
+        "cfbd_id": 277,
+        "team_id": 186,
+        "school": "West Virginia"
+      },
+      {
+        "cfbd_id": 275,
+        "team_id": 184,
+        "school": "Wisconsin"
+      },
+      {
+        "cfbd_id": 2751,
+        "team_id": 691,
+        "school": "Wyoming"
+      }
+    ]
+  },
+  "2025": {
+    "provider": 136,
+    "matched": 136,
+    "failures": [],
+    "teams": [
+      {
+        "cfbd_id": 2005,
+        "team_id": 300,
+        "school": "Air Force"
+      },
+      {
+        "cfbd_id": 2006,
+        "team_id": 301,
+        "school": "Akron"
+      },
+      {
+        "cfbd_id": 333,
+        "team_id": 217,
+        "school": "Alabama"
+      },
+      {
+        "cfbd_id": 2026,
+        "team_id": 313,
+        "school": "App State"
+      },
+      {
+        "cfbd_id": 12,
+        "team_id": 8,
+        "school": "Arizona"
+      },
+      {
+        "cfbd_id": 9,
+        "team_id": 6,
+        "school": "Arizona State"
+      },
+      {
+        "cfbd_id": 8,
+        "team_id": 5,
+        "school": "Arkansas"
+      },
+      {
+        "cfbd_id": 2032,
+        "team_id": 317,
+        "school": "Arkansas State"
+      },
+      {
+        "cfbd_id": 349,
+        "team_id": 225,
+        "school": "Army"
+      },
+      {
+        "cfbd_id": 2,
+        "team_id": 1,
+        "school": "Auburn"
+      },
+      {
+        "cfbd_id": 2050,
+        "team_id": 330,
+        "school": "Ball State"
+      },
+      {
+        "cfbd_id": 239,
+        "team_id": 157,
+        "school": "Baylor"
+      },
+      {
+        "cfbd_id": 68,
+        "team_id": 45,
+        "school": "Boise State"
+      },
+      {
+        "cfbd_id": 103,
+        "team_id": 67,
+        "school": "Boston College"
+      },
+      {
+        "cfbd_id": 189,
+        "team_id": 123,
+        "school": "Bowling Green"
+      },
+      {
+        "cfbd_id": 2084,
+        "team_id": 349,
+        "school": "Buffalo"
+      },
+      {
+        "cfbd_id": 252,
+        "team_id": 166,
+        "school": "BYU"
+      },
+      {
+        "cfbd_id": 25,
+        "team_id": 16,
+        "school": "California"
+      },
+      {
+        "cfbd_id": 2117,
+        "team_id": 372,
+        "school": "Central Michigan"
+      },
+      {
+        "cfbd_id": 2429,
+        "team_id": 537,
+        "school": "Charlotte"
+      },
+      {
+        "cfbd_id": 2132,
+        "team_id": 386,
+        "school": "Cincinnati"
+      },
+      {
+        "cfbd_id": 228,
+        "team_id": 150,
+        "school": "Clemson"
+      },
+      {
+        "cfbd_id": 324,
+        "team_id": 211,
+        "school": "Coastal Carolina"
+      },
+      {
+        "cfbd_id": 38,
+        "team_id": 23,
+        "school": "Colorado"
+      },
+      {
+        "cfbd_id": 36,
+        "team_id": 22,
+        "school": "Colorado State"
+      },
+      {
+        "cfbd_id": 48,
+        "team_id": 29,
+        "school": "Delaware"
+      },
+      {
+        "cfbd_id": 150,
+        "team_id": 101,
+        "school": "Duke"
+      },
+      {
+        "cfbd_id": 151,
+        "team_id": 102,
+        "school": "East Carolina"
+      },
+      {
+        "cfbd_id": 2199,
+        "team_id": 419,
+        "school": "Eastern Michigan"
+      },
+      {
+        "cfbd_id": 57,
+        "team_id": 35,
+        "school": "Florida"
+      },
+      {
+        "cfbd_id": 2226,
+        "team_id": 435,
+        "school": "Florida Atlantic"
+      },
+      {
+        "cfbd_id": 2229,
+        "team_id": 436,
+        "school": "Florida International"
+      },
+      {
+        "cfbd_id": 52,
+        "team_id": 32,
+        "school": "Florida State"
+      },
+      {
+        "cfbd_id": 278,
+        "team_id": 187,
+        "school": "Fresno State"
+      },
+      {
+        "cfbd_id": 61,
+        "team_id": 39,
+        "school": "Georgia"
+      },
+      {
+        "cfbd_id": 290,
+        "team_id": 192,
+        "school": "Georgia Southern"
+      },
+      {
+        "cfbd_id": 2247,
+        "team_id": 447,
+        "school": "Georgia State"
+      },
+      {
+        "cfbd_id": 59,
+        "team_id": 37,
+        "school": "Georgia Tech"
+      },
+      {
+        "cfbd_id": 62,
+        "team_id": 40,
+        "school": "Hawai'i"
+      },
+      {
+        "cfbd_id": 248,
+        "team_id": 163,
+        "school": "Houston"
+      },
+      {
+        "cfbd_id": 356,
+        "team_id": 229,
+        "school": "Illinois"
+      },
+      {
+        "cfbd_id": 84,
+        "team_id": 55,
+        "school": "Indiana"
+      },
+      {
+        "cfbd_id": 2294,
+        "team_id": 470,
+        "school": "Iowa"
+      },
+      {
+        "cfbd_id": 66,
+        "team_id": 43,
+        "school": "Iowa State"
+      },
+      {
+        "cfbd_id": 55,
+        "team_id": 33,
+        "school": "Jacksonville State"
+      },
+      {
+        "cfbd_id": 256,
+        "team_id": 170,
+        "school": "James Madison"
+      },
+      {
+        "cfbd_id": 2305,
+        "team_id": 475,
+        "school": "Kansas"
+      },
+      {
+        "cfbd_id": 2306,
+        "team_id": 476,
+        "school": "Kansas State"
+      },
+      {
+        "cfbd_id": 338,
+        "team_id": 219,
+        "school": "Kennesaw State"
+      },
+      {
+        "cfbd_id": 2309,
+        "team_id": 477,
+        "school": "Kent State"
+      },
+      {
+        "cfbd_id": 96,
+        "team_id": 62,
+        "school": "Kentucky"
+      },
+      {
+        "cfbd_id": 2335,
+        "team_id": 490,
+        "school": "Liberty"
+      },
+      {
+        "cfbd_id": 309,
+        "team_id": 203,
+        "school": "Louisiana"
+      },
+      {
+        "cfbd_id": 2348,
+        "team_id": 494,
+        "school": "Louisiana Tech"
+      },
+      {
+        "cfbd_id": 97,
+        "team_id": 63,
+        "school": "Louisville"
+      },
+      {
+        "cfbd_id": 99,
+        "team_id": 65,
+        "school": "LSU"
+      },
+      {
+        "cfbd_id": 276,
+        "team_id": 185,
+        "school": "Marshall"
+      },
+      {
+        "cfbd_id": 120,
+        "team_id": 78,
+        "school": "Maryland"
+      },
+      {
+        "cfbd_id": 113,
+        "team_id": 74,
+        "school": "Massachusetts"
+      },
+      {
+        "cfbd_id": 235,
+        "team_id": 153,
+        "school": "Memphis"
+      },
+      {
+        "cfbd_id": 2390,
+        "team_id": 514,
+        "school": "Miami"
+      },
+      {
+        "cfbd_id": 193,
+        "team_id": 126,
+        "school": "Miami (OH)"
+      },
+      {
+        "cfbd_id": 130,
+        "team_id": 86,
+        "school": "Michigan"
+      },
+      {
+        "cfbd_id": 127,
+        "team_id": 83,
+        "school": "Michigan State"
+      },
+      {
+        "cfbd_id": 2393,
+        "team_id": 516,
+        "school": "Middle Tennessee"
+      },
+      {
+        "cfbd_id": 135,
+        "team_id": 91,
+        "school": "Minnesota"
+      },
+      {
+        "cfbd_id": 344,
+        "team_id": 222,
+        "school": "Mississippi State"
+      },
+      {
+        "cfbd_id": 142,
+        "team_id": 94,
+        "school": "Missouri"
+      },
+      {
+        "cfbd_id": 2623,
+        "team_id": 612,
+        "school": "Missouri State"
+      },
+      {
+        "cfbd_id": 2426,
+        "team_id": 535,
+        "school": "Navy"
+      },
+      {
+        "cfbd_id": 152,
+        "team_id": 103,
+        "school": "NC State"
+      },
+      {
+        "cfbd_id": 158,
+        "team_id": 107,
+        "school": "Nebraska"
+      },
+      {
+        "cfbd_id": 2440,
+        "team_id": 541,
+        "school": "Nevada"
+      },
+      {
+        "cfbd_id": 167,
+        "team_id": 114,
+        "school": "New Mexico"
+      },
+      {
+        "cfbd_id": 166,
+        "team_id": 113,
+        "school": "New Mexico State"
+      },
+      {
+        "cfbd_id": 153,
+        "team_id": 104,
+        "school": "North Carolina"
+      },
+      {
+        "cfbd_id": 2459,
+        "team_id": 551,
+        "school": "Northern Illinois"
+      },
+      {
+        "cfbd_id": 249,
+        "team_id": 164,
+        "school": "North Texas"
+      },
+      {
+        "cfbd_id": 77,
+        "team_id": 50,
+        "school": "Northwestern"
+      },
+      {
+        "cfbd_id": 87,
+        "team_id": 57,
+        "school": "Notre Dame"
+      },
+      {
+        "cfbd_id": 195,
+        "team_id": 128,
+        "school": "Ohio"
+      },
+      {
+        "cfbd_id": 194,
+        "team_id": 127,
+        "school": "Ohio State"
+      },
+      {
+        "cfbd_id": 201,
+        "team_id": 133,
+        "school": "Oklahoma"
+      },
+      {
+        "cfbd_id": 197,
+        "team_id": 130,
+        "school": "Oklahoma State"
+      },
+      {
+        "cfbd_id": 295,
+        "team_id": 196,
+        "school": "Old Dominion"
+      },
+      {
+        "cfbd_id": 145,
+        "team_id": 96,
+        "school": "Ole Miss"
+      },
+      {
+        "cfbd_id": 2483,
+        "team_id": 558,
+        "school": "Oregon"
+      },
+      {
+        "cfbd_id": 204,
+        "team_id": 136,
+        "school": "Oregon State"
+      },
+      {
+        "cfbd_id": 213,
+        "team_id": 140,
+        "school": "Penn State"
+      },
+      {
+        "cfbd_id": 221,
+        "team_id": 145,
+        "school": "Pittsburgh"
+      },
+      {
+        "cfbd_id": 2509,
+        "team_id": 566,
+        "school": "Purdue"
+      },
+      {
+        "cfbd_id": 242,
+        "team_id": 159,
+        "school": "Rice"
+      },
+      {
+        "cfbd_id": 164,
+        "team_id": 112,
+        "school": "Rutgers"
+      },
+      {
+        "cfbd_id": 2534,
+        "team_id": 574,
+        "school": "Sam Houston"
+      },
+      {
+        "cfbd_id": 21,
+        "team_id": 13,
+        "school": "San Diego State"
+      },
+      {
+        "cfbd_id": 23,
+        "team_id": 14,
+        "school": "San Jos\u00e9 State"
+      },
+      {
+        "cfbd_id": 2567,
+        "team_id": 586,
+        "school": "SMU"
+      },
+      {
+        "cfbd_id": 6,
+        "team_id": 3,
+        "school": "South Alabama"
+      },
+      {
+        "cfbd_id": 2579,
+        "team_id": 592,
+        "school": "South Carolina"
+      },
+      {
+        "cfbd_id": 2572,
+        "team_id": 591,
+        "school": "Southern Miss"
+      },
+      {
+        "cfbd_id": 58,
+        "team_id": 36,
+        "school": "South Florida"
+      },
+      {
+        "cfbd_id": 24,
+        "team_id": 15,
+        "school": "Stanford"
+      },
+      {
+        "cfbd_id": 183,
+        "team_id": 120,
+        "school": "Syracuse"
+      },
+      {
+        "cfbd_id": 2628,
+        "team_id": 614,
+        "school": "TCU"
+      },
+      {
+        "cfbd_id": 218,
+        "team_id": 143,
+        "school": "Temple"
+      },
+      {
+        "cfbd_id": 2633,
+        "team_id": 616,
+        "school": "Tennessee"
+      },
+      {
+        "cfbd_id": 251,
+        "team_id": 165,
+        "school": "Texas"
+      },
+      {
+        "cfbd_id": 245,
+        "team_id": 160,
+        "school": "Texas A&M"
+      },
+      {
+        "cfbd_id": 326,
+        "team_id": 212,
+        "school": "Texas State"
+      },
+      {
+        "cfbd_id": 2641,
+        "team_id": 624,
+        "school": "Texas Tech"
+      },
+      {
+        "cfbd_id": 2649,
+        "team_id": 628,
+        "school": "Toledo"
+      },
+      {
+        "cfbd_id": 2653,
+        "team_id": 632,
+        "school": "Troy"
+      },
+      {
+        "cfbd_id": 2655,
+        "team_id": 634,
+        "school": "Tulane"
+      },
+      {
+        "cfbd_id": 202,
+        "team_id": 134,
+        "school": "Tulsa"
+      },
+      {
+        "cfbd_id": 5,
+        "team_id": 2,
+        "school": "UAB"
+      },
+      {
+        "cfbd_id": 2116,
+        "team_id": 371,
+        "school": "UCF"
+      },
+      {
+        "cfbd_id": 26,
+        "team_id": 17,
+        "school": "UCLA"
+      },
+      {
+        "cfbd_id": 41,
+        "team_id": 25,
+        "school": "UConn"
+      },
+      {
+        "cfbd_id": 2433,
+        "team_id": 538,
+        "school": "UL Monroe"
+      },
+      {
+        "cfbd_id": 2439,
+        "team_id": 540,
+        "school": "UNLV"
+      },
+      {
+        "cfbd_id": 30,
+        "team_id": 19,
+        "school": "USC"
+      },
+      {
+        "cfbd_id": 254,
+        "team_id": 168,
+        "school": "Utah"
+      },
+      {
+        "cfbd_id": 328,
+        "team_id": 213,
+        "school": "Utah State"
+      },
+      {
+        "cfbd_id": 2638,
+        "team_id": 621,
+        "school": "UTEP"
+      },
+      {
+        "cfbd_id": 2636,
+        "team_id": 619,
+        "school": "UTSA"
+      },
+      {
+        "cfbd_id": 238,
+        "team_id": 156,
+        "school": "Vanderbilt"
+      },
+      {
+        "cfbd_id": 258,
+        "team_id": 172,
+        "school": "Virginia"
+      },
+      {
+        "cfbd_id": 259,
+        "team_id": 173,
+        "school": "Virginia Tech"
+      },
+      {
+        "cfbd_id": 154,
+        "team_id": 105,
+        "school": "Wake Forest"
+      },
+      {
+        "cfbd_id": 264,
+        "team_id": 176,
+        "school": "Washington"
+      },
+      {
+        "cfbd_id": 265,
+        "team_id": 177,
+        "school": "Washington State"
+      },
+      {
+        "cfbd_id": 98,
+        "team_id": 64,
+        "school": "Western Kentucky"
+      },
+      {
+        "cfbd_id": 2711,
+        "team_id": 670,
+        "school": "Western Michigan"
+      },
+      {
+        "cfbd_id": 277,
+        "team_id": 186,
+        "school": "West Virginia"
+      },
+      {
+        "cfbd_id": 275,
+        "team_id": 184,
+        "school": "Wisconsin"
+      },
+      {
+        "cfbd_id": 2751,
+        "team_id": 691,
+        "school": "Wyoming"
+      }
+    ]
+  },
+  "2026": {
+    "provider": 138,
+    "matched": 138,
+    "failures": [],
+    "teams": [
+      {
+        "cfbd_id": 2005,
+        "team_id": 300,
+        "school": "Air Force"
+      },
+      {
+        "cfbd_id": 2006,
+        "team_id": 301,
+        "school": "Akron"
+      },
+      {
+        "cfbd_id": 333,
+        "team_id": 217,
+        "school": "Alabama"
+      },
+      {
+        "cfbd_id": 2026,
+        "team_id": 313,
+        "school": "App State"
+      },
+      {
+        "cfbd_id": 12,
+        "team_id": 8,
+        "school": "Arizona"
+      },
+      {
+        "cfbd_id": 9,
+        "team_id": 6,
+        "school": "Arizona State"
+      },
+      {
+        "cfbd_id": 8,
+        "team_id": 5,
+        "school": "Arkansas"
+      },
+      {
+        "cfbd_id": 2032,
+        "team_id": 317,
+        "school": "Arkansas State"
+      },
+      {
+        "cfbd_id": 349,
+        "team_id": 225,
+        "school": "Army"
+      },
+      {
+        "cfbd_id": 2,
+        "team_id": 1,
+        "school": "Auburn"
+      },
+      {
+        "cfbd_id": 2050,
+        "team_id": 330,
+        "school": "Ball State"
+      },
+      {
+        "cfbd_id": 239,
+        "team_id": 157,
+        "school": "Baylor"
+      },
+      {
+        "cfbd_id": 68,
+        "team_id": 45,
+        "school": "Boise State"
+      },
+      {
+        "cfbd_id": 103,
+        "team_id": 67,
+        "school": "Boston College"
+      },
+      {
+        "cfbd_id": 189,
+        "team_id": 123,
+        "school": "Bowling Green"
+      },
+      {
+        "cfbd_id": 2084,
+        "team_id": 349,
+        "school": "Buffalo"
+      },
+      {
+        "cfbd_id": 252,
+        "team_id": 166,
+        "school": "BYU"
+      },
+      {
+        "cfbd_id": 25,
+        "team_id": 16,
+        "school": "California"
+      },
+      {
+        "cfbd_id": 2117,
+        "team_id": 372,
+        "school": "Central Michigan"
+      },
+      {
+        "cfbd_id": 2429,
+        "team_id": 537,
+        "school": "Charlotte"
+      },
+      {
+        "cfbd_id": 2132,
+        "team_id": 386,
+        "school": "Cincinnati"
+      },
+      {
+        "cfbd_id": 228,
+        "team_id": 150,
+        "school": "Clemson"
+      },
+      {
+        "cfbd_id": 324,
+        "team_id": 211,
+        "school": "Coastal Carolina"
+      },
+      {
+        "cfbd_id": 38,
+        "team_id": 23,
+        "school": "Colorado"
+      },
+      {
+        "cfbd_id": 36,
+        "team_id": 22,
+        "school": "Colorado State"
+      },
+      {
+        "cfbd_id": 48,
+        "team_id": 29,
+        "school": "Delaware"
+      },
+      {
+        "cfbd_id": 150,
+        "team_id": 101,
+        "school": "Duke"
+      },
+      {
+        "cfbd_id": 151,
+        "team_id": 102,
+        "school": "East Carolina"
+      },
+      {
+        "cfbd_id": 2199,
+        "team_id": 419,
+        "school": "Eastern Michigan"
+      },
+      {
+        "cfbd_id": 57,
+        "team_id": 35,
+        "school": "Florida"
+      },
+      {
+        "cfbd_id": 2226,
+        "team_id": 435,
+        "school": "Florida Atlantic"
+      },
+      {
+        "cfbd_id": 2229,
+        "team_id": 436,
+        "school": "Florida International"
+      },
+      {
+        "cfbd_id": 52,
+        "team_id": 32,
+        "school": "Florida State"
+      },
+      {
+        "cfbd_id": 278,
+        "team_id": 187,
+        "school": "Fresno State"
+      },
+      {
+        "cfbd_id": 61,
+        "team_id": 39,
+        "school": "Georgia"
+      },
+      {
+        "cfbd_id": 290,
+        "team_id": 192,
+        "school": "Georgia Southern"
+      },
+      {
+        "cfbd_id": 2247,
+        "team_id": 447,
+        "school": "Georgia State"
+      },
+      {
+        "cfbd_id": 59,
+        "team_id": 37,
+        "school": "Georgia Tech"
+      },
+      {
+        "cfbd_id": 62,
+        "team_id": 40,
+        "school": "Hawai'i"
+      },
+      {
+        "cfbd_id": 248,
+        "team_id": 163,
+        "school": "Houston"
+      },
+      {
+        "cfbd_id": 356,
+        "team_id": 229,
+        "school": "Illinois"
+      },
+      {
+        "cfbd_id": 84,
+        "team_id": 55,
+        "school": "Indiana"
+      },
+      {
+        "cfbd_id": 2294,
+        "team_id": 470,
+        "school": "Iowa"
+      },
+      {
+        "cfbd_id": 66,
+        "team_id": 43,
+        "school": "Iowa State"
+      },
+      {
+        "cfbd_id": 55,
+        "team_id": 33,
+        "school": "Jacksonville State"
+      },
+      {
+        "cfbd_id": 256,
+        "team_id": 170,
+        "school": "James Madison"
+      },
+      {
+        "cfbd_id": 2305,
+        "team_id": 475,
+        "school": "Kansas"
+      },
+      {
+        "cfbd_id": 2306,
+        "team_id": 476,
+        "school": "Kansas State"
+      },
+      {
+        "cfbd_id": 338,
+        "team_id": 219,
+        "school": "Kennesaw State"
+      },
+      {
+        "cfbd_id": 2309,
+        "team_id": 477,
+        "school": "Kent State"
+      },
+      {
+        "cfbd_id": 96,
+        "team_id": 62,
+        "school": "Kentucky"
+      },
+      {
+        "cfbd_id": 2335,
+        "team_id": 490,
+        "school": "Liberty"
+      },
+      {
+        "cfbd_id": 309,
+        "team_id": 203,
+        "school": "Louisiana"
+      },
+      {
+        "cfbd_id": 2348,
+        "team_id": 494,
+        "school": "Louisiana Tech"
+      },
+      {
+        "cfbd_id": 97,
+        "team_id": 63,
+        "school": "Louisville"
+      },
+      {
+        "cfbd_id": 99,
+        "team_id": 65,
+        "school": "LSU"
+      },
+      {
+        "cfbd_id": 276,
+        "team_id": 185,
+        "school": "Marshall"
+      },
+      {
+        "cfbd_id": 120,
+        "team_id": 78,
+        "school": "Maryland"
+      },
+      {
+        "cfbd_id": 113,
+        "team_id": 74,
+        "school": "Massachusetts"
+      },
+      {
+        "cfbd_id": 235,
+        "team_id": 153,
+        "school": "Memphis"
+      },
+      {
+        "cfbd_id": 2390,
+        "team_id": 514,
+        "school": "Miami"
+      },
+      {
+        "cfbd_id": 193,
+        "team_id": 126,
+        "school": "Miami (OH)"
+      },
+      {
+        "cfbd_id": 130,
+        "team_id": 86,
+        "school": "Michigan"
+      },
+      {
+        "cfbd_id": 127,
+        "team_id": 83,
+        "school": "Michigan State"
+      },
+      {
+        "cfbd_id": 2393,
+        "team_id": 516,
+        "school": "Middle Tennessee"
+      },
+      {
+        "cfbd_id": 135,
+        "team_id": 91,
+        "school": "Minnesota"
+      },
+      {
+        "cfbd_id": 344,
+        "team_id": 222,
+        "school": "Mississippi State"
+      },
+      {
+        "cfbd_id": 142,
+        "team_id": 94,
+        "school": "Missouri"
+      },
+      {
+        "cfbd_id": 2623,
+        "team_id": 612,
+        "school": "Missouri State"
+      },
+      {
+        "cfbd_id": 2426,
+        "team_id": 535,
+        "school": "Navy"
+      },
+      {
+        "cfbd_id": 152,
+        "team_id": 103,
+        "school": "NC State"
+      },
+      {
+        "cfbd_id": 158,
+        "team_id": 107,
+        "school": "Nebraska"
+      },
+      {
+        "cfbd_id": 2440,
+        "team_id": 541,
+        "school": "Nevada"
+      },
+      {
+        "cfbd_id": 167,
+        "team_id": 114,
+        "school": "New Mexico"
+      },
+      {
+        "cfbd_id": 166,
+        "team_id": 113,
+        "school": "New Mexico State"
+      },
+      {
+        "cfbd_id": 153,
+        "team_id": 104,
+        "school": "North Carolina"
+      },
+      {
+        "cfbd_id": 2449,
+        "team_id": 547,
+        "school": "North Dakota State"
+      },
+      {
+        "cfbd_id": 2459,
+        "team_id": 551,
+        "school": "Northern Illinois"
+      },
+      {
+        "cfbd_id": 249,
+        "team_id": 164,
+        "school": "North Texas"
+      },
+      {
+        "cfbd_id": 77,
+        "team_id": 50,
+        "school": "Northwestern"
+      },
+      {
+        "cfbd_id": 87,
+        "team_id": 57,
+        "school": "Notre Dame"
+      },
+      {
+        "cfbd_id": 195,
+        "team_id": 128,
+        "school": "Ohio"
+      },
+      {
+        "cfbd_id": 194,
+        "team_id": 127,
+        "school": "Ohio State"
+      },
+      {
+        "cfbd_id": 201,
+        "team_id": 133,
+        "school": "Oklahoma"
+      },
+      {
+        "cfbd_id": 197,
+        "team_id": 130,
+        "school": "Oklahoma State"
+      },
+      {
+        "cfbd_id": 295,
+        "team_id": 196,
+        "school": "Old Dominion"
+      },
+      {
+        "cfbd_id": 145,
+        "team_id": 96,
+        "school": "Ole Miss"
+      },
+      {
+        "cfbd_id": 2483,
+        "team_id": 558,
+        "school": "Oregon"
+      },
+      {
+        "cfbd_id": 204,
+        "team_id": 136,
+        "school": "Oregon State"
+      },
+      {
+        "cfbd_id": 213,
+        "team_id": 140,
+        "school": "Penn State"
+      },
+      {
+        "cfbd_id": 221,
+        "team_id": 145,
+        "school": "Pittsburgh"
+      },
+      {
+        "cfbd_id": 2509,
+        "team_id": 566,
+        "school": "Purdue"
+      },
+      {
+        "cfbd_id": 242,
+        "team_id": 159,
+        "school": "Rice"
+      },
+      {
+        "cfbd_id": 164,
+        "team_id": 112,
+        "school": "Rutgers"
+      },
+      {
+        "cfbd_id": 16,
+        "team_id": 10,
+        "school": "Sacramento State"
+      },
+      {
+        "cfbd_id": 2534,
+        "team_id": 574,
+        "school": "Sam Houston"
+      },
+      {
+        "cfbd_id": 21,
+        "team_id": 13,
+        "school": "San Diego State"
+      },
+      {
+        "cfbd_id": 23,
+        "team_id": 14,
+        "school": "San Jos\u00e9 State"
+      },
+      {
+        "cfbd_id": 2567,
+        "team_id": 586,
+        "school": "SMU"
+      },
+      {
+        "cfbd_id": 6,
+        "team_id": 3,
+        "school": "South Alabama"
+      },
+      {
+        "cfbd_id": 2579,
+        "team_id": 592,
+        "school": "South Carolina"
+      },
+      {
+        "cfbd_id": 2572,
+        "team_id": 591,
+        "school": "Southern Miss"
+      },
+      {
+        "cfbd_id": 58,
+        "team_id": 36,
+        "school": "South Florida"
+      },
+      {
+        "cfbd_id": 24,
+        "team_id": 15,
+        "school": "Stanford"
+      },
+      {
+        "cfbd_id": 183,
+        "team_id": 120,
+        "school": "Syracuse"
+      },
+      {
+        "cfbd_id": 2628,
+        "team_id": 614,
+        "school": "TCU"
+      },
+      {
+        "cfbd_id": 218,
+        "team_id": 143,
+        "school": "Temple"
+      },
+      {
+        "cfbd_id": 2633,
+        "team_id": 616,
+        "school": "Tennessee"
+      },
+      {
+        "cfbd_id": 251,
+        "team_id": 165,
+        "school": "Texas"
+      },
+      {
+        "cfbd_id": 245,
+        "team_id": 160,
+        "school": "Texas A&M"
+      },
+      {
+        "cfbd_id": 326,
+        "team_id": 212,
+        "school": "Texas State"
+      },
+      {
+        "cfbd_id": 2641,
+        "team_id": 624,
+        "school": "Texas Tech"
+      },
+      {
+        "cfbd_id": 2649,
+        "team_id": 628,
+        "school": "Toledo"
+      },
+      {
+        "cfbd_id": 2653,
+        "team_id": 632,
+        "school": "Troy"
+      },
+      {
+        "cfbd_id": 2655,
+        "team_id": 634,
+        "school": "Tulane"
+      },
+      {
+        "cfbd_id": 202,
+        "team_id": 134,
+        "school": "Tulsa"
+      },
+      {
+        "cfbd_id": 5,
+        "team_id": 2,
+        "school": "UAB"
+      },
+      {
+        "cfbd_id": 2116,
+        "team_id": 371,
+        "school": "UCF"
+      },
+      {
+        "cfbd_id": 26,
+        "team_id": 17,
+        "school": "UCLA"
+      },
+      {
+        "cfbd_id": 41,
+        "team_id": 25,
+        "school": "UConn"
+      },
+      {
+        "cfbd_id": 2433,
+        "team_id": 538,
+        "school": "UL Monroe"
+      },
+      {
+        "cfbd_id": 2439,
+        "team_id": 540,
+        "school": "UNLV"
+      },
+      {
+        "cfbd_id": 30,
+        "team_id": 19,
+        "school": "USC"
+      },
+      {
+        "cfbd_id": 254,
+        "team_id": 168,
+        "school": "Utah"
+      },
+      {
+        "cfbd_id": 328,
+        "team_id": 213,
+        "school": "Utah State"
+      },
+      {
+        "cfbd_id": 2638,
+        "team_id": 621,
+        "school": "UTEP"
+      },
+      {
+        "cfbd_id": 2636,
+        "team_id": 619,
+        "school": "UTSA"
+      },
+      {
+        "cfbd_id": 238,
+        "team_id": 156,
+        "school": "Vanderbilt"
+      },
+      {
+        "cfbd_id": 258,
+        "team_id": 172,
+        "school": "Virginia"
+      },
+      {
+        "cfbd_id": 259,
+        "team_id": 173,
+        "school": "Virginia Tech"
+      },
+      {
+        "cfbd_id": 154,
+        "team_id": 105,
+        "school": "Wake Forest"
+      },
+      {
+        "cfbd_id": 264,
+        "team_id": 176,
+        "school": "Washington"
+      },
+      {
+        "cfbd_id": 265,
+        "team_id": 177,
+        "school": "Washington State"
+      },
+      {
+        "cfbd_id": 98,
+        "team_id": 64,
+        "school": "Western Kentucky"
+      },
+      {
+        "cfbd_id": 2711,
+        "team_id": 670,
+        "school": "Western Michigan"
+      },
+      {
+        "cfbd_id": 277,
+        "team_id": 186,
+        "school": "West Virginia"
+      },
+      {
+        "cfbd_id": 275,
+        "team_id": 184,
+        "school": "Wisconsin"
+      },
+      {
+        "cfbd_id": 2751,
+        "team_id": 691,
+        "school": "Wyoming"
+      }
+    ]
+  }
+}

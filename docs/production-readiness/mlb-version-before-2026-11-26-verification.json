@@ -1,0 +1,28 @@
+{
+  "started_at_utc": "2026-11-26T20:52:43.536718+00:00",
+  "scope": "Private complete MLB numeric tabular and period prototypes plus bounded inventory; synthetic parity and negative controls only",
+  "source_files": 34,
+  "manifest_sha256": "a53d6ce56e15315fd6af6418df9873832baf8233d654d2c126efa4ef119a9299",
+  "environment_allowlist_names": [
+    "HOME",
+    "LANG",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONNOUSERSITE",
+    "PYTHONPATH",
+    "PYTHONUTF8",
+    "TMPDIR",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "production_accessed": false,
+  "exit_code": 1,
+  "seconds": 1.3,
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T20:52:44.837998+00:00",
+  "log_sha256": "2caf31be9ef4323ec951f82c5527a802ce3e24c3cdcbd9fcbf3369748c3d9f6d",
+  "terminal_summary": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n_ test_producer_records_executed_source_version_when_installed_metadata_is_stale[pipeline] _\n\nmodule_name = 'pipeline'\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x111deb470>\n\n    @pytest.mark.parametrize('module_name', ['pipeline', 'periods'])\n    def test_producer_records_executed_source_version_when_installed_metadata_is_stale(module_name, monkeypatch):\n        module = importlib.import_module('picksports_mlb_ml.' + module_name)\n        original = importlib.metadata.version\n        monkeypatch.setattr(importlib.metadata, 'version', lambda name: '0.1.0' if name == 'picksports-mlb-ml' else original(name))\n>       assert module._package_version() == __version__\nE       AssertionError: assert '0.1.0' == '0.2.0'\nE         \nE         - 0.2.0\nE         ?   ^\nE         + 0.1.0\nE         ?   ^\n\ntests/test_package_version.py:13: AssertionError\n_ test_producer_records_executed_source_version_when_installed_metadata_is_stale[periods] _\n\nmodule_name = 'periods'\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11913c920>\n\n    @pytest.mark.parametrize('module_name', ['pipeline', 'periods'])\n    def test_producer_records_executed_source_version_when_installed_metadata_is_stale(module_name, monkeypatch):\n        module = importlib.import_module('picksports_mlb_ml.' + module_name)\n        original = importlib.metadata.version\n        monkeypatch.setattr(importlib.metadata, 'version', lambda name: '0.1.0' if name == 'picksports-mlb-ml' else original(name))\n>       assert module._package_version() == __version__\nE       AssertionError: assert '0.1.0' == '0.2.0'\nE         \nE         - 0.2.0\nE         ?   ^\nE         + 0.1.0\nE         ?   ^\n\ntests/test_package_version.py:13: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_package_version.py::test_producer_records_executed_source_version_when_installed_metadata_is_stale[pipeline]\nFAILED tests/test_package_version.py::test_producer_records_executed_source_version_when_installed_metadata_is_stale[periods]\n2 failed in 0.68s\n"
+}

@@ -1,0 +1,90 @@
+{
+  "scope": "Paired-game NFL classifier/market evaluation correctness only. Public promotion remains false; no training weights, model/calibration math, defaults, approval flags, provider or production change.",
+  "manual_review": "Root previously whole pipeline module; whole new test and all changed evaluation/promotion blocks. Independent peer pending.",
+  "original_example": {
+    "model_full_count": 16,
+    "market_count": 2,
+    "model_full_brier": 0.12251250000087499,
+    "model_paired_brier": 0.9801,
+    "market_brier": 0.1849,
+    "incorrect_wins": 3,
+    "correct_paired_wins": 0
+  },
+  "qualification": {
+    "formatted-fifteen-before": {
+      "tests": 15,
+      "failures": 9,
+      "errors": 0,
+      "skips": 0
+    },
+    "formatted-fifteen-after": {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "focused-compatibility": {
+      "tests": 39,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    }
+  },
+  "substitutions": [
+    "Elo LogisticRegression fit replaced by no-fit constant classifier",
+    "Feature transform and classifier inference outputs replaced by controlled arrays",
+    "Calibrators identity and regression prediction outputs controlled; actual immutable CSV/schema admission, walk-forward folds, evaluation/baseline/promotion calculations retained",
+    "Three repeated summary windows are a deterministic gate-boundary control, not independent chronological or predictive-performance evidence"
+  ],
+  "behavior": [
+    "All classifiers including blend retain calibrated metrics on exact observed-market mask",
+    "Market promotion comparison uses paired metrics, not full test metrics",
+    "Unavailable/missing/mismatched-count comparison evidence is excluded instead of treated as a win",
+    "Valid complete-cohort comparisons and absent-market behavior preserved",
+    "New masks/metrics do not train, refit, activate or write to original datasets"
+  ],
+  "compatibility": "39 focused tests including15new, prior schema/data/splits/diagnostic controls passed; no full training or Linux package qualification claimed. Source and9691 selected Python dependency files unchanged before/after each run under its declared bytecode exclusion.",
+  "evidence": {
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/before.xml": "ba1895d72623a2271aaa65a13506a06229bd23d7f7ecd3c84a1b0d61485c4de3",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/same-fifteen-before.log": "48fa574a9af8a3af9fca74d222346bc9f148b564dff1aa86b850c0ff334559aa",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/same-nine-before-receipt.json": "2434509066db5f04a5c80fec9c5d9412e0b4f6497566672ffa01165e08445bf6",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/evaluation-before.log": "1c2c218d9dc8dc614d501f553882a72a1d78b89b6841818f85dfe22475e9577b",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/formatted-fifteen-after.log": "ff36ad551477bd6b7ef7a8ea7cfce36a86eb47ef5e87acfa38596881da3d8d2b",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/focused-compatibility.log": "6554152831021e571bd10e91e191bcbf4a0d246f1589731d3ce93387a2a601b6",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/formatted-fifteen-before.xml": "44e2eeb180b4092458c2ae811b3c971a4a26ee329f14b89b33f4677c9598f16c",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/scope.json": "cfffdb5bbfdc2222473992c520deb0d87ef8732a4c00f6830d218a6f9e23ef73",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/run-focused-compatibility.py": "05eeac158533839bddfe39cf137551954686057537bb12e99e59787e137f6cf9",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/same-nine-before.xml": "b42cf03148cec1d943a544bcf95041f19e68db54b2b61c2734ac48c11a974857",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/same-fifteen-before-receipt.json": "e4af2a2be819837d5f12ae1c7166f9833d8b12285ee694390e7f9f197fb6d9ed",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/same-fifteen-after-receipt.json": "dfc179e07027868a0de48d150110ba42ca9b1b1d028572fab3a4c2cc9d1c9e3a",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/same-nine-after.log": "25e2326b3a9b9d4e06a577306999d7583c42a9aa18847b4959c10f64df8ea531",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/same-fifteen-after.log": "11a86e91ddf38ff5f140d9f52ef5a819b60ee1f6da5117a081b7842a1bc0cc36",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/evaluation-before-receipt.json": "3141d1251b581676cc4f36c7ace13b73398eeba85e233a04b14e0f5ea3b15a80",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/formatted-fifteen-before.log": "36d89e25a18661254eff3777e1ea0b887f9530b38912d6b23c9b8ebec701698f",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/run-fifteen.py": "423bf96d770f7184af6cf8bfd3fb1efb7025ed0afe36cf5bf90a2c55ba6075ba",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/same-nine-before.log": "2b4be48a12b9230b854ca59f41c03638799e46996b5a1908a7da8b01d424c979",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/formatted-fifteen-before-receipt.json": "3f9af6fea18f28cb9ce2bf808c664f9c197dbcf43ce65758bc97708c149f9243",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/before-receipt.json": "508e7983d171327d88cba64667f29f4cf38cbd9b76a81e244c8f4c6857920703",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/same-nine-after.xml": "76c60993741a370f1156c45643786ff6aab950da362bac7c93c33ee6cbd61d45",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/focused-compatibility-receipt.json": "39ca573db36f1c50f1badcbeaff201e9a3fab5e2aaa21c7dba4b12291deeb810",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/same-fifteen-after.xml": "5ba89c84d847cc41fc4f4ba471618fede0d544cc5e7ea53eee45d0d4b0034d44",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/same-nine-after-receipt.json": "61b7ab3cffc5fe82f6ee2d0607498e0dcd63c6001ddefff70e267120defe6be1",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/same-fifteen-before.xml": "e88ac3173358ff2076e089d7f9740f864f7763fe34b5e88151f2ea5151d1dd97",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/before.log": "ef50501c1bdf580293a8fa6a43c20776ba3549375b9fac17ce6949d10187e46c",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/scope-v2.json": "f67527a064579d8b497dd3bdba66b773491d624f63c1ea9befc5d5c013e08924",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/evaluation-before.xml": "b67e932c9ce2f3a76082b7d823f25b1c0598da8b0bbf89c611d1084e5fdf37bd",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/run-formatted-fifteen.py": "a7ebfde6768f254aaac83eeb77f9a40f0bc73bf1110045d7ff8dfe8681748fb4",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/run-nine.py": "6d5f45c6f460beb9bcfaa46a3d181592d3c3eb541e22c73471899fe400c4c67c",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/formatted-fifteen-after.xml": "33b9e7feeb10f11ee953ad58f5d11b656d2c8c6ec82ddd707a3d4c4edb44bea4",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/focused-compatibility.xml": "73a6403c858413fd7fd4b7e796870d9a1b57d9e57e7e6c51937a2639ef6f69d1",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/formatted-fifteen-after-receipt.json": "74dab83ebe034ae7f063ac297abec6952599161f6abbda9002117d03f745b7f1"
+  },
+  "not_adopted": true,
+  "limits": [
+    "No trained-model accuracy or calibrated probability certificate.",
+    "No production data incidence asserted.",
+    "This repair does not change existing minimum-window/availability/promotion policy except requiring paired metric evidence for each comparison.",
+    "Older evaluation artifacts without paired evidence are not retroactively certified or rewritten.",
+    "Full-PHP10 predates repair and does not qualify these Python bytes."
+  ]
+}

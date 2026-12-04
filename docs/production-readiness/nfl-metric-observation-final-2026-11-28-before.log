@@ -1,0 +1,47 @@
+
+   FAIL  Tests\Feature\NFL\MetricCaptureObservationClockTest
+  ⨯ it does not admit a newly observed current metric as an old point i… 1.76s  
+  ⨯ it does not replace an earlier cutoff snapshot with a later current… 0.03s  
+  ✓ it captures a current observation by default and retains genuine ze… 0.02s  
+
+   PASS  Tests\Feature\NFL\SnapshotTeamMetricsCommandTest
+  ✓ it captures nfl team metric snapshots for a season                   0.03s  
+  ✓ it can backfill nfl team metric snapshots from game records across…  0.05s  
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NFL\MetricCaptureObservationClockTest > it does not…   
+  Expecting […] not to have key 1.
+
+  at tests/Feature/NFL/MetricCaptureObservationClockTest.php:42
+     38▕         ->and($stored->captured_at->eq($cutoff))->toBeTrue()
+     39▕         ->and($exit)->toBe(0);
+     40▕     $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
+     41▕     $selected = $method->invoke(app(TeamFuturesProjectionService::class), 2026, $cutoff, true, true);
+  ➜  42▕     expect($selected)->not->toHaveKey($metric->team_id);
+     43▕ });
+     44▕ 
+     45▕ it('does not replace an earlier cutoff snapshot with a later current metric correction', function () {
+     46▕     $metric = metricCaptureClockFixture();
+
+  1   tests/Feature/NFL/MetricCaptureObservationClockTest.php:42
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NFL\MetricCaptureObservationClockTest > it does not…   
+  Failed asserting that 10 is identical to 9.
+
+  at tests/Feature/NFL/MetricCaptureObservationClockTest.php:56
+     52▕     $metric->update(['wins' => 10]);
+     53▕     expect($metric->fresh()->updated_at->gt($first->captured_at))->toBeTrue();
+     54▕     Artisan::call('nfl:snapshot-team-metrics', $args);
+     55▕     expect(TeamMetricSnapshot::query()->count())->toBe(1)
+  ➜  56▕         ->and($first->fresh()->wins)->toBe(9);
+     57▕ });
+     58▕ 
+     59▕ it('captures a current observation by default and retains genuine zero fields', function () {
+     60▕     $metric = metricCaptureClockFixture();
+
+  1   tests/Feature/NFL/MetricCaptureObservationClockTest.php:56
+
+
+  Tests:    2 failed, 3 passed (30 assertions)
+  Duration: 1.97s
+

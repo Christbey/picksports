@@ -1,0 +1,19 @@
+{
+  "reviewed_at_utc": "2026-11-26T06:10:24.907007+00:00",
+  "before": {
+    "failed": 1,
+    "assertions": 1,
+    "seconds": 0.4
+  },
+  "after": {
+    "passed": 17,
+    "assertions": 56,
+    "seconds": 0.79
+  },
+  "real_environment_modified": false,
+  "provider_requests": 0,
+  "files": {
+    "app/Console/Commands/WebPushGenerateKeysCommand.php": "cdc9657d34a89fbe5d41de3747840a76096f951c83ff4e12f64b8c0f118ade54",
+    "tests/Unit/WebPushGenerateKeysCommandTest.php": "f974049888bf390b568fab90da6e3fc34de37e44af5ae26d63af92af0001bedc"
+  }
+}

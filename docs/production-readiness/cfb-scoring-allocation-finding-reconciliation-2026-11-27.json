@@ -1,0 +1,120 @@
+{
+  "schema": "stale-finding-reconciliation-v1",
+  "at_utc": "2026-11-27T23:19:59.825532+00:00",
+  "finding": "CFB-SCORING-ALLOCATION-01",
+  "source_hashes": {
+    "app/Services/CFB/Scoring/CfbScoringArtifact.php": "1f9c27cf5980bcdc01cbb00c4142adf1d5baa2227bf0673e7eb4dcf2f3e6756e",
+    "tests/Feature/CFB/CfbScoringArtifactAllocationBoundaryTest.php": "644b72cab8fb688c60d6f7fe22c628cd8bd81131a03ffff3fceb014c741a3e0e",
+    "tests/Support/CfbArtifactCountingStream.php": "a51645ae5d81eda79a9e440ce8971800ff68c9fadb0666f558bf7ce4f3853dec"
+  },
+  "whole_file_review": [
+    "app/Services/CFB/Scoring/CfbScoringArtifact.php",
+    "tests/Feature/CFB/CfbScoringArtifactAllocationBoundaryTest.php",
+    "tests/Support/CfbArtifactCountingStream.php",
+    "app/Console/Commands/CFB/TrainScoringChallengerCommand.php",
+    "tests/Feature/CFB/CfbScoringArtifactClockBoundaryTest.php"
+  ],
+  "frozen9_exact_matching_paths": [
+    "app/Services/CFB/Scoring/CfbScoringArtifact.php",
+    "tests/Feature/CFB/CfbScoringArtifactAllocationBoundaryTest.php",
+    "tests/Support/CfbArtifactCountingStream.php"
+  ],
+  "tests": [
+    {
+      "name": "it bounds CFB artifact graphs while preserving payloads at admitted limits with data set \"('bytes')\"",
+      "assertions": 2,
+      "junit": "junit-2.xml",
+      "junit_sha256": "ac5f009021107092692b4ee9637e5b150d9b8db06f3ce8c2ed3f9909c48dd878"
+    },
+    {
+      "name": "it bounds CFB artifact graphs while preserving payloads at admitted limits with data set \"('tokens')\"",
+      "assertions": 2,
+      "junit": "junit-2.xml",
+      "junit_sha256": "ac5f009021107092692b4ee9637e5b150d9b8db06f3ce8c2ed3f9909c48dd878"
+    },
+    {
+      "name": "it bounds CFB artifact graphs while preserving payloads at admitted limits with data set \"('depth')\"",
+      "assertions": 2,
+      "junit": "junit-2.xml",
+      "junit_sha256": "ac5f009021107092692b4ee9637e5b150d9b8db06f3ce8c2ed3f9909c48dd878"
+    },
+    {
+      "name": "it bounds CFB artifact graphs while preserving payloads at admitted limits with data set \"('at_byte_limit', true)\"",
+      "assertions": 3,
+      "junit": "junit-2.xml",
+      "junit_sha256": "ac5f009021107092692b4ee9637e5b150d9b8db06f3ce8c2ed3f9909c48dd878"
+    },
+    {
+      "name": "it bounds CFB artifact graphs while preserving payloads at admitted limits with data set \"('at_token_limit', true)\"",
+      "assertions": 3,
+      "junit": "junit-2.xml",
+      "junit_sha256": "ac5f009021107092692b4ee9637e5b150d9b8db06f3ce8c2ed3f9909c48dd878"
+    },
+    {
+      "name": "it bounds CFB artifact graphs while preserving payloads at admitted limits with data set \"('near_depth_limit', true)\"",
+      "assertions": 2,
+      "junit": "junit-2.xml",
+      "junit_sha256": "ac5f009021107092692b4ee9637e5b150d9b8db06f3ce8c2ed3f9909c48dd878"
+    },
+    {
+      "name": "it caps logical stream buffering and closes an endless artifact source",
+      "assertions": 8,
+      "junit": "junit-2.xml",
+      "junit_sha256": "ac5f009021107092692b4ee9637e5b150d9b8db06f3ce8c2ed3f9909c48dd878"
+    },
+    {
+      "name": "it closes failed streams and retains integrity before graph admission with data set \"('integrity')\"",
+      "assertions": 5,
+      "junit": "junit-2.xml",
+      "junit_sha256": "ac5f009021107092692b4ee9637e5b150d9b8db06f3ce8c2ed3f9909c48dd878"
+    },
+    {
+      "name": "it closes failed streams and retains integrity before graph admission with data set \"('malformed')\"",
+      "assertions": 4,
+      "junit": "junit-2.xml",
+      "junit_sha256": "ac5f009021107092692b4ee9637e5b150d9b8db06f3ce8c2ed3f9909c48dd878"
+    },
+    {
+      "name": "it closes failed streams and retains integrity before graph admission with data set \"('depth')\"",
+      "assertions": 5,
+      "junit": "junit-2.xml",
+      "junit_sha256": "ac5f009021107092692b4ee9637e5b150d9b8db06f3ce8c2ed3f9909c48dd878"
+    }
+  ],
+  "assertions": 36,
+  "previous_findings": [
+    {
+      "tree": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+      "previous": {
+        "id": "CFB-SCORING-ALLOCATION-01",
+        "priority": "P2",
+        "status": "open_source_admission_review",
+        "evidence": "app/Services/CFB/Scoring/CfbScoringArtifact.php",
+        "finding": "Full object materializes before digest and JSON depth512 decode with no local byte/token bound; producer contract and actual bounded-consumer controls required before choosing limits. No production failure or malicious load claimed.",
+        "report": "prediction-evidence-adapters-review-2026-11-27.md"
+      },
+      "previous_file_sha256": "d932c24ce47e24f6720066d869d46138c846a5b009c8355f97855d8b9cc4cc55",
+      "after_file_sha256": "f397f46e7be041df15fb377e5c8558791d93016df7572d057ccdde304fcba24a"
+    },
+    {
+      "tree": "/Users/bey/Herd/github/picksports",
+      "previous": {
+        "id": "CFB-SCORING-ALLOCATION-01",
+        "priority": "P2",
+        "status": "open_source_admission_review",
+        "evidence": "app/Services/CFB/Scoring/CfbScoringArtifact.php",
+        "finding": "Full object materializes before digest and JSON depth512 decode with no local byte/token bound; producer contract and actual bounded-consumer controls required before choosing limits. No production failure or malicious load claimed.",
+        "report": "prediction-evidence-adapters-review-2026-11-27.md"
+      },
+      "previous_file_sha256": "d932c24ce47e24f6720066d869d46138c846a5b009c8355f97855d8b9cc4cc55",
+      "after_file_sha256": "f397f46e7be041df15fb377e5c8558791d93016df7572d057ccdde304fcba24a"
+    }
+  ],
+  "backup": "/private/tmp/picksports-cfb-allocation-findings-before-tyi1lle6",
+  "changes": "Central finding corrected only; no runtime/application/model flags changed, no new test execution.",
+  "limits": [
+    "Actual storage adapter may prefetch independent of stream_get_contents; no universal allocation or transport timeout certificate.",
+    "Producer authority/currentmodelidentity/rollout and whole current suite remain separate.",
+    "Existing full9 original verdict retained; this reconciliation does not adopt new source or extend its epoch."
+  ]
+}

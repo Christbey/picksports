@@ -1,0 +1,191 @@
+{
+  "source": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "scope": "15 complete controller/request/service files selectedfromearlierGETHEADsliceaudit andadjacentconsumers; no current path/SHA statusreviewed match inaccepted readinessCSV atselection. Thisdoesnotexcludeunadopted/externalhistoricalreceipts.",
+  "files": 15,
+  "lines": 1937,
+  "hash_collection": "Exact acceptedcurrent file bytes hashedatcompletion; no all-repository frozenepoch or concurrency-stability claim. No sourcefileschangedbyreviewer.",
+  "depth": "All15completefiles read, additionally selectedroute/middleware/helper/testexcerpts. Route/auth/downstreamfeatures notexhaustivelyaccepted; no test/PHP/database/provider calls.",
+  "pending_source_findings": [
+    {
+      "priority": 1,
+      "path": "app/Http/Controllers/Auth/PasskeyController.php",
+      "trigger": "Other-accountcredentialinsertbetweeninitialownerqueryandupdateOrCreate",
+      "source_behavior": "Separateownercheckfollowedbycredential-ID-onlyupsertcanreselectnewrowandwriteuser_id. Notyetactualsyntheticrequestreproduced; no accounttakeover/exploitclaim.",
+      "next_control": "Ownednewcredentialpositive,existingforeignownerrefusal,andinterveningforeigninsert actualenrollment usingfakedcrypto/service nohardware/provider."
+    },
+    {
+      "priority": 2,
+      "path": "app/Http/Controllers/Api/V2/SportGameController.php",
+      "related": "SportPlayerController\u2192SportPlayerQuery.paginateForTeam",
+      "trigger": "Noncanonicalroute team suchasgarbage or4junk",
+      "source_behavior": "No numericrouteconstraintfound; castint0 removestruthyteamfilter inGame/Player query, partialnumericselectsotherID. Scopedauthdata, notauthbypassclaim.",
+      "next_control": "Actualauthenticatedgames/playersrouteswith2teams; malformed/zero/partialIDsrefuse,knownIDretainsownteamrows,no broadening."
+    },
+    {
+      "priority": 2,
+      "path": "app/Services/BettingRecommendations/CfbPropEligibility.php",
+      "trigger": "game_time=null in date+clock UTCparse",
+      "source_behavior": "NonnullableCarbonparsefillsmidnight; LiveBettingControllerusesderivedkickoffinmarketfreshness. No actualHTTPfreshnessclaimyet.",
+      "next_control": "UnknownclockvsrealUTCmidnight/currentknownclock HTTPpositives; retainstoredstats/history,withholdunsupportedfreshcomparison; useexistingclockcontract,no modelretune."
+    }
+  ],
+  "not_new_defects": [
+    "Debugaccessinspectionisown-accountonlysource; no adminrequirementinvented",
+    "Passkeycacheconsume/counterraces remainqualification, notconfirmedconcurrentacceptance",
+    "No new prop-entitlement policy inferred withoutcontract",
+    "Emptyfreshnessmetaarrays notassertionsoffreshsourceevidence"
+  ],
+  "coverage_sha256": "96f9e0fce7101ff88036e293339c82777ac82580e9fc92d8f42500879057bec7",
+  "records": [
+    {
+      "path": "app/Http/Controllers/Auth/PasskeyController.php",
+      "sha256": "87ffc855f0917f265bed0c489e4987edad95213ea594b17bca2e6e8eca5bda50",
+      "status": "reviewed",
+      "depth": "complete owning source file; adjacent route/middleware/delegate excerpts",
+      "review_scope": "Auth-owned list/delete/enrollment; guest assertion login via service. POST enrollment initial ownership read then updateOrCreate can reselect intervening owner; pending actual regression. NoGETbusinesswrite.",
+      "side_effects": "auth session/credential mutations only explicitPOST/DELETE;GETlistown rows",
+      "owner": "frontend_api_audit",
+      "lines": 278
+    },
+    {
+      "path": "app/Services/Auth/PasskeyAuthenticationService.php",
+      "sha256": "b13423cfc6fde2612c636ca8d0485f32e2e349e7e2d82a634fbb29fcf9dddfb2",
+      "status": "reviewed",
+      "depth": "complete owning source file; adjacent route/middleware/delegate excerpts",
+      "review_scope": "Challenge expiry/origin/RP/signature/account checks; Cacheget+forget and signcounter read/save are not concurrency-certified. Existingvalidlogin testsource inspected; no executedreplay claim.",
+      "side_effects": "challengecache consumption andcounter/last_used metadata; noprovider",
+      "owner": "frontend_api_audit",
+      "lines": 212
+    },
+    {
+      "path": "app/Services/Auth/PasskeyService.php",
+      "sha256": "36169eab4914a203549e94977cbc4951c4609c852b08d3b10349576376bc1662",
+      "status": "reviewed",
+      "depth": "complete owning source file; adjacent route/middleware/delegate excerpts",
+      "review_scope": "Completecrypto/CBOR/base64 source read: type/challenge/origin/RPpresence/UV checks andsignature verification. No browser/hardware/protocolnormative certification; requestbounds suppliedbycontrollers.",
+      "side_effects": "pureparse/OpenSSL/randomchallenge;nostore/network",
+      "owner": "frontend_api_audit",
+      "lines": 356
+    },
+    {
+      "path": "app/Http/Controllers/Api/V2/NflMatchupSignalController.php",
+      "sha256": "dc54b89efbf6850fb97814b47fc3a95d28c9d4d950f650814ab7c2e4675442a3",
+      "status": "reviewed",
+      "depth": "complete owning source file; adjacent route/middleware/delegate excerpts",
+      "review_scope": "Resolves access-controlled currentgame before120s cache; explicit independentanalysis/no prediction change. Historicalregular-season queries exclude same-date finals conservatively; generated_at computationtime notsourceobservation.",
+      "side_effects": "storedquery+cacheonly;nogeneration/refresh",
+      "owner": "frontend_api_audit",
+      "lines": 118
+    },
+    {
+      "path": "app/Http/Controllers/Api/V2/CfbLiveBettingController.php",
+      "sha256": "ed34496e135b4c23d0bf78c87d3f41e7f7e56db61efa4767612cd4a3710e3d2c",
+      "status": "reviewed",
+      "depth": "complete owning source file; adjacent route/middleware/delegate excerpts",
+      "review_scope": "AuthenticatedsportAPI; forecastspread/probability fieldgates, stored25history+stale comparisons. Delegatedkickoff manufactures midnightwhenclockmissing; pending beforeproof. No props entitlement invented fromunknownpolicy.",
+      "side_effects": "storedreads only; capture/history notproviderrefresh",
+      "owner": "frontend_api_audit",
+      "lines": 114
+    },
+    {
+      "path": "app/Services/BettingRecommendations/CfbPropEligibility.php",
+      "sha256": "a347970b9daf1d4f02f0f7dc37cea6560b4e9397a23bed19a8004d199d1ce9ca",
+      "status": "reviewed",
+      "depth": "complete owning source file; adjacent route/middleware/delegate excerpts",
+      "review_scope": "UTCdate/time concatenation parse nonnullable; missingclock becomesmidnight. Eligibilityuses it plusquote90min/injury/evidence guards; actualeffectpending controls, no mathretune.",
+      "side_effects": "queryhelper/pureeligibility;noSQLwrites/provider",
+      "owner": "frontend_api_audit",
+      "lines": 82
+    },
+    {
+      "path": "app/Http/Controllers/Api/V2/SportController.php",
+      "sha256": "b3720c3b662f91d5e38021f47c72f83d7e9a341160eac72f5091aec64521fa30",
+      "status": "reviewed",
+      "depth": "complete owning source file; adjacent route/middleware/delegate excerpts",
+      "review_scope": "Sportcontext lookup/resources delegated; authmiddleware suppliedbyroute, FormRequestauthorizetrue notstandaloneauthority.",
+      "side_effects": "storedconfiguration/resourceonly",
+      "owner": "frontend_api_audit",
+      "lines": 35
+    },
+    {
+      "path": "app/Http/Controllers/Api/V2/SportPlayerController.php",
+      "sha256": "d174991414f41297e0d98039379dd9be304e5ec14fe8acb9a262013919c4e916",
+      "status": "reviewed",
+      "depth": "complete owning source file; adjacent route/middleware/delegate excerpts",
+      "review_scope": "Validatedfilters,paginatedresource selection androstersourcemetadata; teamIndex passes rawteam toquerywhich castszero andcanomitfilter. Pendingrouteproof.",
+      "side_effects": "storedquery/delegation; noforecastgeneration",
+      "owner": "frontend_api_audit",
+      "lines": 102
+    },
+    {
+      "path": "app/Http/Requests/Api/V2/SportPlayerIndexRequest.php",
+      "sha256": "3a6c0d9ba4ffdf12fc0af0a74f4f991f65ec542b1e4c7e9ca73d1383e81b845d",
+      "status": "reviewed",
+      "depth": "complete owning source file; adjacent route/middleware/delegate excerpts",
+      "review_scope": "CBBteam+season scope requiredbeforequery; bounded100pagination/search/status; authorizetrue delegatesauthroute. Routeparamteam itself notvalidatedhere.",
+      "side_effects": "validation/filter normalization only",
+      "owner": "frontend_api_audit",
+      "lines": 64
+    },
+    {
+      "path": "app/Http/Controllers/Api/V2/SportPredictionController.php",
+      "sha256": "4e5790f2e38cdc51632d15f56ee36b7f7e889c29458e5028137ff895e8e173e4",
+      "status": "reviewed",
+      "depth": "complete owning source file; adjacent route/middleware/delegate excerpts",
+      "review_scope": "Selectedcanonical/legacy readerdelegation; CFBstartup/liveboard validationandpayload; static sanitizedtiermeta distinctfromactualresourceauthorization. No directwriter.",
+      "side_effects": "storedreader/boardserialization only",
+      "owner": "frontend_api_audit",
+      "lines": 193
+    },
+    {
+      "path": "app/Http/Requests/Api/V2/SportPredictionIndexRequest.php",
+      "sha256": "ab3df64b69cfe81b11874561931b3a173e6464f8749d8f82d980c37c8c4e2baa",
+      "status": "reviewed",
+      "depth": "complete owning source file; adjacent route/middleware/delegate excerpts",
+      "review_scope": "CFBonlyviews,startupexclusivefilters,liveboard hash, boundedpagination, numericIDs/boolean; otherseason/phase semantics delegated queries.",
+      "side_effects": "validation/filter normalization only",
+      "owner": "frontend_api_audit",
+      "lines": 89
+    },
+    {
+      "path": "app/Http/Controllers/Api/V2/SportGameController.php",
+      "sha256": "538592282cf8641ff5e5c5638e9a3bcacb8a8daf7a098734581c27a0dc58ccb7",
+      "status": "reviewed",
+      "depth": "complete owning source file; adjacent route/middleware/delegate excerpts",
+      "review_scope": "Accesscontrolledgamequery/resource/historydelegation. teamIndex intcasts path beforetruthyqueryfilter, invalidzero canbroaden; actualregressionpending.",
+      "side_effects": "storedgame/historyquery only",
+      "owner": "frontend_api_audit",
+      "lines": 107
+    },
+    {
+      "path": "app/Http/Controllers/Api/V2/SportGamePageController.php",
+      "sha256": "2e4270df8e543c625bc9390e422899ee48b09ad8b0faa75a855b706e48e4a426",
+      "status": "reviewed",
+      "depth": "complete owning source file; adjacent route/middleware/delegate excerpts",
+      "review_scope": "NFLdelegation/MLBcompositeonly; selectedprediction+history, currentauthoritativeMLBstart/null anddateonlyconservativehistoryfallback. Notcertificationofalltransitiveallocations.",
+      "side_effects": "storedpage queries;no refresh/modelgeneration",
+      "owner": "frontend_api_audit",
+      "lines": 94
+    },
+    {
+      "path": "app/Services/Settings/OddsApiPlayerMappingIndexDataService.php",
+      "sha256": "df919a078ed92476a9d5e55d80a29ba922b3c732e777f4dd7e1b14b57a4d5c55",
+      "status": "reviewed",
+      "depth": "complete owning source file; adjacent route/middleware/delegate excerpts",
+      "review_scope": "Sportscopedmappingcount/pagination; mapsresource; calleradminmiddleware traced. No mappingwrite orprovider request inservice.",
+      "side_effects": "storedcounts/resources only",
+      "owner": "frontend_api_audit",
+      "lines": 63
+    },
+    {
+      "path": "app/Http/Controllers/Debug/PredictionAccessController.php",
+      "sha256": "4b578d8b7c14daf51e56c33881e152a5f57c5803b761ecdc798ac087c06407e3",
+      "status": "reviewed",
+      "depth": "complete owning source file; adjacent route/middleware/delegate excerpts",
+      "review_scope": "Authenticated/onboarded/verified route; selectedsportallowlist, inspectorreturns currentusers own tier/permissionmatrix notrawforecasts. No adminrestriction claimedneeded.",
+      "side_effects": "ownaccessdiagnosticreadonly",
+      "owner": "frontend_api_audit",
+      "lines": 30
+    }
+  ]
+}

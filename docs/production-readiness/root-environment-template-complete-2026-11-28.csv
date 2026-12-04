@@ -1,0 +1,2 @@
+path,sha256,status,review_depth,notes
+.env.example,c29b846811c50e5b478a3f854b3f4311b60e54c665c7096eadf2406a7234e8e1,reviewed,complete_file configuration template review,"Entire nonsecret local template read. Local debug/cookie/tier defaults distinguished from production, lifecycle/ML/billing/auth/Elo protocols dormant, provider credentials empty, sports mirroring allowlist closed. This does not establish production values, SQL UTC session initialization, model availability/pricing or supported every-config-key coverage. No real env read/copied."

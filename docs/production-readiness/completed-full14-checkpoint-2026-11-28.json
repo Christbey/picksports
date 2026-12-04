@@ -1,0 +1,104 @@
+{
+  "status": "ACCEPTED_FROZEN118_LOCAL_PHP_CHECKPOINT",
+  "tests": 10332,
+  "assertions": 66593,
+  "plans": [
+    {
+      "plan": 1,
+      "tests": 2292,
+      "assertions": 21075,
+      "memory_limit": "1536M",
+      "exit": 0,
+      "owned_group_absent": true
+    },
+    {
+      "plan": 2,
+      "tests": 2573,
+      "assertions": 13485,
+      "memory_limit": "1536M",
+      "exit": 0,
+      "owned_group_absent": true
+    },
+    {
+      "plan": 3,
+      "tests": 2411,
+      "assertions": 13374,
+      "memory_limit": "1536M",
+      "exit": 0,
+      "owned_group_absent": true
+    },
+    {
+      "plan": 4,
+      "tests": 3052,
+      "assertions": 18621,
+      "memory_limit": "1536M",
+      "exit": 0,
+      "owned_group_absent": true
+    },
+    {
+      "plan": 5,
+      "tests": 4,
+      "assertions": 38,
+      "memory_limit": "128M",
+      "exit": 0,
+      "owned_group_absent": true
+    }
+  ],
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "missing": 0,
+  "duplicate": 0,
+  "source_epoch": 118,
+  "source_manifest_sha256": "18dcf501c1a720cb1dd778dde458d9aa7d82b5972add1bf50dc61ad4f7f70dfb",
+  "source_files": 8084,
+  "vendor_files": 15837,
+  "client_assets": 206,
+  "ssr_assets": 174,
+  "migrations": 384,
+  "index118_sha256": "cf3f02069a6d2cc975a762aba409b1c64b21f4658b7376f0a48bab6aa80a604b",
+  "body_receipt_sha256": "e9a3d39d0b49a73eec56451fd0d9cf8a49b23807bb372c58cfdb95b36ca45ec9",
+  "final_gate_sha256": "e458b87e2ac791bcfbbec758ead6aabbbfb470232f564ad80d99725ca8fcb198",
+  "catalog_binding_sha256": "7e9a2d57d59cfb15dca6f9e3c88b720b95ee6e270bb9bee86259ecb178229f60",
+  "strict_verifier_exit": 0,
+  "independent_current_verifier_exit": 0,
+  "stability": {
+    "source_unchanged": true,
+    "dependencies_unchanged_except_declared_pest_cache": true,
+    "assets_unchanged": true,
+    "synthetic_environment_unchanged": true,
+    "php_executable_unchanged": true,
+    "fixture_unchanged": true,
+    "python_runtime_files_unchanged": true,
+    "python_executable_unchanged": true
+  },
+  "raw_evidence_sha256": {
+    "planned-1.xml": "d575f2000155076b9fd61c008f702d7ef1b5013024ef7408f45fdd0bfe1fe2f2",
+    "events-1.jsonl": "ec87a67f6ad4519c55d9e5b3d6a9cb057d87112ea64612a608e657428894dbc1",
+    "junit-1.xml": "052ec17bb51956ea248fcfa2f95dcaa98c9d9922bc30e235b1678492059cca5d",
+    "execution-1.log": "b4b2d5a653186486e38269ec4ff40c31c6d948d11f29bcea5a0f88a01c4922f4",
+    "planned-2.xml": "85d0bf44d8b7c4a163b6618bfc9634b09367a1004360c609a3e422ae54d94372",
+    "events-2.jsonl": "e0800727ba0c82a2d6a455e741ddf2a379ef66e935b0b1a1fdb9f3a6633d0344",
+    "junit-2.xml": "7d52c1455dccd74f9047b49bab25af8c8c2364f87a1e1b82c7bf9c42c15edd2c",
+    "execution-2.log": "08250aa99b90bc1c2df25f5bec652a08a7fbc3849d47106a83d8bab7e65e4524",
+    "planned-3.xml": "6db4a6e02e610709e833bc75fcb07070711cd4cdf9f0e4f8baebcbaacbbfaa84",
+    "events-3.jsonl": "89c39e08a3da6df1b7cc7f395c4d2ce362be09cc287c5d14112800deeba7b3d2",
+    "junit-3.xml": "f5808e7132ad2cbc6d5591ab873ba85fa2e98ba761aa58ff919978a4307093af",
+    "execution-3.log": "f9f2743ca1ebd602b81d70c47cb4144d2805415b5d8f2115b9f6552248b684b5",
+    "planned-4.xml": "76ec45179cdc564821c60e893253738ae448106d5a7fcccbfd5cd50e1454d085",
+    "events-4.jsonl": "3440f326aadf906525b30b2596b7bcb455c5e0737b79b1d900f65f295df0671b",
+    "junit-4.xml": "e8d9793759aba512b968e93e42454c5f0b51c97d1c52e3144130dcf8feb86bb0",
+    "execution-4.log": "5e6dd44de332996b0990b4b19b1b7a28e8c86cd845e4caa6aa080c6203705b47",
+    "planned-5.xml": "afc158e2ac0f3f063656586edb1e03134ed3a0c4c0ab49172fb42804051e64bb",
+    "events-5.jsonl": "6cb4d0a907f40fb3e20631a2a681e5a8b8630d09cea2d3198d72fecdf43f873f",
+    "junit-5.xml": "3fbd2a22e6bfbbe89c6f5728ad79dd3c21b087fc50046fc54adcd0d839d381f0",
+    "execution-5.log": "db8a6041ff264278da0fe562de3a8d3df5efaf540002b254902e0fc59ef6446f"
+  },
+  "scope": [
+    "Localfour1536MiBmainplans+fourisolated128MiBcontracts; actualcanonicalXML/events andJUnit independentlyreconciled withoutreverseTestDox.",
+    "SupportedofficialPesttest-onlypluginregistration adds onecachefile to15836lockedvendorfiles; no privatecandidatevendoractivation.",
+    "SyntheticSOURCE_VERSION manifestprefix is not aGitcommit. Retaineddata-onlyPythonfixture and currentruntime pins preserved. ExistingPHPstatisticaltests mayperform tiny syntheticfits; no externaltraining/productionactivation.",
+    "NoMySQL/SSRserver/production/provider started bythisharness. HostedCI119proposal, laterdocs andprospectiveGittransport are not included inthis frozen118 outcome.",
+    "Full12successfularchive andallfailedFull11/Full13/setup epochs stayimmutable; thisrun doesnot relabelthem or certifyeveryfile/scientificaccuracy/productionreadiness."
+  ]
+}

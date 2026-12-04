@@ -1,0 +1,3696 @@
+{
+  "pregame_unchanged": true,
+  "rows": [
+    {
+      "game_id": 106,
+      "home": "San José State",
+      "away": "Cal Poly",
+      "old_home_points": 25.4,
+      "old_away_points": 25.2,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-13",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.22,
+      "home_advantage_points": 2.95,
+      "history_games": 1399,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 54
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 26,
+          "weight": 13.7,
+          "by_season": {
+            "2024": 13,
+            "2025": 11,
+            "2026": 2
+          },
+          "offense_adjustment": -1.4,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 3.35
+        }
+      }
+    },
+    {
+      "game_id": 107,
+      "home": "New Mexico",
+      "away": "Mercyhurst",
+      "old_home_points": 28.25,
+      "old_away_points": 26.55,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12,
+          "by_season": {
+            "2024": 11,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 2.23,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 0.79
+        }
+      }
+    },
+    {
+      "game_id": 108,
+      "home": "Michigan",
+      "away": "Oklahoma",
+      "old_home_points": 32.7,
+      "old_away_points": 27.8,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 23.11,
+      "away_points": 19.07,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 25,
+          "weight": 13,
+          "by_season": {
+            "2024": 12,
+            "2025": 12,
+            "2026": 1
+          },
+          "offense_adjustment": 0.03,
+          "opponent_defense_adjustment": -6.05
+        },
+        "away": {
+          "games": 24,
+          "weight": 12.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 0.44,
+          "opponent_defense_adjustment": -4.63
+        }
+      }
+    },
+    {
+      "game_id": 109,
+      "home": "Texas A&M",
+      "away": "Arizona State",
+      "old_home_points": 40.65,
+      "old_away_points": 25.55,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 31.73,
+      "away_points": 20.94,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 24,
+          "weight": 12.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 5.16,
+          "opponent_defense_adjustment": -2.56
+        },
+        "away": {
+          "games": 25,
+          "weight": 12.05,
+          "by_season": {
+            "2024": 14,
+            "2025": 11
+          },
+          "offense_adjustment": 0.75,
+          "opponent_defense_adjustment": -3.07
+        }
+      }
+    },
+    {
+      "game_id": 110,
+      "home": "Kansas State",
+      "away": "Washington State",
+      "old_home_points": 46.65,
+      "old_away_points": 12.95,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 30.66,
+      "away_points": 22.53,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 11.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11
+          },
+          "offense_adjustment": 2.06,
+          "opponent_defense_adjustment": -0.53
+        },
+        "away": {
+          "games": 22,
+          "weight": 11.05,
+          "by_season": {
+            "2024": 12,
+            "2025": 9,
+            "2026": 1
+          },
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -0.73
+        }
+      }
+    },
+    {
+      "game_id": 111,
+      "home": "Oklahoma State",
+      "away": "Oregon",
+      "old_home_points": 9.35,
+      "old_away_points": 41.25,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 18.41,
+      "away_points": 34.68,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12,
+          "by_season": {
+            "2024": 11,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -5.6,
+          "opponent_defense_adjustment": -5.12
+        },
+        "away": {
+          "games": 25,
+          "weight": 12.7,
+          "by_season": {
+            "2024": 13,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 6.74,
+          "opponent_defense_adjustment": 4.67
+        }
+      }
+    },
+    {
+      "game_id": 112,
+      "home": "North Carolina",
+      "away": "East Tennessee State",
+      "old_home_points": 25.6,
+      "old_away_points": 27.4,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12,
+          "by_season": {
+            "2024": 11,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -3.86,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -0.72
+        }
+      }
+    },
+    {
+      "game_id": 113,
+      "home": "Virginia Tech",
+      "away": "Old Dominion",
+      "old_home_points": 33.5,
+      "old_away_points": 25.5,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 21,
+          "weight": 10.35,
+          "by_season": {
+            "2024": 11,
+            "2025": 10
+          },
+          "offense_adjustment": -2.05,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 0.94
+        }
+      }
+    },
+    {
+      "game_id": 114,
+      "home": "Purdue",
+      "away": "Wake Forest",
+      "old_home_points": 30.3,
+      "old_away_points": 31.3,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 24.65,
+      "away_points": 27.34,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 22,
+          "weight": 11,
+          "by_season": {
+            "2024": 11,
+            "2025": 11
+          },
+          "offense_adjustment": -4.42,
+          "opponent_defense_adjustment": -0.06
+        },
+        "away": {
+          "games": 22,
+          "weight": 11.65,
+          "by_season": {
+            "2024": 10,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -0.95,
+          "opponent_defense_adjustment": 5.04
+        }
+      }
+    },
+    {
+      "game_id": 115,
+      "home": "Indiana",
+      "away": "Howard",
+      "old_home_points": 41.55,
+      "old_away_points": 15.95,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 24,
+          "weight": 12.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 9.23,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -7.84
+        }
+      }
+    },
+    {
+      "game_id": 116,
+      "home": "Temple",
+      "away": "Penn State",
+      "old_home_points": 19.05,
+      "old_away_points": 40.95,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 22.94,
+      "away_points": 31.08,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 22,
+          "weight": 11,
+          "by_season": {
+            "2024": 11,
+            "2025": 11
+          },
+          "offense_adjustment": -2.05,
+          "opponent_defense_adjustment": -4.14
+        },
+        "away": {
+          "games": 27,
+          "weight": 12.75,
+          "by_season": {
+            "2024": 16,
+            "2025": 11
+          },
+          "offense_adjustment": 4,
+          "opponent_defense_adjustment": 3.82
+        }
+      }
+    },
+    {
+      "game_id": 117,
+      "home": "Army",
+      "away": "South Florida",
+      "old_home_points": 31.85,
+      "old_away_points": 22.65,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 26.79,
+      "away_points": 23.79,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 11.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11
+          },
+          "offense_adjustment": -1.83,
+          "opponent_defense_adjustment": -0.51
+        },
+        "away": {
+          "games": 23,
+          "weight": 12,
+          "by_season": {
+            "2024": 11,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 4.6,
+          "opponent_defense_adjustment": -4.08
+        }
+      }
+    },
+    {
+      "game_id": 118,
+      "home": "East Carolina",
+      "away": "App State",
+      "old_home_points": 24,
+      "old_away_points": 23.7,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 21,
+          "weight": 11,
+          "by_season": {
+            "2024": 10,
+            "2025": 10,
+            "2026": 1
+          },
+          "offense_adjustment": 1.53,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 1.27
+        }
+      }
+    },
+    {
+      "game_id": 119,
+      "home": "Kent State",
+      "away": "Wofford",
+      "old_home_points": 10,
+      "old_away_points": 34.2,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12,
+          "by_season": {
+            "2024": 11,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -4.97,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 8.85
+        }
+      }
+    },
+    {
+      "game_id": 120,
+      "home": "Georgia",
+      "away": "Western Kentucky",
+      "old_home_points": 52.1,
+      "old_away_points": 12.1,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 34.23,
+      "away_points": 18.12,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 24,
+          "weight": 11.7,
+          "by_season": {
+            "2024": 13,
+            "2025": 11
+          },
+          "offense_adjustment": 3.38,
+          "opponent_defense_adjustment": 1.72
+        },
+        "away": {
+          "games": 22,
+          "weight": 11.35,
+          "by_season": {
+            "2024": 11,
+            "2025": 10,
+            "2026": 1
+          },
+          "offense_adjustment": -0.45,
+          "opponent_defense_adjustment": -4.69
+        }
+      }
+    },
+    {
+      "game_id": 121,
+      "home": "West Virginia",
+      "away": "UT Martin",
+      "old_home_points": 27.1,
+      "old_away_points": 25.3,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 11.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11
+          },
+          "offense_adjustment": -1.48,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 3.22
+        }
+      }
+    },
+    {
+      "game_id": 122,
+      "home": "Central Michigan",
+      "away": "Colgate",
+      "old_home_points": 19.6,
+      "old_away_points": 27.7,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12,
+          "by_season": {
+            "2024": 11,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -4.17,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 1.27
+        }
+      }
+    },
+    {
+      "game_id": 123,
+      "home": "Miami (OH)",
+      "away": "Holy Cross",
+      "old_home_points": 25.2,
+      "old_away_points": 21.3,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 27,
+          "weight": 13.7,
+          "by_season": {
+            "2024": 14,
+            "2025": 12,
+            "2026": 1
+          },
+          "offense_adjustment": -2.03,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -0.26
+        }
+      }
+    },
+    {
+      "game_id": 124,
+      "home": "Ball State",
+      "away": "Stony Brook",
+      "old_home_points": 13.45,
+      "old_away_points": 31.75,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12,
+          "by_season": {
+            "2024": 11,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -4.72,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 5.4
+        }
+      }
+    },
+    {
+      "game_id": 125,
+      "home": "Kentucky",
+      "away": "Alabama",
+      "old_home_points": 21.85,
+      "old_away_points": 44.05,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 21.88,
+      "away_points": 26.2,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 21,
+          "weight": 10.65,
+          "by_season": {
+            "2024": 10,
+            "2025": 11
+          },
+          "offense_adjustment": -2.46,
+          "opponent_defense_adjustment": -4.78
+        },
+        "away": {
+          "games": 24,
+          "weight": 12.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 3.36,
+          "opponent_defense_adjustment": -0.41
+        }
+      }
+    },
+    {
+      "game_id": 126,
+      "home": "Minnesota",
+      "away": "Mississippi State",
+      "old_home_points": 47.2,
+      "old_away_points": 28.3,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 30.53,
+      "away_points": 22.01,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 11.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11
+          },
+          "offense_adjustment": -2.38,
+          "opponent_defense_adjustment": 3.78
+        },
+        "away": {
+          "games": 21,
+          "weight": 10.35,
+          "by_season": {
+            "2024": 11,
+            "2025": 10
+          },
+          "offense_adjustment": 0.39,
+          "opponent_defense_adjustment": -1.64
+        }
+      }
+    },
+    {
+      "game_id": 127,
+      "home": "Colorado",
+      "away": "Weber State",
+      "old_home_points": 26.65,
+      "old_away_points": 25.75,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 25,
+          "weight": 13,
+          "by_season": {
+            "2024": 12,
+            "2025": 12,
+            "2026": 1
+          },
+          "offense_adjustment": -0.76,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -0.13
+        }
+      }
+    },
+    {
+      "game_id": 128,
+      "home": "Pittsburgh",
+      "away": "UCF",
+      "old_home_points": 45.6,
+      "old_away_points": 35.2,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 33.32,
+      "away_points": 21.9,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 24,
+          "weight": 12.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 4.1,
+          "opponent_defense_adjustment": 0.08
+        },
+        "away": {
+          "games": 22,
+          "weight": 11,
+          "by_season": {
+            "2024": 11,
+            "2025": 11
+          },
+          "offense_adjustment": -1.81,
+          "opponent_defense_adjustment": 0.45
+        }
+      }
+    },
+    {
+      "game_id": 129,
+      "home": "BYU",
+      "away": "Arizona",
+      "old_home_points": 45.4,
+      "old_away_points": 19.8,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 30.69,
+      "away_points": 20.22,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 24,
+          "weight": 12,
+          "by_season": {
+            "2024": 12,
+            "2025": 12
+          },
+          "offense_adjustment": 2.38,
+          "opponent_defense_adjustment": -0.82
+        },
+        "away": {
+          "games": 22,
+          "weight": 11,
+          "by_season": {
+            "2024": 11,
+            "2025": 11
+          },
+          "offense_adjustment": 1.13,
+          "opponent_defense_adjustment": -4.17
+        }
+      }
+    },
+    {
+      "game_id": 130,
+      "home": "Syracuse",
+      "away": "California",
+      "old_home_points": 46.3,
+      "old_away_points": 21.9,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 28.96,
+      "away_points": 25.34,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 11.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11
+          },
+          "offense_adjustment": -1.88,
+          "opponent_defense_adjustment": 1.71
+        },
+        "away": {
+          "games": 24,
+          "weight": 12.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -1.33,
+          "opponent_defense_adjustment": 3.41
+        }
+      }
+    },
+    {
+      "game_id": 131,
+      "home": "Illinois",
+      "away": "Duke",
+      "old_home_points": 27.7,
+      "old_away_points": 23.3,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 30.75,
+      "away_points": 24.82,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 24,
+          "weight": 12.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 1.43,
+          "opponent_defense_adjustment": 0.19
+        },
+        "away": {
+          "games": 25,
+          "weight": 13,
+          "by_season": {
+            "2024": 12,
+            "2025": 12,
+            "2026": 1
+          },
+          "offense_adjustment": 2.44,
+          "opponent_defense_adjustment": -0.88
+        }
+      }
+    },
+    {
+      "game_id": 132,
+      "home": "Michigan State",
+      "away": "Eastern Michigan",
+      "old_home_points": 36.6,
+      "old_away_points": 14,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 30.5,
+      "away_points": 22.44,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12,
+          "by_season": {
+            "2024": 11,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -1.54,
+          "opponent_defense_adjustment": 2.91
+        },
+        "away": {
+          "games": 23,
+          "weight": 12.35,
+          "by_season": {
+            "2024": 11,
+            "2025": 10,
+            "2026": 2
+          },
+          "offense_adjustment": -2.04,
+          "opponent_defense_adjustment": 1.22
+        }
+      }
+    },
+    {
+      "game_id": 133,
+      "home": "UConn",
+      "away": "Maryland",
+      "old_home_points": 33.1,
+      "old_away_points": 30.1,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 32.58,
+      "away_points": 21.86,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 22,
+          "weight": 11,
+          "by_season": {
+            "2024": 11,
+            "2025": 11
+          },
+          "offense_adjustment": 2.05,
+          "opponent_defense_adjustment": 1.4
+        },
+        "away": {
+          "games": 22,
+          "weight": 11,
+          "by_season": {
+            "2024": 11,
+            "2025": 11
+          },
+          "offense_adjustment": -2.01,
+          "opponent_defense_adjustment": 0.61
+        }
+      }
+    },
+    {
+      "game_id": 134,
+      "home": "Washington",
+      "away": "Utah State",
+      "old_home_points": 36.2,
+      "old_away_points": 8.7,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 34.66,
+      "away_points": 22.34,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 25,
+          "weight": 13,
+          "by_season": {
+            "2024": 12,
+            "2025": 12,
+            "2026": 1
+          },
+          "offense_adjustment": 1.56,
+          "opponent_defense_adjustment": 3.97
+        },
+        "away": {
+          "games": 22,
+          "weight": 11,
+          "by_season": {
+            "2024": 11,
+            "2025": 11
+          },
+          "offense_adjustment": 2.67,
+          "opponent_defense_adjustment": -3.59
+        }
+      }
+    },
+    {
+      "game_id": 135,
+      "home": "Notre Dame",
+      "away": "Rice",
+      "old_home_points": 46.45,
+      "old_away_points": 7.35,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 41.15,
+      "away_points": 11.31,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 29,
+          "weight": 14.4,
+          "by_season": {
+            "2024": 16,
+            "2025": 12,
+            "2026": 1
+          },
+          "offense_adjustment": 8.71,
+          "opponent_defense_adjustment": 3.31
+        },
+        "away": {
+          "games": 21,
+          "weight": 10.35,
+          "by_season": {
+            "2024": 11,
+            "2025": 10
+          },
+          "offense_adjustment": -5.52,
+          "opponent_defense_adjustment": -6.43
+        }
+      }
+    },
+    {
+      "game_id": 136,
+      "home": "Texas State",
+      "away": "UTSA",
+      "old_home_points": 24,
+      "old_away_points": 33.1,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 33.55,
+      "away_points": 28.96,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 8,
+          "weight": 4.35,
+          "by_season": {
+            "2024": 4,
+            "2025": 3,
+            "2026": 1
+          },
+          "offense_adjustment": 1.62,
+          "opponent_defense_adjustment": 2.79
+        },
+        "away": {
+          "games": 22,
+          "weight": 11,
+          "by_season": {
+            "2024": 11,
+            "2025": 11
+          },
+          "offense_adjustment": 2.8,
+          "opponent_defense_adjustment": 2.9
+        }
+      }
+    },
+    {
+      "game_id": 137,
+      "home": "UAB",
+      "away": "UL Monroe",
+      "old_home_points": 18.1,
+      "old_away_points": 30.5,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 22,
+          "weight": 11.65,
+          "by_season": {
+            "2024": 10,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -1.27,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 6.58
+        }
+      }
+    },
+    {
+      "game_id": 138,
+      "home": "Akron",
+      "away": "Robert Morris",
+      "old_home_points": 15.6,
+      "old_away_points": 32.9,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12,
+          "by_season": {
+            "2024": 11,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -4.48,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 4
+        }
+      }
+    },
+    {
+      "game_id": 139,
+      "home": "Toledo",
+      "away": "Central Connecticut",
+      "old_home_points": 27.65,
+      "old_away_points": 23.05,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 24,
+          "weight": 12.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 0.08,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -3.41
+        }
+      }
+    },
+    {
+      "game_id": 140,
+      "home": "Massachusetts",
+      "away": "Sacred Heart",
+      "old_home_points": 18.2,
+      "old_away_points": 34.5,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 22,
+          "weight": 11.65,
+          "by_season": {
+            "2024": 10,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -6.58,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 7.45
+        }
+      }
+    },
+    {
+      "game_id": 141,
+      "home": "James Madison",
+      "away": "Wagner",
+      "old_home_points": 29.95,
+      "old_away_points": 22.05,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 0
+        }
+      }
+    },
+    {
+      "game_id": 142,
+      "home": "North Texas",
+      "away": "UNLV",
+      "old_home_points": 20.75,
+      "old_away_points": 28.95,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 35.91,
+      "away_points": 30.15,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12,
+          "by_season": {
+            "2024": 11,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 7.37,
+          "opponent_defense_adjustment": -0.59
+        },
+        "away": {
+          "games": 27,
+          "weight": 14.35,
+          "by_season": {
+            "2024": 13,
+            "2025": 12,
+            "2026": 2
+          },
+          "offense_adjustment": 3.88,
+          "opponent_defense_adjustment": 3.01
+        }
+      }
+    },
+    {
+      "game_id": 143,
+      "home": "SMU",
+      "away": "UC Davis",
+      "old_home_points": 36,
+      "old_away_points": 17.1,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 25,
+          "weight": 12.7,
+          "by_season": {
+            "2024": 13,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 4.01,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -2.84
+        }
+      }
+    },
+    {
+      "game_id": 144,
+      "home": "Wyoming",
+      "away": "Northern Colorado",
+      "old_home_points": 21.95,
+      "old_away_points": 26.25,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12,
+          "by_season": {
+            "2024": 11,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -6.09,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -0.39
+        }
+      }
+    },
+    {
+      "game_id": 145,
+      "home": "Troy",
+      "away": "Alabama State",
+      "old_home_points": 28.6,
+      "old_away_points": 23.2,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 0
+        }
+      }
+    },
+    {
+      "game_id": 146,
+      "home": "Vanderbilt",
+      "away": "Delaware",
+      "old_home_points": 29.05,
+      "old_away_points": 23.55,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 37.32,
+      "away_points": 22.95,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 21,
+          "weight": 10.35,
+          "by_season": {
+            "2024": 11,
+            "2025": 10
+          },
+          "offense_adjustment": 4,
+          "opponent_defense_adjustment": 4.18
+        },
+        "away": {
+          "games": 10,
+          "weight": 6.5,
+          "by_season": {
+            "2025": 10
+          },
+          "offense_adjustment": 1.19,
+          "opponent_defense_adjustment": -1.5
+        }
+      }
+    },
+    {
+      "game_id": 147,
+      "home": "Florida",
+      "away": "Campbell",
+      "old_home_points": 38.75,
+      "old_away_points": 18.75,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 24,
+          "weight": 12.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 0.03,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -1.78
+        }
+      }
+    },
+    {
+      "game_id": 148,
+      "home": "Boise State",
+      "away": "Memphis",
+      "old_home_points": 30.1,
+      "old_away_points": 28.4,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 31.23,
+      "away_points": 24.69,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 25,
+          "weight": 13,
+          "by_season": {
+            "2024": 12,
+            "2025": 12,
+            "2026": 1
+          },
+          "offense_adjustment": 2.41,
+          "opponent_defense_adjustment": -0.31
+        },
+        "away": {
+          "games": 21,
+          "weight": 10.7,
+          "by_season": {
+            "2024": 11,
+            "2025": 9,
+            "2026": 1
+          },
+          "offense_adjustment": 3.14,
+          "opponent_defense_adjustment": -1.7
+        }
+      }
+    },
+    {
+      "game_id": 149,
+      "home": "Florida International",
+      "away": "Buffalo",
+      "old_home_points": 17.05,
+      "old_away_points": 20.55,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 29.69,
+      "away_points": 21.94,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 22,
+          "weight": 11.65,
+          "by_season": {
+            "2024": 10,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -0.9,
+          "opponent_defense_adjustment": 1.46
+        },
+        "away": {
+          "games": 22,
+          "weight": 10.7,
+          "by_season": {
+            "2024": 12,
+            "2025": 10
+          },
+          "offense_adjustment": -1.77,
+          "opponent_defense_adjustment": 0.44
+        }
+      }
+    },
+    {
+      "game_id": 150,
+      "home": "Ohio",
+      "away": "Jacksonville State",
+      "old_home_points": 23.55,
+      "old_away_points": 30.45,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 29.53,
+      "away_points": 22.69,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 24,
+          "weight": 12.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 0.37,
+          "opponent_defense_adjustment": 0.02
+        },
+        "away": {
+          "games": 22,
+          "weight": 11.35,
+          "by_season": {
+            "2024": 11,
+            "2025": 10,
+            "2026": 1
+          },
+          "offense_adjustment": 0.44,
+          "opponent_defense_adjustment": -1.01
+        }
+      }
+    },
+    {
+      "game_id": 151,
+      "home": "Liberty",
+      "away": "Gardner-Webb",
+      "old_home_points": 29.15,
+      "old_away_points": 21.55,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 19,
+          "weight": 9.05,
+          "by_season": {
+            "2024": 11,
+            "2025": 8
+          },
+          "offense_adjustment": -0.06,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 0.95
+        }
+      }
+    },
+    {
+      "game_id": 152,
+      "home": "Western Michigan",
+      "away": "Monmouth",
+      "old_home_points": 28.3,
+      "old_away_points": 23.3,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12.3,
+          "by_season": {
+            "2024": 10,
+            "2025": 12,
+            "2026": 1
+          },
+          "offense_adjustment": -2.32,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -1.8
+        }
+      }
+    },
+    {
+      "game_id": 153,
+      "home": "South Carolina",
+      "away": "Towson",
+      "old_home_points": 40.45,
+      "old_away_points": 18.55,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 22,
+          "weight": 11.35,
+          "by_season": {
+            "2024": 11,
+            "2025": 10,
+            "2026": 1
+          },
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -3.63
+        }
+      }
+    },
+    {
+      "game_id": 154,
+      "home": "Georgia Tech",
+      "away": "Tennessee",
+      "old_home_points": 19.4,
+      "old_away_points": 35.8,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 29.22,
+      "away_points": 28.39,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12,
+          "by_season": {
+            "2024": 11,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 0.78,
+          "opponent_defense_adjustment": -0.69
+        },
+        "away": {
+          "games": 23,
+          "weight": 11.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11
+          },
+          "offense_adjustment": 5.6,
+          "opponent_defense_adjustment": -0.47
+        }
+      }
+    },
+    {
+      "game_id": 155,
+      "home": "Cincinnati",
+      "away": "Western Carolina",
+      "old_home_points": 30.7,
+      "old_away_points": 23.7,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12,
+          "by_season": {
+            "2024": 11,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 0.6,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -0.4
+        }
+      }
+    },
+    {
+      "game_id": 156,
+      "home": "Houston",
+      "away": "Southern",
+      "old_home_points": 35.2,
+      "old_away_points": 18.6,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 24,
+          "weight": 12.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -1.71,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -1.63
+        }
+      }
+    },
+    {
+      "game_id": 157,
+      "home": "Nebraska",
+      "away": "Bowling Green",
+      "old_home_points": 42.4,
+      "old_away_points": 10.7,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 29.41,
+      "away_points": 18.5,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 24,
+          "weight": 12.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 0.83,
+          "opponent_defense_adjustment": -0.56
+        },
+        "away": {
+          "games": 21,
+          "weight": 10.65,
+          "by_season": {
+            "2024": 10,
+            "2025": 11
+          },
+          "offense_adjustment": -3.18,
+          "opponent_defense_adjustment": -1.58
+        }
+      }
+    },
+    {
+      "game_id": 158,
+      "home": "Colorado State",
+      "away": "Southern Utah",
+      "old_home_points": 25.05,
+      "old_away_points": 28.55,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 24,
+          "weight": 12.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -3.31,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 2.41
+        }
+      }
+    },
+    {
+      "game_id": 159,
+      "home": "Sam Houston",
+      "away": "Tulsa",
+      "old_home_points": 22.8,
+      "old_away_points": 21.3,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 30.29,
+      "away_points": 22.52,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 22,
+          "weight": 11,
+          "by_season": {
+            "2024": 11,
+            "2025": 11
+          },
+          "offense_adjustment": -4.1,
+          "opponent_defense_adjustment": 5.26
+        },
+        "away": {
+          "games": 21,
+          "weight": 11.3,
+          "by_season": {
+            "2024": 9,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -3.99,
+          "opponent_defense_adjustment": 3.25
+        }
+      }
+    },
+    {
+      "game_id": 160,
+      "home": "Northern Illinois",
+      "away": "Illinois State",
+      "old_home_points": 19.7,
+      "old_away_points": 26.9,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 24,
+          "weight": 12.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -5.61,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -0.4
+        }
+      }
+    },
+    {
+      "game_id": 161,
+      "home": "Tulane",
+      "away": "South Alabama",
+      "old_home_points": 31.05,
+      "old_away_points": 19.55,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 25,
+          "weight": 13,
+          "by_season": {
+            "2024": 12,
+            "2025": 12,
+            "2026": 1
+          },
+          "offense_adjustment": 0.46,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -3.33
+        }
+      }
+    },
+    {
+      "game_id": 162,
+      "home": "Arkansas State",
+      "away": "West Georgia",
+      "old_home_points": 27.95,
+      "old_away_points": 24.05,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 0
+        }
+      }
+    },
+    {
+      "game_id": 163,
+      "home": "Kennesaw State",
+      "away": "Georgia State",
+      "old_home_points": 31.75,
+      "old_away_points": 24.55,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 19,
+          "weight": 9.65,
+          "by_season": {
+            "2024": 9,
+            "2025": 10
+          },
+          "offense_adjustment": -0.8,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 1.34
+        }
+      }
+    },
+    {
+      "game_id": 164,
+      "home": "Marshall",
+      "away": "Middle Tennessee",
+      "old_home_points": 32.15,
+      "old_away_points": 20.55,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 3.11
+        },
+        "away": {
+          "games": 20,
+          "weight": 10,
+          "by_season": {
+            "2024": 10,
+            "2025": 10
+          },
+          "offense_adjustment": -3.74,
+          "opponent_defense_adjustment": 0
+        }
+      }
+    },
+    {
+      "game_id": 165,
+      "home": "Missouri State",
+      "away": "Lindenwood",
+      "old_home_points": 20.7,
+      "old_away_points": 25,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 11,
+          "weight": 7.2,
+          "by_season": {
+            "2024": 1,
+            "2025": 9,
+            "2026": 1
+          },
+          "offense_adjustment": -2.54,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 2.86
+        }
+      }
+    },
+    {
+      "game_id": 166,
+      "home": "UCLA",
+      "away": "San Diego State",
+      "old_home_points": 37.2,
+      "old_away_points": 33.4,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 24.08,
+      "away_points": 21.39,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 25,
+          "weight": 13,
+          "by_season": {
+            "2024": 12,
+            "2025": 12,
+            "2026": 1
+          },
+          "offense_adjustment": -2.05,
+          "opponent_defense_adjustment": -3
+        },
+        "away": {
+          "games": 22,
+          "weight": 11,
+          "by_season": {
+            "2024": 11,
+            "2025": 11
+          },
+          "offense_adjustment": -2.87,
+          "opponent_defense_adjustment": 1.01
+        }
+      }
+    },
+    {
+      "game_id": 167,
+      "home": "Wisconsin",
+      "away": "Western Illinois",
+      "old_home_points": 26.15,
+      "old_away_points": 23.05,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 24,
+          "weight": 12.65,
+          "by_season": {
+            "2024": 11,
+            "2025": 12,
+            "2026": 1
+          },
+          "offense_adjustment": -4.73,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -2.42
+        }
+      }
+    },
+    {
+      "game_id": 168,
+      "home": "Auburn",
+      "away": "Southern Miss",
+      "old_home_points": 27,
+      "old_away_points": 26,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 21,
+          "weight": 11,
+          "by_season": {
+            "2024": 10,
+            "2025": 10,
+            "2026": 1
+          },
+          "offense_adjustment": -2.13,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -3.42
+        }
+      }
+    },
+    {
+      "game_id": 169,
+      "home": "Texas",
+      "away": "Ohio State",
+      "old_home_points": 37.1,
+      "old_away_points": 38,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 22.92,
+      "away_points": 23.42,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 28,
+          "weight": 14.05,
+          "by_season": {
+            "2024": 15,
+            "2025": 12,
+            "2026": 1
+          },
+          "offense_adjustment": 4.27,
+          "opponent_defense_adjustment": -10.48
+        },
+        "away": {
+          "games": 28,
+          "weight": 14.05,
+          "by_season": {
+            "2024": 15,
+            "2025": 12,
+            "2026": 1
+          },
+          "offense_adjustment": 6.1,
+          "opponent_defense_adjustment": -5.94
+        }
+      }
+    },
+    {
+      "game_id": 170,
+      "home": "Oregon State",
+      "away": "Texas Tech",
+      "old_home_points": 13.25,
+      "old_away_points": 38.95,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 20.32,
+      "away_points": 33.87,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 22,
+          "weight": 11.35,
+          "by_season": {
+            "2024": 11,
+            "2025": 10,
+            "2026": 1
+          },
+          "offense_adjustment": -4.73,
+          "opponent_defense_adjustment": -4.08
+        },
+        "away": {
+          "games": 24,
+          "weight": 12,
+          "by_season": {
+            "2024": 12,
+            "2025": 12
+          },
+          "offense_adjustment": 7.23,
+          "opponent_defense_adjustment": 3.38
+        }
+      }
+    },
+    {
+      "game_id": 171,
+      "home": "Iowa",
+      "away": "Iowa State",
+      "old_home_points": 41.1,
+      "old_away_points": 19.5,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 29.11,
+      "away_points": 18.21,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12,
+          "by_season": {
+            "2024": 11,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 2.04,
+          "opponent_defense_adjustment": -2.06
+        },
+        "away": {
+          "games": 22,
+          "weight": 10.7,
+          "by_season": {
+            "2024": 12,
+            "2025": 10
+          },
+          "offense_adjustment": 1.04,
+          "opponent_defense_adjustment": -6.09
+        }
+      }
+    },
+    {
+      "game_id": 172,
+      "home": "Clemson",
+      "away": "Georgia Southern",
+      "old_home_points": 29.3,
+      "old_away_points": 18.9,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 11.7,
+          "by_season": {
+            "2024": 12,
+            "2025": 10,
+            "2026": 1
+          },
+          "offense_adjustment": 1.3,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -0.89
+        }
+      }
+    },
+    {
+      "game_id": 173,
+      "home": "Florida Atlantic",
+      "away": "Navy",
+      "old_home_points": 16.5,
+      "old_away_points": 46.1,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 27.83,
+      "away_points": 31.7,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12,
+          "by_season": {
+            "2024": 11,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": -0.67,
+          "opponent_defense_adjustment": -0.63
+        },
+        "away": {
+          "games": 23,
+          "weight": 11.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11
+          },
+          "offense_adjustment": 1.28,
+          "opponent_defense_adjustment": 7.15
+        }
+      }
+    },
+    {
+      "game_id": 174,
+      "home": "LSU",
+      "away": "Louisiana Tech",
+      "old_home_points": 42.7,
+      "old_away_points": 15.1,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 22,
+          "weight": 11.35,
+          "by_season": {
+            "2024": 11,
+            "2025": 10,
+            "2026": 1
+          },
+          "offense_adjustment": -0.15,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -3.94
+        }
+      }
+    },
+    {
+      "game_id": 175,
+      "home": "Coastal Carolina",
+      "away": "Fordham",
+      "old_home_points": 29,
+      "old_away_points": 23,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 0
+        }
+      }
+    },
+    {
+      "game_id": 176,
+      "home": "Ole Miss",
+      "away": "Charlotte",
+      "old_home_points": 54.95,
+      "old_away_points": 16.55,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-12",
+      "status": "experimental",
+      "home_points": 39.79,
+      "away_points": 15.31,
+      "league_points": 26.2,
+      "home_advantage_points": 2.94,
+      "history_games": 1391,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 46
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 22,
+          "weight": 11.35,
+          "by_season": {
+            "2024": 11,
+            "2025": 10,
+            "2026": 1
+          },
+          "offense_adjustment": 5.4,
+          "opponent_defense_adjustment": 5.26
+        },
+        "away": {
+          "games": 20,
+          "weight": 10,
+          "by_season": {
+            "2024": 10,
+            "2025": 10
+          },
+          "offense_adjustment": -5.41,
+          "opponent_defense_adjustment": -2.54
+        }
+      }
+    },
+    {
+      "game_id": 177,
+      "home": "Baylor",
+      "away": "Prairie View A&M",
+      "old_home_points": 24.75,
+      "old_away_points": 27.75,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-13",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.22,
+      "home_advantage_points": 2.95,
+      "history_games": 1399,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 54
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 24,
+          "weight": 12.35,
+          "by_season": {
+            "2024": 12,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 3.03,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 3.03
+        }
+      }
+    },
+    {
+      "game_id": 178,
+      "home": "TCU",
+      "away": "Grambling",
+      "old_home_points": 30.75,
+      "old_away_points": 21.15,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-13",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.22,
+      "home_advantage_points": 2.95,
+      "history_games": 1399,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 54
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12,
+          "by_season": {
+            "2024": 11,
+            "2025": 11,
+            "2026": 1
+          },
+          "offense_adjustment": 2.12,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -0.58
+        }
+      }
+    },
+    {
+      "game_id": 179,
+      "home": "UTEP",
+      "away": "Texas Southern",
+      "old_home_points": 12.2,
+      "old_away_points": 33.2,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-13",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.22,
+      "home_advantage_points": 2.95,
+      "history_games": 1399,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 54
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 20,
+          "weight": 10.35,
+          "by_season": {
+            "2024": 10,
+            "2025": 9,
+            "2026": 1
+          },
+          "offense_adjustment": -3.7,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 4.5
+        }
+      }
+    },
+    {
+      "game_id": 180,
+      "home": "Air Force",
+      "away": "North Dakota State",
+      "old_home_points": 32.35,
+      "old_away_points": 26.85,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-13",
+      "status": "insufficient_history",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.22,
+      "home_advantage_points": 2.95,
+      "history_games": 1399,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 54
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 22,
+          "weight": 11,
+          "by_season": {
+            "2024": 11,
+            "2025": 11
+          },
+          "offense_adjustment": -0.94,
+          "opponent_defense_adjustment": -1.84
+        },
+        "away": {
+          "games": 1,
+          "weight": 1,
+          "by_season": {
+            "2026": 1
+          },
+          "offense_adjustment": 0.42,
+          "opponent_defense_adjustment": 2.09
+        }
+      }
+    },
+    {
+      "game_id": 181,
+      "home": "Utah",
+      "away": "Arkansas",
+      "old_home_points": 45.8,
+      "old_away_points": 21.8,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-13",
+      "status": "experimental",
+      "home_points": 36.56,
+      "away_points": 21.75,
+      "league_points": 26.22,
+      "home_advantage_points": 2.95,
+      "history_games": 1399,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 54
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 22,
+          "weight": 11,
+          "by_season": {
+            "2024": 11,
+            "2025": 11
+          },
+          "offense_adjustment": 4.11,
+          "opponent_defense_adjustment": 3.28
+        },
+        "away": {
+          "games": 21,
+          "weight": 10.35,
+          "by_season": {
+            "2024": 11,
+            "2025": 10
+          },
+          "offense_adjustment": 2.16,
+          "opponent_defense_adjustment": -3.67
+        }
+      }
+    },
+    {
+      "game_id": 182,
+      "home": "Fresno State",
+      "away": "Sacramento State",
+      "old_home_points": 28.95,
+      "old_away_points": 20.35,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-13",
+      "status": "insufficient_history",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.22,
+      "home_advantage_points": 2.95,
+      "history_games": 1399,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 54
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 24,
+          "weight": 12.05,
+          "by_season": {
+            "2024": 13,
+            "2025": 10,
+            "2026": 1
+          },
+          "offense_adjustment": -2.84,
+          "opponent_defense_adjustment": 0.89
+        },
+        "away": {
+          "games": 4,
+          "weight": 2.35,
+          "by_season": {
+            "2024": 2,
+            "2025": 1,
+            "2026": 1
+          },
+          "offense_adjustment": -1.19,
+          "opponent_defense_adjustment": -0.71
+        }
+      }
+    },
+    {
+      "game_id": 183,
+      "home": "Nevada",
+      "away": "Montana State",
+      "old_home_points": 25.55,
+      "old_away_points": 29.75,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-13",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.22,
+      "home_advantage_points": 2.95,
+      "history_games": 1399,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 54
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12.3,
+          "by_season": {
+            "2024": 10,
+            "2025": 12,
+            "2026": 1
+          },
+          "offense_adjustment": -3.71,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": 1.16
+        }
+      }
+    },
+    {
+      "game_id": 184,
+      "home": "USC",
+      "away": "Louisiana",
+      "old_home_points": 40.2,
+      "old_away_points": 16,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-13",
+      "status": "unsupported_subdivision",
+      "home_points": null,
+      "away_points": null,
+      "league_points": 26.22,
+      "home_advantage_points": 2.95,
+      "history_games": 1399,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 54
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 26,
+          "weight": 13.7,
+          "by_season": {
+            "2024": 13,
+            "2025": 11,
+            "2026": 2
+          },
+          "offense_adjustment": 5.17,
+          "opponent_defense_adjustment": 0
+        },
+        "away": {
+          "games": 0,
+          "by_season": [],
+          "weight": 0,
+          "offense_adjustment": 0,
+          "opponent_defense_adjustment": -2.61
+        }
+      }
+    },
+    {
+      "game_id": 185,
+      "home": "Hawai'i",
+      "away": "New Mexico State",
+      "old_home_points": 30,
+      "old_away_points": 21,
+      "model": "cfb-historical-team-total-v1",
+      "as_of_exclusive": "2026-09-13",
+      "status": "experimental",
+      "home_points": 31.08,
+      "away_points": 20.86,
+      "league_points": 26.22,
+      "home_advantage_points": 2.95,
+      "history_games": 1399,
+      "history_seasons": {
+        "2024": 687,
+        "2025": 658,
+        "2026": 54
+      },
+      "limitations": [
+        "No calibrated Over probability.",
+        "Quarterback, injury, coaching changes and pace are not adjusted.",
+        "Historical records may contain later provider corrections."
+      ],
+      "teams": {
+        "home": {
+          "games": 23,
+          "weight": 12.65,
+          "by_season": {
+            "2024": 10,
+            "2025": 11,
+            "2026": 2
+          },
+          "offense_adjustment": -1.77,
+          "opponent_defense_adjustment": 3.68
+        },
+        "away": {
+          "games": 21,
+          "weight": 11,
+          "by_season": {
+            "2024": 10,
+            "2025": 10,
+            "2026": 1
+          },
+          "offense_adjustment": -3.6,
+          "opponent_defense_adjustment": 1.2
+        }
+      }
+    }
+  ]
+}

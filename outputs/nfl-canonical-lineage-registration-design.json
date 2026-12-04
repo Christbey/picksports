@@ -1,0 +1,36 @@
+{
+  "foundation_commit": "322961f22a99bd4dbe34194a8b7fded9144b314f",
+  "checkout": "/private/tmp/picksports-readiness-lineage",
+  "next_implementation": "NflCanonicalTrainingLineage registration service + preview-by-default CLI",
+  "admission": [
+    "Standalone primary SQL connection and unchanged owner PDO; bounded artifact/training records.",
+    "Admit registered NFL numeric artifact and completed training run; materializeArtifact persistCachePath=false, verified bundle extraction, exact compiled requested schema semantics/order.",
+    "Use NflCanonicalLineageEvidence only after artifact/run admission. It is structural content evidence, not independent historical availability authority.",
+    "Bind preview plan to candidate/run identities, source/storage policy and immutable content; require exact expected-plan hash for apply."
+  ],
+  "schema_registry": [
+    "Store the real schema definition and independently matched Python semantic hash, with explicit ordered-feature list/hash.",
+    "MySQL JSON object key order is not feature order; preserve ordered features in an array. Use existing PredictionPersistenceChecks raw/native JSON checks for callback and physical-commit protection.",
+    "Do not overwrite incomplete/conflicting immutable schema records."
+  ],
+  "dataset_registry": [
+    "Add identity_hash to DatasetExportManifest fillable; new SQL unique identity protects NULL-season imports.",
+    "Use season=null for the verified multiseason CSV and source_max_id=null for the unavailable numeric cutoff. Source UUID/game/season digest is verified from exact CSV bytes.",
+    "Do not backdate exported_at. Create a fresh owned archival copy/attestation of the already immutable training dataset with current acknowledged export time, clearly labeled as a re-export; original export time remains unknown.",
+    "Keep original dataset/model/report objects and original feature-availability clocks unchanged. No providers, fitting or customer selections are invoked.",
+    "Content identity should support safe reuse of already matching schema/dataset records. Conflicts or ambiguous existing same-sha records refuse; never rewrite history to pass approval."
+  ],
+  "persistence": [
+    "All object transport/hash/file work occurs outside SQL locks. Stage fresh owned immutable object namespace before inserting SQL receipt.",
+    "Recheck and lock exact artifact/training identities, then create both lineage records atomically using planned values and existing checked physical-commit boundary.",
+    "Retain append-only objects/receipts on uncertain failure; never delete unknown shared evidence or auto retry a mutation after timeout.",
+    "Ensure idempotent replay does not renew clocks, upload another archive, change artifact cache paths or alter status/promoted markets."
+  ],
+  "required_controls": [
+    "Inspection no SQL/S3 writes (verified local cache materialization is allowed).",
+    "Exact-source actual candidate inspection; corrupt bytes/schema/order/duplicates/partition controls already pass.",
+    "Schema/dataset conflict refusal, source change during transport, callback mutation/cancellation and physical-commit mutation rollback.",
+    "Native MySQL JSON codec/order behavior and independently contending registrations; preserve legacy manifests and immutable source rows.",
+    "CLI redacts transport exceptions/signed URLs; focused local checks and exact-head hosted CI precede any deployment/apply."
+  ]
+}

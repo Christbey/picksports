@@ -1,0 +1,47 @@
+{
+  "finding_id": "LEGACY-PREDICTION-SNAPSHOT-ATOMIC-01",
+  "status": "open; genuine before reproduced; repair source planning only",
+  "recorded_at": "2026-11-28T00:18:14.563115+00:00",
+  "result": {
+    "failed": 4,
+    "passed": 2,
+    "assertions": 50,
+    "pest_seconds": 8.92,
+    "wrapper_seconds": 9.072886375000001,
+    "memory_limit": "256M"
+  },
+  "actual_contract": "Real shared generator updateOrCreate changes a new or existing CBB prediction before the real snapshot recorder rejects invalid generated_at, for both current and historical execution.",
+  "fixture": "Synthetic standalone SQLite migration and coherent calculator subclass; real CBB models, real recorder/model-run/snapshot path; no inherited test transaction. Http stray requests prevented, queue and notifications faked.",
+  "raw_evidence": {
+    "/private/tmp/ops-generator-snapshot-76tKxL/before.log": "1e88b8fc8a001df9724da59ed62c61157c52862eae5b8e29a3a9e9a7db327a23",
+    "/private/tmp/ops-generator-snapshot-76tKxL/before-receipt.json": "313bebc4bed726a00c6f7924ed81b0fea1516589331cbe5516066a667897b703",
+    "/private/tmp/ops-generator-snapshot-76tKxL/before-summary.json": "426e051f7d090360dbd5c981f237b3449816b3cad27ce7882798f5d9f437b95e",
+    "/private/tmp/ops-generator-snapshot-76tKxL/current-source-bindings.json": "65a3807b5aabbabfd235e748be0ab5c5ba82fba188aed17e8f5eb72f3eba09a7",
+    "/private/tmp/ops-generator-snapshot-76tKxL/work/tests/Integration/SQLite/PredictionGeneratorSnapshotBoundaryTest.php": "f7e7c18f0a835b357204b778198c0ff84dd3856b698333674f194ecfcb94954a"
+  },
+  "source_bindings": {
+    "app/Actions/Sports/AbstractPredictionGenerator.php": "aaf899e2ad91cde3e85550a5eb57783f595ad1aa628cea60d7a2948e039f1720",
+    "app/Services/Predictions/PredictionFeatureSnapshotRecorder.php": "87ac2d891a7b73044ad5678607547202a74ad89021ac5bdfed24bf5f8ca76e59",
+    "app/Services/Predictions/ModelRunRecorder.php": "a8c08d170dab6e10da6b3d8d2b7b7b9a04974b5814ebf4eb33405b9b168df522",
+    "app/Services/Predictions/SnapshotProvenanceResolver.php": "052658e381fbd274290f78a468fe1873dd4c96e8ea6b6566e9213406eec4fc72",
+    "app/Models/CBB/Game.php": "fd130c10fcde61eeaff9faa7fcceaede2cdcef18a39b7d216ef58de28eb7306e",
+    "app/Models/CBB/Prediction.php": "c62d9689c7cf58a02edbbb270398845a519d40867f815886f98ac8344d4f2542",
+    "app/Models/PredictionFeatureSnapshot.php": "67f9f0fec249c5c8ecc4503f8c0b6a6b5fd98e4a07fcd7bb052eb5136e1f89d9",
+    "app/Models/ModelRun.php": "50b06368051fd3e8a5a33b093556fe250290451f1097e87f6db7db125029e720",
+    "app/Services/ML/ShadowModelOutputRecorder.php": "dd3bd84b357ba3ac26241a40b853d7fdc9573d9219736e58eb5821d1cc426066"
+  },
+  "limitations": [
+    "Four failing controls stop at exact raw prediction-row equality; subsequent zero run/snapshot/transaction and no-queue assertions were not reached and are not credited.",
+    "Two valid controls exercised real run/snapshot persistence and queued narrative dispatch.",
+    "Malformed timestamp is a controlled calculator payload, not evidence of a malformed provider or production occurrence.",
+    "No runtime edits, native qualification, broad lock-order/current-source or allocation certificate.",
+    "MLB current capture has an existing explicit Game-first transaction. A naive inherited transaction would downgrade capture qualification; repair must preserve that contract."
+  ],
+  "planned_controls": [
+    "Current/historical new/existing rollback, valid current/historical companions.",
+    "Supported genuine MLB capture and historical reconstruction companions without manufactured provenance.",
+    "Outer transaction commit/rollback narrative behavior with detached dispatch identity.",
+    "Same resolved connection and physical PDO stability before writes, record and commit."
+  ],
+  "source_plan": "Freeze calculator data outside SQL; compose one owning persistence transaction without prediction-to-Game inversion; keep narrative afterCommit registered inside the owning transaction. Trace MLB special entry and stage recorder code/config metadata before implementation."
+}

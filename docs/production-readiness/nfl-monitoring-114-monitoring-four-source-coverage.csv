@@ -1,0 +1,5 @@
+path,sha256,status,depth,scope
+app/Services/NFL/NflModelMonitoringService.php,47941c6c8543b2720574a958dadc97b23a201e9171658a2f8fe2a3a31e351e10,reviewed,targeted_source_delta_review,Runtime/test owning review and exact final delta; no new whole-file breadth credit
+tests/Feature/Admin/NflMonitorMarketProbabilityDtoTest.php,07cfd580e81265b4f5418cf76d6ebc56ca804445d1dfcc55d70c7de502aeba87,reviewed,targeted_source_delta_review,Runtime/test owning review and exact final delta; no new whole-file breadth credit
+resources/js/components/admin/NflMonitoringObservations.vue,a53de3a63a4f31eb82e144cd566e92192ff4d2375bdaa9c575dfd2e5197b811f,reviewed,targeted_source_delta_review,Runtime/test owning review and exact final delta; no new whole-file breadth credit
+tests/frontend/nflMonitoringMarketObservation.test.mjs,afe6edf8c265c53440bbaa4a60e18e8b88aeffd0ecfa0c166a4d502bd37f5bef,reviewed,targeted_source_delta_review,Runtime/test owning review and exact final delta; no new whole-file breadth credit

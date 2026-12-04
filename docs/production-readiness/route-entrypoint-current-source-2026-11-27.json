@@ -1,0 +1,118 @@
+{
+  "scope": "Fourteen complete private HTTP route source reads; console scheduler separate/unread in this receipt. No route execution or transitive authorization certification",
+  "findings": [
+    "Group acceptance mutations use authenticated POST; public GET show routes are separate.",
+    "Passkey authentication guest-only and registration/deletion authenticated; controller controls separately reviewed.",
+    "Subscription mutations POST and management reads GET, ownership remains controller responsibility.",
+    "ML-worker endpoints explicitly permission-scoped, throttled, cycle UUID and attempt digit constrained. Bootstrap determines API middleware registration.",
+    "Settings account/profile writes authenticate; destructive/profile/password/admin settings groups additionally verified/admin as declared. Verify middleware implementations separately.",
+    "Stripe webhook is declared POST; signature and CSRF contract remains separately reviewed controller/bootstrap evidence.",
+    "Public sitemap-news stamps request time onto static homepage/performance entries; publication provenance and search indexing suitability remain an open content concern.",
+    "Public bracket season is an integer cast without strict query validation, and result query has no explicit row bound; neither establishes an authorization defect. Query/size contract requires separate review.",
+    "API sports data groups require v2.auth and sport access; admin retries additionally admin and write throttles. Sports discovery/security reports are intentionally outside v2.auth; exact payload limits and disclosure reviewed separately.",
+    "Admin web mutations are auth/admin POST/PATCH/resource methods; impersonation stop is authenticated outside admin group, requiring controller session admission review.",
+    "Configuration-driven sport web pages authenticate/onboard/verify and optionally prediction-permission guard. class_exists silently suppresses missing detail controllers, so generated completeness must be compared with configured domains and route inventory, not assumed from declarations.",
+    "OAuth routes rely on controller provider allowlist/state verification; this route-only receipt does not certify either."
+  ],
+  "source_paths": [
+    {
+      "path": "routes/settings.php",
+      "sha256": "07445cb3c486425dc2d1f6f762e5637025dbe79e28e3eca2a134a228abb9c46e",
+      "status": "reviewed",
+      "review_depth": "complete_route_file_only",
+      "limits": "Controller middleware/runtime side effects and transitive services require separate receipts"
+    },
+    {
+      "path": "routes/ml-worker.php",
+      "sha256": "8ed7157c719003db3c1d026cacb088d4863500ec7c98cde9b9816cded67ff820",
+      "status": "reviewed",
+      "review_depth": "complete_route_file_only",
+      "limits": "Controller middleware/runtime side effects and transitive services require separate receipts"
+    },
+    {
+      "path": "routes/web.php",
+      "sha256": "f6e111897612703e1feeb4178f56d288d2175e6632398a7f3339cb06fc9fd23b",
+      "status": "reviewed",
+      "review_depth": "complete_route_file_only",
+      "limits": "Controller middleware/runtime side effects and transitive services require separate receipts"
+    },
+    {
+      "path": "routes/web/integrations.php",
+      "sha256": "881d33fb71e77472c200dc085eb1dbf316623140365ea81716d112f042897e53",
+      "status": "reviewed",
+      "review_depth": "complete_route_file_only",
+      "limits": "Controller middleware/runtime side effects and transitive services require separate receipts"
+    },
+    {
+      "path": "routes/web/invitations.php",
+      "sha256": "5176319c5504b8e089020de0e319d613c7fe08cc29bab9d93e43ad0bcac5e580",
+      "status": "reviewed",
+      "review_depth": "complete_route_file_only",
+      "limits": "Controller middleware/runtime side effects and transitive services require separate receipts"
+    },
+    {
+      "path": "routes/web/oauth.php",
+      "sha256": "63b60ba60e55279197c9f9e82789172c6c91da7a91baf7b1dee6e04c187c05ea",
+      "status": "reviewed",
+      "review_depth": "complete_route_file_only",
+      "limits": "Controller middleware/runtime side effects and transitive services require separate receipts"
+    },
+    {
+      "path": "routes/web/passkeys.php",
+      "sha256": "5921a8f365fcb460c202b35cec3cb4e968f9acf90e4b93f71b0865ec55863ff4",
+      "status": "reviewed",
+      "review_depth": "complete_route_file_only",
+      "limits": "Controller middleware/runtime side effects and transitive services require separate receipts"
+    },
+    {
+      "path": "routes/web/public.php",
+      "sha256": "201c60f788690e875fc61dfcb3bf1d0b46cb2730923e16a6ca8608b3d4c080a4",
+      "status": "reviewed",
+      "review_depth": "complete_route_file_only",
+      "limits": "Controller middleware/runtime side effects and transitive services require separate receipts"
+    },
+    {
+      "path": "routes/web/submissions.php",
+      "sha256": "b8341a8f54ab8c144c2a4d3843edd685023f700dbc40bdf014945d266f151d77",
+      "status": "reviewed",
+      "review_depth": "complete_route_file_only",
+      "limits": "Controller middleware/runtime side effects and transitive services require separate receipts"
+    },
+    {
+      "path": "routes/web/subscription.php",
+      "sha256": "561bebc20abefdfd447d40eccb081b05a15215eeba04ef9aa4d20c24c78e12fc",
+      "status": "reviewed",
+      "review_depth": "complete_route_file_only",
+      "limits": "Controller middleware/runtime side effects and transitive services require separate receipts"
+    },
+    {
+      "path": "routes/api.php",
+      "sha256": "6a66e34918cdd62ce71faf6dc9500bdb476a99f7c507d515e2ab6149fbfa051e",
+      "status": "reviewed",
+      "review_depth": "complete_route_file_only",
+      "limits": "Controller middleware/runtime side effects and transitive services require separate receipts"
+    },
+    {
+      "path": "routes/api-v2.php",
+      "sha256": "dbb62196fdbfef51fd003099a93b01a745892831700a7408faca7802e83a36aa",
+      "status": "reviewed",
+      "review_depth": "complete_route_file_only",
+      "limits": "Controller middleware/runtime side effects and transitive services require separate receipts"
+    },
+    {
+      "path": "routes/web/admin.php",
+      "sha256": "f4a87ca6333ba96e6104f94782fa6101c458690dcd2bb44d9340e0bd365331d6",
+      "status": "reviewed",
+      "review_depth": "complete_route_file_only",
+      "limits": "Controller middleware/runtime side effects and transitive services require separate receipts"
+    },
+    {
+      "path": "routes/web/sports.php",
+      "sha256": "67e39a042be75d26b34f740df122ebc7cf8ad4552c3dcece93c115171d34cc9d",
+      "status": "reviewed",
+      "review_depth": "complete_route_file_only",
+      "limits": "Controller middleware/runtime side effects and transitive services require separate receipts"
+    }
+  ],
+  "changes": "Documentation receipts only; no app mutation"
+}

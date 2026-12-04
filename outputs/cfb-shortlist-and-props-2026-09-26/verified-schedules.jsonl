@@ -1,0 +1,3 @@
+{"command_id":"comm-a2d6d021-7839-49ac-ac74-f45767e59359","status":"command.running","message":"Running"}
+{"command_id":"comm-a2d6d021-7839-49ac-ac74-f45767e59359","status":"command.success","message":"Success"}
+{"id":"comm-a2d6d021-7839-49ac-ac74-f45767e59359","status":"command.success","output":"[{\"command\":\"'\\\/usr\\\/local\\\/bin\\\/php' 'artisan' cfb:sync-player-props --prepare\",\"expression\":\"15 * * * *\",\"timezone\":\"America\\\/Chicago\",\"background\":true,\"overlap_minutes\":60,\"mutex_active\":false},{\"command\":\"'\\\/usr\\\/local\\\/bin\\\/php' 'artisan' cfb:daily-board\",\"expression\":\"35 * * * *\",\"timezone\":\"America\\\/Chicago\",\"background\":true,\"overlap_minutes\":30,\"mutex_active\":false}]\n","exitCode":0}

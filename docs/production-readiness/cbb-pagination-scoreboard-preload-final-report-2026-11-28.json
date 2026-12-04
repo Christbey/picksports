@@ -1,0 +1,125 @@
+{
+  "recorded_at_utc": "2026-11-28T04:01:41.524358+00:00",
+  "scope": "Root chronological CBB pagination and duplicate scoreboard preload maintenance, portable proof only; three application/test paths, no private candidate adoption.",
+  "changes": [
+    {
+      "path": "app/Actions/CBB/CalculatePossessionMetrics.php",
+      "source": "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/final-portable-overlay/source/app/Actions/CBB/CalculatePossessionMetrics.php",
+      "preimage_sha256": "5a4d8cd76d52c031850a40dec65c55449ee2cadc54056c41038b65be1ff3882e",
+      "post_sha256": "f45b8cd34e6e4119f53ea77a5f9d44f1d4802c8947776ef95b3cddd14af3485d"
+    },
+    {
+      "path": "app/Services/Api/V2/LiveScoreboardPayloadService.php",
+      "source": "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/final-portable-overlay/source/app/Services/Api/V2/LiveScoreboardPayloadService.php",
+      "preimage_sha256": "35b1f39cd5f81e1ecb09eba34e8ca779eba01297ac863550978f7d149824ccf4",
+      "post_sha256": "f4e6972f9340d522e740027ec5243fc88b0b0b9c741ecb4517b268a2c10e855b"
+    },
+    {
+      "path": "tests/Feature/CBB/PossessionMetricChronologicalBatchTest.php",
+      "source": "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/final-portable-overlay/source/tests/Feature/CBB/PossessionMetricChronologicalBatchTest.php",
+      "preimage_sha256": null,
+      "post_sha256": "f5e4d9c6bc0515c8b4f6fbb668679e78ce2e85310596dc07327d59533e1db89d"
+    }
+  ],
+  "before": {
+    "chronological_batch": {
+      "failed": 2,
+      "passed": 2,
+      "assertions": 23,
+      "actual_wrong_count": 49,
+      "expected_games": 26,
+      "limited_wrong_average": 12.538,
+      "expected_limited_average": 13.5
+    },
+    "scoreboard_existing": {
+      "passed": 11,
+      "assertions": 68
+    }
+  },
+  "after": {
+    "same_chronological_controls": {
+      "passed": 4,
+      "assertions": 32
+    },
+    "existing_possession_compatibility": {
+      "passed": 2,
+      "assertions": 12
+    },
+    "formatted_final_possession_cohort": {
+      "passed": 6,
+      "assertions": 44
+    },
+    "scoreboard_compatibility": {
+      "passed": 11,
+      "assertions": 68
+    },
+    "final_corrected_harness_combined": {
+      "passed": 17,
+      "assertions": 112,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "memory_limit": "512M"
+    }
+  },
+  "source_stability": {
+    "capture_base": "Full11 frozen96 7f75445619a00ac378891a9a4541be3cb4709c05350eac7a48b8543c66508283",
+    "final_source_files": 7369,
+    "only_three_declared_changes": true,
+    "final_source_map_sha256": "8f9738e36663abb2f4e54ff90ca8496b5f1c5de7d79037bf16cee4ffa3b2e428",
+    "vendor_files_unchanged_except_two_declared_Pest_caches": 15859,
+    "client_assets_unchanged": 206,
+    "synthetic_environment_unchanged": true,
+    "php_binary_sha256": "4f7af87083b643710922eb73172c18470d137c7a3c8be473a554da112518d2d2"
+  },
+  "evidence": {
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/capture.json": "1b7484a9d9605168b7beb74cdffb7da88fa4fdc2b3123545b3dc22c00d15aa72",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/prepare-frozen-work.py": "6e7c0c216343e293887c6579dd98261e94be353dbe0d365e4a84da9736438c4c",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/plan.json": "5f1ac5bc499af52c86f7515bb773ab40a8c5efa0ef3c134301d962d08c8da08c",
+    "/private/tmp/root-cbb-possession-order-223avz3t/plan.json": "0548e71b1121d5e171916c9677c724d0db027d5b79613791c70334efdaf3d63a",
+    "/private/tmp/root-cbb-possession-order-223avz3t/repair-manifest.json": "874a95a8533377eee1a5b3444d8ca370611d38ac538540ecb30f799983dfea81",
+    "/private/tmp/root-cbb-possession-order-223avz3t/repair.diff": "edec0b158ac545351c6a6290eecc6fe56b27472d5a2e48865c63516d46a9d0d0",
+    "/private/tmp/root-cbb-possession-order-223avz3t/preimage.php": "5a4d8cd76d52c031850a40dec65c55449ee2cadc54056c41038b65be1ff3882e",
+    "/private/tmp/root-cbb-possession-order-223avz3t/draft/tests/Feature/CBB/PossessionMetricChronologicalBatchTest.php": "75575eb0d76c95062f6cd2a8a039c754725e9c97ceb7ea418de13451d4a4884c",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/final-selected-source-map.json": "8f9738e36663abb2f4e54ff90ca8496b5f1c5de7d79037bf16cee4ffa3b2e428",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/pest-empty-directory-setup-erratum.json": "3c835240694866f37532b3276676c3abeba6b7b6bd0c018198e3c7434132bbe8",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/preserved-unintended-pest-cache/test-results": "45109a296e189ce71d4ead7af8d5698d6c5d469f8e37bce3ea01afd194f38d38",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/pint-tool-result-notes.json": "fcce7da3f9ebe278e43fdda7efc0bce2e69dfa5c3c52010f180d6a9846f1d946",
+    "/private/tmp/ops-cbb-possession-order-portable-source-evidence-peer-20261128.json": "03ad8d6d1b6f0a128ea474d9d0d630e1cbb01ce540d4a237fb4b383a028d8542",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/before-scoreboard.log": "d394b299c6be4bfce7f778a916db1444901b9997746f1190bde3b4b6d4fc60a3",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/before-scoreboard-junit.xml": "4b6a8432c8af93fdcb748a7b203d68eaa0fe2450e432d90ae5679d5df31af4e6",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/before-scoreboard-receipt.json": "7f3bd91a1425f1bc9e0c558e53df1d42a50c07adc115742716892a951a44f267",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/before-possession.log": "681c167ff63cfeffe116da127ad20e0d590f8ce5327cbc8a3439a199d632d8cf",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/before-possession-junit.xml": "e761bac13a511851ed55677e581871df4c86c880c3bdff8a043170c879710d10",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/before-possession-receipt.json": "421ae42046e7e625f479672ae3029b0ac374fe491aecd4d47bf4a57df0b59d30",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/after-possession.log": "4b9dbe8301e623aeb487783c055ecaa234aeb05430c58af8c6377829a2a88137",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/after-possession-junit.xml": "ad2727a7025e5e24284fd457632dfbc14ec1aa4fc9e976380b6d84a4b4853279",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/after-possession-receipt.json": "a6c9244b54512ef06ddeca4d67ea0da49c472bb38739e31c43c2c8053e89e620",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/possession-compatibility.log": "b07d1d283173021c275ab18f2238fe9530ee3639bc44aa1bec4127b546d8edda",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/possession-compatibility-junit.xml": "d622dab99a42aaad7f4a472080dfe421c3db0681801d67fdbc59739887c69666",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/possession-compatibility-receipt.json": "085095dc125a444a72f6347012b6df005f2b0160dc25305c72760beb501073a5",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/possession-final-six.log": "fe6015a2baf96c313e8c15952cb970188190c315d468de3d60253bf1136b3cc3",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/possession-final-six-junit.xml": "7931ddf9eac3a0e28129cc81196a286f4270470bb0fcc5bd8b6173315873652e",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/possession-final-six-receipt.json": "08b4e70bc22b17055f1ede6b60025ecfb4df0fdde0cd1ff577fff706664a4605",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/after-scoreboard.log": "3a5ce1a8ac6fb62d4fda1f6a7366b6232161408d998e7c2909eedd64ec20df8d",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/after-scoreboard-junit.xml": "db7a40d95a3f769dcfa20ade5f5112ea2593f97c6079db1e8067f2a2d0cf0e43",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/after-scoreboard-receipt.json": "72fed2d719061f55ff0fba3fd2736d57bbc309f38214725944f15ed27af8142a",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/root-final-seventeen.log": "ae026a5e3559e2e29ad1e6b3aa59d4eee0cd1024c37257e62edc164070273655",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/root-final-seventeen-junit.xml": "46a11cf507f1a62d7ff3465e3a3404b1a30135c138d5f189a8ec2a86c1d396e4",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/root-final-seventeen-receipt.json": "1a88864e3e2e824399fd261efe9f3a074b684334cebe9f55238d1f0d9b5a31b9",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/run-bounded-controls-v2.py": "3f07f224bbea879af3df54ec7f08194a106c033aa515ed94019809c2616beaff",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/run-bounded-controls-v3.py": "9ec4448019ed5c105c90ca4ca7ba6b1d86995df262a0704f6ec24b3e18a7338e",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/run-bounded-controls-v4.py": "41130552216c6565ce4f7e25984930bfbeb7b114341b8aa30a401c9d2de87df9",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/run-bounded-controls-v5.py": "1bc2cf725830392936d97b8a501637a28743aeab785ea1f0e240753418713771",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/run-bounded-controls-v6.py": "0b2350839c63b293a736c0974a15a2579c243c137eab6f559230ee57fb4cf079",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/run-bounded-controls.py": "979d5bdb12dbe9b04ee518d372d983a4dff241308091b8049041dac321c922e5"
+  },
+  "limits": [
+    "Final portable source is frozen96 plus these three paths; later UI97 and frontend forecast-score repair are separate qualification scopes, not silently included.",
+    "No performance/capacity claim from removing a repeated preload. No possession arithmetic, rolling-window policy, rebuild behavior, model/market/default/approval changes.",
+    "Offset pagination assumes source game ordering does not shift during the run; no concurrent writer/source snapshot certificate.",
+    "Initial owned-copy empty Pest cache directory omission and final whole-map refusal are preserved; corrected directory and final17 outcome are separate final evidence.",
+    "Pint notes transcribe observed tool exits; they are not mislabeled raw logs.",
+    "No native MySQL, production, external database, provider or model training execution in this portable slice. Combined22 native qualification remains pending."
+  ]
+}

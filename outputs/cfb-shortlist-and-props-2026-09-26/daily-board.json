@@ -1,0 +1,3485 @@
+{
+  "disk": "provider-object-storage",
+  "path": "cfb/reports/2026-09-26/daily-board.json",
+  "date": "2026-09-26",
+  "timezone": "America/Chicago",
+  "generated_at": "2026-09-26T10:04:15-05:00",
+  "probability_status": "uncalibrated",
+  "coverage": {
+    "games": 94,
+    "forecasts": 91,
+    "current_prop_quotes": 351,
+    "linked_prop_quotes": 333,
+    "fresh_prop_quotes": 351,
+    "games_with_prop_quotes": 32,
+    "latest_prop_fetch": "2026-09-26T10:01:55-05:00",
+    "eligible_props_in_report": 5,
+    "prop_report_limit": 150,
+    "hold_reasons": {
+      "ineligible_quote_or_insufficient_evidence": 81,
+      "material_workload_change": 14,
+      "teammate_workload_unresolved": 5,
+      "missing_player_context": 18
+    }
+  },
+  "games": [
+    {
+      "game_id": 267,
+      "away": "South Carolina",
+      "home": "Alabama",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8339,
+      "forecast_generated_at": "2026-09-25T04:35:33-05:00",
+      "home_spread": -11.4,
+      "total": 57.6,
+      "away_points": 23.1,
+      "home_points": 34.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 12,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 268,
+      "away": "Vanderbilt",
+      "home": "Auburn",
+      "kickoff": "2026-09-26T15:15:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8340,
+      "forecast_generated_at": "2026-09-25T04:35:35-05:00",
+      "home_spread": -8.1,
+      "total": 55.7,
+      "away_points": 23.8,
+      "home_points": 31.9,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 12,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 269,
+      "away": "Ole Miss",
+      "home": "Florida",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8341,
+      "forecast_generated_at": "2026-09-25T04:35:36-05:00",
+      "home_spread": -0.9,
+      "total": 60.3,
+      "away_points": 29.7,
+      "home_points": 30.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 17,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 270,
+      "away": "Oklahoma",
+      "home": "Georgia",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8342,
+      "forecast_generated_at": "2026-09-25T04:35:38-05:00",
+      "home_spread": -12.9,
+      "total": 51.7,
+      "away_points": 19.4,
+      "home_points": 32.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 16,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 271,
+      "away": "Texas A&M",
+      "home": "LSU",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8343,
+      "forecast_generated_at": "2026-09-25T04:35:39-05:00",
+      "home_spread": -3.9,
+      "total": 55.1,
+      "away_points": 25.6,
+      "home_points": 29.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 13,
+      "eligible_prop_count": 1,
+      "prop_status": "available"
+    },
+    {
+      "game_id": 272,
+      "away": "Missouri",
+      "home": "Mississippi State",
+      "kickoff": "2026-09-26T18:45:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8344,
+      "forecast_generated_at": "2026-09-25T04:35:41-05:00",
+      "home_spread": -5.2,
+      "total": 59.5,
+      "away_points": 27.2,
+      "home_points": 32.4,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 273,
+      "away": "Sam Houston",
+      "home": "Texas Tech",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8345,
+      "forecast_generated_at": "2026-09-25T04:35:43-05:00",
+      "home_spread": -23.7,
+      "total": 53.9,
+      "away_points": 15.1,
+      "home_points": 38.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 5,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 274,
+      "away": "Houston",
+      "home": "Georgia Southern",
+      "kickoff": "2026-09-26T15:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8346,
+      "forecast_generated_at": "2026-09-25T04:35:44-05:00",
+      "home_spread": 16,
+      "total": 54.9,
+      "away_points": 35.5,
+      "home_points": 19.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 275,
+      "away": "Colorado",
+      "home": "Baylor",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8347,
+      "forecast_generated_at": "2026-09-25T04:35:46-05:00",
+      "home_spread": -11.1,
+      "total": 53.5,
+      "away_points": 21.2,
+      "home_points": 32.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 10,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 276,
+      "away": "Kansas State",
+      "home": "Cincinnati",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8348,
+      "forecast_generated_at": "2026-09-25T04:35:47-05:00",
+      "home_spread": 3.1,
+      "total": 59.1,
+      "away_points": 31.1,
+      "home_points": 28,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 15,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 277,
+      "away": "TCU",
+      "home": "UCF",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8349,
+      "forecast_generated_at": "2026-09-25T04:35:49-05:00",
+      "home_spread": 0.4,
+      "total": 53.8,
+      "away_points": 27.1,
+      "home_points": 26.7,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 11,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 278,
+      "away": "Utah",
+      "home": "Iowa State",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8350,
+      "forecast_generated_at": "2026-09-25T04:35:51-05:00",
+      "home_spread": 9.6,
+      "total": 55,
+      "away_points": 32.3,
+      "home_points": 22.7,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 13,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 279,
+      "away": "Oklahoma State",
+      "home": "West Virginia",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8351,
+      "forecast_generated_at": "2026-09-25T04:35:52-05:00",
+      "home_spread": -2.4,
+      "total": 55.3,
+      "away_points": 26.5,
+      "home_points": 28.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 13,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 280,
+      "away": "Central Arkansas",
+      "home": "Florida State",
+      "kickoff": "2026-09-26T14:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8481,
+      "forecast_generated_at": "2026-09-26T08:42:33-05:00",
+      "home_spread": -28.9,
+      "total": 57.4,
+      "away_points": 14.3,
+      "home_points": 43.2,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 281,
+      "away": "Delaware",
+      "home": "Virginia",
+      "kickoff": "2026-09-26T17:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8353,
+      "forecast_generated_at": "2026-09-25T04:35:55-05:00",
+      "home_spread": -14.5,
+      "total": 56.1,
+      "away_points": 20.8,
+      "home_points": 35.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 8,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 282,
+      "away": "Missouri State",
+      "home": "SMU",
+      "kickoff": "2026-09-26T20:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8421,
+      "forecast_generated_at": "2026-09-25T04:37:45-05:00",
+      "home_spread": -25.6,
+      "total": 56.4,
+      "away_points": 15.4,
+      "home_points": 41,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 6,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 283,
+      "away": "Virginia Tech",
+      "home": "Boston College",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8354,
+      "forecast_generated_at": "2026-09-25T04:35:57-05:00",
+      "home_spread": 15.1,
+      "total": 56.6,
+      "away_points": 35.9,
+      "home_points": 20.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 8,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 284,
+      "away": "Wake Forest",
+      "home": "Louisville",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8355,
+      "forecast_generated_at": "2026-09-25T04:35:58-05:00",
+      "home_spread": -11.2,
+      "total": 58.6,
+      "away_points": 23.7,
+      "home_points": 34.9,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 15,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 285,
+      "away": "UCLA",
+      "home": "Maryland",
+      "kickoff": "2026-09-26T12:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8356,
+      "forecast_generated_at": "2026-09-25T04:36:00-05:00",
+      "home_spread": -0.4,
+      "total": 57.5,
+      "away_points": 28.6,
+      "home_points": 29,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 13,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 286,
+      "away": "Iowa",
+      "home": "Michigan",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8357,
+      "forecast_generated_at": "2026-09-25T04:36:03-05:00",
+      "home_spread": -3.6,
+      "total": 47.2,
+      "away_points": 21.8,
+      "home_points": 25.4,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 9,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 287,
+      "away": "Nebraska",
+      "home": "Michigan State",
+      "kickoff": "2026-09-26T16:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8358,
+      "forecast_generated_at": "2026-09-25T04:36:08-05:00",
+      "home_spread": 8.4,
+      "total": 54,
+      "away_points": 31.2,
+      "home_points": 22.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 11,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 288,
+      "away": "Illinois",
+      "home": "Ohio State",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8359,
+      "forecast_generated_at": "2026-09-25T04:36:10-05:00",
+      "home_spread": -23.4,
+      "total": 55.1,
+      "away_points": 15.9,
+      "home_points": 39.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 11,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 289,
+      "away": "Wisconsin",
+      "home": "Penn State",
+      "kickoff": "2026-09-26T16:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8360,
+      "forecast_generated_at": "2026-09-25T04:36:12-05:00",
+      "home_spread": -14.9,
+      "total": 51.1,
+      "away_points": 18.1,
+      "home_points": 33,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 11,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 290,
+      "away": "Notre Dame",
+      "home": "Purdue",
+      "kickoff": "2026-09-26T13:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8361,
+      "forecast_generated_at": "2026-09-25T04:36:14-05:00",
+      "home_spread": 25.2,
+      "total": 58.9,
+      "away_points": 42.1,
+      "home_points": 16.9,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 13,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 291,
+      "away": "Oregon",
+      "home": "USC",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8362,
+      "forecast_generated_at": "2026-09-25T04:36:15-05:00",
+      "home_spread": 1.9,
+      "total": 63.3,
+      "away_points": 32.6,
+      "home_points": 30.7,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 4
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 14,
+      "eligible_prop_count": 4,
+      "prop_status": "available"
+    },
+    {
+      "game_id": 292,
+      "away": "Minnesota",
+      "home": "Washington",
+      "kickoff": "2026-09-26T22:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8363,
+      "forecast_generated_at": "2026-09-25T04:36:17-05:00",
+      "home_spread": -6.4,
+      "total": 51.8,
+      "away_points": 22.7,
+      "home_points": 29.1,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 13,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 293,
+      "away": "San Diego State",
+      "home": "Toledo",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8364,
+      "forecast_generated_at": "2026-09-25T04:36:18-05:00",
+      "home_spread": -4.1,
+      "total": 52.4,
+      "away_points": 24.2,
+      "home_points": 28.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 294,
+      "away": "Colorado State",
+      "home": "UTSA",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8365,
+      "forecast_generated_at": "2026-09-25T04:36:20-05:00",
+      "home_spread": -5.2,
+      "total": 57.1,
+      "away_points": 26,
+      "home_points": 31.2,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 295,
+      "away": "Boise State",
+      "home": "Western Michigan",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8366,
+      "forecast_generated_at": "2026-09-25T04:36:21-05:00",
+      "home_spread": 5.1,
+      "total": 52.2,
+      "away_points": 28.7,
+      "home_points": 23.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 10,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 296,
+      "away": "UConn",
+      "home": "Miami (OH)",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8367,
+      "forecast_generated_at": "2026-09-25T04:36:22-05:00",
+      "home_spread": 1.2,
+      "total": 58.4,
+      "away_points": 29.8,
+      "home_points": 28.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 297,
+      "away": "Louisiana",
+      "home": "Charlotte",
+      "kickoff": "2026-09-26T17:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8368,
+      "forecast_generated_at": "2026-09-25T04:36:24-05:00",
+      "home_spread": 7.5,
+      "total": 54.9,
+      "away_points": 31.2,
+      "home_points": 23.7,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 298,
+      "away": "Florida Atlantic",
+      "home": "UL Monroe",
+      "kickoff": "2026-09-26T19:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8369,
+      "forecast_generated_at": "2026-09-25T04:36:25-05:00",
+      "home_spread": 9.6,
+      "total": 58.2,
+      "away_points": 33.9,
+      "home_points": 24.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 299,
+      "away": "Southern Miss",
+      "home": "Tulane",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8370,
+      "forecast_generated_at": "2026-09-25T04:36:26-05:00",
+      "home_spread": -13.6,
+      "total": 51.9,
+      "away_points": 19.2,
+      "home_points": 32.8,
+      "input_quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_quarterback_unresolved"
+        ],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 300,
+      "away": "South Florida",
+      "home": "Bowling Green",
+      "kickoff": "2026-09-26T16:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8371,
+      "forecast_generated_at": "2026-09-25T04:36:28-05:00",
+      "home_spread": 22.5,
+      "total": 53.6,
+      "away_points": 38.1,
+      "home_points": 15.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 301,
+      "away": "Air Force",
+      "home": "Nevada",
+      "kickoff": "2026-09-26T21:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8372,
+      "forecast_generated_at": "2026-09-25T04:36:30-05:00",
+      "home_spread": 0.8,
+      "total": 52.6,
+      "away_points": 26.7,
+      "home_points": 25.9,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 9,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 302,
+      "away": "Northern Illinois",
+      "home": "Georgia State",
+      "kickoff": "2026-09-26T13:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8373,
+      "forecast_generated_at": "2026-09-25T04:36:31-05:00",
+      "home_spread": -10.9,
+      "total": 53.3,
+      "away_points": 21.2,
+      "home_points": 32.1,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 303,
+      "away": "UNLV",
+      "home": "Akron",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8374,
+      "forecast_generated_at": "2026-09-25T04:36:33-05:00",
+      "home_spread": 8.6,
+      "total": 52,
+      "away_points": 30.3,
+      "home_points": 21.7,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 304,
+      "away": "App State",
+      "home": "NC State",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8375,
+      "forecast_generated_at": "2026-09-25T04:36:34-05:00",
+      "home_spread": -8.1,
+      "total": 57.3,
+      "away_points": 24.6,
+      "home_points": 32.7,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 4,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 305,
+      "away": "Ball State",
+      "home": "Kent State",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8376,
+      "forecast_generated_at": "2026-09-25T04:36:35-05:00",
+      "home_spread": 0,
+      "total": 53,
+      "away_points": 26.5,
+      "home_points": 26.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 306,
+      "away": "Massachusetts",
+      "home": "Sacramento State",
+      "kickoff": "2026-09-26T20:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8377,
+      "forecast_generated_at": "2026-09-25T04:36:37-05:00",
+      "home_spread": 12.3,
+      "total": 51.8,
+      "away_points": 32.1,
+      "home_points": 19.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 4
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 307,
+      "away": "James Madison",
+      "home": "Old Dominion",
+      "kickoff": "2026-09-26T17:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8378,
+      "forecast_generated_at": "2026-09-25T04:36:38-05:00",
+      "home_spread": 9.4,
+      "total": 53.5,
+      "away_points": 31.5,
+      "home_points": 22.1,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 308,
+      "away": "Texas",
+      "home": "Tennessee",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8379,
+      "forecast_generated_at": "2026-09-25T04:36:39-05:00",
+      "home_spread": 6.4,
+      "total": 59,
+      "away_points": 32.7,
+      "home_points": 26.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 15,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 309,
+      "away": "Bucknell",
+      "home": "Pittsburgh",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8482,
+      "forecast_generated_at": "2026-09-26T08:43:46-05:00",
+      "home_spread": -34,
+      "total": 51.9,
+      "away_points": 9,
+      "home_points": 43,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 310,
+      "away": "South Alabama",
+      "home": "Kentucky",
+      "kickoff": "2026-09-26T11:45:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8381,
+      "forecast_generated_at": "2026-09-25T04:36:42-05:00",
+      "home_spread": -15.9,
+      "total": 56.3,
+      "away_points": 20.2,
+      "home_points": 36.1,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 7,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 311,
+      "away": "Lindenwood",
+      "home": "Eastern Michigan",
+      "kickoff": "2026-09-26T12:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8483,
+      "forecast_generated_at": "2026-09-26T08:43:51-05:00",
+      "home_spread": -7.2,
+      "total": 52.7,
+      "away_points": 22.8,
+      "home_points": 30,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 4
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 312,
+      "away": "Hawai'i",
+      "home": "Wyoming",
+      "kickoff": "2026-09-26T14:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8383,
+      "forecast_generated_at": "2026-09-25T04:36:45-05:00",
+      "home_spread": 8.6,
+      "total": 45.4,
+      "away_points": 27,
+      "home_points": 18.4,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 313,
+      "away": "William & Mary",
+      "home": "Duke",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8484,
+      "forecast_generated_at": "2026-09-26T08:43:56-05:00",
+      "home_spread": -27,
+      "total": 56.1,
+      "away_points": 14.6,
+      "home_points": 41.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 13
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 314,
+      "away": "New Mexico",
+      "home": "New Mexico State",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8385,
+      "forecast_generated_at": "2026-09-25T04:36:47-05:00",
+      "home_spread": 15.2,
+      "total": 52.3,
+      "away_points": 33.8,
+      "home_points": 18.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 315,
+      "away": "Robert Morris",
+      "home": "Buffalo",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8485,
+      "forecast_generated_at": "2026-09-26T08:44:01-05:00",
+      "home_spread": -15,
+      "total": 46.6,
+      "away_points": 15.8,
+      "home_points": 30.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 316,
+      "away": "Stonehill",
+      "home": "Ohio",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8486,
+      "forecast_generated_at": "2026-09-26T08:44:09-05:00",
+      "home_spread": -24.3,
+      "total": 49.7,
+      "away_points": 12.7,
+      "home_points": 37,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 317,
+      "away": "Gardner-Webb",
+      "home": "Marshall",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8487,
+      "forecast_generated_at": "2026-09-26T08:44:15-05:00",
+      "home_spread": -11,
+      "total": 55.2,
+      "away_points": 22.1,
+      "home_points": 33.1,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 318,
+      "away": "North Carolina Central",
+      "home": "East Carolina",
+      "kickoff": "2026-09-26T15:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8488,
+      "forecast_generated_at": "2026-09-26T08:44:20-05:00",
+      "home_spread": -22.4,
+      "total": 54.7,
+      "away_points": 16.2,
+      "home_points": 38.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 319,
+      "away": "Incarnate Word",
+      "home": "Texas State",
+      "kickoff": "2026-09-26T17:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8489,
+      "forecast_generated_at": "2026-09-26T08:44:25-05:00",
+      "home_spread": -11.7,
+      "total": 60.7,
+      "away_points": 24.5,
+      "home_points": 36.2,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 320,
+      "away": "Long Island University",
+      "home": "Florida International",
+      "kickoff": "2026-09-26T17:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8490,
+      "forecast_generated_at": "2026-09-26T08:44:30-05:00",
+      "home_spread": -24.5,
+      "total": 47,
+      "away_points": 11.3,
+      "home_points": 35.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 321,
+      "away": "Central Michigan",
+      "home": "Miami",
+      "kickoff": "2026-09-26T17:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8392,
+      "forecast_generated_at": "2026-09-25T04:36:57-05:00",
+      "home_spread": -39.8,
+      "total": 50.6,
+      "away_points": 5.4,
+      "home_points": 45.2,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 4,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 322,
+      "away": "Kennesaw State",
+      "home": "Arkansas State",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8393,
+      "forecast_generated_at": "2026-09-25T04:36:59-05:00",
+      "home_spread": -2.8,
+      "total": 52.4,
+      "away_points": 24.8,
+      "home_points": 27.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 323,
+      "away": "Mercyhurst",
+      "home": "Western Kentucky",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8491,
+      "forecast_generated_at": "2026-09-26T08:44:35-05:00",
+      "home_spread": -22,
+      "total": 54.3,
+      "away_points": 16.2,
+      "home_points": 38.2,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 324,
+      "away": "Middle Tennessee",
+      "home": "Jacksonville State",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8395,
+      "forecast_generated_at": "2026-09-25T04:37:05-05:00",
+      "home_spread": -5.7,
+      "total": 53.7,
+      "away_points": 24,
+      "home_points": 29.7,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 4
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 325,
+      "away": "Arizona",
+      "home": "Washington State",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8396,
+      "forecast_generated_at": "2026-09-25T04:37:09-05:00",
+      "home_spread": 10.1,
+      "total": 48.6,
+      "away_points": 29.4,
+      "home_points": 19.3,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 11,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 326,
+      "away": "Troy",
+      "home": "Utah State",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8397,
+      "forecast_generated_at": "2026-09-25T04:37:11-05:00",
+      "home_spread": 1.7,
+      "total": 48.9,
+      "away_points": 25.3,
+      "home_points": 23.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 327,
+      "away": "Houston Christian",
+      "home": "North Texas",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8492,
+      "forecast_generated_at": "2026-09-26T08:46:08-05:00",
+      "home_spread": -31.9,
+      "total": 59.2,
+      "away_points": 13.7,
+      "home_points": 45.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 13
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 328,
+      "away": "Tulsa",
+      "home": "Arkansas",
+      "kickoff": "2026-09-26T19:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8422,
+      "forecast_generated_at": "2026-09-25T04:37:46-05:00",
+      "home_spread": 0.5,
+      "total": 53.4,
+      "away_points": 27,
+      "home_points": 26.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 13,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 329,
+      "away": "Oregon State",
+      "home": "UTEP",
+      "kickoff": "2026-09-26T20:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8423,
+      "forecast_generated_at": "2026-09-25T04:37:48-05:00",
+      "home_spread": 13.6,
+      "total": 55.2,
+      "away_points": 34.4,
+      "home_points": 20.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 330,
+      "away": "Rice",
+      "home": "Fresno State",
+      "kickoff": "2026-09-26T21:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8424,
+      "forecast_generated_at": "2026-09-25T04:37:50-05:00",
+      "home_spread": -14.8,
+      "total": 48.1,
+      "away_points": 16.7,
+      "home_points": 31.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 331,
+      "away": "Georgia Tech",
+      "home": "Stanford",
+      "kickoff": "2026-09-26T21:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8425,
+      "forecast_generated_at": "2026-09-25T04:37:51-05:00",
+      "home_spread": 8.1,
+      "total": 52.4,
+      "away_points": 30.3,
+      "home_points": 22.2,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 9,
+      "eligible_prop_count": 0,
+      "prop_status": "no_eligible_recommendations"
+    },
+    {
+      "game_id": 5720,
+      "away": "Southern Illinois",
+      "home": "Murray State",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8399,
+      "forecast_generated_at": "2026-09-25T04:37:14-05:00",
+      "home_spread": 3.5,
+      "total": 54.2,
+      "away_points": 28.9,
+      "home_points": 25.4,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 2,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 5761,
+      "away": "Montana",
+      "home": "UC Davis",
+      "kickoff": "2026-09-26T21:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8426,
+      "forecast_generated_at": "2026-09-25T04:37:53-05:00",
+      "home_spread": -6.4,
+      "total": 59.2,
+      "away_points": 26.4,
+      "home_points": 32.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 1,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 5781,
+      "away": "North Dakota",
+      "home": "Indiana State",
+      "kickoff": "2026-09-26T12:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8400,
+      "forecast_generated_at": "2026-09-25T04:37:16-05:00",
+      "home_spread": 3.1,
+      "total": 55.2,
+      "away_points": 29.2,
+      "home_points": 26.1,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 2,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 5799,
+      "away": "South Dakota",
+      "home": "Youngstown State",
+      "kickoff": "2026-09-26T13:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8401,
+      "forecast_generated_at": "2026-09-25T04:37:17-05:00",
+      "home_spread": -15,
+      "total": 61.1,
+      "away_points": 23.1,
+      "home_points": 38.1,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 2,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 5837,
+      "away": "Maine",
+      "home": "Elon",
+      "kickoff": "2026-09-26T13:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8402,
+      "forecast_generated_at": "2026-09-25T04:37:18-05:00",
+      "home_spread": -16.6,
+      "total": 50.3,
+      "away_points": 16.8,
+      "home_points": 33.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 2,
+          "home": 1
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 1
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 5855,
+      "away": "Cal Poly",
+      "home": "Eastern Washington",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8403,
+      "forecast_generated_at": "2026-09-25T04:37:19-05:00",
+      "home_spread": -2.7,
+      "total": 58.6,
+      "away_points": 28,
+      "home_points": 30.7,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 2,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 5918,
+      "away": "Towson",
+      "home": "Delaware State",
+      "kickoff": "2026-09-26T17:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8404,
+      "forecast_generated_at": "2026-09-25T04:37:21-05:00",
+      "home_spread": -17.9,
+      "total": 55,
+      "away_points": 18.6,
+      "home_points": 36.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 1,
+          "home": 1
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6011,
+      "away": "Mercer",
+      "home": "Abilene Christian",
+      "kickoff": "2026-09-26T19:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8427,
+      "forecast_generated_at": "2026-09-25T04:37:54-05:00",
+      "home_spread": -17.6,
+      "total": 52.4,
+      "away_points": 17.4,
+      "home_points": 35,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 1,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6061,
+      "away": "Lamar",
+      "home": "Nicholls",
+      "kickoff": "2026-09-26T15:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8405,
+      "forecast_generated_at": "2026-09-25T04:37:22-05:00",
+      "home_spread": 2.7,
+      "total": 54.4,
+      "away_points": 28.6,
+      "home_points": 25.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 1,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 1,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6074,
+      "away": "Illinois State",
+      "home": "Northern Iowa",
+      "kickoff": "2026-09-26T16:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8406,
+      "forecast_generated_at": "2026-09-25T04:37:24-05:00",
+      "home_spread": -0.1,
+      "total": 55,
+      "away_points": 27.5,
+      "home_points": 27.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 3,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6085,
+      "away": "Portland State",
+      "home": "Weber State",
+      "kickoff": "2026-09-26T19:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8428,
+      "forecast_generated_at": "2026-09-25T04:37:55-05:00",
+      "home_spread": -19.2,
+      "total": 63.5,
+      "away_points": 22.2,
+      "home_points": 41.4,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 3,
+          "home": 3
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6113,
+      "away": "SE Louisiana",
+      "home": "Northwestern State",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8407,
+      "forecast_generated_at": "2026-09-25T04:37:25-05:00",
+      "home_spread": 13.3,
+      "total": 60.8,
+      "away_points": 37.1,
+      "home_points": 23.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 2,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6128,
+      "away": "UT Martin",
+      "home": "Austin Peay",
+      "kickoff": "2026-09-26T13:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8408,
+      "forecast_generated_at": "2026-09-25T04:37:27-05:00",
+      "home_spread": -30.2,
+      "total": 51.7,
+      "away_points": 10.8,
+      "home_points": 41,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 3,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6209,
+      "away": "UAlbany",
+      "home": "Princeton",
+      "kickoff": "2026-09-26T14:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8409,
+      "forecast_generated_at": "2026-09-25T04:37:28-05:00",
+      "home_spread": -6,
+      "total": 47.5,
+      "away_points": 20.8,
+      "home_points": 26.8,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 1,
+          "home": 0
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 1
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6263,
+      "away": "Campbell",
+      "home": "Hampton",
+      "kickoff": "2026-09-26T17:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8410,
+      "forecast_generated_at": "2026-09-25T04:37:30-05:00",
+      "home_spread": -2.1,
+      "total": 57.1,
+      "away_points": 27.5,
+      "home_points": 29.6,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 2,
+          "home": 0
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6348,
+      "away": "East Texas A&M",
+      "home": "McNeese",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8411,
+      "forecast_generated_at": "2026-09-25T04:37:31-05:00",
+      "home_spread": -15.3,
+      "total": 51.6,
+      "away_points": 18.2,
+      "home_points": 33.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 2,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 1,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6358,
+      "away": "Norfolk State",
+      "home": "Chicago State",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8412,
+      "forecast_generated_at": "2026-09-25T04:37:33-05:00",
+      "home_spread": -2,
+      "total": 56,
+      "away_points": 27,
+      "home_points": 29,
+      "input_quality": {
+        "qualified": false,
+        "risk_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 0
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6369,
+      "away": "Utah Tech",
+      "home": "Northern Colorado",
+      "kickoff": "2026-09-26T19:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8429,
+      "forecast_generated_at": "2026-09-25T04:37:56-05:00",
+      "home_spread": -18.8,
+      "total": 52.1,
+      "away_points": 16.7,
+      "home_points": 35.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 0,
+          "home": 2
+        },
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6391,
+      "away": "New Hampshire",
+      "home": "Sacred Heart",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8413,
+      "forecast_generated_at": "2026-09-25T04:37:34-05:00",
+      "home_spread": -18.7,
+      "total": 54.3,
+      "away_points": 17.8,
+      "home_points": 36.5,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 1,
+          "home": 0
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6443,
+      "away": "Monmouth",
+      "home": "Dartmouth",
+      "kickoff": "2026-09-26T12:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8414,
+      "forecast_generated_at": "2026-09-25T04:37:36-05:00",
+      "home_spread": -2,
+      "total": 56,
+      "away_points": 27,
+      "home_points": 29,
+      "input_quality": {
+        "qualified": false,
+        "risk_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 0
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6455,
+      "away": "New Haven",
+      "home": "Merrimack",
+      "kickoff": "2026-09-26T12:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8415,
+      "forecast_generated_at": "2026-09-25T04:37:37-05:00",
+      "home_spread": -2,
+      "total": 56,
+      "away_points": 27,
+      "home_points": 29,
+      "input_quality": {
+        "qualified": false,
+        "risk_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 0
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6483,
+      "away": "Columbia",
+      "home": "Georgetown",
+      "kickoff": "2026-09-26T11:30:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8416,
+      "forecast_generated_at": "2026-09-25T04:37:38-05:00",
+      "home_spread": -9.2,
+      "total": 55.6,
+      "away_points": 23.2,
+      "home_points": 32.4,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 0,
+          "home": 0
+        },
+        "sample_games": {
+          "away": 1,
+          "home": 1
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6515,
+      "away": "Lehigh",
+      "home": "Pennsylvania",
+      "kickoff": "2026-09-26T12:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8417,
+      "forecast_generated_at": "2026-09-25T04:37:40-05:00",
+      "home_spread": -2,
+      "total": 56,
+      "away_points": 27,
+      "home_points": 29,
+      "input_quality": {
+        "qualified": false,
+        "risk_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 0
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6525,
+      "away": "Yale",
+      "home": "Cornell",
+      "kickoff": "2026-09-26T12:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8418,
+      "forecast_generated_at": "2026-09-25T04:37:41-05:00",
+      "home_spread": -2,
+      "total": 56,
+      "away_points": 27,
+      "home_points": 29,
+      "input_quality": {
+        "qualified": false,
+        "risk_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 0
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6561,
+      "away": "Stony Brook",
+      "home": "Fordham",
+      "kickoff": "2026-09-26T12:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8419,
+      "forecast_generated_at": "2026-09-25T04:37:42-05:00",
+      "home_spread": -4.6,
+      "total": 52.8,
+      "away_points": 24.1,
+      "home_points": 28.7,
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 1,
+          "home": 1
+        },
+        "sample_games": {
+          "away": 1,
+          "home": 2
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6577,
+      "away": "Presbyterian",
+      "home": "Marist",
+      "kickoff": "2026-09-26T11:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": 8420,
+      "forecast_generated_at": "2026-09-25T04:37:44-05:00",
+      "home_spread": -2,
+      "total": 56,
+      "away_points": 27,
+      "home_points": 29,
+      "input_quality": {
+        "qualified": false,
+        "risk_flags": [
+          "home_unverified_elo_provenance",
+          "home_missing_team_metrics",
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 0
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6619,
+      "away": "Furman",
+      "home": "Richmond",
+      "kickoff": "2026-09-26T13:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": null,
+      "forecast_generated_at": null,
+      "home_spread": null,
+      "total": null,
+      "away_points": null,
+      "home_points": null,
+      "input_quality": null,
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6633,
+      "away": "Idaho State",
+      "home": "Southern Utah",
+      "kickoff": "2026-09-26T19:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": null,
+      "forecast_generated_at": null,
+      "home_spread": null,
+      "total": null,
+      "away_points": null,
+      "home_points": null,
+      "input_quality": null,
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    },
+    {
+      "game_id": 6645,
+      "away": "Eastern Illinois",
+      "home": "South Dakota State",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "status": "STATUS_SCHEDULED",
+      "prediction_id": null,
+      "forecast_generated_at": null,
+      "home_spread": null,
+      "total": null,
+      "away_points": null,
+      "home_points": null,
+      "input_quality": null,
+      "prop_quote_count": 0,
+      "eligible_prop_count": 0,
+      "prop_status": "no_current_quotes"
+    }
+  ],
+  "player_props": [
+    {
+      "quote_id": 905,
+      "game_id": 291,
+      "player_id": 5117,
+      "player": "Dierre Hill Jr.",
+      "market": "player_rush_yds",
+      "side": "Under",
+      "line": 57.5,
+      "price": -112,
+      "bookmaker": "fanduel",
+      "fetched_at": "2026-09-26T10:01:50-05:00",
+      "source_updated_at": "2026-09-26T15:01:33Z",
+      "score": 69,
+      "score_is_probability": false,
+      "evidence": {
+        "windows": {
+          "last_5": {
+            "games": 5,
+            "average": 35.6,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              189,
+              111,
+              51,
+              1548,
+              1025
+            ]
+          },
+          "last_10": {
+            "games": 8,
+            "average": 34.1,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              189,
+              111,
+              51,
+              1548,
+              1025,
+              1277,
+              1661,
+              1556
+            ]
+          },
+          "historical": {
+            "games": 5,
+            "average": 30.4,
+            "seasons": [
+              2025
+            ],
+            "game_ids": [
+              1548,
+              1025,
+              1277,
+              1661,
+              1556
+            ]
+          },
+          "this_season": {
+            "games": 3,
+            "average": 40.3,
+            "seasons": [
+              2026
+            ],
+            "game_ids": [
+              189,
+              111,
+              51
+            ]
+          }
+        },
+        "workload": {
+          "field": "rushing_attempts",
+          "recent_games": 2,
+          "baseline_games": 3,
+          "relative_change": 0.2749999999999999
+        },
+        "hold_reasons": [],
+        "starter_status": "not_confirmed",
+        "teammate_workload_adjusted": false
+      },
+      "cover_record": {
+        "last_5": {
+          "hits": 1,
+          "over": 1,
+          "wins": 4,
+          "games": 5,
+          "under": 4,
+          "losses": 1,
+          "pushes": 0,
+          "record": "1-4",
+          "win_rate": 80,
+          "recommendation": "Under",
+          "recommendation_record": "4-1"
+        },
+        "season": {
+          "hits": 1,
+          "over": 1,
+          "wins": 7,
+          "games": 8,
+          "under": 7,
+          "losses": 1,
+          "pushes": 0,
+          "record": "1-7",
+          "win_rate": 87.5,
+          "recommendation": "Under",
+          "recommendation_record": "7-1"
+        },
+        "last_10": {
+          "hits": 1,
+          "over": 1,
+          "wins": 7,
+          "games": 8,
+          "under": 7,
+          "losses": 1,
+          "pushes": 0,
+          "record": "1-7",
+          "win_rate": 87.5,
+          "recommendation": "Under",
+          "recommendation_record": "7-1"
+        },
+        "home_away": {
+          "hits": 1,
+          "over": 1,
+          "wins": 2,
+          "games": 3,
+          "under": 2,
+          "losses": 1,
+          "pushes": 0,
+          "record": "1-2",
+          "win_rate": 66.7,
+          "recommendation": "Under",
+          "recommendation_record": "2-1"
+        },
+        "vs_opponent": {
+          "hits": 0,
+          "over": 0,
+          "wins": 1,
+          "games": 1,
+          "under": 1,
+          "losses": 0,
+          "pushes": 0,
+          "record": "0-1",
+          "win_rate": 100,
+          "recommendation": "Under",
+          "recommendation_record": "1-0"
+        }
+      }
+    },
+    {
+      "quote_id": 892,
+      "game_id": 291,
+      "player_id": 626,
+      "player": "Jayden Maiava",
+      "market": "player_pass_yds",
+      "side": "Over",
+      "line": 263.5,
+      "price": -114,
+      "bookmaker": "fanduel",
+      "fetched_at": "2026-09-26T10:01:50-05:00",
+      "source_updated_at": "2026-09-26T15:01:33Z",
+      "score": 66,
+      "score_is_probability": false,
+      "evidence": {
+        "windows": {
+          "last_5": {
+            "games": 5,
+            "average": 286,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              215,
+              184,
+              27,
+              2,
+              1014
+            ]
+          },
+          "last_10": {
+            "games": 8,
+            "average": 286.1,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              215,
+              184,
+              27,
+              2,
+              1014,
+              1025,
+              1024,
+              1023
+            ]
+          },
+          "historical": {
+            "games": 4,
+            "average": 279,
+            "seasons": [
+              2025
+            ],
+            "game_ids": [
+              1014,
+              1025,
+              1024,
+              1023
+            ]
+          },
+          "this_season": {
+            "games": 4,
+            "average": 293.3,
+            "seasons": [
+              2026
+            ],
+            "game_ids": [
+              215,
+              184,
+              27,
+              2
+            ]
+          }
+        },
+        "workload": {
+          "field": "passing_attempts",
+          "recent_games": 2,
+          "baseline_games": 3,
+          "relative_change": 0.1024096385542168
+        },
+        "hold_reasons": [],
+        "starter_status": "not_confirmed",
+        "teammate_workload_adjusted": false
+      },
+      "cover_record": {
+        "last_5": {
+          "hits": 3,
+          "over": 3,
+          "wins": 3,
+          "games": 5,
+          "under": 2,
+          "losses": 2,
+          "pushes": 0,
+          "record": "3-2",
+          "win_rate": 60,
+          "recommendation": "Over",
+          "recommendation_record": "3-2"
+        },
+        "season": {
+          "hits": 5,
+          "over": 5,
+          "wins": 5,
+          "games": 8,
+          "under": 3,
+          "losses": 3,
+          "pushes": 0,
+          "record": "5-3",
+          "win_rate": 62.5,
+          "recommendation": "Over",
+          "recommendation_record": "5-3"
+        },
+        "last_10": {
+          "hits": 5,
+          "over": 5,
+          "wins": 5,
+          "games": 8,
+          "under": 3,
+          "losses": 3,
+          "pushes": 0,
+          "record": "5-3",
+          "win_rate": 62.5,
+          "recommendation": "Over",
+          "recommendation_record": "5-3"
+        },
+        "home_away": {
+          "hits": 3,
+          "over": 3,
+          "wins": 3,
+          "games": 6,
+          "under": 3,
+          "losses": 3,
+          "pushes": 0,
+          "record": "3-3",
+          "win_rate": 50,
+          "recommendation": "Over",
+          "recommendation_record": "3-3"
+        },
+        "vs_opponent": {
+          "hits": 1,
+          "over": 1,
+          "wins": 1,
+          "games": 1,
+          "under": 0,
+          "losses": 0,
+          "pushes": 0,
+          "record": "1-0",
+          "win_rate": 100,
+          "recommendation": "Over",
+          "recommendation_record": "1-0"
+        }
+      }
+    },
+    {
+      "quote_id": 901,
+      "game_id": 291,
+      "player_id": 633,
+      "player": "King Miller",
+      "market": "player_rush_yds",
+      "side": "Over",
+      "line": 72.5,
+      "price": -114,
+      "bookmaker": "fanduel",
+      "fetched_at": "2026-09-26T10:01:50-05:00",
+      "source_updated_at": "2026-09-26T15:01:33Z",
+      "score": 64,
+      "score_is_probability": false,
+      "evidence": {
+        "windows": {
+          "last_5": {
+            "games": 5,
+            "average": 92.4,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              215,
+              184,
+              27,
+              2,
+              1014
+            ]
+          },
+          "last_10": {
+            "games": 8,
+            "average": 87.8,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              215,
+              184,
+              27,
+              2,
+              1014,
+              1025,
+              1024,
+              1023
+            ]
+          },
+          "historical": {
+            "games": 4,
+            "average": 91,
+            "seasons": [
+              2025
+            ],
+            "game_ids": [
+              1014,
+              1025,
+              1024,
+              1023
+            ]
+          },
+          "this_season": {
+            "games": 4,
+            "average": 84.5,
+            "seasons": [
+              2026
+            ],
+            "game_ids": [
+              215,
+              184,
+              27,
+              2
+            ]
+          }
+        },
+        "workload": {
+          "field": "rushing_attempts",
+          "recent_games": 2,
+          "baseline_games": 3,
+          "relative_change": 0.08510638297872353
+        },
+        "hold_reasons": [],
+        "starter_status": "not_confirmed",
+        "teammate_workload_adjusted": false
+      },
+      "cover_record": {
+        "last_5": {
+          "hits": 3,
+          "over": 3,
+          "wins": 3,
+          "games": 5,
+          "under": 2,
+          "losses": 2,
+          "pushes": 0,
+          "record": "3-2",
+          "win_rate": 60,
+          "recommendation": "Over",
+          "recommendation_record": "3-2"
+        },
+        "season": {
+          "hits": 5,
+          "over": 5,
+          "wins": 5,
+          "games": 8,
+          "under": 3,
+          "losses": 3,
+          "pushes": 0,
+          "record": "5-3",
+          "win_rate": 62.5,
+          "recommendation": "Over",
+          "recommendation_record": "5-3"
+        },
+        "last_10": {
+          "hits": 5,
+          "over": 5,
+          "wins": 5,
+          "games": 8,
+          "under": 3,
+          "losses": 3,
+          "pushes": 0,
+          "record": "5-3",
+          "win_rate": 62.5,
+          "recommendation": "Over",
+          "recommendation_record": "5-3"
+        },
+        "home_away": {
+          "hits": 4,
+          "over": 4,
+          "wins": 4,
+          "games": 6,
+          "under": 2,
+          "losses": 2,
+          "pushes": 0,
+          "record": "4-2",
+          "win_rate": 66.7,
+          "recommendation": "Over",
+          "recommendation_record": "4-2"
+        },
+        "vs_opponent": {
+          "hits": 0,
+          "over": 0,
+          "wins": 0,
+          "games": 1,
+          "under": 1,
+          "losses": 1,
+          "pushes": 0,
+          "record": "0-1",
+          "win_rate": 0,
+          "recommendation": "Over",
+          "recommendation_record": "0-1"
+        }
+      }
+    },
+    {
+      "quote_id": 791,
+      "game_id": 271,
+      "player_id": 3239,
+      "player": "Marcel Reed",
+      "market": "player_rush_yds",
+      "side": "Over",
+      "line": 27.5,
+      "price": -118,
+      "bookmaker": "fanduel",
+      "fetched_at": "2026-09-26T10:01:46-05:00",
+      "source_updated_at": "2026-09-26T15:01:31Z",
+      "score": 62,
+      "score_is_probability": false,
+      "evidence": {
+        "windows": {
+          "last_5": {
+            "games": 5,
+            "average": 38.4,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              209,
+              109,
+              64,
+              1502,
+              1501
+            ]
+          },
+          "last_10": {
+            "games": 8,
+            "average": 42.8,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              209,
+              109,
+              64,
+              1502,
+              1501,
+              1500,
+              1285,
+              1224
+            ]
+          },
+          "historical": {
+            "games": 5,
+            "average": 45,
+            "seasons": [
+              2025
+            ],
+            "game_ids": [
+              1502,
+              1501,
+              1500,
+              1285,
+              1224
+            ]
+          },
+          "this_season": {
+            "games": 3,
+            "average": 39,
+            "seasons": [
+              2026
+            ],
+            "game_ids": [
+              209,
+              109,
+              64
+            ]
+          }
+        },
+        "workload": {
+          "field": "rushing_attempts",
+          "recent_games": 2,
+          "baseline_games": 3,
+          "relative_change": 0.2749999999999999
+        },
+        "hold_reasons": [],
+        "starter_status": "not_confirmed",
+        "teammate_workload_adjusted": false
+      },
+      "cover_record": {
+        "last_5": {
+          "hits": 2,
+          "over": 2,
+          "wins": 2,
+          "games": 5,
+          "under": 3,
+          "losses": 3,
+          "pushes": 0,
+          "record": "2-3",
+          "win_rate": 40,
+          "recommendation": "Over",
+          "recommendation_record": "2-3"
+        },
+        "season": {
+          "hits": 4,
+          "over": 4,
+          "wins": 4,
+          "games": 8,
+          "under": 4,
+          "losses": 4,
+          "pushes": 0,
+          "record": "4-4",
+          "win_rate": 50,
+          "recommendation": "Over",
+          "recommendation_record": "4-4"
+        },
+        "last_10": {
+          "hits": 4,
+          "over": 4,
+          "wins": 4,
+          "games": 8,
+          "under": 4,
+          "losses": 4,
+          "pushes": 0,
+          "record": "4-4",
+          "win_rate": 50,
+          "recommendation": "Over",
+          "recommendation_record": "4-4"
+        },
+        "home_away": {
+          "hits": 3,
+          "over": 3,
+          "wins": 3,
+          "games": 3,
+          "under": 0,
+          "losses": 0,
+          "pushes": 0,
+          "record": "3-0",
+          "win_rate": 100,
+          "recommendation": "Over",
+          "recommendation_record": "3-0"
+        },
+        "vs_opponent": {
+          "hits": 1,
+          "over": 1,
+          "wins": 1,
+          "games": 1,
+          "under": 0,
+          "losses": 0,
+          "pushes": 0,
+          "record": "1-0",
+          "win_rate": 100,
+          "recommendation": "Over",
+          "recommendation_record": "1-0"
+        }
+      }
+    },
+    {
+      "quote_id": 904,
+      "game_id": 291,
+      "player_id": 5110,
+      "player": "Jordon Davison",
+      "market": "player_rush_yds",
+      "side": "Under",
+      "line": 69.5,
+      "price": -114,
+      "bookmaker": "fanduel",
+      "fetched_at": "2026-09-26T10:01:50-05:00",
+      "source_updated_at": "2026-09-26T15:01:33Z",
+      "score": 62,
+      "score_is_probability": false,
+      "evidence": {
+        "windows": {
+          "last_5": {
+            "games": 5,
+            "average": 53.6,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              189,
+              111,
+              51,
+              1548,
+              1025
+            ]
+          },
+          "last_10": {
+            "games": 8,
+            "average": 59.9,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              189,
+              111,
+              51,
+              1548,
+              1025,
+              1277,
+              1661,
+              1556
+            ]
+          },
+          "historical": {
+            "games": 5,
+            "average": 57,
+            "seasons": [
+              2025
+            ],
+            "game_ids": [
+              1548,
+              1025,
+              1277,
+              1661,
+              1556
+            ]
+          },
+          "this_season": {
+            "games": 3,
+            "average": 64.7,
+            "seasons": [
+              2026
+            ],
+            "game_ids": [
+              189,
+              111,
+              51
+            ]
+          }
+        },
+        "workload": {
+          "field": "rushing_attempts",
+          "recent_games": 2,
+          "baseline_games": 3,
+          "relative_change": -0.07352941176470595
+        },
+        "hold_reasons": [],
+        "starter_status": "not_confirmed",
+        "teammate_workload_adjusted": false
+      },
+      "cover_record": {
+        "last_5": {
+          "hits": 2,
+          "over": 2,
+          "wins": 3,
+          "games": 5,
+          "under": 3,
+          "losses": 2,
+          "pushes": 0,
+          "record": "2-3",
+          "win_rate": 60,
+          "recommendation": "Under",
+          "recommendation_record": "3-2"
+        },
+        "season": {
+          "hits": 3,
+          "over": 3,
+          "wins": 5,
+          "games": 8,
+          "under": 5,
+          "losses": 3,
+          "pushes": 0,
+          "record": "3-5",
+          "win_rate": 62.5,
+          "recommendation": "Under",
+          "recommendation_record": "5-3"
+        },
+        "last_10": {
+          "hits": 3,
+          "over": 3,
+          "wins": 5,
+          "games": 8,
+          "under": 5,
+          "losses": 3,
+          "pushes": 0,
+          "record": "3-5",
+          "win_rate": 62.5,
+          "recommendation": "Under",
+          "recommendation_record": "5-3"
+        },
+        "home_away": {
+          "hits": 0,
+          "over": 0,
+          "wins": 3,
+          "games": 3,
+          "under": 3,
+          "losses": 0,
+          "pushes": 0,
+          "record": "0-3",
+          "win_rate": 100,
+          "recommendation": "Under",
+          "recommendation_record": "3-0"
+        },
+        "vs_opponent": {
+          "hits": 0,
+          "over": 0,
+          "wins": 1,
+          "games": 1,
+          "under": 1,
+          "losses": 0,
+          "pushes": 0,
+          "record": "0-1",
+          "win_rate": 100,
+          "recommendation": "Under",
+          "recommendation_record": "1-0"
+        }
+      }
+    }
+  ]
+}

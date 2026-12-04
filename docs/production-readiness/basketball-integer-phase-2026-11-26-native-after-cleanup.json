@@ -1,0 +1,344 @@
+{
+  "stage": "after",
+  "snapshot_root": "/private/tmp/picksports-basketball-phase-native-wddujhgr",
+  "started_at_utc": "2026-11-27T05:36:55.677995+00:00",
+  "source_files": 6338,
+  "dependency_files": 15860,
+  "source_manifest_sha256": "136b0ce5853b151d08535b99d6adcd43ac8872f0ee27a05efb5d75677bcfa2d2",
+  "production_accessed": false,
+  "environment_allowlist": true,
+  "memory_limit": "128M",
+  "identity_before": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989"
+  },
+  "result": {
+    "exit_code": 0,
+    "seconds": 10.44,
+    "summary": "1 passed (35 assertions)",
+    "log_sha256": "a3358f3f4b08988c778b5a4355e65204aba26c99cd7cc45614fcfb09e158a36b"
+  },
+  "characterization": {
+    "engine_version": "8.4.6",
+    "sports": {
+      "nba": {
+        "regular_code": 2,
+        "outside_code": 0,
+        "zero_is_configured": false,
+        "legacy_candidates": [
+          "regular",
+          2
+        ],
+        "legacy_selected_game_ids": [
+          2
+        ],
+        "legacy_selected_outside": false,
+        "bindings": [
+          {
+            "alias": "regular",
+            "values": [
+              2026,
+              2,
+              1
+            ],
+            "types": [
+              "int",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "regular",
+            "values": [
+              1,
+              2026,
+              2
+            ],
+            "types": [
+              "int",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "2",
+            "values": [
+              2026,
+              2,
+              1
+            ],
+            "types": [
+              "int",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "2",
+            "values": [
+              1,
+              2026,
+              2
+            ],
+            "types": [
+              "int",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "Regular Season",
+            "values": [
+              2026,
+              2,
+              1
+            ],
+            "types": [
+              "int",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "Regular Season",
+            "values": [
+              1,
+              2026,
+              2
+            ],
+            "types": [
+              "int",
+              "int",
+              "int"
+            ]
+          }
+        ],
+        "unknown_results": {
+          "0": [],
+          "2e0": [],
+          "__unmapped_phase_probe__": []
+        },
+        "explicit_empty_results": 0
+      },
+      "cbb": {
+        "regular_code": 2,
+        "outside_code": 0,
+        "zero_is_configured": false,
+        "legacy_candidates": [
+          "regular",
+          2
+        ],
+        "legacy_selected_game_ids": [
+          2
+        ],
+        "legacy_selected_outside": false,
+        "bindings": [
+          {
+            "alias": "regular",
+            "values": [
+              2026,
+              2,
+              1
+            ],
+            "types": [
+              "int",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "regular",
+            "values": [
+              1,
+              2026,
+              2
+            ],
+            "types": [
+              "int",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "2",
+            "values": [
+              2026,
+              2,
+              1
+            ],
+            "types": [
+              "int",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "2",
+            "values": [
+              1,
+              2026,
+              2
+            ],
+            "types": [
+              "int",
+              "int",
+              "int"
+            ]
+          }
+        ],
+        "unknown_results": {
+          "0": [],
+          "2e0": [],
+          "__unmapped_phase_probe__": []
+        },
+        "explicit_empty_results": 0
+      },
+      "wnba": {
+        "regular_code": 2,
+        "outside_code": 0,
+        "zero_is_configured": false,
+        "legacy_candidates": [
+          "regular",
+          2
+        ],
+        "legacy_selected_game_ids": [
+          2
+        ],
+        "legacy_selected_outside": false,
+        "bindings": [
+          {
+            "alias": "regular",
+            "values": [
+              2026,
+              2,
+              1
+            ],
+            "types": [
+              "int",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "regular",
+            "values": [
+              1,
+              2026,
+              2
+            ],
+            "types": [
+              "int",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "2",
+            "values": [
+              2026,
+              2,
+              1
+            ],
+            "types": [
+              "int",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "2",
+            "values": [
+              1,
+              2026,
+              2
+            ],
+            "types": [
+              "int",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "Regular Season",
+            "values": [
+              2026,
+              2,
+              1
+            ],
+            "types": [
+              "int",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "Regular Season",
+            "values": [
+              1,
+              2026,
+              2
+            ],
+            "types": [
+              "int",
+              "int",
+              "int"
+            ]
+          }
+        ],
+        "unknown_results": {
+          "0": [],
+          "2e0": [],
+          "__unmapped_phase_probe__": []
+        },
+        "explicit_empty_results": 0
+      }
+    },
+    "varchar_controls": {
+      "nfl": {
+        "candidates": [
+          "regular",
+          2
+        ],
+        "matched_regular_and_numeric_alias": true
+      },
+      "cfb": {
+        "candidates": [
+          "regular",
+          2
+        ],
+        "matched_regular_and_numeric_alias": true
+      }
+    },
+    "violations": []
+  },
+  "identity_after": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989"
+  },
+  "migration_rows": 380,
+  "tables": 269,
+  "shutdown_identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989"
+  },
+  "server_stopped": true,
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "source_unchanged": true,
+  "dependencies_unchanged": true,
+  "synthetic_environment_unchanged": true,
+  "assets_unchanged": true,
+  "completed_at_utc": "2026-11-27T05:37:09.113474+00:00"
+}

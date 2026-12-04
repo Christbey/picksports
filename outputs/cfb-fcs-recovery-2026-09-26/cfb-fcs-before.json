@@ -1,0 +1,647 @@
+[
+  {
+    "game_id": 280,
+    "team": {
+      "id": 369,
+      "espn_id": "2110",
+      "school": "Central Arkansas",
+      "cfbd_team_id": null
+    },
+    "counts": {
+      "2025": {
+        "games": 2,
+        "with_scores": 2
+      },
+      "2026": {
+        "games": 2,
+        "with_scores": 2
+      }
+    },
+    "metadata": null,
+    "personnel": {
+      "source_evidence": {
+        "transfers": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:28-05:00",
+          "payload_hash": "b00cb7227fbf512592ebcc07adc0e2a9f3345cb4049637a3a712b6854cd4e686",
+          "payload_field": "transfer_portal_payload"
+        },
+        "recruiting": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:33-05:00",
+          "payload_hash": "f71c4d2adeee2a64e4e730680d49eb69ea3d25273567fb982846de2f9a79b6f8",
+          "payload_field": "recruiting_payload"
+        },
+        "quarterback_usage": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:45-05:00",
+          "payload_hash": "16fa486464804b5cb6e987cea7564f9f12e111547210c079abef06c5bb3b7af7",
+          "payload_field": "qb_season_usage_payload"
+        }
+      },
+      "head_coach_name": null,
+      "coaching_continuity_payload": null
+    },
+    "affiliations": [
+      {
+        "season": 2025,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      },
+      {
+        "season": 2026,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      }
+    ]
+  },
+  {
+    "game_id": 309,
+    "team": {
+      "id": 348,
+      "espn_id": "2083",
+      "school": "Bucknell",
+      "cfbd_team_id": null
+    },
+    "counts": {
+      "2025": {
+        "games": 1,
+        "with_scores": 1
+      },
+      "2026": {
+        "games": 2,
+        "with_scores": 2
+      }
+    },
+    "metadata": null,
+    "personnel": {
+      "source_evidence": {
+        "transfers": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:27-05:00",
+          "payload_hash": "1915bee96ccdfd7c854085e4066ef968f79e2e0cde41d3ed92700589d233bf92",
+          "payload_field": "transfer_portal_payload"
+        },
+        "quarterback_usage": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:48-05:00",
+          "payload_hash": "5bd363d8310f34aad09465791e2575bfe88a3533545777319b8d3bd29acdc57c",
+          "payload_field": "qb_season_usage_payload"
+        }
+      },
+      "head_coach_name": null,
+      "coaching_continuity_payload": null
+    },
+    "affiliations": [
+      {
+        "season": 2025,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      },
+      {
+        "season": 2026,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      }
+    ]
+  },
+  {
+    "game_id": 311,
+    "team": {
+      "id": 719,
+      "espn_id": "2815",
+      "school": "Lindenwood",
+      "cfbd_team_id": null
+    },
+    "counts": {
+      "2025": {
+        "games": 2,
+        "with_scores": 2
+      },
+      "2026": {
+        "games": 1,
+        "with_scores": 1
+      }
+    },
+    "metadata": null,
+    "personnel": {
+      "source_evidence": {
+        "transfers": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:29-05:00",
+          "payload_hash": "49d926fc143c59784c02ff3f7333999baad88f1c157d52f858b426d6a5d20289",
+          "payload_field": "transfer_portal_payload"
+        },
+        "recruiting": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:34-05:00",
+          "payload_hash": "e2805f4fd39d49a47411a3a228001036c2cf3dad257f24933835cd11aca5f667",
+          "payload_field": "recruiting_payload"
+        },
+        "quarterback_usage": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:48-05:00",
+          "payload_hash": "7280f9fb6ed14a503f312c6e4e340bca060e2f0d4a8261db8539099fc28ce335",
+          "payload_field": "qb_season_usage_payload"
+        }
+      },
+      "head_coach_name": null,
+      "coaching_continuity_payload": null
+    },
+    "affiliations": [
+      {
+        "season": 2025,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      },
+      {
+        "season": 2026,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      }
+    ]
+  },
+  {
+    "game_id": 313,
+    "team": {
+      "id": 676,
+      "espn_id": "2729",
+      "school": "William & Mary",
+      "cfbd_team_id": null
+    },
+    "counts": {
+      "2025": {
+        "games": 1,
+        "with_scores": 1
+      },
+      "2026": {
+        "games": 0,
+        "with_scores": 0
+      }
+    },
+    "metadata": null,
+    "personnel": {
+      "source_evidence": {
+        "transfers": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:30-05:00",
+          "payload_hash": "0e37d02d6d50d466eca31eba4bdae4e5da8d83bbb9bddc6e824dfb31f1f1ad7f",
+          "payload_field": "transfer_portal_payload"
+        },
+        "recruiting": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:34-05:00",
+          "payload_hash": "3259c10fb45258eb89ed68573fd44886758175af464242a6a7608890db374636",
+          "payload_field": "recruiting_payload"
+        },
+        "quarterback_usage": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:45-05:00",
+          "payload_hash": "0a4ba00e9c6e9a3dd7b9878367a36a69f60ccca5f0878a32caa5d1dc1db40da7",
+          "payload_field": "qb_season_usage_payload"
+        }
+      },
+      "head_coach_name": null,
+      "coaching_continuity_payload": null
+    },
+    "affiliations": [
+      {
+        "season": 2025,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      },
+      {
+        "season": 2026,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      }
+    ]
+  },
+  {
+    "game_id": 315,
+    "team": {
+      "id": 569,
+      "espn_id": "2523",
+      "school": "Robert Morris",
+      "cfbd_team_id": null
+    },
+    "counts": {
+      "2025": {
+        "games": 1,
+        "with_scores": 1
+      },
+      "2026": {
+        "games": 1,
+        "with_scores": 1
+      }
+    },
+    "metadata": null,
+    "personnel": {
+      "source_evidence": {
+        "transfers": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:29-05:00",
+          "payload_hash": "f2194d8bacc8a3dffef00a87eb6a3ffb302aa1a5d889cf6b28cec1f73e00b1a1",
+          "payload_field": "transfer_portal_payload"
+        },
+        "quarterback_usage": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:48-05:00",
+          "payload_hash": "424fb874d17c65dd00bf76ba052ec403ebe438f456abb396ee481eb5176940f2",
+          "payload_field": "qb_season_usage_payload"
+        }
+      },
+      "head_coach_name": null,
+      "coaching_continuity_payload": null
+    },
+    "affiliations": [
+      {
+        "season": 2025,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      },
+      {
+        "season": 2026,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      }
+    ]
+  },
+  {
+    "game_id": 316,
+    "team": {
+      "id": 189,
+      "espn_id": "284",
+      "school": "Stonehill",
+      "cfbd_team_id": null
+    },
+    "counts": {
+      "2025": {
+        "games": 0,
+        "with_scores": 0
+      },
+      "2026": {
+        "games": 2,
+        "with_scores": 2
+      }
+    },
+    "metadata": null,
+    "personnel": {
+      "source_evidence": {
+        "transfers": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:27-05:00",
+          "payload_hash": "469425f3ede4bae0bc3c7818090cdce7bc456045149d7ba078de1d1b65ae5a12",
+          "payload_field": "transfer_portal_payload"
+        },
+        "quarterback_usage": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:46-05:00",
+          "payload_hash": "c70787cfcf16727be6ee305f4ae67686e06514a6eb8a0bd212b9dfee70ae128b",
+          "payload_field": "qb_season_usage_payload"
+        }
+      },
+      "head_coach_name": null,
+      "coaching_continuity_payload": null
+    },
+    "affiliations": [
+      {
+        "season": 2025,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      },
+      {
+        "season": 2026,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      }
+    ]
+  },
+  {
+    "game_id": 317,
+    "team": {
+      "id": 443,
+      "espn_id": "2241",
+      "school": "Gardner-Webb",
+      "cfbd_team_id": null
+    },
+    "counts": {
+      "2025": {
+        "games": 2,
+        "with_scores": 2
+      },
+      "2026": {
+        "games": 2,
+        "with_scores": 2
+      }
+    },
+    "metadata": null,
+    "personnel": {
+      "source_evidence": {
+        "transfers": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:27-05:00",
+          "payload_hash": "179bc4567335a8c7f206417ff7eb30b26e7deedc73fb9db1fc5295e50cfb9e0c",
+          "payload_field": "transfer_portal_payload"
+        },
+        "recruiting": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:33-05:00",
+          "payload_hash": "cab02e141f6fd5dd2be08815eebe49c14797135616a6c1ac9fef2a201d160182",
+          "payload_field": "recruiting_payload"
+        },
+        "quarterback_usage": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:47-05:00",
+          "payload_hash": "afa6d6e24e632f687f49e841a21771c0d43ac1b1547bc1de7f5bee4b82cc827d",
+          "payload_field": "qb_season_usage_payload"
+        }
+      },
+      "head_coach_name": null,
+      "coaching_continuity_payload": null
+    },
+    "affiliations": [
+      {
+        "season": 2025,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      },
+      {
+        "season": 2026,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      }
+    ]
+  },
+  {
+    "game_id": 318,
+    "team": {
+      "id": 536,
+      "espn_id": "2428",
+      "school": "North Carolina Central",
+      "cfbd_team_id": null
+    },
+    "counts": {
+      "2025": {
+        "games": 1,
+        "with_scores": 1
+      },
+      "2026": {
+        "games": 2,
+        "with_scores": 2
+      }
+    },
+    "metadata": null,
+    "personnel": {
+      "source_evidence": {
+        "transfers": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:28-05:00",
+          "payload_hash": "da2f712847ca653f2d265ace8d8e0bc67c3712093e9ff2ce722e478ff0677072",
+          "payload_field": "transfer_portal_payload"
+        },
+        "quarterback_usage": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:47-05:00",
+          "payload_hash": "13587c1edf0a82e84c54c4b52e98eda41904a399e3bd311a869e72e93bcf3dbc",
+          "payload_field": "qb_season_usage_payload"
+        }
+      },
+      "head_coach_name": null,
+      "coaching_continuity_payload": null
+    },
+    "affiliations": [
+      {
+        "season": 2025,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      },
+      {
+        "season": 2026,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      }
+    ]
+  },
+  {
+    "game_id": 319,
+    "team": {
+      "id": 778,
+      "espn_id": "2916",
+      "school": "Incarnate Word",
+      "cfbd_team_id": null
+    },
+    "counts": {
+      "2025": {
+        "games": 1,
+        "with_scores": 1
+      },
+      "2026": {
+        "games": 1,
+        "with_scores": 1
+      }
+    },
+    "metadata": null,
+    "personnel": {
+      "source_evidence": {
+        "transfers": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:28-05:00",
+          "payload_hash": "e3d9d6fbd0e4616d162e186f8decb2d6ce2a5d48974d1b9e9d41887157bf7190",
+          "payload_field": "transfer_portal_payload"
+        },
+        "quarterback_usage": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:47-05:00",
+          "payload_hash": "44745b26bbb4a51ba892c19faac7bfd692454c17d6386a5880d94762d2cd5368",
+          "payload_field": "qb_season_usage_payload"
+        }
+      },
+      "head_coach_name": null,
+      "coaching_continuity_payload": null
+    },
+    "affiliations": [
+      {
+        "season": 2025,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      },
+      {
+        "season": 2026,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      }
+    ]
+  },
+  {
+    "game_id": 320,
+    "team": {
+      "id": 492,
+      "espn_id": "2341",
+      "school": "Long Island University",
+      "cfbd_team_id": null
+    },
+    "counts": {
+      "2025": {
+        "games": 2,
+        "with_scores": 2
+      },
+      "2026": {
+        "games": 3,
+        "with_scores": 3
+      }
+    },
+    "metadata": null,
+    "personnel": {
+      "source_evidence": {
+        "quarterback_usage": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:46-05:00",
+          "payload_hash": "ae06892bf77192dab0cb32531862d460307154a86fdeeee6cbe18c09bdf101a0",
+          "payload_field": "qb_season_usage_payload"
+        }
+      },
+      "head_coach_name": null,
+      "coaching_continuity_payload": null
+    },
+    "affiliations": [
+      {
+        "season": 2025,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      },
+      {
+        "season": 2026,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      }
+    ]
+  },
+  {
+    "game_id": 323,
+    "team": {
+      "id": 513,
+      "espn_id": "2385",
+      "school": "Mercyhurst",
+      "cfbd_team_id": null
+    },
+    "counts": {
+      "2025": {
+        "games": 1,
+        "with_scores": 1
+      },
+      "2026": {
+        "games": 3,
+        "with_scores": 3
+      }
+    },
+    "metadata": null,
+    "personnel": {
+      "source_evidence": {
+        "transfers": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:28-05:00",
+          "payload_hash": "575da515cbc074f66c8ba33d5547c3ce8ffb3f000604959cb0bf9f9491e62352",
+          "payload_field": "transfer_portal_payload"
+        },
+        "quarterback_usage": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:46-05:00",
+          "payload_hash": "958bda6ae099cf0590f93cf5b8e57a23c87a789b082b6be7b02eca131d108406",
+          "payload_field": "qb_season_usage_payload"
+        }
+      },
+      "head_coach_name": null,
+      "coaching_continuity_payload": null
+    },
+    "affiliations": [
+      {
+        "season": 2025,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      },
+      {
+        "season": 2026,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      }
+    ]
+  },
+  {
+    "game_id": 327,
+    "team": {
+      "id": 462,
+      "espn_id": "2277",
+      "school": "Houston Christian",
+      "cfbd_team_id": null
+    },
+    "counts": {
+      "2025": {
+        "games": 1,
+        "with_scores": 1
+      },
+      "2026": {
+        "games": 3,
+        "with_scores": 3
+      }
+    },
+    "metadata": null,
+    "personnel": {
+      "source_evidence": {
+        "transfers": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:29-05:00",
+          "payload_hash": "17914768585b16eada34053489945fc786e3f4a08cf0903e8603bca12ba80711",
+          "payload_field": "transfer_portal_payload"
+        },
+        "quarterback_usage": {
+          "season": 2026,
+          "source": "cfbd",
+          "observed_at": "2026-09-26T04:35:47-05:00",
+          "payload_hash": "7e4c94e8386d71c70cf2410f1d1ff09f2e2ad9ca96e99355bcd7e5dce7ca6eb2",
+          "payload_field": "qb_season_usage_payload"
+        }
+      },
+      "head_coach_name": null,
+      "coaching_continuity_payload": null
+    },
+    "affiliations": [
+      {
+        "season": 2025,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      },
+      {
+        "season": 2026,
+        "subdivision": "NON_FBS",
+        "source": "cfbd_fbs_membership"
+      }
+    ]
+  }
+]

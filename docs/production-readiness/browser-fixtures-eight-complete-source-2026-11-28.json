@@ -1,0 +1,6 @@
+{
+  "files": 8,
+  "lines": 778,
+  "scope": "Whole source only; no browser/server/Node execution, no screenshots captured or nativeSafari proof",
+  "limits": "Synthetic component checks do not certify authenticated backend, realpayments, production state, transitive network isolation or wholeapplication accessibility. Remaining21 browser files separate."
+}

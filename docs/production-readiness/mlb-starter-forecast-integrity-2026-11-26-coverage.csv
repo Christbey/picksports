@@ -1,0 +1,5 @@
+path,sha256,status,review_scope
+app/Models/MLB/StartingPitcherForecast.php,3888f66e24715825df69d8578325f2ca0533d0f396b22e9f0372c6059d73c250,reviewed,Full file; persisted immutable forecast field guards and actual caller lock order; selected rating/forecast identity gaps documented separately
+app/Services/MLB/MlbStartingPitcherForecastService.php,7a00a0f0fe561b58231553feb4ea59b8b1ad6f3ed0ebeb5bfcafa175a13f4acc,reviewed,Full file; persisted immutable forecast field guards and actual caller lock order; selected rating/forecast identity gaps documented separately
+tests/Feature/MLB/MlbStartingPitcherForecastIntegrityTest.php,34f0b6490b84e6f27cbf112a521d1e22cc92e3712bc47979635c87105c7a9f3f,reviewed,Full file; persisted immutable forecast field guards and actual caller lock order; selected rating/forecast identity gaps documented separately
+tests/Integration/MySql/StartingPitcherForecastCurrentStateTest.php,c66ada8a843592474c591d5b3222be099b10b53c1f676a3be9cd74c8c3158c97,reviewed,Full file; persisted immutable forecast field guards and actual caller lock order; selected rating/forecast identity gaps documented separately

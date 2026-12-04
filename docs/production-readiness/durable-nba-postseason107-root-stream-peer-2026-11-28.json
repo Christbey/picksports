@@ -1,0 +1,8 @@
+{
+  "status": "ROOT_INDEPENDENT_STREAM_READBACK_PASS",
+  "archive_sha256": "7fb1671acdc1ef05b21546eb53b166216be26e777287bb83edd0e7ce8c6e9f7b",
+  "members": 77,
+  "literal_payloads": 76,
+  "no_extraction": true,
+  "scope": "Scoped adopted107 nba-postseason-forecast private proof. Failed/setup/style epochs and original source preserved; no Full12/native/production transfer. Literal payload barriers. Actual historical index preimages plus current-prefix value conservation, not fabricated historical index bytes."
+}

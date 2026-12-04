@@ -1,0 +1,12 @@
+{
+  "status": "SCOPED_PRIVATE_PROOF_ARCHIVED_READBACK_PASS",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/nba-postseason-forecast-private-proof-20261128T071037Z.tar.gz",
+  "sha256": "7fb1671acdc1ef05b21546eb53b166216be26e777287bb83edd0e7ce8c6e9f7b",
+  "bytes": 138325,
+  "members": 77,
+  "payloads": 76,
+  "whitelist_sha256": "5f34b83f65ccf3f8615a77095434f40ccb4fa367f29e57fcabe56043d41f1baa",
+  "all_literal_source_barriers": true,
+  "scope": "Scoped adopted107 nba-postseason-forecast private proof. Failed/setup/style epochs and original source preserved; no Full12/native/production transfer. Literal payload barriers. Actual historical index preimages plus current-prefix value conservation, not fabricated historical index bytes.",
+  "latest_success_pointer_mutation": false
+}

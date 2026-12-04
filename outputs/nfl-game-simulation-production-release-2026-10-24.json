@@ -1,0 +1,26 @@
+{
+  "pull_request": "https://github.com/Christbey/picksports/pull/20",
+  "commit": "d1081bfb13d74dac8e2da202954dd31a048a0d2b",
+  "deployment": "depl-a30fd8be-5a6e-4f80-b0f0-3b7b0d0a710e",
+  "status": "deployment.succeeded",
+  "finished_at": "2026-10-24T23:30:35Z",
+  "focused_tests": {
+    "passed": 103,
+    "assertions": 556
+  },
+  "ci": "all five checks passed",
+  "health_http": 200,
+  "homepage_http": 200,
+  "runtime": "8.5.12",
+  "capture_enabled": false,
+  "production_smoke": {
+    "status": "command.success",
+    "output": "PHP 8.5.12 (cli) (built: Oct 21 2026 15:54:30) (NTS)\nCopyright (c) The PHP Group\nBuilt by https://github.com/docker-library/php\nZend Engine v4.5.12, Copyright (c) Zend Technologies\n    with Zend OPcache v8.5.12, Copyright (c), by Zend Technologies\n\n  nfl_game_simulation ........................................................  \n  capture_enabled ...................................................... false  \n  iterations ........................................................... 10000  \n  seed .............................................................. 20261024  \n  forecast_max_age_hours .................................................. 36  \n  minimum_history ........................................................ 200  \n  history_limit .......................................................... 512  \n  result_maturity_hours ................................................... 24  \n  provisional_home_sd ..................................................... 10  \n  provisional_away_sd ..................................................... 10  \n  provisional_correlation ............................................... 0.15  \n\n{\n    \"groups\": [],\n    \"selection\": \"Newest bounded prospective shadow observations; separate by source version and basis.\",\n    \"brier_definition\": \"Sum of squared errors over home\\/away\\/tie or win\\/loss\\/push; range 0 to 2.\",\n    \"interpretation\": \"Uncalibrated descriptive paired metrics, not profitability or causal uplift; quote counts are not independent game counts.\"\n}\n",
+    "exitCode": 0
+  },
+  "limitations": [
+    "Uncalibrated shadow engine; no approved betting picks",
+    "No automated capture or scheduling enabled",
+    "No prospective evaluations recorded yet"
+  ]
+}

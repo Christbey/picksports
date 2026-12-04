@@ -1,0 +1,53 @@
+{
+  "schema": "production-fpi-aggregate-capacity-v1",
+  "recorded_at_utc": "2026-11-27T23:07:12.234240+00:00",
+  "source": "Authorized Laravel Cloud production inline read-only SQL aggregates, no PickSports API sports analysis provenance claim",
+  "command_id": "comm-a354324d-fd37-4ccd-a20a-e231f34ec7a5",
+  "command_status": "command.success",
+  "exit": 0,
+  "script_sha256": "cbd15e1388b8bb1834a3a4658cfd8dcb88932998c8250f28b94c609b3dc252ee",
+  "result_sha256": "ba9fe5325ecf518620238e03acbd2663784e298266316ad6e3157af33be4187f",
+  "facts": {
+    "observed_at_utc": "2026-11-27T22:56:06+00:00",
+    "scope": "Read-only aggregate FPI source capacity; no provider call, DDL or row mutation",
+    "season": 2026,
+    "driver": "mysql",
+    "teams": {
+      "rows_count": 818
+    },
+    "football_mappings": {
+      "rows_count": 150,
+      "largest_alias_bytes": 48
+    },
+    "season_affiliations": {
+      "rows_count": 818
+    },
+    "season_fpi_largest_week": {
+      "rows_count": 138
+    }
+  },
+  "proposed_cardinality_comparison": {
+    "teams": {
+      "observed": 818,
+      "proposed": 1024
+    },
+    "football_mappings": {
+      "observed": 150,
+      "proposed": 4096
+    },
+    "season_affiliations": {
+      "observed": 818,
+      "proposed": 1024
+    },
+    "largest_season_fpi_week": {
+      "observed": 138,
+      "proposed": 1024
+    }
+  },
+  "limits": [
+    "Sequential aggregate reads, not a transactionally consistent fullsource snapshot",
+    "Current2026 cardinalities only; no HTTPproviderpayload/sample request, fieldwidth/aliascount/allaggregatebytes/nextseasoncoverage or protocolactivation certificate",
+    "No writes/DDL/settings/refreshes/providers/customer messages/model fits/production deployment performed",
+    "CurrentprivateFPIprototype unadopted; proposed ceilings require full boundary/source/native/rollout review"
+  ]
+}

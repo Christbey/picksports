@@ -1,0 +1,7 @@
+{
+  "base_test_manifest_sha256": "e7208621df5068bfe04ed5803968a2733135dd1dbe8277a4e8ae967ad2731eb3",
+  "updated_hashes": {
+    "ml/mlb/pyproject.toml": "495c585aa8e1ac5863c9b31278af570227a096a2cd6768fadf7e650b4567ef4f"
+  },
+  "scope": "Packaging-only declaration of already-tested/pinned direct SciPy dependency; runtime code unchanged"
+}

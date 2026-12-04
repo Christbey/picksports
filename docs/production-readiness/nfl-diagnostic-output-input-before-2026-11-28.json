@@ -1,0 +1,8 @@
+{
+  "id": "NFL-DIAGNOSTIC-OUTPUT-INPUT-01",
+  "status": "open_reproduced_private_candidate",
+  "evidence": "Actual6fail2positive; finalformattedCOWbefore1.381s/raw1 andafter8pass0.8s/raw0; source/evidence final-manifest-v2 SHA13b5d81a17e964692af1d277560aa5c676ac947673d309032151ce93b2249a76",
+  "finding": "Diagnostic output aliases could replace the immutable CSV dataset or YAML feature schema with report JSON. Six direct/symlink/hardlink cases reproduced in disposable files; distinct report controls passed. COW repair qualified, independent peer/adoption pending; no production input touched.",
+  "production_accessed": false,
+  "scope": "Reproduced scoped engineering controls; not production incidence, release acceptance or a new fullsuite pass"
+}

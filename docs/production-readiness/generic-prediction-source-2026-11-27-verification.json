@@ -1,0 +1,51 @@
+{
+  "scope": "NFL prediction kickoff read contract; broader generic source review remains in progress",
+  "full_source_reads": 51,
+  "clock_before": "Legacy: 2 semantic failures, 1 explicit-midnight/zero positive, 12 assertions, 2.13s. Canonical: 1 missing-field semantic failure, 3 assertions, 1.64s.",
+  "after": "104 tests / 2,113 assertions passed in 4.21s on local SQLite; four new clock cases plus existing endpoint/source/board/canonical Vue cohorts.",
+  "logs": {
+    "/private/tmp/picksports-prediction-clock-before-2026-11-27.log": "aed08eeac1499b67096147ec5700caef58b1419d2bc73a6edd41c3956e88cd28",
+    "/private/tmp/picksports-prediction-canonical-clock-before-2026-11-27.log": "e0b8fe91051d803c24f8e5ba68191ddfdad88304efecdfffac900bef9adbec4c",
+    "/private/tmp/picksports-prediction-clock-after-2026-11-27.log": "d1545640cd0af7f2e462928eebca54803ecdf8a66eecb213e6956566ed55594d",
+    "/private/tmp/picksports-prediction-clock-final-pint.log": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e",
+    "/private/tmp/picksports-prediction-clock-typecheck-2026-11-27.log": "04bd7f9fcc99c14ef46beb7917d050ecd3f008e6149b79c1aa5b50b52ab9f6a0",
+    "/private/tmp/picksports-prop-observation-before-2026-11-27.log": "da68a9601c79f20c985526ca5493cc790f1a9ed881454a4451145c36d14e195e",
+    "/private/tmp/picksports-prop-observation-initial-after-2026-11-27.log": "bb6ee7e17da0097662344acf996c12445002d5cb7b4b54072819be31bf1581fe",
+    "/private/tmp/picksports-prop-observation-companions-after-2026-11-27.log": "0887d06eefe022f57add1f22a3bce466b895972b420eb4edd3beb59fd94495c8",
+    "/private/tmp/picksports-prop-read-final-pint-test-2026-11-27.log": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e",
+    "/private/tmp/picksports-prop-null-time-typecheck-2026-11-27.log": "04bd7f9fcc99c14ef46beb7917d050ecd3f008e6149b79c1aa5b50b52ab9f6a0"
+  },
+  "typecheck": "Actual vue-tsc passed; explicit optional-nullable kickoff_at declaration added.",
+  "limits": [
+    "No helper/ingestion/schema/model-weight changes",
+    "No provider, paid research retry, training, historical rewrite or approval mutation",
+    "can_retry_research read affordance only; mutation endpoint not certified",
+    "No new native-engine execution",
+    "Earlier Nov26global546/build receipts remain earlier source/type scope; Nov27typeaddition separately checked",
+    "Other source observations in review report remain unproved/unfixed, not a global feature acceptance",
+    "SQL bounded projection and named target were exercised on SQLite only; no new native execution.",
+    "The calendar adapter is read-only inventory, not a durable source fence or atomic snapshot across all subsequent queries.",
+    "Metadata budget covers this calendar projection/presentation path, not every earlier whole-game hydration.",
+    "Current runtime/tests were coherent before root immutable 6416-source capture; this final documentation append is post-capture and excluded from that source snapshot."
+  ],
+  "adjacent_ui_scope": "14 prop UI/composable/type files plus two formatting/type libraries, page configuration, two actual route controllers and NFL time presenter fully read; analyzer/model producer trace targeted only",
+  "full_preexisting_source_reads": 50,
+  "full_authored_adapter_reads": 1,
+  "prop_before": "3 semantic failures / 3 original positives, 12 assertions, 1.77s.",
+  "prop_after": "21 tests / 86 assertions passed in 2.40s: eleven read controls plus existing NFL board-time/DST/date-only/season controls.",
+  "prop_typecheck": "Actual vue-tsc passed after explicit nullable raw time declarations; no new client runtime change.",
+  "prop_runtime_preimages": {
+    "app/Services/BettingRecommendations/NflPropGameTime.php": "cc7a0a8330a409735a994c917990c5115380356cd338ebe785ede2fa4d73e703",
+    "app/Services/BettingRecommendations/PlayerPropAnalyzer.php": "85832af5412507135728f8bc478f32a5b5dee0ba1f0cf2f0739ea4e417dbae84",
+    "app/Services/Api/V2/SportPlayerPropQuery.php": "62761dae2bd35f7b61824da512ab32feccc9b914ee073f584b759c6cafabfc8e",
+    "app/Http/Controllers/Api/V2/SportPlayerPropController.php": "24c4cdf9f55a303915c113a6ac1cfd7f14f92adc2914f9db69378e269e7ddf4f"
+  },
+  "pending_raw_date_test": {
+    "kind": "Additional direct HTTP regression only; no missing runtime repair",
+    "route": "GET /api/v2/sports/nfl/player-props?date=YYYY-MM-DD",
+    "runtime_path": "SportPlayerPropQuery::whereGameDate delegates NFL equality to NflPropCalendarRead::onDate",
+    "unproved_control": "Identified old missing-clock carrier should match stored calendar date, not prior inferred UTC-midnight business day",
+    "known_failure": false,
+    "included_in_21_86": false
+  }
+}

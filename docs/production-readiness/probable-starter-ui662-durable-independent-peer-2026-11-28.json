@@ -1,0 +1,18 @@
+{
+  "verified_at_utc": "2026-11-28T03:57:23.910622+00:00",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/probable-starter-ui662-proof-20261128T035443Z-ti3etliv.tar.gz",
+  "archive_sha256": "bbf11eb59d40a92a9b9c4a909c55cf75fc81de6172421a63e04df3489ea37b7c",
+  "archive_bytes": 7031352,
+  "streamed_regular_members": 830,
+  "whitelist_payload_files": 829,
+  "payload_bytes_streamed": 28237589,
+  "all829_payload_size_hashes_match": true,
+  "all829_current_owner_evidence_files_match": true,
+  "current555_postconditions_match": true,
+  "current380_outputs_exact": true,
+  "obsolete173_absent": true,
+  "both_index97_sha256": "740681a3b2de84f265f5c325c0799db4f994470654fb91808f194cde82ea3edf",
+  "adoption_receipt_sha256": "d6f2f6cbd8524c04b32b91dffd45ef985f1648fd41ed97a3917b60be160ab446",
+  "adoption_commit_sha256": "e57a243d77b1233d7e2eec7e516250af9b8e9206e709b8d2be5e173b83f49ef9",
+  "scope": "Independent stream readback/current-hash verification only. No extraction, application/test/runtime/index/adoption execution; Root previous execution and tests remain attributed. New peer/finding publication postdates immutable archive; Full11 frozen96 excludes UI97."
+}

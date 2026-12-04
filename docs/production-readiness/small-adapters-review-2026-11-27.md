@@ -1,0 +1,15 @@
+# Small adapters, value carriers and declaration review
+
+Reviewed November 27, 2026. Nineteen previously uncovered small service files received complete source reads, with targeted consumer and inherited-constant searches. No provider, database, training or pipeline command was executed for this declaration pass. No runtime change was made.
+
+The ESPN MLB/NBA/NFL/WNBA wrappers set their sport keys; the WCBB wrapper inherits college scoreboard settings and explicitly disables plays/weekly events. All overridden constant names match the base consumer. The college settings admit 200 scoreboard events and group 50; this is not proof of provider pagination completeness. The generic calibration and canonical basketball subclasses inherit their actual NBA/shared implementations; their small size does not certify inherited math, report attachment or artifact lifecycle. NFL and CFB commands use the generic calibration alias, so its NBA namespace is not evidence of a basketball-only caller restriction.
+
+The three empty runtime exception subclasses preserve type discrimination. The research response exception carries raw telemetry and a previous exception; it provides no redaction itself. Logging and HTTP consumers remain responsible for disclosure control. `PipelineCommandRunner` forwards the command name/arguments to Artisan and returns its status; command allowlisting, fanout, retry policy and provider spending belong to its callers.
+
+The readonly CFB context holds mutable Collection objects. Its readonly declarations prevent property reassignment, not changes to contained history/injury records. The CFB baseline helper takes the maximum mutable `updated_at` across prior-source-season baselines; that timestamp alone is not contemporaneous observation provenance. No numerical behavior or stored evidence was rewritten. NFL sample reliability clamps ordinary finite requested weights and uses the smaller nonnegative team sample with a configured prior; it is an explicit conservative policy, not an empirical calibration certificate.
+
+The prediction presentation store is singleton-scoped and weakly keyed by model identity. It does not invalidate prepared output when the same model or related data changes. Current callers explicitly prepare presentation data; weak references alone do not prove request isolation or freshness in long-lived workers.
+
+NBA injury acquisition reserves a sequence inside a default connection transaction, locking the Team model before inserting/incrementing the state row. Default-model/default-connection behavior is the intended path. The helper does not explicitly bind the Team model's resolved connection to the transaction/raw state connection. Alternate model connection behavior and independent-process sequence contention require owning connection/concurrency proof; this source observation is not a reproduced production failure. Counter overflow, cleanup and missing state schema also remain outside this pass.
+
+The coverage ledger records exact bytes. Full-source declaration review must not be counted as full end-to-end semantic acceptance of parent services or caller workflows.

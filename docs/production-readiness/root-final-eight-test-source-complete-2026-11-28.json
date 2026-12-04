@@ -1,0 +1,10 @@
+{
+  "status": "eight_complete_current_source_reviews",
+  "allocation_sha256": "e6a1705c9888d1a29834c46d20e42092c1e2dae6691f71e61f9210f2dcc950ee",
+  "files": 8,
+  "lines": 1896,
+  "csv_sha256": "a8b532877e5e52abd57f5abb8b5ece486e7ab0dbc7a5b2af7a519b644a29a3c5",
+  "review_method": "Root complete untruncated source reads in four two-file batches; source hashes rechecked before publication.",
+  "tests_executed_by_review": false,
+  "new_supported_runtime_defects": []
+}

@@ -1,0 +1,78 @@
+{
+  "verified_at": "2026-10-23T02:19:29.031340+00:00",
+  "pull_request": "https://github.com/Christbey/picksports/pull/13",
+  "merge_commit": "ffd525e233b4c0ec4eb7ae7bd8f4ce4f99d56532",
+  "deployment_id": "depl-a30c0e57-83c0-445c-9693-d12589a09c6f",
+  "deployment_status": "deployment.succeeded",
+  "deployment_finished_at": "2026-10-23T02:17:32Z",
+  "health": {
+    "url": "https://picksports.app/up",
+    "status": 200
+  },
+  "matched_source_files": {
+    "app/Actions/NFL/GeneratePredictionFromHistoricalElo.php": "62f435e927bf46a60a0d553a6dcc2eaa0d49cf3f97b39049efd64a6f154955bf",
+    "app/Services/NFL/NflPredictionDispositionRecorder.php": "2ff92b8d2b8bf1582e7e1dff0e2b6471c574b084cab46f74d160540c00861e31",
+    "app/Services/NFL/NflReleasedBetDecisionRecorder.php": "25185aaf445501a357432dfee00f69b825c307526f6033ce78c3c44aef534f73",
+    "app/Services/NFL/NflTeamHistory.php": "d0b41fd9796a431b6707f31460b59a2fab6354156e49a6c523bcaca35931e443",
+    "app/Services/NFL/Predictions/NflCanonicalCutoverReadinessService.php": "85efa6af558040a53315d7dd621a12bf093e97fd7081d7e27f0575fc6d2e1ac7"
+  },
+  "baseline_report": {
+    "queried_at": "2026-10-22T21:02:27-05:00",
+    "report": {
+      "ready_for_cutover": false,
+      "slate_event_count": 14,
+      "recorded_disposition_event_count": 14,
+      "missing_disposition_game_ids": [],
+      "immutable_pregame_market_event_count": 14,
+      "spread_quote_coverage_event_count": 14,
+      "total_quote_coverage_event_count": 14,
+      "stale_prediction_game_ids": [],
+      "data_ready_for_cutover": false,
+      "coverage_blockers": [
+        "custom_epa_quarantined"
+      ]
+    }
+  },
+  "post_deploy_report": {
+    "queried_at": "2026-10-22T21:18:26-05:00",
+    "code_revision": null,
+    "hashes": {
+      "app/Actions/NFL/GeneratePredictionFromHistoricalElo.php": "62f435e927bf46a60a0d553a6dcc2eaa0d49cf3f97b39049efd64a6f154955bf",
+      "app/Services/NFL/NflPredictionDispositionRecorder.php": "2ff92b8d2b8bf1582e7e1dff0e2b6471c574b084cab46f74d160540c00861e31",
+      "app/Services/NFL/NflReleasedBetDecisionRecorder.php": "25185aaf445501a357432dfee00f69b825c307526f6033ce78c3c44aef534f73",
+      "app/Services/NFL/NflTeamHistory.php": "d0b41fd9796a431b6707f31460b59a2fab6354156e49a6c523bcaca35931e443",
+      "app/Services/NFL/Predictions/NflCanonicalCutoverReadinessService.php": "85efa6af558040a53315d7dd621a12bf093e97fd7081d7e27f0575fc6d2e1ac7"
+    },
+    "report": {
+      "ready_for_cutover": false,
+      "slate_event_count": 14,
+      "recorded_disposition_event_count": 14,
+      "missing_disposition_game_ids": [],
+      "immutable_pregame_market_event_count": 14,
+      "spread_quote_coverage_event_count": 14,
+      "total_quote_coverage_event_count": 14,
+      "stale_prediction_game_ids": [],
+      "data_ready_for_cutover": false,
+      "coverage_blockers": [
+        "custom_epa_quarantined"
+      ]
+    }
+  },
+  "baseline_report_unchanged": true,
+  "validation": {
+    "targeted_tests": 121,
+    "targeted_assertions": 622,
+    "mysql_null_correction_lifecycle_tests": 49,
+    "mysql_null_correction_assertions": 385,
+    "timestamp_stabilization_tests": 32,
+    "timestamp_stabilization_assertions": 242,
+    "github_quality": "success",
+    "github_frontend": "success",
+    "github_nfl_ml": "success",
+    "github_mlb_ml": "success",
+    "github_php_84": "still_running_at_verification",
+    "github_php_85": "still_running_at_verification"
+  },
+  "scope": "NFL cleanup only; no schema or configuration changes. Existing EPA quarantine retained.",
+  "runtime_code_revision_metadata": "Unavailable; deployment commit confirmed by Cloud and exact source file hashes."
+}

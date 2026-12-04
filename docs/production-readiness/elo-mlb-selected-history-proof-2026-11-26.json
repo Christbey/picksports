@@ -1,0 +1,40 @@
+{
+  "scope": "Disabled typed MLB selected-history proof API, not selectors/producer activation or native acceptance",
+  "initial_new_contract_tests": {
+    "passed": 14,
+    "assertions": 44,
+    "seconds": 2.13,
+    "log": "/tmp/picksports-mlb-selected-history-first.log"
+  },
+  "expanded_initial": {
+    "passed": 17,
+    "failed": 1,
+    "assertions": 52,
+    "classification": "Assertion expected later graph refusal, but earlier head guard already refused current-row corruption; no accepted mutation",
+    "log": "/tmp/picksports-mlb-selected-history-expanded.log"
+  },
+  "expanded_final": {
+    "passed": 18,
+    "assertions": 53,
+    "seconds": 2.55,
+    "memory_limit": "128M",
+    "log": "/tmp/picksports-mlb-selected-history-expanded2.log"
+  },
+  "shared_compatibility": {
+    "passed": 115,
+    "assertions": 453,
+    "seconds": 6.28,
+    "log": "/tmp/picksports-mlb-selected-history-compat.log"
+  },
+  "source_hashes": {
+    "app/Services/Sports/Elo/MlbEloSelectedHistories.php": "9013b9ec397bc78988a6950b482df0060c17a4aa894583f8bddcd125bd435798",
+    "app/Services/Sports/Elo/EloDependencyGraph.php": "5561a15c7f388da2f50df4e07b85d731178f0a452024036b39e711209e6295ff",
+    "app/Services/Sports/Elo/EloSourceContext.php": "dffeca6831fb31ac0af95dbe1156c164e079e9085ebb9e619aafeca7e4029c22",
+    "tests/Feature/Sports/MlbSelectedEloHistoryTest.php": "609691d5c58e1d8b06152f378dc621874f42b29a2068c7979e7db1dae5bd187e",
+    "tests/Unit/MlbEloSelectedHistoriesTest.php": "51948d55b2dfe32304d7e6abe4d258ffea092465e70c664bbd7c314f3c37bfb5"
+  },
+  "native_selected_history_accepted": false,
+  "producer_activated": false,
+  "new_schema": false,
+  "schedule_adapter_applied": false
+}

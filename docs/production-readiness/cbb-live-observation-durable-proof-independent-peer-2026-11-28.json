@@ -1,0 +1,26 @@
+{
+  "status": "independent_stream_readback_pass",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/cbb-live-observation-proof-20261128T043513Z-tw96bnhw.tar.gz",
+  "archive_sha256": "f20c0cb9537aa5658a30f324c42efe8e0b80d78437ccdc5ec40d98545269ef28",
+  "archive_bytes": 6164036,
+  "members": 86,
+  "payloads": 85,
+  "regular_unique_archive_and_members_mode0600": true,
+  "all_payload_hashes_sizes_current_whitelist_sources_verified": true,
+  "all54_evidence_and_actual5_backupfiles_present": true,
+  "current_private_posts": {
+    "app/Actions/CBB/UpdateLivePrediction.php": "b131a763c9e12ec470f61e2f010a188ac962595f50931dc37d8faafa8fb6c4fb",
+    "tests/Feature/CBB/CbbLiveObservationBoundaryTest.php": "f7636d4ce72bb86a13e9876070efb20abf1b696f5352856aac92a1dd49cca853"
+  },
+  "historical101_actual_preimage": "/private/tmp/ops-cbb-possession-cli-k340atd6/adoption-sky9i2ka/008.preimage",
+  "historical101_sha256": "c1c406f89a014420a96203da31e75a3e8b1b95abbb0836a398c13b67f422cb8c",
+  "current102_sha256": "85192eac0156876c076a30d99905f0fdbaabc226582b99d26f41201a03c56717",
+  "current102_prefix101_conserved": true,
+  "script_sha256": "07925b65e7b9c1d3adad9b406a35805998d00200057a54d20eeb578142dec701",
+  "scope": "Scoped portable live2/adoption101 proof with current102 metadata; literal whitelist barriers, not wholecurrenttree/fullcheckpoint/native/production/release certificate. No extraction/PHP/DB/runner/publication/index changes.",
+  "review_probe_notes": [
+    "Initial read-only lookup assumed manifest.json; actual archive useswhitelist.json.",
+    "Initial reviewer assumption009 old101 wasrefuted by actual008 archivedsource; both are allowedscriptinputs/samehash. Finalcheck usesactualarchivedsource. No archive/evidence mutation."
+  ],
+  "reviewed_at_utc": "2026-11-28T04:40:22.526211+00:00"
+}

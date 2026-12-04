@@ -1,0 +1,78 @@
+{
+  "instance_id": "inst-a2c36af5-8690-4ed4-a105-6273ddb20e51",
+  "processes": [
+    {
+      "id": "process-a2c36bef-e013-47c9-aac7-123d2d63202f",
+      "type": "custom",
+      "processes": 1,
+      "command_sha256": "451ae5e032bed9676a5f9685b7abda76bf77f215dccd2d14db2e3127965e7b38",
+      "contains_queue_work": true,
+      "contains_horizon": false,
+      "recognized_explicit_connection": "redis",
+      "recognized_explicit_queues": [
+        "sync"
+      ],
+      "unrecognized_queue_count": 0,
+      "timeout": [
+        1800
+      ],
+      "tries": [
+        3
+      ],
+      "sleep": [
+        1
+      ],
+      "backoff": [
+        30
+      ],
+      "memory": [
+        768
+      ],
+      "max-time": [
+        3600
+      ],
+      "max-jobs": [
+        100
+      ]
+    },
+    {
+      "id": "process-a2fe178e-c1f6-45db-8b54-4145562d7909",
+      "type": "custom",
+      "processes": 1,
+      "command_sha256": "94bf4ce5e6c669b6a9c2cb6c8f67bb0443776fb1db3f8d0143d64930e6fe158d",
+      "contains_queue_work": true,
+      "contains_horizon": false,
+      "recognized_explicit_connection": "redis",
+      "recognized_explicit_queues": [
+        "default"
+      ],
+      "unrecognized_queue_count": 0,
+      "timeout": [
+        120
+      ],
+      "tries": [
+        3
+      ],
+      "sleep": [
+        1
+      ],
+      "backoff": [
+        15
+      ],
+      "memory": [
+        384
+      ],
+      "max-time": [
+        3600
+      ],
+      "max-jobs": [
+        500
+      ]
+    }
+  ],
+  "observed_at_utc": "2026-11-26T00:44:24.745787+00:00",
+  "environment_id": "env-a27d3483-e0d2-445f-9993-e61fffd04683",
+  "method": "Existing authorized Cloud CLI: instance:list and background-process:list; read-only allowlisted settings. Commands privately parsed and hashed, never stored.",
+  "app_instance_background_processes": 0,
+  "limitation": "Control-plane configuration only, not OS process liveness, completed jobs, Redis connectivity or staged-versus-running equivalence; no settings changed."
+}

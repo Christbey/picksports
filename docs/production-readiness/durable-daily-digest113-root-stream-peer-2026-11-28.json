@@ -1,0 +1,11 @@
+{
+  "status": "root_independent_full_archive_stream_verified",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/daily-digest-missing-probability-private-proof-20261128-final.tar.gz",
+  "sha256": "1b85492e2c7dcaa378f4d2ce18c47a0ae1a28fd6e0702662f2e16978e9413076",
+  "members": 159,
+  "payloads": 158,
+  "expanded_bytes": 10684851,
+  "plan_sha256": "3490f6151476344a705899d903c9ff06f7c6a63f1ba2dbeb1452d6d8671bd3a4",
+  "scope": "Original2 and expanded4 failed-before, format/Pint, focused4/33 within owning19/97, adopted113; no native/full-release/production proof. No environment/config credentials, dependencies, child runtime trees or actual provider payloads.",
+  "latest_success_pointer_changed": false
+}

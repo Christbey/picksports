@@ -1,0 +1,5 @@
+{
+  "status": "command.success",
+  "output": "   Illuminate\\Database\\QueryException  SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'rows,count(fpi) as fpi from `cfb_team_metrics` group by `season`' at line 1 (Connection: mysql, Host: db-a280d080-a70b-4a0d-88de-ce496ac6753f.us-east-2.db.laravel.cloud, Port: 3306, Database: production, SQL: select season,count(*) as rows,count(fpi) as fpi from `cfb_team_metrics` group by `season`).\n",
+  "exitCode": 0
+}

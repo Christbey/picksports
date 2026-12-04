@@ -1,0 +1,28 @@
+{
+  "reviewed_at_utc": "2026-11-27T17:02:18.085502+00:00",
+  "decision": "accepted_scoped_source_and_evidence",
+  "manifest": "/private/tmp/frontend-slate-adapter-qlcbfr6z/overlay/manifest.json",
+  "manifest_sha256": "d32a0ac47de6bce21d6eff5865381254b020a29534d4217fe384e22468b0cc91",
+  "report_sha256": "0f106cc3c989f838cb323aabe801931d51b87e9af906cf5b5f5d85bf95e48150",
+  "full_reads": [
+    "useNflMatchupBoardData.ts",
+    "useSportDetailedPageProps.ts",
+    "nflMatchupBoardRequests.test.mjs",
+    "pendingSlateAndDetailedProps.test.mjs"
+  ],
+  "verification": "All4 before/post/work images,6 evidence hashes,report,diff and manifest matched. Full runtime hook/control flow and full two tests read. No reviewer execution or source edits.",
+  "findings": [],
+  "reasoning": [
+    "Different successful-query key clears cards and drawer synchronously before request; same-key refresh preserves cards. Existing abort identity/disposed checks prevent stale callbacks changing loading/data. closeDetails initialized before loadBoard and watcher registration; no new temporal-dead-zone or early-return source-order issue.",
+    "Undefined-only optional admission preserves literal false, raw numeric zero, null and ref values; math/API unchanged.",
+    "Old request test changes only pending-row count; original abort/loading/final result assertions retained. New test compiles actual Results/Hero while stubbing card selection marker and context."
+  ],
+  "evidence_scope": {
+    "before": "8 failures2 positives /10 tests",
+    "after": "27 passed0 failed",
+    "no_transitive_certificate": true,
+    "CFB": "AST verifies actual caller literal false; entire CFB page/hook not mounted",
+    "quality": "Author-reported scoped ESLint/typecheck/format exit0; empty logs hash-verified, not independently rerun"
+  },
+  "not_adopted_by_reviewer": true
+}

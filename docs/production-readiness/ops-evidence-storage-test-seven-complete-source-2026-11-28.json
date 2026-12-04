@@ -1,0 +1,66 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_NO_EXECUTION",
+  "files": [
+    {
+      "path": "tests/Feature/Predictions/GameAnalysisCoverageTest.php",
+      "sha256": "63e6d0148c89787d98c0a0d6966d023453b27a3255acc543c25bc52e8af683c4",
+      "lines": 35,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Public synthetic work/cost coverage report and unsupported sport refusal; Http stray guard and retained work state, no provider freshness or real reservation cost proof."
+    },
+    {
+      "path": "tests/Feature/Predictions/MultiSportExternalContextTest.php",
+      "sha256": "baeda4679b2aee76a7625e7451d1da3f0bbe953a4faa25e7c432cc4febb87340",
+      "lines": 26,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Six non-NFL sports with stored descriptive report retain zero deterministic adjustment and no NFL probability conversion; fixture metadata only, not external research execution."
+    },
+    {
+      "path": "tests/Feature/PublicSportObservationContractTest.php",
+      "sha256": "7c0e78c5a7ceee12ce993e24770395341a3309c00d8e9613ea789804146858a5",
+      "lines": 30,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Public NBA Inertia stored kickoff/real zero probability and raw injury clock qualified separately; no source observation or browser proof."
+    },
+    {
+      "path": "tests/Feature/OddsApi/MarketQuoteRecorderTest.php",
+      "sha256": "269fb309f6e3ca5afecaf91a10099f1367cec87bb87093c4d7b52ea3ace47244",
+      "lines": 162,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Actual recorder synthetic paired spreads/generic participant quotes/no-vig and CFB repeat observation interval; manually supplied source clocks are fixture inputs, no provider authenticity or PIT-wide certificate."
+    },
+    {
+      "path": "tests/Feature/Predictions/SnapshotMetadataStorageTest.php",
+      "sha256": "0c32f714c7edcd3c9877c514eac49b107b0f6ddf723bb1c4ff2d8652d5008eff",
+      "lines": 205,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Content sharing/type/Unicode/list distinction, checksum/decompression/size refusals and bounded CLI compact/restore with raw-column preservation; hand-set snapshot provenance not real pregame observation. Query log checks lack finally in several tests; no failure reproduced."
+    },
+    {
+      "path": "tests/Feature/ProviderData/CompressedJsonPayloadStorageTest.php",
+      "sha256": "c690ba0b1f6cee23516b16fec7e3ebc21b447224465e20ff8a0cbbc5070b9d86",
+      "lines": 166,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Fake local storage and AWS MockHandler check compressed/JSON hashes, unsafe manifests, limits/truncation/prefetch ranges and refused writes; no actual S3 access/ACL/network/production retention proof."
+    },
+    {
+      "path": "tests/Feature/Relationships/ModelRelationshipInventoryTest.php",
+      "sha256": "253d178036223ad4f4e754b394ddb424a3fc49a4b555175734bf4b9dc1db666f",
+      "lines": 123,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Migrated synthetic schema relation keys and eager-loading query logs; declaration inventory/static SQL checks do not establish all application relationship use or production schema identity."
+    }
+  ],
+  "csv_sha256": "8264c08e6f44bb87a06df82208120e9c4562dc4c9f1b5af391a63cd9cc715511",
+  "limits": [
+    "Whole primary source read; no execution/new defects established.",
+    "No transitive provider, production, training/calibration, all-driver or network certification."
+  ]
+}

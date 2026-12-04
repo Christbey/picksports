@@ -5,6 +5,7 @@ namespace App\Services\MLB;
 use App\Models\MLB\Game;
 use App\Models\MLB\Prediction;
 use App\Models\PredictionFeatureSnapshot;
+use App\Support\MLB\MlbGameStart;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
 
@@ -282,14 +283,7 @@ class MlbPredictionCalculationAuditService
 
     private function scheduledStartAt(?Game $game): ?Carbon
     {
-        if ($game === null || $game->game_date === null) {
-            return null;
-        }
-
-        $date = $game->game_date->toDateString();
-        $time = $game->game_time ?: '00:00:00';
-
-        return Carbon::parse("{$date} {$time}", config('app.timezone'))->utc();
+        return $game === null ? null : MlbGameStart::for($game);
     }
 
     private function teamLabel(mixed $team): ?string

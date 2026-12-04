@@ -1,0 +1,26 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_NO_EXECUTION",
+  "files": [
+    {
+      "path": "tests/Feature/BettingRecommendations/PlayerPropAnalyzerTest.php",
+      "sha256": "6c158d02366e052cad46d9801e608b7e88130a925c9fa55ae8e9e9507d5c8ccb",
+      "lines": 1165,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole1165 lines: NBA historical/all-status analysis deliberately differs from NFL freeze controls elsewhere; MLB volatility/cover caps and mapping/legacy filtering, narrative template/AI fake, NFL opportunity/null-line/one-sided-price positives. Some fixed target dates use now-relative histories without a per-file frozen clock; scope is intended synthetic behavior, not point-in-time or calibrated accuracy proof."
+    },
+    {
+      "path": "tests/Feature/DailyDigestServiceTest.php",
+      "sha256": "dfd1f6cbcd0432d230525f247c6922aa508353edb38f71afa47e16656e13f88e",
+      "lines": 547,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole547 lines: mocked precomputed props/AI fake/Mail fake, disabled or unsafe transport refusal, frozen props read-only, claim dedup/uncertain outcome refusal, business date and recommendation/model-lean distinction. A Marlins/Rockies-named example deliberately uses NBA model classes, so not MLB sport-engine coverage; no actual delivery/provider/scientific validation."
+    }
+  ],
+  "csv_sha256": "e18840d1f820790659b9423241f4acfb64e49c82f8d6615d4ff8dde859f69325",
+  "limits": [
+    "All primary source chunks read without truncation; no bodies executed.",
+    "No new app defect or broad betting, chronology, transport, native or production certificate."
+  ]
+}

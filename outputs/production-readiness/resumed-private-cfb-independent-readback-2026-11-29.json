@@ -1,0 +1,10 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-cfb157-local-20wv_wo2",
+  "manifest_sha256": "1138ba4cbf4880ea4c52cb3b8d2ff228ecf618516546bc0c4ac45de5e9bca7f1",
+  "references": 742,
+  "objects": 424,
+  "bytes": 20728844,
+  "all_source_copy_bytes_verified": true,
+  "separate_agent_peer": false,
+  "limits": "Selected private CFB epochs; no full integration/native/production acceptance."
+}

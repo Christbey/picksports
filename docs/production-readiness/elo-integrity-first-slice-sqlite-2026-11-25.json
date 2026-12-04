@@ -1,0 +1,32 @@
+{
+  "scope": "Disabled first-slice schema/admission/immutability/UTC chronology; no active writers changed",
+  "tests": 101,
+  "assertions": 237,
+  "duration_seconds": 3.11,
+  "exit_code": 0,
+  "engine": "Explicit testing SQLite memory",
+  "log": "/tmp/picksports-elo-baseline-slice1-final.log",
+  "log_sha256": "d04907d7f84bd1ea91376d9d7552e7fa26d181c2e9e9f4767ac27ca250384671",
+  "source_sha256": {
+    "database/migrations/2026_11_26_060000_create_sport_elo_integrity_tables.php": "4e53b27ad16e5e152a22018726aaf54aa008c62d378b0d0e7baa8cc5b7849913",
+    "config/elo_integrity.php": "aa1334585a27d1a2209fd10aa3727ffe2ebdc31e651d0a8f665b4ba2be0e04e7",
+    "app/Models/Concerns/ImmutableEloReceipt.php": "13b9c21747c0750320bfcde45acc5a2f02cba3e91977214778820a168ce240c1",
+    "app/Models/SportEloApplication.php": "2d060b7bf62a34f98f049d31f55f47fd853c6ec594580e92d40422a3c07e04f0",
+    "app/Models/SportEloApplicationEffect.php": "4994c81eaefe6dda479747f56f6037e9a927cbee66f788375c23bda0d3680fe9",
+    "app/Models/SportEloEntityHead.php": "82917e8e5e187addde5b7a76ec8f773992cb70a97a53c14bfda65bf87da88a63",
+    "app/Models/SportEloSeasonInitialization.php": "5fcfa67e1a43478644eb0b6e303658fc971687bc5661ad4f8801fae0051ad8c6",
+    "app/Models/SportEloWriterGate.php": "712e1a0769e2fbeca418d35756fe08131daae4770cb09e9236e79090bc4794b8",
+    "app/Services/Sports/Elo/EloBaselineAdmission.php": "5f442152e1e837d7d80d516f7ecdf153e1f77cd31a3a65343e6afe23950eb702",
+    "app/Services/Sports/Elo/EloFixedScale.php": "4edb9394185973bd3ae2e70c909854c2e300ca0d064a85c29f28cb7b82b81e66",
+    "app/Services/Sports/Elo/EloSportRegistry.php": "5206aa328f2f5d1a7afc81c2ced35d9bbad377ca8f899f684ecd86be6978d15a",
+    "app/Services/Sports/Elo/EloWriterCapabilities.php": "0fe2bfc5bed94b3718f8730eb28eaff369c08d00a2f8235a371df255462569db",
+    "app/Console/Commands/Sports/AdmitEloBaselineCommand.php": "8a40d67d3ee2bf9239dd5d8a21c58c6454dfaa864585f62aa91c0f857c09aad3",
+    "tests/Unit/EloFixedScaleTest.php": "15de0eacde4a1f1d7ff8d76e154e463bf012fd9a08aaf40737ab84fb383d2c7a",
+    "tests/Feature/Sports/EloBaselineAdmissionTest.php": "23512e9fcd387100f672fb6de9c5546c1c3c31cb0dbc3bfbc9d28004eed31dfd",
+    "tests/Feature/Sports/EloReceiptIntegrityTest.php": "9af42cecf988de6abb40c249de4c9a6ffb24703e4b00cb28f104376215a50f28",
+    "app/Casts/UtcEloDateTime.php": "211ede4886015b10c25a5c6a0438e25ee6e56dc7d9d49d97526ac95ef4c3a5f1"
+  },
+  "real_coordinated_sports": [],
+  "production_mutated": false,
+  "engine_upgrade_pending": true
+}

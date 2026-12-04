@@ -1,0 +1,52 @@
+{
+  "schema": "cfb_source_review_v1",
+  "created_at": "2026-11-28T06:19:37.376588+00:00",
+  "status": "SOURCE_REVIEW_COMPLETE_NO_RUNTIME_FINDING_ASSERTED",
+  "primary_files": 43,
+  "primary_lines": 3655,
+  "csv": "cfb-services-forty-three-complete-source-2026-11-28.csv",
+  "csv_sha256": "7bd2845f58a820b38f0d37d5fe0aa9618fc90bfd98491c120dce1c4465867b11",
+  "inventory_sha256": "e7c5680b72c4dad3cd46a53c2c1df72a4f752b526022b9bec9ad159815f47615",
+  "semantic_complete": false,
+  "unique_first_review_count_claimed": false,
+  "corroboration_note": "CfbPipelineStage and other previously peer-read exact epochs are corroborative current reads, not new unique credit. Inventory attribution gaps do not imply files were never read.",
+  "source_contracts": [
+    "Frozen market evidence requires paired same-book contract, storage/capture before kickoff/as-of, and labels unavailable pairs",
+    "Forecast candidate suite remains shadow-only with betting_approved false; spread calibration requires promoted artifact plus validation/prospective-shadow flags and release/time compatibility",
+    "Live estimates explicitly uncalibrated; overtime uses observed possession state and matched independent historical game samples",
+    "Availability reports distinguish missing/stale/partial from healthy and compare report chronology with injury observations",
+    "Historical team-total projector discloses retrospective corrections and experimental status; result/candidate evidence may execute PHP fits, no blanket no-fit assertion",
+    "Stage generation fence protects terminal receipt ownership; work itself and inherited outer transaction durability are explicitly separate"
+  ],
+  "questions_not_findings": [
+    {
+      "source": "CfbMarketMovementSignalService::fallbackCurrentPoint/pregameSpreadQuotes",
+      "question": "Optional historical asOf filters captured_at on quote query, but latest game odds fallback is not bounded by asOf, and quote created_at is not filtered here. Current identified callers use default now; inspect real historical consumer before alleging lookahead. Fuzzy alias matching can also be ambiguous; actual supported team-pair control required."
+    },
+    {
+      "source": "CfbScoreDistribution::__construct and CfbFootballSignalJointModel::fit",
+      "question": "Raw array admissions do not consistently reject nonfinite numeric fields; production producer is constrained elsewhere. Trace actual supported frozen-artifact/service path and genuine malformed input before claiming false calibrated result. No scientific changes proposed."
+    },
+    {
+      "source": "LiveBettingSync::execute",
+      "question": "Game/OT update and final snapshot creation use ordinary ORM acknowledgement without independent desired postimages in this method. Existing lower-level guards and actual cancellation/positive controls must be established before any repair."
+    },
+    {
+      "source": "CfbPointInTimeElo::forTeam",
+      "question": "Current-season qualification checks initialization/version but result fingerprint validation is explicit only in prior-season derived branch; trace current builder locking and correction lifecycle before claiming stale-result evidence."
+    }
+  ],
+  "targeted_consumers_no_extra_whole_credit": [
+    "app/Actions/CFB/GeneratePrediction.php:176,1731",
+    "app/Services/CFB/Predictions/CfbCanonicalSpreadValueSignalService.php:35",
+    "app/Services/CFB/Predictions/CfbInputSnapshotBuilder.php:205-206",
+    "app/Services/CFB/Scoring/CfbPossessionScorer.php:174",
+    "app/Console/Commands/CFB/ScoringReportCommand.php:31"
+  ],
+  "limitations": [
+    "No PHP bodies/Pint/native/provider/network/fit execution during this source review",
+    "No approval/model mathematics/runtime/index changes",
+    "No full dependency/consumer coverage inferred from primary reads",
+    "Source questions require genuine counterfactual controls before central finding or repair"
+  ]
+}

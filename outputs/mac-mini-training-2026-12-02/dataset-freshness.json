@@ -1,0 +1,26 @@
+{
+  "specification": {
+    "profile": "full-historical",
+    "to_season": 2026,
+    "from_season": 2017,
+    "feature_version": "nfl-pregame-ml-v3"
+  },
+  "current_season_profile_groups": [
+    {
+      "feature_version": "nfl-pregame-ml-v3",
+      "availability_status": "unverified_reconstruction",
+      "pregame_safe": 0,
+      "snapshots": 172,
+      "available_before_kickoff": "0",
+      "with_model_run": "172"
+    },
+    {
+      "feature_version": "nfl-pregame-ml-v3",
+      "availability_status": "verified_reconstruction",
+      "pregame_safe": 1,
+      "snapshots": 7,
+      "available_before_kickoff": "0",
+      "with_model_run": "7"
+    }
+  ]
+}

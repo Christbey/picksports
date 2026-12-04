@@ -1,0 +1,7 @@
+path,sha256,status,scope
+app/Support/CFB/ObservedTerminalBoundary.php,23f0b2340fec43141a3c3cc219735368947a9536bb7d7d63259aa297f845e6d7,reviewed,full-file: observed terminal/known-zero and original synthetic baseline integration; no scientific retuning
+app/Console/Commands/CFB/TrainEpaBaselineCommand.php,ec8ae21e61867e04228a02f14fd2fa056510ffdd4e7ddc0889ffe051b178fce7,reviewed,full-file: observed terminal/known-zero and original synthetic baseline integration; no scientific retuning
+app/Services/CFB/TrueEpaCalculator.php,69fd7eedd5ac8edbcdd844189a857d379029d4b917e8e939bf74a41dfc5c7fb2,reviewed,full-file: observed terminal/known-zero and original synthetic baseline integration; no scientific retuning
+app/Services/CFB/PlayEpaDataService.php,933cb7f37bd3d5c245d69a583f290cca439fefea77919d570b157dc026a8e720,reviewed,full-file: observed terminal/known-zero and original synthetic baseline integration; no scientific retuning
+tests/Feature/ESPN/PlayScoreIntegrityTest.php,5ab2f04acd24f7c67fc192618d823b4369ba615dad5f0e337943bdeb3c202450,reviewed,full-file: observed terminal/known-zero and original synthetic baseline integration; no scientific retuning
+tests/Feature/CFB/CfbEpaAndDriveIntegrityTest.php,3ef8008428e9ae647512a1b5df259244f6e9114ddbd157943ed1ce2f2d7994ab,reviewed,full-file: observed terminal/known-zero and original synthetic baseline integration; no scientific retuning

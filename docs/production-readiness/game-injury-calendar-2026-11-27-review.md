@@ -1,0 +1,11 @@
+# Game injury calendar and source-date presentation
+
+Post-capture scoped review on November 27, 2026. Six existing source files were fully read; route/resource/page links were additionally traced at their relevant boundaries. The 6416-source frozen whole-PHP checkpoint excludes these later UI changes.
+
+Actual compiled InjuryReportCard SSR in America/Chicago reproduced two date-only calendar shifts (November 27 displayed November 26) and the shared freshness helper assigning an oldest update instant to an unqualified source clock. Before: three semantic failures and one empty-coverage positive. The card now validates strict YYYY-MM-DD dates and formats them in UTC solely to preserve their calendar day. Malformed or other stored text remains escaped supplied text, without an invented date conversion. The shared availability helper counts supplied source-date text and explicitly labels timezone and report freshness unverified; it does not sort or interpret these clocks. Empty coverage remains distinct from a fresh report.
+
+The actual NFL game-page chain is NflGamePageQuery → SportGameResource → NFL TeamResource → NFL/Game.vue → InjuryReportCard. TeamResource emits clinical dates using toDateString, making the date-only browser case reachable. Its legacy source_updated_at cast can still supply an assumed-zone ISO value; this server serialization concern is not repaired or certified here. No qualified receipt adapter, 48-hour freshness implementation, producer rewrite, backfill, availability weighting, or model math changed. Other storedTimestamp consumers remain unchanged.
+
+Validation: the four new controls plus ten existing nflReviewFixes controls passed together (14/14), then passed again after formatting. Exact-file ESLint and Prettier passed. Tests compile the actual Vue card and execute the actual freshness helper, with no network requests. No PHP/native runner, global frontend acceptance, or current build claim is made by this receipt.
+
+Evidence logs: /private/tmp/picksports-game-injury-calendar-before-2026-11-27.log; /private/tmp/picksports-game-injury-calendar-final-2026-11-27.log; /private/tmp/picksports-game-injury-calendar-eslint-2026-11-27.log; /private/tmp/picksports-game-injury-calendar-format-2026-11-27.log.

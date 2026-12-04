@@ -1,0 +1,53 @@
+{
+  "scope": "Post-6416-capture embedded injury read repair; no whole-current acceptance",
+  "before": {
+    "tests_failed": 2,
+    "assertions": 6,
+    "seconds": 1.9,
+    "log": "/private/tmp/picksports-embedded-injury-clock-before-2026-11-27.log"
+  },
+  "after": {
+    "tests_passed": 55,
+    "assertions": 957,
+    "seconds": 2.75,
+    "log": "/private/tmp/picksports-embedded-injury-clock-after-2026-11-27.log"
+  },
+  "frontend": {
+    "global_node_passed": 558,
+    "seconds": 6.157,
+    "quality": "format check, ESLint, vue-tsc passed before final disclaimer-only wording",
+    "final_focused_passed": 15,
+    "final_focused_seconds": 0.47,
+    "client_build_seconds": 6.37,
+    "ssr_build_seconds": 2.89,
+    "build_env": "allowlisted synthetic testing SQLite/array; no SSR runtime server"
+  },
+  "source_hashes": {
+    "app/Http/Resources/Api/V2/SportPlayerResource.php": "bca8afb4aea2fb62395a874bad1be84bbf64c198cd42a8c8b6f3f83486abf3e3",
+    "app/Services/Api/V2/SportPlayerQuery.php": "922be64cbb2a7fe2522f0129aeb0e231085cdd444bf2d572f03d9586cf80694b",
+    "app/Http/Resources/NBA/PlayerInjuryResource.php": "3c97a28b4a5486c03e8c1ecdc85d6bd62ac800122b66807ed551ddf0d384d62c",
+    "app/Http/Resources/NBA/TeamResource.php": "c4c6b6534b939d408a563573ddf47706ca9bf076630d05c9e21e439b5b1e92d2",
+    "app/Http/Resources/CFB/TeamResource.php": "464fd036b0ffc1f71cac16c4af39cf20163b3908017165facb537832c170d8e5",
+    "app/Http/Resources/CFB/PlayerResource.php": "adc50bb0fb5f4c20ac7883a93bdd8c0e9fd7cd39b08322f6f42f272776823ffe",
+    "app/Models/NFL/PlayerInjury.php": "e44ddd1292dc250b4df37e0ea5a597e124cbf43d72fed006831f34c69332b208",
+    "app/Http/Resources/NFL/TeamResource.php": "2f78b14384f9a6408db8ad0ec7e7681cda596f245116725efe311ef628cd0535",
+    "app/Http/Resources/NFL/PlayerResource.php": "19a05cb88934158c3f591dc15d0a58102864b9f0e3a20a124cdc5d43248a40ec",
+    "app/Http/Resources/MLB/TeamResource.php": "8ada337cbc0d714e0d000792ea548bb250d2d7a113c1bee657585532555a3773",
+    "app/Http/Resources/MLB/PlayerResource.php": "13f400f28acf9efb125b1228a8e537ccaccf14f1f7d41f84eb11d6fe6554ab39",
+    "app/Http/Resources/CBB/TeamResource.php": "d0d2e02e8857fa83af6e1903747cac709ad325a05300ab4f8d123d563cddae22",
+    "app/Http/Resources/CBB/PlayerResource.php": "5488bc3b1dc070aed5d969d6cc9f811c01f84f7f09bd5a1450c3acf3fbbbbf26",
+    "app/Http/Resources/WCBB/TeamResource.php": "dc2a5bedc99fde9578162829f47542f7c215827cbf91afcbbcfb63b29b3d4c07",
+    "app/Http/Resources/WCBB/PlayerResource.php": "b8103e05bf598e3ebc1c686e1fbe0fdfeb180be6c8fdf72c17ced050c75bfc8f",
+    "app/Http/Resources/WNBA/TeamResource.php": "340fac219c24a7a2cbe679ed5a0e649ba55650fe924d2745f085e7203047d2e8",
+    "app/Http/Resources/WNBA/PlayerResource.php": "b469bec2fbb6082384388617cf810d71d88cfb54a4a2804465890b93bbdd641b",
+    "app/Support/Injuries/StoredInjuryClock.php": "13f0ae6e4e73fec2bb0059939093c64aaebd5cb048d25a48b741d54d8e70f032",
+    "tests/Feature/Api/V2/EmbeddedInjuryClockContractTest.php": "8c0321f8c817cf473c230b054c390f5c96d77716cf9a1e86ab973c8050349636",
+    "resources/js/components/game-page/InjuryReportCard.vue": "6e8736a0ac106025425c1e2a5313fcc436629b2023feada9f296db3a2f394f3b",
+    "resources/js/lib/dataFreshness.ts": "d1606dbeb6c4689bdea6175e3f2b6510be671dc34fc87318f5ac5b2516ba101d"
+  },
+  "limits": [
+    "Actual new HTTP controls cover NFL composite page and generic NFL player detail, not every sport route.",
+    "Other fully read embedded resources use same helper; their full business feature acceptance is not claimed.",
+    "No qualified receipt adapter, verified freshness branch, 48-hour source-freshness implementation, producer/history/backfill, native engine or model-impact math changes."
+  ]
+}

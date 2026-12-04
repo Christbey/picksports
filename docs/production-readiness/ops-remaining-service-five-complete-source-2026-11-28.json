@@ -1,0 +1,33 @@
+{
+  "recorded_at_utc": "2026-11-28T04:55:06.052983+00:00",
+  "files": 5,
+  "lines": 823,
+  "csv_sha256": "28fd77320635baebe6950027bfd180060f24159b0da260154605865824f699bc",
+  "new_unique_first_review_claim": false,
+  "source_contracts": [
+    "ObservedTerminalEpaContext explicitly requires one observed terminal marker, exact gamescore/team/period/source sequence and bounded hashes. Context conversion itself grants no write ownership.",
+    "MLB cohort serializer requires active observable RR transaction/InnoDB complete sport index and bounded whole range; transaction/physicalPDO witness retained viaWeakMap, source authority delegated elsewhere.",
+    "MLB existing mutation requires owned prepared source/admission/clock and cohort; qualifiedtabular only, period refused; supports only bounded declared selection payload.",
+    "Generic selector uses current scalar persisted identity and same connection transaction; MLB path dispatch depends current SQLcohort classification, not caller-edited sport.",
+    "Snapshot metadata validates exact JSON/compressed sizes/checksums and readback; inline/unrestricted model hydration and in-memory decode are not automatically hardRSS guarantees."
+  ],
+  "questions_unreproduced": [
+    {
+      "path": "app/Services/Predictions/SnapshotMetadataStorage.php",
+      "question": "firstOrCreate cancellation can return unsaved values that satisfy in-memory decodeJson; independently persisted immutable payload read-back is not explicit. Need actual creating=false plus valid replay control before a missing-reference finding."
+    },
+    {
+      "paths": [
+        "app/Services/ML/ShadowArtifactSelector.php",
+        "app/Services/MLB/MlbExistingArtifactMutation.php"
+      ],
+      "question": "Save booleans are checked, but desired metrics/header postimages are not independently reread here after observers. Existing ownership/token guards differ from persistence verification; actual ordinary mutation/deletion control required before newfinding."
+    },
+    {
+      "path": "app/Services/ML/ShadowArtifactSelector.php",
+      "question": "Generic activeChallenger/inferenceCohort hydrate candidate metrics/trainingRun; this whole source review does not transfer MLB bounded admission/sourceproof to generic read callers."
+    }
+  ],
+  "semantic_complete": false,
+  "execution": "No PHP/native/model/provider/build/application/index actions."
+}

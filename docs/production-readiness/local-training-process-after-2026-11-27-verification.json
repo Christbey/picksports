@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "seconds": 2.03,
+  "source_hashes": {
+    "app/Services/ML/LocalTrainingExecutor.php": "c56ce72e8bd79f3731c9c3349c8e6a8e82ba647e49664bc834224e8850fb9484",
+    "app/Support/BoundedTrainingSourceInventory.php": "d576c1105cf05ff94f9f2a1704826494c3afb3c37ba95c7b566d81fd5b0c0205",
+    "app/Support/Json/JsonAllocationBudget.php": "d5235888dcb5682e9d1edfe45b5ce1b8adb4b11d95071ff01ec8ea593ca1ce5c",
+    "app/Support/Processes/InferenceProcessEnvironment.php": "8c16f930055008129f10a291cc5937511dd60e6cc4d3231b95f10890e041c513",
+    "tests/Feature/ML/LocalTrainingProcessBoundaryTest.php": "6a9fb32787ba9685decd964edfa6189dded9733ceaa12a9d5c828ac1f26fb5f9"
+  },
+  "source_unchanged": true,
+  "scope": "Synthetic actual PHP child substituted for training executable; no model fit, Python/model imports, provider, or production",
+  "memory_limit": "128M"
+}

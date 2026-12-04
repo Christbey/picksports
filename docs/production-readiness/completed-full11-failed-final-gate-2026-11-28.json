@@ -1,0 +1,30 @@
+{
+  "independent_current_verifier_exit": 1,
+  "independent_current_verifier_output": "",
+  "accepted": false,
+  "failures": [
+    "At least one shard failed or timed out",
+    "Unchanged strict five-plan verifier did not pass",
+    "Independent current strict verifier failed: python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\nPHP CI verification failed: events-3.jsonl: unsuccessful or unknown canonical event"
+  ],
+  "observed_at_utc": "2026-11-28T03:48:31.082292+00:00",
+  "root": "/private/tmp/picksports-merged-full-wp2k15bl",
+  "source_manifest_sha256": "7f75445619a00ac378891a9a4541be3cb4709c05350eac7a48b8543c66508283",
+  "outcome_receipt_sha256": "918a987bd6cb93d34acc14601fd414b32ea16c14f9d179bcc8fe855b83f474eb",
+  "gate_script_sha256": "15ea39f791959d8718cedc15c7aaeaca72c52aa26fa856b523c2e934c83a0b13",
+  "tests_discovered": 10147,
+  "planned_counts": [
+    2262,
+    2516,
+    2377,
+    2988,
+    4
+  ],
+  "strict_verifier_output": "PHP CI verification failed: events-3.jsonl: unsuccessful or unknown canonical event\n",
+  "qualifications": [
+    "Local five-lane PHP/SQLite integration only; no production, hosted CI, every-file review or release certification.",
+    "Outcome collector Python exit alone is not acceptance; this gate requires raw shard/strict-verifier success and exact stability evidence.",
+    "Exact accepted source scope is fixed by eleventh capture; all unadopted sibling prototypes remain excluded. Completed tenth-full success is preserved separately, not relabeled by this run. Source filter additions preserve legitimate storage helpers and retained historical audit outputs, without implying frontend/Python execution.",
+    "The collector bounds owned child groups while their leaders are alive; absence of all surviving descendants after leader exit is not independently certified."
+  ]
+}

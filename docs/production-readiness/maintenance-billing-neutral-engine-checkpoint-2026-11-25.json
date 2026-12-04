@@ -1,0 +1,15 @@
+{
+  "recorded_at_utc": "2026-11-26T04:54:30.737655+00:00",
+  "source_paths": 4644,
+  "changed_or_missing_paths": [],
+  "new_source_paths": [],
+  "focused_mysql": {
+    "passed": 47,
+    "assertions": 194,
+    "seconds": 74.9,
+    "exit_code": 0,
+    "log_sha256": "2ceacae8aab241f8696d7ba08f0015c1de37974bd868db61448c624478aa5087"
+  },
+  "scope": "Eight-path focused MySQL run; shared source freeze acknowledged by all agents. Not a repeated full PHP/MySQL suite or exhaustive semantic certification.",
+  "cleanup_receipt": "twelve-additive-mysql-cleanup-integrity-2026-11-25.json"
+}

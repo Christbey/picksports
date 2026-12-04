@@ -1,0 +1,901 @@
+{
+  "status": "source_queue_reconciled_not_release_certificate",
+  "current_tests_files": 1256,
+  "matching_explicit_whole_receipts": 1109,
+  "remaining_count": 147,
+  "frontend_remaining": 0,
+  "new_frontend_whole_reviews": 96,
+  "parser_source": "/private/tmp/root-private-candidate-current-inventory-20261128T0655.py",
+  "parser_source_sha256": "bab93a6b652e7f47c295507342d63cd5aa9060acef156c8415090320cf2dc77e",
+  "depth_policy": "Exact entire depth_class definition parsed via AST only, six literal approved alias records pinned8b13860; no depth inferred from names, passing bodies, author/source peers or counts. Aggregate inventory is not independent source credit.",
+  "reconciliation_script_sha256": "c0e9c6d425930949d595a8a8624444795574cf3de878da4e4b9ba7acfd9d8951",
+  "remaining": [
+    {
+      "path": "tests/Architecture/ApiResourceArchitectureTest.php",
+      "sha256": "1c562cdead12106f12438dbcf0528fabf72204801cbfe629829168dae85c3fd0",
+      "bytes": 2007,
+      "lines": 61
+    },
+    {
+      "path": "tests/Architecture/PredictionLifecycleArchitectureTest.php",
+      "sha256": "018544c1168a23468c8d89efc6e79eaca939cbb8623548eb4da63da77ca2601b",
+      "bytes": 1472,
+      "lines": 37
+    },
+    {
+      "path": "tests/Feature/Admin/MlbModelMonitoringControllerTest.php",
+      "sha256": "84600914c1c2a27b26024dedd46f4b7d1dba967bdbbb5010ed089c765a4885cc",
+      "bytes": 15878,
+      "lines": 410
+    },
+    {
+      "path": "tests/Feature/Admin/PlayerPropCardExportControllerTest.php",
+      "sha256": "5666c49c37b3ad0a82a700d5742847e0878f930a9024ab7e2eaad147f1382f26",
+      "bytes": 516,
+      "lines": 21
+    },
+    {
+      "path": "tests/Feature/Admin/TierLifecycleIntegrityTest.php",
+      "sha256": "a2f4e8e28e2eb052c097a2e09e522f323fc4fb2670e966a274ca120f1cfd8b04",
+      "bytes": 9024,
+      "lines": 156
+    },
+    {
+      "path": "tests/Feature/Admin/UserOverviewControllerTest.php",
+      "sha256": "fe6053481854fd6b4abeafcddfb86fd96f200dd510b404dfde1c11ee2fbefab0",
+      "bytes": 4942,
+      "lines": 154
+    },
+    {
+      "path": "tests/Feature/AdminEmailReportCommandTest.php",
+      "sha256": "05db3c834312c00043976bf54ed71511598a2fd8c9144f216152c51e8294f47a",
+      "bytes": 13149,
+      "lines": 263
+    },
+    {
+      "path": "tests/Feature/Alerts/TierBasedAlertEnforcementTest.php",
+      "sha256": "8eae2661aa4531681e23bf472b5b6bb111228af4626fee13b49721ca984a60fd",
+      "bytes": 17944,
+      "lines": 526
+    },
+    {
+      "path": "tests/Feature/AssetMirrorPersistenceBoundaryTest.php",
+      "sha256": "29ed59cce836f6fb57f48f0b6b7f87cfa62b8622d8523bbf0201388df934e483",
+      "bytes": 7791,
+      "lines": 164
+    },
+    {
+      "path": "tests/Feature/Authorization/AccountGroupIntegrityTest.php",
+      "sha256": "f2f01848a4cfb9f39b3f1a87788c7c49fc749eb50595debf81ba668760177249",
+      "bytes": 9532,
+      "lines": 176
+    },
+    {
+      "path": "tests/Feature/Authorization/SubscriptionMiddlewareTest.php",
+      "sha256": "8720d384dda67e4702b1ab7710c5759c39b02a381940de3aed6bd9a8964fe9b2",
+      "bytes": 5011,
+      "lines": 149
+    },
+    {
+      "path": "tests/Feature/BetTrackerTest.php",
+      "sha256": "0d493ffdc78e44b2bd57c61f630b97df9d0b9142147f0d7a827841a2b55b3c2a",
+      "bytes": 10130,
+      "lines": 371
+    },
+    {
+      "path": "tests/Feature/BettingRecommendationSportResourceTest.php",
+      "sha256": "1234d593b42629c87bd65055ab9622b8d1b5e4e9ab30ddd3da27f1a1e4370e1e",
+      "bytes": 1289,
+      "lines": 25
+    },
+    {
+      "path": "tests/Feature/BettingRecommendations/NflPropAvailabilityContextTest.php",
+      "sha256": "3388e03b315f9caad712c1aefc44788be027fc1c6c5315a6a50b482a3780efed",
+      "bytes": 12038,
+      "lines": 191
+    },
+    {
+      "path": "tests/Feature/BettingRecommendations/NflPropModelIntegrityTest.php",
+      "sha256": "344a9b706f1b9c536a0da8ad161ec17b075e2a0f2095b987d9447117995198e1",
+      "bytes": 20617,
+      "lines": 345
+    },
+    {
+      "path": "tests/Feature/BettingRecommendations/PlayerPropAnalyzerTest.php",
+      "sha256": "6c158d02366e052cad46d9801e608b7e88130a925c9fa55ae8e9e9507d5c8ccb",
+      "bytes": 39362,
+      "lines": 1165
+    },
+    {
+      "path": "tests/Feature/BoardTrackingScheduleTest.php",
+      "sha256": "f6c433055f1796291c62ca59c37944a9b4fe196b73306fbb82468ef4129103b1",
+      "bytes": 827,
+      "lines": 20
+    },
+    {
+      "path": "tests/Feature/CanonicalVuePredictionSourcesTest.php",
+      "sha256": "f95cb6b1f9dd22b958b2dffd40b3713a083473f876b2e8841e27d03cf8d2c8f9",
+      "bytes": 31605,
+      "lines": 566
+    },
+    {
+      "path": "tests/Feature/CbbBracketApiTest.php",
+      "sha256": "9a3e0e4c623d04112e7774e075d5f15e219788321ba021a1e521f360783df59b",
+      "bytes": 7913,
+      "lines": 244
+    },
+    {
+      "path": "tests/Feature/DailyDigestServiceTest.php",
+      "sha256": "dfd1f6cbcd0432d230525f247c6922aa508353edb38f71afa47e16656e13f88e",
+      "bytes": 20543,
+      "lines": 547
+    },
+    {
+      "path": "tests/Feature/DashboardBoardSelectionTest.php",
+      "sha256": "2181975d24d07bd0d3c06a44e8bb1cf8aaee940eb58e2ff64668241a66b5883c",
+      "bytes": 9625,
+      "lines": 158
+    },
+    {
+      "path": "tests/Feature/DeveloperPlatform/DeveloperApiOperationalDocsTest.php",
+      "sha256": "29df183a49539c754fab7e269e8a1cda7d4c36542415c0c4a4925fbcbfc56353",
+      "bytes": 854,
+      "lines": 19
+    },
+    {
+      "path": "tests/Feature/DeveloperPlatform/DeveloperPlatformFoundationTest.php",
+      "sha256": "cd07704384d6637b276b33d14958c0100fe23f730b6f286c21fd26e3fc67d07a",
+      "bytes": 7483,
+      "lines": 168
+    },
+    {
+      "path": "tests/Feature/DeveloperPlatform/DeveloperWebhookOutboxTest.php",
+      "sha256": "168ff83fe9e9cde28d54be2b3dd00706a194ac5fdc50683694b7d8482321a9ba",
+      "bytes": 6649,
+      "lines": 157
+    },
+    {
+      "path": "tests/Feature/ESPN/BackfillHistoricalDataCommandTest.php",
+      "sha256": "6f8c8eaa44f2e69d059096f45f6de4050af92867451ffdfa29efe1e2552258c6",
+      "bytes": 3419,
+      "lines": 98
+    },
+    {
+      "path": "tests/Feature/ESPN/BasketballNeutralSiteProducerTest.php",
+      "sha256": "b07313b7da68ad4b2d157d2f6471b8f060a96e3bba6a1e155b21390ec7dd1ff0",
+      "bytes": 17103,
+      "lines": 318
+    },
+    {
+      "path": "tests/Feature/ESPN/BasketballPlayerStatIntegrityTest.php",
+      "sha256": "87729a7a354cd626a45cac3f7637f43f32918e14160c0e7ecb29b2dab58d1388",
+      "bytes": 11808,
+      "lines": 190
+    },
+    {
+      "path": "tests/Feature/ESPN/FetchGamesFromScoreboardUniquenessTest.php",
+      "sha256": "51f64280ebd107cc12fe3c46892d4e1f37ac16ce106dd8d430aa19a7590642f7",
+      "bytes": 765,
+      "lines": 20
+    },
+    {
+      "path": "tests/Feature/ESPN/NflMetadataNeutralPropagationTest.php",
+      "sha256": "76ee9bbfa2427828f9227262ed0cb8a0e8d3a939f7639f33bacb01ba6832971c",
+      "bytes": 11908,
+      "lines": 241
+    },
+    {
+      "path": "tests/Feature/ESPN/NflPregameMetadataCommandTest.php",
+      "sha256": "cf6296c12d5f3057d21762300fe72e5e149bdbcf1ece7a5ebc55d99ba66496ec",
+      "bytes": 5353,
+      "lines": 107
+    },
+    {
+      "path": "tests/Feature/ESPN/NflPregameMetadataOwnershipTest.php",
+      "sha256": "68306dfc2c7d638d5eab58d97aa62a33dfd3d0f9c9fd062e985efdcd89b10a83",
+      "bytes": 7917,
+      "lines": 162
+    },
+    {
+      "path": "tests/Feature/ESPN/NflVenuePreservationTest.php",
+      "sha256": "1613a7bb7e42fad53629e2c51ca0c90e8551d0b95cb0a5b320579ebdd4ad5372",
+      "bytes": 4300,
+      "lines": 79
+    },
+    {
+      "path": "tests/Feature/Events/CanonicalGameFinalizationTest.php",
+      "sha256": "8f01a7e8e7117cf36d5b4e34e239b4c2be794fc4d51aa0ac84b404031f0b3be0",
+      "bytes": 31369,
+      "lines": 532
+    },
+    {
+      "path": "tests/Feature/Events/GameFinalizationDispatcherTest.php",
+      "sha256": "f3441de311245cef4d0a26beb6fdd56c78e0a5cbeed8121dc872697554f900f4",
+      "bytes": 4202,
+      "lines": 137
+    },
+    {
+      "path": "tests/Feature/ExampleTest.php",
+      "sha256": "e55aa080cc4c463ae1be19da7f8de2936a85bbbedd96174bafd661df3474b9ed",
+      "bytes": 134,
+      "lines": 7
+    },
+    {
+      "path": "tests/Feature/FactoryNameResolutionTest.php",
+      "sha256": "6286a269b2f757d615416a8d679306b70fb9b5ffb7399bf678519c4e8009e6f2",
+      "bytes": 1023,
+      "lines": 26
+    },
+    {
+      "path": "tests/Feature/GroupApiTest.php",
+      "sha256": "e9ace79271b53c44330b82f6066c0546cb2ce02e99962d84706a1792adc1ea52",
+      "bytes": 4409,
+      "lines": 129
+    },
+    {
+      "path": "tests/Feature/HealthcheckCommandTest.php",
+      "sha256": "63d34598f2e7338376a4469c2670373bfa0f9e184a263d4f6584a27374dcc3ad",
+      "bytes": 5767,
+      "lines": 163
+    },
+    {
+      "path": "tests/Feature/ML/EvaluationReportNormalizerTest.php",
+      "sha256": "50437885221eacd1c2bfb7c48ac7eefdf5b9367953d5915767c049842f65a94d",
+      "bytes": 6112,
+      "lines": 151
+    },
+    {
+      "path": "tests/Feature/ML/MlArtifactStorageTest.php",
+      "sha256": "6e0bc88ec77f64a883285966cfef899c8ea8f56d93d0e383f223ace94127de23",
+      "bytes": 7295,
+      "lines": 160
+    },
+    {
+      "path": "tests/Feature/ML/ShadowArtifactSelectorTest.php",
+      "sha256": "4d2407d08510289a072efc0671d8dd8af2ca59ad7f96277f503df822d839e467",
+      "bytes": 7399,
+      "lines": 176
+    },
+    {
+      "path": "tests/Feature/ML/TrainingAttemptServiceTest.php",
+      "sha256": "3e54cd5d05c716f2cc25289fe15fd0498f37b6417eca9cfc02de36f0cc2ee6d0",
+      "bytes": 6735,
+      "lines": 121
+    },
+    {
+      "path": "tests/Feature/MachineLearning/HistoricalPlayArchiveExporterTest.php",
+      "sha256": "5d16d97edc4191ceda162e86c44a6fafaf74ee344b294a509d2e907836de76ce",
+      "bytes": 7264,
+      "lines": 165
+    },
+    {
+      "path": "tests/Feature/NBAPlayerStatsLeaderboardTest.php",
+      "sha256": "c9b3e4bef0e1c802a4a6b14188ec25eedb92b7e44c30fbfef40db80f8204a03d",
+      "bytes": 4786,
+      "lines": 143
+    },
+    {
+      "path": "tests/Feature/Notifications/AlertReservationPersistenceBoundaryTest.php",
+      "sha256": "50b817637aea2ce7223b72f4e008d9b992ad47bad68b3bc026dbc7718db7f4ae",
+      "bytes": 5846,
+      "lines": 121
+    },
+    {
+      "path": "tests/Feature/Notifications/BettingValueAlertTemplateIntegrationTest.php",
+      "sha256": "7b391bcfde418d55a039345d0fde91d1bdd152298f45f3467126f97ec230cd48",
+      "bytes": 10596,
+      "lines": 321
+    },
+    {
+      "path": "tests/Feature/Notifications/CanonicalPredictionDeliveryTest.php",
+      "sha256": "4e8e95b3954d6941440f349c26db8ca75ad1c47a5c6ccc1b0014e768a320d183",
+      "bytes": 22006,
+      "lines": 396
+    },
+    {
+      "path": "tests/Feature/OddsApi/MarketQuoteRecorderTest.php",
+      "sha256": "269fb309f6e3ca5afecaf91a10099f1367cec87bb87093c4d7b52ea3ace47244",
+      "bytes": 6261,
+      "lines": 162
+    },
+    {
+      "path": "tests/Feature/PerformanceStatisticsTrustTest.php",
+      "sha256": "29d260514615a49d06125062b6e206b9ddbc313de6e0ce814d2c9ac86d37a1fd",
+      "bytes": 9144,
+      "lines": 217
+    },
+    {
+      "path": "tests/Feature/Predictions/CalculationRunRecoveryTest.php",
+      "sha256": "1d92cea95b5d45bdf1b5069f2beb5ab03adc52aa4cb93bf5eeec88ba153d6d07",
+      "bytes": 15510,
+      "lines": 281
+    },
+    {
+      "path": "tests/Feature/Predictions/CanonicalCollegeBasketballLifecycleTest.php",
+      "sha256": "b738bb8f9b16af2cf1741f5efe892dcb05fde2206ecf1068ec44349b1be7a690",
+      "bytes": 8439,
+      "lines": 194
+    },
+    {
+      "path": "tests/Feature/Predictions/CanonicalFootballLifecycleTest.php",
+      "sha256": "573ec7434240393caf9ff17b09c7ceb2442e106d2aeaa579db8375074eb68dfc",
+      "bytes": 36618,
+      "lines": 696
+    },
+    {
+      "path": "tests/Feature/Predictions/CanonicalPredictionIdentityTest.php",
+      "sha256": "4c8485488015fc8f7c721b4f07092585fea704108081955ed1961782499975d8",
+      "bytes": 12273,
+      "lines": 290
+    },
+    {
+      "path": "tests/Feature/Predictions/GameAnalysisCoverageTest.php",
+      "sha256": "63e6d0148c89787d98c0a0d6966d023453b27a3255acc543c25bc52e8af683c4",
+      "bytes": 1967,
+      "lines": 35
+    },
+    {
+      "path": "tests/Feature/Predictions/MultiSportExternalContextTest.php",
+      "sha256": "baeda4679b2aee76a7625e7451d1da3f0bbe953a4faa25e7c432cc4febb87340",
+      "bytes": 1295,
+      "lines": 26
+    },
+    {
+      "path": "tests/Feature/Predictions/NbaReviewReuseTest.php",
+      "sha256": "f6581d7c490081b22fc2ebb18b4367ec2b2f2f92bccdb7e74e0a1c5330400c0d",
+      "bytes": 12463,
+      "lines": 211
+    },
+    {
+      "path": "tests/Feature/Predictions/PlayerPropCorrectionTest.php",
+      "sha256": "e9a75944e0c331f39c39733f75deb1d5c230ea91211441d2c855051cdb79a4c4",
+      "bytes": 25117,
+      "lines": 390
+    },
+    {
+      "path": "tests/Feature/Predictions/PredictionCalculationLifecycleTest.php",
+      "sha256": "0d2917989363e516667d9f75b1f898a2273d9a712d94608f7a33d18ab4bf13e2",
+      "bytes": 20795,
+      "lines": 449
+    },
+    {
+      "path": "tests/Feature/Predictions/PredictionReviewExecutionTest.php",
+      "sha256": "5592725f145ef34e021a7602b5f1b4c6b7f6987b87261e8cf13ab62e9e61fa42",
+      "bytes": 15478,
+      "lines": 276
+    },
+    {
+      "path": "tests/Feature/Predictions/PredictionReviewInputTest.php",
+      "sha256": "daec0f918f41187665d3c67fb7fc4b09619e282d95a44cc2c92946f61e87d5fc",
+      "bytes": 12542,
+      "lines": 216
+    },
+    {
+      "path": "tests/Feature/Predictions/SnapshotMetadataStorageTest.php",
+      "sha256": "0c32f714c7edcd3c9877c514eac49b107b0f6ddf723bb1c4ff2d8652d5008eff",
+      "bytes": 12045,
+      "lines": 205
+    },
+    {
+      "path": "tests/Feature/ProviderData/CompressedJsonPayloadStorageTest.php",
+      "sha256": "c690ba0b1f6cee23516b16fec7e3ebc21b447224465e20ff8a0cbbc5070b9d86",
+      "bytes": 7610,
+      "lines": 166
+    },
+    {
+      "path": "tests/Feature/PublicSportObservationContractTest.php",
+      "sha256": "7c0e78c5a7ceee12ce993e24770395341a3309c00d8e9613ea789804146858a5",
+      "bytes": 1913,
+      "lines": 30
+    },
+    {
+      "path": "tests/Feature/PublicSportPageTest.php",
+      "sha256": "a1f605a5e13a90db73172bf983ea2c3859ee3ec361e415042b660d284029346b",
+      "bytes": 13958,
+      "lines": 387
+    },
+    {
+      "path": "tests/Feature/Relationships/ModelRelationshipInventoryTest.php",
+      "sha256": "253d178036223ad4f4e754b394ddb424a3fc49a4b555175734bf4b9dc1db666f",
+      "bytes": 6154,
+      "lines": 123
+    },
+    {
+      "path": "tests/Feature/Research/GameResearchServiceTest.php",
+      "sha256": "bdfca27d711c3675571c9e4d7700851f566ebddac9bc3677122b2316f0671047",
+      "bytes": 12211,
+      "lines": 217
+    },
+    {
+      "path": "tests/Feature/Research/IngestResearchDocumentCommandTest.php",
+      "sha256": "9055b3d7c9e87050bfa93dd76f4c9feb04c1a9d767e729f26a4aa244ad217c43",
+      "bytes": 8275,
+      "lines": 154
+    },
+    {
+      "path": "tests/Feature/Research/NbaGameContextEvidenceTest.php",
+      "sha256": "0c6d33976f8f3cdfc899d1a5f53828c504f3afbba362c3fcf3ecca86c933f9da",
+      "bytes": 18220,
+      "lines": 258
+    },
+    {
+      "path": "tests/Feature/Research/NbaOvernightSourceBridgeTest.php",
+      "sha256": "7679e02880703e9d3857e4fa928c71e9ff975503d2f0017a9e5b3fa24d3920e2",
+      "bytes": 18953,
+      "lines": 313
+    },
+    {
+      "path": "tests/Feature/Research/NbaSourceAdmissionContractTest.php",
+      "sha256": "58b9e3f7b5ed9e0b3a5eff69d311e23329a9c0a54ac8b018443dd6cb0bacbcdc",
+      "bytes": 4650,
+      "lines": 94
+    },
+    {
+      "path": "tests/Feature/Research/NbaStructuredInjuryEvidenceTest.php",
+      "sha256": "3633cd06560b4e39f5f3b729c521a43e61fa08c9bae9aff3d0a524965ba34c11",
+      "bytes": 11298,
+      "lines": 194
+    },
+    {
+      "path": "tests/Feature/Research/NflResearchCompatibilityTest.php",
+      "sha256": "a05a42ea61c50c0f7e27e8ffae0a5503fa2b3018fcc95bdbfdc69ccde29cfb82",
+      "bytes": 2357,
+      "lines": 53
+    },
+    {
+      "path": "tests/Feature/ScheduledWorkerMutexBoundaryTest.php",
+      "sha256": "25bb7371e745fa7e79ce338a8d87352fb69ef76a3980893754cbc31bda27e83e",
+      "bytes": 9986,
+      "lines": 206
+    },
+    {
+      "path": "tests/Feature/Scheduling/SchedulerSingleServerGuardrailTest.php",
+      "sha256": "1c6a699a5f4290e7ab68ad422359dcff4cac16048ccf404045691f8940218d26",
+      "bytes": 16968,
+      "lines": 350
+    },
+    {
+      "path": "tests/Feature/Settings/AdminSettingsAuthorizationTest.php",
+      "sha256": "7058f09012784ef52673e14f0a04f7de5a4017ff5e283574c396e1f4d2396d73",
+      "bytes": 14613,
+      "lines": 456
+    },
+    {
+      "path": "tests/Feature/Settings/AlertPreferenceControllerTest.php",
+      "sha256": "c46fe20812cbaec429abb7ac90cd4530888b9957891e2e84c9f2d8d375b803c5",
+      "bytes": 9408,
+      "lines": 285
+    },
+    {
+      "path": "tests/Feature/Settings/WebPushSecurityTest.php",
+      "sha256": "9bd74069e931c48c322a26125cc7262f0da526dedbc35bdf604f207804bca98b",
+      "bytes": 11059,
+      "lines": 207
+    },
+    {
+      "path": "tests/Feature/UserAlertPreferenceTest.php",
+      "sha256": "25395a93145d35c38460df4400b8bc3c491f973e8de60aaeb092d843929d7f0f",
+      "bytes": 6191,
+      "lines": 163
+    },
+    {
+      "path": "tests/Feature/Validation/AdminOperationalAssessmentTest.php",
+      "sha256": "0be2947d94ee4d35318e6e91fc76793d871a31d533756292cf03106b314de5f0",
+      "bytes": 9631,
+      "lines": 147
+    },
+    {
+      "path": "tests/Feature/Validation/CfbHealthFreshnessTest.php",
+      "sha256": "8bb6657f5f5bf88434ff3891d12a3ec86b66f208c7b744a1fa47600fa55d0098",
+      "bytes": 10629,
+      "lines": 196
+    },
+    {
+      "path": "tests/Feature/Validation/HealthcheckValidateDataCommandTest.php",
+      "sha256": "2207fc9f4072a3103fdc6dfbea286aeed9df40a9d0c8688fec0825f4001dda84",
+      "bytes": 58947,
+      "lines": 1528
+    },
+    {
+      "path": "tests/Feature/Validation/NflOddsFreshnessPolicyTest.php",
+      "sha256": "56494c500ae2b652bd039ac2ff399919718205c09d83e28af0f4c4ea0fff31ef",
+      "bytes": 1369,
+      "lines": 26
+    },
+    {
+      "path": "tests/Feature/Validation/NflResearchCoverageCheckTest.php",
+      "sha256": "6006d8e2e23b118e303d2166c2cc4f6b09fba1c026de41ca487cc098d03781bf",
+      "bytes": 11202,
+      "lines": 210
+    },
+    {
+      "path": "tests/Feature/Validation/OddsCompletenessCheckTest.php",
+      "sha256": "3b0d1dbd88d5bf46d1b0d07653ca83283058acaaffc2824ac14dcae9e9ecbcf7",
+      "bytes": 7489,
+      "lines": 181
+    },
+    {
+      "path": "tests/Fixtures/api-idempotency-worker.php",
+      "sha256": "56fee0e8204f764329b3330b00e4bba9dec312b1c1c92de5dfbe36e697a51ef8",
+      "bytes": 2669,
+      "lines": 60
+    },
+    {
+      "path": "tests/Fixtures/calculation-concurrency-worker.php",
+      "sha256": "467342595bfc9aaa9e08658fbdb09e24fa5a8c984ba653dd7809776402d30a0e",
+      "bytes": 4760,
+      "lines": 94
+    },
+    {
+      "path": "tests/Fixtures/cbb-injury-timeout-worker.php",
+      "sha256": "9a2597716a9e2526ebddc1d3e59d7f7a8e4d0730544452a689d190842a6e25d6",
+      "bytes": 2303,
+      "lines": 62
+    },
+    {
+      "path": "tests/Fixtures/cfb-board-delivery.json",
+      "sha256": "1c6c6310d4e3c93fb943cb1de678b9981f18cc83cc2003212fc98679c1841ff7",
+      "bytes": 7194,
+      "lines": 219
+    },
+    {
+      "path": "tests/Fixtures/cfb-efficiency-parity.json",
+      "sha256": "726a494b9d905a40cec02a3bf94a6c0a74af23968628d2bb5b665db463013824",
+      "bytes": 25315,
+      "lines": 1
+    },
+    {
+      "path": "tests/Fixtures/cfb-scoring-parity.json",
+      "sha256": "7298f7c474865b8afe2141b48f456b6e6723a61be57836165d0502a5cd14d79f",
+      "bytes": 20053,
+      "lines": 1
+    },
+    {
+      "path": "tests/Fixtures/cfb-scoring-synthetic.json",
+      "sha256": "afbfc1d3dbe489d16df36ca93d98abff7b3701ee9a6c3f7b8b4b23368128a111",
+      "bytes": 18139,
+      "lines": 1
+    },
+    {
+      "path": "tests/Fixtures/mlb/feature-schema-python.json",
+      "sha256": "7d6a4102579f67f3ea9be1dde4ac176adfcf3208f84897de41b0b46eeb948170",
+      "bytes": 8366,
+      "lines": 354
+    },
+    {
+      "path": "tests/Fixtures/nfl-frozen-spread-replay-2026.json",
+      "sha256": "fef619ba97f0958e006150350245317c05d2608dc99240670a97a7544698d146",
+      "bytes": 4154,
+      "lines": 182
+    },
+    {
+      "path": "tests/Fixtures/nfl-numeric-schema-cases.json",
+      "sha256": "0492b545993939a43377d6b38de2f0bacc2dbe9152ac8b1ec9d3bd57ea15cc26",
+      "bytes": 30035,
+      "lines": 86
+    },
+    {
+      "path": "tests/Fixtures/nfl-prop-shadow-parity.json",
+      "sha256": "1305ae051b4dd03f93351ffe15e168591a2e60ee9ec233d2861662e96f366c4c",
+      "bytes": 46983,
+      "lines": 1
+    },
+    {
+      "path": "tests/Fixtures/nfl/team-history-contract.json",
+      "sha256": "497ca4f443ff258b69f98a61a5a160c44692f8343c1c86bcff03edb0064b0811",
+      "bytes": 5910,
+      "lines": 208
+    },
+    {
+      "path": "tests/Fixtures/prediction-review-baselines.json",
+      "sha256": "0508b2d818eb7dc005fd5575cfb4f6ac014c1fc1dc30fe0255b2d5f69d603867",
+      "bytes": 1640,
+      "lines": 21
+    },
+    {
+      "path": "tests/Fixtures/publication-snapshot-worker.php",
+      "sha256": "740dc9ab1670f39915f1bcd5035b474def05d0e2ad53a086fca30394610cb802",
+      "bytes": 3173,
+      "lines": 72
+    },
+    {
+      "path": "tests/Integration/MySql/AiDailyCommandAcknowledgementNativeTest.php",
+      "sha256": "f11ff48fcc5b5cffd174a2aad7dba613051ac0422b3586cf20a2956b9b115d77",
+      "bytes": 7573,
+      "lines": 140
+    },
+    {
+      "path": "tests/Integration/MySql/ApiIdempotencyConcurrencyTest.php",
+      "sha256": "59c614b55d0b55d2b67cb23f406be601c56f2514b4005dafffa5a49b53c83cfa",
+      "bytes": 5463,
+      "lines": 125
+    },
+    {
+      "path": "tests/Integration/MySql/CalculationRecoveryConcurrencyTest.php",
+      "sha256": "908b7ef2c32b58e097b5a0d99a8615d7100e39885705b2173fa36c23e2d546aa",
+      "bytes": 8330,
+      "lines": 168
+    },
+    {
+      "path": "tests/Integration/MySql/CbbCurrentEpaSourceTest.php",
+      "sha256": "30892b714aada7ece968bdbb4c4dbc20891c8cd0fbfd7e57f8f01885d4ae45e9",
+      "bytes": 14913,
+      "lines": 244
+    },
+    {
+      "path": "tests/Integration/MySql/CfbGenericWindowRecoveryTest.php",
+      "sha256": "639eb3f363f1f4d0d8f4fc16accd41a5df6729bc92aeef9bef2cc79ec5d104f5",
+      "bytes": 8766,
+      "lines": 133
+    },
+    {
+      "path": "tests/Integration/MySql/CfbPipelineStageGenerationBoundaryTest.php",
+      "sha256": "f68df0cae8db84b48bbe49b508f799f5d86b11b95fa7e5d5a386057c73bb43f9",
+      "bytes": 7098,
+      "lines": 158
+    },
+    {
+      "path": "tests/Integration/MySql/DatasetP2NativeBoundaryTest.php",
+      "sha256": "3c9ebc0a859f1a908bbe2b69f3a574bf484a0d95036f399cbd30ebb99ff37f17",
+      "bytes": 13645,
+      "lines": 256
+    },
+    {
+      "path": "tests/Integration/MySql/EloCoordinatedWriterConcurrencyTest.php",
+      "sha256": "09c289baa14efb489e5ebd3df7f5ebf3039720ab2f9d6a5ef8675286062849da",
+      "bytes": 14879,
+      "lines": 251
+    },
+    {
+      "path": "tests/Integration/MySql/EloSqlSessionClockAdmissionTest.php",
+      "sha256": "329a88318dabb8f12626216fe1b99eafbc94881476880e17436616447d1c8aed",
+      "bytes": 11025,
+      "lines": 217
+    },
+    {
+      "path": "tests/Integration/MySql/FpiSeasonAcquisitionConcurrencyTest.php",
+      "sha256": "8a9b8154799a4babdf4e1ffad34328aa4e4d287335400abc9bc32e10924ca2eb",
+      "bytes": 14490,
+      "lines": 231
+    },
+    {
+      "path": "tests/Integration/MySql/FuturesSnapshotIndexRepairTest.php",
+      "sha256": "7da6ec60ffc300ee770f863c226811c4c2b159152bb3edf3ccafe4c8573dcac6",
+      "bytes": 7535,
+      "lines": 143
+    },
+    {
+      "path": "tests/Integration/MySql/GenericShadowCurrentClassificationTest.php",
+      "sha256": "0528b221ebdfbb9f8cd316e4e18e50416b05041fd7ac005d04550468b0c59e2b",
+      "bytes": 10486,
+      "lines": 179
+    },
+    {
+      "path": "tests/Integration/MySql/GenericShadowPersistenceNativeTest.php",
+      "sha256": "9599d705230dab0e2ea6c1b1a9a2e909401df91baf04c7e08fe27be4b2d521a7",
+      "bytes": 10258,
+      "lines": 216
+    },
+    {
+      "path": "tests/Integration/MySql/GroupMembershipAdmissionConcurrencyTest.php",
+      "sha256": "c90f19f8cc428da5cf9eecfc0bb20cc8abacd7a9cb5a5a59676b44028d3acb82",
+      "bytes": 8332,
+      "lines": 186
+    },
+    {
+      "path": "tests/Integration/MySql/MlbCompactMetadataCurrentStateTest.php",
+      "sha256": "30ad748690d4a2491ab4b6857ea508791920e625b02b755c1ce55d5b58b97a87",
+      "bytes": 10591,
+      "lines": 187
+    },
+    {
+      "path": "tests/Integration/MySql/MlbExistingArtifactSelectionTest.php",
+      "sha256": "0225c96ceeebfd32d7eb2e589e512bb55b73379d93ce3ca5769216c23840e5e6",
+      "bytes": 19580,
+      "lines": 365
+    },
+    {
+      "path": "tests/Integration/MySql/MlbExistingArtifactStorageTest.php",
+      "sha256": "99db793e165f588a337467528395e2d04d75abb92ba38e8b0bebde48685359b8",
+      "bytes": 24774,
+      "lines": 459
+    },
+    {
+      "path": "tests/Integration/MySql/MlbInferenceOutputCommitTest.php",
+      "sha256": "1d3da0d1e53db67cc3b68e1fa3a9444adc93988111aaec1c0ac0a17ead25881f",
+      "bytes": 16714,
+      "lines": 311
+    },
+    {
+      "path": "tests/Integration/MySql/MlbPeriodCaptureInstanceGuardTest.php",
+      "sha256": "1d0c86660b95d4e2d3d66339eb5882fe48b30db4188d1e976035c49a178eab2d",
+      "bytes": 12922,
+      "lines": 209
+    },
+    {
+      "path": "tests/Integration/MySql/MlbTrainingCompletionConcurrencyTest.php",
+      "sha256": "6fb5bc8e0875730c653893ef6f20780042251b1501aff5cd219be26c3fc0e56d",
+      "bytes": 15409,
+      "lines": 259
+    },
+    {
+      "path": "tests/Integration/MySql/PredictionGeneratorSnapshotBoundaryTest.php",
+      "sha256": "dbfa6531ecb262bde56da407ecfa2ac00c745c58c584bdffe737aca3e2c2f665",
+      "bytes": 14898,
+      "lines": 302
+    },
+    {
+      "path": "tests/Integration/MySql/PublicationSnapshotConcurrencyTest.php",
+      "sha256": "bc4434238f9f79b5af3b7536e1d10ebfe80ececf5096e2d0cffbc56530a12452",
+      "bytes": 6717,
+      "lines": 146
+    },
+    {
+      "path": "tests/Integration/SQLite/BillingDurableRecoveryTest.php",
+      "sha256": "9f0dbcc1c61590146fd21b421f96701dd63198f97142e2f707bb9602fdbc646a",
+      "bytes": 56424,
+      "lines": 903
+    },
+    {
+      "path": "tests/Integration/SQLite/BillingFinancialOperationsTest.php",
+      "sha256": "ec61805d139b86e817b03fe7997423092361b27fc1b9d0d58ad3d2e546d3e656",
+      "bytes": 30953,
+      "lines": 435
+    },
+    {
+      "path": "tests/Integration/SQLite/CanonicalPeriodFeatureRetirementTest.php",
+      "sha256": "ff5e2f9d8cc5d1609ed61e084049250f32b5f7e3575d69932b70dbd2bd00c4e7",
+      "bytes": 13904,
+      "lines": 219
+    },
+    {
+      "path": "tests/Integration/SQLite/CbbEpaConnectionBoundaryTest.php",
+      "sha256": "08003ac75d57d9520388f0967b0ac04be5437ff740764ccff3a519d00861afbe",
+      "bytes": 11035,
+      "lines": 240
+    },
+    {
+      "path": "tests/Integration/SQLite/GenericMlbInferenceAuthorityBoundaryTest.php",
+      "sha256": "a1e9dec73b09ae726d8bfb7ae0ac901909d2e81bd965ff0ef037100afaeb0fd1",
+      "bytes": 10682,
+      "lines": 186
+    },
+    {
+      "path": "tests/Integration/SQLite/LegacyPregamePeriodRetirementTest.php",
+      "sha256": "7ee216bae3a26f166136c735911568aae5285fdb035af744973f91ed0c33f241",
+      "bytes": 8034,
+      "lines": 120
+    },
+    {
+      "path": "tests/Integration/SQLite/LegacyPregameRetirementMlbShadowTest.php",
+      "sha256": "aae8c9014f133fb0e2944351b10ff294ea70dffe1fb34a1c19411e5ad9d7bc4c",
+      "bytes": 11406,
+      "lines": 184
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbArchiveReportOwnershipBoundaryTest.php",
+      "sha256": "29f946c374d83691be5e9d9a1831db45e85a2f80af1231668e9f4c5cbd7dbeb0",
+      "bytes": 7998,
+      "lines": 156
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbArtifactTimingAdmissionTest.php",
+      "sha256": "1b0925cbe5d3bc3b12927d94ca8ebbc5f388a53cb709670b947bd3cdf49371a4",
+      "bytes": 6940,
+      "lines": 158
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbExistingArtifactSelectionBoundaryTest.php",
+      "sha256": "be1e99a8de90eb90e131973b0410484b04ab641bd61c757064f86da9a5776c69",
+      "bytes": 6440,
+      "lines": 135
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbInningSignalsTest.php",
+      "sha256": "45cd1af367e2d73d19e4ecf0cae2862b2313e83337fe099d60cf431a02d6c9b0",
+      "bytes": 22220,
+      "lines": 548
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbModelRunAdmissionGuardTest.php",
+      "sha256": "94c4d6cb9ce50a1096911a9ce252c5e9461ed34ed8b9a85590b4ad45853b557f",
+      "bytes": 10957,
+      "lines": 191
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbObservedPeriodCaptureContractTest.php",
+      "sha256": "b7082c0578d58b68d27e585e5fd9f49cb9c7a224fe4a83084e58d45c91e2708e",
+      "bytes": 6753,
+      "lines": 123
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbPeriodCaptureMutationBoundaryTest.php",
+      "sha256": "a2b4568f285782f071603c3aff463a5b394b04bb71cda16beec73db059350b95",
+      "bytes": 9172,
+      "lines": 157
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbSharedMetadataAdmissionTest.php",
+      "sha256": "b89184c8260d0802130debdc158a1ec53baea4525d375b8b27f20cd94c863653",
+      "bytes": 10796,
+      "lines": 177
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbTabularModelIntegrationTest.php",
+      "sha256": "0e0a3847fca53268c77c9f3ebef818c902045c07c5acdb3ac9151d5fa4d602ba",
+      "bytes": 40470,
+      "lines": 779
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbTabularSourceFenceTest.php",
+      "sha256": "66be13ca245b9a1214b9fbab938973380855dc245ba1b0b847be06b1f2c99c8a",
+      "bytes": 18301,
+      "lines": 333
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbTrainingCompletionIntegrityTest.php",
+      "sha256": "37bd29a097e767c34d655ab4c8d7690c53c87ad569404c8985e765a371ca3279",
+      "bytes": 11321,
+      "lines": 194
+    },
+    {
+      "path": "tests/Integration/SQLite/PredictionGeneratorSnapshotBoundaryTest.php",
+      "sha256": "8ae1769a28248bbd6a02f2d0d8f1d7140c8e8ae351ad1716c8da10a385e22ded",
+      "bytes": 12811,
+      "lines": 260
+    },
+    {
+      "path": "tests/Integration/SQLite/RegistryCacheWriterBoundaryTest.php",
+      "sha256": "efe0043cfd053183b9ccbc2c3c77a50c4e049060b6129dec66c8d4cbd81df840",
+      "bytes": 14862,
+      "lines": 293
+    },
+    {
+      "path": "tests/Integration/SQLite/RegistryDatasetBoundaryTest.php",
+      "sha256": "15523f0da0ab9a6bbf4aeff9b1612f7cc240831e279b08648b878b416406d2d6",
+      "bytes": 13345,
+      "lines": 263
+    },
+    {
+      "path": "tests/Integration/SQLite/RemoteTrainingApiTest.php",
+      "sha256": "56e50ea63b53837952c94424b544462b02d7159b63d2720577c01ab0f557c52a",
+      "bytes": 30465,
+      "lines": 540
+    },
+    {
+      "path": "tests/Unit/BasketballTeamStatResourceTest.php",
+      "sha256": "7cb930b97b9b89119e3da361a0c4adb1a7c3ce663dcdea1a7817ffef197afaab",
+      "bytes": 6846,
+      "lines": 131
+    },
+    {
+      "path": "tests/Unit/MlbArtifactCohortSerializerTest.php",
+      "sha256": "7cc70aef92528b561996e59adfc1d66241ea9d491d6f5c21f3d1b0626b1c86cb",
+      "bytes": 6628,
+      "lines": 173
+    },
+    {
+      "path": "tests/Unit/MlbArtifactCohortStateTest.php",
+      "sha256": "7f78029ea480e92ee9ee34dc24a34add07e3ede1d30b945686b54b7956c5d750",
+      "bytes": 6835,
+      "lines": 129
+    },
+    {
+      "path": "tests/Unit/MlbTrainingCompletionStateTest.php",
+      "sha256": "fd345cdfd0617a4d870dcc6c9fe25971a8bcebb112e3893f6ced708ee05f8b59",
+      "bytes": 8304,
+      "lines": 129
+    },
+    {
+      "path": "tests/Unit/Trends/OffensiveEfficiencyDataBoundaryTest.php",
+      "sha256": "1adc8fe44d5b6bf5c8a1b9f689ed0141c015269aacb0082015e222af9935de08",
+      "bytes": 8160,
+      "lines": 140
+    }
+  ],
+  "limits": [
+    "No tests/Node/browser/PHP/provider/SQL execution.",
+    "Whole current-hash source review does not certify behavior/security/calibration/native/production.",
+    "Mutable later files require fresh hash reconciliation; this is a time-scoped queue, not historical count inflation."
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "incoming_commit": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+  "provided_by": "backend_database_audit private fetched blobs; no duplicate fetch or shared Git operation",
+  "full_read_paths": [
+    {
+      "path": "app/Http/Resources/Api/V2/CanonicalSportPredictionResource.php",
+      "target_oid": "23aa89f961a42c9911f0470908d2b19ae065fb4e",
+      "target_sha256": "5351e0b9fbf1c8c437d20732e8146efccd6e7bb4ef23512154c392545acda419",
+      "bytes": 15019,
+      "lines": 298,
+      "incoming_full_read": true,
+      "current_sha256": "0fb203d92c12f4672964841ebafa833a581d00e363545772bfadf9ba017a2d10",
+      "scope": "Source-only incoming/current semantic review; no candidate adoption or independent execution"
+    },
+    {
+      "path": "app/Services/Api/V2/NflSnapshotTeamRatings.php",
+      "target_oid": "fc938c9d364e2f412487c888c536f670846b6f1e",
+      "target_sha256": "f50239907d49bb303bbddcbbe6db45aacb103e4a8ea9dc2ff5db758eb0f704f3",
+      "bytes": 980,
+      "lines": 29,
+      "incoming_full_read": true,
+      "current_sha256": null,
+      "scope": "Source-only incoming/current semantic review; no candidate adoption or independent execution"
+    },
+    {
+      "path": "frontend/index.html",
+      "target_oid": "082dd2fe02745699243081064b3d6e7e9498c13e",
+      "target_sha256": "fb383a2d00a45d3b104ce42d21c4d3199bb72804683d6d760f183108f6c02db5",
+      "bytes": 450,
+      "lines": 2,
+      "incoming_full_read": true,
+      "current_sha256": "fb383a2d00a45d3b104ce42d21c4d3199bb72804683d6d760f183108f6c02db5",
+      "scope": "Source-only incoming/current semantic review; no candidate adoption or independent execution"
+    },
+    {
+      "path": "resources/js/components/game-page/NFLPredictionModelCard.vue",
+      "target_oid": "4552cd2558495d65951f8ac077233d2bf4049086",
+      "target_sha256": "42f2e422a0fcdc5ccd334e85e82c9ee3c25c08447e9ef4f63ac3d667bf988f98",
+      "bytes": 14166,
+      "lines": 312,
+      "incoming_full_read": true,
+      "current_sha256": "c571a31184f93f4d1ff58b63fec83c37cee21710ec5d23926c4e6dbd23236f14",
+      "scope": "Source-only incoming/current semantic review; no candidate adoption or independent execution"
+    },
+    {
+      "path": "resources/views/app.blade.php",
+      "target_oid": "a29e26d0410a7c6c6fd7ff62b5a4cf32e0cf2ace",
+      "target_sha256": "f816f634dac5ae767310c6becf66ed76ac4f5bb898704842ea560bbe2f22579f",
+      "bytes": 16019,
+      "lines": 338,
+      "incoming_full_read": true,
+      "current_sha256": "0f32fe69aacbcd81d315572ce7ad660ccdc1cf781b735af7cbdb058b679ee5df",
+      "scope": "Source-only incoming/current semantic review; no candidate adoption or independent execution"
+    },
+    {
+      "path": "tests/Unit/NflSnapshotTeamRatingsTest.php",
+      "target_oid": "ac47b35dd4dbd8f1f2af1d0f2584a262d6bcf70d",
+      "target_sha256": "79e9f50fcb1527f08401d7ab47c632a85240beee9fc2c155caf32c8fbc7b19e4",
+      "bytes": 1164,
+      "lines": 20,
+      "incoming_full_read": true,
+      "current_sha256": null,
+      "scope": "Source-only incoming/current semantic review; no candidate adoption or independent execution"
+    },
+    {
+      "path": "tests/browser/safari-reader-app.mjs",
+      "target_oid": "0f6dc6bdc2a88487fd186f40d4cb0878cb7ec4f2",
+      "target_sha256": "e69dbf59ba5fcbed6ad8a7c58e1fe6bab6ff4951743042faa20e5b7dac70afda",
+      "bytes": 3566,
+      "lines": 96,
+      "incoming_full_read": true,
+      "current_sha256": "e69dbf59ba5fcbed6ad8a7c58e1fe6bab6ff4951743042faa20e5b7dac70afda",
+      "scope": "Source-only incoming/current semantic review; no candidate adoption or independent execution"
+    },
+    {
+      "path": "tests/browser/safari-reader.mjs",
+      "target_oid": "67963cbdee90e9017c17d66ab8d44df24bb473eb",
+      "target_sha256": "d535537e3b716c83611d60a6d55bdb348ec85c9e62ff826034f491c0b97e8ea0",
+      "bytes": 5850,
+      "lines": 128,
+      "incoming_full_read": true,
+      "current_sha256": "9a5f78e74a07bb1c4903e5dbbae46a8c58d4987537d7de0d8772ff286baa399f",
+      "scope": "Source-only incoming/current semantic review; no candidate adoption or independent execution"
+    },
+    {
+      "path": "tests/frontend/nflGamePresentation.test.mjs",
+      "target_oid": "6703b7df3c0ce260ff4765115e59c77ad0e63933",
+      "target_sha256": "964bee8fdf934c8d7266b21509e102effb6e7cde9342f030ee4c2fd5dce058e0",
+      "bytes": 18719,
+      "lines": 532,
+      "incoming_full_read": true,
+      "current_sha256": "9fe27094e19dceb03784f465564265bd2a45eafc5f43571d4b3b2a452696813c",
+      "scope": "Source-only incoming/current semantic review; no candidate adoption or independent execution"
+    }
+  ]
+}

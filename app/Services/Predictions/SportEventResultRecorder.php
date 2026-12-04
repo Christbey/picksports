@@ -57,20 +57,31 @@ class SportEventResultRecorder
         ): SportEventResult {
             SportEvent::query()->lockForUpdate()->findOrFail($event->getKey());
 
-            $existing = SportEventResult::query()->where('result_hash', $resultHash)->first();
+            $latest = SportEventResult::query()
+                ->where('sport_event_id', $event->getKey())
+                ->orderByDesc('revision')
+                ->lockForUpdate()->first();
 
+            if ($latest !== null && $latest->status === 'official'
+                && $latest->home_score === $homeScore && $latest->away_score === $awayScore) {
+                return $latest;
+            }
+
+            if ($latest !== null && $observedAt !== null
+                && $latest->observed_at !== null && $observedAt->lt($latest->observed_at)) {
+                throw new PredictionLifecycleException('Cannot replace a result with an older observation.');
+            }
+
+            $existing = SportEventResult::query()->where('result_hash', $resultHash)->lockForUpdate()->first();
             if ($existing !== null) {
                 if ($existing->sport_event_id !== $event->getKey()) {
                     throw new PredictionLifecycleException('Event result hash is associated with another event.');
                 }
-
-                return $existing;
+                $resultHash = $this->hasher->hash([
+                    'result' => $resultHash,
+                    'supersedes' => $latest?->public_id,
+                ]);
             }
-
-            $latest = SportEventResult::query()
-                ->where('sport_event_id', $event->getKey())
-                ->orderByDesc('revision')
-                ->first();
 
             return SportEventResult::query()->create([
                 'sport_event_id' => $event->getKey(),

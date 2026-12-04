@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import { useViewerAccess } from '@/composables/useViewerAccess';
 import { useApiV2Client } from '@/composables/useApiV2Client';
-import { decisionLabel, researchReason } from '@/lib/researchDecision';
 
 type Argument = {
     claim: string;
@@ -10,47 +8,125 @@ type Argument = {
     source_url: string | null;
     scope?: string;
     blocking?: boolean;
+    reason_code?: string;
+    concern_type?: string;
+    evidence_kind?: string;
+    evidence_reference?: string;
+    evidence_status?: string;
 };
-type Forecast = { predicted_spread: number; predicted_total: number };
+type RecentForm = {
+    games: number;
+    wins: number;
+    losses: number;
+    ties: number;
+    points_per_game: number;
+    points_allowed_per_game: number;
+};
 type Revision = {
-    id: number;
     created_at: string;
-    baseline: Forecast;
-    revised: Forecast;
     brief: {
-        eligibility: { status: string; reasons: string[] };
         supporting: Argument[];
         opposing: Argument[];
         prop_angles: Argument[];
         unresolved: Argument[];
+        season_evidence?: {
+            teams: Record<
+                string,
+                { team: string | null; last_five: RecentForm }
+            >;
+        } | null;
     };
 };
 const props = defineProps<{
     gameId: number;
-    mobileCompact?: boolean;
     gameStatus?: string;
 }>();
-const { isAdmin } = useViewerAccess();
 const api = useApiV2Client();
 const revisions = ref<Revision[]>([]);
 const error = ref('');
 const loading = ref(true);
-const openGroups = ref<string[]>([]);
-const showHistory = ref(false);
-function toggleGroup(group: string): void {
-    openGroups.value = openGroups.value.includes(group)
-        ? openGroups.value.filter((item) => item !== group)
-        : [...openGroups.value, group];
-}
-const reasons = computed(() => [
-    ...new Set(
-        (revisions.value[0]?.brief.eligibility.reasons ?? []).map(
-            researchReason,
-        ),
+const latest = computed(() => revisions.value[0]);
+const recentForm = computed(() =>
+    Object.entries(latest.value?.brief.season_evidence?.teams ?? {}).filter(
+        ([, { team, last_five }]) => team && last_five?.games,
     ),
-]);
-const sourceUrl = (url: string | null) =>
-    url && /^https:\/\//i.test(url) ? url : undefined;
+);
+const sections = computed(() => {
+    const brief = latest.value?.brief;
+    return [
+        {
+            title: 'Evidence supporting the projection',
+            entries: brief?.supporting ?? [],
+        },
+        { title: 'Risks to the projection', entries: brief?.opposing ?? [] },
+        {
+            title: 'Lineup risks',
+            entries: (brief?.unresolved ?? []).filter(
+                (entry) =>
+                    entry.blocking === true &&
+                    (entry.scope === 'game' || entry.scope === 'spread') &&
+                    (entry.reason_code === 'material_availability' ||
+                        entry.reason_code === 'model_input_conflict') &&
+                    [
+                        'injury',
+                        'starter_change',
+                        'competition',
+                        'rotation',
+                    ].includes(entry.concern_type ?? '') &&
+                    entry.evidence_kind === 'document' &&
+                    entry.evidence_status === 'reference_verified' &&
+                    Boolean(sourceUrl(entry.source_url)),
+            ),
+        },
+        { title: 'Player prop context', entries: brief?.prop_angles ?? [] },
+    ].filter(({ entries }) => entries.length);
+});
+function sourceUrl(value: string | null): URL | undefined {
+    if (!value || !/^https:\/\//i.test(value)) return;
+    try {
+        const url = new URL(value);
+        if (!url.username && !url.password) return url;
+    } catch {
+        return;
+    }
+}
+
+const references = computed(() => {
+    const sources = new Map<
+        string,
+        { href: string; site: string; number: number }
+    >();
+    for (const { entries } of sections.value) {
+        for (const entry of entries) {
+            const url =
+                entry.evidence_kind === 'application'
+                    ? undefined
+                    : sourceUrl(entry.source_url);
+            if (url && !sources.has(url.href)) {
+                sources.set(url.href, {
+                    href: url.href,
+                    site: url.hostname.replace(/^www\./, ''),
+                    number: sources.size + 1,
+                });
+            }
+        }
+    }
+    return sources;
+});
+const citation = (entry: Argument) =>
+    entry.evidence_kind === 'application'
+        ? undefined
+        : references.value.get(sourceUrl(entry.source_url)?.href ?? '');
+const isCompletedGameEvidence = (entry: Argument) =>
+    entry.evidence_kind === 'application' &&
+    entry.evidence_status === 'reference_verified' &&
+    entry.evidence_reference?.startsWith('analysis_context.season_evidence.');
+const savedAt = (value: string) =>
+    new Date(value).toLocaleString(undefined, {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+    });
+
 onMounted(async () => {
     try {
         const response = await api.games.research<{
@@ -67,236 +143,133 @@ onMounted(async () => {
 </script>
 
 <template>
-    <form
-        aria-label="Matchup research controls"
-        class="min-w-0 rounded-xl border bg-card p-4 text-card-foreground sm:p-5"
-        @submit.prevent
+    <section
+        aria-label="Matchup research"
+        class="min-w-0 space-y-5 rounded-xl border bg-card p-4 text-card-foreground sm:p-6"
     >
         <h2 class="text-lg font-semibold">Matchup research</h2>
-        <p v-if="loading" class="mt-2 text-sm text-muted-foreground">
+        <p v-if="loading" class="text-sm text-muted-foreground" role="status">
             Loading research…
         </p>
-        <p v-else-if="error" class="mt-2 text-sm text-muted-foreground">
+        <p v-else-if="error" class="text-sm text-muted-foreground">
             {{ error }}
         </p>
-        <p
-            v-else-if="!revisions.length"
-            class="mt-2 text-sm text-muted-foreground"
-        >
-            No researched revision is available yet.
+        <p v-else-if="!latest" class="text-sm text-muted-foreground">
+            No saved research is available yet.
         </p>
         <template v-else>
-            <dl
-                class="mt-3 grid gap-3 rounded-lg bg-muted/30 p-3 sm:grid-cols-2"
-            >
-                <div>
-                    <dt class="text-xs text-muted-foreground">
-                        {{
-                            gameStatus === 'STATUS_FINAL'
-                                ? 'Archived spread assessment'
-                                : 'Latest spread assessment'
-                        }}
-                    </dt>
-                    <dd class="mt-1 text-sm font-semibold">
-                        {{
-                            decisionLabel(revisions[0].brief.eligibility.status)
-                        }}
-                    </dd>
-                </div>
-                <div>
-                    <dt class="text-xs text-muted-foreground">Recorded</dt>
-                    <dd class="mt-1 text-sm">
-                        {{ new Date(revisions[0].created_at).toLocaleString() }}
-                    </dd>
-                </div>
-            </dl>
-            <div class="mt-3 text-xs text-muted-foreground">
+            <p class="border-b pb-4 text-sm text-muted-foreground">
                 {{
                     gameStatus === 'STATUS_FINAL'
-                        ? 'Archived pregame assessment'
-                        : 'Spread assessment only · separate from the moneyline pick'
+                        ? 'Archived pregame research'
+                        : 'Pregame research'
                 }}
-            </div>
-            <table
-                v-if="reasons.length"
-                class="mt-3 w-full text-left text-sm"
-                aria-label="Assessment checks"
+                · Saved
+                <time :datetime="latest.created_at">{{
+                    savedAt(latest.created_at)
+                }}</time>
+            </p>
+
+            <div
+                v-for="{ title, entries } in sections"
+                :key="title"
+                class="space-y-3"
             >
-                <caption class="sr-only">
-                    Evidence requiring review
-                </caption>
-                <tbody class="divide-y divide-border/60">
-                    <tr v-for="reason in reasons" :key="reason">
-                        <th
-                            scope="row"
-                            class="w-16 py-2 pr-3 align-top text-xs font-medium text-muted-foreground"
-                        >
-                            Review
-                        </th>
-                        <td class="py-2">{{ reason }}</td>
-                    </tr>
-                </tbody>
-            </table>
-            <details
-                v-if="isAdmin && revisions[0].brief.eligibility.reasons.length"
-                class="mt-2 text-xs text-muted-foreground"
-            >
-                <summary class="min-h-11 cursor-pointer content-center">
-                    Admin · technical reason codes
-                </summary>
-                <ul class="break-words">
-                    <li
-                        v-for="reason in revisions[0].brief.eligibility.reasons"
-                        :key="reason"
+                <h3 class="font-semibold">{{ title }}</h3>
+                <p
+                    v-for="(entry, index) in entries"
+                    :key="index"
+                    class="text-sm leading-relaxed wrap-break-word"
+                >
+                    <strong class="font-medium">{{ entry.claim }}</strong>
+                    <span
+                        v-if="
+                            entry.interpretation &&
+                            entry.interpretation !== entry.claim
+                        "
                     >
-                        {{ reason }}
+                        {{ ' ' + entry.interpretation }}
+                    </span>
+                    <template v-if="citation(entry)">
+                        {{ ' '
+                        }}<a
+                            :href="citation(entry)?.href"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="underline underline-offset-2"
+                            >[{{ citation(entry)?.number }}]
+                            {{ citation(entry)?.site }}</a
+                        >
+                    </template>
+                    <span
+                        v-else-if="isCompletedGameEvidence(entry)"
+                        class="text-xs text-muted-foreground"
+                    >
+                        · PickSports completed games
+                    </span>
+                </p>
+            </div>
+            <p
+                v-if="
+                    !latest.brief.supporting?.length &&
+                    !latest.brief.opposing?.length
+                "
+                class="text-sm text-muted-foreground"
+            >
+                No supporting or opposing evidence was saved with this
+                assessment.
+            </p>
+
+            <div v-if="recentForm.length" class="space-y-2 border-t pt-4">
+                <h3 class="font-semibold">Recent form</h3>
+                <p class="text-sm text-muted-foreground">
+                    PickSports results from up to five completed regular-season
+                    games before this matchup.
+                </p>
+                <ul class="space-y-2 text-sm">
+                    <li
+                        v-for="[
+                            side,
+                            { team, last_five: sample },
+                        ] in recentForm"
+                        :key="side"
+                    >
+                        <strong class="font-medium">{{ team }}</strong>
+                        ·
+                        {{
+                            [
+                                sample.wins,
+                                sample.losses,
+                                ...(sample.ties ? [sample.ties] : []),
+                            ].join('–')
+                        }}
+                        in {{ sample.games }}
+                        {{ sample.games === 1 ? 'game' : 'games' }} ·
+                        {{ sample.points_per_game }} scored and
+                        {{ sample.points_allowed_per_game }} allowed per game
                     </li>
                 </ul>
-            </details>
-            <div
-                class="mt-4 gap-3 md:grid-cols-2"
-                :class="mobileCompact ? 'hidden md:grid' : 'grid'"
-            >
-                <div
-                    v-for="group in [
-                        'supporting',
-                        'opposing',
-                        'prop_angles',
-                        'unresolved',
-                    ] as const"
-                    :key="group"
-                    class="min-w-0 self-start rounded-lg border p-3"
-                >
-                    <button
-                        type="button"
-                        class="flex min-h-11 w-full items-center justify-between gap-3 text-left font-medium"
-                        :aria-expanded="openGroups.includes(group)"
-                        :aria-controls="`research-${gameId}-${group}`"
-                        @click="toggleGroup(group)"
-                    >
-                        {{
-                            {
-                                supporting: 'Supporting evidence',
-                                opposing: 'Counterarguments',
-                                prop_angles: 'Player prop context',
-                                unresolved:
-                                    'Assumptions and unresolved questions',
-                            }[group]
-                        }}
-                        <span class="text-xs text-muted-foreground"
-                            >{{ revisions[0].brief[group].length }} ·
-                            {{
-                                openGroups.includes(group) ? 'Hide' : 'View'
-                            }}</span
-                        >
-                    </button>
-                    <div
-                        v-if="openGroups.includes(group)"
-                        :id="`research-${gameId}-${group}`"
-                    >
-                        <p
-                            v-if="!revisions[0].brief[group].length"
-                            class="text-sm text-muted-foreground"
-                        >
-                            No verified entry.
-                        </p>
-                        <ul class="mt-2 space-y-3 text-sm">
-                            <li
-                                v-for="(item, index) in revisions[0].brief[
-                                    group
-                                ]"
-                                :key="index"
-                            >
-                                <p>{{ item.claim }}</p>
-                                <p
-                                    v-if="group === 'unresolved'"
-                                    class="font-medium"
-                                >
-                                    {{
-                                        item.blocking === false
-                                            ? 'Nonblocking assumption'
-                                            : 'Hold'
-                                    }}
-                                    ·
-                                    {{
-                                        item.scope === 'game' || !item.scope
-                                            ? 'Whole game'
-                                            : item.scope
-                                    }}
-                                </p>
-                                <p class="text-muted-foreground">
-                                    {{ item.interpretation }}
-                                </p>
-                                <a
-                                    v-if="sourceUrl(item.source_url)"
-                                    :href="sourceUrl(item.source_url)"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex min-h-11 items-center underline"
-                                    >Source</a
-                                >
-                            </li>
-                        </ul>
-                    </div>
-                </div>
             </div>
-            <div
-                class="mt-4 text-sm"
-                :class="mobileCompact ? 'hidden md:block' : ''"
-            >
-                <button
-                    type="button"
-                    class="min-h-11 text-left font-medium"
-                    :aria-expanded="showHistory"
-                    :aria-controls="`research-${gameId}-history`"
-                    @click="showHistory = !showHistory"
-                >
-                    Forecast history (home minus away margin)
-                </button>
-                <div
-                    v-if="showHistory"
-                    :id="`research-${gameId}-history`"
-                    class="overflow-x-auto"
-                >
-                    <table class="mt-2 w-full text-left">
-                        <thead>
-                            <tr>
-                                <th>Observed</th>
-                                <th>Original margin / total</th>
-                                <th>Revised margin / total</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr
-                                v-for="revision in revisions"
-                                :key="revision.id"
-                            >
-                                <td>
-                                    {{
-                                        new Date(
-                                            revision.created_at,
-                                        ).toLocaleString()
-                                    }}
-                                </td>
-                                <td>
-                                    {{
-                                        revision.baseline.predicted_spread ??
-                                        '—'
-                                    }}
-                                    /
-                                    {{
-                                        revision.baseline.predicted_total ?? '—'
-                                    }}
-                                </td>
-                                <td>
-                                    {{ revision.revised.predicted_spread }} /
-                                    {{ revision.revised.predicted_total }}
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+
+            <div v-if="references.size" class="space-y-2 border-t pt-4">
+                <h3 class="font-semibold">References</h3>
+                <ol class="list-decimal space-y-2 pl-5 text-sm">
+                    <li
+                        v-for="source in references.values()"
+                        :key="source.href"
+                        class="wrap-break-word"
+                    >
+                        <a
+                            :href="source.href"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="underline underline-offset-2"
+                        >
+                            {{ source.href.replace(/^https:\/\//, '') }}
+                        </a>
+                    </li>
+                </ol>
             </div>
         </template>
-    </form>
+    </section>
 </template>

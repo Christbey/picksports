@@ -1,0 +1,64 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T16:16:24.697762+00:00",
+  "manifest": "/private/tmp/ops-cfb-owning-fixtures-u7bcf63u/overlay/manifest.json",
+  "manifest_sha256": "b39bb3803f7701f69e9ca5560be5e364f75ea9f4eec7c04ee987355b6e8dec82",
+  "peer": "/private/tmp/root-cfb-owning-fixtures-seven-source-peer-20261127.json",
+  "peer_sha256": "510f62d02cb0901fe5a7b9f17487da26f58ec3ccc368d9d840dacb30a13f65d5",
+  "changes": [
+    {
+      "path": "tests/Feature/CFB/CfbCanonicalFeatureCoverageTest.php",
+      "source": "/private/tmp/ops-cfb-owning-fixtures-u7bcf63u/overlay/source/tests/Feature/CFB/CfbCanonicalFeatureCoverageTest.php",
+      "sha256": "863e56bdf1eb57b9f73e0064b76d17733e4109832d4f40f77769e864a13de9cd",
+      "expected_preimage_sha256": "e9d30258f67ca71c716e87563a975c8b384144e91888893fe19426e30db684e0",
+      "preimage": "/private/tmp/ops-cfb-owning-fixtures-u7bcf63u/overlay/preimages/tests/Feature/CFB/CfbCanonicalFeatureCoverageTest.php"
+    },
+    {
+      "path": "tests/Feature/CFB/CfbClosingMarketEvidenceTest.php",
+      "source": "/private/tmp/ops-cfb-owning-fixtures-u7bcf63u/overlay/source/tests/Feature/CFB/CfbClosingMarketEvidenceTest.php",
+      "sha256": "286d28f4875bec403d478684a43afcda58f4a1974b4d4917c10750a773e89e1e",
+      "expected_preimage_sha256": "e4465869ab55f85ea4b0efa066b9e2f180f94fd4e855fe37a95c7c9fc334e0be",
+      "preimage": "/private/tmp/ops-cfb-owning-fixtures-u7bcf63u/overlay/preimages/tests/Feature/CFB/CfbClosingMarketEvidenceTest.php"
+    },
+    {
+      "path": "tests/Feature/CFB/CfbEarlySeasonSafeguardsTest.php",
+      "source": "/private/tmp/ops-cfb-owning-fixtures-u7bcf63u/overlay/source/tests/Feature/CFB/CfbEarlySeasonSafeguardsTest.php",
+      "sha256": "87b7bc7c0a936b700d832bb83128afb0e889287e0046d3bac54ba17a09030715",
+      "expected_preimage_sha256": "5b5accd6df8a543c22bfe75eefd9f6d961d9c0d24750d3049208b19ab416ee22",
+      "preimage": "/private/tmp/ops-cfb-owning-fixtures-u7bcf63u/overlay/preimages/tests/Feature/CFB/CfbEarlySeasonSafeguardsTest.php"
+    },
+    {
+      "path": "tests/Feature/CFB/CfbPlayerEvidenceServiceTest.php",
+      "source": "/private/tmp/ops-cfb-owning-fixtures-u7bcf63u/overlay/source/tests/Feature/CFB/CfbPlayerEvidenceServiceTest.php",
+      "sha256": "6b508ea42d906ea16fb1c47ec0f26fe9c4947e9790eaf6ac6ec0cb3c60d9b7db",
+      "expected_preimage_sha256": "b5085c6d8880a262c42fa7b24f47a5b6ec9fdfaadf3d429e25c896d960bbcc06",
+      "preimage": "/private/tmp/ops-cfb-owning-fixtures-u7bcf63u/overlay/preimages/tests/Feature/CFB/CfbPlayerEvidenceServiceTest.php"
+    },
+    {
+      "path": "tests/Feature/CFB/CfbWeatherEvidenceTest.php",
+      "source": "/private/tmp/ops-cfb-owning-fixtures-u7bcf63u/overlay/source/tests/Feature/CFB/CfbWeatherEvidenceTest.php",
+      "sha256": "eeebae95b161db4814b2096f0eb3676190c0b2f7f3cd68b4b9096129827b8e05",
+      "expected_preimage_sha256": "966bd92b3a206400a0b321825850cb5098a7095a1af7ed1bbfd5f36e637b345d",
+      "preimage": "/private/tmp/ops-cfb-owning-fixtures-u7bcf63u/overlay/preimages/tests/Feature/CFB/CfbWeatherEvidenceTest.php"
+    },
+    {
+      "path": "tests/Feature/CFB/GeneratePredictionPriorSeasonEloTest.php",
+      "source": "/private/tmp/ops-cfb-owning-fixtures-u7bcf63u/overlay/source/tests/Feature/CFB/GeneratePredictionPriorSeasonEloTest.php",
+      "sha256": "b65e99ae60005dbd1624c4f3e33454c459c4694f838d8ea5d3175a55c6fc7596",
+      "expected_preimage_sha256": "6282ec8087a7134a3a8222391932c7f1cdb69eca8c19f4dc813dd6fd90e9a76a",
+      "preimage": "/private/tmp/ops-cfb-owning-fixtures-u7bcf63u/overlay/preimages/tests/Feature/CFB/GeneratePredictionPriorSeasonEloTest.php"
+    },
+    {
+      "path": "tests/Support/ObservedCfbGameFixture.php",
+      "source": "/private/tmp/ops-cfb-owning-fixtures-u7bcf63u/overlay/source/tests/Support/ObservedCfbGameFixture.php",
+      "sha256": "95c6b65c4c1f543074ba468189df4de80cafb34870e2cc44d774982230b684e4",
+      "expected_preimage_sha256": null,
+      "preimage": null
+    }
+  ],
+  "proof": "92/434 owningcompatibility; exact18 before failures/27assert corrected; exactcanonicalIDs unchanged",
+  "full_seventh_excludes_these_changes": true,
+  "test_only": true,
+  "shared_application_changed": false,
+  "production_changed": false
+}

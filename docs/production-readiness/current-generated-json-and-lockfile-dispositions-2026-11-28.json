@@ -1,0 +1,308 @@
+{
+  "inventory_sha256": "d9ac3b8a32978cc68c68f7039ca6400e67e6bfa03102c7bf11b088ca238b4db2",
+  "json_files": 28,
+  "json_bytes": 1090228,
+  "json_artifacts": [
+    {
+      "path": "docs/archive/readiness-2026-11-26/manifest.json",
+      "sha256": "323f1b3c2e79fe3e38c0278f92fad1709e110f778057274cb7dcf2419f2d3fd8",
+      "bytes": 39956,
+      "parsed_nodes": 565,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/openapi-v2.json",
+      "sha256": "1df3b65ea377b06a2757d9d1c44ad3bc0cff7dc966f827767262d15e0c04816f",
+      "bytes": 560736,
+      "parsed_nodes": 10549,
+      "internal_refs_resolved": 536,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain active generated normative API contract; final generator/runtime qualification required."
+    },
+    {
+      "path": "docs/operations/nba-activation-2026-11-20.json",
+      "sha256": "2472432bdfa636b46140e2cd8449a0aa5668152bb3de60bbdc35c7bd3cf0c01c",
+      "bytes": 88257,
+      "parsed_nodes": 2346,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-adapter-deployment-2026-11-21.json",
+      "sha256": "30d9d6cb0478b693233f6db8a723ccc0a65d306244c1daeb6cf1bb1add58675d",
+      "bytes": 24071,
+      "parsed_nodes": 354,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-adapter-e2e-canary-2026-11-21.json",
+      "sha256": "f65821c68aa0193d528a1e7ca9dd0338cb75ac471f1ad3e3adc172f8bb39ebe0",
+      "bytes": 10014,
+      "parsed_nodes": 219,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-adapter-release-candidate-2026-11-21.json",
+      "sha256": "85b364cb94d5f4ad94602b9f4c7e920295fa8c1a6843ec57171a720376a626d0",
+      "bytes": 4679,
+      "parsed_nodes": 73,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-context-identity-overnight-2026-11-21.json",
+      "sha256": "cc97229e2fc07559b36bb93107d00fb1d5cfa840497df44419092cef7bade87d",
+      "bytes": 9775,
+      "parsed_nodes": 286,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-deployment-2026-11-20.json",
+      "sha256": "762c428bfa89caff076c81b28b088fc8940fbc0801f3aad21e52a3a7ae253476",
+      "bytes": 122984,
+      "parsed_nodes": 3260,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-exact-candidate-preflight.json",
+      "sha256": "47c9f9f46faed2b8fa25a5fec904919af49f426a960bfd8bc930d7a0adfe1705",
+      "bytes": 9660,
+      "parsed_nodes": 297,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-expanded-context-canary-2026-11-21.json",
+      "sha256": "7fbd7b55f750d23c386255eef6472326c745798cd9ee54cadff767810564d1f8",
+      "bytes": 49339,
+      "parsed_nodes": 962,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-injury-observation-verification-2026-11-21.json",
+      "sha256": "55449e56bff6cce32a76fd75b581fe8134ad84d5f2f7f8781cdc9bbb32e16473",
+      "bytes": 11976,
+      "parsed_nodes": 258,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-limited-production-canary-2026-11-21.json",
+      "sha256": "c2db27c8ff4b96ec1e833057c3acdbe70541b143f078b05515781f5967c5d4fb",
+      "bytes": 14139,
+      "parsed_nodes": 332,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-overnight-source-bridge-deployment-2026-11-22.json",
+      "sha256": "2ff0190d0c007d8e6b9edb10a0f24ffbec1e3c28577a5e7b56f32144de4e4c33",
+      "bytes": 6739,
+      "parsed_nodes": 160,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-overnight-source-bridge-rc-2026-11-21.json",
+      "sha256": "892f69954b087bbfe4be56a1e92cf3fbd3f429f87aa34becfd0b1107b5dae817",
+      "bytes": 3716,
+      "parsed_nodes": 77,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-production-roster-mapping-2026-11-21.json",
+      "sha256": "e46b0f44b97b8308dfa07005264a6356448a5f6485c7d7d00f75671fb674d7a5",
+      "bytes": 16285,
+      "parsed_nodes": 546,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-release-independent-nfl-review.json",
+      "sha256": "daeaf8c11093a7d0218b83405dbe1545aad870a7250d9ddcb7aa52d895664644",
+      "bytes": 3885,
+      "parsed_nodes": 54,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-release-nfl-test-results.json",
+      "sha256": "573e5212ea995cdbc3923d3a688447a1bfe58fdf16d9acb1cadb22f2b38b5987",
+      "bytes": 11420,
+      "parsed_nodes": 210,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-release-production-baseline.json",
+      "sha256": "8810020008cba618f4f415bc019b9270f6af2a92d38f5670e0d4fb3f855dbcf8",
+      "bytes": 16997,
+      "parsed_nodes": 471,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-review-reuse-canary-2026-11-21.json",
+      "sha256": "bdcb73fc651b8617f2ee1c86fedabf693dd8bdced464aa601b5f25c58455281c",
+      "bytes": 28853,
+      "parsed_nodes": 644,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-review-reuse-deployment-2026-11-21.json",
+      "sha256": "3d0d6d46ba6c216ba8e2cc386420a5dee3402f8fd012a83f9360d97b1a6e92b8",
+      "bytes": 5292,
+      "parsed_nodes": 154,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-review-reuse-verification-2026-11-21.json",
+      "sha256": "d6b91baa227d43376845692376776da655fd02322ea5c226de16a87bd7fa9dac",
+      "bytes": 4333,
+      "parsed_nodes": 97,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-rollout-migration-manifest.json",
+      "sha256": "9568243ff03ea937d7c1089d402e642d893b39adaa74936e5eda9bcabadca3a3",
+      "bytes": 560,
+      "parsed_nodes": 10,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-rollout-mysql-validation.json",
+      "sha256": "dd0777aaa5883d8ed53409f55caf848f1536500f7fe75fe5ddf11097c868889e",
+      "bytes": 6527,
+      "parsed_nodes": 136,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-rollout-preflight-2026-11-20.json",
+      "sha256": "d219be3407834037f30327b1f2c47fcd7d54bf8e0948ecbdea6958fce5c1aac5",
+      "bytes": 9660,
+      "parsed_nodes": 297,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-rollout-preflight-latest.json",
+      "sha256": "5c0236fa06dc9ceeff69c0a5a048e231d93e7684e9815b6ef8c9a596ec5044c8",
+      "bytes": 9659,
+      "parsed_nodes": 297,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-source-packet-local-replay.json",
+      "sha256": "6baf184a6313a6d9db614c1aae9e3acc4d5abdbf6d3aa5b9506a228f0edf9a13",
+      "bytes": 1755,
+      "parsed_nodes": 46,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-structured-adapter-verification-2026-11-21.json",
+      "sha256": "e302dd02191123d508c6a5e4538aa07d481050317a0fe41511839ad2dddecd92",
+      "bytes": 3854,
+      "parsed_nodes": 67,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    },
+    {
+      "path": "docs/operations/nba-structured-injury-feed-audit-2026-11-21.json",
+      "sha256": "679ea17d6e9396fae4f30080e28e66b3869e526538624fa842b9292f55c57dd0",
+      "bytes": 15107,
+      "parsed_nodes": 425,
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": 0,
+      "manual_semantic_credit": false,
+      "disposition": "Retain private historical/disposition evidence; no current production/scientific/deployment authority or public redistribution inferred."
+    }
+  ],
+  "lockfiles": [
+    {
+      "path": "composer.lock",
+      "sha256": "3c0acf22c32a1e2b7d87a6de081bd3ff9dd87c2caa4cf12ce0d1db1cb5f65b9a",
+      "entries": 171,
+      "manual_semantic_credit": false,
+      "disposition": "Accepted108 locked-dependency integrity/advisory qualification and isolated installs; retain production build lockfile. No assertion every third-party source line was manually reviewed or all future advisories absent."
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "9afba684e9cf245a82ed2b28ffedb70a7b276664f64a82a077b3e80326028f18",
+      "entries": 523,
+      "manual_semantic_credit": false,
+      "disposition": "Accepted108 locked-dependency integrity/advisory qualification and isolated installs; retain production build lockfile. No assertion every third-party source line was manually reviewed or all future advisories absent."
+    }
+  ],
+  "limits": [
+    "Bounded full structural parsing and internal reference validation only. No execution/import/network/regeneration/deletion or manual semantic upgrades.",
+    "Current file integrity is not historical claim authenticity, scientific calibration, privacy/legal distribution approval or production correctness.",
+    "Public package must explicitly retain normative API/operating contracts and handle private evidence separately."
+  ]
+}

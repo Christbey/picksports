@@ -1,0 +1,28 @@
+{
+  "status": "DATED_PRE_ADOPTION_SCOPED_QUALIFICATION_RECORD",
+  "path": "tests/Fixtures/publication-snapshot-worker.php",
+  "pre_sha256": "740dc9ab1670f39915f1bcd5035b474def05d0e2ad53a086fca30394610cb802",
+  "post_sha256": "b44d358c5e64f2c6383e02dbe23f21d3c3dbc7b25a6335d994c545b1b921b263",
+  "original_test_unchanged_sha256": "bc4434238f9f79b5af3b7536e1d10ebfe80ececf5096e2d0cffbc56530a12452",
+  "scope": "The older fixture reader explicitly begins an inherited transaction and performs the ordinary nonlocking event-ID read before signalling snapshot-ready and entering unchanged application publication. Writer behavior, deadlines, final assertions, safeDB and application locks remain unchanged.",
+  "proofs": {
+    "Pint_syntax_declaration2_sha256": "9e02ff800055f562336ac161d8be27d6acf0134e0c8501b7eb9f975f1d0c98e8",
+    "before_trace_sha256": "f009f7bc8746d31f2834ba3cf3be08a28a6ece0e7d15a7db9d7366446e2b122c",
+    "before_independent_chronology_sha256": "b90cc005df53679ca6f00d608aa897b99fc865c272890387ba0f331528c06580",
+    "diagnostic_after2": "Separate2/16, not this clean source hash and not transferred.",
+    "clean_native2": {
+      "tests": 2,
+      "assertions": 16,
+      "strict": 0,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "terminal_sha256": "34e0f9315b814febec9e4d9af962753bd4deedf28f8928f01d2d55fe4c6fddfb",
+      "Backend_peer_sha256": "bd39ca6d5250890022a074d2c71e74bf653d1c659e476ab1204ff81b06303598",
+      "Front_peer_sha256": "6125131d574f1630b51040b175a73e807c69dfdac57edcc3708b2cc0916ea553"
+    }
+  },
+  "no_new_source_paths_or_production_claim": true,
+  "historical_failed_epochs_preserved": true,
+  "adoption_state_scope": "This immutable record describes qualification performed before adoption. The separately bound scoped adoption receipt and repair index control actual adoption state; no current pending/completed state is asserted here."
+}

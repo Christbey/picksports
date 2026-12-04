@@ -1,0 +1,22 @@
+{
+  "scope": "Whole primary test source only; no reviewer execution, provider/transport or scientific qualification.",
+  "files": [
+    {
+      "path": "tests/Feature/Notifications/BettingValueAlertTemplateIntegrationTest.php",
+      "sha256": "7b391bcfde418d55a039345d0fde91d1bdd152298f45f3467126f97ec230cd48",
+      "lines": 321,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole template/fallback rendering and AlertService preference controls, synthetic NBA odds/user tiers and Notification fake; no real notification transport, quote freshness/calibration authority or provider call by reviewer."
+    },
+    {
+      "path": "tests/Feature/Notifications/CanonicalPredictionDeliveryTest.php",
+      "sha256": "4e8e95b3954d6941440f349c26db8ca75ad1c47a5c6ccc1b0014e768a320d183",
+      "lines": 396,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole seven-sport synthetic canonical delivery controls: exact frozen prices/units, latest hold/withdrawal/unsafe refusal, queued rechecks, nullable probability and stale quote admission, digest history and legacy cutover. Factory approved release/decision states are fixtures, not real scientific approval or delivered transport proof."
+    }
+  ],
+  "new_finding_claims": []
+}

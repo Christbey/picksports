@@ -1,0 +1,19 @@
+{
+  "finding_id": "NFL-HISTORICAL-QB-OBSERVATION-01",
+  "status": "open_reproduced_before_only",
+  "outcome": {
+    "genuine_failures": 2,
+    "positive": 1,
+    "assertions": 9
+  },
+  "evidence": {
+    "/private/tmp/ops-nfl-qb-profile-before-plan-4e_tr_75/before-receipt.json": "4e72c19aa8cd5574175246967a08cfc84d98d14edf20819f19e4c787b05be954",
+    "/private/tmp/ops-nfl-qb-profile-before-plan-4e_tr_75/before.log": "c8963d836513a17e20add65e0374372729c4a8d617ccfecb7d42d60fb7b79cad",
+    "/private/tmp/ops-nfl-qb-profile-before-plan-4e_tr_75/before-junit.xml": "04c28a170476cf55fbfa3b7b12a7f53fb23b479b5e97ed6d4ac7301ab8e1a2dd",
+    "/private/tmp/ops-nfl-qb-profile-before-plan-4e_tr_75/before-raw-trace.jsonl": "1722d09e9bc00a1d01316fa429b8301d248130fba38571b70908e1cfc15a3a6f"
+  },
+  "scope": "Synthetic SQLite real public action; input/metric/prediction-or-forecast raw rows captured before assertions; original runtime unchanged. No production/provider/native/billing/model training operations.",
+  "limits": "Actual applied QB form, projected NFLverse identity and changed numeric spread reached before PIT failure. Disabled true EPA/injury adjustment branches are not alleged. No observed-form positive established or policy fix.",
+  "identity": "JUnit display case identities only; no opaque discovery/event canonical catalog claim.",
+  "full12": "Full12 used original runtime; these targeted reproductions do not alter its passed result."
+}

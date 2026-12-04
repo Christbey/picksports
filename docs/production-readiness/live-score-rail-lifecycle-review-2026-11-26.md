@@ -1,0 +1,7 @@
+# Live score rail lifecycle repair
+
+Actual compiled Vue setup with fake API/timers reproduced two assertion failures: an initial rejected request left no retry; closing the Scores panel during a deferred response allowed its completion to create a new timer after unmount. The first test attempt lacked the SSR context required by Vite's server-compiled module and is retained as a fixture setup diagnostic; the corrected before controls reached both assertions.
+
+The rail now catches failures, clears unavailable results instead of retaining stale Live rows, schedules the next bounded poll, and refuses requests/timers after disposal. The existing successful idle polling interval is unchanged. Three focused controls pass; exact component ESLint and scoped Prettier pass. No HTTP/provider requests occurred. Logs: `/private/tmp/picksports-score-rail-lifecycle-before.log`, `...-before-corrected.log`, `...-final.log`.
+
+Full source reads: AppLiveScoreRail, AppSidebarHeader, LiveScoreboardPayloadService, both web/v2 LiveScoreboard controllers, DashboardPredictionResource. Targeted route, client/error, canonical-support and existing endpoint test traces establish actual reachability; they do not certify the delegated live prediction producer or all game start policies. Server today-window SQL semantics remain under investigation, with no server edits in this slice. Calendar-only slate inclusion may be legitimate; unknown instants must not be fabricated. No user identity isolation or server authorization leak is claimed by these two lifecycle proofs.

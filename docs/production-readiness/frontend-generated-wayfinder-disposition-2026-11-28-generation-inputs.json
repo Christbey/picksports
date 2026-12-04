@@ -1,0 +1,116 @@
+[
+  {
+    "path": "routes/api-v2.php",
+    "current_sha256": "dbb62196fdbfef51fd003099a93b01a745892831700a7408faca7802e83a36aa",
+    "qualified656_capture_sha256": "dbb62196fdbfef51fd003099a93b01a745892831700a7408faca7802e83a36aa",
+    "same_as_capture": true
+  },
+  {
+    "path": "routes/api.php",
+    "current_sha256": "6a66e34918cdd62ce71faf6dc9500bdb476a99f7c507d515e2ab6149fbfa051e",
+    "qualified656_capture_sha256": "6a66e34918cdd62ce71faf6dc9500bdb476a99f7c507d515e2ab6149fbfa051e",
+    "same_as_capture": true
+  },
+  {
+    "path": "routes/console.php",
+    "current_sha256": "466fa96f74af491945341859798778e2d08bb03cbde01e9e246f2aad93499a80",
+    "qualified656_capture_sha256": "466fa96f74af491945341859798778e2d08bb03cbde01e9e246f2aad93499a80",
+    "same_as_capture": true
+  },
+  {
+    "path": "routes/ml-worker.php",
+    "current_sha256": "8ed7157c719003db3c1d026cacb088d4863500ec7c98cde9b9816cded67ff820",
+    "qualified656_capture_sha256": "8ed7157c719003db3c1d026cacb088d4863500ec7c98cde9b9816cded67ff820",
+    "same_as_capture": true
+  },
+  {
+    "path": "routes/settings.php",
+    "current_sha256": "07445cb3c486425dc2d1f6f762e5637025dbe79e28e3eca2a134a228abb9c46e",
+    "qualified656_capture_sha256": "07445cb3c486425dc2d1f6f762e5637025dbe79e28e3eca2a134a228abb9c46e",
+    "same_as_capture": true
+  },
+  {
+    "path": "routes/web/admin.php",
+    "current_sha256": "f4a87ca6333ba96e6104f94782fa6101c458690dcd2bb44d9340e0bd365331d6",
+    "qualified656_capture_sha256": "f4a87ca6333ba96e6104f94782fa6101c458690dcd2bb44d9340e0bd365331d6",
+    "same_as_capture": true
+  },
+  {
+    "path": "routes/web/integrations.php",
+    "current_sha256": "881d33fb71e77472c200dc085eb1dbf316623140365ea81716d112f042897e53",
+    "qualified656_capture_sha256": "881d33fb71e77472c200dc085eb1dbf316623140365ea81716d112f042897e53",
+    "same_as_capture": true
+  },
+  {
+    "path": "routes/web/invitations.php",
+    "current_sha256": "5176319c5504b8e089020de0e319d613c7fe08cc29bab9d93e43ad0bcac5e580",
+    "qualified656_capture_sha256": "5176319c5504b8e089020de0e319d613c7fe08cc29bab9d93e43ad0bcac5e580",
+    "same_as_capture": true
+  },
+  {
+    "path": "routes/web/oauth.php",
+    "current_sha256": "63b60ba60e55279197c9f9e82789172c6c91da7a91baf7b1dee6e04c187c05ea",
+    "qualified656_capture_sha256": "63b60ba60e55279197c9f9e82789172c6c91da7a91baf7b1dee6e04c187c05ea",
+    "same_as_capture": true
+  },
+  {
+    "path": "routes/web/passkeys.php",
+    "current_sha256": "5921a8f365fcb460c202b35cec3cb4e968f9acf90e4b93f71b0865ec55863ff4",
+    "qualified656_capture_sha256": "5921a8f365fcb460c202b35cec3cb4e968f9acf90e4b93f71b0865ec55863ff4",
+    "same_as_capture": true
+  },
+  {
+    "path": "routes/web/public.php",
+    "current_sha256": "201c60f788690e875fc61dfcb3bf1d0b46cb2730923e16a6ca8608b3d4c080a4",
+    "qualified656_capture_sha256": "201c60f788690e875fc61dfcb3bf1d0b46cb2730923e16a6ca8608b3d4c080a4",
+    "same_as_capture": true
+  },
+  {
+    "path": "routes/web/sports.php",
+    "current_sha256": "67e39a042be75d26b34f740df122ebc7cf8ad4552c3dcece93c115171d34cc9d",
+    "qualified656_capture_sha256": "67e39a042be75d26b34f740df122ebc7cf8ad4552c3dcece93c115171d34cc9d",
+    "same_as_capture": true
+  },
+  {
+    "path": "routes/web/submissions.php",
+    "current_sha256": "b8341a8f54ab8c144c2a4d3843edd685023f700dbc40bdf014945d266f151d77",
+    "qualified656_capture_sha256": "b8341a8f54ab8c144c2a4d3843edd685023f700dbc40bdf014945d266f151d77",
+    "same_as_capture": true
+  },
+  {
+    "path": "routes/web/subscription.php",
+    "current_sha256": "561bebc20abefdfd447d40eccb081b05a15215eeba04ef9aa4d20c24c78e12fc",
+    "qualified656_capture_sha256": "561bebc20abefdfd447d40eccb081b05a15215eeba04ef9aa4d20c24c78e12fc",
+    "same_as_capture": true
+  },
+  {
+    "path": "routes/web.php",
+    "current_sha256": "f6e111897612703e1feeb4178f56d288d2175e6632398a7f3339cb06fc9fd23b",
+    "qualified656_capture_sha256": "f6e111897612703e1feeb4178f56d288d2175e6632398a7f3339cb06fc9fd23b",
+    "same_as_capture": true
+  },
+  {
+    "path": "composer.lock",
+    "current_sha256": "f1599beee8adb291541c7d37f153c03fb87d9d16dd74dcc034a006072f5c9440",
+    "qualified656_capture_sha256": "f1599beee8adb291541c7d37f153c03fb87d9d16dd74dcc034a006072f5c9440",
+    "same_as_capture": true
+  },
+  {
+    "path": "package-lock.json",
+    "current_sha256": "cd52067bef94e3519982ecbb631cb44f3239efde072e42ec81a9dd3ffc43f4e2",
+    "qualified656_capture_sha256": "cd52067bef94e3519982ecbb631cb44f3239efde072e42ec81a9dd3ffc43f4e2",
+    "same_as_capture": true
+  },
+  {
+    "path": "vite.config.ts",
+    "current_sha256": "4daa5b3be445baa89a9dcdd0fb1e95956c63b86fb5f0deab964797cfe390040d",
+    "qualified656_capture_sha256": "4daa5b3be445baa89a9dcdd0fb1e95956c63b86fb5f0deab964797cfe390040d",
+    "same_as_capture": true
+  },
+  {
+    "path": "scripts/php85.sh",
+    "current_sha256": "eef70076e14220d8097e37f9649f5acf448b2f231f9f6326edfc51c9c250dcc0",
+    "qualified656_capture_sha256": "eef70076e14220d8097e37f9649f5acf448b2f231f9f6326edfc51c9c250dcc0",
+    "same_as_capture": true
+  }
+]

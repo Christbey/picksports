@@ -1,0 +1,63 @@
+{
+  "created_at": "2026-11-27T21:32:08.399706+00:00",
+  "status": "strict_private_adoption_and_documentation_complete",
+  "target": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "source_manifest_sha256": "ce8808e921ef12808826332e05b385926be35986c1503bb4a0968314d13e2eb7",
+  "source_report_sha256": "23d57fd71bb7eefe3bf3c1b694823b18e0f1d79d490ce0bc317d95b1e229da38",
+  "independent_peer": "/private/tmp/backend-alert-cli-two-source-evidence-peer-2026-11-27.json",
+  "independent_peer_sha256": "9b9be1c40bd118ccacad73043cbbdee675a3adea888df52b43dab724274f5787",
+  "changes": [
+    {
+      "path": "app/Console/Commands/CheckBettingAlertsCommand.php",
+      "source": "/private/tmp/ops-alert-cli-selector-s5l1dt5k/overlay/source/app/Console/Commands/CheckBettingAlertsCommand.php",
+      "sha256": "ce45e87d505e199c6fcf0d117b33b4fe1afba6fcc524b5659f0c5054ac6f6189",
+      "expected_preimage_sha256": "9ab340b704d010a9c711a92d68effb765f3fe67d1962da6fe6c4d6f7f19502b2"
+    },
+    {
+      "path": "tests/Feature/Alerts/CheckBettingAlertsScopeTest.php",
+      "source": "/private/tmp/ops-alert-cli-selector-s5l1dt5k/overlay/source/tests/Feature/Alerts/CheckBettingAlertsScopeTest.php",
+      "sha256": "a0c4af7bf5b33344dc194f3d1d0e90e1487974e88426925c57bafafb84b504cc",
+      "expected_preimage_sha256": null
+    }
+  ],
+  "proof": "ActualArtisan +ONLYmockedAlertService:6beforefail2positive15assert,8after34assert256M,exact2Pint; no real alert service/provider/notification/customer/native execution",
+  "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/alert-command-scope-adoption-backup",
+  "backup_hashes": {
+    "docs-preimages/private/betting-alert-delivery.md": "404da28fd3b62fa35bf2a151cbc4353ac788c3796b76eba7f8cc65d0375fdd4b",
+    "docs-preimages/shared/betting-alert-delivery.md": "404da28fd3b62fa35bf2a151cbc4353ac788c3796b76eba7f8cc65d0375fdd4b",
+    "evidence/CheckBettingAlertsCommand-before.php": "9ab340b704d010a9c711a92d68effb765f3fe67d1962da6fe6c4d6f7f19502b2",
+    "evidence/after-receipt.json": "080655c0b80ac10a32e764636b0ba48514437a153e479ff1a5e82f282509ea74",
+    "evidence/after.log": "59233b299c8b1bc0c4ea224cab8af549596431ca481831d238f21c95d8409d20",
+    "evidence/backend-alert-cli-two-source-evidence-peer-2026-11-27.json": "9b9be1c40bd118ccacad73043cbbdee675a3adea888df52b43dab724274f5787",
+    "evidence/before-receipt.json": "fda19c9eb22aa299c5da79b53ca0cec17cf16acd322102892d45ad5611fc67e1",
+    "evidence/before.log": "b9763ae2b4dee42467e8dc2e144017f0fadd26da80f1629d575195f1fee682c6",
+    "evidence/manifest.json": "ce8808e921ef12808826332e05b385926be35986c1503bb4a0968314d13e2eb7",
+    "evidence/pint.log": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e",
+    "evidence/report.json": "23d57fd71bb7eefe3bf3c1b694823b18e0f1d79d490ce0bc317d95b1e229da38",
+    "evidence/review.diff": "3d2042df38c30dbe232f7d3605bdb1663dc7118fa3402610a3ca2f7e34099bd2",
+    "evidence/run-after.py": "7db4814b29db058676a068d7e72887fd2503234bb11e4e55848dfa02131352a0",
+    "evidence/run-before.py": "9b4657358772b33ba77b2602716eaf2659da25538726380636518006bff51752",
+    "evidence/source-receipt.json": "8617fb1f1ed129ec4db520e8e575ff1357e75b720f0567ea9eb047ac59757206",
+    "preimages/app/Console/Commands/CheckBettingAlertsCommand.php": "9ab340b704d010a9c711a92d68effb765f3fe67d1962da6fe6c4d6f7f19502b2"
+  },
+  "documentation": {
+    "private": {
+      "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/operations/betting-alert-delivery.md",
+      "before_sha256": "404da28fd3b62fa35bf2a151cbc4353ac788c3796b76eba7f8cc65d0375fdd4b",
+      "after_sha256": "79e5205d14dc85eb8bf16a2f6b58aba49666e58cf0f30203cfc134f3e5540309",
+      "original_preserved": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/alert-command-scope-adoption-backup/docs-preimages/private/betting-alert-delivery.md",
+      "only_pending_cli_warnings_replaced": true
+    },
+    "shared": {
+      "path": "/Users/bey/Herd/github/picksports/docs/operations/betting-alert-delivery.md",
+      "before_sha256": "404da28fd3b62fa35bf2a151cbc4353ac788c3796b76eba7f8cc65d0375fdd4b",
+      "after_sha256": "79e5205d14dc85eb8bf16a2f6b58aba49666e58cf0f30203cfc134f3e5540309",
+      "original_preserved": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/alert-command-scope-adoption-backup/docs-preimages/shared/betting-alert-delivery.md",
+      "only_pending_cli_warnings_replaced": true
+    }
+  },
+  "excluded_from_frozen_full9": true,
+  "shared_app_unchanged": true,
+  "tests_rerun_for_adoption": false,
+  "production_or_release_acceptance": false
+}

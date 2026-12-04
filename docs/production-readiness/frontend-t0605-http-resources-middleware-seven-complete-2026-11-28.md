@@ -1,0 +1,7 @@
+# Six resources and one middleware complete source reads
+
+Read all 2404 lines of six HTTP resources and the current idempotency middleware, with explicit reviewed/complete_file_source_review rows and exact current108 hash rechecks. These seven files were incomplete/stale in T0605; prior partial/stale receipts are preserved rather than retroactively relabelled.
+
+The resource paths separate canonicalhomehandicap, legacyhome-margin and dashboard conversion, preserve nullableprojections/confidence, restrict loadedrelations and selectedforecast availability, and expose typedstartprovenance where supported. Their clocks and auditmetadata are not a blanket provider-freshness/PIT certificate. Actual authorization/publication/source selection belongs to owning middleware/query/DTO paths; only targetedreferences are credited there. The legacyMLBspecific resource has explicit contracttest coverage but no direct current named appconsumer found in this search; dynamiccallers are not disproven.
+
+The idempotency implementation has authenticated scoped keys, supportedlocaloperation admission, reservation/business/response transaction, strict save and boundedownedreceipt postimage checks, and explicit expired/incomplete replay behavior. This read doesnot certify global external-sideeffects/native transaction identity or every route. No new runtime defect was established, no policy/field defaults changed, and no test/provider/native/browser/application body ran.

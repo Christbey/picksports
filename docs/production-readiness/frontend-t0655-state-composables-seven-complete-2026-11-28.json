@@ -1,0 +1,84 @@
+{
+  "status": "COMPLETE_FILE_SOURCE_REVIEW_ONLY",
+  "files": 7,
+  "lines": 1002,
+  "coverage_sha256": "5f9a3e6ebfa0adce4291184bb1c73a64d5c99fa7e0a31413d876c86386fc4395",
+  "source": [
+    {
+      "path": "resources/js/composables/useAdminUserSearch.ts",
+      "sha256": "0fcdd78f33f0bede54c43f156d122ddf1d8ba14f6535fffef14351b4cb25985c",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 84,
+      "prior_status": "reviewed_targeted",
+      "semantic_notes": "Per-key250msdebounced GET autocomplete owns pending timer/controller, trims min2, cancels superseded work, guards delayed response by exact token and scope disposal. Failed currentlookup clears suggestions; no grant/member write. Caller resolves trusted admin URLs; serverauth/shapevalidation delegated.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/composables/usePayloadInspector.ts",
+      "sha256": "dbaaee92a47a3c8434c5a153b661849344f658aa16b6508a3fe31192b3349c30",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 124,
+      "prior_status": "reviewed_depth_unspecified",
+      "semantic_notes": "Pure fixedprofile payload-inspector link builder uses generated admin route and typed date/sport/options. Explicitfalse boolean query preserved, sportslist precedence over single sport; no fetch/provider/validationexecution or accessgrant.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/composables/usePredictionList.ts",
+      "sha256": "974d02affc63d3e854a9f87ce0eeed3c0329e3a6b619f70f3a7893804572a33f",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 80,
+      "prior_status": "reviewed_depth_unspecified",
+      "semantic_notes": "Paged list requestgeneration fences latest data/error/finally, backgroundrefresh preserves prior items and separate warning, reset invalidates pending ownership, retry retains requestedpage/mode. No transportabort/pagefilteridentity inthismodule; caller resets scope and owns fetcher.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/composables/useAdminSettings.ts",
+      "sha256": "2b3eb20e8f16f79df6d602e6c7e035c11c6d373660f2191b8c4516f0f9f34f11",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 238,
+      "prior_status": "reviewed_targeted",
+      "semantic_notes": "Admin form owner composes founding access/group/invite/assignment POST/DELETE actions and typedgeneratedroutes. Selecteduser tied togroup andclearedonsearchchange; confirmations for destructiveUI, successresets onlyspecifiedfields, clipboardfailureclearslabel. Existing calendar-year groupdefault remains qualifiedbusinesscontractquestion, notautofixed.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/composables/useSubscription.ts",
+      "sha256": "38865be6af45e37069e60de6994021276216524517a94a6db4b6cb7c33d32a1e",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 101,
+      "prior_status": "reviewed_targeted",
+      "semantic_notes": "Sharedserver subscription flags default free/tiersenabled and derivedfeatures/tierorder/next-upgrade copy. Tiersdisabled makes isPremium true but canAccessTier stillcompares tierorder; actualFeatureGatecaller exists, so disabled-tier presentation needs supportedproducer+compiledcontrol before claiming a defect. These flags never authorize serverrequests.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/composables/useTwoFactorAuth.ts",
+      "sha256": "4749bda503bfb509e4f8fc7041812d22a3f4b1d0edc55770372a802d284e0d69",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 148,
+      "prior_status": "reviewed_targeted",
+      "semantic_notes": "Module-shared QR/key/recovery refs use per-kind abort+exactrequest ownership through delayedJSON, clearsecrets/revokepending onconsumerscope disposal, currentfailures clear relatedsensitivevalue and retain errorlabels. Setupfetch parallelQR/key. No credential/storage/backendchange or broadcrypto/sessioncertificate.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/composables/useTrendsComparison.ts",
+      "sha256": "af077d7aa6079c120037aa818d5801d134b3d950e5fb6a8a57b50870c1f76843",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 227,
+      "prior_status": "reviewed_depth_unspecified",
+      "semantic_notes": "Trend presentation selects explicit evidencewindows whenavailable, keeps unavailable side null, consumes scoredsignals or existinglegacyheuristics, sorts/deduplicates max3 contextualnonconditional insights and preserves no/incomplete/equalhistoricalsample labels. No calibration/model/approval/mathdefaultchanges or server evidence correctness claim.",
+      "execution": "none_source_only"
+    }
+  ],
+  "qualified_questions": [
+    "FeatureGate is an actual caller of canAccessTier. Whether tiersdisabled should grant its presentation requires actual sharedsubscriptionpayload/rendercontrol; serverauth unaffected and no finding/fix yet.",
+    "Admin calendar-year groupdefault is an existing queued season-contractquestion, not a new separate finding."
+  ],
+  "limits": "No PHP/Node/browser/API/provider/messages/crypto/model/fit/tests executed. No application/indexchanges or delegated generated-route/backend/consumerwholecredit; UI entitlementchecks not securityauthorization.",
+  "utc": "2026-11-28T07:23:30.971308+00:00"
+}

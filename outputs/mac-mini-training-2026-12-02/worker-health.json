@@ -1,0 +1,28 @@
+{
+  "observed_at": "2026-12-02T01:39:58-06:00",
+  "last_seen_at": "2026-12-02T01:39:05-06:00",
+  "heartbeat_age_seconds": 53.992487999999994,
+  "worker": {
+    "id": "ce62fdda-1c08-47d3-b02d-9a6bbe99fc1d",
+    "sports": [
+      "mlb",
+      "nfl"
+    ],
+    "abilities": [
+      "training:read",
+      "training:claim",
+      "training:upload",
+      "training:complete",
+      "training:report"
+    ],
+    "expires_at": "2027-01-01T04:24:42.000000Z",
+    "revoked_at": null
+  },
+  "successful_cycle_attempts": 1,
+  "old_failed_cycle_status": "failed",
+  "configured_shadow_artifact": {
+    "nfl": null,
+    "mlb": null
+  },
+  "maintenance": false
+}

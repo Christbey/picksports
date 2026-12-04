@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-25",
+  "scope": "CFB assessment consumers only; not production readiness certification",
+  "sqlite": {
+    "tests": 505,
+    "assertions": 2159,
+    "seconds": 17.94,
+    "exclusive_fake_storage": true,
+    "phase": "before_final_game_feature_hash_extension"
+  },
+  "mysql": {
+    "tests": 50,
+    "assertions": 234,
+    "seconds": 15.19,
+    "exclusive_fake_storage": true,
+    "disposable_local_only": true,
+    "phase": "before_final_game_feature_hash_extension"
+  },
+  "python": {
+    "tests": 18,
+    "seconds": 42.187,
+    "network": false
+  },
+  "query_measurements": [
+    {
+      "games": 1,
+      "source": 16,
+      "receipt": 10,
+      "game": 8,
+      "total": 30,
+      "affiliation": 1
+    },
+    {
+      "games": 10,
+      "source": 160,
+      "receipt": 100,
+      "game": 62,
+      "total": 255,
+      "affiliation": 1
+    },
+    {
+      "games": 50,
+      "source": 800,
+      "receipt": 500,
+      "game": 303,
+      "total": 1256,
+      "affiliation": 1
+    }
+  ],
+  "query_ceilings_per_chunk": {
+    "chunk_max": 50,
+    "source": "18*N",
+    "receipt": "14*N",
+    "game": "10*N+3",
+    "total": "36*N+6"
+  },
+  "export_scope": {
+    "default": 100,
+    "max": 1000,
+    "incomplete_shards_training_admission": false
+  },
+  "invalid_evidence": "Earlier overlapping PHP fake-storage tests invalidated; rerun exclusively; no hash/identity checks weakened",
+  "files": {
+    "app/Services/CFB/Data/CfbDataReadiness.php": "b00d05eb957d80a469987bbec6a768927d790974e54a1a52f6fb27e0366e7ec6",
+    "app/Services/CFB/Data/CfbDriveBuilder.php": "f3d1da37cd0a54acf738e66179fec498f9d3388816d26ee8036f3edea1a0f234",
+    "app/Services/CFB/Data/CfbScoringLedger.php": "543b58b710fb4e6ca1bae0da01539e286b96b9f5b9fab299319329e0160263f8",
+    "app/Services/CFB/Data/CfbOfficialBoxscoreRepair.php": "319283fba37f2a144af43489d6c3e7bfcc6e4b6bb34d521c7a2d566480e321b2",
+    "app/Services/CFB/Data/CfbOfficialPlayTailRepair.php": "6bc628a18f8a1238bb14b254b4dc343ebc97d2ba88c57ea9d9b2119220b0526c",
+    "app/Services/CFB/Data/CfbCfbdTeamBoxscoreSync.php": "6d93467c450b4ff78e5528b77665e20376f32064b9236146e8bd3c74200a38e3",
+    "app/Services/CFB/Data/CfbHistoricalPlayQuality.php": "deb672df9880a51e0e16b1eb1c4e5fc3852a7d3b501a7538d2af8e820e15ad42",
+    "app/Services/CFB/CfbPlayEpaWriter.php": "03f015c44cef5ec7f3afddff6ba6388a78a70c67ef951e8fb946ed0efceed2ac",
+    "app/Services/CFB/Scoring/CfbTrainingSourceProvenance.php": "8b20a5e2558dada201666a238b496076e694b3162c39a6e25a179625440a8112",
+    "app/Services/CFB/Scoring/CfbScoringChallenger.php": "ed3b6f77b0e18eef077ac65ec1af5462fd86248707ae7b28a684eccae023f2ff",
+    "app/Console/Commands/CFB/CalculatePlayEpaCommand.php": "3859041f9c2e339a30d8cba22c7712dc762690f0b06bebb80bd0b8f38399e0b1",
+    "app/Console/Commands/CFB/TrainEpaBaselineCommand.php": "4849b811627cc6864349e6be2fed4f2ed3cd62c859faa4d8817c9795087b68b3",
+    "app/Console/Commands/CFB/ExportScoringTrainingCommand.php": "d5a574d9c41bfc2d8e454f427d175d7526b687e9a2c07e536fb38ac0ed47dbbe",
+    "app/Console/Commands/CFB/TrainScoringChallengerCommand.php": "4f81605d6f8f2dfb3ea09ce56612ab1f2a5c34193c60bfcdf3f66f7db35da59a",
+    "tests/Support/CfbAssessmentFixtures.php": "f88390657bf0676363c5794c88a5f06ae3c92f003124d67cef38fd2feef5feff",
+    "tests/Feature/CFB/CfbAssessmentConsumerAdmissionTest.php": "ecb22d8b9f6b9d8dffebfc2335e325742c375bb3b40c94943ef90c815b6749f1",
+    "tests/Feature/CFB/CfbScoringExportTest.php": "c03fe23b5950b1554eaedfb4817baf2fab1474a2d1d74249c94bb17ca37f7db3",
+    "tests/Feature/CFB/CfbScoringExportBatchTest.php": "69364fceea1cb644f321730921b0e08d313e9bdbf21a829b21cf1a9a7332832f",
+    "tests/Feature/CFB/CfbScoringWorkflowTest.php": "9bf15f3fed65041431a3f4a53bfa6e01cdf133a672f89829592ef4b7d6b77c7f",
+    "ml/cfb/tests/test_source_provenance.py": "e70fbb9867061800db690fad1768360d8eaa3d1b07480fdcbcb42b1b66e18744",
+    "docs/operations/cfb-pregame-pipeline.md": "a7ed76537aee3d1dc23940ef7ba466e2eb8a3c87f4dc830be0d10accb1611700",
+    "ml/cfb/scoring.py": "184be8a52ceba941eeaea37f22afa7a3e99bdbb35f361796b11a2ffed471e820",
+    "tests/Feature/CFB/CfbEpaAndDriveIntegrityTest.php": "9d2c7b1705ea1c6270ceb12d5d47340883f385fb0d25e0e9d631a1cc88195b4e",
+    "tests/Feature/CFB/CfbPregamePipelineTest.php": "8a01e07bd9472d1531c50948cc2b3cf0762484785aeab9bd8afe1300b44392ec",
+    "tests/Feature/CFB/CfbOfficialSourceRepairTest.php": "1f825a0e93c8209fd30e7b23ed47c8864792e83cde4605e1f6b7d9b773fee5b7",
+    "phpunit.mysql.xml": "c7b5dfb07042c0bc15fff53323fc8345d390557b0fa86a74c17a413d2672b85f",
+    "app/Services/CFB/Data/CfbSourceAssessmentRecorder.php": "0df0864d55101b4992ace978a306ead4691b33cdeff6f8c2d74b634c1c163dfa"
+  },
+  "production_calls": false,
+  "provider_requests": false,
+  "deployment": false,
+  "final_game_feature_hash_focus": {
+    "before": {
+      "failed": 4,
+      "assertions": 8
+    },
+    "sqlite": {
+      "passed": 29,
+      "assertions": 137,
+      "seconds": 4.38
+    },
+    "python": {
+      "passed": 3,
+      "seconds": 0.002
+    },
+    "parent_integrated_engine_run_required": true
+  }
+}

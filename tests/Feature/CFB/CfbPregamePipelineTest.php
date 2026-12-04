@@ -8,7 +8,6 @@ use App\Jobs\CFB\RunPregamePipeline;
 use App\Models\CalculationRelease;
 use App\Models\CanonicalPrediction;
 use App\Models\CFB\Game;
-use App\Models\CFB\GameDataCheck;
 use App\Models\CFB\Team;
 use App\Models\CFB\TeamSeasonAffiliation;
 use App\Models\CommandHeartbeat;
@@ -26,6 +25,8 @@ use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Process;
+
+require_once __DIR__.'/../../Support/CfbAssessmentFixtures.php';
 
 beforeEach(function () {
     $this->travelTo(now()->setDate(2026, 9, 18)->startOfDay());
@@ -469,13 +470,14 @@ it('reuses an unaffected forecast when another matchup receives corrected histor
         'components' => ['boxscore' => ['state' => 'complete', 'accepted' => true],
             'plays' => ['state' => 'complete', 'accepted' => true]]]);
     app(CfbDataReadiness::class)->shouldReceive('coreBoxscoreReady')->andReturn(true);
-    $proof = GameDataCheck::create(['game_id' => $past->id, 'component' => 'boxscore',
+    $proof = cfbObservedAcceptedFixture(['game_id' => $past->id, 'component' => 'boxscore',
         'source_hash' => 'old-source', 'validator_version' => 'test', 'state' => 'complete',
         'discrepancies' => [], 'evidence' => [], 'source_path' => 'test', 'accepted_at' => now()]);
     Artisan::command('cfb:sync-odds {--days=}', fn () => 0);
     $arguments = ['--season' => 2026, '--resume' => true, '--core-only' => true];
     $this->artisan('cfb:run-pregame-pipeline', $arguments)->assertSuccessful();
-    $proof->update(['source_hash' => 'corrected-source']);
+    $next = $proof->replicate();
+    $next->fill(['source_hash' => 'corrected-source', 'accepted_at' => now()])->save();
     $this->artisan('cfb:run-pregame-pipeline', $arguments)->assertSuccessful();
     expect(CanonicalPrediction::where('sport_event_id', $unaffected->sport_event_id)->count())->toBe(1)
         ->and(CanonicalPrediction::where('sport_event_id', $affected->sport_event_id)->count())->toBe(2)

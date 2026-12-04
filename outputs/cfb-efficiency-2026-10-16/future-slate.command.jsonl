@@ -1,0 +1,16 @@
+{"command_id":"comm-a30034c0-f73c-4081-8fbe-d54f74c837f5","status":"command.running","message":"Running"}
+
+In GuzzleSender.php line 116:
+                                                                               
+  cURL error 6: Could not resolve host: cloud.laravel.com (see https://curl.s  
+  e/libcurl/c/libcurl-errors.html) for https://cloud.laravel.com/api/commands  
+  /comm-a30034c0-f73c-4081-8fbe-d54f74c837f5                                   
+                                                                               
+
+In CurlFactory.php line 1140:
+                                                                               
+  cURL error 6: Could not resolve host: cloud.laravel.com (see https://curl.s  
+  e/libcurl/c/libcurl-errors.html) for https://cloud.laravel.com/api/commands  
+  /comm-a30034c0-f73c-4081-8fbe-d54f74c837f5                                   
+                                                                               
+

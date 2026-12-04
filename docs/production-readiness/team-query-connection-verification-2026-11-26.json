@@ -1,0 +1,25 @@
+{
+  "finding": "DBM-03",
+  "before": {
+    "failed": 7,
+    "assertions": 7,
+    "seconds": 1.78
+  },
+  "after": {
+    "passed": 17,
+    "assertions": 1950,
+    "seconds": 2.08
+  },
+  "pint": "seven exact paths pass",
+  "native_mysql": false,
+  "production_access": false,
+  "files": {
+    "app/Models/NFL/Team.php": "4ba6bce44ed02686cab4c1d9cecfc4f03765c96f30c8d9665fc9343d803cc6fa",
+    "app/Models/CFB/Team.php": "f44298b4d608c2f7a1719f5f63217d82bb6b0f9cca97ecee72dc144ed7092901",
+    "app/Models/CBB/Team.php": "d11d69b61e7748abd6c98f2596aba77ea80e8f6603c4e7d478fa35b2ccbf5f8c",
+    "app/Models/NBA/Team.php": "8727d73ab683ca419f50e88b97e93bcb06c28d61dc95e1ddfaa228b3a818e905",
+    "app/Models/WCBB/Team.php": "368e01ecacb7d4bca4510f7eaee4a555e705e482b196fd0e599c1c8e441093f7",
+    "app/Models/WNBA/Team.php": "c614b7298ba310864ad8d6b4286dc2d77eb95e5908a3f7685c7ae4316c4a6a17",
+    "tests/Feature/Relationships/TeamQueryConnectionInheritanceTest.php": "8127ed5539df228badeef9f32c6f5e363e884f136a3ec3a4134d1198d19f02ec"
+  }
+}

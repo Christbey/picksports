@@ -1,0 +1,6 @@
+path,sha256,status,depth,scope
+app/Services/Api/V2/SportPlayerLeaderboardQuery.php,37d9dee5b4d257a790fd87c8693d3e30013f58704e24b5461af3d82853edd016,reviewed,targeted boundary,Targeted basketball phase consumer; other branches unchanged
+app/Services/PlayerStats/BasketballLeaderboardService.php,e4733742bdfee9d129cd9522766f0af869f16bc78b8cb641c06a1937114b830b,reviewed,targeted boundary,Targeted main/minutes phase predicates; prior full observation review separately recorded
+app/Http/Controllers/Api/V2/SportPlayerLeaderboardController.php,8e499501814d25ed8d3f35cdae5158c9837f5ca6238d2944567a5344396964de,reviewed,targeted boundary,Targeted basketball phase cache namespace; capability guard unchanged
+tests/Feature/Api/V2/BasketballObservationIntegrityTest.php,871a594c55ed911d7c978da5e78b15cf72ac6a02202476867e7ec5486b1d468d,reviewed,targeted boundary,Four new HTTP/cache cases; prior cases executed together
+tests/Integration/MySql/BasketballLeaderboardPhaseIntegrityTest.php,2de866c5baa77a437951dc761b9b96f0974e2ad4abbfcaba57190d4146b8dfe0,reviewed,full test fixture,Full authored native contract fixture; same fixture BEFORE/AFTER

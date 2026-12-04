@@ -1,0 +1,11 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-cfb-metric-positive-mehjqavq",
+  "manifest_sha256": "dd72c018a28d65c273ce74acb65aaaa58fb9c28546d0e831ad2a9fd19082a49c",
+  "references": 93,
+  "objects": 93,
+  "bytes": 4392677,
+  "source_and_copy_bytes_match": true,
+  "parent_archive_unchanged": true,
+  "separate_agent_peer": false,
+  "limits": "Independent root readback of the positive/control epoch, not complete successor/native/production acceptance."
+}

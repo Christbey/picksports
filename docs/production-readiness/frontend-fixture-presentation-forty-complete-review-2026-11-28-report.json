@@ -1,0 +1,20 @@
+{
+  "files": 40,
+  "lines": 4019,
+  "coverage_sha256": "f35ae4cdf3abe9175b055f2f54d9393f8eba7f2c333d79eda3f1c33bed149e96",
+  "decision": "CURRENT_COMPLETE_READS_NO_NEW_CONFIRMED_RUNTIME_DEFECT",
+  "prior_support_reuse": {
+    "files": 12,
+    "new_unique_credit": 0
+  },
+  "qualification_questions": [
+    "fetchPredictionSlate trusts backend last_page; malformed/huge pagination protection requires exact reachable server contract before treating as defect.",
+    "nflMonitoringPresentation nonempty invalid date parse requires actual serialized payload/caller evidence; not inferred defect."
+  ],
+  "limits": [
+    "No PHP/Node tests/browser/native/provider execution or application/index mutations.",
+    "Synthetic receipt/approval markers in fixtures are not genuine production/scientific/training authority.",
+    "Full referenced dependencies/callers not credited from imports.",
+    "Files checked against initial current hashes after all complete reads."
+  ]
+}

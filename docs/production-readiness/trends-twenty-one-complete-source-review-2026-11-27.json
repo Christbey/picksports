@@ -1,0 +1,206 @@
+{
+  "schema": "complete-source-review-v1",
+  "observed_at_utc": "2026-11-27T23:16:45.358437+00:00",
+  "files": 21,
+  "lines": 2181,
+  "rows": [
+    {
+      "path": "app/Actions/Trends/AbstractCalculateTeamTrends.php",
+      "sha256": "0bb86ac918de5ae9ba56b992f7ea16b06d0d287a2741e38ca6244d4f9da33898",
+      "lines": 266,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/AdvancedTrendCollector.php",
+      "sha256": "7559b1579ec1357d82acbed4ba00361ed3592271970b50bb03cf9e5afb08aea4",
+      "lines": 56,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/ClutchPerformanceTrendCollector.php",
+      "sha256": "fee3ddd91e69c10b72a4691ae8f5ca014c62a591c7b74a484d232054c0fc59b6",
+      "lines": 75,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/ConferenceTrendCollector.php",
+      "sha256": "4ba2ff23a54a4d10e1c7d1e3abd863761050de3d4075f9310e8e2a7b6b5deb95",
+      "lines": 106,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/DefensivePerformanceTrendCollector.php",
+      "sha256": "9787a6baebdac247014af915ed80a75688099043e325c48aaf8aa6efbda35199",
+      "lines": 67,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/DriveEfficiencyTrendCollector.php",
+      "sha256": "d8737434ef22c0abf1fe6042d5f1b08b57979fe41bebcf63f185adcba3742dd8",
+      "lines": 84,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/FirstScoreTrendCollector.php",
+      "sha256": "32b4a9ff98aeed18302b5b492c2ecb91e7e89008942c6372e8bb0c8c8bd3b25d",
+      "lines": 68,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/HalfTrendCollector.php",
+      "sha256": "9989fbc733c955994cab3dcc3c633fd0edbe5225b157216b68862115c5b020b2",
+      "lines": 99,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/MarginTrendCollector.php",
+      "sha256": "72d8e8cacc70018206231541e4751f2500fcc542e90aadc974ffa998c64f4a39",
+      "lines": 43,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/MomentumTrendCollector.php",
+      "sha256": "37e36c65da292ca0fc10f511db9c199f060cc29af3eceef6c084fe082486170a",
+      "lines": 75,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/OffensiveEfficiencyTrendCollector.php",
+      "sha256": "0a925ecde3ae7dd92f6a657cb7a3bc81602a04e2522952108315e49d5120391d",
+      "lines": 175,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/OpponentStrengthTrendCollector.php",
+      "sha256": "52b61b0d3b199a668e3d54d6573910a035916fdcd303a8363fc778bbc40f3b26",
+      "lines": 46,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/QuarterTrendCollector.php",
+      "sha256": "d375e62332845c8c71f24d203b8d07fb595c8d3c7d17759dd18f2955e7b859ef",
+      "lines": 103,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/RestScheduleTrendCollector.php",
+      "sha256": "478fd3c69810cd46c759d2c908b7f8d5f1d1b178868fe0136260b86cdf58192e",
+      "lines": 65,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/ScoringPatternTrendCollector.php",
+      "sha256": "577c5498fcc29434811b48af834d3ea191d23eb2f76f7acbecf1957cc347b555",
+      "lines": 121,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/ScoringTrendCollector.php",
+      "sha256": "f1ec602d510f895cba825a7bd5ca5c492c5753642455d9fb0b0940d95b7e2cad",
+      "lines": 37,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/SituationalTrendCollector.php",
+      "sha256": "15fafa439a89aaf7f8fd892f020fdcead28ca03d282c46fa0a0dcb0cc990d385",
+      "lines": 63,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/StreakTrendCollector.php",
+      "sha256": "58705fa96717bdf788eb77ebebfddc5edf43b5005281fd1f91016dcb47db8b5e",
+      "lines": 79,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/TimeBasedTrendCollector.php",
+      "sha256": "f0c1394661259c540fa83cbb881465333dc1908c860b23b3e727b55f963e4abf",
+      "lines": 66,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/TotalsTrendCollector.php",
+      "sha256": "88a6355ba8d3e0e005727689b0aff1be53daa3016cc779475da78b19ae09e8ce",
+      "lines": 56,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    },
+    {
+      "path": "app/Actions/Trends/TrendCollector.php",
+      "sha256": "c14fdebdd4b2b3ac82e93a547759e8631a4a7c5483385b63214755a405b87816",
+      "lines": 431,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; source-only, no runtime/model calibration/whole route certification."
+    }
+  ],
+  "observations": [
+    "Coordinator selects final team games with season/type and before-game cutoff; filters missing resolved scores per collector, preloads forecast source, applies enabled collectors and message cap. Report sample_size remains fetched cohort, not every metric-specific complete observation count.",
+    "Base NFL period parser requires explicit four periods, does not renumber sparse NFL rows; non-NFL parser still defaults partial period fields and compacts indexed period objects. Partial period completeness and malformed provider fields outside NFL are source concerns, not demonstrated route bugs in this pass.",
+    "Model-spread/total and pregame-Elo categories describe forecast-relative records, not market ATS or calibrated probabilities. Streaks stop at absent forecast or pushes. Conference/division MLB fallback is configured alignment; historical alignment correctness not independently certified.",
+    "OffensiveEfficiency basketball points/assists null defaults and turnover positive-only filter can conflate missing with zero or exclude zero, while MLB runs/hits null defaults depress means. Assigned separate actual reproduction/repair; this source receipt does not claim a demonstrated runtime failure or fix.",
+    "FirstScore significance uses entire completed-score cohort despite its period-specific displayed denominator. Quarter/half/clutch/non-NFL sparse-period inference and missing metric samples remain further qualification candidates, no arbitrary threshold/math changes made.",
+    "Rest/time collectors derive date/time from stored values/configured timezones, not live schedules; rolling windows and same-day ordering are bounded by owning selection but tie ordering/independent historical correctness not certified."
+  ],
+  "changes": "None. Full-file source review only; no paid provider, jobs, fit, model setting or DB writes executed."
+}

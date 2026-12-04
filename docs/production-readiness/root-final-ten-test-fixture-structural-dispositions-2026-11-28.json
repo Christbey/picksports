@@ -1,0 +1,202 @@
+{
+  "whole_source_files": 11,
+  "fixture_artifacts": 10,
+  "scope": "Disjoint21 of147remaining;11PHP complete-source reads and10structured fixture reviews are distinct, not21manualreads. No runtime/tests/native/queue/model/provider executions.",
+  "artifacts": [
+    {
+      "path": "tests/Fixtures/cfb-board-delivery.json",
+      "sha256": "1c6c6310d4e3c93fb943cb1de678b9981f18cc83cc2003212fc98679c1841ff7",
+      "bytes": 7194,
+      "parsed_nodes": 183,
+      "types": {
+        "dict": 36,
+        "str": 61,
+        "list": 8,
+        "int": 36,
+        "bool": 11,
+        "float": 19,
+        "NoneType": 12
+      },
+      "source_consumer_bindings": {
+        "tests/frontend/compactBoardPresentation.test.mjs": "ab2784b641b7d4470fef6eb56bd255b7c4df79921049df7162ba903f246551e6",
+        "tests/Unit/CfbPredictionBoardPayloadTest.php": "c6674684000e1e2b39c14af010b23dc2e95451483586f56b72435b6912efbedb"
+      },
+      "review_depth": "bounded_complete_structural_parse_and_consumer_binding_not_manual_numeric_semantic_review",
+      "disposition": "Retain deterministic test-schema/parity/replay data; no live sports/scientific correctness/provider provenance or model approval inferred. Consumers and actual tests need separate evidence."
+    },
+    {
+      "path": "tests/Fixtures/cfb-efficiency-parity.json",
+      "sha256": "726a494b9d905a40cec02a3bf94a6c0a74af23968628d2bb5b665db463013824",
+      "bytes": 25315,
+      "parsed_nodes": 2281,
+      "types": {
+        "dict": 234,
+        "str": 499,
+        "int": 1309,
+        "bool": 1,
+        "float": 182,
+        "list": 55,
+        "NoneType": 1
+      },
+      "source_consumer_bindings": {
+        "tests/Feature/CFB/CfbPostgameExpectancyCommandTest.php": "14bc92ec5c5daa2829b49e14227d3f6f89e7623e8e101acf7cdaccddd070716a",
+        "tests/Unit/CFB/CfbScoringFeaturesTest.php": "ed63b2dd429f6acbd5a5a4dfdeaf05f8d8b4e0f3feca85fd30c961a3496ce46b"
+      },
+      "review_depth": "bounded_complete_structural_parse_and_consumer_binding_not_manual_numeric_semantic_review",
+      "disposition": "Retain deterministic test-schema/parity/replay data; no live sports/scientific correctness/provider provenance or model approval inferred. Consumers and actual tests need separate evidence."
+    },
+    {
+      "path": "tests/Fixtures/cfb-scoring-parity.json",
+      "sha256": "7298f7c474865b8afe2141b48f456b6e6723a61be57836165d0502a5cd14d79f",
+      "bytes": 20053,
+      "parsed_nodes": 2095,
+      "types": {
+        "dict": 213,
+        "int": 1286,
+        "bool": 1,
+        "str": 490,
+        "float": 50,
+        "list": 54,
+        "NoneType": 1
+      },
+      "source_consumer_bindings": {
+        "tests/Unit/CFB/CfbScoreDistributionTest.php": "72640e1ccb69191d4626a5b3f2758b44cec2079b27826e58c7dabae2bf66b5c4"
+      },
+      "review_depth": "bounded_complete_structural_parse_and_consumer_binding_not_manual_numeric_semantic_review",
+      "disposition": "Retain deterministic test-schema/parity/replay data; no live sports/scientific correctness/provider provenance or model approval inferred. Consumers and actual tests need separate evidence."
+    },
+    {
+      "path": "tests/Fixtures/cfb-scoring-synthetic.json",
+      "sha256": "afbfc1d3dbe489d16df36ca93d98abff7b3701ee9a6c3f7b8b4b23368128a111",
+      "bytes": 18139,
+      "parsed_nodes": 1569,
+      "types": {
+        "dict": 209,
+        "list": 28,
+        "int": 803,
+        "str": 485,
+        "NoneType": 1,
+        "float": 43
+      },
+      "source_consumer_bindings": {
+        "tests/Feature/CFB/CfbScoringArtifactClockBoundaryTest.php": "c7a8dcff6a1406aef17f3999f88adc4bbaaa6a8dc1acd9642051ad3681f04b04",
+        "tests/Feature/CFB/CfbTrainingProcessBoundaryTest.php": "6217d2cfc5c5f8c185809e491c199141067c80d0b1351a7e039938317ec8f788",
+        "tests/Feature/CFB/CfbScoringWorkflowTest.php": "9bf15f3fed65041431a3f4a53bfa6e01cdf133a672f89829592ef4b7d6b77c7f",
+        "tests/Unit/CFB/CfbScoreDistributionTest.php": "72640e1ccb69191d4626a5b3f2758b44cec2079b27826e58c7dabae2bf66b5c4",
+        "tests/Unit/CFB/CfbScoringFeaturesTest.php": "ed63b2dd429f6acbd5a5a4dfdeaf05f8d8b4e0f3feca85fd30c961a3496ce46b"
+      },
+      "review_depth": "bounded_complete_structural_parse_and_consumer_binding_not_manual_numeric_semantic_review",
+      "disposition": "Retain deterministic test-schema/parity/replay data; no live sports/scientific correctness/provider provenance or model approval inferred. Consumers and actual tests need separate evidence."
+    },
+    {
+      "path": "tests/Fixtures/mlb/feature-schema-python.json",
+      "sha256": "7d6a4102579f67f3ea9be1dde4ac176adfcf3208f84897de41b0b46eeb948170",
+      "bytes": 8366,
+      "parsed_nodes": 272,
+      "types": {
+        "dict": 71,
+        "float": 14,
+        "int": 14,
+        "list": 11,
+        "str": 99,
+        "bool": 63
+      },
+      "source_consumer_bindings": {
+        "tests/Unit/MlbTabularFeatureSchemaTest.php": "e1e3d0ca590109b04cac2f207129d738c2ca21f2eff22bef0eefc0add9e9b846"
+      },
+      "review_depth": "bounded_complete_structural_parse_and_consumer_binding_not_manual_numeric_semantic_review",
+      "disposition": "Retain deterministic test-schema/parity/replay data; no live sports/scientific correctness/provider provenance or model approval inferred. Consumers and actual tests need separate evidence."
+    },
+    {
+      "path": "tests/Fixtures/nfl-frozen-spread-replay-2026.json",
+      "sha256": "fef619ba97f0958e006150350245317c05d2608dc99240670a97a7544698d146",
+      "bytes": 4154,
+      "parsed_nodes": 142,
+      "types": {
+        "list": 1,
+        "dict": 39,
+        "float": 31,
+        "bool": 54,
+        "str": 10,
+        "int": 7
+      },
+      "source_consumer_bindings": {
+        "tests/Feature/NFL/NflFormulaCorrectionsTest.php": "efaf11ba87c8d80b50ea17a9839acad51fffeccd576d758ce81fa7adad62a7c5",
+        "tests/Feature/NFL/NflFrozenSpreadReplayTest.php": "97941115fbb81720de712ef3155aa4344a3f9e77755dbc39ff40676e7ac808f9"
+      },
+      "review_depth": "bounded_complete_structural_parse_and_consumer_binding_not_manual_numeric_semantic_review",
+      "disposition": "Retain deterministic test-schema/parity/replay data; no live sports/scientific correctness/provider provenance or model approval inferred. Consumers and actual tests need separate evidence."
+    },
+    {
+      "path": "tests/Fixtures/nfl-numeric-schema-cases.json",
+      "sha256": "0492b545993939a43377d6b38de2f0bacc2dbe9152ac8b1ec9d3bd57ea15cc26",
+      "bytes": 30035,
+      "parsed_nodes": 73,
+      "types": {
+        "list": 1,
+        "dict": 12,
+        "str": 48,
+        "bool": 12
+      },
+      "source_consumer_bindings": {
+        "tests/Feature/NFL/NflNumericFeatureSchemaTest.php": "ae438bba453cde57864802629bbfdcdf5b1dc41ca45d4b56bc0e0c123d92c9b7"
+      },
+      "review_depth": "bounded_complete_structural_parse_and_consumer_binding_not_manual_numeric_semantic_review",
+      "disposition": "Retain deterministic test-schema/parity/replay data; no live sports/scientific correctness/provider provenance or model approval inferred. Consumers and actual tests need separate evidence."
+    },
+    {
+      "path": "tests/Fixtures/nfl-prop-shadow-parity.json",
+      "sha256": "1305ae051b4dd03f93351ffe15e168591a2e60ee9ec233d2861662e96f366c4c",
+      "bytes": 46983,
+      "parsed_nodes": 3062,
+      "types": {
+        "dict": 539,
+        "list": 228,
+        "float": 651,
+        "NoneType": 1,
+        "int": 1406,
+        "str": 236,
+        "bool": 1
+      },
+      "source_consumer_bindings": {
+        "tests/Feature/NFL/NflPropShadowTest.php": "061a7533360d0288482eac5644406026a5735a9e8da71bdf963d34dc0b795826"
+      },
+      "review_depth": "bounded_complete_structural_parse_and_consumer_binding_not_manual_numeric_semantic_review",
+      "disposition": "Retain deterministic test-schema/parity/replay data; no live sports/scientific correctness/provider provenance or model approval inferred. Consumers and actual tests need separate evidence."
+    },
+    {
+      "path": "tests/Fixtures/nfl/team-history-contract.json",
+      "sha256": "497ca4f443ff258b69f98a61a5a160c44692f8343c1c86bcff03edb0064b0811",
+      "bytes": 5910,
+      "parsed_nodes": 179,
+      "types": {
+        "dict": 29,
+        "int": 78,
+        "float": 72
+      },
+      "source_consumer_bindings": {
+        "tests/Feature/NFL/NflTeamHistoryContractTest.php": "7409d6709020cd6d5f5101da44d08c8b948088bad26c8f93e6ce336486766f52"
+      },
+      "review_depth": "bounded_complete_structural_parse_and_consumer_binding_not_manual_numeric_semantic_review",
+      "disposition": "Retain deterministic test-schema/parity/replay data; no live sports/scientific correctness/provider provenance or model approval inferred. Consumers and actual tests need separate evidence."
+    },
+    {
+      "path": "tests/Fixtures/prediction-review-baselines.json",
+      "sha256": "0508b2d818eb7dc005fd5575cfb4f6ac014c1fc1dc30fe0255b2d5f69d603867",
+      "bytes": 1640,
+      "parsed_nodes": 78,
+      "types": {
+        "dict": 15,
+        "list": 1,
+        "str": 37,
+        "int": 15,
+        "float": 10
+      },
+      "source_consumer_bindings": {
+        "tests/Support/PredictionReviewFixtures.php": "165376d241452a9199fe1e19167ac81cbb10508be40bef4de116b6eda2e034ff"
+      },
+      "review_depth": "bounded_complete_structural_parse_and_consumer_binding_not_manual_numeric_semantic_review",
+      "disposition": "Retain deterministic test-schema/parity/replay data; no live sports/scientific correctness/provider provenance or model approval inferred. Consumers and actual tests need separate evidence."
+    }
+  ]
+}

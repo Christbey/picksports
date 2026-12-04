@@ -1,0 +1,887 @@
+{
+  "definition": "Favorite of 21+ points; latest stored odds snapshot available at canonical prediction time, before kickoff. Incomplete historical coverage.",
+  "rows": [
+    {
+      "week": 1,
+      "game": 26,
+      "team": "Miami Hurricanes",
+      "line": -24.5,
+      "projected": 5.6,
+      "actual": 39,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "away",
+        "away_score": 45,
+        "home_score": 6,
+        "home_margin": -39,
+        "total_points": 51
+      },
+      "quote_at": "2026-09-04T22:00:26.000000Z"
+    },
+    {
+      "week": 1,
+      "game": 27,
+      "team": "USC Trojans",
+      "line": -22.5,
+      "projected": 3.8,
+      "actual": 39,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 0,
+        "home_score": 39,
+        "home_margin": 39,
+        "total_points": 39
+      },
+      "quote_at": "2026-09-04T22:00:26.000000Z"
+    },
+    {
+      "week": 1,
+      "game": 33,
+      "team": "Nebraska Cornhuskers",
+      "line": -23.5,
+      "projected": -1.7,
+      "actual": 28,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 21,
+        "home_score": 49,
+        "home_margin": 28,
+        "total_points": 70
+      },
+      "quote_at": "2026-09-04T01:30:54.000000Z"
+    },
+    {
+      "week": 1,
+      "game": 35,
+      "team": "Army Black Knights",
+      "line": -37.5,
+      "projected": 5.4,
+      "actual": 56,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 3,
+        "home_score": 59,
+        "home_margin": 56,
+        "total_points": 62
+      },
+      "quote_at": "2026-09-04T22:00:27.000000Z"
+    },
+    {
+      "week": 1,
+      "game": 47,
+      "team": "Tennessee Volunteers",
+      "line": -48.5,
+      "projected": 7.6,
+      "actual": 47,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 9,
+        "home_score": 56,
+        "home_margin": 47,
+        "total_points": 65
+      },
+      "quote_at": "2026-09-04T22:00:29.000000Z"
+    },
+    {
+      "week": 1,
+      "game": 51,
+      "team": "Oregon Ducks",
+      "line": -24.5,
+      "projected": 11.2,
+      "actual": 7,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 27,
+        "home_score": 34,
+        "home_margin": 7,
+        "total_points": 61
+      },
+      "quote_at": "2026-09-04T22:00:28.000000Z"
+    },
+    {
+      "week": 1,
+      "game": 54,
+      "team": "Navy Midshipmen",
+      "line": -30.5,
+      "projected": 3.9,
+      "actual": 27,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 15,
+        "home_score": 42,
+        "home_margin": 27,
+        "total_points": 57
+      },
+      "quote_at": "2026-09-04T22:00:29.000000Z"
+    },
+    {
+      "week": 1,
+      "game": 96,
+      "team": "Washington Huskies",
+      "line": -23.5,
+      "projected": 8.6,
+      "actual": 14,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 10,
+        "home_score": 24,
+        "home_margin": 14,
+        "total_points": 34
+      },
+      "quote_at": "2026-09-05T19:56:05.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 100,
+      "team": "Miami Hurricanes",
+      "line": -56.5,
+      "projected": 9.7,
+      "actual": 70,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 7,
+        "home_score": 77,
+        "home_margin": 70,
+        "total_points": 84
+      },
+      "quote_at": "2026-09-09T17:00:31.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 101,
+      "team": "Louisville Cardinals",
+      "line": -36.5,
+      "projected": 4.3,
+      "actual": 46,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 13,
+        "home_score": 59,
+        "home_margin": 46,
+        "total_points": 72
+      },
+      "quote_at": "2026-09-10T17:00:21.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 102,
+      "team": "Virginia Cavaliers",
+      "line": -44.5,
+      "projected": 5.1,
+      "actual": 56,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 3,
+        "home_score": 59,
+        "home_margin": 56,
+        "total_points": 62
+      },
+      "quote_at": "2026-09-10T17:00:21.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 103,
+      "team": "NC State Wolfpack",
+      "line": -32.5,
+      "projected": -2.4,
+      "actual": 73,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 0,
+        "home_score": 73,
+        "home_margin": 73,
+        "total_points": 73
+      },
+      "quote_at": "2026-09-10T17:00:21.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 107,
+      "team": "New Mexico Lobos",
+      "line": -41.5,
+      "projected": 4.8,
+      "actual": 63,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 7,
+        "home_score": 70,
+        "home_margin": 63,
+        "total_points": 77
+      },
+      "quote_at": "2026-09-11T17:00:34.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 111,
+      "team": "Oregon Ducks",
+      "line": -23.5,
+      "projected": 15,
+      "actual": -8,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 31,
+        "home_score": 39,
+        "home_margin": 8,
+        "total_points": 70
+      },
+      "quote_at": "2026-09-11T17:00:28.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 112,
+      "team": "North Carolina Tar Heels",
+      "line": -35.5,
+      "projected": -0.4,
+      "actual": 32,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 3,
+        "home_score": 35,
+        "home_margin": 32,
+        "total_points": 38
+      },
+      "quote_at": "2026-09-11T17:00:27.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 115,
+      "team": "Indiana Hoosiers",
+      "line": -56.5,
+      "projected": 11.2,
+      "actual": 55,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 0,
+        "home_score": 55,
+        "home_margin": 55,
+        "total_points": 55
+      },
+      "quote_at": "2026-09-11T17:00:28.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 116,
+      "team": "Penn State Nittany Lions",
+      "line": -23.5,
+      "projected": 9.1,
+      "actual": 18,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "away",
+        "away_score": 27,
+        "home_score": 9,
+        "home_margin": -18,
+        "total_points": 36
+      },
+      "quote_at": "2026-09-11T17:00:28.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 120,
+      "team": "Georgia Bulldogs",
+      "line": -39.5,
+      "projected": 31.4,
+      "actual": 50,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 20,
+        "home_score": 70,
+        "home_margin": 50,
+        "total_points": 90
+      },
+      "quote_at": "2026-09-11T17:00:29.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 121,
+      "team": "West Virginia Mountaineers",
+      "line": -41.5,
+      "projected": 1.5,
+      "actual": 45,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 7,
+        "home_score": 52,
+        "home_margin": 45,
+        "total_points": 59
+      },
+      "quote_at": "2026-09-11T17:00:29.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 122,
+      "team": "Central Michigan Chippewas",
+      "line": -24.5,
+      "projected": -6.7,
+      "actual": 3,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 10,
+        "home_score": 13,
+        "home_margin": 3,
+        "total_points": 23
+      },
+      "quote_at": "2026-09-11T17:00:29.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 123,
+      "team": "Miami (OH) RedHawks",
+      "line": -30.5,
+      "projected": -4,
+      "actual": 38,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 7,
+        "home_score": 45,
+        "home_margin": 38,
+        "total_points": 52
+      },
+      "quote_at": "2026-09-11T17:00:29.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 127,
+      "team": "Colorado Buffaloes",
+      "line": -33.5,
+      "projected": -1.2,
+      "actual": 31,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 21,
+        "home_score": 52,
+        "home_margin": 31,
+        "total_points": 73
+      },
+      "quote_at": "2026-09-11T17:00:31.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 134,
+      "team": "Washington Huskies",
+      "line": -27.5,
+      "projected": 12.8,
+      "actual": 2,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 14,
+        "home_score": 16,
+        "home_margin": 2,
+        "total_points": 30
+      },
+      "quote_at": "2026-09-11T17:00:33.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 135,
+      "team": "Notre Dame Fighting Irish",
+      "line": -44.5,
+      "projected": 12.8,
+      "actual": 52,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 0,
+        "home_score": 52,
+        "home_margin": 52,
+        "total_points": 52
+      },
+      "quote_at": "2026-09-11T17:00:32.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 138,
+      "team": "Akron Zips",
+      "line": -27.5,
+      "projected": -7.2,
+      "actual": 35,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 10,
+        "home_score": 45,
+        "home_margin": 35,
+        "total_points": 55
+      },
+      "quote_at": "2026-09-11T17:00:30.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 139,
+      "team": "Toledo Rockets",
+      "line": -35.5,
+      "projected": 0.5,
+      "actual": 53,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 10,
+        "home_score": 63,
+        "home_margin": 53,
+        "total_points": 73
+      },
+      "quote_at": "2026-09-11T17:00:30.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 140,
+      "team": "UMass Minutemen",
+      "line": -23.5,
+      "projected": -4.2,
+      "actual": 27,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 10,
+        "home_score": 37,
+        "home_margin": 27,
+        "total_points": 47
+      },
+      "quote_at": "2026-09-10T17:00:26.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 141,
+      "team": "James Madison Dukes",
+      "line": -45.5,
+      "projected": 2,
+      "actual": 84,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 3,
+        "home_score": 87,
+        "home_margin": 84,
+        "total_points": 90
+      },
+      "quote_at": "2026-09-10T17:00:25.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 143,
+      "team": "SMU Mustangs",
+      "line": -25.5,
+      "projected": 5.6,
+      "actual": 46,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 10,
+        "home_score": 56,
+        "home_margin": 46,
+        "total_points": 66
+      },
+      "quote_at": "2026-09-09T17:00:35.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 144,
+      "team": "Wyoming Cowboys",
+      "line": -22.5,
+      "projected": -6,
+      "actual": 8,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 13,
+        "home_score": 21,
+        "home_margin": 8,
+        "total_points": 34
+      },
+      "quote_at": "2026-09-10T17:00:28.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 145,
+      "team": "Troy Trojans",
+      "line": -22.5,
+      "projected": 2,
+      "actual": 17,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 17,
+        "home_score": 34,
+        "home_margin": 17,
+        "total_points": 51
+      },
+      "quote_at": "2026-09-10T17:00:28.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 146,
+      "team": "Vanderbilt Commodores",
+      "line": -21,
+      "projected": -0.7,
+      "actual": 9,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 26,
+        "home_score": 35,
+        "home_margin": 9,
+        "total_points": 61
+      },
+      "quote_at": "2026-09-11T17:00:35.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 147,
+      "team": "Florida Gators",
+      "line": -49.5,
+      "projected": 10,
+      "actual": 49,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 3,
+        "home_score": 52,
+        "home_margin": 49,
+        "total_points": 55
+      },
+      "quote_at": "2026-09-10T17:00:29.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 151,
+      "team": "Liberty Flames",
+      "line": -27.5,
+      "projected": 1.7,
+      "actual": 1,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 23,
+        "home_score": 24,
+        "home_margin": 1,
+        "total_points": 47
+      },
+      "quote_at": "2026-09-11T17:00:28.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 152,
+      "team": "Western Michigan Broncos",
+      "line": -25.5,
+      "projected": 3.7,
+      "actual": 35,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 14,
+        "home_score": 49,
+        "home_margin": 35,
+        "total_points": 63
+      },
+      "quote_at": "2026-09-10T17:00:30.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 153,
+      "team": "South Carolina Gamecocks",
+      "line": -43.5,
+      "projected": 9.7,
+      "actual": 36,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 9,
+        "home_score": 45,
+        "home_margin": 36,
+        "total_points": 54
+      },
+      "quote_at": "2026-09-10T17:00:34.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 155,
+      "team": "Cincinnati Bearcats",
+      "line": -36.5,
+      "projected": 4.4,
+      "actual": 52,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 10,
+        "home_score": 62,
+        "home_margin": 52,
+        "total_points": 72
+      },
+      "quote_at": "2026-09-09T17:00:36.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 156,
+      "team": "Houston Cougars",
+      "line": -51.5,
+      "projected": 6.2,
+      "actual": 71,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 6,
+        "home_score": 77,
+        "home_margin": 71,
+        "total_points": 83
+      },
+      "quote_at": "2026-09-08T21:00:37.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 157,
+      "team": "Nebraska Cornhuskers",
+      "line": -30.5,
+      "projected": 13.4,
+      "actual": 49,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 7,
+        "home_score": 56,
+        "home_margin": 49,
+        "total_points": 63
+      },
+      "quote_at": "2026-09-11T17:00:36.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 162,
+      "team": "Arkansas State Red Wolves",
+      "line": -31.5,
+      "projected": 2,
+      "actual": 45,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 7,
+        "home_score": 52,
+        "home_margin": 45,
+        "total_points": 59
+      },
+      "quote_at": "2026-09-11T17:00:36.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 167,
+      "team": "Wisconsin Badgers",
+      "line": -38.5,
+      "projected": -3.3,
+      "actual": 27,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 9,
+        "home_score": 36,
+        "home_margin": 27,
+        "total_points": 45
+      },
+      "quote_at": "2026-09-10T17:00:35.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 170,
+      "team": "Texas Tech Red Raiders",
+      "line": -26.5,
+      "projected": 11.4,
+      "actual": 11,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "away",
+        "away_score": 35,
+        "home_score": 24,
+        "home_margin": -11,
+        "total_points": 59
+      },
+      "quote_at": "2026-09-11T17:00:42.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 174,
+      "team": "LSU Tigers",
+      "line": -35.5,
+      "projected": 12.5,
+      "actual": 31,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 14,
+        "home_score": 45,
+        "home_margin": 31,
+        "total_points": 59
+      },
+      "quote_at": "2026-09-10T17:00:37.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 175,
+      "team": "Coastal Carolina Chanticleers",
+      "line": -34.5,
+      "projected": 2,
+      "actual": 38,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 7,
+        "home_score": 45,
+        "home_margin": 38,
+        "total_points": 52
+      },
+      "quote_at": "2026-09-11T17:00:40.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 176,
+      "team": "Ole Miss Rebels",
+      "line": -45.5,
+      "projected": 14.1,
+      "actual": 32,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 9,
+        "home_score": 41,
+        "home_margin": 32,
+        "total_points": 50
+      },
+      "quote_at": "2026-09-11T17:00:43.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 177,
+      "team": "Baylor Bears",
+      "line": -37.5,
+      "projected": -1.7,
+      "actual": 41,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 3,
+        "home_score": 44,
+        "home_margin": 41,
+        "total_points": 47
+      },
+      "quote_at": "2026-09-11T17:00:43.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 178,
+      "team": "TCU Horned Frogs",
+      "line": -43.5,
+      "projected": 3.4,
+      "actual": 56,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 7,
+        "home_score": 63,
+        "home_margin": 56,
+        "total_points": 70
+      },
+      "quote_at": "2026-09-10T17:00:39.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 179,
+      "team": "UTEP Miners",
+      "line": -25.5,
+      "projected": -13.6,
+      "actual": 41,
+      "predicted_cover": false,
+      "covered": true,
+      "score": {
+        "winner": "home",
+        "away_score": 10,
+        "home_score": 51,
+        "home_margin": 41,
+        "total_points": 61
+      },
+      "quote_at": "2026-09-10T17:00:39.000000Z"
+    },
+    {
+      "week": 2,
+      "game": 184,
+      "team": "USC Trojans",
+      "line": -31.5,
+      "projected": 12.8,
+      "actual": 19,
+      "predicted_cover": false,
+      "covered": false,
+      "score": {
+        "winner": "home",
+        "away_score": 30,
+        "home_score": 49,
+        "home_margin": 19,
+        "total_points": 79
+      },
+      "quote_at": "2026-09-11T17:00:45.000000Z"
+    }
+  ]
+}

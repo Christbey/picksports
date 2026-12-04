@@ -1,0 +1,803 @@
+{
+  "status": "EXACT_SOURCE157_DELTA_INVENTORY_FINAL_REVIEW_PENDING",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/effect-contract-ready-binding.json",
+  "base_input_map_sha256": "98382c84c2a852b718b7767f11a756a95c0f3bc6fd4485e0e8bad56ab230170e",
+  "current_input_map_sha256": "34b8645678da835f70ecf632b7c84ca1442f397959cdcbe873360a69b3ce2d37",
+  "work": "/private/tmp/root-effect-contract-ready-5gyn19wa/work",
+  "paths": [
+    {
+      "path": ".github/workflows/tests.yml",
+      "base_sha256": "827744f25a83238f4b11ce292c6c7b4774fb99188ff7b4abfda43f09fea9a5eb",
+      "current_sha256": "769c379d59670e4979968cb68af7c6970d7e17f9d86928df7db79d540116fd11",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Actions/CFB/CalculateElo.php",
+      "base_sha256": "4032ec96a758d4e96e37425dbc87ce5671ddfcf5140ba670a6639be19a8abe99",
+      "current_sha256": "da6d1d4dfe7ceda7764d8d6597a2cbfc50e45a04b33ee87a23d1726536f9e242",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Actions/CFB/CalculateTeamMetrics.php",
+      "base_sha256": "726d106916670dbb2753cb7a48e606a87e109a4ae4c3997fd2a55817e1f9873d",
+      "current_sha256": "c16ba9a6cbd8cb884adc13d4b0ade6c31e78c38049142de8d1bb7f727e07857e",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Actions/CFB/GeneratePrediction.php",
+      "base_sha256": "fe03a2f5dcd710aab02e86a93c99d7c3233de14eb9b751b8c66a4570686dae08",
+      "current_sha256": "3b825945eaf38652a92971554990ba709e31cf73561c1e3105a9b003d76033ac",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Actions/ESPN/AbstractSyncGames.php",
+      "base_sha256": "750746f0667a6a56c4f69d0e0379723cb472fd55e2459f90fd343e790c1c1802",
+      "current_sha256": "1a699fc5f0ee3c00fbd333efc87f9d8ff879f1991fbe969716f78b41ca038228",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Actions/ESPN/AbstractSyncGamesFromSchedule.php",
+      "base_sha256": "cb95711cc4d487882eeb78d4424cd37ea6d202b4f56736d945172547c27bb257",
+      "current_sha256": "f18fbe990316bbf3431a9c4d037c5bef7ee5027bc94eeca212ace25af470e0e5",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Actions/ESPN/AbstractSyncGamesFromScoreboard.php",
+      "base_sha256": "7ccfc5fc77b57e3a0927c779a026341a109038e9e68a55ba53ca602ee21249b3",
+      "current_sha256": "c2a305049af668429490e1613317127625150181bd6158170f182e58949207f8",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/Concerns/CoordinatesCfbGameWrites.php",
+      "base_sha256": null,
+      "current_sha256": "3e4ece1d1151a4d3b92cf342ad503e80fa0ebcce5ccefb3c12f13c494f433b2f",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGameDetails.php",
+      "base_sha256": "a6762afac5f48ffebc5653efb8bfb915d25efa8aa775f9c9eccb8a90338410df",
+      "current_sha256": "75ca69d300c87ba491b8b6e43135f6e007399fccdf558e25cbacb649460fe104",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGameMetadata.php",
+      "base_sha256": "baef26a91c15156a684991f04f1cd5dcc9e586f3d988233cbe4251619bf0c7cb",
+      "current_sha256": "1ca80ce90e62ddcaaaf7887e8fc0f1d83e08143ed4fca1232abffbd1166697ce",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGames.php",
+      "base_sha256": "ee19328d3cd87ec1c2dec91aaab598427d42cd5f376626239a58e410979c6cee",
+      "current_sha256": "783e3aa0c762f2286b360b7da2080d65a60c50a7e45808d45fc31bc1732d972f",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGamesFromSchedule.php",
+      "base_sha256": "0e1fa7ade929aa525f1b79feebdb12be09fb34867906e6fef58010f38cec3041",
+      "current_sha256": "6e844992d9315e11ec1fa73c238f3a9fffe1dd1fd0e849303bfc32cda288c8a5",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGamesFromScoreboard.php",
+      "base_sha256": "302e2cbc632c3db547fa4ddde7552ea1a4a0f0c05599bc8c4fcdaafbacde6e3e",
+      "current_sha256": "9165f75cbeae84a8aa698093a627f6ac21e3c5a5a677c3f773277b9dcbd9ad7a",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Actions/ESPN/Concerns/CoordinatesProviderGameWrites.php",
+      "base_sha256": null,
+      "current_sha256": "24d50ef07c0420eed5353a45f57a2a51c5388a60ee84f98682528674b4eaa492",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Actions/Sports/Concerns/CalculatesTeamTrueEpaFromPlays.php",
+      "base_sha256": "96b773f763f2eea4cea5b2aab321d00417640860953f2b70362923026a561e40",
+      "current_sha256": "b01a30d709769a2b723dc54d583a2ddc11756c02dff831d017b58dca992e1fe3",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Concerns/FiltersTeamGames.php",
+      "base_sha256": "d9bb5fbd8389bf8bd1cd2e3223be3bfcaa10608ecd4d2b943887baa6a734966c",
+      "current_sha256": "fbfeeaf8d77c9dff9a4d4426a2c34bcfe6e2bee332c0200e1faddb4506d6739e",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Console/Commands/CFB/InspectFinalStartRecoveryCommand.php",
+      "base_sha256": null,
+      "current_sha256": "bf5f025da8c20dfb55a533456979e079c375bfdc1f77952ccf6fa179d3858ce0",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Console/Commands/CFB/RegisterCalculationReleaseCommand.php",
+      "base_sha256": "165c50287f3ddffff2f4d311459329fb94af8641ea4c0de8f7678789ed3057a1",
+      "current_sha256": "794881ab868580d1492d678d578e697bf57a0d38310de6b859f4d18cffdaa644",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbCurrentReleaseAuthority.php",
+      "base_sha256": null,
+      "current_sha256": "5cf5b4654ed5d9104eaed327e38199d29876ceb1b3559fa24b2fa0bd77dbf959",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbCurrentReleaseExpectation.php",
+      "base_sha256": null,
+      "current_sha256": "5158bb2de3f567f76922c5b4ff0e409aef2c92e3044ee073342ff6d160ff8e91",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloActiveContext.php",
+      "base_sha256": null,
+      "current_sha256": "538a61f22946d6497c9b369ed939bc41ad59dad6944d91a69f0a18051bb73b25",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloContextResolver.php",
+      "base_sha256": null,
+      "current_sha256": "a4a7b724763853d77ae93d08b70468017238266491545005871752b599bde455",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloExecutionProfile.php",
+      "base_sha256": null,
+      "current_sha256": "75d07ac953fd838dacba971c651959d497df64efb084ee50e8ddaf63bda2eb12",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloProfileRouter.php",
+      "base_sha256": null,
+      "current_sha256": "5aae09390e3c56cf84cdce8132ea5ef68dd844d6b213fb8c4ca06810645864da",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloReceipt.php",
+      "base_sha256": "491cb683eceb88481a7955fa774fcbc2aa6242d8700e6280856423ff4a1a2c2e",
+      "current_sha256": "f455622daf58e5a118ae42b706665c5de2105b803585be24e410e44f1bf8bf3f",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloReleaseClock.php",
+      "base_sha256": null,
+      "current_sha256": "507625da329f8425971563bec87c31f8bbcb540d8f351c219951e631be7b6e6b",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloReleaseReadStore.php",
+      "base_sha256": null,
+      "current_sha256": "c48871e0b8ca5ab1ba5a80f690922d31e793d3a62722f174f9862fb647b333e2",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloReleaseSelection.php",
+      "base_sha256": null,
+      "current_sha256": "62b01cef3437be08aa1b1492188d9544f5f0d4e82af8f05ee4bcfb2d9b596791",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloStartEvidence.php",
+      "base_sha256": null,
+      "current_sha256": "edc9ee623b6106aff0931b62914017c1ad8b29b43990d08a99e3e88463ca09a7",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartObservation.php",
+      "base_sha256": null,
+      "current_sha256": "b92d4f89615533f61f766dfb11ee7dab1fbdf52cf31f898d4d0302219a73caa3",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartPlanAdmission.php",
+      "base_sha256": null,
+      "current_sha256": "985c5b3ba8240304ef13755492a9ebe63470dae7854c885ed0739b3d31240ffb",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartRecoveryPlanFile.php",
+      "base_sha256": null,
+      "current_sha256": "5e277453d2047f6977927e284d06a85148eafd8cee02f71b7c8006aa95927f00",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartRecoveryPlanReader.php",
+      "base_sha256": null,
+      "current_sha256": "37df3c74cd4d1e69bd0d158134cca213d3141b60fd6cd961e2ad9395077a6339",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartRecoveryPlanner.php",
+      "base_sha256": null,
+      "current_sha256": "379ce042080c164ba39dd02e7ffda32f492df1d22e00c0ae9896c913eae54625",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbGameProducerCoordinator.php",
+      "base_sha256": null,
+      "current_sha256": "da018989c7638c981b9a1317de624320a1225df7b90875b804f5c6d7c45a8c8d",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbMetricSourceReads.php",
+      "base_sha256": null,
+      "current_sha256": "e396ab50e7e555f98f91837ac0c11e61d9479013032fb536255a0c480e3c38c1",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbProducerClockReconciliation.php",
+      "base_sha256": null,
+      "current_sha256": "e3cd06bcdc791dafa5d37cf9c9ac78e0142bb82bed55b90a43a1aef7733e6b88",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Elo/EloRebuildService.php",
+      "base_sha256": "a33c321c001655996a03331afadd2b40ba381533eb4259daf03177e2f65b8614",
+      "current_sha256": "84d4e645e3b2f34cbda97c7e7e77f09a54cc46a6c02d3ca67247ab3d15c58dff",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/PlayerAvailabilityImpactService.php",
+      "base_sha256": "ef98636ac9bb9f072fc648b2547bb1c3c251f4568c461299ae3f9b1ff08af367",
+      "current_sha256": "47700c8a0bfabd49ec420dc366404d1855cdc12ef261cf5e57ec127a7df4035f",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbCalculationReleaseRegistrar.php",
+      "base_sha256": "a79f186ef6ac69f764be2cdd0fb07b0ef821e54b0a33c107ce960577e1cf7fae",
+      "current_sha256": "0f48bd85b9caa5495ffdcd5210b8d97e5db196f4c62ff212acb1783523002b95",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbEloInputCapture.php",
+      "base_sha256": "cf4810533a3915fd58d38031d5ff6e0c07a36657e388d0b40efe24202cdf7f14",
+      "current_sha256": "981e2175924dc70a92fd813fb165d088acd340badbdfd89624eda3047f6c7f10",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbFrozenBaselineComparison.php",
+      "base_sha256": "19753a3a5fa37ca3ddad03fc9ed83753459d68ed1721a11f315aab8c3f57f1d2",
+      "current_sha256": "7e7fc52f7ea09e929e6284bab17f068007b78a90634c140404535bfaa69b1b08",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbInputSnapshotBuilder.php",
+      "base_sha256": "ea012b5a169868ce64a70bd4fd0bf75f66828071fadb6c55e2bd7e27dd670521",
+      "current_sha256": "d4d54842f77c2ef7f49707cc8be7f97f297b8aca01b54ba506aee545c5361940",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbPointInTimeElo.php",
+      "base_sha256": "87b11ed1d1777c194a45cdd52fb928c686ecd4a6a3ea7db71b549ba89ee95d5f",
+      "current_sha256": "d1eb11dace05e03a1b583638c2c8ff224faafef42f498f0e8b340d7555706a21",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbProspectiveCalculationReleaseDefinition.php",
+      "base_sha256": null,
+      "current_sha256": "81b2ca25d7cc1536a6ccd772fcc94d7635776e6f5e76d7b21d91372429db63de",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbReleaseApprovalPolicy.php",
+      "base_sha256": null,
+      "current_sha256": "422ba05ffef822f9a22207fbc917d77fbb9a48e6fb1c53c3baf3ed69ff52c3fc",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/Predictions/CalculationReleaseManager.php",
+      "base_sha256": "20c58ee1b12c8e4e12a88d0542cdb86e681836e2f079978911971ac03753d22c",
+      "current_sha256": "306797b7770b9d7d167b4748962fd4da6299c57160772e7b9300e6ba7d0672a4",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/Predictions/CanonicalRulesReleaseRegistrar.php",
+      "base_sha256": "8fae473b008eccbc068ee0348f71dfeb04e1db68d8bb022d296c4a50103fd784",
+      "current_sha256": "5ce714db621625d9027d0edf3de947d7c5a903f419de0d37fec546b5eab05465",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "app/Services/Predictions/PredictionPublisher.php",
+      "base_sha256": "38889380bc477e13b7c6acaff15d34312e4c0ed202896d139470d96946200f5a",
+      "current_sha256": "92b665fd07debd4e3f596c78ce79ff934d319a8bef6ec358649ac4da7124132d",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "publication"
+    },
+    {
+      "path": "app/Services/Predictions/PublicationEffectDelivery.php",
+      "base_sha256": "563ba548bca72bc1572555a4387fe0f2f4bd66bacaaf817f1125d0c22cdba90d",
+      "current_sha256": "3c027555eb6c6d7f524565bf5fed30c09b113248abcd273bd1328751d891b827",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "publication"
+    },
+    {
+      "path": "app/Services/Sports/Elo/EloWriteTargetIdentity.php",
+      "base_sha256": "324b824f66a66d780bd48423df3518300dcd51f6d4e61b90ac2e7227ccb4d25b",
+      "current_sha256": "7d049d92b1428ca78a5d9670fa6cde6ff0c107ee04c891a00e6336a6bdec4bb6",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "docs/contracts/publication-effects.md",
+      "base_sha256": "c9cacb12075d3274e59bbabc772d7bc6cb647a9f6ff2df25bc57f0f2f451fe01",
+      "current_sha256": "a3af6fc1867a64dc40b31c9040c0ee025ff0c3f784c310cb846583cb3ce5d941",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "publication"
+    },
+    {
+      "path": "docs/model-lifecycle.md",
+      "base_sha256": "265e06e4d67398a012907ae5741d935170d7c327512a953274c7a40fb0e09eeb",
+      "current_sha256": "7f157d86b49daf60b37fccf91e9070486afefb218cc93d8b50f0f6a689ea43bf",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "publication"
+    },
+    {
+      "path": "docs/operations/cfb-pregame-pipeline.md",
+      "base_sha256": "5226296eac717f8206dacd9f2bd7bdaa8b46d32babd85d1373f418e226429a82",
+      "current_sha256": "15d520322301f8dcbb9ee1d52aabe0b584e3df681fee08a4a05148e34316ed9b",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "phpunit.mysql.xml",
+      "base_sha256": "67569662e44cc2ae884a2b8b5897abd73daba8ff7ff34757e1369931737a36b6",
+      "current_sha256": "7fa5de34c575114833dd5138e2db772107b143a9ab4ccf8e46d5e3b140472c10",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Feature/DashboardBoardSelectionTest.php",
+      "base_sha256": "2181975d24d07bd0d3c06a44e8bb1cf8aaee940eb58e2ff64668241a66b5883c",
+      "current_sha256": "1ad098a5bf1a78ce0ba3daa0d52ec8fb7c7a8bac40e3836f50e0b018f6852e69",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Feature/Predictions/PublicationEffectDeliveryTest.php",
+      "base_sha256": "5c4a72743cecb89c5ef35d65e34b8885218af0dd1c535d8abd51d426deec7180",
+      "current_sha256": "e2bb659229e1987d29ed224909ffc16fab3e211837adf7abf51c211ba9845942",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "publication"
+    },
+    {
+      "path": "tests/Fixtures/cfb_prospective_producer.php",
+      "base_sha256": null,
+      "current_sha256": "3c65318bb0d5388109108852efb413a43bae5bb5c0154c2ffed916bd3fcbc815",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/MySql/CfbCurrentReleaseNativeBoundaryTest.php",
+      "base_sha256": null,
+      "current_sha256": "36cef2237f18e65ac990d1b06b885eeb6216e64b913a1d87143de962aab06bd3",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/MySql/PublicationSnapshotConcurrencyTest.php",
+      "base_sha256": "bc4434238f9f79b5af3b7536e1d10ebfe80ececf5096e2d0cffbc56530a12452",
+      "current_sha256": "db10b67a75b4bc5efdbecca85c4160b4789d37fc015a4b4afe391e0c47b8d001",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "publication"
+    },
+    {
+      "path": "tests/Integration/SQLite/CanonicalReleaseBindingRegistrationTest.php",
+      "base_sha256": null,
+      "current_sha256": "cf9ffa99d66ebc26ff44af4a1a045f05704290c00f77edd071a622d1dd7cb49e",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbAuthorizedProfileWritersTest.php",
+      "base_sha256": null,
+      "current_sha256": "f4c4b9f4a456c4ab8b48cdbe4f95807c539bb09a8b65bd895bc2759a8fa490fa",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbCurrentReleaseAuthorityTest.php",
+      "base_sha256": null,
+      "current_sha256": "b35e16eabd98141a8e0054ea1eda75ddc937b19100cb973f25e4763ea209d656",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbCurrentReleaseUtcBoundaryTest.php",
+      "base_sha256": null,
+      "current_sha256": "aa000bcdf614f555eda1427c5d2dedb0a0fb74bd77fd0f420e6ff5327f977585",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbDefaultReleaseWritersTest.php",
+      "base_sha256": null,
+      "current_sha256": "0c3a4c3f2e522e2b5cabfbafc56d1a4e379f69b284066ef71629eb8dbbd14112",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbDetailsReceiptProducerTest.php",
+      "base_sha256": null,
+      "current_sha256": "f7d450021e78ee869017b8b1ef8fb5a41d1c2addde99d1913bcb675759d8acab",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbEloAncestorClockBoundaryTest.php",
+      "base_sha256": "b0dd61455be27df23e4794c71b053fd60d27fcdea25441d4223e0317ae70ea1e",
+      "current_sha256": "a9043a26fd41302e601a38eb38a079f4fe1e8f22d14c1e61b0f0f2b164221b5c",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbEloContextResolverTest.php",
+      "base_sha256": null,
+      "current_sha256": "4e2d9647140b860597cc0de0edad91543fd36aafc0f5041fa9b9a66ab0cd5642",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbEloOwnedCaptureBoundaryTest.php",
+      "base_sha256": "ec3d274a8d9b3988691e1f2f40267027d456d2ff558219c36a86f6c76db81e7b",
+      "current_sha256": "c6e8398c2fd6c575dd410ce5a36c554d3b0bfe55d5fd7479e12857572a325736",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbFinalStartRecoveryPlannerTest.php",
+      "base_sha256": null,
+      "current_sha256": "8800c25d82d05ff6b08ac7d7536341a73a21eaaeb5ba103b3d8484517b7f7ca2",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbLegacyReleaseBarrierTest.php",
+      "base_sha256": null,
+      "current_sha256": "74b286551890941f66750335cafd3dde80b2f825f52f103104e7115d90346ea1",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbMetricProspectiveCapacityTest.php",
+      "base_sha256": null,
+      "current_sha256": "7d4a9976a9a7061fa44351b148ae909f1d5b01ac67cb1ada0368dd746fd82b8f",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbMetricSourceCapacityTest.php",
+      "base_sha256": null,
+      "current_sha256": "d4e2853bd88bce3d56e99e2fbd256a2f6a9ec4f90b7556f3379d00f69e493cee",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbMetricWriterAuthorityTest.php",
+      "base_sha256": null,
+      "current_sha256": "30c38b9ac54ac3374ecb5a6be1c107b2ebd0d549f560525d713c20dd1e91c14c",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProducerExistingFinalGuardsTest.php",
+      "base_sha256": null,
+      "current_sha256": "1d73b8293b17bd60e1890a016683503bf40d1351af7c7a90e493cca1b65e31ea",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProfileCaptureRoutingTest.php",
+      "base_sha256": null,
+      "current_sha256": "54f46c8eaf13aff44b07ce0b9395939c24218fb188794ba3455ee0696eb7058f",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProfileDefaultConservationTest.php",
+      "base_sha256": null,
+      "current_sha256": "569fd27a3f60a6726d426765c2adfd9b0a5d0b09146c45b7243f61e008c61c7d",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProfileLegacyPreviewTest.php",
+      "base_sha256": null,
+      "current_sha256": "28ecdb9b1ab04d97b8bd7c6aa76bf2805d0b1296dd3d159a4341078dc74e5445",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProfilePointInTimeEloTest.php",
+      "base_sha256": null,
+      "current_sha256": "4a39b1151e9268fee0e36a609687f6bfc956b1b37bce365334b87c7a5a455f9a",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProfileSnapshotRoutingTest.php",
+      "base_sha256": null,
+      "current_sha256": "6a78bd09c8553791c9039acefe94a6f6cacd8b04f0cc8291524991803faef019",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProspectiveConsumerRoutingTest.php",
+      "base_sha256": null,
+      "current_sha256": "87f0de77f11a8a8e9a246f9edfc3144d0bbd000482bf99d05b30b5fc779ac73b",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProspectiveMetricsVersionTest.php",
+      "base_sha256": null,
+      "current_sha256": "d2e85a4eaae5f27d353380003364606c0194985e891d569f2453214b7a5a259d",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProspectiveRegistrationTest.php",
+      "base_sha256": null,
+      "current_sha256": "cbd41ca38b8b103142d56af4ba4ea443315706a4d6cdbeb1e4cf35eebe0c881b",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProspectiveReleaseApprovalTest.php",
+      "base_sha256": null,
+      "current_sha256": "3d5384f30e46db0c11d94c623a6fe90596a62d18de31338302cf3f363e10ebad",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProviderWriteCoordinationTest.php",
+      "base_sha256": null,
+      "current_sha256": "bfa1abba0d1fe03e8822fcb52a7615d53645d37c9f16d15fbd71ac3ebde4e9b2",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbRecoveryReleaseAuthorityTest.php",
+      "base_sha256": null,
+      "current_sha256": "30719cd454496ce04a85f0f4187cc1f0408ee0d15cbe40ed732127481f6ff89f",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbRecoverySnapshotCompatibilityTest.php",
+      "base_sha256": null,
+      "current_sha256": "7d364971165e83e138888c2a02ecd8c6b9f9a10e643c024a9030e7ace06c07f1",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbReleaseReadStoreTest.php",
+      "base_sha256": null,
+      "current_sha256": "3b7392c6b4713ffa7707ed070b866b8277cd9bba318099c8c7c60ee05c7688bf",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Integration/SQLite/EloOwnedTargetIdentityTest.php",
+      "base_sha256": null,
+      "current_sha256": "9b3389485882ab7c46315be50955c373d60c2370760bff47086438769b90d690",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Pest.php",
+      "base_sha256": "94ddc83129bb80efa3db5027178230ee4b54a4f2bca8125f271d62042c32e71d",
+      "current_sha256": "da8025fc2ce01f95794a4437b3eb90e2010504455ec85a04bf31baf26e62b4d6",
+      "kind": "modified",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbCurrentReleaseExpectationTest.php",
+      "base_sha256": null,
+      "current_sha256": "a5476f5c0a9d7645fda63fba998535f6caa3b6cd8a07529806e7fe3d09d30774",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbEloExecutionProfileTest.php",
+      "base_sha256": null,
+      "current_sha256": "1513877a16a2477a6bec9acf3c95b6077544dc5cec93cbd10adb627982198b08",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbFinalStartObservationTest.php",
+      "base_sha256": null,
+      "current_sha256": "dd034a2c80e853ec0f4fdcf8966c9d30b9d57a8ae15c66b57169f7602cdba321",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbFinalStartRecoveryPlanFileTest.php",
+      "base_sha256": null,
+      "current_sha256": "c267691e4d00e5be35566b5d03dbf5baf9453831f532058cf2575ee8149b5753",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbProducerClockReconciliationTest.php",
+      "base_sha256": null,
+      "current_sha256": "31346d771d76a6b310c4177981460ad6874ea307e7e4bc1bcc5d4d5fc8d3d08f",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbProfileFrozenComparisonTest.php",
+      "base_sha256": null,
+      "current_sha256": "d76c2a505269a64a5d8ae9feaaeb5f2824b5ec6b7c76f956453a194fd5a5c59b",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbRecoveryReleaseVersionTest.php",
+      "base_sha256": null,
+      "current_sha256": "6c4f4c2d13e838ea33d25c81f57357ff3e66495b5aa13b111b256ec6dba10620",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbStartEvidenceAndPlanAdmissionTest.php",
+      "base_sha256": null,
+      "current_sha256": "295f9b1327282dd5399b264e696066b03b990ce37a9a0fdfde9fda7c95796a44",
+      "kind": "new",
+      "review_status": "PENDING_FINAL_PATH_REVIEW_NOT_GRANTED_BY_HASH",
+      "area": "cfb_composition_or_fixture_integration"
+    }
+  ],
+  "counts": {
+    "new": 60,
+    "modified": 38,
+    "removed": 0
+  },
+  "limits": [
+    "Inventories exact byte changes, not approval or semantic review.",
+    "Scope receipts remain separately bound to tested source epochs.",
+    "No adoption or production mutation."
+  ]
+}

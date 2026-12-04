@@ -1,0 +1,14 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/accepted-private-candidate-20261127T125832Z.tar.gz",
+  "archive_sha256": "8d9e5082a86c82095802ca5d123652c181aaa96f0b9fa83391f665fcc156680e",
+  "archive_bytes": 49793442,
+  "source_files": 6575,
+  "entries": 6851,
+  "archive_readback_verified": true,
+  "source_unchanged_during_archive": true,
+  "manifest_sha256": "f79d9b7f935766c4686d8cc5005d283c1f98222d11dcfb1d5060ec84f4382286",
+  "scope": "Durable local private integrated source/evidence backup. Includes later3blankline repairs and narrow local-backup ignore; not a clean release commit or production-ready certificate.",
+  "local_only": true,
+  "ignored_in_source_control": true,
+  "first_attempt_note": "Initial readback used hashlib.file_digest unavailable in system Python. Owned incomplete archive removed; bounded streaming hash substituted. This receipt is from successful complete readback."
+}

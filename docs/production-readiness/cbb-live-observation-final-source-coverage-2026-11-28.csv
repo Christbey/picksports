@@ -1,0 +1,3 @@
+path,sha256,status,depth,notes
+app/Actions/CBB/UpdateLivePrediction.php,b131a763c9e12ec470f61e2f010a188ac962595f50931dc37d8faafa8fb6c4fb,reviewed,complete_file_source_review,Owned proposed postimage only; whole before action plus exact local admission delta and full formatted permanent test. Not adopted/no whole-dependency credit.
+tests/Feature/CBB/CbbLiveObservationBoundaryTest.php,f7636d4ce72bb86a13e9876070efb20abf1b696f5352856aac92a1dd49cca853,reviewed,complete_file_source_review,Owned proposed postimage only; whole before action plus exact local admission delta and full formatted permanent test. Not adopted/no whole-dependency credit.

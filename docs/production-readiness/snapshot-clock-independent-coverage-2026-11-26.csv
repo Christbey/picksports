@@ -1,0 +1,7 @@
+path,sha256,status,scope
+app/Services/Predictions/SnapshotProvenanceResolver.php,052658e381fbd274290f78a468fe1873dd4c96e8ea6b6566e9213406eec4fc72,reviewed,full-file source review; independent execution not performed
+app/Support/Sports/GameDateTimePresenter.php,4e590ff9040a0ebccaf573a0f33345e4d9af03d21da393ea42c9af0f16cfe5ee,reviewed,full-file source review; independent execution not performed
+app/Services/Sports/SportEventIdentitySynchronizer.php,6a38185cbcc6f377975cc044cef1bd29d877fa630f6dd57803e1d672291f1b1c,reviewed,full-file source review; independent execution not performed
+app/Services/Sports/SportEventIdentityBackfill.php,52d307d09a2f6b040e91c30d40f921674425361950a2529b723d011e01883e59,reviewed,full-file source review; independent execution not performed
+tests/Feature/Predictions/SnapshotStoredClockIntegrityTest.php,84dcbec79b88eaaaeef2a277151ae302ee695f4b09d656554f03a7f0952f1a4c,reviewed,full-file source review; independent execution not performed
+app/Console/Commands/Sports/BackfillSportEventIdentitiesCommand.php,180ad2ebe5c97a46cdf182318195bb456935117c005ba6c88dee2ccd74fbf179,reviewed,full-file source review; independent execution not performed

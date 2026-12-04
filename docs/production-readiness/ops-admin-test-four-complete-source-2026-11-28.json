@@ -1,0 +1,43 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY",
+  "files": [
+    {
+      "path": "tests/Feature/Admin/PlayerPropCardExportControllerTest.php",
+      "sha256": "5666c49c37b3ad0a82a700d5742847e0878f930a9024ab7e2eaad147f1382f26",
+      "lines": 21,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Admin positive Inertia render and recommendation payload; no negative authorization or export/provider guarantee."
+    },
+    {
+      "path": "tests/Feature/Admin/UserOverviewControllerTest.php",
+      "sha256": "fe6053481854fd6b4abeafcddfb86fd96f200dd510b404dfde1c11ee2fbefab0",
+      "lines": 154,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Admin metrics/filter/activity and heartbeat HTTP controls; raw javascript page_url remains a string, no browser href safety proof."
+    },
+    {
+      "path": "tests/Feature/Admin/MlbModelMonitoringControllerTest.php",
+      "sha256": "84600914c1c2a27b26024dedd46f4b7d1dba967bdbbb5010ed089c765a4885cc",
+      "lines": 410,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Synthetic recorder/snapshot/artifact and decisions feed monitoring metrics plus guest/nonadmin denial; fake paths/hashes are not model-materialization or production provenance proof."
+    },
+    {
+      "path": "tests/Feature/Admin/TierLifecycleIntegrityTest.php",
+      "sha256": "a2f4e8e28e2eb052c097a2e09e522f323fc4fb2670e966a274ca120f1cfd8b04",
+      "lines": 156,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Actual HTTP tier identity/reserved/collision/retention and later permission SQL exception rollback controls; cloned dispatcher restored in finally; no provider/billing calls."
+    }
+  ],
+  "csv_sha256": "e891f7c2b9a59d5e8a28912fe70d35f2544feee0272bcf7df0d65c8534c70e94",
+  "limits": [
+    "Whole test source read; no test execution or new runtime defect established.",
+    "No transitive consumer, native-engine, production, model-validation or browser certificate.",
+    "Root owns disjoint Architecture/Unit/Fixtures queue; those paths excluded from this receipt."
+  ]
+}

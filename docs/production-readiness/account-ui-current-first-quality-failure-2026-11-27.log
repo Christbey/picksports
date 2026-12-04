@@ -1,0 +1,20 @@
+
+> quality:check
+> npm run format:check && npm run lint:check && npm run typecheck
+
+
+> format:check
+> prettier --check resources/
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> lint:check
+> eslint .
+
+
+/private/tmp/frontend-account-ui-accepted-uc09fsev/work/tests/frontend/profilePasskeyListState.test.mjs
+  7:40  error  'h' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (1 error, 0 warnings)
+

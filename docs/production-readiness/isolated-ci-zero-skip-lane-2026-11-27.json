@@ -1,0 +1,365 @@
+{
+  "root": "/private/tmp/ci-isolated-lane-6bwbkfck",
+  "base": "/private/tmp/picksports-merged-full-vh0pur1q",
+  "base_manifest_sha256": "0c173855e0ae8f2e09e23398fe8593a38aac52c1e94020f58e8c479a385943da",
+  "scope": "Six test/CI-infrastructure files only; no application code, scientific defaults, approvals or production change",
+  "changes": [
+    {
+      "path": ".github/workflows/tests.yml",
+      "source": "/private/tmp/ci-isolated-lane-6bwbkfck/.github/workflows/tests.yml",
+      "expected_preimage_sha256": "28f2327fcf0122830c1bf5fff665df05bb42276d4cc0465669412b4f85d314cd",
+      "sha256": "42f524bd9ee636cd4881f07a3b0809b83ccb57fa08fbd88433f16f8479c9976e"
+    },
+    {
+      "path": "scripts/php-ci-bootstrap.php",
+      "source": "/private/tmp/ci-isolated-lane-6bwbkfck/scripts/php-ci-bootstrap.php",
+      "expected_preimage_sha256": "6ab7453f651521b666c2d7e4964666422724f0269f430cb0bbeebb57bf1b747a",
+      "sha256": "e77384a7462ac605b02788f6594515b00409b24604f3a252cb7db24651f05c4b"
+    },
+    {
+      "path": "scripts/prepare_nfl_ci_interop.py",
+      "source": "/private/tmp/ci-isolated-lane-6bwbkfck/scripts/prepare_nfl_ci_interop.py",
+      "expected_preimage_sha256": null,
+      "sha256": "e16fc669ffb4bce8f93b13bbd1d9ba377a9922af23c6c95f7443034e5fc142ed"
+    },
+    {
+      "path": "scripts/test_prepare_nfl_ci_interop.py",
+      "source": "/private/tmp/ci-isolated-lane-6bwbkfck/scripts/test_prepare_nfl_ci_interop.py",
+      "expected_preimage_sha256": null,
+      "sha256": "a9fe9d14f2752e2b6ba24e2a8d8cefd57ba250734d398f0c6ad265a84546b18e"
+    },
+    {
+      "path": "tests/Feature/CFB/CfbSignalArtifactRecoveryTest.php",
+      "source": "/private/tmp/ci-isolated-lane-6bwbkfck/tests/Feature/CFB/CfbSignalArtifactRecoveryTest.php",
+      "expected_preimage_sha256": "76400414a2592e9be3b0584c9f81fb86073b4716186d511421d6c0641585a4c3",
+      "sha256": "54d36fe5f3effd525761a2c16def1c2a4e0f1cfd0cce40fd44818346fc429570"
+    },
+    {
+      "path": "tests/Feature/NFL/NflNumericBundleTest.php",
+      "source": "/private/tmp/ci-isolated-lane-6bwbkfck/tests/Feature/NFL/NflNumericBundleTest.php",
+      "expected_preimage_sha256": "7caa13bf9f2605641ff3a98540e74021b6403a5ebe4bc07028e401e769d291b1",
+      "sha256": "39c0abfb7b5ea366c80208fc81b5903e2a8f76fd648cbd91d8f6a2c48b452c55"
+    }
+  ],
+  "proof": {
+    "python_structure": "6/6 pure stdlib tests; no scientific imports",
+    "actual_retained_reuse_lane": "4/38PASS3.90s128M, real Python CLI+registered inference, no fit",
+    "actual_tiny_fixture_lane": "ONE actual existing-pipeline tiny synthetic training invocation, seed20260726/112rows/8trees/tuning+explanations disabled; genuine numeric load; lane4/38PASS3.64s128M",
+    "final_two_complete_files": "33/140PASS4.84s128M, zero skipped, all6 CFB memory variants preserved and both actual NFL interoperability cases",
+    "five_plans": {
+      "full": 9434,
+      "planned_counts": [
+        2068,
+        2343,
+        2205,
+        2814,
+        4
+      ],
+      "exact_disjoint_union": true,
+      "isolated_ids": [
+        "P\\Tests\\Feature\\CFB\\CfbSignalArtifactRecoveryTest::__pest_evaluable_isolated_lower_caller_signal_training_preserves_memory_on_success_and_failure#(false)",
+        "P\\Tests\\Feature\\CFB\\CfbSignalArtifactRecoveryTest::__pest_evaluable_isolated_lower_caller_signal_training_preserves_memory_on_success_and_failure#(true)",
+        "P\\Tests\\Feature\\NFL\\NflNumericBundleTest::__pest_evaluable_it_extracts_an_exact_numeric_inner_run_and_executes_the_real_NFL_Python_CLI",
+        "P\\Tests\\Feature\\NFL\\NflNumericBundleTest::__pest_evaluable_it_registers_a_numeric_archive_with_bounded_storage_and_runs_the_real_registered_inference_entry"
+      ],
+      "commands": [
+        {
+          "path": "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/full.xml",
+          "exit": 0,
+          "seconds": 0.8068845
+        },
+        {
+          "path": "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/planned-1.xml",
+          "exit": 0,
+          "seconds": 3.8201858750000004
+        },
+        {
+          "path": "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/planned-2.xml",
+          "exit": 0,
+          "seconds": 3.885752667000001
+        },
+        {
+          "path": "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/planned-3.xml",
+          "exit": 0,
+          "seconds": 3.890191625
+        },
+        {
+          "path": "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/planned-4.xml",
+          "exit": 0,
+          "seconds": 3.873551667000001
+        },
+        {
+          "path": "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/planned-5.xml",
+          "exit": 0,
+          "seconds": 0.11500816699999916
+        }
+      ],
+      "scope": "Declaration-only five-plan accounting plus actual lane5 strict zero-skip; four main body runs not executed"
+    },
+    "strict_verifier_unchanged": true,
+    "actual_lane_strict_verification": "Both4/38 event/JUnit sets accepted by unchanged strict verifier against exact isolated four-ID plan",
+    "actual_shard_bootstrap": "Tiny real --shard1/1 beforeexit2: internal --list-tests child created parent log. Narrow explicit discovery-only no-log guard then actual1/1PASS0.12s; event log contains exactly one execution.",
+    "aggregate_pipeline": {
+      "scope": "Pure local bash -e synthetic pipelines; no hosted wrapper or application execution claim",
+      "prior_manifest_sha256": "aba7a54c1c67ef4115fd4bc8dae7cda638d640c2ba2449f72b6fa7f0ebd4141c",
+      "workflow_sha256": "42f524bd9ee636cd4881f07a3b0809b83ccb57fa08fbd88433f16f8479c9976e",
+      "results": [
+        {
+          "name": "before",
+          "script": "false | tee /private/tmp/ops-ci-fifth-lane-proof/before-pipeline-output.log\ntest success = success\ntest success = success\n",
+          "exit_code": 0,
+          "expected": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "name": "after-negative",
+          "script": "set -o pipefail\nfalse | tee /private/tmp/ops-ci-fifth-lane-proof/after-negative-pipeline-output.log\ntest success = success\ntest success = success\n",
+          "exit_code": 1,
+          "expected": 1,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "name": "after-positive",
+          "script": "set -o pipefail\ntrue | tee /private/tmp/ops-ci-fifth-lane-proof/after-positive-pipeline-output.log\ntest success = success\ntest success = success\n",
+          "exit_code": 0,
+          "expected": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "php_proofs": "Existing PHP and five-plan proofs predate only the explicit shell/pipefail workflow amendment; no PHP rerun",
+      "evidence_sha256": "507c9b4ec08f8ffbec90d31eb347b8aab1df4858f67915ac59b99bed9ecc66bc"
+    }
+  },
+  "fixture_hashes": {
+    "retained-interop-fixture": {
+      "descriptor": {
+        "schema_version": "picksports-nfl-ci-interop-v1",
+        "synthetic": true,
+        "source_mode": "retained_synthetic_no_fit",
+        "run_directory": "run",
+        "dataset": "dataset.csv",
+        "expected_output": "expected-output.json",
+        "manifest_sha256": "98415d6698e16ae8dc16b7867b1bf6f859c997e066800d22eb2c81038296c0c0",
+        "dataset_sha256": "a184df3de7bc6a76971321cbf731353b0f9305b6097146a11c56f1eef81ffabe",
+        "expected_output_sha256": "c3c03d0e5022ca7cf5a5eeb348a158fb323b1352724f1a5d8bd4bde64a7ae59c"
+      },
+      "descriptor_sha256": "ad191cd83f284b936a7ba8c870f9c2906866455e4453825e518c330362757608",
+      "fixed_model_inventory": {
+        "calibrators/logistic_regression_isotonic.json": {
+          "bytes": 218,
+          "sha256": "aec8ff5ede50b57d473d431d7eb052d023ebecbf65ae62a5ad7b3d43de94ddab"
+        },
+        "calibrators/logistic_regression_platt.json": {
+          "bytes": 292,
+          "sha256": "f448f0321d0aaa07546801f46cf52e8848eb67e5462d839494ca3199c2c47527"
+        },
+        "calibrators/xgboost_isotonic.json": {
+          "bytes": 187,
+          "sha256": "5c3dcf12d1ccde87bc76b876ceaa9226e1a09abf489f965fcac490dac4df75c0"
+        },
+        "calibrators/xgboost_platt.json": {
+          "bytes": 291,
+          "sha256": "7487fef54e2bb58950b3f6fc45109066675a4e68aa59c9451d245952356f4506"
+        },
+        "evaluation.json": {
+          "bytes": 28920,
+          "sha256": "59447a1986326b626969f2703abad3cb848d5228ea478fcbc70177213777be4b"
+        },
+        "explanations/global_shap_importance.json": {
+          "bytes": 50,
+          "sha256": "ae5fa392ceddf84af3e9c955d66f67ad62e08ccd429dfa0485260ab7f149ab5c"
+        },
+        "explanations/shap_values.parquet": {
+          "bytes": 2675,
+          "sha256": "9a7a401234e4cb38fba3e2ba8acac7b8b83e6c4437343ba84075be363e829576"
+        },
+        "explanations/xgboost_feature_importance.json": {
+          "bytes": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "feature_schema.json": {
+          "bytes": 2579,
+          "sha256": "553bec78d4959345e3a192938333079eeb60b96cf1d10251de646f735c73e05b"
+        },
+        "models/logistic_classifier.json": {
+          "bytes": 399,
+          "sha256": "f324b44af82e5c107e9c18f20d268afe4a7c4d6f3c4a8a678d5f0d8368e91e77"
+        },
+        "models/xgboost_classifier.json": {
+          "bytes": 4740,
+          "sha256": "40e4f17d6b6feb9d9e564c0dcb2999518e87ceb54253b3a4df4d266f80bc202b"
+        },
+        "models/xgboost_home_margin.json": {
+          "bytes": 8065,
+          "sha256": "ff54fb2a697c598a664ca5482586da598282f6836ad8f33d83e1adac4288a76e"
+        },
+        "models/xgboost_total_points.json": {
+          "bytes": 8599,
+          "sha256": "ea4b1663bd3b017ed7d9edd636e16535f22206653b67e82d495f39de1fd442b9"
+        },
+        "prediction_example.json": {
+          "bytes": 419,
+          "sha256": "226ed00753c04cdc721b4459e67b17e5b4478eff5fe79c9c7757d649aed2513b"
+        },
+        "preprocessor.json": {
+          "bytes": 1099,
+          "sha256": "a28b49b17b9f63f4376995fe3f9b3c753b0855cf295df4566cdcd9122c526c40"
+        },
+        "tuning/optuna_provenance.json": {
+          "bytes": 516,
+          "sha256": "146641c53941fc272d2d02c75cc6d09c132728edf3d9333271802aacb34e9164"
+        }
+      },
+      "all_current_hashes_match_captured_manifest": true
+    },
+    "tiny-ci-interop-fixture": {
+      "descriptor": {
+        "schema_version": "picksports-nfl-ci-interop-v1",
+        "synthetic": true,
+        "source_mode": "tiny_synthetic_ci_fit",
+        "run_directory": "run",
+        "dataset": "dataset.csv",
+        "expected_output": "expected-output.json",
+        "manifest_sha256": "664bbd76cde9e7d63153acbee888dc7e4995ee0d9977f8a1ac35f175772f3529",
+        "dataset_sha256": "9a9da1ff9f41787507b64691fbba5a867785b675521b5824c44efbad3223cf6b",
+        "expected_output_sha256": "1b2462b00bb06b0b26c393d4d55da27b51f677310373d745c6bb6a32542d1d42"
+      },
+      "descriptor_sha256": "45f253e5a289e666239a679f862bac05ae6af3d5a82c776f4757f15df8a94a17",
+      "fixed_model_inventory": {
+        "calibrators/logistic_regression_isotonic.json": {
+          "bytes": 218,
+          "sha256": "aec8ff5ede50b57d473d431d7eb052d023ebecbf65ae62a5ad7b3d43de94ddab"
+        },
+        "calibrators/logistic_regression_platt.json": {
+          "bytes": 292,
+          "sha256": "f448f0321d0aaa07546801f46cf52e8848eb67e5462d839494ca3199c2c47527"
+        },
+        "calibrators/xgboost_isotonic.json": {
+          "bytes": 187,
+          "sha256": "5c3dcf12d1ccde87bc76b876ceaa9226e1a09abf489f965fcac490dac4df75c0"
+        },
+        "calibrators/xgboost_platt.json": {
+          "bytes": 291,
+          "sha256": "7487fef54e2bb58950b3f6fc45109066675a4e68aa59c9451d245952356f4506"
+        },
+        "evaluation.json": {
+          "bytes": 28737,
+          "sha256": "24d6ae2049c400a586fb9690fe84b53ad2021b22c339e541848e41c6ad057335"
+        },
+        "explanations/global_shap_importance.json": {
+          "bytes": 50,
+          "sha256": "ae5fa392ceddf84af3e9c955d66f67ad62e08ccd429dfa0485260ab7f149ab5c"
+        },
+        "explanations/shap_values.parquet": {
+          "bytes": 2675,
+          "sha256": "9a7a401234e4cb38fba3e2ba8acac7b8b83e6c4437343ba84075be363e829576"
+        },
+        "explanations/xgboost_feature_importance.json": {
+          "bytes": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "feature_schema.json": {
+          "bytes": 2579,
+          "sha256": "553bec78d4959345e3a192938333079eeb60b96cf1d10251de646f735c73e05b"
+        },
+        "models/logistic_classifier.json": {
+          "bytes": 401,
+          "sha256": "d9f2da027d76322f0335ef87273515ee632fa7e4890656e9f5e7ec0e7bf7c7b8"
+        },
+        "models/xgboost_classifier.json": {
+          "bytes": 4757,
+          "sha256": "39b7658daa709e79535056c144f49da81b1f2797a1b5b73ea504fa772e50d86c"
+        },
+        "models/xgboost_home_margin.json": {
+          "bytes": 7771,
+          "sha256": "86cb9b0e5587e3a01884297ab30883d5efa25db5a102a7a4d25aedea0eeebb16"
+        },
+        "models/xgboost_total_points.json": {
+          "bytes": 8520,
+          "sha256": "15fa598ecf52548ce2699efbc21c487e97ccaa93f70b61da1370e72393fef7ba"
+        },
+        "prediction_example.json": {
+          "bytes": 444,
+          "sha256": "5e8c476217223fbb17d3a4c20b4a2685342c25ff35bedb9c0f020dce8b79ada5"
+        },
+        "preprocessor.json": {
+          "bytes": 1080,
+          "sha256": "d61eb63467fe9d59896489be6c0820cc3c7defe2eed28bf703a65522085aa372"
+        },
+        "tuning/optuna_provenance.json": {
+          "bytes": 516,
+          "sha256": "8aaa610479b7c67d3d4fef3e479e6a1bed075fb7bfa926a3e2db88611b81bc54"
+        }
+      },
+      "all_current_hashes_match_captured_manifest": true
+    }
+  },
+  "evidence_sha256": {
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/full-discovery.log": "421ca078a8f14ea4cb92ae6447fc37a9aaf699572d048e560cdba516ab15691f",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/planned-4-discovery.log": "a3b4e34f4ed7e1e4e2be340c9c462b13fe641c482378ffd656bf0ac4cf217948",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/all-two-files-final.json": "6e553c02ca64f36aace67d50f9161f9f94e707a8cf26d12f350c7ad778e44b04",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/shard-bootstrap-after-junit.xml": "d37986f8f45a5618c05c9c326280e7f56251293762e7de3d48077b247e9a8f6e",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/planned-3-discovery.log": "4cc01c5263833896eb902d5491b748378408c2d1fbac4cc276dc97abf5cb377f",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/shard-bootstrap-pint.log": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/retained-group-attempt1-junit.xml": "582e410bf07777e4c13db5a8c51ae1ecb070fd6bbaf3c8c88b5a05d689b89c79",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/retained-group-attempt1.log": "51ce36c0c52858275db92edd006f5b2e6a2731acb7cfde5be62a002a43c07703",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/shard-bootstrap-after-events.jsonl": "da28372eedb5b7c5da58ab815adf5d0beae38a0bb22cee8082c45337c7179507",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/planned-1-discovery-before-child-memory.log": "7a9e9169a2a41e4b8938539ef5124aac321c0cdcb588bd46040f06435efe6502",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/shard-bootstrap-before-junit.xml": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/all-two-files-final-junit.xml": "50618c4c390831d2f0cfd0dfd082aefe2b488007973993a941a421100996d292",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/retained-group-attempt1-events.jsonl": "6cb4d0a907f40fb3e20631a2a681e5a8b8630d09cea2d3198d72fecdf43f873f",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/shard-bootstrap-before-events.jsonl": "730fbe1c735a4a98630e6aea3fd5f68f00cf096c91f80d4c4d7193c9d365e1cf",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/tiny-group-attempt1.log": "2772dd8ddd4b48e777f607bab69af8209370239fd6cb18b7279cbaf59193213a",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/planned-1.xml": "fb668b278cf464ce21231456edbf13f21374a9fa89350b5b797adb5cf77fd509",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/shard-bootstrap-before.log": "d4df1ded1c897878e4ffe2c321b02a96a76d087895a0c03924031b55959cd46a",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/planned-2.xml": "797be7e5c8ae83f427ab7770a9523fca5e09d4aa926d181c91bd5b9cf364759d",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/planned-3.xml": "f5b4f0139c4904d4753ebcc34b9877a88decb0fe2708d2ee982a26e200e02fec",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/tiny-group-attempt1.json": "f0ab0a762ee96ea33f76e4aa48d9b89579d40da6061ceab12f551538c5b0d492",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/planned-4.xml": "f9c6b90534b88a8bf8fcf2f2dd96d940d9e92ab560d2b8e7ced241a1813227b9",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/planned-5.xml": "e94202840b0afbf290c6243a529b8df4eb9c8257f06a93e5c1c6e993d7293c6b",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/five-plan-reconciliation.json": "9ebd88a08f473a8778739c674e073136586a047ba1c938f8485e45fec22d5e63",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/tiny-group-attempt1-events.jsonl": "6cb4d0a907f40fb3e20631a2a681e5a8b8630d09cea2d3198d72fecdf43f873f",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/all-two-files-final-events.jsonl": "c340b60843cf661a5094fd87a82ced6ee5e949d48da4ea097de5af4ca4c235c3",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/planned-2-discovery.log": "f810030370678b616eda825fbcb28416f7d0ea718be398376fe116b37f01f961",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/shard-bootstrap-after.log": "46a0b8e9f09ad461867cddebe981c06f0a52c6c3729746b6370b89386bc4eafe",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/tiny-group-attempt1-junit.xml": "d9bf13c3733ef12e5b4506fedf4101e62fd422ffa5c31756408c65b989303fde",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/planned-5-discovery.log": "70b2fdc410d814938e1b233333e8f839205dc6725ae7c043b9adf2b3ac8ba4c0",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/planned-1-discovery.log": "36efd697fee317f3a476f5e3dff00447e4f5070e274b162afbde37b270b9a207",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/retained-group-attempt1.json": "d3981fee9310616440ae16fb3564fe4f28083f9867c8ca904813f6493c3f253a",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/full.xml": "fe5246a9da3f14b0e657b2fd398fb70ec8ea983eeb83ef7c7401e41344465a10",
+    "/private/tmp/ci-isolated-lane-6bwbkfck/ci-proof/all-two-files-final.log": "79bfb6ad98a4fab49db43eb06b547e50342794f62136fccf0f80c89b9e6918c6",
+    "/private/tmp/ops-ci-fifth-structure-final.log": "65378dcad145da2497120819bebfc3c46534dce9714ce064b3d809a56654aca2",
+    "/private/tmp/ops-ci-fifth-retained-builder-attempt1.log": "f7d86f46a15553310eff26bd1c82e5f3161ec52e80d11b411fb84ed44e996f81",
+    "/private/tmp/ops-ci-fifth-tiny-fit-attempt1.log": "69174e7db759468a0ddca0a626e460dfe76d4653016e6be896f012aa3a28d19e"
+  },
+  "runner_paths": [
+    "/private/tmp/run-ops-ci-fifth-proof.py",
+    "/private/tmp/run-ops-ci-fifth-compat.py",
+    "/private/tmp/discover-ops-ci-fifth.py"
+  ],
+  "protocol_changes": [
+    "Exactly2NFL tests grouped. CFB shared callback retains4 existing1536M/-1 variants and isolatesONLY2 lower256M variants under an honestly renamed new test. Default declaration total remains9434; two CFB canonical IDs change in this candidate epoch only.",
+    "Main4 planned AND run commands exclude only ci-isolated-interop; isolated lane5 selects only the two relevant files/group at128M, avoiding full-suite discovery at128M. Full.xml excludes no group.",
+    "Existing strict verifier remains unchanged, aggregator now requires both jobs success and --shards5 complete disjoint union. No allowed-skip mask.",
+    "Versioned bounded fixture uses fixed portable paths/digests and explicit Python executable. No hardcoded host/private pytest layout. --reuse-run-dir is explicit retained synthetic no-fit mode; default CI mode performs honest tiny synthetic fitting, not scientific validation.",
+    "Pinned Pest shard uses an internal php --list-tests child. Canonical bootstrap now skips only explicit discovery/list argv so discovery cannot consume parent execution log. Real execution retains fresh exclusive file behavior.",
+    "Workflow explicitly sets main runner memory_limit1536M/POST16M and isolated128M so child php inherits intended configuration. Local declared512M discovery with inherited own scan-dir qualified plans."
+  ],
+  "preserved_attempts": [
+    "First copy-structure unit exposed cleanup deleting an existing destination; corrected created-only cleanup and regression retains original bytes. Development failure was not a production finding.",
+    "First actual main-shard discovery: parent512M but pinned Pest child default128M exhausted during declarations; raw log preserved. No test body failed in this attempt.",
+    "Actual canonical bootstrap --shard before failedexit2 due discovery child consuming event file; raw before events/log retained."
+  ],
+  "limits": [
+    "No hosted GitHub Actions/network/install or four main shard bodies run here. Five-plan completeness plus actual isolated lane is not a new whole-suite pass or hosted zero-skip certificate.",
+    "The source epoch is frozen3 plus six listed changes; later independent account-group fixture correction/archive work excluded. Original frozen3 failures/skips remain historical.",
+    "Tiny synthetic CI model fitting is explicit test data only. Expected outputs establish PHP/Python serialization/interoperability, not independent mathematical parity or empirical approval.",
+    "Existing retained venv/dependency set used; no installation/network. Existing library provenance receipts remain separate; source/fixture manifests here bind actual tested data.",
+    "Serial-per-shard profile only, no parallel worker file sharing; no hardRSS/timing/fleet certificate.",
+    "Bounded reads/copies with identity/growth/hash checks are not O_NOFOLLOW sandboxing or filesystem immutability attestation.",
+    "No runtime source authority, period training proof, live inference final-output fence or promotion/report protocol is closed by these CI changes."
+  ]
+}

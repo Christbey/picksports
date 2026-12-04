@@ -1,0 +1,18 @@
+{
+  "schema": "complete-source-review-v1",
+  "utc": "2026-11-28T00:05:30.519780+00:00",
+  "files": 8,
+  "lines": 376,
+  "method": "Whole8 source bodies read; no automatic delegated or caller full-file credit.",
+  "execution": "Source only; no tests/commands/provider/fit performed.",
+  "qualifications": [
+    "Delegates frozen/provenance rows and stored closing quotes; accepts numeric half-step lines, no local finite guard. No dataset/run/calibration execution or scientific validation.",
+    "600s cache lock with unconditional DB terminal update by input key; lease-expiry/superseded callback fencing is not explicit. Actual before reproducer required; no claimed fix. JSON wholebody/result and work/output bounds delegated.",
+    "Fixed7sport presentation; effective sport access delegated to SportPredictionAccess, all contexts resolved before filtering; no transitive entitlement certificate.",
+    "CBB play pagination bounded10pages, checks next index/count and final unique IDs; per-page payload allocation/HTTP admission inherited, not locally bounded by page count alone.",
+    "Diagnostic role/permission/tier output; effective access comes from PredictionFieldAccess, no local authorization or field-permission mutation; route ownership requires caller trace.",
+    "Football usable sample sums wins/losses (ties-only sample excluded); null descriptive fields become0, nullable power/injury retains absence. Parent numeric/PIT admission remains delegated.",
+    "Scores reconstructed only explicit scoring events with full-game boundary and final score agreement; caller must ensure ordering/completeness/currentidentity. Does not itself require final status; no independent sequence gap check.",
+    "Hash binds input/execution/semantic evidence; season_type normalizedstring, nested observationtime keys removed recursively by policy. Time-stripping is identity policy, not proof underlying evidencecurrent."
+  ]
+}

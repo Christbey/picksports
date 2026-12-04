@@ -1,0 +1,68 @@
+{
+  "snapshot_root": "/private/tmp/picksports-current19-nr46r5_3",
+  "started_at_utc": "2026-11-26T09:37:05.984399+00:00",
+  "source_files": 5481,
+  "dependency_files": 15860,
+  "source_manifest_sha256": "8a9144db3ea5169d09700728425072cea80730e9e526d96ea83ba6a2a1d6a804",
+  "production_accessed": false,
+  "environment_allowlist": true,
+  "memory_limit": "128M",
+  "chunks": [
+    {
+      "name": "probability-after",
+      "path": "tests/Integration/MySql/LegacyProbabilityPrecisionTest.php",
+      "exit_code": 0,
+      "seconds": 34.36,
+      "summary": "3 passed (105 assertions)",
+      "log_sha256": "13ec466bd285312b9d31fc195b795ad4c67c5980769f65f5ad7af8b7e15432f1"
+    }
+  ],
+  "identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "identity_after": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "migration_rows": 376,
+  "tables": 267,
+  "shutdown_identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "explicit_overlays": {
+    "hashes": {
+      "tests/Integration/MySql/LegacyProbabilityPrecisionProbeTest.php": "7d6d351305c4a6c8e2aada486a7414fe31db3a89627fe89c50e304eea8f52862",
+      "database/migrations/2026_11_26_140000_expand_legacy_prediction_probability_precision.php": "bf8ecea742221faedfc6a8e1010505289ec8b2780d56cd199d9755c95fecf97b",
+      "tests/Integration/MySql/LegacyProbabilityPrecisionTest.php": "f7886fc150486a92f85dfe654a1952c9528b882471489b090628a262793cb789"
+    },
+    "unchanged": true,
+    "variant": "frozen19 plus140 only; excludes live130 and later fixes"
+  },
+  "server_stopped": true,
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "source_unchanged": true,
+  "dependencies_unchanged_except_declared_generated_cache": true,
+  "synthetic_environment_unchanged": true,
+  "completed_at_utc": "2026-11-26T09:37:44.600826+00:00"
+}

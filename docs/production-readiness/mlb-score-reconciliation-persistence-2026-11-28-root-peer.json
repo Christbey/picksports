@@ -1,0 +1,43 @@
+{
+  "reviewed_at_utc": "2026-11-28T05:05:26.739571+00:00",
+  "reviewer": "Root",
+  "manifest_sha256": "d594b9e33cf1c5e586fab3dc0ced7718856b952ac42d67aff775245148536913",
+  "report_sha256": "0636a6f972d74337c23d533f51569ffabc3891a01da44bd3edc457fac94d9fe8",
+  "identity_erratum_sha256": "ae3cbe641cdec882d09cecb32bb696371fd390588657800667f711c617743e06",
+  "independent_peer_sha256": "5de975a9069150baca46ba9fe5add6b1e79a820338af683ad443d2a480207d69",
+  "adoption_script_sha256": "7d08f1d0b1abedc1af39b324911b8e3391a8476c1b34fe20ed14dd31e1310617",
+  "review": "Entire runtime draft/action/command/exception and expanded14 test; exact final test diff removes logger and style only. Full final manifest/report/identity erratum and independent source peer, entire adoption script reviewed. Per-game same-Connection/PDO transaction pins owner header/two source rows and requires save true plus literal persisted postimage. Dedicated RuntimeException preserves producer rollback and narrow CLI failure; existing conflict/dryrun/force/genuinezero/replay controls retained.",
+  "qualification": "Original3 failures/2positive plus expanded10failures/4positive, final44/236/Pint4 portable only. JUnit display conservation, no opaque canonical claim. Native pending; no Full12/production/whole-season qualification transfer.",
+  "index_before_sha256": "85192eac0156876c076a30d99905f0fdbaabc226582b99d26f41201a03c56717",
+  "exact_four_changes": [
+    {
+      "path": "app/Actions/MLB/ReconcileGameScoreFromTeamStats.php",
+      "source": "/private/tmp/backend-reconcile-score-vd760kx3/final-overlay/source/app/Actions/MLB/ReconcileGameScoreFromTeamStats.php",
+      "preimage_sha256": "d752c4bb31cc5dc2c900b697978d79fc5f7828303a865e212ac80012b7eb9a6b",
+      "postimage_sha256": "28d1f75a4d340f7be630b35a2ebb09ab5d19ef8d8e67440c5ea3946b73cc0c45",
+      "disposition": "modified"
+    },
+    {
+      "path": "app/Console/Commands/MLB/ReconcileFinalScoresCommand.php",
+      "source": "/private/tmp/backend-reconcile-score-vd760kx3/final-overlay/source/app/Console/Commands/MLB/ReconcileFinalScoresCommand.php",
+      "preimage_sha256": "c0ddf1bcf787d6fb1ac93d3d7bb1e03ab86c6d2e6714658a98cd1a56a93ad1dc",
+      "postimage_sha256": "489452b9b2b1fba30c4d727f87c60c8cc270e6eebc29f5f5fce306dd193a87ca",
+      "disposition": "modified"
+    },
+    {
+      "path": "app/Exceptions/MlbScoreReconciliationPersistenceException.php",
+      "source": "/private/tmp/backend-reconcile-score-vd760kx3/final-overlay/source/app/Exceptions/MlbScoreReconciliationPersistenceException.php",
+      "preimage_sha256": null,
+      "postimage_sha256": "5ea54d925184dcfd33a95801a2319a186ebc43f5e2661d67a5050387d1d9323c",
+      "disposition": "new"
+    },
+    {
+      "path": "tests/Feature/MLB/ReconcileFinalScorePersistenceBoundaryTest.php",
+      "source": "/private/tmp/backend-reconcile-score-vd760kx3/final-overlay/source/tests/Feature/MLB/ReconcileFinalScorePersistenceBoundaryTest.php",
+      "preimage_sha256": null,
+      "postimage_sha256": "a31febe817b1e13e2941ecc88d25d85976303904fa9dc5d49a3d5fa4648e6458",
+      "disposition": "new"
+    }
+  ],
+  "approved_private_adoption_only": true
+}

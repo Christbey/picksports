@@ -1,0 +1,27 @@
+{
+  "base_path": "/private/tmp/picksports-starter-guard-verification-vgnas1ln",
+  "storage_path": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/storage",
+  "environment": "testing",
+  "database_driver": "sqlite",
+  "configuration_cached": false,
+  "class_paths": {
+    "App\\Models\\MLB\\StartingPitcherForecast": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/app/Models/MLB/StartingPitcherForecast.php",
+    "App\\Services\\Sports\\Elo\\EloSourceClock": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/app/Services/Sports/Elo/EloSourceClock.php",
+    "App\\Services\\ProviderData\\Refresh\\ProviderRefreshCoordinator": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/app/Services/ProviderData/Refresh/ProviderRefreshCoordinator.php",
+    "App\\Support\\MLB\\MlbGameStart": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/app/Support/MLB/MlbGameStart.php",
+    "App\\Support\\Sports\\LegacyTimestampCarrier": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/app/Support/Sports/LegacyTimestampCarrier.php",
+    "App\\Services\\Sports\\Elo\\EloDependencyGraph": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/app/Services/Sports/Elo/EloDependencyGraph.php",
+    "App\\Services\\Sports\\Elo\\EloInputAdmission": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/app/Services/Sports/Elo/EloInputAdmission.php",
+    "App\\Services\\Sports\\Elo\\EloAdmissionMode": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/app/Services/Sports/Elo/EloAdmissionMode.php",
+    "App\\Services\\Predictions\\CanonicalTeamInputSnapshotBuilder": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/app/Services/Predictions/CanonicalTeamInputSnapshotBuilder.php",
+    "App\\Support\\Sports\\CanonicalEventStart": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/app/Support/Sports/CanonicalEventStart.php",
+    "App\\Services\\Sports\\Elo\\EloSourceContext": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/app/Services/Sports/Elo/EloSourceContext.php",
+    "App\\Services\\Sports\\Elo\\EloCoordinatedWriter": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/app/Services/Sports/Elo/EloCoordinatedWriter.php",
+    "App\\Services\\Sports\\Elo\\EloSeasonRollover": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/app/Services/Sports/Elo/EloSeasonRollover.php",
+    "App\\Models\\SportEloApplication": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/app/Models/SportEloApplication.php",
+    "App\\Models\\User": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/app/Models/User.php",
+    "Tests\\TestCase": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/tests/TestCase.php",
+    "Illuminate\\Foundation\\Application": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+    "PHPUnit\\Framework\\TestCase": "/private/tmp/picksports-starter-guard-verification-vgnas1ln/vendor/phpunit/phpunit/src/Framework/TestCase.php"
+  }
+}

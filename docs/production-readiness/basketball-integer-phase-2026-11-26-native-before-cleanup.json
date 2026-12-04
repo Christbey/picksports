@@ -1,0 +1,435 @@
+{
+  "stage": "before",
+  "snapshot_root": "/private/tmp/picksports-basketball-phase-native-uwfau3k3",
+  "started_at_utc": "2026-11-27T05:32:10.634121+00:00",
+  "source_files": 6338,
+  "dependency_files": 15860,
+  "source_manifest_sha256": "416a1b848cf86ad4cefe65cd6d0f53858465c1ce368e8e7b30ff775bc144dbaa",
+  "production_accessed": false,
+  "environment_allowlist": true,
+  "memory_limit": "128M",
+  "identity_before": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989"
+  },
+  "result": {
+    "exit_code": 1,
+    "seconds": 10.65,
+    "summary": "1 failed (35 assertions)",
+    "log_sha256": "10331ce15a593cd74f970ee6156aab8dd357f78789b3abf5b3d73e319ced7c9b"
+  },
+  "characterization": {
+    "engine_version": "8.4.6",
+    "sports": {
+      "nba": {
+        "regular_code": 2,
+        "outside_code": 0,
+        "zero_is_configured": false,
+        "legacy_candidates": [
+          "regular",
+          2
+        ],
+        "legacy_selected_game_ids": [
+          2
+        ],
+        "legacy_selected_outside": false,
+        "bindings": [
+          {
+            "alias": "regular",
+            "values": [
+              2026,
+              "regular",
+              2,
+              1
+            ],
+            "types": [
+              "int",
+              "string",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "regular",
+            "values": [
+              1,
+              2026,
+              "regular",
+              2
+            ],
+            "types": [
+              "int",
+              "int",
+              "string",
+              "int"
+            ]
+          },
+          {
+            "alias": "2",
+            "values": [
+              2026,
+              "2",
+              "regular",
+              "Regular Season",
+              1
+            ],
+            "types": [
+              "int",
+              "string",
+              "string",
+              "string",
+              "int"
+            ]
+          },
+          {
+            "alias": "2",
+            "values": [
+              1,
+              2026,
+              "2",
+              "regular",
+              "Regular Season"
+            ],
+            "types": [
+              "int",
+              "int",
+              "string",
+              "string",
+              "string"
+            ]
+          },
+          {
+            "alias": "Regular Season",
+            "values": [
+              2026,
+              "Regular Season",
+              "regular",
+              2,
+              1
+            ],
+            "types": [
+              "int",
+              "string",
+              "string",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "Regular Season",
+            "values": [
+              1,
+              2026,
+              "Regular Season",
+              "regular",
+              2
+            ],
+            "types": [
+              "int",
+              "int",
+              "string",
+              "string",
+              "int"
+            ]
+          }
+        ],
+        "unknown_results": {
+          "0": [
+            {
+              "games": 1,
+              "points_per_game": 900
+            }
+          ],
+          "2e0": [
+            {
+              "games": 1,
+              "points_per_game": 0
+            }
+          ],
+          "__unmapped_phase_probe__": []
+        },
+        "explicit_empty_results": 1
+      },
+      "cbb": {
+        "regular_code": 2,
+        "outside_code": 0,
+        "zero_is_configured": false,
+        "legacy_candidates": [
+          "regular",
+          2
+        ],
+        "legacy_selected_game_ids": [
+          2
+        ],
+        "legacy_selected_outside": false,
+        "bindings": [
+          {
+            "alias": "regular",
+            "values": [
+              2026,
+              "regular",
+              2,
+              1
+            ],
+            "types": [
+              "int",
+              "string",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "regular",
+            "values": [
+              1,
+              2026,
+              "regular",
+              2
+            ],
+            "types": [
+              "int",
+              "int",
+              "string",
+              "int"
+            ]
+          },
+          {
+            "alias": "2",
+            "values": [
+              2026,
+              "2",
+              "regular",
+              1
+            ],
+            "types": [
+              "int",
+              "string",
+              "string",
+              "int"
+            ]
+          },
+          {
+            "alias": "2",
+            "values": [
+              1,
+              2026,
+              "2",
+              "regular"
+            ],
+            "types": [
+              "int",
+              "int",
+              "string",
+              "string"
+            ]
+          }
+        ],
+        "unknown_results": {
+          "0": [
+            {
+              "games": 1,
+              "points_per_game": 900
+            }
+          ],
+          "2e0": [
+            {
+              "games": 1,
+              "points_per_game": 0
+            }
+          ],
+          "__unmapped_phase_probe__": []
+        },
+        "explicit_empty_results": 1
+      },
+      "wnba": {
+        "regular_code": 2,
+        "outside_code": 0,
+        "zero_is_configured": false,
+        "legacy_candidates": [
+          "regular",
+          2
+        ],
+        "legacy_selected_game_ids": [
+          2
+        ],
+        "legacy_selected_outside": false,
+        "bindings": [
+          {
+            "alias": "regular",
+            "values": [
+              2026,
+              "regular",
+              2,
+              1
+            ],
+            "types": [
+              "int",
+              "string",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "regular",
+            "values": [
+              1,
+              2026,
+              "regular",
+              2
+            ],
+            "types": [
+              "int",
+              "int",
+              "string",
+              "int"
+            ]
+          },
+          {
+            "alias": "2",
+            "values": [
+              2026,
+              "2",
+              "regular",
+              "Regular Season",
+              1
+            ],
+            "types": [
+              "int",
+              "string",
+              "string",
+              "string",
+              "int"
+            ]
+          },
+          {
+            "alias": "2",
+            "values": [
+              1,
+              2026,
+              "2",
+              "regular",
+              "Regular Season"
+            ],
+            "types": [
+              "int",
+              "int",
+              "string",
+              "string",
+              "string"
+            ]
+          },
+          {
+            "alias": "Regular Season",
+            "values": [
+              2026,
+              "Regular Season",
+              "regular",
+              2,
+              1
+            ],
+            "types": [
+              "int",
+              "string",
+              "string",
+              "int",
+              "int"
+            ]
+          },
+          {
+            "alias": "Regular Season",
+            "values": [
+              1,
+              2026,
+              "Regular Season",
+              "regular",
+              2
+            ],
+            "types": [
+              "int",
+              "int",
+              "string",
+              "string",
+              "int"
+            ]
+          }
+        ],
+        "unknown_results": {
+          "0": [
+            {
+              "games": 1,
+              "points_per_game": 900
+            }
+          ],
+          "2e0": [
+            {
+              "games": 1,
+              "points_per_game": 0
+            }
+          ],
+          "__unmapped_phase_probe__": []
+        },
+        "explicit_empty_results": 1
+      }
+    },
+    "varchar_controls": {
+      "nfl": {
+        "candidates": [
+          "regular",
+          2
+        ],
+        "matched_regular_and_numeric_alias": true
+      },
+      "cfb": {
+        "candidates": [
+          "regular",
+          2
+        ],
+        "matched_regular_and_numeric_alias": true
+      }
+    },
+    "violations": [
+      "nba: configured integer phase query retained noninteger bindings",
+      "nba: unsupported phase 0 admitted stored rows",
+      "nba: unsupported phase 2e0 admitted stored rows",
+      "nba: explicit empty phase candidates broadened to all history",
+      "cbb: configured integer phase query retained noninteger bindings",
+      "cbb: unsupported phase 0 admitted stored rows",
+      "cbb: unsupported phase 2e0 admitted stored rows",
+      "cbb: explicit empty phase candidates broadened to all history",
+      "wnba: configured integer phase query retained noninteger bindings",
+      "wnba: unsupported phase 0 admitted stored rows",
+      "wnba: unsupported phase 2e0 admitted stored rows",
+      "wnba: explicit empty phase candidates broadened to all history"
+    ]
+  },
+  "identity_after": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989"
+  },
+  "migration_rows": 380,
+  "tables": 269,
+  "shutdown_identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989"
+  },
+  "server_stopped": true,
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "source_unchanged": true,
+  "dependencies_unchanged": true,
+  "synthetic_environment_unchanged": true,
+  "assets_unchanged": true,
+  "completed_at_utc": "2026-11-27T05:32:24.264566+00:00"
+}

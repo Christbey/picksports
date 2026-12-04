@@ -1,0 +1,4 @@
+path,sha256,status,scope,reviewer
+app/Console/Commands/NFL/BackfillHistoricalPredictionsCommand.php,dcc69457c6ed6f657a44ce5ba9e08218c4a6115a3ec433a3c6a3c8bd6530c77a,reviewed,Targeted retired --regrade admission and persisted-row/no-action regression; not whole generator certification,integration
+app/Console/Commands/WNBA/BackfillHistoricalPredictionsCommand.php,c05496f17589bdf50ae0f4eb1460404d6b3e174e918e71d1eac2c810985639e5,reviewed,Targeted retired --regrade admission and persisted-row/no-action regression; not whole generator certification,integration
+tests/Feature/Predictions/HistoricalRegradeAdmissionTest.php,61c6e1993d43ecc1d49e57cd790097f5de33a07809113ef9f66a3601e842d4d3,reviewed,Targeted retired --regrade admission and persisted-row/no-action regression; not whole generator certification,integration

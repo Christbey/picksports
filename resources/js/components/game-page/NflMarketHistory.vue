@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import NflRecordBar from './NflRecordBar.vue';
 import { ApiError } from '@/composables/useApiClient';
 import { useApiV2Client } from '@/composables/useApiV2Client';
 import unitMetrics from '@/lib/nflUnitMetrics.json';
@@ -349,61 +350,109 @@ onBeforeUnmount(() => request?.abort());
                     >
                 </p>
             </div>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm">
-                    <caption class="sr-only">
-                        Exact historical closing-line records, since
-                        {{
-                            data.since_season
-                        }}
-                    </caption>
-                    <thead class="border-b text-xs text-muted-foreground">
-                        <tr>
-                            <th class="py-2 pr-2">Cohort</th>
-                            <th class="px-2 py-2">ATS<br />W–L–P</th>
-                            <th class="px-2 py-2">Outright<br />W–L–T</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr
-                            v-for="row in selected.rows.slice(0, 4)"
-                            :key="row.id"
-                            class="border-b last:border-0"
+            <section aria-label="Historical spread results" class="space-y-4">
+                <div
+                    v-for="row in selected.rows.slice(0, 4)"
+                    :key="row.id"
+                    class="space-y-2 border-t pt-3"
+                >
+                    <div class="flex flex-wrap justify-between gap-2 text-sm">
+                        <span>{{ row.label }}</span
+                        ><span class="text-xs text-muted-foreground"
+                            >{{ row.sample_size }} appearances ·
+                            {{ row.unique_games }} games<span
+                                v-if="row.small_sample"
+                            >
+                                · Small sample</span
+                            ></span
                         >
-                            <td class="py-3 pr-2">
-                                <span>{{ row.label }}</span
-                                ><span
-                                    class="block text-xs text-muted-foreground"
-                                    >{{
-                                        row.status === 'available'
-                                            ? `${row.sample_size} team appearances${row.small_sample ? ' · small sample' : ''}`
-                                            : (row.reason ??
-                                              'No matching games')
-                                    }}</span
+                    </div>
+                    <NflRecordBar
+                        v-if="row.status === 'available'"
+                        :team="selected.team"
+                        :wins="row.ats.wins"
+                        :losses="row.ats.losses"
+                        :pushes="row.ats.pushes"
+                    />
+                    <p v-else class="text-xs text-muted-foreground">
+                        {{ row.reason ?? 'No matching games' }}
+                    </p>
+                    <p
+                        v-if="row.status === 'available'"
+                        class="text-xs text-muted-foreground"
+                    >
+                        Average cover margin
+                        {{ signed(row.average_cover_margin) }} points ·
+                        {{ row.from_date }} – {{ row.through_date }}
+                    </p>
+                </div>
+                <p class="text-xs text-muted-foreground">
+                    Cover-margin distribution unavailable: this response
+                    contains aggregate records only.
+                </p>
+            </section>
+            <details>
+                <summary
+                    class="min-h-11 cursor-pointer content-center text-sm font-medium"
+                >
+                    Full ATS &amp; outright table
+                </summary>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <caption class="sr-only">
+                            Exact historical closing-line records, since
+                            {{
+                                data.since_season
+                            }}
+                        </caption>
+                        <thead class="border-b text-xs text-muted-foreground">
+                            <tr>
+                                <th class="py-2 pr-2">Cohort</th>
+                                <th class="px-2 py-2">ATS<br />W–L–P</th>
+                                <th class="px-2 py-2">Outright<br />W–L–T</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                v-for="row in selected.rows.slice(0, 4)"
+                                :key="row.id"
+                                class="border-b last:border-0"
+                            >
+                                <td class="py-3 pr-2">
+                                    <span>{{ row.label }}</span
+                                    ><span
+                                        class="block text-xs text-muted-foreground"
+                                        >{{
+                                            row.status === 'available'
+                                                ? `${row.sample_size} team appearances${row.small_sample ? ' · small sample' : ''}`
+                                                : (row.reason ??
+                                                  'No matching games')
+                                        }}</span
+                                    >
+                                </td>
+                                <td
+                                    class="px-2 py-3 whitespace-nowrap tabular-nums"
                                 >
-                            </td>
-                            <td
-                                class="px-2 py-3 whitespace-nowrap tabular-nums"
-                            >
-                                {{
-                                    row.status === 'available'
-                                        ? `${row.ats.wins}–${row.ats.losses}–${row.ats.pushes}`
-                                        : '—'
-                                }}
-                            </td>
-                            <td
-                                class="px-2 py-3 whitespace-nowrap tabular-nums"
-                            >
-                                {{
-                                    row.status === 'available'
-                                        ? `${row.outright.wins}–${row.outright.losses}–${row.outright.ties}`
-                                        : '—'
-                                }}
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+                                    {{
+                                        row.status === 'available'
+                                            ? `${row.ats.wins}–${row.ats.losses}–${row.ats.pushes}`
+                                            : '—'
+                                    }}
+                                </td>
+                                <td
+                                    class="px-2 py-3 whitespace-nowrap tabular-nums"
+                                >
+                                    {{
+                                        row.status === 'available'
+                                            ? `${row.outright.wins}–${row.outright.losses}–${row.outright.ties}`
+                                            : '—'
+                                    }}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
             <details class="rounded-lg border p-3">
                 <summary
                     class="min-h-11 cursor-pointer content-center text-sm font-medium"

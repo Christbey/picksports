@@ -1,0 +1,60 @@
+{
+  "recorded_at_utc": "2026-11-26T04:54:08.350191+00:00",
+  "production_mutated": false,
+  "engine": "Owned private socket-only MySQL8.4.6",
+  "baseline_migrations": 356,
+  "candidate_additive_migrations": 12,
+  "final_migrations": 368,
+  "final_tables": 256,
+  "verification": {
+    "tests": 47,
+    "assertions": 194,
+    "duration_seconds": 74.9,
+    "exit_code": 0,
+    "log": "/tmp/picksports-matchup-elo-upgrade-mysql.log",
+    "log_sha256": "2ceacae8aab241f8696d7ba08f0015c1de37974bd868db61448c624478aa5087",
+    "scope": "Eight-path focused suite; individual upgrade assertion count not separately emitted"
+  },
+  "test_source_sha256": {
+    "tests/Integration/MySql/MatchupPublicationSnapshotTest.php": "e9408888dd04f65eff1b8bac25bd48d94658d42c5c848a6a1942150ff24bf1b9",
+    "tests/Integration/MySql/WnbaEloPublicationSnapshotTest.php": "a5c81d1c45e9d11e5512760f51146368c02317eebd0a1bd869bb137ddd37e4d8",
+    "tests/Integration/MySql/BillingAdmissionIdentityTest.php": "f2986be142d3e78e7c0587e92b9db6f927ab680ce9b7adea626ed267b4125060",
+    "tests/Integration/MySql/CandidateCorrectionMigrationUpgradeTest.php": "8167c9788499d20d8e4ce225318f7673dca89c6b17cc1a1277aa38408cb06c57",
+    "tests/Feature/NFL/SyncMatchupTrackingCommandTest.php": "3c363163ee82b3973145235c015cfb5f9d810634d70f80971b623f412564ea61",
+    "tests/Feature/NFL/SyncMatchupPressureCommandTest.php": "4185a41f3fa43878770a70b3405a2fded09ba3d6d1135ed9a4da2e99a24bf5d9",
+    "tests/Feature/NFL/MatchupPublicationSafetyTest.php": "6ce534bd8a814820158c6830934efc50f9afc7942db2c349d463b71385f131d0",
+    "tests/Feature/WNBA/HistoricalEloReplayIntegrityTest.php": "bc072322242ad09b744910244f704ecdf9eb058c3b12c602cf5dbc920df58247"
+  },
+  "candidate_migrations": {
+    "database/migrations/2026_11_25_010000_add_atomic_mode_to_api_idempotency_keys.php": "936f1e91c7bc670935fe0181dc199ea853bec47a3c0a4af5ce51a8c8b6191b65",
+    "database/migrations/2026_11_25_010000_create_calculation_run_attempts.php": "4ce6c813544d454a8fbdd36288a12b65d3178bb3739a1fd931116b812c0f18cf",
+    "database/migrations/2026_11_25_020000_reconcile_futures_snapshot_indexes.php": "359a05df6484d431ec7d8da6e74eb4aa8469d5a87f6448e765667bcf69858d61",
+    "database/migrations/2026_11_25_030000_create_prediction_publication_effects.php": "364a781c04e64a8e6dc4b737597c33b33834bbfa22f780be8daaf4134621a937",
+    "database/migrations/2026_11_25_040000_create_legacy_prediction_grade_revisions.php": "b248e8c6806a90827fcf032e41a16945a3a7f60c4a1205862b7f00df38c9e759",
+    "database/migrations/2026_11_25_050000_create_player_prop_grade_revisions.php": "3f85e9cd734cedfaaf4366ba4c1285239be446a458796ebb5a9bc6d6de5f0fb6",
+    "database/migrations/2026_11_25_060000_create_cfb_source_assessment_revisions.php": "b7bb48eea187a4a5a19af547d5aa728c3696d6893e42c592df996574c890b5f2",
+    "database/migrations/2026_11_26_010000_create_model_training_attempts.php": "455ef303fda3ffde4e9c0266d79539ee7117a7f776a4a8a577be08ed5b4bafd5",
+    "database/migrations/2026_11_26_020000_create_ml_worker_transfer_tables.php": "b4cecdbd5cb17aef9dd62a766d336e3a8747d9385c0cb398ba40fd7f26b824f1",
+    "database/migrations/2026_11_26_030000_create_training_monitoring_tables.php": "a2c20f5eaaca1ad7da021bf10cea1233ee3123648e4e5925c5679f26548512c5",
+    "database/migrations/2026_11_26_040000_create_billing_recovery_tables.php": "8a7bfe42a015be1261324a54baccddf6aee042b99afd5dc78f3c62f5bab7ed7c",
+    "database/migrations/2026_11_26_050000_add_neutral_site_to_wnba_games.php": "d7abc37fda86854653545682fb7833ba663730c163a6b4d968b2c69601e4f48d"
+  },
+  "upgrade_invariants": [
+    "Existing legacy prediction, player prop, accepted CFB check and failed model cycle raw rows retained",
+    "Existing WNBA game gained neutral_site NULL; every other original column unchanged",
+    "Fourteen new audit/worker/transfer/monitoring/billing tables empty; no invented history",
+    "Only intentional transfer budget singleton ID1 seeded",
+    "Second migration run retains prior rows and368 ledger entries"
+  ],
+  "limits": [
+    "Synthetic rows over measured production migration history; not current production data or a restored live copy",
+    "B fingerprint scope excludes canonical provider/date/week/time/season_type extension planned afterward",
+    "Two-connection RR tests are not full two-process anchor/new-game contention certification",
+    "No provider requests, telemetry/billing activation or production deployment"
+  ],
+  "cleanup_receipt": "twelve-additive-mysql-cleanup-integrity-2026-11-25.json",
+  "historical_receipts_preserved": [
+    "candidate-correction-migration-upgrade-2026-11-25.json",
+    "ten-additive-mysql-cleanup-integrity-2026-11-25.json"
+  ]
+}

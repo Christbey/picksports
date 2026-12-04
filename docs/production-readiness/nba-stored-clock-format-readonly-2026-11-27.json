@@ -1,0 +1,33 @@
+{
+  "schema": "stored-nba-clock-format-readonly-qualification-v1",
+  "recorded_at_utc": "2026-11-27T23:36:26.703758+00:00",
+  "command_id": "comm-a354405a-80ea-4a5b-8cc6-6812c0e643fc",
+  "environment_id": "env-a27d3483-e0d2-445f-9993-e61fffd04683",
+  "command_exit": 0,
+  "source_sha256": "58dc6248df45bb861e98675f9ee4594336c647fb57efc514118d9f80ea5e3d8d",
+  "result_sha256": "53fa11d9624dda20b9eb9c587c43f23604f9b633f8dab2a30ebd177ca56ad36f",
+  "facts": {
+    "observed_at_utc": "2026-11-27T23:35:23+00:00",
+    "scope": "Read-only stored NBA clock-format aggregate, no provider/job/forecast generation; format presence only, no live source dialect completeness claim",
+    "rows": [
+      {
+        "status_group": "other_status",
+        "clock_format": "minute_second",
+        "rows_count": 685
+      },
+      {
+        "status_group": "other_status",
+        "clock_format": "seconds_only_or_fraction",
+        "rows_count": 1984
+      }
+    ]
+  },
+  "method": "Existing authorized Cloud command, appresolvedMySQL connection, SETTRANSACTIONREADONLY+transaction/finallyrollback, fixed aggregate CASE/COUNT only, no providers/jobs/DDL/datawrites.",
+  "limits": [
+    "All stored seasons/statuses, not currentseason performance evidence.",
+    "No current action-live-status rows in this observation, so seconds-only/fraction presence onotherstatusrows cannot certify or refute liveproviderclockdialect support.",
+    "MM:SS NBAguard remains explicit scope; unsupportedlive formats failclosed, need reviewed parser/provider evidence before expansion.",
+    "No fresh deployment/fleet/connection-security certificate from this query.",
+    "First sandbox attempt failedDNS beforeCloudsubmission; approved network retry submittedexactsource, no duplicatecommand."
+  ]
+}

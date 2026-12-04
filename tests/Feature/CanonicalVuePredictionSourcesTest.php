@@ -7,34 +7,43 @@ use App\Models\NBA\Prediction;
 use App\Models\PredictionEvaluation;
 use App\Models\PredictionMarket;
 use App\Models\SportEvent;
+use App\Models\SportEventResult;
 use App\Models\User;
 use App\Models\UserBet;
 use App\Services\Api\V2\SportContextResolver;
 use App\Services\Api\V2\SportGameQuery;
 use App\Services\PerformanceStatistics;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
+use Tests\Support\ObservedMlbGameFixture;
 
-function vueCanonicalFixture(string $sport, float $homeLine = 4.5, float $homeProbability = 0.65): CanonicalPrediction
+function vueCanonicalFixture(string $sport, float $homeLine = 4.5, float $homeProbability = 0.65, array $metadata = []): CanonicalPrediction
 {
     $event = SportEvent::factory()->create(['sport' => $sport, 'season' => 2026, 'starts_at' => now()->addHour()]);
     $namespace = strtoupper($sport);
     $gameClass = "App\\Models\\{$namespace}\\Game";
     $teamClass = "App\\Models\\{$namespace}\\Team";
-    $gameClass::factory()->create([
+    $game = $gameClass::factory()->create([
         'sport_event_id' => $event->id, 'season' => 2026,
-        'game_date' => now()->utc()->toDateString(), 'game_time' => now()->addHour()->utc()->toTimeString(),
+        'game_date' => now()->addHour()->utc()->toDateString(), 'game_time' => now()->addHour()->utc()->toTimeString(),
         'home_team_id' => $teamClass::factory(), 'away_team_id' => $teamClass::factory(),
         'status' => 'STATUS_SCHEDULED',
     ]);
-    $snapshot = EventInputSnapshot::factory()->create(['sport' => $sport, 'sport_event_id' => $event->id]);
+    if ($sport === 'mlb') {
+        $game = ObservedMlbGameFixture::observe($game, now()->addHour());
+    }
+    $snapshot = EventInputSnapshot::factory()->create([
+        ...($sport === 'mlb' ? ObservedMlbGameFixture::snapshotAttributes($game) : []),
+        'sport' => $sport, 'sport_event_id' => $event->id,
+    ]);
     $run = CalculationRun::factory()->create([
         'sport_event_id' => $event->id, 'event_input_snapshot_id' => $snapshot->id, 'status' => 'succeeded',
     ]);
     $prediction = CanonicalPrediction::factory()->create([
         'sport' => $sport, 'sport_event_id' => $event->id, 'calculation_run_id' => $run->id,
         'phase' => 'pregame', 'publication_state' => 'draft', 'published_at' => null,
-        'detail_source' => null, 'detail_sport' => null, 'detail_id' => null,
+        'detail_source' => null, 'detail_sport' => null, 'detail_id' => null, 'output_metadata' => $metadata,
     ]);
     PredictionMarket::factory()->create(['prediction_id' => $prediction->id, 'selection' => 'home', 'probability' => $homeProbability]);
     PredictionMarket::factory()->create(['prediction_id' => $prediction->id, 'market_type' => 'spread', 'selection' => 'home', 'projected_line' => $homeLine]);
@@ -91,9 +100,13 @@ it('uses latest canonical evaluations for performance without counting revisions
     config()->set('prediction_lifecycle.canonical_reads.nba', true);
     $prediction = vueCanonicalFixture('nba');
     foreach ([1 => false, 2 => true] as $revision => $correct) {
+        $result = SportEventResult::factory()->create([
+            'sport_event_id' => $prediction->sport_event_id, 'revision' => $revision,
+        ]);
         PredictionEvaluation::query()->create([
             'canonical_prediction_id' => $prediction->id, 'sport_event_id' => $prediction->sport_event_id,
             'sport' => 'nba', 'prediction_phase' => 'pregame', 'evaluation_revision' => $revision,
+            'sport_event_result_id' => $result->id,
             'scoring_version' => 'test', 'evaluation_hash' => hash('sha256', (string) $revision),
             'actuals' => [], 'errors' => ['winner_correct' => $correct, 'spread_absolute_error' => 2.0, 'total_absolute_error' => 3.0],
             'evaluated_at' => now(),
@@ -144,3 +157,32 @@ it('preserves sportsbook spread signs through the dashboard card convention', fu
     'West Virginia home underdog' => [3.1, 0.374],
     'pick em' => [0.0, 0.5],
 ]);
+
+it('keeps kickoff and publication tie order without SQL sorting full dashboard prediction rows', function () {
+    config()->set('prediction_lifecycle.canonical_reads.cfb', true);
+    $predictions = collect();
+    foreach (['08:00:00', '08:05:00', '08:05:00', '08:10:00'] as $time) {
+        Carbon::setTestNow('2026-10-10 '.$time);
+        $predictions->push(vueCanonicalFixture('cfb', metadata: ['diagnostic_payload' => str_repeat('stored-input-', 5000)]));
+    }
+    Carbon::setTestNow('2026-10-10 12:00:00');
+    foreach ($predictions as $index => $prediction) {
+        $kickoff = now()->setTime($index === 3 ? 13 : 14, 0)->utc();
+        $prediction->sportEvent->update(['starts_at' => $kickoff]);
+        $prediction->sportEvent->cfbGame->update(['game_date' => $kickoff->toDateString(), 'game_time' => $kickoff->toTimeString()]);
+    }
+    $expected = [3, 2, 1, 0];
+    DB::enableQueryLog();
+    try {
+        $this->actingAs(User::factory()->create())->get(route('dashboard'))
+            ->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->has('sports', 1)->has('sports.0.predictions', 4)
+            ->where('sports.0.predictions', fn ($rows) => collect($rows)->pluck('id')->all() === collect($expected)->map(fn ($index) => $predictions[$index]->public_id)->all())
+            ->where('stats.total_predictions_today', 4));
+        $slateQueries = collect(DB::getQueryLog())->pluck('query')->filter(fn (string $sql): bool => preg_match('/select ["`]predictions["`]\\.\\*/i', $sql) === 1 && str_contains($sql, 'join'));
+        expect($slateQueries)->toHaveCount(1)
+            ->and(strtolower($slateQueries->sole()))->not->toContain('order by');
+    } finally {
+        DB::disableQueryLog();
+    }
+});

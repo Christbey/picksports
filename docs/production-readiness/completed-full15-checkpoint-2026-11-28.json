@@ -1,0 +1,87 @@
+{
+  "status": "ACCEPTED_FROZEN_PRIVATE121_LOCAL_PHP_CHECKPOINT",
+  "observed_at_utc": "2026-11-28T13:54:39.085641+00:00",
+  "adopted_repairs": 121,
+  "tests": 10344,
+  "assertions": 66675,
+  "plans": [
+    {
+      "plan": 1,
+      "tests": 2292,
+      "assertions": 21075,
+      "events_opaque_catalog_exact": "verified by unchanged pure strict verifier",
+      "JUnit_identity_scope": "display pairs/class multiplicity, not reverse-inferred opaque IDs",
+      "raw_exit": 0,
+      "log_sha256": "4d810ce1dab0347e7fa2946b04f5d0bf8ff9cf0ec31391ce25e39cf1e277d2b3"
+    },
+    {
+      "plan": 2,
+      "tests": 2583,
+      "assertions": 13549,
+      "events_opaque_catalog_exact": "verified by unchanged pure strict verifier",
+      "JUnit_identity_scope": "display pairs/class multiplicity, not reverse-inferred opaque IDs",
+      "raw_exit": 0,
+      "log_sha256": "92495b5de4693f8cedf3184bfe5e2ca7ce95b2220f8c7809f58db118872db98b"
+    },
+    {
+      "plan": 3,
+      "tests": 2408,
+      "assertions": 13374,
+      "events_opaque_catalog_exact": "verified by unchanged pure strict verifier",
+      "JUnit_identity_scope": "display pairs/class multiplicity, not reverse-inferred opaque IDs",
+      "raw_exit": 0,
+      "log_sha256": "b6b62149ad8f481b6727acec8eb0b8d04c700b1f6ed3e1836590886ebcf7c1d8"
+    },
+    {
+      "plan": 4,
+      "tests": 3057,
+      "assertions": 18639,
+      "events_opaque_catalog_exact": "verified by unchanged pure strict verifier",
+      "JUnit_identity_scope": "display pairs/class multiplicity, not reverse-inferred opaque IDs",
+      "raw_exit": 0,
+      "log_sha256": "7478d10f61ff0b91ccaf6fbed8ca9185f0fb32efdb714b863ecdf7a6592ccfb2"
+    },
+    {
+      "plan": 5,
+      "tests": 4,
+      "assertions": 38,
+      "events_opaque_catalog_exact": "verified by unchanged pure strict verifier",
+      "JUnit_identity_scope": "display pairs/class multiplicity, not reverse-inferred opaque IDs",
+      "raw_exit": 0,
+      "log_sha256": "796005be38e7646292e85f7dfbbd003859367fdae6dcee335acb4e02dd04e765"
+    }
+  ],
+  "failed": 0,
+  "errored": 0,
+  "skipped": 0,
+  "missing": 0,
+  "duplicated": 0,
+  "source_manifest_sha256": "0f591a3e0e064714c2fb10559760826590caced045d210981a6ab1b96304fe34",
+  "body_receipt_sha256": "87ae130be045e8ae3d417c12d90576cb1c92d8771fd5805a643ef23de6944a07",
+  "independent_final_gate_sha256": "4699fb8aa9a4c9d1c0d891163c2eaf6790a86583851b18e9da41dd93c01ba0a0",
+  "independent_peer_readback_sha256": "7c56ff2b512e000d1447769624256ef38110424694d5e7ea4605a484ae209b79",
+  "source_namespace": {
+    "selected_files": 8109,
+    "non_SSR_files": 7935,
+    "SSR_files_also_selected": 174,
+    "vendor_files": 15837,
+    "client_outputs": 206,
+    "SSR_outputs": 174,
+    "migrations": 384
+  },
+  "catalog_delta": {
+    "prior_Full14_identities_retained": 10332,
+    "new_women_play_contract_identities": 12,
+    "unchanged_isolated_contracts": 4
+  },
+  "full_Pint_test_files": 3921,
+  "source_dependency_asset_environment_fixture_runtime_stability": true,
+  "owned_process_groups_actual_ESRCH": true,
+  "scope": [
+    "Frozen local PHP8.5/SQLite five-plan acceptance, including private119/120/121 source.",
+    "The retained isolated macOS numeric fixture is distinct from security34 Linux and hosted upstream Python3.12.16.",
+    "Mapped SSR assets are not a running renderer or actual page-render certificate.",
+    "No hosted CI, native MySQL, capacity, production migration/deployment or complete-release certification follows from this run.",
+    "All prior failed/setup-only and completed checkpoint records remain immutable."
+  ]
+}

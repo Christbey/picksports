@@ -1,0 +1,40 @@
+{
+  "status": "ACCEPTED_SCOPED_NATIVE_AFTERONLY_EVIDENCE",
+  "seal_sha256": "3979da2f7ea5c1e5f4386a59ed5c712d92c5d811a0a3b9efc9777e18537dc293",
+  "report_sha256": "0a2f75725d252bdff3b88d4ebff85cee367433521db9abf4adc445d45da1abef",
+  "evidence_hashes_verified": 50,
+  "canonical_unique_pass_finished": 22,
+  "junit_assertions": 364,
+  "partitions": {
+    "nfl_matrix8": {
+      "cases": 8,
+      "assertions": 68,
+      "test_sha256": "23341111c1c4236b67d9e33efb5963823dcb7b3de3d060612b3eef6b7d3044d2"
+    },
+    "cbb_chronological4": {
+      "cases": 4,
+      "assertions": 32
+    },
+    "cbb_existing2": {
+      "cases": 2,
+      "assertions": 12
+    },
+    "cbb_forecast8": {
+      "cases": 8,
+      "assertions": 252
+    }
+  },
+  "all_current_maps_rehashed": true,
+  "cleanup_verified": true,
+  "strict_verifier_exit": 0,
+  "scope_limits": [
+    "Native AFTERONLY; all historical portable failures remain separate immutable evidence, not nativebefore.",
+    "Scoreboard service overlay present but NOT directly qualified by these22 cases.",
+    "Only matrix8 of NFLfixture10 paths included; native22 does not transfer nativecredit to other nine NFL fixturefiles or full53 portablecohort.",
+    "Singleowned MySQL8.4.6 lifecycle; no concurrent/fleet/production/no-deadlock/provider or whole-suite release claim.",
+    "Measured180TOTAL/140work budget; timer installedafterpreflight, no hardpreflight/filesystemstall certificate.",
+    "No automatic retry/split/budget extension, no sourcechanges during execution, no adoption/index/XML/sharedapp writes."
+  ],
+  "reviewer_execution": false,
+  "adoption": false
+}

@@ -1,0 +1,52 @@
+{
+  "scope": "Current live-betting response only, not producer kickoff closure",
+  "before": "Qualified1 semantic unknown-empty-clock failure +1knownUTCmidnight positive18assert1.58s; initial null insert rejected actual NOT NULL schema, and create-vs-fresh row equality fixture issue preserved separately",
+  "after": "24/120PASS2.02s256M newHTTP2+existingCFBlive file22; exact2Pint formatting testimports only",
+  "contract": "Strict currentStoredStartsAt UTCISO/null; null currentstart withholds only current market/prop comparison fresh/lean/difference. Captured history/at-capture values, settled stats/results and existing forecast access gates preserved. Genuine00:00 andnumeric0 preserved. No helper/model/producer signature/math changes.",
+  "evidence": {
+    "cfb-live-clock-before.json": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/cfb-live-clock-before.json",
+      "sha256": "91c0877212a19073e945584fea5d6ed44695f964786d2d8791d0fbad7cd85e82"
+    },
+    "cfb-live-clock-before.log": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/cfb-live-clock-before.log",
+      "sha256": "226fc76c5afa8a454f9f2c76f1a245a7cbc6355d077ab7a6d276edf786a275a2"
+    },
+    "cfb-live-clock-before-corrected.json": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/cfb-live-clock-before-corrected.json",
+      "sha256": "0984c99b8886d431241b7b23d2067d2876828ba863bdbaff2aa26ace6553618c"
+    },
+    "cfb-live-clock-before-corrected.log": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/cfb-live-clock-before-corrected.log",
+      "sha256": "db34c80fad9e00adf2ffb0cb4b07ed69ebda3f2b2e0a750bf6d03749a342be4c"
+    },
+    "cfb-live-clock-before-qualified.json": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/cfb-live-clock-before-qualified.json",
+      "sha256": "cfe1ca3f1f23a070373263a0934dccd2df38acd8e26e78c05eab6a520beb1bac"
+    },
+    "cfb-live-clock-before-qualified.log": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/cfb-live-clock-before-qualified.log",
+      "sha256": "07b6501ad71f8719d4b1c53fe9208123e0018f34fa45a3513e4d54077cde942f"
+    },
+    "cfb-live-clock-after.json": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/cfb-live-clock-after.json",
+      "sha256": "2290439892c9b170927e58130bfb94f6fb35ec9a96ee69fc23d37cbd298b4cc2"
+    },
+    "cfb-live-clock-after.log": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/cfb-live-clock-after.log",
+      "sha256": "0f9cfa51ca45a7c61abe9de0efbb46acfa61383f5a383032b10672e17c782d3c"
+    },
+    "cfb-clock-initial-fixture.php": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/cfb-clock-initial-fixture.php",
+      "sha256": "031fb7f7812d874d34ad16c91733ecb68ffb996ed6c3559b97cc7ea3d3f8f004"
+    }
+  },
+  "remaining": "All legacy CfbPropEligibility::kickoff callers need individual date-only versus exact-known-clock classification and bounded producer correction; this repair does not certify those consumers.",
+  "not_adopted": true,
+  "storage_qualification": "cfb_games.game_time is TIME NOT NULL. Empty string accepted in SQLite is invalid/permissive/legacy defensive fixture, NOT demonstrated supported native unknown state. Initial null fixture correctly rejected. Endpoint guard proves defensive handling only. Known-midnight positive remains actual stored clock. No native proof claimed.",
+  "ingestion_contract_trace": {
+    "actual_source": "SyncGameMetadata rejects timeValid/dateValid=false orTBD/TBA before writes. Schedule+scoreboard GameData paths parse rawdate ignoring flags and do not store clockprovenance.",
+    "actual_before": "Own real schedule execute mockedESPN: timeValid=false andTBD eachstored04:00; date-onlyparsed06:00 UTCunderChicago appdefault; currentstrictpresenter treatedallknown.3genuinefail+1knownUTCmidnightpositive17assert1.60s.",
+    "schema_constraint": "Nullable helper alone cannot recover nativeTIME unknown observation; explicit storedprovenance/nullableschema contract required. No historical clock-value guess orretroactivebackstamp permitted."
+  }
+}

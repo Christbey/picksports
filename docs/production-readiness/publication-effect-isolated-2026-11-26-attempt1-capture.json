@@ -1,0 +1,27 @@
+{
+  "captured_at_utc": "2026-11-26T14:13:22.362698+00:00",
+  "base_path": "/private/tmp/picksports-elo-clock-verification-sao7uehf",
+  "copy_path": "/private/tmp/picksports-publication-effect-verification-6z028ho8",
+  "base_source_paths": 4325,
+  "base_source_unchanged_during_capture": true,
+  "declared_overlay_paths": {
+    "app/Models/PredictionPublicationEffect.php": "9bfa2abb661a5afbdc0ba900d609f3f793c681d0bd527b308fc38ece45a0c74b",
+    "app/Services/Predictions/CoreEvidenceMutationGuard.php": "6270f35093c829d8a776b343d5b1d7d504910c5ebcb90a81d6087b7d96488695",
+    "app/Support/Models/GuardsCoreEvidenceMutations.php": "e7b4704d3d711ea29f7d841d913d4b7746ecdb50a5eedcd004a023c9121177be",
+    "app/Services/Predictions/CanonicalPayloadHasher.php": "daefbce2ce0b6c6d88f4cace3c2981f98220c34d7f40e30406da7e7d18e7b2d2",
+    "tests/Feature/Predictions/PublicationEffectMutationAdmissionTest.php": "09cb1c81bbb64bb8a3fd3f609a8dde9714e746815c8112e809af43377e92df03",
+    "tests/Feature/Predictions/PublicationEffectDeliveryTest.php": "5c4a72743cecb89c5ef35d65e34b8885218af0dd1c535d8abd51d426deec7180",
+    "tests/Integration/MySql/PublicationEffectCurrentStateTest.php": "15e0fde9da9644aff65d3dec5f913ba6b0bb15f06482424f49f9760f510526d1",
+    "phpunit.mysql.xml": "ce8a3953fea446550db0270889d4eec091c7cdb6bf11f9e465b4fd0122d616e3"
+  },
+  "actual_vendor_cloned_files": 15861,
+  "vendor_dependency_bytes_match": true,
+  "vendor_bytes_match_including_generated_cache": true,
+  "allowed_generated_vendor_path": "vendor/pestphp/pest/.temp/test-results",
+  "generated_vendor_differences_during_capture": [],
+  "external_symlinks": false,
+  "real_environment_copied": false,
+  "configuration_cache_present": false,
+  "scope": "Accepted scoped23 clock copy plus8declared publication effect guard/test/profile overlays; identity/current terminal state and mutable compatibility only, not delivery/source authorization or whole-current certification",
+  "base_capture_receipt_sha256": "cc521e177f0398aec145f37b0d909797d50f49429b95dcb28336f0c1f1c7d0c5"
+}

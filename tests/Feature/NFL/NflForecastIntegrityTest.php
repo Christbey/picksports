@@ -22,6 +22,9 @@ use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
+beforeEach(fn () => $this->travelTo('2026-10-24 12:00:00'));
+afterEach(fn () => $this->travelBack());
+
 function nflIntegrityGame(array $attributes = []): Game
 {
     return Game::factory()->create([

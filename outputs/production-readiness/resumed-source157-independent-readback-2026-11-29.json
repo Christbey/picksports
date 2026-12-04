@@ -1,0 +1,10 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-source157-mo9geo0h",
+  "manifest_sha256": "57dc165e2a55a32dec97577610798918736a5ea7b4d33c134c2adf8dde83ff97",
+  "references_verified": 176,
+  "objects_verified": 176,
+  "source_and_copy_bytes_match": true,
+  "archive17_unchanged": true,
+  "separate_agent_peer": false,
+  "limits": "Independent root readback only; production acceptance remains open."
+}

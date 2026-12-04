@@ -1,0 +1,56 @@
+{
+  "manifest_sha256": "51e9dc759d300b2f2dfe1dde0eb092d5b8f70c73b8fb9d9557af132e0c7a13c6",
+  "before": {
+    "initial": "10 genuine failures, 5 positives, 52 assertions",
+    "expanded": "15 semantic failures, 7 positives, plus one NAN Eloquent accessor ErrorException; 73 assertions. NAN case removed from final matrix; not a native storage claim."
+  },
+  "after": {
+    "focused": "22 passed /75 assertions",
+    "compatibility": "78 passed /622 assertions, before formatting; final formatted receipt/log separately bound",
+    "final": "85/643 PASS, final log/receipt authoritative exact duration"
+  },
+  "policy": "Per metric finite numeric observations only, same paired ratio and mean formulas; zero retained, positive ratio denominators required. Existing complete-sample wording and all thresholds unchanged. Football method byte identical. No writes/queries by new loaded-model controls; no native necessary or claimed. No calibration or approval changes. No global allocation/capacity claim. Overflowed computed metric omitted, no epsilon or rescaling.",
+  "football_method_byte_identical": true,
+  "evidence": {
+    "run-after.py": "79dc209601a34f056b615371460ed1759cda2691992f154c0b28cd67faadde9d",
+    "formatted-run-summary.json": "9894cae195788b89afa20191fba072d9280423991943a5f5bf1ad11c3be9c7a6",
+    "run-expanded-before.py": "95d4e7d53e133095367e9b841a31e852317b1698e958b3ac785a0e07044a3cbc",
+    "negative-qualified-before.log": "7a9a10bc66ff6bcb1e07a00d7c1f1fa1659c75676242318e0d33bee6582ef983",
+    "compatibility.log": "28a1be2bb51c493888f8ad701b940590cc3b4e6e4254bc1da9fa625c08d7752f",
+    "report.json": "bd9d5d36d820d6b23fe7234e86bdb404d1af4c92e604ce2bea27b78fdb52b0fd",
+    "run-nonnegative-final-compatibility.py": "772a0cd1ffc5cbefe518200420798b142ed469cd140599f2f9c9994c05879579",
+    "run-after-final.py": "8a6a9744e06ff4cb28c33586c2e1a7113af9fca29a58b79d86f1a1f47c02eb2f",
+    "negative-prototype-before.log": "f91381675e61191866726d3eec30843604ebdd6623899f8c0a4e09e212fb43ec",
+    "OffensiveEfficiencyTrendCollector-before.php": "0a925ecde3ae7dd92f6a657cb7a3bc81602a04e2522952108315e49d5120391d",
+    "negative-qualified-before-summary.json": "f78649088dff93eb948b42774f5b19bb55a2b77ffd8befe04b13730fe21fb3ca",
+    "after-final-receipt.json": "98433f90f11ffb5df8b0c6f21d2494b21fc6c4b0e0af114d1b96382e5e2ca9c2",
+    "run-formatted-compatibility.py": "8eae93bd369a0370cf6e10f5bf442e4d8c8f14a71186986a982a299898b6f828",
+    "after-final.log": "52665e57360ca212b1a4827e0db8c19c91b2bc3cf4a108b51a833d443fed4f75",
+    "after-receipt.json": "fe4f1701cdf05944d1f746d59bfebba1cdf0119972b11f09a1c9275d01dc042a",
+    "expanded-before.log": "344f38e85ac870679a79713ff7e0878f6bd1d13655bb2b235e58b7566564fa04",
+    "before-receipt.json": "31f1d9c0f043db80d20a8addcd8cedf252c551501f950ff3d2817dcda9d32ab2",
+    "nonnegative-final-summary.json": "2394530513921d51c4d9982bb46af734ac8159a5641dcf7f551d3cd666203b9e",
+    "negative-qualified-before-receipt.json": "8182ca16977c330639a81120ec27dad192f4e2d996711992d2d1f6534df54938",
+    "run-compatibility.py": "6609272a3b24aa317df903a2dc32c6f7c0f2ebc0b7bcb350821108042c6f09bc",
+    "run-negative-prototype-before.py": "842eb30271a6958e9ea0b015ec99fb2cba02923b0b2256c8e34d456c2835ee9b",
+    "compatibility-receipt.json": "0e6309dce5e4b620a9e2d39cfb773b28179ca230650dc9730687272c6379c84c",
+    "nonnegative-final-compatibility-receipt.json": "357456944e543939ea411866f2de8908f508ca800a9a6cd65d065e4edba06816",
+    "expanded-before-receipt.json": "2d450a861774b8b2a35ca214c540753e92b0f825830f2613102b78c79d2a303e",
+    "before.log": "b7bd7476594321084162d3cc8f37d09e7ae3dc1393c2b7823c58c468b2708c09",
+    "run-before.py": "a2c083abc82d295bb9f80a9d6e8bd18af8e939a035c349d987d72809b8e10329",
+    "formatted-compatibility-receipt.json": "28142d08983f79c6e21a29ab316b252a65d1b2add4670b6ca68ad1710c73a5d9",
+    "run-negative-qualified-before.py": "2bba5d7e82fc37d059b7dfc674f22ed0ce5bc3535fd56ea8f4a035ab63b26dbd",
+    "negative-prototype-before-receipt.json": "9471b7e25d047114880d2a3897887f5b81293e4fd682fdacbd446b5ccbd1a25b",
+    "nonnegative-final-compatibility.log": "a9918d3d6df99828bb7c65edb5f18a9b7c7ba3fbb9f3c0a6bc31613a99bbb088",
+    "formatted-compatibility.log": "d555be4f744e44c560dabb35d6c3c6c541e4706bcdf6b0289a6bb173cf7d9fd1",
+    "test-original-before.php": "cdc334ec4580c31f8183c5004ab7b6dc6b1481d4776f6d08c1832c7d2ce0e511",
+    "after.log": "703392d7a516907755891a4fd43ff159966a7b87fbe5f963a01e52f085496fcf"
+  },
+  "source_dependencies": {
+    "app/Actions/Trends/TrendCollector.php": "c14fdebdd4b2b3ac82e93a547759e8631a4a7c5483385b63214755a405b87816",
+    "config/trends.php": "ffd50c90442e559a26f0933fd9bd741f87804946e3d52dc3c40e67054f92da33"
+  },
+  "unadopted": true,
+  "prior_withheld_manifest_sha256": "98e8a1bff1b8fc6804898086a08816484302df9afacb34a28f0b28931097441f",
+  "negative_count_followup": "Actual original prototype4fail25positive96assert0.87s; negatives admitted as rating/lowTO/mean denominator/ratio denominator. First2fail26positive probe had negative MLB source score excluded by base, preserved separately; corrected completed-score carrier fixture isolates metric negative. Final nonnegative finite count helper only basketball/baseball, football unchanged."
+}

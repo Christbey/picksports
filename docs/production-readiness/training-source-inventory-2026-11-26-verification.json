@@ -1,0 +1,46 @@
+{
+  "scope": "Bounded training source helper, not caller integration or producer attestation",
+  "receipts": [
+    {
+      "receipt": "training-source-inventory-before-2026-11-26-verification.json",
+      "sha256": "10a6d11374915ddf83b0d77fce1fa086718c19eab19f58fcfc96019e1eb82405",
+      "actual_scope": "Original Weekly/Remote filesystem controls; four genuine failures"
+    },
+    {
+      "receipt": "training-source-root-alias-before-2026-11-26-verification.json",
+      "sha256": "fdf2ef3b29802c884d9aa8917421510d6ee9bcba5bf0cf02a098ca6d7285d963",
+      "actual_scope": "Private helper prototype alias controls; three genuine failures and one positive"
+    },
+    {
+      "receipt": "training-source-inventory-unit-after-2026-11-26-verification.json",
+      "sha256": "222ae925f1a46b0e220eaea88b1344d397884e61ab7a12d8a68ce1d03a39f0a6",
+      "actual_scope": "Private helper initial13-test checkpoint"
+    },
+    {
+      "receipt": "training-source-inventory-hidden-before-2026-11-26-verification.json",
+      "sha256": "971e40ca88c247a1cefdc138ab35ef7b7259a4877b4fa57e40e7a500ada086a6",
+      "actual_scope": "Private helper raw hidden-entry-budget control; one genuine failure"
+    },
+    {
+      "receipt": "training-source-inventory-unit-after2-2026-11-26-verification.json",
+      "sha256": "017694e61a64f4fcba71891afe7db3ae088d9cf8e34194ad0f45ca20bbb81aee",
+      "actual_scope": "Private helper19-test checkpoint"
+    },
+    {
+      "receipt": "training-source-inventory-unit-final-2026-11-26-verification.json",
+      "sha256": "09ce696d2bd3aa978080f6c907d3db6e7046fc3be3714580a12c1a28cc9425ca",
+      "actual_scope": "Private helper21-test checkpoint; inherited runner scope label"
+    },
+    {
+      "receipt": "training-source-inventory-unit-final2-2026-11-26-verification.json",
+      "sha256": "248e1684db4cde18f7d66cd840dcb747ebaf077cfbed857f8d72f156c554cab7",
+      "actual_scope": "Structured filesystem-only21-test checkpoint"
+    },
+    {
+      "receipt": "training-source-inventory-unit-final3-2026-11-26-verification.json",
+      "sha256": "3c3a5478dc95b99ddb78bbba5266cabd476ec62045abb1b0e0fc8f227d2d7c54",
+      "actual_scope": "Final helper21-test checkpoint after directory identity prechecks"
+    }
+  ],
+  "known_limit": "Pure PHP cannot promise atomic O_NOFOLLOW/FIFO race prevention, filesystem snapshot semantics, OS sandboxing or hard-wall bounds."
+}

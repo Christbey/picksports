@@ -1,0 +1,39 @@
+{
+  "scope": "Sixth service/command candidate batch: complete source review only",
+  "created_at_utc": "2026-11-28T03:03:20.545609+00:00",
+  "root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "selected_slots": 40,
+  "new_current_complete_files": 38,
+  "reviewed_lines": 13239,
+  "excluded_dispositions": [
+    {
+      "path": "app/Services/NFL/TeamFuturesBettingReportService.php",
+      "selected_sha256": "f22cce3363fdf77161288b289e583cb6f92d361b6ee317f309b4a31fe62ac628",
+      "current_sha256": "89322913c0878d74d4a7951aef62df67846e4ef9dcd6a9f29120f2192454ace2",
+      "new_complete_credit": false,
+      "reason": "Superseded old full read; current separate metric-repair receipt already complete."
+    },
+    {
+      "path": "app/Services/CollegeFootballData/CollegeFootballDataService.php",
+      "selected_sha256": "effba8558152b177721a189c9b8cae81200dbebd19b4f12cbf41b1197cbf5009",
+      "current_sha256": "effba8558152b177721a189c9b8cae81200dbebd19b4f12cbf41b1197cbf5009",
+      "new_complete_credit": false,
+      "reason": "Matching prior full-file FPI service receipt; no reread."
+    }
+  ],
+  "coverage_sha256": "5ca00cd8eff2ec8587b0d9eef2b978e2f8a8cbb4c51932406943353429566ae2",
+  "selection_sha256": "c4c106f707f4ea1e5c72f821acdc2fd87e225568ef345ce2b8cf8ad905102cc5",
+  "notes_sha256": "cf5ffb7d6faab491ff4cdd9167f9ebc57d50c4b4def5c7be8c36fac6a44fcb3e",
+  "limits": [
+    "No runtime, PHP, Node, native, provider, fit, approval or production execution in this source-review batch.",
+    "No whole-application, security or model-validity certification.",
+    "Prior targeted producer traces are not credited as whole-file reads.",
+    "Index35 current417-line projection was read completely; old selection preimage remains preserved."
+  ],
+  "qualified_next_controls": [
+    "NFL ReportProSignals winner_correct derives ATS pick_side: actual intended winner report control required.",
+    "MLB SituationalPredictionContext strict integer two-day comparison versus Carbon float return: actual supported context control required.",
+    "MLB TuneSweep explicit zero baseline-hfa truthy fallback: explicit legacy CLI zero/omitted/nonzero controls required.",
+    "MLB HistoricalOddsScraper nullable team text through string return: malformed supported parser fixture required."
+  ]
+}

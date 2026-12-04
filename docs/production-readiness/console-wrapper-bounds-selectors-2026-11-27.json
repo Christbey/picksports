@@ -1,0 +1,258 @@
+{
+  "findings": [
+    "HISTODDS-01",
+    "SELECTOR-01"
+  ],
+  "status": "fixed_local_scoped_acceptance_current_full_integration_pending",
+  "fresh_small_wrappers": 25,
+  "selection": "Current reviewed-hash union, excluding inventoried-only rows; no repeat of prior25wrapperbatch. Shared consumers explicitly additional.",
+  "coverage": [
+    {
+      "path": "app/Console/Commands/CFB/ReportCanonicalCutoverReadinessCommand.php",
+      "sha256": "23710eaff05154b8c8c37fd710d1723c25de1541b4038b12c9567403f04384a0",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/MLB/ReportCanonicalCutoverReadinessCommand.php",
+      "sha256": "69ddb99fdde992c4388475b57bd1440ac513dfe5e4aa0401ef2a42fc85f4a4b2",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/NFL/ReportCanonicalCutoverReadinessCommand.php",
+      "sha256": "0404a4e81303ba45488769eb3025d37cb6186c0371bcedd65882f5cd78a9d13c",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/MLB/SyncHistoricalOddsCommand.php",
+      "sha256": "798fc60c001aa6d318a1a9aca0240ac76ddd954f005b58f808288ecf96b6c76a",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/NBA/SyncHistoricalOddsCommand.php",
+      "sha256": "fcaace1f9bc1c0012e2538bc13b6eef7ed829771d84a02cc4cdecb909b1a44bd",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/WNBA/SyncHistoricalOddsCommand.php",
+      "sha256": "32c8894e286d40eba326940a3a15717611ca2b71c0928823aee3f2e045088106",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/NFL/SyncHistoricalOddsCommand.php",
+      "sha256": "5e70ab4df016876ddafcaca706d65243eae51f3d66c231a4751f76cc4afad4a0",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/CBB/CalculateTeamMetricsCommand.php",
+      "sha256": "05d30581506f40f503cea25a300cb9143a35355ba2004acc52e8dc22b36af359",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/NBA/CalculateTeamMetricsCommand.php",
+      "sha256": "f950d60bd64131106cc5fa07edd73fa2be95fe893ad1ae5e0ab364550be0fed9",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/WCBB/CalculateTeamMetricsCommand.php",
+      "sha256": "b7fe5421ef3082dd6570851620dc272dd1e1591579a785b5ef22d8ba82d32450",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/WNBA/CalculateTeamMetricsCommand.php",
+      "sha256": "d36d09426a7d8102c8c20c499838c4731ad76d61b47777d56b6119e82386e35a",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/WCBB/GeneratePredictionsCommand.php",
+      "sha256": "e0f606fa71bb7ff0a4c5052906f112f217534fe262e01c90a144757479f3d996",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/WNBA/GeneratePredictionsCommand.php",
+      "sha256": "336bae30d83783eabd308369f62161f64f271aeb2173e95899c3fc03c677310d",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/CFB/SyncCfbdTeamBoxscoreCommand.php",
+      "sha256": "80eb9078c72d89ce9fd49974817a74b77505887365ce68c34871cba2265e51d8",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/Sports/CaptureNbaResearchContextCommand.php",
+      "sha256": "2068e3e734950581d29d3bff580f8ef0d9bfa28cbc5e9ee9fa228eb9180cade0",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/CFB/RegisterCalculationReleaseCommand.php",
+      "sha256": "7d92eb48d8b8e90568ab9ad083ad1dd0ccdec9f56cd4f36d72c8cb0a6035f178",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/MLB/RegisterCalculationReleaseCommand.php",
+      "sha256": "9b6ecc97b712a55c2990338e8b1b4dd0e4ceccc7128b435010ced193adafad0c",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/CBB/RepairTournamentStructureCommand.php",
+      "sha256": "bfbcbf104b1c96c191bfd40a75df35a581ba83b3ca5d27346d647e9efa499b89",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/SyncSiteAssetsCommand.php",
+      "sha256": "060d00dee58363f6aea8b7ac4f9202d443154f217b3ce15c37cf3ff0ebdc6282",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/NFL/GradePropShadowCommand.php",
+      "sha256": "2d53165054d61cec2d8408846e931b687060ba431d440d7e778cf08d3908883d",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/NFL/SnapshotPropShadowCommand.php",
+      "sha256": "9586a70dfc95035744baae9a222cb1eac2c86f8757aec4981f9ed03a6b6306c9",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/Sports/ReportGameAnalysisCommand.php",
+      "sha256": "5f5165e9ca7a9e8f3dcbab6609e1bea600d46ceb11c7d01951b6d7e1060ee713",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/NFL/PlanNflverseArchiveRepairCommand.php",
+      "sha256": "0b857ad760e9f1e9d95bb14c198862e7d4bf17b49cb8c45da5f46638544b97af",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/CFB/BuildDrivesCommand.php",
+      "sha256": "70cc11c96bef9c00eecb5fc3912008728d94b149fa40853baf571d0b03c12459",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/SendDailyPredictionDigestsCommand.php",
+      "sha256": "e33b31f6d52e3ab2bfb227584c4f52a17507b10de1ab869f99e3fdb15b382cee",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/Sports/AbstractSyncHistoricalOddsCommand.php",
+      "sha256": "69852bedc6a1a4da5cdd8e186e21ae676824c24b0e3cd7088367854409b43e0d",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/Sports/Canonical/AbstractReportCanonicalCutoverReadinessCommand.php",
+      "sha256": "e093a324e2e83177cbe842239f33f59d9f34c76287ec5573f3c9e3a23805e75b",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/Sports/Canonical/AbstractRegisterCalculationReleaseCommand.php",
+      "sha256": "03be554c52444cec7f1c8002883c8943fd2de1913d904e7db1d18da51e93698c",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/Sports/AbstractProBasketballTeamMetricsCommand.php",
+      "sha256": "f6c110f4e5a0d8971500e0ff6d73b14ca16cb67a3f5362b8f26fae53c833167f",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/Sports/AbstractAdjustedBasketballTeamMetricsCommand.php",
+      "sha256": "eca5f562787453a351c3592b61a808c82ed829cfa281c84c3c9c0cc405414dc8",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/Sports/AbstractCalculateTeamMetricsCommand.php",
+      "sha256": "465a50f095e0ec09a18c7c6b8a210ea56cd85facaae3e56b04c40b373bee37aa",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/Sports/AbstractCollegeGeneratePredictionsCommand.php",
+      "sha256": "8f58f827efdc56991498febf5357080e229617bb6ad4025b7ae41413fa978342",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/Sports/AbstractGeneratePredictionsCommand.php",
+      "sha256": "de1739f0f027a1b7c96f882915567db2f3af324663cc49080213ff99d0777eb1",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Console/Commands/Sports/Concerns/HandlesSingleTeamMetricsCalculation.php",
+      "sha256": "b6d72fe5c337d20896dd5e54cc52a6fa8de8d2d0a536711645c011c9f4fb7726",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "app/Services/SiteAssetStorage.php",
+      "sha256": "8268cdd1d90e7203be965138dbedb0e85a727d88aa2eb131f453fb75b079482c",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "tests/Feature/Sports/SyncHistoricalOddsInputTest.php",
+      "sha256": "977ea2239763e245c4f64037b63d6f331c9d3f2431c46f33459b4c05d540e5c1",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    },
+    {
+      "path": "tests/Feature/Sports/ExplicitCommandSelectorTest.php",
+      "sha256": "3a005f217b00549ce2ff71f7f8e41cb552e230614c87698a02b8c3ccef0771b7",
+      "review_status": "full_read",
+      "purpose": "argument/default/dispatch/exit or consumer trace; no underlying algorithm certification"
+    }
+  ],
+  "before": {
+    "failed": 19,
+    "passed": 8,
+    "assertions": 37,
+    "seconds": 2.35,
+    "log": "/private/tmp/console-wrapper2-before-corrected-20261127.log",
+    "initial_fixture_error_log": "/private/tmp/console-wrapper2-before-20261127.log",
+    "initial": {
+      "semantic_failures": 17,
+      "fixture_errors": 4,
+      "passed": 6
+    }
+  },
+  "after": {
+    "passed": 40,
+    "assertions": 126,
+    "seconds": 2.64,
+    "log": "/private/tmp/console-wrapper2-after-20261127.log"
+  },
+  "pint": {
+    "paths": 5,
+    "exit": 0,
+    "log": "/private/tmp/console-wrapper2-pint-20261127.log"
+  },
+  "production_provider_training_calls": false
+}

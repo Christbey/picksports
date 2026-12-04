@@ -1,0 +1,2 @@
+path,sha256,status,depth,disposition,evidence
+.github/workflows/tests.yml,24759f7e91df47d8cdd054c3e1c803f4fe852bed668db17d83be196713ac231d,reviewed,targeted MySQL service/job and new fixture step; YAML parse,Current CI source prepared; workflow not executed locally,mlb-cohort-native-ci-discovery-2026-11-26.md

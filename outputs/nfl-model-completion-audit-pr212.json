@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-12-03T11:48:44.476830+00:00",
+  "status": "NOT_COMPLETE_FUTURE_GENUINE_EVIDENCE_REQUIRED",
+  "qualification_packet": "/Users/bey/Herd/github/picksports/outputs/nfl-model-software-qualification-pr212.json",
+  "requirements": [
+    {
+      "requirement": "Repair trustworthy current-season capture/timestamps without fabricating historical availability",
+      "assessment": "Implemented/source-bound repaired capture passes actual original-clock pregame chronology; immutable historical exclusions and training source are retained.",
+      "evidence": [
+        "/Users/bey/Herd/github/picksports/outputs/nfl-model-software-qualification-pr212.json#actual_candidate_preview",
+        "/Users/bey/Herd/github/picksports/outputs/nfl-model-readiness-checkpoint.json#bounded_timestamp_repair",
+        "/Users/bey/Herd/github/picksports/outputs/nfl-model-readiness-checkpoint.json#historical_coverage"
+      ]
+    },
+    {
+      "requirement": "Reconcile report and per-market promotion calculations",
+      "assessment": "Current registered report hash and exact three-window per-market offline criteria pass for winner/spread; total remains baseline; no model promotion.",
+      "evidence": [
+        "/Users/bey/Herd/github/picksports/outputs/nfl-model-software-qualification-pr212.json#current_readonly_readiness_assessment"
+      ]
+    },
+    {
+      "requirement": "Improved source-matched candidate trained on existing Mac mini with at least three chronological windows",
+      "assessment": "Previously completed immutable Mac-trained artifact and lineage are admitted by the actual deployed source inspector/inference; current Mac package hashes match production. Three offline windows are present in current source-bound assessment.",
+      "evidence": [
+        "/Users/bey/Herd/github/picksports/outputs/nfl-model-readiness-checkpoint.json#new_candidate",
+        "/Users/bey/Herd/github/picksports/outputs/nfl-model-software-qualification-pr212.json#mac_supervision_and_source",
+        "/Users/bey/Herd/github/picksports/outputs/nfl-model-software-qualification-pr212.json#actual_candidate_preview",
+        "/Users/bey/Herd/github/picksports/outputs/nfl-model-software-qualification-pr212.json#current_readonly_readiness_assessment"
+      ]
+    },
+    {
+      "requirement": "Pass required checks and deploy validated repairs",
+      "assessment": "PASS:33 hosted test jobs plus quality; reviewed/merged tree equality;5450 installed tracked files/393 migrations; effective cached revision, FPM inheritance/configuration, health200, both actual managed workers, Mac and real candidate/recovery previews. Direct HTTP revision stamp was not observed; scope remains explicit.",
+      "evidence": [
+        "/Users/bey/Herd/github/picksports/outputs/nfl-model-software-qualification-pr212.json"
+      ]
+    },
+    {
+      "requirement": "Collect25 genuine pregame observations and10 settled decisions per selected market without changing customer picks",
+      "assessment": "INCOMPLETE:1/25 observations,0/10 settlements for winner and spread; actual previews earn zero credit. Future real games/results are required.",
+      "evidence": [
+        "/Users/bey/Herd/github/picksports/outputs/nfl-model-software-qualification-pr212.json#current_readonly_readiness_assessment",
+        "/Users/bey/Herd/github/picksports/outputs/nfl-model-readiness-plan.json#private_collection_coverage_verified"
+      ]
+    },
+    {
+      "requirement": "Verified market-specific promotion decision and activation/recovery steps for explicit approval",
+      "assessment": "Current verified decision HOLD; concrete source-bound candidate45/recovery46 workflow and nonpersisting previews are documented. Final passing promotion/activation review remains dependent on real evidence and explicit approval. No actual transition is required or performed before approval.",
+      "evidence": [
+        "/Users/bey/Herd/github/picksports/outputs/nfl-model-activation-review-plan.json#conditional_activation_and_recovery",
+        "/Users/bey/Herd/github/picksports/outputs/nfl-model-software-qualification-pr212.json#actual_recovery_preview"
+      ]
+    }
+  ],
+  "completion_proven": false,
+  "model_activated": false,
+  "unmet_data_or_performance_requirements_hidden": false,
+  "remaining_work": "Real qualifying observations/settlements and final evidence-backed promotion/activation approval review. No additional software change is indicated by the completed qualification."
+}

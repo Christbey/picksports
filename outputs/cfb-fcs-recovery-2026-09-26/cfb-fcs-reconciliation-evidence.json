@@ -1,0 +1,867 @@
+[
+  {
+    "game_id": 5985,
+    "discrepancies": [
+      "2341:rushing_yards_do_not_reconcile"
+    ],
+    "rows": [
+      {
+        "team": "Robert Morris Colonials",
+        "team_rushing": {
+          "name": "rushingYards",
+          "displayValue": "47",
+          "value": 47,
+          "label": "Rushing"
+        },
+        "rushing": {
+          "name": "rushing",
+          "keys": [
+            "rushingAttempts",
+            "rushingYards",
+            "yardsPerRushAttempt",
+            "rushingTouchdowns",
+            "longRushing"
+          ],
+          "text": "Robert Morris Rushing",
+          "labels": [
+            "CAR",
+            "YDS",
+            "AVG",
+            "TD",
+            "LONG"
+          ],
+          "descriptions": [
+            "Rushing Attempts",
+            "Yards",
+            "Yards Per Rushing Attempt",
+            "Touchdowns",
+            "Longest Run"
+          ],
+          "athletes": [
+            {
+              "athlete": {
+                "id": "5169245",
+                "uid": "s:20~l:23~a:5169245",
+                "guid": "d208fb77-ea1a-3e6d-8d69-c4cb1dfcce43",
+                "firstName": "Ethan",
+                "lastName": "Shine",
+                "displayName": "Ethan Shine",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/5169245/ethan-shine",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5169245.png",
+                  "alt": "Ethan Shine"
+                },
+                "jersey": "41"
+              },
+              "stats": [
+                "9",
+                "24",
+                "2.7",
+                "0",
+                "6"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "5227166",
+                "uid": "s:20~l:23~a:5227166",
+                "guid": "f6950fa6-3c71-398c-a430-14011d4e3a14",
+                "firstName": "Jake",
+                "lastName": "Wolfe",
+                "displayName": "Jake Wolfe",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/5227166/jake-wolfe",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5227166.png",
+                  "alt": "Jake Wolfe"
+                },
+                "jersey": "12"
+              },
+              "stats": [
+                "1",
+                "20",
+                "20.0",
+                "0",
+                "20"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "4837348",
+                "uid": "s:20~l:23~a:4837348",
+                "guid": "b493ea15-44f5-37c5-bd66-424a376b522e",
+                "firstName": "Donta",
+                "lastName": "Whack",
+                "displayName": "Donta Whack",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/4837348/donta-whack",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4837348.png",
+                  "alt": "Donta Whack"
+                },
+                "jersey": "5"
+              },
+              "stats": [
+                "3",
+                "8",
+                "2.7",
+                "0",
+                "5"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "5151474",
+                "uid": "s:20~l:23~a:5151474",
+                "guid": "69f3a3a8-a0c1-3035-b494-9e74fb3d2ab0",
+                "firstName": "Owen",
+                "lastName": "McGraw",
+                "displayName": "Owen McGraw",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/5151474/owen-mcgraw",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5151474.png",
+                  "alt": "Owen McGraw"
+                },
+                "jersey": "2"
+              },
+              "stats": [
+                "2",
+                "1",
+                "0.5",
+                "0",
+                "1"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "5095112",
+                "uid": "s:20~l:23~a:5095112",
+                "guid": "984ac181-a9ae-3acd-96b3-833784d885c1",
+                "firstName": "Zach",
+                "lastName": "Tanner",
+                "displayName": "Zach Tanner",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/5095112/zach-tanner",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5095112.png",
+                  "alt": "Zach Tanner"
+                },
+                "jersey": "17"
+              },
+              "stats": [
+                "2",
+                "-6",
+                "-3.0",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "totals": [
+            "17",
+            "47",
+            "2.8",
+            "0",
+            "20"
+          ]
+        }
+      },
+      {
+        "team": "Long Island University Sharks",
+        "team_rushing": {
+          "name": "rushingYards",
+          "displayValue": "197",
+          "value": 197,
+          "label": "Rushing"
+        },
+        "rushing": {
+          "name": "rushing",
+          "keys": [
+            "rushingAttempts",
+            "rushingYards",
+            "yardsPerRushAttempt",
+            "rushingTouchdowns",
+            "longRushing"
+          ],
+          "text": "Long Island University Rushing",
+          "labels": [
+            "CAR",
+            "YDS",
+            "AVG",
+            "TD",
+            "LONG"
+          ],
+          "descriptions": [
+            "Rushing Attempts",
+            "Yards",
+            "Yards Per Rushing Attempt",
+            "Touchdowns",
+            "Longest Run"
+          ],
+          "athletes": [
+            {
+              "athlete": {
+                "id": "5298212",
+                "uid": "s:20~l:23~a:5298212",
+                "guid": "790d87bd-6fbe-3169-8662-95128b129e0a",
+                "firstName": "OJ",
+                "lastName": "Ross",
+                "displayName": "OJ Ross",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/5298212/oj-ross",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5298212.png",
+                  "alt": "OJ Ross"
+                },
+                "jersey": "5"
+              },
+              "stats": [
+                "23",
+                "110",
+                "4.8",
+                "1",
+                "23"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "4837195",
+                "uid": "s:20~l:23~a:4837195",
+                "guid": "1c01fdca-558c-3c35-a133-4536fd672d21",
+                "firstName": "Luca",
+                "lastName": "Stanzani",
+                "displayName": "Luca Stanzani",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/4837195/luca-stanzani",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4837195.png",
+                  "alt": "Luca Stanzani"
+                },
+                "jersey": "11"
+              },
+              "stats": [
+                "7",
+                "38",
+                "5.4",
+                "0",
+                "12"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "5298216",
+                "uid": "s:20~l:23~a:5298216",
+                "guid": "0f55a319-6017-35f3-adce-6efb52b254ab",
+                "firstName": "Mekhi",
+                "lastName": "Norfleet",
+                "displayName": "Mekhi Norfleet",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/5298216/mekhi-norfleet",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5298216.png",
+                  "alt": "Mekhi Norfleet"
+                },
+                "jersey": "31"
+              },
+              "stats": [
+                "9",
+                "36",
+                "4.0",
+                "0",
+                "10"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "5298211",
+                "uid": "s:20~l:23~a:5298211",
+                "guid": "80dfa936-d234-342c-99b2-148a4b05f6a7",
+                "firstName": "Deion",
+                "lastName": "Richardson",
+                "displayName": "Deion Richardson",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/5298211/deion-richardson",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5298211.png",
+                  "alt": "Deion Richardson"
+                },
+                "jersey": "3"
+              },
+              "stats": [
+                "1",
+                "13",
+                "13.0",
+                "0",
+                "13"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "5230031",
+                "uid": "s:20~l:23~a:5230031",
+                "guid": "25527b43-c21c-3468-8a5d-b9fadb5a5b14",
+                "firstName": "Tyselle",
+                "lastName": "Spencer",
+                "displayName": "Tyselle Spencer",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/5230031/tyselle-spencer",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5230031.png",
+                  "alt": "Tyselle Spencer"
+                },
+                "jersey": "33"
+              },
+              "stats": [
+                "2",
+                "1",
+                "0.5",
+                "0",
+                "3"
+              ]
+            }
+          ],
+          "totals": [
+            "43",
+            "197",
+            "4.6",
+            "1",
+            "23"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "game_id": 6668,
+    "discrepancies": [
+      "2916:rushing_yards_do_not_reconcile"
+    ],
+    "rows": [
+      {
+        "team": "Stephen F. Austin Lumberjacks",
+        "team_rushing": {
+          "name": "rushingYards",
+          "displayValue": "74",
+          "value": 74,
+          "label": "Rushing"
+        },
+        "rushing": {
+          "name": "rushing",
+          "keys": [
+            "rushingAttempts",
+            "rushingYards",
+            "yardsPerRushAttempt",
+            "rushingTouchdowns",
+            "longRushing"
+          ],
+          "text": "Stephen F. Austin Rushing",
+          "labels": [
+            "CAR",
+            "YDS",
+            "AVG",
+            "TD",
+            "LONG"
+          ],
+          "descriptions": [
+            "Rushing Attempts",
+            "Yards",
+            "Yards Per Rushing Attempt",
+            "Touchdowns",
+            "Longest Run"
+          ],
+          "athletes": [
+            {
+              "athlete": {
+                "id": "5091794",
+                "uid": "s:20~l:23~a:5091794",
+                "guid": "7dd88a68-2b0b-3970-ad68-a1d7ceb6032f",
+                "firstName": "Jerrell",
+                "lastName": "Wimbley",
+                "displayName": "Jerrell Wimbley",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/5091794/jerrell-wimbley",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5091794.png",
+                  "alt": "Jerrell Wimbley"
+                },
+                "jersey": "10"
+              },
+              "stats": [
+                "21",
+                "69",
+                "3.3",
+                "1",
+                "16"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "5169036",
+                "uid": "s:20~l:23~a:5169036",
+                "guid": "8b560212-60e8-3596-9dac-24bd6a643d7c",
+                "firstName": "Gavin",
+                "lastName": "Rutherford",
+                "displayName": "Gavin Rutherford",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/5169036/gavin-rutherford",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5169036.png",
+                  "alt": "Gavin Rutherford"
+                },
+                "jersey": "12"
+              },
+              "stats": [
+                "2",
+                "13",
+                "6.5",
+                "0",
+                "12"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "5169039",
+                "uid": "s:20~l:23~a:5169039",
+                "guid": "27206d83-a590-3271-b6aa-9850b764949b",
+                "firstName": "Jaylen",
+                "lastName": "Jenkins",
+                "displayName": "Jaylen Jenkins",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/5169039/jaylen-jenkins",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5169039.png",
+                  "alt": "Jaylen Jenkins"
+                },
+                "jersey": "24"
+              },
+              "stats": [
+                "5",
+                "2",
+                "0.4",
+                "0",
+                "3"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "4566153",
+                "uid": "s:20~l:23~a:4566153",
+                "guid": "51e471ae-f718-359e-a653-1ba7be317f81",
+                "firstName": "Blaine",
+                "lastName": "Green",
+                "displayName": "Blaine Green",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/4566153/blaine-green",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4566153.png",
+                  "alt": "Blaine Green"
+                },
+                "jersey": "7"
+              },
+              "stats": [
+                "1",
+                "0",
+                "0.0",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "4685490",
+                "uid": "s:20~l:23~a:4685490",
+                "guid": "b95b8929-3eee-3cf1-a95d-b3aa5676ca99",
+                "firstName": "Bugs",
+                "lastName": "Mortimer",
+                "displayName": "Bugs Mortimer",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/4685490/bugs-mortimer",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685490.png",
+                  "alt": "Bugs Mortimer"
+                },
+                "jersey": "9"
+              },
+              "stats": [
+                "1",
+                "0",
+                "0.0",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "-7441",
+                "uid": "s:20~l:23~a:-7441",
+                "firstName": "",
+                "lastName": "Team",
+                "displayName": " Team",
+                "links": []
+              },
+              "stats": [
+                "1",
+                "-1",
+                "-1.0",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "4683311",
+                "uid": "s:20~l:23~a:4683311",
+                "guid": "a511a1c0-3ecb-3553-8ae2-d76b1d8f425f",
+                "firstName": "Sam",
+                "lastName": "Vidlak",
+                "displayName": "Sam Vidlak",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/4683311/sam-vidlak",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4683311.png",
+                  "alt": "Sam Vidlak"
+                },
+                "jersey": "15"
+              },
+              "stats": [
+                "2",
+                "-9",
+                "-4.5",
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "totals": [
+            "33",
+            "74",
+            "2.2",
+            "1",
+            "16"
+          ]
+        }
+      },
+      {
+        "team": "Incarnate Word Cardinals",
+        "team_rushing": {
+          "name": "rushingYards",
+          "displayValue": "39",
+          "value": 39,
+          "label": "Rushing"
+        },
+        "rushing": {
+          "name": "rushing",
+          "keys": [
+            "rushingAttempts",
+            "rushingYards",
+            "yardsPerRushAttempt",
+            "rushingTouchdowns",
+            "longRushing"
+          ],
+          "text": "Incarnate Word Rushing",
+          "labels": [
+            "CAR",
+            "YDS",
+            "AVG",
+            "TD",
+            "LONG"
+          ],
+          "descriptions": [
+            "Rushing Attempts",
+            "Yards",
+            "Yards Per Rushing Attempt",
+            "Touchdowns",
+            "Longest Run"
+          ],
+          "athletes": [
+            {
+              "athlete": {
+                "id": "4877097",
+                "uid": "s:20~l:23~a:4877097",
+                "guid": "5138d057-5ffd-3a84-8097-9fac601f6b7c",
+                "firstName": "Jaylon",
+                "lastName": "Spears",
+                "displayName": "Jaylon Spears",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/4877097/jaylon-spears",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4877097.png",
+                  "alt": "Jaylon Spears"
+                },
+                "jersey": "1"
+              },
+              "stats": [
+                "10",
+                "33",
+                "3.3",
+                "0",
+                "19"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "4918455",
+                "uid": "s:20~l:23~a:4918455",
+                "guid": "d0815e5f-a12b-3fcd-846c-a296bb7b4289",
+                "firstName": "Lontrell",
+                "lastName": "Turner",
+                "displayName": "Lontrell Turner",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/4918455/lontrell-turner",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4918455.png",
+                  "alt": "Lontrell Turner"
+                },
+                "jersey": "0"
+              },
+              "stats": [
+                "7",
+                "14",
+                "2.0",
+                "0",
+                "4"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "5225968",
+                "uid": "s:20~l:23~a:5225968",
+                "guid": "942211d5-0d69-349e-9bdb-08b50e75f792",
+                "firstName": "Josh",
+                "lastName": "Lorick",
+                "displayName": "Josh Lorick",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/5225968/josh-lorick",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5225968.png",
+                  "alt": "Josh Lorick"
+                },
+                "jersey": "11"
+              },
+              "stats": [
+                "1",
+                "8",
+                "8.0",
+                "0",
+                "8"
+              ]
+            },
+            {
+              "athlete": {
+                "id": "5141395",
+                "uid": "s:20~l:23~a:5141395",
+                "guid": "c8fb3172-38bf-3db8-bdee-af210e698db6",
+                "firstName": "EJ",
+                "lastName": "Colson Jr.",
+                "displayName": "EJ Colson Jr.",
+                "links": [
+                  {
+                    "rel": [
+                      "playercard",
+                      "desktop",
+                      "athlete"
+                    ],
+                    "href": "https://www.espn.com/college-football/player/_/id/5141395/ej-colson-jr",
+                    "text": "Player Card"
+                  }
+                ],
+                "headshot": {
+                  "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5141395.png",
+                  "alt": "EJ Colson Jr."
+                },
+                "jersey": "2"
+              },
+              "stats": [
+                "13",
+                "-17",
+                "-1.3",
+                "0",
+                "10"
+              ]
+            }
+          ],
+          "totals": [
+            "31",
+            "39",
+            "1.3",
+            "0",
+            "19"
+          ]
+        }
+      }
+    ]
+  }
+]

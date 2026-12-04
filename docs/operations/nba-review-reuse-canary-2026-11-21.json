@@ -1,0 +1,734 @@
+{
+  "schema_version": "nba_review_reuse_canary_v1",
+  "release": "4df92d6802cb8ba1356ad888d500347b4f2c6b56",
+  "activation": {
+    "phase": "activate",
+    "value": "true",
+    "submitted_at_utc": "2026-11-22T01:09:58.852355+00:00",
+    "deployment": {
+      "deployment_id": "depl-a3485047-ec10-4722-8c72-7733e8d95827",
+      "status": "initiated",
+      "timestamp": 1795309798
+    },
+    "unrelated_settings_unchanged": 145
+  },
+  "provenance": "Authorized Laravel Cloud execution and read-only verification, approved ESPN NBA acquisition, and one authorized OpenAI request. No API authentication bypass or minted credentials.",
+  "sources": {
+    "acquisitions": [
+      {
+        "team_id": 2,
+        "espn_team_id": "2",
+        "snapshot_id": 1,
+        "first_receipt_id": 17,
+        "second_receipt_id": 19,
+        "first_observed_at": "2026-11-21T19:08:18-06:00",
+        "second_observed_at": "2026-11-21T19:12:47-06:00",
+        "outcome": "complete",
+        "entry_count": 3
+      },
+      {
+        "team_id": 26,
+        "espn_team_id": "23",
+        "snapshot_id": 2,
+        "first_receipt_id": 18,
+        "second_receipt_id": 20,
+        "first_observed_at": "2026-11-21T19:08:18-06:00",
+        "second_observed_at": "2026-11-21T19:12:47-06:00",
+        "outcome": "complete",
+        "entry_count": 3
+      }
+    ],
+    "context_snapshot_id": 3,
+    "context_response_metadata": {
+      "summary": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910028",
+        "fetched_at": "2026-11-21T19:08:19-06:00",
+        "cache_hit": false,
+        "error_code": null,
+        "content_hash": "fd87a75fa8f83a39044a67bc35306e118106ecbfcfdf6b285301c66abaa581de"
+      },
+      "away_depth": {
+        "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/teams/2/depthcharts",
+        "fetched_at": "2026-11-21T19:08:19-06:00",
+        "cache_hit": false,
+        "error_code": null,
+        "content_hash": "beaa6522fcfa852496a41bf184341c09132ccdff2cf2b68fad83b4957de28b40"
+      },
+      "home_depth": {
+        "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/teams/23/depthcharts",
+        "fetched_at": "2026-11-21T19:08:19-06:00",
+        "cache_hit": false,
+        "error_code": null,
+        "content_hash": "ca67d24955395b355036db858bbaa24a8ae8d3365f19b7c49308109d97f3f96e"
+      },
+      "away_history_1662": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909989",
+        "fetched_at": "2026-11-21T19:08:20-06:00",
+        "cache_hit": false,
+        "error_code": null,
+        "content_hash": "94770e44abdf86156e90a34021f5348554545298c3c62dfb96fbdf6caa94c4d1"
+      },
+      "away_history_1667": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909994",
+        "fetched_at": "2026-11-21T19:08:20-06:00",
+        "cache_hit": false,
+        "error_code": null,
+        "content_hash": "6391774fe9c4a7e404151c74df2920423813ac3afcb1fee37008473f657cf152"
+      },
+      "away_history_1688": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910015",
+        "fetched_at": "2026-11-21T19:08:20-06:00",
+        "cache_hit": false,
+        "error_code": null,
+        "content_hash": "f8960bc007fa9b8b55b4781349fb907d69f045a5f2d2385bf29b7d0b60fecc5a"
+      },
+      "home_history_1666": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909993",
+        "fetched_at": "2026-11-21T19:08:19-06:00",
+        "cache_hit": false,
+        "error_code": null,
+        "content_hash": "e50c98360a36e05852ac5d256a3ceec996fc7af38ff281de5784375b9482a150"
+      },
+      "home_history_1691": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910018",
+        "fetched_at": "2026-11-21T19:08:19-06:00",
+        "cache_hit": false,
+        "error_code": null,
+        "content_hash": "1cd825feeb8d89c7ce4317cc48e2d384958cf94f16cffda1a44ed2c9d165f59f"
+      },
+      "home_history_1704": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909313",
+        "fetched_at": "2026-11-21T19:08:19-06:00",
+        "cache_hit": false,
+        "error_code": null,
+        "content_hash": "955cfbd5504ff35669a8637d89874f9a5204de3808811069dc01755523359b13"
+      }
+    },
+    "first_research_report_id": 2609,
+    "second_research_report_id": 2610,
+    "source_coverage": {
+      "lineup": {
+        "away": true,
+        "home": true
+      },
+      "rotation": {
+        "away": true,
+        "home": true
+      },
+      "rest_travel": {
+        "away": true,
+        "home": true
+      },
+      "availability": {
+        "away": true,
+        "home": true
+      }
+    },
+    "source_hashes_before": [
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909313",
+        "title": "ESPN NBA structured game context",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "observed_at": "2026-11-21T19:08:19-06:00",
+        "snapshot_id": 3,
+        "content_hash": "955cfbd5504ff35669a8637d89874f9a5204de3808811069dc01755523359b13",
+        "published_at": null,
+        "source_scope": "game_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910018",
+        "title": "ESPN NBA structured game context",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "observed_at": "2026-11-21T19:08:19-06:00",
+        "snapshot_id": 3,
+        "content_hash": "1cd825feeb8d89c7ce4317cc48e2d384958cf94f16cffda1a44ed2c9d165f59f",
+        "published_at": null,
+        "source_scope": "game_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909993",
+        "title": "ESPN NBA structured game context",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "observed_at": "2026-11-21T19:08:19-06:00",
+        "snapshot_id": 3,
+        "content_hash": "e50c98360a36e05852ac5d256a3ceec996fc7af38ff281de5784375b9482a150",
+        "published_at": null,
+        "source_scope": "game_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/teams/23/depthcharts",
+        "title": "ESPN NBA structured game context",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "observed_at": "2026-11-21T19:08:19-06:00",
+        "snapshot_id": 3,
+        "content_hash": "ca67d24955395b355036db858bbaa24a8ae8d3365f19b7c49308109d97f3f96e",
+        "published_at": null,
+        "source_scope": "game_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://picksports.app/api/v2/sports/nba/teams/26/games",
+        "title": "PickSports stored ESPN schedule and box scores",
+        "provider": "picksports",
+        "publisher": "PickSports",
+        "observed_at": null,
+        "content_hash": "6742ca2b00f3369436d29066929aec79960a845b3cf19e666ef5cd68406fa68c",
+        "published_at": null,
+        "source_scope": "historical_team_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910015",
+        "title": "ESPN NBA structured game context",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "observed_at": "2026-11-21T19:08:20-06:00",
+        "snapshot_id": 3,
+        "content_hash": "f8960bc007fa9b8b55b4781349fb907d69f045a5f2d2385bf29b7d0b60fecc5a",
+        "published_at": null,
+        "source_scope": "game_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909994",
+        "title": "ESPN NBA structured game context",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "observed_at": "2026-11-21T19:08:20-06:00",
+        "snapshot_id": 3,
+        "content_hash": "6391774fe9c4a7e404151c74df2920423813ac3afcb1fee37008473f657cf152",
+        "published_at": null,
+        "source_scope": "game_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909989",
+        "title": "ESPN NBA structured game context",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "observed_at": "2026-11-21T19:08:20-06:00",
+        "snapshot_id": 3,
+        "content_hash": "94770e44abdf86156e90a34021f5348554545298c3c62dfb96fbdf6caa94c4d1",
+        "published_at": null,
+        "source_scope": "game_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/teams/2/depthcharts",
+        "title": "ESPN NBA structured game context",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "observed_at": "2026-11-21T19:08:19-06:00",
+        "snapshot_id": 3,
+        "content_hash": "beaa6522fcfa852496a41bf184341c09132ccdff2cf2b68fad83b4957de28b40",
+        "published_at": null,
+        "source_scope": "game_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://picksports.app/api/v2/sports/nba/teams/2/games",
+        "title": "PickSports stored ESPN schedule and box scores",
+        "provider": "picksports",
+        "publisher": "PickSports",
+        "observed_at": null,
+        "content_hash": "94d9a82e3b1e35fab4abd81cd453c2309acd7312277c054ee3c467dffdeedaee",
+        "published_at": null,
+        "source_scope": "historical_team_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/teams/23/injuries?limit=100",
+        "title": "ESPN-reported NBA availability",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "source_id": 4,
+        "observed_at": "2026-11-21T19:08:18-06:00",
+        "snapshot_id": 2,
+        "content_hash": "9aab1f69250e6064df47546ac6abb64736faf2b5277006d9ef9e4783e05ebabc",
+        "payload_hash": "9aab1f69250e6064df47546ac6abb64736faf2b5277006d9ef9e4783e05ebabc",
+        "published_at": null,
+        "source_label": "ESPN-reported NBA availability",
+        "source_scope": "team_collection",
+        "material_hash": "77ce3fb532b6dcb32e2afd7e23b24154e358d5aa64a4de231c8e1feb38352499",
+        "observation_id": 18,
+        "parser_version": "espn-nba-availability-v1"
+      },
+      {
+        "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/teams/2/injuries?limit=100",
+        "title": "ESPN-reported NBA availability",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "source_id": 3,
+        "observed_at": "2026-11-21T19:08:18-06:00",
+        "snapshot_id": 1,
+        "content_hash": "52932bb92f6d06aaecd13c514c0ad3b63e9fe8beb9bba8021d3877bccef38e95",
+        "payload_hash": "52932bb92f6d06aaecd13c514c0ad3b63e9fe8beb9bba8021d3877bccef38e95",
+        "published_at": null,
+        "source_label": "ESPN-reported NBA availability",
+        "source_scope": "team_collection",
+        "material_hash": "b1aa6c2aed3e9f1353b73fdb1ad49dc894bb51aa42a733f4734ae7f9dde5c8ab",
+        "observation_id": 17,
+        "parser_version": "espn-nba-availability-v1"
+      }
+    ],
+    "source_hashes_after": [
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909313",
+        "title": "ESPN NBA structured game context",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "observed_at": "2026-11-21T19:08:19-06:00",
+        "snapshot_id": 3,
+        "content_hash": "955cfbd5504ff35669a8637d89874f9a5204de3808811069dc01755523359b13",
+        "published_at": null,
+        "source_scope": "game_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910018",
+        "title": "ESPN NBA structured game context",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "observed_at": "2026-11-21T19:08:19-06:00",
+        "snapshot_id": 3,
+        "content_hash": "1cd825feeb8d89c7ce4317cc48e2d384958cf94f16cffda1a44ed2c9d165f59f",
+        "published_at": null,
+        "source_scope": "game_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909993",
+        "title": "ESPN NBA structured game context",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "observed_at": "2026-11-21T19:08:19-06:00",
+        "snapshot_id": 3,
+        "content_hash": "e50c98360a36e05852ac5d256a3ceec996fc7af38ff281de5784375b9482a150",
+        "published_at": null,
+        "source_scope": "game_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/teams/23/depthcharts",
+        "title": "ESPN NBA structured game context",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "observed_at": "2026-11-21T19:08:19-06:00",
+        "snapshot_id": 3,
+        "content_hash": "ca67d24955395b355036db858bbaa24a8ae8d3365f19b7c49308109d97f3f96e",
+        "published_at": null,
+        "source_scope": "game_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://picksports.app/api/v2/sports/nba/teams/26/games",
+        "title": "PickSports stored ESPN schedule and box scores",
+        "provider": "picksports",
+        "publisher": "PickSports",
+        "observed_at": null,
+        "content_hash": "6742ca2b00f3369436d29066929aec79960a845b3cf19e666ef5cd68406fa68c",
+        "published_at": null,
+        "source_scope": "historical_team_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910015",
+        "title": "ESPN NBA structured game context",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "observed_at": "2026-11-21T19:08:20-06:00",
+        "snapshot_id": 3,
+        "content_hash": "f8960bc007fa9b8b55b4781349fb907d69f045a5f2d2385bf29b7d0b60fecc5a",
+        "published_at": null,
+        "source_scope": "game_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909994",
+        "title": "ESPN NBA structured game context",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "observed_at": "2026-11-21T19:08:20-06:00",
+        "snapshot_id": 3,
+        "content_hash": "6391774fe9c4a7e404151c74df2920423813ac3afcb1fee37008473f657cf152",
+        "published_at": null,
+        "source_scope": "game_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909989",
+        "title": "ESPN NBA structured game context",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "observed_at": "2026-11-21T19:08:20-06:00",
+        "snapshot_id": 3,
+        "content_hash": "94770e44abdf86156e90a34021f5348554545298c3c62dfb96fbdf6caa94c4d1",
+        "published_at": null,
+        "source_scope": "game_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/teams/2/depthcharts",
+        "title": "ESPN NBA structured game context",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "observed_at": "2026-11-21T19:08:19-06:00",
+        "snapshot_id": 3,
+        "content_hash": "beaa6522fcfa852496a41bf184341c09132ccdff2cf2b68fad83b4957de28b40",
+        "published_at": null,
+        "source_scope": "game_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://picksports.app/api/v2/sports/nba/teams/2/games",
+        "title": "PickSports stored ESPN schedule and box scores",
+        "provider": "picksports",
+        "publisher": "PickSports",
+        "observed_at": null,
+        "content_hash": "94d9a82e3b1e35fab4abd81cd453c2309acd7312277c054ee3c467dffdeedaee",
+        "published_at": null,
+        "source_scope": "historical_team_context",
+        "parser_version": "nba-context-v1"
+      },
+      {
+        "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/teams/23/injuries?limit=100",
+        "title": "ESPN-reported NBA availability",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "source_id": 4,
+        "observed_at": "2026-11-21T19:12:47-06:00",
+        "snapshot_id": 2,
+        "content_hash": "9aab1f69250e6064df47546ac6abb64736faf2b5277006d9ef9e4783e05ebabc",
+        "payload_hash": "9aab1f69250e6064df47546ac6abb64736faf2b5277006d9ef9e4783e05ebabc",
+        "published_at": null,
+        "source_label": "ESPN-reported NBA availability",
+        "source_scope": "team_collection",
+        "material_hash": "77ce3fb532b6dcb32e2afd7e23b24154e358d5aa64a4de231c8e1feb38352499",
+        "observation_id": 20,
+        "parser_version": "espn-nba-availability-v1"
+      },
+      {
+        "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/teams/2/injuries?limit=100",
+        "title": "ESPN-reported NBA availability",
+        "provider": "espn",
+        "publisher": "ESPN",
+        "source_id": 3,
+        "observed_at": "2026-11-21T19:12:47-06:00",
+        "snapshot_id": 1,
+        "content_hash": "52932bb92f6d06aaecd13c514c0ad3b63e9fe8beb9bba8021d3877bccef38e95",
+        "payload_hash": "52932bb92f6d06aaecd13c514c0ad3b63e9fe8beb9bba8021d3877bccef38e95",
+        "published_at": null,
+        "source_label": "ESPN-reported NBA availability",
+        "source_scope": "team_collection",
+        "material_hash": "b1aa6c2aed3e9f1353b73fdb1ad49dc894bb51aa42a733f4734ae7f9dde5c8ab",
+        "observation_id": 19,
+        "parser_version": "espn-nba-availability-v1"
+      }
+    ],
+    "first_acquisition_requests": 17,
+    "second_acquisition_requests": 8,
+    "cache_policy": "process-only; no shared cache eviction or production setting change",
+    "second_phase_scope": "New injury observations only; the freshly acquired context packet retained its original timestamps"
+  },
+  "first_paid_review": {
+    "observed_at": "2026-11-21T19:12:27-06:00",
+    "game_id": 1710,
+    "work_id": 2,
+    "result": "succeeded",
+    "state": "succeeded",
+    "reason_code": null,
+    "provider_requests": 1,
+    "generation_count": 1,
+    "revision_count": 1,
+    "receipt_count": 1,
+    "input_hash": "2dec848f6f9021a3790ac7ed0c81a2190b6e936ed3c407b30537a6b38a9a6070",
+    "material_hash": "099389175707e7c4fa2f079703c37a4e0a24899dafe5d0bb205d5e431e7c6979",
+    "report_id": 2609,
+    "queued_jobs": 0,
+    "revision": {
+      "id": 2,
+      "generation_id": 3966,
+      "fingerprint": "258c149b7d183cfe092586ccf87239da28e4f261383396e34b7438911310a3ee",
+      "created_at": "2026-11-21T19:12:27-06:00",
+      "expires_at": "2026-11-21T21:00:00-06:00",
+      "applicability": "current",
+      "output": {
+        "summary": "The analysis suggests a significant spread and a high-level confidence in the prediction model. However, reliable confirmation of starting lineups is currently lacking, which impacts the assessment of potential bets.",
+        "risk_flags": [
+          "Projected starters for both teams reported out, affecting lineup integrity",
+          "Reports of player availability are not fully confirmed"
+        ],
+        "key_factors": [
+          "Predicted spread of -17.5 indicates a strong home favorite",
+          "Home team has significant recent losses with 1 win in 15 games",
+          "Absence of key players for both teams raises lineup uncertainties"
+        ],
+        "market_notes": {
+          "props": null,
+          "total": null,
+          "spread": null,
+          "moneyline": null
+        },
+        "reason_codes": [
+          "no_existing_public_approval",
+          "projected_lineup_availability_conflict"
+        ],
+        "ai_confidence": 99,
+        "recommendation": "pass",
+        "bet_classification": "pass",
+        "analysis_confidence": 92
+      },
+      "decision": {
+        "authority": "existing_public_bet_decisions",
+        "selection": null,
+        "recommendation": "pass",
+        "bet_classification": "pass"
+      },
+      "row_sha256": "8a2c787a7f9c606d42883d0219422eadc25b0ee49a3bbd4ef8d4afd7c51f714d"
+    },
+    "generation": {
+      "id": 3966,
+      "status": "completed",
+      "started_at": "2026-11-21T19:12:22-06:00",
+      "completed_at": "2026-11-21T19:12:26-06:00",
+      "input_tokens": 7223,
+      "output_tokens": 173,
+      "cost_usd": null,
+      "usage_cost_status": "unpriced_reserved",
+      "reserved_cost_usd": 0.05,
+      "row_sha256": "bafe7befb747147c4c2a9f963bfeff8a3484d8c947cfc933c086458bc113686b"
+    },
+    "forecast_input_unchanged": true
+  },
+  "revalidation": {
+    "observed_at": "2026-11-21T19:14:06-06:00",
+    "game_id": 1710,
+    "work_id": 2,
+    "state": "succeeded",
+    "reason_code": "unchanged_evidence_revalidated",
+    "run_result": "not_due",
+    "report_id": 2610,
+    "material_hash": "099389175707e7c4fa2f079703c37a4e0a24899dafe5d0bb205d5e431e7c6979",
+    "new_desired_fingerprint": "22b495b98e36b2abbdd3f556c32bc3ef2e556715f08ae2157743cd9fbf45d5fc",
+    "lineage": [
+      {
+        "id": 1,
+        "prediction_review_revision_id": 2,
+        "desired_fingerprint": "258c149b7d183cfe092586ccf87239da28e4f261383396e34b7438911310a3ee",
+        "material_hash": "099389175707e7c4fa2f079703c37a4e0a24899dafe5d0bb205d5e431e7c6979",
+        "policy_version": "nba-review-provenance-v1",
+        "created_at": "2026-11-22T01:12:27.000000Z"
+      },
+      {
+        "id": 2,
+        "prediction_review_revision_id": 2,
+        "desired_fingerprint": "22b495b98e36b2abbdd3f556c32bc3ef2e556715f08ae2157743cd9fbf45d5fc",
+        "material_hash": "099389175707e7c4fa2f079703c37a4e0a24899dafe5d0bb205d5e431e7c6979",
+        "policy_version": "nba-review-provenance-v1",
+        "created_at": "2026-11-22T01:14:05.000000Z"
+      }
+    ],
+    "generation_count": 1,
+    "revision_count": 1,
+    "provider_requests": 0,
+    "queued_jobs": 0,
+    "read_write_queries": 0,
+    "original_revision_unchanged": true,
+    "original_generation_accounting_unchanged": true,
+    "original_expires_at": "2026-11-21T21:00:00-06:00",
+    "presentation": {
+      "status": "current",
+      "reviewed_at": "2026-11-21T19:12:27-06:00",
+      "summary": "This review selects no bet. The model forecast remains separate.",
+      "context_summary": "The analysis suggests a significant spread and a high-level confidence in the prediction model. However, reliable confirmation of starting lineups is currently lacking, which impacts the assessment of potential bets.",
+      "key_factors": [
+        "Predicted spread of -17.5 indicates a strong home favorite",
+        "Home team has significant recent losses with 1 win in 15 games",
+        "Absence of key players for both teams raises lineup uncertainties"
+      ],
+      "risk_flags": [
+        "Projected starters for both teams reported out, affecting lineup integrity",
+        "Reports of player availability are not fully confirmed"
+      ],
+      "decision": {
+        "bet_classification": "pass",
+        "recommendation": "pass",
+        "selection": null,
+        "authority": "existing_public_bet_decisions"
+      },
+      "reason_code": null
+    },
+    "idempotent_repeat_state": "succeeded",
+    "forecast_approval_input_unchanged": true
+  },
+  "nfl_before": {
+    "observed_at": "2026-11-21T19:07:44-06:00",
+    "transaction": "read_only",
+    "games": [
+      {
+        "game_id": 1867,
+        "sport_event_id": 9675,
+        "status": "STATUS_SCHEDULED",
+        "prediction_source": "predictions",
+        "prediction_id": 73992,
+        "research_schema": "game_research_summary_v1",
+        "research_status": "partial",
+        "research_applicability": "outdated",
+        "research_revision_id": 18642,
+        "numeric_adjustment_policy": "existing_nfl_compatibility",
+        "active_injury_rows": 34
+      },
+      {
+        "game_id": 1857,
+        "sport_event_id": 9665,
+        "status": "STATUS_SCHEDULED",
+        "prediction_source": "predictions",
+        "prediction_id": 73982,
+        "research_schema": "game_research_summary_v1",
+        "research_status": "unavailable",
+        "research_applicability": "outdated",
+        "research_revision_id": 18624,
+        "numeric_adjustment_policy": "existing_nfl_compatibility",
+        "active_injury_rows": 27
+      }
+    ],
+    "write_queries": 0,
+    "provider_calls": 0,
+    "queued_jobs": 0
+  },
+  "nfl_after": {
+    "observed_at": "2026-11-21T19:14:25-06:00",
+    "transaction": "read_only",
+    "games": [
+      {
+        "game_id": 1867,
+        "sport_event_id": 9675,
+        "status": "STATUS_SCHEDULED",
+        "prediction_source": "predictions",
+        "prediction_id": 73992,
+        "research_schema": "game_research_summary_v1",
+        "research_status": "partial",
+        "research_applicability": "outdated",
+        "research_revision_id": 18642,
+        "numeric_adjustment_policy": "existing_nfl_compatibility",
+        "active_injury_rows": 34
+      },
+      {
+        "game_id": 1857,
+        "sport_event_id": 9665,
+        "status": "STATUS_SCHEDULED",
+        "prediction_source": "predictions",
+        "prediction_id": 73982,
+        "research_schema": "game_research_summary_v1",
+        "research_status": "unavailable",
+        "research_applicability": "outdated",
+        "research_revision_id": 18624,
+        "numeric_adjustment_policy": "existing_nfl_compatibility",
+        "active_injury_rows": 27
+      }
+    ],
+    "write_queries": 0,
+    "provider_calls": 0,
+    "queued_jobs": 0
+  },
+  "nfl_schema_count_unchanged": 37,
+  "scope_after": {
+    "now": "2026-11-21T19:14:24-06:00",
+    "reuse_flag": true,
+    "nba_reuse_effective": true,
+    "nfl_reuse_effective": false,
+    "revalidation_rows": 2,
+    "selected_game_status": "STATUS_SCHEDULED",
+    "capture": true,
+    "adapter": true,
+    "scope_ids": [
+      "2",
+      "26"
+    ],
+    "expires": "2026-11-22T01:55:04+00:00",
+    "allowed_team_ids": [
+      2,
+      26
+    ],
+    "scheduler": false,
+    "publisher": false,
+    "structured_sources": [
+      {
+        "id": 5,
+        "team_id": null,
+        "source_key": "espn-nba-context:401910028",
+        "enabled": 1
+      },
+      {
+        "id": 3,
+        "team_id": 2,
+        "source_key": "espn-nba-injuries:2",
+        "enabled": 1
+      },
+      {
+        "id": 4,
+        "team_id": 26,
+        "source_key": "espn-nba-injuries:23",
+        "enabled": 1
+      }
+    ],
+    "observation_teams": [
+      2,
+      26
+    ],
+    "state_teams": [
+      2,
+      26
+    ],
+    "context_rows": 3,
+    "context_games": [
+      1710
+    ],
+    "migration_count": 356
+  },
+  "running_environment_verification": {
+    "running_unrelated_environment_values_checked": 145,
+    "mismatched_keys": [],
+    "reuse_enabled": true,
+    "scheduler": false,
+    "publisher": false
+  },
+  "public_health": {
+    "/up": {
+      "status": "200",
+      "curl_exit": 0
+    },
+    "/api/v2/sports": {
+      "status": "200",
+      "curl_exit": 0
+    },
+    "/nfl": {
+      "status": "200",
+      "curl_exit": 0
+    }
+  },
+  "command_ids": {
+    "preflight": "comm-a3484f3a-abc7-4c81-9c64-e2c648310ff7",
+    "source_first": "comm-a3484fad-5355-4956-bf2d-a0563c7c2266",
+    "paid_once": "comm-a348511f-ac5d-4317-9483-55224e8927af",
+    "source_repeat": "comm-a3485147-d337-4e46-a9f3-6bac9d0a2f78",
+    "revalidation_no_purchase": "comm-a34851b9-1cc0-4b8d-b285-dbe05ed34e6b",
+    "nfl_before": "comm-a3484f7a-fd3c-48de-afff-a72c0ef5263d",
+    "nfl_after": "comm-a34851dd-635b-4c53-85e1-8dd8c432795b",
+    "scope_after": "comm-a34851dc-4010-4ed3-b9a5-b0b8133202c0",
+    "schema_after": "comm-a34851dd-d5bd-4c1c-ab3c-4886ddb0aff5",
+    "running_environment": "comm-a348524d-eb4e-4d2d-8829-c157c8997471"
+  },
+  "remaining_gates": [
+    "Full context recapture reuse: producer historical-team content hash includes snapshot-dependent references (code-audit finding; not exercised in this canary)",
+    "Overnight/pregame acquisition coverage",
+    "Review partial research, unconfirmed projected starters and generated interpretation quality before automation"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "autoload_within_snapshot": true,
+  "autoload_classes": {
+    "App\\Services\\AI\\AiGenerationRecorder": "app/Services/AI/AiGenerationRecorder.php",
+    "App\\Services\\Predictions\\Review\\ReviewSpendAdmission": "app/Services/Predictions/Review/ReviewSpendAdmission.php",
+    "App\\Support\\Performance\\RequestQueryTimingCollector": "app/Support/Performance/RequestQueryTimingCollector.php",
+    "App\\Models\\AiGeneration": "app/Models/AiGeneration.php",
+    "App\\Providers\\RequestTimingServiceProvider": "app/Providers/RequestTimingServiceProvider.php",
+    "Tests\\TestCase": "tests/TestCase.php",
+    "Illuminate\\Foundation\\Application": "vendor/laravel/framework/src/Illuminate/Foundation/Application.php"
+  },
+  "base_path": "/private/tmp/picksports-root-integration-2hfumoj0",
+  "storage_path": "/private/tmp/picksports-root-integration-2hfumoj0/storage",
+  "real_environment_present": false,
+  "configuration_cached": false,
+  "app_environment": "testing",
+  "database": "sqlite::memory:",
+  "sql_activity_measured": false
+}

@@ -1,0 +1,36 @@
+{
+  "files": 7,
+  "lines": 874,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "execution": "None; no app/index changes.",
+  "trace_only_no_additional_unique_credit": [
+    {
+      "path": "routes/api-v2.php",
+      "sha256": "dbb62196fdbfef51fd003099a93b01a745892831700a7408faca7802e83a36aa",
+      "depth": "targeted_consumer_trace"
+    },
+    {
+      "path": "app/Http/Controllers/Api/V2/Admin/PayloadInspectorController.php",
+      "sha256": "92984555ed9ede9f974892bb0e8e016115246837c56a72c6999fb81d772efe04",
+      "depth": "complete_caller_reread_no_new_credit"
+    },
+    {
+      "path": "app/Http/Requests/Api/V2/Admin/PayloadInspectorRequest.php",
+      "sha256": "a15862fe58a4561cc6c6a9a3bcb0a206d9ee255d4785b2e4dfa752b8f268fb8d",
+      "depth": "complete_caller_reread_no_new_credit"
+    },
+    {
+      "path": "tests/Feature/Api/V2/Admin/PayloadInspectorTest.php",
+      "sha256": "5fb9a12c8274a0f3f85d99a4db35f56ace303407fcb7043d1fe09a94482cf10f",
+      "depth": "targeted_consumer_trace"
+    }
+  ],
+  "reachable_contract": "GET /api/v2/admin/payload-inspector behind v2.auth and admin; validated named profiles/date/sports/booleans; include_payload defaults false.",
+  "pending_question": "Raw-calendar game counts versus canonical business-date prediction counts could yield false dashboard gap across UTC rollover. Need actual authorized synthetic HTTP before after full10; no repair or confirmed defect yet.",
+  "limits": [
+    "Readonly DTO does not make referenced Eloquent models immutable or validate authority.",
+    "No whole delegated mapper/controller/route certification from targeted trace.",
+    "Inspector reports counts and local record clocks, not actual user payload, provider freshness or endpoint success."
+  ],
+  "coverage_sha256": "3df69ed68ab0d12b92b2e2a559be683423c56c4e91a3098173475cf15d537b5b"
+}

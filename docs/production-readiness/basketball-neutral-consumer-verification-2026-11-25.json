@@ -1,0 +1,60 @@
+{
+  "scope": "NBA/WNBA legacy observed-neutral policy and opt-in NBA/CBB/WNBA canonical draft candidate",
+  "before": {
+    "legacy_failed": 7,
+    "assertions": 11,
+    "seconds": 1.78
+  },
+  "after_initial": {
+    "passed": 54,
+    "failed": 6,
+    "assertions": 264,
+    "seconds": 2.96,
+    "failure_class": "Test baselines used newly created in-memory attributes, while after used persisted rows with DB defaults/key order; corrected before baseline to fresh persisted row without weakening strict comparisons."
+  },
+  "after": {
+    "new_passed": 60,
+    "new_assertions": 273,
+    "new_seconds": 3.0,
+    "related_passed": 50,
+    "related_assertions": 371,
+    "related_seconds": 3.11,
+    "pint_explicit_paths": 20,
+    "diff_check": "passed"
+  },
+  "database_driver": "SQLite",
+  "mysql_consumer_proof": "not run in this slice",
+  "production_provider_calls": false,
+  "automatic_approval_or_promotion": false,
+  "hashes": {
+    "app/Actions/NBA/GeneratePrediction.php": "b74fe527f0d3e57e66b12b2ad29226e9214fc420c0d98794e179090e98d884df",
+    "app/Actions/WNBA/GeneratePrediction.php": "a81f482e9dea1bf54b938b0baac29fbe3cef904723e65d51b4961a42af3d98dd",
+    "app/Actions/Sports/Concerns/UsesObservedBasketballNeutralContext.php": "247613bc5a54e87997a29ac2c35cfa05aa3931e11810f27d3b21955f9c81e603",
+    "app/Services/Predictions/Basketball/NeutralAwareBasketballReleaseDefinition.php": "7e8c7a0078af3750260fdb473de33d93169626425d7a49205b532d6467772999",
+    "app/Services/Predictions/Basketball/NeutralAwareBasketballInputSnapshotBuilder.php": "0e772ece2ba7ad9f70f7f9c7c03827f64050b9c570a0121ec49a1318efe6a742",
+    "app/Services/Predictions/Basketball/NeutralAwareBasketballCandidateRegistrar.php": "4823b4a8718697de5679f50d16dd7eb6f753f2ee724dabe47a40d85c1746e778",
+    "app/Services/Predictions/Basketball/BasketballPolicyInputSnapshotBuilder.php": "bc3ab53fe1818293f106782d25484af1774623fb2320c3639f01e4f29969c696",
+    "app/Services/Predictions/Basketball/BasketballPolicyCalculator.php": "f208c8a35d362eec0f2ce2c94d0c309268d9bee499bec6f238275104bd2957a9",
+    "app/Services/NBA/Predictions/NbaCalculationReleaseRegistrar.php": "fceb8366f33e7268dcdaddb47cfe822b190d5f16924935c7fe768e14d8c8c6fa",
+    "app/Services/CBB/Predictions/CbbCalculationReleaseRegistrar.php": "aca3e86f76dd1f439ebeef1dd46e8c228f7684f435d2f0acec22ab46b09433b9",
+    "app/Services/WNBA/Predictions/WnbaCalculationReleaseRegistrar.php": "80fdebf25c8e6e42bab3d506aab41798501898c2fa41af870a7771bd9ecb6fce",
+    "app/Console/Commands/NBA/RegisterCalculationReleaseCommand.php": "36731fd5915698f26219c7872871c94dda2deb80b5878b218721c4eb26f412c9",
+    "app/Console/Commands/CBB/RegisterCalculationReleaseCommand.php": "349b16df4bd7d9079a295ed4a89c36c42c401ba0ee075352f3a814ae7005e7e6",
+    "app/Console/Commands/WNBA/RegisterCalculationReleaseCommand.php": "0360375bca554423e1793cf7f7214efbbe74337ebbfe034b56b242c6c0ca8a5b",
+    "app/Actions/NBA/GenerateCanonicalPrediction.php": "7a537d1b474e0dcd1365134eb5b1f5b0e069e84c5040bd1aedb67ff2056d1811",
+    "app/Actions/CBB/GenerateCanonicalPrediction.php": "8cd3428591e4c18079993fc6f27194e374613a9b88a52fa178bca03a28c32e21",
+    "app/Actions/WNBA/GenerateCanonicalPrediction.php": "077e64b71868a2d0d48b409d80ec60de563d030baa782d94b6d2d526dbbdf570",
+    "tests/Feature/Sports/BasketballNeutralPredictionTest.php": "ed47207a11dfee80619ca68e2faa4042c3b83aab25b230a88a0e5eb385d92d13",
+    "tests/Feature/Sports/BasketballNeutralCandidateTest.php": "59926265f106bc09a9a775b4dc6742eb4a6e5e65366a4567f0590babd4abba36",
+    "tests/Feature/NBA/GeneratePredictionTest.php": "1f4bae227fb59b805685350de45783d9c1f8c02787b062ca3bbb7a9390645eb6"
+  },
+  "draft_lifecycle_timestamp_followup": {
+    "before_failed": 12,
+    "before_assertions": 12,
+    "before_seconds": 1.89,
+    "after_candidate_passed": 63,
+    "after_candidate_assertions": 243,
+    "after_seconds": 2.89,
+    "pint_paths": 2
+  }
+}

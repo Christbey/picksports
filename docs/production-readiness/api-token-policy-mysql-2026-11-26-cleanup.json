@@ -1,0 +1,47 @@
+{
+  "snapshot_root": "/private/tmp/picksports-frozen-verification-_8jlkroy",
+  "started_at_utc": "2026-11-26T07:20:20.363601+00:00",
+  "source_files": 5379,
+  "test_overlay_sha256": "afd4804761278940837ce9834ee7f2953b03e8d65055680816a07059acff5349",
+  "synthetic_env_file_sha256": "4316d2e90d9216674549105ec40bfab20c37eaa37d90b06ff1641b6c904751bb",
+  "production_accessed": false,
+  "environment_allowlist": true,
+  "identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "test_exit_code": 0,
+  "test_seconds": 38.51,
+  "identity_after": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "policy_rows_remaining_after_test": 2,
+  "shutdown_identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "server_stopped": true,
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T07:21:00.732836+00:00"
+}

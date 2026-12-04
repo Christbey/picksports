@@ -2,6 +2,8 @@
 
 namespace App\Services\Sports;
 
+use App\Services\Predictions\PredictionDeliverySource;
+use App\Support\BasketballSeason;
 use App\Support\CFB\CfbWeek;
 use Carbon\Carbon;
 
@@ -44,7 +46,7 @@ class SportsPipelineRegistry
     }
 
     /**
-     * @return array{reference_date: Carbon, season: int, week: int, current_year: int, fall_season_year: int}
+     * @return array{reference_date: Carbon, season_override: ?int, season: int, week: int, current_year: int, fall_season_year: int}
      */
     public function context(?string $date = null, int|string|null $season = null, int|string|null $week = null): array
     {
@@ -54,6 +56,7 @@ class SportsPipelineRegistry
 
         return [
             'reference_date' => $referenceDate,
+            'season_override' => $season !== null && $season !== '' ? (int) $season : null,
             'season' => $season !== null && $season !== '' ? (int) $season : $fallSeasonYear,
             'week' => $week !== null && $week !== ''
                 ? (int) $week
@@ -64,7 +67,7 @@ class SportsPipelineRegistry
     }
 
     /**
-     * @param  array{reference_date: Carbon, season: int, week: int, current_year: int, fall_season_year: int}  $context
+     * @param  array{reference_date: Carbon, season_override: ?int, season: int, week: int, current_year: int, fall_season_year: int}  $context
      * @return array<int, array{label: string, command: string, arguments: array<string, mixed>}>
      */
     public function pipelineSteps(string $sport, string $mode, array $context): array
@@ -88,7 +91,7 @@ class SportsPipelineRegistry
     }
 
     /**
-     * @param  array{reference_date: Carbon, season: int, week: int, current_year: int, fall_season_year: int}|null  $context
+     * @param  array{reference_date: Carbon, season_override: ?int, season: int, week: int, current_year: int, fall_season_year: int}|null  $context
      * @return array{command: string, arguments: array<string, mixed>}|null
      */
     public function healthcheckCommand(string $sport, string $checkType, ?array $context = null): ?array
@@ -144,7 +147,7 @@ class SportsPipelineRegistry
     }
 
     /**
-     * @param  array{reference_date: Carbon, season: int, week: int, current_year: int, fall_season_year: int}  $context
+     * @param  array{reference_date: Carbon, season_override: ?int, season: int, week: int, current_year: int, fall_season_year: int}  $context
      * @return array{command: string, arguments: array<string, mixed>}|null
      */
     private function predictionStepCommand(string $sport, array $context, string $label): ?array
@@ -153,7 +156,7 @@ class SportsPipelineRegistry
     }
 
     /**
-     * @param  array{reference_date: Carbon, season: int, week: int, current_year: int, fall_season_year: int}  $context
+     * @param  array{reference_date: Carbon, season_override: ?int, season: int, week: int, current_year: int, fall_season_year: int}  $context
      * @return array<int, array{label: string, command: string, arguments: array<string, mixed>}>
      */
     private function syncSteps(string $sport, array $context): array
@@ -287,7 +290,7 @@ class SportsPipelineRegistry
     }
 
     /**
-     * @param  array{reference_date: Carbon, season: int, week: int, current_year: int, fall_season_year: int}  $context
+     * @param  array{reference_date: Carbon, season_override: ?int, season: int, week: int, current_year: int, fall_season_year: int}  $context
      * @return array<int, array{label: string, command: string, arguments: array<string, mixed>}>
      */
     private function predictSteps(string $sport, array $context): array
@@ -306,17 +309,17 @@ class SportsPipelineRegistry
                     '--season' => $season,
                     '--season-type' => config('nba.season.types.postseason', 3),
                 ]),
-                $this->step('Generate predictions', 'nba:generate-predictions', ['--season' => $season]),
+                $this->pregameGenerationStep('nba', $season),
                 $this->step('Generate playoff forecast', 'nba:generate-playoff-forecast', ['--season' => $season]),
             ],
             'nfl' => [
                 $this->step('Grade predictions', 'nfl:grade-predictions', ['--season' => $season]),
                 $this->step('Calculate Elo', 'nfl:calculate-elo', ['--season' => $season]),
                 $this->step('Calculate team metrics', 'nfl:calculate-team-metrics', ['--season' => $season]),
-                $this->step('Generate predictions', 'nfl:generate-predictions', [
+                $this->step('Generate predictions', 'nfl:run-pregame-pipeline', [
                     '--season' => $season,
-                    '--from-date' => $context['reference_date']->toDateString(),
-                    '--to-date' => $context['reference_date']->copy()->addDays(7)->toDateString(),
+                    '--date' => $context['reference_date']->toDateString(),
+                    '--days-forward' => 8,
                 ]),
             ],
             'mlb' => [
@@ -324,7 +327,7 @@ class SportsPipelineRegistry
                 $this->step('Normalize season types', 'mlb:normalize-season-types', ['--season' => $season]),
                 $this->step('Calculate Elo', 'mlb:calculate-elo', ['--season' => $season]),
                 $this->step('Calculate team metrics', 'mlb:calculate-team-metrics', ['--season' => $season]),
-                $this->step('Generate predictions', 'mlb:generate-predictions', ['--season' => $season]),
+                $this->pregameGenerationStep('mlb', $season),
                 $this->step('Generate playoff forecast', 'mlb:generate-playoff-forecast', ['--season' => $season]),
                 $this->step('Generate daily picks', 'mlb:generate-daily-picks', [
                     '--date' => $context['reference_date']->format('Y-m-d'),
@@ -335,7 +338,7 @@ class SportsPipelineRegistry
                 $this->step('Grade predictions', 'cbb:grade-predictions', ['--season' => $season]),
                 $this->step('Calculate Elo', 'cbb:calculate-elo', ['--season' => $season]),
                 $this->step('Calculate team metrics', 'cbb:calculate-team-metrics', ['--season' => $season]),
-                $this->step('Generate predictions', 'cbb:generate-predictions', ['--season' => $season]),
+                $this->pregameGenerationStep('cbb', $season),
                 $this->step('Generate tournament forecast', 'cbb:generate-tournament-forecast', ['--season' => $season]),
                 $this->step('Recalculate tournament outlook', 'cbb:recalculate-tournament-outlook', [
                     'season' => $season,
@@ -346,7 +349,7 @@ class SportsPipelineRegistry
                 $this->step('Grade predictions', 'wcbb:grade-predictions', ['--season' => $season]),
                 $this->step('Calculate Elo', 'wcbb:calculate-elo', ['--season' => $season]),
                 $this->step('Calculate team metrics', 'wcbb:calculate-team-metrics', ['--season' => $season]),
-                $this->step('Generate predictions', 'wcbb:generate-predictions', ['--season' => $season]),
+                $this->pregameGenerationStep('wcbb', $season),
                 $this->step('Generate tournament forecast', 'wcbb:generate-tournament-forecast', ['--season' => $season]),
             ],
             'wnba' => [
@@ -360,7 +363,7 @@ class SportsPipelineRegistry
                     '--season' => $season,
                     '--season-type' => config('wnba.season.types.postseason', 3),
                 ]),
-                $this->step('Generate predictions', 'wnba:generate-predictions', ['--season' => $season]),
+                $this->pregameGenerationStep('wnba', $season),
             ],
             'cfb' => [
                 $this->step('Grade predictions', 'cfb:grade-predictions', ['--season' => $season]),
@@ -377,14 +380,14 @@ class SportsPipelineRegistry
                     '--season' => $season,
                     '--week' => $context['week'],
                 ]),
-                $this->step('Generate predictions', 'cfb:generate-predictions', ['--season' => $season]),
+                $this->pregameGenerationStep('cfb', $season),
             ],
             default => [],
         };
     }
 
     /**
-     * @param  array{reference_date: Carbon, season: int, week: int, current_year: int, fall_season_year: int}  $context
+     * @param  array{reference_date: Carbon, season_override: ?int, season: int, week: int, current_year: int, fall_season_year: int}  $context
      * @return array<int, array{label: string, command: string, arguments: array<string, mixed>}>
      */
     private function liveSteps(string $sport, array $context): array
@@ -434,7 +437,7 @@ class SportsPipelineRegistry
     }
 
     /**
-     * @param  array{reference_date: Carbon, season: int, week: int, current_year: int, fall_season_year: int}  $context
+     * @param  array{reference_date: Carbon, season_override: ?int, season: int, week: int, current_year: int, fall_season_year: int}  $context
      * @return array<int, array{label: string, command: string, arguments: array<string, mixed>}>
      */
     private function aiSteps(string $sport, array $context): array
@@ -453,6 +456,15 @@ class SportsPipelineRegistry
         ];
     }
 
+    /** @return array{label: string, command: string, arguments: array<string, mixed>} */
+    private function pregameGenerationStep(string $sport, int $season): array
+    {
+        $command = app(PredictionDeliverySource::class)->legacyWriterRetired($sport)
+            ? "{$sport}:generate-canonical-predictions" : "{$sport}:generate-predictions";
+
+        return $this->step('Generate predictions', $command, ['--season' => $season]);
+    }
+
     /**
      * @param  array<string, mixed>  $arguments
      * @return array{label: string, command: string, arguments: array<string, mixed>}
@@ -467,10 +479,14 @@ class SportsPipelineRegistry
     }
 
     /**
-     * @param  array{reference_date: Carbon, season: int, week: int, current_year: int, fall_season_year: int}  $context
+     * @param  array{reference_date: Carbon, season_override: ?int, season: int, week: int, current_year: int, fall_season_year: int}  $context
      */
     private function seasonForSport(string $sport, array $context): int
     {
+        if (in_array($sport, ['nba', 'cbb', 'wcbb'], true)) {
+            return $context['season_override'] ?? BasketballSeason::forDate($context['reference_date']);
+        }
+
         return in_array($sport, ['mlb', 'wnba'], true)
             ? $context['current_year']
             : $context['fall_season_year'];

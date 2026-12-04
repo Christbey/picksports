@@ -1,0 +1,16 @@
+{
+  "files": 3,
+  "lines": 1248,
+  "coverage_sha256": "19ae0a2f384693481609387d474f64ee1988e3c9ba8773d718f7af8b2f86b906",
+  "review": "All3completecurrentbytes read,aftermatchingwholeCSVdedup;prior targetedslices do not count as newextra files.",
+  "consumer_trace": "ConcreteESPNNBA/NFL/CBB/WCBB/WNBA/CFB/MLB subclasses selectedsource hooks; onlyshared3creditedwhole. ProviderBase transport,DTOs,identity synchronizer andsporthooks nottransitivelycredited.",
+  "targeted_dependency_read": "SportEventIdentitySynchronizer mutateAndSync/createAndSync lines32-110 confirms Event-first+Game locks/identity reread. Domainfields notindependentlyacknowledged bythatidentitycheck. No newwholedependencycredit.",
+  "qualified_questions": [
+    "Sharedupdate()/saveQuietly() acknowledgements notchecked; returncount canmeanacceptedprocessed ratherthanverifieddesiredpostimage. No genuinecancel/rewrite beforecontrol yet: notfinding.",
+    "Firstcollection/homeAway andkeyByexisting/teams do notindependentlyprove exactprovidercardinality/uniqueness; expectedprovidercontract tobecontrolled before any rejection policy.",
+    "ScoreboardDTO nullableobservations differfromsummary isset+integercast+preserveabsence path; no globalparser/nullablepolicy change authorized.",
+    "Recordtouch updated_at islocalrecordclock; notproviderobservedfreshness."
+  ],
+  "pending_control_relationship": "CBB16outlook/generator andMLB12scoreboarddrafts remainunexecuted. ActualMLBproducerTop5th rawcarrier ispreserved throughsharedmainpath; localdialectnormalizationcannotbeassumedhere.",
+  "limits": "NoPHP/Node/native/provider/paidrefresh,source/index/runtime/schemachanges. No scientificapproval,wholeingestionatomicity,all-sportsclockorfullreleasecertificate."
+}

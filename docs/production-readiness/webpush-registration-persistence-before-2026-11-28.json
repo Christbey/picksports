@@ -1,0 +1,61 @@
+{
+  "recorded_at_utc": "2026-11-28T02:39:49.245081+00:00",
+  "status": "open_reproduced_private_candidate",
+  "scope": "Authenticated actual WebPush registration route/request/service using synthetic users/endpoints/key strings and trusted local model callbacks. Not an external authentication bypass or demonstrated production incidence.",
+  "canonical_before": {
+    "cases": 12,
+    "failures": 7,
+    "errors": 0,
+    "skips": 0,
+    "assertions": 86
+  },
+  "raw_state_summary": [
+    {
+      "case": "cancelled_update",
+      "http_status": 200,
+      "row_unchanged": true
+    },
+    {
+      "case": "cancelled_transfer",
+      "http_status": 200,
+      "row_unchanged": true
+    },
+    {
+      "case": "rewrite_public_key",
+      "http_status": 200,
+      "row_unchanged": false
+    },
+    {
+      "case": "rewrite_auth_token",
+      "http_status": 200,
+      "row_unchanged": false
+    },
+    {
+      "case": "rewrite_content_encoding",
+      "http_status": 200,
+      "row_unchanged": false
+    },
+    {
+      "case": "rewrite_user_id",
+      "http_status": 200,
+      "row_unchanged": false
+    },
+    {
+      "case": "rewrite_endpoint",
+      "http_status": 200,
+      "row_unchanged": false
+    }
+  ],
+  "positive_controls": "Valid create/update, matching-key-and-encoding possession transfer, and three mismatch409 refusals retained.",
+  "runtime_unchanged": true,
+  "manifest_sha256": "f40ead696efc69df699331da92100902881ad0ec74e79d8fc8fffba826366f82",
+  "report_sha256": "a78038b0867a1a79b6294d63d734bd0d7f95ba435d9ed072c7e844afd6390f6a",
+  "raw_junit_sha256": "bd937ea89cd04b06f4d105c3d266e86ee683dc812be25ecefb48f2601ff2785e",
+  "repair_status": "COW repair authorized after Root source review, not adopted or natively qualified.",
+  "limits": [
+    "Single-connection SQLite callbacks only, no native/concurrent/fleet/production claim.",
+    "No transport/DNS/HTTP/notification; synthetic endpoints/key strings and users only.",
+    "Original7fail5positive log/test retained; diagnostic repeat uses PHPUnit failuremessage instead of ignored Pest expect secondargument, no permanent STDERR debug dumps.",
+    "No runtime correction/adoption/index/docs publication performed."
+  ]
+}

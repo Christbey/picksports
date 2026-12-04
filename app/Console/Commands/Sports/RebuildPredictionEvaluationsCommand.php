@@ -2,102 +2,46 @@
 
 namespace App\Console\Commands\Sports;
 
-use App\Models\NBA\Prediction;
-use App\Services\Predictions\PredictionEvaluationRecorder;
+use App\Services\Predictions\LegacyPredictionGradeRecorder;
 use Illuminate\Console\Command;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 
 class RebuildPredictionEvaluationsCommand extends Command
 {
     protected $signature = 'sports:rebuild-prediction-evaluations
-        {--sport=* : Sport keys to rebuild (defaults to all)}
-        {--season= : Limit the rebuild to one season}
-        {--limit=0 : Maximum predictions to rebuild across all sports}';
+        {--sport=* : Exactly one legacy sport is required}
+        {--season= : Assert every selected game belongs to this season}
+        {--limit=0 : Optional cap on explicitly selected game IDs, not a history scan}
+        {--game=* : Explicit game IDs, maximum100}
+        {--apply : Apply reviewed bounded repair; default is dry run}';
 
-    protected $description = 'Rebuild evaluation rows from graded predictions using the canonical market conventions';
+    protected $description = 'Compatibility alias for bounded audited legacy forecast grade/evaluation repair';
 
-    /**
-     * @var array<string, class-string<Model>>
-     */
-    private const PREDICTION_MODELS = [
-        'nba' => Prediction::class,
-        'nfl' => \App\Models\NFL\Prediction::class,
-        'mlb' => \App\Models\MLB\Prediction::class,
-        'cbb' => \App\Models\CBB\Prediction::class,
-        'wcbb' => \App\Models\WCBB\Prediction::class,
-        'wnba' => \App\Models\WNBA\Prediction::class,
-        'cfb' => \App\Models\CFB\Prediction::class,
-    ];
-
-    public function handle(PredictionEvaluationRecorder $recorder): int
+    public function handle(): int
     {
-        $sports = $this->selectedSports();
-        if ($sports === null) {
+        $sports = array_values(array_unique(array_map(fn ($sport) => strtolower(trim((string) $sport)), (array) $this->option('sport'))));
+        $ids = (array) $this->option('game');
+        $limit = (string) $this->option('limit');
+        $season = $this->option('season');
+        if (count($sports) !== 1 || ! in_array($sports[0], LegacyPredictionGradeRecorder::SPORTS, true)
+            || $ids === [] || count($ids) > 100 || ! preg_match('/^[0-9]{1,3}$/D', $limit)
+            || ((int) $limit > 0 && count($ids) > (int) $limit)
+            || array_filter($ids, fn ($id) => ! is_scalar($id) || ! preg_match('/^[1-9][0-9]{0,17}$/D', (string) $id)) !== []
+            || ($season !== null && ! preg_match('/^[0-9]{4}$/D', (string) $season))) {
+            $this->error('Unbounded rebuilds are disabled. Supply exactly one --sport and one to100 explicit --game IDs; omit --apply for a dry run. --limit never selects history.');
+
             return self::INVALID;
         }
+        if ($season !== null) {
+            $gameClass = 'App\\Models\\'.strtoupper($sports[0]).'\\Game';
+            if ($gameClass::query()->whereIn('id', $ids)->where('season', (int) $season)->count() !== count(array_unique($ids))) {
+                $this->error('Selected games do not all match the asserted season. Nothing was repaired.');
 
-        $season = $this->option('season');
-        $limit = max(0, (int) $this->option('limit'));
-        $rebuilt = 0;
-
-        foreach ($sports as $sport) {
-            $modelClass = self::PREDICTION_MODELS[$sport];
-            $query = $modelClass::query()
-                ->with('game')
-                ->whereNotNull('graded_at')
-                ->whereHas('game', function (Builder $query) use ($season): void {
-                    $query
-                        ->whereNotNull('home_score')
-                        ->whereNotNull('away_score');
-
-                    if ($season !== null && $season !== '') {
-                        $query->where('season', (int) $season);
-                    }
-                })
-                ->orderBy('id');
-
-            foreach ($query->lazyById(250) as $prediction) {
-                $game = $prediction->game;
-                if ($game === null) {
-                    continue;
-                }
-
-                $actualSpread = (float) $game->home_score - (float) $game->away_score;
-                $actualTotal = (float) $game->home_score + (float) $game->away_score;
-
-                $recorder->record($prediction, $game, $sport, $actualSpread, $actualTotal);
-                $rebuilt++;
-
-                if ($limit > 0 && $rebuilt >= $limit) {
-                    break 2;
-                }
+                return self::INVALID;
             }
         }
 
-        $this->info("Rebuilt {$rebuilt} prediction evaluation rows.");
-
-        return self::SUCCESS;
-    }
-
-    /**
-     * @return list<string>|null
-     */
-    private function selectedSports(): ?array
-    {
-        $requested = array_values(array_unique(array_map(
-            static fn (mixed $sport): string => strtolower(trim((string) $sport)),
-            (array) $this->option('sport')
-        )));
-        $sports = $requested === [] ? array_keys(self::PREDICTION_MODELS) : $requested;
-        $unsupported = array_values(array_diff($sports, array_keys(self::PREDICTION_MODELS)));
-
-        if ($unsupported !== []) {
-            $this->error('Unsupported sport keys: '.implode(', ', $unsupported));
-
-            return null;
-        }
-
-        return $sports;
+        return $this->call('sports:repair-legacy-prediction-grades', [
+            'sport' => $sports[0], '--game' => $ids, '--apply' => (bool) $this->option('apply'),
+        ]);
     }
 }

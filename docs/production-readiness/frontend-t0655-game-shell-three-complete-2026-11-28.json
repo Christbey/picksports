@@ -1,0 +1,32 @@
+{
+  "files": 3,
+  "lines": 606,
+  "coverage_sha256": "a3d12b1dc562ba31c005de0cb815171802da4b0c0fee4f97d56742b9c7665a34",
+  "rows": [
+    {
+      "path": "resources/js/components/game-page/SportDetailedGamePage.vue",
+      "sha256": "90557ad00365770842aa4cd0df1906fa7284f4b25089466e437dbcf36d6ed1b2",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 272,
+      "semantic_notes": "Owning game presentation composition with explicit linkTeams forwarding, nullable starter/score/projection defaults, prediction requires admitted object+formatter, trends require callback set, nonNFL research and slots; imports not transitively credited."
+    },
+    {
+      "path": "resources/js/components/game-page/GamePageShell.vue",
+      "sha256": "109b4f8caa7935e26b6da6f20a4cb4029e6b12ad7168f3e3b2368073b3d4655f",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 177,
+      "semantic_notes": "Actual platform layout/head consumer, current origin versus SSR canonical fallback, structured WebPage/SportsEvent optional metadata, loading/error/content slots. Raw date metadata is not exact observed kickoff proof; no SSR server/crawler acceptance claimed."
+    },
+    {
+      "path": "resources/js/components/game-page/LinescoreCard.vue",
+      "sha256": "b2b54536763e1334542c67e41c2b7e63bd93b3f3e84bc4f57c32f378ca425ba1",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 157,
+      "semantic_notes": "Sorted positive integer union of period IDs, duplicate period values withheld, finite nonnegative observed cells and truezero retained; winner accent requires both finite scores, null final totals remain dash. No result calculation or persisted grading."
+    }
+  ],
+  "scope": "Exact private current complete files, no delegated source/runtime certification/new confirmed defect."
+}

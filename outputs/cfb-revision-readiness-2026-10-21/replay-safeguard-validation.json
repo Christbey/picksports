@@ -1,0 +1,22 @@
+{
+  "verified_at": "2026-10-21T22:12:04.449919+00:00",
+  "scope": "Local calculator guard for explicitly pinned CFB releases",
+  "checks": [
+    "Exact pinned evidence compared before any forecast calculation.",
+    "Altered coefficients, artifact identity, missing marker, or missing evidence rejected.",
+    "Snapshot payload is never replaced or repaired silently.",
+    "Serialized matching evidence accepted; repeated calculation of the same snapshot yields identical hashable forecast payload.",
+    "No new requirements for historical releases without a pin."
+  ],
+  "tests": {
+    "passed": 581,
+    "assertions": 3866,
+    "duration_seconds": 18.96,
+    "command": "php artisan test --compact tests/Unit/CFB tests/Feature/CFB tests/Feature/Predictions"
+  },
+  "formatting": "Pint passed",
+  "whitespace": "git diff --check passed",
+  "deployment": false,
+  "accuracy_improvement_claim": false,
+  "original_trial_changed": false
+}

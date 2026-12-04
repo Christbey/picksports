@@ -1,0 +1,32 @@
+{
+  "files": 3,
+  "lines": 458,
+  "coverage_sha256": "e99e3ea9520e90a193f169802a763e2bfc675e2d8455cfc5bfe61826b16bb204",
+  "rows": [
+    {
+      "path": "resources/js/lib/predictionBoardDelivery.ts",
+      "sha256": "fc79163b5cda39b54934f5a0692c5609bbd3809c433b3beea54fe7146700e3fd",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 133,
+      "semantic_notes": "Version-64hex/live-replace admission; startup requires replacement, live merge enforces exact ordered membership/sport/game and allowlists only live/game fields so published baseline remains; request generation prevents old baseline replacement, malformed delivery clears baseline."
+    },
+    {
+      "path": "resources/js/lib/predictionBoardPresentation.ts",
+      "sha256": "6def8bd5334810d963b01f36862d9fb4edcb6869f1191b7e799136d18a26a841",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 168,
+      "semantic_notes": "V2 nullable finite conversion keeps zero; canonical home-handicap sign convention, projection/game/team mapping and optional live/context/recommendation fields retained. Recommended display classification follows existing precedence, not independent approval."
+    },
+    {
+      "path": "resources/js/lib/pregameBetCalls.ts",
+      "sha256": "d6e20f5c7b8c1153111af82140f10814bd82e1818477ea2b730705dbd73fc890",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 157,
+      "semantic_notes": "Pure model direction display with explicit approval-not-display-gate owning comment; canonical context/home-line signs, off-schedule market withholding, observed final score/total grading only supplied, push/tie/unavailable distinct; no probability calibration."
+    }
+  ],
+  "scope": "Current private whole source; existing display policy preserved, no application execution/approval/math change."
+}

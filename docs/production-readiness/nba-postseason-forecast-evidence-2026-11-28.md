@@ -1,0 +1,5 @@
+# NBA postseason forecast evidence - private adoption
+
+The existing two-team certainty shortcut now considers only games with stored configured postseason phase. Regular, preseason and unknown phase pairs keep the ordinary season forecast pool. Existing cross-conference/game-count/series-status heuristic and numeric formulas remain; postseason alone does not independently establish a Finals round.
+
+SameJune regular-phase owning fixture intentionally changes from two-team shortcut to ordinarythree-team pool, with an explicit test title/expectation migration. Before combined-suite accounting, derive the actual old/new opaque IDs from real discovery; do not infer them from JUnit titles. Sevencontrols4fail3positive27 became7/35; finalowningcohort10/46+3Pint passed. Exactnumeric/persistedfield conservation applies only to postseasonJune/November; ordinarysimulation randomness and initialrefusal retained. No native/current-source/concurrency/calibration/approval or Full12 release certificate.

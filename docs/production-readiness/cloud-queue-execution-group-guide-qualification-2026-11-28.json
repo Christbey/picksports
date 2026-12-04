@@ -1,0 +1,17 @@
+{
+  "applied_at_utc": "2026-11-28T02:29:05.071952+00:00",
+  "private_guide": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/operations/laravel-cloud-queue-workers.md",
+  "preimage_sha256": "b998f778544bd6ed897a4bea580df6f9fc0b034d2d8546ae67c96e3ddda3afee",
+  "postimage_sha256": "8bd2d4c543e76e03cc56d31e39bb6075cf8a39350376e52ef449314bb21fd4b8",
+  "source_report_sha256": "87fc65e5d85e909f8353e396f07472c2920c612aee6a81723c644409c1aff782",
+  "scope": "One obsolete blanket-attempt sentence qualified plus dated execution-group section; private guide only. Root whole proposed guide and scheduled job read; Ops source peer. Shared absent guide remains absent; no runtime, deployment, scaling or queue configuration changes.",
+  "source_bindings": {
+    "docs/operations/laravel-cloud-queue-workers.md": "b998f778544bd6ed897a4bea580df6f9fc0b034d2d8546ae67c96e3ddda3afee",
+    "app/Jobs/RunScheduledCommand.php": "745c468c504d0b75b6194a9b17b1f47f53e090e68cc92efed960cf2f4a7451b8",
+    "config/queue.php": "5556aca0cf0a332274bae5f7252d67f78a3bc6d5aa4683755f2191ec71b3429f",
+    "routes/console.php": "466fa96f74af491945341859798778e2d08bb03cbde01e9e246f2aad93499a80",
+    "vendor/laravel/framework/src/Illuminate/Queue/Worker.php": "c02ad0fd72292d21bd59132091b7a4b63d7969f0402e7ba5f050604f84bcbbcb",
+    "vendor/laravel/framework/src/Illuminate/Cache/RedisLock.php": "9d39517430b0715ed762fff309716a4badaa7eb4997ef48237d28c3b4cefc362",
+    "vendor/laravel/framework/src/Illuminate/Cache/LuaScripts.php": "81d073a8c390a0af9a9dfaf64353ea0d3bf90589b0bd3299ffe4c576f525a930"
+  }
+}

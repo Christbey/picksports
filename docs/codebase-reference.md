@@ -32,7 +32,7 @@ Core backend layers:
 - `resources/js/composables`: shared and sport-specific game-page/prediction-page data hooks
 - `resources/js/components/game-page`: shared game-page UI
 
-Shared route registration lives in [routes/api-v2.php](/Users/bey/Herd/github/picksports/routes/api-v2.php).
+Shared route registration lives in [routes/api-v2.php](../routes/api-v2.php).
 
 ## Shared API Patterns
 
@@ -42,21 +42,111 @@ validate requests and use shared query services such as `SportGameQuery`,
 Resources serialize the prepared data. The old abstract API controller layer
 was removed with V1 on 2026-09-25.
 
+## Prediction lifecycle ownership
+
+The prediction pipeline audit on 2026-10-28 distinguishes three record types:
+
+- Sport prediction rows (`{sport}_predictions`) are mutable projections used by legacy readers, live updates, narratives, betting workflows, and historical analysis.
+- Imported canonical rows are created by `CanonicalPredictionSyncService` and retain `detail_source`, `detail_sport`, and `detail_id`. Importing an old row does not create a verified immutable calculation run or make it eligible for canonical public reads.
+- Native canonical forecasts are created by `PredictionLifecycleOrchestrator` from a release and a frozen input snapshot. They have immutable revisions, explicit publication state, and versioned evaluations.
+
+`prediction_lifecycle.canonical_pipeline.{sport}` controls scheduled canonical work;
+`prediction_lifecycle.canonical_reads.{sport}` selects readers. These switches are
+independent. Enabling either switch does not migrate all consumers or authorize
+removing the sport prediction tables.
+
+| Consumer or producer | Ownership and remaining dependency |
+| --- | --- |
+| Prediction API lists, details, available seasons/dates, and per-game forecasts | `SportPredictionReader` selects the existing legacy or canonical query and prepares the matching resource. Canonical misses never fall back to legacy rows. Legacy integer IDs and canonical public IDs remain distinct. |
+| MLB and NFL composite game pages | Use the same reader and return a null prediction when their selected source has none. MLB previously bypassed canonical source selection. Loaded games are reused. |
+| Dashboard, live scoreboard, featured forecasts, performance, admin card exports | Retain explicit legacy/canonical branches through `CanonicalSportPredictionQuery`; they have distinct summary, presentation, filtering, and historical aggregation needs. |
+| Native canonical generation | All seven typed sport actions delegate linked-event validation and draft/publication dispatch to `PredictionLifecycleOrchestrator::generateForGame`. Sport calculators and snapshot builders remain distinct. CFB retains published bet-decision recording. |
+| Legacy generation and snapshots | `AbstractPredictionGenerator`, `NflPredictionPublisher`, and `PredictionFeatureSnapshotRecorder` still produce mutable forecasts and training/research inputs. Their calculations are not interchangeable with the native canonical calculators. |
+| Evaluation | `AbstractGradePredictions` and `PredictionEvaluationRecorder` grade mutable sport rows. `CanonicalTeamGameEvaluator`, `SportEventResultRecorder`, and `CanonicalPredictionEvaluator` append immutable result/evaluation revisions. Finalization now discovers canonical-only work, delayed final scores, score corrections, and missing/current-scoring-version evaluations independently of public read switches. The queued listener reloads current scores and retains legacy/prop grading. Repeated identical results are idempotent; a correction back to an earlier score appends a new result and evaluation revision. Scoring conventions and persistence guarantees differ. |
+| Notifications and shared betting workflows | `PredictionDeliverySource` supplies source-neutral forecasts to `AlertService` and `DailyDigestService`, using the same per-sport read switch and verified canonical query as the API. `BettingValueAlertFormatter` normalizes both queued legacy models and native canonical models. `GameBettingRecommendationService` reads public, non-tracking, pregame-safe approved decisions tied to the exact selected canonical revision; it never derives a new approval or falls back to legacy decisions. Canonical forecasts without an approved public decision can remain digest watchlist leans. Stored spread/total lines retain their sign conventions and point-edge units; moneyline edges remain percentage points. Quote observation timestamps are used for the 36-hour freshness check when available. Queued canonical alerts recheck their exact decision and current forecast before delivery. The dashboard uses the shared recommendation service instead of a duplicate calculator map. |
+| Sport-specific signal panels and MLB pick generation | NBA/NFL/MLB signal services and all MLB game-pick builders consume `BettingForecast` through `BettingForecastSource`. Legacy models are normalized only at that source boundary. Canonical mode reads verified published forecasts and frozen input context, with no legacy fallback. Descriptive signal scoring cannot create canonical approval: public signal bets come from exact-revision approved public decisions. Native MLB candidate generation retains its existing formulas but remains tracking-only pending validation of that source. Missing frozen pitcher context is not filled from mutable ratings. Native pregame forecasts do not supply legacy live projections; MLB reports that live coverage as unavailable. Historical forecast reads are batched, preserving NFL's bounded history query count. |
+| MLB candidate identity | `mlb_pick_candidates.canonical_prediction_id` references native `predictions` separately from the historical `prediction_id` foreign key to `mlb_predictions`. Candidate resources expose both fields and source metadata. Decision records use the appropriate prediction table and ID; historical rows and legacy references are retained. Deploy the additive migration before running updated candidate generation. |
+| Recommendation and narrative publishers | MLB recommendation envelopes and market-aware tracking projections consume `BettingForecast`; canonical envelopes use exact-revision approved public decisions and retain stored prices. Shared MLB presentation sanitization serves both resource sources. Narrative rendering supports verified native forecasts without legacy reads; canonical prose is deterministic, uses stored public approvals for betting language, and is cached separately by revision and current content hash rather than mutating immutable predictions. Approval withdrawal, expiry, and forecast withdrawal are rechecked before cache use. The NBA narrative sync command selects the configured source; all new NBA generation uses the shared job. The old NBA job is only an adapter for existing queued IDs. Legacy prose, AI generation, metadata persistence, and historical record identities remain supported. Default V2 narrative exclusions remain unchanged. |
+| Remaining specialized writers and live consumers | Legacy-mode pregame calculators, legacy generation/decision recorders, and historical analysis still retain legacy identities. Live writers now persist separate snapshots using source-selected pregame baselines. `GameFinalizationDispatcher` discovers pending canonical evaluations when the sport canonical pipeline is enabled, alongside outstanding legacy grading and prop work. These writers are not retired by migrating recommendation/narrative readers. |
+| Historical identity and backfills | `CanonicalPredictionSyncService`, `CanonicalPredictionLineageResolver`, training exports, historical reconstruction, and legacy backtests retain the legacy record identity and snapshot linkage. User bet references also preserve legacy sport/model IDs. |
+| Scheduling and operations | `routes/console.php` schedules legacy and gated canonical work. The NFL pregame command now runs canonical generation/readiness and bounded research without legacy generation; completeness checks use fresh verified canonical input evidence and permit idempotent reuse. `SportsPipelineRegistry` still exposes legacy generation/grading stages. |
+
+Legacy forecast grading uses the shared final-status list (`STATUS_FINAL`, `STATUS_FULL_TIME`) and requires both scores. It locks and reloads the game before the prediction, rechecks pending/final admission, then commits the grade and evaluation receipt together. WNBA additionally retains its final-clock and 90-minute minimum-age guard. Recorder failure rolls back the pair so ordinary ungraded retries remain eligible. Single-game finalization now rechecks already graded legacy rows against current results and append-only correction receipts. Season-wide and existing historical bulk grading remain ungraded-only. Explicit bounded historical repair uses `sports:repair-legacy-prediction-grades` with one sport and explicit game IDs, defaults to dry run, and requires `--apply`; pre-existing grades are preserved as imported baselines with unknown original observation provenance. This does not reconstruct lost historical evidence. See [atomicity evidence](production-readiness/legacy-grade-atomicity-2026-11-25.md) and [correction/repair evidence and rollout](production-readiness/legacy-forecast-correction-recovery-2026-11-25.md).
+
+
+Safe retirement must proceed per consumer and sport: migrate live/narrative,
+notification/betting, operational, and historical consumers; preserve historical
+bet and snapshot references; verify public field permissions and identifier
+contracts; then verify canonical publication coverage and evaluations through
+`CanonicalSportCutoverReadinessService` and the NFL-specific readiness checks.
+Readiness reports measure forecast coverage and safety, not whether every legacy
+consumer has been migrated. Remove legacy scheduling and writers only after those
+dependencies have been replaced. This audit does not establish production data
+coverage or change production feature switches.
+
+## Email and notification accounting
+
+`notification_deliveries` records planned, dispatched, sending, accepted, failed, and suppressed outcomes separately from historical digest completions and opportunity dispatch counts. `RecordMailDelivery` observes direct mail transport acceptance; `NotificationDeliverySubscriber` observes Laravel notification lifecycle events, including authentication mail. Direct mail carrying `X-PickSports-Delivery-Key` updates its explicit delivery record rather than creating a second acceptance record. Recipient references are hashed or internal identifiers; message bodies and transport exceptions are not stored in this table. Acceptance is not inbox delivery, and missing rows do not establish that no mail was sent before accounting was deployed. Apply the additive migrations before running the updated application and workers.
+
+Digest subscription remains independent of opportunity alerts and defaults on when no preference exists. Digest preparation reads precomputed prop recommendations rather than recalculating snapshots. Recommendation presentation retains explicit edge units: point differences are not percentages or expected returns. Opportunity percentage-point thresholds use the existing minimum-edge preference; point-unit alerts require an explicitly configured matching threshold under `alerts.opportunity.unit_thresholds` and are suppressed when it is absent. This does not change stored betting approval or enable an automatic alert schedule.
+
+The morning admin report defaults to the previous completed Central calendar day's activity, using an inclusive start and exclusive end so midnight events cannot be counted twice. `--date=YYYY-MM-DD` selects a nonfuture activity date; current operational health remains observed at generation time. Activity counts use recorded transition timestamps independently of the current delivery state, so acceptance today does not erase a dispatch yesterday. One notification can appear in multiple transition counts; these are not attempt histories or a count of unique messages. Current unresolved delivery records, queue counts, retained failed jobs, and historical activity are separate. Failure categories use a bounded latest-record sample with explicit truncation, not raw exception exports. Verified deployment metadata is unavailable unless separately recorded; the report does not infer it from the local checkout.
+
+Validation coverage is shown per sport and full/data scope using completed check runs. Changes compare stable finding identities against a completed run at or before yesterday's observation time, with a labeled previous-run fallback. Missing baselines and absent checks are not recovery. Active full-scope validations older than `alerts.admin_report.validation_max_age_minutes` (default 1440) are stale evidence; this is not a source freshness threshold. Optional summary or notification errors do not erase completed findings. Operational impacts are advisory, measured counts retain their definitions without summing overlaps, and remediation remains suggested unless stored evidence confirms execution. The summary does not establish actual output enforcement, calibrated model confidence, or source freshness from a command completion timestamp. AI may supply narrative but does not replace the deterministic operational assessment.
+
+## NFL canonical recommendation evidence
+
+Release `1.2.0` uses `nfl-pregame-v3`. Native input snapshots freeze `recommendation_context` version `nfl-recommendation-context-v1`: deterministic recommendation outputs, true-EPA/analysis metadata, candidate gate configuration and model identity. The existing historical-Elo calculator runs through its non-persisting current-pregame path, after the stored-data true-EPA preflight. Native primary forecast arithmetic remains unchanged. Recommendation evidence is explicitly separate from the native primary forecast; true EPA is not newly applied to that forecast or labeled calibrated.
+
+`NflCandidateDecisionPolicy` owns the existing candidate, selection, exact quote, pairing, and provider-observation freshness rules for both historical and native recorders. `NflCanonicalDecisionRecorder` writes one released tracking candidate, pass, or hold per market, with the native public ID, calculation-run UUID, input-snapshot ID and content hash. Native decisions never populate the legacy feature-snapshot foreign key, are never public, and never represent executed wagers. Withdrawn or superseded revisions cannot record new observations. Readiness requires the current verified revision and matching run/snapshot lineage; legacy ID collisions, older native decisions, and missing context cannot satisfy it.
+
+The ordered NFL command and registry no longer invoke legacy generation. Bounded research uses frozen canonical recommendation evidence as its stored baseline when the canonical pipeline is enabled, retaining its missing-baseline hold on a native miss. Pipeline-order monitoring follows canonical generation/pregame heartbeats instead of legacy writer heartbeats. Current canonical evidence must satisfy the existing freshness window; unchanged inputs can reuse an immutable revision rather than fabricating a refresh. Readiness retains missing/quarantined EPA holds, required paired market coverage, all-three-market dispositions, candidate release coverage, and configuration blockers. It projects only market/recommendation data from native inputs, avoiding legacy snapshot reads and unrelated diagnostics. Existing historical calibration, reconstruction, training/export, live, and explicit legacy-generation paths retain their identities.
+
+Deployment must register the new release through the existing release-replacement workflow with an explicit effective timestamp. Existing published forecasts, historical records, approvals, feature switches, and provider refresh schedules are not rewritten by this code change.
+
+## Active pregame writer retirement
+
+`PredictionDeliverySource::legacyWriterRetired` requires both `canonical_pipeline.{sport}` and `canonical_reads.{sport}`. With both enabled, mutable pregame `execute` calls fail before writing forecasts or feature snapshots; existing generation commands and registry prediction steps use native generation instead. Morning legacy generation schedules are skipped, while canonical schedules retain their existing times. The MLB post-odds command remains an alias to native generation so its cadence and heartbeat survive. Neither switch is changed by this implementation. Pipeline-only deployments retain legacy generation for readers that still select it.
+
+Remaining active dependencies have source-aware paths: MLB probable-pitcher changes regenerate native forecasts; native MLB generation materializes F3/F5 features from verified frozen pitcher inputs; tabular/period shadow inference uses `CanonicalShadowInputs`. Shadow outputs have an explicit native prediction foreign key, never a fabricated legacy feature-snapshot ID. Native tracking decisions retain run/input lineage and the `canonical_shadow_inputs_unvalidated` hold, because promotion of a legacy artifact does not validate a different input contract. Public approval rules are unchanged. Previously queued legacy NFL shadow jobs stop after retirement; historical inference remains available against its original corpus. Native publication invalidates prediction/dashboard caches after commit and queues source-correct narrative jobs for the six sports whose old shared writer dispatched them, retaining coverage-repair suppression. Deploy `2026_10_28_195953_add_canonical_prediction_to_shadow_model_outputs` before this code; rollback refuses to discard populated native lineage.
+
+CBB tournament outlook reads selected probabilities in one batch; hypothetical matchups retain non-persisting previews. Basketball coverage repair uses verified native coverage after read cutover. Completeness, pipeline-order, heartbeat, and MLB monitoring checks accept native evidence rather than requiring fresh legacy rows. NFL simulations use selected native forecasts and same-release, point-in-time canonical residual history. Missing history retains the existing minimum-sample hold; provisional previews cannot be captured, and an absent native pre-market basis is reported unavailable. Captured simulation records retain the native source namespace and exact run/input lineage.
+
+Historical reconstruction, calibration/training exports, old bet/decision grading, explicitly versioned simulation/shadow observations, and non-persisting previews keep their historical contracts. Those retained records do not require active mutable pregame generation. Legacy calculators and compatibility mode cannot be deleted while these supported historical paths and deployments with legacy reads remain.
+
+## Remaining writer retirement dependencies
+
+The following code paths still write or require legacy prediction identities. This is a code dependency audit; it does not establish production coverage or authorize disabling a writer.
+
+| Writer or operational entry point | Remaining dependency | Replacement required before retirement |
+| --- | --- | --- |
+| `AbstractPredictionGenerator` and sport `generate-predictions` commands | Mutable sport rows, `PredictionFeatureSnapshotRecorder`, model-run provenance, and narrative jobs. Compatibility-mode generation and explicit historical reconstruction record legacy snapshots. Active generation is guarded after both canonical switches are enabled. | Preserve every active snapshot consumer using native calculation runs/frozen inputs, or explicitly retain the historical path. Verify sport-specific model behavior rather than assuming native and legacy calculators are numerically interchangeable. |
+| `NflPredictionPublisher` / `GeneratePredictionFromHistoricalElo` | Explicit legacy/historical commands retain atomic prediction + feature-snapshot publishing. Native snapshot capture reuses the deterministic calculator through `previewPregame`, which does not persist legacy forecasts, feature snapshots, or shadow jobs. | Retain old snapshot, model-run, prediction references, and historical calibration corpora for research and existing bets. Calculator retirement is separate from retiring active legacy writes. |
+| NFL `RunPregamePipelineCommand`, disposition/decision recorders, and `NflCanonicalCutoverReadinessService` | Migrated: active generation captures versioned recommendation evidence in native inputs; readiness reads those inputs and exact-revision native decisions without querying legacy forecasts or feature snapshots. Historical recorders retain legacy identities. | Register release `1.2.0` / `nfl-pregame-v3` before generating the new input contract. Preserve quarantine/missing-EPA, candidate consensus, minimum-edge, exact fresh paired-quote, and tracking-only rules. No public approval is granted by this migration. |
+| `SportsPipelineRegistry` and `routes/console.php` | NFL predict/full generation now invokes the canonical-only pregame pipeline. Other sport pipelines use native generation after both canonical switches are enabled, retaining compatibility generation otherwise; NFL historical grading also remains. Canonical daily evaluation/generation has independent per-sport pipeline gates. | After downstream dependencies migrate, remove legacy stages per sport while retaining upstream ingestion, Elo, metrics, season guards, heartbeat names, and recovery commands. Verify both direct schedules and registry-based invocation. |
+| Timed NBA/CBB, WNBA/WCBB, and NFL live update actions | Migrated to `LivePredictionStore` and append-only `live_prediction_snapshots`. The selected pregame baseline is pinned at the first live observation; native run/revision lineage is retained. | Deploy the new migration before these writers. Scoreboard, API, dashboard, betting, and freshness readers use snapshots. Existing clock, overtime, clearing, rounding, and permission behavior remains. |
+| MLB `UpdateLivePrediction` | Migrated to the shared live snapshot store, preserving inning/outs formulas and phase handling. | Legacy-mode pregame baselines remain available through the shared source boundary; no live legacy columns are written or read for delivery. |
+| CFB `UpdateLivePrediction` | Uses its existing specialized append-only snapshots; redundant legacy-column mirror removed. | Preserve regulation/overtime/final snapshots and live-board freshness behavior. No duplicate shared-store CFB stream is created. |
+| Historical and analytical snapshot consumers | `TrustedSnapshotDataset`, `NflCalibrationHistory`, `NflSpreadValidationDataset`, `MlbPeriodFeatureBuilder`, `MlbModelMonitoringService`, and trusted historical reconstruction retain legacy snapshot contracts. | Provide source-aware adapters for active analysis and preserve historical provenance. Do not relabel reconstructed legacy rows as verified native forecasts or delete referenced tables. |
+| Finalization and grading | Canonical evaluation is now independently discoverable through the queued finalization listener when `canonical_pipeline.{sport}` is enabled. Legacy graders and supported prop graders remain active for historical rows. Daily canonical evaluation commands remain recovery backstops. | Retire legacy graders only after outstanding work and their callers are accounted for. Public read switches do not select grading ownership. Existing final-clock/minimum-age guards remain in force. |
+
+Finalization did not disable legacy writers. The subsequent NFL snapshot/readiness migration removes legacy generation from the ordered NFL pregame command and registry predict/full generation step; explicit historical generation commands and compatibility mode remain. Active mutable pregame writes are guarded after canonical cutover. Live writers use independent snapshots. A sport can retire a writer only after its replacement consumers, affected tests, coverage/readiness evidence, and rollback procedure are verified. Historical storage removal remains a separate decision.
+
 ## Internal API
 
 The primary Vue-facing internal API is the Laravel JSON API mounted under
 `/api/v2`. V1 was removed on 2026-09-25 after the owner confirmed it was used
-only by the application. Former V1 URLs return 404. See
-[the retirement record](api-v2-contracts-and-retirement.md).
+only by the application. Former V1 URLs return 404. Current API lifecycle
+policy is documented in [the deprecation policy](api/v2/deprecation-policy.md).
 The current v2 route matrix, filters, frontend owners, and contract-test
 coverage are documented in
-[api-v2-reference.md](/Users/bey/Herd/github/picksports/docs/api-v2-reference.md).
+[api-v2-reference.md](api-v2-reference.md).
 The generated route-level OpenAPI artifact is
-[openapi-v2.json](/Users/bey/Herd/github/picksports/docs/openapi-v2.json).
+[openapi-v2.json](openapi-v2.json).
 
 Route bootstrap:
-- [routes/api.php](/Users/bey/Herd/github/picksports/routes/api.php)
-- [routes/api-v2.php](/Users/bey/Herd/github/picksports/routes/api-v2.php)
+- [routes/api.php](../routes/api.php)
+- [routes/api-v2.php](../routes/api-v2.php)
 
 Important pattern:
 - `routes/api-v2.php` defines the current sport contract under `/api/v2/sports/{sport}`
@@ -132,20 +222,20 @@ Capability-specific additions:
 
 ### Internal API Filtering Rules
 
-Prediction index filtering in [SportPredictionQuery.php](/Users/bey/Herd/github/picksports/app/Services/Api/V2/SportPredictionQuery.php):
+Prediction index filtering in [SportPredictionQuery.php](../app/Services/Api/V2/SportPredictionQuery.php):
 - `season`
 - `season_type`
 - `week`
 - `from_date`
 - `to_date`
 
-Team trends filtering in [SportTeamTrendQuery.php](/Users/bey/Herd/github/picksports/app/Services/Api/V2/SportTeamTrendQuery.php):
+Team trends filtering in [SportTeamTrendQuery.php](../app/Services/Api/V2/SportTeamTrendQuery.php):
 - `games`
 - `season`
 - `season_type`
 - `before_date`
 
-Team metrics filtering in [SportTeamMetricQuery.php](/Users/bey/Herd/github/picksports/app/Services/Api/V2/SportTeamMetricQuery.php):
+Team metrics filtering in [SportTeamMetricQuery.php](../app/Services/Api/V2/SportTeamMetricQuery.php):
 - `season`
 - `season_type`
 - sport-specific query preparation in the shared query service
@@ -156,11 +246,11 @@ Controllers generally return Eloquent models loaded with relations.
 Resources shape the actual API contract.
 
 Important examples:
-- [app/Http/Resources/MLB/GameResource.php](/Users/bey/Herd/github/picksports/app/Http/Resources/MLB/GameResource.php)
-- [app/Http/Resources/NFL/GameResource.php](/Users/bey/Herd/github/picksports/app/Http/Resources/NFL/GameResource.php)
-- [app/Http/Resources/MLB/PredictionResource.php](/Users/bey/Herd/github/picksports/app/Http/Resources/MLB/PredictionResource.php)
-- [app/Http/Resources/NFL/PredictionResource.php](/Users/bey/Herd/github/picksports/app/Http/Resources/NFL/PredictionResource.php)
-- shared prediction helpers in [AbstractPredictionResource.php](/Users/bey/Herd/github/picksports/app/Http/Resources/Sports/AbstractPredictionResource.php)
+- [app/Http/Resources/MLB/GameResource.php](../app/Http/Resources/MLB/GameResource.php)
+- [app/Http/Resources/NFL/GameResource.php](../app/Http/Resources/NFL/GameResource.php)
+- [app/Http/Resources/MLB/PredictionResource.php](../app/Http/Resources/MLB/PredictionResource.php)
+- [app/Http/Resources/NFL/PredictionResource.php](../app/Http/Resources/NFL/PredictionResource.php)
+- shared prediction helpers in [AbstractPredictionResource.php](../app/Http/Resources/Sports/AbstractPredictionResource.php)
 
 Important contract note:
 - `games/{game}` returns the base game payload plus loaded relations and any computed attributes attached by the controller
@@ -184,31 +274,28 @@ Examples:
   - `away_elo`
   - `betting_value`
 
-### byGame Prediction Contract Caveat
+### Game prediction contract
 
-The `games/{game}/prediction` endpoint deserves special care.
-
-The shared controller supports both collection-style and single-object responses.
-Some sports override this behavior.
-
-Example:
-- [app/Http/Controllers/Api/MLB/PredictionController.php](/Users/bey/Herd/github/picksports/app/Http/Controllers/Api/MLB/PredictionController.php)
-  forces `returnFirstPredictionOnly()` to `true`
-- NFL currently uses shared behavior without that override
-
-Before changing any game-page prediction fetch path, confirm whether the endpoint returns:
-- a single prediction object
-- a list containing one prediction
+`GET /api/v2/sports/{sport}/games/{game}/prediction` is registered in
+[routes/api-v2.php](../routes/api-v2.php) and handled by
+[SportPredictionController::gamePrediction](../app/Http/Controllers/Api/V2/SportPredictionController.php).
+The controller delegates to
+[SportPredictionReader](../app/Services/Api/V2/SportPredictionReader.php)
+and returns its prepared `data` and source metadata. Inspect that reader and
+its presentation services before changing the game-page fetch path. The retired
+V1 MLB controller and its `returnFirstPredictionOnly()` override do not define
+the V2 contract. Confirm the response shape against the endpoint contract tests
+and the active reader configuration.
 
 ### Frontend Consumers of the Internal API
 
 The frontend talks to product data through
-[useApiV2Client.ts](/Users/bey/Herd/github/picksports/resources/js/composables/useApiV2Client.ts),
+[useApiV2Client.ts](../resources/js/composables/useApiV2Client.ts),
 which wraps `fetchJson` from
-[useApiClient.ts](/Users/bey/Herd/github/picksports/resources/js/composables/useApiClient.ts).
+[useApiClient.ts](../resources/js/composables/useApiClient.ts).
 
 Main game-page consumers:
-- [useDetailedGameData.ts](/Users/bey/Herd/github/picksports/resources/js/composables/useDetailedGameData.ts)
+- [useDetailedGameData.ts](../resources/js/composables/useDetailedGameData.ts)
   Uses:
   - `api.games.show()`
   - `api.predictions.forGame()`
@@ -218,24 +305,24 @@ Main game-page consumers:
   - `api.teams.games()`
   - `api.teams.trends()`
 
-- [useMlbGamePage.ts](/Users/bey/Herd/github/picksports/resources/js/composables/useMlbGamePage.ts)
+- [useMlbGamePage.ts](../resources/js/composables/useMlbGamePage.ts)
   Does a more bespoke MLB flow on top of `useApiV2Client()`.
 
-- [useNflGamePage.ts](/Users/bey/Herd/github/picksports/resources/js/composables/useNflGamePage.ts)
+- [useNflGamePage.ts](../resources/js/composables/useNflGamePage.ts)
   Does a bespoke NFL flow on top of `useApiV2Client()`.
 
-- [useCfbDetailedGamePage.ts](/Users/bey/Herd/github/picksports/resources/js/composables/useCfbDetailedGamePage.ts)
+- [useCfbDetailedGamePage.ts](../resources/js/composables/useCfbDetailedGamePage.ts)
   Does a bespoke CFB flow similar to NFL on top of `useApiV2Client()`.
 
 Predictions list pages:
-- [SportPredictions.vue](/Users/bey/Herd/github/picksports/resources/js/components/SportPredictions.vue)
+- [SportPredictions.vue](../resources/js/components/SportPredictions.vue)
   Uses:
   - `api.predictions.index()`
   - `api.predictions.availableDates()`
   - `api.predictions.availableSeasons()`
 
 Team metrics pages:
-- built from config in [sport-team-metrics-configs.ts](/Users/bey/Herd/github/picksports/resources/js/config/sport-team-metrics-configs.ts)
+- built from config in [sport-team-metrics-configs.ts](../resources/js/config/sport-team-metrics-configs.ts)
   and call `api.metrics.teams()`
 
 ### Internal API Data Flow
@@ -263,7 +350,7 @@ The normal flow is:
 
 3. API assembly
    - controller loads model and relations
-   - shared abstract controller applies filtering and caching
+   - V2 request validation and shared query/services apply filtering and caching before prepared resource serialization
    - resource serializes the public/internal JSON contract
    - field-level gating may hide premium prediction fields
 
@@ -274,7 +361,7 @@ The normal flow is:
 
 ### Caching in the Internal API
 
-Shared API controllers use [SportsViewCache.php](/Users/bey/Herd/github/picksports/app/Support/SportsViewCache.php).
+Shared API controllers use [SportsViewCache.php](../app/Support/SportsViewCache.php).
 
 Important cache segments include:
 - `predictions_index`
@@ -313,37 +400,37 @@ When something looks wrong on a page:
 The main game page UI is shared.
 
 Key files:
-- [useDetailedGameData.ts](/Users/bey/Herd/github/picksports/resources/js/composables/useDetailedGameData.ts)
+- [useDetailedGameData.ts](../resources/js/composables/useDetailedGameData.ts)
   Shared loader for game detail, prediction, team stats, player stats, recent games, and team trends.
 
-- [useSportDetailedPageProps.ts](/Users/bey/Herd/github/picksports/resources/js/composables/useSportDetailedPageProps.ts)
+- [useSportDetailedPageProps.ts](../resources/js/composables/useSportDetailedPageProps.ts)
   Shared prop assembler for detailed game pages.
 
-- [useSportGameLayout.ts](/Users/bey/Herd/github/picksports/resources/js/composables/useSportGameLayout.ts)
+- [useSportGameLayout.ts](../resources/js/composables/useSportGameLayout.ts)
   Shared layout/breadcrumb config.
 
-- [SportDetailedGamePage.vue](/Users/bey/Herd/github/picksports/resources/js/components/game-page/SportDetailedGamePage.vue)
+- [SportDetailedGamePage.vue](../resources/js/components/game-page/SportDetailedGamePage.vue)
   Shared shell for matchup hero, linescore, prediction summary, trends, and now matchup context.
 
 Sport-specific wrappers:
-- [useMlbDetailedGamePage.ts](/Users/bey/Herd/github/picksports/resources/js/composables/useMlbDetailedGamePage.ts)
-- [useNflDetailedGamePage.ts](/Users/bey/Herd/github/picksports/resources/js/composables/useNflDetailedGamePage.ts)
-- [useBasketballDetailedGamePage.ts](/Users/bey/Herd/github/picksports/resources/js/composables/useBasketballDetailedGamePage.ts)
-- [useCfbDetailedGamePage.ts](/Users/bey/Herd/github/picksports/resources/js/composables/useCfbDetailedGamePage.ts)
+- [useMlbDetailedGamePage.ts](../resources/js/composables/useMlbDetailedGamePage.ts)
+- [useNflDetailedGamePage.ts](../resources/js/composables/useNflDetailedGamePage.ts)
+- [useBasketballDetailedGamePage.ts](../resources/js/composables/useBasketballDetailedGamePage.ts)
+- [useCfbDetailedGamePage.ts](../resources/js/composables/useCfbDetailedGamePage.ts)
 
 ## Per-Sport Model Surface
 
 ### MLB
 
 Primary models:
-- [Team.php](/Users/bey/Herd/github/picksports/app/Models/MLB/Team.php)
-- [Game.php](/Users/bey/Herd/github/picksports/app/Models/MLB/Game.php)
-- [Prediction.php](/Users/bey/Herd/github/picksports/app/Models/MLB/Prediction.php)
-- [TeamMetric.php](/Users/bey/Herd/github/picksports/app/Models/MLB/TeamMetric.php)
-- [EloRating.php](/Users/bey/Herd/github/picksports/app/Models/MLB/EloRating.php)
-- [PitcherEloRating.php](/Users/bey/Herd/github/picksports/app/Models/MLB/PitcherEloRating.php)
-- [Player.php](/Users/bey/Herd/github/picksports/app/Models/MLB/Player.php)
-- [PlayerStat.php](/Users/bey/Herd/github/picksports/app/Models/MLB/PlayerStat.php)
+- [Team.php](../app/Models/MLB/Team.php)
+- [Game.php](../app/Models/MLB/Game.php)
+- [Prediction.php](../app/Models/MLB/Prediction.php)
+- [TeamMetric.php](../app/Models/MLB/TeamMetric.php)
+- [EloRating.php](../app/Models/MLB/EloRating.php)
+- [PitcherEloRating.php](../app/Models/MLB/PitcherEloRating.php)
+- [Player.php](../app/Models/MLB/Player.php)
+- [PlayerStat.php](../app/Models/MLB/PlayerStat.php)
 
 Important field semantics:
 - `teams.league` and `teams.division` are the alignment fields, not `conference`
@@ -357,28 +444,28 @@ Important operational note:
 ### NFL
 
 Primary models:
-- [Team.php](/Users/bey/Herd/github/picksports/app/Models/NFL/Team.php)
-- [Game.php](/Users/bey/Herd/github/picksports/app/Models/NFL/Game.php)
-- [Prediction.php](/Users/bey/Herd/github/picksports/app/Models/NFL/Prediction.php)
-- [TeamMetric.php](/Users/bey/Herd/github/picksports/app/Models/NFL/TeamMetric.php)
-- [Player.php](/Users/bey/Herd/github/picksports/app/Models/NFL/Player.php)
-- [PlayerStat.php](/Users/bey/Herd/github/picksports/app/Models/NFL/PlayerStat.php)
+- [Team.php](../app/Models/NFL/Team.php)
+- [Game.php](../app/Models/NFL/Game.php)
+- [Prediction.php](../app/Models/NFL/Prediction.php)
+- [TeamMetric.php](../app/Models/NFL/TeamMetric.php)
+- [Player.php](../app/Models/NFL/Player.php)
+- [PlayerStat.php](../app/Models/NFL/PlayerStat.php)
 
 Important field semantics:
 - `teams.conference` and `teams.division` are meaningful NFL alignment fields
-- there is no dedicated pregame `starting_qb` field on `nfl_games`
-- QB inference currently has to come from player stats / recent games if needed
+- `nfl_games` stores `home_qb_id`, `away_qb_id`, the corresponding names, and `quarterback_identity_evidence`; a stored identity may describe historical/reconstructed context and does not alone prove that a starter was observed before kickoff
+- use the consumer's qualified identity/depth observations where supported; prior weekly/player form has a separate observation-provenance contract and must not acquire pregame verification from an identity field alone
 - `games.neutral_site` exists and matters for context splits
 
 ### CFB
 
 Primary models:
-- [Team.php](/Users/bey/Herd/github/picksports/app/Models/CFB/Team.php)
-- [TeamSeasonAffiliation.php](/Users/bey/Herd/github/picksports/app/Models/CFB/TeamSeasonAffiliation.php)
-- [Game.php](/Users/bey/Herd/github/picksports/app/Models/CFB/Game.php)
-- [Prediction.php](/Users/bey/Herd/github/picksports/app/Models/CFB/Prediction.php)
-- [TeamMetric.php](/Users/bey/Herd/github/picksports/app/Models/CFB/TeamMetric.php)
-- [FpiRating.php](/Users/bey/Herd/github/picksports/app/Models/CFB/FpiRating.php)
+- [Team.php](../app/Models/CFB/Team.php)
+- [TeamSeasonAffiliation.php](../app/Models/CFB/TeamSeasonAffiliation.php)
+- [Game.php](../app/Models/CFB/Game.php)
+- [Prediction.php](../app/Models/CFB/Prediction.php)
+- [TeamMetric.php](../app/Models/CFB/TeamMetric.php)
+- [FpiRating.php](../app/Models/CFB/FpiRating.php)
 
 Important field semantics:
 - `teams.conference` / `teams.division` are not enough by themselves across seasons
@@ -389,12 +476,12 @@ Important field semantics:
 ### NBA / WNBA
 
 Primary models:
-- [app/Models/NBA/Team.php](/Users/bey/Herd/github/picksports/app/Models/NBA/Team.php)
-- [app/Models/NBA/Game.php](/Users/bey/Herd/github/picksports/app/Models/NBA/Game.php)
-- [app/Models/NBA/Prediction.php](/Users/bey/Herd/github/picksports/app/Models/NBA/Prediction.php)
-- [app/Models/NBA/TeamMetric.php](/Users/bey/Herd/github/picksports/app/Models/NBA/TeamMetric.php)
-- [app/Models/WNBA/Team.php](/Users/bey/Herd/github/picksports/app/Models/WNBA/Team.php)
-- [app/Models/WNBA/Game.php](/Users/bey/Herd/github/picksports/app/Models/WNBA/Game.php)
+- [app/Models/NBA/Team.php](../app/Models/NBA/Team.php)
+- [app/Models/NBA/Game.php](../app/Models/NBA/Game.php)
+- [app/Models/NBA/Prediction.php](../app/Models/NBA/Prediction.php)
+- [app/Models/NBA/TeamMetric.php](../app/Models/NBA/TeamMetric.php)
+- [app/Models/WNBA/Team.php](../app/Models/WNBA/Team.php)
+- [app/Models/WNBA/Game.php](../app/Models/WNBA/Game.php)
 
 Important field semantics:
 - `conference` and `division` are real alignment fields
@@ -403,12 +490,12 @@ Important field semantics:
 ### CBB / WCBB
 
 Primary models:
-- [app/Models/CBB/Team.php](/Users/bey/Herd/github/picksports/app/Models/CBB/Team.php)
-- [app/Models/CBB/Game.php](/Users/bey/Herd/github/picksports/app/Models/CBB/Game.php)
-- [app/Models/CBB/Prediction.php](/Users/bey/Herd/github/picksports/app/Models/CBB/Prediction.php)
-- [app/Models/CBB/TeamMetric.php](/Users/bey/Herd/github/picksports/app/Models/CBB/TeamMetric.php)
-- [app/Models/WCBB/Team.php](/Users/bey/Herd/github/picksports/app/Models/WCBB/Team.php)
-- [app/Models/WCBB/Game.php](/Users/bey/Herd/github/picksports/app/Models/WCBB/Game.php)
+- [app/Models/CBB/Team.php](../app/Models/CBB/Team.php)
+- [app/Models/CBB/Game.php](../app/Models/CBB/Game.php)
+- [app/Models/CBB/Prediction.php](../app/Models/CBB/Prediction.php)
+- [app/Models/CBB/TeamMetric.php](../app/Models/CBB/TeamMetric.php)
+- [app/Models/WCBB/Team.php](../app/Models/WCBB/Team.php)
+- [app/Models/WCBB/Game.php](../app/Models/WCBB/Game.php)
 
 Important field semantics:
 - `conference` is usually meaningful
@@ -444,7 +531,7 @@ Important note:
 
 Sport actions:
 - `app/Actions/{Sport}/CalculateTeamTrends.php`
-- shared base: [AbstractCalculateTeamTrends.php](/Users/bey/Herd/github/picksports/app/Actions/Trends/AbstractCalculateTeamTrends.php)
+- shared base: [AbstractCalculateTeamTrends.php](../app/Actions/Trends/AbstractCalculateTeamTrends.php)
 
 Important note:
 - trends are calculated from prior games and should use `season`, `season_type`, and `before_date` where relevant
@@ -541,8 +628,8 @@ Verified payload shape:
 
 Codebase note:
 - the current MLB ESPN ingest already uses this data in:
-  - [SyncGames.php](/Users/bey/Herd/github/picksports/app/Actions/ESPN/MLB/SyncGames.php)
-  - [SyncGameDetails.php](/Users/bey/Herd/github/picksports/app/Actions/ESPN/MLB/SyncGameDetails.php)
+  - [SyncGames.php](../app/Actions/ESPN/MLB/SyncGames.php)
+  - [SyncGameDetails.php](../app/Actions/ESPN/MLB/SyncGameDetails.php)
 - `games.probable_home_pitcher_espn_id` / `probable_away_pitcher_espn_id` are therefore grounded in real ESPN payloads, not a heuristic
 
 ### Recommended ESPN Ingestion Plan By Sport
@@ -665,13 +752,13 @@ Operational rule:
 ## Sport Config Files
 
 Primary sport config lives in:
-- [config/mlb.php](/Users/bey/Herd/github/picksports/config/mlb.php)
-- [config/nfl.php](/Users/bey/Herd/github/picksports/config/nfl.php)
-- [config/cfb.php](/Users/bey/Herd/github/picksports/config/cfb.php)
-- [config/nba.php](/Users/bey/Herd/github/picksports/config/nba.php)
-- [config/wnba.php](/Users/bey/Herd/github/picksports/config/wnba.php)
-- [config/cbb.php](/Users/bey/Herd/github/picksports/config/cbb.php)
-- [config/wcbb.php](/Users/bey/Herd/github/picksports/config/wcbb.php)
+- [config/mlb.php](../config/mlb.php)
+- [config/nfl.php](../config/nfl.php)
+- [config/cfb.php](../config/cfb.php)
+- [config/nba.php](../config/nba.php)
+- [config/wnba.php](../config/wnba.php)
+- [config/cbb.php](../config/cbb.php)
+- [config/wcbb.php](../config/wcbb.php)
 
 Use config as source of truth for:
 - statuses
@@ -702,8 +789,8 @@ You may need to consider:
 ### 3. Starter identity is asymmetric by sport
 
 - MLB: probable starters are explicit on the game row
-- NFL/CFB: there is currently no dedicated pregame starting-QB field on the game model
-- Any “record vs QB” logic in football is inferred unless a dedicated starter field is added later
+- NFL exposes stored side-specific QB identities and identity evidence; do not infer the same field contract for CFB
+- Any “record vs QB” calculation must distinguish observed pregame identity, historical result identity, and inference; identity alone does not establish observed pregame form
 
 ### 4. `season_type` is operationally important
 
@@ -740,53 +827,53 @@ The new matchup-context work should be treated with these rules:
 - MLB alignment should be league/division, not conference/division
 - CBB/WCBB division record should not be shown unless the underlying field is confirmed product-valid
 - CFB alignment should prefer season affiliation and/or explicit `conference_game` data
-- football `record vs QB` is currently inferred, not explicitly modeled
+- football `record vs QB` context must disclose its actual identity and observation basis; historical/reconstructed identity is not proof of a known pregame starter or observed form
 
 ## Recommended Workflow Before Cross-Sport Feature Work
 
 1. Check this document.
 2. Read the actual model(s) for the target sport.
-3. Read the shared abstract controller/resource involved.
+3. Read the current V2 request, query/service, and prepared resource involved.
 4. Confirm field semantics in config and tests.
 5. Only then generalize across sports.
 
 ## Files To Re-Read First For Sports-Domain Changes
 
 Shared:
-- [routes/api-v2.php](/Users/bey/Herd/github/picksports/routes/api-v2.php)
-- [useApiV2Client.ts](/Users/bey/Herd/github/picksports/resources/js/composables/useApiV2Client.ts)
-- [SportGameQuery.php](/Users/bey/Herd/github/picksports/app/Services/Api/V2/SportGameQuery.php)
-- [SportPredictionQuery.php](/Users/bey/Herd/github/picksports/app/Services/Api/V2/SportPredictionQuery.php)
-- [SportTeamTrendQuery.php](/Users/bey/Herd/github/picksports/app/Services/Api/V2/SportTeamTrendQuery.php)
-- [SportTeamMetricQuery.php](/Users/bey/Herd/github/picksports/app/Services/Api/V2/SportTeamMetricQuery.php)
-- [useDetailedGameData.ts](/Users/bey/Herd/github/picksports/resources/js/composables/useDetailedGameData.ts)
-- [SportDetailedGamePage.vue](/Users/bey/Herd/github/picksports/resources/js/components/game-page/SportDetailedGamePage.vue)
+- [routes/api-v2.php](../routes/api-v2.php)
+- [useApiV2Client.ts](../resources/js/composables/useApiV2Client.ts)
+- [SportGameQuery.php](../app/Services/Api/V2/SportGameQuery.php)
+- [SportPredictionQuery.php](../app/Services/Api/V2/SportPredictionQuery.php)
+- [SportTeamTrendQuery.php](../app/Services/Api/V2/SportTeamTrendQuery.php)
+- [SportTeamMetricQuery.php](../app/Services/Api/V2/SportTeamMetricQuery.php)
+- [useDetailedGameData.ts](../resources/js/composables/useDetailedGameData.ts)
+- [SportDetailedGamePage.vue](../resources/js/components/game-page/SportDetailedGamePage.vue)
 
 Sport-specific first reads:
 - MLB:
-  [app/Models/MLB/Game.php](/Users/bey/Herd/github/picksports/app/Models/MLB/Game.php)
-  [app/Models/MLB/Team.php](/Users/bey/Herd/github/picksports/app/Models/MLB/Team.php)
-  [app/Actions/MLB/GeneratePrediction.php](/Users/bey/Herd/github/picksports/app/Actions/MLB/GeneratePrediction.php)
-  [app/Actions/MLB/CalculateTeamMetrics.php](/Users/bey/Herd/github/picksports/app/Actions/MLB/CalculateTeamMetrics.php)
+  [app/Models/MLB/Game.php](../app/Models/MLB/Game.php)
+  [app/Models/MLB/Team.php](../app/Models/MLB/Team.php)
+  [app/Actions/MLB/GeneratePrediction.php](../app/Actions/MLB/GeneratePrediction.php)
+  [app/Actions/MLB/CalculateTeamMetrics.php](../app/Actions/MLB/CalculateTeamMetrics.php)
 
 - NFL:
-  [app/Models/NFL/Game.php](/Users/bey/Herd/github/picksports/app/Models/NFL/Game.php)
-  [app/Models/NFL/Team.php](/Users/bey/Herd/github/picksports/app/Models/NFL/Team.php)
-  [app/Actions/NFL/GeneratePrediction.php](/Users/bey/Herd/github/picksports/app/Actions/NFL/GeneratePrediction.php)
-  [app/Actions/NFL/CalculateTeamMetrics.php](/Users/bey/Herd/github/picksports/app/Actions/NFL/CalculateTeamMetrics.php)
+  [app/Models/NFL/Game.php](../app/Models/NFL/Game.php)
+  [app/Models/NFL/Team.php](../app/Models/NFL/Team.php)
+  [app/Actions/NFL/GeneratePrediction.php](../app/Actions/NFL/GeneratePrediction.php)
+  [app/Actions/NFL/CalculateTeamMetrics.php](../app/Actions/NFL/CalculateTeamMetrics.php)
 
 - CFB:
-  [app/Models/CFB/Game.php](/Users/bey/Herd/github/picksports/app/Models/CFB/Game.php)
-  [app/Models/CFB/Team.php](/Users/bey/Herd/github/picksports/app/Models/CFB/Team.php)
-  [app/Models/CFB/TeamSeasonAffiliation.php](/Users/bey/Herd/github/picksports/app/Models/CFB/TeamSeasonAffiliation.php)
+  [app/Models/CFB/Game.php](../app/Models/CFB/Game.php)
+  [app/Models/CFB/Team.php](../app/Models/CFB/Team.php)
+  [app/Models/CFB/TeamSeasonAffiliation.php](../app/Models/CFB/TeamSeasonAffiliation.php)
 
 - NBA / WNBA:
-  [app/Models/NBA/Team.php](/Users/bey/Herd/github/picksports/app/Models/NBA/Team.php)
-  [app/Models/WNBA/Team.php](/Users/bey/Herd/github/picksports/app/Models/WNBA/Team.php)
+  [app/Models/NBA/Team.php](../app/Models/NBA/Team.php)
+  [app/Models/WNBA/Team.php](../app/Models/WNBA/Team.php)
 
 - CBB / WCBB:
-  [app/Models/CBB/Team.php](/Users/bey/Herd/github/picksports/app/Models/CBB/Team.php)
-  [app/Models/WCBB/Team.php](/Users/bey/Herd/github/picksports/app/Models/WCBB/Team.php)
+  [app/Models/CBB/Team.php](../app/Models/CBB/Team.php)
+  [app/Models/WCBB/Team.php](../app/Models/WCBB/Team.php)
 
 ## Maintenance Note
 

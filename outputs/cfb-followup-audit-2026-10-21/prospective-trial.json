@@ -1,0 +1,1350 @@
+{
+  "schema": "cfb-prospective-winner-trial-v1",
+  "registration": "observational_cohort_pinned_before_kickoff",
+  "source": "PickSports production database read-only fallback",
+  "source_queried_at": "2026-10-21T15:38:35-05:00",
+  "registered_at": "2026-10-21T20:50:50Z",
+  "cohort_games": 40,
+  "release": "1.10.1",
+  "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+  "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+  "primary_endpoint": "Outright winner accuracy of the exact pinned forecast IDs; Brier and log loss describe probability reliability.",
+  "secondary_endpoint": "Compare each pinned forecast with the latest safe pregame revision of the same release, configuration hash, and code revision. New model versions are a separate cohort.",
+  "cohort_rule": "Every future scheduled canonical release-1.10.1 forecast returned by the October 21 export through October 25 Central; no outcome-dependent additions or removals.",
+  "comparison_policy": "Compare nominal-home, frozen FPI, and captured-market favorite on exactly matching game IDs. Missing or pickem baselines are excluded with coverage counts, never filled after kickoff.",
+  "quality_subgroups": {
+    "all": 40,
+    "qualified": 31,
+    "unqualified": 9
+  },
+  "baseline_coverage": {
+    "nominal_home": 40,
+    "fpi": 40,
+    "captured_market": 10
+  },
+  "adjudication": "Use final stored scores including overtime. Report cancellations, nonfinal games, ties and model abstentions explicitly. Do not drop losses.",
+  "promotion": {
+    "automatic": false,
+    "minimum_completed_games": 50,
+    "current_cohort_can_meet_minimum": false,
+    "reason": "This 40-game cohort is diagnostic. It cannot qualify promotion alone. Any continuation must be separately registered before its outcomes.",
+    "requirements": [
+      "Winner accuracy must improve against matched simple baselines with paired uncertainty reported.",
+      "Brier and log loss must not deteriorate.",
+      "Confidence bands require enough independent games and reliability evidence; model agreement alone is insufficient.",
+      "No post-outcome threshold or feature tuning."
+    ]
+  },
+  "limitations": [
+    "Weights are pinned for observation; production generation and inputs are not frozen or changed.",
+    "Source snapshots were captured before registration, so primary results measure early published forecasts; the secondary endpoint measures subsequent same-version updates.",
+    "No automated monitoring or future notification is configured."
+  ],
+  "forecasts": [
+    {
+      "game_id": 514,
+      "prediction_id": "01m56jbajc6j896wdzgwzqkrke",
+      "snapshot_id": 16713,
+      "snapshot_capture": "2026-10-18T03:54:35.000000Z",
+      "kickoff": "2026-10-22T00:00:00.000000Z",
+      "home": "SHSU",
+      "away": "NMSU",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "897d2d8f2800c7c6f2c763435629aa92c28b524f5e0007b5ce1fb24c9f1c5928",
+      "input_hash": null,
+      "home_probability": "0.450166",
+      "home_line": "1.2000",
+      "baseline_margins": {
+        "fpi": 1.4000000000000012,
+        "corrected_elo": 1.4000000000000001,
+        "fixed_half_blend": 1.4000000000000008
+      },
+      "frozen_market": {
+        "total": 47.5,
+        "home_line": null,
+        "uses_market": true
+      },
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_historical_play_data_incomplete"
+        ],
+        "sample_games": {
+          "home": 6,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 515,
+      "prediction_id": "01m56jbe0bwacv869yb38vkgh6",
+      "snapshot_id": 16714,
+      "snapshot_capture": "2026-10-18T03:54:37.000000Z",
+      "kickoff": "2026-10-22T23:00:00.000000Z",
+      "home": "APP",
+      "away": "JMU",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "421179f9737bc41437ff7f5634d4a8ecedb7b7665291e5d8a78f5641ca7fb64e",
+      "input_hash": null,
+      "home_probability": "0.135873",
+      "home_line": "11.1000",
+      "baseline_margins": {
+        "fpi": -12.399999999999999,
+        "corrected_elo": -6.44,
+        "fixed_half_blend": -9.42
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 516,
+      "prediction_id": "01m56jbhbe98gp8c3w7xe1c27n",
+      "snapshot_id": 16715,
+      "snapshot_capture": "2026-10-18T03:54:41.000000Z",
+      "kickoff": "2026-10-22T23:00:00.000000Z",
+      "home": "KENN",
+      "away": "LIB",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "7dedbff9521c61ed952d72d86d4a00a9d6f29191eaa5acac40657fb31082d78c",
+      "input_hash": null,
+      "home_probability": "0.108451",
+      "home_line": "12.6400",
+      "baseline_margins": {
+        "fpi": -9.2,
+        "corrected_elo": -1.2399999999999998,
+        "fixed_half_blend": -5.22
+      },
+      "frozen_market": {
+        "total": 47.5,
+        "home_line": 8.5,
+        "uses_market": true
+      },
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 517,
+      "prediction_id": "01m56jbkhmyvq1z6qh7qt8kh0m",
+      "snapshot_id": 16716,
+      "snapshot_capture": "2026-10-18T03:54:44.000000Z",
+      "kickoff": "2026-10-22T23:30:00.000000Z",
+      "home": "MEM",
+      "away": "ECU",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "91007a138ac5c6dcba34b71aa9747a6112065780a140120610ac62f3e49d18ed",
+      "input_hash": null,
+      "home_probability": "0.879036",
+      "home_line": "-11.9000",
+      "baseline_margins": {
+        "fpi": 10.399999999999999,
+        "corrected_elo": 5.08,
+        "fixed_half_blend": 7.739999999999999
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_historical_play_data_incomplete"
+        ],
+        "sample_games": {
+          "home": 7,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 518,
+      "prediction_id": "01m56jbq0a2g0v6g34dka67360",
+      "snapshot_id": 16717,
+      "snapshot_capture": "2026-10-18T03:54:46.000000Z",
+      "kickoff": "2026-10-23T23:00:00.000000Z",
+      "home": "UVA",
+      "away": "DUKE",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "1500679285439834b76cc609105bb58eec5dc04bb7fe05e1de9bad216b24c9fb",
+      "input_hash": null,
+      "home_probability": "0.377541",
+      "home_line": "3.0000",
+      "baseline_margins": {
+        "fpi": 0.5,
+        "corrected_elo": 0.1200000000000001,
+        "fixed_half_blend": 0.31000000000000005
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 7,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 519,
+      "prediction_id": "01m56jbtcvapymgcm4tj4ra9jr",
+      "snapshot_id": 16718,
+      "snapshot_capture": "2026-10-18T03:54:50.000000Z",
+      "kickoff": "2026-10-23T23:00:00.000000Z",
+      "home": "CONN",
+      "away": "MASS",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "ea4672b572dc30a3c752d8466cf0e8f0378e3267af58ec16dd7afb4429994b68",
+      "input_hash": null,
+      "home_probability": "0.771476",
+      "home_line": "-7.3000",
+      "baseline_margins": {
+        "fpi": 10.3,
+        "corrected_elo": 9.24,
+        "fixed_half_blend": 9.77
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 520,
+      "prediction_id": "01m56jbxtf606r1pr9je7c3n17",
+      "snapshot_id": 16719,
+      "snapshot_capture": "2026-10-18T03:54:53.000000Z",
+      "kickoff": "2026-10-24T00:30:00.000000Z",
+      "home": "TLSA",
+      "away": "ARMY",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "747a97748cf9e9cf6ad865bdc995455f71cbc406a44b6b0cfc487909f15c688d",
+      "input_hash": null,
+      "home_probability": "0.409347",
+      "home_line": "2.2000",
+      "baseline_margins": {
+        "fpi": 0.20000000000000062,
+        "corrected_elo": -3.08,
+        "fixed_half_blend": -1.4399999999999997
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 7,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 522,
+      "prediction_id": "01m56jc1cjq7vbg562hkke7e7z",
+      "snapshot_id": 16720,
+      "snapshot_capture": "2026-10-18T03:54:57.000000Z",
+      "kickoff": "2026-10-24T02:30:00.000000Z",
+      "home": "STAN",
+      "away": "NCSU",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "994b635ff1d8f21dbf54cede198d53b436fa745030161986634e6b4ae4a46ee0",
+      "input_hash": null,
+      "home_probability": "0.126382",
+      "home_line": "11.6000",
+      "baseline_margins": {
+        "fpi": -10.399999999999999,
+        "corrected_elo": -0.9199999999999999,
+        "fixed_half_blend": -5.659999999999999
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 7,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 535,
+      "prediction_id": "01m56jcsyt5cpr28cqhchsc9tg",
+      "snapshot_id": 16726,
+      "snapshot_capture": "2026-10-18T03:55:22.000000Z",
+      "kickoff": "2026-10-24T16:00:00.000000Z",
+      "home": "TCU",
+      "away": "WVU",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "24df85de7d91275ea447687de2e5fd4decaa24e0e5a7c15e99fc5848e2479170",
+      "input_hash": null,
+      "home_probability": "0.824914",
+      "home_line": "-9.3000",
+      "baseline_margins": {
+        "fpi": 9.2,
+        "corrected_elo": 5.44,
+        "fixed_half_blend": 7.32
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 536,
+      "prediction_id": "01m56jcxccg40z0k6g3tz3a9rv",
+      "snapshot_id": 16727,
+      "snapshot_capture": "2026-10-18T03:55:26.000000Z",
+      "kickoff": "2026-10-24T16:00:00.000000Z",
+      "home": "SMU",
+      "away": "CAL",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "207c75cfb5d4bb433310e3489c69c82aead2f39b5c418fdf58258d3afabd55d2",
+      "input_hash": null,
+      "home_probability": "0.879036",
+      "home_line": "-11.9000",
+      "baseline_margins": {
+        "fpi": 12.400000000000002,
+        "corrected_elo": 7.640000000000001,
+        "fixed_half_blend": 10.020000000000001
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 538,
+      "prediction_id": "01m56jd49d31nmws9mf4j8pqeb",
+      "snapshot_id": 16729,
+      "snapshot_capture": "2026-10-18T03:55:33.000000Z",
+      "kickoff": "2026-10-24T16:00:00.000000Z",
+      "home": "MIA",
+      "away": "PITT",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "68a8736886a3da15d7e69a2705659f8ed80c76750f90b772e489b135bc30ebb6",
+      "input_hash": null,
+      "home_probability": "0.969724",
+      "home_line": "-20.8000",
+      "baseline_margins": {
+        "fpi": 18.499999999999996,
+        "corrected_elo": 7.32,
+        "fixed_half_blend": 12.909999999999998
+      },
+      "frozen_market": {
+        "total": 53.5,
+        "home_line": -23.5,
+        "uses_market": true
+      },
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 542,
+      "prediction_id": "01m56jdbqxmjdd3zer21mt54q2",
+      "snapshot_id": 16731,
+      "snapshot_capture": "2026-10-18T03:55:40.000000Z",
+      "kickoff": "2026-10-24T16:00:00.000000Z",
+      "home": "MICH",
+      "away": "IU",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "72edf37bd2b693639a48f4e2cfbe9cdff26466b23fe7d3b70c76b43f4876b472",
+      "input_hash": null,
+      "home_probability": "0.150162",
+      "home_line": "10.4000",
+      "baseline_margins": {
+        "fpi": -12.399999999999999,
+        "corrected_elo": -0.2799999999999998,
+        "fixed_half_blend": -6.339999999999999
+      },
+      "frozen_market": {
+        "total": 42.5,
+        "home_line": 9.5,
+        "uses_market": true
+      },
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 544,
+      "prediction_id": "01m56jdefawmp9xxg3waqt3x2k",
+      "snapshot_id": 16732,
+      "snapshot_capture": "2026-10-18T03:55:44.000000Z",
+      "kickoff": "2026-10-24T16:00:00.000000Z",
+      "home": "NU",
+      "away": "RUTG",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "25c9d686ecfd1439d66c199fb9a43c419268bb015e13ae737ff5612d662d0a59",
+      "input_hash": null,
+      "home_probability": "0.977759",
+      "home_line": "-22.7000",
+      "baseline_margins": {
+        "fpi": 21.2,
+        "corrected_elo": 6.12,
+        "fixed_half_blend": 13.66
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_historical_play_data_incomplete"
+        ],
+        "sample_games": {
+          "home": 6,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 547,
+      "prediction_id": "01m56jdnp52tb47ehmrbdk2fzm",
+      "snapshot_id": 16734,
+      "snapshot_capture": "2026-10-18T03:55:51.000000Z",
+      "kickoff": "2026-10-24T16:00:00.000000Z",
+      "home": "FAU2226",
+      "away": "RICE",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "4b0efd16542b06d21e16f5fc5650314f6a00a84e9740185bdf528b073375044b",
+      "input_hash": null,
+      "home_probability": "0.875447",
+      "home_line": "-11.7000",
+      "baseline_margins": {
+        "fpi": 8,
+        "corrected_elo": 5.640000000000001,
+        "fixed_half_blend": 6.82
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 554,
+      "prediction_id": "01m56jea98hjpgvp7jx5j7rnpt",
+      "snapshot_id": 16740,
+      "snapshot_capture": "2026-10-18T03:56:12.000000Z",
+      "kickoff": "2026-10-24T16:00:00.000000Z",
+      "home": "TOL",
+      "away": "WMU",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "a8cbf3ec699e0a41676bb0b5b2e4f8c15d995abd30efd0b20628d76f2cf29d52",
+      "input_hash": null,
+      "home_probability": "0.529134",
+      "home_line": "-0.7000",
+      "baseline_margins": {
+        "fpi": -0.20000000000000018,
+        "corrected_elo": 2.4800000000000004,
+        "fixed_half_blend": 1.1400000000000001
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 7,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 559,
+      "prediction_id": "01m56jerpnypqg6xprjq72qpta",
+      "snapshot_id": 16745,
+      "snapshot_capture": "2026-10-18T03:56:26.000000Z",
+      "kickoff": "2026-10-24T16:00:00.000000Z",
+      "home": "AUB",
+      "away": "LSU",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "12772e6f1a8d36b3358ccd6a20fd64d8c40e02caf5b1dcc6d82e01e6808eca55",
+      "input_hash": null,
+      "home_probability": "0.169150",
+      "home_line": "9.5500",
+      "baseline_margins": {
+        "fpi": -7.299999999999998,
+        "corrected_elo": -1.1999999999999997,
+        "fixed_half_blend": -4.249999999999999
+      },
+      "frozen_market": {
+        "total": 51.5,
+        "home_line": 5.5,
+        "uses_market": true
+      },
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 550,
+      "prediction_id": "01m56jdv9pz2q03dwhm178vm5t",
+      "snapshot_id": 16736,
+      "snapshot_capture": "2026-10-18T03:55:56.000000Z",
+      "kickoff": "2026-10-24T17:00:00.000000Z",
+      "home": "KENT",
+      "away": "AKR",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "d8f9bea1ac444d57c72a8ac1ba5e5c8ac9607dd33cc1d52339e8d74935bd6be4",
+      "input_hash": null,
+      "home_probability": "0.618535",
+      "home_line": "-2.9000",
+      "baseline_margins": {
+        "fpi": 1.5999999999999988,
+        "corrected_elo": 3.2800000000000002,
+        "fixed_half_blend": 2.4399999999999995
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 7,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 555,
+      "prediction_id": "01m56jedq7jx53wjf73yhb420y",
+      "snapshot_id": 16741,
+      "snapshot_capture": "2026-10-18T03:56:15.000000Z",
+      "kickoff": "2026-10-24T17:00:00.000000Z",
+      "home": "CMU",
+      "away": "M-OH",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "1115b352784e957f4a9b87fd06073db7248d92a897435908e6e1befad948a5a0",
+      "input_hash": null,
+      "home_probability": "0.302941",
+      "home_line": "5.0000",
+      "baseline_margins": {
+        "fpi": -2.1000000000000005,
+        "corrected_elo": -0.11999999999999966,
+        "fixed_half_blend": -1.11
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 7,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 523,
+      "prediction_id": "01m56jc6mxn9fhw3ab48je5aba",
+      "snapshot_id": 16721,
+      "snapshot_capture": "2026-10-18T03:55:01.000000Z",
+      "kickoff": "2026-10-24T19:30:00.000000Z",
+      "home": "ALA",
+      "away": "TA&M",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "9421c58fa7265e918cc4d1cea480550d01b459d1e6443e0c2d7a9019483c2c0e",
+      "input_hash": null,
+      "home_probability": "0.934625",
+      "home_line": "-15.9600",
+      "baseline_margins": {
+        "fpi": 15.100000000000001,
+        "corrected_elo": 5.2,
+        "fixed_half_blend": 10.15
+      },
+      "frozen_market": {
+        "total": 51.5,
+        "home_line": -16.5,
+        "uses_market": true
+      },
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 7,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 525,
+      "prediction_id": "01m56jce7m2x6dnmxqgmgvj74c",
+      "snapshot_id": 16723,
+      "snapshot_capture": "2026-10-18T03:55:10.000000Z",
+      "kickoff": "2026-10-24T19:30:00.000000Z",
+      "home": "MSST",
+      "away": "OU",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "8a36cacdac77c450253cfc42ac48364226b322fcf34b8c2d8acb0791fefb9d1b",
+      "input_hash": null,
+      "home_probability": "0.549834",
+      "home_line": "-1.2000",
+      "baseline_margins": {
+        "fpi": -0.7000000000000002,
+        "corrected_elo": -0.6799999999999997,
+        "fixed_half_blend": -0.69
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 526,
+      "prediction_id": "01m56jchw88panv0a5745r8e1k",
+      "snapshot_id": 16724,
+      "snapshot_capture": "2026-10-18T03:55:14.000000Z",
+      "kickoff": "2026-10-24T19:30:00.000000Z",
+      "home": "SC",
+      "away": "TENN",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "0d785e9956daa48afacf7d37b98e1451ab2ca52317aced359983afddbca3fc97",
+      "input_hash": null,
+      "home_probability": "0.446456",
+      "home_line": "1.2900",
+      "baseline_margins": {
+        "fpi": -2.8999999999999995,
+        "corrected_elo": -3.5599999999999996,
+        "fixed_half_blend": -3.2299999999999995
+      },
+      "frozen_market": {
+        "total": 53.5,
+        "home_line": -1.5,
+        "uses_market": true
+      },
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 537,
+      "prediction_id": "01m56jd0s0p4sn4bbhgbqbc0v4",
+      "snapshot_id": 16728,
+      "snapshot_capture": "2026-10-18T03:55:29.000000Z",
+      "kickoff": "2026-10-24T19:30:00.000000Z",
+      "home": "GT",
+      "away": "BC",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "a376907a556fa252ba0662fd17f381ca440cd4734181851a4373e4ffd6d33233",
+      "input_hash": null,
+      "home_probability": "0.704052",
+      "home_line": "-5.2000",
+      "baseline_margins": {
+        "fpi": 8,
+        "corrected_elo": 4.640000000000001,
+        "fixed_half_blend": 6.32
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 551,
+      "prediction_id": "01m56jdztnte237dh0fb805cqq",
+      "snapshot_id": 16737,
+      "snapshot_capture": "2026-10-18T03:56:00.000000Z",
+      "kickoff": "2026-10-24T19:30:00.000000Z",
+      "home": "BALL",
+      "away": "SAC",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "a59d111190fe2d66e2f9a7919082577f98019e7812318adf38d6ab0ac31401d3",
+      "input_hash": null,
+      "home_probability": "0.866072",
+      "home_line": "-11.2000",
+      "baseline_margins": {
+        "fpi": 10.099999999999998,
+        "corrected_elo": 0.28000000000000025,
+        "fixed_half_blend": 5.1899999999999995
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 7,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 552,
+      "prediction_id": "01m56je3ed62dk88t6km9ajh2d",
+      "snapshot_id": 16738,
+      "snapshot_capture": "2026-10-18T03:56:05.000000Z",
+      "kickoff": "2026-10-24T19:30:00.000000Z",
+      "home": "BUFF",
+      "away": "BGSU",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "f5fd6dd9ea694467cad76c891be5e5f88b4cf5392432cdf6cdd6fdfac3107b35",
+      "input_hash": null,
+      "home_probability": "0.641834",
+      "home_line": "-3.5000",
+      "baseline_margins": {
+        "fpi": 6.2,
+        "corrected_elo": 3.88,
+        "fixed_half_blend": 5.04
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 7,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 560,
+      "prediction_id": "01m56jetsr3zm3t30beq1q3g6d",
+      "snapshot_id": 16746,
+      "snapshot_capture": "2026-10-18T03:56:30.000000Z",
+      "kickoff": "2026-10-24T19:30:00.000000Z",
+      "home": "NAVY",
+      "away": "UNT",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "d3d6857048e7f5e13be24f448c4a4dd1dfb768f25e40644d8b8482ea8db6ea4a",
+      "input_hash": null,
+      "home_probability": "0.179953",
+      "home_line": "9.1000",
+      "baseline_margins": {
+        "fpi": -5.6000000000000005,
+        "corrected_elo": 1.0000000000000002,
+        "fixed_half_blend": -2.3000000000000003
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "home_historical_play_data_incomplete"
+        ],
+        "sample_games": {
+          "home": 6,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 553,
+      "prediction_id": "01m56je6yxbnka59s5tqkc7594",
+      "snapshot_id": 16739,
+      "snapshot_capture": "2026-10-18T03:56:08.000000Z",
+      "kickoff": "2026-10-24T20:00:00.000000Z",
+      "home": "OHIO",
+      "away": "EMU",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "f3295b53201ec527bd34f6499517a9d9372eff732ecdf12d611ab49f598a3e16",
+      "input_hash": null,
+      "home_probability": "0.750260",
+      "home_line": "-6.6000",
+      "baseline_margins": {
+        "fpi": 8.3,
+        "corrected_elo": 7.640000000000001,
+        "fixed_half_blend": 7.970000000000001
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 8
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 558,
+      "prediction_id": "01m56jen7qxg4a0b3w2b05xn41",
+      "snapshot_id": 16744,
+      "snapshot_capture": "2026-10-18T03:56:24.000000Z",
+      "kickoff": "2026-10-24T20:00:00.000000Z",
+      "home": "TROY",
+      "away": "ULM",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "1f50864d37f42c54afff9c4b288249a2c11e7f6e8b46c0435da1de1fa62fede6",
+      "input_hash": null,
+      "home_probability": "0.958247",
+      "home_line": "-18.8000",
+      "baseline_margins": {
+        "fpi": 20.9,
+        "corrected_elo": 8.600000000000001,
+        "fixed_half_blend": 14.75
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_historical_play_data_incomplete"
+        ],
+        "sample_games": {
+          "home": 6,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 556,
+      "prediction_id": "01m56jehbj4ye9929av52sr1vs",
+      "snapshot_id": 16742,
+      "snapshot_capture": "2026-10-18T03:56:19.000000Z",
+      "kickoff": "2026-10-24T21:00:00.000000Z",
+      "home": "USM",
+      "away": "UL",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "49a72c145ac7792a9d7d28f8e157f286a79abb3537df9437c08e8d5aa2ed7ff7",
+      "input_hash": null,
+      "home_probability": "0.197816",
+      "home_line": "8.4000",
+      "baseline_margins": {
+        "fpi": -6.499999999999999,
+        "corrected_elo": -4.359999999999999,
+        "fixed_half_blend": -5.43
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 557,
+      "prediction_id": "01m56jekbdsegc0e3zgr40nnby",
+      "snapshot_id": 16743,
+      "snapshot_capture": "2026-10-18T03:56:22.000000Z",
+      "kickoff": "2026-10-24T21:00:00.000000Z",
+      "home": "LT",
+      "away": "ODU",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "78b4ca15441e02394de244a579f0cd56efb476f9bc038b5121ba38dbb244f254",
+      "input_hash": null,
+      "home_probability": "0.897216",
+      "home_line": "-13.0000",
+      "baseline_margins": {
+        "fpi": 10.400000000000002,
+        "corrected_elo": 2.72,
+        "fixed_half_blend": 6.560000000000001
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "home_historical_play_data_incomplete"
+        ],
+        "sample_games": {
+          "home": 6,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 561,
+      "prediction_id": "01m56jews2h6t8esvayp69pttk",
+      "snapshot_id": 16747,
+      "snapshot_capture": "2026-10-18T03:56:32.000000Z",
+      "kickoff": "2026-10-24T21:00:00.000000Z",
+      "home": "NEV",
+      "away": "SJSU",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "30a74fbefee8df513956f8c5020b2629adfead2243c3ca10031bd1f10ae0925c",
+      "input_hash": null,
+      "home_probability": "0.765547",
+      "home_line": "-7.1000",
+      "baseline_margins": {
+        "fpi": 6.3,
+        "corrected_elo": 1.2400000000000002,
+        "fixed_half_blend": 3.77
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "home_historical_play_data_incomplete"
+        ],
+        "sample_games": {
+          "home": 6,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 562,
+      "prediction_id": "01m56jf0s3c48rwapepn90wy1k",
+      "snapshot_id": 16748,
+      "snapshot_capture": "2026-10-18T03:56:34.000000Z",
+      "kickoff": "2026-10-24T22:00:00.000000Z",
+      "home": "WSU",
+      "away": "BOIS",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "004852512a0cfb5f078bf9ab71c890af0915cf6fd9c832c18f691ade3ed423de",
+      "input_hash": null,
+      "home_probability": "0.028379",
+      "home_line": "21.2000",
+      "baseline_margins": {
+        "fpi": -18.900000000000002,
+        "corrected_elo": -5.96,
+        "fixed_half_blend": -12.430000000000001
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 7,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 563,
+      "prediction_id": "01m56jf3zynca6cw2dwtc8apy0",
+      "snapshot_id": 16749,
+      "snapshot_capture": "2026-10-18T03:56:38.000000Z",
+      "kickoff": "2026-10-24T22:30:00.000000Z",
+      "home": "CSU",
+      "away": "SDSU",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "a02fee66503bad0dfd4e8604fd955f185971b97de26252c91d400ef13915576e",
+      "input_hash": null,
+      "home_probability": "0.731059",
+      "home_line": "-6.0000",
+      "baseline_margins": {
+        "fpi": 3.500000000000001,
+        "corrected_elo": -1.0799999999999996,
+        "fixed_half_blend": 1.2100000000000006
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 564,
+      "prediction_id": "01m56jf75c0qweffabtk01kpv4",
+      "snapshot_id": 16750,
+      "snapshot_capture": "2026-10-18T03:56:41.000000Z",
+      "kickoff": "2026-10-24T23:00:00.000000Z",
+      "home": "ARST",
+      "away": "GAST",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "39af889a49bbdf7f9d1c64b348b793119a544adf858cf02db5bda2cbebbb1c1b",
+      "input_hash": null,
+      "home_probability": "0.268941",
+      "home_line": "6.0000",
+      "baseline_margins": {
+        "fpi": -3.999999999999999,
+        "corrected_elo": 3.5600000000000005,
+        "fixed_half_blend": -0.2199999999999993
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 7,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 524,
+      "prediction_id": "01m56jcae3yezxj70bty04mjxw",
+      "snapshot_id": 16722,
+      "snapshot_capture": "2026-10-18T03:55:06.000000Z",
+      "kickoff": "2026-10-24T23:30:00.000000Z",
+      "home": "UK",
+      "away": "VAN",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "1b338af1512eb1b113bfc32124c2eb340ab1762f034b94e8ecac3b1a22255d1f",
+      "input_hash": null,
+      "home_probability": "0.925071",
+      "home_line": "-15.0800",
+      "baseline_margins": {
+        "fpi": 12.599999999999998,
+        "corrected_elo": 3.24,
+        "fixed_half_blend": 7.919999999999999
+      },
+      "frozen_market": {
+        "total": 52.5,
+        "home_line": -9.5,
+        "uses_market": true
+      },
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 7,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 527,
+      "prediction_id": "01m56jcncvykgw5yxxgt4a7t4m",
+      "snapshot_id": 16725,
+      "snapshot_capture": "2026-10-18T03:55:18.000000Z",
+      "kickoff": "2026-10-24T23:30:00.000000Z",
+      "home": "TEX",
+      "away": "MISS",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "bab6e10744a04988a5df4b8756f3a3a9737b04583531d2bb70a592f1f95137ea",
+      "input_hash": null,
+      "home_probability": "0.813564",
+      "home_line": "-8.8400",
+      "baseline_margins": {
+        "fpi": 12,
+        "corrected_elo": 0.9200000000000002,
+        "fixed_half_blend": 6.46
+      },
+      "frozen_market": {
+        "total": 53.5,
+        "home_line": -6.5,
+        "uses_market": true
+      },
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 539,
+      "prediction_id": "01m56jd7wbt07b2jmwkn8590p0",
+      "snapshot_id": 16730,
+      "snapshot_capture": "2026-10-18T03:55:36.000000Z",
+      "kickoff": "2026-10-24T23:30:00.000000Z",
+      "home": "UNC",
+      "away": "SYR",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "518e3c4e4305c8a73872a4da7f44925457aabd4eb48e9f7f0c189250956944f3",
+      "input_hash": null,
+      "home_probability": "0.774401",
+      "home_line": "-7.4000",
+      "baseline_margins": {
+        "fpi": 9.7,
+        "corrected_elo": 4.84,
+        "fixed_half_blend": 7.27
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 546,
+      "prediction_id": "01m56jdj3f2g5tacvxhyk1anb3",
+      "snapshot_id": 16733,
+      "snapshot_capture": "2026-10-18T03:55:47.000000Z",
+      "kickoff": "2026-10-24T23:30:00.000000Z",
+      "home": "WIS",
+      "away": "USC",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "7c48dcf79fc5158e08defef570edbf45a1f956e0ba1a87f262cedb2fceb9e03d",
+      "input_hash": null,
+      "home_probability": "0.531209",
+      "home_line": "-0.7500",
+      "baseline_margins": {
+        "fpi": -2.0999999999999988,
+        "corrected_elo": -3.12,
+        "fixed_half_blend": -2.6099999999999994
+      },
+      "frozen_market": {
+        "total": 50.5,
+        "home_line": 1.5,
+        "uses_market": true
+      },
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 565,
+      "prediction_id": "01m56jfa7sy24w1bwscvwy2fg5",
+      "snapshot_id": 16751,
+      "snapshot_capture": "2026-10-18T03:56:45.000000Z",
+      "kickoff": "2026-10-24T23:30:00.000000Z",
+      "home": "TXST",
+      "away": "USU",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "1b4a30b4dfa84cdeb069803cfc2b5315dcaf772b1a88de2c0cdce3bba862dccb",
+      "input_hash": null,
+      "home_probability": "0.854043",
+      "home_line": "-10.6000",
+      "baseline_margins": {
+        "fpi": 6.3,
+        "corrected_elo": 3.3600000000000003,
+        "fixed_half_blend": 4.83
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "home": 6,
+          "away": 6
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 548,
+      "prediction_id": "01m56jdqm8rhznv7sy0r9fx4hd",
+      "snapshot_id": 16735,
+      "snapshot_capture": "2026-10-18T03:55:54.000000Z",
+      "kickoff": "2026-10-25T00:00:00.000000Z",
+      "home": "TULN",
+      "away": "UTSA",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "3e8bbef1f145bdc2850dcb60a3db438aa059cc41e1f588f66ffb490e11acf4c1",
+      "input_hash": null,
+      "home_probability": "0.409347",
+      "home_line": "2.2000",
+      "baseline_margins": {
+        "fpi": 0.10000000000000053,
+        "corrected_elo": 3.08,
+        "fixed_half_blend": 1.5900000000000003
+      },
+      "frozen_market": null,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_historical_play_data_incomplete"
+        ],
+        "sample_games": {
+          "home": 6,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "game_id": 566,
+      "prediction_id": "01m56jfc2gtkrt51trkq5c0z48",
+      "snapshot_id": 16752,
+      "snapshot_capture": "2026-10-18T03:56:48.000000Z",
+      "kickoff": "2026-10-25T02:00:00.000000Z",
+      "home": "UNM",
+      "away": "NDSU",
+      "release": "1.10.1",
+      "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+      "code_revision": "97c01b1e1d63505a0e7a142c8dde95ea6243ca760cbec9c4d3d124743b246cf3",
+      "output_hash": "9baab6db48bdc74f92abab2031d40570d58fd52d9c18b9bf290f34c101880b2b",
+      "input_hash": null,
+      "home_probability": "0.895669",
+      "home_line": "-12.9000",
+      "baseline_margins": {
+        "fpi": 11.2,
+        "corrected_elo": 1.52,
+        "fixed_half_blend": 6.359999999999999
+      },
+      "frozen_market": {
+        "total": 47.5,
+        "home_line": -3.5,
+        "uses_market": true
+      },
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "home_historical_play_data_incomplete",
+          "away_historical_play_data_incomplete"
+        ],
+        "sample_games": {
+          "home": 5,
+          "away": 7
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    }
+  ],
+  "registration_revision": "Finalized before every registered kickoff; same fixed 40-game cohort.",
+  "source_freshness_note": "Some pinned forecasts precede registration by several days. Never relabel these as kickoff-time forecasts; later same-release revisions are a distinct secondary comparison."
+}

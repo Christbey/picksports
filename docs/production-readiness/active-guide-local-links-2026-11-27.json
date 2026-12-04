@@ -1,0 +1,316 @@
+{
+  "scope": "Static inline Markdown local-target existence scan; no external requests, anchors/rendering or command execution verified",
+  "guides": [
+    {
+      "path": "README.md",
+      "sha256": "bfc15829fc7b2b7881838a672c3824fa2cb689e01494f8308c25cd088a809f72"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "32b5c9a8beae9109a43436a4134a084b4e75a887539e678289e7259771754f3f"
+    },
+    {
+      "path": "docs/engineering.md",
+      "sha256": "235bc5fd2919e429f5bb264369493314afd8f90be3fc66bb378e388b2beb1859"
+    },
+    {
+      "path": "docs/operations/account-access.md",
+      "sha256": "bf43b2ea35185e467f1d3e40414854d7d242fad3f3050e36cfca5fb0dba2d141"
+    },
+    {
+      "path": "docs/operations/api-token-policy.md",
+      "sha256": "5a8d2611589207d6c84f59c1bf237b528fc6548db20c53b5def7d6d6caa08053"
+    },
+    {
+      "path": "docs/operations/basketball-neutral-policy.md",
+      "sha256": "246039af8b50d12efd47bec08d83aa9086e56724b2fbba3529f60450a0ac58c4"
+    },
+    {
+      "path": "docs/operations/billing-entitlements.md",
+      "sha256": "20d127cec57f831da2d5d2a58a6c5d59db764cf83ebcc4c20f9612485b10dfb0"
+    },
+    {
+      "path": "docs/operations/billing-webhooks.md",
+      "sha256": "c4d1c62c310d88ecf450c8b8c4bbc0bc6ffd9c15b4a61a3662923e38e38ec6a9"
+    },
+    {
+      "path": "docs/operations/cfb-historical-team-totals.md",
+      "sha256": "25d4e593d6e9dbcbcaff8e0843b84dc745db9c9935852cdc6e34e00f42d9759c"
+    },
+    {
+      "path": "docs/operations/cfb-live-betting.md",
+      "sha256": "969da8981a1bbcf816dc344177c98f1b4f60d80679377c97f1751e2c5d501406"
+    },
+    {
+      "path": "docs/operations/cfb-live-prediction-board.md",
+      "sha256": "598d21cb7b8e959faeb2a408564a770ac6e17e039fe437929d86dbb426d4952e"
+    },
+    {
+      "path": "docs/operations/cfb-player-props.md",
+      "sha256": "3a6b95d6efb5f86e1f9db4067184ee8d08aa8126350aafb3ce1f45b5f015b57f"
+    },
+    {
+      "path": "docs/operations/cfb-postgame-closing-evidence.md",
+      "sha256": "92dca8df0da31203e136f516cc518ebb400ff9afdd56160838d185424d81a51d"
+    },
+    {
+      "path": "docs/operations/cfb-pregame-pipeline.md",
+      "sha256": "650f745a41b0bc1b8b8b3332429b1017877bc436832f33904d7553ed1f0d92d3"
+    },
+    {
+      "path": "docs/operations/cfb-signal-training-recovery.md",
+      "sha256": "699fdd188df2a78a6d9f641ead85658f927d229274535f7908fca3ac051b7fd6"
+    },
+    {
+      "path": "docs/operations/database-access.md",
+      "sha256": "80ae48a600b7ed061f9888b09ca1a309dc9e64382179a5667a97bcaa418f81bb"
+    },
+    {
+      "path": "docs/operations/mlb-observed-start.md",
+      "sha256": "8f67b442b3dc67a58a77734b62f15735f1386860f23021c499954d1c23be6368"
+    },
+    {
+      "path": "docs/operations/multi-sport-research.md",
+      "sha256": "fcd29ff3513f1a659f08b035e154765350e30dcb86b28af756b46aee7f246e5c"
+    },
+    {
+      "path": "docs/operations/native-device-sessions.md",
+      "sha256": "5b7f81d53b7b5a2ef5cd26cd42136c9e52050503f35c7d842511c53e8354562f"
+    },
+    {
+      "path": "docs/operations/nba-activation-2026-11-20.md",
+      "sha256": "1a84421bfdce4a2ce23326a83b0e1636661601a5b237b15a8c1ee63b9a8bb98f"
+    },
+    {
+      "path": "docs/operations/nba-adapter-deployment-2026-11-21.md",
+      "sha256": "96bba4aa2890ea5c90c70bd4e5039997d2125ed0bd7e3cd8001dad376b54d74c"
+    },
+    {
+      "path": "docs/operations/nba-adapter-release-candidate-2026-11-21.md",
+      "sha256": "dabb62f6cbc9c04d744625cc398cfdc09446650bee22f8b3d6699ceaba2b116a"
+    },
+    {
+      "path": "docs/operations/nba-context-identity-overnight-2026-11-21.md",
+      "sha256": "76e89b2bcee2af5280d2f09c85839bfe38bc56469f56461dd7af8687cec5aef8"
+    },
+    {
+      "path": "docs/operations/nba-deployment-2026-11-20.md",
+      "sha256": "db0400605beb85b9a1b3e8bb3235298699823c3d46f812a3681dec37eba8993e"
+    },
+    {
+      "path": "docs/operations/nba-expanded-context-canary-2026-11-21.md",
+      "sha256": "4e9798160873100ece9a6f6647fcd2c2df5b180904a7260f5b98d9706384d16b"
+    },
+    {
+      "path": "docs/operations/nba-expanded-context-research.md",
+      "sha256": "eba52eb3feff796277e8d599acf18854549b4bf23faad44589bae0a057eb196e"
+    },
+    {
+      "path": "docs/operations/nba-injury-observation-implementation.md",
+      "sha256": "92d5946e91b16fe5c1d2f2853a95e30e627a484665eafbfaca6c652980bf4f39"
+    },
+    {
+      "path": "docs/operations/nba-limited-production-canary-2026-11-21.md",
+      "sha256": "0aa693319f7fc63da6091df707de091b99fe2983a1975e63dfb8c53faf18f8bd"
+    },
+    {
+      "path": "docs/operations/nba-overnight-source-bridge-deployment-2026-11-22.md",
+      "sha256": "05d62861aece93d05383e30756d35330622e920bdc8878836a8b73be6b7e6b3e"
+    },
+    {
+      "path": "docs/operations/nba-overnight-source-bridge-rc-2026-11-21.md",
+      "sha256": "0c09dec522990ae7a004b3366c18e4cb75669e2bc7c6d71e89d63bc57ed3d800"
+    },
+    {
+      "path": "docs/operations/nba-release-readiness.md",
+      "sha256": "17212c62c0c14459d78b35258b342bcf94f2cd378a0aa0e8c52b76a37fc84baa"
+    },
+    {
+      "path": "docs/operations/nba-research-rollout.md",
+      "sha256": "605fa0d07cffbdd5f662804fdd273078b1a2559016e9422c988a55d4fe311b21"
+    },
+    {
+      "path": "docs/operations/nba-review-provenance-reuse.md",
+      "sha256": "e01c4f1fd48a4088b99f872c74dfa7c469bc846bdcf1225110ce505d0d165984"
+    },
+    {
+      "path": "docs/operations/nba-review-reuse-canary-2026-11-21.md",
+      "sha256": "85478028cac82d2b2da5b87e1e282d01d7977437a2f49d2c78a5d9afe2436ac8"
+    },
+    {
+      "path": "docs/operations/nba-review-reuse-deployment-2026-11-21.md",
+      "sha256": "6de98f5aed8725b4cfd73bf34e21686b934afe5aa468a78d398db41ca52b020c"
+    },
+    {
+      "path": "docs/operations/nba-review-reuse-verification-2026-11-21.md",
+      "sha256": "8bfa5285fb8cdb95e464e14df13c6e25a1de6ed1e29131606d0e6caef0910fa6"
+    },
+    {
+      "path": "docs/operations/nba-rollout-activation-checklist.md",
+      "sha256": "6da15ecfde35cdad26a3e9748d9a037104d597c86057513774c04e0b615b57b5"
+    },
+    {
+      "path": "docs/operations/nba-rollout-migration-checklist.md",
+      "sha256": "42d78768405227b7d3973f711585ef5bcc75afb1102d979159b504494feb5aa5"
+    },
+    {
+      "path": "docs/operations/nba-rollout-source-checklist.md",
+      "sha256": "6e5680d7ff056a92b6f8ae675e2763aed691239da70f6de7249f7d26d9b733e6"
+    },
+    {
+      "path": "docs/operations/nba-source-refresh-plan.md",
+      "sha256": "06415df96b10e4d57d6ddd40b8169f915589281f23be54b272a4715390145e29"
+    },
+    {
+      "path": "docs/operations/nba-structured-injury-feed-audit.md",
+      "sha256": "9d3dadfefbc36b010b1c02b6142f5c08484b851b53a7197d1bee367345d1efa0"
+    },
+    {
+      "path": "docs/operations/nba-structured-research-adapter.md",
+      "sha256": "a2d2c5ce2bcf5e21b84553b1394c662ed83e9bd0dbd84af69e988e8c619da5e9"
+    },
+    {
+      "path": "docs/operations/nba-team-canary-scope.md",
+      "sha256": "28a8e6168a03de27dcfa0d00e716a5a3aea5029597a1ac17311bd1e853c4365c"
+    },
+    {
+      "path": "docs/operations/nfl-ai-decision-safety.md",
+      "sha256": "fcd5f9c48a9bb65ef36ba0e94e8e37e548bb41ec260f6437ecda39705e887515"
+    },
+    {
+      "path": "docs/operations/nfl-canonical-operations.md",
+      "sha256": "6e6fb229f4a6eb24e32ca7b1740bf3b2263bad587c8473c5066fe9792f119644"
+    },
+    {
+      "path": "docs/operations/nfl-context-trend-layers.md",
+      "sha256": "b821407cf6427d7b96d77f7d9faa021ced647c7d37fefd256df326bf322724c4"
+    },
+    {
+      "path": "docs/operations/nfl-frozen-spread-replay.md",
+      "sha256": "cc3fc8174b38d5e44bc8ea86c52f3dd19cdd1959c806f23b13d11fe32d382f37"
+    },
+    {
+      "path": "docs/operations/nfl-game-page-live-and-history.md",
+      "sha256": "d5fa66070896827b4a9cb77d36d6195d608b592972d8d20274e95a498609b7e6"
+    },
+    {
+      "path": "docs/operations/nfl-game-page-mobile.md",
+      "sha256": "0343a3d78a2de6becec7551fd07eb9b6b7864c2d580815ce97dac65ed88fd366"
+    },
+    {
+      "path": "docs/operations/nfl-game-simulation.md",
+      "sha256": "e5d630f4768761d1a3500065b9a268d7394d03e09136f4c6c7868ba0173c2a10"
+    },
+    {
+      "path": "docs/operations/nfl-historical-game-context.md",
+      "sha256": "ff2a2beeccecb765099f65025021eaa5803762a7ee636a1907993269148253df"
+    },
+    {
+      "path": "docs/operations/nfl-historical-market-evidence.md",
+      "sha256": "4a1c0551433da3f0e574345a5ffcf24e1f6f70cd3243a9db3c7af5a6489f913f"
+    },
+    {
+      "path": "docs/operations/nfl-live-state-recovery.md",
+      "sha256": "71b671c85b9f364bed848a00794a8fd0e305640b232e6944723b00482f351c5b"
+    },
+    {
+      "path": "docs/operations/nfl-matchup-signals.md",
+      "sha256": "858d02dbc4d6d6adbf18468695664a04c09d35b9a5bc874c2d8d4c2a7a075265"
+    },
+    {
+      "path": "docs/operations/nfl-player-prop-season-display.md",
+      "sha256": "8688e3ef966b009cfc5923e0145f9d170f1841477501916b0cbcf031ad0f980c"
+    },
+    {
+      "path": "docs/operations/nfl-prediction-formulas.md",
+      "sha256": "4abaaf3712467c6cdb770e635e4d24880ae1aaad8392f6efa374e814c99ead84"
+    },
+    {
+      "path": "docs/operations/nfl-predictions-board.md",
+      "sha256": "954f9e07e2b09f8811aec34eb21b028db050efd93d82695d10b59897ae115140"
+    },
+    {
+      "path": "docs/operations/nfl-pregame-driver-safeguards.md",
+      "sha256": "714488841699ba2c1e84631ae01a9db838df2f4e1c717262868275bf25219e47"
+    },
+    {
+      "path": "docs/operations/nfl-pregame-refresh-reserve.md",
+      "sha256": "b3d2ce8c75bd00f18add818e93f16f24fabe6dc4b998537ff883d4ecd5256b7b"
+    },
+    {
+      "path": "docs/operations/nfl-prop-availability.md",
+      "sha256": "c6bbbeba6491630d93f0831afb7af031aba393c74449f9a590cbf41dffa156c5"
+    },
+    {
+      "path": "docs/operations/nfl-prop-calibration-experiments-2026-11-25.md",
+      "sha256": "5c3cceaba622b6ce1bcc13f475c8bf5b9467133a6464e827f37a4cc5a27831f7"
+    },
+    {
+      "path": "docs/operations/nfl-prop-learned-signal-plan-2026-11-25.md",
+      "sha256": "7377c945b46c847bc567e39305844da33c632873733737dd8a8b2bbb6db0a261"
+    },
+    {
+      "path": "docs/operations/nfl-prop-missing-source-investigation-2026-11-25.md",
+      "sha256": "25efe19b1c395e489867494a296903c3d635f3d1f53a6f55e37b644ed5098109"
+    },
+    {
+      "path": "docs/operations/nfl-prop-model-v3.md",
+      "sha256": "257d7af727d00dc4f536e96fdba5bb56a3630ab9f95b7e28cf524981dd111d72"
+    },
+    {
+      "path": "docs/operations/nfl-research-cost-controls.md",
+      "sha256": "c796b25f5bc531426669155ba4662b3a21d341aad3f770ba06c32b5cc9295176"
+    },
+    {
+      "path": "docs/operations/nfl-research-pipeline.md",
+      "sha256": "fd119065ff091c0cfb7e04fc210f20f2f367a7dd8d97e4eea15f70965a87edc0"
+    },
+    {
+      "path": "docs/operations/nfl-spread-integrity.md",
+      "sha256": "8019e084de9326158b165e696f4bdca2ae938d4c4f8cfa7141826a7483e3a03b"
+    },
+    {
+      "path": "docs/operations/nfl-team-evidence-windows.md",
+      "sha256": "72a7d66b508e758ed74c10e85d50067eba47e82e4282e0e6f476ae14fdcb7b20"
+    },
+    {
+      "path": "docs/operations/nfl-team-metrics.md",
+      "sha256": "81db5b3afffc7bbece2508ded2482575d0d37d519d03751494af57a56ea40be1"
+    },
+    {
+      "path": "docs/operations/nfl-trend-signal-correctness.md",
+      "sha256": "bc29cecbdb2a342dcbac82fdb22b0e56c04d05b0527fcd76a3c6c8335584ae48"
+    },
+    {
+      "path": "docs/operations/player-prop-corrections.md",
+      "sha256": "a994f74f39bd1c96b8345b1bde2cf0f018d888a279296e7a2f9916af8a06c21e"
+    },
+    {
+      "path": "docs/operations/prediction-review.md",
+      "sha256": "a264872167751a3bbdb92c3ebd250a39d2a40d6d919bdb13d80d664ae6700632"
+    },
+    {
+      "path": "docs/operations/production-access.md",
+      "sha256": "53a3c2c94be8099b256ecb8e791b83238dfff3152176bf9e48ebe66224f3285f"
+    },
+    {
+      "path": "docs/operations/queue-pruning.md",
+      "sha256": "1858704e36fe813ef58c1456e09a2c509a85f57f566854e192acf71aa9f4e991"
+    },
+    {
+      "path": "docs/operations/remote-model-training.md",
+      "sha256": "7e9106a2454188a999024223ddbc428cd5f2c9219f214cbbff99ae058998b7e7"
+    },
+    {
+      "path": "docs/operations/sports-asset-egress.md",
+      "sha256": "582790d2b81ffe3411e2b6297e300372cab4a9c24b223cc11b4323afea40bf41"
+    },
+    {
+      "path": "docs/operations/web-push.md",
+      "sha256": "645e5fca67c95d1e7a24594d0d71d0a2165dec303bb956ad4fdb35138dc29e2f"
+    }
+  ],
+  "local_links_checked": 236,
+  "missing_local_targets": [],
+  "not_semantic_review_of_all_guides": true
+}

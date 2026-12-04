@@ -1,0 +1,111 @@
+{
+  "checkpoint": "Before separate proposed integer-phase consumer closure",
+  "fresh_primary_full_source_files": 21,
+  "supplemental_full_rereads": 11,
+  "targeted_source_boundaries": 9,
+  "before": [
+    {
+      "log": "/private/tmp/picksports-basketball-observation-before.log",
+      "failed": 8,
+      "positive": 2,
+      "assertions": 19,
+      "seconds": 2.18,
+      "note": "Mixed-row initial failure stopped at new sample metadata; separate filtered proof reaches actual fabricated EPA, not an additional finding."
+    },
+    {
+      "log": "/private/tmp/picksports-basketball-mixed-epa-before.log",
+      "failed": 1,
+      "assertions": 3,
+      "seconds": 1.74,
+      "note": "Strengthened assertion order on same mixed-row case."
+    },
+    {
+      "log": "/private/tmp/picksports-basketball-cache-pairs-before.log",
+      "failed": 2,
+      "positive": 1,
+      "assertions": 7,
+      "seconds": 2.3
+    },
+    {
+      "log": "/private/tmp/picksports-basketball-zero-denominator-before.log",
+      "failed": 1,
+      "positive": 1,
+      "assertions": 8,
+      "seconds": 2.36
+    },
+    {
+      "log": "/private/tmp/picksports-basketball-capability-cache-before.log",
+      "failed": 1,
+      "assertions": 3,
+      "seconds": 2.02
+    },
+    {
+      "log": "/private/tmp/picksports-basketball-sort-before.log",
+      "failed": 1,
+      "positive": 6
+    }
+  ],
+  "intermediate": [
+    {
+      "log": "/private/tmp/picksports-basketball-observation-after.log",
+      "passed": 9,
+      "failed": 1,
+      "assertions": 42,
+      "seconds": 2.02,
+      "reason": "Local paired sums fixed but global StatsMath null/null defaults zero; local no-pair guard then added without changing StatsMath."
+    },
+    {
+      "log": "/private/tmp/picksports-basketball-pairs-after.log",
+      "passed": 1,
+      "assertions": 3,
+      "seconds": 1.63
+    }
+  ],
+  "after": {
+    "php": {
+      "passed": 105,
+      "assertions": 1336,
+      "seconds": 5.13,
+      "log": "/private/tmp/picksports-basketball-broad-after.log",
+      "scope": "18 owned integrity+1 OpenAPI, existing calculator/NBA/CBB/v2 leaderboard/stats/HTTP-cleanup compatibility",
+      "memory": "No custom memory bound asserted"
+    },
+    "frontend_global": {
+      "passed": 543,
+      "duration_ms": 6058.773875,
+      "log": "/private/tmp/picksports-basketball-global-frontend.log"
+    },
+    "quality": {
+      "passed": true,
+      "log": "/private/tmp/picksports-basketball-global-quality.log"
+    },
+    "focused_frontend": {
+      "passed": 30,
+      "log": "/private/tmp/picksports-basketball-frontend-after.log",
+      "note": "One new fixture plain-prop Vue warning corrected to reactive props; final standalone actual component positive passes."
+    },
+    "component_final": {
+      "passed": 1,
+      "log": "/private/tmp/picksports-basketball-presentation-final.log"
+    },
+    "openapi_regeneration": {
+      "passed": true,
+      "log": "/private/tmp/picksports-basketball-openapi-regenerate.log"
+    },
+    "exact_pint_test": {
+      "passed": true,
+      "paths": 11,
+      "log": "/private/tmp/picksports-basketball-pint-test.log"
+    }
+  },
+  "limits": [
+    "SQLite/local fake HTTP and compiled component proofs only; no current native database claim",
+    "No provider/training/backfill/publishing/model or empirical weight mutation",
+    "Metadata counts non-null stored-stat samples, not verified provider freshness/full-feed or PIT receipts",
+    "Legacy estimator methods and upstream injury/prediction/metric producers remain unchanged and are not certified by new read adapters",
+    "Sport-specific womens stat resources are declared/internal resource correction; actual v2 stats endpoint uses generic stats bag",
+    "Integer phase candidate filtering remains prior behavior at this exact checkpoint; separate native proof required before closure",
+    "No focus_ranks policy retuning; no source cache purge; old cache entries expire normally",
+    "Latest main/SSR build pending coherent batch; prior public build predates these changes"
+  ]
+}

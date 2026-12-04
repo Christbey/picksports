@@ -1,0 +1,92 @@
+{
+  "updated_utc": "2026-12-03T03:16:42.076248+00:00",
+  "completion_proven": false,
+  "goal_status": "active",
+  "requirements": [
+    {
+      "id": 1,
+      "requirement": "Reproduce input-time and report-policy blockers while preserving original evidence",
+      "status": "historical_repairs_verified",
+      "evidence": [
+        "/private/tmp/picksports-mini-goal/readiness-repair-independent-verification.json",
+        "/private/tmp/picksports-mini-goal/readiness-new-candidate-production-verification.json"
+      ],
+      "scope": "Seven append-only timestamp repairs preserve source rows and public forecasts; unsupported historical availability is not attested."
+    },
+    {
+      "id": 2,
+      "requirement": "Trustworthy pregame input capture and source/clock provenance",
+      "status": "implemented_deployed_first_real_cohort_verified",
+      "evidence": [
+        "/private/tmp/picksports-mini-goal/pr207-worker-canary-v3-terminal-proof.json",
+        "/private/tmp/picksports-mini-goal/pr208-rollout-source-verification.json"
+      ],
+      "scope": "This proves deployed capture/consumer behavior and one real cohort, not25observations."
+    },
+    {
+      "id": 3,
+      "requirement": "Source-matched bounded Mac mini training and three chronological evaluations",
+      "status": "offline_winner_and_spread_qualified_total_failed",
+      "evidence": [
+        "/private/tmp/picksports-mini-goal/readiness-new-candidate-evaluation.json",
+        "/private/tmp/picksports-mini-goal/readiness-new-candidate-manifest.json",
+        "/private/tmp/picksports-mini-goal/actual-candidate-owned-runtime-PASS.json"
+      ],
+      "test_seasons": [
+        2023,
+        2024,
+        2025
+      ],
+      "scope": "Frozen evaluation precedes deployment refit. No post-refit held-out metric is invented; actual live qualification is still required."
+    },
+    {
+      "id": 4,
+      "requirement": "Required checks, deployment, isolated shadow and25/10 real market evidence",
+      "status": "partial_live_counts_not_met",
+      "evidence": [
+        "/private/tmp/picksports-mini-goal/pr208-tests-PASS.json",
+        "/private/tmp/picksports-mini-goal/pr208-quality-PASS.json",
+        "/private/tmp/picksports-mini-goal/pr208-runtime-PASS.json",
+        "/private/tmp/picksports-mini-goal/pr208-private-shadow-final-operating-verification.json",
+        "/private/tmp/picksports-mini-goal/pr209-v2-tests-PASS.json",
+        "/private/tmp/picksports-mini-goal/pr209-v2-quality-PASS.json",
+        "/private/tmp/picksports-mini-goal/pr209-runtime-PASS.json",
+        "/private/tmp/picksports-mini-goal/pr209-actual-lineage-PASS.json",
+        "/private/tmp/picksports-mini-goal/pr209-manifest-post-registration-preservation-PASS.json"
+      ],
+      "observations_per_market": 1,
+      "settlements_per_market": 0,
+      "required_observations": 25,
+      "required_settlements": 10
+    },
+    {
+      "id": 5,
+      "requirement": "Verified market-specific promotion decision and concrete activation/rollback steps for approval",
+      "status": "incomplete_public_activation_authority_and_future_live_qualification",
+      "evidence": [
+        "/private/tmp/picksports-mini-goal/current-market-promotion-read-only-review-20261202.json",
+        "/private/tmp/picksports-mini-goal/canonical-candidate-lineage-audit-20261203T000145Z.json",
+        "/private/tmp/picksports-mini-goal/pr209-actual-lineage-PASS.json",
+        "/private/tmp/picksports-mini-goal/pr209-actual-lineage-PASS.json",
+        "/private/tmp/picksports-mini-goal/tabular-draft-registration-progress.json"
+      ],
+      "decision": "HOLD",
+      "software_findings": [
+        "Strict per-market approval remains required; generic promoted-artifact/schema/dataset existence checks are insufficient.",
+        "Explicit hybrid draft registration and pure projections are implemented locally and tested, but owned input preparation, complete publication/recovery authority and decision/presentation/grading alignment remain.",
+        "Retired releases can publish stale drafts and cannot simply be reapproved. A prepared baseline recovery release and serialized physical publication authority require implementation and end-to-end qualification."
+      ],
+      "resolved_findings": [
+        "Canonical feature schema1 and dataset manifest24 now match the actual candidate, verified on deployed source.",
+        "Multi-season UUID-source lineage now uses truthful null season/numeric cutoff and a current byte-identical archive receipt; no historical time is invented."
+      ]
+    }
+  ],
+  "next_safe_work": [
+    "Implement approved source-bound owned inference input preparation.",
+    "Implement strict per-market approval using exact report/source/live evidence.",
+    "Serialize activation/publication/recovery authority and fence stale queued drafts and time boundaries.",
+    "Align decisions, presentation and grading with selected canonical market authority.",
+    "Qualify actual candidate and full end-to-end rollback before explicit promotion approval."
+  ]
+}

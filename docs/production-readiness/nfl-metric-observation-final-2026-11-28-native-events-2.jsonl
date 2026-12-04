@@ -1,0 +1,18 @@
+{"schema":1,"event":"start"}
+{"event":"passed","id":"P\\Tests\\Feature\\NFL\\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_altered_receipt_values_and_an_oversized_descriptor_without_inventing_lineage"}
+{"event":"finished","id":"P\\Tests\\Feature\\NFL\\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_altered_receipt_values_and_an_oversized_descriptor_without_inventing_lineage"}
+{"event":"passed","id":"P\\Tests\\Feature\\NFL\\MetricCaptureObservationClockTest::__pest_evaluable_it_labels_reconstruction_separately_from_a_current_receipt_at_the_same_cutoff"}
+{"event":"finished","id":"P\\Tests\\Feature\\NFL\\MetricCaptureObservationClockTest::__pest_evaluable_it_labels_reconstruction_separately_from_a_current_receipt_at_the_same_cutoff"}
+{"event":"passed","id":"P\\Tests\\Feature\\NFL\\MetricCaptureObservationClockTest::__pest_evaluable_it_does_not_move_observation_time_to_a_requested_future_cutoff"}
+{"event":"finished","id":"P\\Tests\\Feature\\NFL\\MetricCaptureObservationClockTest::__pest_evaluable_it_does_not_move_observation_time_to_a_requested_future_cutoff"}
+{"event":"passed","id":"P\\Tests\\Feature\\NFL\\MetricCaptureObservationClockTest::__pest_evaluable_it_checks_every_receipt_again_after_the_final_creating_observer"}
+{"event":"finished","id":"P\\Tests\\Feature\\NFL\\MetricCaptureObservationClockTest::__pest_evaluable_it_checks_every_receipt_again_after_the_final_creating_observer"}
+{"event":"passed","id":"P\\Tests\\Feature\\NFL\\MetricCaptureObservationClockTest::__pest_evaluable_it_keeps_an_empty_season_empty_without_manufacturing_a_receipt"}
+{"event":"finished","id":"P\\Tests\\Feature\\NFL\\MetricCaptureObservationClockTest::__pest_evaluable_it_keeps_an_empty_season_empty_without_manufacturing_a_receipt"}
+{"event":"passed","id":"P\\Tests\\Feature\\NFL\\MetricCaptureObservationClockTest::__pest_evaluable_it_round_trips_the_declared_application_wall_carrier_including_real_local_midnight#('2026-11-28T12:00:00Z', '2026-11-28 06:00:00')"}
+{"event":"finished","id":"P\\Tests\\Feature\\NFL\\MetricCaptureObservationClockTest::__pest_evaluable_it_round_trips_the_declared_application_wall_carrier_including_real_local_midnight#('2026-11-28T12:00:00Z', '2026-11-28 06:00:00')"}
+{"event":"passed","id":"P\\Tests\\Feature\\NFL\\MetricCaptureObservationClockTest::__pest_evaluable_it_round_trips_the_declared_application_wall_carrier_including_real_local_midnight#('2026-11-28T06:00:00Z', '2026-11-28 00:00:00')"}
+{"event":"finished","id":"P\\Tests\\Feature\\NFL\\MetricCaptureObservationClockTest::__pest_evaluable_it_round_trips_the_declared_application_wall_carrier_including_real_local_midnight#('2026-11-28T06:00:00Z', '2026-11-28 00:00:00')"}
+{"event":"passed","id":"P\\Tests\\Feature\\NFL\\MetricCaptureObservationClockTest::__pest_evaluable_it_does_not_admit_an_observation_from_later_in_the_same_stored_second"}
+{"event":"finished","id":"P\\Tests\\Feature\\NFL\\MetricCaptureObservationClockTest::__pest_evaluable_it_does_not_admit_an_observation_from_later_in_the_same_stored_second"}
+{"event":"end"}

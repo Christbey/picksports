@@ -1,0 +1,5 @@
+path,sha256,status,depth,note
+app/Services/MachineLearning/MlbArchivedPlayCoverage.php,8d159699d2aede1133d3730780e2fb5a1131daf58a245ec4c346161d51efc2a2,reviewed,complete_file_source_review,Historical writer attestation and current existence/size only; not current-byte integrity
+app/Services/MachineLearning/HistoricalPlayArchiveExporter.php,10c71492d28254481c8783b0857e48520ff59ba984d5d217882e3268a4227a0d,targeted_reviewed,targeted source trace,Relevant export write/hash or completeness-consumer/immutability contract only; no transitive/full-file credit
+app/Actions/Validation/Checks/FinalizedDataCompletenessCheck.php,68b21aaadcf7f921efb68dfdeb8cd06988dc5eb075b76561ec1b366066e86931,targeted_reviewed,targeted source trace,Relevant export write/hash or completeness-consumer/immutability contract only; no transitive/full-file credit
+app/Models/DatasetExportManifest.php,c35d252030e43aac64e6df18f8d3fff514879a8fb07b927241c4480d7d133bb7,targeted_reviewed,targeted source trace,Relevant export write/hash or completeness-consumer/immutability contract only; no transitive/full-file credit

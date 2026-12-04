@@ -1,0 +1,26 @@
+{
+  "status": "adopted_private_scoped_not_release",
+  "ordinal": 112,
+  "changes": [
+    {
+      "path": "public/site.webmanifest",
+      "before": "09f3b39eb6c7b57613301bc09ab8b0d4fedec7ccd1294edf69948472547fba16",
+      "after": "21beb48e116a756e1150f96d0c78fce14b1414d30d2691b11694be08be2ce0de",
+      "source": "/private/tmp/root-public-asset-metadata-repair-20261128/source/public/site.webmanifest"
+    },
+    {
+      "path": "resources/views/app.blade.php",
+      "before": "fc5feff87ce1dabeeea4670082b4b9133aaa02a9c5ea8d0dca07c7a0b4ecab36",
+      "after": "c210080c7603c3cd56ad66f4d15a8a3a676435bbadeeed079e0c375a9eb6386b",
+      "source": "/private/tmp/root-public-asset-metadata-repair-20261128/source/resources/views/app.blade.php"
+    }
+  ],
+  "report_sha256": "7a98c1415f7ae07980c87c444eb31557ae639ae8cd8ee14401e70db3af5362b9",
+  "independent_peer_sha256": "54162aea51d0b52b4cc1d2cd680c587970ac94d4f19419c8537d8a29cd54a5ee",
+  "shared_application_before": {
+    "/Users/bey/Herd/github/picksports/public/site.webmanifest": "09f3b39eb6c7b57613301bc09ab8b0d4fedec7ccd1294edf69948472547fba16",
+    "/Users/bey/Herd/github/picksports/resources/views/app.blade.php": "0f32fe69aacbcd81d315572ce7ad660ccdc1cf781b735af7cbdb058b679ee5df"
+  },
+  "scope": "Metadata only; does not prove remote mirror dimensions, rendering or production assets.",
+  "proof": "All four declared manifest PNG sizes match actual IHDR. No binary changes, app boot, provider/network or customer actions."
+}

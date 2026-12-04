@@ -54,6 +54,23 @@ const props = withDefaults(
     },
 );
 
+const kickoffLabel = (): string => {
+    if (
+        !props.game.starts_at ||
+        !/[T ]\d{2}:\d{2}.*(?:Z|[+-]\d{2}:?\d{2})$/.test(props.game.starts_at)
+    )
+        return 'Kickoff time unavailable';
+    const value = new Date(props.game.starts_at);
+    return Number.isFinite(value.getTime())
+        ? value.toLocaleTimeString('en-US', {
+              hour: 'numeric',
+              minute: '2-digit',
+              timeZone: 'America/Chicago',
+              timeZoneName: 'short',
+          })
+        : 'Kickoff time unavailable';
+};
+
 const teamName = (team: GamePageTeam, fallback: string): string =>
     team.display_name ||
     `${team.location || ''} ${team.name || ''}`.trim() ||
@@ -145,7 +162,7 @@ function formatStarterLine(
 <template>
     <div class="ui-surface overflow-hidden">
         <div class="h-1 w-full" :class="props.gradientClass" />
-        <div class="px-4 py-4 md:px-5">
+        <div class="px-4 md:px-5" :class="compact ? 'py-2' : 'py-4'">
             <div
                 data-matchup-row
                 class="grid items-center md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
@@ -365,7 +382,12 @@ function formatStarterLine(
             <div
                 class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1"
             >
-                <span>{{ formatDate(game.game_date) }}</span>
+                <span
+                    >{{ formatDate(game.game_date)
+                    }}<template v-if="compact">
+                        · {{ kickoffLabel() }}</template
+                    ></span
+                >
                 <span v-for="(item, idx) in props.extraInfoItems" :key="idx">{{
                     item
                 }}</span>

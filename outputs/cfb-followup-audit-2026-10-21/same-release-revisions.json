@@ -1,0 +1,5153 @@
+{
+  "source": "production_database_read_only",
+  "query_times": [
+    "2026-10-21T15:49:31-05:00",
+    "2026-10-21T15:49:31-05:00",
+    "2026-10-21T15:49:36-05:00",
+    "2026-10-21T15:49:36-05:00",
+    "2026-10-21T15:49:42-05:00",
+    "2026-10-21T15:49:43-05:00"
+  ],
+  "rows": [
+    {
+      "game_id": 26,
+      "prediction_id": "01m1qh4xgvh4rq8h1b2rgwf4y1",
+      "first_same_release": {
+        "prediction_id": "01m1qh4xgvh4rq8h1b2rgwf4y1",
+        "probability": 0.282249,
+        "generated_at": "2026-09-05T00:57:55.000000Z",
+        "snapshot_id": 1
+      }
+    },
+    {
+      "game_id": 27,
+      "prediction_id": "01m1qh4xmf594mrsy5d5weaypj",
+      "first_same_release": {
+        "prediction_id": "01m1qh4xmf594mrsy5d5weaypj",
+        "probability": 0.653245,
+        "generated_at": "2026-09-05T00:57:56.000000Z",
+        "snapshot_id": 2
+      }
+    },
+    {
+      "game_id": 28,
+      "prediction_id": "01m1reqvg1k6cchhta5p839r7z",
+      "first_same_release": {
+        "prediction_id": "01m1qwwhhbv31gjy0h2fep167g",
+        "probability": 0.668188,
+        "generated_at": "2026-09-05T04:23:04.000000Z",
+        "snapshot_id": 75
+      }
+    },
+    {
+      "game_id": 29,
+      "prediction_id": "01m1reqvm30nwptwy7vpvfd175",
+      "first_same_release": {
+        "prediction_id": "01m1qwwhnkmk1qgxb0kpy9szjd",
+        "probability": 0.81255,
+        "generated_at": "2026-09-05T04:23:04.000000Z",
+        "snapshot_id": 76
+      }
+    },
+    {
+      "game_id": 30,
+      "prediction_id": "01m1reqvr3wv2pfyc90qhgm5sk",
+      "first_same_release": {
+        "prediction_id": "01m1qwwhsp3czvc8sn0hh9xzra",
+        "probability": 0.413382,
+        "generated_at": "2026-09-05T04:23:04.000000Z",
+        "snapshot_id": 77
+      }
+    },
+    {
+      "game_id": 31,
+      "prediction_id": "01m1reqvvwv3sbv93tbakh7srk",
+      "first_same_release": {
+        "prediction_id": "01m1qwwhy0a27pkkxgss6nsf67",
+        "probability": 0.282249,
+        "generated_at": "2026-09-05T04:23:04.000000Z",
+        "snapshot_id": 78
+      }
+    },
+    {
+      "game_id": 32,
+      "prediction_id": "01m1reqvzdp9t17xrq6atac2f6",
+      "first_same_release": {
+        "prediction_id": "01m1qwwj2adqznqjcfbk2ayjjt",
+        "probability": 0.743962,
+        "generated_at": "2026-09-05T04:23:04.000000Z",
+        "snapshot_id": 79
+      }
+    },
+    {
+      "game_id": 33,
+      "prediction_id": "01m1reqw31yzc46b9hmcna6wrm",
+      "first_same_release": {
+        "prediction_id": "01m1qwwj6vvxxasdnaa73rmv0k",
+        "probability": 0.429637,
+        "generated_at": "2026-09-05T04:23:05.000000Z",
+        "snapshot_id": 80
+      }
+    },
+    {
+      "game_id": 34,
+      "prediction_id": "01m1reqw6g4s6dbb5tcaqsga4n",
+      "first_same_release": {
+        "prediction_id": "01m1qwwjatef0j2m7920t07tcv",
+        "probability": 0.553956,
+        "generated_at": "2026-09-05T04:23:05.000000Z",
+        "snapshot_id": 81
+      }
+    },
+    {
+      "game_id": 35,
+      "prediction_id": "01m1reqwa074m9x58bpj3dabce",
+      "first_same_release": {
+        "prediction_id": "01m1qwwjesj0b0vwj907ds8gzv",
+        "probability": 0.71095,
+        "generated_at": "2026-09-05T04:23:05.000000Z",
+        "snapshot_id": 82
+      }
+    },
+    {
+      "game_id": 36,
+      "prediction_id": "01m1reqwdsf7yk0krdyhdvnj57",
+      "first_same_release": {
+        "prediction_id": "01m1qwwjjrynn43xx24vv26e85",
+        "probability": 0.413382,
+        "generated_at": "2026-09-05T04:23:05.000000Z",
+        "snapshot_id": 83
+      }
+    },
+    {
+      "game_id": 37,
+      "prediction_id": "01m1reqwh9zbdkmc9z3g88ezsj",
+      "first_same_release": {
+        "prediction_id": "01m1qwwjprj0czggwjdh6kemhf",
+        "probability": 0.574443,
+        "generated_at": "2026-09-05T04:23:05.000000Z",
+        "snapshot_id": 84
+      }
+    },
+    {
+      "game_id": 38,
+      "prediction_id": "01m1reqwpg1xqt61sjzxqt8cmp",
+      "first_same_release": {
+        "prediction_id": "01m1qwwjtmbghmxvedb2bpked7",
+        "probability": 0.524979,
+        "generated_at": "2026-09-05T04:23:05.000000Z",
+        "snapshot_id": 85
+      }
+    },
+    {
+      "game_id": 39,
+      "prediction_id": "01m1reqwtj37r1y0jqrp07ycak",
+      "first_same_release": {
+        "prediction_id": "01m1qwwjyj61a72n2nhrwn9e96",
+        "probability": 0.985467,
+        "generated_at": "2026-09-05T04:23:05.000000Z",
+        "snapshot_id": 86
+      }
+    },
+    {
+      "game_id": 40,
+      "prediction_id": "01m1reqwy0p7yg98tgsrpdagra",
+      "first_same_release": {
+        "prediction_id": "01m1qwwk2qrsg1d2pq4hcrwbb1",
+        "probability": 0.827308,
+        "generated_at": "2026-09-05T04:23:06.000000Z",
+        "snapshot_id": 87
+      }
+    },
+    {
+      "game_id": 41,
+      "prediction_id": "01m1reqx1ffz5y9n98nkc9hs47",
+      "first_same_release": {
+        "prediction_id": "01m1qwwk6kr7n1k84gjf54avsp",
+        "probability": 0.413382,
+        "generated_at": "2026-09-05T04:23:06.000000Z",
+        "snapshot_id": 88
+      }
+    },
+    {
+      "game_id": 42,
+      "prediction_id": "01m1reqx4xvfpm82swg4azxyg5",
+      "first_same_release": {
+        "prediction_id": "01m1qwwkagt02fp908rmysfwt3",
+        "probability": 0.721115,
+        "generated_at": "2026-09-05T04:23:06.000000Z",
+        "snapshot_id": 89
+      }
+    },
+    {
+      "game_id": 43,
+      "prediction_id": "01m1reqx8g5dh4y28v7ae4h9x4",
+      "first_same_release": {
+        "prediction_id": "01m1qwwkeckz8bvs6przeez4f2",
+        "probability": 0.63026,
+        "generated_at": "2026-09-05T04:23:06.000000Z",
+        "snapshot_id": 90
+      }
+    },
+    {
+      "game_id": 44,
+      "prediction_id": "01m1reqxbxb6paa3zajtg62btn",
+      "first_same_release": {
+        "prediction_id": "01m1qwwkj74am4ytj1nex7tgvk",
+        "probability": 0.346755,
+        "generated_at": "2026-09-05T04:23:06.000000Z",
+        "snapshot_id": 91
+      }
+    },
+    {
+      "game_id": 45,
+      "prediction_id": "01m1reqxfpd65kvce206efa4za",
+      "first_same_release": {
+        "prediction_id": "01m1qwwkp0x5t5me2t0ycjyrkz",
+        "probability": 0.947016,
+        "generated_at": "2026-09-05T04:23:06.000000Z",
+        "snapshot_id": 92
+      }
+    },
+    {
+      "game_id": 46,
+      "prediction_id": "01m1reqxkgmd92j7hbekaw2czq",
+      "first_same_release": {
+        "prediction_id": "01m1qwwkssrwq01f6appaxg2xz",
+        "probability": 0.700567,
+        "generated_at": "2026-09-05T04:23:06.000000Z",
+        "snapshot_id": 93
+      }
+    },
+    {
+      "game_id": 47,
+      "prediction_id": "01m1reqxqdqhfmbcbr4jq2pwnw",
+      "first_same_release": {
+        "prediction_id": "01m1qwwkxrw3309tkgzcejvxk9",
+        "probability": 0.780172,
+        "generated_at": "2026-09-05T04:23:06.000000Z",
+        "snapshot_id": 94
+      }
+    },
+    {
+      "game_id": 48,
+      "prediction_id": "01m1reqxv4zwkj01ewjht8wepg",
+      "first_same_release": {
+        "prediction_id": "01m1qwwm1m5rr2wpztpct6r6jt",
+        "probability": 0.704052,
+        "generated_at": "2026-09-05T04:23:07.000000Z",
+        "snapshot_id": 95
+      }
+    },
+    {
+      "game_id": 49,
+      "prediction_id": "01m1reqxyr95tp84qmfz0dya5f",
+      "first_same_release": {
+        "prediction_id": "01m1qwwm5p43trxfa9c6qcmj7w",
+        "probability": 0.740775,
+        "generated_at": "2026-09-05T04:23:07.000000Z",
+        "snapshot_id": 96
+      }
+    },
+    {
+      "game_id": 50,
+      "prediction_id": "01m1reqy27me8k9jyrf38xnm3s",
+      "first_same_release": {
+        "prediction_id": "01m1qwwm9p9gkpf24k6fg3s283",
+        "probability": 0.45843,
+        "generated_at": "2026-09-05T04:23:07.000000Z",
+        "snapshot_id": 97
+      }
+    },
+    {
+      "game_id": 51,
+      "prediction_id": "01m1reqy5n4nq9jdqhp7cxbyf6",
+      "first_same_release": {
+        "prediction_id": "01m1qwwmdq29sdr088jwrgrk1j",
+        "probability": 0.866072,
+        "generated_at": "2026-09-05T04:23:07.000000Z",
+        "snapshot_id": 98
+      }
+    },
+    {
+      "game_id": 52,
+      "prediction_id": "01m1reqy91nbctp1yhvgb8ry9h",
+      "first_same_release": {
+        "prediction_id": "01m1qwwmhkwzz6d7edr4009f83",
+        "probability": 0.79413,
+        "generated_at": "2026-09-05T04:23:07.000000Z",
+        "snapshot_id": 99
+      }
+    },
+    {
+      "game_id": 53,
+      "prediction_id": "01m1reqycdx3njpavr9wkj6pn4",
+      "first_same_release": {
+        "prediction_id": "01m1qwwmnnp9vj6rq9yxfpqgqf",
+        "probability": 0.231475,
+        "generated_at": "2026-09-05T04:23:07.000000Z",
+        "snapshot_id": 100
+      }
+    },
+    {
+      "game_id": 54,
+      "prediction_id": "01m1reqyfrhp5nxy5svh3neqts",
+      "first_same_release": {
+        "prediction_id": "01m1qwwmsx2yp2ce97c5yxyckq",
+        "probability": 0.65701,
+        "generated_at": "2026-09-05T04:23:07.000000Z",
+        "snapshot_id": 101
+      }
+    },
+    {
+      "game_id": 55,
+      "prediction_id": "01m1reqyk2nbdjrfxn5yb84hrx",
+      "first_same_release": {
+        "prediction_id": "01m1qwwmxtey6mr3h2y28smxfv",
+        "probability": 0.594677,
+        "generated_at": "2026-09-05T04:23:07.000000Z",
+        "snapshot_id": 102
+      }
+    },
+    {
+      "game_id": 56,
+      "prediction_id": "01m1reqypprvcs86recct3g1mp",
+      "first_same_release": {
+        "prediction_id": "01m1qwwn1p43etq07t8a27e5yn",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T04:23:08.000000Z",
+        "snapshot_id": 103
+      }
+    },
+    {
+      "game_id": 57,
+      "prediction_id": "01m1reqyt64fqknvt4y8tshjf1",
+      "first_same_release": {
+        "prediction_id": "01m1qwwn5tbpm4bw91xsaaz513",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T04:23:08.000000Z",
+        "snapshot_id": 104
+      }
+    },
+    {
+      "game_id": 58,
+      "prediction_id": "01m1reqyxs63989hsfv9zpctze",
+      "first_same_release": {
+        "prediction_id": "01m1qwwna1dsqxdqsagqgwgtz1",
+        "probability": 0.675536,
+        "generated_at": "2026-09-05T04:23:08.000000Z",
+        "snapshot_id": 105
+      }
+    },
+    {
+      "game_id": 59,
+      "prediction_id": "01m1reqz1fz45y92mhh2a2cn01",
+      "first_same_release": {
+        "prediction_id": "01m1qwwne1edqw0p2sgas042m7",
+        "probability": 0.437823,
+        "generated_at": "2026-09-05T04:23:08.000000Z",
+        "snapshot_id": 106
+      }
+    },
+    {
+      "game_id": 60,
+      "prediction_id": "01m1reqz4yvhnk4wfxh249fhh7",
+      "first_same_release": {
+        "prediction_id": "01m1qwwnhx6qhg13n24dfaje90",
+        "probability": 0.880797,
+        "generated_at": "2026-09-05T04:23:08.000000Z",
+        "snapshot_id": 107
+      }
+    },
+    {
+      "game_id": 61,
+      "prediction_id": "01m1reqz8mwcepgqf21dgzp0wq",
+      "first_same_release": {
+        "prediction_id": "01m1qwwnp5w9q5gdkas6yga6n6",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T04:23:08.000000Z",
+        "snapshot_id": 108
+      }
+    },
+    {
+      "game_id": 62,
+      "prediction_id": "01m1reqzc28tt43hpa3t6q9jyc",
+      "first_same_release": {
+        "prediction_id": "01m1qwwnt5b098be3r4jmd0t9t",
+        "probability": 0.354344,
+        "generated_at": "2026-09-05T04:23:08.000000Z",
+        "snapshot_id": 109
+      }
+    },
+    {
+      "game_id": 63,
+      "prediction_id": "01m1reqzfgghps4qzdwg7zj5yb",
+      "first_same_release": {
+        "prediction_id": "01m1qwwny08q0dm116n1pq9638",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T04:23:08.000000Z",
+        "snapshot_id": 110
+      }
+    },
+    {
+      "game_id": 64,
+      "prediction_id": "01m1reqzk0am3x67vhfh82b8x0",
+      "first_same_release": {
+        "prediction_id": "01m1qwwp1tr4kkr0r2x58xk47g",
+        "probability": 0.854043,
+        "generated_at": "2026-09-05T04:23:09.000000Z",
+        "snapshot_id": 111
+      }
+    },
+    {
+      "game_id": 65,
+      "prediction_id": "01m1reqzphn0gannf2pxvehjtj",
+      "first_same_release": {
+        "prediction_id": "01m1qwwp5q230zt0d0c9cp36ya",
+        "probability": 0.689974,
+        "generated_at": "2026-09-05T04:23:09.000000Z",
+        "snapshot_id": 112
+      }
+    },
+    {
+      "game_id": 66,
+      "prediction_id": "01m1reqzsxqzshbkhwsqff9n1w",
+      "first_same_release": {
+        "prediction_id": "01m1qwwp9mm1pyek1dzftb6es0",
+        "probability": 0.875447,
+        "generated_at": "2026-09-05T04:23:09.000000Z",
+        "snapshot_id": 113
+      }
+    },
+    {
+      "game_id": 67,
+      "prediction_id": "01m1reqzx906ppfhgkwf10bm29",
+      "first_same_release": {
+        "prediction_id": "01m1qwwpdw50n5b60q3e1q6j5s",
+        "probability": 0.721115,
+        "generated_at": "2026-09-05T04:23:09.000000Z",
+        "snapshot_id": 114
+      }
+    },
+    {
+      "game_id": 68,
+      "prediction_id": "01m1rer00ptb34e7grsztt9kt5",
+      "first_same_release": {
+        "prediction_id": "01m1qwwphs1acnfb1xgjxtnpwb",
+        "probability": 0.641834,
+        "generated_at": "2026-09-05T04:23:09.000000Z",
+        "snapshot_id": 115
+      }
+    },
+    {
+      "game_id": 69,
+      "prediction_id": "01m1rer0498nbkzke22d5ykneb",
+      "first_same_release": {
+        "prediction_id": "01m1qwwpnngxyyehd3fv7fvt79",
+        "probability": 0.679179,
+        "generated_at": "2026-09-05T04:23:09.000000Z",
+        "snapshot_id": 116
+      }
+    },
+    {
+      "game_id": 70,
+      "prediction_id": "01m1rer07pvpr7vejsr7d9nba0",
+      "first_same_release": {
+        "prediction_id": "01m1qwwpsgd5p3h5h9hdqcjrhw",
+        "probability": 0.272231,
+        "generated_at": "2026-09-05T04:23:09.000000Z",
+        "snapshot_id": 117
+      }
+    },
+    {
+      "game_id": 71,
+      "prediction_id": "01m1rer0b4mnj93ambwy1mb60z",
+      "first_same_release": {
+        "prediction_id": "01m1qwwpxgbk2ckn1mbykhb017",
+        "probability": 0.820047,
+        "generated_at": "2026-09-05T04:23:09.000000Z",
+        "snapshot_id": 118
+      }
+    },
+    {
+      "game_id": 72,
+      "prediction_id": "01m1rer0ejtp6rbfkqx1yk93xh",
+      "first_same_release": {
+        "prediction_id": "01m1qwwq1kcsn5j525ktkbz53w",
+        "probability": 0.413382,
+        "generated_at": "2026-09-05T04:23:10.000000Z",
+        "snapshot_id": 119
+      }
+    },
+    {
+      "game_id": 73,
+      "prediction_id": "01m1rer0j03tdqsxqt5h7zw7xz",
+      "first_same_release": {
+        "prediction_id": "01m1qwwq5md73939hr5157sfw3",
+        "probability": 0.675536,
+        "generated_at": "2026-09-05T04:23:10.000000Z",
+        "snapshot_id": 120
+      }
+    },
+    {
+      "game_id": 74,
+      "prediction_id": "01m1rer0ndq3ty0v046da9jq5k",
+      "first_same_release": {
+        "prediction_id": "01m1qwwq9gyg19qpetz5jmzmsa",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T04:23:10.000000Z",
+        "snapshot_id": 121
+      }
+    },
+    {
+      "game_id": 75,
+      "prediction_id": "01m1rer0rwgp43beb6z6ck0fgj",
+      "first_same_release": {
+        "prediction_id": "01m1qwwqdbe1yfv0h1eqrb945h",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T04:23:10.000000Z",
+        "snapshot_id": 122
+      }
+    },
+    {
+      "game_id": 76,
+      "prediction_id": "01m1rer0wcqs8gdpbj5ds0k42t",
+      "first_same_release": {
+        "prediction_id": "01m1qwwqh8jbnmcx2mbyfkh6ta",
+        "probability": 0.815076,
+        "generated_at": "2026-09-05T04:23:10.000000Z",
+        "snapshot_id": 123
+      }
+    },
+    {
+      "game_id": 77,
+      "prediction_id": "01m1rer1069s6f5jzd8whq1g4b",
+      "first_same_release": {
+        "prediction_id": "01m1qwwqnbdv22001f2ab8mwjv",
+        "probability": 0.377541,
+        "generated_at": "2026-09-05T04:23:10.000000Z",
+        "snapshot_id": 124
+      }
+    },
+    {
+      "game_id": 78,
+      "prediction_id": "01m1rer13kt7wq1f345x2h14s5",
+      "first_same_release": {
+        "prediction_id": "01m1qwwqs56eemcd0gxpwazawh",
+        "probability": 0.41743,
+        "generated_at": "2026-09-05T04:23:10.000000Z",
+        "snapshot_id": 125
+      }
+    },
+    {
+      "game_id": 79,
+      "prediction_id": "01m1rer1727fsqz3njh3x81b41",
+      "first_same_release": {
+        "prediction_id": "01m1qwwqwwwj29z77wq14me9ga",
+        "probability": 0.377541,
+        "generated_at": "2026-09-05T04:23:10.000000Z",
+        "snapshot_id": 126
+      }
+    },
+    {
+      "game_id": 80,
+      "prediction_id": "01m1rer1ae5kxz8w4xfzhmkd53",
+      "first_same_release": {
+        "prediction_id": "01m1qwwr0pwft9dxr4n9tsxqfv",
+        "probability": 0.717751,
+        "generated_at": "2026-09-05T04:23:11.000000Z",
+        "snapshot_id": 127
+      }
+    },
+    {
+      "game_id": 81,
+      "prediction_id": "01m1rer1eh0bv82zz8e2agkaha",
+      "first_same_release": {
+        "prediction_id": "01m1qwwr4epvcgds735vkc2ta9",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T04:23:11.000000Z",
+        "snapshot_id": 128
+      }
+    },
+    {
+      "game_id": 82,
+      "prediction_id": "01m1rer1htmyn7mjq2tcrdzs25",
+      "first_same_release": {
+        "prediction_id": "01m1qwwr86c76r3m9gcgtcre1e",
+        "probability": 0.724455,
+        "generated_at": "2026-09-05T04:23:11.000000Z",
+        "snapshot_id": 129
+      }
+    },
+    {
+      "game_id": 83,
+      "prediction_id": "01m1rer1n710rzv5n2x1mn6b9v",
+      "first_same_release": {
+        "prediction_id": "01m1qwwrc06c79w6v4h0q2eg77",
+        "probability": 0.762542,
+        "generated_at": "2026-09-05T04:23:11.000000Z",
+        "snapshot_id": 130
+      }
+    },
+    {
+      "game_id": 84,
+      "prediction_id": "01m1rer1rpt9ht1mekrpak743y",
+      "first_same_release": {
+        "prediction_id": "01m1qwwrfpa1atcrzmf2a6ncr8",
+        "probability": 0.433726,
+        "generated_at": "2026-09-05T04:23:11.000000Z",
+        "snapshot_id": 131
+      }
+    },
+    {
+      "game_id": 85,
+      "prediction_id": "01m1rer1w8qn4sagmphg9ywmfa",
+      "first_same_release": {
+        "prediction_id": "01m1qwwrkk9er0p2r4y4xe0trn",
+        "probability": 0.405323,
+        "generated_at": "2026-09-05T04:23:11.000000Z",
+        "snapshot_id": 132
+      }
+    },
+    {
+      "game_id": 86,
+      "prediction_id": "01m1rer1zmqq3qn2cjf67cp99b",
+      "first_same_release": {
+        "prediction_id": "01m1qwwrqf9wke3vcajv32gc6a",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T04:23:11.000000Z",
+        "snapshot_id": 133
+      }
+    },
+    {
+      "game_id": 87,
+      "prediction_id": "01m1rer235vqzhrh7e3ss6y1d8",
+      "first_same_release": {
+        "prediction_id": "01m1qwwrv9qvmqngt32sq7cwm1",
+        "probability": 0.610639,
+        "generated_at": "2026-09-05T04:23:11.000000Z",
+        "snapshot_id": 134
+      }
+    },
+    {
+      "game_id": 88,
+      "prediction_id": "01m1rer26jc08s9p464vs15tvz",
+      "first_same_release": {
+        "prediction_id": "01m1qwwrz3ytschc5c3sb0z2c0",
+        "probability": 0.317201,
+        "generated_at": "2026-09-05T04:23:12.000000Z",
+        "snapshot_id": 135
+      }
+    },
+    {
+      "game_id": 89,
+      "prediction_id": "01m1rer2a0pehn3qw48h8jk82h",
+      "first_same_release": {
+        "prediction_id": "01m1qwws32hbqb664egmpg2273",
+        "probability": 0.671873,
+        "generated_at": "2026-09-05T04:23:12.000000Z",
+        "snapshot_id": 136
+      }
+    },
+    {
+      "game_id": 90,
+      "prediction_id": "01m1rer2ddtnmrxs3b5ktyk9r5",
+      "first_same_release": {
+        "prediction_id": "01m1qwws6z05rjvqnnj1bg0w6y",
+        "probability": 0.51666,
+        "generated_at": "2026-09-05T04:23:12.000000Z",
+        "snapshot_id": 137
+      }
+    },
+    {
+      "game_id": 91,
+      "prediction_id": "01m1rer2gvcw9rh6jpcam4b595",
+      "first_same_release": {
+        "prediction_id": "01m1qwwsaxfd1055389y9kqc8h",
+        "probability": 0.413382,
+        "generated_at": "2026-09-05T04:23:12.000000Z",
+        "snapshot_id": 138
+      }
+    },
+    {
+      "game_id": 92,
+      "prediction_id": "01m1rer2mb1p2xh0vrpe895afq",
+      "first_same_release": {
+        "prediction_id": "01m1qwwsep9tbktn3k9jsg9wqe",
+        "probability": 0.594677,
+        "generated_at": "2026-09-05T04:23:12.000000Z",
+        "snapshot_id": 139
+      }
+    },
+    {
+      "game_id": 93,
+      "prediction_id": "01m1rer2qzceet08assvc8s531",
+      "first_same_release": {
+        "prediction_id": "01m1qwwsjnpeza4x2k42tamcym",
+        "probability": 0.578512,
+        "generated_at": "2026-09-05T04:23:12.000000Z",
+        "snapshot_id": 140
+      }
+    },
+    {
+      "game_id": 94,
+      "prediction_id": "01m1rer2vhw1x15z39cbc7c90c",
+      "first_same_release": {
+        "prediction_id": "01m1qwwsphxtpqbgxhmhgvwpsq",
+        "probability": 0.771476,
+        "generated_at": "2026-09-05T04:23:12.000000Z",
+        "snapshot_id": 141
+      }
+    },
+    {
+      "game_id": 95,
+      "prediction_id": "01m1rer2yxt3c1096vj1vhkbkq",
+      "first_same_release": {
+        "prediction_id": "01m1qwwstjyzwxg7pp4gw2v8xk",
+        "probability": 0.197816,
+        "generated_at": "2026-09-05T04:23:12.000000Z",
+        "snapshot_id": 142
+      }
+    },
+    {
+      "game_id": 168,
+      "prediction_id": "01m1reraksgn9pc2crc4rncg44",
+      "first_same_release": {
+        "prediction_id": "01m1reraksgn9pc2crc4rncg44",
+        "probability": 0.53743,
+        "generated_at": "2026-09-05T09:35:20.000000Z",
+        "snapshot_id": 285
+      }
+    },
+    {
+      "game_id": 373,
+      "prediction_id": "01m1rerzwz3sbzdfws9y0f52tr",
+      "first_same_release": {
+        "prediction_id": "01m1rerzwz3sbzdfws9y0f52tr",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T09:35:42.000000Z",
+        "snapshot_id": 490
+      }
+    },
+    {
+      "game_id": 374,
+      "prediction_id": "01m1res008yzped78ab7vgxr7d",
+      "first_same_release": {
+        "prediction_id": "01m1res008yzped78ab7vgxr7d",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T09:35:42.000000Z",
+        "snapshot_id": 491
+      }
+    },
+    {
+      "game_id": 375,
+      "prediction_id": "01m1res03fxwbe36d6grcy398k",
+      "first_same_release": {
+        "prediction_id": "01m1res03fxwbe36d6grcy398k",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T09:35:42.000000Z",
+        "snapshot_id": 492
+      }
+    },
+    {
+      "game_id": 376,
+      "prediction_id": "01m1res06phxweg3sabsh53ayk",
+      "first_same_release": {
+        "prediction_id": "01m1res06phxweg3sabsh53ayk",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T09:35:42.000000Z",
+        "snapshot_id": 493
+      }
+    },
+    {
+      "game_id": 377,
+      "prediction_id": "01m1res09xk151nn6kveh57s69",
+      "first_same_release": {
+        "prediction_id": "01m1res09xk151nn6kveh57s69",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T09:35:42.000000Z",
+        "snapshot_id": 494
+      }
+    },
+    {
+      "game_id": 391,
+      "prediction_id": "01m1res1qstr87dyr0jxwenttt",
+      "first_same_release": {
+        "prediction_id": "01m1res1qstr87dyr0jxwenttt",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T09:35:44.000000Z",
+        "snapshot_id": 508
+      }
+    },
+    {
+      "game_id": 397,
+      "prediction_id": "01m1res2b5a83w1k6dc7rjz4jy",
+      "first_same_release": {
+        "prediction_id": "01m1res2b5a83w1k6dc7rjz4jy",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T09:35:44.000000Z",
+        "snapshot_id": 514
+      }
+    },
+    {
+      "game_id": 96,
+      "prediction_id": "01m1v14j3jgads461v1j5cdnmm",
+      "first_same_release": {
+        "prediction_id": "01m1qwwsyabwrs9nnvy7ycm59a",
+        "probability": 0.80742,
+        "generated_at": "2026-09-05T04:23:13.000000Z",
+        "snapshot_id": 143
+      }
+    },
+    {
+      "game_id": 97,
+      "prediction_id": "01m1v14j6679v92ny8480nr2n0",
+      "first_same_release": {
+        "prediction_id": "01m1qwwt25p65xrfmj3wvak40w",
+        "probability": 0.75026,
+        "generated_at": "2026-09-05T04:23:13.000000Z",
+        "snapshot_id": 144
+      }
+    },
+    {
+      "game_id": 98,
+      "prediction_id": "01m1v14j8tcq8bc1qjsw9ja0zb",
+      "first_same_release": {
+        "prediction_id": "01m1qwwt628ytc39enyd1z8mq2",
+        "probability": 0.952574,
+        "generated_at": "2026-09-05T04:23:13.000000Z",
+        "snapshot_id": 145
+      }
+    },
+    {
+      "game_id": 99,
+      "prediction_id": "01m1xkhavc90xqxk2n90z5rne4",
+      "first_same_release": {
+        "prediction_id": "01m1qwwt9wz1tqxgwqpzmbxybv",
+        "probability": 0.335518,
+        "generated_at": "2026-09-05T04:23:13.000000Z",
+        "snapshot_id": 146
+      }
+    },
+    {
+      "game_id": 100,
+      "prediction_id": "01m25aqf3pet3k5msyj32tkmaa",
+      "first_same_release": {
+        "prediction_id": "01m1rer3cadffxg5vnxewawfjh",
+        "probability": 0.841131,
+        "generated_at": "2026-09-05T09:35:13.000000Z",
+        "snapshot_id": 217
+      }
+    },
+    {
+      "game_id": 101,
+      "prediction_id": "01m27x4666ebnynefsgaaf1age",
+      "first_same_release": {
+        "prediction_id": "01m1rer3fkhh9znzqjwmbkcdfy",
+        "probability": 0.714362,
+        "generated_at": "2026-09-05T09:35:13.000000Z",
+        "snapshot_id": 218
+      }
+    },
+    {
+      "game_id": 102,
+      "prediction_id": "01m27x46bq8jn017w0dsh3t27t",
+      "first_same_release": {
+        "prediction_id": "01m1rer3jt2xt2h2hss2fchy1x",
+        "probability": 0.686398,
+        "generated_at": "2026-09-05T09:35:13.000000Z",
+        "snapshot_id": 219
+      }
+    },
+    {
+      "game_id": 103,
+      "prediction_id": "01m27x46gyp0ww46mpjd675hh6",
+      "first_same_release": {
+        "prediction_id": "01m1rer3p1ngts5g0stsq1zm9v",
+        "probability": 0.413382,
+        "generated_at": "2026-09-05T09:35:13.000000Z",
+        "snapshot_id": 220
+      }
+    },
+    {
+      "game_id": 104,
+      "prediction_id": "01m27x46nvc2qsvk2n5w12yfsv",
+      "first_same_release": {
+        "prediction_id": "01m1rer3s83aqrnxdnvvnt20zv",
+        "probability": 0.54157,
+        "generated_at": "2026-09-05T09:35:13.000000Z",
+        "snapshot_id": 221
+      }
+    },
+    {
+      "game_id": 105,
+      "prediction_id": "01m27x46twwvffg96f1efe4f12",
+      "first_same_release": {
+        "prediction_id": "01m1rer3wj0f3r67q6mkp7cx04",
+        "probability": 0.401312,
+        "generated_at": "2026-09-05T09:35:13.000000Z",
+        "snapshot_id": 222
+      }
+    },
+    {
+      "game_id": 107,
+      "prediction_id": "01m2afgxcx2cdvpxbgja83na1y",
+      "first_same_release": {
+        "prediction_id": "01m1rer43ej88me23x0x38s5jd",
+        "probability": 0.508333,
+        "generated_at": "2026-09-05T09:35:13.000000Z",
+        "snapshot_id": 224
+      }
+    },
+    {
+      "game_id": 108,
+      "prediction_id": "01m2afgxhf051p13ffrzawa4wb",
+      "first_same_release": {
+        "prediction_id": "01m1rer46pt0as1kzhsx9eg39q",
+        "probability": 0.479179,
+        "generated_at": "2026-09-05T09:35:14.000000Z",
+        "snapshot_id": 225
+      }
+    },
+    {
+      "game_id": 109,
+      "prediction_id": "01m2afgxp2wc048612crnqpqbh",
+      "first_same_release": {
+        "prediction_id": "01m1rer4a1gpx6fm83denx58tx",
+        "probability": 0.785835,
+        "generated_at": "2026-09-05T09:35:14.000000Z",
+        "snapshot_id": 226
+      }
+    },
+    {
+      "game_id": 110,
+      "prediction_id": "01m2afgxtbxnrz806n7dyxe37m",
+      "first_same_release": {
+        "prediction_id": "01m1rer4dcphpht02624ghqhrk",
+        "probability": 0.586618,
+        "generated_at": "2026-09-05T09:35:14.000000Z",
+        "snapshot_id": 227
+      }
+    },
+    {
+      "game_id": 111,
+      "prediction_id": "01m2afgxyrgnx7ehhc885br2rz",
+      "first_same_release": {
+        "prediction_id": "01m1rer4h40jyhtahpmmq1ke6a",
+        "probability": 0.033354,
+        "generated_at": "2026-09-05T09:35:14.000000Z",
+        "snapshot_id": 228
+      }
+    },
+    {
+      "game_id": 112,
+      "prediction_id": "01m2afgy2w8h1zs25kqkdz3m79",
+      "first_same_release": {
+        "prediction_id": "01m1rer4mpctv7hr2dq9gpv90y",
+        "probability": 0.491667,
+        "generated_at": "2026-09-05T09:35:14.000000Z",
+        "snapshot_id": 229
+      }
+    },
+    {
+      "game_id": 113,
+      "prediction_id": "01m2afgy6yj8zpwe22r00p02sf",
+      "first_same_release": {
+        "prediction_id": "01m1rer4ryb188rdvxc0zjfy9b",
+        "probability": 0.377541,
+        "generated_at": "2026-09-05T09:35:14.000000Z",
+        "snapshot_id": 230
+      }
+    },
+    {
+      "game_id": 114,
+      "prediction_id": "01m2afgyayf5dtxqtbxk1yw71p",
+      "first_same_release": {
+        "prediction_id": "01m1rer4whqyfqhht2at711eka",
+        "probability": 0.466716,
+        "generated_at": "2026-09-05T09:35:14.000000Z",
+        "snapshot_id": 231
+      }
+    },
+    {
+      "game_id": 115,
+      "prediction_id": "01m2afgyf68g7ekfdtr00bheg1",
+      "first_same_release": {
+        "prediction_id": "01m1rer4zt7vx5bk3948pmd1xb",
+        "probability": 0.822493,
+        "generated_at": "2026-09-05T09:35:14.000000Z",
+        "snapshot_id": 232
+      }
+    },
+    {
+      "game_id": 116,
+      "prediction_id": "01m2afgyk9j5jkq0tdrykp5zpe",
+      "first_same_release": {
+        "prediction_id": "01m1rer534x6k4hz9ftj42zrva",
+        "probability": 0.165665,
+        "generated_at": "2026-09-05T09:35:15.000000Z",
+        "snapshot_id": 233
+      }
+    },
+    {
+      "game_id": 117,
+      "prediction_id": "01m2afgyq88nxjx4rapzdq9j4d",
+      "first_same_release": {
+        "prediction_id": "01m1rer56hmmj9pqq8benzj7q2",
+        "probability": 0.268941,
+        "generated_at": "2026-09-05T09:35:15.000000Z",
+        "snapshot_id": 234
+      }
+    },
+    {
+      "game_id": 118,
+      "prediction_id": "01m2afgyvm3pqy9v4sja52k2yg",
+      "first_same_release": {
+        "prediction_id": "01m1rer59ygv7hy22sbk4er0nd",
+        "probability": 0.637994,
+        "generated_at": "2026-09-05T09:35:15.000000Z",
+        "snapshot_id": 235
+      }
+    },
+    {
+      "game_id": 119,
+      "prediction_id": "01m2afgyzts0rmyenm40cww7q7",
+      "first_same_release": {
+        "prediction_id": "01m1rer5e59f6v10k8696hz65x",
+        "probability": 0.252876,
+        "generated_at": "2026-09-05T09:35:15.000000Z",
+        "snapshot_id": 236
+      }
+    },
+    {
+      "game_id": 120,
+      "prediction_id": "01m2afgz3zzkg1751cmc9cs0d9",
+      "first_same_release": {
+        "prediction_id": "01m1rer5hg6vzx4hnn6kbj326y",
+        "probability": 0.879036,
+        "generated_at": "2026-09-05T09:35:15.000000Z",
+        "snapshot_id": 237
+      }
+    },
+    {
+      "game_id": 121,
+      "prediction_id": "01m2afgz85hb2ekck57922gqv8",
+      "first_same_release": {
+        "prediction_id": "01m1rer5mregqr6kft6s246d7k",
+        "probability": 0.413382,
+        "generated_at": "2026-09-05T09:35:15.000000Z",
+        "snapshot_id": 238
+      }
+    },
+    {
+      "game_id": 122,
+      "prediction_id": "01m2afgzcegp0av3xrsk0ymr3r",
+      "first_same_release": {
+        "prediction_id": "01m1rer5r5ar2vbkygdkckm1er",
+        "probability": 0.512497,
+        "generated_at": "2026-09-05T09:35:15.000000Z",
+        "snapshot_id": 239
+      }
+    },
+    {
+      "game_id": 123,
+      "prediction_id": "01m2afgzh06pbz7tsdzy4bvad1",
+      "first_same_release": {
+        "prediction_id": "01m1rer5vhek6mt785kznf20g8",
+        "probability": 0.693528,
+        "generated_at": "2026-09-05T09:35:15.000000Z",
+        "snapshot_id": 240
+      }
+    },
+    {
+      "game_id": 124,
+      "prediction_id": "01m2afgzp07sdrnmtqfe7x0bvz",
+      "first_same_release": {
+        "prediction_id": "01m1rer5z0bpwt9g1kp8gbnkza",
+        "probability": 0.2227,
+        "generated_at": "2026-09-05T09:35:15.000000Z",
+        "snapshot_id": 241
+      }
+    },
+    {
+      "game_id": 125,
+      "prediction_id": "01m2afgzt97ds31hpwfbws3h0d",
+      "first_same_release": {
+        "prediction_id": "01m1rer62ejxty62a245284m6s",
+        "probability": 0.154465,
+        "generated_at": "2026-09-05T09:35:16.000000Z",
+        "snapshot_id": 242
+      }
+    },
+    {
+      "game_id": 126,
+      "prediction_id": "01m2afgzye3cvdz6p9w7gd0dkt",
+      "first_same_release": {
+        "prediction_id": "01m1rer65vc02e659be4xggcwf",
+        "probability": 0.961457,
+        "generated_at": "2026-09-05T09:35:16.000000Z",
+        "snapshot_id": 243
+      }
+    },
+    {
+      "game_id": 127,
+      "prediction_id": "01m2afh02jdtvz3h5mnj2ssekt",
+      "first_same_release": {
+        "prediction_id": "01m1rer693v51xqxpf7s3x64y9",
+        "probability": 0.44193,
+        "generated_at": "2026-09-05T09:35:16.000000Z",
+        "snapshot_id": 244
+      }
+    },
+    {
+      "game_id": 128,
+      "prediction_id": "01m2afh06njb8ygqy6ecft809a",
+      "first_same_release": {
+        "prediction_id": "01m1rer6cxqycs7j7259k18aw0",
+        "probability": 0.240489,
+        "generated_at": "2026-09-05T09:35:16.000000Z",
+        "snapshot_id": 245
+      }
+    },
+    {
+      "game_id": 129,
+      "prediction_id": "01m2afh0akbfdsj2akdt8xnpfb",
+      "first_same_release": {
+        "prediction_id": "01m1rer6g8hgwty7d8jqbjbqzv",
+        "probability": 0.549834,
+        "generated_at": "2026-09-05T09:35:16.000000Z",
+        "snapshot_id": 246
+      }
+    },
+    {
+      "game_id": 130,
+      "prediction_id": "01m2afh0emrvmgj904hs31ay7e",
+      "first_same_release": {
+        "prediction_id": "01m1rer6kmcz61mcv5ny1c24s3",
+        "probability": 0.24974,
+        "generated_at": "2026-09-05T09:35:16.000000Z",
+        "snapshot_id": 247
+      }
+    },
+    {
+      "game_id": 131,
+      "prediction_id": "01m2afh0jmv6mk4z6km9yktpha",
+      "first_same_release": {
+        "prediction_id": "01m1rer6ptj0rxnttdg7yx5rqn",
+        "probability": 0.675536,
+        "generated_at": "2026-09-05T09:35:16.000000Z",
+        "snapshot_id": 248
+      }
+    },
+    {
+      "game_id": 132,
+      "prediction_id": "01m2afh0pmsg21hb559agmx059",
+      "first_same_release": {
+        "prediction_id": "01m1rer6t1d53ttxm9wbz9h2qz",
+        "probability": 0.693528,
+        "generated_at": "2026-09-05T09:35:16.000000Z",
+        "snapshot_id": 249
+      }
+    },
+    {
+      "game_id": 133,
+      "prediction_id": "01m2afh0tkhrgckv79ga8arjm1",
+      "first_same_release": {
+        "prediction_id": "01m1rer6xndwsa3jct7kz22mnw",
+        "probability": 0.7773,
+        "generated_at": "2026-09-05T09:35:16.000000Z",
+        "snapshot_id": 250
+      }
+    },
+    {
+      "game_id": 134,
+      "prediction_id": "01m2afh0yh7242d0qmwfzdv6y6",
+      "first_same_release": {
+        "prediction_id": "01m1rer716302eb8g9ag0bm59g",
+        "probability": 0.804815,
+        "generated_at": "2026-09-05T09:35:16.000000Z",
+        "snapshot_id": 251
+      }
+    },
+    {
+      "game_id": 135,
+      "prediction_id": "01m2afh12xxs6n3wezscpj2qdd",
+      "first_same_release": {
+        "prediction_id": "01m1rer74p69bx80axff0vkjmw",
+        "probability": 0.982593,
+        "generated_at": "2026-09-05T09:35:17.000000Z",
+        "snapshot_id": 252
+      }
+    },
+    {
+      "game_id": 136,
+      "prediction_id": "01m2afh16w2j0g7ma7m741re9y",
+      "first_same_release": {
+        "prediction_id": "01m1rer780fepp7avpebthvdar",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T09:35:17.000000Z",
+        "snapshot_id": 253
+      }
+    },
+    {
+      "game_id": 137,
+      "prediction_id": "01m2afh1av08pqa7pk50yxar1v",
+      "first_same_release": {
+        "prediction_id": "01m1rer7bbk11h3skxj1h30at9",
+        "probability": 0.292488,
+        "generated_at": "2026-09-05T09:35:17.000000Z",
+        "snapshot_id": 254
+      }
+    },
+    {
+      "game_id": 138,
+      "prediction_id": "01m2afh1et5pxa5c0mss6w9dbp",
+      "first_same_release": {
+        "prediction_id": "01m1rer7er2srp0spwd120y47n",
+        "probability": 0.234453,
+        "generated_at": "2026-09-05T09:35:17.000000Z",
+        "snapshot_id": 255
+      }
+    },
+    {
+      "game_id": 139,
+      "prediction_id": "01m2afh1jr6sqdbhsmnsnzzc71",
+      "first_same_release": {
+        "prediction_id": "01m1rer7j1t68e21rffdbwjnh4",
+        "probability": 0.529134,
+        "generated_at": "2026-09-05T09:35:17.000000Z",
+        "snapshot_id": 256
+      }
+    },
+    {
+      "game_id": 140,
+      "prediction_id": "01m2afh1ppdm2j7x99b1pvxb5g",
+      "first_same_release": {
+        "prediction_id": "01m1rer7na508484tjm11gxxrg",
+        "probability": 0.299433,
+        "generated_at": "2026-09-05T09:35:17.000000Z",
+        "snapshot_id": 257
+      }
+    },
+    {
+      "game_id": 141,
+      "prediction_id": "01m2afh1tqg5drk34r5mfk05ww",
+      "first_same_release": {
+        "prediction_id": "01m2afh1tqg5drk34r5mfk05ww",
+        "probability": 0.58257,
+        "generated_at": "2026-09-12T09:35:10.000000Z",
+        "snapshot_id": 5396
+      }
+    },
+    {
+      "game_id": 142,
+      "prediction_id": "01m2afh1yja8d8zejbr28fhvza",
+      "first_same_release": {
+        "prediction_id": "01m1rer7vygdar3acyy380p5yy",
+        "probability": 0.704052,
+        "generated_at": "2026-09-05T09:35:17.000000Z",
+        "snapshot_id": 259
+      }
+    },
+    {
+      "game_id": 143,
+      "prediction_id": "01m2afh22h27snrwg8ked8wmfr",
+      "first_same_release": {
+        "prediction_id": "01m1rer7z8y5dcar61az5vs53a",
+        "probability": 0.75337,
+        "generated_at": "2026-09-05T09:35:17.000000Z",
+        "snapshot_id": 260
+      }
+    },
+    {
+      "game_id": 144,
+      "prediction_id": "01m2afh26gg19n8wssp8ybg8gm",
+      "first_same_release": {
+        "prediction_id": "01m1rer82qmcrstywde0d4g2kb",
+        "probability": 0.409347,
+        "generated_at": "2026-09-05T09:35:18.000000Z",
+        "snapshot_id": 261
+      }
+    },
+    {
+      "game_id": 145,
+      "prediction_id": "01m2afh2agsj92a89a291fvg4e",
+      "first_same_release": {
+        "prediction_id": "01m1rer86266ftjvbwgcy74zbq",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T09:35:18.000000Z",
+        "snapshot_id": 262
+      }
+    },
+    {
+      "game_id": 146,
+      "prediction_id": "01m2afh2eexkyap27m5ckxntaj",
+      "first_same_release": {
+        "prediction_id": "01m1rer89h9fdf9a2t0d3mgx80",
+        "probability": 0.46257,
+        "generated_at": "2026-09-05T09:35:18.000000Z",
+        "snapshot_id": 263
+      }
+    },
+    {
+      "game_id": 147,
+      "prediction_id": "01m2afh2jdpqqbty8aq37d2mjn",
+      "first_same_release": {
+        "prediction_id": "01m1rer8cwrpv3ej4hw6b9strt",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T09:35:18.000000Z",
+        "snapshot_id": 264
+      }
+    },
+    {
+      "game_id": 148,
+      "prediction_id": "01m2afh2pc9p6j2tewj9sx0b38",
+      "first_same_release": {
+        "prediction_id": "01m1rer8g3xvrbf2mqszr4823s",
+        "probability": 0.51666,
+        "generated_at": "2026-09-05T09:35:18.000000Z",
+        "snapshot_id": 265
+      }
+    },
+    {
+      "game_id": 149,
+      "prediction_id": "01m2afh2t92x258d0ms1g50b60",
+      "first_same_release": {
+        "prediction_id": "01m1rer8ka0e0kstazkdfddcgv",
+        "probability": 0.610639,
+        "generated_at": "2026-09-05T09:35:18.000000Z",
+        "snapshot_id": 266
+      }
+    },
+    {
+      "game_id": 150,
+      "prediction_id": "01m2afh2y15v5kgchthcj2a320",
+      "first_same_release": {
+        "prediction_id": "01m1rer8pr5wm6fg9jhzqs9c4v",
+        "probability": 0.804815,
+        "generated_at": "2026-09-05T09:35:18.000000Z",
+        "snapshot_id": 267
+      }
+    },
+    {
+      "game_id": 151,
+      "prediction_id": "01m2afh31xhwcmhb8x619bvv0e",
+      "first_same_release": {
+        "prediction_id": "01m2afh31xhwcmhb8x619bvv0e",
+        "probability": 0.570363,
+        "generated_at": "2026-09-12T09:35:11.000000Z",
+        "snapshot_id": 5406
+      }
+    },
+    {
+      "game_id": 152,
+      "prediction_id": "01m2afh35rx1aphae61bk142ns",
+      "first_same_release": {
+        "prediction_id": "01m1rer8xmr50g75tpq2dp05cp",
+        "probability": 0.660756,
+        "generated_at": "2026-09-05T09:35:18.000000Z",
+        "snapshot_id": 269
+      }
+    },
+    {
+      "game_id": 153,
+      "prediction_id": "01m2afh39kyp4sqekkqmtzek67",
+      "first_same_release": {
+        "prediction_id": "01m1rer9146041cgk76bpt8j9x",
+        "probability": 0.594677,
+        "generated_at": "2026-09-05T09:35:19.000000Z",
+        "snapshot_id": 270
+      }
+    },
+    {
+      "game_id": 154,
+      "prediction_id": "01m2afh3dgh2tvnmy8e5wsa0r1",
+      "first_same_release": {
+        "prediction_id": "01m1rer94cx0yr1dj7mbzm9kkb",
+        "probability": 0.302941,
+        "generated_at": "2026-09-05T09:35:19.000000Z",
+        "snapshot_id": 271
+      }
+    },
+    {
+      "game_id": 155,
+      "prediction_id": "01m2afh3hfx0akkfnmvjavrnbj",
+      "first_same_release": {
+        "prediction_id": "01m1rer97ntgst91bq95mrwbck",
+        "probability": 0.479179,
+        "generated_at": "2026-09-05T09:35:19.000000Z",
+        "snapshot_id": 272
+      }
+    },
+    {
+      "game_id": 156,
+      "prediction_id": "01m2afh3ndjyerg4ytmh72yxs7",
+      "first_same_release": {
+        "prediction_id": "01m1rer9b1te4w6br01q2a99wr",
+        "probability": 0.664482,
+        "generated_at": "2026-09-05T09:35:19.000000Z",
+        "snapshot_id": 273
+      }
+    },
+    {
+      "game_id": 157,
+      "prediction_id": "01m2afh3vek3qzgc6r4a9a9923",
+      "first_same_release": {
+        "prediction_id": "01m1rer9eh6xpvyhh1x5yx8rk8",
+        "probability": 0.686398,
+        "generated_at": "2026-09-05T09:35:19.000000Z",
+        "snapshot_id": 274
+      }
+    },
+    {
+      "game_id": 158,
+      "prediction_id": "01m2afh3zhtf601shda661vkhy",
+      "first_same_release": {
+        "prediction_id": "01m1rer9hvy2krc2t52yw4wacd",
+        "probability": 0.259225,
+        "generated_at": "2026-09-05T09:35:19.000000Z",
+        "snapshot_id": 275
+      }
+    },
+    {
+      "game_id": 159,
+      "prediction_id": "01m2afh4398jpq28rt9npfjbqr",
+      "first_same_release": {
+        "prediction_id": "01m1rer9ne94bzk59rv4sgw78t",
+        "probability": 0.339244,
+        "generated_at": "2026-09-05T09:35:19.000000Z",
+        "snapshot_id": 276
+      }
+    },
+    {
+      "game_id": 160,
+      "prediction_id": "01m2afh475ya891539mabx0wn4",
+      "first_same_release": {
+        "prediction_id": "01m1rer9rqqc4jqx3trqaj09az",
+        "probability": 0.44193,
+        "generated_at": "2026-09-05T09:35:19.000000Z",
+        "snapshot_id": 277
+      }
+    },
+    {
+      "game_id": 161,
+      "prediction_id": "01m2afh4b3hjycapcqnp6wrztk",
+      "first_same_release": {
+        "prediction_id": "01m1rer9w1w1n8mtqwm0pp754z",
+        "probability": 0.79413,
+        "generated_at": "2026-09-05T09:35:19.000000Z",
+        "snapshot_id": 278
+      }
+    },
+    {
+      "game_id": 162,
+      "prediction_id": "01m2afh4f19vd8a9tzpydsfwre",
+      "first_same_release": {
+        "prediction_id": "01m1rer9ztae7ky1r5y8rsv118",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T09:35:20.000000Z",
+        "snapshot_id": 279
+      }
+    },
+    {
+      "game_id": 163,
+      "prediction_id": "01m2afh4k1z78z7zd4z7ef70ss",
+      "first_same_release": {
+        "prediction_id": "01m1rera36074qrzbnk7dyxdp3",
+        "probability": 0.788627,
+        "generated_at": "2026-09-05T09:35:20.000000Z",
+        "snapshot_id": 280
+      }
+    },
+    {
+      "game_id": 164,
+      "prediction_id": "01m2afh4pwf0szrk4sqbdc013a",
+      "first_same_release": {
+        "prediction_id": "01m1rera6dxy15mbvs2bggvxhz",
+        "probability": 0.731059,
+        "generated_at": "2026-09-05T09:35:20.000000Z",
+        "snapshot_id": 281
+      }
+    },
+    {
+      "game_id": 165,
+      "prediction_id": "01m2afh4ts27m7pv34d78jdcge",
+      "first_same_release": {
+        "prediction_id": "01m1rera9rkfkhk7amarc6jyft",
+        "probability": 0.495833,
+        "generated_at": "2026-09-05T09:35:20.000000Z",
+        "snapshot_id": 282
+      }
+    },
+    {
+      "game_id": 166,
+      "prediction_id": "01m2afh4ynq4kbt9a9zdcps2ww",
+      "first_same_release": {
+        "prediction_id": "01m1rerad3dpkjyqtepg1zye02",
+        "probability": 0.165665,
+        "generated_at": "2026-09-05T09:35:20.000000Z",
+        "snapshot_id": 283
+      }
+    },
+    {
+      "game_id": 167,
+      "prediction_id": "01m2afh52gyzy33a6y3736hzgm",
+      "first_same_release": {
+        "prediction_id": "01m1reragexa3p13376gywg5ss",
+        "probability": 0.5,
+        "generated_at": "2026-09-05T09:35:20.000000Z",
+        "snapshot_id": 284
+      }
+    },
+    {
+      "game_id": 169,
+      "prediction_id": "01m2afh59hqprjrtqnzt8y34wf",
+      "first_same_release": {
+        "prediction_id": "01m1reraq74c8pwzszfbnaaxqj",
+        "probability": 0.240489,
+        "generated_at": "2026-09-05T09:35:20.000000Z",
+        "snapshot_id": 286
+      }
+    },
+    {
+      "game_id": 170,
+      "prediction_id": "01m2afh5dabvb663kh2p1918q1",
+      "first_same_release": {
+        "prediction_id": "01m1reratpyd8h3sshx0xcrhyn",
+        "probability": 0.042425,
+        "generated_at": "2026-09-05T09:35:20.000000Z",
+        "snapshot_id": 287
+      }
+    },
+    {
+      "game_id": 171,
+      "prediction_id": "01m2afh5h0nhag5a38cbgh0tm8",
+      "first_same_release": {
+        "prediction_id": "01m1rerazs60mg5d1951hzs7q5",
+        "probability": 0.668188,
+        "generated_at": "2026-09-05T09:35:20.000000Z",
+        "snapshot_id": 288
+      }
+    },
+    {
+      "game_id": 172,
+      "prediction_id": "01m2afh5myrd6tym58rn0x7fm2",
+      "first_same_release": {
+        "prediction_id": "01m1rerb34dmewbrh0sqz1k66m",
+        "probability": 0.809998,
+        "generated_at": "2026-09-05T09:35:21.000000Z",
+        "snapshot_id": 289
+      }
+    },
+    {
+      "game_id": 173,
+      "prediction_id": "01m2afh5rr7tg0gzjtb752h8wc",
+      "first_same_release": {
+        "prediction_id": "01m1rerb6dn06nky5qzekzc5s5",
+        "probability": 0.24974,
+        "generated_at": "2026-09-05T09:35:21.000000Z",
+        "snapshot_id": 290
+      }
+    },
+    {
+      "game_id": 174,
+      "prediction_id": "01m2afh5wwjty4yb9424vhm7yv",
+      "first_same_release": {
+        "prediction_id": "01m1rerb9n553sf1nsd0qkkfj9",
+        "probability": 0.697059,
+        "generated_at": "2026-09-05T09:35:21.000000Z",
+        "snapshot_id": 291
+      }
+    },
+    {
+      "game_id": 175,
+      "prediction_id": "01m2afh60v6fyc2599qgepqt00",
+      "first_same_release": {
+        "prediction_id": "01m1rerbd073f68nx8kpczbbyq",
+        "probability": 0.58257,
+        "generated_at": "2026-09-05T09:35:21.000000Z",
+        "snapshot_id": 292
+      }
+    },
+    {
+      "game_id": 176,
+      "prediction_id": "01m2afh64nenrb1012z749bct2",
+      "first_same_release": {
+        "prediction_id": "01m1rerbg6ce8cnw34k5gpjkrz",
+        "probability": 0.982014,
+        "generated_at": "2026-09-05T09:35:21.000000Z",
+        "snapshot_id": 293
+      }
+    },
+    {
+      "game_id": 106,
+      "prediction_id": "01m2afh68fknr14cnptqabyj94",
+      "first_same_release": {
+        "prediction_id": "01m1rer3zwmcd9r009dvf11er9",
+        "probability": 0.529134,
+        "generated_at": "2026-09-05T09:35:13.000000Z",
+        "snapshot_id": 223
+      }
+    },
+    {
+      "game_id": 177,
+      "prediction_id": "01m2afh6ccg26mpn58ntvcdnmc",
+      "first_same_release": {
+        "prediction_id": "01m1rerbkewb7c3bpystht5dty",
+        "probability": 0.385406,
+        "generated_at": "2026-09-05T09:35:21.000000Z",
+        "snapshot_id": 294
+      }
+    },
+    {
+      "game_id": 178,
+      "prediction_id": "01m2afh6g8s0rgjj1kmyf41d66",
+      "first_same_release": {
+        "prediction_id": "01m1rerbpv2q0frgyy7dwka6rf",
+        "probability": 0.63026,
+        "generated_at": "2026-09-05T09:35:21.000000Z",
+        "snapshot_id": 295
+      }
+    },
+    {
+      "game_id": 179,
+      "prediction_id": "01m2afh6m85terqth1b74phgec",
+      "first_same_release": {
+        "prediction_id": "01m1rerbt3ty44xbrpp608a88q",
+        "probability": 0.096797,
+        "generated_at": "2026-09-05T09:35:21.000000Z",
+        "snapshot_id": 296
+      }
+    },
+    {
+      "game_id": 180,
+      "prediction_id": "01m2afh6rbzhfctm9v084pexrx",
+      "first_same_release": {
+        "prediction_id": "01m1rerbxes40crtcr0ty8wj8g",
+        "probability": 0.381465,
+        "generated_at": "2026-09-05T09:35:21.000000Z",
+        "snapshot_id": 297
+      }
+    },
+    {
+      "game_id": 181,
+      "prediction_id": "01m2afh6w5s8bpt4vqz5xhj7cz",
+      "first_same_release": {
+        "prediction_id": "01m1rerc0qcq87yrms6p4csxz7",
+        "probability": 0.94947,
+        "generated_at": "2026-09-05T09:35:22.000000Z",
+        "snapshot_id": 298
+      }
+    },
+    {
+      "game_id": 182,
+      "prediction_id": "01m2afh700z6355s8zk4w0rzfh",
+      "first_same_release": {
+        "prediction_id": "01m1rerc3x4gjphp111s56erys",
+        "probability": 0.55807,
+        "generated_at": "2026-09-05T09:35:22.000000Z",
+        "snapshot_id": 299
+      }
+    },
+    {
+      "game_id": 183,
+      "prediction_id": "01m2afh73x5cb7cga2deed69jw",
+      "first_same_release": {
+        "prediction_id": "01m1rerc79y5z9g4z8r13sp9nz",
+        "probability": 0.265677,
+        "generated_at": "2026-09-05T09:35:22.000000Z",
+        "snapshot_id": 300
+      }
+    },
+    {
+      "game_id": 184,
+      "prediction_id": "01m2afh77qdprw27d2h46f2vga",
+      "first_same_release": {
+        "prediction_id": "01m1rercajza0bjjrkt0085t4e",
+        "probability": 0.894101,
+        "generated_at": "2026-09-05T09:35:22.000000Z",
+        "snapshot_id": 301
+      }
+    },
+    {
+      "game_id": 185,
+      "prediction_id": "01m2afh7bhrp7kzna6h6vws509",
+      "first_same_release": {
+        "prediction_id": "01m1rercdtsbd5adqnman3j4ve",
+        "probability": 0.724455,
+        "generated_at": "2026-09-05T09:35:22.000000Z",
+        "snapshot_id": 302
+      }
+    },
+    {
+      "game_id": 332,
+      "prediction_id": "01m2afhs3sc914q0et13j4vn6g",
+      "first_same_release": {
+        "prediction_id": "01m1rervq2djtr4fhfbnbwa49h",
+        "probability": 0.219828,
+        "generated_at": "2026-09-05T09:35:38.000000Z",
+        "snapshot_id": 449
+      }
+    },
+    {
+      "game_id": 333,
+      "prediction_id": "01m2afhs7hhjmerq85kn85d9hz",
+      "first_same_release": {
+        "prediction_id": "01m1rervtc50zep13tc7t0jcyy",
+        "probability": 0.130108,
+        "generated_at": "2026-09-05T09:35:38.000000Z",
+        "snapshot_id": 450
+      }
+    },
+    {
+      "game_id": 334,
+      "prediction_id": "01m2afhsbap3rcr904dzk0tq5d",
+      "first_same_release": {
+        "prediction_id": "01m1rervxnshvnrkyc098s0s1v",
+        "probability": 0.256038,
+        "generated_at": "2026-09-05T09:35:38.000000Z",
+        "snapshot_id": 451
+      }
+    },
+    {
+      "game_id": 335,
+      "prediction_id": "01m2afhsfghnqwm3efhp3gak4e",
+      "first_same_release": {
+        "prediction_id": "01m1rerw0vee4r139pmn9qdtc9",
+        "probability": 0.791391,
+        "generated_at": "2026-09-05T09:35:38.000000Z",
+        "snapshot_id": 452
+      }
+    },
+    {
+      "game_id": 336,
+      "prediction_id": "01m2afhskdjj9v1k25zxxnck18",
+      "first_same_release": {
+        "prediction_id": "01m1rerw427abd4bfg3rtnk3p2",
+        "probability": 0.231475,
+        "generated_at": "2026-09-05T09:35:38.000000Z",
+        "snapshot_id": 453
+      }
+    },
+    {
+      "game_id": 337,
+      "prediction_id": "01m2afhsq6vd29dc4q2v8dw3y1",
+      "first_same_release": {
+        "prediction_id": "01m1rerw789jrdpvw0h2b5xfwd",
+        "probability": 0.768525,
+        "generated_at": "2026-09-05T09:35:38.000000Z",
+        "snapshot_id": 454
+      }
+    },
+    {
+      "game_id": 338,
+      "prediction_id": "01m2afhstzzw3h3grrwppjbgpk",
+      "first_same_release": {
+        "prediction_id": "01m1rerwahy998zz1t1q4tznnf",
+        "probability": 0.172692,
+        "generated_at": "2026-09-05T09:35:38.000000Z",
+        "snapshot_id": 455
+      }
+    },
+    {
+      "game_id": 339,
+      "prediction_id": "01m2afhsyva0qgecdkz6z33epm",
+      "first_same_release": {
+        "prediction_id": "01m1rerwdnfftpp5w05ppf7194",
+        "probability": 0.897216,
+        "generated_at": "2026-09-05T09:35:38.000000Z",
+        "snapshot_id": 456
+      }
+    },
+    {
+      "game_id": 340,
+      "prediction_id": "01m2afht2qhr17a65xm1jf80wt",
+      "first_same_release": {
+        "prediction_id": "01m1rerwgx8vzx86eztak3nw68",
+        "probability": 0.689974,
+        "generated_at": "2026-09-05T09:35:39.000000Z",
+        "snapshot_id": 457
+      }
+    },
+    {
+      "game_id": 341,
+      "prediction_id": "01m2afht6t6qpnmzbz12vf3vhx",
+      "first_same_release": {
+        "prediction_id": "01m1rerwm6bmtyg1gjzv33b58f",
+        "probability": 0.724455,
+        "generated_at": "2026-09-05T09:35:39.000000Z",
+        "snapshot_id": 458
+      }
+    },
+    {
+      "game_id": 342,
+      "prediction_id": "01m2afhtb91n2yszcmxpfzv8y7",
+      "first_same_release": {
+        "prediction_id": "01m1rerwqe8y1ecn879ppbtycz",
+        "probability": 0.864127,
+        "generated_at": "2026-09-05T09:35:39.000000Z",
+        "snapshot_id": 459
+      }
+    },
+    {
+      "game_id": 343,
+      "prediction_id": "01m2afhtfbmah6ezbnswc22f3q",
+      "first_same_release": {
+        "prediction_id": "01m1rerwtr71p5r8vj24w0g165",
+        "probability": 0.894101,
+        "generated_at": "2026-09-05T09:35:39.000000Z",
+        "snapshot_id": 460
+      }
+    },
+    {
+      "game_id": 344,
+      "prediction_id": "01m2afhtkc88qz67vc2d6tchdd",
+      "first_same_release": {
+        "prediction_id": "01m1rerwy5qg638jh099tqwtn6",
+        "probability": 0.707512,
+        "generated_at": "2026-09-05T09:35:39.000000Z",
+        "snapshot_id": 461
+      }
+    },
+    {
+      "game_id": 345,
+      "prediction_id": "01m2afhtr8kwn7vs0y0x004h1z",
+      "first_same_release": {
+        "prediction_id": "01m1rerx191a4swqnpmezv5mde",
+        "probability": 0.401312,
+        "generated_at": "2026-09-05T09:35:39.000000Z",
+        "snapshot_id": 462
+      }
+    },
+    {
+      "game_id": 346,
+      "prediction_id": "01m2afhtwksvxhf9n6nmnz342x",
+      "first_same_release": {
+        "prediction_id": "01m1rerx4hsq0dxhe0kccr0zh5",
+        "probability": 0.335518,
+        "generated_at": "2026-09-05T09:35:39.000000Z",
+        "snapshot_id": 463
+      }
+    },
+    {
+      "game_id": 347,
+      "prediction_id": "01m2afhv0nkfqyrh737hy63c1z",
+      "first_same_release": {
+        "prediction_id": "01m1rerx7s0ezk8nyxtf1kn7z1",
+        "probability": 0.759511,
+        "generated_at": "2026-09-05T09:35:39.000000Z",
+        "snapshot_id": 464
+      }
+    },
+    {
+      "game_id": 348,
+      "prediction_id": "01m2afhv4etgkjkr5y2gn3g5wz",
+      "first_same_release": {
+        "prediction_id": "01m1rerxb0rvqkjstyry02ax89",
+        "probability": 0.124553,
+        "generated_at": "2026-09-05T09:35:39.000000Z",
+        "snapshot_id": 465
+      }
+    },
+    {
+      "game_id": 349,
+      "prediction_id": "01m2afhv8922h7p6r8zy5x09g1",
+      "first_same_release": {
+        "prediction_id": "01m1rerxee6ga0df23c8gsebe0",
+        "probability": 0.843345,
+        "generated_at": "2026-09-05T09:35:39.000000Z",
+        "snapshot_id": 466
+      }
+    },
+    {
+      "game_id": 350,
+      "prediction_id": "01m2afhvc3y40jac4a4mhnwjek",
+      "first_same_release": {
+        "prediction_id": "01m1rerxj0mdnn7va5peb3ttyc",
+        "probability": 0.894101,
+        "generated_at": "2026-09-05T09:35:40.000000Z",
+        "snapshot_id": 467
+      }
+    },
+    {
+      "game_id": 351,
+      "prediction_id": "01m2afhvfz9ywqrnh3n19kjxjq",
+      "first_same_release": {
+        "prediction_id": "01m1rerxn661gvekq6z68axbgw",
+        "probability": 0.243546,
+        "generated_at": "2026-09-05T09:35:40.000000Z",
+        "snapshot_id": 468
+      }
+    },
+    {
+      "game_id": 352,
+      "prediction_id": "01m2afhvkr5qbdb6xwfz3vs2x1",
+      "first_same_release": {
+        "prediction_id": "01m1rerxretprr125dd660d1gv",
+        "probability": 0.466716,
+        "generated_at": "2026-09-05T09:35:40.000000Z",
+        "snapshot_id": 469
+      }
+    },
+    {
+      "game_id": 353,
+      "prediction_id": "01m2afhvqjh2mawcaz6apczz8p",
+      "first_same_release": {
+        "prediction_id": "01m1rerxvpfm2dvxzg2sbgr72n",
+        "probability": 0.105899,
+        "generated_at": "2026-09-05T09:35:40.000000Z",
+        "snapshot_id": 470
+      }
+    },
+    {
+      "game_id": 354,
+      "prediction_id": "01m2afhvvfmt2hy1crn5h94vdb",
+      "first_same_release": {
+        "prediction_id": "01m1rerxywbs73w0yfm4zh54c5",
+        "probability": 0.892513,
+        "generated_at": "2026-09-05T09:35:40.000000Z",
+        "snapshot_id": 471
+      }
+    },
+    {
+      "game_id": 355,
+      "prediction_id": "01m2afhvz93nbyptbkv4rczcp1",
+      "first_same_release": {
+        "prediction_id": "01m1rery204vwhad35jbwfc41s",
+        "probability": 0.45843,
+        "generated_at": "2026-09-05T09:35:40.000000Z",
+        "snapshot_id": 472
+      }
+    },
+    {
+      "game_id": 357,
+      "prediction_id": "01m2afhw6yk1xrtrj8zm83cp8x",
+      "first_same_release": {
+        "prediction_id": "01m1rery8j5tkaxwwk58wa0xz7",
+        "probability": 0.24974,
+        "generated_at": "2026-09-05T09:35:40.000000Z",
+        "snapshot_id": 474
+      }
+    },
+    {
+      "game_id": 358,
+      "prediction_id": "01m2afhwas6s6tgcx6b45krrng",
+      "first_same_release": {
+        "prediction_id": "01m1rerybtt0teqt5s78dh8kv3",
+        "probability": 0.737562,
+        "generated_at": "2026-09-05T09:35:40.000000Z",
+        "snapshot_id": 475
+      }
+    },
+    {
+      "game_id": 359,
+      "prediction_id": "01m2afhweg05wyakjqt11a11p1",
+      "first_same_release": {
+        "prediction_id": "01m1reryf2f1zsagwqpvqjr2rx",
+        "probability": 0.707512,
+        "generated_at": "2026-09-05T09:35:40.000000Z",
+        "snapshot_id": 476
+      }
+    },
+    {
+      "game_id": 360,
+      "prediction_id": "01m2afhwj6etgby9xvwws77fxs",
+      "first_same_release": {
+        "prediction_id": "01m1reryjczs0pjm34w9zmvxyc",
+        "probability": 0.686398,
+        "generated_at": "2026-09-05T09:35:41.000000Z",
+        "snapshot_id": 477
+      }
+    },
+    {
+      "game_id": 361,
+      "prediction_id": "01m2afhwp33aq7xp60h84g7vx5",
+      "first_same_release": {
+        "prediction_id": "01m1rerynmcyqjrw5d967fdv84",
+        "probability": 0.405323,
+        "generated_at": "2026-09-05T09:35:41.000000Z",
+        "snapshot_id": 478
+      }
+    },
+    {
+      "game_id": 362,
+      "prediction_id": "01m2afhwsw938maqmhm3xfwamn",
+      "first_same_release": {
+        "prediction_id": "01m1reryrtk15a3d6gekqh498k",
+        "probability": 0.122747,
+        "generated_at": "2026-09-05T09:35:41.000000Z",
+        "snapshot_id": 479
+      }
+    },
+    {
+      "game_id": 364,
+      "prediction_id": "01m2afhx1xy5abzke17s2z41vq",
+      "first_same_release": {
+        "prediction_id": "01m1reryzk7a77gpx8gdrjs8gb",
+        "probability": 0.91425,
+        "generated_at": "2026-09-05T09:35:41.000000Z",
+        "snapshot_id": 481
+      }
+    },
+    {
+      "game_id": 365,
+      "prediction_id": "01m2afhx5vqcm67q5rvy0mmb83",
+      "first_same_release": {
+        "prediction_id": "01m1rerz2qrk90ebpp9jze1yms",
+        "probability": 0.946174,
+        "generated_at": "2026-09-05T09:35:41.000000Z",
+        "snapshot_id": 482
+      }
+    },
+    {
+      "game_id": 366,
+      "prediction_id": "01m2afhx9pbptff50qhwc7eeyh",
+      "first_same_release": {
+        "prediction_id": "01m1rerz5wgdwve5w9e3db6gd2",
+        "probability": 0.834335,
+        "generated_at": "2026-09-05T09:35:41.000000Z",
+        "snapshot_id": 483
+      }
+    },
+    {
+      "game_id": 367,
+      "prediction_id": "01m2afhxdehaxph0cq47wr7tbh",
+      "first_same_release": {
+        "prediction_id": "01m1rerz92gsw62ehqqab4v6hh",
+        "probability": 0.268941,
+        "generated_at": "2026-09-05T09:35:41.000000Z",
+        "snapshot_id": 484
+      }
+    },
+    {
+      "game_id": 368,
+      "prediction_id": "01m2afhxh607fsx4ewkxs4b818",
+      "first_same_release": {
+        "prediction_id": "01m1rerzcar0g781ex8zp3zc9z",
+        "probability": 0.409347,
+        "generated_at": "2026-09-05T09:35:41.000000Z",
+        "snapshot_id": 485
+      }
+    },
+    {
+      "game_id": 369,
+      "prediction_id": "01m2afhxn1e7ndy4wqz49x9ehh",
+      "first_same_release": {
+        "prediction_id": "01m1rerzffczztz49eyh1105ck",
+        "probability": 0.389361,
+        "generated_at": "2026-09-05T09:35:42.000000Z",
+        "snapshot_id": 486
+      }
+    },
+    {
+      "game_id": 370,
+      "prediction_id": "01m2afhxrwkf6mdcstpnt4fwfz",
+      "first_same_release": {
+        "prediction_id": "01m1rerzjsjf6288gda4pk69zn",
+        "probability": 0.156655,
+        "generated_at": "2026-09-05T09:35:42.000000Z",
+        "snapshot_id": 487
+      }
+    },
+    {
+      "game_id": 371,
+      "prediction_id": "01m2afhxwp9djp7864yef0k31e",
+      "first_same_release": {
+        "prediction_id": "01m1rerzpanqvh0653190s4nr7",
+        "probability": 0.740775,
+        "generated_at": "2026-09-05T09:35:42.000000Z",
+        "snapshot_id": 488
+      }
+    },
+    {
+      "game_id": 372,
+      "prediction_id": "01m2afhy0gwmjp7af3cv5mns69",
+      "first_same_release": {
+        "prediction_id": "01m1rerzsn1necns0k45dz3kht",
+        "probability": 0.437823,
+        "generated_at": "2026-09-05T09:35:42.000000Z",
+        "snapshot_id": 489
+      }
+    },
+    {
+      "game_id": 378,
+      "prediction_id": "01m2afhydedzzg9k9z5xvhv4wt",
+      "first_same_release": {
+        "prediction_id": "01m1res0d4je2gjaf9be417hdb",
+        "probability": 0.903203,
+        "generated_at": "2026-09-05T09:35:42.000000Z",
+        "snapshot_id": 495
+      }
+    },
+    {
+      "game_id": 379,
+      "prediction_id": "01m2afhyh93vj7xww6mrbrhmex",
+      "first_same_release": {
+        "prediction_id": "01m1res0gd2gefb3aq0rp6tdwb",
+        "probability": 0.475021,
+        "generated_at": "2026-09-05T09:35:43.000000Z",
+        "snapshot_id": 496
+      }
+    },
+    {
+      "game_id": 380,
+      "prediction_id": "01m2afhyn2czbwfj2vatbqyf20",
+      "first_same_release": {
+        "prediction_id": "01m1res0kn9s6zkekmg77xptm5",
+        "probability": 0.671873,
+        "generated_at": "2026-09-05T09:35:43.000000Z",
+        "snapshot_id": 497
+      }
+    },
+    {
+      "game_id": 381,
+      "prediction_id": "01m2afhys03321gs9ybq63yb1t",
+      "first_same_release": {
+        "prediction_id": "01m1res0pwefjry9ktg6ejwtxw",
+        "probability": 0.292488,
+        "generated_at": "2026-09-05T09:35:43.000000Z",
+        "snapshot_id": 498
+      }
+    },
+    {
+      "game_id": 382,
+      "prediction_id": "01m2afhywxzgdj85g6jhkh9hhm",
+      "first_same_release": {
+        "prediction_id": "01m1res0t13yy4rpw3sm8pa9rj",
+        "probability": 0.875447,
+        "generated_at": "2026-09-05T09:35:43.000000Z",
+        "snapshot_id": 499
+      }
+    },
+    {
+      "game_id": 383,
+      "prediction_id": "01m2afhz0pvr901hwgjbf6830v",
+      "first_same_release": {
+        "prediction_id": "01m1res0xhg0ye608ddzg63v82",
+        "probability": 0.397315,
+        "generated_at": "2026-09-05T09:35:43.000000Z",
+        "snapshot_id": 500
+      }
+    },
+    {
+      "game_id": 384,
+      "prediction_id": "01m2afhz4j79a0adr5jsw0fvge",
+      "first_same_release": {
+        "prediction_id": "01m1res10rc164rzmbd6z4tggz",
+        "probability": 0.34299,
+        "generated_at": "2026-09-05T09:35:43.000000Z",
+        "snapshot_id": 501
+      }
+    },
+    {
+      "game_id": 385,
+      "prediction_id": "01m2afhz8apq8m4rtknz2886rz",
+      "first_same_release": {
+        "prediction_id": "01m1res141gfndjd0r8vwesk0m",
+        "probability": 0.578512,
+        "generated_at": "2026-09-05T09:35:43.000000Z",
+        "snapshot_id": 502
+      }
+    },
+    {
+      "game_id": 386,
+      "prediction_id": "01m2afhzc50axba8fej3v2xcvv",
+      "first_same_release": {
+        "prediction_id": "01m1res179h9act67xcs4e2k6n",
+        "probability": 0.697059,
+        "generated_at": "2026-09-05T09:35:43.000000Z",
+        "snapshot_id": 503
+      }
+    },
+    {
+      "game_id": 387,
+      "prediction_id": "01m2afhzfyhfhjge29f1e0g365",
+      "first_same_release": {
+        "prediction_id": "01m1res1aj34cf8nbzgn7vm9bs",
+        "probability": 0.124553,
+        "generated_at": "2026-09-05T09:35:43.000000Z",
+        "snapshot_id": 504
+      }
+    },
+    {
+      "game_id": 388,
+      "prediction_id": "01m2afhzkr9660xeyga3ns4f7r",
+      "first_same_release": {
+        "prediction_id": "01m1res1dtpb7pnt931jzn3hwt",
+        "probability": 0.79413,
+        "generated_at": "2026-09-05T09:35:44.000000Z",
+        "snapshot_id": 505
+      }
+    },
+    {
+      "game_id": 389,
+      "prediction_id": "01m2afhzqh7xqm7mavqptyspt5",
+      "first_same_release": {
+        "prediction_id": "01m1res1ha0sw1vv70bn0x1mhs",
+        "probability": 0.529134,
+        "generated_at": "2026-09-05T09:35:44.000000Z",
+        "snapshot_id": 506
+      }
+    },
+    {
+      "game_id": 390,
+      "prediction_id": "01m2afhzvrxngzbnb8mzyd9aft",
+      "first_same_release": {
+        "prediction_id": "01m1res1mfeen93hwq49x0497x",
+        "probability": 0.454295,
+        "generated_at": "2026-09-05T09:35:44.000000Z",
+        "snapshot_id": 507
+      }
+    },
+    {
+      "game_id": 392,
+      "prediction_id": "01m2afj01gfjzf5y4hym6fw17z",
+      "first_same_release": {
+        "prediction_id": "01m1res1v00k74j9z01v23y2fd",
+        "probability": 0.901736,
+        "generated_at": "2026-09-05T09:35:44.000000Z",
+        "snapshot_id": 509
+      }
+    },
+    {
+      "game_id": 393,
+      "prediction_id": "01m2afj05bv314f79b61askzf2",
+      "first_same_release": {
+        "prediction_id": "01m1res1y5pvgn7xfbrpvxfzq8",
+        "probability": 0.820047,
+        "generated_at": "2026-09-05T09:35:44.000000Z",
+        "snapshot_id": 510
+      }
+    },
+    {
+      "game_id": 394,
+      "prediction_id": "01m2afj096jyva1qavs2ynf4yr",
+      "first_same_release": {
+        "prediction_id": "01m1res21ds5hxkefp96x6t4b5",
+        "probability": 0.851953,
+        "generated_at": "2026-09-05T09:35:44.000000Z",
+        "snapshot_id": 511
+      }
+    },
+    {
+      "game_id": 395,
+      "prediction_id": "01m2afj0d6mb7ntjbxyht0w7mw",
+      "first_same_release": {
+        "prediction_id": "01m1res24mhj5zncm8k18mwsf5",
+        "probability": 0.700567,
+        "generated_at": "2026-09-05T09:35:44.000000Z",
+        "snapshot_id": 512
+      }
+    },
+    {
+      "game_id": 396,
+      "prediction_id": "01m2afj0h4xd69x0xtxc7vhdfv",
+      "first_same_release": {
+        "prediction_id": "01m1res27x7fs0rgzxsy5rqh7r",
+        "probability": 0.268941,
+        "generated_at": "2026-09-05T09:35:44.000000Z",
+        "snapshot_id": 513
+      }
+    },
+    {
+      "game_id": 398,
+      "prediction_id": "01m2afj0pxch64dzbsdw2qnz3s",
+      "first_same_release": {
+        "prediction_id": "01m1res2ed7r1s1b2v06tj9g0y",
+        "probability": 0.675536,
+        "generated_at": "2026-09-05T09:35:45.000000Z",
+        "snapshot_id": 515
+      }
+    },
+    {
+      "game_id": 356,
+      "prediction_id": "01m2d1y0enc6necnnqp91ah518",
+      "first_same_release": {
+        "prediction_id": "01m1rery573spqryfra8w0ccak",
+        "probability": 0.796841,
+        "generated_at": "2026-09-05T09:35:40.000000Z",
+        "snapshot_id": 473
+      }
+    },
+    {
+      "game_id": 363,
+      "prediction_id": "01m2d1y0ztcbpxdy376c7648ey",
+      "first_same_release": {
+        "prediction_id": "01m1reryw9x5mvkvg1b2hmka7m",
+        "probability": 0.175086,
+        "generated_at": "2026-09-05T09:35:41.000000Z",
+        "snapshot_id": 480
+      }
+    },
+    {
+      "game_id": 186,
+      "prediction_id": "01m2qbgrvkgxwj4tw2avs7g5x3",
+      "first_same_release": {
+        "prediction_id": "01m1rerch3fdggzfbartfe5smd",
+        "probability": 0.887621,
+        "generated_at": "2026-09-05T09:35:22.000000Z",
+        "snapshot_id": 303
+      }
+    },
+    {
+      "game_id": 187,
+      "prediction_id": "01m2sxxgdvbh5h6137fq8qpqwd",
+      "first_same_release": {
+        "prediction_id": "01m1rercm8ct80ngzxzk0y97j3",
+        "probability": 0.324464,
+        "generated_at": "2026-09-05T09:35:22.000000Z",
+        "snapshot_id": 304
+      }
+    },
+    {
+      "game_id": 188,
+      "prediction_id": "01m2sxxgnv36dqpx5rz7gg3ka4",
+      "first_same_release": {
+        "prediction_id": "01m1rercqhg4cxgtpathys2hv1",
+        "probability": 0.895669,
+        "generated_at": "2026-09-05T09:35:22.000000Z",
+        "snapshot_id": 305
+      }
+    },
+    {
+      "game_id": 189,
+      "prediction_id": "01m2vpm4vt9894c8w913r24ev8",
+      "first_same_release": {
+        "prediction_id": "01m2vp8j9kf7q76ghv0yk4aftv",
+        "probability": 0.841131,
+        "generated_at": "2026-09-19T01:59:57.000000Z",
+        "snapshot_id": 6693
+      }
+    },
+    {
+      "game_id": 190,
+      "prediction_id": "01m2x23zkpbmpyk5prx37kw16t",
+      "first_same_release": {
+        "prediction_id": "01m2vp8jgbq9sswetf8zfmc3yh",
+        "probability": 0.570363,
+        "generated_at": "2026-09-19T01:59:58.000000Z",
+        "snapshot_id": 6694
+      }
+    },
+    {
+      "game_id": 191,
+      "prediction_id": "01m2x5hd697nbmj29t9r9kha6w",
+      "first_same_release": {
+        "prediction_id": "01m2vp8jqrtxqthpr64nmq15sk",
+        "probability": 0.013834,
+        "generated_at": "2026-09-19T01:59:58.000000Z",
+        "snapshot_id": 6695
+      }
+    },
+    {
+      "game_id": 192,
+      "prediction_id": "01m2x5hdd94688qsdjpeapqdpv",
+      "first_same_release": {
+        "prediction_id": "01m2vp8jyn4yr188v6frsgb1m0",
+        "probability": 0.9116,
+        "generated_at": "2026-09-19T01:59:58.000000Z",
+        "snapshot_id": 6696
+      }
+    },
+    {
+      "game_id": 193,
+      "prediction_id": "01m2x5hdmtsnmhmhjtch3ye122",
+      "first_same_release": {
+        "prediction_id": "01m2vp8k5p9vp4dbkmw5gk4ktf",
+        "probability": 0.972077,
+        "generated_at": "2026-09-19T01:59:58.000000Z",
+        "snapshot_id": 6697
+      }
+    },
+    {
+      "game_id": 194,
+      "prediction_id": "01m2x5hdvmvafy74pxsrwnh063",
+      "first_same_release": {
+        "prediction_id": "01m2vp8kcapcgj6ygw9cf8hycb",
+        "probability": 0.358166,
+        "generated_at": "2026-09-19T01:59:59.000000Z",
+        "snapshot_id": 6698
+      }
+    },
+    {
+      "game_id": 195,
+      "prediction_id": "01m2x5he2rn0mmg224p4v3bqab",
+      "first_same_release": {
+        "prediction_id": "01m2vp8kk1m1v84hsqegy368b0",
+        "probability": 0.512497,
+        "generated_at": "2026-09-19T01:59:59.000000Z",
+        "snapshot_id": 6699
+      }
+    },
+    {
+      "game_id": 196,
+      "prediction_id": "01m2x5hea6zwt7wpm900p3d9pn",
+      "first_same_release": {
+        "prediction_id": "01m2vp8kt2nng6n2k379brbpz7",
+        "probability": 0.504167,
+        "generated_at": "2026-09-19T01:59:59.000000Z",
+        "snapshot_id": 6700
+      }
+    },
+    {
+      "game_id": 197,
+      "prediction_id": "01m2x5hehk4ab5yqyrdykyg8an",
+      "first_same_release": {
+        "prediction_id": "01m2vp8m0v7fqjrrq2xchvgkk7",
+        "probability": 0.925302,
+        "generated_at": "2026-09-19T01:59:59.000000Z",
+        "snapshot_id": 6701
+      }
+    },
+    {
+      "game_id": 198,
+      "prediction_id": "01m2x5hes2hdt2yer0bjv7t729",
+      "first_same_release": {
+        "prediction_id": "01m2vp8m80p7f0sr8twzy1mg3n",
+        "probability": 0.999743,
+        "generated_at": "2026-09-19T01:59:59.000000Z",
+        "snapshot_id": 6702
+      }
+    },
+    {
+      "game_id": 199,
+      "prediction_id": "01m2x5hf0eyhrz6tm9x1f4wy58",
+      "first_same_release": {
+        "prediction_id": "01m2vp8mf39qbsz1vbdjabr610",
+        "probability": 0.994329,
+        "generated_at": "2026-09-19T02:00:00.000000Z",
+        "snapshot_id": 6703
+      }
+    },
+    {
+      "game_id": 200,
+      "prediction_id": "01m2x5hf7kf1arrthq4fzswwt9",
+      "first_same_release": {
+        "prediction_id": "01m2vp8mnpdh623n240cxkh9fq",
+        "probability": 0.228524,
+        "generated_at": "2026-09-19T02:00:00.000000Z",
+        "snapshot_id": 6704
+      }
+    },
+    {
+      "game_id": 201,
+      "prediction_id": "01m2x5hfexjqsc5fchv3g8nvf1",
+      "first_same_release": {
+        "prediction_id": "01m2vp8mwk0qgq7rmt3wa8w5a4",
+        "probability": 0.969724,
+        "generated_at": "2026-09-19T02:00:00.000000Z",
+        "snapshot_id": 6705
+      }
+    },
+    {
+      "game_id": 203,
+      "prediction_id": "01m2x8stk492agekf1knd9snef",
+      "first_same_release": {
+        "prediction_id": "01m2x8stk492agekf1knd9snef",
+        "probability": 0.717751,
+        "generated_at": "2026-09-19T16:43:12.000000Z",
+        "snapshot_id": 7191
+      }
+    },
+    {
+      "game_id": 204,
+      "prediction_id": "01m2x8sty3v978t8hexfffd8nj",
+      "first_same_release": {
+        "prediction_id": "01m2x8sty3v978t8hexfffd8nj",
+        "probability": 0.529134,
+        "generated_at": "2026-09-19T16:43:12.000000Z",
+        "snapshot_id": 7192
+      }
+    },
+    {
+      "game_id": 205,
+      "prediction_id": "01m2xard9jdrxqzj27xw4dp4nd",
+      "first_same_release": {
+        "prediction_id": "01m2x8sv8v8brj0h6s7gxj3e34",
+        "probability": 0.46257,
+        "generated_at": "2026-09-19T16:43:12.000000Z",
+        "snapshot_id": 7193
+      }
+    },
+    {
+      "game_id": 206,
+      "prediction_id": "01m2xardmt2xmaj6ft7ev4ya0p",
+      "first_same_release": {
+        "prediction_id": "01m2x8svmmmyscjwtbegzvs8kp",
+        "probability": 0.626368,
+        "generated_at": "2026-09-19T16:43:13.000000Z",
+        "snapshot_id": 7194
+      }
+    },
+    {
+      "game_id": 207,
+      "prediction_id": "01m2xf3pt29h12a55a1k09eq1p",
+      "first_same_release": {
+        "prediction_id": "01m2xf3pt29h12a55a1k09eq1p",
+        "probability": 0.747124,
+        "generated_at": "2026-09-19T18:33:27.000000Z",
+        "snapshot_id": 7330
+      }
+    },
+    {
+      "game_id": 209,
+      "prediction_id": "01m2xh7qnft04q7fwx2me3pcaq",
+      "first_same_release": {
+        "prediction_id": "01m2xf3qqp3z4ejxmgfw9jcrma",
+        "probability": 0.96718,
+        "generated_at": "2026-09-19T18:33:28.000000Z",
+        "snapshot_id": 7332
+      }
+    },
+    {
+      "game_id": 210,
+      "prediction_id": "01m2xh7r5dyebn3y5d36baxdv4",
+      "first_same_release": {
+        "prediction_id": "01m2xf3r65wdff9f72s3rhj21r",
+        "probability": 0.96873,
+        "generated_at": "2026-09-19T18:33:28.000000Z",
+        "snapshot_id": 7333
+      }
+    },
+    {
+      "game_id": 211,
+      "prediction_id": "01m2xh7rnd6pkbvsfk0yj3aeyq",
+      "first_same_release": {
+        "prediction_id": "01m2xf3rmvjzt4gws3zma431jw",
+        "probability": 0.980481,
+        "generated_at": "2026-09-19T18:33:29.000000Z",
+        "snapshot_id": 7334
+      }
+    },
+    {
+      "game_id": 212,
+      "prediction_id": "01m2xh7s61gy8pbkzvkkd1ff4a",
+      "first_same_release": {
+        "prediction_id": "01m2xf3s3nrf27km4d9gm0xqwf",
+        "probability": 0.512497,
+        "generated_at": "2026-09-19T18:33:29.000000Z",
+        "snapshot_id": 7335
+      }
+    },
+    {
+      "game_id": 213,
+      "prediction_id": "01m2xh7spbkwh0vs9q43n9d2zw",
+      "first_same_release": {
+        "prediction_id": "01m2xf3sj6y2fpqrga4q1n0430",
+        "probability": 0.54157,
+        "generated_at": "2026-09-19T18:33:30.000000Z",
+        "snapshot_id": 7336
+      }
+    },
+    {
+      "game_id": 214,
+      "prediction_id": "01m2xh7t59tyqmnvgkby4sdx80",
+      "first_same_release": {
+        "prediction_id": "01m2xf3t0rmg2n0veqq69yd5th",
+        "probability": 0.99394,
+        "generated_at": "2026-09-19T18:33:30.000000Z",
+        "snapshot_id": 7337
+      }
+    },
+    {
+      "game_id": 215,
+      "prediction_id": "01m2xh7tmbzzvhe2sm4m86c4ws",
+      "first_same_release": {
+        "prediction_id": "01m2xf3th57r1fcf0dxm7bejdr",
+        "probability": 0.021527,
+        "generated_at": "2026-09-19T18:33:31.000000Z",
+        "snapshot_id": 7338
+      }
+    },
+    {
+      "game_id": 216,
+      "prediction_id": "01m2xh7v2qebk9a7yr341989zx",
+      "first_same_release": {
+        "prediction_id": "01m2xf3tzdqwqyx4spkfckbs6g",
+        "probability": 0.495833,
+        "generated_at": "2026-09-19T18:33:31.000000Z",
+        "snapshot_id": 7339
+      }
+    },
+    {
+      "game_id": 217,
+      "prediction_id": "01m2xh7vg9g9wcxwxhaz90rycp",
+      "first_same_release": {
+        "prediction_id": "01m2xf3vcqmrjmjja6bfgmxzdc",
+        "probability": 0.36974,
+        "generated_at": "2026-09-19T18:33:32.000000Z",
+        "snapshot_id": 7340
+      }
+    },
+    {
+      "game_id": 218,
+      "prediction_id": "01m2xh7vz2ttja0sdsh36kjjpe",
+      "first_same_release": {
+        "prediction_id": "01m2xf3vtxm11q302xzcyvjt4f",
+        "probability": 0.895669,
+        "generated_at": "2026-09-19T18:33:32.000000Z",
+        "snapshot_id": 7341
+      }
+    },
+    {
+      "game_id": 219,
+      "prediction_id": "01m2xh7we10w3vd58jtyq26rgd",
+      "first_same_release": {
+        "prediction_id": "01m2xf3wa2aede91metwy12gfy",
+        "probability": 0.998771,
+        "generated_at": "2026-09-19T18:33:32.000000Z",
+        "snapshot_id": 7342
+      }
+    },
+    {
+      "game_id": 220,
+      "prediction_id": "01m2xh7wwym7qtx97w8a0fdh6k",
+      "first_same_release": {
+        "prediction_id": "01m2xf3wrde1fyszwbqa3j7xqf",
+        "probability": 0.734323,
+        "generated_at": "2026-09-19T18:33:33.000000Z",
+        "snapshot_id": 7343
+      }
+    },
+    {
+      "game_id": 221,
+      "prediction_id": "01m2xh7xbm0thhf63g95f0y5gy",
+      "first_same_release": {
+        "prediction_id": "01m2xf3x67ghcdms1cc5611t8b",
+        "probability": 0.838891,
+        "generated_at": "2026-09-19T18:33:33.000000Z",
+        "snapshot_id": 7344
+      }
+    },
+    {
+      "game_id": 222,
+      "prediction_id": "01m2xh7xtarxmy8j5c3dnt40yy",
+      "first_same_release": {
+        "prediction_id": "01m2xf3xmvzyznnvkewwmc66z6",
+        "probability": 0.928685,
+        "generated_at": "2026-09-19T18:33:34.000000Z",
+        "snapshot_id": 7345
+      }
+    },
+    {
+      "game_id": 223,
+      "prediction_id": "01m2xh7y9zvh0xr22hz1khatrq",
+      "first_same_release": {
+        "prediction_id": "01m2xf3y3jm1y9wnyc8vb3dwdp",
+        "probability": 0.682799,
+        "generated_at": "2026-09-19T18:33:34.000000Z",
+        "snapshot_id": 7346
+      }
+    },
+    {
+      "game_id": 224,
+      "prediction_id": "01m2xh7yqk8fmfhkcc0qfqkn1a",
+      "first_same_release": {
+        "prediction_id": "01m2xf3yh1kh6hd9vfn54cf1pf",
+        "probability": 0.331812,
+        "generated_at": "2026-09-19T18:33:35.000000Z",
+        "snapshot_id": 7347
+      }
+    },
+    {
+      "game_id": 208,
+      "prediction_id": "01m2xpfek217q2cf3023vwwc99",
+      "first_same_release": {
+        "prediction_id": "01m2xpfek217q2cf3023vwwc99",
+        "probability": 0.939913,
+        "generated_at": "2026-09-19T20:42:12.000000Z",
+        "snapshot_id": 7439
+      }
+    },
+    {
+      "game_id": 225,
+      "prediction_id": "01m2xtsw4p0v4tw3rtg8278nnw",
+      "first_same_release": {
+        "prediction_id": "01m2xtsw4p0v4tw3rtg8278nnw",
+        "probability": 0.58257,
+        "generated_at": "2026-09-19T21:57:47.000000Z",
+        "snapshot_id": 7514
+      }
+    },
+    {
+      "game_id": 226,
+      "prediction_id": "01m2xtswq46cbzae1dtmvkhxyp",
+      "first_same_release": {
+        "prediction_id": "01m2xtswq46cbzae1dtmvkhxyp",
+        "probability": 0.421488,
+        "generated_at": "2026-09-19T21:57:48.000000Z",
+        "snapshot_id": 7515
+      }
+    },
+    {
+      "game_id": 228,
+      "prediction_id": "01m2xw9pavs4vpsyht9mrqh3ya",
+      "first_same_release": {
+        "prediction_id": "01m2xtsxwnn38bsa6yf58t2tdv",
+        "probability": 0.740775,
+        "generated_at": "2026-09-19T21:57:49.000000Z",
+        "snapshot_id": 7517
+      }
+    },
+    {
+      "game_id": 202,
+      "prediction_id": "01m2xwwtc8461g4an3q6t9mqet",
+      "first_same_release": {
+        "prediction_id": "01m2xtsvhng53grn12xnfr3w2d",
+        "probability": 0.98016,
+        "generated_at": "2026-09-19T21:57:44.000000Z",
+        "snapshot_id": 7513
+      }
+    },
+    {
+      "game_id": 229,
+      "prediction_id": "01m2xwwvp88mcfjr8zx11m46rc",
+      "first_same_release": {
+        "prediction_id": "01m2xtsyfqhk46b43rx4q0cx7g",
+        "probability": 0.41743,
+        "generated_at": "2026-09-19T21:57:50.000000Z",
+        "snapshot_id": 7518
+      }
+    },
+    {
+      "game_id": 230,
+      "prediction_id": "01m2xwwwzbpdxqgqtjt1hab3f3",
+      "first_same_release": {
+        "prediction_id": "01m2xtsz28n1nbwnr8g2v6g5vd",
+        "probability": 0.887621,
+        "generated_at": "2026-09-19T21:57:50.000000Z",
+        "snapshot_id": 7519
+      }
+    },
+    {
+      "game_id": 231,
+      "prediction_id": "01m2xwwy63c04qdcqtacw6vqcx",
+      "first_same_release": {
+        "prediction_id": "01m2xtszm9xdn4c84kem0ddx3s",
+        "probability": 0.413382,
+        "generated_at": "2026-09-19T21:57:51.000000Z",
+        "snapshot_id": 7520
+      }
+    },
+    {
+      "game_id": 232,
+      "prediction_id": "01m2xwwzb6j0y67ga91t2qwtjm",
+      "first_same_release": {
+        "prediction_id": "01m2xtt04278rygtm6sbr9g6h4",
+        "probability": 0.626368,
+        "generated_at": "2026-09-19T21:57:52.000000Z",
+        "snapshot_id": 7521
+      }
+    },
+    {
+      "game_id": 233,
+      "prediction_id": "01m2xwx0jpdeg901th112cw9w0",
+      "first_same_release": {
+        "prediction_id": "01m2xtt0pe1980dggevkxxsn3r",
+        "probability": 0.675536,
+        "generated_at": "2026-09-19T21:57:52.000000Z",
+        "snapshot_id": 7522
+      }
+    },
+    {
+      "game_id": 234,
+      "prediction_id": "01m2xwx1nx65mthsyzkajbqhrx",
+      "first_same_release": {
+        "prediction_id": "01m2xtt17az1zqsgb98wrpxy40",
+        "probability": 0.073554,
+        "generated_at": "2026-09-19T21:57:53.000000Z",
+        "snapshot_id": 7523
+      }
+    },
+    {
+      "game_id": 235,
+      "prediction_id": "01m2xwx2tm29xet23297pc8ee5",
+      "first_same_release": {
+        "prediction_id": "01m2xtt1rwgbny02nzqkk1daa7",
+        "probability": 0.689974,
+        "generated_at": "2026-09-19T21:57:53.000000Z",
+        "snapshot_id": 7524
+      }
+    },
+    {
+      "game_id": 236,
+      "prediction_id": "01m2xwx40qm4ddeqg41qe1j7hd",
+      "first_same_release": {
+        "prediction_id": "01m2xtt28tjqv3b4y3p2nvf0pf",
+        "probability": 0.295948,
+        "generated_at": "2026-09-19T21:57:54.000000Z",
+        "snapshot_id": 7525
+      }
+    },
+    {
+      "game_id": 237,
+      "prediction_id": "01m2xwx5aae4bj38hpyjc8r8v6",
+      "first_same_release": {
+        "prediction_id": "01m2xtt2w97x2pvwdz68a0668h",
+        "probability": 0.634136,
+        "generated_at": "2026-09-19T21:57:54.000000Z",
+        "snapshot_id": 7526
+      }
+    },
+    {
+      "game_id": 238,
+      "prediction_id": "01m2xwx6kj92c9m0eadwfsjtea",
+      "first_same_release": {
+        "prediction_id": "01m2xtt3f78wgf69eepkseqq8m",
+        "probability": 0.614594,
+        "generated_at": "2026-09-19T21:57:55.000000Z",
+        "snapshot_id": 7527
+      }
+    },
+    {
+      "game_id": 239,
+      "prediction_id": "01m2xwx7vht7fsnp22db1yvqc4",
+      "first_same_release": {
+        "prediction_id": "01m2xtt4108crjs2jafyrn98at",
+        "probability": 0.401312,
+        "generated_at": "2026-09-19T21:57:56.000000Z",
+        "snapshot_id": 7528
+      }
+    },
+    {
+      "game_id": 240,
+      "prediction_id": "01m2xwx91jmdjz8d28rzn7tpaf",
+      "first_same_release": {
+        "prediction_id": "01m2xtt4g40g7rhw7kmx99344r",
+        "probability": 0.682799,
+        "generated_at": "2026-09-19T21:57:56.000000Z",
+        "snapshot_id": 7529
+      }
+    },
+    {
+      "game_id": 241,
+      "prediction_id": "01m2xwxa4pkrtz969h4a25a1xd",
+      "first_same_release": {
+        "prediction_id": "01m2xtt4z23fqbxpg3g2dz81gr",
+        "probability": 0.740775,
+        "generated_at": "2026-09-19T21:57:57.000000Z",
+        "snapshot_id": 7530
+      }
+    },
+    {
+      "game_id": 242,
+      "prediction_id": "01m2xwxb899c9tf7hj4pp9anjd",
+      "first_same_release": {
+        "prediction_id": "01m2xtt5fmkvgvs3wwkwm07exb",
+        "probability": 0.377541,
+        "generated_at": "2026-09-19T21:57:57.000000Z",
+        "snapshot_id": 7531
+      }
+    },
+    {
+      "game_id": 243,
+      "prediction_id": "01m2xwxcfb4zhdjm4vnn84hdf6",
+      "first_same_release": {
+        "prediction_id": "01m2xtt62r7gkdem3ceep9vk1d",
+        "probability": 0.887621,
+        "generated_at": "2026-09-19T21:57:58.000000Z",
+        "snapshot_id": 7532
+      }
+    },
+    {
+      "game_id": 244,
+      "prediction_id": "01m2xwxdpxdws4mqw11pn8qwj4",
+      "first_same_release": {
+        "prediction_id": "01m2xtt6p5ga1h53q0dkd3g4am",
+        "probability": 0.078228,
+        "generated_at": "2026-09-19T21:57:58.000000Z",
+        "snapshot_id": 7533
+      }
+    },
+    {
+      "game_id": 245,
+      "prediction_id": "01m2xwxex47exscsc1qqdqmh8t",
+      "first_same_release": {
+        "prediction_id": "01m2xtt79bzmzj9ae4ap0pa8xq",
+        "probability": 0.578512,
+        "generated_at": "2026-09-19T21:57:59.000000Z",
+        "snapshot_id": 7534
+      }
+    },
+    {
+      "game_id": 246,
+      "prediction_id": "01m2xwxg3kznr86g0mjgwmtbf8",
+      "first_same_release": {
+        "prediction_id": "01m2xtte3j5z3kwxmn2m4qycpj",
+        "probability": 0.895669,
+        "generated_at": "2026-09-19T21:58:00.000000Z",
+        "snapshot_id": 7535
+      }
+    },
+    {
+      "game_id": 247,
+      "prediction_id": "01m2xwxh8sr9acfj912p5y2f3h",
+      "first_same_release": {
+        "prediction_id": "01m2xwxh8sr9acfj912p5y2f3h",
+        "probability": 0.48334,
+        "generated_at": "2026-09-19T22:34:44.000000Z",
+        "snapshot_id": 7568
+      }
+    },
+    {
+      "game_id": 248,
+      "prediction_id": "01m2xwxjfd73tmbxpsmmba9hqt",
+      "first_same_release": {
+        "prediction_id": "01m2xwxjfd73tmbxpsmmba9hqt",
+        "probability": 0.98016,
+        "generated_at": "2026-09-19T22:34:46.000000Z",
+        "snapshot_id": 7569
+      }
+    },
+    {
+      "game_id": 249,
+      "prediction_id": "01m2xwxknkyt84bwxk907ayxdz",
+      "first_same_release": {
+        "prediction_id": "01m2xwxknkyt84bwxk907ayxdz",
+        "probability": 0.987466,
+        "generated_at": "2026-09-19T22:34:47.000000Z",
+        "snapshot_id": 7570
+      }
+    },
+    {
+      "game_id": 250,
+      "prediction_id": "01m2xwxmtwjxtd79065pprj4rs",
+      "first_same_release": {
+        "prediction_id": "01m2xwxmtwjxtd79065pprj4rs",
+        "probability": 0.99394,
+        "generated_at": "2026-09-19T22:34:48.000000Z",
+        "snapshot_id": 7571
+      }
+    },
+    {
+      "game_id": 251,
+      "prediction_id": "01m2xwxnzrfd3jd5r6g3wx5zfn",
+      "first_same_release": {
+        "prediction_id": "01m2xwxnzrfd3jd5r6g3wx5zfn",
+        "probability": 0.937027,
+        "generated_at": "2026-09-19T22:34:49.000000Z",
+        "snapshot_id": 7572
+      }
+    },
+    {
+      "game_id": 252,
+      "prediction_id": "01m2xwxq3gctsqjjhn38k9mk55",
+      "first_same_release": {
+        "prediction_id": "01m2xwxq3gctsqjjhn38k9mk55",
+        "probability": 0.487503,
+        "generated_at": "2026-09-19T22:34:51.000000Z",
+        "snapshot_id": 7573
+      }
+    },
+    {
+      "game_id": 253,
+      "prediction_id": "01m2xwxr5rrqqwyyfy7z3hxcb3",
+      "first_same_release": {
+        "prediction_id": "01m2xwxr5rrqqwyyfy7z3hxcb3",
+        "probability": 0.854043,
+        "generated_at": "2026-09-19T22:34:52.000000Z",
+        "snapshot_id": 7574
+      }
+    },
+    {
+      "game_id": 227,
+      "prediction_id": "01m2y1z2gp7r05wyz08a0n9yk0",
+      "first_same_release": {
+        "prediction_id": "01m2y1z2gp7r05wyz08a0n9yk0",
+        "probability": 0.921772,
+        "generated_at": "2026-09-20T00:02:55.000000Z",
+        "snapshot_id": 7609
+      }
+    },
+    {
+      "game_id": 254,
+      "prediction_id": "01m2y1z42ngdb93cbdb94y6v1r",
+      "first_same_release": {
+        "prediction_id": "01m2y1z42ngdb93cbdb94y6v1r",
+        "probability": 0.983698,
+        "generated_at": "2026-09-20T00:02:59.000000Z",
+        "snapshot_id": 7610
+      }
+    },
+    {
+      "game_id": 255,
+      "prediction_id": "01m2y1z7bntqdwxbkzvamwr44x",
+      "first_same_release": {
+        "prediction_id": "01m2y1z7bntqdwxbkzvamwr44x",
+        "probability": 0.479179,
+        "generated_at": "2026-09-20T00:03:01.000000Z",
+        "snapshot_id": 7611
+      }
+    },
+    {
+      "game_id": 256,
+      "prediction_id": "01m2y1zb6g0zjm3ppnj77prrwb",
+      "first_same_release": {
+        "prediction_id": "01m2y1zb6g0zjm3ppnj77prrwb",
+        "probability": 0.982593,
+        "generated_at": "2026-09-20T00:03:06.000000Z",
+        "snapshot_id": 7612
+      }
+    },
+    {
+      "game_id": 257,
+      "prediction_id": "01m2y1zdbc87bx7wx6bhf8tdjm",
+      "first_same_release": {
+        "prediction_id": "01m2y1zdbc87bx7wx6bhf8tdjm",
+        "probability": 0.022606,
+        "generated_at": "2026-09-20T00:03:09.000000Z",
+        "snapshot_id": 7613
+      }
+    },
+    {
+      "game_id": 258,
+      "prediction_id": "01m2y1zej8ffxrkbpvaht7adqe",
+      "first_same_release": {
+        "prediction_id": "01m2y1zej8ffxrkbpvaht7adqe",
+        "probability": 0.815076,
+        "generated_at": "2026-09-20T00:03:10.000000Z",
+        "snapshot_id": 7614
+      }
+    },
+    {
+      "game_id": 259,
+      "prediction_id": "01m2y1zfxhwg1vnhj2c1mzyaxn",
+      "first_same_release": {
+        "prediction_id": "01m2y1zfxhwg1vnhj2c1mzyaxn",
+        "probability": 0.562177,
+        "generated_at": "2026-09-20T00:03:11.000000Z",
+        "snapshot_id": 7615
+      }
+    },
+    {
+      "game_id": 260,
+      "prediction_id": "01m2y1zh5fnstwr9rsxx2c83kt",
+      "first_same_release": {
+        "prediction_id": "01m2y1zh5fnstwr9rsxx2c83kt",
+        "probability": 0.228524,
+        "generated_at": "2026-09-20T00:03:13.000000Z",
+        "snapshot_id": 7616
+      }
+    },
+    {
+      "game_id": 261,
+      "prediction_id": "01m39ca41enqf3h8mk1n5tj2nr",
+      "first_same_release": {
+        "prediction_id": "01m35r7d8xqyenb4e35a524zpg",
+        "probability": 0.421488,
+        "generated_at": "2026-09-22T23:46:34.000000Z",
+        "snapshot_id": 7967
+      }
+    },
+    {
+      "game_id": 262,
+      "prediction_id": "01m3bypvn6e5tmmn89bhd2hh5a",
+      "first_same_release": {
+        "prediction_id": "01m39ca5pgvtgqnvy40xwt38tr",
+        "probability": 0.48334,
+        "generated_at": "2026-09-24T09:35:26.000000Z",
+        "snapshot_id": 8067
+      }
+    },
+    {
+      "game_id": 263,
+      "prediction_id": "01m3bypxbypywcagg77yfcmpt8",
+      "first_same_release": {
+        "prediction_id": "01m39ca7csx1h108xbd67pgedd",
+        "probability": 0.94947,
+        "generated_at": "2026-09-24T09:35:28.000000Z",
+        "snapshot_id": 8068
+      }
+    },
+    {
+      "game_id": 264,
+      "prediction_id": "01m3bypysxhft8pm6kgepp90v0",
+      "first_same_release": {
+        "prediction_id": "01m39ca8tp8htbp3vg85gxdsck",
+        "probability": 0.231475,
+        "generated_at": "2026-09-24T09:35:29.000000Z",
+        "snapshot_id": 8069
+      }
+    },
+    {
+      "game_id": 265,
+      "prediction_id": "01m3dfz5bpdxhr0q0d0f71qvnb",
+      "first_same_release": {
+        "prediction_id": "01m39caaeem1wx3wmtgyqz3pfx",
+        "probability": 0.942676,
+        "generated_at": "2026-09-24T09:35:31.000000Z",
+        "snapshot_id": 8070
+      }
+    },
+    {
+      "game_id": 266,
+      "prediction_id": "01m3djprgnkkm9tw1ff2khr7tf",
+      "first_same_release": {
+        "prediction_id": "01m39cac0935az40v3tx1a3h3v",
+        "probability": 0.331812,
+        "generated_at": "2026-09-24T09:35:32.000000Z",
+        "snapshot_id": 8071
+      }
+    },
+    {
+      "game_id": 267,
+      "prediction_id": "01m3f5s1vmafm7wvjerv877zhg",
+      "first_same_release": {
+        "prediction_id": "01m39cadj4e2ynwt8d1fhdxzeg",
+        "probability": 0.869892,
+        "generated_at": "2026-09-24T09:35:34.000000Z",
+        "snapshot_id": 8072
+      }
+    },
+    {
+      "game_id": 268,
+      "prediction_id": "01m3f5s34d1wg60m40x58z9daj",
+      "first_same_release": {
+        "prediction_id": "01m39caf39t27qj1vxzrc2a3t2",
+        "probability": 0.79413,
+        "generated_at": "2026-09-24T09:35:36.000000Z",
+        "snapshot_id": 8073
+      }
+    },
+    {
+      "game_id": 269,
+      "prediction_id": "01m3f5s4gdeexn676jpbjy838e",
+      "first_same_release": {
+        "prediction_id": "01m39cagfng25477386je2eh0v",
+        "probability": 0.53743,
+        "generated_at": "2026-09-24T09:35:37.000000Z",
+        "snapshot_id": 8074
+      }
+    },
+    {
+      "game_id": 270,
+      "prediction_id": "01m3f5s5v02v186jjpmhw06bk6",
+      "first_same_release": {
+        "prediction_id": "01m39caj18456gptf6t3ygccjj",
+        "probability": 0.895669,
+        "generated_at": "2026-09-24T09:35:39.000000Z",
+        "snapshot_id": 8075
+      }
+    },
+    {
+      "game_id": 271,
+      "prediction_id": "01m3f5s73ewjjzfkfbk3t0ggzh",
+      "first_same_release": {
+        "prediction_id": "01m39cakjjd43hdreecxer84pj",
+        "probability": 0.65701,
+        "generated_at": "2026-09-24T09:35:40.000000Z",
+        "snapshot_id": 8076
+      }
+    },
+    {
+      "game_id": 272,
+      "prediction_id": "01m3f5s9492trhsdb2h9mmhwww",
+      "first_same_release": {
+        "prediction_id": "01m39can4j1mxp7qzxnq6navmv",
+        "probability": 0.704052,
+        "generated_at": "2026-09-24T09:35:42.000000Z",
+        "snapshot_id": 8077
+      }
+    },
+    {
+      "game_id": 273,
+      "prediction_id": "01m3f5sab1xb3js7v9pmzz96xe",
+      "first_same_release": {
+        "prediction_id": "01m39caphe8dxqdb3ghne21drx",
+        "probability": 0.981109,
+        "generated_at": "2026-09-24T09:35:43.000000Z",
+        "snapshot_id": 8078
+      }
+    },
+    {
+      "game_id": 274,
+      "prediction_id": "01m3f5sbpw0tazf7ng73w3z0c5",
+      "first_same_release": {
+        "prediction_id": "01m39car2rf4qe9td0z1942m08",
+        "probability": 0.064969,
+        "generated_at": "2026-09-24T09:35:45.000000Z",
+        "snapshot_id": 8079
+      }
+    },
+    {
+      "game_id": 275,
+      "prediction_id": "01m3f5scvnnyag5bhjxnzmpc8j",
+      "first_same_release": {
+        "prediction_id": "01m39casf30b48hes4r2jqebm0",
+        "probability": 0.864127,
+        "generated_at": "2026-09-24T09:35:46.000000Z",
+        "snapshot_id": 8080
+      }
+    },
+    {
+      "game_id": 276,
+      "prediction_id": "01m3f5se5c7sdjpsgprnehkpjt",
+      "first_same_release": {
+        "prediction_id": "01m39catvy2zcth1z7by3ah4nh",
+        "probability": 0.373632,
+        "generated_at": "2026-09-24T09:35:48.000000Z",
+        "snapshot_id": 8081
+      }
+    },
+    {
+      "game_id": 277,
+      "prediction_id": "01m3f5sfevfftm7jah1460zd0b",
+      "first_same_release": {
+        "prediction_id": "01m39caw84d9bcn3k11f79bp6k",
+        "probability": 0.48334,
+        "generated_at": "2026-09-24T09:35:49.000000Z",
+        "snapshot_id": 8082
+      }
+    },
+    {
+      "game_id": 278,
+      "prediction_id": "01m3f5sgs7kpbyrt8x2dt10mex",
+      "first_same_release": {
+        "prediction_id": "01m39caxnaxxwrrg1v25brx1hx",
+        "probability": 0.167982,
+        "generated_at": "2026-09-24T09:35:51.000000Z",
+        "snapshot_id": 8083
+      }
+    },
+    {
+      "game_id": 279,
+      "prediction_id": "01m3f5sj5bcxdnspr1m7gfqmnn",
+      "first_same_release": {
+        "prediction_id": "01m39caz7sz5b13bqrzgn5d9eb",
+        "probability": 0.598688,
+        "generated_at": "2026-09-24T09:35:52.000000Z",
+        "snapshot_id": 8084
+      }
+    },
+    {
+      "game_id": 280,
+      "prediction_id": "01m3f5skg15gm8gs6r1660m6mk",
+      "first_same_release": {
+        "prediction_id": "01m39cb0r10tyed74np4ym2g79",
+        "probability": 0.983154,
+        "generated_at": "2026-09-24T09:35:54.000000Z",
+        "snapshot_id": 8085
+      }
+    },
+    {
+      "game_id": 281,
+      "prediction_id": "01m3f5smp578p53r9janr6d0dp",
+      "first_same_release": {
+        "prediction_id": "01m39cb25mfpwjvwarm5vh3tpd",
+        "probability": 0.918089,
+        "generated_at": "2026-09-24T09:35:55.000000Z",
+        "snapshot_id": 8086
+      }
+    },
+    {
+      "game_id": 283,
+      "prediction_id": "01m3f5ss2czvtkdp8rtn5j6cxp",
+      "first_same_release": {
+        "prediction_id": "01m39cb3jm4rc70r2mrpr5mbbc",
+        "probability": 0.074698,
+        "generated_at": "2026-09-24T09:35:57.000000Z",
+        "snapshot_id": 8087
+      }
+    },
+    {
+      "game_id": 284,
+      "prediction_id": "01m3f5swahf0fb128ddzas3hsm",
+      "first_same_release": {
+        "prediction_id": "01m39cb4yag8k617p1ba8epym8",
+        "probability": 0.866072,
+        "generated_at": "2026-09-24T09:35:58.000000Z",
+        "snapshot_id": 8088
+      }
+    },
+    {
+      "game_id": 285,
+      "prediction_id": "01m3f5sxsqk81b7gfgvwpxpha9",
+      "first_same_release": {
+        "prediction_id": "01m39cb6g8j17xh632dw55a8kt",
+        "probability": 0.51666,
+        "generated_at": "2026-09-24T09:36:00.000000Z",
+        "snapshot_id": 8089
+      }
+    },
+    {
+      "game_id": 286,
+      "prediction_id": "01m3f5sz3172fnvzb147h0h3gr",
+      "first_same_release": {
+        "prediction_id": "01m39cbb44123ejew796shfpyy",
+        "probability": 0.645656,
+        "generated_at": "2026-09-24T09:36:03.000000Z",
+        "snapshot_id": 8090
+      }
+    },
+    {
+      "game_id": 287,
+      "prediction_id": "01m3f5t0deq6q4jhbhtka5f87h",
+      "first_same_release": {
+        "prediction_id": "01m39cbeb6zypg59eannqvx9ve",
+        "probability": 0.197816,
+        "generated_at": "2026-09-24T09:36:07.000000Z",
+        "snapshot_id": 8091
+      }
+    },
+    {
+      "game_id": 288,
+      "prediction_id": "01m3f5t1qdh4jh5yj2cxvtfqq5",
+      "first_same_release": {
+        "prediction_id": "01m39cbg890f2bmhjbsj6sjnxv",
+        "probability": 0.98016,
+        "generated_at": "2026-09-24T09:36:09.000000Z",
+        "snapshot_id": 8092
+      }
+    },
+    {
+      "game_id": 289,
+      "prediction_id": "01m3f5t30whvjh8sa6fwc9ttw8",
+      "first_same_release": {
+        "prediction_id": "01m39cbhv9raq5ngwm055149sq",
+        "probability": 0.922965,
+        "generated_at": "2026-09-24T09:36:11.000000Z",
+        "snapshot_id": 8093
+      }
+    },
+    {
+      "game_id": 290,
+      "prediction_id": "01m3f5t4d89x518h7hg746djbp",
+      "first_same_release": {
+        "prediction_id": "01m39cbkfwy7vbnkejfhnvb9fv",
+        "probability": 0.014774,
+        "generated_at": "2026-09-24T09:36:13.000000Z",
+        "snapshot_id": 8094
+      }
+    },
+    {
+      "game_id": 291,
+      "prediction_id": "01m3f5t5ntve4yc168h4zanzpb",
+      "first_same_release": {
+        "prediction_id": "01m39cbmwxd5f54rszx2be2j6c",
+        "probability": 0.421488,
+        "generated_at": "2026-09-24T09:36:14.000000Z",
+        "snapshot_id": 8095
+      }
+    },
+    {
+      "game_id": 293,
+      "prediction_id": "01m3f5t6wsfejhv9b5vgy9bjn0",
+      "first_same_release": {
+        "prediction_id": "01m39cbqr7mv285q66wb97c577",
+        "probability": 0.664482,
+        "generated_at": "2026-09-24T09:36:17.000000Z",
+        "snapshot_id": 8097
+      }
+    },
+    {
+      "game_id": 294,
+      "prediction_id": "01m3f5t85x9ws8x466e2065mh7",
+      "first_same_release": {
+        "prediction_id": "01m39cbscb9dp8ss4p08bvqrfq",
+        "probability": 0.704052,
+        "generated_at": "2026-09-24T09:36:19.000000Z",
+        "snapshot_id": 8098
+      }
+    },
+    {
+      "game_id": 295,
+      "prediction_id": "01m3f5t9g1pzmknhs9re5201ww",
+      "first_same_release": {
+        "prediction_id": "01m39cbv914x2cernhqc2wdqed",
+        "probability": 0.299433,
+        "generated_at": "2026-09-24T09:36:21.000000Z",
+        "snapshot_id": 8099
+      }
+    },
+    {
+      "game_id": 296,
+      "prediction_id": "01m3f5tas0ja9a7e79qvpz54f7",
+      "first_same_release": {
+        "prediction_id": "01m39cbwh4dtx3q6qtv9f916pp",
+        "probability": 0.450166,
+        "generated_at": "2026-09-24T09:36:22.000000Z",
+        "snapshot_id": 8100
+      }
+    },
+    {
+      "game_id": 297,
+      "prediction_id": "01m3f5tbzd8t2awd3p39geze2d",
+      "first_same_release": {
+        "prediction_id": "01m39cbxnt4bax1yy3dc9r9ma3",
+        "probability": 0.2227,
+        "generated_at": "2026-09-24T09:36:23.000000Z",
+        "snapshot_id": 8101
+      }
+    },
+    {
+      "game_id": 299,
+      "prediction_id": "01m3f5tdd77hgpwkmzhzgtkqtx",
+      "first_same_release": {
+        "prediction_id": "01m39cc06pdns1ygy5a1c0esdg",
+        "probability": 0.906079,
+        "generated_at": "2026-09-24T09:36:26.000000Z",
+        "snapshot_id": 8103
+      }
+    },
+    {
+      "game_id": 300,
+      "prediction_id": "01m3f5ter6ay70t1r4av31zn30",
+      "first_same_release": {
+        "prediction_id": "01m39cc1hc050pgzpg0b5sn5ve",
+        "probability": 0.022977,
+        "generated_at": "2026-09-24T09:36:27.000000Z",
+        "snapshot_id": 8104
+      }
+    },
+    {
+      "game_id": 302,
+      "prediction_id": "01m3f5tg09gdtsahhe7fs7grx3",
+      "first_same_release": {
+        "prediction_id": "01m39cc3vt4hj8x1kbw17k0ear",
+        "probability": 0.860166,
+        "generated_at": "2026-09-24T09:36:30.000000Z",
+        "snapshot_id": 8106
+      }
+    },
+    {
+      "game_id": 303,
+      "prediction_id": "01m3f5th714s011566pbvkaws7",
+      "first_same_release": {
+        "prediction_id": "01m39cc571837b54n9xcry4tb5",
+        "probability": 0.19258,
+        "generated_at": "2026-09-24T09:36:31.000000Z",
+        "snapshot_id": 8107
+      }
+    },
+    {
+      "game_id": 304,
+      "prediction_id": "01m3f5tjk1s4zxdgsgwacmzfr2",
+      "first_same_release": {
+        "prediction_id": "01m39cc6jznc506kryhsrbpxt4",
+        "probability": 0.79413,
+        "generated_at": "2026-09-24T09:36:32.000000Z",
+        "snapshot_id": 8108
+      }
+    },
+    {
+      "game_id": 305,
+      "prediction_id": "01m3f5tm3x27z3h2xfav7bv8jx",
+      "first_same_release": {
+        "prediction_id": "01m39cc7rhcj6154n6w9c035mp",
+        "probability": 0.5,
+        "generated_at": "2026-09-24T09:36:34.000000Z",
+        "snapshot_id": 8109
+      }
+    },
+    {
+      "game_id": 307,
+      "prediction_id": "01m3f5tndykbyb0h75gvrpwp7q",
+      "first_same_release": {
+        "prediction_id": "01m39ccacm56g6wzdfdza596hf",
+        "probability": 0.172692,
+        "generated_at": "2026-09-24T09:36:36.000000Z",
+        "snapshot_id": 8111
+      }
+    },
+    {
+      "game_id": 308,
+      "prediction_id": "01m3f5tpnq1q2ewrzhk36gnqbv",
+      "first_same_release": {
+        "prediction_id": "01m39ccbgc6j6yr55hjen5dg5k",
+        "probability": 0.256038,
+        "generated_at": "2026-09-24T09:36:38.000000Z",
+        "snapshot_id": 8112
+      }
+    },
+    {
+      "game_id": 309,
+      "prediction_id": "01m3f5tr513m4a9sg38dvtc58c",
+      "first_same_release": {
+        "prediction_id": "01m39cccmk070avv5kb05k0fqt",
+        "probability": 0.990837,
+        "generated_at": "2026-09-24T09:36:39.000000Z",
+        "snapshot_id": 8113
+      }
+    },
+    {
+      "game_id": 310,
+      "prediction_id": "01m3f5tskaqdqazt673fxbqq19",
+      "first_same_release": {
+        "prediction_id": "01m39ccdtfyxm9rpn2wfq502yw",
+        "probability": 0.934011,
+        "generated_at": "2026-09-24T09:36:40.000000Z",
+        "snapshot_id": 8114
+      }
+    },
+    {
+      "game_id": 311,
+      "prediction_id": "01m3f5tv6svca04tw056hg5qgf",
+      "first_same_release": {
+        "prediction_id": "01m39ccf7y4vsd35yj3b9th31t",
+        "probability": 0.834335,
+        "generated_at": "2026-09-24T09:36:41.000000Z",
+        "snapshot_id": 8115
+      }
+    },
+    {
+      "game_id": 312,
+      "prediction_id": "01m3f5twk283knn27a24c5vqf4",
+      "first_same_release": {
+        "prediction_id": "01m39ccgm0ed6ed4brb2vxtrkq",
+        "probability": 0.19258,
+        "generated_at": "2026-09-24T09:36:43.000000Z",
+        "snapshot_id": 8116
+      }
+    },
+    {
+      "game_id": 313,
+      "prediction_id": "01m3f5txx5kv80y9ematd6121e",
+      "first_same_release": {
+        "prediction_id": "01m39ccj43v4havshx93nq8x9w",
+        "probability": 0.979833,
+        "generated_at": "2026-09-24T09:36:44.000000Z",
+        "snapshot_id": 8117
+      }
+    },
+    {
+      "game_id": 314,
+      "prediction_id": "01m3f5tz8m57nmxbfp9c0nfbn9",
+      "first_same_release": {
+        "prediction_id": "01m39cck94xdmxc7fjm52r8ehg",
+        "probability": 0.073554,
+        "generated_at": "2026-09-24T09:36:46.000000Z",
+        "snapshot_id": 8118
+      }
+    },
+    {
+      "game_id": 315,
+      "prediction_id": "01m3f5v0mx7z6yeztphkz865sw",
+      "first_same_release": {
+        "prediction_id": "01m39ccmmp41stpnmm58seg0cg",
+        "probability": 0.951045,
+        "generated_at": "2026-09-24T09:36:47.000000Z",
+        "snapshot_id": 8119
+      }
+    },
+    {
+      "game_id": 316,
+      "prediction_id": "01m3f5v1sk844webmg391t1cgt",
+      "first_same_release": {
+        "prediction_id": "01m39ccnretf8885vzhjwptwcw",
+        "probability": 0.972077,
+        "generated_at": "2026-09-24T09:36:48.000000Z",
+        "snapshot_id": 8120
+      }
+    },
+    {
+      "game_id": 317,
+      "prediction_id": "01m3f5v2yjm12qcynn00axz76v",
+      "first_same_release": {
+        "prediction_id": "01m39ccq0arh1ymjnm704jk9zz",
+        "probability": 0.838891,
+        "generated_at": "2026-09-24T09:36:49.000000Z",
+        "snapshot_id": 8121
+      }
+    },
+    {
+      "game_id": 318,
+      "prediction_id": "01m3f5v48mb85qsm2cccjr2ymp",
+      "first_same_release": {
+        "prediction_id": "01m39ccr3x8z95ar941xg39f51",
+        "probability": 0.992608,
+        "generated_at": "2026-09-24T09:36:51.000000Z",
+        "snapshot_id": 8122
+      }
+    },
+    {
+      "game_id": 319,
+      "prediction_id": "01m3f5v5g8gv0sbb8jxcxr7cz4",
+      "first_same_release": {
+        "prediction_id": "01m39ccsa4y1g0mv2zc8d6mvfj",
+        "probability": 0.882536,
+        "generated_at": "2026-09-24T09:36:52.000000Z",
+        "snapshot_id": 8123
+      }
+    },
+    {
+      "game_id": 320,
+      "prediction_id": "01m3f5v6w1xvabysypq4f869vn",
+      "first_same_release": {
+        "prediction_id": "01m39cctkdtxqm10xtprghqjhq",
+        "probability": 0.989193,
+        "generated_at": "2026-09-24T09:36:53.000000Z",
+        "snapshot_id": 8124
+      }
+    },
+    {
+      "game_id": 321,
+      "prediction_id": "01m3f5v8a2hcbehx6cjbhc2549",
+      "first_same_release": {
+        "prediction_id": "01m39ccvxwbc3142z6qr159ema",
+        "probability": 0.998686,
+        "generated_at": "2026-09-24T09:36:54.000000Z",
+        "snapshot_id": 8125
+      }
+    },
+    {
+      "game_id": 322,
+      "prediction_id": "01m3f5v9vz626tarfknvd607f2",
+      "first_same_release": {
+        "prediction_id": "01m39ccxcg7v6dysr934kxnyyb",
+        "probability": 0.614594,
+        "generated_at": "2026-09-24T09:36:56.000000Z",
+        "snapshot_id": 8126
+      }
+    },
+    {
+      "game_id": 323,
+      "prediction_id": "01m3f5vb80tggnwprgfc4f0w30",
+      "first_same_release": {
+        "prediction_id": "01m39ccyrfx1f9zysaxrrwq8kc",
+        "probability": 0.972968,
+        "generated_at": "2026-09-24T09:36:57.000000Z",
+        "snapshot_id": 8127
+      }
+    },
+    {
+      "game_id": 324,
+      "prediction_id": "01m3f5vccmhxj8b36p7n5javgv",
+      "first_same_release": {
+        "prediction_id": "01m39cd01e47f80xsm77f2qest",
+        "probability": 0.721115,
+        "generated_at": "2026-09-24T09:36:58.000000Z",
+        "snapshot_id": 8128
+      }
+    },
+    {
+      "game_id": 325,
+      "prediction_id": "01m3f5vdkkcjmmmcgqx2rw2ywv",
+      "first_same_release": {
+        "prediction_id": "01m39cd1d878mv6qm5c6c6rjqv",
+        "probability": 0.156655,
+        "generated_at": "2026-09-24T09:37:00.000000Z",
+        "snapshot_id": 8129
+      }
+    },
+    {
+      "game_id": 326,
+      "prediction_id": "01m3f5vev2npx05qrg64qs99mz",
+      "first_same_release": {
+        "prediction_id": "01m39cd7gk5kdf5gnw4dvxdxz3",
+        "probability": 0.429637,
+        "generated_at": "2026-09-24T09:37:06.000000Z",
+        "snapshot_id": 8130
+      }
+    },
+    {
+      "game_id": 327,
+      "prediction_id": "01m3f5vg59v2sq8hke1fsa6nmm",
+      "first_same_release": {
+        "prediction_id": "01m39cd99dpjp0x7ykgzftqq8p",
+        "probability": 0.973403,
+        "generated_at": "2026-09-24T09:37:08.000000Z",
+        "snapshot_id": 8131
+      }
+    },
+    {
+      "game_id": 5720,
+      "prediction_id": "01m3f5vpxd72x4c14sgny1targ",
+      "first_same_release": {
+        "prediction_id": "01m39cdap77s0p56er46b87ntf",
+        "probability": 0.358166,
+        "generated_at": "2026-09-24T09:37:09.000000Z",
+        "snapshot_id": 8132
+      }
+    },
+    {
+      "game_id": 5781,
+      "prediction_id": "01m3f5vs9nc33rcqqds8cwys6x",
+      "first_same_release": {
+        "prediction_id": "01m39cdbxn4c8c505yjhm7dzeq",
+        "probability": 0.373632,
+        "generated_at": "2026-09-24T09:37:11.000000Z",
+        "snapshot_id": 8133
+      }
+    },
+    {
+      "game_id": 5799,
+      "prediction_id": "01m3f5vtmzqtz29jhyjdbjdemb",
+      "first_same_release": {
+        "prediction_id": "01m39cdd7as7xew7qp6bzjs45k",
+        "probability": 0.924142,
+        "generated_at": "2026-09-24T09:37:12.000000Z",
+        "snapshot_id": 8134
+      }
+    },
+    {
+      "game_id": 5837,
+      "prediction_id": "01m3f5vvvtvbjwpftncdfmvzy8",
+      "first_same_release": {
+        "prediction_id": "01m39cdej9dp9wyatyyt919kns",
+        "probability": 0.941769,
+        "generated_at": "2026-09-24T09:37:13.000000Z",
+        "snapshot_id": 8135
+      }
+    },
+    {
+      "game_id": 5855,
+      "prediction_id": "01m3f5vx2ekkxw4f4c6k0s84mb",
+      "first_same_release": {
+        "prediction_id": "01m39cdfxnkxc637w5xf15cjv9",
+        "probability": 0.610639,
+        "generated_at": "2026-09-24T09:37:15.000000Z",
+        "snapshot_id": 8136
+      }
+    },
+    {
+      "game_id": 5918,
+      "prediction_id": "01m3f5vy8y58cjgz9wy3cqm6v8",
+      "first_same_release": {
+        "prediction_id": "01m39cdh7mc4f4yw6c91409k0e",
+        "probability": 0.951815,
+        "generated_at": "2026-09-24T09:37:16.000000Z",
+        "snapshot_id": 8137
+      }
+    },
+    {
+      "game_id": 6061,
+      "prediction_id": "01m3f5vzes35pdhggeg88g3m02",
+      "first_same_release": {
+        "prediction_id": "01m39cdjhn7nv3fvb2sj522cst",
+        "probability": 0.389361,
+        "generated_at": "2026-09-24T09:37:17.000000Z",
+        "snapshot_id": 8138
+      }
+    },
+    {
+      "game_id": 6074,
+      "prediction_id": "01m3f5w0n48etjkr8q9zsbfjh8",
+      "first_same_release": {
+        "prediction_id": "01m39cdkv8devkbtbvg5wtshmb",
+        "probability": 0.508333,
+        "generated_at": "2026-09-24T09:37:19.000000Z",
+        "snapshot_id": 8139
+      }
+    },
+    {
+      "game_id": 6113,
+      "prediction_id": "01m3f5w1ssx5drd22xknytsbv2",
+      "first_same_release": {
+        "prediction_id": "01m39cdn3ztp3r6dfx09w59h0w",
+        "probability": 0.096797,
+        "generated_at": "2026-09-24T09:37:20.000000Z",
+        "snapshot_id": 8140
+      }
+    },
+    {
+      "game_id": 6128,
+      "prediction_id": "01m3f5w2xrsp7gjn6zvwbsp79s",
+      "first_same_release": {
+        "prediction_id": "01m39cdpkmd54dmfvfxbpqhppt",
+        "probability": 0.993525,
+        "generated_at": "2026-09-24T09:37:22.000000Z",
+        "snapshot_id": 8141
+      }
+    },
+    {
+      "game_id": 6209,
+      "prediction_id": "01m3f5w4917th0mpztggdks4ga",
+      "first_same_release": {
+        "prediction_id": "01m39cdqwdc44j1q4vhjw5etv4",
+        "probability": 0.734323,
+        "generated_at": "2026-09-24T09:37:23.000000Z",
+        "snapshot_id": 8142
+      }
+    },
+    {
+      "game_id": 6263,
+      "prediction_id": "01m3f5w5f5vgmn836w16b2fnw0",
+      "first_same_release": {
+        "prediction_id": "01m39cds6tc5emb9yfyjg44v9n",
+        "probability": 0.586618,
+        "generated_at": "2026-09-24T09:37:24.000000Z",
+        "snapshot_id": 8143
+      }
+    },
+    {
+      "game_id": 6348,
+      "prediction_id": "01m3f5w6sacsk0wjdww9xfgd94",
+      "first_same_release": {
+        "prediction_id": "01m39cdtgs0pwe2sahayye9sqd",
+        "probability": 0.928685,
+        "generated_at": "2026-09-24T09:37:26.000000Z",
+        "snapshot_id": 8144
+      }
+    },
+    {
+      "game_id": 6358,
+      "prediction_id": "01m3f5w83vdmfmegcpf0dz24zj",
+      "first_same_release": {
+        "prediction_id": "01m39cdvvxyfvenjq7n1x9wrzb",
+        "probability": 0.58257,
+        "generated_at": "2026-09-24T09:37:27.000000Z",
+        "snapshot_id": 8145
+      }
+    },
+    {
+      "game_id": 6391,
+      "prediction_id": "01m3f5w9apjw4gsrpn7t9xxwe3",
+      "first_same_release": {
+        "prediction_id": "01m39cdx94jk50xd6sc3pwpr56",
+        "probability": 0.957575,
+        "generated_at": "2026-09-24T09:37:28.000000Z",
+        "snapshot_id": 8146
+      }
+    },
+    {
+      "game_id": 6443,
+      "prediction_id": "01m3f5wam2bwvy773a5w8tcayr",
+      "first_same_release": {
+        "prediction_id": "01m39cdyyh1sp1zb7jaqzyypvh",
+        "probability": 0.58257,
+        "generated_at": "2026-09-24T09:37:30.000000Z",
+        "snapshot_id": 8147
+      }
+    },
+    {
+      "game_id": 6455,
+      "prediction_id": "01m3f5wbvjmcvq9p5c2w65fdg0",
+      "first_same_release": {
+        "prediction_id": "01m39ce07vhmxek0axd3qyffpx",
+        "probability": 0.58257,
+        "generated_at": "2026-09-24T09:37:31.000000Z",
+        "snapshot_id": 8148
+      }
+    },
+    {
+      "game_id": 6483,
+      "prediction_id": "01m3f5wd00pzv5c593wvtqxjb4",
+      "first_same_release": {
+        "prediction_id": "01m39ce1es67vd7evx3xpeysrv",
+        "probability": 0.824914,
+        "generated_at": "2026-09-24T09:37:33.000000Z",
+        "snapshot_id": 8149
+      }
+    },
+    {
+      "game_id": 6515,
+      "prediction_id": "01m3f5we463rmqkw63d1gmhfh2",
+      "first_same_release": {
+        "prediction_id": "01m39ce2mc51d73z18xprbgf6x",
+        "probability": 0.58257,
+        "generated_at": "2026-09-24T09:37:34.000000Z",
+        "snapshot_id": 8150
+      }
+    },
+    {
+      "game_id": 6525,
+      "prediction_id": "01m3f5wf74p6kygfmnz9f7h5am",
+      "first_same_release": {
+        "prediction_id": "01m39ce3rys5808t6grmazg4vc",
+        "probability": 0.58257,
+        "generated_at": "2026-09-24T09:37:35.000000Z",
+        "snapshot_id": 8151
+      }
+    },
+    {
+      "game_id": 6561,
+      "prediction_id": "01m3f5wgktvjs6a3df9c3pjye9",
+      "first_same_release": {
+        "prediction_id": "01m3byv1vet46dvre7w2m8ws8t",
+        "probability": 0.682799,
+        "generated_at": "2026-09-25T09:37:42.000000Z",
+        "snapshot_id": 8347
+      }
+    },
+    {
+      "game_id": 6577,
+      "prediction_id": "01m3f5wj3rm18fdcm68xrtjv4z",
+      "first_same_release": {
+        "prediction_id": "01m3byv338kqj0emm5n0c0c1wy",
+        "probability": 0.58257,
+        "generated_at": "2026-09-25T09:37:44.000000Z",
+        "snapshot_id": 8348
+      }
+    },
+    {
+      "game_id": 6619,
+      "prediction_id": "01m3f5wkg4jjrastjs1k4ryapb",
+      "first_same_release": {
+        "prediction_id": "01m3f5wkg4jjrastjs1k4ryapb",
+        "probability": 0.637994,
+        "generated_at": "2026-09-26T15:38:36.000000Z",
+        "snapshot_id": 8500
+      }
+    },
+    {
+      "game_id": 6645,
+      "prediction_id": "01m3f5wmnytwv0nt37v90ykgkq",
+      "first_same_release": {
+        "prediction_id": "01m3f5wmnytwv0nt37v90ykgkq",
+        "probability": 0.989883,
+        "generated_at": "2026-09-26T15:38:38.000000Z",
+        "snapshot_id": 8501
+      }
+    },
+    {
+      "game_id": 282,
+      "prediction_id": "01m3f5wnyyjb5d5w85f0fadbmg",
+      "first_same_release": {
+        "prediction_id": "01m39ce503mrcjr9szntnmk6y4",
+        "probability": 0.986166,
+        "generated_at": "2026-09-24T09:37:36.000000Z",
+        "snapshot_id": 8152
+      }
+    },
+    {
+      "game_id": 292,
+      "prediction_id": "01m3f5wq9p9h124qtdzqf7pb0h",
+      "first_same_release": {
+        "prediction_id": "01m39cbpb0ydx16rvmdggkzkfq",
+        "probability": 0.743962,
+        "generated_at": "2026-09-24T09:36:16.000000Z",
+        "snapshot_id": 8096
+      }
+    },
+    {
+      "game_id": 298,
+      "prediction_id": "01m3f5wrhjrkzvfmd0ennp7adn",
+      "first_same_release": {
+        "prediction_id": "01m39cbyx62c2eezvyj4xgasjy",
+        "probability": 0.167982,
+        "generated_at": "2026-09-24T09:36:25.000000Z",
+        "snapshot_id": 8102
+      }
+    },
+    {
+      "game_id": 301,
+      "prediction_id": "01m3f5wt012g2jskng9vvp60d7",
+      "first_same_release": {
+        "prediction_id": "01m39cc2mh2rz33gcqxtf1805m",
+        "probability": 0.466716,
+        "generated_at": "2026-09-24T09:36:29.000000Z",
+        "snapshot_id": 8105
+      }
+    },
+    {
+      "game_id": 306,
+      "prediction_id": "01m3f5wvjgbesvfrjkgdy2rt02",
+      "first_same_release": {
+        "prediction_id": "01m39cc91d8v0hq83jt2hz6sc7",
+        "probability": 0.114052,
+        "generated_at": "2026-09-24T09:36:35.000000Z",
+        "snapshot_id": 8110
+      }
+    },
+    {
+      "game_id": 328,
+      "prediction_id": "01m3f5wx2e93bmm4wzy6jz63q7",
+      "first_same_release": {
+        "prediction_id": "01m39ce6d7a2j9kbrwgaf29jng",
+        "probability": 0.479179,
+        "generated_at": "2026-09-24T09:37:38.000000Z",
+        "snapshot_id": 8153
+      }
+    },
+    {
+      "game_id": 329,
+      "prediction_id": "01m3f5wydsf0xdg6pcct836qeb",
+      "first_same_release": {
+        "prediction_id": "01m39ce7sr0qr5bbe67sy8shft",
+        "probability": 0.093921,
+        "generated_at": "2026-09-24T09:37:39.000000Z",
+        "snapshot_id": 8154
+      }
+    },
+    {
+      "game_id": 330,
+      "prediction_id": "01m3f5wzxqgk7mvsk357n1g0dj",
+      "first_same_release": {
+        "prediction_id": "01m39ce97ctgn223sjevcrcpf8",
+        "probability": 0.921772,
+        "generated_at": "2026-09-24T09:37:41.000000Z",
+        "snapshot_id": 8155
+      }
+    },
+    {
+      "game_id": 331,
+      "prediction_id": "01m3f5x1a0aphqjt8tqycjvzrz",
+      "first_same_release": {
+        "prediction_id": "01m39ceamn1hhhv9qwvvfb3rt2",
+        "probability": 0.20587,
+        "generated_at": "2026-09-24T09:37:42.000000Z",
+        "snapshot_id": 8156
+      }
+    },
+    {
+      "game_id": 5761,
+      "prediction_id": "01m3f5x2pqambbydtz2wj82ncj",
+      "first_same_release": {
+        "prediction_id": "01m39cebzhq3zp22rgxrqr48nc",
+        "probability": 0.743962,
+        "generated_at": "2026-09-24T09:37:44.000000Z",
+        "snapshot_id": 8157
+      }
+    },
+    {
+      "game_id": 6011,
+      "prediction_id": "01m3f5x43q1ehbd9hng35523z3",
+      "first_same_release": {
+        "prediction_id": "01m39ced5vnvmpvjysaszx7dkf",
+        "probability": 0.950263,
+        "generated_at": "2026-09-24T09:37:45.000000Z",
+        "snapshot_id": 8158
+      }
+    },
+    {
+      "game_id": 6085,
+      "prediction_id": "01m3f5x5aj4athhty1kwfh28g7",
+      "first_same_release": {
+        "prediction_id": "01m39ceebb4p7tfhbz0k1dqtbb",
+        "probability": 0.960834,
+        "generated_at": "2026-09-24T09:37:46.000000Z",
+        "snapshot_id": 8159
+      }
+    },
+    {
+      "game_id": 6369,
+      "prediction_id": "01m3f5x6enhvndp69wdzf8cxt0",
+      "first_same_release": {
+        "prediction_id": "01m39cefhq7wyx9n7axnmxyee6",
+        "probability": 0.958247,
+        "generated_at": "2026-09-24T09:37:47.000000Z",
+        "snapshot_id": 8160
+      }
+    },
+    {
+      "game_id": 6633,
+      "prediction_id": "01m3f5x7ne2q3s55taen90gsxt",
+      "first_same_release": {
+        "prediction_id": "01m3f5x7ne2q3s55taen90gsxt",
+        "probability": 0.152301,
+        "generated_at": "2026-09-26T15:38:57.000000Z",
+        "snapshot_id": 8515
+      }
+    },
+    {
+      "game_id": 399,
+      "prediction_id": "01m4hmtbs5vyc8r0hp7tq1712e",
+      "first_same_release": {
+        "prediction_id": "01m4hksye7rscy7s6zc370fqbr",
+        "probability": 0.317201,
+        "generated_at": "2026-10-10T00:35:43.000000Z",
+        "snapshot_id": 9222
+      }
+    },
+    {
+      "game_id": 400,
+      "prediction_id": "01m4hmtdd6xqdfkat6g7yrm4aj",
+      "first_same_release": {
+        "prediction_id": "01m4hmtdd6xqdfkat6g7yrm4aj",
+        "probability": 0.637994,
+        "generated_at": "2026-10-10T00:53:44.000000Z",
+        "snapshot_id": 9224
+      }
+    },
+    {
+      "game_id": 401,
+      "prediction_id": "01m4hmtexnz9pccxrwv4h0am29",
+      "first_same_release": {
+        "prediction_id": "01m4hmtexnz9pccxrwv4h0am29",
+        "probability": 0.791391,
+        "generated_at": "2026-10-10T00:53:46.000000Z",
+        "snapshot_id": 9225
+      }
+    },
+    {
+      "game_id": 402,
+      "prediction_id": "01m4ht88wvjv2xnxgwavbhy3vq",
+      "first_same_release": {
+        "prediction_id": "01m4ht88wvjv2xnxgwavbhy3vq",
+        "probability": 0.877253,
+        "generated_at": "2026-10-10T02:28:25.000000Z",
+        "snapshot_id": 9342
+      }
+    },
+    {
+      "game_id": 405,
+      "prediction_id": "01m4k87rjv23fka6kmz89drcnw",
+      "first_same_release": {
+        "prediction_id": "01m4hxb7cffbazgph5ksmhtz4m",
+        "probability": 0.774401,
+        "generated_at": "2026-10-10T03:22:43.000000Z",
+        "snapshot_id": 9443
+      }
+    },
+    {
+      "game_id": 407,
+      "prediction_id": "01m4k87w075j395mmspbpsmm57",
+      "first_same_release": {
+        "prediction_id": "01m4hxbapm90mt9yjrds2raycp",
+        "probability": 0.520821,
+        "generated_at": "2026-10-10T03:22:47.000000Z",
+        "snapshot_id": 9445
+      }
+    },
+    {
+      "game_id": 410,
+      "prediction_id": "01m4k880shpjgstj2qr6jvwm3f",
+      "first_same_release": {
+        "prediction_id": "01m4hxbfn398gw1sgr48dvn7et",
+        "probability": 0.299433,
+        "generated_at": "2026-10-10T03:22:52.000000Z",
+        "snapshot_id": 9448
+      }
+    },
+    {
+      "game_id": 411,
+      "prediction_id": "01m4k8826dbyyqvmthakaqaa7w",
+      "first_same_release": {
+        "prediction_id": "01m4hxbhadk3qdjne6jy84d77c",
+        "probability": 0.590653,
+        "generated_at": "2026-10-10T03:22:54.000000Z",
+        "snapshot_id": 9449
+      }
+    },
+    {
+      "game_id": 415,
+      "prediction_id": "01m4k8887ngmeq8d4g8qexty08",
+      "first_same_release": {
+        "prediction_id": "01m4hxbrga89hys05s07vs77ak",
+        "probability": 0.834335,
+        "generated_at": "2026-10-10T03:23:00.000000Z",
+        "snapshot_id": 9453
+      }
+    },
+    {
+      "game_id": 418,
+      "prediction_id": "01m4k88dh7pdh2q7yq3d8wxd4w",
+      "first_same_release": {
+        "prediction_id": "01m4hxc19w8hrdrxj2th6c6c7m",
+        "probability": 0.292488,
+        "generated_at": "2026-10-10T03:23:10.000000Z",
+        "snapshot_id": 9456
+      }
+    },
+    {
+      "game_id": 420,
+      "prediction_id": "01m4k88h4jats1ddk5ssbtbmm3",
+      "first_same_release": {
+        "prediction_id": "01m4hxc3xtjbzvht2d96van6tt",
+        "probability": 0.262438,
+        "generated_at": "2026-10-10T03:23:13.000000Z",
+        "snapshot_id": 9458
+      }
+    },
+    {
+      "game_id": 421,
+      "prediction_id": "01m4k88jwdprhkd59yjxendr3p",
+      "first_same_release": {
+        "prediction_id": "01m4hxc5g0jgh8wchwj1e1xamk",
+        "probability": 0.998041,
+        "generated_at": "2026-10-10T03:23:14.000000Z",
+        "snapshot_id": 9459
+      }
+    },
+    {
+      "game_id": 431,
+      "prediction_id": "01m4k8986tpf8exqv5y1phc7gg",
+      "first_same_release": {
+        "prediction_id": "01m4hxcn9jsspf5xxxkrjs1xyk",
+        "probability": 0.815076,
+        "generated_at": "2026-10-10T03:23:31.000000Z",
+        "snapshot_id": 9469
+      }
+    },
+    {
+      "game_id": 440,
+      "prediction_id": "01m4k89qvqz4b2mqgn67yfg8xt",
+      "first_same_release": {
+        "prediction_id": "01m4hxd4kha7vkqeftscp653j4",
+        "probability": 0.602685,
+        "generated_at": "2026-10-10T03:23:46.000000Z",
+        "snapshot_id": 9478
+      }
+    },
+    {
+      "game_id": 428,
+      "prediction_id": "01m4kbmh2c72d6pfcbfkz0sf8e",
+      "first_same_release": {
+        "prediction_id": "01m4hxch1key0183my4d06nfdc",
+        "probability": 0.854043,
+        "generated_at": "2026-10-10T03:23:26.000000Z",
+        "snapshot_id": 9466
+      }
+    },
+    {
+      "game_id": 436,
+      "prediction_id": "01m4kbmx4e7ad1rr9m4gzxsq9f",
+      "first_same_release": {
+        "prediction_id": "01m4hxcxpbvd8a43pyv327mbf7",
+        "probability": 0.845535,
+        "generated_at": "2026-10-10T03:23:39.000000Z",
+        "snapshot_id": 9474
+      }
+    },
+    {
+      "game_id": 435,
+      "prediction_id": "01m4kf0qk0nxr6n45czvcjqvb3",
+      "first_same_release": {
+        "prediction_id": "01m4hxcvzr3713xfynkhp8teq2",
+        "probability": 0.524979,
+        "generated_at": "2026-10-10T03:23:37.000000Z",
+        "snapshot_id": 9473
+      }
+    },
+    {
+      "game_id": 404,
+      "prediction_id": "01m4kjcddymfa2545rwy1zax8a",
+      "first_same_release": {
+        "prediction_id": "01m4hxb5qx2edst6w5akdgx9p2",
+        "probability": 0.061997,
+        "generated_at": "2026-10-10T03:22:42.000000Z",
+        "snapshot_id": 9442
+      }
+    },
+    {
+      "game_id": 408,
+      "prediction_id": "01m4kjcgse1n4jy7gf6bq6nyn8",
+      "first_same_release": {
+        "prediction_id": "01m4hxbcaqpsg3cbzfmqf1wh3t",
+        "probability": 0.275545,
+        "generated_at": "2026-10-10T03:22:48.000000Z",
+        "snapshot_id": 9446
+      }
+    },
+    {
+      "game_id": 412,
+      "prediction_id": "01m4kjcmbxyc7p8zq8xzgwcwaz",
+      "first_same_release": {
+        "prediction_id": "01m4hxbjxmfgda2htmaykasc40",
+        "probability": 0.44193,
+        "generated_at": "2026-10-10T03:22:55.000000Z",
+        "snapshot_id": 9450
+      }
+    },
+    {
+      "game_id": 414,
+      "prediction_id": "01m4kjcrc3p7mf5d77jp77ygv0",
+      "first_same_release": {
+        "prediction_id": "01m4hxbp8jgq9hvj078jy3mztc",
+        "probability": 0.18745,
+        "generated_at": "2026-10-10T03:22:59.000000Z",
+        "snapshot_id": 9452
+      }
+    },
+    {
+      "game_id": 417,
+      "prediction_id": "01m4kjcvh59wqcag6j7trtrnya",
+      "first_same_release": {
+        "prediction_id": "01m4hxbzhg85m99q0m8jb85de6",
+        "probability": 0.167982,
+        "generated_at": "2026-10-10T03:23:08.000000Z",
+        "snapshot_id": 9455
+      }
+    },
+    {
+      "game_id": 419,
+      "prediction_id": "01m4kjcx38nvvd1nkw9h60qw5a",
+      "first_same_release": {
+        "prediction_id": "01m4hxc2nmy9ft00ctgaj5cfar",
+        "probability": 0.450166,
+        "generated_at": "2026-10-10T03:23:12.000000Z",
+        "snapshot_id": 9457
+      }
+    },
+    {
+      "game_id": 422,
+      "prediction_id": "01m4kjcytaq4sc0jvmjskd7j5n",
+      "first_same_release": {
+        "prediction_id": "01m4hxc7775dk7dmy1tzm3pjsr",
+        "probability": 0.995862,
+        "generated_at": "2026-10-10T03:23:16.000000Z",
+        "snapshot_id": 9460
+      }
+    },
+    {
+      "game_id": 423,
+      "prediction_id": "01m4kjd0be3qpg9h9042rk3ejw",
+      "first_same_release": {
+        "prediction_id": "01m4hxc8wyxa734360c7gp0kbn",
+        "probability": 0.879036,
+        "generated_at": "2026-10-10T03:23:18.000000Z",
+        "snapshot_id": 9461
+      }
+    },
+    {
+      "game_id": 426,
+      "prediction_id": "01m4kjd8tx2yam092wzbff2bfz",
+      "first_same_release": {
+        "prediction_id": "01m4hxcdms6c6h46hzgwqjbmxn",
+        "probability": 0.65701,
+        "generated_at": "2026-10-10T03:23:22.000000Z",
+        "snapshot_id": 9464
+      }
+    },
+    {
+      "game_id": 427,
+      "prediction_id": "01m4kjdcjd18mennbw1xpdzqya",
+      "first_same_release": {
+        "prediction_id": "01m4hxcfarkqt4f73srzaawkfq",
+        "probability": 0.987466,
+        "generated_at": "2026-10-10T03:23:24.000000Z",
+        "snapshot_id": 9465
+      }
+    },
+    {
+      "game_id": 432,
+      "prediction_id": "01m4kjdkfeqh1c51rqtpa64488",
+      "first_same_release": {
+        "prediction_id": "01m4hxcpwbxy97xckekpt6crvh",
+        "probability": 0.963267,
+        "generated_at": "2026-10-10T03:23:32.000000Z",
+        "snapshot_id": 9470
+      }
+    },
+    {
+      "game_id": 433,
+      "prediction_id": "01m4kjdnas6hvtmz2qsm76j2h1",
+      "first_same_release": {
+        "prediction_id": "01m4hxcrj966vntpswbgx58eq4",
+        "probability": 0.668188,
+        "generated_at": "2026-10-10T03:23:34.000000Z",
+        "snapshot_id": 9471
+      }
+    },
+    {
+      "game_id": 434,
+      "prediction_id": "01m4kjdq517rfywdeg3fv26m5v",
+      "first_same_release": {
+        "prediction_id": "01m4hxct8dwh7e0c1qmn0665qa",
+        "probability": 0.951815,
+        "generated_at": "2026-10-10T03:23:35.000000Z",
+        "snapshot_id": 9472
+      }
+    },
+    {
+      "game_id": 441,
+      "prediction_id": "01m4kjdy5kwgfrthyhbhzcbk48",
+      "first_same_release": {
+        "prediction_id": "01m4hxd6aecbkdme0ypczty51p",
+        "probability": 0.0884,
+        "generated_at": "2026-10-10T03:23:48.000000Z",
+        "snapshot_id": 9479
+      }
+    },
+    {
+      "game_id": 442,
+      "prediction_id": "01m4kjdzx05f1ph3vgpnf14dv0",
+      "first_same_release": {
+        "prediction_id": "01m4hxd82271mtvtkek8dgwskg",
+        "probability": 0.99885,
+        "generated_at": "2026-10-10T03:23:50.000000Z",
+        "snapshot_id": 9480
+      }
+    },
+    {
+      "game_id": 443,
+      "prediction_id": "01m4kje1jbqhmb9mj40mfwb0g7",
+      "first_same_release": {
+        "prediction_id": "01m4hxd9rmhz3dx33b9sz82bty",
+        "probability": 0.44193,
+        "generated_at": "2026-10-10T03:23:51.000000Z",
+        "snapshot_id": 9481
+      }
+    },
+    {
+      "game_id": 444,
+      "prediction_id": "01m4kje39ed0chrr05gntc4399",
+      "first_same_release": {
+        "prediction_id": "01m4hxdbgbvcndh0dkpycjdsgq",
+        "probability": 0.295948,
+        "generated_at": "2026-10-10T03:23:53.000000Z",
+        "snapshot_id": 9482
+      }
+    },
+    {
+      "game_id": 445,
+      "prediction_id": "01m4kwwexcztjez5jzs8wnwanc",
+      "first_same_release": {
+        "prediction_id": "01m4hxdd7mqy4mx833zsmvgbaw",
+        "probability": 0.862158,
+        "generated_at": "2026-10-10T03:23:55.000000Z",
+        "snapshot_id": 9483
+      }
+    },
+    {
+      "game_id": 403,
+      "prediction_id": "01m4m0a9qtx5ya9egeghkwsw83",
+      "first_same_release": {
+        "prediction_id": "01m4hxb3vrc3tnqvdsg99fz8j0",
+        "probability": 0.512497,
+        "generated_at": "2026-10-10T03:22:24.000000Z",
+        "snapshot_id": 9441
+      }
+    },
+    {
+      "game_id": 406,
+      "prediction_id": "01m4m0abgqksd0c8t44dha3vsv",
+      "first_same_release": {
+        "prediction_id": "01m4hxb91qwdz2ppxemjafzjy4",
+        "probability": 0.156655,
+        "generated_at": "2026-10-10T03:22:45.000000Z",
+        "snapshot_id": 9444
+      }
+    },
+    {
+      "game_id": 413,
+      "prediction_id": "01m4m0aesnb90jyqywt6njh31m",
+      "first_same_release": {
+        "prediction_id": "01m4hz5akpjvgyccnw4fvspc9t",
+        "probability": 0.918089,
+        "generated_at": "2026-10-10T03:54:27.000000Z",
+        "snapshot_id": 9500
+      }
+    },
+    {
+      "game_id": 416,
+      "prediction_id": "01m4m0agbmxemnzb04gfadg3q6",
+      "first_same_release": {
+        "prediction_id": "01m4hxbxhceqy4sgp179y411y4",
+        "probability": 0.81255,
+        "generated_at": "2026-10-10T03:23:06.000000Z",
+        "snapshot_id": 9454
+      }
+    },
+    {
+      "game_id": 424,
+      "prediction_id": "01m4m0aj287cdhg3kvjakahm7y",
+      "first_same_release": {
+        "prediction_id": "01m4hxcamv4w5aeygjesyfskzw",
+        "probability": 0.570363,
+        "generated_at": "2026-10-10T03:23:19.000000Z",
+        "snapshot_id": 9462
+      }
+    },
+    {
+      "game_id": 429,
+      "prediction_id": "01m4m0ankmw4c6vd4ndte4qepy",
+      "first_same_release": {
+        "prediction_id": "01m4hxcjdcmbf5gsgdds3wy6jg",
+        "probability": 0.958909,
+        "generated_at": "2026-10-10T03:23:28.000000Z",
+        "snapshot_id": 9467
+      }
+    },
+    {
+      "game_id": 430,
+      "prediction_id": "01m4m0aqas5wrnnpxteznp99ad",
+      "first_same_release": {
+        "prediction_id": "01m4hxckxfexz53ysj72j168rr",
+        "probability": 0.105899,
+        "generated_at": "2026-10-10T03:23:29.000000Z",
+        "snapshot_id": 9468
+      }
+    },
+    {
+      "game_id": 437,
+      "prediction_id": "01m4m0as21qppwpr5gr4gxhb2r",
+      "first_same_release": {
+        "prediction_id": "01m4hxczectpa458bpck54cj15",
+        "probability": 0.48334,
+        "generated_at": "2026-10-10T03:23:41.000000Z",
+        "snapshot_id": 9475
+      }
+    },
+    {
+      "game_id": 439,
+      "prediction_id": "01m4m0awdx5m92bsmna7h1mndh",
+      "first_same_release": {
+        "prediction_id": "01m4hxd2wjmvrxsgj408dqz8p0",
+        "probability": 0.520821,
+        "generated_at": "2026-10-10T03:23:44.000000Z",
+        "snapshot_id": 9477
+      }
+    },
+    {
+      "game_id": 446,
+      "prediction_id": "01m4m0ay4qx3ngdngcg828jve5",
+      "first_same_release": {
+        "prediction_id": "01m4hxdeyvrq000wvr96qkfn3m",
+        "probability": 0.421488,
+        "generated_at": "2026-10-10T03:23:57.000000Z",
+        "snapshot_id": 9484
+      }
+    },
+    {
+      "game_id": 447,
+      "prediction_id": "01m4m0azthtwrkvjj51rzt5n5k",
+      "first_same_release": {
+        "prediction_id": "01m4hxdgnm3eem1wfmyr7vg76j",
+        "probability": 0.145957,
+        "generated_at": "2026-10-10T03:23:58.000000Z",
+        "snapshot_id": 9485
+      }
+    },
+    {
+      "game_id": 425,
+      "prediction_id": "01m4m3qff59a2zax2ax6q022et",
+      "first_same_release": {
+        "prediction_id": "01m4hxcc0wj0naaeea2pbeaknv",
+        "probability": 0.389361,
+        "generated_at": "2026-10-10T03:23:21.000000Z",
+        "snapshot_id": 9463
+      }
+    },
+    {
+      "game_id": 438,
+      "prediction_id": "01m4m3qh95xh66p7c3r81g0f7z",
+      "first_same_release": {
+        "prediction_id": "01m4hxd15wagx53nqrd773q8y3",
+        "probability": 0.115747,
+        "generated_at": "2026-10-10T03:23:43.000000Z",
+        "snapshot_id": 9476
+      }
+    },
+    {
+      "game_id": 409,
+      "prediction_id": "01m4mafhnxvqvbegzg2fqmaj9q",
+      "first_same_release": {
+        "prediction_id": "01m4hxbe0sje6htby6th6zw35n",
+        "probability": 0.890903,
+        "generated_at": "2026-10-10T03:22:50.000000Z",
+        "snapshot_id": 9447
+      }
+    },
+    {
+      "game_id": 448,
+      "prediction_id": "01m4mafkj64a60rf6bkbtnhcse",
+      "first_same_release": {
+        "prediction_id": "01m4hxdjj5npgjyzqy84q5y32a",
+        "probability": 0.228524,
+        "generated_at": "2026-10-10T03:24:00.000000Z",
+        "snapshot_id": 9486
+      }
+    },
+    {
+      "game_id": 449,
+      "prediction_id": "01m4vqcpmgtn3e15w945mfytbr",
+      "first_same_release": {
+        "prediction_id": "01m4hxdr4vgdjpv5g0dyafx4rp",
+        "probability": 0.320821,
+        "generated_at": "2026-10-10T03:24:06.000000Z",
+        "snapshot_id": 9487
+      }
+    },
+    {
+      "game_id": 450,
+      "prediction_id": "01m4vtvcyn2vty5z8c9fhsmcm5",
+      "first_same_release": {
+        "prediction_id": "01m4hxdt45pb4nd1dfm7s0btqq",
+        "probability": 0.671873,
+        "generated_at": "2026-10-10T03:24:08.000000Z",
+        "snapshot_id": 9488
+      }
+    },
+    {
+      "game_id": 451,
+      "prediction_id": "01m4w5500tztrdv8zxg3yb1qre",
+      "first_same_release": {
+        "prediction_id": "01m4hxdvm9xr41sjse6f7rww2b",
+        "probability": 0.470866,
+        "generated_at": "2026-10-10T03:24:10.000000Z",
+        "snapshot_id": 9489
+      }
+    },
+    {
+      "game_id": 452,
+      "prediction_id": "01m4w5523jqrb4f8qqpsjfkda4",
+      "first_same_release": {
+        "prediction_id": "01m4hz7f6che7fvd20menx0naw",
+        "probability": 0.714362,
+        "generated_at": "2026-10-10T03:55:37.000000Z",
+        "snapshot_id": 9539
+      }
+    },
+    {
+      "game_id": 453,
+      "prediction_id": "01m50ee1d6r5fsqsb59104n4mn",
+      "first_same_release": {
+        "prediction_id": "01m4yp51jvdrrq60mq545nykjq",
+        "probability": 0.195185,
+        "generated_at": "2026-10-15T02:26:36.000000Z",
+        "snapshot_id": 13892
+      }
+    },
+    {
+      "game_id": 454,
+      "prediction_id": "01m50ee3q1p6kpjkpm8td4p59y",
+      "first_same_release": {
+        "prediction_id": "01m4yv14rgx6jwhdzb2ycp1tv9",
+        "probability": 0.262438,
+        "generated_at": "2026-10-15T03:52:23.000000Z",
+        "snapshot_id": 13894
+      }
+    },
+    {
+      "game_id": 455,
+      "prediction_id": "01m50zm9bcx5c27tgkbbxe07ny",
+      "first_same_release": {
+        "prediction_id": "01m4yv16k7hvar6marcmhd2zcd",
+        "probability": 0.802184,
+        "generated_at": "2026-10-15T03:52:25.000000Z",
+        "snapshot_id": 13895
+      }
+    },
+    {
+      "game_id": 456,
+      "prediction_id": "01m53eqhk64n72ztxj2kcqecbc",
+      "first_same_release": {
+        "prediction_id": "01m4yv18hhnws7x4877y4xc7ec",
+        "probability": 0.2227,
+        "generated_at": "2026-10-15T03:52:27.000000Z",
+        "snapshot_id": 13896
+      }
+    },
+    {
+      "game_id": 457,
+      "prediction_id": "01m53j1tjten3bjm0emfst8cj4",
+      "first_same_release": {
+        "prediction_id": "01m4yv1aj3j7yv2s1q6g5ga0qb",
+        "probability": 0.562177,
+        "generated_at": "2026-10-15T03:52:29.000000Z",
+        "snapshot_id": 13897
+      }
+    },
+    {
+      "game_id": 458,
+      "prediction_id": "01m53j1x26271b5jhyzzpyv9td",
+      "first_same_release": {
+        "prediction_id": "01m4yv1cgnfyxdwx2wmr3zbs07",
+        "probability": 0.454295,
+        "generated_at": "2026-10-15T03:52:31.000000Z",
+        "snapshot_id": 13898
+      }
+    },
+    {
+      "game_id": 460,
+      "prediction_id": "01m5531zvzr87pj91v2gbtmf2k",
+      "first_same_release": {
+        "prediction_id": "01m5531zvzr87pj91v2gbtmf2k",
+        "probability": 0.87939,
+        "generated_at": "2026-10-17T14:08:02.000000Z",
+        "snapshot_id": 15987
+      }
+    },
+    {
+      "game_id": 464,
+      "prediction_id": "01m5532mfrqp2jzp987x8hdpya",
+      "first_same_release": {
+        "prediction_id": "01m5532mfrqp2jzp987x8hdpya",
+        "probability": 0.921651,
+        "generated_at": "2026-10-17T14:08:26.000000Z",
+        "snapshot_id": 15991
+      }
+    },
+    {
+      "game_id": 468,
+      "prediction_id": "01m553329z15s7jrpfz33nn965",
+      "first_same_release": {
+        "prediction_id": "01m553329z15s7jrpfz33nn965",
+        "probability": 0.417025,
+        "generated_at": "2026-10-17T14:08:40.000000Z",
+        "snapshot_id": 15995
+      }
+    },
+    {
+      "game_id": 469,
+      "prediction_id": "01m5534yfg0sbm1g16tjasdtgt",
+      "first_same_release": {
+        "prediction_id": "01m55339t76ky6fpfx1yrx4st9",
+        "probability": 0.648701,
+        "generated_at": "2026-10-17T14:08:48.000000Z",
+        "snapshot_id": 15996
+      }
+    },
+    {
+      "game_id": 473,
+      "prediction_id": "01m55357angeyhav0bnnk1mx6v",
+      "first_same_release": {
+        "prediction_id": "01m5533k2vkqccvf97063mh2j8",
+        "probability": 0.971158,
+        "generated_at": "2026-10-17T14:08:58.000000Z",
+        "snapshot_id": 15999
+      }
+    },
+    {
+      "game_id": 478,
+      "prediction_id": "01m5535yfkb433vgpnpbrbakrb",
+      "first_same_release": {
+        "prediction_id": "01m5535yfkb433vgpnpbrbakrb",
+        "probability": 0.090161,
+        "generated_at": "2026-10-17T14:10:14.000000Z",
+        "snapshot_id": 16009
+      }
+    },
+    {
+      "game_id": 479,
+      "prediction_id": "01m55361ycz95bq1g8cpa6fbwz",
+      "first_same_release": {
+        "prediction_id": "01m55361ycz95bq1g8cpa6fbwz",
+        "probability": 0.669295,
+        "generated_at": "2026-10-17T14:10:18.000000Z",
+        "snapshot_id": 16010
+      }
+    },
+    {
+      "game_id": 481,
+      "prediction_id": "01m5536a7pe4d3tffe4tse201j",
+      "first_same_release": {
+        "prediction_id": "01m5536a7pe4d3tffe4tse201j",
+        "probability": 0.468791,
+        "generated_at": "2026-10-17T14:10:27.000000Z",
+        "snapshot_id": 16011
+      }
+    },
+    {
+      "game_id": 482,
+      "prediction_id": "01m5536dh3sbx7m3tsge5nmfy1",
+      "first_same_release": {
+        "prediction_id": "01m5536dh3sbx7m3tsge5nmfy1",
+        "probability": 0.616567,
+        "generated_at": "2026-10-17T14:10:30.000000Z",
+        "snapshot_id": 16012
+      }
+    },
+    {
+      "game_id": 484,
+      "prediction_id": "01m5536m3rt1hftjeq2e4tq2hw",
+      "first_same_release": {
+        "prediction_id": "01m5536m3rt1hftjeq2e4tq2hw",
+        "probability": 0.126566,
+        "generated_at": "2026-10-17T14:10:37.000000Z",
+        "snapshot_id": 16014
+      }
+    },
+    {
+      "game_id": 492,
+      "prediction_id": "01m553793qdmprjzj6sppvsnev",
+      "first_same_release": {
+        "prediction_id": "01m553793qdmprjzj6sppvsnev",
+        "probability": 0.766443,
+        "generated_at": "2026-10-17T14:10:58.000000Z",
+        "snapshot_id": 16019
+      }
+    },
+    {
+      "game_id": 499,
+      "prediction_id": "01m55385n7jpzhfamdsaxqkg9k",
+      "first_same_release": {
+        "prediction_id": "01m55385n7jpzhfamdsaxqkg9k",
+        "probability": 0.853418,
+        "generated_at": "2026-10-17T14:11:27.000000Z",
+        "snapshot_id": 16025
+      }
+    },
+    {
+      "game_id": 502,
+      "prediction_id": "01m5538gc1h25hc7xtbaq623dj",
+      "first_same_release": {
+        "prediction_id": "01m5538gc1h25hc7xtbaq623dj",
+        "probability": 0.689618,
+        "generated_at": "2026-10-17T14:11:38.000000Z",
+        "snapshot_id": 16027
+      }
+    },
+    {
+      "game_id": 504,
+      "prediction_id": "01m5538mqvmfbhxepynjpetpyp",
+      "first_same_release": {
+        "prediction_id": "01m5538mqvmfbhxepynjpetpyp",
+        "probability": 0.688547,
+        "generated_at": "2026-10-17T14:11:44.000000Z",
+        "snapshot_id": 16029
+      }
+    },
+    {
+      "game_id": 505,
+      "prediction_id": "01m5538pmnwwd4tgnzgywndek7",
+      "first_same_release": {
+        "prediction_id": "01m5538pmnwwd4tgnzgywndek7",
+        "probability": 0.492917,
+        "generated_at": "2026-10-17T14:11:46.000000Z",
+        "snapshot_id": 16030
+      }
+    },
+    {
+      "game_id": 487,
+      "prediction_id": "01m55cjacq9pxaj6fr4j2n01t7",
+      "first_same_release": {
+        "prediction_id": "01m5536yqq4qk8q8q3ayhrcwpg",
+        "probability": 0.96933,
+        "generated_at": "2026-10-17T14:10:48.000000Z",
+        "snapshot_id": 16016
+      }
+    },
+    {
+      "game_id": 493,
+      "prediction_id": "01m55cjv4mat6p54dsm4t9m8k5",
+      "first_same_release": {
+        "prediction_id": "01m5537ex52pj4300bsck9nq5g",
+        "probability": 0.545705,
+        "generated_at": "2026-10-17T14:11:04.000000Z",
+        "snapshot_id": 16020
+      }
+    },
+    {
+      "game_id": 494,
+      "prediction_id": "01m55cjyh4xsvxv6ts929rt74h",
+      "first_same_release": {
+        "prediction_id": "01m5537qrrwwvcx2tv0mreejpt",
+        "probability": 0.151657,
+        "generated_at": "2026-10-17T14:11:13.000000Z",
+        "snapshot_id": 16021
+      }
+    },
+    {
+      "game_id": 503,
+      "prediction_id": "01m55ckqk61fqxvnvtcnw9dq6g",
+      "first_same_release": {
+        "prediction_id": "01m5538jy4asvexdt8qp67e6zn",
+        "probability": 0.997444,
+        "generated_at": "2026-10-17T14:11:42.000000Z",
+        "snapshot_id": 16028
+      }
+    },
+    {
+      "game_id": 459,
+      "prediction_id": "01m55kcs7btpq7592wzz5ebb8v",
+      "first_same_release": {
+        "prediction_id": "01m5531rvbt5trvb97rx00av08",
+        "probability": 0.962373,
+        "generated_at": "2026-10-17T14:07:18.000000Z",
+        "snapshot_id": 15986
+      }
+    },
+    {
+      "game_id": 461,
+      "prediction_id": "01m55kcx1btvn68a400y723mak",
+      "first_same_release": {
+        "prediction_id": "01m55324frsca6gnes1m3jfr6r",
+        "probability": 0.591056,
+        "generated_at": "2026-10-17T14:08:09.000000Z",
+        "snapshot_id": 15988
+      }
+    },
+    {
+      "game_id": 463,
+      "prediction_id": "01m55kd3z2qtjezcddkdqfwpt4",
+      "first_same_release": {
+        "prediction_id": "01m5532bg4acwwqy3013sj05sf",
+        "probability": 0.230587,
+        "generated_at": "2026-10-17T14:08:17.000000Z",
+        "snapshot_id": 15990
+      }
+    },
+    {
+      "game_id": 467,
+      "prediction_id": "01m55kdec3xv8wgcj4q2bj0nr0",
+      "first_same_release": {
+        "prediction_id": "01m5532ywsr8cjkgvcr3tnstx7",
+        "probability": 0.965052,
+        "generated_at": "2026-10-17T14:08:37.000000Z",
+        "snapshot_id": 15994
+      }
+    },
+    {
+      "game_id": 475,
+      "prediction_id": "01m55ke22nmwsbq40ybmhj7has",
+      "first_same_release": {
+        "prediction_id": "01m5535kak94vcbd5d279qkyjh",
+        "probability": 0.777588,
+        "generated_at": "2026-10-17T14:10:00.000000Z",
+        "snapshot_id": 16006
+      }
+    },
+    {
+      "game_id": 477,
+      "prediction_id": "01m55ke95n1q7b0fr0gpfkb2qg",
+      "first_same_release": {
+        "prediction_id": "01m5535v1320z5z4396rgr7htg",
+        "probability": 0.615384,
+        "generated_at": "2026-10-17T14:10:11.000000Z",
+        "snapshot_id": 16008
+      }
+    },
+    {
+      "game_id": 483,
+      "prediction_id": "01m55keg5v14yhdapx196yftf0",
+      "first_same_release": {
+        "prediction_id": "01m5536gtx6ws9j1dwgs2bmrnp",
+        "probability": 0.553132,
+        "generated_at": "2026-10-17T14:10:33.000000Z",
+        "snapshot_id": 16013
+      }
+    },
+    {
+      "game_id": 495,
+      "prediction_id": "01m55kf601z5wt931errr20sg8",
+      "first_same_release": {
+        "prediction_id": "01m5537v7g5kdntv59wg0a4p8f",
+        "probability": 0.182923,
+        "generated_at": "2026-10-17T14:11:17.000000Z",
+        "snapshot_id": 16022
+      }
+    },
+    {
+      "game_id": 497,
+      "prediction_id": "01m55kfestb6wv76b6bgggzetg",
+      "first_same_release": {
+        "prediction_id": "01m5537yntyca3p8p1kr7zahkm",
+        "probability": 0.899499,
+        "generated_at": "2026-10-17T14:11:20.000000Z",
+        "snapshot_id": 16023
+      }
+    },
+    {
+      "game_id": 489,
+      "prediction_id": "01m55px7k51h0n765j0fnh6z45",
+      "first_same_release": {
+        "prediction_id": "01m553725ex017eptabtmr2bbm",
+        "probability": 0.234154,
+        "generated_at": "2026-10-17T14:10:51.000000Z",
+        "snapshot_id": 16017
+      }
+    },
+    {
+      "game_id": 500,
+      "prediction_id": "01m55t7ej6chhd5qzjcfxt6xy5",
+      "first_same_release": {
+        "prediction_id": "01m5538d0m33z2rxz4ss4yk3e0",
+        "probability": 0.63026,
+        "generated_at": "2026-10-17T14:11:35.000000Z",
+        "snapshot_id": 16026
+      }
+    },
+    {
+      "game_id": 506,
+      "prediction_id": "01m55xrwv77sszgws5bezdpxqe",
+      "first_same_release": {
+        "prediction_id": "01m5538z7gw2w8x7hhfxyqdz74",
+        "probability": 0.959236,
+        "generated_at": "2026-10-17T14:11:53.000000Z",
+        "snapshot_id": 16031
+      }
+    },
+    {
+      "game_id": 462,
+      "prediction_id": "01m5615p7rsane61twrtva7e92",
+      "first_same_release": {
+        "prediction_id": "01m55327zbtfpwnk900phs81xf",
+        "probability": 0.689618,
+        "generated_at": "2026-10-17T14:08:13.000000Z",
+        "snapshot_id": 15989
+      }
+    },
+    {
+      "game_id": 465,
+      "prediction_id": "01m5615svgbmk6z7kjmdcaj20x",
+      "first_same_release": {
+        "prediction_id": "01m5532r0870jhcw7b080fbgs8",
+        "probability": 0.591459,
+        "generated_at": "2026-10-17T14:08:29.000000Z",
+        "snapshot_id": 15992
+      }
+    },
+    {
+      "game_id": 466,
+      "prediction_id": "01m5615xh1w60gtkfaevqj2yea",
+      "first_same_release": {
+        "prediction_id": "01m5532vfahseg3c8c9zkdvahn",
+        "probability": 0.114728,
+        "generated_at": "2026-10-17T14:08:33.000000Z",
+        "snapshot_id": 15993
+      }
+    },
+    {
+      "game_id": 470,
+      "prediction_id": "01m561610evqfsbc912g5jf9n1",
+      "first_same_release": {
+        "prediction_id": "01m5533d7cpq6ahp3afz1zthfe",
+        "probability": 0.791666,
+        "generated_at": "2026-10-17T14:08:51.000000Z",
+        "snapshot_id": 15997
+      }
+    },
+    {
+      "game_id": 471,
+      "prediction_id": "01m561649244zpw3fe88pc2vqd",
+      "first_same_release": {
+        "prediction_id": "01m5533gj0fm2v14jc0t91jknf",
+        "probability": 0.760727,
+        "generated_at": "2026-10-17T14:08:55.000000Z",
+        "snapshot_id": 15998
+      }
+    },
+    {
+      "game_id": 474,
+      "prediction_id": "01m5616avx96fb8dw0yvvqapdj",
+      "first_same_release": {
+        "prediction_id": "01m5533qp7j7csdhmkdq7jvj22",
+        "probability": 0.974994,
+        "generated_at": "2026-10-17T14:09:00.000000Z",
+        "snapshot_id": 16000
+      }
+    },
+    {
+      "game_id": 476,
+      "prediction_id": "01m5616ea38t01nv1n13zhfqs7",
+      "first_same_release": {
+        "prediction_id": "01m5535qq6wewmd9v2c0z5n930",
+        "probability": 0.156875,
+        "generated_at": "2026-10-17T14:10:07.000000Z",
+        "snapshot_id": 16007
+      }
+    },
+    {
+      "game_id": 486,
+      "prediction_id": "01m5616qty2gmse7jk9yq77vw7",
+      "first_same_release": {
+        "prediction_id": "01m5536q455brgys2dtdxn9kyz",
+        "probability": 0.606272,
+        "generated_at": "2026-10-17T14:10:40.000000Z",
+        "snapshot_id": 16015
+      }
+    },
+    {
+      "game_id": 490,
+      "prediction_id": "01m56170eshpt6sw3btqq0g7a1",
+      "first_same_release": {
+        "prediction_id": "01m55375mws4kx46djsgfxvp6s",
+        "probability": 0.969577,
+        "generated_at": "2026-10-17T14:10:54.000000Z",
+        "snapshot_id": 16018
+      }
+    },
+    {
+      "game_id": 498,
+      "prediction_id": "01m5617a2965d8w4a55f10w4x4",
+      "first_same_release": {
+        "prediction_id": "01m553825aha8mcegkmd9121g1",
+        "probability": 0.405323,
+        "generated_at": "2026-10-17T14:11:24.000000Z",
+        "snapshot_id": 16024
+      }
+    },
+    {
+      "game_id": 507,
+      "prediction_id": "01m5617h6y42z4fwm6kh8w3ssx",
+      "first_same_release": {
+        "prediction_id": "01m55392neynjec3v3ktt6e1ws",
+        "probability": 0.867994,
+        "generated_at": "2026-10-17T14:11:57.000000Z",
+        "snapshot_id": 16032
+      }
+    },
+    {
+      "game_id": 508,
+      "prediction_id": "01m5617kq744bp5mr65sr1zmv2",
+      "first_same_release": {
+        "prediction_id": "01m55396p1vfb4jzya2n7gbcea",
+        "probability": 0.740775,
+        "generated_at": "2026-10-17T14:12:00.000000Z",
+        "snapshot_id": 16033
+      }
+    },
+    {
+      "game_id": 472,
+      "prediction_id": "01m564kmy6mx7z6q18k96bfjnh",
+      "first_same_release": {
+        "prediction_id": "01m5539aj2hy04d2739saqvv06",
+        "probability": 0.046679,
+        "generated_at": "2026-10-17T14:12:05.000000Z",
+        "snapshot_id": 16034
+      }
+    },
+    {
+      "game_id": 480,
+      "prediction_id": "01m564krjrccshf2fekjzj1ybg",
+      "first_same_release": {
+        "prediction_id": "01m5539dj9p0vezqh87bjpxhc7",
+        "probability": 0.107487,
+        "generated_at": "2026-10-17T14:12:08.000000Z",
+        "snapshot_id": 16035
+      }
+    },
+    {
+      "game_id": 485,
+      "prediction_id": "01m564kw4chwepf85xqa18mr5b",
+      "first_same_release": {
+        "prediction_id": "01m5539ksp41kzxeht1gbxb3p9",
+        "probability": 0.642983,
+        "generated_at": "2026-10-17T14:12:15.000000Z",
+        "snapshot_id": 16036
+      }
+    },
+    {
+      "game_id": 488,
+      "prediction_id": "01m564kzsdya8jb3enjyyrymzz",
+      "first_same_release": {
+        "prediction_id": "01m5539q1qm77khkw0szm1165f",
+        "probability": 0.754298,
+        "generated_at": "2026-10-17T14:12:18.000000Z",
+        "snapshot_id": 16037
+      }
+    },
+    {
+      "game_id": 491,
+      "prediction_id": "01m564m1jpmaxh5vbsnhpsm32d",
+      "first_same_release": {
+        "prediction_id": "01m5539rmq7hywa62rs8q279aj",
+        "probability": 0.026169,
+        "generated_at": "2026-10-17T14:12:21.000000Z",
+        "snapshot_id": 16038
+      }
+    },
+    {
+      "game_id": 496,
+      "prediction_id": "01m564m50zmsh3r9c89d06k41b",
+      "first_same_release": {
+        "prediction_id": "01m5539vv10pgksrdx5nr22wak",
+        "probability": 0.04373,
+        "generated_at": "2026-10-17T14:12:23.000000Z",
+        "snapshot_id": 16039
+      }
+    },
+    {
+      "game_id": 501,
+      "prediction_id": "01m564m88fwwhv0j5hxaq1qa4x",
+      "first_same_release": {
+        "prediction_id": "01m5539yqz8y3mzgt4nma1vfhv",
+        "probability": 0.051498,
+        "generated_at": "2026-10-17T14:12:26.000000Z",
+        "snapshot_id": 16040
+      }
+    },
+    {
+      "game_id": 509,
+      "prediction_id": "01m564mcc80pefgs6vpxx2tfcq",
+      "first_same_release": {
+        "prediction_id": "01m553a6bxf6dpq4fdb9mm74d1",
+        "probability": 0.158869,
+        "generated_at": "2026-10-17T14:12:33.000000Z",
+        "snapshot_id": 16041
+      }
+    },
+    {
+      "game_id": 510,
+      "prediction_id": "01m564mfkb10ksme1dcfq30xar",
+      "first_same_release": {
+        "prediction_id": "01m553a9q2zqp0pjymd1gsjyrz",
+        "probability": 0.119203,
+        "generated_at": "2026-10-17T14:12:37.000000Z",
+        "snapshot_id": 16042
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "verdict": "accepted_scoped_source_and_recorded_evidence",
+  "manifest_sha256": "13b5d81a17e964692af1d277560aa5c676ac947673d309032151ce93b2249a76",
+  "report_sha256": "214618a4927620ff065cc2c171908c2751e12e7c5956f38335c7ef912e74451d",
+  "review": "Whole738line experiments module, tiny guard diff, whole85line eight-case test, v2 report/guide read; two current pre/posts,22 evidence hashes and both guide preconditions verified",
+  "before": "Actual final XML8cases:6fail2positive; final source epoch1.381s",
+  "after": "Actual final XML8pass/no errors/skips;0.8s; effective source/test hashes match final posts",
+  "implementation": "Resolve and reject equality or existing samefile aliases for CSV/schema before loading or diagnostic computation; retain resolved output for final write. Distinct existing report overwrite unchanged",
+  "limits": [
+    "No reviewer application or test execution",
+    "Real schema/dataset/folds/fileIO with evaluation, diagnostics, window comparison and recommendations stubbed; ablations disabled, no scientific result or fitting certificate",
+    "Trusted local path identity guard only, no concurrent directory replacement/atomic output guarantee",
+    "Dependency9688 unchanged claim bound to hashed owner reconciliation and Full10 baseline, no independent runtime imports",
+    "PostFull10 change; no production/approval activation or immutable prior checkpoint coverage"
+  ],
+  "adopted": false
+}

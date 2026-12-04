@@ -1,0 +1,3 @@
+path,sha256,status,review_scope,owner
+app/Services/Relationships/RelationshipIntegrityAudit.php,6e117aca16d2a97509ecb54274dafe898652c54611d52eed7ac06db15ec9d4c6,reviewed,"Full-file independent semantic review: connection identity, null-aware lineage, unsupported schema refusal, bounded diagnostic admission and stated non-snapshot/time limits",integration
+app/Services/Relationships/RelationshipInventory.php,582786c11dc97959977a09f8fa2c3eb0f941a951dbfcd07c2389f5f581832286,reviewed,"Full-file independent semantic review: connection identity, null-aware lineage, unsupported schema refusal, bounded diagnostic admission and stated non-snapshot/time limits",integration

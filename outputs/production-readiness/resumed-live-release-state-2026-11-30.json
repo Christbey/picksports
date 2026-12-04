@@ -1,0 +1,117 @@
+{
+  "status": "ACTIVE_LIVE18_PORTABLE_NATIVE_EXACT_CATALOG_FULL_STYLE_SCOPED_PASS",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/live-release-contract-binding.json",
+  "work": "/private/tmp/root-live-release-contract-r5soqej4/work",
+  "sqlite": {
+    "tests": 18,
+    "assertions": 149
+  },
+  "native": {
+    "tests": 18,
+    "assertions": 131,
+    "reconciliation_sha256": "ff325432d6c23c1facb1a2bfc0773fbf5d8bca563f8ab8715a652c1fbef224e8",
+    "server_exit": 0,
+    "groups_actual_ESRCH": true,
+    "credentials_removed": true,
+    "synthetic_datadir_removed": true
+  },
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-live-release-native-1aiau0rr",
+  "manifest_sha256": "419afe66bb624373f7a0912476d631c9f6053faf3d28f71362e1db56ec02cbd8",
+  "metadata_session": null,
+  "style_session": null,
+  "original_full_session": 46025,
+  "next": [
+    "Continue original full portable session46025 (plan10 live), then independently reconcile all11 complete outcomes before successor whole verification.",
+    "Finish original full portable session46025 (plan10 live), retain failures and independently reconcile all11 outcomes.",
+    "Review cross-reader policy and finish owned recovery apply and remaining final attribution/whole/native/hosted/operational gates."
+  ],
+  "limits": [
+    "Fresh reads and batch cohorts reject invalidated live baselines; preloaded cohort caches are scoped observations, not transition subscriptions.",
+    "No accepted whole successor; source157 remains last whole checkpoint.",
+    "No staging or production mutation/deployment."
+  ],
+  "catalogs": {
+    "php": {
+      "full": 11157,
+      "parts": {
+        "php-plan-1": 2122,
+        "php-plan-2": 2219,
+        "php-plan-3": 2154,
+        "php-plan-4": 2439,
+        "php-plan-5": 529,
+        "php-plan-6": 274,
+        "php-plan-7": 346,
+        "php-plan-8": 258,
+        "php-plan-9": 419,
+        "php-plan-10": 393,
+        "php-plan-11": 4
+      }
+    },
+    "native": {
+      "full": 2325,
+      "parts": {
+        "native-plan-1": 15,
+        "native-plan-2": 36,
+        "native-plan-3": 65,
+        "native-plan-4": 36,
+        "native-plan-5": 42,
+        "native-plan-6": 38,
+        "native-plan-7": 28,
+        "native-plan-8": 31,
+        "native-plan-9": 286,
+        "native-plan-10": 582,
+        "native-plan-11": 587,
+        "native-plan-12": 506,
+        "native-plan-13": 72,
+        "native-plan-14": 1
+      }
+    },
+    "delta_from_effect_guard": {
+      "php-full": {
+        "before": 11153,
+        "after": 11157,
+        "added": [
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_rejects_CFB_canonical_live_snapshots_after_release_invalidation_without_rewriting_history#(false)",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_rejects_CFB_canonical_live_snapshots_after_release_invalidation_without_rewriting_history#(true)",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_rejects_an_invalidated_release_as_a_pinned_live_baseline_in_fresh_single_and_batch_reads#(false)",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_rejects_an_invalidated_release_as_a_pinned_live_baseline_in_fresh_single_and_batch_reads#(true)"
+        ],
+        "removed": []
+      },
+      "native-full": {
+        "before": 2307,
+        "after": 2325,
+        "added": [
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_avoids_inactive_snapshot_churn_for_scheduled_and_already_cleared_games",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_keeps_CFB_live_snapshots_authoritative_and_removes_the_legacy_column_mirror",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_loads_the_latest_live_projections_with_a_bounded_query_count",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_preserves_sport_live_calculations_while_writing_neither_legacy_nor_canonical_pregame_models#('cbb')",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_preserves_sport_live_calculations_while_writing_neither_legacy_nor_canonical_pregame_models#('mlb')",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_preserves_sport_live_calculations_while_writing_neither_legacy_nor_canonical_pregame_models#('nba')",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_preserves_sport_live_calculations_while_writing_neither_legacy_nor_canonical_pregame_models#('nfl')",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_preserves_sport_live_calculations_while_writing_neither_legacy_nor_canonical_pregame_models#('wcbb')",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_preserves_sport_live_calculations_while_writing_neither_legacy_nor_canonical_pregame_models#('wnba')",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_rejects_CFB_canonical_live_snapshots_after_release_invalidation_without_rewriting_history#(false)",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_rejects_CFB_canonical_live_snapshots_after_release_invalidation_without_rewriting_history#(true)",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_rejects_a_pinned_live_baseline_from_a_different_NFL_game_in_single_and_batch_reads",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_rejects_an_invalidated_release_as_a_pinned_live_baseline_in_fresh_single_and_batch_reads#(false)",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_rejects_an_invalidated_release_as_a_pinned_live_baseline_in_fresh_single_and_batch_reads#(true)",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_rejects_postkickoff_canonical_revisions_as_pinned_live_baselines",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_supports_canonical_only_live_games_and_fails_closed_on_a_withdrawn_baseline_without_legacy_fallback",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_uses_observation_order_instead_of_insertion_order_and_keeps_live_history_immutable",
+          "P\\Tests\\Feature\\Sports\\LivePredictionRetirementTest::__pest_evaluable_it_validates_live_freshness_from_snapshots_instead_of_legacy_columns"
+        ],
+        "removed": []
+      }
+    }
+  },
+  "style": {
+    "status": "PASS_FULL_PINT_TEST",
+    "files": 4108
+  },
+  "ready_archive": {
+    "path": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-live-release-ready-ld1_2ch2",
+    "manifest_sha256": "cfe0bcd178056fc73107d4b9c52d4e2196a74c78ad19b8bbbc77796db3b63df9"
+  },
+  "path_inventory": "outputs/production-readiness/resumed-live-path-attribution-2026-11-30.json"
+}

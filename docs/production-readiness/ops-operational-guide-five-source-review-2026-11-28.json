@@ -1,0 +1,16 @@
+{
+  "status": "SOURCE_ONLY_COMPLETE_DOCUMENTATION_REVIEW",
+  "utc": "2026-11-28T07:49:06.961005+00:00",
+  "coverage_csv": "ops-operational-guide-five-complete-2026-11-28.csv",
+  "coverage_csv_sha256": "c74c9fa29ae8d561e7997ade6c513405c1ba769dda930121f1e9a94e95b8836d",
+  "documents": 5,
+  "source_dependencies_targeted_only": {
+    "app/Services/WebPushService.php": "ffc39624f1c76f65053e2a1f0e0d1822b67800de78044a68caf420d29c20232c",
+    "app/Console/Commands/CFB/RunPregamePipelineCommand.php": "7204ccf44c885371d0ae46484d043a48748dd969d2079e7634c53bfdce06b28e",
+    "app/Console/Commands/CFB/ExportScoringTrainingCommand.php": "cd9926528fa5c263bdb8545c6ffe1fe9414588eeb6443c80f829b44d1978858c",
+    "app/Console/Commands/CFB/BuildDrivesCommand.php": "8cf3188058aaf193a24c5f534053c7caa6a21744373b4081a7fefb4a14a8ec3c",
+    "app/Console/Commands/NFL/PlanNflverseArchiveRepairCommand.php": "0b857ad760e9f1e9d95bb14c198862e7d4bf17b49cb8c45da5f46638544b97af"
+  },
+  "limits": "Five entire documentation bodies read; dependency command/guard excerpts targeted only in this epoch. No unique-first-read count, generated-artifact semantic upgrade, application/test/provider/native execution, external research, production result, calibration/deployment approval, or checkpoint pass transfer. Historical document commands were not executed.",
+  "questions": "No new reproduced defect from this cohort. Historical statistical/SLO targets remain proposals, not measured acceptance."
+}

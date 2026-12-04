@@ -1,0 +1,49 @@
+{
+  "coverage": [
+    {
+      "season": 2021,
+      "games": 886,
+      "sportsbook_lines": 3536
+    },
+    {
+      "season": 2022,
+      "games": 949,
+      "sportsbook_lines": 3444
+    },
+    {
+      "season": 2023,
+      "games": 942,
+      "sportsbook_lines": 2579
+    },
+    {
+      "season": 2024,
+      "games": 947,
+      "sportsbook_lines": 2548
+    },
+    {
+      "season": 2025,
+      "games": 1025,
+      "sportsbook_lines": 2659
+    },
+    {
+      "season": 2026,
+      "games": 329,
+      "sportsbook_lines": 589
+    }
+  ],
+  "quotes": 30710,
+  "unsafe": 0,
+  "unpaired": [
+    {
+      "n": 0
+    }
+  ],
+  "duplicate_revisions": [
+    {
+      "n": 0
+    }
+  ],
+  "archives": 12,
+  "total_games": 5078,
+  "total_book_lines": 15355
+}

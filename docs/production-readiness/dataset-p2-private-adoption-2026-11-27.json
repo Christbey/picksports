@@ -1,0 +1,45 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T15:54:21.415248+00:00",
+  "manifest": "/private/tmp/ops-dataset-allocation-6sfekv8j/final-overlay-manifest.json",
+  "manifest_sha256": "7a6c50fe52b48e6d3d7feabc17ac1808f125b9c7fe5e1f52b7917d203e4ec3a4",
+  "peer": "/private/tmp/backend-dataset-p2-corrected-source-peer-2026-11-27.json",
+  "peer_sha256": "b408badf1f844143b5c6ac69be317966a2c1b894c35913ab53cf32305a0dca26",
+  "changes": [
+    {
+      "path": "app/Services/ML/ModelArtifactRegistry.php",
+      "source": "/private/tmp/ops-dataset-allocation-6sfekv8j/work/app/Services/ML/ModelArtifactRegistry.php",
+      "sha256": "fb578ce9bbef43923c4b4aa24ab151c957437fd13ea3be5b8b57fa4e71563dd5",
+      "expected_preimage_sha256": "48b0fc1c767072900c23db3082d01da09e1a5556f7df35c97f994717075516bc"
+    },
+    {
+      "path": "app/Services/MLB/MlbExistingArtifactStorage.php",
+      "source": "/private/tmp/ops-dataset-allocation-6sfekv8j/work/app/Services/MLB/MlbExistingArtifactStorage.php",
+      "sha256": "ff4ea556fa2dc753f458e24f26d60c715fdcc32e572a795f046e71b88c0d07e9",
+      "expected_preimage_sha256": "df4f2d343687bc150d1d3898c40c17e5cf62cedf372627dc04222e952a6ba9ef"
+    },
+    {
+      "path": "tests/Integration/SQLite/RegistryDatasetBoundaryTest.php",
+      "source": "/private/tmp/ops-dataset-allocation-6sfekv8j/work/tests/Integration/SQLite/RegistryDatasetBoundaryTest.php",
+      "sha256": "15523f0da0ab9a6bbf4aeff9b1612f7cc240831e279b08648b878b416406d2d6",
+      "expected_preimage_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/RegistryDatasetAllocationTest.php",
+      "source": "/private/tmp/ops-dataset-allocation-6sfekv8j/work/tests/Integration/SQLite/RegistryDatasetAllocationTest.php",
+      "sha256": "e09ec9f71540e8e685c1e524165583fa031dc2fdbebe2e9abface69fdb042c73",
+      "expected_preimage_sha256": null
+    },
+    {
+      "path": "tests/Integration/MySql/DatasetP2NativeBoundaryTest.php",
+      "source": "/private/tmp/ops-dataset-allocation-6sfekv8j/work/tests/Integration/MySql/DatasetP2NativeBoundaryTest.php",
+      "sha256": "3c9ebc0a859f1a908bbe2b69f3a574bf484a0d95036f399cbd30ebb99ff37f17",
+      "expected_preimage_sha256": null
+    }
+  ],
+  "proof": "Corrected portable37/196 at128M; native before2 failures/25 assertions, after5/82 at128M; exact5 Pint. Original failed wrapper retained separately.",
+  "full_five_excludes_these_changes": true,
+  "shared_application_changed": false,
+  "production_changed": false,
+  "limits": "Scoped dataset storage/owner and bounded metadata contract only; native381 ledger epoch predates accepted CFB382; no whole-system certificate."
+}

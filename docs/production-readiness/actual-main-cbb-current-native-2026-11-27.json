@@ -1,0 +1,53 @@
+{
+  "at_utc": "2026-11-27T10:50:07.015122+00:00",
+  "source_base": "/private/tmp/picksports-merged-full-o_zv6byd",
+  "source_base_manifest_sha256": "7c3afd525af1a013e9800022b98c65d1b209bf40b1825503fdc82bb45da385fc",
+  "native_work": "/private/tmp/picksports-cbb-native-7n_0z6c4/work",
+  "runtime_app_overlays": [],
+  "test_overlay": {
+    "tests/Integration/MySql/CbbCurrentEpaSourceTest.php": "30892b714aada7ece968bdbb4c4dbc20891c8cd0fbfd7e57f8f01885d4ae45e9"
+  },
+  "result": {
+    "exit_code": 0,
+    "seconds": 54.67,
+    "summary": "5 passed (79 assertions)",
+    "log_sha256": "8430772278bb77bdb647cd6293e96a62bbdbe1b267535d88ce0090513535ab74"
+  },
+  "memory_limit": "128M",
+  "warnings": false,
+  "engine": "owned MySQL8.4.6/InnoDB",
+  "test_sessions": {
+    "transaction_isolation": "REPEATABLE READ",
+    "time_zone": "+00:00",
+    "innodb_lock_wait_timeout": 1,
+    "global_settings_modified": false
+  },
+  "controls_passed": [
+    "current Game/Play writer consumes committed corrections through older RR view; real complete fresh-primary aggregate and immutable/no-op native JSON receipt",
+    "independent existing Play UPDATE, baseline new-key INSERT, and baseline same-valued header edit each hit actual1205 under held owner locks; retries succeed after release",
+    "changed source/baseline provenance hash plus unchanged numeric output after retries; fresh-primary pending coverage and metric hold; later row cannot authorize terminal",
+    "body growth2049bytes committed between old early hints and actual current Play read is refused; CASE exposes NULL body/oversize flag; no receipt/EPA persisted",
+    "same-connection baseline drift rolls back; confirmed inserted receipt rolls back when first dependent upsert is faulted",
+    "replacement PDO rejected before writes; original root rollback releases Game lock; unrelated replacement transaction preserved; inherited outer transaction/savepoint boundary retained"
+  ],
+  "qualifications": [
+    "single-process independent PDO sessions overlap real server transactions; no timing-only lock proof",
+    "same-valued header retry and new-key retry both precede second hash observation; isolated same-valued hash parity remains separately proven SQLite, not isolated native here",
+    "native Connection-object/default-switch/mutable-caller controls are not rerun here; these have separate accepted SQLite owner6/37 evidence",
+    "no new-Play INSERT concurrency/gap-lock claim; Game FK could block such insertion",
+    "fresh-primary consumer only; inherited RR/read-replica consumer currentness unproved",
+    "no native transaction-ID witness; same-PDO manual commit/reopen and deliberate bulk SQL remain outside claim",
+    "rollback-to-savepoint does not imply all InnoDB row locks released before outer scope ends",
+    "no production/fleet/Linux runtime/DDL upgrade/TLS/grants/capacity or hardRSS/wallSLO certificate"
+  ],
+  "cleanup_path": "/private/tmp/picksports-cbb-native-7n_0z6c4/cbb-native-attempt1-cleanup.json",
+  "cleanup_sha256": "fa3a19d2f077a11a7b82c9e66f1a57d7af8af3c5455e5815b2108543d9734ba5",
+  "source_dependencies_assets_environment_unchanged": true,
+  "ledger_tables": [
+    380,
+    269
+  ],
+  "grant_statements_executed": 0,
+  "instrumentation_unchanged": true,
+  "native_fixture_released": true
+}

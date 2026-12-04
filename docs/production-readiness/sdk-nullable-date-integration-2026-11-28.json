@@ -1,0 +1,16 @@
+{
+  "status": "SCOPED_PRIVATE125_NULLABLE_DATE_SDK_SOURCE_INTEGRATION_QUALIFIED_HOSTED_REPLAY_PENDING",
+  "source_paths": [
+    ".github/workflows/sdk-contracts.yml",
+    "scripts/prepare_sdk_typescript_template.py",
+    "scripts/test_generated_sdk_dates.mjs"
+  ],
+  "manifest_sha256": "b884bd70f817568db53ec169fcf6718d0bf66caa14922261187350e113fa2983",
+  "report_sha256": "20589f2323b1f99ca81882b41759bd6c47045ce11b66c76191e2bc16332dbd42",
+  "independent_peer_sha256": "d25851d6f9420c6abf5f4ccc3b289fdb15b57b8499558b79a654d7122ec081cb",
+  "Root_review_sha256": "8093d2394c6f0515f395b6878eb6f7aa36a92b1984185ab5e7289ba64828661d",
+  "actual_before_after": "Same6 full validDTO/error controls2genuinefail4positive\u21926pass, pinnedtemplate2line repair; real fullTypeScriptcompile0/lint0 andraw traces/numericdatevalues conserved.",
+  "source_scope": "Required nullable date/date-time ToJSON guard only; no publishedOpenAPI/auth/runtimeAPI/formula/provider change; no SDKwirecomplete or hostedpass transfer. CoreSDK124 retained.",
+  "coverage": "Currentclean5139=prior5137+2newwhollyreviewed sourcepaths;5104complete current/preimage-delta+35typed. Existingworkflowdelta/source rereads do not add unique count;125 adds two new path reviews.",
+  "historical_proofs": "Full15 frozen121/10344/66675 andlocalbrowser62 unchanged; current124 separate. First hosted SDK3 and PHP/native timeout failures remain immutable; hosted replay pending."
+}

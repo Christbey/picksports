@@ -1,0 +1,34 @@
+[
+  {
+    "path": "docs/production-readiness/ml-integrity-coverage-2026-11-25.csv",
+    "rows": 18,
+    "before_sha256": "dfa2d76245d999aa947d9aedf8b6d28eb833d2b8f249d9904bebdc542470569f",
+    "after_sha256": "ba7dde07981a4b6399dcf62b74b57700564293f124980c7b932df74da13aebc0",
+    "preserved": "all original paths, source hashes, review depth and disposition; status only added",
+    "scope": "reviewed means the recorded full or targeted depth; not acceptance of pending downstream gates"
+  },
+  {
+    "path": "docs/production-readiness/model-evidence-integrity-coverage-2026-11-25.csv",
+    "rows": 28,
+    "before_sha256": "4320ca4aee15dbd64dedad0c48b2c9e38497884334190419443144a5d91f220f",
+    "after_sha256": "a9399c955f271fdb6807508f6acae27c21894bf610b060a5635461814e4f2acb",
+    "preserved": "all original paths, source hashes, review depth and disposition; status only added",
+    "scope": "reviewed means the recorded full or targeted depth; not acceptance of pending downstream gates"
+  },
+  {
+    "path": "docs/production-readiness/mlb-tabular-timing-admission-coverage-2026-11-26.csv",
+    "rows": 24,
+    "before_sha256": "a41e456d3050d6af4d83ae3062505ac9d47e3244727546fda7ad6d24a9703e5c",
+    "after_sha256": "0f045089d70895420ea73ed2672190ebd924db37ec8bda27d72e642a677f8da5",
+    "preserved": "all original paths, source hashes, review depth and disposition; status only added",
+    "scope": "reviewed means the recorded full or targeted depth; not acceptance of pending downstream gates"
+  },
+  {
+    "path": "docs/production-readiness/mlb-full-suite-followup-coverage-2026-11-26.csv",
+    "rows": 10,
+    "before_sha256": "c430f06d6d3d3541effa1b27895072ca1fc79304bdd8afb119998c007b47c38a",
+    "after_sha256": "9c867fddfaed7875083081141c2b359eb90b009757d9b7fe83eda1a32815146c",
+    "preserved": "all original paths, source hashes, review depth and disposition; status only added",
+    "scope": "reviewed means the recorded full or targeted depth; not acceptance of pending downstream gates"
+  }
+]

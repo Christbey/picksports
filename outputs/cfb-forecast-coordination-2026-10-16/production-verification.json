@@ -1,0 +1,52 @@
+{
+  "verified_at": "2026-10-16T21:50:33-05:00",
+  "prediction_id": "01m53w7ct232ybb72501v9hjsk",
+  "release": "1.9.0",
+  "published_at": "2026-10-17T02:49:30.000000Z",
+  "snapshot_id": 15747,
+  "predicted_home_line": -11.87,
+  "predicted_total": 62.35,
+  "coordination": {
+    "total": 62.35,
+    "status": "historically_evaluated_limited_sample",
+    "version": "cfb-forecast-coordination-v2",
+    "fallbacks": [],
+    "home_line": -11.87,
+    "quote_ids": {
+      "total": 271497,
+      "spread": 271495
+    },
+    "away_points": 25.24,
+    "home_margin": 11.87,
+    "home_points": 37.11,
+    "policy_hash": "680d44769f33190f0b479b24bd3578cdd970beb2f6d861f581fdcc71a94839b1",
+    "original_primary": {
+      "total": 63,
+      "home_margin": 11.3
+    },
+    "effective_weights": {
+      "total_market": 0.1,
+      "margin_market": 0.1,
+      "total_alternative": 0,
+      "margin_alternative": 0
+    },
+    "independent_total": 63,
+    "probability_status": "uncalibrated_model_estimate",
+    "winner_disagreement": false,
+    "market_effect_points": {
+      "total": -0.65,
+      "margin": 0.57
+    },
+    "independent_home_margin": 11.3,
+    "prospectively_validated": false,
+    "removed_market_rule_ids": [],
+    "physical_total_adjustment": 0,
+    "retained_indirect_effects": [
+      "External FPI assumptions and pre-snapshot Elo history are retained."
+    ],
+    "alternative_margin_disagreement": 1.6
+  },
+  "confidence_score": null,
+  "probability_status": "uncalibrated_model_estimate",
+  "stored_and_response_agree": true
+}

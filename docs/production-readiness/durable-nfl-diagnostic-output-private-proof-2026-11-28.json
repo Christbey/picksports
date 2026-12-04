@@ -1,0 +1,9 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/nfl-diagnostic-output-private-proof-20261128T0152Z.tar.gz",
+  "sha256": "f6af50186b2e914c36f9d2ed7aa7f594e2f210324e8797337d20ff2a0c122a2d",
+  "bytes": 56285,
+  "entries": 35,
+  "full_readback": true,
+  "source_evidence_barriers": true,
+  "scope": "Local private scoped diagnostic output-alias repair proof/source, postFull10 separately. No model fitting or realdata. Identical guide preimages may share exactbytes."
+}

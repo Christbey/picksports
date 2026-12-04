@@ -1,0 +1,188 @@
+{
+  "observed_utc": "2026-12-02T02:54:39.822531+00:00",
+  "status": "REVIEW_COMPLETE_REMOTE_TRAINING_NOT_OPERATIONAL",
+  "production_facts": {
+    "remote_enabled": false,
+    "monitoring_enabled": false,
+    "nfl_weekly_enabled": false,
+    "mlb_weekly_enabled": false,
+    "workers": [],
+    "worker_health": [],
+    "attempts": [],
+    "cycles": [
+      {
+        "id": "ba965dac-a4b4-41ad-abc2-3c7b50067b87",
+        "sport": "nfl",
+        "status": "skipped",
+        "started_at": "2026-08-11 12:40:04",
+        "completed_at": "2026-08-11 12:40:12",
+        "remote_worker_id": null,
+        "stage": "skipped"
+      },
+      {
+        "id": "1aeb3c17-18a7-42b1-99ca-d5d443ef3816",
+        "sport": "mlb",
+        "status": "completed",
+        "started_at": "2026-08-10 06:40:03",
+        "completed_at": "2026-08-10 06:40:43",
+        "remote_worker_id": null,
+        "stage": "completed"
+      },
+      {
+        "id": "b7a06257-a6fd-4e21-9a27-2df01cf24fcd",
+        "sport": "nfl",
+        "status": "skipped",
+        "started_at": "2026-08-04 12:40:04",
+        "completed_at": "2026-08-04 12:40:12",
+        "remote_worker_id": null,
+        "stage": "skipped"
+      },
+      {
+        "id": "25195483-f03b-4fcf-baf4-861ccacd1605",
+        "sport": "mlb",
+        "status": "completed",
+        "started_at": "2026-08-03 06:40:03",
+        "completed_at": "2026-08-03 06:40:36",
+        "remote_worker_id": null,
+        "stage": "completed"
+      },
+      {
+        "id": "bf64dfce-35ed-433f-9178-0d7cf1589bd7",
+        "sport": "nfl",
+        "status": "completed",
+        "started_at": "2026-07-29 23:14:20",
+        "completed_at": "2026-07-29 23:14:37",
+        "remote_worker_id": null,
+        "stage": "completed"
+      },
+      {
+        "id": "cb4f49aa-daa8-4f58-ad55-b2ac6da26fb1",
+        "sport": "nfl",
+        "status": "completed",
+        "started_at": "2026-07-29 23:11:15",
+        "completed_at": "2026-07-29 23:11:32",
+        "remote_worker_id": null,
+        "stage": "completed"
+      },
+      {
+        "id": "c268c4e0-c799-4fe6-b0b9-c82f8197adff",
+        "sport": "nfl",
+        "status": "completed",
+        "started_at": "2026-07-29 22:37:53",
+        "completed_at": "2026-07-29 22:38:10",
+        "remote_worker_id": null,
+        "stage": "completed"
+      },
+      {
+        "id": "afc19596-a34c-410f-be12-627db7d4df22",
+        "sport": "mlb",
+        "status": "completed",
+        "started_at": "2026-07-29 22:37:15",
+        "completed_at": "2026-07-29 22:37:43",
+        "remote_worker_id": null,
+        "stage": "completed"
+      },
+      {
+        "id": "e581fe5c-09af-400a-bd4c-a97ea2483209",
+        "sport": "nfl",
+        "status": "completed",
+        "started_at": "2026-07-29 22:33:56",
+        "completed_at": "2026-07-29 22:34:12",
+        "remote_worker_id": null,
+        "stage": "completed"
+      },
+      {
+        "id": "9bd3df6c-94bd-4d94-9d72-fca7697e6def",
+        "sport": "nfl",
+        "status": "failed",
+        "started_at": "2026-07-29 22:30:39",
+        "completed_at": "2026-07-29 22:30:48",
+        "remote_worker_id": null,
+        "stage": "failed"
+      },
+      {
+        "id": "0f20ddf4-e49c-402d-9061-12996425512b",
+        "sport": "nfl",
+        "status": "failed",
+        "started_at": "2026-07-29 22:21:16",
+        "completed_at": "2026-07-29 22:21:17",
+        "remote_worker_id": null,
+        "stage": "failed"
+      },
+      {
+        "id": "ca89dbfd-2ae6-4708-9098-8a758d269673",
+        "sport": "mlb",
+        "status": "completed",
+        "started_at": "2026-07-29 22:20:33",
+        "completed_at": "2026-07-29 22:21:04",
+        "remote_worker_id": null,
+        "stage": "completed"
+      },
+      {
+        "id": "c196486c-b8f1-432c-897e-6eec467070ed",
+        "sport": "mlb",
+        "status": "failed",
+        "started_at": "2026-07-29 22:17:40",
+        "completed_at": "2026-07-29 22:17:40",
+        "remote_worker_id": null,
+        "stage": "failed"
+      }
+    ]
+  },
+  "reviewed_source": "Deployed f3e34251 source tree; current Herd worktree has extensive preexisting differences and was not altered.",
+  "verified_logic": [
+    "Production owns dataset preparation, immutable source/dataset hashes, attempt leases, artifact registration and promotion decisions.",
+    "Worker supports NFL and MLB; Python child excludes application/database/storage/worker credentials.",
+    "Existing weekly scheduler omits --worker and does not automatically offload to the Mac.",
+    "Worker is one-shot; existing client does not install polling supervision.",
+    "17 deployed-source Python worker tests passed; no live training or provider work invoked."
+  ],
+  "open_work": [
+    "Install matching source and Python 3.11 isolated dependencies on the Mac mini.",
+    "Resolve bounded completion staging and HTTP timeout admission requirements before enabling remote API.",
+    "Enroll one dedicated scoped worker; configure explicit remote weekly routing with promotion disabled.",
+    "Install supervised single-worker polling with private state and bounded retries.",
+    "Run one bounded no-promotion cycle and verify source/dataset hashes, heartbeat, training output, immutable artifact receipt and production registration."
+  ],
+  "limits": [
+    "Empty production worker/attempt/health tables prove this production protocol has not been configured; they do not prove the Mac has no unrelated standalone training process.",
+    "No production settings, credentials, model approvals or files were changed by this review."
+  ],
+  "mac_mini": {
+    "hostname": "joshuas-mac-mini.local",
+    "ssh_user": "bey",
+    "connection": "Existing trusted host key and existing SSH key succeeded; no credential or trust changes.",
+    "model": "Macmini9,1",
+    "ram_bytes": 8589934592,
+    "available_disk_reported": "58 GiB",
+    "python_observed": "/usr/bin/python3, 3.9.6",
+    "python_3_11_at_common_homebrew_paths": false,
+    "worker_installation": "No PickSports directory found in bounded four-level search of home (Library/cache/dependencies excluded), /Users/Shared and /opt. No matching user LaunchAgent or system LaunchDaemon; no training cron line.",
+    "training_processes": "No training Python process observed; inspection Python only.",
+    "sleep_on_ac": 0,
+    "autorestart_after_power_loss": 0
+  },
+  "pr_provenance": {
+    "pr": 198,
+    "url": "https://github.com/Christbey/picksports/pull/198",
+    "worker_file_commits": [
+      "86c9127c72f349f4b2a612749807e92f61fad950",
+      "e127160b322d6b0dd5af7ae595be7e399f77285b"
+    ],
+    "finding": "Worker implementation shipped with readiness PR; no separate Mac-installation PR found in title/body searches."
+  },
+  "assessment": {
+    "protocol": "Reasonable separation of production preparation/registration from worker compute; source/hash, ownership and credential boundary controls reviewed. This is not full operational certification.",
+    "current_training": "No production-connected Mac training established. Remote/monitoring/NFL/MLB weekly flags all false; zero workers/attempts/health records.",
+    "scheduler_gap": "Existing weekly commands omit --worker. Simply enabling weekly flags would select local execution, not Mac offload.",
+    "supervision_gap": "Client is one-shot; no Mac polling/launch service installed in observed configuration.",
+    "activation_gate": "Documented aggregate completion staging capacity/concurrency, transfer deadlines and actual Mac performance acceptance remain unproven."
+  },
+  "worker_tests": {
+    "source": "Deployed f3e34251",
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 tests/scripts/test_ml_worker.py",
+    "tests": 17,
+    "result": "PASS",
+    "limits": "Mocked protocol/client controls; no real model training or network round trip."
+  }
+}

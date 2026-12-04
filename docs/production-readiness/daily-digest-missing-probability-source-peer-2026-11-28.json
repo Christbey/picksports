@@ -1,0 +1,18 @@
+{
+  "status": "accepted_scoped_portable_source_review",
+  "manifest_sha256": "8bf3a54de19a411df11ebfeeb51ea64896d9996faa58f6f54a79d0752d73bce3",
+  "report_sha256": "c553e0644c63bc73978c3d80b1d00b0fb954becbe35699ea61f6319c0b661c3a",
+  "whole_read": [
+    "final DailyDigestService.php",
+    "final 4-case boundary test"
+  ],
+  "reconciled": [
+    "raw before and after states",
+    "JUnit focused4/33 and compatibility19/97",
+    "strict0 and six guards each",
+    "Pint--test2",
+    "three complete positive payload conservation"
+  ],
+  "reviewer_executed_bodies": false,
+  "adoption": false
+}

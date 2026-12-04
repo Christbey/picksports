@@ -1,0 +1,17 @@
+{
+  "verdict": "accepted_scoped_disposition_and_streamed_archive",
+  "disposition_sha256": "6efb4c7ffcf2840f580bfad25735a52a763087963e69e6df7200921182453799",
+  "archive_sha256": "9796cc1152d72b65053afac6b1d827f52067aa5c1889fc99365d3f7083d28e78",
+  "archive_bytes": 317660,
+  "members": 75,
+  "original41_git_byte_equal": true,
+  "all74_payloads_hash_size_safe_unique_regular0600": true,
+  "counts": "15retained26absent4explicitinternalretirements2testmoves",
+  "shared_ledger_unchanged": true,
+  "limits": [
+    "Root explicit private productcompat decisions recorded, no source restore/delete",
+    "Historical archive Cloudguide bytes precede later dated correction; not currentguidepostimage proof",
+    "Alloriginals source-reviewed separately; no currentproduction/scientific/deployedcompat certificate",
+    "No extraction/runtime or referencedscript execution"
+  ]
+}

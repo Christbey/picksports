@@ -1,0 +1,10 @@
+path,sha256,bytes,lines,status,review_depth,scope
+app/Console/Commands/MLB/ExportPeriodTrainingDataCommand.php,ccb4342ed5ac142830139327e6035c3b77edf7f541faa4ff0951c35755848614,2200,54,reviewed,complete_file_source_review,Whole CLI source only; delegate services not transitive coverage
+app/Console/Commands/MLB/ExportTrainingDataCommand.php,205f92cee60c169ebdf1a4bfe87ba47cb3490a9a9a6a59954df66d0c4306e919,3318,78,reviewed,complete_file_source_review,Whole CLI source only; delegate services not transitive coverage
+app/Console/Commands/MLB/MaterializePeriodFeaturesCommand.php,1b249f62075785a9eded8cf04721035763ddde76bea676ce5d89c9693ac42482,2697,71,reviewed,complete_file_source_review,Whole CLI source only; delegate services not transitive coverage
+app/Console/Commands/MLB/ReconcilePickSettlementsCommand.php,67ea695701f24bb4fb7d9ca69f463909a81d8d430698c8504f353e7aa0342c81,2056,51,reviewed,complete_file_source_review,Whole CLI source only; delegate services not transitive coverage
+app/Console/Commands/MLB/SyncGameWeatherCommand.php,c0672da5e0b66efbd8ef98dd2acba51960f1798db6a6b631d73dfa8a1755d2df,3789,93,reviewed,complete_file_source_review,Whole CLI source only; delegate services not transitive coverage
+app/Console/Commands/MLB/TrainPeriodModelsCommand.php,3e4508997e4ac5fa1f3728d808d0d16bd3d43d1e724243a7fabe8d86eae4d1eb,3811,91,reviewed,complete_file_source_review,Whole CLI source only; delegate services not transitive coverage
+app/Console/Commands/WCBB/SyncOddsCommand.php,6f0225952cd11072a6c56a85d30e2604d9003f2274cb10a485ec829e40a41258,424,15,reviewed,complete_file_source_review,Whole CLI source only; delegate services not transitive coverage
+app/Console/Commands/WNBA/GradePlayerPropsCommand.php,a4b5e2fd42b3a9e2a41272cc73c8ee27e7aa75befc88a7db9625abc6fcef311f,445,16,reviewed,complete_file_source_review,Whole CLI source only; delegate services not transitive coverage
+app/Console/Commands/WNBA/SyncOddsCommand.php,e3eefed4759f72e686007168a42d948ac376d37f26c2d21bf88192ab7f1283b3,424,15,reviewed,complete_file_source_review,Whole CLI source only; delegate services not transitive coverage

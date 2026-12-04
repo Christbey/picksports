@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/nullable115-scoped-source-output-proof-20261128T091410Z-0ba857f58f93.tar.gz",
+  "sha256": "6873f5641e4eb29f8156040758d2b42aa6dd2c9218e4a4d2a4b4cd279c3b5caa",
+  "bytes": 9933580,
+  "mode": "0600",
+  "payloads": 875,
+  "members": 878,
+  "whitelist_sha256": "2c194622bb95748d9b53e354348f93c6925009a5e3b6a67afa86ebfaf10085d5",
+  "script_sha256": "648284ecf120ae1cca523257a72919361a6415cb670cb2f06b126c334c4d24f0",
+  "all_streams_full_readback": true,
+  "source_evidence_index_before_after_stable": true,
+  "index": 115,
+  "index_sha256": "54f56a5c75544f88e3910dc929bb17b6dce86400d3a077801309cc71cb101859",
+  "no_extraction": true,
+  "exclusions": [
+    "real environment contents",
+    "dependency bodies vendor/node_modules",
+    "Git",
+    "databases/dumps/private keys",
+    "standalone dist adoption",
+    "production/fullrelease success pointer"
+  ],
+  "scope": "Producer-shaped savedAPI/mountedcomposable/compiledconsumerSSR nullablepresentation only; no pairedrealPHP lifecycle/productionreachability/browser/SSRserver/fullcurrent release certificate. Whitelist stream/hash/privacy namespace check, not manual semanticread ofeverybody.",
+  "no_success_pointer_change": true
+}

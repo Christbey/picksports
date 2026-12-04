@@ -1,0 +1,35 @@
+{
+  "scope": "Only NFL espn:sync-nfl-current child command +fake controls; shared parents/WNBA/routes/config unchanged",
+  "before": {
+    "failed": 2,
+    "positive": 1,
+    "assertions": 7,
+    "duration_seconds": 2.23,
+    "log": "/private/tmp/picksports-nfl-current-window-before.log",
+    "actual_diagnostics": "January2027 test clock dispatched legacy season2026/type2/week1; September2026 dispatched week2, with no date jobs. This is dispatch characterization, not a claim about actual sports seasons."
+  },
+  "after": {
+    "passed": 26,
+    "assertions": 109,
+    "duration_seconds": 3.32,
+    "log": "/private/tmp/picksports-nfl-current-window-after.log",
+    "components": "13 own current-window cases +12 NFLschedule +1 unchangedWNBA case"
+  },
+  "format": "Exact2filePint passed after proof",
+  "dispatch_policy": {
+    "default_dates": 15,
+    "maximum_inclusive_dates": 31,
+    "teams": "One unless--skip-teams; invalid ranges dispatch nothing",
+    "calendar": "Single captured application-calendar date",
+    "identity": "Same command name/scheduler name/08:00 guard/overlap/heartbeat",
+    "job": "Existing unique FetchGamesFromScoreboard; requested dispatch is not worker completion"
+  },
+  "workflow": ".claude/skills/scheduler-operator/SKILL.md",
+  "limits": [
+    "Bus/Queue fakes only; no handlers/providers/real queue workers",
+    "No production schedule state observed or changed",
+    "No model/metrics/price/approval/training/history mutations",
+    "No WNBAweek policy or shared range behavior changes",
+    "No full-app/native/maxtraffic/deployment certification"
+  ]
+}

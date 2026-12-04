@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasPublicUlid;
+use App\Support\Models\GuardsCoreEvidenceMutations;
 use Database\Factories\EventInputSnapshotFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,6 +13,8 @@ use LogicException;
 
 class EventInputSnapshot extends Model
 {
+    use GuardsCoreEvidenceMutations;
+
     /** @use HasFactory<EventInputSnapshotFactory> */
     use HasFactory, HasPublicUlid;
 

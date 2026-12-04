@@ -1,0 +1,51 @@
+{
+  "status": "COMPLETE_FILE_SOURCE_REVIEW_ONLY",
+  "files": 3,
+  "lines": 911,
+  "coverage_sha256": "5eed4d7c479ea465d1955ac7cd9185c24882b79fd846480d5d574ef16d18f95b",
+  "source": [
+    {
+      "path": "resources/js/components/admin/NflMonitoringEvaluation.vue",
+      "sha256": "155096f513fbaa07dcc6b46f01b04928a45a82cab80b0d2fb61dd720a3665ecd",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 269,
+      "prior_status": "inventoried_only",
+      "semantic_notes": "Evaluation tab consumes existing report/context, unavailable numeric helpers, explicit positive-is-better delta copy, separate promoted/ready/offline-eligible/blocked/no-data statuses and chronological per-season metrics. Does not promote or change models. Missing summary-count0 is existing display fallback, not assumed defective without producer control.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/components/admin/NflMonitoringObservations.vue",
+      "sha256": "08c0167fd0b5d371d0534d33e73201fadc886c195d6b97a0eba214a04f963d22",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 292,
+      "prior_status": "inventoried_only",
+      "semantic_notes": "Observation ledger displays no-bet reasons/count bar, recent rows/empty state, projection/uncertainty/decision/quote/provenance. Nullable projection fields use N/A helpers, actual shadow output column always formats probability regardless row.market_type. Upstream query has no market filter and structured NFL recorder supports3markets: producer-shaped rendered control required before confirming mislabeled spread/total rows.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/components/admin/NflMonitoringSignals.vue",
+      "sha256": "dc62a1c67204f4889987a0455da13308c6895e8f135cbd28445fbd98677e2e86",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 350,
+      "prior_status": "inventoried_only",
+      "semantic_notes": "Signal tab distinguishes lazy loading/report generation, latest-graded-game/sample explanatory text, category/key selection, null outcome/ROI/CLV/lift labels and chronological-window empty state. Counts default0 only for optional window summary fields. No scheduling/provider/grade/model action; server report methodology not certified by template copy.",
+      "execution": "none_source_only"
+    }
+  ],
+  "qualified_question": {
+    "title": "Multi-market NFL monitoring scalar rows formatted as win probabilities",
+    "trace": "NflFullHistoricalShadowInferenceService context includes baseline/challenger outputs plus market_promotion; ShadowModelOutputRecorder::structuredObservations emits win_probability/spread/total when finiteavailable. MonitoringService dashboard loads latest100 byartifact without market filter and serializes outputscalar+market_type. Observations component ignores market_type for its Win Probability column and formats scalar*100.",
+    "source_trace_hashes": {
+      "app/Services/NFL/NflModelMonitoringService.php": "6305ce91b41ed6343920b9ac4188045b1274b1b3f66dc8b90383802c1a1e4579",
+      "app/Services/NFL/NflFullHistoricalShadowInferenceService.php": "42d1e639cbd9c5b7395366d9b3417920f40b1f44cedde65bdfcfda86c0ecaf67",
+      "app/Services/ML/ShadowModelOutputRecorder.php": "dd3bd84b357ba3ac26241a40b853d7fdc9573d9219736e58eb5821d1cc426066"
+    },
+    "status": "Supported-source-path question only, no actual producer+HTTP/compiled-render control run. Do not claim productionincidence or alter math/defaults until actual reproduction.",
+    "next_control": "After Root execution slot: real stored structured shadow rows for3markets -> actualmonitoringdashboard DTO -> actualcompiledsection render with null/0/normal companions; choose market-aware labels from existingrowcontract, no new probabilities."
+  },
+  "limits": "No PHP/Node/browser/provider/model/fit/tests/activation executed, no currentapp/index changes; no delegated complete-file or scientificapproval/reportmethodology certificate.",
+  "utc": "2026-11-28T07:19:40.437971+00:00"
+}

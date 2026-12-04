@@ -1,0 +1,3 @@
+path,sha256,status,review_scope,owner
+app/Console/Commands/CFB/AuditGameDataCommand.php,1a8589f2f3f2fb61c0c6f47b5391c25e83b8ed678e388d9f31b47127963e3ccc,reviewed,"Complete command/test review of no-data audit admission, report status and preserved nonempty result behavior; downstream current-proof validation owned separately",integration
+tests/Feature/CFB/CfbDataAuditAdmissionTest.php,6514992b6d9e3655a5ae9da5267ac5f999b8cb1fca2c1763ae5db1eb63f04e56,reviewed,"Complete command/test review of no-data audit admission, report status and preserved nonempty result behavior; downstream current-proof validation owned separately",integration

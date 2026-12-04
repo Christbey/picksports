@@ -1,0 +1,64 @@
+{
+  "primary_full_files": 14,
+  "supplemental_full_rereads": 5,
+  "php": {
+    "passed": 17,
+    "assertions": 286,
+    "seconds": 2.73,
+    "log": "/private/tmp/picksports-public-http-after.log"
+  },
+  "node": {
+    "passed": 7,
+    "log": "/private/tmp/picksports-public-final-node.log"
+  },
+  "before": {
+    "node_initial": {
+      "failed": 4,
+      "log": "/private/tmp/picksports-public-observations-ssr-before.log"
+    },
+    "coverage_selected_side": {
+      "failed": 1,
+      "positive": 4,
+      "log": "/private/tmp/picksports-public-coverage-before.log"
+    },
+    "http_source_clock": {
+      "semantic_failed": 1,
+      "fixture_errors": 1,
+      "assertions": 13,
+      "log": "/private/tmp/picksports-public-http-before.log"
+    },
+    "http_kickoff_corrected_fixture": {
+      "semantic_failed": 1,
+      "assertions": 12,
+      "seconds": 2,
+      "log": "/private/tmp/picksports-public-kickoff-before.log"
+    }
+  },
+  "limits": [
+    "No providers/training/refetch/backfill/approval mutations",
+    "No verified injury observation freshness or coverage receipt introduced",
+    "Source producer/query dependencies targeted only; no full delegated feature certification"
+  ],
+  "frontend_global": {
+    "passed": 538,
+    "duration_ms": 5646.612333,
+    "log": "/private/tmp/picksports-public-global-frontend-attempt2.log"
+  },
+  "quality": {
+    "passed": true,
+    "log": "/private/tmp/picksports-public-global-quality.log"
+  },
+  "compatibility_diagnostics": {
+    "log": "/private/tmp/picksports-public-global-frontend.log",
+    "failures": 2,
+    "reason": "Side-less old fixture nowexplicitOver preserving80/20; directnativeNode import nowusesVite aliasloader preservingactualsign assertions"
+  },
+  "build": {
+    "passed": true,
+    "client_seconds": 7.2,
+    "ssr_seconds": 3.35,
+    "log": "/private/tmp/picksports-public-current-build.log",
+    "command": "APP_ENV=testing DB_URL= DB_CONNECTION=sqlite DB_DATABASE=:memory: CACHE_STORE=array QUEUE_CONNECTION=sync npm run build:ssr",
+    "scope": "Current public/OAuth checkpoint; before pending NFL package adoption"
+  }
+}

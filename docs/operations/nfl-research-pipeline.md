@@ -178,3 +178,10 @@ Regression coverage: `tests/Feature/NFL/ResearchUncertaintyPolicyTest.php`.
 The required enum schema follows OpenAI's
 [Structured Outputs guidance](https://developers.openai.com/api/docs/guides/structured-outputs);
 the existing model, search budget and API timeout are unchanged.
+
+
+## November 25 fetch transport safeguards
+
+Explicit network fetching now uses `ApprovedHostGet` for each source-admitted hop: HTTPS/exact-host admission, all-public DNS answers, validated-IP pinning with TLS verification, no proxies or automatic redirects, and a decoded-body sink limit before buffering. Middleware cannot change the GET method or semantic URI after admission. The source-owning service retains redirect decisions and final URL provenance. Shared source ingestion retains its configured document byte budget (250,000 default); official NFL ingestion retains 3,000,000 bytes. Research single-hop requests retain one fifteen-second attempt; synchronous native DNS is not interruptible by that application deadline. No raster/image restriction applies to research bodies, and existing conditional responses and XML external-entity rejection remain in place.
+
+Existing source catalogs still need operator-reviewed exact hostnames and public DNS. Private-network sources, explicit ports, fragments, unsupported URL syntax and middleware URI rewrites fail closed. Source timestamps remain their existing observation/attestation contract; transport protection does not prove historical availability or independently verify an operator-supplied observation time. The explicit shared ingestion command still opens its transaction before fetching, a remaining availability boundary. See [egress controls and limitations](sports-asset-egress.md). No production catalog or provider request was changed by the readiness pass.

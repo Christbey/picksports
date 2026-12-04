@@ -1,0 +1,655 @@
+{
+  "game_id": 100,
+  "espn_event_id": "401858213",
+  "teams": [
+    {
+      "team": "Florida A&M Rattlers",
+      "stats": [
+        {
+          "name": "firstDowns",
+          "displayValue": "4",
+          "value": 4,
+          "label": "1st Downs"
+        },
+        {
+          "name": "thirdDownEff",
+          "displayValue": "1-14",
+          "value": 0.0714285714,
+          "label": "3rd down efficiency"
+        },
+        {
+          "name": "fourthDownEff",
+          "displayValue": "0-0",
+          "value": "-",
+          "label": "4th down efficiency"
+        },
+        {
+          "name": "totalYards",
+          "displayValue": "107",
+          "value": "-",
+          "label": "Total Yards"
+        },
+        {
+          "name": "netPassingYards",
+          "displayValue": "70",
+          "value": 70,
+          "label": "Passing"
+        },
+        {
+          "name": "completionAttempts",
+          "displayValue": "11/26",
+          "value": "-",
+          "label": "Comp/Att"
+        },
+        {
+          "name": "yardsPerPass",
+          "displayValue": "2.7",
+          "value": 2.692,
+          "label": "Yards per pass"
+        },
+        {
+          "name": "rushingYards",
+          "displayValue": "37",
+          "value": 37,
+          "label": "Rushing"
+        },
+        {
+          "name": "rushingAttempts",
+          "displayValue": "21",
+          "value": 21,
+          "label": "Rushing Attempts"
+        },
+        {
+          "name": "yardsPerRushAttempt",
+          "displayValue": "1.8",
+          "value": 1.762,
+          "label": "Yards per rush"
+        },
+        {
+          "name": "totalPenaltiesYards",
+          "displayValue": "6-54",
+          "value": "-",
+          "label": "Penalties"
+        },
+        {
+          "name": "turnovers",
+          "displayValue": "0",
+          "value": "-",
+          "label": "Turnovers"
+        },
+        {
+          "name": "fumblesLost",
+          "displayValue": "0",
+          "value": 0,
+          "label": "Fumbles lost"
+        },
+        {
+          "name": "interceptions",
+          "displayValue": "0",
+          "value": 0,
+          "label": "Interceptions thrown"
+        },
+        {
+          "name": "possessionTime",
+          "displayValue": "23:00",
+          "value": 1380,
+          "label": "Possession"
+        }
+      ]
+    },
+    {
+      "team": "Miami Hurricanes",
+      "stats": [
+        {
+          "name": "firstDowns",
+          "displayValue": "42",
+          "value": 42,
+          "label": "1st Downs"
+        },
+        {
+          "name": "thirdDownEff",
+          "displayValue": "1-3",
+          "value": 0.3333333333,
+          "label": "3rd down efficiency"
+        },
+        {
+          "name": "fourthDownEff",
+          "displayValue": "0-1",
+          "value": 0,
+          "label": "4th down efficiency"
+        },
+        {
+          "name": "totalYards",
+          "displayValue": "856",
+          "value": "-",
+          "label": "Total Yards"
+        },
+        {
+          "name": "netPassingYards",
+          "displayValue": "426",
+          "value": 426,
+          "label": "Passing"
+        },
+        {
+          "name": "completionAttempts",
+          "displayValue": "27/29",
+          "value": "-",
+          "label": "Comp/Att"
+        },
+        {
+          "name": "yardsPerPass",
+          "displayValue": "14.7",
+          "value": 14.69,
+          "label": "Yards per pass"
+        },
+        {
+          "name": "rushingYards",
+          "displayValue": "430",
+          "value": 430,
+          "label": "Rushing"
+        },
+        {
+          "name": "rushingAttempts",
+          "displayValue": "44",
+          "value": 44,
+          "label": "Rushing Attempts"
+        },
+        {
+          "name": "yardsPerRushAttempt",
+          "displayValue": "9.8",
+          "value": 9.773,
+          "label": "Yards per rush"
+        },
+        {
+          "name": "totalPenaltiesYards",
+          "displayValue": "1-5",
+          "value": "-",
+          "label": "Penalties"
+        },
+        {
+          "name": "turnovers",
+          "displayValue": "1",
+          "value": "-",
+          "label": "Turnovers"
+        },
+        {
+          "name": "fumblesLost",
+          "displayValue": "1",
+          "value": 1,
+          "label": "Fumbles lost"
+        },
+        {
+          "name": "interceptions",
+          "displayValue": "0",
+          "value": 0,
+          "label": "Interceptions thrown"
+        },
+        {
+          "name": "possessionTime",
+          "displayValue": "37:00",
+          "value": 2220,
+          "label": "Possession"
+        }
+      ]
+    }
+  ],
+  "player_categories": [
+    {
+      "team": "Florida A&M Rattlers",
+      "categories": [
+        {
+          "name": "passing",
+          "keys": [
+            "completions/passingAttempts",
+            "passingYards",
+            "yardsPerPassAttempt",
+            "passingTouchdowns",
+            "interceptions",
+            "adjQBR"
+          ],
+          "labels": [
+            "C/ATT",
+            "YDS",
+            "AVG",
+            "TD",
+            "INT",
+            "QBR"
+          ],
+          "totals": [
+            "11/26",
+            "70",
+            "2.7",
+            "0",
+            "0",
+            "--"
+          ]
+        },
+        {
+          "name": "rushing",
+          "keys": [
+            "rushingAttempts",
+            "rushingYards",
+            "yardsPerRushAttempt",
+            "rushingTouchdowns",
+            "longRushing"
+          ],
+          "labels": [
+            "CAR",
+            "YDS",
+            "AVG",
+            "TD",
+            "LONG"
+          ],
+          "totals": [
+            "21",
+            "37",
+            "1.8",
+            "0",
+            "10"
+          ]
+        },
+        {
+          "name": "receiving",
+          "keys": [
+            "receptions",
+            "receivingYards",
+            "yardsPerReception",
+            "receivingTouchdowns",
+            "longReception"
+          ],
+          "labels": [
+            "REC",
+            "YDS",
+            "AVG",
+            "TD",
+            "LONG"
+          ],
+          "totals": [
+            "11",
+            "70",
+            "6.4",
+            "0",
+            "16"
+          ]
+        },
+        {
+          "name": "fumbles",
+          "keys": [
+            "fumbles",
+            "fumblesLost",
+            "fumblesRecovered"
+          ],
+          "labels": [
+            "FUM",
+            "LOST",
+            "REC"
+          ],
+          "totals": [
+            "1",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "name": "defensive",
+          "keys": [
+            "totalTackles",
+            "soloTackles",
+            "sacks",
+            "tacklesForLoss",
+            "passesDefended",
+            "hurries",
+            "defensiveTouchdowns"
+          ],
+          "labels": [
+            "TOT",
+            "SOLO",
+            "SACKS",
+            "TFL",
+            "PD",
+            "QB HUR",
+            "TD"
+          ],
+          "totals": [
+            "68",
+            "40",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "name": "interceptions",
+          "keys": [
+            "interceptions",
+            "interceptionYards",
+            "interceptionTouchdowns"
+          ],
+          "labels": [
+            "INT",
+            "YDS",
+            "TD"
+          ],
+          "totals": []
+        },
+        {
+          "name": "kickReturns",
+          "keys": [
+            "kickReturns",
+            "kickReturnYards",
+            "yardsPerKickReturn",
+            "longKickReturn",
+            "kickReturnTouchdowns"
+          ],
+          "labels": [
+            "NO",
+            "YDS",
+            "AVG",
+            "LONG",
+            "TD"
+          ],
+          "totals": []
+        },
+        {
+          "name": "puntReturns",
+          "keys": [
+            "puntReturns",
+            "puntReturnYards",
+            "yardsPerPuntReturn",
+            "longPuntReturn",
+            "puntReturnTouchdowns"
+          ],
+          "labels": [
+            "NO",
+            "YDS",
+            "AVG",
+            "LONG",
+            "TD"
+          ],
+          "totals": []
+        },
+        {
+          "name": "kicking",
+          "keys": [
+            "fieldGoalsMade/fieldGoalAttempts",
+            "fieldGoalPct",
+            "longFieldGoalMade",
+            "extraPointsMade/extraPointAttempts",
+            "totalKickingPoints"
+          ],
+          "labels": [
+            "FG",
+            "PCT",
+            "LONG",
+            "XP",
+            "PTS"
+          ],
+          "totals": [
+            "0/0",
+            "0.0",
+            "0",
+            "1/1",
+            "1"
+          ]
+        },
+        {
+          "name": "punting",
+          "keys": [
+            "punts",
+            "puntYards",
+            "grossAvgPuntYards",
+            "touchbacks",
+            "puntsInside20",
+            "longPunt"
+          ],
+          "labels": [
+            "NO",
+            "YDS",
+            "AVG",
+            "TB",
+            "In 20",
+            "LONG"
+          ],
+          "totals": [
+            "13",
+            "477",
+            "36.7",
+            "0",
+            "2",
+            "48"
+          ]
+        }
+      ]
+    },
+    {
+      "team": "Miami Hurricanes",
+      "categories": [
+        {
+          "name": "passing",
+          "keys": [
+            "completions/passingAttempts",
+            "passingYards",
+            "yardsPerPassAttempt",
+            "passingTouchdowns",
+            "interceptions",
+            "adjQBR"
+          ],
+          "labels": [
+            "C/ATT",
+            "YDS",
+            "AVG",
+            "TD",
+            "INT",
+            "QBR"
+          ],
+          "totals": [
+            "27/29",
+            "426",
+            "14.7",
+            "6",
+            "0",
+            "--"
+          ]
+        },
+        {
+          "name": "rushing",
+          "keys": [
+            "rushingAttempts",
+            "rushingYards",
+            "yardsPerRushAttempt",
+            "rushingTouchdowns",
+            "longRushing"
+          ],
+          "labels": [
+            "CAR",
+            "YDS",
+            "AVG",
+            "TD",
+            "LONG"
+          ],
+          "totals": [
+            "44",
+            "430",
+            "9.8",
+            "5",
+            "52"
+          ]
+        },
+        {
+          "name": "receiving",
+          "keys": [
+            "receptions",
+            "receivingYards",
+            "yardsPerReception",
+            "receivingTouchdowns",
+            "longReception"
+          ],
+          "labels": [
+            "REC",
+            "YDS",
+            "AVG",
+            "TD",
+            "LONG"
+          ],
+          "totals": [
+            "27",
+            "426",
+            "15.8",
+            "6",
+            "55"
+          ]
+        },
+        {
+          "name": "fumbles",
+          "keys": [
+            "fumbles",
+            "fumblesLost",
+            "fumblesRecovered"
+          ],
+          "labels": [
+            "FUM",
+            "LOST",
+            "REC"
+          ],
+          "totals": [
+            "1",
+            "1",
+            "0"
+          ]
+        },
+        {
+          "name": "defensive",
+          "keys": [
+            "totalTackles",
+            "soloTackles",
+            "sacks",
+            "tacklesForLoss",
+            "passesDefended",
+            "hurries",
+            "defensiveTouchdowns"
+          ],
+          "labels": [
+            "TOT",
+            "SOLO",
+            "SACKS",
+            "TFL",
+            "PD",
+            "QB HUR",
+            "TD"
+          ],
+          "totals": [
+            "40",
+            "22",
+            "2",
+            "4",
+            "4",
+            "1",
+            "0"
+          ]
+        },
+        {
+          "name": "interceptions",
+          "keys": [
+            "interceptions",
+            "interceptionYards",
+            "interceptionTouchdowns"
+          ],
+          "labels": [
+            "INT",
+            "YDS",
+            "TD"
+          ],
+          "totals": []
+        },
+        {
+          "name": "kickReturns",
+          "keys": [
+            "kickReturns",
+            "kickReturnYards",
+            "yardsPerKickReturn",
+            "longKickReturn",
+            "kickReturnTouchdowns"
+          ],
+          "labels": [
+            "NO",
+            "YDS",
+            "AVG",
+            "LONG",
+            "TD"
+          ],
+          "totals": []
+        },
+        {
+          "name": "puntReturns",
+          "keys": [
+            "puntReturns",
+            "puntReturnYards",
+            "yardsPerPuntReturn",
+            "longPuntReturn",
+            "puntReturnTouchdowns"
+          ],
+          "labels": [
+            "NO",
+            "YDS",
+            "AVG",
+            "LONG",
+            "TD"
+          ],
+          "totals": [
+            "1",
+            "22",
+            "22.0",
+            "22",
+            "0"
+          ]
+        },
+        {
+          "name": "kicking",
+          "keys": [
+            "fieldGoalsMade/fieldGoalAttempts",
+            "fieldGoalPct",
+            "longFieldGoalMade",
+            "extraPointsMade/extraPointAttempts",
+            "totalKickingPoints"
+          ],
+          "labels": [
+            "FG",
+            "PCT",
+            "LONG",
+            "XP",
+            "PTS"
+          ],
+          "totals": [
+            "0/0",
+            "0.0",
+            "0",
+            "11/11",
+            "11"
+          ]
+        },
+        {
+          "name": "punting",
+          "keys": [
+            "punts",
+            "puntYards",
+            "grossAvgPuntYards",
+            "touchbacks",
+            "puntsInside20",
+            "longPunt"
+          ],
+          "labels": [
+            "NO",
+            "YDS",
+            "AVG",
+            "TB",
+            "In 20",
+            "LONG"
+          ],
+          "totals": []
+        }
+      ]
+    }
+  ]
+}

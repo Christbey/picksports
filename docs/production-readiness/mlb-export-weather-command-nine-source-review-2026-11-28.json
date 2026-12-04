@@ -1,0 +1,37 @@
+{
+  "schema": "command_source_review_v1",
+  "created_at": "2026-11-28T06:27:44.535105+00:00",
+  "primary_files": 9,
+  "primary_lines": 484,
+  "csv": "mlb-export-weather-command-nine-complete-source-2026-11-28.csv",
+  "csv_sha256": "132b59a4a4289ac93e0878030a4062b23b0e7a5d1172c6571bfa9bf87f060c23",
+  "status": "SOURCE_ONLY_QUESTIONS_UNREPRODUCED",
+  "semantic_complete": false,
+  "unique_first_review_count_claimed": false,
+  "contracts": [
+    "MLB period registration refused before export unless explicit no-register; historical unsafe rows still refused before training",
+    "Tabular export bounds explicit seasons/rows and requires provenance unless research override; no-data stale output cleanup explicit",
+    "Pick reconciliation bounded explicit IDs and dry-run default; per-ID work not allbatch atomic",
+    "Weather fetch outside Game transaction followed by current observed-start context checks; no weather provider invoked here",
+    "WCBB/WNBA thin wrappers only, shared base semantics not credited"
+  ],
+  "questions_not_findings": [
+    {
+      "source": "MaterializePeriodFeaturesCommand",
+      "question": "Invalid explicit game IDs filtered away, potentially falling back to date-window bulk materialization. Actual public command mock/positive controls required before repair."
+    },
+    {
+      "source": "SyncGameWeatherCommand",
+      "question": "Truthy game/season selectors can omit explicit0; updateOrCreate returned model counted without independent exists/save acknowledgement. Need controlled provider fake plus raw stored positive/cancel controls, no live weather calls."
+    },
+    {
+      "source": "ExportPeriodTrainingDataCommand/TrainPeriodModelsCommand",
+      "question": "Season options cast/truthy default before range; malformed input could widen or allocate range. Existing unsupported registration and historical proof refusal must remain, no fabricated training positive."
+    }
+  ],
+  "limits": [
+    "No PHPbody/provider/native/modeltraining/odds/settlement/command execution",
+    "No application/index/central findings mutations",
+    "No new production evidence or crosssport math/policy claim"
+  ]
+}

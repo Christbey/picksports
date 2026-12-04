@@ -1,0 +1,4 @@
+path,sha256,status,review_scope,reviewer
+scripts/production-readiness-inventory.py,e74cfda0f923ce9ca366b592c6e5c8f969df6818a5e4f3695d6bad408370655a,reviewed,"Complete source read; lexical inventory limits, computed static keys and stale receipt refusal; Python suite19pass",coordinator
+tests/scripts/test_production_readiness_inventory.py,4fca72d32c6fafef399161fbc2c13232987df66135d2a5ca968b3d680fb29328,reviewed,"Complete source read; lexical inventory limits, computed static keys and stale receipt refusal; Python suite19pass",coordinator
+config/infrastructure.php,4137551d30afd143f55028398e2debef1f029e242b1c2ea0610801601e9cae3f,reviewed,"Complete source read; lexical inventory limits, computed static keys and stale receipt refusal; Python suite19pass",coordinator

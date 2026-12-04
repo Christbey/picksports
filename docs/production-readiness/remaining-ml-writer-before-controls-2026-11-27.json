@@ -1,0 +1,19 @@
+{
+  "observed_utc": "2026-11-27T14:37:51.783602+00:00",
+  "scope": "Before controls only; active owner repairs unadopted; no first-party MLB dictionary producer or external exploit claimed",
+  "generic": "Actual registered artifact/observed capture plus serialized dictionary produces completed shadow inference/output without child execution; current persisted class/sport and foreign-family cases separately traced",
+  "history": "Initial4fail includes one fresh-vs-created fixture comparison failure. Corrected filtered case still genuinely fails4assert1.61s; separate actual owning-capture control fails4assert3.36s. Do not combine these overlapping controls as a full suite",
+  "period": "Actual historicalRows emits reconstructed/unsafe rows. Workerfalse positive clean; workertrue unsupported source refuses only after1run1artifact3objects3cachefiles.1fail1positive19assert3.01s",
+  "evidence": {
+    "/private/tmp/remaining-writers-h_f8el_s/generic-before.log": "079335eff2e1bb77e48045817e6dd388b8ff4fbf4907709cfb037dc37907dbda",
+    "/private/tmp/remaining-writers-h_f8el_s/generic-before-receipt.json": "7c63dbbaee7e263461c92f384503f51b62020af1cfe50c687eaf2a9068b67474",
+    "/private/tmp/remaining-writers-h_f8el_s/generic-before-caller-corrected.log": "075d75e3954808f5ab81334d9a3869e661f0be57952c0ebe82a47aaea0a013e5",
+    "/private/tmp/remaining-writers-h_f8el_s/generic-before-caller-corrected-receipt.json": "dc62c074e4f37a87a2e5fe17776ac8ff33d2dc2c93344fe00b0cc8e3da24ea6f",
+    "/private/tmp/remaining-writers-h_f8el_s/generic-before-owner.log": "36e4a03ecd152bbc770164ffcf3fd149d5766b49c5be4ee761e45f6325774f51",
+    "/private/tmp/remaining-writers-h_f8el_s/generic-before-owner-receipt.json": "eefd61fcda33918d56f36e2425d79c629d3192145d6fae7ac7a64f9dccf1d4b3",
+    "/private/tmp/remaining-writers-h_f8el_s/period-before.log": "1d9f264f21baa74f0b5b8a676f2ba74e83bac36553437e78e6afebdd92bb211a",
+    "/private/tmp/remaining-writers-h_f8el_s/period-before-receipt.json": "00ba99c2d030782bbd4505ec22f1ce11b85e472fb4c0d73c1fc760cd2a5b5df2"
+  },
+  "runtime_changed_by_root": false,
+  "production_changed": false
+}

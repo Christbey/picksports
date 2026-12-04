@@ -1,0 +1,24 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T21:25:57.853599+00:00",
+  "manifest": "/private/tmp/ops-alert-reservation-od17_tuq/native-qualified-final-overlay/manifest.json",
+  "manifest_sha256": "aabe004258b86b6e637d51607072a1935c5bc2b2ac3b589f92d225106bbf3c2e",
+  "peer": "/private/tmp/root-alert-reservation-native-source-peer-20261127.json",
+  "peer_sha256": "4ad3a816d563a355cda6ebce530382c2231166d2beed49e140aa45eced28d66d",
+  "report": "/private/tmp/ops-alert-reservation-od17_tuq/native-qualified-final-report.json",
+  "report_sha256": "6b38f4dca4c602e415f3dd3e364ec57e7ff6644aeacd93176fbc9fcda931beba",
+  "changes": [
+    {
+      "path": "app/Services/AlertService.php",
+      "before": "43be604bc6f2644933b1234d063eed2a1e5660bf84b6c90b838f2f816befb4f1",
+      "after": "acd6962c322ce04fdda715833f6edc550a51dd45459eb02f36c526fc1f4d5147"
+    },
+    {
+      "path": "tests/Feature/Notifications/AlertReservationPersistenceBoundaryTest.php",
+      "before": null,
+      "after": "50b817637aea2ce7223b72f4e008d9b992ad47bad68b3bc026dbc7718db7f4ae"
+    }
+  ],
+  "scope": "Private afterfrozen8: actual5failure1positive cancellation/rewrite/delete before; portable37/134 native7/43after-only includingfraction8.125to8.13; no realmessages/providers/concurrency certificate. Existing ambiguoussend retainsno-auto-replay. CIregistration separate.",
+  "index_publication": "pendingbackendindexownershiprelease"
+}

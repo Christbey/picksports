@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-27T16:14:50.673182+00:00",
+  "verdict": "Accepted source/evidence in scoped portable contract; later integration/native/build gates remain",
+  "manifest": "/private/tmp/team-metrics-ui-i_rkawld/overlay/manifest.json",
+  "manifest_sha256": "525f5505093baef5f3a493dfd7b5816f4b5f1f41de9cffcbfd2d927e4b2f7088",
+  "report": "/private/tmp/team-metrics-ui-i_rkawld/report.json",
+  "report_sha256": "be80633c3de782e63b142ab5efdfb41064a1c360bcf064382c69dee4248518c7",
+  "read_scope": "Complete new test and runtime diff; prior owning runtime full-file review already recorded; all source pre/postimages and evidence hashes verified",
+  "verified_evidence_files": 12,
+  "reviewer_execution": false,
+  "limits": [
+    "Own COW excludes later accepted backend-only repairs; input UI hashes match current resolution preimages.",
+    "No real browser/backend login/production/provider requests. No new HTTP test claimed; API/schema source establishes payload contract and actual compiled table controls demonstrate consumption.",
+    "No fullNode/globalquality/mainSSR build claimed for this prototype; only29 focused regressions/scopedlint+format/whole-main TS.",
+    "CBB/WCBB pre-existing known games-count fallback for unavailable W-L remains unchanged. NFL DATE fallback precision is separate open qualification, not changed here."
+  ],
+  "adoption": "UI scoped private source accepted with combined build pending"
+}

@@ -1,0 +1,360 @@
+{
+  "games": [
+    {
+      "game_id": 459,
+      "date": "2026-10-17T05:00:00.000000Z",
+      "time": "19:30:00",
+      "home": "UGA",
+      "away": "AUB",
+      "team_ids": [
+        39,
+        1
+      ],
+      "history": {
+        "home": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 6,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        },
+        "away": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 5,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        }
+      }
+    },
+    {
+      "game_id": 460,
+      "date": "2026-10-17T05:00:00.000000Z",
+      "time": "16:00:00",
+      "home": "LSU",
+      "away": "MSST",
+      "team_ids": [
+        65,
+        222
+      ],
+      "history": {
+        "home": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 6,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        },
+        "away": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 5,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        }
+      }
+    },
+    {
+      "game_id": 461,
+      "date": "2026-10-17T05:00:00.000000Z",
+      "time": "19:30:00",
+      "home": "MISS",
+      "away": "MIZ",
+      "team_ids": [
+        96,
+        94
+      ],
+      "history": {
+        "home": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 5,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        },
+        "away": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 6,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        }
+      }
+    },
+    {
+      "game_id": 462,
+      "date": "2026-10-17T05:00:00.000000Z",
+      "time": "23:30:00",
+      "home": "OU",
+      "away": "UK",
+      "team_ids": [
+        133,
+        62
+      ],
+      "history": {
+        "home": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 5,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        },
+        "away": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 6,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        }
+      }
+    },
+    {
+      "game_id": 463,
+      "date": "2026-10-17T05:00:00.000000Z",
+      "time": "19:30:00",
+      "home": "TENN",
+      "away": "ALA",
+      "team_ids": [
+        616,
+        217
+      ],
+      "history": {
+        "home": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 6,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        },
+        "away": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 6,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        }
+      }
+    },
+    {
+      "game_id": 464,
+      "date": "2026-10-17T05:00:00.000000Z",
+      "time": "16:00:00",
+      "home": "TEX",
+      "away": "FLA",
+      "team_ids": [
+        165,
+        35
+      ],
+      "history": {
+        "home": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 5,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        },
+        "away": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 6,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        }
+      }
+    },
+    {
+      "game_id": 465,
+      "date": "2026-10-17T05:00:00.000000Z",
+      "time": "23:00:00",
+      "home": "VAN",
+      "away": "ARK",
+      "team_ids": [
+        156,
+        5
+      ],
+      "history": {
+        "home": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 6,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        },
+        "away": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 6,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        }
+      }
+    },
+    {
+      "game_id": 466,
+      "date": "2026-10-17T05:00:00.000000Z",
+      "time": "23:30:00",
+      "home": "BYU",
+      "away": "ND",
+      "team_ids": [
+        166,
+        57
+      ],
+      "history": {
+        "home": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 5,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        },
+        "away": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 6,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        }
+      }
+    },
+    {
+      "game_id": 467,
+      "date": "2026-10-17T05:00:00.000000Z",
+      "time": "19:30:00",
+      "home": "TTU",
+      "away": "ASU",
+      "team_ids": [
+        624,
+        6
+      ],
+      "history": {
+        "home": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 5,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        },
+        "away": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 5,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        }
+      }
+    },
+    {
+      "game_id": 468,
+      "date": "2026-10-17T05:00:00.000000Z",
+      "time": "16:00:00",
+      "home": "WVU",
+      "away": "CIN",
+      "team_ids": [
+        186,
+        386
+      ],
+      "history": {
+        "home": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 6,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        },
+        "away": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 5,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        }
+      }
+    },
+    {
+      "game_id": 469,
+      "date": "2026-10-17T05:00:00.000000Z",
+      "time": "16:00:00",
+      "home": "KSU",
+      "away": "KU",
+      "team_ids": [
+        476,
+        475
+      ],
+      "history": {
+        "home": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 5,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        },
+        "away": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 5,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        }
+      }
+    },
+    {
+      "game_id": 470,
+      "date": "2026-10-17T05:00:00.000000Z",
+      "time": "23:30:00",
+      "home": "HOU",
+      "away": "OKST",
+      "team_ids": [
+        163,
+        130
+      ],
+      "history": {
+        "home": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 6,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        },
+        "away": {
+          "state": "complete",
+          "held_game_ids": [],
+          "core_boxscore_sources": [],
+          "games_checked": 5,
+          "normalizer_version": "5",
+          "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger"
+        }
+      }
+    }
+  ],
+  "release": [
+    {
+      "id": 22,
+      "semantic_version": "1.9.0",
+      "configuration_hash": "791062712b2f3c0d7726a857589fa58b8ac9855272e08959acb97536efe17e70"
+    }
+  ],
+  "artifact_config": null
+}

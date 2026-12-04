@@ -1,0 +1,10 @@
+{
+  "schema": "root-qualified-account-ui-asset-peer-v1",
+  "utc": "2026-11-27T23:59:21.481046+00:00",
+  "status": "accepted_for_strict_private_adoption",
+  "qualification_sha256": "b402451f69f3f21ed34b19ea95fb3f75dcacab8bbc7f1fe940194a149f2bb7bc",
+  "ui_manifest_sha256": "bfb6e66e2640c9a2bd5a6d79bcf36ff828c67fd5e826886a487a2d480cc6a01a",
+  "asset_manifest_sha256": "48d8cd25c73aa2ae4353838e9eba2bbdbe088da8100f9c3291065815779b2258",
+  "checks": "All report evidence hashes, all559 unique pre/postimage records,6 source/553asset union, exact sole unused-import delta to prior complete source peer; actual656 TAP success and quality/build exits verified. Prior complete source peer retained.",
+  "scope": "Static frontend only; 204same173added173deleted3updated assets; no browser/SSRserver/backend/fullPHP/production verdict."
+}

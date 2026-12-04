@@ -1,0 +1,50 @@
+{
+  "candidate_id": 1,
+  "model_version": "cfb-elo-2.0.0",
+  "games": 4002,
+  "non_zero_sum_games": 431,
+  "rating_points_created": 431.0,
+  "examples": [
+    {
+      "game_id": 2275,
+      "net_change": 1.0
+    },
+    {
+      "game_id": 2575,
+      "net_change": 1.0
+    },
+    {
+      "game_id": 2118,
+      "net_change": 1.0
+    },
+    {
+      "game_id": 2302,
+      "net_change": 1.0
+    },
+    {
+      "game_id": 1993,
+      "net_change": 1.0
+    },
+    {
+      "game_id": 2256,
+      "net_change": 1.0
+    },
+    {
+      "game_id": 2588,
+      "net_change": 1.0
+    },
+    {
+      "game_id": 1838,
+      "net_change": 1.0
+    },
+    {
+      "game_id": 2090,
+      "net_change": 1.0
+    },
+    {
+      "game_id": 1994,
+      "net_change": 1.0
+    }
+  ],
+  "activation_status": "never activated; superseded by zero-sum 2.0.1 repair"
+}

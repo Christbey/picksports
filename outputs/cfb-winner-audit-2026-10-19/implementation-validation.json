@@ -1,0 +1,9 @@
+{
+  "tests": 60,
+  "assertions": 212,
+  "result": "passed",
+  "production_forecasts_changed": false,
+  "automatic_promotion": false,
+  "source": "production database read-only export",
+  "source_queried_at": "2026-10-19T20:27:46-05:00"
+}

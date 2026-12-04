@@ -1,0 +1,42 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_NO_EXECUTION",
+  "files": [
+    {
+      "path": "tests/Integration/MySql/CbbCurrentEpaSourceTest.php",
+      "sha256": "30892b714aada7ece968bdbb4c4dbc20891c8cd0fbfd7e57f8f01885d4ae45e9",
+      "lines": 244,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "MySQL distinct RR PDOs, source/baseline current-lock checks,1205 rows/new keys, current oversized scalar projection, rollback after inserted receipt and physical PDO drift; representative synthetic game/calculator collaborator, no scientific EPA validity or all-source concurrency proof."
+    },
+    {
+      "path": "tests/Integration/MySql/FpiSeasonAcquisitionConcurrencyTest.php",
+      "sha256": "8a9b8154799a4babdf4e1ffad34328aa4e4d287335400abc9bc32e10924ca2eb",
+      "lines": 231,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Actual fake-HTTP observation/cache lineage, native float/empty-cache positives, RR current sources,1205 existing/new no-FK mapping keys, PDO replacement and cache ABA; no paid provider or production import/approval."
+    },
+    {
+      "path": "tests/Integration/MySql/GenericShadowCurrentClassificationTest.php",
+      "sha256": "0528b221ebdfbb9f8cd316e4e18e50416b05041fd7ac005d04550468b0c59e2b",
+      "lines": 179,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Native RR invalid MLB role-change refusal and NFL generic bookkeeping; leaf UUID lock order/context order/actual1205 and artifact retention. Fake parameter artifact, no numeric model validation; permanent STDERR synthetic classification dump noted as diagnostic source, no sensitive runtime output read."
+    },
+    {
+      "path": "tests/Integration/MySql/GenericShadowPersistenceNativeTest.php",
+      "sha256": "9599d705230dab0e2ea6c1b1a9a2e909401df91baf04c7e08fe27be4b2d521a7",
+      "lines": 216,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Verified synthetic CFB summary through canonical writer and mocked generic artifact output controls; canceled/rewritten saves and signed-decimal representability. Precomputed alpha/beta JSON is not a fitted/calibrated model; no actual provider."
+    }
+  ],
+  "csv_sha256": "eba37438fa63e153d86f30133489b64b2555af41a591d456d47b465dd4c24fc2",
+  "limits": [
+    "Whole primary files read; no native/tests/DDL executed by reviewer.",
+    "No production/concurrent fleet/model approval or calibrated sports claim from synthetic fixtures."
+  ]
+}

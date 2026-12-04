@@ -1,0 +1,39 @@
+{
+  "exit_code": 0,
+  "seconds": 5.61,
+  "root": "/private/tmp/picksports-nov27-root-repair-71zi1maf",
+  "parent_manifest_sha256": "4fcd2b503a8b3f6f01d8e5328f8ecf429c9d29c0139ec52be39e23c446417bdc",
+  "source_count": 6418,
+  "declared_overlays": {
+    "app/Services/Predictions/CanonicalTeamInputSnapshotBuilder.php": "aba11add413eab5d4e778279bfb3d6cd2a09c70b982cf97ffa706d4baf7a1d5a",
+    "app/Services/NFL/NflPlayoffRandom.php": "81c192ff033d3dae6e19c888d89c70bde964f54de7b06916568a5182ae05c846",
+    "tests/Unit/CanonicalInputSourceTimestampTest.php": "699c2b21d09a69ac024328de55619038d2412777cd6722b3f6bf30b4e8107c09",
+    "tests/Unit/NflPlayoffRandomEndpointTest.php": "428a7246f66b48762d1c1b0b7fb4a0e5f801263707b27dd6623c9e67ae3c8edb",
+    "tests/Unit/ML/LocalTrainingExecutorTest.php": "d6710434b467786e758f9ed8f938b42e46a95b5ac5a08238c658ed01ae982365"
+  },
+  "source_unchanged": true,
+  "memory_limit": "128M",
+  "environment_allowlist": true,
+  "command": [
+    "bash",
+    "scripts/php85.sh",
+    "-d",
+    "memory_limit=128M",
+    "vendor/bin/pest",
+    "tests/Unit/ML/LocalTrainingExecutorTest.php",
+    "tests/Feature/ML/LocalTrainingProcessBoundaryTest.php",
+    "tests/Unit/CanonicalInputSourceTimestampTest.php",
+    "tests/Unit/NflPlayoffRandomEndpointTest.php",
+    "tests/Feature/Predictions/CanonicalCollegeBasketballLifecycleTest.php",
+    "tests/Feature/Predictions/CanonicalFootballLifecycleTest.php",
+    "tests/Unit/NflPlayoffTiebreakerTest.php",
+    "tests/Unit/NflPlayoffBracketTest.php",
+    "tests/Unit/NflPlayoffForecastReportTest.php",
+    "tests/Unit/NflPlayoffEliminationTest.php",
+    "tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+    "tests/Feature/NFL/PlayoffForecastApiTest.php",
+    "--compact"
+  ],
+  "scope": "Original executor failure repair plus real fake-child controls, source-instant ordering, probability endpoints and existing lifecycle/playoff consumer regressions; synthetic/no production/provider work",
+  "log_sha256": "51ea5a4e15da2eb4dad4802aea758f379c0db0cc5a8f91ece15e7514df32e2b5"
+}

@@ -1,0 +1,457 @@
+{
+  "branch": "codex/shared-sports-evidence",
+  "commit": "0cb7a4ceba08d5178e4b10b0141b6cb135cf97be",
+  "worktree": "/private/tmp/picksports-evidence-completion",
+  "deployed": false,
+  "pushed": false,
+  "admin_route": "/admin/sports-evidence",
+  "sports": [
+    "nfl",
+    "cfb",
+    "nba",
+    "mlb",
+    "cbb",
+    "wcbb",
+    "wnba"
+  ],
+  "validation": {
+    "backend_tests": 252,
+    "assertions": 1864,
+    "frontend_tests": 9,
+    "quality": "passed",
+    "typecheck_after_final_ui": "passed",
+    "production_build": "passed",
+    "schedule_list": "passed"
+  },
+  "production_audit": {
+    "checked_at": "2026-10-28T12:22:34-05:00",
+    "snapshots": [
+      {
+        "sport": "wcbb",
+        "blend_version": "baseline-v1",
+        "records": 58,
+        "last_capture": "2026-04-21 05:00:04"
+      },
+      {
+        "sport": "nba",
+        "blend_version": "baseline-v1",
+        "records": 6498,
+        "last_capture": "2026-10-28 12:17:28"
+      },
+      {
+        "sport": "cbb",
+        "blend_version": "baseline-v1",
+        "records": 48,
+        "last_capture": "2026-04-20 06:30:05"
+      },
+      {
+        "sport": "mlb",
+        "blend_version": "baseline-v1",
+        "records": 165445,
+        "last_capture": "2026-10-28 08:30:16"
+      },
+      {
+        "sport": "wnba",
+        "blend_version": "baseline-v1",
+        "records": 3665,
+        "last_capture": "2026-10-28 02:00:21"
+      },
+      {
+        "sport": "nfl",
+        "blend_version": "baseline-v1",
+        "records": 1,
+        "last_capture": "2026-05-16 19:53:02"
+      },
+      {
+        "sport": "nfl",
+        "blend_version": "nfl-multi-signal-v1",
+        "records": 17965,
+        "last_capture": "2026-10-16 20:21:08"
+      },
+      {
+        "sport": "nfl",
+        "blend_version": "nfl-multi-signal-v1-full-historical",
+        "records": 2383,
+        "last_capture": "2026-07-29 22:29:46"
+      },
+      {
+        "sport": "cfb",
+        "blend_version": "baseline-v1",
+        "records": 2887,
+        "last_capture": "2026-09-25 04:30:26"
+      },
+      {
+        "sport": "cfb",
+        "blend_version": "shadow-86cf7ee0-fec5-4551-b925-92bff9b93dcd",
+        "records": 2000,
+        "last_capture": "2026-09-25 08:10:20"
+      },
+      {
+        "sport": "nfl",
+        "blend_version": "nfl-multi-signal-v1-season-adaptive-v1",
+        "records": 1135,
+        "last_capture": "2026-10-28 12:21:05"
+      },
+      {
+        "sport": "nfl",
+        "blend_version": "nfl-prop-shadow-v1",
+        "records": 396,
+        "last_capture": "2026-10-26 10:15:12"
+      },
+      {
+        "sport": "nfl",
+        "blend_version": "nfl-prop-probability-v1",
+        "records": 196,
+        "last_capture": "2026-10-26 18:25:20"
+      }
+    ],
+    "evaluations": [
+      {
+        "sport": "cbb",
+        "records": 37,
+        "last_grade": "2026-04-06 22:20:07"
+      },
+      {
+        "sport": "cfb",
+        "records": 1430,
+        "last_grade": "2026-10-28 03:05:55"
+      },
+      {
+        "sport": "mlb",
+        "records": 4765,
+        "last_grade": "2026-10-27 23:30:10"
+      },
+      {
+        "sport": "nba",
+        "records": 300,
+        "last_grade": "2026-10-28 01:00:16"
+      },
+      {
+        "sport": "nfl",
+        "records": 4029,
+        "last_grade": "2026-10-27 09:05:20"
+      },
+      {
+        "sport": "wcbb",
+        "records": 59,
+        "last_grade": "2026-04-05 16:50:04"
+      },
+      {
+        "sport": "wnba",
+        "records": 1398,
+        "last_grade": "2026-10-26 21:26:09"
+      }
+    ],
+    "canonical": [
+      {
+        "sport": "cfb",
+        "records": 892,
+        "last_prediction": "2026-10-24 18:12:47"
+      },
+      {
+        "sport": "nfl",
+        "records": 105,
+        "last_prediction": "2026-10-28 12:21:07"
+      }
+    ],
+    "canonical_start_coverage": {
+      "checked_at": "2026-10-28T12:34:07-05:00",
+      "coverage": {
+        "mlb": {
+          "season": 2026,
+          "games": 2960,
+          "linked_start_games": 879,
+          "upcoming_7days": 3
+        },
+        "nba": {
+          "season": 2027,
+          "games": 1266,
+          "linked_start_games": 1266,
+          "upcoming_7days": 51
+        },
+        "nfl": {
+          "season": 2026,
+          "games": 314,
+          "linked_start_games": 314,
+          "upcoming_7days": 14
+        },
+        "cbb": {
+          "season": 2027,
+          "games": 6096,
+          "linked_start_games": 6064,
+          "upcoming_7days": 214
+        },
+        "cfb": {
+          "season": 2026,
+          "games": 1508,
+          "linked_start_games": 1508,
+          "upcoming_7days": 111
+        },
+        "wcbb": {
+          "season": 2027,
+          "games": 242,
+          "linked_start_games": 242,
+          "upcoming_7days": 224
+        },
+        "wnba": {
+          "season": 2026,
+          "games": 362,
+          "linked_start_games": 106,
+          "upcoming_7days": 2
+        }
+      }
+    }
+  },
+  "shared_schedules": [
+    {
+      "expression": "42 6-23 * * *",
+      "command": "php artisan sports:evidence capture --sport=cfb --season=2026 --limit=16",
+      "description": "CFB: Evidence capture",
+      "next_due_date": "2026-10-28 12:42:00 -05:00",
+      "next_due_date_human": "2 minutes from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "43 6-23 * * *",
+      "command": "php artisan sports:evidence props-capture --sport=cfb --season=2026 --limit=100",
+      "description": "CFB: Evidence props-capture",
+      "next_due_date": "2026-10-28 12:43:00 -05:00",
+      "next_due_date_human": "3 minutes from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "25 9 * * *",
+      "command": "php artisan sports:evidence grade --sport=cfb --season=2026",
+      "description": "CFB: Grade Frozen Evidence",
+      "next_due_date": "2026-10-29 09:25:00 -05:00",
+      "next_due_date_human": "20 hours from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "40 9 * * *",
+      "command": "php artisan sports:evidence props-grade --sport=cfb --season=2026",
+      "description": "CFB: Grade Frozen Prop Evidence",
+      "next_due_date": "2026-10-29 09:40:00 -05:00",
+      "next_due_date_human": "21 hours from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "44 6-23 * * *",
+      "command": "php artisan sports:evidence capture --sport=nba --season=2027 --limit=16",
+      "description": "NBA: Evidence capture",
+      "next_due_date": "2026-10-28 12:44:00 -05:00",
+      "next_due_date_human": "4 minutes from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "45 6-23 * * *",
+      "command": "php artisan sports:evidence props-capture --sport=nba --season=2027 --limit=100",
+      "description": "NBA: Evidence props-capture",
+      "next_due_date": "2026-10-28 12:45:00 -05:00",
+      "next_due_date_human": "5 minutes from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "27 9 * * *",
+      "command": "php artisan sports:evidence grade --sport=nba --season=2027",
+      "description": "NBA: Grade Frozen Evidence",
+      "next_due_date": "2026-10-29 09:27:00 -05:00",
+      "next_due_date_human": "20 hours from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "42 9 * * *",
+      "command": "php artisan sports:evidence props-grade --sport=nba --season=2027",
+      "description": "NBA: Grade Frozen Prop Evidence",
+      "next_due_date": "2026-10-29 09:42:00 -05:00",
+      "next_due_date_human": "21 hours from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "46 6-23 * * *",
+      "command": "php artisan sports:evidence capture --sport=mlb --season=2026 --limit=16",
+      "description": "MLB: Evidence capture",
+      "next_due_date": "2026-10-28 12:46:00 -05:00",
+      "next_due_date_human": "6 minutes from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "47 6-23 * * *",
+      "command": "php artisan sports:evidence props-capture --sport=mlb --season=2026 --limit=100",
+      "description": "MLB: Evidence props-capture",
+      "next_due_date": "2026-10-28 12:47:00 -05:00",
+      "next_due_date_human": "7 minutes from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "29 9 * * *",
+      "command": "php artisan sports:evidence grade --sport=mlb --season=2026",
+      "description": "MLB: Grade Frozen Evidence",
+      "next_due_date": "2026-10-29 09:29:00 -05:00",
+      "next_due_date_human": "20 hours from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "44 9 * * *",
+      "command": "php artisan sports:evidence props-grade --sport=mlb --season=2026",
+      "description": "MLB: Grade Frozen Prop Evidence",
+      "next_due_date": "2026-10-29 09:44:00 -05:00",
+      "next_due_date_human": "21 hours from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "48 6-23 * * *",
+      "command": "php artisan sports:evidence capture --sport=cbb --season=2027 --limit=16",
+      "description": "CBB: Evidence capture",
+      "next_due_date": "2026-10-28 12:48:00 -05:00",
+      "next_due_date_human": "8 minutes from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "49 6-23 * * *",
+      "command": "php artisan sports:evidence props-capture --sport=cbb --season=2027 --limit=100",
+      "description": "CBB: Evidence props-capture",
+      "next_due_date": "2026-10-28 12:49:00 -05:00",
+      "next_due_date_human": "9 minutes from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "31 9 * * *",
+      "command": "php artisan sports:evidence grade --sport=cbb --season=2027",
+      "description": "CBB: Grade Frozen Evidence",
+      "next_due_date": "2026-10-29 09:31:00 -05:00",
+      "next_due_date_human": "20 hours from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "46 9 * * *",
+      "command": "php artisan sports:evidence props-grade --sport=cbb --season=2027",
+      "description": "CBB: Grade Frozen Prop Evidence",
+      "next_due_date": "2026-10-29 09:46:00 -05:00",
+      "next_due_date_human": "21 hours from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "50 6-23 * * *",
+      "command": "php artisan sports:evidence capture --sport=wcbb --season=2027 --limit=16",
+      "description": "WCBB: Evidence capture",
+      "next_due_date": "2026-10-28 12:50:00 -05:00",
+      "next_due_date_human": "10 minutes from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "33 9 * * *",
+      "command": "php artisan sports:evidence grade --sport=wcbb --season=2027",
+      "description": "WCBB: Grade Frozen Evidence",
+      "next_due_date": "2026-10-29 09:33:00 -05:00",
+      "next_due_date_human": "20 hours from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "52 6-23 * * *",
+      "command": "php artisan sports:evidence capture --sport=wnba --season=2026 --limit=16",
+      "description": "WNBA: Evidence capture",
+      "next_due_date": "2026-10-28 12:52:00 -05:00",
+      "next_due_date_human": "12 minutes from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "53 6-23 * * *",
+      "command": "php artisan sports:evidence props-capture --sport=wnba --season=2026 --limit=100",
+      "description": "WNBA: Evidence props-capture",
+      "next_due_date": "2026-10-28 12:53:00 -05:00",
+      "next_due_date_human": "13 minutes from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "35 9 * * *",
+      "command": "php artisan sports:evidence grade --sport=wnba --season=2026",
+      "description": "WNBA: Grade Frozen Evidence",
+      "next_due_date": "2026-10-29 09:35:00 -05:00",
+      "next_due_date_human": "20 hours from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "50 9 * * *",
+      "command": "php artisan sports:evidence props-grade --sport=wnba --season=2026",
+      "description": "WNBA: Grade Frozen Prop Evidence",
+      "next_due_date": "2026-10-29 09:50:00 -05:00",
+      "next_due_date_human": "21 hours from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    }
+  ],
+  "constraints": [
+    "Existing NFL capture and trial source files unchanged.",
+    "Shared artifact protocols require explicit preregistration and future results. No production promotion or published forecast changes.",
+    "WCBB props unsupported; scores are not treated as probabilities.",
+    "New non-NFL prop captures require newly tagged source analyses. Old untagged analyses are not reconstructed as prospective.",
+    "Missing canonical starts, current-season samples, source fields or actuals remain explicit gaps.",
+    "Initial evidence family is deliberately small; richer sport-specific personnel/conference conditions remain future definitions."
+  ]
+}

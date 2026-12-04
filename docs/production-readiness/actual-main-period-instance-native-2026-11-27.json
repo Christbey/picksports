@@ -1,0 +1,76 @@
+{
+  "scope": "Native existing PeriodFeatureSnapshot instance mutation guard only; test-only overlay, no runtime changes",
+  "root": "/private/tmp/ps-period-guard-native-mcubeqrp",
+  "capture_manifest_sha256": "2fa0aeb07f8b0fe075a70e97862e8244679855d8cdf7d0cc9a9c474801e58100",
+  "effective_manifest_sha256": "3a993f3048b353d05d04a91285e13a98b5d7245f70b4e67af5048c8d59ad1b07",
+  "runtime_overlays": [],
+  "test": {
+    "path": "tests/Integration/MySql/MlbPeriodCaptureInstanceGuardTest.php",
+    "sha256": "1d0c86660b95d4e2d3d66339eb5882fe48b30db4188d1e976035c49a178eab2d"
+  },
+  "result": {
+    "exit_code": 0,
+    "seconds": 30.19,
+    "summary": "3 passed (86 assertions)",
+    "log_sha256": "9b7838673ae408c27c6e0a4aa4211f9cf70d7105963d40bf93ea553729f7e322"
+  },
+  "memory_limit": "128M",
+  "ledger_tables": [
+    380,
+    269
+  ],
+  "source_dependencies_assets_env_unchanged": true,
+  "cleanup_path": "/private/tmp/ops-period-guard-native-attempt1-cleanup.json",
+  "cleanup_sha256": "350ecdb21b2030918e1921cc67df2475e1d06a534fc5c9004e2aa9b1596e9753",
+  "runner": {
+    "path": "/private/tmp/run-ops-period-guard-native-attempt1.py",
+    "sha256": "5dfc653cd9b6cded5022030dde5557abecf3f0504b0c048f1e776b83207fb6ee",
+    "pest_timeout_seconds": 180
+  },
+  "proved": [
+    "Actual observed Game/canonical frozen inputs and prediction revision reach real builder+owning period materialization; six instance mutations refuse with raw row preserved. Legacy descriptive update/numeric/delete compatibility preserved; reclassification refused.",
+    "Native guard selects only id and bounded forecast_source CASE/oversize scalars; 8MiB JSON is not selected. Unknown case/space classifications refuse. Eight three-byte characters fit VARCHAR16 but OCTET_LENGTH24 hits scalar budget; 17 ASCII characters separately fail native1406.",
+    "Independent PDO/server connection IDs. Old RR plain legacy classification remains old after peer commits unknown negative fixture, while actual current locking guard refuses. Held canonical leaf row makes actual guard SELECT fail native1205, then canonical refusal and unchanged raw row after peer release."
+  ],
+  "limits": [
+    "Same-process independent PDO contention; no separate-process/fleet or capacity guarantee.",
+    "Trusted direct SQL creates large-body/unknown-classification negative fixtures only. No authority/backfill claim from manual rows or flags.",
+    "Instance methods only. Query-builder/bulk SQL, new canonical inserts, arbitrary observers/connections and same-PDO commit/reopen transaction identity remain outside guard certification.",
+    "No training-artifact provenance, model fitting, empirical validation, period trainer positive or reconstructed-history promotion.",
+    "No broad canonical SQL collation/consumer classification equivalence claim; native raw unknown/case/whitespace is conservatively refused.",
+    "Current guard already adopted before this run; no comparative native pre-fix run. Earlier genuine SQLite quiet-mutation failures remain separate.",
+    "Source capture predates later queued native-test/report adoptions. Not a fresh whole-candidate green certificate."
+  ],
+  "cleanup": {
+    "identity_before": {
+      "datadir_verified": true,
+      "socket_verified": true,
+      "port": 0,
+      "skip_networking": true,
+      "version": "8.4.6",
+      "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989"
+    },
+    "identity_after": {
+      "datadir_verified": true,
+      "socket_verified": true,
+      "port": 0,
+      "skip_networking": true,
+      "version": "8.4.6",
+      "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989"
+    },
+    "shutdown_identity": {
+      "datadir_verified": true,
+      "socket_verified": true,
+      "port": 0,
+      "skip_networking": true,
+      "version": "8.4.6",
+      "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989"
+    },
+    "server_stopped": true,
+    "socket_absent": true,
+    "pid_file_absent": true,
+    "instrumentation_before": "transaction\tYES\tYES\nevents_transactions_current\tYES",
+    "instrumentation_after": "transaction\tYES\tYES\nevents_transactions_current\tYES"
+  },
+  "grants_or_instrumentation_changes": false
+}

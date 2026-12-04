@@ -1,0 +1,1394 @@
+{
+  "assigned_feature_integration_count": 126,
+  "matching_current_whole_source_count": 126,
+  "missing": [],
+  "scope": "Exact primary file source attribution only; Root21 helper allocation excluded. No execution/transitive or all-current-tests certificate.",
+  "files": [
+    {
+      "path": "tests/Feature/Admin/MlbModelMonitoringControllerTest.php",
+      "current_sha256": "84600914c1c2a27b26024dedd46f4b7d1dba967bdbbb5010ed089c765a4885cc",
+      "receipts": [
+        {
+          "receipt": "ops-admin-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "e891f7c2b9a59d5e8a28912fe70d35f2544feee0272bcf7df0d65c8534c70e94",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Admin/PlayerPropCardExportControllerTest.php",
+      "current_sha256": "5666c49c37b3ad0a82a700d5742847e0878f930a9024ab7e2eaad147f1382f26",
+      "receipts": [
+        {
+          "receipt": "ops-admin-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "e891f7c2b9a59d5e8a28912fe70d35f2544feee0272bcf7df0d65c8534c70e94",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Admin/TierLifecycleIntegrityTest.php",
+      "current_sha256": "a2f4e8e28e2eb052c097a2e09e522f323fc4fb2670e966a274ca120f1cfd8b04",
+      "receipts": [
+        {
+          "receipt": "ops-admin-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "e891f7c2b9a59d5e8a28912fe70d35f2544feee0272bcf7df0d65c8534c70e94",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Admin/UserOverviewControllerTest.php",
+      "current_sha256": "fe6053481854fd6b4abeafcddfb86fd96f200dd510b404dfde1c11ee2fbefab0",
+      "receipts": [
+        {
+          "receipt": "ops-admin-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "e891f7c2b9a59d5e8a28912fe70d35f2544feee0272bcf7df0d65c8534c70e94",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/AdminEmailReportCommandTest.php",
+      "current_sha256": "05db3c834312c00043976bf54ed71511598a2fd8c9144f216152c51e8294f47a",
+      "receipts": [
+        {
+          "receipt": "ops-access-alert-report-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "ff8c2d56c220ef2c2e481accb0038109637784121672e0f2f13033f80240847b",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Alerts/TierBasedAlertEnforcementTest.php",
+      "current_sha256": "8eae2661aa4531681e23bf472b5b6bb111228af4626fee13b49721ca984a60fd",
+      "receipts": [
+        {
+          "receipt": "ops-access-alert-report-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "ff8c2d56c220ef2c2e481accb0038109637784121672e0f2f13033f80240847b",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/AssetMirrorPersistenceBoundaryTest.php",
+      "current_sha256": "29ed59cce836f6fb57f48f0b6b7f87cfa62b8622d8523bbf0201388df934e483",
+      "receipts": [
+        {
+          "receipt": "ops-access-alert-report-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "ff8c2d56c220ef2c2e481accb0038109637784121672e0f2f13033f80240847b",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Authorization/AccountGroupIntegrityTest.php",
+      "current_sha256": "f2f01848a4cfb9f39b3f1a87788c7c49fc749eb50595debf81ba668760177249",
+      "receipts": [
+        {
+          "receipt": "ops-access-alert-report-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "ff8c2d56c220ef2c2e481accb0038109637784121672e0f2f13033f80240847b",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Authorization/SubscriptionMiddlewareTest.php",
+      "current_sha256": "8720d384dda67e4702b1ab7710c5759c39b02a381940de3aed6bd9a8964fe9b2",
+      "receipts": [
+        {
+          "receipt": "ops-access-alert-report-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "ff8c2d56c220ef2c2e481accb0038109637784121672e0f2f13033f80240847b",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/BetTrackerTest.php",
+      "current_sha256": "0d493ffdc78e44b2bd57c61f630b97df9d0b9142147f0d7a827841a2b55b3c2a",
+      "receipts": [
+        {
+          "receipt": "ops-prop-developer-orchestration-test-eight-complete-source-2026-11-28.csv",
+          "receipt_sha256": "dee1af782f2c96f0b1bc375827b57e61e3f32d5397e7e6acdb29280a7f6b158e",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/BettingRecommendationSportResourceTest.php",
+      "current_sha256": "1234d593b42629c87bd65055ab9622b8d1b5e4e9ab30ddd3da27f1a1e4370e1e",
+      "receipts": [
+        {
+          "receipt": "ops-access-alert-report-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "ff8c2d56c220ef2c2e481accb0038109637784121672e0f2f13033f80240847b",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/BettingRecommendations/NflPropAvailabilityContextTest.php",
+      "current_sha256": "3388e03b315f9caad712c1aefc44788be027fc1c6c5315a6a50b482a3780efed",
+      "receipts": [
+        {
+          "receipt": "ops-prop-developer-orchestration-test-eight-complete-source-2026-11-28.csv",
+          "receipt_sha256": "dee1af782f2c96f0b1bc375827b57e61e3f32d5397e7e6acdb29280a7f6b158e",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/BettingRecommendations/NflPropModelIntegrityTest.php",
+      "current_sha256": "344a9b706f1b9c536a0da8ad161ec17b075e2a0f2095b987d9447117995198e1",
+      "receipts": [
+        {
+          "receipt": "ops-prop-developer-orchestration-test-eight-complete-source-2026-11-28.csv",
+          "receipt_sha256": "dee1af782f2c96f0b1bc375827b57e61e3f32d5397e7e6acdb29280a7f6b158e",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/BettingRecommendations/PlayerPropAnalyzerTest.php",
+      "current_sha256": "6c158d02366e052cad46d9801e608b7e88130a925c9fa55ae8e9e9507d5c8ccb",
+      "receipts": [
+        {
+          "receipt": "ops-prop-digest-large-test-two-complete-source-2026-11-28.csv",
+          "receipt_sha256": "e18840d1f820790659b9423241f4acfb64e49c82f8d6615d4ff8dde859f69325",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/BoardTrackingScheduleTest.php",
+      "current_sha256": "f6c433055f1796291c62ca59c37944a9b4fe196b73306fbb82468ef4129103b1",
+      "receipts": [
+        {
+          "receipt": "ops-access-alert-report-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "ff8c2d56c220ef2c2e481accb0038109637784121672e0f2f13033f80240847b",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/CanonicalVuePredictionSourcesTest.php",
+      "current_sha256": "f95cb6b1f9dd22b958b2dffd40b3713a083473f876b2e8841e27d03cf8d2c8f9",
+      "receipts": [
+        {
+          "receipt": "ops-canonical-calculation-vue-test-two-complete-source-2026-11-28.csv",
+          "receipt_sha256": "649b75c8704d8e5dff9a44d40869b9df5ef4bd939d81ad986b6ada10af7c2e63",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/CbbBracketApiTest.php",
+      "current_sha256": "9a3e0e4c623d04112e7774e075d5f15e219788321ba021a1e521f360783df59b",
+      "receipts": [
+        {
+          "receipt": "ops-board-account-reservation-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "5bae365bdbb85af98f199a82e5225c3a095e5e453f3b0669e8bc83e4dd83dda3",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/DailyDigestServiceTest.php",
+      "current_sha256": "dfd1f6cbcd0432d230525f247c6922aa508353edb38f71afa47e16656e13f88e",
+      "receipts": [
+        {
+          "receipt": "ops-prop-digest-large-test-two-complete-source-2026-11-28.csv",
+          "receipt_sha256": "e18840d1f820790659b9423241f4acfb64e49c82f8d6615d4ff8dde859f69325",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/DashboardBoardSelectionTest.php",
+      "current_sha256": "2181975d24d07bd0d3c06a44e8bb1cf8aaee940eb58e2ff64668241a66b5883c",
+      "receipts": [
+        {
+          "receipt": "ops-board-account-reservation-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "5bae365bdbb85af98f199a82e5225c3a095e5e453f3b0669e8bc83e4dd83dda3",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/DeveloperPlatform/DeveloperApiOperationalDocsTest.php",
+      "current_sha256": "29df183a49539c754fab7e269e8a1cda7d4c36542415c0c4a4925fbcbfc56353",
+      "receipts": [
+        {
+          "receipt": "ops-prop-developer-orchestration-test-eight-complete-source-2026-11-28.csv",
+          "receipt_sha256": "dee1af782f2c96f0b1bc375827b57e61e3f32d5397e7e6acdb29280a7f6b158e",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/DeveloperPlatform/DeveloperPlatformFoundationTest.php",
+      "current_sha256": "cd07704384d6637b276b33d14958c0100fe23f730b6f286c21fd26e3fc67d07a",
+      "receipts": [
+        {
+          "receipt": "ops-prop-developer-orchestration-test-eight-complete-source-2026-11-28.csv",
+          "receipt_sha256": "dee1af782f2c96f0b1bc375827b57e61e3f32d5397e7e6acdb29280a7f6b158e",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/DeveloperPlatform/DeveloperWebhookOutboxTest.php",
+      "current_sha256": "168ff83fe9e9cde28d54be2b3dd00706a194ac5fdc50683694b7d8482321a9ba",
+      "receipts": [
+        {
+          "receipt": "ops-prop-developer-orchestration-test-eight-complete-source-2026-11-28.csv",
+          "receipt_sha256": "dee1af782f2c96f0b1bc375827b57e61e3f32d5397e7e6acdb29280a7f6b158e",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/ESPN/BackfillHistoricalDataCommandTest.php",
+      "current_sha256": "6f8c8eaa44f2e69d059096f45f6de4050af92867451ffdfa29efe1e2552258c6",
+      "receipts": [
+        {
+          "receipt": "ops-prop-developer-orchestration-test-eight-complete-source-2026-11-28.csv",
+          "receipt_sha256": "dee1af782f2c96f0b1bc375827b57e61e3f32d5397e7e6acdb29280a7f6b158e",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/ESPN/BasketballNeutralSiteProducerTest.php",
+      "current_sha256": "b07313b7da68ad4b2d157d2f6471b8f060a96e3bba6a1e155b21390ec7dd1ff0",
+      "receipts": [
+        {
+          "receipt": "ops-espn-observation-test-six-complete-source-2026-11-28.csv",
+          "receipt_sha256": "a14d913593f8c1ae2cfd71c9cb57d079f5ab69cf5b0c28ff89aec42311504845",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/ESPN/BasketballPlayerStatIntegrityTest.php",
+      "current_sha256": "87729a7a354cd626a45cac3f7637f43f32918e14160c0e7ecb29b2dab58d1388",
+      "receipts": [
+        {
+          "receipt": "ops-espn-observation-test-six-complete-source-2026-11-28.csv",
+          "receipt_sha256": "a14d913593f8c1ae2cfd71c9cb57d079f5ab69cf5b0c28ff89aec42311504845",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/ESPN/FetchGamesFromScoreboardUniquenessTest.php",
+      "current_sha256": "51f64280ebd107cc12fe3c46892d4e1f37ac16ce106dd8d430aa19a7590642f7",
+      "receipts": [
+        {
+          "receipt": "ops-prop-developer-orchestration-test-eight-complete-source-2026-11-28.csv",
+          "receipt_sha256": "dee1af782f2c96f0b1bc375827b57e61e3f32d5397e7e6acdb29280a7f6b158e",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/ESPN/NflMetadataNeutralPropagationTest.php",
+      "current_sha256": "76ee9bbfa2427828f9227262ed0cb8a0e8d3a939f7639f33bacb01ba6832971c",
+      "receipts": [
+        {
+          "receipt": "ops-espn-observation-test-six-complete-source-2026-11-28.csv",
+          "receipt_sha256": "a14d913593f8c1ae2cfd71c9cb57d079f5ab69cf5b0c28ff89aec42311504845",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/ESPN/NflPregameMetadataCommandTest.php",
+      "current_sha256": "cf6296c12d5f3057d21762300fe72e5e149bdbcf1ece7a5ebc55d99ba66496ec",
+      "receipts": [
+        {
+          "receipt": "ops-espn-observation-test-six-complete-source-2026-11-28.csv",
+          "receipt_sha256": "a14d913593f8c1ae2cfd71c9cb57d079f5ab69cf5b0c28ff89aec42311504845",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/ESPN/NflPregameMetadataOwnershipTest.php",
+      "current_sha256": "68306dfc2c7d638d5eab58d97aa62a33dfd3d0f9c9fd062e985efdcd89b10a83",
+      "receipts": [
+        {
+          "receipt": "ops-espn-observation-test-six-complete-source-2026-11-28.csv",
+          "receipt_sha256": "a14d913593f8c1ae2cfd71c9cb57d079f5ab69cf5b0c28ff89aec42311504845",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/ESPN/NflVenuePreservationTest.php",
+      "current_sha256": "1613a7bb7e42fad53629e2c51ca0c90e8551d0b95cb0a5b320579ebdd4ad5372",
+      "receipts": [
+        {
+          "receipt": "ops-espn-observation-test-six-complete-source-2026-11-28.csv",
+          "receipt_sha256": "a14d913593f8c1ae2cfd71c9cb57d079f5ab69cf5b0c28ff89aec42311504845",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Events/CanonicalGameFinalizationTest.php",
+      "current_sha256": "8f01a7e8e7117cf36d5b4e34e239b4c2be794fc4d51aa0ac84b404031f0b3be0",
+      "receipts": [
+        {
+          "receipt": "ops-finalization-health-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "334aa362ffb434fa1e546cfc518af49b4d27538f54ea19a8481a7510684e22fa",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Events/GameFinalizationDispatcherTest.php",
+      "current_sha256": "f3441de311245cef4d0a26beb6fdd56c78e0a5cbeed8121dc872697554f900f4",
+      "receipts": [
+        {
+          "receipt": "ops-finalization-health-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "334aa362ffb434fa1e546cfc518af49b4d27538f54ea19a8481a7510684e22fa",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/ExampleTest.php",
+      "current_sha256": "e55aa080cc4c463ae1be19da7f8de2936a85bbbedd96174bafd661df3474b9ed",
+      "receipts": [
+        {
+          "receipt": "ops-finalization-health-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "334aa362ffb434fa1e546cfc518af49b4d27538f54ea19a8481a7510684e22fa",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/FactoryNameResolutionTest.php",
+      "current_sha256": "6286a269b2f757d615416a8d679306b70fb9b5ffb7399bf678519c4e8009e6f2",
+      "receipts": [
+        {
+          "receipt": "ops-finalization-health-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "334aa362ffb434fa1e546cfc518af49b4d27538f54ea19a8481a7510684e22fa",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/GroupApiTest.php",
+      "current_sha256": "e9ace79271b53c44330b82f6066c0546cb2ce02e99962d84706a1792adc1ea52",
+      "receipts": [
+        {
+          "receipt": "ops-board-account-reservation-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "5bae365bdbb85af98f199a82e5225c3a095e5e453f3b0669e8bc83e4dd83dda3",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/HealthcheckCommandTest.php",
+      "current_sha256": "63d34598f2e7338376a4469c2670373bfa0f9e184a263d4f6584a27374dcc3ad",
+      "receipts": [
+        {
+          "receipt": "ops-finalization-health-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "334aa362ffb434fa1e546cfc518af49b4d27538f54ea19a8481a7510684e22fa",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/ML/EvaluationReportNormalizerTest.php",
+      "current_sha256": "50437885221eacd1c2bfb7c48ac7eefdf5b9367953d5915767c049842f65a94d",
+      "receipts": [
+        {
+          "receipt": "ops-ml-lifecycle-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "b000541dfd5505485297497394ff19cb53d989441b007d1bb8925f2da2972d66",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/ML/MlArtifactStorageTest.php",
+      "current_sha256": "6e0bc88ec77f64a883285966cfef899c8ea8f56d93d0e383f223ace94127de23",
+      "receipts": [
+        {
+          "receipt": "ops-ml-lifecycle-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "b000541dfd5505485297497394ff19cb53d989441b007d1bb8925f2da2972d66",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/ML/ShadowArtifactSelectorTest.php",
+      "current_sha256": "4d2407d08510289a072efc0671d8dd8af2ca59ad7f96277f503df822d839e467",
+      "receipts": [
+        {
+          "receipt": "ops-ml-lifecycle-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "b000541dfd5505485297497394ff19cb53d989441b007d1bb8925f2da2972d66",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/ML/TrainingAttemptServiceTest.php",
+      "current_sha256": "3e54cd5d05c716f2cc25289fe15fd0498f37b6417eca9cfc02de36f0cc2ee6d0",
+      "receipts": [
+        {
+          "receipt": "ops-ml-lifecycle-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "b000541dfd5505485297497394ff19cb53d989441b007d1bb8925f2da2972d66",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/MachineLearning/HistoricalPlayArchiveExporterTest.php",
+      "current_sha256": "5d16d97edc4191ceda162e86c44a6fafaf74ee344b294a509d2e907836de76ce",
+      "receipts": [
+        {
+          "receipt": "ops-ml-lifecycle-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "b000541dfd5505485297497394ff19cb53d989441b007d1bb8925f2da2972d66",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/NBAPlayerStatsLeaderboardTest.php",
+      "current_sha256": "c9b3e4bef0e1c802a4a6b14188ec25eedb92b7e44c30fbfef40db80f8204a03d",
+      "receipts": [
+        {
+          "receipt": "ops-board-account-reservation-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "5bae365bdbb85af98f199a82e5225c3a095e5e453f3b0669e8bc83e4dd83dda3",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Notifications/AlertReservationPersistenceBoundaryTest.php",
+      "current_sha256": "50b817637aea2ce7223b72f4e008d9b992ad47bad68b3bc026dbc7718db7f4ae",
+      "receipts": [
+        {
+          "receipt": "ops-board-account-reservation-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "5bae365bdbb85af98f199a82e5225c3a095e5e453f3b0669e8bc83e4dd83dda3",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Notifications/BettingValueAlertTemplateIntegrationTest.php",
+      "current_sha256": "7b391bcfde418d55a039345d0fde91d1bdd152298f45f3467126f97ec230cd48",
+      "receipts": [
+        {
+          "receipt": "ops-notification-delivery-test-two-complete-source-2026-11-28.csv",
+          "receipt_sha256": "328763dbfab2c947341af532592ad550eebf8394cd1d9ad0203166bef9cd19a2",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Notifications/CanonicalPredictionDeliveryTest.php",
+      "current_sha256": "4e8e95b3954d6941440f349c26db8ca75ad1c47a5c6ccc1b0014e768a320d183",
+      "receipts": [
+        {
+          "receipt": "ops-notification-delivery-test-two-complete-source-2026-11-28.csv",
+          "receipt_sha256": "328763dbfab2c947341af532592ad550eebf8394cd1d9ad0203166bef9cd19a2",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/OddsApi/MarketQuoteRecorderTest.php",
+      "current_sha256": "269fb309f6e3ca5afecaf91a10099f1367cec87bb87093c4d7b52ea3ace47244",
+      "receipts": [
+        {
+          "receipt": "ops-evidence-storage-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "8264c08e6f44bb87a06df82208120e9c4562dc4c9f1b5af391a63cd9cc715511",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/PerformanceStatisticsTrustTest.php",
+      "current_sha256": "29d260514615a49d06125062b6e206b9ddbc313de6e0ce814d2c9ac86d37a1fd",
+      "receipts": [
+        {
+          "receipt": "root-final-eight-test-source-complete-2026-11-28.csv",
+          "receipt_sha256": "a8b532877e5e52abd57f5abb8b5ece486e7ab0dbc7a5b2af7a519b644a29a3c5",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Predictions/CalculationRunRecoveryTest.php",
+      "current_sha256": "1d92cea95b5d45bdf1b5069f2beb5ab03adc52aa4cb93bf5eeec88ba153d6d07",
+      "receipts": [
+        {
+          "receipt": "ops-scheduling-recovery-test-three-complete-source-2026-11-28.csv",
+          "receipt_sha256": "9b51a5322abec6486255f4716b3425a372e011af743556fbc5e8111a8135051b",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Predictions/CanonicalCollegeBasketballLifecycleTest.php",
+      "current_sha256": "b738bb8f9b16af2cf1741f5efe892dcb05fde2206ecf1068ec44349b1be7a690",
+      "receipts": [
+        {
+          "receipt": "root-final-eight-test-source-complete-2026-11-28.csv",
+          "receipt_sha256": "a8b532877e5e52abd57f5abb8b5ece486e7ab0dbc7a5b2af7a519b644a29a3c5",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Predictions/CanonicalFootballLifecycleTest.php",
+      "current_sha256": "573ec7434240393caf9ff17b09c7ceb2442e106d2aeaa579db8375074eb68dfc",
+      "receipts": [
+        {
+          "receipt": "ops-football-remote-training-test-two-complete-source-2026-11-28.csv",
+          "receipt_sha256": "f93a149b5dfe9e5a941cab597148e359a0c950f6fab2e43bb783f7312b0cee0c",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Predictions/CanonicalPredictionIdentityTest.php",
+      "current_sha256": "4c8485488015fc8f7c721b4f07092585fea704108081955ed1961782499975d8",
+      "receipts": [
+        {
+          "receipt": "ops-canonical-registry-boundary-test-three-complete-source-2026-11-28.csv",
+          "receipt_sha256": "790929a48eba71a7c95dcd4a2b99339866b609025721bcc50cfce4c21a651bfc",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Predictions/GameAnalysisCoverageTest.php",
+      "current_sha256": "63e6d0148c89787d98c0a0d6966d023453b27a3255acc543c25bc52e8af683c4",
+      "receipts": [
+        {
+          "receipt": "ops-evidence-storage-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "8264c08e6f44bb87a06df82208120e9c4562dc4c9f1b5af391a63cd9cc715511",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Predictions/MultiSportExternalContextTest.php",
+      "current_sha256": "baeda4679b2aee76a7625e7451d1da3f0bbe953a4faa25e7c432cc4febb87340",
+      "receipts": [
+        {
+          "receipt": "ops-evidence-storage-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "8264c08e6f44bb87a06df82208120e9c4562dc4c9f1b5af391a63cd9cc715511",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Predictions/NbaReviewReuseTest.php",
+      "current_sha256": "f6581d7c490081b22fc2ebb18b4367ec2b2f2f92bccdb7e74e0a1c5330400c0d",
+      "receipts": [
+        {
+          "receipt": "root-final-eight-test-source-complete-2026-11-28.csv",
+          "receipt_sha256": "a8b532877e5e52abd57f5abb8b5ece486e7ab0dbc7a5b2af7a519b644a29a3c5",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Predictions/PlayerPropCorrectionTest.php",
+      "current_sha256": "e9a75944e0c331f39c39733f75deb1d5c230ea91211441d2c855051cdb79a4c4",
+      "receipts": [
+        {
+          "receipt": "ops-prop-correction-public-test-two-complete-source-2026-11-28.csv",
+          "receipt_sha256": "72baee4ffd07b805029f0bad91599db06057e367f432ac597e2c6c6b249fe9e4",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Predictions/PredictionCalculationLifecycleTest.php",
+      "current_sha256": "0d2917989363e516667d9f75b1f898a2273d9a712d94608f7a33d18ab4bf13e2",
+      "receipts": [
+        {
+          "receipt": "ops-canonical-calculation-vue-test-two-complete-source-2026-11-28.csv",
+          "receipt_sha256": "649b75c8704d8e5dff9a44d40869b9df5ef4bd939d81ad986b6ada10af7c2e63",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Predictions/PredictionReviewExecutionTest.php",
+      "current_sha256": "5592725f145ef34e021a7602b5f1b4c6b7f6987b87261e8cf13ab62e9e61fa42",
+      "receipts": [
+        {
+          "receipt": "root-final-eight-test-source-complete-2026-11-28.csv",
+          "receipt_sha256": "a8b532877e5e52abd57f5abb8b5ece486e7ab0dbc7a5b2af7a519b644a29a3c5",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Predictions/PredictionReviewInputTest.php",
+      "current_sha256": "daec0f918f41187665d3c67fb7fc4b09619e282d95a44cc2c92946f61e87d5fc",
+      "receipts": [
+        {
+          "receipt": "root-final-eight-test-source-complete-2026-11-28.csv",
+          "receipt_sha256": "a8b532877e5e52abd57f5abb8b5ece486e7ab0dbc7a5b2af7a519b644a29a3c5",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Predictions/SnapshotMetadataStorageTest.php",
+      "current_sha256": "0c32f714c7edcd3c9877c514eac49b107b0f6ddf723bb1c4ff2d8652d5008eff",
+      "receipts": [
+        {
+          "receipt": "ops-evidence-storage-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "8264c08e6f44bb87a06df82208120e9c4562dc4c9f1b5af391a63cd9cc715511",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/ProviderData/CompressedJsonPayloadStorageTest.php",
+      "current_sha256": "c690ba0b1f6cee23516b16fec7e3ebc21b447224465e20ff8a0cbbc5070b9d86",
+      "receipts": [
+        {
+          "receipt": "ops-evidence-storage-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "8264c08e6f44bb87a06df82208120e9c4562dc4c9f1b5af391a63cd9cc715511",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/PublicSportObservationContractTest.php",
+      "current_sha256": "7c0e78c5a7ceee12ce993e24770395341a3309c00d8e9613ea789804146858a5",
+      "receipts": [
+        {
+          "receipt": "ops-evidence-storage-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "8264c08e6f44bb87a06df82208120e9c4562dc4c9f1b5af391a63cd9cc715511",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/PublicSportPageTest.php",
+      "current_sha256": "a1f605a5e13a90db73172bf983ea2c3859ee3ec361e415042b660d284029346b",
+      "receipts": [
+        {
+          "receipt": "ops-prop-correction-public-test-two-complete-source-2026-11-28.csv",
+          "receipt_sha256": "72baee4ffd07b805029f0bad91599db06057e367f432ac597e2c6c6b249fe9e4",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Relationships/ModelRelationshipInventoryTest.php",
+      "current_sha256": "253d178036223ad4f4e754b394ddb424a3fc49a4b555175734bf4b9dc1db666f",
+      "receipts": [
+        {
+          "receipt": "ops-evidence-storage-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "8264c08e6f44bb87a06df82208120e9c4562dc4c9f1b5af391a63cd9cc715511",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Research/GameResearchServiceTest.php",
+      "current_sha256": "bdfca27d711c3675571c9e4d7700851f566ebddac9bc3677122b2316f0671047",
+      "receipts": [
+        {
+          "receipt": "ops-research-evidence-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "e57f203e8ae10b200089332307414e5db5d83f3b3122e791e41e529514cf53b9",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Research/IngestResearchDocumentCommandTest.php",
+      "current_sha256": "9055b3d7c9e87050bfa93dd76f4c9feb04c1a9d767e729f26a4aa244ad217c43",
+      "receipts": [
+        {
+          "receipt": "ops-research-evidence-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "e57f203e8ae10b200089332307414e5db5d83f3b3122e791e41e529514cf53b9",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Research/NbaGameContextEvidenceTest.php",
+      "current_sha256": "0c6d33976f8f3cdfc899d1a5f53828c504f3afbba362c3fcf3ecca86c933f9da",
+      "receipts": [
+        {
+          "receipt": "ops-research-evidence-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "e57f203e8ae10b200089332307414e5db5d83f3b3122e791e41e529514cf53b9",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Research/NbaOvernightSourceBridgeTest.php",
+      "current_sha256": "7679e02880703e9d3857e4fa928c71e9ff975503d2f0017a9e5b3fa24d3920e2",
+      "receipts": [
+        {
+          "receipt": "ops-research-evidence-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "e57f203e8ae10b200089332307414e5db5d83f3b3122e791e41e529514cf53b9",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Research/NbaSourceAdmissionContractTest.php",
+      "current_sha256": "58b9e3f7b5ed9e0b3a5eff69d311e23329a9c0a54ac8b018443dd6cb0bacbcdc",
+      "receipts": [
+        {
+          "receipt": "ops-research-evidence-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "e57f203e8ae10b200089332307414e5db5d83f3b3122e791e41e529514cf53b9",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Research/NbaStructuredInjuryEvidenceTest.php",
+      "current_sha256": "3633cd06560b4e39f5f3b729c521a43e61fa08c9bae9aff3d0a524965ba34c11",
+      "receipts": [
+        {
+          "receipt": "ops-research-evidence-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "e57f203e8ae10b200089332307414e5db5d83f3b3122e791e41e529514cf53b9",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Research/NflResearchCompatibilityTest.php",
+      "current_sha256": "a05a42ea61c50c0f7e27e8ffae0a5503fa2b3018fcc95bdbfdc69ccde29cfb82",
+      "receipts": [
+        {
+          "receipt": "ops-research-evidence-test-seven-complete-source-2026-11-28.csv",
+          "receipt_sha256": "e57f203e8ae10b200089332307414e5db5d83f3b3122e791e41e529514cf53b9",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/ScheduledWorkerMutexBoundaryTest.php",
+      "current_sha256": "25bb7371e745fa7e79ce338a8d87352fb69ef76a3980893754cbc31bda27e83e",
+      "receipts": [
+        {
+          "receipt": "ops-scheduling-recovery-test-three-complete-source-2026-11-28.csv",
+          "receipt_sha256": "9b51a5322abec6486255f4716b3425a372e011af743556fbc5e8111a8135051b",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Scheduling/SchedulerSingleServerGuardrailTest.php",
+      "current_sha256": "1c6a699a5f4290e7ab68ad422359dcff4cac16048ccf404045691f8940218d26",
+      "receipts": [
+        {
+          "receipt": "ops-scheduling-recovery-test-three-complete-source-2026-11-28.csv",
+          "receipt_sha256": "9b51a5322abec6486255f4716b3425a372e011af743556fbc5e8111a8135051b",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Settings/AdminSettingsAuthorizationTest.php",
+      "current_sha256": "7058f09012784ef52673e14f0a04f7de5a4017ff5e283574c396e1f4d2396d73",
+      "receipts": [
+        {
+          "receipt": "ops-settings-notification-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "de1b701ba211629b6a57462979b79a41a9c9ec7dd21c995444f4dc33b7f9dc37",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Settings/AlertPreferenceControllerTest.php",
+      "current_sha256": "c46fe20812cbaec429abb7ac90cd4530888b9957891e2e84c9f2d8d375b803c5",
+      "receipts": [
+        {
+          "receipt": "ops-settings-notification-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "de1b701ba211629b6a57462979b79a41a9c9ec7dd21c995444f4dc33b7f9dc37",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Settings/WebPushSecurityTest.php",
+      "current_sha256": "9bd74069e931c48c322a26125cc7262f0da526dedbc35bdf604f207804bca98b",
+      "receipts": [
+        {
+          "receipt": "ops-settings-notification-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "de1b701ba211629b6a57462979b79a41a9c9ec7dd21c995444f4dc33b7f9dc37",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/UserAlertPreferenceTest.php",
+      "current_sha256": "25395a93145d35c38460df4400b8bc3c491f973e8de60aaeb092d843929d7f0f",
+      "receipts": [
+        {
+          "receipt": "ops-settings-notification-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "de1b701ba211629b6a57462979b79a41a9c9ec7dd21c995444f4dc33b7f9dc37",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Validation/AdminOperationalAssessmentTest.php",
+      "current_sha256": "0be2947d94ee4d35318e6e91fc76793d871a31d533756292cf03106b314de5f0",
+      "receipts": [
+        {
+          "receipt": "ops-validation-policy-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "9498f6d1cc7edcd111493d46ac429174a931048b43acf328fe1d5243e3e9fa62",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Validation/CfbHealthFreshnessTest.php",
+      "current_sha256": "8bb6657f5f5bf88434ff3891d12a3ec86b66f208c7b744a1fa47600fa55d0098",
+      "receipts": [
+        {
+          "receipt": "ops-validation-policy-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "9498f6d1cc7edcd111493d46ac429174a931048b43acf328fe1d5243e3e9fa62",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Validation/HealthcheckValidateDataCommandTest.php",
+      "current_sha256": "2207fc9f4072a3103fdc6dfbea286aeed9df40a9d0c8688fec0825f4001dda84",
+      "receipts": [
+        {
+          "receipt": "ops-billing-health-large-test-two-complete-source-2026-11-28.csv",
+          "receipt_sha256": "39cc12b163506d81c2c5b7f2175d967d78ad7f2d61abf7d10ef7559de2df1602",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Validation/NflOddsFreshnessPolicyTest.php",
+      "current_sha256": "56494c500ae2b652bd039ac2ff399919718205c09d83e28af0f4c4ea0fff31ef",
+      "receipts": [
+        {
+          "receipt": "ops-validation-policy-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "9498f6d1cc7edcd111493d46ac429174a931048b43acf328fe1d5243e3e9fa62",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Validation/NflResearchCoverageCheckTest.php",
+      "current_sha256": "6006d8e2e23b118e303d2166c2cc4f6b09fba1c026de41ca487cc098d03781bf",
+      "receipts": [
+        {
+          "receipt": "ops-validation-policy-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "9498f6d1cc7edcd111493d46ac429174a931048b43acf328fe1d5243e3e9fa62",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Feature/Validation/OddsCompletenessCheckTest.php",
+      "current_sha256": "3b0d1dbd88d5bf46d1b0d07653ca83283058acaaffc2824ac14dcae9e9ecbcf7",
+      "receipts": [
+        {
+          "receipt": "ops-validation-policy-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "9498f6d1cc7edcd111493d46ac429174a931048b43acf328fe1d5243e3e9fa62",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/AiDailyCommandAcknowledgementNativeTest.php",
+      "current_sha256": "f11ff48fcc5b5cffd174a2aad7dba613051ac0422b3586cf20a2956b9b115d77",
+      "receipts": [
+        {
+          "receipt": "ops-native-lifecycle-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "c0b4b710fe4d601489a1e9f18a5808717229502c3833727b83e4560d21a895b3",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/ApiIdempotencyConcurrencyTest.php",
+      "current_sha256": "59c614b55d0b55d2b67cb23f406be601c56f2514b4005dafffa5a49b53c83cfa",
+      "receipts": [
+        {
+          "receipt": "ops-native-lifecycle-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "c0b4b710fe4d601489a1e9f18a5808717229502c3833727b83e4560d21a895b3",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/CalculationRecoveryConcurrencyTest.php",
+      "current_sha256": "908b7ef2c32b58e097b5a0d99a8615d7100e39885705b2173fa36c23e2d546aa",
+      "receipts": [
+        {
+          "receipt": "ops-native-concurrency-clock-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "adab17cad98ccd8ddacb1818a71b2b1044d2e078b3827446f6b33cf63ee86f74",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/CbbCurrentEpaSourceTest.php",
+      "current_sha256": "30892b714aada7ece968bdbb4c4dbc20891c8cd0fbfd7e57f8f01885d4ae45e9",
+      "receipts": [
+        {
+          "receipt": "ops-native-source-shadow-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "eba37438fa63e153d86f30133489b64b2555af41a591d456d47b465dd4c24fc2",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/CfbGenericWindowRecoveryTest.php",
+      "current_sha256": "639eb3f363f1f4d0d8f4fc16accd41a5df6729bc92aeef9bef2cc79ec5d104f5",
+      "receipts": [
+        {
+          "receipt": "ops-native-lifecycle-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "c0b4b710fe4d601489a1e9f18a5808717229502c3833727b83e4560d21a895b3",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/CfbPipelineStageGenerationBoundaryTest.php",
+      "current_sha256": "f68df0cae8db84b48bbe49b508f799f5d86b11b95fa7e5d5a386057c73bb43f9",
+      "receipts": [
+        {
+          "receipt": "ops-native-lifecycle-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "c0b4b710fe4d601489a1e9f18a5808717229502c3833727b83e4560d21a895b3",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/DatasetP2NativeBoundaryTest.php",
+      "current_sha256": "3c9ebc0a859f1a908bbe2b69f3a574bf484a0d95036f399cbd30ebb99ff37f17",
+      "receipts": [
+        {
+          "receipt": "ops-mlb-capture-dataset-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "45c4e76e9bf344b2df15ea55b26f3bde18470ce3188ae01cf1b97ad56b807ce7",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/EloCoordinatedWriterConcurrencyTest.php",
+      "current_sha256": "09c289baa14efb489e5ebd3df7f5ebf3039720ab2f9d6a5ef8675286062849da",
+      "receipts": [
+        {
+          "receipt": "ops-training-proof-clock-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "761c82e8c2cdff38f90163e0e7a7d1bd3e394220bde165119bf2f2f090b287a2",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/EloSqlSessionClockAdmissionTest.php",
+      "current_sha256": "329a88318dabb8f12626216fe1b99eafbc94881476880e17436616447d1c8aed",
+      "receipts": [
+        {
+          "receipt": "ops-native-concurrency-clock-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "adab17cad98ccd8ddacb1818a71b2b1044d2e078b3827446f6b33cf63ee86f74",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/FpiSeasonAcquisitionConcurrencyTest.php",
+      "current_sha256": "8a9b8154799a4babdf4e1ffad34328aa4e4d287335400abc9bc32e10924ca2eb",
+      "receipts": [
+        {
+          "receipt": "ops-native-source-shadow-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "eba37438fa63e153d86f30133489b64b2555af41a591d456d47b465dd4c24fc2",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/FuturesSnapshotIndexRepairTest.php",
+      "current_sha256": "7da6ec60ffc300ee770f863c226811c4c2b159152bb3edf3ccafe4c8573dcac6",
+      "receipts": [
+        {
+          "receipt": "ops-native-lifecycle-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "c0b4b710fe4d601489a1e9f18a5808717229502c3833727b83e4560d21a895b3",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/GenericShadowCurrentClassificationTest.php",
+      "current_sha256": "0528b221ebdfbb9f8cd316e4e18e50416b05041fd7ac005d04550468b0c59e2b",
+      "receipts": [
+        {
+          "receipt": "ops-native-source-shadow-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "eba37438fa63e153d86f30133489b64b2555af41a591d456d47b465dd4c24fc2",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/GenericShadowPersistenceNativeTest.php",
+      "current_sha256": "9599d705230dab0e2ea6c1b1a9a2e909401df91baf04c7e08fe27be4b2d521a7",
+      "receipts": [
+        {
+          "receipt": "ops-native-source-shadow-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "eba37438fa63e153d86f30133489b64b2555af41a591d456d47b465dd4c24fc2",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/GroupMembershipAdmissionConcurrencyTest.php",
+      "current_sha256": "c90f19f8cc428da5cf9eecfc0bb20cc8abacd7a9cb5a5a59676b44028d3acb82",
+      "receipts": [
+        {
+          "receipt": "ops-native-concurrency-clock-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "adab17cad98ccd8ddacb1818a71b2b1044d2e078b3827446f6b33cf63ee86f74",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/MlbCompactMetadataCurrentStateTest.php",
+      "current_sha256": "30ad748690d4a2491ab4b6857ea508791920e625b02b755c1ce55d5b58b97a87",
+      "receipts": [
+        {
+          "receipt": "ops-mlb-capture-dataset-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "45c4e76e9bf344b2df15ea55b26f3bde18470ce3188ae01cf1b97ad56b807ce7",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/MlbExistingArtifactSelectionTest.php",
+      "current_sha256": "0225c96ceeebfd32d7eb2e589e512bb55b73379d93ce3ca5769216c23840e5e6",
+      "receipts": [
+        {
+          "receipt": "ops-native-artifact-output-test-three-complete-source-2026-11-28.csv",
+          "receipt_sha256": "48a67a7be60ea9f5315f1554f3400448fb9a96ef5b08b257e6468b6c107111f9",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/MlbExistingArtifactStorageTest.php",
+      "current_sha256": "99db793e165f588a337467528395e2d04d75abb92ba38e8b0bebde48685359b8",
+      "receipts": [
+        {
+          "receipt": "ops-native-artifact-output-test-three-complete-source-2026-11-28.csv",
+          "receipt_sha256": "48a67a7be60ea9f5315f1554f3400448fb9a96ef5b08b257e6468b6c107111f9",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/MlbInferenceOutputCommitTest.php",
+      "current_sha256": "1d3da0d1e53db67cc3b68e1fa3a9444adc93988111aaec1c0ac0a17ead25881f",
+      "receipts": [
+        {
+          "receipt": "ops-native-artifact-output-test-three-complete-source-2026-11-28.csv",
+          "receipt_sha256": "48a67a7be60ea9f5315f1554f3400448fb9a96ef5b08b257e6468b6c107111f9",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/MlbPeriodCaptureInstanceGuardTest.php",
+      "current_sha256": "1d0c86660b95d4e2d3d66339eb5882fe48b30db4188d1e976035c49a178eab2d",
+      "receipts": [
+        {
+          "receipt": "ops-mlb-capture-dataset-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "45c4e76e9bf344b2df15ea55b26f3bde18470ce3188ae01cf1b97ad56b807ce7",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/MlbTrainingCompletionConcurrencyTest.php",
+      "current_sha256": "6fb5bc8e0875730c653893ef6f20780042251b1501aff5cd219be26c3fc0e56d",
+      "receipts": [
+        {
+          "receipt": "root-final-eight-test-source-complete-2026-11-28.csv",
+          "receipt_sha256": "a8b532877e5e52abd57f5abb8b5ece486e7ab0dbc7a5b2af7a519b644a29a3c5",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/PredictionGeneratorSnapshotBoundaryTest.php",
+      "current_sha256": "dbfa6531ecb262bde56da407ecfa2ac00c745c58c584bdffe737aca3e2c2f665",
+      "receipts": [
+        {
+          "receipt": "ops-canonical-registry-boundary-test-three-complete-source-2026-11-28.csv",
+          "receipt_sha256": "790929a48eba71a7c95dcd4a2b99339866b609025721bcc50cfce4c21a651bfc",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/MySql/PublicationSnapshotConcurrencyTest.php",
+      "current_sha256": "bc4434238f9f79b5af3b7536e1d10ebfe80ececf5096e2d0cffbc56530a12452",
+      "receipts": [
+        {
+          "receipt": "ops-native-concurrency-clock-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "adab17cad98ccd8ddacb1818a71b2b1044d2e078b3827446f6b33cf63ee86f74",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/BillingDurableRecoveryTest.php",
+      "current_sha256": "9f0dbcc1c61590146fd21b421f96701dd63198f97142e2f707bb9602fdbc646a",
+      "receipts": [
+        {
+          "receipt": "ops-billing-health-large-test-two-complete-source-2026-11-28.csv",
+          "receipt_sha256": "39cc12b163506d81c2c5b7f2175d967d78ad7f2d61abf7d10ef7559de2df1602",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/BillingFinancialOperationsTest.php",
+      "current_sha256": "ec61805d139b86e817b03fe7997423092361b27fc1b9d0d58ad3d2e546d3e656",
+      "receipts": [
+        {
+          "receipt": "ops-sqlite-financial-source-fence-test-two-complete-source-2026-11-28.csv",
+          "receipt_sha256": "b48e9bf9ee6553bc11c1fbe85a8fb8096935578268416fb0d79e20f6ac9dd6b2",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/CanonicalPeriodFeatureRetirementTest.php",
+      "current_sha256": "ff5e2f9d8cc5d1609ed61e084049250f32b5f7e3575d69932b70dbd2bd00c4e7",
+      "receipts": [
+        {
+          "receipt": "ops-sqlite-identity-retirement-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "f1304d1ba6b10736d169e9f57c403696662750f19d82cb156f40f49959a0b880",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/CbbEpaConnectionBoundaryTest.php",
+      "current_sha256": "08003ac75d57d9520388f0967b0ac04be5437ff740764ccff3a519d00861afbe",
+      "receipts": [
+        {
+          "receipt": "ops-sqlite-identity-retirement-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "f1304d1ba6b10736d169e9f57c403696662750f19d82cb156f40f49959a0b880",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/GenericMlbInferenceAuthorityBoundaryTest.php",
+      "current_sha256": "a1e9dec73b09ae726d8bfb7ae0ac901909d2e81bd965ff0ef037100afaeb0fd1",
+      "receipts": [
+        {
+          "receipt": "ops-sqlite-identity-retirement-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "f1304d1ba6b10736d169e9f57c403696662750f19d82cb156f40f49959a0b880",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/LegacyPregamePeriodRetirementTest.php",
+      "current_sha256": "7ee216bae3a26f166136c735911568aae5285fdb035af744973f91ed0c33f241",
+      "receipts": [
+        {
+          "receipt": "ops-sqlite-artifact-capture-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "c51856b902a36c05135239978c5a42f0b5df21215dda05dff7b860e2a6b39b9c",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/LegacyPregameRetirementMlbShadowTest.php",
+      "current_sha256": "aae8c9014f133fb0e2944351b10ff294ea70dffe1fb34a1c19411e5ad9d7bc4c",
+      "receipts": [
+        {
+          "receipt": "ops-sqlite-identity-retirement-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "f1304d1ba6b10736d169e9f57c403696662750f19d82cb156f40f49959a0b880",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbArchiveReportOwnershipBoundaryTest.php",
+      "current_sha256": "29f946c374d83691be5e9d9a1831db45e85a2f80af1231668e9f4c5cbd7dbeb0",
+      "receipts": [
+        {
+          "receipt": "ops-sqlite-artifact-capture-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "c51856b902a36c05135239978c5a42f0b5df21215dda05dff7b860e2a6b39b9c",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbArtifactTimingAdmissionTest.php",
+      "current_sha256": "1b0925cbe5d3bc3b12927d94ca8ebbc5f388a53cb709670b947bd3cdf49371a4",
+      "receipts": [
+        {
+          "receipt": "ops-sqlite-artifact-capture-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "c51856b902a36c05135239978c5a42f0b5df21215dda05dff7b860e2a6b39b9c",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbExistingArtifactSelectionBoundaryTest.php",
+      "current_sha256": "be1e99a8de90eb90e131973b0410484b04ab641bd61c757064f86da9a5776c69",
+      "receipts": [
+        {
+          "receipt": "ops-sqlite-artifact-capture-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "c51856b902a36c05135239978c5a42f0b5df21215dda05dff7b860e2a6b39b9c",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbInningSignalsTest.php",
+      "current_sha256": "45cd1af367e2d73d19e4ecf0cae2862b2313e83337fe099d60cf431a02d6c9b0",
+      "receipts": [
+        {
+          "receipt": "ops-mlb-period-tabular-test-two-complete-source-2026-11-28.csv",
+          "receipt_sha256": "e93e5ea90c9f4894ac9ff3b5e0411a7b07d28b3f38e58fe93b9032e4632a3ec6",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbModelRunAdmissionGuardTest.php",
+      "current_sha256": "94c4d6cb9ce50a1096911a9ce252c5e9461ed34ed8b9a85590b4ad45853b557f",
+      "receipts": [
+        {
+          "receipt": "ops-training-proof-clock-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "761c82e8c2cdff38f90163e0e7a7d1bd3e394220bde165119bf2f2f090b287a2",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbObservedPeriodCaptureContractTest.php",
+      "current_sha256": "b7082c0578d58b68d27e585e5fd9f49cb9c7a224fe4a83084e58d45c91e2708e",
+      "receipts": [
+        {
+          "receipt": "ops-sqlite-artifact-capture-test-five-complete-source-2026-11-28.csv",
+          "receipt_sha256": "c51856b902a36c05135239978c5a42f0b5df21215dda05dff7b860e2a6b39b9c",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbPeriodCaptureMutationBoundaryTest.php",
+      "current_sha256": "a2b4568f285782f071603c3aff463a5b394b04bb71cda16beec73db059350b95",
+      "receipts": [
+        {
+          "receipt": "ops-mlb-capture-dataset-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "45c4e76e9bf344b2df15ea55b26f3bde18470ce3188ae01cf1b97ad56b807ce7",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbSharedMetadataAdmissionTest.php",
+      "current_sha256": "b89184c8260d0802130debdc158a1ec53baea4525d375b8b27f20cd94c863653",
+      "receipts": [
+        {
+          "receipt": "ops-training-proof-clock-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "761c82e8c2cdff38f90163e0e7a7d1bd3e394220bde165119bf2f2f090b287a2",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbTabularModelIntegrationTest.php",
+      "current_sha256": "0e0a3847fca53268c77c9f3ebef818c902045c07c5acdb3ac9151d5fa4d602ba",
+      "receipts": [
+        {
+          "receipt": "ops-mlb-period-tabular-test-two-complete-source-2026-11-28.csv",
+          "receipt_sha256": "e93e5ea90c9f4894ac9ff3b5e0411a7b07d28b3f38e58fe93b9032e4632a3ec6",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbTabularSourceFenceTest.php",
+      "current_sha256": "66be13ca245b9a1214b9fbab938973380855dc245ba1b0b847be06b1f2c99c8a",
+      "receipts": [
+        {
+          "receipt": "ops-sqlite-financial-source-fence-test-two-complete-source-2026-11-28.csv",
+          "receipt_sha256": "b48e9bf9ee6553bc11c1fbe85a8fb8096935578268416fb0d79e20f6ac9dd6b2",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbTrainingCompletionIntegrityTest.php",
+      "current_sha256": "37bd29a097e767c34d655ab4c8d7690c53c87ad569404c8985e765a371ca3279",
+      "receipts": [
+        {
+          "receipt": "ops-training-proof-clock-test-four-complete-source-2026-11-28.csv",
+          "receipt_sha256": "761c82e8c2cdff38f90163e0e7a7d1bd3e394220bde165119bf2f2f090b287a2",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/PredictionGeneratorSnapshotBoundaryTest.php",
+      "current_sha256": "8ae1769a28248bbd6a02f2d0d8f1d7140c8e8ae351ad1716c8da10a385e22ded",
+      "receipts": [
+        {
+          "receipt": "root-final-eight-test-source-complete-2026-11-28.csv",
+          "receipt_sha256": "a8b532877e5e52abd57f5abb8b5ece486e7ab0dbc7a5b2af7a519b644a29a3c5",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/RegistryCacheWriterBoundaryTest.php",
+      "current_sha256": "efe0043cfd053183b9ccbc2c3c77a50c4e049060b6129dec66c8d4cbd81df840",
+      "receipts": [
+        {
+          "receipt": "ops-canonical-registry-boundary-test-three-complete-source-2026-11-28.csv",
+          "receipt_sha256": "790929a48eba71a7c95dcd4a2b99339866b609025721bcc50cfce4c21a651bfc",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/RegistryDatasetBoundaryTest.php",
+      "current_sha256": "15523f0da0ab9a6bbf4aeff9b1612f7cc240831e279b08648b878b416406d2d6",
+      "receipts": [
+        {
+          "receipt": "root-final-eight-test-source-complete-2026-11-28.csv",
+          "receipt_sha256": "a8b532877e5e52abd57f5abb8b5ece486e7ab0dbc7a5b2af7a519b644a29a3c5",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "path": "tests/Integration/SQLite/RemoteTrainingApiTest.php",
+      "current_sha256": "56e50ea63b53837952c94424b544462b02d7159b63d2720577c01ab0f557c52a",
+      "receipts": [
+        {
+          "receipt": "ops-football-remote-training-test-two-complete-source-2026-11-28.csv",
+          "receipt_sha256": "f93a149b5dfe9e5a941cab597148e359a0c950f6fab2e43bb783f7312b0cee0c",
+          "line": 2
+        }
+      ]
+    }
+  ]
+}

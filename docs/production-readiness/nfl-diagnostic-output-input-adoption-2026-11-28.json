@@ -1,0 +1,48 @@
+{
+  "accepted_private_only": true,
+  "completed_at_utc": "2026-11-28T01:54:00.101796+00:00",
+  "manifest_sha256": "13b5d81a17e964692af1d277560aa5c676ac947673d309032151ce93b2249a76",
+  "report_sha256": "214618a4927620ff065cc2c171908c2751e12e7c5956f38335c7ef912e74451d",
+  "independent_peer": "/private/tmp/ops-nfl-diagnostic-output-source-evidence-peer-20261128.json",
+  "independent_peer_sha256": "566d3b05c408ec9ce467f482ff80ab98ec7da92c3522ca7210c7c6341fca5748",
+  "backup_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-diagnostic-adoption-preimages-oyjmdqvh",
+  "changes": [
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/experiments.py",
+      "sha256": "3119b8f5ed7a8f2ed209df9700b6ed57e27371ca0bcf62064f3715a335ef0779",
+      "expected_preimage_sha256": "348f1d74ceb21cf63f24a5d90b296fe68bbe3da874ab36d7c55ea3b5af5d9aee",
+      "private_post_sha256": "3119b8f5ed7a8f2ed209df9700b6ed57e27371ca0bcf62064f3715a335ef0779"
+    },
+    {
+      "path": "ml/nfl/tests/test_diagnostic_output_boundary.py",
+      "sha256": "baa8fdf6c59e0d8c82e83671806cc37ae751b96e75733306c14aad39105586c1",
+      "expected_preimage_sha256": null,
+      "private_post_sha256": "baa8fdf6c59e0d8c82e83671806cc37ae751b96e75733306c14aad39105586c1"
+    }
+  ],
+  "deletions": [],
+  "guide_appends": [
+    {
+      "path": "/Users/bey/Herd/github/picksports/docs/nfl-ml-digitalocean.md",
+      "before_sha256": "f702358ca9b47763acc716b45aba654be81d89d20a3459cb171258ceaacaf62d",
+      "post_sha256": "a4dafb5832b082f15a98fd7fcc5fed5298eb5164ed9a0b745237eaab8772b861",
+      "append_sha256": "6476b4135f2a191883fb41b5003a373d1c7aa6dd624cdc494666b78ea8755159"
+    },
+    {
+      "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/nfl-ml-digitalocean.md",
+      "before_sha256": "f702358ca9b47763acc716b45aba654be81d89d20a3459cb171258ceaacaf62d",
+      "post_sha256": "a4dafb5832b082f15a98fd7fcc5fed5298eb5164ed9a0b745237eaab8772b861",
+      "append_sha256": "6476b4135f2a191883fb41b5003a373d1c7aa6dd624cdc494666b78ea8755159"
+    }
+  ],
+  "proof": "Final formatted same8 controls: actual6fail2positive six protected files overwritten before;8pass after, no fits, real schema/dataset/folds/file IO with computation stubs.",
+  "limits": [
+    "Actualfunction+source-tracedCLI entry, not separateCLIprocess certification",
+    "Model fitting and diagnostic/ablation computation stubbed; real schema/dataset loading, chronological folds and report file IO execute. No fitting/approval/activation/production/nativeMySQL/browser.",
+    "Path.resolve/samefile guards trustedlocal aliases, not adversarial concurrentparentdirectory replacement",
+    "Defaultdistinctexistingreportoverwrite preserved; no outputatomicity/othertrainingwriters or universalcalibration certificate",
+    "PostFull10 source change, not included in immutableFull10/archivedruntime proof"
+  ],
+  "shared_application_unchanged": true,
+  "full10_source_excludes_this_repair": true
+}

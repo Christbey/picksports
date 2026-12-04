@@ -1,0 +1,98 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T15:58:40.971712+00:00",
+  "manifest": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/manifest.json",
+  "manifest_sha256": "a2d2da4b4b0707c63b6c76d1791f67331d1ba322d496c7c66bd8bbac1125d970",
+  "peer": "/private/tmp/ops-cfb-generic-eleven-source-evidence-peer-2026-11-27.json",
+  "peer_sha256": "05b4b2f9cbb130ab8d216686d10c6f4c28914abe63bf1d8f5381213caef1f28d",
+  "changes": [
+    {
+      "path": "app/Services/BettingRecommendations/CfbPropCalendarRead.php",
+      "source": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/source/app/Services/BettingRecommendations/CfbPropCalendarRead.php",
+      "sha256": "f5382a79200736503902345cf70640fc1b44261e99abaf6fc0614fe3f37db79b",
+      "expected_preimage_sha256": "c4139eec31a2ec94aec168e070aa9aba001c873baf574ea79ed140ccdaeb42cb",
+      "preimage": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/preimages/app/Services/BettingRecommendations/CfbPropCalendarRead.php"
+    },
+    {
+      "path": "app/Services/Sports/SportsDateWindowService.php",
+      "source": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/source/app/Services/Sports/SportsDateWindowService.php",
+      "sha256": "63a0c198c951c8e6e017d33d39d50350291f1f8a231508a88adbe616e79cbc48",
+      "expected_preimage_sha256": "f29f0915aa9094f5474290e5c463eb58ff5a3bf0d74491ac2b228c73986cbc62",
+      "preimage": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/preimages/app/Services/Sports/SportsDateWindowService.php"
+    },
+    {
+      "path": "app/Services/Sports/CfbGameCalendarRead.php",
+      "source": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/source/app/Services/Sports/CfbGameCalendarRead.php",
+      "sha256": "34edc1bf94e72e4bdc99d6b2843f310220e45732725f949c9c4f25b2ecebe089",
+      "expected_preimage_sha256": null,
+      "preimage": null
+    },
+    {
+      "path": "app/Services/Api/V2/SportGameQuery.php",
+      "source": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/source/app/Services/Api/V2/SportGameQuery.php",
+      "sha256": "9f142152a1b731a662e46f04140bc40f65e57e35558727449efaabbe002a8624",
+      "expected_preimage_sha256": "5b3357fa168c50d97b5cb7ca9cb8926446bb7a15da2d5957ebe4fb826b7b4ab3",
+      "preimage": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/preimages/app/Services/Api/V2/SportGameQuery.php"
+    },
+    {
+      "path": "app/Console/Commands/ESPN/CFB/SyncPregameMetadataCommand.php",
+      "source": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/source/app/Console/Commands/ESPN/CFB/SyncPregameMetadataCommand.php",
+      "sha256": "64caba938f8a7c4f8d9daeb5dacaf60623b57531dc732223164ab75edab0bda4",
+      "expected_preimage_sha256": "e4c5bb97157e0aa6030c42c9545d23908f4dff3e132d494520db089bcd8e8fb2",
+      "preimage": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/preimages/app/Console/Commands/ESPN/CFB/SyncPregameMetadataCommand.php"
+    },
+    {
+      "path": "app/Console/Commands/CFB/RunPregamePipelineCommand.php",
+      "source": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/source/app/Console/Commands/CFB/RunPregamePipelineCommand.php",
+      "sha256": "7204ccf44c885371d0ae46484d043a48748dd969d2079e7634c53bfdce06b28e",
+      "expected_preimage_sha256": "a8fbf12736864b9fd79503f600cd912cf2cea6c6868d2f000de67116a90ed360",
+      "preimage": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/preimages/app/Console/Commands/CFB/RunPregamePipelineCommand.php"
+    },
+    {
+      "path": "tests/Feature/Api/V2/CfbGenericWindowRecoveryTest.php",
+      "source": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/source/tests/Feature/Api/V2/CfbGenericWindowRecoveryTest.php",
+      "sha256": "ca6510e6a6a53d34b6ab59ed1e53f903bb8ed09c5155d88a3452375cd1be37c4",
+      "expected_preimage_sha256": null,
+      "preimage": null
+    },
+    {
+      "path": "tests/Feature/CFB/CfbPregamePipelineTest.php",
+      "source": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/source/tests/Feature/CFB/CfbPregamePipelineTest.php",
+      "sha256": "dffcfad3ca5a2c4a517a751c9797906abae7dc6ba84e08669555e0df2012e450",
+      "expected_preimage_sha256": "615ea1b87121f0efe78b0ad73c8e61ca44d90d0f3f7c4ad9f4ce0a634b32add3",
+      "preimage": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/preimages/tests/Feature/CFB/CfbPregamePipelineTest.php"
+    },
+    {
+      "path": "tests/Feature/CFB/CfbMetadataHorizonRecoveryTest.php",
+      "source": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/source/tests/Feature/CFB/CfbMetadataHorizonRecoveryTest.php",
+      "sha256": "1ad578924f8d8a6ea5fc2fa286872c3c4030e981cbad80f42f5a9b683aa5d8a0",
+      "expected_preimage_sha256": null,
+      "preimage": null
+    },
+    {
+      "path": "docs/api-v2-endpoint-contracts.md",
+      "source": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/source/docs/api-v2-endpoint-contracts.md",
+      "sha256": "49b5bf4c558719107a6c05fb328ed820d0908eaf370772023df9fd5a81967b16",
+      "expected_preimage_sha256": "decb8a9b01de03c02fe59da2c0072eff1487b92c5b47856e7f6e00652bdec6a8",
+      "preimage": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/preimages/docs/api-v2-endpoint-contracts.md"
+    },
+    {
+      "path": "tests/Integration/MySql/CfbGenericWindowRecoveryTest.php",
+      "source": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/source/tests/Integration/MySql/CfbGenericWindowRecoveryTest.php",
+      "sha256": "f5ddbaff206abb9f3fc3994c5873b5a8e04699683c4ce008fb7fc8d6aee137aa",
+      "expected_preimage_sha256": null,
+      "preimage": null
+    }
+  ],
+  "proof": "Portable139/614 at256M earlier dependency epoch; fresh accepted-base native3/41 at128M all11 final postimages; exact9Pint",
+  "full_five_excludes_these_changes": true,
+  "shared_application_changed": false,
+  "production_changed": false,
+  "limits": [
+    "Portable dependency epoch precedes fresh native accepted-root6642 capture; all eleven final postimages match native effective6646 map. No relabel of earlier portable baseline.",
+    "Bounded-header selection is not a global full-model payload bound, concurrent SQL snapshot/PIT protocol, immediate scoreboard-cache invalidation, Redis-worker or fleet certification.",
+    "Single-sided raw-date contracts and other sports parsers retained; no blanket historical/current-allcallers guarantee.",
+    "No UI/migration/scientific math/weights/default activation changes, no real providers/network/fits or production effects.",
+    "Old source epochs and intermediate fixture/setup/Pint failures retained as stated; native29.51 is wrapper duration, raw Pest29.36."
+  ]
+}

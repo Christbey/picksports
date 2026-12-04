@@ -1,0 +1,37 @@
+{
+  "status": "ACCEPTED_SCOPED_PORTABLE_SOURCE_EVIDENCE",
+  "manifest_sha256": "96fb4be2e805985f1a6a90948a940083575c03b44c303509ea20b77eb77c6151",
+  "report_sha256": "8a9762ca3200886ae7fc204ec1c8f62b8ae6e80bdb42ccaf8ca478ddeed95414",
+  "all_evidence_hashes_verified": 54,
+  "whole_final_action_and_new_test_read": true,
+  "entire_diff_and_targeted_parent_clock_store_clear_fields_traced": true,
+  "current_preimages_and_posts_verified": true,
+  "actual_junit": {
+    "before-v3": {
+      "cases": 21,
+      "assertions": 107,
+      "failures": 16
+    },
+    "after21": {
+      "cases": 21,
+      "assertions": 143,
+      "failures": 0
+    },
+    "compat3": {
+      "cases": 56,
+      "assertions": 298,
+      "failures": 0
+    }
+  },
+  "formula_suffix_byte_identical": true,
+  "positive_exact_arrays": 5,
+  "limits": [
+    "Current accepted selected5078source plusnewtest; vendor15859 before/after and syntheticenv exact. No whole current candidate/source selection transfer.",
+    "New scoreboard controls use legacy baseline delivery deliberately; existing canonical CBB live positive retained in unchanged LivePredictionRetirement cohort. No canonical missing-input negative qualification claimed.",
+    "Colon fractional seconds retain existing parser integer truncation; seconds-only provider clock dialect unsupported/unqualified, no parser change.",
+    "No native/concurrency/provider refresh/production access or full-suite/release certification. No candidate/index/XML mutation.",
+    "Historical live rows remain unchanged; invalid current state writes inactive snapshot only where stale live snapshot exists."
+  ],
+  "execution_by_reviewer": false,
+  "adoption": false
+}

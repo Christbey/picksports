@@ -1,0 +1,37 @@
+{
+  "scope": "static historical pattern presentation/classification; no approvals or stored forecast rewrite",
+  "before": {
+    "php_semantic_failures": 3,
+    "assertions": 13,
+    "seconds": 1.67,
+    "compiled_SSR_failures": 1
+  },
+  "after": {
+    "php_passed": 70,
+    "assertions": 321,
+    "seconds": 3.02,
+    "compiled_SSR_passed": 1,
+    "compiled_SSR_seconds": 0.337
+  },
+  "source_sha256": {
+    "app/Support/NflValidatedSignalCombos.php": "e1f047b13a5a7dd45241003254ccef572687aeb57bc7365bf790e62532dd7a9c",
+    "app/Actions/NFL/GeneratePredictionFromHistoricalElo.php": "f8db207f5a5f8e3d1fb6589968632401001c19b1b32a6498a57d838aaeb8d5f0",
+    "app/Services/Predictions/PredictionResourcePreparer.php": "12f894473e6a8da367d1e19b1849324679d975ede0c539d1834ceecff835e8f2",
+    "app/Http/Resources/DashboardPredictionResource.php": "b134eac913d57b1c351e872e8119cf297b70def96d116a05d3c5dae0182f62d5",
+    "config/nfl.php": "f5d2ac0605fbf832ecc937e08e9fcf82752724bdeb07eb083be2fb1bd79caffe",
+    "resources/js/components/BettingAnalysisCard.vue": "7ffe09b76e9dfcb233760cd970da86e77e258f3a0fab6599e16c79420bbc9d21",
+    "resources/js/components/game-page/LiveBettingAnalysisCard.vue": "986377b1440c5e68a013eb266c3787b36e13630bcf166911a49b4b950ee51cc2",
+    "resources/js/types/sports.ts": "65ae29943b017d2a8f5dc75c862988706c1c4bf8d38d26bd481405d4e6d623e8",
+    "tests/Feature/NFL/NflStaticComboProvenanceTest.php": "1d6511a8d46d9db7636fb00210efecb4861c2d9872e2c928fde8d916b419086d",
+    "tests/Feature/NFL/GeneratePredictionFromHistoricalEloTest.php": "710adafbf28819fb32b4896878e31ddc8cf07bc236a03ab8944704afad1596cb",
+    "tests/Feature/NFL/PredictionResourceLiveFieldGatingTest.php": "68c2c2ca242492ba0c095f26543080675ac3349f4e498b47652b99c2b10fd27e",
+    "tests/frontend/nflStaticComboProvenance.test.mjs": "69772214ac48d77cde34ded9c31f9f0b59e38fc629de6407a54fe65812a81a61"
+  },
+  "logs_sha256": {
+    "/private/tmp/picksports-static-combo-before.log": "1f66aaa12a0f89e65ad97578f407c956ece81d954efad30940fda4b37d154e08",
+    "/private/tmp/picksports-static-combo-after.log": "49021b699a8e2b7e176563ac1913ab4d474b4ce4f01dee7ceb4bc143b29f670c",
+    "/private/tmp/picksports-static-combo-after2.log": "f4a222f842b73db5fa0d9a277e9125ceed50b4f9688d371db8243a15541b4c6a",
+    "/private/tmp/picksports-static-combo-ui-before.log": "6149d2451ac2e962ff4ffeb5ef80d24a47f05b0517f1e7668c3950807d9d486f",
+    "/private/tmp/picksports-static-combo-ui-after.log": "57f3012ea0ab944ebfac25eebd853ea2f81a290467dd670225e1991370f9bb39"
+  }
+}

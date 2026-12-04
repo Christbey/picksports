@@ -1,0 +1,2284 @@
+{
+  "as_of": "2026-09-25T18:44:51-05:00",
+  "generated_at": "2026-09-25T09:35:30.000000Z",
+  "snapshot_id": 8265,
+  "captured_at": "2026-09-25T09:35:30.000000Z",
+  "source_timestamps": {
+    "game": "2026-09-25T03:25:17-05:00",
+    "odds": "2026-09-24T20:15:09-05:00",
+    "away_elo": "2026-09-22T18:45:45-05:00",
+    "away_fpi": "2026-09-22T18:45:18-05:00",
+    "home_elo": "2026-09-19T19:45:41-05:00",
+    "home_fpi": "2026-09-22T18:45:18-05:00",
+    "away_team": "2026-09-23T00:10:22-05:00",
+    "home_team": "2026-09-23T00:10:23-05:00",
+    "away_metric": "2026-09-25T04:00:50-05:00",
+    "home_metric": "2026-09-25T04:00:50-05:00",
+    "sport_event": "2026-09-04T19:57:17-05:00",
+    "signal_total": "2026-09-24T20:15:09-05:00",
+    "away_injuries": null,
+    "home_injuries": null,
+    "signal_weather": null,
+    "away_large_spread": "2026-09-19T19:54:52-05:00",
+    "away_prior_metric": "2026-09-19T15:32:25-05:00",
+    "home_large_spread": "2026-09-19T15:24:31-05:00",
+    "home_prior_metric": "2026-09-19T15:32:25-05:00",
+    "historical_signals": "2026-09-23T03:25:17-05:00",
+    "signal_home_spread": "2026-09-24T20:15:09-05:00",
+    "away_personnel_talent": "2026-09-24T15:46:56-05:00",
+    "home_personnel_talent": "2026-09-24T15:46:56-05:00",
+    "away_personnel_transfers": "2026-09-24T15:46:53-05:00",
+    "football_signal_evidence": "2026-09-24T23:59:05-05:00",
+    "home_personnel_transfers": "2026-09-24T15:46:49-05:00",
+    "away_personnel_head_coach": "2026-09-23T09:46:14-05:00",
+    "away_personnel_recruiting": "2026-09-24T15:46:58-05:00",
+    "home_personnel_head_coach": "2026-09-23T09:46:14-05:00",
+    "home_personnel_recruiting": "2026-09-24T15:46:58-05:00",
+    "away_personnel_quarterback": "2026-09-23T09:46:11-05:00",
+    "home_personnel_quarterback": "2026-09-19T18:22:05-05:00",
+    "away_personnel_returning_production": "2026-09-24T15:46:47-05:00",
+    "home_personnel_returning_production": "2026-09-24T15:46:46-05:00"
+  },
+  "input_keys": [
+    "away",
+    "home",
+    "event",
+    "signal_context",
+    "historical_signals",
+    "require_versioned_elo",
+    "football_signal_evidence",
+    "require_personnel_evidence"
+  ],
+  "event": {
+    "week": 4,
+    "season": 2026,
+    "game_id": 265,
+    "starts_at": "2026-09-25T19:00:00-05:00",
+    "season_type": "2",
+    "neutral_site": false,
+    "sport_event_id": "01m1qga1wkc872b5ed9v0abstr"
+  },
+  "weather": null,
+  "teams": {
+    "home": {
+      "team": "Indiana",
+      "frozen_inputs": {
+        "elo": 1668,
+        "name": "Indiana Hoosiers",
+        "metrics": {
+          "fpi": 24.6,
+          "wins": 3,
+          "losses": 0,
+          "net_rating": 43,
+          "power_rating": 18.873,
+          "cfbd_wepa_net": null,
+          "record_season": 2026,
+          "net_havoc_rate": 0.099,
+          "yards_per_game": 303,
+          "points_per_game": 48.3,
+          "defensive_rating": 5.3,
+          "net_success_rate": 0.222,
+          "offensive_rating": 48.3,
+          "cfbd_wepa_defense": null,
+          "cfbd_wepa_offense": null,
+          "net_explosiveness": 0.0805,
+          "predictive_rating": null,
+          "recent_form_rating": 43.055,
+          "offensive_sack_rate": 0.0556,
+          "rest_travel_fatigue": 0,
+          "defensive_havoc_rate": 0.207,
+          "offensive_havoc_rate": 0.108,
+          "offensive_line_yards": 3.343,
+          "offensive_stuff_rate": 0.1013,
+          "strength_of_schedule": 1511.667,
+          "net_true_epa_per_play": 0.257,
+          "offensive_line_rating": 0.482,
+          "qb_environment_rating": 0.4287,
+          "turnover_differential": 0.3,
+          "defensive_front_rating": 0.4793,
+          "defensive_success_rate": 0.2971,
+          "offensive_success_rate": 0.5191,
+          "passing_yards_per_game": 149.3,
+          "rushing_yards_per_game": 153.7,
+          "yards_allowed_per_game": 146.7,
+          "defensive_explosiveness": 1.413,
+          "injury_total_adjustment": 0,
+          "offensive_explosiveness": 1.4935,
+          "points_allowed_per_game": 5.3,
+          "defensive_true_epa_per_play": -0.095,
+          "injury_adjusted_team_rating": 1668,
+          "offensive_true_epa_per_play": 0.162
+        },
+        "team_id": 55,
+        "injuries": [],
+        "personnel": {
+          "role": "early_season_evidence_gate_and_shadow_covariates",
+          "schema": "cfb-personnel-v1",
+          "season": 2026,
+          "signal_id": 48,
+          "components": {
+            "talent": {
+              "source": "cfbd",
+              "status": "verified",
+              "values": {
+                "team": "Indiana",
+                "year": 2026,
+                "talent": 735.26
+              },
+              "observed_at": "2026-09-24T15:46:56-05:00",
+              "payload_hash": "1bd1c663e362bb4880d45d78f85a3b88a567198a1562a975a78249ba15ba943a"
+            },
+            "transfers": {
+              "source": "cfbd",
+              "status": "verified",
+              "values": [
+                {
+                  "stars": 4,
+                  "origin": "Penn State",
+                  "rating": 0.91,
+                  "season": 2026,
+                  "lastName": "Harris",
+                  "position": "CB",
+                  "firstName": "A.J.",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-12T21:20:00.000Z"
+                },
+                {
+                  "stars": 4,
+                  "origin": "Indiana",
+                  "rating": 0.92,
+                  "season": 2026,
+                  "lastName": "Wheeler",
+                  "position": "DL",
+                  "firstName": "Hosea",
+                  "destination": "Baylor",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-22T21:55:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Indiana",
+                  "rating": 0.87,
+                  "season": 2026,
+                  "lastName": "Lawrence",
+                  "position": "OT",
+                  "firstName": "Evan",
+                  "destination": "San Diego State",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-21T16:33:00.000Z"
+                },
+                {
+                  "stars": 2,
+                  "origin": "Indiana",
+                  "rating": 0.79,
+                  "season": 2026,
+                  "lastName": "Henderson",
+                  "position": "CB",
+                  "firstName": "Dontrae",
+                  "destination": "Arkansas State",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-20T13:42:00.000Z"
+                },
+                {
+                  "stars": null,
+                  "origin": "Indiana",
+                  "rating": null,
+                  "season": 2026,
+                  "lastName": "Abram",
+                  "position": "EDGE",
+                  "firstName": "Triston",
+                  "destination": null,
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-07-29T05:00:00.000Z"
+                },
+                {
+                  "stars": null,
+                  "origin": "Indiana",
+                  "rating": null,
+                  "season": 2026,
+                  "lastName": "Knighten",
+                  "position": "CB",
+                  "firstName": "Amariyun",
+                  "destination": "Miami (OH)",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-03-02T13:32:00.000Z"
+                },
+                {
+                  "stars": null,
+                  "origin": "Indiana",
+                  "rating": null,
+                  "season": 2026,
+                  "lastName": "Cannon",
+                  "position": "EDGE",
+                  "firstName": "Aden",
+                  "destination": "Illinois State",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-18T14:07:00.000Z"
+                },
+                {
+                  "stars": null,
+                  "origin": "Indiana",
+                  "rating": null,
+                  "season": 2026,
+                  "lastName": "Massel IV",
+                  "position": "WR",
+                  "firstName": "Bruno",
+                  "destination": null,
+                  "eligibility": "Withdrawn",
+                  "transferDate": "2026-01-22T13:38:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Wisconsin",
+                  "rating": 0.86,
+                  "season": 2026,
+                  "lastName": "Zachman",
+                  "position": "S",
+                  "firstName": "Preston",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-04T15:00:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Indiana",
+                  "rating": 0.8,
+                  "season": 2026,
+                  "lastName": "Ciongoli",
+                  "position": "WR",
+                  "firstName": "Ace",
+                  "destination": "Florida",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-21T02:44:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Montana State",
+                  "rating": 0.86,
+                  "season": 2026,
+                  "lastName": "Williams",
+                  "position": "CB",
+                  "firstName": "Carson",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-11T20:58:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Notre Dame",
+                  "rating": 0.89,
+                  "season": 2026,
+                  "lastName": "Burnham",
+                  "position": "EDGE",
+                  "firstName": "Joshua",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-05T01:51:00.000Z"
+                },
+                {
+                  "stars": 4,
+                  "origin": "Indiana",
+                  "rating": null,
+                  "season": 2026,
+                  "lastName": "DePaepe",
+                  "position": "EDGE",
+                  "firstName": "Andrew",
+                  "destination": "Massachusetts",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-12T16:12:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Indiana",
+                  "rating": 0.83,
+                  "season": 2026,
+                  "lastName": "Monette",
+                  "position": "DL",
+                  "firstName": "J'mari",
+                  "destination": "Memphis",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-23T16:41:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Indiana",
+                  "rating": 0.86,
+                  "season": 2026,
+                  "lastName": "Mendoza",
+                  "position": "QB",
+                  "firstName": "Alberto",
+                  "destination": "Georgia Tech",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-20T13:29:00.000Z"
+                },
+                {
+                  "stars": null,
+                  "origin": "Iowa State",
+                  "rating": null,
+                  "season": 2026,
+                  "lastName": "Clausen",
+                  "position": "LS",
+                  "firstName": "Drew",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-09T00:30:00.000Z"
+                },
+                {
+                  "stars": null,
+                  "origin": "Indiana",
+                  "rating": null,
+                  "season": 2026,
+                  "lastName": "Walters",
+                  "position": "EDGE",
+                  "firstName": "Finn",
+                  "destination": null,
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-05T18:22:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Tulane",
+                  "rating": 0.89,
+                  "season": 2026,
+                  "lastName": "Preston",
+                  "position": "WR",
+                  "firstName": "Shazz",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-12T18:00:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Boston College",
+                  "rating": 0.88,
+                  "season": 2026,
+                  "lastName": "Richard",
+                  "position": "RB",
+                  "firstName": "Turbo",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-04T22:35:00.000Z"
+                },
+                {
+                  "stars": 4,
+                  "origin": "Michigan State",
+                  "rating": 0.94,
+                  "season": 2026,
+                  "lastName": "Marsh",
+                  "position": "WR",
+                  "firstName": "Nick",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-04T19:30:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Kansas State",
+                  "rating": 0.87,
+                  "season": 2026,
+                  "lastName": "Obiazor",
+                  "position": "EDGE",
+                  "firstName": "Chiddi",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-05T15:36:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Cincinnati",
+                  "rating": 0.86,
+                  "season": 2026,
+                  "lastName": "Sanks",
+                  "position": "S",
+                  "firstName": "Jiquan",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-04T22:00:00.000Z"
+                },
+                {
+                  "stars": null,
+                  "origin": "Hawai'i",
+                  "rating": null,
+                  "season": 2026,
+                  "lastName": "Gowers",
+                  "position": "P",
+                  "firstName": "Billy",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-07T20:00:00.000Z"
+                },
+                {
+                  "stars": 4,
+                  "origin": "Kansas State",
+                  "rating": 0.94,
+                  "season": 2026,
+                  "lastName": "Osunsanmi",
+                  "position": "EDGE",
+                  "firstName": "Tobi",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-04T21:46:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Indiana",
+                  "rating": 0.86,
+                  "season": 2026,
+                  "lastName": "Jackson",
+                  "position": "WR",
+                  "firstName": "Makai",
+                  "destination": "Liberty",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-05T12:28:00.000Z"
+                },
+                {
+                  "stars": null,
+                  "origin": "Indiana",
+                  "rating": null,
+                  "season": 2026,
+                  "lastName": "Wasserstrom",
+                  "position": "WR",
+                  "firstName": "Jackson",
+                  "destination": null,
+                  "eligibility": "Withdrawn",
+                  "transferDate": "2026-01-15T13:44:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Troy",
+                  "rating": 0.83,
+                  "season": 2026,
+                  "lastName": "McAteer",
+                  "position": "K",
+                  "firstName": "Paddy",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-13T20:15:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Indiana",
+                  "rating": null,
+                  "season": 2026,
+                  "lastName": "Verstegen",
+                  "position": "IOL",
+                  "firstName": "Mitch",
+                  "destination": null,
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-02T19:52:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Indiana",
+                  "rating": 0.84,
+                  "season": 2026,
+                  "lastName": "DePaepe",
+                  "position": "EDGE",
+                  "firstName": "William",
+                  "destination": "Massachusetts",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-12T16:10:00.000Z"
+                },
+                {
+                  "stars": 4,
+                  "origin": "TCU",
+                  "rating": 0.93,
+                  "season": 2026,
+                  "lastName": "Hoover",
+                  "position": "QB",
+                  "firstName": "Josh",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-04T22:00:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Miami",
+                  "rating": 0.87,
+                  "season": 2026,
+                  "lastName": "Schott",
+                  "position": "TE",
+                  "firstName": "Brock",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-05T22:15:00.000Z"
+                },
+                {
+                  "stars": 4,
+                  "origin": "Wisconsin",
+                  "rating": 0.93,
+                  "season": 2026,
+                  "lastName": "Brunner",
+                  "position": "IOL",
+                  "firstName": "Joe",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-14T20:24:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Indiana",
+                  "rating": 0.85,
+                  "season": 2026,
+                  "lastName": "Boyd",
+                  "position": "S",
+                  "firstName": "Jah Jah",
+                  "destination": "Colorado",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-18T21:51:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Tulsa",
+                  "rating": 0.85,
+                  "season": 2026,
+                  "lastName": "Hjelle",
+                  "position": "DL",
+                  "firstName": "Joe",
+                  "destination": "Indiana",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-08T15:04:36.000Z"
+                }
+              ],
+              "observed_at": "2026-09-24T15:46:49-05:00",
+              "payload_hash": "bda0152c418687b4fe5baf0ee683eadd09f05ed27cb91705111cf9d25f303485",
+              "rating_coverage": {
+                "rated": 26,
+                "total": 34,
+                "status": "partial",
+                "unrated": 8,
+                "unknown_ratings_imputed": false
+              }
+            },
+            "head_coach": {
+              "source": "cfbd",
+              "status": "verified",
+              "values": {
+                "prior": [
+                  {
+                    "id": 1741,
+                    "name": "Curt Cignetti"
+                  }
+                ],
+                "current": [
+                  {
+                    "id": 1741,
+                    "name": "Curt Cignetti"
+                  }
+                ],
+                "comparison_status": "verified",
+                "coordinator_coverage": "unavailable"
+              },
+              "observed_at": "2026-09-23T09:46:14-05:00",
+              "payload_hash": "cc1ad2918f42b0f4b3186641307fb4e96a51e07fe03d4c2f10eccc27d7b30ab3"
+            },
+            "recruiting": {
+              "source": "cfbd",
+              "status": "verified",
+              "values": {
+                "rank": 29,
+                "team": "Indiana",
+                "year": 2026,
+                "points": 226.46
+              },
+              "observed_at": "2026-09-24T15:46:58-05:00",
+              "payload_hash": "a36fdd2bd92c985985a9cbaf4ee1f37192870e0bd8603001c3699d5a368fa2c7"
+            },
+            "quarterback": {
+              "source": "stored_pregame_player_statistics",
+              "status": "verified",
+              "values": {
+                "prior": {
+                  "games": 3,
+                  "stat_ids": [
+                    3654,
+                    3706,
+                    3724
+                  ],
+                  "player_id": 934
+                },
+                "current": {
+                  "games": 3,
+                  "stat_ids": [
+                    67774,
+                    67775,
+                    73983,
+                    228990
+                  ],
+                  "player_id": 1416
+                },
+                "observed_primary_passer_changed": true
+              },
+              "observed_at": "2026-09-19T18:22:05-05:00",
+              "confirmed_starter": false
+            },
+            "returning_production": {
+              "source": "cfbd",
+              "status": "verified",
+              "values": {
+                "team": "Indiana",
+                "usage": 0.118,
+                "season": 2026,
+                "totalPPA": 97.9,
+                "conference": "Big Ten",
+                "percentPPA": 0.166,
+                "passingUsage": 0.005,
+                "rushingUsage": 0.175,
+                "receivingUsage": 0.154,
+                "totalPassingPPA": 3.7,
+                "totalRushingPPA": 31.2,
+                "percentPassingPPA": 0.019,
+                "percentRushingPPA": 0.245,
+                "totalReceivingPPA": 63,
+                "percentReceivingPPA": 0.241
+              },
+              "observed_at": "2026-09-24T15:46:46-05:00",
+              "payload_hash": "0a671b4fb928fe5ba19295df50077d8dd48fc4c64b19a165e7c52db54e54e17d"
+            }
+          },
+          "limitations": [
+            "Head-coach data does not establish offensive/defensive coordinator continuity.",
+            "Observed quarterback participation does not confirm the next starting quarterback.",
+            "Transfer/recruiting ratings are covariates, not validated point values."
+          ],
+          "adjustment_status": "requires_out_of_sample_validation",
+          "coverage_complete": true,
+          "missing_components": [],
+          "margin_adjustment_applied": false
+        },
+        "availability": {
+          "status": "last_observed",
+          "source_game_id": 219,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 1416
+        },
+        "elo_evidence": {
+          "units": "elo_points",
+          "season": 2026,
+          "status": "versioned_point_in_time",
+          "qualified": true,
+          "history_id": 14939,
+          "rebuilt_at": null,
+          "observed_at": "2026-09-19T19:45:41-05:00",
+          "source_kind": "recorded_result_update",
+          "model_version": "cfb-elo-2.0.1",
+          "latest_game_id": 219,
+          "latest_game_started_at": "2026-09-19T00:00:00-05:00",
+          "season_initialization_id": 701
+        },
+        "prior_metrics": {
+          "fpi": 31.5,
+          "wins": 13,
+          "losses": 0,
+          "net_rating": 31.1,
+          "power_rating": 18.564,
+          "cfbd_wepa_net": 0.4026,
+          "record_season": 2025,
+          "net_havoc_rate": 0.118,
+          "yards_per_game": 472.8,
+          "points_per_game": 41.9,
+          "defensive_rating": 10.8,
+          "net_success_rate": 0.1601,
+          "offensive_rating": 41.9,
+          "cfbd_wepa_defense": -0.0882,
+          "cfbd_wepa_offense": 0.3144,
+          "net_explosiveness": -0.1346,
+          "predictive_rating": null,
+          "recent_form_rating": 24.463,
+          "offensive_sack_rate": 0.058,
+          "rest_travel_fatigue": 3.45,
+          "defensive_havoc_rate": 0.232,
+          "offensive_havoc_rate": 0.114,
+          "offensive_line_yards": 3.2293,
+          "offensive_stuff_rate": 0.1485,
+          "season_sack_evidence": {
+            "games": 16,
+            "season": 2025,
+            "source": "cfbd_stats_season",
+            "pass_attempts": 406,
+            "sacks_allowed": 25
+          },
+          "strength_of_schedule": 1531.25,
+          "net_true_epa_per_play": null,
+          "offensive_line_rating": 0.2994,
+          "qb_environment_rating": 0.1965,
+          "turnover_differential": 1.3,
+          "defensive_front_rating": 0.495,
+          "defensive_success_rate": 0.3508,
+          "offensive_success_rate": 0.5109,
+          "passing_yards_per_game": 251.6,
+          "rushing_yards_per_game": 221.2,
+          "yards_allowed_per_game": 257.2,
+          "defensive_explosiveness": 1.3102,
+          "injury_total_adjustment": null,
+          "offensive_explosiveness": 1.1756,
+          "points_allowed_per_game": 10.8,
+          "defensive_true_epa_per_play": null,
+          "injury_adjusted_team_rating": null,
+          "offensive_true_epa_per_play": null
+        },
+        "rating_evidence": {
+          "week": 4,
+          "units": "points_above_average",
+          "season": 2026,
+          "source": "cfbd_fpi",
+          "rating_id": 1257,
+          "observed_at": "2026-09-22T18:45:18-05:00"
+        },
+        "evidence_windows": {
+          "last_5": {
+            "ties": 0,
+            "wins": 5,
+            "dates": [
+              "2026-09-19",
+              "2026-09-12",
+              "2026-09-05",
+              "2025-12-07",
+              "2025-11-29"
+            ],
+            "games": 5,
+            "losses": 0,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              219,
+              115,
+              32,
+              1180,
+              1179
+            ],
+            "points_per_game": 42.8,
+            "points_allowed_per_game": 5.8
+          },
+          "last_10": {
+            "ties": 0,
+            "wins": 10,
+            "dates": [
+              "2026-09-19",
+              "2026-09-12",
+              "2026-09-05",
+              "2025-12-07",
+              "2025-11-29",
+              "2025-11-15",
+              "2025-11-08",
+              "2025-11-01",
+              "2025-10-25",
+              "2025-10-18"
+            ],
+            "games": 10,
+            "losses": 0,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              219,
+              115,
+              32,
+              1180,
+              1179,
+              1178,
+              1177,
+              1176,
+              1010,
+              1175
+            ],
+            "points_per_game": 42.1,
+            "points_allowed_per_game": 8.9
+          },
+          "historical": {
+            "ties": 0,
+            "wins": 27,
+            "dates": [
+              "2025-12-07",
+              "2025-11-29",
+              "2025-11-15",
+              "2025-11-08",
+              "2025-11-01",
+              "2025-10-25",
+              "2025-10-18",
+              "2025-10-11",
+              "2025-09-27",
+              "2025-09-20",
+              "2025-09-12",
+              "2025-09-06",
+              "2025-08-30",
+              "2024-12-01",
+              "2024-11-23",
+              "2024-11-09",
+              "2024-11-02",
+              "2024-10-26",
+              "2024-10-19",
+              "2024-10-05",
+              "2024-09-28",
+              "2024-09-21",
+              "2024-09-14",
+              "2024-09-06",
+              "2024-08-31",
+              "2023-11-25",
+              "2023-11-18",
+              "2023-11-11",
+              "2023-11-04",
+              "2023-10-28",
+              "2023-10-21",
+              "2023-10-14",
+              "2023-09-30",
+              "2023-09-23",
+              "2023-09-16",
+              "2023-09-08",
+              "2023-09-02"
+            ],
+            "games": 37,
+            "losses": 10,
+            "seasons": [
+              2025,
+              2024,
+              2023
+            ],
+            "game_ids": [
+              1180,
+              1179,
+              1178,
+              1177,
+              1176,
+              1010,
+              1175,
+              1174,
+              1173,
+              1172,
+              1171,
+              1170,
+              1169,
+              4665,
+              4664,
+              4663,
+              4662,
+              4661,
+              4660,
+              4648,
+              4659,
+              4658,
+              4480,
+              4657,
+              4656,
+              3807,
+              3806,
+              3805,
+              3804,
+              3803,
+              3802,
+              3801,
+              3800,
+              3799,
+              3798,
+              3797,
+              3796
+            ],
+            "points_per_game": 35.97,
+            "points_allowed_per_game": 18.27
+          },
+          "this_season": {
+            "ties": 0,
+            "wins": 3,
+            "dates": [
+              "2026-09-19",
+              "2026-09-12",
+              "2026-09-05"
+            ],
+            "games": 3,
+            "losses": 0,
+            "seasons": [
+              2026
+            ],
+            "game_ids": [
+              219,
+              115,
+              32
+            ],
+            "points_per_game": 48.33,
+            "points_allowed_per_game": 5.33
+          }
+        },
+        "large_spread_evidence": {
+          "pace": {
+            "status": "available_descriptive_proxy",
+            "sources": [
+              {
+                "game_id": 219,
+                "stat_id": 667860,
+                "attempts": 7,
+                "observed_at": "2026-09-19T15:24:31-05:00",
+                "opponent_team_id": 64
+              },
+              {
+                "game_id": 115,
+                "stat_id": 667340,
+                "attempts": 62,
+                "observed_at": "2026-09-19T15:10:27-05:00",
+                "opponent_team_id": 28
+              },
+              {
+                "game_id": 32,
+                "stat_id": 667578,
+                "attempts": 46,
+                "observed_at": "2026-09-19T15:15:21-05:00",
+                "opponent_team_id": 164
+              },
+              {
+                "game_id": 1180,
+                "stat_id": 652761,
+                "attempts": 57,
+                "observed_at": "2026-09-06T00:03:00-05:00",
+                "opponent_team_id": 127
+              },
+              {
+                "game_id": 1179,
+                "stat_id": 652653,
+                "attempts": 54,
+                "observed_at": "2026-09-06T00:00:18-05:00",
+                "opponent_team_id": 566
+              },
+              {
+                "game_id": 1178,
+                "stat_id": 652426,
+                "attempts": 62,
+                "observed_at": "2026-09-05T23:55:43-05:00",
+                "opponent_team_id": 184
+              },
+              {
+                "game_id": 1177,
+                "stat_id": 652289,
+                "attempts": 62,
+                "observed_at": "2026-09-05T23:52:24-05:00",
+                "opponent_team_id": 140
+              },
+              {
+                "game_id": 1176,
+                "stat_id": 652189,
+                "attempts": 75,
+                "observed_at": "2026-09-05T23:49:51-05:00",
+                "opponent_team_id": 78
+              },
+              {
+                "game_id": 1010,
+                "stat_id": 652056,
+                "attempts": 76,
+                "observed_at": "2026-09-05T23:47:08-05:00",
+                "opponent_team_id": 17
+              },
+              {
+                "game_id": 1175,
+                "stat_id": 651958,
+                "attempts": 56,
+                "observed_at": "2026-09-05T23:45:22-05:00",
+                "opponent_team_id": 83
+              }
+            ],
+            "definition": "passing_attempts + rushing_attempts per game; not actual snap count, tempo, or seconds per play; may include overtime",
+            "sample_games": 10,
+            "plays_proxy_per_game": 55.7
+          },
+          "source": "stored_pregame_team_stats_and_regulation_linescores",
+          "window": "last_10_completed_games_current_and_previous_season_observed_before_capture",
+          "game_ids": [
+            219,
+            115,
+            32,
+            1180,
+            1179,
+            1178,
+            1177,
+            1176,
+            1010,
+            1175
+          ],
+          "late_game": {
+            "status": "missing_frozen_evidence",
+            "sources": [],
+            "definition": "Regulation quarter 4 scoring; not garbage-time labeling or proof of backdoor cover risk",
+            "sample_games": 0,
+            "fourth_quarter_margin": null,
+            "fourth_quarter_points_allowed": null,
+            "fourth_margin_when_leading_20_plus": null,
+            "entered_fourth_leading_20_plus_games": 0
+          },
+          "captured_at": "2026-09-25T04:35:30-05:00",
+          "eligible_games": 10,
+          "opponent_adjustment": "none_raw_descriptive_samples",
+          "applied_to_prediction": false,
+          "latest_source_observed_at": "2026-09-19T15:24:31-05:00"
+        },
+        "prior_metric_evidence": {
+          "metric_id": 27,
+          "observed_at": "2026-09-19T15:32:25-05:00"
+        }
+      },
+      "current_evidence": {
+        "last_5": {
+          "games": 5,
+          "game_ids": [
+            219,
+            115,
+            32,
+            1180,
+            1179
+          ],
+          "dates": [
+            "2026-09-19",
+            "2026-09-12",
+            "2026-09-05",
+            "2025-12-07",
+            "2025-11-29"
+          ],
+          "seasons": [
+            2026,
+            2025
+          ],
+          "wins": 5,
+          "losses": 0,
+          "ties": 0,
+          "points_per_game": 42.8,
+          "points_allowed_per_game": 5.8
+        },
+        "last_10": {
+          "games": 10,
+          "game_ids": [
+            219,
+            115,
+            32,
+            1180,
+            1179,
+            1178,
+            1177,
+            1176,
+            1010,
+            1175
+          ],
+          "dates": [
+            "2026-09-19",
+            "2026-09-12",
+            "2026-09-05",
+            "2025-12-07",
+            "2025-11-29",
+            "2025-11-15",
+            "2025-11-08",
+            "2025-11-01",
+            "2025-10-25",
+            "2025-10-18"
+          ],
+          "seasons": [
+            2026,
+            2025
+          ],
+          "wins": 10,
+          "losses": 0,
+          "ties": 0,
+          "points_per_game": 42.1,
+          "points_allowed_per_game": 8.9
+        },
+        "this_season": {
+          "games": 3,
+          "game_ids": [
+            219,
+            115,
+            32
+          ],
+          "dates": [
+            "2026-09-19",
+            "2026-09-12",
+            "2026-09-05"
+          ],
+          "seasons": [
+            2026
+          ],
+          "wins": 3,
+          "losses": 0,
+          "ties": 0,
+          "points_per_game": 48.33,
+          "points_allowed_per_game": 5.33
+        },
+        "historical": {
+          "games": 37,
+          "game_ids": [
+            1180,
+            1179,
+            1178,
+            1177,
+            1176,
+            1010,
+            1175,
+            1174,
+            1173,
+            1172,
+            1171,
+            1170,
+            1169,
+            4665,
+            4664,
+            4663,
+            4662,
+            4661,
+            4660,
+            4648,
+            4659,
+            4658,
+            4480,
+            4657,
+            4656,
+            3807,
+            3806,
+            3805,
+            3804,
+            3803,
+            3802,
+            3801,
+            3800,
+            3799,
+            3798,
+            3797,
+            3796
+          ],
+          "dates": [
+            "2025-12-07",
+            "2025-11-29",
+            "2025-11-15",
+            "2025-11-08",
+            "2025-11-01",
+            "2025-10-25",
+            "2025-10-18",
+            "2025-10-11",
+            "2025-09-27",
+            "2025-09-20",
+            "2025-09-12",
+            "2025-09-06",
+            "2025-08-30",
+            "2024-12-01",
+            "2024-11-23",
+            "2024-11-09",
+            "2024-11-02",
+            "2024-10-26",
+            "2024-10-19",
+            "2024-10-05",
+            "2024-09-28",
+            "2024-09-21",
+            "2024-09-14",
+            "2024-09-06",
+            "2024-08-31",
+            "2023-11-25",
+            "2023-11-18",
+            "2023-11-11",
+            "2023-11-04",
+            "2023-10-28",
+            "2023-10-21",
+            "2023-10-14",
+            "2023-09-30",
+            "2023-09-23",
+            "2023-09-16",
+            "2023-09-08",
+            "2023-09-02"
+          ],
+          "seasons": [
+            2025,
+            2024,
+            2023
+          ],
+          "wins": 27,
+          "losses": 10,
+          "ties": 0,
+          "points_per_game": 35.97,
+          "points_allowed_per_game": 18.27
+        }
+      },
+      "games": [
+        {
+          "id": 32,
+          "date": "2026-09-05",
+          "home": "Indiana",
+          "away": "North Texas",
+          "score": [
+            52,
+            16
+          ],
+          "team_stat_rows": 2,
+          "player_stat_rows": 32,
+          "play_rows": 167
+        },
+        {
+          "id": 115,
+          "date": "2026-09-12",
+          "home": "Indiana",
+          "away": "Howard",
+          "score": [
+            55,
+            0
+          ],
+          "team_stat_rows": 2,
+          "player_stat_rows": 77,
+          "play_rows": 154
+        },
+        {
+          "id": 219,
+          "date": "2026-09-19",
+          "home": "Indiana",
+          "away": "Western Kentucky",
+          "score": [
+            38,
+            0
+          ],
+          "team_stat_rows": 2,
+          "player_stat_rows": 61,
+          "play_rows": 21
+        }
+      ]
+    },
+    "away": {
+      "team": "Northwestern",
+      "frozen_inputs": {
+        "elo": 1496,
+        "name": "Northwestern Wildcats",
+        "metrics": {
+          "fpi": 9.3,
+          "wins": 2,
+          "losses": 0,
+          "net_rating": 25,
+          "power_rating": 12.906,
+          "cfbd_wepa_net": null,
+          "record_season": 2026,
+          "net_havoc_rate": 0.07,
+          "yards_per_game": 334,
+          "points_per_game": 37.5,
+          "defensive_rating": 12.5,
+          "net_success_rate": 0.1013,
+          "offensive_rating": 37.5,
+          "cfbd_wepa_defense": null,
+          "cfbd_wepa_offense": null,
+          "net_explosiveness": 0.1324,
+          "predictive_rating": null,
+          "recent_form_rating": 25.73,
+          "offensive_sack_rate": 0.0833,
+          "rest_travel_fatigue": 0,
+          "defensive_havoc_rate": 0.185,
+          "offensive_havoc_rate": 0.115,
+          "offensive_line_yards": 3.1453,
+          "offensive_stuff_rate": 0.1563,
+          "strength_of_schedule": 1484,
+          "net_true_epa_per_play": 0.088,
+          "offensive_line_rating": 0.1594,
+          "qb_environment_rating": 0.1937,
+          "turnover_differential": 2,
+          "defensive_front_rating": 0.0262,
+          "defensive_success_rate": 0.4255,
+          "offensive_success_rate": 0.5268,
+          "passing_yards_per_game": 183,
+          "rushing_yards_per_game": 151,
+          "yards_allowed_per_game": 304,
+          "defensive_explosiveness": 1.0822,
+          "injury_total_adjustment": 0,
+          "offensive_explosiveness": 1.2146,
+          "points_allowed_per_game": 12.5,
+          "defensive_true_epa_per_play": -0.3,
+          "injury_adjusted_team_rating": 1496,
+          "offensive_true_epa_per_play": -0.212
+        },
+        "team_id": 50,
+        "injuries": [],
+        "personnel": {
+          "role": "early_season_evidence_gate_and_shadow_covariates",
+          "schema": "cfb-personnel-v1",
+          "season": 2026,
+          "signal_id": 81,
+          "components": {
+            "talent": {
+              "source": "cfbd",
+              "status": "verified",
+              "values": {
+                "team": "Northwestern",
+                "year": 2026,
+                "talent": 688.32
+              },
+              "observed_at": "2026-09-24T15:46:56-05:00",
+              "payload_hash": "4d3a8c00f7db223b94e0619eec93327faa97598149be867e6e49d95672a0da88"
+            },
+            "transfers": {
+              "source": "cfbd",
+              "status": "verified",
+              "values": [
+                {
+                  "stars": 4,
+                  "origin": "Oklahoma",
+                  "rating": 0.9,
+                  "season": 2026,
+                  "lastName": "McKinzie",
+                  "position": "LB",
+                  "firstName": "Kobie",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-06T20:57:00.000Z"
+                },
+                {
+                  "stars": 4,
+                  "origin": "Northwestern",
+                  "rating": 0.91,
+                  "season": 2026,
+                  "lastName": "Welcing",
+                  "position": "TE",
+                  "firstName": "Hunter",
+                  "destination": "Ohio State",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-12T20:29:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Oklahoma State",
+                  "rating": 0.86,
+                  "season": 2026,
+                  "lastName": "Seagren",
+                  "position": "OT",
+                  "firstName": "Grant",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-08T15:06:29.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Ohio State",
+                  "rating": 0.86,
+                  "season": 2026,
+                  "lastName": "Kirks",
+                  "position": "EDGE",
+                  "firstName": "Dominic",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-22T00:50:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Northwestern",
+                  "rating": 0.86,
+                  "season": 2026,
+                  "lastName": "Smith",
+                  "position": "CB",
+                  "firstName": "Evan",
+                  "destination": "Duke",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-17T20:35:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Bowling Green",
+                  "rating": 0.85,
+                  "season": 2026,
+                  "lastName": "Porter",
+                  "position": "RB",
+                  "firstName": "Mar'Kel",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-14T15:06:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Minnesota Duluth",
+                  "rating": 0.88,
+                  "season": 2026,
+                  "lastName": "Dehnicke",
+                  "position": "TE",
+                  "firstName": "Luke",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-09T02:21:15.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Alabama",
+                  "rating": 0.86,
+                  "season": 2026,
+                  "lastName": "Anugwom",
+                  "position": "OT",
+                  "firstName": "Arkel",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-10T18:31:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Weber State",
+                  "rating": 0.85,
+                  "season": 2026,
+                  "lastName": "Pate",
+                  "position": "CB",
+                  "firstName": "Montae",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-12T17:32:13.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Sacred Heart",
+                  "rating": 0.85,
+                  "season": 2026,
+                  "lastName": "Stephen-Wangboje",
+                  "position": "DL",
+                  "firstName": "Glory",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-22T18:53:00.000Z"
+                },
+                {
+                  "stars": 4,
+                  "origin": "Northwestern",
+                  "rating": null,
+                  "season": 2026,
+                  "lastName": "Tatum",
+                  "position": "S",
+                  "firstName": "Dillon",
+                  "destination": "Miami (OH)",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-06T21:48:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Northwestern",
+                  "rating": null,
+                  "season": 2026,
+                  "lastName": "Wright",
+                  "position": "OT",
+                  "firstName": "Hayden",
+                  "destination": "Houston",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-05T17:20:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Northwestern",
+                  "rating": 0.85,
+                  "season": 2026,
+                  "lastName": "Olsen",
+                  "position": "K",
+                  "firstName": "Jack",
+                  "destination": "Miami",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-17T00:59:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Central Michigan",
+                  "rating": 0.87,
+                  "season": 2026,
+                  "lastName": "Deasfernandes",
+                  "position": "CB",
+                  "firstName": "Brenden",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-06T00:46:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "West Virginia",
+                  "rating": 0.86,
+                  "season": 2026,
+                  "lastName": "Marchiol",
+                  "position": "QB",
+                  "firstName": "Nicco",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-03-17T03:32:00.000Z"
+                },
+                {
+                  "stars": 4,
+                  "origin": "Northwestern",
+                  "rating": 0.92,
+                  "season": 2026,
+                  "lastName": "Saka",
+                  "position": "EDGE",
+                  "firstName": "Anto",
+                  "destination": "Texas A&M",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-07T17:36:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Northwestern",
+                  "rating": null,
+                  "season": 2026,
+                  "lastName": "Herzog",
+                  "position": "OT",
+                  "firstName": "Nick",
+                  "destination": null,
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-08T21:22:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Florida State",
+                  "rating": 0.86,
+                  "season": 2026,
+                  "lastName": "Sawchuk",
+                  "position": "RB",
+                  "firstName": "Gavin",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-19T17:30:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Saginaw Valley State",
+                  "rating": 0.84,
+                  "season": 2026,
+                  "lastName": "Anchondo",
+                  "position": "OT",
+                  "firstName": "David",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2025-12-11T17:52:00.000Z"
+                },
+                {
+                  "stars": 4,
+                  "origin": "Michigan State",
+                  "rating": 0.9,
+                  "season": 2026,
+                  "lastName": "Chiles",
+                  "position": "QB",
+                  "firstName": "Aidan",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-07T02:28:22.000Z"
+                },
+                {
+                  "stars": 2,
+                  "origin": "Bowling Green",
+                  "rating": null,
+                  "season": 2026,
+                  "lastName": "Kleather",
+                  "position": "K",
+                  "firstName": "Jackson",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-10T00:35:50.000Z"
+                },
+                {
+                  "stars": null,
+                  "origin": "Michigan",
+                  "rating": null,
+                  "season": 2026,
+                  "lastName": "Boutorwick",
+                  "position": "LS",
+                  "firstName": "Evan",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-09T19:31:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "UConn",
+                  "rating": 0.86,
+                  "season": 2026,
+                  "lastName": "Honig",
+                  "position": "TE",
+                  "firstName": "Alex",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-10T00:35:10.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "UCF",
+                  "rating": 0.84,
+                  "season": 2026,
+                  "lastName": "Johnson",
+                  "position": "EDGE",
+                  "firstName": "Jamaal",
+                  "destination": "Northwestern",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-06T22:09:00.000Z"
+                },
+                {
+                  "stars": 3,
+                  "origin": "Northwestern",
+                  "rating": 0.84,
+                  "season": 2026,
+                  "lastName": "Reeder",
+                  "position": "RB",
+                  "firstName": "Dashun",
+                  "destination": "UConn",
+                  "eligibility": "Immediate",
+                  "transferDate": "2026-01-24T19:31:00.000Z"
+                }
+              ],
+              "observed_at": "2026-09-24T15:46:53-05:00",
+              "payload_hash": "ea2c950aa1b1625d05337dcb1fdaf0196513c2e9e1e4eb47b29512ba763ef161",
+              "rating_coverage": {
+                "rated": 24,
+                "total": 25,
+                "status": "partial",
+                "unrated": 1,
+                "unknown_ratings_imputed": false
+              }
+            },
+            "head_coach": {
+              "source": "cfbd",
+              "status": "verified",
+              "values": {
+                "prior": [
+                  {
+                    "id": 1763,
+                    "name": "David Braun"
+                  }
+                ],
+                "current": [
+                  {
+                    "id": 1763,
+                    "name": "David Braun"
+                  }
+                ],
+                "comparison_status": "verified",
+                "coordinator_coverage": "unavailable"
+              },
+              "observed_at": "2026-09-23T09:46:14-05:00",
+              "payload_hash": "e9b730410608789345cc06dfb636020176d1f1e24525e8d540d7ba676b563f09"
+            },
+            "recruiting": {
+              "source": "cfbd",
+              "status": "verified",
+              "values": {
+                "rank": 52,
+                "team": "Northwestern",
+                "year": 2026,
+                "points": 204.95
+              },
+              "observed_at": "2026-09-24T15:46:58-05:00",
+              "payload_hash": "254d04b65b62d730b0c943d81c14b61a77db84dac7a166e498d4fd27b3f17c24"
+            },
+            "quarterback": {
+              "source": "cfbd_season_passing_usage",
+              "status": "verified",
+              "values": {
+                "prior": {
+                  "name": "Preston Stone",
+                  "season": 2025,
+                  "cfbd_player_id": "4432767",
+                  "passing_attempts": 370
+                },
+                "current": {
+                  "name": "Aidan Chiles",
+                  "season": 2026,
+                  "cfbd_player_id": "5075805",
+                  "passing_attempts": 46
+                },
+                "observed_primary_passer_changed": true
+              },
+              "observed_at": "2026-09-23T09:46:11-05:00",
+              "payload_hash": "e016a1ef2f1c7c9b418c487ad711e17ea059400df567d1f34935e29b7978c443",
+              "confirmed_starter": false,
+              "identity_namespace": "cfbd"
+            },
+            "returning_production": {
+              "source": "cfbd",
+              "status": "verified",
+              "values": {
+                "team": "Northwestern",
+                "usage": 0.948,
+                "season": 2026,
+                "totalPPA": 198.2,
+                "conference": "Big Ten",
+                "percentPPA": 0.885,
+                "passingUsage": 0.997,
+                "rushingUsage": 0.948,
+                "receivingUsage": 0.89,
+                "totalPassingPPA": 44.9,
+                "totalRushingPPA": 57.9,
+                "percentPassingPPA": 0.939,
+                "percentRushingPPA": 0.88,
+                "totalReceivingPPA": 95.5,
+                "percentReceivingPPA": 0.863
+              },
+              "observed_at": "2026-09-24T15:46:47-05:00",
+              "payload_hash": "adff04e722a293b717ce75eebda184ed96cfef31a15231e42a4c37cc1894a576"
+            }
+          },
+          "limitations": [
+            "Head-coach data does not establish offensive/defensive coordinator continuity.",
+            "Observed quarterback participation does not confirm the next starting quarterback.",
+            "Transfer/recruiting ratings are covariates, not validated point values."
+          ],
+          "adjustment_status": "requires_out_of_sample_validation",
+          "coverage_complete": true,
+          "missing_components": [],
+          "margin_adjustment_applied": false
+        },
+        "availability": {
+          "status": "last_observed",
+          "source_game_id": 245,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 13012
+        },
+        "elo_evidence": {
+          "units": "elo_points",
+          "season": 2026,
+          "status": "versioned_point_in_time",
+          "qualified": true,
+          "history_id": 14975,
+          "rebuilt_at": null,
+          "observed_at": "2026-09-22T18:45:45-05:00",
+          "source_kind": "recorded_result_update",
+          "model_version": "cfb-elo-2.0.1",
+          "latest_game_id": 245,
+          "latest_game_started_at": "2026-09-19T00:00:00-05:00",
+          "season_initialization_id": 802
+        },
+        "prior_metrics": {
+          "fpi": 3.5,
+          "wins": 6,
+          "losses": 6,
+          "net_rating": 1.6,
+          "power_rating": 0.909,
+          "cfbd_wepa_net": -0.0263,
+          "record_season": 2025,
+          "net_havoc_rate": -0.017,
+          "yards_per_game": 348.8,
+          "points_per_game": 22.5,
+          "defensive_rating": 20.9,
+          "net_success_rate": -0.0206,
+          "offensive_rating": 22.5,
+          "cfbd_wepa_defense": 0.0839,
+          "cfbd_wepa_offense": 0.0576,
+          "net_explosiveness": 0.0227,
+          "predictive_rating": null,
+          "recent_form_rating": -6.052,
+          "offensive_sack_rate": 0.0406,
+          "rest_travel_fatigue": 1.65,
+          "defensive_havoc_rate": 0.15,
+          "offensive_havoc_rate": 0.167,
+          "offensive_line_yards": 2.9669,
+          "offensive_stuff_rate": 0.1754,
+          "season_sack_evidence": {
+            "games": 13,
+            "season": 2025,
+            "source": "cfbd_stats_season",
+            "pass_attempts": 378,
+            "sacks_allowed": 16
+          },
+          "strength_of_schedule": 1547.273,
+          "net_true_epa_per_play": null,
+          "offensive_line_rating": 0.1991,
+          "qb_environment_rating": 0.0213,
+          "turnover_differential": -0.3,
+          "defensive_front_rating": -0.2515,
+          "defensive_success_rate": 0.4526,
+          "offensive_success_rate": 0.432,
+          "passing_yards_per_game": 181.8,
+          "rushing_yards_per_game": 167.1,
+          "yards_allowed_per_game": 334.9,
+          "defensive_explosiveness": 1.1482,
+          "injury_total_adjustment": null,
+          "offensive_explosiveness": 1.1709,
+          "points_allowed_per_game": 20.9,
+          "defensive_true_epa_per_play": null,
+          "injury_adjusted_team_rating": null,
+          "offensive_true_epa_per_play": null
+        },
+        "rating_evidence": {
+          "week": 4,
+          "units": "points_above_average",
+          "season": 2026,
+          "source": "cfbd_fpi",
+          "rating_id": 1256,
+          "observed_at": "2026-09-22T18:45:18-05:00"
+        },
+        "evidence_windows": {
+          "last_5": {
+            "ties": 0,
+            "wins": 3,
+            "dates": [
+              "2026-09-19",
+              "2026-09-06",
+              "2025-11-30",
+              "2025-11-22",
+              "2025-11-15"
+            ],
+            "games": 5,
+            "losses": 2,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              245,
+              85,
+              1168,
+              1167,
+              1166
+            ],
+            "points_per_game": 29.6,
+            "points_allowed_per_game": 20.8
+          },
+          "last_10": {
+            "ties": 0,
+            "wins": 6,
+            "dates": [
+              "2026-09-19",
+              "2026-09-06",
+              "2025-11-30",
+              "2025-11-22",
+              "2025-11-15",
+              "2025-11-08",
+              "2025-10-25",
+              "2025-10-18",
+              "2025-10-11",
+              "2025-10-04"
+            ],
+            "games": 10,
+            "losses": 4,
+            "seasons": [
+              2026,
+              2025
+            ],
+            "game_ids": [
+              245,
+              85,
+              1168,
+              1167,
+              1166,
+              1023,
+              1165,
+              1164,
+              1163,
+              1162
+            ],
+            "points_per_game": 26.9,
+            "points_allowed_per_game": 19.8
+          },
+          "historical": {
+            "ties": 0,
+            "wins": 17,
+            "dates": [
+              "2025-11-30",
+              "2025-11-22",
+              "2025-11-15",
+              "2025-11-08",
+              "2025-10-25",
+              "2025-10-18",
+              "2025-10-11",
+              "2025-10-04",
+              "2025-09-27",
+              "2025-09-13",
+              "2025-09-05",
+              "2025-08-30",
+              "2024-11-30",
+              "2024-11-23",
+              "2024-11-16",
+              "2024-11-02",
+              "2024-10-26",
+              "2024-10-19",
+              "2024-10-12",
+              "2024-10-05",
+              "2024-09-21",
+              "2024-09-14",
+              "2024-09-07",
+              "2024-08-31",
+              "2023-11-25",
+              "2023-11-18",
+              "2023-11-11",
+              "2023-11-04",
+              "2023-10-28",
+              "2023-10-21",
+              "2023-10-07",
+              "2023-09-30",
+              "2023-09-23",
+              "2023-09-16",
+              "2023-09-09",
+              "2023-09-03"
+            ],
+            "games": 36,
+            "losses": 19,
+            "seasons": [
+              2025,
+              2024,
+              2023
+            ],
+            "game_ids": [
+              1168,
+              1167,
+              1166,
+              1023,
+              1165,
+              1164,
+              1163,
+              1162,
+              1006,
+              1161,
+              1160,
+              1159,
+              4655,
+              4654,
+              4653,
+              4652,
+              4651,
+              4650,
+              4649,
+              4648,
+              4647,
+              4646,
+              4645,
+              4644,
+              3795,
+              3794,
+              3793,
+              3792,
+              3791,
+              3790,
+              3789,
+              3788,
+              3787,
+              3786,
+              3785,
+              3784
+            ],
+            "points_per_game": 21.03,
+            "points_allowed_per_game": 23.69
+          },
+          "this_season": {
+            "ties": 0,
+            "wins": 2,
+            "dates": [
+              "2026-09-19",
+              "2026-09-06"
+            ],
+            "games": 2,
+            "losses": 0,
+            "seasons": [
+              2026
+            ],
+            "game_ids": [
+              245,
+              85
+            ],
+            "points_per_game": 37.5,
+            "points_allowed_per_game": 12.5
+          }
+        },
+        "large_spread_evidence": {
+          "pace": {
+            "status": "available_descriptive_proxy",
+            "sources": [
+              {
+                "game_id": 245,
+                "stat_id": 668582,
+                "attempts": 33,
+                "observed_at": "2026-09-19T19:54:52-05:00",
+                "opponent_team_id": 23
+              },
+              {
+                "game_id": 85,
+                "stat_id": 667328,
+                "attempts": 55,
+                "observed_at": "2026-09-19T15:10:26-05:00",
+                "opponent_team_id": 590
+              },
+              {
+                "game_id": 1168,
+                "stat_id": 652739,
+                "attempts": 65,
+                "observed_at": "2026-09-06T00:02:28-05:00",
+                "opponent_team_id": 229
+              },
+              {
+                "game_id": 1167,
+                "stat_id": 652564,
+                "attempts": 70,
+                "observed_at": "2026-09-05T23:58:23-05:00",
+                "opponent_team_id": 91
+              },
+              {
+                "game_id": 1166,
+                "stat_id": 652424,
+                "attempts": 53,
+                "observed_at": "2026-09-05T23:55:41-05:00",
+                "opponent_team_id": 86
+              },
+              {
+                "game_id": 1023,
+                "stat_id": 652275,
+                "attempts": 55,
+                "observed_at": "2026-09-05T23:52:01-05:00",
+                "opponent_team_id": 19
+              },
+              {
+                "game_id": 1165,
+                "stat_id": 652069,
+                "attempts": 59,
+                "observed_at": "2026-09-05T23:47:23-05:00",
+                "opponent_team_id": 107
+              },
+              {
+                "game_id": 1164,
+                "stat_id": 651956,
+                "attempts": 76,
+                "observed_at": "2026-09-05T23:45:20-05:00",
+                "opponent_team_id": 566
+              },
+              {
+                "game_id": 1163,
+                "stat_id": 651869,
+                "attempts": 68,
+                "observed_at": "2026-09-05T23:43:44-05:00",
+                "opponent_team_id": 140
+              },
+              {
+                "game_id": 1162,
+                "stat_id": 651720,
+                "attempts": 71,
+                "observed_at": "2026-09-05T23:41:01-05:00",
+                "opponent_team_id": 538
+              }
+            ],
+            "definition": "passing_attempts + rushing_attempts per game; not actual snap count, tempo, or seconds per play; may include overtime",
+            "sample_games": 10,
+            "plays_proxy_per_game": 60.5
+          },
+          "source": "stored_pregame_team_stats_and_regulation_linescores",
+          "window": "last_10_completed_games_current_and_previous_season_observed_before_capture",
+          "game_ids": [
+            245,
+            85,
+            1168,
+            1167,
+            1166,
+            1023,
+            1165,
+            1164,
+            1163,
+            1162
+          ],
+          "late_game": {
+            "status": "missing_frozen_evidence",
+            "sources": [],
+            "definition": "Regulation quarter 4 scoring; not garbage-time labeling or proof of backdoor cover risk",
+            "sample_games": 0,
+            "fourth_quarter_margin": null,
+            "fourth_quarter_points_allowed": null,
+            "fourth_margin_when_leading_20_plus": null,
+            "entered_fourth_leading_20_plus_games": 0
+          },
+          "captured_at": "2026-09-25T04:35:30-05:00",
+          "eligible_games": 10,
+          "opponent_adjustment": "none_raw_descriptive_samples",
+          "applied_to_prediction": false,
+          "latest_source_observed_at": "2026-09-19T19:54:52-05:00"
+        },
+        "prior_metric_evidence": {
+          "metric_id": 26,
+          "observed_at": "2026-09-19T15:32:25-05:00"
+        }
+      },
+      "current_evidence": {
+        "last_5": {
+          "games": 5,
+          "game_ids": [
+            245,
+            85,
+            1168,
+            1167,
+            1166
+          ],
+          "dates": [
+            "2026-09-19",
+            "2026-09-06",
+            "2025-11-30",
+            "2025-11-22",
+            "2025-11-15"
+          ],
+          "seasons": [
+            2026,
+            2025
+          ],
+          "wins": 3,
+          "losses": 2,
+          "ties": 0,
+          "points_per_game": 29.6,
+          "points_allowed_per_game": 20.8
+        },
+        "last_10": {
+          "games": 10,
+          "game_ids": [
+            245,
+            85,
+            1168,
+            1167,
+            1166,
+            1023,
+            1165,
+            1164,
+            1163,
+            1162
+          ],
+          "dates": [
+            "2026-09-19",
+            "2026-09-06",
+            "2025-11-30",
+            "2025-11-22",
+            "2025-11-15",
+            "2025-11-08",
+            "2025-10-25",
+            "2025-10-18",
+            "2025-10-11",
+            "2025-10-04"
+          ],
+          "seasons": [
+            2026,
+            2025
+          ],
+          "wins": 6,
+          "losses": 4,
+          "ties": 0,
+          "points_per_game": 26.9,
+          "points_allowed_per_game": 19.8
+        },
+        "this_season": {
+          "games": 2,
+          "game_ids": [
+            245,
+            85
+          ],
+          "dates": [
+            "2026-09-19",
+            "2026-09-06"
+          ],
+          "seasons": [
+            2026
+          ],
+          "wins": 2,
+          "losses": 0,
+          "ties": 0,
+          "points_per_game": 37.5,
+          "points_allowed_per_game": 12.5
+        },
+        "historical": {
+          "games": 36,
+          "game_ids": [
+            1168,
+            1167,
+            1166,
+            1023,
+            1165,
+            1164,
+            1163,
+            1162,
+            1006,
+            1161,
+            1160,
+            1159,
+            4655,
+            4654,
+            4653,
+            4652,
+            4651,
+            4650,
+            4649,
+            4648,
+            4647,
+            4646,
+            4645,
+            4644,
+            3795,
+            3794,
+            3793,
+            3792,
+            3791,
+            3790,
+            3789,
+            3788,
+            3787,
+            3786,
+            3785,
+            3784
+          ],
+          "dates": [
+            "2025-11-30",
+            "2025-11-22",
+            "2025-11-15",
+            "2025-11-08",
+            "2025-10-25",
+            "2025-10-18",
+            "2025-10-11",
+            "2025-10-04",
+            "2025-09-27",
+            "2025-09-13",
+            "2025-09-05",
+            "2025-08-30",
+            "2024-11-30",
+            "2024-11-23",
+            "2024-11-16",
+            "2024-11-02",
+            "2024-10-26",
+            "2024-10-19",
+            "2024-10-12",
+            "2024-10-05",
+            "2024-09-21",
+            "2024-09-14",
+            "2024-09-07",
+            "2024-08-31",
+            "2023-11-25",
+            "2023-11-18",
+            "2023-11-11",
+            "2023-11-04",
+            "2023-10-28",
+            "2023-10-21",
+            "2023-10-07",
+            "2023-09-30",
+            "2023-09-23",
+            "2023-09-16",
+            "2023-09-09",
+            "2023-09-03"
+          ],
+          "seasons": [
+            2025,
+            2024,
+            2023
+          ],
+          "wins": 17,
+          "losses": 19,
+          "ties": 0,
+          "points_per_game": 21.03,
+          "points_allowed_per_game": 23.69
+        }
+      },
+      "games": [
+        {
+          "id": 85,
+          "date": "2026-09-06",
+          "home": "Northwestern",
+          "away": "South Dakota State",
+          "score": [
+            34,
+            18
+          ],
+          "team_stat_rows": 2,
+          "player_stat_rows": 22,
+          "play_rows": 203
+        },
+        {
+          "id": 245,
+          "date": "2026-09-19",
+          "home": "Northwestern",
+          "away": "Colorado",
+          "score": [
+            41,
+            7
+          ],
+          "team_stat_rows": 2,
+          "player_stat_rows": 56,
+          "play_rows": 79
+        }
+      ]
+    }
+  }
+}

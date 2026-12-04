@@ -1,3 +1,4 @@
+import { defaultSportSeason } from '@/lib/sportSeason';
 import {
     computed,
     ref,
@@ -21,6 +22,7 @@ export function usePlayerStats(props: PlayerStatsProps) {
     const loading = ref(true);
     const error = ref<string | null>(null);
     const searchQuery = ref('');
+    const selectedTeam = ref('');
     const selectedSeasonType = ref(props.config.defaultSeasonType ?? '');
     const sortBy = ref('points_per_game');
     const sortDesc = ref(true);
@@ -31,6 +33,8 @@ export function usePlayerStats(props: PlayerStatsProps) {
     const visibleLimit = ref(100);
     const api = useApiV2Client();
     let disposed = false;
+    let initialization = 0;
+    let displayedScope: string | null = null;
     let leaderboardAbortController: AbortController | null = null;
     let seasonsAbortController: AbortController | null = null;
 
@@ -55,12 +59,10 @@ export function usePlayerStats(props: PlayerStatsProps) {
             : [];
 
         if (!selectedSeason.value && availableSeasons.value.length > 0) {
-            const currentYear = new Date().getFullYear();
-            const preferredSeason = availableSeasons.value.includes(currentYear)
-                ? currentYear
-                : Math.max(...availableSeasons.value);
-
-            selectedSeason.value = String(preferredSeason);
+            selectedSeason.value = defaultSportSeason(
+                props.config.sport,
+                availableSeasons.value,
+            );
         }
     };
 
@@ -115,9 +117,37 @@ export function usePlayerStats(props: PlayerStatsProps) {
         return options;
     });
 
+    const teamOptions = computed(() => {
+        const teams = new Map<number, { label: string; search: string }>();
+        for (const entry of players.value) {
+            const team = entry.player?.team;
+            if (team) {
+                teams.set(team.id, {
+                    label: team.display_name || team.name || team.abbreviation,
+                    search: [team.display_name, team.name, team.abbreviation]
+                        .filter(Boolean)
+                        .join(' '),
+                });
+            }
+        }
+        return [...teams]
+            .map(([id, team]) => ({ value: String(id), ...team }))
+            .sort((a, b) => a.label.localeCompare(b.label));
+    });
+
+    const selectedTeamLabel = computed(
+        () =>
+            teamOptions.value.find((team) => team.value === selectedTeam.value)
+                ?.label,
+    );
+
     const filteredPlayers = computed(() => {
         const eligiblePlayers = players.value.filter(
-            (player) => player.games_played >= activeMinGames.value,
+            (player) =>
+                player.games_played >= activeMinGames.value &&
+                (!props.config.showTeamFilter ||
+                    !selectedTeam.value ||
+                    String(player.player?.team?.id) === selectedTeam.value),
         );
         const categoryFilteredPlayers = activeCategory.value?.match
             ? eligiblePlayers.filter(
@@ -133,16 +163,25 @@ export function usePlayerStats(props: PlayerStatsProps) {
         return categoryFilteredPlayers.filter(
             (p) =>
                 p.player?.full_name?.toLowerCase().includes(query) ||
-                p.player?.team?.display_name?.toLowerCase().includes(query) ||
-                p.player?.team?.abbreviation?.toLowerCase().includes(query),
+                (!props.config.showTeamFilter &&
+                    (p.player?.team?.display_name
+                        ?.toLowerCase()
+                        .includes(query) ||
+                        p.player?.team?.abbreviation
+                            ?.toLowerCase()
+                            .includes(query))),
         );
     });
 
     const sortedPlayers = computed(() => {
         const sorted = [...filteredPlayers.value];
         sorted.sort((a, b) => {
-            const aVal = a[sortBy.value as NumericLeaderboardKey] ?? 0;
-            const bVal = b[sortBy.value as NumericLeaderboardKey] ?? 0;
+            const aVal = a[sortBy.value as NumericLeaderboardKey];
+            const bVal = b[sortBy.value as NumericLeaderboardKey];
+            const aKnown = typeof aVal === 'number' && Number.isFinite(aVal);
+            const bKnown = typeof bVal === 'number' && Number.isFinite(bVal);
+            if (!aKnown) return bKnown ? 1 : 0;
+            if (!bKnown) return -1;
             return sortDesc.value ? bVal - aVal : aVal - bVal;
         });
         return sorted;
@@ -154,6 +193,12 @@ export function usePlayerStats(props: PlayerStatsProps) {
 
     const fetchPlayers = async () => {
         if (disposed) return;
+        if (!seasonReady.value) return initialize();
+        if (!selectedSeason.value) {
+            players.value = [];
+            loading.value = false;
+            return;
+        }
         leaderboardAbortController?.abort();
         const controller = new AbortController();
         leaderboardAbortController = controller;
@@ -171,6 +216,9 @@ export function usePlayerStats(props: PlayerStatsProps) {
                 query.season_type = selectedSeasonType.value;
             }
 
+            const scope = JSON.stringify([props.config.sport, query]);
+            if (scope !== displayedScope) players.value = [];
+            displayedScope = scope;
             const response = await api.leaderboards.players(
                 props.config.sport,
                 {
@@ -243,16 +291,26 @@ export function usePlayerStats(props: PlayerStatsProps) {
             selectedCategory.value = categoryOptions.value[0]?.key ?? 'all';
         }
 
-        fetchAvailableSeasons()
-            .catch(() => {
-                if (!disposed) availableSeasons.value = [];
-            })
-            .then(() => {
-                if (disposed) return;
-                seasonReady.value = true;
-                fetchPlayers();
-            });
+        void initialize();
     });
+
+    async function initialize(): Promise<void> {
+        const generation = ++initialization;
+        loading.value = true;
+        error.value = null;
+        try {
+            await fetchAvailableSeasons();
+            if (disposed || generation !== initialization) return;
+            seasonReady.value = true;
+            await fetchPlayers();
+        } catch {
+            if (disposed || generation !== initialization) return;
+            players.value = [];
+            error.value =
+                'Available seasons could not be loaded. Retry to load player stats.';
+            loading.value = false;
+        }
+    }
 
     watch(selectedSeason, () => {
         if (!seasonReady.value) return;
@@ -273,7 +331,16 @@ export function usePlayerStats(props: PlayerStatsProps) {
         }
     });
 
-    watch([searchQuery, sortBy, sortDesc, activeCategory], () => {
+    watch(teamOptions, (teams) => {
+        if (
+            selectedTeam.value &&
+            !teams.some((team) => team.value === selectedTeam.value)
+        ) {
+            selectedTeam.value = '';
+        }
+    });
+
+    watch([searchQuery, selectedTeam, sortBy, sortDesc, activeCategory], () => {
         visibleLimit.value = 100;
     });
 
@@ -290,6 +357,9 @@ export function usePlayerStats(props: PlayerStatsProps) {
         loading,
         error,
         searchQuery,
+        selectedTeam,
+        teamOptions,
+        selectedTeamLabel,
         selectedSeasonType,
         sortBy,
         sortDesc,

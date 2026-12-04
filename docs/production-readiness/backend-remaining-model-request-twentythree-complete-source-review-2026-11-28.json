@@ -1,0 +1,177 @@
+{
+  "status": "reviewed",
+  "review_depth": "complete_file_source_review",
+  "files": 23,
+  "lines": 1471,
+  "selection": "Remaining Models/HttpRequests/Policies exact-current gaps from T0200 inventory and fresh explicit full-file receipts; this selected category had23 remaining, not40. Prior targeted semantic reviews may overlap.",
+  "execution": "Source reads/hash checks only, no PHP/Node/DB/native/provider runtime or app edits.",
+  "limits": [
+    "No new runtime defect established. Model carriers/accessor scopes are not substitutes for current-owner/source admission.",
+    "No transitive review credit for shared parent traits/services; method/event-level guards not a universal bulk/foreignconnection certificate.",
+    "Admin request authorize true not independently a vulnerability; API inspector owning route explicitly v2.auth+admin, web admin group auth+admin.",
+    "Archive accessors may perform object IO; no end-to-end bounded IO or production compatibility certification from source-only read."
+  ],
+  "files_reviewed": [
+    {
+      "path": "app/Models/NFL/ResearchSource.php",
+      "sha256": "9f629ac3f0bd550305396f77b1dba60c8edbf332cc9bf613897de25917a5e841",
+      "lines": 17,
+      "coverage_status": "reviewed_targeted",
+      "semantic_notes": "NFL research source metadata table and immutable clock casts; guarded id only, no model-level provenance/transport authority."
+    },
+    {
+      "path": "app/Http/Requests/Admin/NflExperimentalRatingRequest.php",
+      "sha256": "16bcbf2caad34b416dc301ee6dc393ae1d09edc1bce55dbfe1c6d470fbf346ed",
+      "lines": 18,
+      "coverage_status": "reviewed_targeted",
+      "semantic_notes": "Experimental NFL rating request requires admin user and bounded optional season; no calibration or production activation admission."
+    },
+    {
+      "path": "app/Models/MLB/PlayerProp.php",
+      "sha256": "ecc352395e294d3d04f43d11cb6863cc0e70fb9622a00e7ca545e1e6d2b1c178",
+      "lines": 21,
+      "coverage_status": "reviewed_targeted",
+      "semantic_notes": "MLB prop model delegates shared prop fields/casts and binds same-sport Game/Player foreign keys; shared parent not rereviewed here."
+    },
+    {
+      "path": "app/Models/NBA/PlayerProp.php",
+      "sha256": "b3ee6395d68414eaff1ea545e75e18f36d08ba08a14ea059e135685bb0fe9961",
+      "lines": 21,
+      "coverage_status": "reviewed_targeted",
+      "semantic_notes": "NBA prop model binds NBA table/Game/Player; inherited prop validation is separate from this complete small-file read."
+    },
+    {
+      "path": "app/Models/WNBA/PlayerProp.php",
+      "sha256": "bb77bda0de2dfffc1dd7255a085edbe619e31663f7448268e41ee7e15b182b17",
+      "lines": 21,
+      "coverage_status": "reviewed_targeted",
+      "semantic_notes": "WNBA prop model binds WNBA table/Game/Player; no added scientific or provider policy."
+    },
+    {
+      "path": "app/Models/MlbGameReconciliationRecord.php",
+      "sha256": "d1911c3e49376ee2a0571ebdef42d5006c7cdb342a67752502f9526c1556e9a7",
+      "lines": 22,
+      "coverage_status": "reviewed_targeted",
+      "semantic_notes": "Reconciliation record casts before/after/evidence arrays and relates MLB game; mutable audit carrier, not standalone provenance authority."
+    },
+    {
+      "path": "app/Http/Requests/Admin/NflModelMonitoringInvokeRequest.php",
+      "sha256": "ab35a1e4d017f04b680bc8cb5c5ec1b3f66bd931c428069d2e366e845a44709f",
+      "lines": 22,
+      "coverage_status": "reviewed_targeted",
+      "semantic_notes": "Invoke request bounds optional monitoring season/model/week; authorize true relies on owning route/controller authorization, not self-contained admin protection."
+    },
+    {
+      "path": "app/Models/NFL/ResearchDocument.php",
+      "sha256": "dc3159a430db35afb4235f19d72e578dedbf962052e292e979af8dfb335ff64e",
+      "lines": 25,
+      "coverage_status": "reviewed_targeted",
+      "semantic_notes": "NFL research document disables framework timestamps and separately casts published/observed instants; source relation explicit."
+    },
+    {
+      "path": "app/Models/WebPushSubscription.php",
+      "sha256": "f21b7cc29ba235e2de30b6a82d6a1a064b20896e349bb11fcac832ffbdc113cb",
+      "lines": 38,
+      "coverage_status": "reviewed_targeted",
+      "semantic_notes": "Push subscription fillable owner/endpoint/keys and active=unexpired-null scope; save cancellation/account switch behavior belongs service, not model guard."
+    },
+    {
+      "path": "app/Models/DeveloperWebhookOutboxEvent.php",
+      "sha256": "b1cf8c4c94bf46eea1c9ae1968a50607dd7bf8aa5624318c920da56c287d4941",
+      "lines": 53,
+      "coverage_status": "reviewed_targeted",
+      "semantic_notes": "Developer webhook outbox payload/hash and occurred/dispatched timestamps; relations only, no sender/delivery guarantee from this model."
+    },
+    {
+      "path": "app/Models/GroupJoinLink.php",
+      "sha256": "73a2d2d92628c76026defe2f6ef16c41ff099283db6316dc8c8d81b53d316cbe",
+      "lines": 54,
+      "coverage_status": "reviewed_targeted",
+      "semantic_notes": "Join link creates opaque UUID when absent, active means not revoked and strictly future/null expiry; instance state is not locking/current admission."
+    },
+    {
+      "path": "app/Models/GroupInvitation.php",
+      "sha256": "fc69b7fa6e93b49887dcabc6ec31cb1e2bc06a659ae9a7f7147ae513c539ab63",
+      "lines": 61,
+      "coverage_status": "reviewed_targeted",
+      "semantic_notes": "Invitation creates UUID, pending excludes accepted/equality-expired; group/inviter/acceptor relations; actual current locking acceptance elsewhere."
+    },
+    {
+      "path": "app/Models/NFL/ResearchRevision.php",
+      "sha256": "f4c82c78119ab8638b16c8ed01f8eb7447823213f8d66ce43fda115c5fe457dd",
+      "lines": 61,
+      "coverage_status": "requires_recheck_hash_mismatch",
+      "semantic_notes": "NFL research min/max id projection avoids sorting body; archive JSONnull sentinel dereferences payload for brief/evidence; accessor may perform object IO."
+    },
+    {
+      "path": "app/Models/DeveloperWebhookDelivery.php",
+      "sha256": "15488bab2d5855f73c5135057388a08622a9c2a1edcb1695330c873787592bd2",
+      "lines": 65,
+      "coverage_status": "reviewed_targeted",
+      "semantic_notes": "Developer delivery ready scope admits pending/retry due and unlocked; local status/timing carrier, not a bound worker or external delivery proof."
+    },
+    {
+      "path": "app/Models/ModelTrainingAttempt.php",
+      "sha256": "31a7608e79c207dc52827e18e05a8d864d0f8c2eb5ad00f3bd3294abe08b8e2e",
+      "lines": 66,
+      "coverage_status": "requires_recheck_hash_mismatch",
+      "semantic_notes": "Training attempt instance save locks cycle then current attempt, checks original immutable lease fields and running\u2192terminal vocabulary; delete/numeric refuse, bulk and connection lifecycle outside narrow method scope."
+    },
+    {
+      "path": "app/Models/MLB/PlayerStat.php",
+      "sha256": "91025c206d8d38ce5274addf56baf1237fc84c9027e6a91bd2b11453e83cb157",
+      "lines": 73,
+      "coverage_status": "reviewed_targeted",
+      "semantic_notes": "MLB player stat exposes batting/pitching/fielding raw observed fields and game/team/player relations; no replacement admission or null-to-zero inference at model layer."
+    },
+    {
+      "path": "app/Models/ShadowModelOutput.php",
+      "sha256": "eaaf8117750b30908b896f63cb174bf7480db7fac1e289fbe43600867c184e06",
+      "lines": 77,
+      "coverage_status": "requires_recheck_hash_mismatch",
+      "semantic_notes": "Shadow outputs float fields and evidence_trial ordinary update/delete event guard; does not by itself establish universal quiet/bulk immutability, finite output checks belong admitted writers."
+    },
+    {
+      "path": "app/Models/NFL/PlayerStat.php",
+      "sha256": "9c6bf8ee06948211f6606a0dc74438db07abec506372bd4667539d0d82f68fdc",
+      "lines": 85,
+      "coverage_status": "reviewed_targeted",
+      "semantic_notes": "NFL player stats preserve category columns including sacks/returns/defense; no implicit observed-zero conversion in this file."
+    },
+    {
+      "path": "app/Models/NflSignalObservation.php",
+      "sha256": "00313e764783ca0fcf16c81ecae41bd27a2a0497182eef27cc0a3a197ceb0365",
+      "lines": 100,
+      "coverage_status": "requires_recheck_hash_mismatch",
+      "semantic_notes": "NFL signal observation uses persisted-mutation guard and no updated_at; hashes/IDs/clock fields cast/relate, pregame scope filters flag but is not provenance admission."
+    },
+    {
+      "path": "app/Models/WCBB/Game.php",
+      "sha256": "e5b52394f578f71ae37cbe3326dd429454f6fa71caec277fd2ed95a03af5b82d",
+      "lines": 105,
+      "coverage_status": "requires_recheck_hash_mismatch",
+      "semantic_notes": "WCBB Game owns Event/team/play/stat/prediction relations and neutral boolean; duplicate identical neutral fillable/cast entries harmless redundancy, no new behavior change proposed."
+    },
+    {
+      "path": "app/Http/Requests/Api/V2/Admin/PayloadInspectorRequest.php",
+      "sha256": "a15862fe58a4561cc6c6a9a3bcb0a206d9ee255d4785b2e4dfa752b8f268fb8d",
+      "lines": 107,
+      "coverage_status": "excerpt_only",
+      "semantic_notes": "Payload inspector restricts profiles/sports, normalizes booleans and preserves invalid mixed shapes for validation; API route is inside v2.auth+admin group."
+    },
+    {
+      "path": "app/Models/PredictionFeatureSnapshot.php",
+      "sha256": "67f9f0fec249c5c8ecc4503f8c0b6a6b5fd98e4a07fcd7bb052eb5136e1f89d9",
+      "lines": 171,
+      "coverage_status": "requires_recheck_hash_mismatch",
+      "semantic_notes": "Feature snapshot eager hidden metadata relation, archive marker/cache/release and metadata reference resolution; NFL blend event guard plus core trait, object IO and method-level boundaries explicit."
+    },
+    {
+      "path": "app/Models/NBA/Game.php",
+      "sha256": "8822952e985dca5713d60a5d9b6d34167d5714e6ac8acd3dcc33da63048c6ce9",
+      "lines": 188,
+      "coverage_status": "requires_recheck_hash_mismatch",
+      "semantic_notes": "NBA Game postseason placeholder scope excludes same-pair scheduled games after four earlier final wins using correlated SQL; configured phase aliases retained, table parameter internal caller trust; duplicate same neutral entries benign."
+    }
+  ]
+}

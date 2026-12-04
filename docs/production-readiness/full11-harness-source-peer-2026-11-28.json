@@ -1,0 +1,19 @@
+{
+  "status": "ACCEPTED_SOURCE_TEMPLATES_NO_CAPTURE_OR_EXECUTION",
+  "script_hashes": {
+    "capture": "0632b189943dd368b5655a5d21b7d4a35d51228f797ed0ab22cf021a9d09d1d7",
+    "runner": "f7a95a5d7c6e2fd0c13aac96b42b2f998cb3baef3b9ed648e656a938d8f90d29",
+    "gate": "66a1da2da72cb09c859f03d3fa759cc502486e16521af0c4d085dbdf958c2915"
+  },
+  "expected_identity_packet_sha256": "0a39443ef788e1dacce4fd84d9ce1996455348d27d886cdb745a3d9644c34532",
+  "whole_source_review": "Whole capturev3/runnerv2/gatev2 read. Capture/rootanchoredfilter and96index384migrationpreconditions, exact source/vendor/assets/env beforecopyafter barriers, syntheticenv only; inherited retainednumericfixture/runtime stability and four1536M+one128M lanes unchanged.",
+  "catalog_contract": "10101prior preserved, exactly46 additions:23NFL+6meter+17WebPush,0 removals/migrations,4isolated unchanged. NFL23 derived independently from native31 minus previousfull;WebPush17 exactnativecatalog;meter6 portable prefix correspondence retained from earlier whole test/source peer. Actualfull discovery independently must match beforeexecution.",
+  "gate": "Two capturedroot/manifest placeholders intentionally unbound. Raw5exit+strict0/7stability/exactdisjoint5catalogs+sealedplan and independentstrict required; collector exit not acceptance.",
+  "frontend_runner_peer": "ops-probable-starter-frontend-v2-runner-source-peer-20261128.json",
+  "limits": [
+    "No capture/test/build/native/scriptreference execution.",
+    "Inherited binary/PATH/runtime hash scope only, no new targetbinary/fleet/production certificate.",
+    "Ownedchildleader cleanup scope explicit; survivingdescendantsnotcertified.",
+    "Capture currentlyrequires96index82ac; any furtheradoptionrequires explicitnewsourceepoch/pins, no silentlyretuned gate."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-27T16:43:09.829945+00:00",
+  "verdict": "Accepted native/config delta with independent Backend portable source peer",
+  "portable_peer": "/private/tmp/backend-cfb-cutover-corrected-source-peer-2026-11-27.json",
+  "portable_peer_sha256": "e5faad5a612b04016ed8255822876bb0e0e0e835c954dccc2ac24abde9f36903",
+  "manifest": "/private/tmp/cfb-readiness-native-5fw1_d1l/final-overlay/manifest.json",
+  "manifest_sha256": "99eadc0e8d073f7364fa1005eb6e22bb9909664ef5f88e3dc79c3c463489fcbc",
+  "native_proof": "/private/tmp/cfb-readiness-native-5fw1_d1l/native-proof.json",
+  "native_proof_sha256": "ec6c3228e77ced573d49640e33ff6351efe90ebef6173aae44ad29a4c082d599",
+  "read_scope": "Native report/all6evidencehashes, unchanged corrected2postimages and one-lineXMLdiff/uniqueactualtarget; source2independentpeer includes actualsynchronizer timezone correction",
+  "proof": "Corrected portable8/19 and independently scoped after-onlynative8/19 at128M, actual9.71Pest9.84wrapper382/269; no before-native claim, no rerun forXMLregistration",
+  "limits": "No fullcurrentappnative/snapshotlocking/fleet/wholeallocator/science/production certificate. Oldincorrectdraft7/16 and its actualnewtimezone1failure retained."
+}

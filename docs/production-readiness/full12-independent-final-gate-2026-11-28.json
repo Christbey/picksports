@@ -1,0 +1,26 @@
+{
+  "independent_current_verifier_exit": 0,
+  "independent_current_verifier_output": "PHP CI verified: 10211 tests, 65425 assertions, 5 shards; no missing, duplicate, skipped or failed tests.\n",
+  "accepted": true,
+  "failures": [],
+  "observed_at_utc": "2026-11-28T04:56:48.212428+00:00",
+  "root": "/private/tmp/picksports-merged-full-4s822krz",
+  "source_manifest_sha256": "aac606ab8cd7364597ab6dcfac543c243a59932e37e6968ee9b8f20671ada836",
+  "outcome_receipt_sha256": "1cfb1742bc6c9010d3f79f6618c711e62e166f6e758037c08eef2591e5c8f8e5",
+  "gate_script_sha256": "651145732769a38d5b892e5d2a51cc9315a94b395cb7faa1e8e9df64babeecea",
+  "tests_discovered": 10211,
+  "planned_counts": [
+    2277,
+    2551,
+    2382,
+    2997,
+    4
+  ],
+  "strict_verifier_output": "PHP CI verified: 10211 tests, 65425 assertions, 5 shards; no missing, duplicate, skipped or failed tests.\n",
+  "qualifications": [
+    "Local five-lane PHP/SQLite integration only; no production, hosted CI, every-file review or release certification.",
+    "Outcome collector Python exit alone is not acceptance; this gate requires raw shard/strict-verifier success and exact stability evidence.",
+    "Exact accepted source scope is fixed by twelfth capture; all unadopted sibling prototypes remain excluded. Completed tenth-full success is preserved separately, not relabeled by this run. Source filter additions preserve legitimate storage helpers and retained historical audit outputs, without implying frontend/Python execution.",
+    "The collector bounds owned child groups while their leaders are alive; absence of all surviving descendants after leader exit is not independently certified."
+  ]
+}

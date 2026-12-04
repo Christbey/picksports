@@ -1,0 +1,78 @@
+{
+  "results": [
+    {
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 2.15,
+      "summary": "13 passed (52 assertions)",
+      "memory_limit": "128M",
+      "command": [
+        "bash",
+        "scripts/php85.sh",
+        "-d",
+        "memory_limit=128M",
+        "vendor/bin/pest",
+        "tests/Feature/CFB/CfbSignalArtifactRecoveryTest.php",
+        "--display-skipped",
+        "--compact"
+      ],
+      "source_unchanged": true,
+      "environment_allowlist": true,
+      "scope": "Fresh caller-memory controls with mocked trainer",
+      "parent_manifest_sha256": "4fcd2b503a8b3f6f01d8e5328f8ecf429c9d29c0139ec52be39e23c446417bdc",
+      "log_sha256": "ae5ca975f80f56c84141ee1fcd7d34c0fa47963ac67bf77a70172abfa766834e"
+    },
+    {
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 5.02,
+      "summary": "2 passed (20 assertions)",
+      "memory_limit": "128M",
+      "command": [
+        "bash",
+        "scripts/php85.sh",
+        "-d",
+        "memory_limit=128M",
+        "vendor/bin/pest",
+        "tests/Feature/NFL/NflNumericBundleTest.php",
+        "--filter",
+        "extracts.*numeric.*inner|registers.*numeric.*archive",
+        "--display-skipped",
+        "--compact"
+      ],
+      "source_unchanged": true,
+      "environment_allowlist": true,
+      "scope": "Actual Python/native numerical imports and inference using retained synthetic fitted models; no new model fit or production/provider work",
+      "parent_manifest_sha256": "4fcd2b503a8b3f6f01d8e5328f8ecf429c9d29c0139ec52be39e23c446417bdc",
+      "log_sha256": "ddc5acf2a0f5d004d78d9bde1f1cebde103e7fd5cc4c1ef42c7301b03003caa6"
+    }
+  ],
+  "source_unchanged": true,
+  "python_distributions": 33,
+  "python_hashed_files": 9683,
+  "python_dependencies_unchanged": true,
+  "dependency_receipt_sha256": "4a1ff3f1b841e1a32d1d484e8a30e568c5dc7ce70e88fcca367195772d87664f",
+  "synthetic_fixture_hashes": {
+    "manifest.json": "98415d6698e16ae8dc16b7867b1bf6f859c997e066800d22eb2c81038296c0c0",
+    "dataset": "a184df3de7bc6a76971321cbf731353b0f9305b6097146a11c56f1eef81ffabe",
+    "calibrators/logistic_regression_isotonic.json": "aec8ff5ede50b57d473d431d7eb052d023ebecbf65ae62a5ad7b3d43de94ddab",
+    "calibrators/logistic_regression_platt.json": "f448f0321d0aaa07546801f46cf52e8848eb67e5462d839494ca3199c2c47527",
+    "calibrators/xgboost_isotonic.json": "5c3dcf12d1ccde87bc76b876ceaa9226e1a09abf489f965fcac490dac4df75c0",
+    "calibrators/xgboost_platt.json": "7487fef54e2bb58950b3f6fc45109066675a4e68aa59c9451d245952356f4506",
+    "evaluation.json": "59447a1986326b626969f2703abad3cb848d5228ea478fcbc70177213777be4b",
+    "explanations/global_shap_importance.json": "ae5fa392ceddf84af3e9c955d66f67ad62e08ccd429dfa0485260ab7f149ab5c",
+    "explanations/shap_values.parquet": "9a7a401234e4cb38fba3e2ba8acac7b8b83e6c4437343ba84075be363e829576",
+    "explanations/xgboost_feature_importance.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "feature_schema.json": "553bec78d4959345e3a192938333079eeb60b96cf1d10251de646f735c73e05b",
+    "models/logistic_classifier.json": "f324b44af82e5c107e9c18f20d268afe4a7c4d6f3c4a8a678d5f0d8368e91e77",
+    "models/xgboost_classifier.json": "40e4f17d6b6feb9d9e564c0dcb2999518e87ceb54253b3a4df4d266f80bc202b",
+    "models/xgboost_home_margin.json": "ff54fb2a697c598a664ca5482586da598282f6836ad8f33d83e1adac4288a76e",
+    "models/xgboost_total_points.json": "ea4b1663bd3b017ed7d9edd636e16535f22206653b67e82d495f39de1fd442b9",
+    "prediction_example.json": "226ed00753c04cdc721b4459e67b17e5b4478eff5fe79c9c7757d649aed2513b",
+    "preprocessor.json": "a28b49b17b9f63f4376995fe3f9b3c753b0855cf295df4566cdcd9122c526c40",
+    "tuning/optuna_provenance.json": "146641c53941fc272d2d02c75cc6d09c132728edf3d9333271802aacb34e9164"
+  },
+  "synthetic_fixture_unchanged": true,
+  "no_new_fit": true,
+  "production_accessed": false
+}

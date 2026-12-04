@@ -1,0 +1,2 @@
+path,sha256,status,review_depth,scope
+ml/nfl/src/picksports_nfl_ml/numeric_artifacts.py,c494cbd8633c0bce5800e502120b3cb23f1989cfcb20fe0a0f7219fa3fd863a9,reviewed,complete_preimage_plus_exact_reviewed_one_byte_EOF_delta,Exactly one redundant LF removed at EOF in private candidate and durable clean source only. AST including positions and compiled marshalled code identical on pinned CPython3.12.14; no module execution or numeric/model/policy/config/dependency change. Shared application source and frozen qualification epochs remain unchanged.

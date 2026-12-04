@@ -1,0 +1,11 @@
+{
+  "exit_code": 1,
+  "seconds": 2.11,
+  "source_hashes": {
+    "app/Services/ML/LocalTrainingExecutor.php": "4290642ef12e1230811adc3cb446466172c524534a732be53a2e8b904ebed6d7",
+    "tests/Feature/ML/LocalTrainingProcessBoundaryTest.php": "87f9435a025e316e8e14ce235a356437b562bd80ec00ba4d92f25a7722c03e03"
+  },
+  "source_unchanged": true,
+  "scope": "Synthetic actual PHP child substituted for training executable; no model fit, Python/model imports, provider, or production",
+  "memory_limit": "128M"
+}

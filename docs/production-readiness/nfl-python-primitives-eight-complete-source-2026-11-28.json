@@ -1,0 +1,7 @@
+{
+  "files": 8,
+  "lines": 413,
+  "runtime_execution": false,
+  "scope": "Wholefilesourceonly, no Pythonimports/training/calibration/inference/SHAP/modelapproval orsciencevalidation",
+  "queued": "Trace calibratorfallback policy and actualvalidated callinputs after fullcheckpoint; no unprovenbehaviorfix or activation"
+}

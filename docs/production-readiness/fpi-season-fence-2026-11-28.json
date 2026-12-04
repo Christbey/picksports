@@ -1,0 +1,47 @@
+{
+  "status": "REVIEW_READY not adopted/no production activation",
+  "scope": "Dedicated CFBD FPI season adapter; actual producer/CLI fake HTTP only; no model math/default/approval changes",
+  "runtime_manifest_sha256": "91de2d5954c19ac84586679f0076446ac0dace50a0730509a4492aae01de268e",
+  "portable": {
+    "tests": 89,
+    "assertions": 420,
+    "memory": "128M",
+    "pest_seconds": 116.71,
+    "wrapper_seconds": 116.816484958,
+    "all17_source_hashes_unchanged": true,
+    "original_moved_cases": 15,
+    "new_default_cases": 74
+  },
+  "native": {
+    "tests": 6,
+    "assertions": 101,
+    "memory": "128M",
+    "pest_seconds": 65.67,
+    "wrapper_seconds": 65.75,
+    "scope": "AFTER-ONLY protocol schedules; v4 earlier runtime compatibility failure preserved, not a six-independent-defect native-before claim",
+    "source_files": 6805,
+    "vendor_files": 15859,
+    "assets": 206,
+    "migration_rows": 383,
+    "tables": 271,
+    "all_stability_and_cleanup_verified": true,
+    "grants_added": 0,
+    "instruments_changed": false,
+    "latest_combined_candidate_claim": false
+  },
+  "intentional_cost_incompatibility": "Two explicit validnonempty complete-coverage refusals: original1HTTP/current2. Safe refusal keeps failed projections unaccepted; no automatic retry. Diagnose mapping/coverage and quota/account budget before explicit retry. Applied nonempty and truthful empty cache1h/originalTTL preserved.",
+  "cost_proof_scope": "Separate original/current fork real CLI/Http fake, not a new runtime fix or added default test; original1/7, currentlegacyexpectation1fail7, declaredpolicy1/9.",
+  "original_test_movement": "15 expanded XML identities, 11 title declarations; earlier count11 mistake and dated14 docs preserved with errata. No original identity removed.",
+  "native_v4_failure": "All6 failed44 assertions because common missing cfb_teams.location projection; downstream expectations did not establish6 independent flaws. SQLite phantom identifier regressions4fail12 +schema1fail2 proved and v5 only real-column whitelist correction.",
+  "limits": [
+    "No production activation/provider requests/DDL/row changes/model fits or approval changes.",
+    "New activation/drain/target/account/size review is mandatory availability prerequisite; no automatic unsafe fallback.",
+    "Conservative budgets require observed production/provider compatibility; earlier scalar counts alone insufficient.",
+    "Method-level current ownership/SQL atomicity, not arbitrary PHP callbacks/foreignConnection side effects/native TXID/privileged SQL tamper immunity.",
+    "Synchronous independent-PDO1205 schedules and only mapping retry shown; no fleet/deadlockfree/affiliation-new-key gap guarantee.",
+    "Fresh disposable383/271 schema proof only, not populated production upgrade/onlineDDL/PITR/TLS/defaultPDO certification.",
+    "Native COW derived frozen9 with206assets, not latest accepted UI380/wholecandidate verdict.",
+    "Framework cache backend/deserializer trusted; logical own-body bounds, no hard RSS/wall-clock/global-cache-memory guarantee.",
+    "Expired pending attempts may remain audit rows and do not become cache origins or block new sequences."
+  ]
+}

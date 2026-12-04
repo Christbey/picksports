@@ -1,0 +1,2 @@
+path,sha256,status,review_depth,lines,notes
+ml/nfl/tests/conftest.py,d309e571a1feb8230a4daca47be9e8d1199c5c730d60ccb86e217647b2075dbf,reviewed,complete_file_source_review,105,"Entire105line deterministic synthetic schema/CSV fixtures; fixed7seasons16weeks, pregame4hsourcecutoffandbinary/margin labels, fitsettings8estimators/tuningoff/SHAPoff. Sourcefixtureisnot productiondata/science/generalization evidence. No fixture or tests executed."

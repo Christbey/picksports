@@ -1,0 +1,59 @@
+{
+  "snapshot_root": "/private/tmp/picksports-play-native-dc8d4cm3",
+  "started_at_utc": "2026-11-26T12:11:16.630856+00:00",
+  "source_files": 5714,
+  "dependency_files": 15860,
+  "source_manifest_sha256": "1355a4c6704b7a5134f91c5a7c104562f6e5dedaf22529443f89e612795c0ca0",
+  "production_accessed": false,
+  "environment_allowlist": true,
+  "memory_limit": "128M",
+  "chunks": [
+    {
+      "name": "play-lock-and-opaque-id",
+      "path": "tests/Integration/MySql/PlayIdentityConcurrencyTest.php",
+      "exit_code": 0,
+      "seconds": 29.82,
+      "summary": "3 passed (30 assertions)",
+      "log_sha256": "bf4fca5cb274919ace0e814869a858c402515acd15dc39e58fad6a6a82f85597"
+    }
+  ],
+  "identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "identity_after": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "migration_rows": 379,
+  "tables": 269,
+  "shutdown_identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "server_stopped": true,
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "source_unchanged": true,
+  "dependencies_unchanged_except_declared_generated_cache": true,
+  "synthetic_environment_unchanged": true,
+  "completed_at_utc": "2026-11-26T12:11:49.131448+00:00"
+}

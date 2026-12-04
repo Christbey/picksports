@@ -1,0 +1,9 @@
+{
+  "reason": "Rejected: hyperparameters were selected from only five evaluable final-score validation games because missing deep-overtime states excluded almost all of the earlier selection period. No promotion or production artifact registration.",
+  "artifact": "model-v2.json",
+  "calibration_status": "fitted_on_separate_calibration_weeks",
+  "holdout_games": 319,
+  "holdout_excluded": {
+    "Opponent has no connected observed history": 337
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "Source-owned targeted interoperability planning only, not full-file review for every listed dependency",
+  "executed": false,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "source_hashes": {
+    "tests/Feature/NFL/NflNumericBundleTest.php": "39c0abfb7b5ea366c80208fc81b5903e2a8f76fd648cbd91d8f6a2c48b452c55",
+    "tests/Integration/SQLite/MlbTabularModelIntegrationTest.php": "0e0a3847fca53268c77c9f3ebef818c902045c07c5acdb3ac9151d5fa4d602ba",
+    "tests/Support/SyntheticMlbTabularBundleFixture.php": "c8c55626fac6f38fc41bf2d7c22f447a93998a5b721c34d0f828171c74f08f55",
+    "tests/Support/ObservedMlbDatasetFixture.php": "e63a81992ce0fa9a56a715fbae859debd168d891f1b7b30b74edc6b50b6e9cf5",
+    "app/Services/MLB/MlbTabularModelInferenceService.php": "15a051ec9cd1a8cd6f40894e3880ebd359bedd34b1ebafdb30b046d275c075e2",
+    "app/Services/MLB/MlbTabularModelRunRegistrar.php": "7f535f638d12a05c4748adeab37bc002e393d3bf8a2bd21f7ac634582b8e6307",
+    "app/Services/MLB/MlbTabularDatasetAdmission.php": "fe33978a26c0dbdb57dc96cec32ae8dad3d9d9bbc9895e311249b2b24edbcb56",
+    "app/Services/MLB/MlbTabularModelBundle.php": "334b8f0039fb4852cf96dda3b3cc3140974d99af4a435709899181b9eb749b56",
+    "app/Support/Processes/InferenceProcessEnvironment.php": "8c16f930055008129f10a291cc5937511dd60e6cc4d3231b95f10890e041c513",
+    "scripts/php85.sh": "eef70076e14220d8097e37f9649f5acf448b2f231f9f6326edfc51c9c250dcc0",
+    "composer.json": "34d5ba51b5b254f447c29baf917d4db8f656c681443ce042f039f46a61ec3ad3",
+    "composer.lock": "f1599beee8adb291541c7d37f153c03fb87d9d16dd74dcc034a006072f5c9440",
+    "compose.yaml": "7124fb08c1ff8616e525e446f1c9dd58b56884619bdf7126a07304f7903a1b0b",
+    "vendor/laravel/sail/runtimes/8.5/Dockerfile": "da8ca2c46901afc4cfed1091b8df5022925aee0abfefb77be62ee86a4c417bbf",
+    "ml/nfl/Dockerfile": "2ce5142b45302fe71ddb5aad1ffaf57c5a8ff6e7e0073554bed6bbbc38179d14",
+    "ml/mlb/Dockerfile": "0a222de0950ef2dc0e0e776efe990e452e6449d160b996a7a695368e290e9e65",
+    ".github/workflows/tests.yml": "558bb45e0abdee87d2dcb7dbfaeba3e3acce781a471e6c2c34e2dfa5bc523ac8"
+  },
+  "retained_canary_manifest": {
+    "path": "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/standalone/numeric-canary/canary.json",
+    "sha256": "5c8d55c034f4c7aeed9cac2090221d2b16d756a20b67adfba08f36d65181170e"
+  },
+  "plan_sha256": "7b6b6fa190d382b8f02875ddcb484f0f5f228c1e5b42d9eb2186becb2f31dcd9",
+  "blockers": [
+    "No target PHP8.5; no installation authorized by this task.",
+    "No proven retained numerical MLB run + exact owned current SQL dataset/source pair."
+  ],
+  "actual_tests_run": [],
+  "read_depth": "Complete small synthetic fixture helpers, registrar, process environment, PHP wrapper, compose and three Dockerfiles; selected interoperability/fixture/service/admission sections and CI isolated lane; whole JSON canary and parsed composer lock. Not exhaustive full-file review for large test/service/workflow files."
+}

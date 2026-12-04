@@ -1,0 +1,62 @@
+{
+  "paths": [
+    {
+      "path": "app/Actions/NBA/GeneratePlayoffForecast.php",
+      "source": "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/final-overlay/source/app/Actions/NBA/GeneratePlayoffForecast.php",
+      "preimage_sha256": "a4f82d82c5e18dad03078be7ca21e2595996ebf69548c2fc91bc3cf8a36a00eb",
+      "postimage_sha256": "2d579253180c7eb90d353c652b3413660d7589457ebfb3ea491224fd1d1ef6f6"
+    },
+    {
+      "path": "tests/Feature/NBA/GeneratePlayoffForecastTest.php",
+      "source": "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/final-overlay/source/tests/Feature/NBA/GeneratePlayoffForecastTest.php",
+      "preimage_sha256": "c0b23a3e2debb31e90fdd4f5fde94458b09ed0adbfa57bf662bef7806112ad79",
+      "postimage_sha256": "b1f6085d7d61ebcf1b74da76eb8fa27c6957c144781226e5568236815ade316d"
+    },
+    {
+      "path": "tests/Feature/NBA/PlayoffForecastPostseasonEvidenceBoundaryTest.php",
+      "source": "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/final-overlay/source/tests/Feature/NBA/PlayoffForecastPostseasonEvidenceBoundaryTest.php",
+      "preimage_sha256": null,
+      "postimage_sha256": "bd1f9517ae9a99f60217e01aa88e71455ea4d84559c56de1e9598a79c365bf39"
+    }
+  ],
+  "report": "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/final-overlay/report.json",
+  "report_sha256": "b869b4cb3802c792a41562d64ee40e1250ff7d0ec517b84d3f6b329086fadabe",
+  "evidence": {
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/run-compat.prepared.py": "80071d0316b3048f7b2ed5093412c87d7d3bde0d36b950eec7bd807ed00aaa6f",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/compat.log": "0c22f0f33d381b905a90f10116d811f0be2e1f81d03613cab403d9d75e913402",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/before-junit.xml": "567ebf64958ef1fb54bb725423d6da8652a06034294cc89274d38343ea72015c",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/seven-after-junit.xml": "b1c035410bfcf4cde6f0ca240e971584b89e28e91a13bfeb36fff8db3f7658a5",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/run-seven-before.prepared.py": "438ca5c81da6c659a6d928aa92d435b57238fd3ed6f84f2126007378fd33cd09",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/final-compat-receipt.json": "0f562297fd4c3d279352ed4c7e9450d478143943320611aa1f4a18513f4443e1",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/seven-after.log": "7bdb6c0af2f61ec836f1ea2fb9af9b543f9cebe572ca3efa9bbfe934d03e8d94",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/plan.json": "9b4cde0bcfe457cc85c3326b4de7e3ef4e009ad9b8627937090957d3d075da0d",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/run-seven-after.prepared.py": "b76556eb64ca5b0146dfb180a74a59e2f86a63eb3b5457b98e617465f330025b",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/seven-after-raw-trace.jsonl": "b5e3c2cab58f3ecc87e4ea5b42500ab3c85ec359ace90128cc845d1eadd87010",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/formatted-pint-test.log": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/before-raw-trace.jsonl": "6349dd81de81e3b6ed2629f845010dc42a9aee646aea115dbb203bca33562029",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/final-compat-junit.xml": "ce04654973626d62eaeef6afa5da9f9faac119747126fb11296d84e365eb9386",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/compat-raw-trace.jsonl": "c50c3d225dab3395a7fbe1f9d1ce6ddda84168628c709be8458d46c1faf64e19",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/conservation-attempt1-refusal.json": "0c933f9a8acc5530e819c84f2d25656e1c0885f6e1d0fc155dae9d12e5ffecaf",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/final-pint.log": "9b0838ad478e5d7f9bfadf379ccf733855964941efb59cd4802a4991977e017c",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/seven-before-junit.xml": "f34c7bd70a0007951ea898e981f5e5971187427b7a4944547e14b51fc52c5271",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/pint-format.log": "ce57b3b24466b4ee75e391c19bb36b1f4e5cb47f3c66793665bf03ac579e3a60",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/seven-before.log": "3254be0d60d2c38fd778fb0b7b5daae9b4aa8025838d2e94f65deb06a96a169e",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/seven-before-receipt.json": "62d3ca6ac2b6fa87712b43e1ee5e0b29bdc7fe1945d28c558724da3d3a97a8c9",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/before-receipt.json": "b1f991908f0480f397c82017515356591a3d9e6339c47f234705b869b2e60dc8",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/seven-before-raw-trace.jsonl": "401fabd53332cba9b06ff5df8875e3606562f1691b52fb52a82ed5b01918e04f",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/compat-junit.xml": "076f8ebfb40cf4414cc23ef3579f02afd046f893884a6b0075b0bbd4aaf9b40f",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/final-compat-raw-trace.jsonl": "04de76efbdf3867cb195432570170d75ecb126f5748b9b38401842b5acf50d99",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/compat-receipt.json": "be0e873e03e7f0aaeaf2ce89ee02b2db88916c1c093cc933a47a1b883390d24f",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/run-final-compat.prepared.py": "b46af304fda6748eecdb6f0cbf8f3bb1a0810f522e01d0f5aeda76c2201b87e4",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/positive-output-conservation.json": "0608c2e76b8757d3f5e866b15ddc35f0cbc4ef6228be6a50ad845e94dc918d99",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/before.log": "97abeb72ff27f4e68a10edba452c256b82481ce84b3300a49b38474f0b74cbef",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/seven-after-receipt.json": "437f608513851e99f96b0e846611b4ef5c287e01ea9217dc761e62c72b64424c",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/policy-migration-proposal.json": "c946e1b11ce9d50ebfafd5d04e7b70ce7be69573700d568b220f5116a6689fb6",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/seven-before-draft-plan.json": "5fcc9abbb34b6198363307de4415df7f22f0b14f5b5e28e40dfc067f70ac837d",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/final-compat.log": "0c22f0f33d381b905a90f10116d811f0be2e1f81d03613cab403d9d75e913402",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/draft/tests/Feature/NBA/PlayoffForecastFinalsEvidenceBoundaryTest.php": "891a303b5b3e5861b28267074c7457c14c5d2a11d2e43cb33077ed964110718a",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/draft-seven/tests/Feature/NBA/PlayoffForecastPostseasonEvidenceBoundaryTest.php": "960e96a969f822db99277eb6c10d0789846221fb21a1ba5d86f0b5639f6d7311",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/preimages/app/Actions/NBA/GeneratePlayoffForecast.php": "a4f82d82c5e18dad03078be7ca21e2595996ebf69548c2fc91bc3cf8a36a00eb",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/preimages/tests/Feature/NBA/GeneratePlayoffForecastTest.php": "c0b23a3e2debb31e90fdd4f5fde94458b09ed0adbfa57bf662bef7806112ad79"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "files": 5,
+  "lines": 561,
+  "coverage_sha256": "a9b34da68aed2872fa89989a4da9a0ff4aca7a7f040eb8282080f93da5120546",
+  "rows": [
+    {
+      "path": "resources/js/pages/auth/ForgotPassword.vue",
+      "sha256": "ba25d1309c6f6d46003713170b3cece53b5660ff8a6f6c84c291e886929399bc",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 65,
+      "semantic_notes": "Generated password-email POST form and status/server errors, pending submit guard and login navigation; no email delivery or account-enumeration outcome inferred."
+    },
+    {
+      "path": "resources/js/pages/auth/ResetPassword.vue",
+      "sha256": "2b3f4c1ce4eb82f2e398d78ec9e5730e10238fae77197c626d3c1d8950481780",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 89,
+      "semantic_notes": "Server-issued token/email transform pins reset identity, readonly displayed email, password confirmation and reset-on-success; pending/error state delegated Fortify form. No token validation certificate."
+    },
+    {
+      "path": "resources/js/pages/auth/OAuthOnboarding.vue",
+      "sha256": "5f5161adcc997514b5ba4bf29399c6f6a54337a26165a93397c644fba35d3c45",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 59,
+      "semantic_notes": "Explicit server-provided POST and terms link, required age confirmation and validation error; no trusted URL or age entitlement inferred solely from browser form."
+    },
+    {
+      "path": "resources/js/pages/auth/TwoFactorChallenge.vue",
+      "sha256": "53cad6424609f7388fbdc36d29a8da2be4ea97d2384284baa76e9c71c47fd6b1",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 137,
+      "semantic_notes": "Separate code/recovery forms, resets code/errors on mode change and authentication error, six-slot OTP and processing disable; server single-use/rate controls delegated."
+    },
+    {
+      "path": "resources/js/pages/auth/Register.vue",
+      "sha256": "0bd63bcf256d74c997792db43472b5e973f43ad16ad2dc3323031b57bb53a53c",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 211,
+      "semantic_notes": "Generated registration POST, invitation/join token field context, selected invite email readonly, ordinary age checkbox, password clearing after success, start/pending completion telemetry and error clearing, provider navigation server-supplied. No credential or token values retrieved."
+    }
+  ],
+  "scope": "Private current complete forms; delegated server/auth policies not transitively credited; source-only no runtime or legal certification."
+}

@@ -1,0 +1,16 @@
+{
+  "dataset_sha256": "78f41844f3794335122097cca977ba50461fc8467220aab23a8f845ba5b66e89",
+  "frozen_at": "2026-10-23T23:31:41.914909+00:00",
+  "markets": [
+    "player_pass_attempts",
+    "player_pass_completions",
+    "player_pass_tds",
+    "player_pass_yds",
+    "player_reception_yds",
+    "player_receptions",
+    "player_rush_attempts"
+  ],
+  "path": "/Users/bey/Herd/github/picksports/storage/app/ml/nfl-prop-shadow/2026-10-23/frozen.json",
+  "production_promotion": false,
+  "sha256": "bf629101dd5d96d83491778f4550756a8d6625b1f4697f638fd2cee9ef552730"
+}

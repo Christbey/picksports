@@ -1,0 +1,73 @@
+{
+  "status": "COMPLETE_THIRTEEN_VALIDATION_SOURCE_READS_NO_RUNTIME_CHANGES",
+  "created_at_utc": "2026-11-28T03:42:22.902978+00:00",
+  "inventory_sha256": "3b1aae739b879a395d9c7a0cdea7f9017ee5fec4c033d50ea6a986a7a997dbe6",
+  "files": 13,
+  "lines": 2585,
+  "coverage_csv_sha256": "8238e3ac2470e965778a1d320dea3a2f19ab8466920a7954ea7bf8ede68fb3a1",
+  "selection": "12Checks lacking currentmatching complete-file credit plus ValidationCheck interface; existingGameCoverage/FuturesOdds/PastScheduled/PredictionCompleteness/SportValidator complete-file receipts preserved, notrecredited.",
+  "read_truncation_recovery": "Initialcombined7file output truncated middle. Injury/Live/NFLresearch/Odds reread individually in full; CurrentDay/Finalized and Pipeline complete sections visible. Remaining6 files fully read in bounded calls.",
+  "consumer_trace": [
+    {
+      "path": "app/Actions/Validation/SportValidator.php",
+      "sha256": "88355bfc54bced3035dcf8882df7208f0e13172c60974e5019605bec9d702b8e",
+      "depth": "targeted_source_consumer_trace"
+    },
+    {
+      "path": "app/Console/Commands/HealthcheckValidateData.php",
+      "sha256": "a7ab3c97f030ee527e30fcbc9d4f4aa760ef4187866696b055eecf5d3e087131",
+      "depth": "targeted_source_consumer_trace"
+    },
+    {
+      "path": "app/Http/Controllers/Admin/HealthcheckController.php",
+      "sha256": "77cd1e4414247acc9d3373f774fb0c89d2848de5aa25d2a0a2384b3843eacf88",
+      "depth": "targeted_source_consumer_trace"
+    },
+    {
+      "path": "app/Support/HealthcheckOutcome.php",
+      "sha256": "f925b4acc141cc6703dfad3fab76190669756b8480c166f273032e6cc94782c5",
+      "depth": "targeted_source_consumer_trace"
+    }
+  ],
+  "findings_proven": [],
+  "source_questions": [
+    {
+      "id": "VALIDATION-FUTURE-CLOCK-01",
+      "paths": [
+        "LivePredictionFreshnessCheck",
+        "OddsCompletenessCheck",
+        "PlayerPropFreshnessCheck",
+        "WeatherCompletenessCheck",
+        "CurrentDayGameDataFreshnessCheck"
+      ],
+      "observation": "Several freshness predicates only reject timestamp olderthan cutoff; future timestamps are not separately rejected, unlike InjuryFreshnessCheck and NflResearchCoverageCheck explicit future handling. Source concern, no actualconsumerbeforecontrol executed.",
+      "next_control": "Actualsupportedcheck with recentold/now/futuretimestamp and otherwisequalifieddata; verify intended freshness policy and statusconsumer before repair."
+    },
+    {
+      "id": "VALIDATION-HEARTBEAT-SCOPE-02",
+      "paths": [
+        "InjuryFreshnessCheck",
+        "PipelineOrderCheck"
+      ],
+      "observation": "Successheartbeat fallback/latest pattern selection not constrained by completion source in these checks; dispatch/admission heartbeat may be distinctfromactualsourcecompletion. ExistingNBAbridge has separate actualcompletion records; no blanket freshnessbug alleged.",
+      "next_control": "Trace exact matchingheartbeat producer/source+existingfixtures, then actualqualified stale-data/fresh-dispatch-only control without providers."
+    },
+    {
+      "id": "VALIDATION-ROW-COVERAGE-03",
+      "paths": [
+        "TeamStatCoverageCheck",
+        "FinalizedDataCompletenessCheck",
+        "CurrentDayGameDataFreshnessCheck"
+      ],
+      "observation": "Coverage counters use rowcount/distinctteamcount rather than uniformly verifying exacthome+awayownership; MLBscore reconciliation does exactteam_type+team_id matching. Currentforeignkeys/uniqueconstraints and modelsemantics may limit reachability; not yetdefect.",
+      "next_control": "Inspectnativeconstraints and genuine supportedmismatchfixture before claiming falsecoverage."
+    }
+  ],
+  "important_limits": [
+    "No thresholds/default/approval/sourcecalibration changes; zero livegames/pregames can intentionallypass within scopedeligibility, not broadabsenceproof.",
+    "SeasonStage/SportsDateWindow/CfbValidationCoverage/PredictionValidationCoverage/canonicalquery/archiveattestation delegates not newlywhole-reviewed. HistoricalMLBarchiveattestation contract remains unchanged, not currentwholeobjecthashproof.",
+    "Sampleslices5/10 do not bound earlierfullget/relationloading/metadata parsing; no globalcapacityclaim.",
+    "Status/findings are separatedfromexecution: SportValidator converts throws tofailingexecutionfinding; HealthcheckOutcome preserves report-only behavior. No execution/prodSLOcertificate.",
+    "No PHP/VM/native/tests/provider/model/jobs/index/runtimechanges."
+  ]
+}

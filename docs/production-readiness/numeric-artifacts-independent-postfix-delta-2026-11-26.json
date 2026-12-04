@@ -1,0 +1,25 @@
+{
+  "scope": "Owner75\u219286source manifest delta; independent changed-boundary rereview, no execution.",
+  "changes": {
+    "ml/mlb/src/picksports_mlb_ml/inference.py": {
+      "before_sha256": "4fd112a9301f8645e5ac0e0f050c54b5d49f4a6713c6247fa6c8d6a45c6f7df6",
+      "after_sha256": "6f6a56b1571f4658c4a21759fec719ddf45dbdce0629939cd1dc7d622206411f",
+      "live_matches_owner_86_checkpoint": true
+    },
+    "ml/mlb/src/picksports_mlb_ml/numeric_artifacts.py": {
+      "before_sha256": "772049a41938bacd4981f655567fca9185e9002dabf3be0a64cb54e65f539dcd",
+      "after_sha256": "5c1947288bacd1dfcc40fb85555c70b855b34d2fd842fe31cad2d16d50f5c7b5",
+      "live_matches_owner_86_checkpoint": true
+    },
+    "ml/mlb/src/picksports_mlb_ml/schema.py": {
+      "before_sha256": "701e2d243e9faa8c11982ea7cd93025a83206c14856f465c8c60befce62215c5",
+      "after_sha256": "7b7a16c7e475ec83fd823d2874cde0b17a591ffa4dc0328c4ab52a3f0cce19c4",
+      "live_matches_owner_86_checkpoint": true
+    },
+    "ml/mlb/tests/test_numeric_role_admission.py": {
+      "before_sha256": null,
+      "after_sha256": "6bce32d7b4a244ea9ad402bd9128572993c31f011b865d163a5294a77b943be7",
+      "live_matches_owner_86_checkpoint": true
+    }
+  }
+}

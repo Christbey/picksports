@@ -38,10 +38,16 @@ class ReportPlayerFuturesBacktestCommand extends Command
         $summary = $report['summary'];
 
         $this->info("NFL player futures backtest for season {$season}");
+        if (($summary['inferred_schedule_rows'] ?? 0) + ($summary['unexpected_schedule_rows'] ?? 0) + ($summary['unknown_schedule_rows'] ?? 0) > 0) {
+            $this->warn('Schedule coverage: '.($summary['inferred_schedule_rows'] ?? 0).' inferred, '
+                .($summary['unexpected_schedule_rows'] ?? 0).' unexpected, '.($summary['unknown_schedule_rows'] ?? 0)
+                .' unknown rows. Inferred season length is not an observed complete schedule.');
+        }
         $this->table(
-            ['Rows', 'MAE', 'RMSE', 'Bias', 'Line Rows', 'Over Acc', 'Over Brier'],
+            ['Settled', 'Pending', 'MAE', 'RMSE', 'Bias', 'Line Rows', 'Over Acc', 'Over Brier'],
             [[
                 (string) ($summary['count'] ?? 0),
+                (string) ($summary['pending_count'] ?? 0),
                 $this->fmt($summary['mae'] ?? null),
                 $this->fmt($summary['rmse'] ?? null),
                 $this->fmt($summary['bias'] ?? null),
@@ -57,8 +63,10 @@ class ReportPlayerFuturesBacktestCommand extends Command
             return [
                 (string) ($week['week'] ?? ''),
                 (string) ($summary['count'] ?? 0),
+                (string) ($summary['pending_count'] ?? 0),
                 $this->fmt($summary['mae'] ?? null),
                 $this->fmt($summary['rmse'] ?? null),
+                (string) ($summary['line_count'] ?? 0),
                 $this->fmt($summary['over_accuracy'] ?? null),
                 $this->fmt($summary['over_brier'] ?? null),
             ];
@@ -67,7 +75,7 @@ class ReportPlayerFuturesBacktestCommand extends Command
         if ($weekRows !== []) {
             $this->newLine();
             $this->line('By cutoff week');
-            $this->table(['Week', 'Rows', 'MAE', 'RMSE', 'Over Acc', 'Over Brier'], $weekRows);
+            $this->table(['Week', 'Settled', 'Pending', 'MAE', 'RMSE', 'Line Rows', 'Over Acc', 'Over Brier'], $weekRows);
         }
 
         if ($output) {

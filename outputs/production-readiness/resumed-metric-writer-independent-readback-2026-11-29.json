@@ -1,0 +1,11 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-cfb-metric-writer-8u3ae45b",
+  "manifest_sha256": "2c616dec0562109a5a0a355e6d9416164adcf5871c9afb1a51fdd917166ebe5b",
+  "references": 472,
+  "objects": 156,
+  "bytes": 18928193,
+  "source_and_copy_bytes_match": true,
+  "source157_and_prior_private_archives_unchanged": true,
+  "separate_agent_peer": false,
+  "limits": "Independent root readback; selected private metric-writer verification only, no native/full/production acceptance."
+}

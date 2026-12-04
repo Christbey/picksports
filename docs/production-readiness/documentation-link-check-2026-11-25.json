@@ -1,0 +1,9 @@
+{
+  "scope": "Root and docs Markdown inline local relative links outside fenced blocks; existence only, no anchors, reference-style links, external URL or semantic destination validation.",
+  "files": 149,
+  "checked_links": 497,
+  "missing": [],
+  "recorded_at_utc": "2026-11-26T02:50:14.901199+00:00",
+  "checker_sha256": "9256225ba760fad26767e6296459b4fc95f3d5f8d95e9915dd0a953f6c7ef416",
+  "semantic_documentation_review_complete": false
+}

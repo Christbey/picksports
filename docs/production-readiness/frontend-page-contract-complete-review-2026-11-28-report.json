@@ -1,0 +1,19 @@
+{
+  "files": 32,
+  "lines": 5777,
+  "newly_full_read_this_batch": 30,
+  "prior_complete_owned_test_reuse_no_new_credit": 2,
+  "coverage_sha256": "cd4c336ce3acfd4487a5cbd66a746c72cc2085bc392c8714fa505785af224fbd",
+  "decision": "SOURCE_REVIEW_COMPLETE_WITH_SOURCE_BACKED_QUALIFICATION_QUESTIONS",
+  "questions": [
+    "ContextLayerCard nested setup snapshots and low/none/aligned defaults: confirm current NBA producer completeness and supported refresh/prop updates before an actual compiled control.",
+    "AdminGroupCard omits expiry display; confirm actual current admin-owned invitation/link expiry writer and intended status wording before repro.",
+    "NflSignalsPanel missing projected_wins renders0.0: trace exact serializer presence/nullability before asserting false-zero defect."
+  ],
+  "limits": [
+    "No PHP/Node/browser/native/provider execution in this batch; no app/index changes.",
+    "Referenced composable/controller/request bodies not credited from wrapper imports.",
+    "Two owned tests are exact source reuse backed by prior creation/full source peer, not656 test conservation.",
+    "This coherent32 contains5777 lines; no extra unrelated files added to reach arbitrary40."
+  ]
+}

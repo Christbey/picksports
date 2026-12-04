@@ -1,0 +1,5 @@
+{
+  "status": "command.success",
+  "output": "[{\"stat_id\":81712,\"player_id\":12811,\"name\":\"Toa Fa'avae\",\"position\":\"QB\",\"attempts\":9,\"yards\":91,\"created\":\"2026-09-19T01:56:32.000000Z\",\"updated\":\"2026-09-19T01:56:32.000000Z\"},{\"stat_id\":81713,\"player_id\":12832,\"name\":\"Luke Moga\",\"position\":\"QB\",\"attempts\":9,\"yards\":82,\"created\":\"2026-09-19T01:56:32.000000Z\",\"updated\":\"2026-09-19T01:56:32.000000Z\"}]\n",
+  "exitCode": 0
+}

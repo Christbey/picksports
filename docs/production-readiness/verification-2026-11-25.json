@@ -1,0 +1,90 @@
+{
+  "recorded_at_utc": "2026-11-26T01:39:59.611591+00:00",
+  "production_deployed": false,
+  "runs": {
+    "php": {
+      "local_log": "/tmp/picksports-readiness-20261125-final-frozen-php.log",
+      "sha256": "243afe6f43cb755c3cf713e29f8afe410dfc3e2babc5847cc87228f145eb9b82",
+      "verified_summary": "2 skipped, 5112 passed (41102 assertions)"
+    },
+    "mysql_expanded": {
+      "local_log": "/tmp/picksports-readiness-20261125-continuation-mysql.log",
+      "sha256": "56f96f506e5b465c4b3f5d9b99641ea97c622ce82bd7094feba97f59dc4aac4c",
+      "verified_summary": "240 passed (1474 assertions)"
+    },
+    "mysql_final_grading": {
+      "local_log": "/tmp/picksports-readiness-20261125-grading-verified-mysql.log",
+      "sha256": "a45ce1da1afa1ebc625949d3d8a868038bae3a67019a9a274099818e240803d6",
+      "verified_summary": "129 passed (575 assertions)"
+    },
+    "browser": {
+      "local_log": "/tmp/picksports-readiness-20261125-continuation-browser.log",
+      "sha256": "5c2e9cfda1ce161e0a887685c10d8d051924e6d8af9aebb4d48874c1615d967f",
+      "verified_summary": "Passed 28 populated dashboard/board comparisons"
+    },
+    "pint": {
+      "local_log": "/tmp/picksports-readiness-20261125-final-pint.log",
+      "sha256": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e",
+      "verified_summary": "\"result\":\"pass\""
+    },
+    "isolated_memory_cases": {
+      "local_log": "/tmp/picksports-readiness-20261125-final-memory-cases.log",
+      "sha256": "2c91ce862983842fff549c1d0b43daf08ec39f5d7cb8518814ed5be31e952262",
+      "verified_summary": "13 passed (52 assertions); zero skips; 2.19 seconds"
+    }
+  },
+  "counts_overlap_warning": "Focused/integration counts overlap and must not be added into a unique total.",
+  "php_duration_seconds": 393.16,
+  "skip_disposition": "Both shared-run memory skips executed successfully in the current isolated 13-case suite, zero skips.",
+  "source_snapshot": {
+    "files": 4017,
+    "snapshot_sha256": "9f5a2b030dbc3fe466eeb65fca3d74ec706d141ba8a303302a79ecaf9c15cd43",
+    "application_php_changed_during_run": false,
+    "later_changes": [
+      ".github/workflows/tests.yml",
+      "app/Actions/MLB/CalculateTeamMetrics.php",
+      "scripts/production-readiness-inventory.py"
+    ],
+    "later_change_disposition": {
+      "app/Actions/MLB/CalculateTeamMetrics.php": "Comment-only formula documentation repair after the run; all 2995 executable PHP tokens identical before/after, scoped Pint passed.",
+      "scripts/production-readiness-inventory.py": "Documentation inventory provenance merge; isolated Git unittest passed; does not execute in PHP suite.",
+      ".github/workflows/tests.yml": "Additional inventory-provenance CI job; hosted execution pending."
+    }
+  },
+  "frontend": {
+    "tests": 436,
+    "evidence": "account-ui-review-2026-11-25.md",
+    "quality": "passed",
+    "client_and_ssr_build": "passed"
+  },
+  "ml": {
+    "nfl_tests": 58,
+    "mlb_tests": 40,
+    "evidence": "ml-integrity-review-2026-11-25.md"
+  },
+  "browser_limits": "28 slate + 10 existing settings scenarios; zero golden screenshot comparisons; not all new auth/billing/account browser flows.",
+  "openapi": {
+    "exact_match": true,
+    "sha256": "1777818e3834ef164c9ceeb085e4d9db0a9330e9a0865d3ce42a82018755b15c"
+  },
+  "inventory_provenance_unittest": {
+    "tests": 1,
+    "result": "passed",
+    "ResourceWarning": "treated as error"
+  },
+  "temporary_mysql": {
+    "migration_rows": 360,
+    "tables": 243,
+    "port": 0,
+    "exact_datadir_and_socket_verified_before_shutdown": true,
+    "shutdown_exit": 0,
+    "pid_and_classic_and_x_sockets_absent": true
+  },
+  "dependency_advisory_audit": "Blocked pending explicit metadata-sharing consent after automatic review rejection; exposure unknown.",
+  "deleted_preimages": {
+    "files": 39,
+    "head_equals_index": true,
+    "hashes_independently_verified": true,
+    "release_disposition_not_universally_established": true
+  }
+}

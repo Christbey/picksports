@@ -1,0 +1,22 @@
+{
+  "accepted": true,
+  "journal_sha256": "301e80e768cef641e102896a1ecac7cda5a32ab8982a06b73e3c1711f27b3ce8",
+  "adoption_receipt_sha256": "ef18515858f6521b6b666be90d46a4ee6ad434d7b7330e57c81b96b55d23ffae",
+  "targets_rehashed": 574,
+  "backups_rehashed": 389,
+  "all_current_modes_verified": true,
+  "new_private_proof_documents_0600": 9,
+  "old117_prefix_preserved_both_indexes": true,
+  "finding276_only_changed": true,
+  "qualified_application_source_inputs_revalidated": 5110,
+  "shared_source_six_guards_rehashed": {
+    "app/Services/NFL/NflModelMonitoringService.php": "b097b1b6ea588a8ce2355386d70d27557c15b9514c13c5541b04e8a316e15db1",
+    "resources/js/components/admin/NflMonitoringEvaluation.vue": "155096f513fbaa07dcc6b46f01b04928a45a82cab80b0d2fb61dd720a3665ecd",
+    "resources/js/types/nfl-model-monitoring.ts": "00654f100548392a1e25cfa889f827f761aac246138cb32b331f14286f4e657a",
+    "tests/Feature/Admin/NflMonitoringCalibrationMarketDomainTest.php": null,
+    "tests/Feature/Admin/NflMonitoringCalibrationCohortGuardTest.php": null,
+    "tests/frontend/nflMonitoringCalibrationCount.test.mjs": null
+  },
+  "shared_application_scope": "Executed Root script asserted full shared application map unchanged; independent reviewer rehashed six explicit source guards and every journaled shared documentation target. Original full shared map was in-memory, so no claim of independent reconstruction of all shared preimage files.",
+  "scope": "Owner-only readback, no application execution/current writes. All574 postconditions/backups/modes checked. Application-map exactness is not whole-doc-tree equality; no deployment/full-release certificate."
+}

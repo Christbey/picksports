@@ -1,0 +1,91 @@
+{
+  "snapshot_root": "/private/tmp/picksports-current23-mlb-myn0yu71",
+  "started_at_utc": "2026-11-26T11:53:39.001098+00:00",
+  "source_files": 5711,
+  "dependency_files": 15860,
+  "source_manifest_sha256": "f8261757743956fd6ef53d97d5b1687b574492ea2f8de59cb9c222b38f85ce22",
+  "production_accessed": false,
+  "environment_allowlist": true,
+  "memory_limit": "128M",
+  "chunks": [
+    {
+      "name": "mlb-epoch-json",
+      "path": "tests/Integration/MySql/MlbObservedStartIntegrityTest.php",
+      "exit_code": 0,
+      "seconds": 19.27,
+      "summary": "2 passed (33 assertions)",
+      "log_sha256": "debebbc602cc09275521665d74c9a0cfd9111fd428cab286106b66a2a3bd3399"
+    },
+    {
+      "name": "nfl-native-time",
+      "path": "tests/Integration/MySql/NflUnknownKickoffSchemaTest.php",
+      "exit_code": 0,
+      "seconds": 38.65,
+      "summary": "4 passed (39 assertions)",
+      "log_sha256": "413c36ce3ee7831402ac2622b1af55484dcb65dc83313e643fdbe95fa8a3e438"
+    },
+    {
+      "name": "mlb-current-context",
+      "path": "tests/Feature/MLB/MlbTimeConsumerAdmissionTest.php",
+      "exit_code": 0,
+      "seconds": 9.95,
+      "summary": "12 passed (47 assertions)",
+      "log_sha256": "7a09371440faec89be590021e27f7b5361f6d60008356b6c154734c9149bddd5"
+    },
+    {
+      "name": "mlb-canonical-admission",
+      "path": "tests/Feature/MLB/CanonicalPredictionLifecycleTest.php",
+      "exit_code": 0,
+      "seconds": 10.19,
+      "summary": "7 passed (43 assertions)",
+      "log_sha256": "c13dddaf6d94a40bf4d715bac771403ace0ea32715b83a9a18aff9f86e5d8122"
+    },
+    {
+      "name": "mlb-producer-capture",
+      "path": "tests/Feature/MLB/MlbObservedStartContractTest.php",
+      "exit_code": 2,
+      "seconds": 10.39,
+      "summary": "1 failed, 30 passed, 34 pending (64 assertions)",
+      "log_sha256": "c0367d725ed99b3021d3377f6e18f53de8b379ca5fc0850e95dd5311a18e4b23"
+    }
+  ],
+  "identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "identity_after": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "migration_rows": 379,
+  "tables": 269,
+  "shutdown_identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "server_stopped": true,
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "source_unchanged": true,
+  "dependencies_unchanged_except_declared_generated_cache": true,
+  "synthetic_environment_unchanged": true,
+  "completed_at_utc": "2026-11-26T11:55:10.170562+00:00"
+}

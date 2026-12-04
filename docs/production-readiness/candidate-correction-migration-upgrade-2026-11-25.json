@@ -1,0 +1,60 @@
+{
+  "recorded_at_utc": "2026-11-26T02:54:36.439783+00:00",
+  "production_mutated": false,
+  "engine": "Private socket-only MySQL 8.4.6",
+  "baseline_migrations": 356,
+  "candidate_additive_migrations": 7,
+  "final_migrations": 363,
+  "verification": {
+    "tests": 1,
+    "assertions": 24,
+    "duration_seconds": 13.79,
+    "exit_code": 0,
+    "local_log": "/tmp/picksports-candidate-upgrade-mysql.log",
+    "sha256": "6ced9573c5f873b473f95bd017b690f36c6eed9a219b77c782e8b8af3cc0d8d2"
+  },
+  "invariants": [
+    "Existing graded NBA legacy prediction raw row unchanged",
+    "Existing graded NBA player prop raw row unchanged",
+    "Existing accepted CFB source check raw row unchanged",
+    "Five additive audit tables exist and remain empty; migration does not invent history",
+    "Second migration run leaves ledger count and old rows unchanged"
+  ],
+  "limits": [
+    "Synthetic existing rows over measured production migration history, not current production data",
+    "No real archive objects or live provider calls",
+    "Production duplicates/index capacity, all-seven Cloud copy rehearsal, coordinated release and runtime compatibility gates remain open"
+  ],
+  "additional_observations": [
+    {
+      "recorded_at_utc": "2026-11-26T04:18:56.399313+00:00",
+      "baseline_migrations": 356,
+      "candidate_additive_migrations": 10,
+      "final_migrations": 366,
+      "final_tables": 253,
+      "engine": "Private socket-only MySQL8.4.6",
+      "verification": {
+        "tests": 1,
+        "assertions": 39,
+        "duration_seconds": 9.93,
+        "exit_code": 0,
+        "local_log": "/tmp/picksports-ten-additive-upgrade-mysql.log",
+        "sha256": "55cc0b33fd780537833a4e0840ea18cfcdf883ab57eeeb288ad46054adfab203",
+        "test_sha256": "db5116af4b5ee993653e4aefc0c49f24fa2c200b682f366bf70e12d436207517"
+      },
+      "invariants": [
+        "Existing graded NBA legacy/prop and accepted CFB raw rows unchanged",
+        "Existing failed historical weekly model cycle including metadata unchanged",
+        "Eleven new audit/worker/transfer/monitoring tables empty",
+        "Only intentional transfer budget singleton ID1 seeded",
+        "Second migration run preserves ledger count and all four old rows"
+      ],
+      "limits": [
+        "Synthetic rows over measured production migration history, not live production data or a restored current production copy",
+        "No provider/archive replay or worker liveness/transfer proof",
+        "No production DDL, telemetry activation or deployment performed"
+      ],
+      "cleanup_receipt": "ten-additive-mysql-cleanup-integrity-2026-11-25.json"
+    }
+  ]
+}

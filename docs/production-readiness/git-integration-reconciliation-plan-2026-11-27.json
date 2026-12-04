@@ -1,0 +1,128 @@
+{
+  "status": "private_snapshot_and_unresolved_three_way_assessment_constructed",
+  "observed_at_utc": "2026-11-27T07:27:20.089572+00:00",
+  "reviewed_baseline": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+  "stale_local_origin_main": "922c16b4308b9c42007a9a8b0ad07d9db7a724b7",
+  "actual_remote_main": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+  "common_ancestor": "bbc150ffa4e5591c9ab73593771a2173c5978a50",
+  "baseline_actual_divergence": [
+    30,
+    409
+  ],
+  "stale_actual_divergence": [
+    0,
+    2
+  ],
+  "private_bare_repository": "/private/tmp/picksports-integration-history-5qfg3vw8/mirror.git",
+  "shared_git_metadata_unchanged": true,
+  "remote_url_persisted": false,
+  "expanded_dirty_files": 3523,
+  "expanded_dirty_counts": {
+    " M": 927,
+    " D": 41,
+    "??": 2555
+  },
+  "baseline_branch_changed_paths": 890,
+  "potential_reconciliation_scope_paths": 4113,
+  "classification_counts": {
+    "candidate_only_change_vs_common": 2739,
+    "both_modify_different": 355,
+    "candidate_matches_actual_remote": 801,
+    "both_add_different": 216,
+    "candidate_delete_upstream_modify": 2
+  },
+  "two_sided_paths_requiring_semantic_review": 573,
+  "upstream_changes_outside_scope": 388,
+  "historical_migration_files_matching_remote_git_objects": [
+    356,
+    356
+  ],
+  "private_evidence": {
+    "receipt.json": {
+      "path": "/private/tmp/picksports-integration-history-5qfg3vw8/receipt.json",
+      "sha256": "70f4779d9364a956ce1ed486bfd7c63fd2c0a0cd836fa8fd4fffac4ad1af763c"
+    },
+    "comparison.json": {
+      "path": "/private/tmp/picksports-integration-history-5qfg3vw8/comparison.json",
+      "sha256": "0fc9af95cc4a80090035222afea73ba3ef88fcf543f2ef2e9852225983304efe"
+    },
+    "classification.json": {
+      "path": "/private/tmp/picksports-integration-history-5qfg3vw8/classification.json",
+      "sha256": "1c6ab35ca24bae4b1633012dfe04a02915e6636b20fb8b003ea15e91705013f0"
+    },
+    "historical-migration-identity.json": {
+      "path": "/private/tmp/picksports-integration-history-5qfg3vw8/historical-migration-identity.json",
+      "sha256": "2c2ed4f1b692f98171f08dae627b05c22532fd8398908226cd55ff9539c26f35"
+    },
+    "remote-observation-before.json": {
+      "path": "/private/tmp/picksports-integration-history-5qfg3vw8/remote-observation-before.json",
+      "sha256": "827d3f29dc007b827b411003982cf4698b1985872024ece88b79359c30adfdb6"
+    },
+    "remote-observation-after.json": {
+      "path": "/private/tmp/picksports-integration-history-5qfg3vw8/remote-observation-after.json",
+      "sha256": "db86cba86fc26911302ef2dd17f50218420e0d767e9b36dbcab52983b89a7d07"
+    },
+    "comparison-collapsed-status-attempt1.json": {
+      "path": "/private/tmp/picksports-integration-history-5qfg3vw8/comparison-collapsed-status-attempt1.json",
+      "sha256": "34cfc0374609b18a66a9261571c3c6fdc413d6dfb7aad1b7d48fdb8eae51744e"
+    },
+    "classification-collapsed-status-attempt1.json": {
+      "path": "/private/tmp/picksports-integration-history-5qfg3vw8/classification-collapsed-status-attempt1.json",
+      "sha256": "febef7aadbd926f6e94f6710435c0a3a6b199d7ec838de58fa6f771ca01fee7e"
+    },
+    "nine-project-blob-fetch.json": {
+      "path": "/private/tmp/picksports-integration-history-5qfg3vw8/nine-project-blob-fetch.json",
+      "sha256": "5a2fa2707fb96d0907ed2618806b9d867375e5512b186bb55c402c52fba8eec2"
+    },
+    "nine-source-read-manifest.json": {
+      "path": "/private/tmp/picksports-integration-history-5qfg3vw8/nine-source-read-manifest.json",
+      "sha256": "0e7d1bfdacb9d65df29ce5b0ab8b3a4b4cf20eb47df623f62fdd4d6bc716f0a3"
+    },
+    "capture.json": {
+      "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/capture.json",
+      "sha256": "8c7ce1af7e9c3448175a9b353ddb52e2cbce30683667303e1cbfb4bf0916c8ff"
+    },
+    "merge-assessment.json": {
+      "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merge-assessment.json",
+      "sha256": "912dccf3da38f33bcabb206f999a38ca23a81a39fbac18c9c82779e5e8a9f3f6"
+    },
+    "assessment-tree-manifest.json": {
+      "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/assessment-tree-manifest.json",
+      "sha256": "bbc291d4420a6d5f7dac4a2c11cfd4538558574bdf08d767ca8f47e1c3d776ff"
+    },
+    "unresolved-textual-conflicts.txt": {
+      "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/unresolved-textual-conflicts.txt",
+      "sha256": "086b603864137ba0a2da75678c8b4d08b668ab46b42b5191677520ae07aff99c"
+    },
+    "upstream-retention-check.json": {
+      "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/upstream-retention-check.json",
+      "sha256": "857678f40ea510eba149853f7f5f4ef14fe0249dc3ce5fd6dc625ef5b82a1b7d"
+    }
+  },
+  "limits": [
+    "Raw byte/mode structural classification, no clean-filter or textual merge conflict proof",
+    "No source-review credit from hashing",
+    "No Git merge/reset/commit/push/deploy or shared refs/index/worktree edits",
+    "Current observed remote ref is not certification of dirty candidate or present production rollout",
+    "Later docs and moving future target require fresh capture/ref checks"
+  ],
+  "latest_nine_paths_full_read": true,
+  "latest_nine_semantic_assessment": "Upstream NFL snapshot ratings/helper and presentation fields must be reconciled with candidate strict current-clock, sign, entitlement and privacy guards; detailed frontend review delegated to existing frontend owner.",
+  "private_candidate": {
+    "root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3",
+    "snapshot_commit": "aca4a59d7d7819a9005a3d1205dafcaba527adf7",
+    "merge_tree": "507daccc5759a47a00fb8f751e25c287ba69169f",
+    "selected_files": 5787,
+    "excluded_files": 696,
+    "pending_deletions": 41,
+    "materialized_merged_files": 6035,
+    "unresolved_textual_conflicts": 446,
+    "runtime_acceptance": false,
+    "upstream_retention_check": {
+      "upstream_changed_candidate_unchanged_paths": 391,
+      "exactly_retained_in_merge": 391,
+      "mismatches": []
+    }
+  },
+  "postcapture_remote_main": "dcafb6193efdbff2e84b7df0f930547fc4578c57"
+}

@@ -1,0 +1,36 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T16:14:50.675112+00:00",
+  "manifest": "/private/tmp/team-metrics-ui-i_rkawld/overlay/manifest.json",
+  "manifest_sha256": "525f5505093baef5f3a493dfd7b5816f4b5f1f41de9cffcbfd2d927e4b2f7088",
+  "peer": "/private/tmp/root-team-metrics-display-source-peer-20261127.json",
+  "peer_sha256": "d63191105ebefba04a6ef15ede96f1b4f0bd1c1ff6b28a18f781f80e236bbe69",
+  "changes": [
+    {
+      "path": "resources/js/config/sport-team-metrics-configs.ts",
+      "source": "/private/tmp/team-metrics-ui-i_rkawld/overlay/source/resources/js/config/sport-team-metrics-configs.ts",
+      "sha256": "345ae20b00ea11e6594e09cc9f0552d5fd1d93571b9d9dd71ec1c2bc886210d1",
+      "expected_preimage_sha256": "4c2e5c3e28126e08e414a511469c41b25c24e4c39f64c31404f0a2dffc42a3c7",
+      "preimage": "/private/tmp/team-metrics-ui-i_rkawld/preimages/resources/js/config/sport-team-metrics-configs.ts"
+    },
+    {
+      "path": "tests/frontend/teamMetricsDisplayBoundary.test.mjs",
+      "source": "/private/tmp/team-metrics-ui-i_rkawld/overlay/source/tests/frontend/teamMetricsDisplayBoundary.test.mjs",
+      "sha256": "d79d5421d72747b6129912dc41f0f6b52ee031a86fe01b9b8c0559474947568e",
+      "expected_preimage_sha256": null,
+      "preimage": null
+    }
+  ],
+  "proof": "Actual10fail5positive before; final29/29 focused Node/compiled SSR plus exactlint/format/mainTypeScript0",
+  "full_seventh_excludes_these_changes": true,
+  "combined_build_pending": true,
+  "client_assets_unchanged_old_epoch": 206,
+  "shared_application_changed": false,
+  "production_changed": false,
+  "limits": [
+    "Own COW excludes later accepted backend-only repairs; input UI hashes match current resolution preimages.",
+    "No real browser/backend login/production/provider requests. No new HTTP test claimed; API/schema source establishes payload contract and actual compiled table controls demonstrate consumption.",
+    "No fullNode/globalquality/mainSSR build claimed for this prototype; only29 focused regressions/scopedlint+format/whole-main TS.",
+    "CBB/WCBB pre-existing known games-count fallback for unavailable W-L remains unchanged. NFL DATE fallback precision is separate open qualification, not changed here."
+  ]
+}

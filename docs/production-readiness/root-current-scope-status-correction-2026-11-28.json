@@ -1,0 +1,17 @@
+{
+  "status": "documentation_current_status_only",
+  "timestamp": "2026-11-28 08:53 UTC",
+  "limits": "Root reviewed replacement status and conserved all bytes outside the replaced controlling-status section. No whole untouched-body re-review or runtime/index/full-success-pointer change claimed.",
+  "targets": [
+    {
+      "path": "/Users/bey/Herd/github/picksports/docs/production-readiness/scope-of-work.md",
+      "pre": "967f4918c6c1f17826970b44bddab60bb3146d6f3f168c48005cb2ae4de30c40",
+      "post": "a84c858836ac6c2c8008044fb88adc19d60a3cba362e82194df17669b7309cf3"
+    },
+    {
+      "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/production-readiness/scope-of-work.md",
+      "pre": "967f4918c6c1f17826970b44bddab60bb3146d6f3f168c48005cb2ae4de30c40",
+      "post": "a84c858836ac6c2c8008044fb88adc19d60a3cba362e82194df17669b7309cf3"
+    }
+  ]
+}

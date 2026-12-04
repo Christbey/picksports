@@ -1,0 +1,416 @@
+{
+  "verified_utc": "2026-12-02T16:45:13.031305+00:00",
+  "artifact_id": "f5be9e60-8470-42bc-a9fa-d86c63a516b6",
+  "cycle_id": "cf466c70-431f-4192-a5ae-4b6ceb2d490f",
+  "python_run_id": "3b182e16-0111-41b5-ad1f-169e4fb9c1ca",
+  "source_commit": "b2cf158f3e977e94d7f0faff7750e4f5d70ebdff",
+  "source_hash": "f464dfc0cae949fb838d6ecbc6a5fbd9368aff3f62944874f1531ae63aa90df7",
+  "dataset": {
+    "path": "/Users/bey/.local/share/picksports-worker/runs/3b182e16-0111-41b5-ad1f-169e4fb9c1ca/training-data.csv",
+    "rows": 2382,
+    "season_completeness": [
+      {
+        "complete": true,
+        "completion_method": "superseded_by_later_season",
+        "latest_game_start_at": "2017-12-31T22:25:00+00:00",
+        "max_week": 17.0,
+        "row_count": 256,
+        "season": 2017
+      },
+      {
+        "complete": true,
+        "completion_method": "superseded_by_later_season",
+        "latest_game_start_at": "2018-12-31T02:20:00+00:00",
+        "max_week": 17.0,
+        "row_count": 254,
+        "season": 2018
+      },
+      {
+        "complete": true,
+        "completion_method": "superseded_by_later_season",
+        "latest_game_start_at": "2019-12-30T02:20:00+00:00",
+        "max_week": 17.0,
+        "row_count": 255,
+        "season": 2019
+      },
+      {
+        "complete": true,
+        "completion_method": "superseded_by_later_season",
+        "latest_game_start_at": "2021-01-04T02:20:00+00:00",
+        "max_week": 17.0,
+        "row_count": 255,
+        "season": 2020
+      },
+      {
+        "complete": true,
+        "completion_method": "superseded_by_later_season",
+        "latest_game_start_at": "2022-01-10T02:20:00+00:00",
+        "max_week": 18.0,
+        "row_count": 271,
+        "season": 2021
+      },
+      {
+        "complete": true,
+        "completion_method": "superseded_by_later_season",
+        "latest_game_start_at": "2023-01-09T02:20:00+00:00",
+        "max_week": 18.0,
+        "row_count": 269,
+        "season": 2022
+      },
+      {
+        "complete": true,
+        "completion_method": "superseded_by_later_season",
+        "latest_game_start_at": "2024-01-08T02:20:00+00:00",
+        "max_week": 18.0,
+        "row_count": 272,
+        "season": 2023
+      },
+      {
+        "complete": true,
+        "completion_method": "superseded_by_later_season",
+        "latest_game_start_at": "2025-01-06T02:20:00+00:00",
+        "max_week": 18.0,
+        "row_count": 272,
+        "season": 2024
+      },
+      {
+        "complete": true,
+        "completion_method": "superseded_by_later_season",
+        "latest_game_start_at": "2026-01-05T02:20:00+00:00",
+        "max_week": 18.0,
+        "row_count": 271,
+        "season": 2025
+      },
+      {
+        "complete": false,
+        "completion_method": "inferred_from_prior_season_coverage",
+        "latest_game_start_at": "2026-11-29T21:25:00+00:00",
+        "max_week": 12.0,
+        "row_count": 7,
+        "row_coverage_vs_prior_median": 0.025735,
+        "season": 2026,
+        "week_coverage_vs_prior_median": 0.666667
+      }
+    ],
+    "seasons": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "sha256": "6848b09d7fe01c006f666554907061f393b352fe7cb019e4343ee4086235285f"
+  },
+  "evaluation_sha256": "ebc71debe8704aede6e057943bed86de93661bf848723cc7d0c92ca3c677a679",
+  "windows": [
+    {
+      "train_seasons": [
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "calibration_season": 2022,
+      "test_season": 2023
+    },
+    {
+      "train_seasons": [
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "calibration_season": 2023,
+      "test_season": 2024
+    },
+    {
+      "train_seasons": [
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "calibration_season": 2024,
+      "test_season": 2025
+    }
+  ],
+  "offline_market_decision": {
+    "eligible": true,
+    "eligible_markets": [
+      "win_probability",
+      "spread"
+    ],
+    "available_markets": [
+      "win_probability",
+      "spread",
+      "total"
+    ],
+    "markets": {
+      "win_probability": {
+        "available": true,
+        "eligible": true,
+        "checks": {
+          "metrics_available": true,
+          "minimum_windows": true,
+          "better_window_rate": true,
+          "positive_average_primary_metric": true,
+          "positive_average_secondary_metric": true,
+          "worst_primary_window_regression": true,
+          "worst_secondary_window_regression": true
+        },
+        "window_count": 3,
+        "challenger_better_window_count": 2,
+        "challenger_better_window_rate": 0.6666666666666666,
+        "average_primary_improvement": 0.005467169327070994,
+        "average_secondary_improvement": 0.0156470923595942,
+        "worst_primary_window_regression": 0,
+        "worst_secondary_window_regression": 0.00012501634413464302,
+        "maximum_primary_window_regression": 0.02,
+        "maximum_secondary_window_regression": 0.1
+      },
+      "spread": {
+        "available": true,
+        "eligible": true,
+        "checks": {
+          "metrics_available": true,
+          "minimum_windows": true,
+          "better_window_rate": true,
+          "positive_average_primary_metric": true,
+          "positive_average_secondary_metric": true,
+          "worst_primary_window_regression": true,
+          "worst_secondary_window_regression": true
+        },
+        "window_count": 3,
+        "challenger_better_window_count": 2,
+        "challenger_better_window_rate": 0.6666666666666666,
+        "average_primary_improvement": 0.2028339866394505,
+        "average_secondary_improvement": null,
+        "worst_primary_window_regression": 0.13752817040966647,
+        "worst_secondary_window_regression": null,
+        "maximum_primary_window_regression": 1,
+        "maximum_secondary_window_regression": null
+      },
+      "total": {
+        "available": true,
+        "eligible": false,
+        "checks": {
+          "metrics_available": true,
+          "minimum_windows": true,
+          "better_window_rate": false,
+          "positive_average_primary_metric": false,
+          "positive_average_secondary_metric": true,
+          "worst_primary_window_regression": true,
+          "worst_secondary_window_regression": true
+        },
+        "window_count": 3,
+        "challenger_better_window_count": 0,
+        "challenger_better_window_rate": 0,
+        "average_primary_improvement": 0,
+        "average_secondary_improvement": null,
+        "worst_primary_window_regression": 0,
+        "worst_secondary_window_regression": null,
+        "maximum_primary_window_regression": 1,
+        "maximum_secondary_window_regression": null
+      }
+    },
+    "checks": {
+      "win_probability.metrics_available": true,
+      "win_probability.minimum_windows": true,
+      "win_probability.better_window_rate": true,
+      "win_probability.positive_average_primary_metric": true,
+      "win_probability.positive_average_secondary_metric": true,
+      "win_probability.worst_primary_window_regression": true,
+      "win_probability.worst_secondary_window_regression": true,
+      "spread.metrics_available": true,
+      "spread.minimum_windows": true,
+      "spread.better_window_rate": true,
+      "spread.positive_average_primary_metric": true,
+      "spread.positive_average_secondary_metric": true,
+      "spread.worst_primary_window_regression": true,
+      "spread.worst_secondary_window_regression": true,
+      "total.metrics_available": true,
+      "total.minimum_windows": true,
+      "total.better_window_rate": false,
+      "total.positive_average_primary_metric": false,
+      "total.positive_average_secondary_metric": true,
+      "total.worst_primary_window_regression": true,
+      "total.worst_secondary_window_regression": true
+    },
+    "window_count": 3,
+    "delta_convention": {
+      "reported": "baseline_minus_challenger",
+      "normalized": "baseline_minus_challenger",
+      "positive_means": "challenger_better",
+      "source": "walk_forward_layout"
+    },
+    "promotion_summary": {
+      "baseline_comparisons": {
+        "current_picksports": {
+          "available": true,
+          "avg_brier_delta": 0.005467169327070994,
+          "avg_log_loss_delta": 0.0156470923595942,
+          "brier_only_wins": 3,
+          "latest_window_win": true,
+          "win_rate": 0.6666666666666666,
+          "windows": 3,
+          "wins": 2
+        },
+        "elo_only": {
+          "available": true,
+          "avg_brier_delta": 0.005127404660448319,
+          "avg_log_loss_delta": 0.010519300122219688,
+          "brier_only_wins": 3,
+          "latest_window_win": true,
+          "win_rate": 1,
+          "windows": 3,
+          "wins": 3
+        },
+        "market_favorite": {
+          "available": false,
+          "latest_window_win": null,
+          "win_rate": null,
+          "windows": 0,
+          "wins": 0
+        }
+      },
+      "offline_challenger_gate_passed": true,
+      "policy": {
+        "minimum_chronological_windows": 3,
+        "required_baseline_win_rate": 0.6,
+        "requires_latest_window_win": true,
+        "requires_live_shadow_evidence": true,
+        "requires_positive_average_brier_delta": true,
+        "requires_positive_average_log_loss_delta": true,
+        "window_win_criteria": "positive_brier_and_log_loss_deltas"
+      },
+      "public_promotion_allowed": false,
+      "public_promotion_reason": "Live shadow evidence is evaluated outside this package.",
+      "recommendation": "eligible_for_live_shadow"
+    },
+    "criteria": {
+      "minimum_windows": 3,
+      "minimum_better_window_rate": 0.6,
+      "maximum_worst_window_regression": {
+        "brier": 0.02,
+        "log_loss": 0.1,
+        "mae": 1
+      },
+      "normalized_delta_convention": "baseline_minus_challenger",
+      "positive_delta_means": "challenger_better"
+    }
+  },
+  "live_shadow_evidence": {
+    "passed": false,
+    "markets": {
+      "win_probability": {
+        "passed": false,
+        "checks": {
+          "minimum_live_observations": false,
+          "minimum_settled_decisions": false
+        },
+        "live_pregame_safe_observations": 0,
+        "settled_pregame_safe_decisions": 0,
+        "minimum_live_pregame_safe_observations": 25,
+        "minimum_settled_pregame_safe_decisions": 10
+      },
+      "spread": {
+        "passed": false,
+        "checks": {
+          "minimum_live_observations": false,
+          "minimum_settled_decisions": false
+        },
+        "live_pregame_safe_observations": 0,
+        "settled_pregame_safe_decisions": 0,
+        "minimum_live_pregame_safe_observations": 25,
+        "minimum_settled_pregame_safe_decisions": 10
+      },
+      "total": {
+        "passed": false,
+        "checks": {
+          "minimum_live_observations": false,
+          "minimum_settled_decisions": false
+        },
+        "live_pregame_safe_observations": 0,
+        "settled_pregame_safe_decisions": 0,
+        "minimum_live_pregame_safe_observations": 25,
+        "minimum_settled_pregame_safe_decisions": 10
+      }
+    },
+    "criteria": {
+      "minimum_live_shadow_observations": 25,
+      "minimum_settled_shadow_decisions": 10,
+      "availability_status": "observed_pregame",
+      "requires_pregame_safe_features": true
+    }
+  },
+  "registered_status": "promotion_eligible",
+  "promoted_at": null,
+  "source_storage_objects_verified": 20,
+  "observed_training_process_samples": 24,
+  "sampled_peak_rss_kib": 310272,
+  "calibration_and_refit_limit": "All final-holdout and walk-forward metrics were computed before deployment refit. The refit artifact includes later eligible settled rows, including partial-season rows, and has no reported post-refit held-out metrics.",
+  "classifier_selection_note": "All3 evaluation windows selected a blend with the existing PickSports baseline; this is not independent matchup evidence.",
+  "remaining": [
+    "Deploy and qualify canonical frozen-input capture and shadow-only execution/recording.",
+    "Provision and qualify an owned release-matched production scientific inference runtime.",
+    "Collect at least25 actual pregame observations and10 settled shadow decisions per applicable market.",
+    "Total remains offline-ineligible; retain baseline.",
+    "Obtain explicit market-specific activation approval after every gate passes."
+  ],
+  "proof_files": [
+    "/private/tmp/picksports-mini-goal/readiness-new-candidate-production-verification.json",
+    "/private/tmp/picksports-mini-goal/readiness-live-cycle-result.json"
+  ],
+  "updated_utc": "2026-12-02T20:20:31.736931+00:00",
+  "installed_runtime_qualification": {
+    "deployment_id": "depl-a35e04e4-6e1b-4f35-820a-adf0dc16f617",
+    "source_head": "c627c4dee8f920f6fead509e70f04d6090f7c29e",
+    "runtime_manifest_sha256": "5b38a3d3bb06d3d61173beebd98d477a82ca20fdfcb40a60d04ae0b9d4e11f16",
+    "actual_candidate_batch_rows": 12,
+    "registered_php_service_rows": 1,
+    "maximum_numeric_delta_from_mac": 0,
+    "identity_and_nulls_exact": true,
+    "actual_candidate_proof": "/private/tmp/picksports-mini-goal/actual-candidate-owned-runtime-PASS.json",
+    "runtime_selected": false,
+    "model_activated": false,
+    "live_evidence_credit": 0,
+    "scope": "Installed command image only; collector/fleet and real market evidence still required"
+  },
+  "latest_live_evidence": {
+    "observed_utc": "2026-12-02T23:08:29Z",
+    "artifact_id": "f5be9e60-8470-42bc-a9fa-d86c63a516b6",
+    "markets": {
+      "win_probability": {
+        "qualified_observations": 1,
+        "required_observations": 25,
+        "settled_decisions": 0,
+        "required_settled_decisions": 10,
+        "live_gate_passed": false
+      },
+      "spread": {
+        "qualified_observations": 1,
+        "required_observations": 25,
+        "settled_decisions": 0,
+        "required_settled_decisions": 10,
+        "live_gate_passed": false
+      }
+    },
+    "proof": "/private/tmp/picksports-mini-goal/pr207-first-cohort-independent-verification.json",
+    "real_game_id": 1885,
+    "snapshot_id": 219720,
+    "frozen_parity_live_credit": 0
+  },
+  "actual_worker_consumer_qualification": {
+    "status": "PASS",
+    "proof": "/private/tmp/picksports-mini-goal/pr207-worker-canary-v3-terminal-proof.json",
+    "parity_maximum_delta": 0,
+    "real_cohort_and_private_decisions": true
+  },
+  "activation_review_plan": "/Users/bey/Herd/github/picksports/outputs/nfl-model-activation-review-plan.json",
+  "public_activation_approved": false
+}

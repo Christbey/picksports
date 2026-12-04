@@ -1,0 +1,1221 @@
+{
+  "audit": "CBB deeper forecast and data-contract review",
+  "source": "Authorized read-only PickSports production database fallback, deployed source hashes, local isolated reproductions on SQLite in memory. No external sports sources.",
+  "as_of": "2026-11-25T18:14:22-06:00",
+  "scope": "Follow-up audit after release1.7; no application changes, provider refreshes, calibration changes, forecast regeneration or deployments performed in this audit.",
+  "findings": [
+    {
+      "id": "CBB-DATE-001",
+      "severity": "high",
+      "classification": "confirmed_logic_defect",
+      "problem": "Calendar-date cutoff excludes already-known final scores and miscalculates short rest at the UTC/business-day boundary.",
+      "production": {
+        "as_of": "2026-11-25T18:16:55-06:00",
+        "reviewed": 767,
+        "forecasts_excluding_known_same_date_scores": 10,
+        "affected_prediction_ids": [
+          47428,
+          51878,
+          55280,
+          67482,
+          67483,
+          72056,
+          75931,
+          75946,
+          79380,
+          82667
+        ],
+        "examples": [
+          {
+            "prediction": 47428,
+            "game": 6914,
+            "date": "2026-11-11",
+            "start": "2026-11-11T23:00:00.000000Z",
+            "captured_at": "2026-11-11T12:36:20.000000Z",
+            "excluded_known_finals": [
+              {
+                "game": 6848,
+                "home": "The Citadel",
+                "away": "Virginia Lynchburg",
+                "start": "2026-11-11T00:00:00.000000Z",
+                "score": [
+                  131,
+                  50
+                ],
+                "known_at": "2026-11-11T01:56:07.000000Z",
+                "shared_teams": [
+                  376
+                ]
+              }
+            ]
+          },
+          {
+            "prediction": 51878,
+            "game": 7013,
+            "date": "2026-11-13",
+            "start": "2026-11-13T20:00:00.000000Z",
+            "captured_at": "2026-11-13T12:31:37.000000Z",
+            "excluded_known_finals": [
+              {
+                "game": 6979,
+                "home": "Alabama A&M",
+                "away": "West Florida",
+                "start": "2026-11-13T01:00:00.000000Z",
+                "score": [
+                  85,
+                  83
+                ],
+                "known_at": "2026-11-13T03:46:09.000000Z",
+                "shared_teams": [
+                  741
+                ]
+              }
+            ]
+          },
+          {
+            "prediction": 55280,
+            "game": 7111,
+            "date": "2026-11-14",
+            "start": "2026-11-14T22:00:00.000000Z",
+            "captured_at": "2026-11-14T12:32:17.000000Z",
+            "excluded_known_finals": [
+              {
+                "game": 7030,
+                "home": "Michigan State",
+                "away": "Northern Iowa",
+                "start": "2026-11-14T00:00:00.000000Z",
+                "score": [
+                  106,
+                  72
+                ],
+                "known_at": "2026-11-14T02:26:06.000000Z",
+                "shared_teams": [
+                  210
+                ]
+              }
+            ]
+          },
+          {
+            "prediction": 67482,
+            "game": 7358,
+            "date": "2026-11-19",
+            "start": "2026-11-19T19:30:00.000000Z",
+            "captured_at": "2026-11-19T12:32:58.000000Z",
+            "excluded_known_finals": [
+              {
+                "game": 7327,
+                "home": "West Virginia",
+                "away": "Kansas",
+                "start": "2026-11-19T00:30:00.000000Z",
+                "score": [
+                  82,
+                  86
+                ],
+                "known_at": "2026-11-19T03:01:05.000000Z",
+                "shared_teams": [
+                  348
+                ]
+              }
+            ]
+          },
+          {
+            "prediction": 67483,
+            "game": 7359,
+            "date": "2026-11-19",
+            "start": "2026-11-19T22:00:00.000000Z",
+            "captured_at": "2026-11-19T12:32:59.000000Z",
+            "excluded_known_finals": [
+              {
+                "game": 7351,
+                "home": "Auburn",
+                "away": "UNLV",
+                "start": "2026-11-19T03:30:00.000000Z",
+                "score": [
+                  86,
+                  71
+                ],
+                "known_at": "2026-11-19T05:51:11.000000Z",
+                "shared_teams": [
+                  16
+                ]
+              }
+            ]
+          },
+          {
+            "prediction": 72056,
+            "game": 7487,
+            "date": "2026-11-21",
+            "start": "2026-11-21T22:30:00.000000Z",
+            "captured_at": "2026-11-21T12:31:36.000000Z",
+            "excluded_known_finals": [
+              {
+                "game": 12417,
+                "home": "Utah Valley",
+                "away": "East Carolina",
+                "start": "2026-11-21T01:00:00.000000Z",
+                "score": [
+                  90,
+                  79
+                ],
+                "known_at": "2026-11-21T03:36:06.000000Z",
+                "shared_teams": [
+                  74
+                ]
+              }
+            ]
+          },
+          {
+            "prediction": 75931,
+            "game": 7521,
+            "date": "2026-11-22",
+            "start": "2026-11-22T20:00:00.000000Z",
+            "captured_at": "2026-11-22T12:32:10.000000Z",
+            "excluded_known_finals": [
+              {
+                "game": 7500,
+                "home": "Troy",
+                "away": "Valparaiso",
+                "start": "2026-11-22T01:00:00.000000Z",
+                "score": [
+                  72,
+                  77
+                ],
+                "known_at": "2026-11-22T03:11:10.000000Z",
+                "shared_teams": [
+                  303
+                ]
+              }
+            ]
+          },
+          {
+            "prediction": 75946,
+            "game": 7536,
+            "date": "2026-11-22",
+            "start": "2026-11-22T23:00:00.000000Z",
+            "captured_at": "2026-11-22T12:32:16.000000Z",
+            "excluded_known_finals": [
+              {
+                "game": 7500,
+                "home": "Troy",
+                "away": "Valparaiso",
+                "start": "2026-11-22T01:00:00.000000Z",
+                "score": [
+                  72,
+                  77
+                ],
+                "known_at": "2026-11-22T03:11:10.000000Z",
+                "shared_teams": [
+                  336
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "reproduction": {
+        "previous_tipoff": "2026-11-10T18:00:00-06:00",
+        "target_tipoff": "2026-11-11T17:00:00-06:00",
+        "actual_calendar_day_gap": 1,
+        "computed_rest_days": 2,
+        "effect": "Known previous evening game is excluded because its UTC date equals the target UTC date; one-day short-rest adjustment is missed."
+      },
+      "affected_sources": [
+        "app/Services/CBB/CbbSeasonInputs.php:83",
+        "app/Services/CBB/CbbScoreMarginRatings.php:21",
+        "app/Actions/Sports/AbstractCollegeBasketballPredictionGenerator.php:393"
+      ],
+      "repair_requirement": "Use canonical pre-tipoff timestamps for eligible completed evidence; bound evidence to forecast capture as well as target start. Compute rest using America/Chicago calendar dates. Test previous-evening UTC rollover and same-day completed games."
+    },
+    {
+      "id": "CBB-STATE-001",
+      "severity": "high",
+      "classification": "confirmed_logic_defect",
+      "problem": "One-way rank rejects legitimate CBB live phase, cancellation and rescheduling transitions. Football-only exception omits basketball.",
+      "reproduction_matrix": [
+        {
+          "from": "STATUS_SCHEDULED",
+          "incoming": "STATUS_IN_PROGRESS",
+          "expected": "STATUS_IN_PROGRESS",
+          "actual": "STATUS_IN_PROGRESS",
+          "passes": true
+        },
+        {
+          "from": "STATUS_IN_PROGRESS",
+          "incoming": "STATUS_HALFTIME",
+          "expected": "STATUS_HALFTIME",
+          "actual": "STATUS_HALFTIME",
+          "passes": true
+        },
+        {
+          "from": "STATUS_HALFTIME",
+          "incoming": "STATUS_IN_PROGRESS",
+          "expected": "STATUS_IN_PROGRESS",
+          "actual": "STATUS_HALFTIME",
+          "passes": false
+        },
+        {
+          "from": "STATUS_END_PERIOD",
+          "incoming": "STATUS_IN_PROGRESS",
+          "expected": "STATUS_IN_PROGRESS",
+          "actual": "STATUS_END_PERIOD",
+          "passes": false
+        },
+        {
+          "from": "STATUS_IN_PROGRESS",
+          "incoming": "STATUS_FINAL",
+          "expected": "STATUS_FINAL",
+          "actual": "STATUS_FINAL",
+          "passes": true
+        },
+        {
+          "from": "STATUS_FINAL",
+          "incoming": "STATUS_IN_PROGRESS",
+          "expected": "STATUS_FINAL",
+          "actual": "STATUS_FINAL",
+          "passes": true
+        },
+        {
+          "from": "STATUS_SCHEDULED",
+          "incoming": "STATUS_CANCELED",
+          "expected": "STATUS_CANCELED",
+          "actual": "STATUS_SCHEDULED",
+          "passes": false
+        },
+        {
+          "from": "STATUS_POSTPONED",
+          "incoming": "STATUS_SCHEDULED",
+          "expected": "STATUS_SCHEDULED",
+          "actual": "STATUS_POSTPONED",
+          "passes": false
+        }
+      ],
+      "production_resolver_output": "STATUS_HALFTIME",
+      "production_snapshot": [
+        {
+          "id": 7682,
+          "status": "STATUS_HALFTIME",
+          "period": 2,
+          "game_clock": "18:45",
+          "home_score": 35,
+          "away_score": 24
+        },
+        {
+          "id": 7720,
+          "status": "STATUS_HALFTIME",
+          "period": 2,
+          "game_clock": "2:23",
+          "home_score": 68,
+          "away_score": 69
+        },
+        {
+          "id": 7725,
+          "status": "STATUS_HALFTIME",
+          "period": 2,
+          "game_clock": "9:00",
+          "home_score": 67,
+          "away_score": 68
+        },
+        {
+          "id": 7726,
+          "status": "STATUS_HALFTIME",
+          "period": 1,
+          "game_clock": "0:00",
+          "home_score": 46,
+          "away_score": 36
+        },
+        {
+          "id": 7727,
+          "status": "STATUS_HALFTIME",
+          "period": 1,
+          "game_clock": "0:00",
+          "home_score": 33,
+          "away_score": 52
+        },
+        {
+          "id": 7728,
+          "status": "STATUS_HALFTIME",
+          "period": 2,
+          "game_clock": "20:00",
+          "home_score": 34,
+          "away_score": 41
+        },
+        {
+          "id": 7729,
+          "status": "STATUS_HALFTIME",
+          "period": 1,
+          "game_clock": "0:00",
+          "home_score": 26,
+          "away_score": 26
+        },
+        {
+          "id": 7681,
+          "status": "STATUS_IN_PROGRESS",
+          "period": 1,
+          "game_clock": "18:19",
+          "home_score": 6,
+          "away_score": 5
+        },
+        {
+          "id": 7683,
+          "status": "STATUS_IN_PROGRESS",
+          "period": 1,
+          "game_clock": "17:24",
+          "home_score": 10,
+          "away_score": 3
+        },
+        {
+          "id": 7685,
+          "status": "STATUS_IN_PROGRESS",
+          "period": 1,
+          "game_clock": "19:09",
+          "home_score": 2,
+          "away_score": 3
+        },
+        {
+          "id": 7686,
+          "status": "STATUS_IN_PROGRESS",
+          "period": 1,
+          "game_clock": "17:15",
+          "home_score": 2,
+          "away_score": 5
+        },
+        {
+          "id": 7724,
+          "status": "STATUS_IN_PROGRESS",
+          "period": 1,
+          "game_clock": "17:44",
+          "home_score": 2,
+          "away_score": 1
+        },
+        {
+          "id": 7731,
+          "status": "STATUS_IN_PROGRESS",
+          "period": 1,
+          "game_clock": "17:43",
+          "home_score": 7,
+          "away_score": 3
+        },
+        {
+          "id": 7732,
+          "status": "STATUS_IN_PROGRESS",
+          "period": 1,
+          "game_clock": "18:13",
+          "home_score": 0,
+          "away_score": 0
+        },
+        {
+          "id": 7734,
+          "status": "STATUS_IN_PROGRESS",
+          "period": 1,
+          "game_clock": "15:48",
+          "home_score": 11,
+          "away_score": 4
+        },
+        {
+          "id": 7735,
+          "status": "STATUS_IN_PROGRESS",
+          "period": 1,
+          "game_clock": "18:11",
+          "home_score": 2,
+          "away_score": 1
+        }
+      ],
+      "source": "app/Support/EspnGameStatusResolver.php:33",
+      "repair_requirement": "Define valid sport-aware lifecycle transitions and stale-source protections; test halftime/end-period resume, cancel, postpone/reschedule, final immutability, and stale schedule writes separately."
+    },
+    {
+      "id": "CBB-STATE-002",
+      "severity": "high",
+      "classification": "confirmed_writer_defect",
+      "problem": "Shared summary writer replaces known scores/period/clock/line scores with null when omitted; another summary writer preserves existing fields.",
+      "reproduction": {
+        "before": {
+          "status": "STATUS_FINAL",
+          "period": 3,
+          "game_clock": "0:00"
+        },
+        "after": {
+          "status": "STATUS_FINAL",
+          "period": null,
+          "game_clock": null
+        }
+      },
+      "observed_missing_periods": 1395,
+      "caveat": "All1395 reconciled finals checked had null period; the isolated reproduction establishes an erasing path, not the exact writer history for every row. Live rows in the sampled production snapshot had non-null periods.",
+      "sources": [
+        "app/Actions/ESPN/Concerns/UpdatesGameFromSummary.php:42",
+        "app/Actions/ESPN/AbstractSyncGamesFromScoreboard.php:357"
+      ],
+      "repair_requirement": "Preserve absent provider fields; keep legitimate zero values; distinguish omission from authoritative corrections; use validated line scores/plays to recover missing periods without guessing."
+    },
+    {
+      "id": "CBB-PACE-001",
+      "severity": "high",
+      "classification": "confirmed_modeling_gap",
+      "problem": "Historical possessions are divided by game count with no elapsed-duration treatment; overtime exposure is interpreted as higher tempo.",
+      "production_ot_validation": {
+        "validated_overtime_games": 55,
+        "ids": [
+          6370,
+          6445,
+          6494,
+          6585,
+          6641,
+          6689,
+          6720,
+          6726,
+          6741,
+          6747,
+          6756,
+          6775,
+          6780,
+          6852,
+          6854,
+          6869,
+          6870,
+          6902,
+          6906,
+          6925,
+          6966,
+          6979,
+          7012,
+          7050,
+          7065,
+          7087,
+          7096,
+          7135,
+          7148,
+          7205,
+          7264,
+          7293,
+          7301,
+          7320,
+          7363,
+          7378,
+          7387,
+          7392,
+          7394,
+          7413,
+          7463,
+          7467,
+          7478,
+          7520,
+          7528,
+          7540,
+          7543,
+          7555,
+          7573,
+          7585,
+          7604,
+          7628,
+          7637,
+          7679,
+          7706
+        ],
+        "conflicts": [],
+        "as_of": "2026-11-25T18:17:20-06:00"
+      },
+      "current_season_pace_examples": [
+        {
+          "team": 288,
+          "name": "TCU",
+          "games": 6,
+          "ot_games": 2,
+          "possessions": 452.40000000000003,
+          "minutes": 255,
+          "stored_pace": 75.4,
+          "regulation_pace": 70.96470588235294,
+          "difference": 4.435294117647061
+        },
+        {
+          "team": 103,
+          "name": "Grambling",
+          "games": 6,
+          "ot_games": 2,
+          "possessions": 451.79999999999995,
+          "minutes": 255,
+          "stored_pace": 75.3,
+          "regulation_pace": 70.87058823529412,
+          "difference": 4.4294117647058755
+        },
+        {
+          "team": 76,
+          "name": "East Texas A&M",
+          "games": 7,
+          "ot_games": 2,
+          "possessions": 502.59999999999997,
+          "minutes": 295,
+          "stored_pace": 71.8,
+          "regulation_pace": 68.14915254237287,
+          "difference": 3.6508474576271226
+        },
+        {
+          "team": 231,
+          "name": "Portland",
+          "games": 8,
+          "ot_games": 2,
+          "possessions": 621.8000000000001,
+          "minutes": 335,
+          "stored_pace": 77.72500000000001,
+          "regulation_pace": 74.244776119403,
+          "difference": 3.480223880597009
+        },
+        {
+          "team": 195,
+          "name": "Niagara",
+          "games": 5,
+          "ot_games": 1,
+          "possessions": 364,
+          "minutes": 210,
+          "stored_pace": 72.8,
+          "regulation_pace": 69.33333333333333,
+          "difference": 3.4666666666666686
+        },
+        {
+          "team": 277,
+          "name": "Southern Miss",
+          "games": 8,
+          "ot_games": 2,
+          "possessions": 592.4,
+          "minutes": 335,
+          "stored_pace": 74.05,
+          "regulation_pace": 70.73432835820896,
+          "difference": 3.3156716417910417
+        },
+        {
+          "team": 326,
+          "name": "UT Martin",
+          "games": 8,
+          "ot_games": 2,
+          "possessions": 576,
+          "minutes": 335,
+          "stored_pace": 72,
+          "regulation_pace": 68.77611940298507,
+          "difference": 3.223880597014926
+        },
+        {
+          "team": 322,
+          "name": "UNC Wilmington",
+          "games": 6,
+          "ot_games": 1,
+          "possessions": 452.40000000000003,
+          "minutes": 250,
+          "stored_pace": 75.4,
+          "regulation_pace": 72.384,
+          "difference": 3.0160000000000053
+        }
+      ],
+      "reproduction": {
+        "regulation_64_possessions": 64,
+        "overtime_72_possessions": 72,
+        "same_rate_40_vs45_minutes": true
+      },
+      "source": "app/Services/CBB/CbbSeasonInputs.php:106",
+      "repair_requirement": "Normalize underlying regulation possession rate using validated duration, and separately retain overtime expectations because evaluation totals include overtime. Validate out of sample; do not simply strip OT from settled outcomes."
+    },
+    {
+      "id": "CBB-CONFIDENCE-001",
+      "severity": "high",
+      "classification": "confirmed_semantic_and_support_gap",
+      "problem": "Winner logistic probability becomes one confidence score copied to all markets, with unqualified High label and no CBB sample/calibration status in presentation.",
+      "production_counts": {
+        "forecasts": 398,
+        "at_least_one_baseline_team": 12,
+        "at_least_one_provisional_team": 380,
+        "high_confidence_baseline_team": 12,
+        "same_season_and_recent_components": 398
+      },
+      "examples": [
+        {
+          "prediction": 87471,
+          "game": 7731,
+          "home": "Cleveland State Vikings",
+          "away": "Case Western Reserve Spartans",
+          "confidence": 0.997,
+          "season_inputs": {
+            "away": {
+              "source": "baseline",
+              "prior_games": 0,
+              "provisional": true,
+              "prior_season": 2026,
+              "current_games": 0,
+              "current_season": 2027,
+              "current_weight": 0,
+              "cutoff_date_exclusive": "2026-11-26",
+              "reconciled_box_scores_only": true
+            },
+            "home": {
+              "source": "blended",
+              "prior_games": 25,
+              "provisional": true,
+              "prior_season": 2026,
+              "current_games": 7,
+              "current_season": 2027,
+              "current_weight": 0.875,
+              "cutoff_date_exclusive": "2026-11-26",
+              "reconciled_box_scores_only": true
+            }
+          },
+          "score_margin": {
+            "away": {
+              "rating": -38.514982,
+              "peer_group": null,
+              "prior_games": 0,
+              "prior_source": "sparse_history_peer",
+              "current_games": 0,
+              "classification": {
+                "division": null,
+                "conference": null
+              }
+            },
+            "home": {
+              "rating": -8.716847,
+              "peer_group": "division_i",
+              "prior_games": 29,
+              "prior_source": "team_score_history",
+              "current_games": 7,
+              "classification": {
+                "division": "NCAA Division I",
+                "conference": "Horizon League"
+              }
+            },
+            "home_margin": 33.298135
+          },
+          "confidence_context": {
+            "label": "High",
+            "tier": "high",
+            "model_level": "high",
+            "reason_codes": [],
+            "sample_games": null
+          }
+        },
+        {
+          "prediction": 87537,
+          "game": 7773,
+          "home": "East Carolina Pirates",
+          "away": "North Carolina Wesleyan Battling Bishops",
+          "confidence": 0.999,
+          "season_inputs": {
+            "away": {
+              "source": "baseline",
+              "prior_games": 0,
+              "provisional": true,
+              "prior_season": 2026,
+              "current_games": 0,
+              "current_season": 2027,
+              "current_weight": 0,
+              "cutoff_date_exclusive": "2026-11-28",
+              "reconciled_box_scores_only": true
+            },
+            "home": {
+              "source": "blended",
+              "prior_games": 22,
+              "provisional": true,
+              "prior_season": 2026,
+              "current_games": 7,
+              "current_season": 2027,
+              "current_weight": 0.875,
+              "cutoff_date_exclusive": "2026-11-28",
+              "reconciled_box_scores_only": true
+            }
+          },
+          "score_margin": {
+            "away": {
+              "rating": -38.6666,
+              "peer_group": "non_division_i",
+              "prior_games": 0,
+              "prior_source": "peer_group",
+              "current_games": 0,
+              "classification": {
+                "division": "NCAA Basketball",
+                "conference": "Non-NCAA Division I"
+              }
+            },
+            "home": {
+              "rating": -3.097094,
+              "peer_group": "division_i",
+              "prior_games": 27,
+              "prior_source": "team_score_history",
+              "current_games": 7,
+              "classification": {
+                "division": "NCAA Basketball",
+                "conference": "NCAA Division I"
+              }
+            },
+            "home_margin": 39.069506
+          },
+          "confidence_context": {
+            "label": "High",
+            "tier": "high",
+            "model_level": "high",
+            "reason_codes": [],
+            "sample_games": null
+          }
+        },
+        {
+          "prediction": 87594,
+          "game": 7872,
+          "home": "Idaho State Bengals",
+          "away": "Azusa Pacific Cougars",
+          "confidence": 0.999,
+          "season_inputs": {
+            "away": {
+              "source": "baseline",
+              "prior_games": 0,
+              "provisional": true,
+              "prior_season": 2026,
+              "current_games": 0,
+              "current_season": 2027,
+              "current_weight": 0,
+              "cutoff_date_exclusive": "2026-11-28",
+              "reconciled_box_scores_only": true
+            },
+            "home": {
+              "source": "blended",
+              "prior_games": 24,
+              "provisional": true,
+              "prior_season": 2026,
+              "current_games": 6,
+              "current_season": 2027,
+              "current_weight": 0.75,
+              "cutoff_date_exclusive": "2026-11-28",
+              "reconciled_box_scores_only": true
+            }
+          },
+          "score_margin": {
+            "away": {
+              "rating": -38.6666,
+              "peer_group": "non_division_i",
+              "prior_games": 0,
+              "prior_source": "peer_group",
+              "current_games": 0,
+              "classification": {
+                "division": "NCAA Basketball",
+                "conference": "Non-NCAA Division I"
+              }
+            },
+            "home": {
+              "rating": -4.735484,
+              "peer_group": "division_i",
+              "prior_games": 29,
+              "prior_source": "team_score_history",
+              "current_games": 6,
+              "classification": {
+                "division": "NCAA Division I",
+                "conference": "Big Sky Conference"
+              }
+            },
+            "home_margin": 37.431116
+          },
+          "confidence_context": {
+            "label": "High",
+            "tier": "high",
+            "model_level": "high",
+            "reason_codes": [],
+            "sample_games": null
+          }
+        },
+        {
+          "prediction": 87621,
+          "game": 7892,
+          "home": "Cornell Big Red",
+          "away": "St. Lawrence Saints",
+          "confidence": 0.999,
+          "season_inputs": {
+            "away": {
+              "source": "baseline",
+              "prior_games": 0,
+              "provisional": true,
+              "prior_season": 2026,
+              "current_games": 0,
+              "current_season": 2027,
+              "current_weight": 0,
+              "cutoff_date_exclusive": "2026-11-29",
+              "reconciled_box_scores_only": true
+            },
+            "home": {
+              "source": "blended",
+              "prior_games": 22,
+              "provisional": true,
+              "prior_season": 2026,
+              "current_games": 7,
+              "current_season": 2027,
+              "current_weight": 0.875,
+              "cutoff_date_exclusive": "2026-11-29",
+              "reconciled_box_scores_only": true
+            }
+          },
+          "score_margin": {
+            "away": {
+              "rating": -38.6666,
+              "peer_group": "non_division_i",
+              "prior_games": 0,
+              "prior_source": "peer_group",
+              "current_games": 0,
+              "classification": {
+                "division": "NCAA Basketball",
+                "conference": "Non-NCAA Division I"
+              }
+            },
+            "home": {
+              "rating": 0.910613,
+              "peer_group": "division_i",
+              "prior_games": 25,
+              "prior_source": "team_score_history",
+              "current_games": 7,
+              "classification": {
+                "division": "NCAA Division I",
+                "conference": "Ivy League"
+              }
+            },
+            "home_margin": 43.077213
+          },
+          "confidence_context": {
+            "label": "High",
+            "tier": "high",
+            "model_level": "high",
+            "reason_codes": [],
+            "sample_games": null
+          }
+        },
+        {
+          "prediction": 87646,
+          "game": 7918,
+          "home": "Mercer Bears",
+          "away": "Georgia Southern-East Georgia Golden Eagles",
+          "confidence": 0.999,
+          "season_inputs": {
+            "away": {
+              "source": "baseline",
+              "prior_games": 0,
+              "provisional": true,
+              "prior_season": 2026,
+              "current_games": 0,
+              "current_season": 2027,
+              "current_weight": 0,
+              "cutoff_date_exclusive": "2026-11-29",
+              "reconciled_box_scores_only": true
+            },
+            "home": {
+              "source": "current_season",
+              "prior_games": 26,
+              "provisional": false,
+              "prior_season": 2026,
+              "current_games": 8,
+              "current_season": 2027,
+              "current_weight": 1,
+              "cutoff_date_exclusive": "2026-11-29",
+              "reconciled_box_scores_only": true
+            }
+          },
+          "score_margin": {
+            "away": {
+              "rating": -38.6666,
+              "peer_group": "non_division_i",
+              "prior_games": 0,
+              "prior_source": "peer_group",
+              "current_games": 0,
+              "classification": {
+                "division": "NCAA Basketball",
+                "conference": "Non-NCAA Division I"
+              }
+            },
+            "home": {
+              "rating": -1.419032,
+              "peer_group": "division_i",
+              "prior_games": 30,
+              "prior_source": "team_score_history",
+              "current_games": 8,
+              "classification": {
+                "division": "NCAA Division I",
+                "conference": "Southern Conference"
+              }
+            },
+            "home_margin": 40.747568
+          },
+          "confidence_context": {
+            "label": "High",
+            "tier": "high",
+            "model_level": "high",
+            "reason_codes": [],
+            "sample_games": null
+          }
+        },
+        {
+          "prediction": 87679,
+          "game": 7949,
+          "home": "Loyola Maryland Greyhounds",
+          "away": "Hartwick Hawks",
+          "confidence": 0.997,
+          "season_inputs": {
+            "away": {
+              "source": "baseline",
+              "prior_games": 0,
+              "provisional": true,
+              "prior_season": 2026,
+              "current_games": 0,
+              "current_season": 2027,
+              "current_weight": 0,
+              "cutoff_date_exclusive": "2026-12-01",
+              "reconciled_box_scores_only": true
+            },
+            "home": {
+              "source": "blended",
+              "prior_games": 24,
+              "provisional": true,
+              "prior_season": 2026,
+              "current_games": 7,
+              "current_season": 2027,
+              "current_weight": 0.875,
+              "cutoff_date_exclusive": "2026-12-01",
+              "reconciled_box_scores_only": true
+            }
+          },
+          "score_margin": {
+            "away": {
+              "rating": -38.514982,
+              "peer_group": null,
+              "prior_games": 0,
+              "prior_source": "sparse_history_peer",
+              "current_games": 0,
+              "classification": {
+                "division": null,
+                "conference": null
+              }
+            },
+            "home": {
+              "rating": -10.330797,
+              "peer_group": "division_i",
+              "prior_games": 28,
+              "prior_source": "team_score_history",
+              "current_games": 7,
+              "classification": {
+                "division": "NCAA Division I",
+                "conference": "Patriot League"
+              }
+            },
+            "home_margin": 31.684185
+          },
+          "confidence_context": {
+            "label": "High",
+            "tier": "high",
+            "model_level": "high",
+            "reason_codes": [],
+            "sample_games": null
+          }
+        }
+      ],
+      "market_confidence_examples": [
+        {
+          "prediction": 87471,
+          "game": 7731,
+          "markets": [
+            {
+              "type": "moneyline",
+              "selection": "away",
+              "line": null,
+              "probability": "0.003000",
+              "confidence": "99.7000"
+            },
+            {
+              "type": "moneyline",
+              "selection": "home",
+              "line": null,
+              "probability": "0.997000",
+              "confidence": "99.7000"
+            },
+            {
+              "type": "spread",
+              "selection": "home",
+              "line": "-33.3000",
+              "probability": null,
+              "confidence": "99.7000"
+            },
+            {
+              "type": "total",
+              "selection": "combined",
+              "line": "147.7000",
+              "probability": null,
+              "confidence": "99.7000"
+            }
+          ]
+        },
+        {
+          "prediction": 87537,
+          "game": 7773,
+          "markets": [
+            {
+              "type": "moneyline",
+              "selection": "away",
+              "line": null,
+              "probability": "0.001000",
+              "confidence": "99.9000"
+            },
+            {
+              "type": "moneyline",
+              "selection": "home",
+              "line": null,
+              "probability": "0.999000",
+              "confidence": "99.9000"
+            },
+            {
+              "type": "spread",
+              "selection": "home",
+              "line": "-39.1000",
+              "probability": null,
+              "confidence": "99.9000"
+            },
+            {
+              "type": "total",
+              "selection": "combined",
+              "line": "143.2000",
+              "probability": null,
+              "confidence": "99.9000"
+            }
+          ]
+        },
+        {
+          "prediction": 87594,
+          "game": 7872,
+          "markets": [
+            {
+              "type": "moneyline",
+              "selection": "away",
+              "line": null,
+              "probability": "0.001000",
+              "confidence": "99.9000"
+            },
+            {
+              "type": "moneyline",
+              "selection": "home",
+              "line": null,
+              "probability": "0.999000",
+              "confidence": "99.9000"
+            },
+            {
+              "type": "spread",
+              "selection": "home",
+              "line": "-37.4000",
+              "probability": null,
+              "confidence": "99.9000"
+            },
+            {
+              "type": "total",
+              "selection": "combined",
+              "line": "147.6000",
+              "probability": null,
+              "confidence": "99.9000"
+            }
+          ]
+        }
+      ],
+      "historical_reliability_bins": {
+        "95-100": {
+          "n": 266,
+          "wins": 265,
+          "sum_probability": 262.9739999999999
+        },
+        "50-60": {
+          "n": 116,
+          "wins": 54,
+          "sum_probability": 64.012
+        },
+        "60-70": {
+          "n": 107,
+          "wins": 68,
+          "sum_probability": 69.08900000000003
+        },
+        "90-95": {
+          "n": 80,
+          "wins": 72,
+          "sum_probability": 74.05700000000003
+        },
+        "70-80": {
+          "n": 110,
+          "wins": 73,
+          "sum_probability": 82.74100000000003
+        },
+        "80-90": {
+          "n": 88,
+          "wins": 63,
+          "sum_probability": 75.09700000000001
+        }
+      },
+      "caveat": "Historical bins describe pregame release1.6 forecasts in the audited cohort, not validated calibration or measured release1.7 performance. Baseline sample means no paired current/prior box-score sample, not necessarily zero score-only history.",
+      "sources": [
+        "app/Actions/Sports/AbstractPredictionGenerator.php:273",
+        "app/Services/Predictions/EstablishedModelTransport.php:111",
+        "app/Services/Api/V2/CanonicalPredictionPresentationService.php:126",
+        "app/Http/Resources/Api/V2/CanonicalSportPredictionResource.php:257",
+        "resources/js/composables/useBasketballGamePage.ts:114",
+        "resources/js/components/game-page/PredictionSummaryCard.vue:180"
+      ],
+      "repair_requirement": "Expose frozen provisional/support/calibration status end to end. Do not label a winner probability as spread/total reliability or invent calibration/caps."
+    },
+    {
+      "id": "CBB-MARKET-001",
+      "severity": "medium",
+      "classification": "confirmed_display_defects",
+      "problem": "Display market context accepts stale quotes without an age limit; valid total-only quotes are discarded unless a spread pair exists.",
+      "production_stale_count": 1,
+      "production_stale_examples": [
+        {
+          "game": 7125,
+          "context": {
+            "home_spread": -3.5,
+            "total": 143.5,
+            "captured_at": "2026-11-14T20:27:19-06:00"
+          }
+        }
+      ],
+      "total_only_reproduction": {
+        "provided_total": 145.5,
+        "returned_context": {
+          "home_spread": null,
+          "total": null,
+          "captured_at": null
+        }
+      },
+      "actual_total_only_cases_in398": [],
+      "repair_requirement": "Allow independent total/spread coverage, enforce freshness and observed timestamps, and attach per-market provenance. Keep latest playable references distinct from frozen forecast/grading lines."
+    },
+    {
+      "id": "CBB-INPUT-001",
+      "severity": "medium",
+      "classification": "reproduced_latent_validation_hole",
+      "problem": "Missing offensive rebounds/turnovers are treated as zero by possession estimator and accepted by box-score validator.",
+      "reproduction": {
+        "estimated_possessions": 68,
+        "quality_issues": []
+      },
+      "production_affected_rows_found": 0,
+      "repair_requirement": "Require observed nonnegative possession components or an explicitly validated stored possession count; test missing versus genuine zero. No current affected rows found in1395 reconciled games."
+    }
+  ],
+  "source_hashes": {
+    "app/Services/CBB/CbbSeasonInputs.php": "14eb6a68e9c045f0830c7a095d393f60e0a1300344ad0b9552bc63c45d92ac39",
+    "app/Services/CBB/CbbDataQuality.php": "137788aa10d2cfa0a736c409a37cbf452734ef594b036478ee902e6ad1cde6b5",
+    "app/Actions/Sports/AbstractCollegeBasketballPredictionGenerator.php": "5c7eb154523da7e7643837ec7b215cf81f64d25fc41ef1b9b34a8dbb6c413e70",
+    "app/Actions/Sports/AbstractPredictionGenerator.php": "bfef423337e99ada76489ef7fbe992caa37ae43fcc9919fb9fd7d1e6d50ec6d6",
+    "app/Services/Api/V2/CanonicalPredictionPresentationService.php": "59e78791a2ffd2760c8c7be4f71314509f982ebefc00ea0259d87b5ec9f00153",
+    "app/Services/Predictions/PregameMarketSnapshot.php": "2e0668a9701db69b16464c2d6e454c0b438cbb2204b7dbf60002e03932adf438",
+    "app/Support/EspnGameStatusResolver.php": "d97f658b5e98956c29086f43951642d5214ac9e604fb31bb2125aa5a9b4aede7",
+    "app/Actions/ESPN/Concerns/UpdatesGameFromSummary.php": "09bbec08f0edccaffebc9c96b35a9062071002a7e9d1bb419fe62f1750a130da",
+    "app/DataTransferObjects/ESPN/GameData.php": "b8cf9977bf5b44d5714a49adc0580938425858b3d716b4c0822d16a7b5d268ce",
+    "app/Actions/ESPN/CBB/SyncTeamSchedule.php": "5f55828fefe6a7a5713d1a2eeb3be0aa4131485d83a68a437e04de78c75b21ff",
+    "app/Actions/ESPN/AbstractSyncGamesFromScoreboard.php": "c8b08c085429d5b992646da775bb9508bba30c7652949c39617af5af474c16df",
+    "app/Services/Api/V2/PredictionModelBetContext.php": "506c8f0c33ac56ee3576698b30b90519df038012fd6d86d2e9f239d7c47ed532"
+  },
+  "checks_without_observed_production_failures": {
+    "missing_possession_inputs_in_reconciled_current_games": 0,
+    "paired_possession_gap_over10": 0,
+    "current_live_missing_periods": 0,
+    "total_only_market_cases_in_rebuilt_cohort": 0
+  },
+  "limitations": [
+    "No claim that each issue caused a quantified share of individual betting losses.",
+    "All398 frozen totals had identical season/recent components in the current early-season sample; this is overlapping data, not proof of an arithmetic double count because the blend normalizes weights.",
+    "Totals use raw opponent-unadjusted season/rolling efficiencies. This remains a model-design weakness requiring held-out comparisons, not a proven coefficient fix.",
+    "This is an evidence-backed scoped audit, not a guarantee that every defect has been found."
+  ]
+}

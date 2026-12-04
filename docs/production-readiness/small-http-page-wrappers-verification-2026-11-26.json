@@ -1,0 +1,125 @@
+{
+  "scope": "40 full small HTTP/resource/response and adjacent page wrappers",
+  "method": "Source-only; current CSV hash receipts excluded before selection; no app bootstrap or providers",
+  "primary_count": 40,
+  "typed_id_delegations": [
+    {
+      "controller": "app/Http/Controllers/CBB/GameController.php",
+      "component": "CBB/Game",
+      "prop": "gameId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/CBB/PlayerController.php",
+      "component": "CBB/Player",
+      "prop": "playerId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/CBB/TeamController.php",
+      "component": "CBB/Team",
+      "prop": "teamId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/CFB/GameController.php",
+      "component": "CFB/Game",
+      "prop": "gameId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/CFB/PlayerController.php",
+      "component": "CFB/Player",
+      "prop": "playerId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/MLB/GameController.php",
+      "component": "MLB/Game",
+      "prop": "gameId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/MLB/PlayerController.php",
+      "component": "MLB/Player",
+      "prop": "playerId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/MLB/TeamController.php",
+      "component": "MLB/Team",
+      "prop": "teamId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/NBA/GameController.php",
+      "component": "NBA/Game",
+      "prop": "gameId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/NBA/PlayerController.php",
+      "component": "NBA/Player",
+      "prop": "playerId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/NBA/TeamController.php",
+      "component": "NBA/Team",
+      "prop": "teamId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/NFL/GameController.php",
+      "component": "NFL/Game",
+      "prop": "gameId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/NFL/PlayerController.php",
+      "component": "NFL/Player",
+      "prop": "playerId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/NFL/TeamController.php",
+      "component": "NFL/Team",
+      "prop": "teamId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/WCBB/GameController.php",
+      "component": "WCBB/Game",
+      "prop": "gameId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/WCBB/TeamController.php",
+      "component": "WCBB/Team",
+      "prop": "teamId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/WNBA/GameController.php",
+      "component": "WNBA/Game",
+      "prop": "gameId",
+      "page_exists": true
+    },
+    {
+      "controller": "app/Http/Controllers/WNBA/TeamController.php",
+      "component": "WNBA/Team",
+      "prop": "teamId",
+      "page_exists": true
+    }
+  ],
+  "new_source_changes": [],
+  "new_tests": [],
+  "findings": [],
+  "limits": [
+    "No end-to-end feature/authentication/performance certification",
+    "No runtime route bootstrap or DB access",
+    "Parent service boundary reads targeted except explicitly complete small parents; not extra fresh full coverage",
+    "Admin model-monitoring capacity and business behavior outside wrapper review"
+  ],
+  "selection_input": "/private/tmp/picksports-small-http-candidates.json"
+}

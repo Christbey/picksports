@@ -1,0 +1,4 @@
+path,sha256,status,depth,disposition,evidence
+docs/local-development.md,1a72deb74da8ab501c3cd53b59f864f4115b33a9c44718deaff7033f7e6ea8d9,reviewed,Full prose and targeted configuration/command-reference checks,Source guidance and dated observations; fresh install/transport/recovery uncertified,setup-access-guides-review-2026-11-27.md
+docs/operations/production-access.md,53a3c2c94be8099b256ecb8e791b83238dfff3152176bf9e48ebe66224f3285f,reviewed,Full prose and targeted configuration/command-reference checks,Source guidance and dated observations; fresh install/transport/recovery uncertified,setup-access-guides-review-2026-11-27.md
+docs/operations/database-access.md,80ae48a600b7ed061f9888b09ca1a309dc9e64382179a5667a97bcaa418f81bb,reviewed,Full prose and targeted configuration/command-reference checks,Source guidance and dated observations; fresh install/transport/recovery uncertified,setup-access-guides-review-2026-11-27.md

@@ -1,0 +1,38 @@
+{
+  "recorded_at_utc": "2026-11-26T02:22:42.586398+00:00",
+  "production_deployed": false,
+  "scope": "Frozen correction-pass checkpoint; subsequent ingestion, relationship and outbound fixes require their own verification.",
+  "runs": {
+    "php": {
+      "local_log": "/tmp/picksports-correction-pass-full-php.log",
+      "sha256": "eb90984658b736ecb0e52c13916a7b82f0f39698129ff7fc4001bbb87495e5de",
+      "verified_summary": "5277 passed; 41766 assertions; 2 skipped",
+      "exit_code": 0
+    },
+    "mysql_initial": {
+      "local_log": "/tmp/picksports-correction-pass-full-mysql.log",
+      "sha256": "c98b60189b0785f1fdc3f6ae8139c0503bbfff35735e92eab91001029f28138d",
+      "verified_summary": "565 passed; 13 SQL-listener quoting failures; 2844 assertions",
+      "exit_code": 1
+    },
+    "ingestion_listener_replay": {
+      "verified_summary": "69 passed / 251 assertions on SQLite and on actual MySQL; both exit 0",
+      "evidence": "basketball-boxscore-integrity-2026-11-25.md",
+      "change": "Query listeners wrap table names through the connection grammar; exact one-query, event and data assertions retained."
+    },
+    "isolated_memory_cases": {
+      "local_log": "/tmp/picksports-correction-pass-isolated-memory.log",
+      "sha256": "280cfd34d8a858478d019cfe4c5e42e4dcc6108917822ca3fff09f8351f57504",
+      "verified_summary": "13 passed / 52 assertions; no skips",
+      "exit_code": 0
+    }
+  },
+  "limitations": [
+    "Full PHP suite retains two documented shared-process low-memory skips; isolated replay evidence recorded separately.",
+    "Full MySQL run was not wholly green: 565 passed and 13 test SQL-listener dialect failures. All 13 were subsequently closed by the affected file replay on both engines; no full MySQL rerun claimed.",
+    "Frontend, browser and ML checks from preceding checkpoint were not rerun for this PHP correction pass.",
+    "Six local additive migrations are not all covered by the prior three-migration Cloud clone rehearsal.",
+    "No hosted CI or deployment performed.",
+    "Earlier full PHP/MySQL checkpoint processes ran concurrently. Later CFB testing demonstrated shared Storage::fake archive paths can interfere across engines; retain reported outcomes as historical observations, not final isolated certification. Final full candidate verification must run sequentially under an exclusive archive/test reservation."
+  ]
+}

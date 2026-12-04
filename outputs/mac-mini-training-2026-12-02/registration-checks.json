@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "cycle_id": "ccf66749-2f0a-4740-be79-6be89fa3e44e",
+  "artifact_id": "0c0f6bf5-a629-4ef6-9265-3b6928c27ca3",
+  "run_id": "d7b6d49b-7ef1-4bc0-a3c1-7d338b028fef",
+  "stored_objects_byte_verified": 20,
+  "old_artifact_states_preserved": 13,
+  "source_dataset_identity": true,
+  "no_promotion_or_shadow_activation": true
+}

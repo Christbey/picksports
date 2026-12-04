@@ -1,0 +1,49 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_NO_EXECUTION",
+  "files": [
+    {
+      "path": "tests/Feature/Events/CanonicalGameFinalizationTest.php",
+      "sha256": "8f01a7e8e7117cf36d5b4e34e239b4c2be794fc4d51aa0ac84b404031f0b3be0",
+      "lines": 532,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Synthetic canonical releases/runs/input snapshots across seven sports; append-only corrections, explicit bounded rebuild/dry-run, publication recheck, cached-result refusal and current kickoff guards. Injected same-process callbacks and SQLite SQL text assertions are not multi-process/native-wide concurrency proof."
+    },
+    {
+      "path": "tests/Feature/Events/GameFinalizationDispatcherTest.php",
+      "sha256": "f3441de311245cef4d0a26beb6fdd56c78e0a5cbeed8121dc872697554f900f4",
+      "lines": 137,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Event-faked final transition, absent-score refusal and legacy ungraded prediction/prop rediscovery; no actual grading listener or queue transport outcome in this file."
+    },
+    {
+      "path": "tests/Feature/ExampleTest.php",
+      "sha256": "e55aa080cc4c463ae1be19da7f8de2936a85bbbedd96174bafd661df3474b9ed",
+      "lines": 7,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Home HTTP status smoke check only."
+    },
+    {
+      "path": "tests/Feature/FactoryNameResolutionTest.php",
+      "sha256": "6286a269b2f757d615416a8d679306b70fb9b5ffb7399bf678519c4e8009e6f2",
+      "lines": 26,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Six model-to-factory class-name mappings support case-sensitive naming; no actual Linux filesystem or factory persistence execution by this review."
+    },
+    {
+      "path": "tests/Feature/HealthcheckCommandTest.php",
+      "sha256": "63d34598f2e7338376a4469c2670373bfa0f9e184a263d4f6584a27374dcc3ad",
+      "lines": 163,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Synthetic heartbeat success/missing/stale/future/report-only and lifecycle command-pattern switches; no deployed scheduler/service availability. Some explicit Carbon resets occur after assertions, not finally; no failing cleanup reproduced."
+    }
+  ],
+  "csv_sha256": "334aa362ffb434fa1e546cfc518af49b4d27538f54ea19a8481a7510684e22fa",
+  "limits": [
+    "Whole primary files read; no new test outcomes, app defects or production/native/model certification."
+  ]
+}

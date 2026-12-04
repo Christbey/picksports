@@ -1,0 +1,33 @@
+{
+  "base_path": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2",
+  "storage_path": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/storage",
+  "environment": "testing",
+  "database_driver": "sqlite",
+  "configuration_cached": false,
+  "class_paths": {
+    "App\\Services\\Sports\\SportEventIdentitySynchronizer": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Services/Sports/SportEventIdentitySynchronizer.php",
+    "App\\Support\\Sports\\GameDateTimePresenter": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Support/Sports/GameDateTimePresenter.php",
+    "App\\Services\\Relationships\\SportRecordResolver": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Services/Relationships/SportRecordResolver.php",
+    "App\\Services\\MLB\\MlbStartingPitcherProjectionService": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Services/MLB/MlbStartingPitcherProjectionService.php",
+    "App\\Models\\MLB\\StartingPitcherForecast": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Models/MLB/StartingPitcherForecast.php",
+    "App\\Services\\Sports\\Elo\\EloSourceClock": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Services/Sports/Elo/EloSourceClock.php",
+    "App\\Services\\ProviderData\\Refresh\\ProviderRefreshCoordinator": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Services/ProviderData/Refresh/ProviderRefreshCoordinator.php",
+    "App\\Support\\MLB\\MlbGameStart": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Support/MLB/MlbGameStart.php",
+    "App\\Support\\Sports\\LegacyTimestampCarrier": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Support/Sports/LegacyTimestampCarrier.php",
+    "App\\Services\\Sports\\Elo\\EloDependencyGraph": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Services/Sports/Elo/EloDependencyGraph.php",
+    "App\\Services\\Sports\\Elo\\EloInputAdmission": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Services/Sports/Elo/EloInputAdmission.php",
+    "App\\Services\\Sports\\Elo\\EloSqlClockPolicy": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Services/Sports/Elo/EloSqlClockPolicy.php",
+    "App\\Services\\Sports\\Elo\\EloSqlClockToken": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Services/Sports/Elo/EloSqlClockToken.php",
+    "App\\Services\\Sports\\Elo\\EloAdmissionMode": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Services/Sports/Elo/EloAdmissionMode.php",
+    "App\\Services\\Predictions\\CanonicalTeamInputSnapshotBuilder": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Services/Predictions/CanonicalTeamInputSnapshotBuilder.php",
+    "App\\Support\\Sports\\CanonicalEventStart": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Support/Sports/CanonicalEventStart.php",
+    "App\\Services\\Sports\\Elo\\EloSourceContext": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Services/Sports/Elo/EloSourceContext.php",
+    "App\\Services\\Sports\\Elo\\EloCoordinatedWriter": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Services/Sports/Elo/EloCoordinatedWriter.php",
+    "App\\Services\\Sports\\Elo\\EloSeasonRollover": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Services/Sports/Elo/EloSeasonRollover.php",
+    "App\\Models\\SportEloApplication": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Models/SportEloApplication.php",
+    "App\\Models\\User": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/app/Models/User.php",
+    "Tests\\TestCase": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/tests/TestCase.php",
+    "Illuminate\\Foundation\\Application": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+    "PHPUnit\\Framework\\TestCase": "/private/tmp/picksports-sql-clock-verification-ptcrvgd2/vendor/phpunit/phpunit/src/Framework/TestCase.php"
+  }
+}

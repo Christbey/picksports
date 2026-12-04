@@ -1,0 +1,27 @@
+{
+  "files": 40,
+  "lines": 5117,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "status": "reviewed",
+  "depth": "complete_file_source_review",
+  "selection": "RemainingT0123 command/service queue rechecked against current complete CSVs; prior AbstractGradePredictionsCommand explicitly excluded without new credit.",
+  "hash_recheck": "All40 exactcurrent selectedhashes stable",
+  "read_integrity": "Two multi-file output truncations were closed by complete individual rereads of CfbFootballSignalModel and NflEvidenceLedgerAudit before credit.",
+  "execution": "None; no PHP/Node/tests/native/provider/fit/calibration/simulation/app/index changes.",
+  "qualified_followups": [
+    "HFA command zero/negative step or no eligibleElo denominator requires supported synthetic before, not actualfailureclaim.",
+    "Current CFB marketconfirmation rawclock fallback and frozen decision historicalclock fallback require distinct owning current-admission/report contracts.",
+    "Optional malformed snapshotIDs/selector scope and scalar persistence acknowledgement questions remain unproven.",
+    "MLB JSON explanation earlysuccess versus safetyhardfailure humanbranch needs exactmachineoutputcontract control."
+  ],
+  "coverage_sha256": "7ba6a077e41a7f9e04281183871e2adcf6efa05ab87b2ef3adc984d061141d8b",
+  "remaining_queue_count": 210,
+  "remaining_queue_sha256": "f34231171cfc750fdc9e24cf55022530bda9f1e958198f9c17d51c350f3fbdd9",
+  "known_exclusions_sha256": "27062dd3b44ab37865a37c55d643332f1d890b3b219eacb78482320fe7e5621b",
+  "limits": [
+    "Referenced downstream files not extra complete-file credit.",
+    "No scientificapproval/calibration/modelactivation/nativeconcurrency/resourcecertificate.",
+    "Dispatch/capture/report status is distinct from completedverifiedbusiness action.",
+    "No globalneverread assertion from absence of standardizedCSV."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "review": "Root independent full streaming readback; no extraction",
+  "archive_sha256": "547dd699e8d8d0d577ad2ccd4a5e8a409125983e397651399c19e1549b47a318",
+  "members": 1201,
+  "original_payloads": 1198,
+  "controls": 3,
+  "scope": "Actual28slate+10settings localfixture browser comparisons,0visualbaseline comparisons. Frozen105+reviewed4dependencies+380asset hashes; finalsource1148 archived+3originalharnesspreimages. Earlier refusedepochs retained. No productionAPI/backend/auth/provider/SSRserver/Linux/fullcurrentapplication certificate."
+}

@@ -1,0 +1,40 @@
+{
+  "pull_request": "https://github.com/Christbey/picksports/pull/30",
+  "merged_commit": "93aa8e2fc1d3c8973f0898489b062d17d46e99c4",
+  "baseline_run_id": 40763744494,
+  "validated_run_id": 40779110548,
+  "test_cases_before": 3919,
+  "test_cases_after": 3919,
+  "assertions_before": 31866,
+  "assertions_after": 31866,
+  "missing_duplicate_skipped_failed": 0,
+  "php_check_seconds_before": 915.0,
+  "php_check_seconds_after": 258.0,
+  "php_check_time_reduction_percent": 71.8,
+  "serial_test_seconds": 873.29,
+  "longest_shard_test_seconds": 200.02,
+  "shard_counts": [
+    1081,
+    784,
+    1175,
+    879
+  ],
+  "worker_idle_waits_removed": 40,
+  "worker_smoke_before_seconds": 22.86,
+  "worker_smoke_after_seconds": 4.76,
+  "espn_tests_passed": 150,
+  "completeness_guard_unit_tests": 6,
+  "full_pr_ci": "success",
+  "quality": "success",
+  "main_verification_run": 40779818425,
+  "main_verification_status": "in_progress",
+  "changes": [
+    "Remove unused Xdebug extension from PHP CI.",
+    "Run every PHP test across four isolated jobs; retain aggregate ci (8.5) gate.",
+    "Fail if complete discovery and executed JUnit results differ.",
+    "Remove test-only empty-queue idle sleeps without changing production workers.",
+    "Cancel superseded PR runs; retain main runs.",
+    "Cache Composer downloads; preserve frontend, ML and OpenAPI checks."
+  ],
+  "worktree": "/private/tmp/picksports-evidence-completion"
+}

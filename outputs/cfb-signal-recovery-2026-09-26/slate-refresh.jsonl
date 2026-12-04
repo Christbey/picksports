@@ -1,0 +1,3 @@
+{"command_id":"comm-a2d6dc21-f9e1-4820-821d-c350e7228f99","status":"command.running","message":"Running"}
+{"command_id":"comm-a2d6dc21-f9e1-4820-821d-c350e7228f99","status":"command.success","message":"Success"}
+{"id":"comm-a2d6dc21-f9e1-4820-821d-c350e7228f99","status":"command.success","output":"Canonical CFB generation complete: 94 succeeded, 0 failed.\n","exitCode":0}

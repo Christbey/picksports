@@ -1,0 +1,7 @@
+{
+  "files": 14,
+  "review_depth": "complete_file_source_review",
+  "source_conservation_shared_private": true,
+  "no_source_changes": true,
+  "limits": "Guidance/config source only; no upstream examples executed or independently certified current. No per-file semantic credit for referenced files/dependencies."
+}

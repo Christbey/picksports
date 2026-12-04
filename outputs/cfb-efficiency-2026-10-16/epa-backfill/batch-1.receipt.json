@@ -1,0 +1,97 @@
+{
+  "key": "cfb/training/epa-normalization/223774f65600757bc9d151c9a8a8dddaa3fa454b70aafccfb951076aa34e465d.json",
+  "sha256": "223774f65600757bc9d151c9a8a8dddaa3fa454b70aafccfb951076aa34e465d",
+  "states": {
+    "1": {
+      "state": "complete"
+    },
+    "2": {
+      "state": "complete"
+    },
+    "3": {
+      "state": "complete"
+    },
+    "4": {
+      "state": "complete"
+    },
+    "5": {
+      "state": "complete"
+    },
+    "6": {
+      "state": "complete"
+    },
+    "7": {
+      "state": "complete"
+    },
+    "8": {
+      "state": "complete"
+    },
+    "9": {
+      "state": "complete"
+    },
+    "10": {
+      "state": "complete"
+    },
+    "11": {
+      "state": "complete"
+    },
+    "12": {
+      "state": "complete"
+    },
+    "13": {
+      "state": "complete"
+    },
+    "14": {
+      "state": "complete"
+    },
+    "15": {
+      "state": "complete"
+    },
+    "16": {
+      "state": "complete"
+    },
+    "17": {
+      "state": "complete"
+    },
+    "18": {
+      "state": "complete"
+    },
+    "19": {
+      "state": "complete"
+    },
+    "20": {
+      "state": "complete"
+    },
+    "21": {
+      "state": "complete"
+    },
+    "22": {
+      "state": "complete"
+    },
+    "23": {
+      "state": "complete"
+    },
+    "24": {
+      "state": "complete"
+    },
+    "25": {
+      "state": "complete"
+    },
+    "26": {
+      "state": "complete"
+    },
+    "27": {
+      "state": "complete"
+    },
+    "28": {
+      "state": "complete"
+    },
+    "29": {
+      "state": "complete"
+    },
+    "30": {
+      "state": "complete"
+    }
+  },
+  "rows": 30
+}

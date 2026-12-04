@@ -1,0 +1,41 @@
+{
+  "schema": "nba-synthetic-playerstat-factory-consistency-repair-v1",
+  "at_utc": "2026-11-27T23:25:45.968943+00:00",
+  "changes": [
+    {
+      "path": "database/factories/NbaPlayerStatFactory.php",
+      "source": "/private/tmp/root-nba-playerstat-factory-3ldsqodu/overlay/database/factories/NbaPlayerStatFactory.php",
+      "expected_preimage_sha256": "033ec3272981ae3085a8de511f0ce3f7c767ff3147f041a5b97c3b79f6589ca9",
+      "sha256": "efc7b44ec9bb1bc62b15cf2783a0fbc2055c3c13a15704328031faf52f1a14cf"
+    }
+  ],
+  "before": "Temporary deterministic seed271127 actualFactory::raw produces firstrowFG2/3P3/FT10/points23 (domain17), otherrowsFG0/3P4; original1pointidentityfailure/2assert, expanded3actualpoint/subsetmade/subsetattempt failures20assert. NoSQLqueries during each10rowgenerationprobe.",
+  "after": "SAME expanded3temporaryprobe +existingNBA CalculateTeamMetrics andSportPlayerEndpointContract:42tests/678assertionsPASS256M2.61Pest2.691wrapper. Pintformat/test0 and postformatbyteidentical to tested hash.",
+  "change": "Bound made threes to totalmadeFG, threeattempts to totalattemptedFG, count3Ponceabove2*allFG. Exactly3source lines changed; all otherfactory fields/model/prodmathematics untouched.",
+  "temporary_probe_not_adopted": {
+    "path": "/private/tmp/root-nba-playerstat-factory-3ldsqodu/probe/NbaPlayerStatFactoryProbeTest.php",
+    "sha256": "bff9ddd75f90f0c979646324351f2ee854c822b9651a5c6834b181e121a7b48d",
+    "reason": "Qualificationonly; no new permanent regression for low-impact reversible factory arithmetic change. Existing suites retained untouched."
+  },
+  "limits": [
+    "Synthetic random fixture consistency only, no production row/model/approval correction.",
+    "No claim allfactory generated rows acrossallfields/sports are realistic/consistent.",
+    "Frozen9COW existingcohort source only, not fullcurrent candidate."
+  ],
+  "evidence": {
+    "run.py": "0052f346f4de5d621a52eed3afe518ed48ddaa44694a80114672f0b5c918b41c",
+    "format.log": "2455685e40fbae645c7ad362a1a4b7954b8d36529fa4af2744d485251436a4d2",
+    "format.py": "5228dddfbd2fc0cc5322244e71a6c797dfe6a1b2d302cb80ca299060df53b7a1",
+    "bdb927c544ac83441f47f1d9639089d2": "608247c3578f286ef59d176ed27ea0dc792be858b59c0f5fcf0020fc80a0e128",
+    "3407c91d5217f9547ffe0259dda0ac19.php": "d5acac81020faf0e864529d78d6d46dbd94313b07b81340de4bd42b4838079ef",
+    "after-receipt.json": "ec43b1262146e561fb7ff9c7d6826cabacd735eba8bf22e44671283c40242832",
+    "expanded-before.log": "d939729c209a387da919f7b7a25258c6431340d8cc824f8304c7aa556c17f6bc",
+    "pint-test.log": "2455685e40fbae645c7ad362a1a4b7954b8d36529fa4af2744d485251436a4d2",
+    "before-receipt.json": "a9c1e91cf3e1454c826714f1c476059e856a3b9409414efb6e66e824efcf08da",
+    "nba-factory-scoring-probe.json": "2fd9985668ae0d75e1591c89a8e864511a89836ac93665569890c5625ebf824a",
+    "expanded-before-receipt.json": "7cc4c9322b9a1bfe1c3a47fa2b75fe47b0e1c89f8bec1723abfe3b4903978148",
+    "before.log": "bb9cbfa8b96b8005d0cc733b5aa9383191b74cfb90ad011107249b1bd3aa33b7",
+    "after.log": "f2616fbbe05787696f63ae140c9a5303fcab0b1b14a18c35c3ba48efdcf38699"
+  },
+  "not_adopted": true
+}

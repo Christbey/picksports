@@ -1,0 +1,30 @@
+{
+  "scope": "Whole primary test source only; reviewer did not execute tests/access fixture.",
+  "files": [
+    {
+      "path": "tests/Integration/MySql/MlbExistingArtifactSelectionTest.php",
+      "sha256": "0225c96ceeebfd32d7eb2e589e512bb55b73379d93ce3ca5769216c23840e5e6",
+      "lines": 365,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole guarded MySQL synthetic observed-dataset/completion selector suite: actual collation equivalence, ownership/source/PDO drift, cancelled peer writes and source Game reader/writer 1205 contention. Evaluation gate math explicitly synthetic, not fitted model quality or global concurrency."
+    },
+    {
+      "path": "tests/Integration/MySql/MlbExistingArtifactStorageTest.php",
+      "sha256": "99db793e165f588a337467528395e2d04d75abb92ba38e8b0bebde48685359b8",
+      "lines": 459,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole guarded MySQL archive/report/cache suite: immutable staged object retained after SQL cancellation, current source/target/cohort locking, disjoint selector retry, projected headers and table/PDO/owner/source drift. Real storage fake/local bytes, synthetic evaluation eligibility; no remote durability or empirical model claim."
+    },
+    {
+      "path": "tests/Integration/MySql/MlbInferenceOutputCommitTest.php",
+      "sha256": "1d3da0d1e53db67cc3b68e1fa3a9444adc93988111aaec1c0ac0a17ead25881f",
+      "lines": 311,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole guarded native final-output suite: synthetic PHP CLI output, actual decimal CAST comparisons, target drift/middle cancellation atomicity and idempotence, bounded query logging, inherited RR stale-view refusal with peer. No Python model execution/training or scientific calibration proof."
+    }
+  ],
+  "new_finding_claims": []
+}

@@ -1,0 +1,24 @@
+{
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 5.02,
+  "summary": "2 passed (20 assertions)",
+  "memory_limit": "128M",
+  "command": [
+    "bash",
+    "scripts/php85.sh",
+    "-d",
+    "memory_limit=128M",
+    "vendor/bin/pest",
+    "tests/Feature/NFL/NflNumericBundleTest.php",
+    "--filter",
+    "extracts.*numeric.*inner|registers.*numeric.*archive",
+    "--display-skipped",
+    "--compact"
+  ],
+  "source_unchanged": true,
+  "environment_allowlist": true,
+  "scope": "Actual Python/native numerical imports and inference using retained synthetic fitted models; no new model fit or production/provider work",
+  "parent_manifest_sha256": "4fcd2b503a8b3f6f01d8e5328f8ecf429c9d29c0139ec52be39e23c446417bdc",
+  "log_sha256": "ddc5acf2a0f5d004d78d9bde1f1cebde103e7fd5cc4c1ef42c7301b03003caa6"
+}

@@ -1,0 +1,80 @@
+{
+  "root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "files_complete": 15,
+  "lines": 2469,
+  "required_depth": "complete_file_source_review",
+  "hashes_unchanged_from_selection": true,
+  "distinction": "This is complete source review of each route file including local closures; it does not imply complete delegated controller/request/middleware/command review, nor a fresh registered-route/runtime certificate. Earlier complete_route_file_only receipts remain historical with their original depth. No duplicate unique-path count claimed.",
+  "route_groups": [
+    {
+      "files": [
+        "routes/api.php",
+        "routes/api-v2.php"
+      ],
+      "contracts": "API aggregator includes v2 and worker. Public sport metadata/security reports distinguished from v2.auth branches; sports add sport-api access; admin retry/research gated. Relevant writes carry explicit throttle/idempotency; specific controllers still own ownership/status/request bounds."
+    },
+    {
+      "files": [
+        "routes/ml-worker.php"
+      ],
+      "contracts": "Separate worker capability middleware (report/read/claim/upload/complete), bounded route UUID/numeric IDs; current protocol bodies/evidence are delegated, not automatically reviewed here."
+    },
+    {
+      "files": [
+        "routes/web.php",
+        "routes/settings.php",
+        "routes/web/admin.php",
+        "routes/web/subscription.php",
+        "routes/web/passkeys.php",
+        "routes/web/invitations.php",
+        "routes/web/oauth.php",
+        "routes/web/integrations.php",
+        "routes/web/submissions.php"
+      ],
+      "contracts": "Web include graph read in full. Auth/onboarded/verified/admin scopes distinguished, including profile edit exemption from verified and stricter delete/password. Invite/join GET landing and auth POST acceptance separate. Billing mutators POST while plans/manage/status/return remain GET. OAuth GET callback/webhook POST treated as intentional delegated external-auth contracts, not indiscriminately converted."
+    },
+    {
+      "files": [
+        "routes/web/public.php",
+        "routes/web/sports.php"
+      ],
+      "contracts": "Public summaries/legal/bracket closures distinguished from protected dashboard/picks/detail routes built from sports config. Home flexible cache is a legitimate read-cache side effect. Prediction serialization in bracket is explicit stored-public contract; no new authority change inferred."
+    },
+    {
+      "files": [
+        "routes/console.php"
+      ],
+      "contracts": "Entire1595-line schedule declarations/helpers read: season/year guards, configured cadence and per-sport pipelines, legacy-writer retirement/canonical flags, explicit metrics/training/research maintenance. attachCommandHeartbeat replaces scheduled execution with foreground dispatch; scheduler locks alone are not represented as worker-lifetime ownership. No actual job, provider refresh, training, fleet or activation executed."
+    }
+  ],
+  "bracket_qualification": {
+    "source": "Public route eagerly reads legacy Prediction win_probability; existing owning tests explicitly require stored null/zero/0.625 and unresolved-team rendering. CbbBracketWinProbability validates finite range without inventing opposite side from missing input.",
+    "conclusion": "No established defect from route alone. Canonical-enabled public-bracket coexistence is untested qualification pending intended contract, not a proved entitlement/authority bypass. No source mutation or guessed expectation."
+  },
+  "targeted_dependency_trace": [
+    {
+      "path": "bootstrap/app.php",
+      "sha256": "e01f792b6a148e3d084f6f180f684c5f403d31c688f5fd571f8386a99f05dd3e",
+      "depth": "targeted routing/middleware/CSRF/alias/priority/error-normalization block only",
+      "scope": "withRouting web/api/console entrypoints; v2 auth/idempotency alias priorities; standard web CSRF with explicit webhook/telemetry exceptions. Signature verification delegated, not claimed from exception."
+    },
+    {
+      "path": "tests/Feature/MarchMadnessBracketPageTest.php",
+      "sha256": "62056b3b0d2856e01fae5a06e0a566cf72997554998fe2bd7733b3ff7fd4c50b",
+      "depth": "complete source read, supplemental not new route inventory credit",
+      "scope": "3 titles/5 dataset cases; not executed in this review"
+    },
+    {
+      "path": "app/Support/CbbBracketWinProbability.php",
+      "sha256": "771593b7617b0e039105ee88791506c0e8b80c0a726ec1aac94b3fde9c99715a",
+      "depth": "complete source read, supplemental not new route inventory credit"
+    }
+  ],
+  "findings": "No new demonstrated blocker in route declarations; no route/source edits. Concrete bracket question retained as qualification rather than a speculative repair.",
+  "limits": [
+    "No PHP/artisan route:list, test, native, provider, browser or scheduler execution.",
+    "No assertion that all current registered routes or controller ownership/CSRF/signature/policy behavior are certified by reading declarations.",
+    "Configuration-generated route expansions and environment-specific providers retain separate runtime evidence requirements.",
+    "All current hashes bound at read/check time; later route edits require recheck."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "evidence_type": "retrospective_reconstructed_forecasts",
+  "evaluation_from_season": 2024,
+  "training_policy": "Earlier seasons only, fixed before evaluation; exact model version",
+  "line_policy": "Archived nflverse closing lines; not observed entry prices or wager ROI",
+  "independent_holdout_verified": false,
+  "promotion_allowed": false,
+  "models": {
+    "nfl-historical-elo-v2-full-historical": {
+      "training_games": 1839,
+      "evaluation_games": 544,
+      "wins": 275,
+      "losses": 261,
+      "pushes": 5,
+      "no_pick": 3,
+      "probability_games": 536,
+      "model_mae": 10.5208,
+      "market_mae": 9.6664,
+      "conditional_cover_brier": 0.271485,
+      "coin_flip_brier": 0.25
+    }
+  },
+  "source_id": 30699,
+  "source_sha256": "69e07860e3643d7d29ce52d67f124d2bb4a9fe1d6bb87463d00c038a01a8494f",
+  "matched_games": 2383,
+  "excluded": [],
+  "snapshot_clock_mismatches": 2383,
+  "sample_snapshot_ids": [
+    93305,
+    93304,
+    93303,
+    93302,
+    93301,
+    93300,
+    93299,
+    93298,
+    93297,
+    93296
+  ],
+  "production_commit": "d8b10e33de20ebf67c590000d7b3fe2ff69e443e",
+  "audit_date": "2026-10-10"
+}

@@ -1,0 +1,4 @@
+path,sha256,status,depth,scope
+ml/mlb/src/picksports_mlb_ml/numeric_artifacts.py,4643da97dafe5d6c9c28f3f52f7771847909558ef7cad1fb91b778753ce20b3c,reviewed,targeted-delta-boundary,"Independent source-only 86-to-90 schema-version/binary-base-score delta review; owner reports90 tests, no independent Python/native execution."
+ml/mlb/src/picksports_mlb_ml/inference.py,b082d7fa9cf6ffbf399d4f28b74bf476f7d724102ec28d56f11d4ecd02fdc5f9,reviewed,targeted-delta-boundary,"Independent source-only 86-to-90 schema-version/binary-base-score delta review; owner reports90 tests, no independent Python/native execution."
+ml/mlb/tests/test_numeric_role_admission.py,711de59ff04a9199e2805ab80ad5655434e7abfe7db3d58835e59d3128ce958e,reviewed,full-file,"Independent source-only 86-to-90 schema-version/binary-base-score delta review; owner reports90 tests, no independent Python/native execution."

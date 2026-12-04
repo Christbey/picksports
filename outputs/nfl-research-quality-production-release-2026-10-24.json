@@ -1,0 +1,28 @@
+{
+  "pull_request": "https://github.com/Christbey/picksports/pull/15",
+  "merge_commit": "6bab9978c1fa886bd9083da5570043186d9f8c8d",
+  "deployment_id": "depl-a30f7807-6bc8-4bde-a1f3-eae8dddcd7f2",
+  "deployment_status": "deployment.succeeded",
+  "deployed_at": "2026-10-24T19:00:19Z",
+  "health_http_status": 200,
+  "ci": "all six checks passed",
+  "verification": {
+    "checked_at": "2026-10-24T14:00:39-05:00",
+    "files": {
+      "app/AI/Agents/NflGameContextResearchAgent.php": "842b4bbe3444502cc212f72afbbdad1d2fe25d633988f819df5356621933340e",
+      "app/Console/Commands/NFL/ResearchEvaluationCommand.php": "7726210197aae57f4d30f634722e4631205bb980337443f4321bb0f51ee7aaf0",
+      "app/Services/NFL/NflWebContextResearchService.php": "741766795663f84959d511b998767c9c1329da908c1db9a171a68a7d773f040e",
+      "app/Services/NFL/Research/ResearchPipeline.php": "7a508362f7fa107a97b97ee68c41af35aeee8440ad7aa35a9015a071e53d052f",
+      "app/Services/NFL/Research/ResearchRefreshPolicy.php": "74bb8f28e6003e7e7963611e0e0669bae2ab2ec061b68a7f36b41e1f5ecaea61",
+      "app/Services/NFL/Research/ResearchAnalysisContext.php": "5d51bfb859a99e52f888af39de973416a1ade18e9e0bcce956c66262523f615f",
+      "app/Services/NFL/Research/ResearchClaimGrounding.php": "9d08a833f9adf7e998631cbb01fc9e2d765987d4b810aabd97be3611c93d1141",
+      "config/ai.php": "713cde9860f1ca928e63364cef3162ac2345314f91630bd6edadfabb1cdf8b2e"
+    },
+    "research_enabled": true,
+    "ai_enabled": true,
+    "prompt_version": "nfl-game-context-research-v3",
+    "analysis_context_version": 1,
+    "schema_grounding_contract": true,
+    "unsupported_claim_rejected": true
+  }
+}

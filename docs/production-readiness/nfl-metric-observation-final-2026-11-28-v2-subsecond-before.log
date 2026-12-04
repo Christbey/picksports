@@ -1,0 +1,22 @@
+
+   FAIL  Tests\Feature\NFL\MetricCaptureObservationClockTest
+  ⨯ it does not admit an observation from later in the same stored seco… 1.56s  
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NFL\MetricCaptureObservationClockTest > it does not…   
+  Expecting […] not to have key 1.
+
+  at tests/Feature/NFL/MetricCaptureObservationClockTest.php:279
+    275▕     $metric = metricCaptureClockFixture();
+    276▕     expect(Artisan::call('nfl:snapshot-team-metrics', ['--season' => 2026]))->toBe(0);
+    277▕     $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
+    278▕     $rows = $method->invoke(app(TeamFuturesProjectionService::class), 2026, Carbon::parse('2026-11-28T12:00:00.000000Z'), true, true);
+  ➜ 279▕     expect($rows)->not->toHaveKey($metric->team_id);
+    280▕ });
+    281▕
+
+  1   tests/Feature/NFL/MetricCaptureObservationClockTest.php:279
+
+
+  Tests:    1 failed (2 assertions)
+  Duration: 1.60s
+

@@ -1,0 +1,76 @@
+{
+  "status": "ACCEPTED_SCOPED_PRIVATE119_TARGET_QUALIFICATION_CANDIDATE120",
+  "private_index_count": 120,
+  "private_index_sha256": "47298835becdff535e9ee6fff43e77f59c8753617efd7962f024dda3d2103455",
+  "private_repair": 119,
+  "actual_target": {
+    "platform": "Linux aarch64",
+    "python": "Ubuntu CPython3.12.3 unchanged system build",
+    "wheels": 34,
+    "wheel_bytes": 200075752,
+    "active_dependency_edges": 40,
+    "aarch64_elf_members": 313,
+    "cases": {
+      "nfl": 154,
+      "mlb": 99,
+      "runtime_contract": 20
+    },
+    "exact_prior273_ids": true,
+    "unsuccessful": 0,
+    "normal_source_package_builds": true,
+    "installed_metadata_module_sets_pipcheck_imports": true,
+    "numeric_1_3_row_exact": true,
+    "parquet_shapes": {
+      "nfl": [
+        116,
+        29
+      ],
+      "mlb": [
+        320,
+        77
+      ]
+    },
+    "source_binding_scope": "88source bindings plus explicit approved c6e test/durable harness; not entire candidate120 PHP/UI source",
+    "aarch64_elf_scope": "313 verified ELF members in static wheel archives; no blanket installed ELF byte-equality claim.",
+    "installed_metadata_module_sets_pipcheck_imports_scope": "Installed top-level distribution metadata matched wheels; application Python module key/hash sets matched source; imports/build/pipcheck passed."
+  },
+  "public_metadata_audit": {
+    "available": 34,
+    "no_advisories_reported": 34,
+    "adverse": 0,
+    "incomplete": 0,
+    "scope": "Exact top-level package versions, point-in-time official PyPI metadata; not universal security/exploitability guarantee."
+  },
+  "hosted_ci": {
+    "runner": "ubuntu-24.04-arm",
+    "upstream_python": "3.12.16",
+    "execution": "NOT_EXECUTED",
+    "remaining": "Actual native install/import/build/fullML tests and four isolated PHP contracts"
+  },
+  "historical_full_php": {
+    "name": "Full14",
+    "source_repair": 118,
+    "tests": 10332,
+    "assertions": 66593,
+    "not_transferred_to_119_120": true
+  },
+  "remaining_gates": [
+    "Combined post119/120 full-application acceptance",
+    "Hosted upstreamCPython3.12.16 qualification",
+    "Production schema/live-data, extra-object/recovery and native warning/refusal acceptance",
+    "Effective deployedruntime/workers/delivery; no production installation or activation here",
+    "Accessibility conformance and supportedbrowser/realbackend acceptance",
+    "Clean release package/Git/privacy/mode reconciliation and rollout"
+  ],
+  "proof_sha256": {
+    "private119_receipt": "b26e13b4645a30f119aaba0baf5dd9a4630339212d94161a948e98d032bc7551",
+    "private119_120_readback": "d54dc27de733e5168a885d907d304589d55b65e6b3a4ae17356b35cb98f8be8d",
+    "target_outcome": "124af7524c3da26a37ac133cef80a7399bb96f14b842d9f6bed3dcf9599db8dd",
+    "target_independent": "77bed9722d310ccf8805ea20911e676fd6a54764db7a184b8f39df8a8666e676",
+    "source_peer": "15509ff759f20a9eb501eff0725772d440ee7844b94d9a12350c0d5881cbf549",
+    "public34_advisory_report": "4892fd0f11cbb2fc2ecc3d2fd70719ea45631689c7d6889e25419f4e5c9b6929",
+    "public34_advisory_independent": "1969115b3ca6598f18deb7c8216d257ad37f889ca09a8616394b2d7ba1f2692a"
+  },
+  "privacy": "Sanitized checkpoint: no credential, environment, customer, rawgame, VM/key/host path or private wheel/log bodies. Private raw proofs retained separately.",
+  "published": false
+}

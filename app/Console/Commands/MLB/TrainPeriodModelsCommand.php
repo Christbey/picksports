@@ -29,9 +29,8 @@ class TrainPeriodModelsCommand extends Command
         $to = (int) ($this->option('to-season') ?: now()->year);
         $runDirectory = rtrim((string) config('mlb_ml.period_models.work_directory'), '/')
             .'/'.now()->format('Ymd_His').'_'.Str::lower(Str::random(8));
-        File::ensureDirectoryExists($runDirectory, 0700, true);
         $dataset = $runDirectory.'/dataset.csv';
-        $bundle = $runDirectory.'/period_bundle.joblib';
+        $bundle = $runDirectory.'/period_bundle.json';
         $evaluation = $runDirectory.'/evaluation.json';
         $manifest = $runDirectory.'/manifest.json';
         $rows = $features->historicalRows(range($from, $to));
@@ -40,6 +39,12 @@ class TrainPeriodModelsCommand extends Command
 
             return self::FAILURE;
         }
+        if ($rows->contains(fn (array $row): bool => ($row['pregame_safe'] ?? false) !== true || ! in_array($row['availability_status'] ?? null, ['observed_pregame', 'verified_reconstruction'], true))) {
+            $this->error('Retrospective or unknown-availability rows cannot enter point-in-time model training.');
+
+            return self::FAILURE;
+        }
+        File::ensureDirectoryExists($runDirectory, 0700, true);
         $csv->write($dataset, $rows);
 
         $command = [

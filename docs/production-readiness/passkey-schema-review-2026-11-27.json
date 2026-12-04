@@ -1,0 +1,147 @@
+{
+  "schema": "passkey-credential-schema-review-v1",
+  "scope": "Credential ID storage capacity and case-sensitive canonical base64url identity only",
+  "status": "Private tested overlay, independent peer and root adoption pending",
+  "source_root": "/private/tmp/passkey-schema-7fh677pp/work",
+  "target": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "changes": [
+    {
+      "path": "database/migrations/2026_11_27_120000_expand_passkey_credential_identity.php",
+      "source": "/private/tmp/passkey-schema-7fh677pp/overlay/database/migrations/2026_11_27_120000_expand_passkey_credential_identity.php",
+      "expected_preimage_sha256": null,
+      "sha256": "d1b02504acc5370665f0705700ed6ab2d5e11b438fcee353995b17c54ad36d34"
+    },
+    {
+      "path": "tests/Architecture/MigrationSafetyTest.php",
+      "source": "/private/tmp/passkey-schema-7fh677pp/overlay/tests/Architecture/MigrationSafetyTest.php",
+      "expected_preimage_sha256": "5104c14427ee90615d48995dceea9a3a3789af8b19af8785ddd3d3644db77b37",
+      "sha256": "3773d3b300e293046bece9493e55db018266e9e20f2d632a9c5fb08d73861538"
+    },
+    {
+      "path": "tests/Integration/MySql/PasskeyCredentialSchemaTest.php",
+      "source": "/private/tmp/passkey-schema-7fh677pp/overlay/tests/Integration/MySql/PasskeyCredentialSchemaTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "9505ccb3937e956bf1738c8716f54b87c81f65be81513b00eac4764852c16946"
+    },
+    {
+      "path": "docs/engineering.md",
+      "source": "/private/tmp/passkey-schema-7fh677pp/overlay/docs/engineering.md",
+      "expected_preimage_sha256": "4958ee12f34c6279a4677b013cb059d5a5dbb93323017eaf963964e09c6bba90",
+      "sha256": "8560a0241c6f3e5a5f63c6aa6ce210280b92c8aed9ca5cbed1451cee17f94e18"
+    }
+  ],
+  "dependencies": "Frozen full4 +exact accepted registration ownership overlay2; no controller/crypto policy changes in this4path overlay",
+  "format_trace": [
+    "Browser usePasskeys encodes credential.rawId with base64url",
+    "PasskeyService attestation path base64url-encodes actual credentialId bytes",
+    "AA encodes raw00; aA encodes raw68, distinct canonical supported IDs",
+    "384rawbytes encode512ASCIIchars, existing controller and API authentication verification cap512",
+    "Initial migration declared VARCHAR255 unique; actual native metadata observed utf8mb4_unicode_ci NOTNULL/NULLdefault/emptycomment/fullunique index"
+  ],
+  "before": {
+    "genuine": "Nativebefore2:2failed27assert19.58s128M(wrapper19.78). FirstAA enrolled200; secondaA422conflict with firstrow unchanged. Full512charID500/MySQL1406 beforestorage. No authentication bypass or overwritten owner established.",
+    "fixture_only": "First attempt OpenSSL fixture configured keylength0 warning before enrollment. Added private_key_bits compatibility option and asserts actual ECtype3/bits256; no runtime cryptography change. Original log/cleanup preserved.",
+    "after_intermediate": "Earliernativeafter4Pest4/43passed38.21s; wrapper oldledger380assert failed despite new381 and exactcleanup. Final adds synthetic drift finallyrestore and derives381=380+one newmigration; runtime migration unchanged."
+  },
+  "final": {
+    "native": "4passed44assert38.56s128M(wrapper38.66): case-distinct enrollment; exact512capacity; original row/allcolumn attributes/indexes preserved except declared capacity/collation; idempotence+forwardonly refusal; unknowncollationrefusal withoutDDL andfinally exactschema restoration",
+    "portable": "50passed112assert1.86s128M: Architecture39 plus actualexisting passkeyAuth/owner/deletion/API-token contracts; sourceunchanged",
+    "pint": "Exact3PHPpaths pass",
+    "cleanup": "381ledger269tables; exactowned UUID/socket/datadir/port0/noNetworking, stopped/socketPIDabsent; no grants/instrumentation changes; all6575source15859dependencies206assets/envunchanged",
+    "source_epoch_sha256": "d232634e48a15f4b8dafc7bde70b3fb2ab8ca069d6bb01ddf30fb4243c400620"
+  },
+  "migration_policy": [
+    "Forward-only new migration, no historical migration edit or row/backfill rewrite",
+    "Preflight storedVARCHAR255/512, utf8mb4, onlydeclared oldunicode_ci orbinary, NOTNULL/NULLdefault/noEXTRA/no generation and complete nonprefix singlecolumn uniqueindex; unsupporteddrift refuses beforeDDL",
+    "Preserves charset/comment/null/default/index/FK/other columns; deliberately utf8mb4_bin collation target and512capacity",
+    "Lexical MigrationSafety recognizes one explicit no-loss equality pair with guarded capacityincrease, preservedcharset/commentchain; negativecontrols reject unrelatedcollation,targetmismatch,shrinking,charsetconversion",
+    "Engineering owning convention updated with nativepreflight/preservation requirements and lexicalguard limits"
+  ],
+  "limits": [
+    "MySQL8.4.6 disposablefixture evidence only; production schema/DDL execution/grants/onlineDDL/lockingcapacity/rollback plan are separate release gates",
+    "SQLite stores VARCHAR declaration but does not enforce length and is not MySQL collation evidence",
+    "utf8mb4_bin legacy PADSPACE means no arbitrary-byte-identity claim; reviewed canonical base64url IDs contain no spaces",
+    "No crypto/challenge/signature/RP/UV/controller policy change; actual localSPKI+challenge/RP/UV path tested, not external authenticator certification",
+    "Brief independent SQLite work mayoverlapnative; no exclusiveCPU/performance/SLO certification",
+    "No shared/resolution/frozen mutations or deployment byowner"
+  ],
+  "evidence": {
+    "accepted-passkey-overlay-receipt.json": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/accepted-passkey-overlay-receipt.json",
+      "sha256": "fbf57ffa415d7b40ad5eb860824a29716060f9239c217978c39afa583899fd13"
+    },
+    "native-before-cleanup.json": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/native-before-cleanup.json",
+      "sha256": "3d5e7557116cd428b51437180df7b1b4e0c89e563f3d12a81491a3bc1f4d67bc"
+    },
+    "native-before-archive.log": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/native-before-archive.log",
+      "sha256": "2c572f278e77994fe068dc3c43c8fb8570507735745da510a292d54ad3a24d9e"
+    },
+    "native-before-schema.json": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/native-before-schema.json",
+      "sha256": "e900ba1e1b3bec7b10359b20bb6823ccfc9d92e7f757f721e958a24d08a3e781"
+    },
+    "native-before2-cleanup.json": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/native-before2-cleanup.json",
+      "sha256": "0b3cc037112417f56d57da2189e2302ce7952d98500d910fb044e2ec889335cd"
+    },
+    "native-before2-archive.log": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/native-before2-archive.log",
+      "sha256": "49453b3fd8f828002e141494c47ed1fd3269d56c82dc0124553ec5a4c65e0dde"
+    },
+    "native-before2-schema.json": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/native-before2-schema.json",
+      "sha256": "e900ba1e1b3bec7b10359b20bb6823ccfc9d92e7f757f721e958a24d08a3e781"
+    },
+    "native-before2-source-manifest.json": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/native-before2-source-manifest.json",
+      "sha256": "667a620dcd50ff6ce784896dfee8c075f5d3ecd58e8a9b6086d1d10fb44b0bff"
+    },
+    "before2-native-test.php": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/before2-native-test.php",
+      "sha256": "da04b173cc44351ade87798388297c2dbe9daef085b716b6da200caf4156e46a"
+    },
+    "native-after4-cleanup.json": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/native-after4-cleanup.json",
+      "sha256": "40350241c7eb64d73ba14442b8676be11d7b517cbded118cc23fd70dc6503d49"
+    },
+    "native-after4-archive.log": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/native-after4-archive.log",
+      "sha256": "379553b027721d236a000111af55343bf2ef36503b5d6796e950088b3c97b193"
+    },
+    "native-final4-cleanup.json": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/native-final4-cleanup.json",
+      "sha256": "0df0db3edc168ba8fc777459ecbefe6214a17b30ec352bb010c9612f6445e931"
+    },
+    "native-final4-archive.log": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/native-final4-archive.log",
+      "sha256": "6abeff0232a0e6b318c6e734c69ade60f235b7c6dda33ff363cba50cc6fb1ec7"
+    },
+    "native-final4-schema.json": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/native-final4-schema.json",
+      "sha256": "1366187a780c8d80b8c20b604fce584c10aa7ad6218839e5f9d767336696959c"
+    },
+    "native-final4-source-manifest.json": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/native-final4-source-manifest.json",
+      "sha256": "d232634e48a15f4b8dafc7bde70b3fb2ab8ca069d6bb01ddf30fb4243c400620"
+    },
+    "portable-final.log": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/portable-final.log",
+      "sha256": "de25e40b1678844acc97d7e4a4db6bb9dd0e5bc947641d95ff7444a1ba3de4ba"
+    },
+    "portable-final-receipt.json": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/portable-final-receipt.json",
+      "sha256": "145653aaa14a60195facd779f0be69e7b3d081b2c26ddf6b4cc70dbab6746db8"
+    },
+    "pint-final.log": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/pint-final.log",
+      "sha256": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e"
+    },
+    "migration-safety-guard.diff": {
+      "path": "/private/tmp/passkey-schema-7fh677pp/migration-safety-guard.diff",
+      "sha256": "8f37ad271de0e5fd2fb8edeed0c708db39f1e022299d45b60ff7f3e8ba4997dc"
+    }
+  },
+  "not_adopted": true
+}

@@ -1,0 +1,62 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T14:11:56.725312+00:00",
+  "manifest": "/private/tmp/registry-cache-writers-2OHYS7nG/overlay/manifest.json",
+  "manifest_sha256": "d3405cfa3f10173492333edaf9bf5b54a7c3aaaa5e327cdfbc1c66af1c698abf",
+  "peer": "/private/tmp/frontend-cache-p1-source-evidence-peer-2026-11-27.json",
+  "peer_sha256": "9101f522e1f00eb9bd7c5143ea8f4a715588bbdf53a5bedd231f3c81431fad80",
+  "changes": [
+    {
+      "path": "app/Services/ML/ModelArtifactRegistry.php",
+      "source": "/private/tmp/registry-cache-writers-2OHYS7nG/overlay/app/Services/ML/ModelArtifactRegistry.php",
+      "expected_preimage_sha256": "d458057b14a767477c16d89478a641887b69e1935716979e60add5dd84268fbb",
+      "sha256": "48b0fc1c767072900c23db3082d01da09e1a5556f7df35c97f994717075516bc",
+      "preimage_source": "/private/tmp/registry-cache-writers-2OHYS7nG/preimages/app/Services/ML/ModelArtifactRegistry.php"
+    },
+    {
+      "path": "app/Services/MLB/MlbExistingArtifactStorage.php",
+      "source": "/private/tmp/registry-cache-writers-2OHYS7nG/overlay/app/Services/MLB/MlbExistingArtifactStorage.php",
+      "expected_preimage_sha256": "717999b3290d4e2f7efcd8a345fda94480ee5375d2a7e905b10cfb23e33edc4a",
+      "sha256": "df4f2d343687bc150d1d3898c40c17e5cf62cedf372627dc04222e952a6ba9ef",
+      "preimage_source": "/private/tmp/registry-cache-writers-2OHYS7nG/preimages/app/Services/MLB/MlbExistingArtifactStorage.php"
+    },
+    {
+      "path": "app/Services/MLB/MlbTabularArtifactAdmission.php",
+      "source": "/private/tmp/registry-cache-writers-2OHYS7nG/overlay/app/Services/MLB/MlbTabularArtifactAdmission.php",
+      "expected_preimage_sha256": "0ca2405dbd9d1cb89e687513d6706631818d0e84f02a27648dc274952ade6532",
+      "sha256": "a530246a2c2a77b9d36246e74ffc160c4995f9515e9cfd5420f2094c63bb9324",
+      "preimage_source": "/private/tmp/registry-cache-writers-2OHYS7nG/preimages/app/Services/MLB/MlbTabularArtifactAdmission.php"
+    },
+    {
+      "path": "app/Services/MLB/MlbPeriodModelInferenceService.php",
+      "source": "/private/tmp/registry-cache-writers-2OHYS7nG/overlay/app/Services/MLB/MlbPeriodModelInferenceService.php",
+      "expected_preimage_sha256": "41be12f0bd6008e9d517e4cea4e48a7b60f48d81f8a328247266a57451fc87fa",
+      "sha256": "540b2de5da0fd72b66bcfd2d43c13867f20ee7b2aeb339fcf7ca29eeaeaec8a4",
+      "preimage_source": "/private/tmp/registry-cache-writers-2OHYS7nG/preimages/app/Services/MLB/MlbPeriodModelInferenceService.php"
+    },
+    {
+      "path": "tests/Integration/SQLite/RegistryCacheWriterBoundaryTest.php",
+      "source": "/private/tmp/registry-cache-writers-2OHYS7nG/overlay/tests/Integration/SQLite/RegistryCacheWriterBoundaryTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "efe0043cfd053183b9ccbc2c3c77a50c4e049060b6129dec66c8d4cbd81df840",
+      "preimage_source": null
+    },
+    {
+      "path": "tests/Feature/MLB/MlbPeriodNumericFormatTest.php",
+      "source": "/private/tmp/registry-cache-writers-2OHYS7nG/overlay/tests/Feature/MLB/MlbPeriodNumericFormatTest.php",
+      "expected_preimage_sha256": "d55c9d194e8abbaaa40504c90b35c6939b7c257a3efb89728f7fcd09512d88ea",
+      "sha256": "c29f4edc604765aec88d1859f2fa0ca2df83e02bf0a4715b60854fbe2ca4167b",
+      "preimage_source": "/private/tmp/registry-cache-writers-2OHYS7nG/preimages/tests/Feature/MLB/MlbPeriodNumericFormatTest.php"
+    },
+    {
+      "path": "tests/Integration/MySql/MlbExistingArtifactStorageTest.php",
+      "source": "/private/tmp/registry-cache-writers-2OHYS7nG/overlay/tests/Integration/MySql/MlbExistingArtifactStorageTest.php",
+      "expected_preimage_sha256": "9424180504603354e6c475a6da8da3c381a47836f2b9706b2d8d902c3a3d661b",
+      "sha256": "99db793e165f588a337467528395e2d04d75abb92ba38e8b0bebde48685359b8",
+      "preimage_source": "/private/tmp/registry-cache-writers-2OHYS7nG/preimages/tests/Integration/MySql/MlbExistingArtifactStorageTest.php"
+    }
+  ],
+  "full_four_excludes_these_changes": true,
+  "shared_application_changed": false,
+  "production_changed": false
+}

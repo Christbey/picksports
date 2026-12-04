@@ -1,0 +1,11 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/probable-starter-ui662-proof-20261128T035443Z-ti3etliv.tar.gz",
+  "archive_sha256": "bbf11eb59d40a92a9b9c4a909c55cf75fc81de6172421a63e04df3489ea37b7c",
+  "archive_bytes": 7031352,
+  "regular_members": 830,
+  "whitelist_files": 829,
+  "full_readback": true,
+  "source_evidence_index_stable": true,
+  "index97_sha256": "740681a3b2de84f265f5c325c0799db4f994470654fb91808f194cde82ea3edf",
+  "no_environment_contents_or_dependency_files_archived": true
+}

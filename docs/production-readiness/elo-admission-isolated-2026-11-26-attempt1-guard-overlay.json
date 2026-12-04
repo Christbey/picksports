@@ -1,0 +1,37 @@
+{
+  "captured_at_utc": "2026-11-26T11:20:04.020049+00:00",
+  "base_path": "/private/tmp/picksports-elo-transitive-verification-5xs9oim0",
+  "copy_path": "/private/tmp/picksports-elo-admission-verification-_t6jpok9",
+  "base_source_paths": 4274,
+  "base_source_unchanged_during_capture": true,
+  "declared_overlay_paths": {
+    "app/Services/Sports/Elo/EloAdmissionMode.php": "1230ad7e134b6858d3074cc6c9bcd87aaaf1a03ba04c98a78914b0deb9c735f2",
+    "app/Services/Sports/Elo/EloInputAdmission.php": "e630ce4d4bcffb5e8a003a24f74980061e4ffc1473523ac1a00690928ab7135b",
+    "app/Services/Sports/Elo/EloSourceContext.php": "02f60e2dea9c8abd0a15b94024fb28bdc6c86de3e587af099db89ddb506cbc8c",
+    "app/Services/Predictions/CanonicalTeamInputSnapshotBuilder.php": "b7121866a3dbd728d3a93519b48c0f221c8c9dd2b5ec265ab25e61b57502bc70",
+    "app/Actions/Sports/AbstractPredictionGenerator.php": "266cad6fd08a080c1b5ef562d5f12672c0b3d9b73706f230f3cc695d1b9d72e1",
+    "app/Actions/Sports/AbstractEloCalculator.php": "49985f79bddc6bd2f987c77d40fe25fd8567fab2355939559054490004c9f62e",
+    "app/Actions/MLB/CalculateElo.php": "d4fb50d7e3f173b54b381532dc412dfdccb711a1455a551b4db46b67173b3482",
+    "app/Console/Commands/Sports/AbstractCalculateEloCommand.php": "3ee9e4c3e8bb2964c42284edcb2ad58cb0a2c3503bfd871d479cacde26059fcc",
+    "app/Console/Commands/MLB/ApplyOffseasonRegressionCommand.php": "666316fed64b7d66c07c9d5a9699a423522494388d07c4b69fc5bdac27781e1c",
+    "app/Support/Sports/CanonicalEventStart.php": "7afcce4443e19963618df9b41164227a4f288470aa8cae4140e2a809f4230892",
+    "tests/Feature/Sports/EloForecastInputAdmissionTest.php": "0089f72ea717531e9c223ce41b3721bd65111c84b8f8ac48706a0ba7f2fb811e",
+    "tests/Integration/MySql/EloTransitiveDependencySnapshotTest.php": "61224aa4c811eb478f6b9a2619f45abad105bfbd70ad2e14d32558f5c6c024de"
+  },
+  "actual_vendor_cloned_files": 15861,
+  "vendor_dependency_bytes_match": true,
+  "vendor_bytes_match_including_generated_cache": true,
+  "allowed_generated_vendor_path": "vendor/pestphp/pest/.temp/test-results",
+  "generated_vendor_differences_during_capture": [],
+  "external_symlinks": false,
+  "real_environment_copied": false,
+  "configuration_cache_present": false,
+  "scope": "Verified scoped21 DAG copy plus twelve current Elo input/mode/consumer/test overlays; only NBA/NFL read paths and MLB durable-OFF entry refusal, excludes150/170/current23 and full MLB/candidate certification",
+  "base_capture_receipt_sha256": "7007922017bb7ac9c86ceaab214faf10ddce553b41bd00468c9f1a209876f3bc",
+  "test_only_followup": {
+    "path": "tests/Feature/Sports/EloForecastInputAdmissionTest.php",
+    "previous_sha256": "c914baaae501090209e1361f7edf4d189f0df31ee8e251ebaa308f540d4e5d85",
+    "current_sha256": "0089f72ea717531e9c223ce41b3721bd65111c84b8f8ac48706a0ba7f2fb811e",
+    "reason": "Explicit SQLite memory database and null URL for named fixture independent of global MySQL DB_DATABASE; no runtime changes"
+  }
+}

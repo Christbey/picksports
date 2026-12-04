@@ -1,0 +1,31 @@
+{
+  "pull_request": "https://github.com/Christbey/picksports/pull/22",
+  "deployment": {
+    "id": "depl-a310185c-bdc5-4f22-a3b9-43f1c3402f4d",
+    "status": "deployment.succeeded",
+    "commitHash": "bd8788d6360432cd2a39f67536ddb93fdac0668d",
+    "finishedAt": "2026-10-25T02:28:37.000000Z",
+    "failureReason": null
+  },
+  "runtime": "8.5.12",
+  "runtime_hashes": {
+    "app/Services/NFL/Matchups/NflEpaMatchupContext.php": "7316f6ce3265e96263adce4e193c8b7353b5e00168e9a8078d2f23fa437f4088",
+    "app/Services/NFL/Matchups/NflMatchupSignalService.php": "5220eabb7d374564797bdd289437be69ac061ab053eeb906bb7c58630929da26",
+    "app/Services/NFL/Matchups/NflMatchupSignalCatalog.php": "bef0b5a704b35b7f79fc3f6d1f4b110ff4262e8e41b820b68b1065f7de37b4fe",
+    "resources/js/lib/nflMatchupSignals.ts": "f76edcbde73b28ae193eb5f850c3a4397c9f58c8cb79b319dca2bf10f83c01a1",
+    "resources/js/components/game-page/NflEpaMatchupContext.vue": "b78df8448a996f7ac24c82c4e4cb79ab2578434ed7b4888dcd26fbc613d7360e",
+    "resources/js/components/game-page/NflMatchupCatalog.vue": "adae5b8c55ebb6b278da518870134d40712292c76f1cd8d91c6dac2895992e74",
+    "resources/js/components/game-page/NflMatchupSignalEvidence.vue": "25342cde79adce8c326533bde580548c44ba278f81fb4aa223ff372108854d35"
+  },
+  "focused_tests": {
+    "backend_api": 100,
+    "assertions": 3570,
+    "frontend": 14
+  },
+  "ci": "all five checks passed",
+  "health_http": 200,
+  "homepage_http": 200,
+  "route_registered": true,
+  "prediction_effect": 0,
+  "production_smoke_exit_code": 0
+}

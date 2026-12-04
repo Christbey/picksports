@@ -1,0 +1,74 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_NO_EXECUTION",
+  "files": [
+    {
+      "path": "tests/Feature/BetTrackerTest.php",
+      "sha256": "0d493ffdc78e44b2bd57c61f630b97df9d0b9142147f0d7a827841a2b55b3c2a",
+      "lines": 371,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "HTTP ownership/auth/result/statistics/export controls; duplicate API/v2 titles target same v2 endpoint. CSV parses streamed output, neutralizes formula-like labels/notes/odds and preserves numeric odds and Unicode; no spreadsheet application execution."
+    },
+    {
+      "path": "tests/Feature/BettingRecommendations/NflPropAvailabilityContextTest.php",
+      "sha256": "3388e03b315f9caad712c1aefc44788be027fc1c6c5315a6a50b482a3780efed",
+      "lines": 191,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Real synthetic injury/depth/history rows, explicit research fact inputs, stale/future/malformed refusal, preview row preservation and exception cleanup; facts are injected synthetic evidence not provider verification."
+    },
+    {
+      "path": "tests/Feature/BettingRecommendations/NflPropModelIntegrityTest.php",
+      "sha256": "344a9b706f1b9c536a0da8ad161ec17b075e2a0f2095b987d9447117995198e1",
+      "lines": 345,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Synthetic history exclusions, observed zero/null, prices/pushes, frozen forecasts, mocked quote sync and experimental mode; several private Reflection unit-boundary controls, SQLite-specific query-string count not native/performance certificate."
+    },
+    {
+      "path": "tests/Feature/DeveloperPlatform/DeveloperApiOperationalDocsTest.php",
+      "sha256": "29df183a49539c754fab7e269e8a1cda7d4c36542415c0c4a4925fbcbfc56353",
+      "lines": 19,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Checks nonempty operational docs and literal policy/SLA strings only; no deployed availability or manual semantic proof."
+    },
+    {
+      "path": "tests/Feature/DeveloperPlatform/DeveloperPlatformFoundationTest.php",
+      "sha256": "cd07704384d6637b276b33d14958c0100fe23f730b6f286c21fd26e3fc67d07a",
+      "lines": 168,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Synthetic credential hashing/scopes/revocation/entitlement and usage lineage/ordinary-update immutability; no actual external auth token or global raw-SQL immutability proof."
+    },
+    {
+      "path": "tests/Feature/DeveloperPlatform/DeveloperWebhookOutboxTest.php",
+      "sha256": "168ff83fe9e9cde28d54be2b3dd00706a194ac5fdc50683694b7d8482321a9ba",
+      "lines": 157,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Synthetic encrypted secret, canonical replay payload, subscription fanout/signature and retry terminal-state controls; explicitly no HTTP delivery, no network reachability/SSRF certificate."
+    },
+    {
+      "path": "tests/Feature/ESPN/BackfillHistoricalDataCommandTest.php",
+      "sha256": "6f8c8eaa44f2e69d059096f45f6de4050af92867451ffdfa29efe1e2552258c6",
+      "lines": 98,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Public CLI sync refusal and mocked shared service orchestration/progress; no scoreboard/detail provider or real backfill execution."
+    },
+    {
+      "path": "tests/Feature/ESPN/FetchGamesFromScoreboardUniquenessTest.php",
+      "sha256": "51f64280ebd107cc12fe3c46892d4e1f37ac16ce106dd8d430aa19a7590642f7",
+      "lines": 20,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Seven job classes inspected for ShouldBeUnique, one-hour lease and date key; no actual queue lock lifecycle/concurrency proof."
+    }
+  ],
+  "csv_sha256": "dee1af782f2c96f0b1bc375827b57e61e3f32d5397e7e6acdb29280a7f6b158e",
+  "limits": [
+    "No test execution/new runtime defect, native, provider, production, calibration or security-wide certificate.",
+    "Each full primary file read; source assertions do not establish their actual execution outcomes."
+  ]
+}

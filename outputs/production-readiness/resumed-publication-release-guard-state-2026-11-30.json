@@ -1,0 +1,33 @@
+{
+  "status": "ACTIVE_PUBLICATION_GUARD_AND_EXISTING_LIFECYCLE_REGRESSIONS_SCOPED_PASS",
+  "source_binding": "/private/tmp/root-cfb-resumed157-PREP/publication-release-guard-binding.json",
+  "work": "/private/tmp/root-publication-release-guard-iv_yymov/work",
+  "regression_tool_session": null,
+  "original_full_tool_session": 46025,
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-publication-release-guard-jhys47bi",
+  "manifest_sha256": "82e9d57551d384c14a36ea6642d0bf053e735e4809ec516ad311b7dc494bf735",
+  "evidence": [
+    "Two boundary test files passed18 cases159 assertions; focused Pint passed.",
+    "Pre-fix publication probe failed only the new invalidation regression: expected lifecycle exception was not thrown.",
+    "Separate guarded successor passed20 publication effect cases124 assertions including invalidation before publish and during save callback.",
+    "Guard obtains release share lock before Event/Prediction locks and rechecks after local callbacks; native lock ordering/concurrency remains unverified."
+  ],
+  "next": [
+    "Verify native release invalidation serialization and caller-owned transaction ordering on this private successor; refresh final catalogs after additions.",
+    "Finish original full portable run through session46025; retain its actual failing epoch.",
+    "Verify native release invalidation serialization and outer-transaction ordering before adoption.",
+    "Complete publication-effect/reader invalidation policy, recovery apply and remaining whole/operational gates."
+  ],
+  "limits": [
+    "No whole-source acceptance; source157 remains last accepted whole checkpoint.",
+    "No staging creation or production mutation/deployment."
+  ],
+  "regressions": {
+    "tests": 73,
+    "assertions": 504,
+    "receipt": "/private/tmp/root-publication-release-guard-iv_yymov/regression-attempt1/receipt.json",
+    "receipt_sha256": "d388a53c7a26c65b4e789b10d3eb7e31e4bbdf1bc32f1066d18abf35a65c3215",
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-publication-release-regressions-w7gv1pvb",
+    "manifest_sha256": "a8c535d2a290c7e0d0dae83d4f290d6b3d77d43e341fe2f44186285f90494663"
+  }
+}

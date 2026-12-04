@@ -1,0 +1,66 @@
+{
+  "snapshot_root": "/private/tmp/picksports-ai-native-lnvvwj4o",
+  "started_at_utc": "2026-11-26T11:45:16.496555+00:00",
+  "source_files": 5513,
+  "dependency_files": 15860,
+  "source_manifest_sha256": "677b4ed63fc31d366b09c54f5a7466c970e8b10105516e4092b6df6cc5f910da",
+  "production_accessed": false,
+  "environment_allowlist": true,
+  "memory_limit": "128M",
+  "chunks": [
+    {
+      "name": "native-time-attributes",
+      "paths": [
+        "tests/Integration/MySql/NflUnknownKickoffSchemaTest.php"
+      ],
+      "exit_code": 0,
+      "seconds": 28.37,
+      "summary": "3 passed (28 assertions)",
+      "log_sha256": "8ee163e0868c5a8a5cf3750c804ead8a113b29f208b7e1fa683f5fe12d35a2ec"
+    }
+  ],
+  "scope": "Older19schema +170 fixed native TIME attribute preservation/refusal; no whole23/API clock acceptance",
+  "build_fixture_files": 202,
+  "isolation_sha256": "31c6b3263e7a8c93d8f20fcf6b1fb309d4bc018ca57ab1bcc41d6299738b3f21",
+  "declared_overlay_sha256": "e97fc7218d9825867e6d4e9458dbb4a4afdf605c5606b76ea8c752f5d83f24ba",
+  "identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "identity_after": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "migration_rows": 376,
+  "tables": 267,
+  "shutdown_identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "server_stopped": true,
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "source_unchanged": true,
+  "dependencies_unchanged_except_declared_generated_cache": true,
+  "build_fixture_unchanged": true,
+  "synthetic_environment_unchanged": true,
+  "completed_at_utc": "2026-11-26T11:45:47.575463+00:00"
+}

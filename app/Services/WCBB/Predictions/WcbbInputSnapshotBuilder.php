@@ -2,14 +2,27 @@
 
 namespace App\Services\WCBB\Predictions;
 
+use App\Application\Predictions\Data\CalculationReleaseData;
+use App\Models\SportEvent;
 use App\Models\WCBB\Game;
 use App\Models\WCBB\PlayerInjury;
 use App\Models\WCBB\TeamMetric;
 use App\Services\Predictions\Basketball\BasketballInputSnapshotBuilder;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 
 class WcbbInputSnapshotBuilder extends BasketballInputSnapshotBuilder
 {
+    protected function additionalInputs(
+        SportEvent $event,
+        Model $game,
+        CarbonImmutable $capturedAt,
+        CarbonImmutable $cutoffAt,
+        CalculationReleaseData $release,
+    ): array {
+        return ['pregame_market' => app(WcbbPregameSpread::class)->capture($game, $capturedAt, $cutoffAt)];
+    }
+
     protected function sport(): string
     {
         return 'wcbb';

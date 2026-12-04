@@ -1,0 +1,34 @@
+{
+  "schema": "durable-pre-tenth-current-source-checkpoint-v1",
+  "at_utc": "2026-11-27T23:43:09.292972+00:00",
+  "receipt": {
+    "schema": "durable-private-completed-full9-checkpoint-v1",
+    "created_utc": "2026-11-27T23:42:36.885777+00:00",
+    "script_sha256": "39096baa766e1f6950c40aa78b12487fb1b4fdc7380f877959015e2b9141f38f",
+    "full9_accepted": true,
+    "full9_outcomes": {
+      "passed": 9741,
+      "assertions": 62794,
+      "unsuccessful": 0,
+      "junit_failures": 0,
+      "junit_errors": 0,
+      "skipped": 0,
+      "planned": 9741
+    },
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/accepted-private-candidate-20261127T234235Z.tar.gz",
+    "archive_sha256": "ce8e32a918acaa3d6ddda01a43c18f2c8bc664773833fbf91d9471c64ae0a1ba",
+    "archive_bytes": 53306828,
+    "source_files": 6934,
+    "entries": 7272,
+    "archive_readback_verified": true,
+    "source_unchanged_during_archive": true,
+    "manifest_sha256": "ebbef632904725fe4cfde2feecf80173adb7e6d4367ea79fbeba01aa539b7555",
+    "scope": "Durable local private integrated source/evidence backup. Includes current accepted private source and completed passing ninth-full raw evidence, strict gate and exact-ID reconciliation:9741 passed/62794 assertions/zero failed,error,skipped or unsuccessful. Later accepted CLI/legacy/input/OpenAPI/Release/Asset/CI fixes are included only if present in current accepted source/index, explicitly excluded from frozen9 proof. Exact hashes control scope; not a release or production-readiness certificate."
+  },
+  "explicit_epoch_limits": [
+    "Current6934selected sourcefiles andcurrentadoptionreceipts preserved; sourceisNOTthefrozen9manifest.",
+    "Frozen9raw9741/62794passboundonlytoitsunchangedmanifest; lateracceptedfixesrequireFull10.",
+    "FPIv3/Profile/analytics unadopted sibling drafts excluded; no production/cleanrelease/allfilereviewcertificate."
+  ],
+  "prior_archives_preserved": true
+}

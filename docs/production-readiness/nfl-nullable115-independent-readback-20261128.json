@@ -1,0 +1,17 @@
+{
+  "accepted": true,
+  "all_targets": 569,
+  "preimage_backups_rehashed": true,
+  "index": 115,
+  "both_index_sha256": "54f56a5c75544f88e3910dc929bb17b6dce86400d3a077801309cc71cb101859",
+  "prefix114_preserved": true,
+  "shared_source2_match_pinned_preimages": true,
+  "receipt_sha256": "f1a34667efd6a17408e4afda703035dfaddf233e850d5d7d58bb95c2f89ff3b9",
+  "journal_sha256": "84134f6ac311800d43b5c3c90ca23f3904af084cb17b45fac6b2c79b30e295b5",
+  "commit_sha256": "b98a961a6d1b78b85ce1e73d4edd2e7371590618882269f3cb2a923ed60311d8",
+  "root_peer": "/private/tmp/nfl-null-pregame-unavailable-before-preparation-20261128/combined672/root-final-adoption115-peer.json",
+  "root_peer_sha256": "ce6d0b7a6463952d30421f281ca1ee17b93eeda08b8ed391570f0629ff7c8234",
+  "finding_only_new_row": true,
+  "scope": "Independent currentbyte/journal/prefix/sharedsource2 readback. Authorfullsharedapp guard attributed tocommit. Producer-shaped nullableUI boundary, not pairedPHP/production/SSRserver/wholecurrent release. No application or SQL execution.",
+  "prior274_finding_rows_unchanged": true
+}

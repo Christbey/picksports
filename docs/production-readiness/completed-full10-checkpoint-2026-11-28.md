@@ -1,0 +1,7 @@
+# Completed frozen Full10 checkpoint — November 28, 2026
+
+Independent canonical-ID and JUnit reconciliation passed: **10,101 passed, 64,610 assertions, zero failures, errors or skips**. All five raw execution exits and the unchanged strict verifier exit were zero. Every exact planned canonical identity produced one outcome and one finish; the five disjoint plans contain 2,246 / 2,522 / 2,354 / 2,975 / 4 tests. The 15 explicitly reviewed FPI identity movements were conserved without transferring prior outcomes.
+
+Frozen source: `/private/tmp/picksports-merged-full-gny7ifr3`, manifest `b1e31d4a6fb986791275db7c3a93bac3a1a4299ff4cde3c44867830b47904c1c`; 7,119 source files, 15,859 dependency files and 206 client assets. All seven recorded stability checks passed. Raw outcome receipt SHA256: `f799784b747313e76b9e45c245f43bbe523eb116fe660b147c5252d71cf11a18`.
+
+The accompanying reconciliation JSON binds raw XML, canonical events, JUnit, gate and per-class assertion totals. Exact frozen hashes control tested scope; later documentation and source epochs are separate. Capture excluded two generated TypeScript storage route helpers under its historical storage filter. This checkpoint does not certify production, hosted CI, every-file semantic review, model calibration/approval, exhaustive native-driver coverage, uninterrupted resource exclusivity or release readiness. Previous failed and successful checkpoint artifacts remain historical and unchanged.

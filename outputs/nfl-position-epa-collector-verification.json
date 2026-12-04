@@ -1,0 +1,478 @@
+{
+  "queried_at": "2026-10-25T21:21:35-05:00",
+  "capture": {
+    "created": 29,
+    "policy": "nfl-prop-probability-v1",
+    "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+    "production_promotion": false
+  },
+  "published_rows_unchanged": true,
+  "schedule": [
+    {
+      "command": "'/usr/local/bin/php' 'artisan' nfl:prop-probability-experiment capture --season=2026",
+      "expression": "25,55 8-23 * * *",
+      "timezone": "America/Chicago",
+      "on_one_server": true,
+      "without_overlapping": true
+    },
+    {
+      "command": "'/usr/local/bin/php' 'artisan' nfl:prop-probability-experiment grade --season=2026",
+      "expression": "5 9 * * *",
+      "timezone": "America/Chicago",
+      "on_one_server": true,
+      "without_overlapping": true
+    },
+    {
+      "command": "'/usr/local/bin/php' 'artisan' nfl:prop-probability-experiment report --season=2026",
+      "expression": "15 9 * * *",
+      "timezone": "America/Chicago",
+      "on_one_server": true,
+      "without_overlapping": true
+    }
+  ],
+  "monitoring": {
+    "groups": [
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_anytime_td",
+        "captured": 8,
+        "quarantined_unsafe": 8,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_pass_attempts",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_pass_completions",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_pass_interceptions",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_pass_tds",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_pass_yds",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_reception_yds",
+        "captured": 13,
+        "quarantined_unsafe": 13,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_receptions",
+        "captured": 13,
+        "quarantined_unsafe": 13,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_rush_attempts",
+        "captured": 3,
+        "quarantined_unsafe": 3,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_rush_yds",
+        "captured": 6,
+        "quarantined_unsafe": 6,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_anytime_td",
+        "captured": 8,
+        "quarantined_unsafe": 8,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_pass_attempts",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_pass_completions",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_pass_interceptions",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_pass_tds",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_pass_yds",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_reception_yds",
+        "captured": 13,
+        "quarantined_unsafe": 13,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_receptions",
+        "captured": 13,
+        "quarantined_unsafe": 13,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_rush_attempts",
+        "captured": 3,
+        "quarantined_unsafe": 3,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_rush_yds",
+        "captured": 6,
+        "quarantined_unsafe": 6,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_anytime_td",
+        "captured": 8,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 8
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_pass_attempts",
+        "captured": 2,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 2
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_pass_completions",
+        "captured": 2,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 2
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_pass_interceptions",
+        "captured": 2,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 2
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_pass_tds",
+        "captured": 2,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 2
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_pass_yds",
+        "captured": 2,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 2
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_reception_yds",
+        "captured": 13,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 13
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_receptions",
+        "captured": 13,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 13
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_rush_attempts",
+        "captured": 3,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 3
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_rush_yds",
+        "captured": 6,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 6
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_anytime_td",
+        "captured": 5,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 5
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_pass_attempts",
+        "captured": 1,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 1
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_pass_completions",
+        "captured": 1,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 1
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_pass_interceptions",
+        "captured": 1,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 1
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_pass_tds",
+        "captured": 1,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 1
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_pass_yds",
+        "captured": 1,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 1
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_reception_yds",
+        "captured": 8,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 8
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_receptions",
+        "captured": 8,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 8
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_rush_attempts",
+        "captured": 1,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 1
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_rush_yds",
+        "captured": 2,
+        "quarantined_unsafe": 0,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 2
+      }
+    ],
+    "production_promotion": false
+  }
+}

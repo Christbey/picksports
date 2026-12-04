@@ -1,0 +1,745 @@
+{
+  "observed_date_central": "2026-11-25",
+  "production_mutations": false,
+  "identity_and_migrations": {
+    "schema_name": "production",
+    "server_version": "8.4.7-7",
+    "session_timezone": "SYSTEM",
+    "tls_cipher": "",
+    "grant_mentions_all_privileges": false,
+    "table_count": 241,
+    "read_only_transaction_closed": true,
+    "command_id": "comm-a3503bf2-57e9-4410-87f2-ad14ab6966d0",
+    "command_status": "command.success",
+    "exit_code": 0,
+    "migration_count": 356,
+    "repository_migration_count": 345,
+    "repository_not_applied": [
+      "2026_11_25_010000_add_atomic_mode_to_api_idempotency_keys",
+      "2026_11_25_010000_create_calculation_run_attempts"
+    ],
+    "production_without_repository_file": [
+      "2026_10_16_190217_create_snapshot_metadata_payloads_table",
+      "2026_10_20_214645_add_neutral_site_to_basketball_games",
+      "2026_10_29_121751_add_canonical_prediction_to_sports_ai_prediction_analyses",
+      "2026_10_29_153220_add_canonical_prediction_to_mlb_bet_filter_results",
+      "2026_10_29_193510_add_canonical_lineage_to_nfl_evidence",
+      "2026_10_30_175657_add_forecast_lineage_to_mlb_period_feature_snapshots",
+      "2026_11_02_193003_add_detail_sync_tracking_to_cbb_games",
+      "2026_11_03_151329_create_mlb_game_reconciliation_records_table",
+      "2026_11_03_164000_widen_cbb_prediction_recent_form",
+      "2026_11_05_221107_create_cbb_roster_snapshots_table",
+      "2026_11_05_221108_create_cbb_roster_entries_table",
+      "2026_11_07_155126_create_cfb_availability_reports_table",
+      "2026_11_10_230000_add_payload_archive_to_nfl_research_revisions"
+    ]
+  },
+  "schema_fingerprint_comparison": {
+    "command_id": "comm-a3503d85-ffb5-4e89-8d9f-97d850d39563",
+    "status": "command.success",
+    "exit_code": 0,
+    "production_table_count": 241,
+    "local_table_count": 242,
+    "production_only": [],
+    "local_only": [
+      "calculation_run_attempts"
+    ],
+    "different_common_tables": [
+      "api_idempotency_keys",
+      "cbb_elo_ratings",
+      "cbb_plays",
+      "group_join_links",
+      "mlb_plays",
+      "nfl_player_injury_snapshot_entries",
+      "sports_futures_odds_snapshots"
+    ],
+    "equal_common_tables": 234,
+    "configured_transport": "tcp",
+    "configured_tls_ca_present": false,
+    "read_only_transaction_closed": true
+  },
+  "remaining_metadata_differences": {
+    "cbb_elo_ratings": {
+      "indexes": [
+        {
+          "name": [
+            "cbb_elo_ratings_elo_rating_index",
+            1
+          ],
+          "production": {
+            "INDEX_NAME": "cbb_elo_ratings_elo_rating_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "elo_rating",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          },
+          "local": null
+        },
+        {
+          "name": [
+            "cbb_elo_ratings_season_week_index",
+            1
+          ],
+          "production": {
+            "INDEX_NAME": "cbb_elo_ratings_season_week_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "season",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          },
+          "local": null
+        },
+        {
+          "name": [
+            "cbb_elo_ratings_season_week_index",
+            2
+          ],
+          "production": {
+            "INDEX_NAME": "cbb_elo_ratings_season_week_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 2,
+            "COLUMN_NAME": "week",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          },
+          "local": null
+        }
+      ]
+    },
+    "cbb_plays": {
+      "foreign_keys": [
+        {
+          "name": [
+            "cbb_plays_game_id_foreign",
+            1
+          ],
+          "production": null,
+          "local": {
+            "CONSTRAINT_NAME": "cbb_plays_game_id_foreign",
+            "COLUMN_NAME": "game_id",
+            "ORDINAL_POSITION": 1,
+            "REFERENCED_TABLE_NAME": "cbb_games",
+            "REFERENCED_COLUMN_NAME": "id",
+            "UPDATE_RULE": "NO ACTION",
+            "DELETE_RULE": "CASCADE"
+          }
+        },
+        {
+          "name": [
+            "cbb_plays_possession_team_id_foreign",
+            1
+          ],
+          "production": null,
+          "local": {
+            "CONSTRAINT_NAME": "cbb_plays_possession_team_id_foreign",
+            "COLUMN_NAME": "possession_team_id",
+            "ORDINAL_POSITION": 1,
+            "REFERENCED_TABLE_NAME": "cbb_teams",
+            "REFERENCED_COLUMN_NAME": "id",
+            "UPDATE_RULE": "NO ACTION",
+            "DELETE_RULE": "SET NULL"
+          }
+        },
+        {
+          "name": [
+            "cbb_retained_2027_game_fk",
+            1
+          ],
+          "production": {
+            "CONSTRAINT_NAME": "cbb_retained_2027_game_fk",
+            "COLUMN_NAME": "game_id",
+            "ORDINAL_POSITION": 1,
+            "REFERENCED_TABLE_NAME": "cbb_games",
+            "REFERENCED_COLUMN_NAME": "id",
+            "UPDATE_RULE": "NO ACTION",
+            "DELETE_RULE": "CASCADE"
+          },
+          "local": null
+        },
+        {
+          "name": [
+            "cbb_retained_2027_possession_fk",
+            1
+          ],
+          "production": {
+            "CONSTRAINT_NAME": "cbb_retained_2027_possession_fk",
+            "COLUMN_NAME": "possession_team_id",
+            "ORDINAL_POSITION": 1,
+            "REFERENCED_TABLE_NAME": "cbb_teams",
+            "REFERENCED_COLUMN_NAME": "id",
+            "UPDATE_RULE": "NO ACTION",
+            "DELETE_RULE": "SET NULL"
+          },
+          "local": null
+        }
+      ]
+    },
+    "group_join_links": {
+      "indexes": [
+        {
+          "name": [
+            "group_join_links_group_id_foreign",
+            1
+          ],
+          "production": {
+            "INDEX_NAME": "group_join_links_group_id_foreign",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "group_id",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          },
+          "local": null
+        }
+      ]
+    },
+    "mlb_plays": {
+      "foreign_keys": [
+        {
+          "name": [
+            "mlb_plays_batting_team_id_foreign",
+            1
+          ],
+          "production": null,
+          "local": {
+            "CONSTRAINT_NAME": "mlb_plays_batting_team_id_foreign",
+            "COLUMN_NAME": "batting_team_id",
+            "ORDINAL_POSITION": 1,
+            "REFERENCED_TABLE_NAME": "mlb_teams",
+            "REFERENCED_COLUMN_NAME": "id",
+            "UPDATE_RULE": "NO ACTION",
+            "DELETE_RULE": "SET NULL"
+          }
+        },
+        {
+          "name": [
+            "mlb_plays_game_id_foreign",
+            1
+          ],
+          "production": null,
+          "local": {
+            "CONSTRAINT_NAME": "mlb_plays_game_id_foreign",
+            "COLUMN_NAME": "game_id",
+            "ORDINAL_POSITION": 1,
+            "REFERENCED_TABLE_NAME": "mlb_games",
+            "REFERENCED_COLUMN_NAME": "id",
+            "UPDATE_RULE": "NO ACTION",
+            "DELETE_RULE": "CASCADE"
+          }
+        },
+        {
+          "name": [
+            "mlb_plays_pitching_team_id_foreign",
+            1
+          ],
+          "production": null,
+          "local": {
+            "CONSTRAINT_NAME": "mlb_plays_pitching_team_id_foreign",
+            "COLUMN_NAME": "pitching_team_id",
+            "ORDINAL_POSITION": 1,
+            "REFERENCED_TABLE_NAME": "mlb_teams",
+            "REFERENCED_COLUMN_NAME": "id",
+            "UPDATE_RULE": "NO ACTION",
+            "DELETE_RULE": "SET NULL"
+          }
+        },
+        {
+          "name": [
+            "mlb_retained_older_batting_fk",
+            1
+          ],
+          "production": {
+            "CONSTRAINT_NAME": "mlb_retained_older_batting_fk",
+            "COLUMN_NAME": "batting_team_id",
+            "ORDINAL_POSITION": 1,
+            "REFERENCED_TABLE_NAME": "mlb_teams",
+            "REFERENCED_COLUMN_NAME": "id",
+            "UPDATE_RULE": "NO ACTION",
+            "DELETE_RULE": "SET NULL"
+          },
+          "local": null
+        },
+        {
+          "name": [
+            "mlb_retained_older_game_fk",
+            1
+          ],
+          "production": {
+            "CONSTRAINT_NAME": "mlb_retained_older_game_fk",
+            "COLUMN_NAME": "game_id",
+            "ORDINAL_POSITION": 1,
+            "REFERENCED_TABLE_NAME": "mlb_games",
+            "REFERENCED_COLUMN_NAME": "id",
+            "UPDATE_RULE": "NO ACTION",
+            "DELETE_RULE": "CASCADE"
+          },
+          "local": null
+        },
+        {
+          "name": [
+            "mlb_retained_older_pitching_fk",
+            1
+          ],
+          "production": {
+            "CONSTRAINT_NAME": "mlb_retained_older_pitching_fk",
+            "COLUMN_NAME": "pitching_team_id",
+            "ORDINAL_POSITION": 1,
+            "REFERENCED_TABLE_NAME": "mlb_teams",
+            "REFERENCED_COLUMN_NAME": "id",
+            "UPDATE_RULE": "NO ACTION",
+            "DELETE_RULE": "SET NULL"
+          },
+          "local": null
+        }
+      ]
+    },
+    "nfl_player_injury_snapshot_entries": {
+      "foreign_keys": [
+        {
+          "name": [
+            "nfl_injury_stage_player_fk",
+            1
+          ],
+          "production": {
+            "CONSTRAINT_NAME": "nfl_injury_stage_player_fk",
+            "COLUMN_NAME": "player_id",
+            "ORDINAL_POSITION": 1,
+            "REFERENCED_TABLE_NAME": "nfl_players",
+            "REFERENCED_COLUMN_NAME": "id",
+            "UPDATE_RULE": "NO ACTION",
+            "DELETE_RULE": "SET NULL"
+          },
+          "local": null
+        },
+        {
+          "name": [
+            "nfl_injury_stage_snapshot_fk",
+            1
+          ],
+          "production": {
+            "CONSTRAINT_NAME": "nfl_injury_stage_snapshot_fk",
+            "COLUMN_NAME": "snapshot_id",
+            "ORDINAL_POSITION": 1,
+            "REFERENCED_TABLE_NAME": "nfl_player_injury_snapshots",
+            "REFERENCED_COLUMN_NAME": "id",
+            "UPDATE_RULE": "NO ACTION",
+            "DELETE_RULE": "CASCADE"
+          },
+          "local": null
+        },
+        {
+          "name": [
+            "nfl_player_injury_snapshot_entries_player_id_foreign",
+            1
+          ],
+          "production": null,
+          "local": {
+            "CONSTRAINT_NAME": "nfl_player_injury_snapshot_entries_player_id_foreign",
+            "COLUMN_NAME": "player_id",
+            "ORDINAL_POSITION": 1,
+            "REFERENCED_TABLE_NAME": "nfl_players",
+            "REFERENCED_COLUMN_NAME": "id",
+            "UPDATE_RULE": "NO ACTION",
+            "DELETE_RULE": "SET NULL"
+          }
+        },
+        {
+          "name": [
+            "nfl_player_injury_snapshot_entries_snapshot_id_foreign",
+            1
+          ],
+          "production": null,
+          "local": {
+            "CONSTRAINT_NAME": "nfl_player_injury_snapshot_entries_snapshot_id_foreign",
+            "COLUMN_NAME": "snapshot_id",
+            "ORDINAL_POSITION": 1,
+            "REFERENCED_TABLE_NAME": "nfl_player_injury_snapshots",
+            "REFERENCED_COLUMN_NAME": "id",
+            "UPDATE_RULE": "NO ACTION",
+            "DELETE_RULE": "CASCADE"
+          }
+        }
+      ]
+    },
+    "sports_futures_odds_snapshots": {
+      "indexes": [
+        {
+          "name": [
+            "sfos_market_captured_idx",
+            1
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sfos_market_captured_idx",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "sport",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sfos_market_captured_idx",
+            2
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sfos_market_captured_idx",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 2,
+            "COLUMN_NAME": "season",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sfos_market_captured_idx",
+            3
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sfos_market_captured_idx",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 3,
+            "COLUMN_NAME": "market_key",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sfos_market_captured_idx",
+            4
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sfos_market_captured_idx",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 4,
+            "COLUMN_NAME": "captured_at",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sfos_sport_season_captured_idx",
+            1
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sfos_sport_season_captured_idx",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "sport",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sfos_sport_season_captured_idx",
+            2
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sfos_sport_season_captured_idx",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 2,
+            "COLUMN_NAME": "season",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sfos_sport_season_captured_idx",
+            3
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sfos_sport_season_captured_idx",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 3,
+            "COLUMN_NAME": "captured_at",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sports_futures_odds_snapshots_bookmaker_index",
+            1
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sports_futures_odds_snapshots_bookmaker_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "bookmaker",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sports_futures_odds_snapshots_captured_at_index",
+            1
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sports_futures_odds_snapshots_captured_at_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "captured_at",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sports_futures_odds_snapshots_commence_time_index",
+            1
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sports_futures_odds_snapshots_commence_time_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "commence_time",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sports_futures_odds_snapshots_event_id_index",
+            1
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sports_futures_odds_snapshots_event_id_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "event_id",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sports_futures_odds_snapshots_market_key_index",
+            1
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sports_futures_odds_snapshots_market_key_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "market_key",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sports_futures_odds_snapshots_odds_api_sport_key_index",
+            1
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sports_futures_odds_snapshots_odds_api_sport_key_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "odds_api_sport_key",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sports_futures_odds_snapshots_row_key_index",
+            1
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sports_futures_odds_snapshots_row_key_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "row_key",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sports_futures_odds_snapshots_season_index",
+            1
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sports_futures_odds_snapshots_season_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "season",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sports_futures_odds_snapshots_snapshot_key_unique",
+            1
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sports_futures_odds_snapshots_snapshot_key_unique",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "snapshot_key",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sports_futures_odds_snapshots_sport_index",
+            1
+          ],
+          "production": null,
+          "local": {
+            "INDEX_NAME": "sports_futures_odds_snapshots_sport_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "sport",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          }
+        },
+        {
+          "name": [
+            "sports_futures_odds_snapshots_sport_season_captured_at_index",
+            1
+          ],
+          "production": {
+            "INDEX_NAME": "sports_futures_odds_snapshots_sport_season_captured_at_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "sport",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          },
+          "local": null
+        },
+        {
+          "name": [
+            "sports_futures_odds_snapshots_sport_season_captured_at_index",
+            2
+          ],
+          "production": {
+            "INDEX_NAME": "sports_futures_odds_snapshots_sport_season_captured_at_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 2,
+            "COLUMN_NAME": "season",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          },
+          "local": null
+        },
+        {
+          "name": [
+            "sports_futures_odds_snapshots_sport_season_captured_at_index",
+            3
+          ],
+          "production": {
+            "INDEX_NAME": "sports_futures_odds_snapshots_sport_season_captured_at_index",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 3,
+            "COLUMN_NAME": "captured_at",
+            "SUB_PART": null,
+            "COLLATION": "A",
+            "INDEX_TYPE": "BTREE",
+            "EXPRESSION": null,
+            "IS_VISIBLE": "YES"
+          },
+          "local": null
+        }
+      ]
+    }
+  },
+  "restored_history_manifest": "restored-production-migrations-2026-11-25.json",
+  "note": "Initial migration-count comparison preceded restoration. Exact historical files are now restored; futures index repair is an additional candidate migration, not applied in production."
+}

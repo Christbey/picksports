@@ -1,0 +1,73 @@
+{
+  "scope": "Independent test-only migration for the sole frozenFull5 failure; no runtime changes",
+  "source_base": "/private/tmp/picksports-merged-full-37z5dkhq",
+  "source_root": "/private/tmp/retire-fix-ekg74cp2/work",
+  "status": "Private ready for independent review/adoption",
+  "changes": [
+    {
+      "path": "tests/Feature/Sports/LegacyPregameRetirementTest.php",
+      "source": "/private/tmp/retire-fix-ekg74cp2/overlay/tests/Feature/Sports/LegacyPregameRetirementTest.php",
+      "expected_preimage_sha256": "f0a0172ade2cab2fb6f8867e9d3284445f5c5499f4c42eb5bba3988c2ea20e67",
+      "sha256": "92ed7fb0b469555f2f423273b0b3d3e94a9ca6d675c846ed848b61641aad854c"
+    },
+    {
+      "path": "tests/Integration/SQLite/LegacyPregameRetirementMlbShadowTest.php",
+      "source": "/private/tmp/retire-fix-ekg74cp2/overlay/tests/Integration/SQLite/LegacyPregameRetirementMlbShadowTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "aae8c9014f133fb0e2944351b10ff294ea70dffe1fb34a1c19411e5ad9d7bc4c"
+    }
+  ],
+  "before": "Focused exact frozenFull5 test1fail2assert1.83s128M; first actual refusal standalone coherent current connection (RefreshDatabase inheritedTX), also unqualified artifact/privateReflection obsolete; original9555pass1fail remains unchanged",
+  "after": "Moved one same-title case to standaloneIntegrationSQLite with actual migration +explicit singleactor cohort collaborator;1/32PASS2.01s128M, exact2Pint pass",
+  "fixture_contract": [
+    "Real observed2025source captured beforekickoff then finalized/exported; actual immutable dataset-proof/registrar/bundle admission",
+    "Independent2026canonicaltarget, intended probablepitcher IDs installed BEFORE native input capture",
+    "Opaque synthetic model container +PHPfakechild only, actual public run twice; no native model load/fit/Pythonfixture mutation",
+    "Controlled synthetic current marketrole only, notscientific approval; original protected training/evaluation/proof unchanged",
+    "All original tail assertions token-preserved:3canonical outputs/no legacy-linked outputs/Bets3/canonical run lineage/hold/is_betfalse/exactmoneyline reason/forwardonly migration",
+    "Added stable output IDs/noextra completed inference-run IDs +no target legacy capture +source/targetdisjointyear assertions",
+    "One testtitle moved exactly once; other Feature cases remain in place; no private Reflection/direct output writer bypass"
+  ],
+  "runtime_unchanged_files": 2808,
+  "runtime_unchanged": true,
+  "evidence": {
+    "LegacyPregameRetirementTest.before.php": {
+      "path": "/private/tmp/retire-fix-ekg74cp2/LegacyPregameRetirementTest.before.php",
+      "sha256": "f0a0172ade2cab2fb6f8867e9d3284445f5c5499f4c42eb5bba3988c2ea20e67"
+    },
+    "retired-case-before.txt": {
+      "path": "/private/tmp/retire-fix-ekg74cp2/retired-case-before.txt",
+      "sha256": "74253467b5bbdfd29584edc18593e89464dff644b0a84553c939e74e7acbd056"
+    },
+    "original-assertion-tail.txt": {
+      "path": "/private/tmp/retire-fix-ekg74cp2/original-assertion-tail.txt",
+      "sha256": "17d1bacded865ba1ebf9a8343b3bf44b3f2f1bd4158761a2df3ab66fdc4008eb"
+    },
+    "before.log": {
+      "path": "/private/tmp/retire-fix-ekg74cp2/before.log",
+      "sha256": "9a12fb20330ed47a207d8104b556d406ce2a0609402e6ae9765cb125760d8618"
+    },
+    "before-receipt.json": {
+      "path": "/private/tmp/retire-fix-ekg74cp2/before-receipt.json",
+      "sha256": "8f8e119fb65a665a633180e04d6a66a8c3cbb24377a7a0386aab3ad021bab68b"
+    },
+    "after.log": {
+      "path": "/private/tmp/retire-fix-ekg74cp2/after.log",
+      "sha256": "28475c1dd81a05a4f9c8f358a86688fae86cae9b6f04c5985db070cc9f536789"
+    },
+    "after-receipt.json": {
+      "path": "/private/tmp/retire-fix-ekg74cp2/after-receipt.json",
+      "sha256": "53a03e45a073f67927c3226cc382a86baf46573391fd73cf6b4a71ac83910fab"
+    },
+    "pint-final.log": {
+      "path": "/private/tmp/retire-fix-ekg74cp2/pint-final.log",
+      "sha256": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e"
+    }
+  },
+  "limits": [
+    "FunctionalSQLite protocol with explicit cohort range collaborator, not native concurrency/fleet or scientific fit acceptance",
+    "Synthetic role state doesnotapprove realmodel; canonical decisions stayheld/unvalidated",
+    "Full5 original immutable collector outcome not relabeled; current2path targeted closure only; future discovery plans must account moved identity"
+  ],
+  "not_adopted": true
+}

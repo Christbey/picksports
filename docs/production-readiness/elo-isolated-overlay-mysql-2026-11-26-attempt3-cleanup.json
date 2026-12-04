@@ -1,0 +1,126 @@
+{
+  "started_at_utc": "2026-11-26T08:33:29.866308+00:00",
+  "scope": "Frozen verified baseline through090 plus73 declared current Elo dependency/test overlays; not whole-current-app certification or latest100/110 migration proof",
+  "copy_path": "/private/tmp/picksports-elo-verification-v3-on3fhwlw",
+  "source_paths": 4187,
+  "vendor_files": 15861,
+  "overlay_paths": 73,
+  "production_accessed": false,
+  "environment_variable_names": [
+    "APP_BASE_PATH",
+    "APP_ENV",
+    "AWS_EC2_METADATA_DISABLED",
+    "CACHE_STORE",
+    "DB_CONNECTION",
+    "DB_DATABASE",
+    "DB_HOST",
+    "DB_PASSWORD",
+    "DB_PORT",
+    "DB_SOCKET",
+    "DB_URL",
+    "DB_USERNAME",
+    "FILESYSTEM_DISK",
+    "HOME",
+    "LANG",
+    "LARAVEL_STORAGE_PATH",
+    "LC_ALL",
+    "MAIL_MAILER",
+    "NIGHTWATCH_ENABLED",
+    "PATH",
+    "PICKSPORTS_TEST_MYSQL_DATABASE",
+    "PICKSPORTS_TEST_MYSQL_SOCKET",
+    "PULSE_ENABLED",
+    "QUEUE_CONNECTION",
+    "SESSION_DRIVER",
+    "SHELL",
+    "SITE_ASSETS_DISK",
+    "SPORTS_ASSETS_DISK",
+    "TELESCOPE_ENABLED",
+    "TMPDIR",
+    "USER"
+  ],
+  "synthetic_testing_environment_sha256": "c614e1d81e23febadbc9014f45bc120e97220121895700d9852f79450550f8b3",
+  "chunks": [
+    {
+      "name": "races",
+      "test_paths": [
+        "tests/Integration/MySql/EloCoordinatedWriterConcurrencyTest.php"
+      ],
+      "timeout_seconds": 180,
+      "exit_code": 0,
+      "elapsed_seconds": 69.92,
+      "log": "/tmp/elo-isolated-overlay-mysql-2026-11-26-attempt3-races.log",
+      "private_source_and_synthetic_environment_unchanged": true
+    },
+    {
+      "name": "target-upgrade",
+      "test_paths": [
+        "tests/Integration/MySql/EloBaselineAdmissionSnapshotTest.php",
+        "tests/Integration/MySql/CandidateCorrectionMigrationUpgradeTest.php"
+      ],
+      "timeout_seconds": 180,
+      "exit_code": 0,
+      "elapsed_seconds": 57.02,
+      "log": "/tmp/elo-isolated-overlay-mysql-2026-11-26-attempt3-target-upgrade.log",
+      "private_source_and_synthetic_environment_unchanged": true
+    },
+    {
+      "name": "controls",
+      "test_paths": [
+        "tests/Unit/EloSourceBudgetTest.php",
+        "tests/Unit/EloFixedScaleTest.php",
+        "tests/Unit/EloWriteTargetIdentityTest.php",
+        "tests/Feature/Sports/EloBaselineAdmissionTest.php",
+        "tests/Feature/Sports/EloReceiptIntegrityTest.php",
+        "tests/Feature/Sports/EloCoordinatedWriterTest.php",
+        "tests/Feature/Sports/EloSeasonRolloverTest.php"
+      ],
+      "timeout_seconds": 120,
+      "exit_code": 0,
+      "elapsed_seconds": 16.28,
+      "log": "/tmp/elo-isolated-overlay-mysql-2026-11-26-attempt3-controls.log",
+      "private_source_and_synthetic_environment_unchanged": true
+    }
+  ],
+  "exit_code": 0,
+  "php_memory_limit": "128M",
+  "allowed_generated_vendor_path": "vendor/pestphp/pest/.temp/test-results",
+  "identity": {
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "exact_owned_directory_socket_verified": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "identity_after": {
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "exact_owned_directory_socket_verified": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "migration_rows": 372,
+  "tables": 262,
+  "shutdown_identity": {
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "exact_owned_directory_socket_verified": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "server_process_exit_code": 0,
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "private_source_unchanged": true,
+  "actual_cloned_vendor_unchanged_including_generated_cache": false,
+  "actual_cloned_vendor_dependency_unchanged": true,
+  "vendor_changed_paths": [
+    "vendor/pestphp/pest/.temp/test-results"
+  ],
+  "vendor_added_paths": [],
+  "vendor_removed_paths": [],
+  "live_declared_overlay_unchanged": true,
+  "synthetic_testing_environment_unchanged": true,
+  "real_environment_or_config_cache_present": false,
+  "completed_at_utc": "2026-11-26T08:35:55.723731+00:00"
+}

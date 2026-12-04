@@ -1,0 +1,28 @@
+{
+  "reviewed_at_utc": "2026-11-26T19:48:34.205507+00:00",
+  "source_hashes": {
+    "ml/mlb/src/picksports_mlb_ml/numeric_artifacts.py": "5c1947288bacd1dfcc40fb85555c70b855b34d2fd842fe31cad2d16d50f5c7b5",
+    "ml/mlb/src/picksports_mlb_ml/inference.py": "6f6a56b1571f4658c4a21759fec719ddf45dbdce0629939cd1dc7d622206411f",
+    "ml/mlb/src/picksports_mlb_ml/schema.py": "7b7a16c7e475ec83fd823d2874cde0b17a591ffa4dc0328c4ab52a3f0cce19c4",
+    "ml/mlb/tests/test_numeric_role_admission.py": "6bce32d7b4a244ea9ad402bd9128572993c31f011b865d163a5294a77b943be7",
+    "ml/mlb/src/picksports_mlb_ml/pipeline.py": "b723ed09c262236e1caedd92cf92a6ce7d91284f793997c2cd73748878292171",
+    "ml/mlb/config/feature_schema.yaml": "d41fc496ef4157a7529dbaaaa767efac9d93655c8241798a521cc3fbf9f70b5b"
+  },
+  "findings": {
+    "period_classes": "source-addressed: exact[0,1,2]before any native tree constructor",
+    "calibrator_roles": "source-addressed: tabular and period loaded method equals controlled filename/key role",
+    "component_binding": "source-addressed: descriptor size and SHA256 match exact immutable bytes decoded for schema and every runtime component",
+    "manifest_preflight": "source-addressed: champion/method/weights/floor/anchors/residuals/lineage validated before native constructors"
+  },
+  "owner_validation": {
+    "attribution": "Reported by coordinator; no independent Python execution",
+    "tests": 86,
+    "seconds": 14.85
+  },
+  "owner86_manifest_live_matches": true,
+  "limitations": [
+    "Source-only finding closure, not independent execution acceptance.",
+    "No native parser fuzzing/max-volume memory/deadline/host sandbox certificate.",
+    "No genericNFL/periodworkflow/productionactivation certificate."
+  ]
+}

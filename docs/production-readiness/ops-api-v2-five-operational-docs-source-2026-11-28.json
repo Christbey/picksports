@@ -1,0 +1,19 @@
+{
+  "status": "SOURCE_ONLY_COMPLETE_FIVE_DOCUMENT_READS",
+  "reviewed_at_utc": "2026-11-28T03:31:48.407543+00:00",
+  "files": 5,
+  "lines": 129,
+  "coverage_csv_sha256": "efa26a03152ccf8e2e7ea37e36e394cb94a5347045ec85d6dad5496a6d62d4ad",
+  "targeted_owning_source": [
+    "routes/api-v2.php developer sandbox route and entitlement",
+    "BuildDeveloperMeterBatchCommand signature",
+    "CheckProviderRedistributionLicensesCommand signature; provider inventory config"
+  ],
+  "findings": [],
+  "limits": [
+    "SLA/deprecation timelines are written operating objectives, not observed achieved service guarantees.",
+    "Provider redistribution inventory is not legal determination; pendingbatchbuilder noexport scope retains currentacceptednative/portable receipt qualification.",
+    "Sandbox credentials/quota environment isolation not executed or livecertified; no request/provider/job/deploy invoked.",
+    "Existingfullread declarations elsewhere not deduplicated; fivecurrenthash records only, no new projectwideunique count."
+  ]
+}

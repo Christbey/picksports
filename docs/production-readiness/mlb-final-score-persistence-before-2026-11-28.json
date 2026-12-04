@@ -1,0 +1,109 @@
+{
+  "finding_id": "MLB-SCORE-RECONCILE-PERSISTENCE-01",
+  "status": "open_reproduced_private_candidate",
+  "actual_before": {
+    "cases": 5,
+    "genuine_assertion_failures": 3,
+    "valid_positives": 2,
+    "assertions": 30,
+    "errors": 0,
+    "skips": 0,
+    "seconds_wrapper": 1.805262417,
+    "source_unchanged": true
+  },
+  "setup_epoch": {
+    "cases": 5,
+    "errors": 5,
+    "assertion_failures": 0,
+    "assertions": 14,
+    "cause": "Diagnostic helper referenced nonexistent canonical_predictions rather than actual predictions table.",
+    "finding_credit": false,
+    "old_source_log_xml_retained": true
+  },
+  "actual_supported_path": "mlb:reconcile-final-scores --season=2026 --missing-only; direct production command handler/action, real local models/SQL and synthetic source runs, no mocked reconciliation service.",
+  "raw_cases": [
+    {
+      "case": "cancelled_save",
+      "cli_exit": 0,
+      "cli_exception": null,
+      "planned_scores": [
+        0,
+        2
+      ],
+      "before_scores": [
+        null,
+        null
+      ],
+      "persisted_scores": [
+        null,
+        null
+      ],
+      "cli_output": "Reconciling MLB final scores from team stats.\nSeason: 2026\nDate range: beginning through today\nScope: missing scores only\nMode: apply\n\n+--------------------------------------------------------+-------+\n| Metric                                                 | Count |\n+--------------------------------------------------------+-------+\n| Final games scanned                                    | 1     |\n| Games already had matching scores                      | 0     |\n| Games updated                                          | 1     |\n| Games skipped                                          | 0     |\n| Skipped due to missing team stat runs                  | 0     |\n| Skipped due to non-final status                        | 0     |\n| Conflicts                                              | 0     |\n| Remaining final games with null scores                 | 1     |\n| Remaining reconstructable final games with null scores | 1     |\n+--------------------------------------------------------+-------+\n+------+-----------+----------------------+------------+---------+--------------------------------------------+--------+-------+\n| Game | ESPN      | Matchup              | Date       | Status  | Reason                                     | Before | After |\n+------+-----------+----------------------+------------+---------+--------------------------------------------+--------+-------+\n| 1    | 795079737 | voluptate voluptatum | 2026-10-27 | updated | filled_missing_final_score_from_team_stats | -      | 0-2   |\n+------+-----------+----------------------+------------+---------+--------------------------------------------+--------+-------+\n",
+      "other_captured_tables_unchanged": true
+    },
+    {
+      "case": "saving_rewrite",
+      "cli_exit": 0,
+      "cli_exception": null,
+      "planned_scores": [
+        0,
+        2
+      ],
+      "before_scores": [
+        null,
+        null
+      ],
+      "persisted_scores": [
+        99,
+        2
+      ],
+      "cli_output": "Reconciling MLB final scores from team stats.\nSeason: 2026\nDate range: beginning through today\nScope: missing scores only\nMode: apply\n\n+--------------------------------------------------------+-------+\n| Metric                                                 | Count |\n+--------------------------------------------------------+-------+\n| Final games scanned                                    | 1     |\n| Games already had matching scores                      | 0     |\n| Games updated                                          | 1     |\n| Games skipped                                          | 0     |\n| Skipped due to missing team stat runs                  | 0     |\n| Skipped due to non-final status                        | 0     |\n| Conflicts                                              | 0     |\n| Remaining final games with null scores                 | 0     |\n| Remaining reconstructable final games with null scores | 0     |\n+--------------------------------------------------------+-------+\n+------+-----------+-----------+------------+---------+--------------------------------------------+--------+-------+\n| Game | ESPN      | Matchup   | Date       | Status  | Reason                                     | Before | After |\n+------+-----------+-----------+------------+---------+--------------------------------------------+--------+-------+\n| 1    | 834019916 | aut autem | 2026-10-27 | updated | filled_missing_final_score_from_team_stats | -      | 0-2   |\n+------+-----------+-----------+------------+---------+--------------------------------------------+--------+-------+\n",
+      "other_captured_tables_unchanged": true
+    },
+    {
+      "case": "saved_row_rewrite",
+      "cli_exit": 0,
+      "cli_exception": null,
+      "planned_scores": [
+        0,
+        2
+      ],
+      "before_scores": [
+        null,
+        null
+      ],
+      "persisted_scores": [
+        99,
+        2
+      ],
+      "cli_output": "Reconciling MLB final scores from team stats.\nSeason: 2026\nDate range: beginning through today\nScope: missing scores only\nMode: apply\n\n+--------------------------------------------------------+-------+\n| Metric                                                 | Count |\n+--------------------------------------------------------+-------+\n| Final games scanned                                    | 1     |\n| Games already had matching scores                      | 0     |\n| Games updated                                          | 1     |\n| Games skipped                                          | 0     |\n| Skipped due to missing team stat runs                  | 0     |\n| Skipped due to non-final status                        | 0     |\n| Conflicts                                              | 0     |\n| Remaining final games with null scores                 | 0     |\n| Remaining reconstructable final games with null scores | 0     |\n+--------------------------------------------------------+-------+\n+------+-----------+------------------+------------+---------+--------------------------------------------+--------+-------+\n| Game | ESPN      | Matchup          | Date       | Status  | Reason                                     | Before | After |\n+------+-----------+------------------+------------+---------+--------------------------------------------+--------+-------+\n| 1    | 655892242 | excepturi libero | 2026-10-27 | updated | filled_missing_final_score_from_team_stats | -      | 0-2   |\n+------+-----------+------------------+------------+---------+--------------------------------------------+--------+-------+\n",
+      "other_captured_tables_unchanged": true
+    }
+  ],
+  "positives": "Genuine0/publicmissing-only replay and existing conflict/dryrun/force policies remain supported.",
+  "source_provenance": "Full11-derived isolatedCOW; all original source unchanged,8critical owning files equal current102 at invocation. No wholecurrent102-tree qualification claimed.",
+  "limits": [
+    "No production incidence/auth bypass/provider/fit/native/concurrency/PDO-swap certification.",
+    "Only game/teamstat/SportEvent/canonicalprediction SQL rows and CLI result captured; queued/finalization/heartbeat sideeffects not exhaustively enumerated.",
+    "No directGameFinalized dispatch in action/model; no earlierprovider/details/frozenhistory or arbitraryforeignobserver rollback claim.",
+    "No runtime repair/adoption/index change; frozenFull12 excludes futurefix.",
+    "Earlier private sourceplan proposed an unused alias; only existingcentralID above applies."
+  ],
+  "source_control_plan": "/private/tmp/backend-reconcile-score-vd760kx3/reconciliation-persistence-source-control-plan.json",
+  "evidence": {
+    "/private/tmp/backend-reconcile-score-vd760kx3/capture.json": "0273361ab049ece61535d6630b4cca58e5e141ecabca3af0ca9d8071dfa00dae",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five.original-setup.php": "ff91416b18b7846be2e6a51912db35f99b1080206034adf34e94924370d5e0e0",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five.log": "e25d17274fbe703e45bc22c14db65afe3194d4f38016594b08f26268eb9fcab4",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five.xml": "37b547ca9cb031620d593955093472bf63fc737442250140577a5cb33d8a8ad2",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five-receipt.json": "5e3ea4f57c006aa5c3c348dded42ebd8f1fbbc387e827b54c160a9dc8ca92171",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five-v2.log": "eed0596d26b2d6874f44720e4b011afdcf0b754d582081389a2b2210ef814148",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five-v2.xml": "cb44d786c72b8ddc5088ba70adb3ad5c88bd55c63683f21a15e67a4213f00274",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five-v2-receipt.json": "7c803ddb8363706ffc34f9f8aa0871dea005d8ad7a25a98c25ac48420d840589",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-v2-autoload.log": "b1300ac3d8b75fe2ae5734b220f216fe71e3f1744ef804aa18d92f273cb1b96f",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-v2-syntax.log": "02659c9089daee14d58995abac84334bd82c58454ac5a4cfe9d4fbe59ae593e4",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-v2-raw-states.jsonl": "0e74573b4355a52e862067bb799304bd333f1bb65ccd725b761268f82976b184",
+    "/private/tmp/backend-reconcile-score-vd760kx3/run-before-five-v2.prepared.py": "b3ad191505a3c4de413a6de1cdb6dd37809c948e3c67dae99c46e205dcc3065b",
+    "/private/tmp/backend-reconcile-score-vd760kx3/work/tests/Feature/MLB/ReconcileFinalScorePersistenceBoundaryTest.php": "e1cfe4ce9c592c917f61d548e8abf760a1bbe9f6339659ea886fe8a0a581da85",
+    "/private/tmp/backend-reconcile-score-vd760kx3/reconciliation-persistence-source-control-plan.json": "7fec539bcfc654e07d4b138dd1851c8d966cd7d868c6eb4ad177d2df082ae008"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "new_primary_full_reads": 2,
+  "csv_sha256": "3bf291dde1388aa77c59dd6fd86a68d4d2731890a0218083f2f8c93e3be436bb",
+  "source_questions_unreproduced": [
+    "CFB SyncSchedules falsey explicitteam0 selects all-team path; sync paths do not forward details option unlike queued paths. Actual mocked CLI contract required before claim.",
+    "AbstractGradePredictions passes raw optional season/defaultcalendar year to delegate; no new policy or guarantee inferred."
+  ],
+  "previous_six_script_whole_read_corroboration_not_new_read": [
+    {
+      "path": "scripts/ml_runtime_contract.py",
+      "sha256": "95976043780a0da497e6fa21c3bf9a512cfe5e447a54ee04a154d44a9cd88ebc",
+      "depth": "corroborated_previous_complete_source_peer_not_new_read"
+    },
+    {
+      "path": "scripts/prepare-ml-runtime-wheelhouse.py",
+      "sha256": "02d71970201a20fa6272f9286d2eaefd434f9713342c3cf240a0fb9eab97baf7",
+      "depth": "corroborated_previous_complete_source_peer_not_new_read"
+    },
+    {
+      "path": "scripts/provision-ml-runtime.py",
+      "sha256": "150cf03ce3b107b642ef4fbf9494f61b02328ec35ed5004f65ef46c59633b17e",
+      "depth": "corroborated_previous_complete_source_peer_not_new_read"
+    },
+    {
+      "path": "scripts/qualify-ml-runtime.py",
+      "sha256": "2085f71c2116623bdade75a3cb9addfe076e34bda7ab5d18186d6f271db31240",
+      "depth": "corroborated_previous_complete_source_peer_not_new_read"
+    },
+    {
+      "path": "scripts/test_ml_runtime_contract.py",
+      "sha256": "ca7a0d0cdccacc480b1d1845faa21acc3b77e07a7dc7c1d039bd844559844fdc",
+      "depth": "corroborated_previous_complete_source_peer_not_new_read"
+    },
+    {
+      "path": "scripts/verify-ml-runtime-wheelhouse.py",
+      "sha256": "2e32756f5ec1f6ce281585160e9e2aaa6195b414d4db5991f4a776da22a85a7f",
+      "depth": "corroborated_previous_complete_source_peer_not_new_read"
+    }
+  ],
+  "peer": "/private/tmp/frontend-offline-runtime-v2-source-evidence-peer-2026-11-27.json",
+  "peer_sha256": "2d205d4b9f77810e81b71e07ba9c5b4eaad4f0fc46d08fec3e67681110afb840",
+  "semantic_complete": false,
+  "execution": "No PHP/native/providers/tests/build/runtime changes. Initial corroboration parse tried generic files/sha256 keys, corrected to actual rows/after before any publication."
+}

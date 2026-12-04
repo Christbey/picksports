@@ -1,0 +1,105 @@
+{
+  "utc": "2026-11-27T15:58:05.881507+00:00",
+  "source": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "files": [
+    {
+      "path": "app/AI/Agents/DailyDigestSummaryAgent.php",
+      "sha256": "e3066d80084074ac9cf58ce5b045efdaaef036f8db0bbd0bcad2349fbdc96f39",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 45,
+      "scope": "Prompt/schema/provider/model/timeout/tool declaration read in full; consumer normalization and authority validation remain separately scoped; no provider call or model availability certification."
+    },
+    {
+      "path": "app/AI/Agents/DataFreshnessAgent.php",
+      "sha256": "3373a122c72503bac9871bffc822a73d150b0d544185e46ec265d66c13537b7a",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 59,
+      "scope": "Prompt/schema/provider/model/timeout/tool declaration read in full; consumer normalization and authority validation remain separately scoped; no provider call or model availability certification."
+    },
+    {
+      "path": "app/AI/Agents/MarketReadinessAgent.php",
+      "sha256": "882905c4ce356a3f2662e4d9cc369987cf5710f4def04806144b323cfb0ae433",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 59,
+      "scope": "Prompt/schema/provider/model/timeout/tool declaration read in full; consumer normalization and authority validation remain separately scoped; no provider call or model availability certification."
+    },
+    {
+      "path": "app/AI/Agents/ModelAuditAgent.php",
+      "sha256": "ba9965dff8bb2af59c7a26e39696eda09de700ec6078b0365efa6842b8ef6ff5",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 56,
+      "scope": "Prompt/schema/provider/model/timeout/tool declaration read in full; consumer normalization and authority validation remain separately scoped; no provider call or model availability certification."
+    },
+    {
+      "path": "app/AI/Agents/NflGameContextResearchAgent.php",
+      "sha256": "842b4bbe3444502cc212f72afbbdad1d2fe25d633988f819df5356621933340e",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 132,
+      "scope": "Prompt/schema/provider/model/timeout/tool declaration read in full; consumer normalization and authority validation remain separately scoped; no provider call or model availability certification."
+    },
+    {
+      "path": "app/AI/Agents/PlayerPropNarrativeAgent.php",
+      "sha256": "7160872bd0a12ec6dc93528bb5c27e0e10d87a41aa44b3bb98253874e374c926",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 51,
+      "scope": "Prompt/schema/provider/model/timeout/tool declaration read in full; consumer normalization and authority validation remain separately scoped; no provider call or model availability certification."
+    },
+    {
+      "path": "app/AI/Agents/PredictionReviewAgent.php",
+      "sha256": "d84ea3695d58f5fe412e3f10a6ceafaf7de0960a6332f29505a225108f3ef341",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 16,
+      "scope": "Prompt/schema/provider/model/timeout/tool declaration read in full; consumer normalization and authority validation remain separately scoped; no provider call or model availability certification."
+    },
+    {
+      "path": "app/AI/Agents/PublishingGuardrailAgent.php",
+      "sha256": "8baabdb8b936e7e81ffbad49d0aedd6b5630ec69f48e912ae3a9ea4172e66df3",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 56,
+      "scope": "Prompt/schema/provider/model/timeout/tool declaration read in full; consumer normalization and authority validation remain separately scoped; no provider call or model availability certification."
+    },
+    {
+      "path": "app/AI/Agents/SportsDailyPredictionAnalysisAgent.php",
+      "sha256": "63d734006a2730b51ee9bf673cf2de1d870135c60552c64be272be6a370e7731",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 64,
+      "scope": "Prompt/schema/provider/model/timeout/tool declaration read in full; consumer normalization and authority validation remain separately scoped; no provider call or model availability certification."
+    },
+    {
+      "path": "app/AI/Agents/SportsPredictionNarrativeAgent.php",
+      "sha256": "87dde44e4f4e41c288e1a0f65c3952482b4dccec399ace309ece01956d23dc03",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 51,
+      "scope": "Prompt/schema/provider/model/timeout/tool declaration read in full; consumer normalization and authority validation remain separately scoped; no provider call or model availability certification."
+    },
+    {
+      "path": "app/AI/Agents/ValidationReviewSummaryAgent.php",
+      "sha256": "3631e28a29c2a63b3d269eca4f185bf459397de333f12a71df544b11e3f82f07",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 72,
+      "scope": "Prompt/schema/provider/model/timeout/tool declaration read in full; consumer normalization and authority validation remain separately scoped; no provider call or model availability certification."
+    }
+  ],
+  "scope": "Complete declaration-source review only; no executed AI calls, SDK migration, new model choice or external sports research. Configured names are source facts, not availability recommendations.",
+  "findings": [
+    "PredictionReview overrides inherited instruction contract across sports; inherited general daily prompt still names NFL-specific decision contract; actual consumer enforcement must remain deterministic.",
+    "Research web tool is configuration-gated; current document-only instruction treats source text as untrusted and separates internal references. External-search branch and output verification require consumer-level review.",
+    "Several schemas use unconstrained integer scores and free-form statuses/text; schema validity alone cannot enforce betting authorization, numeric score ranges, facts or publication safety."
+  ],
+  "open": [
+    "Trace deterministic consumer normalization and decision ceilings for every agent result",
+    "Verify paid-provider enablement, cancellation, timeout and spend limits against effective release configuration",
+    "Review prompt-injection handling through actual document ingestion/output validation; instructions alone do not certify it"
+  ]
+}

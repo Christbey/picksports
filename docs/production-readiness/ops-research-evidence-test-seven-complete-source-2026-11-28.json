@@ -1,0 +1,66 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_NO_EXECUTION",
+  "files": [
+    {
+      "path": "tests/Feature/Research/GameResearchServiceTest.php",
+      "sha256": "bdfca27d711c3675571c9e4d7700851f566ebddac9bc3677122b2316f0671047",
+      "lines": 217,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Actual synthetic document/service assessments, preserved timestamps/history, event scope, source revoke/recovery, wrong-sport/grounding/private URL/redirect refusal and no-provider reads; synthetic approved sources do not prove source truth or all SSRF vectors."
+    },
+    {
+      "path": "tests/Feature/Research/IngestResearchDocumentCommandTest.php",
+      "sha256": "9055b3d7c9e87050bfa93dd76f4c9feb04c1a9d767e729f26a4aa244ad217c43",
+      "lines": 154,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "CLI staged registration/local temp files, policy preservation, allowed URL override Http fake, mixed-offset clock storage; cleanup finally for tempfiles, no real source fetch."
+    },
+    {
+      "path": "tests/Feature/Research/NbaGameContextEvidenceTest.php",
+      "sha256": "0c6d33976f8f3cdfc899d1a5f53828c504f3afbba362c3fcf3ecca86c933f9da",
+      "lines": 258,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Synthetic immutable response packets distinguish projected depth/event starters, rotation/DNP/venue uncertainty and no-write assessment; reused AI fake interpretation conserves original rows, no true observed feed or model validation."
+    },
+    {
+      "path": "tests/Feature/Research/NbaOvernightSourceBridgeTest.php",
+      "sha256": "7679e02880703e9d3857e4fa928c71e9ff975503d2f0017a9e5b3fa24d3920e2",
+      "lines": 313,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Http/Queue/AI fakes cover scoped bounded acquisition, slots/DST/cache freshness, revocation/races, partial evidence, no paid review/forecast writes and worker completion distinction; serial callback scheduling not distributed deployment proof."
+    },
+    {
+      "path": "tests/Feature/Research/NbaSourceAdmissionContractTest.php",
+      "sha256": "58b9e3f7b5ed9e0b3a5eff69d311e23329a9c0a54ac8b018443dd6cb0bacbcdc",
+      "lines": 94,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Synthetic approved documents and event/team source boundaries, publication freshness/expiry/revocation; descriptive event-only evidence never team coverage, no production approvals."
+    },
+    {
+      "path": "tests/Feature/Research/NbaStructuredInjuryEvidenceTest.php",
+      "sha256": "3633cd06560b4e39f5f3b729c521a43e61fa08c9bae9aff3d0a524965ba34c11",
+      "lines": 194,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Mocked injury feeds/actual acquisition receipts and canary/source/identity policies, ambiguous status and successful-empty neutrality, cached-clock retention; fake provider evidence/hand-set config cannot certify real player health or production feature activation."
+    },
+    {
+      "path": "tests/Feature/Research/NflResearchCompatibilityTest.php",
+      "sha256": "a05a42ea61c50c0f7e27e8ffae0a5503fa2b3018fcc95bdbfdc69ccde29cfb82",
+      "lines": 53,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Old NFL revision comparison-hash fallback and canonical withdrawn no-legacy-fill control; synthetic persisted research does not certify independent evidence or external source freshness."
+    }
+  ],
+  "csv_sha256": "e57f203e8ae10b200089332307414e5db5d83f3b3122e791e41e529514cf53b9",
+  "limits": [
+    "All whole primary test files read; no test execution, external research or provider actions.",
+    "Tests contain synthetic stored evidence and explicit mocks; no sports fact, production capability, full security/concurrency or approval certificate."
+  ]
+}

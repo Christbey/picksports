@@ -1,0 +1,95 @@
+{
+  "accepted_private_only": true,
+  "completed_at_utc": "2026-11-28T05:05:45.185969+00:00",
+  "finding_id": "MLB-SCORE-RECONCILE-PERSISTENCE-01",
+  "manifest": "/private/tmp/backend-reconcile-score-vd760kx3/final-overlay/manifest.json",
+  "manifest_sha256": "d594b9e33cf1c5e586fab3dc0ced7718856b952ac42d67aff775245148536913",
+  "report": "/private/tmp/backend-reconcile-score-vd760kx3/final-overlay/report-v2-identity-erratum.json",
+  "report_sha256": "ae3cbe641cdec882d09cecb32bb696371fd390588657800667f711c617743e06",
+  "independent_peer": "/private/tmp/ops-mlb-score-reconciliation-portable-source-peer-20261128.json",
+  "independent_peer_sha256": "5de975a9069150baca46ba9fe5add6b1e79a820338af683ad443d2a480207d69",
+  "root_peer": "/private/tmp/backend-reconcile-score-vd760kx3/root-source-adoption-peer.json",
+  "root_peer_sha256": "f7c9c3c7a5e72ffeab0fd38cb2f17db83d7dabcc59ccad4df2cc69f1cb52e757",
+  "backup_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/mlb-score-reconciliation-preimages-fb3_xo7_",
+  "changes": [
+    {
+      "path": "app/Actions/MLB/ReconcileGameScoreFromTeamStats.php",
+      "sha256": "28d1f75a4d340f7be630b35a2ebb09ab5d19ef8d8e67440c5ea3946b73cc0c45",
+      "expected_preimage_sha256": "d752c4bb31cc5dc2c900b697978d79fc5f7828303a865e212ac80012b7eb9a6b",
+      "private_post_sha256": "28d1f75a4d340f7be630b35a2ebb09ab5d19ef8d8e67440c5ea3946b73cc0c45"
+    },
+    {
+      "path": "app/Console/Commands/MLB/ReconcileFinalScoresCommand.php",
+      "sha256": "489452b9b2b1fba30c4d727f87c60c8cc270e6eebc29f5f5fce306dd193a87ca",
+      "expected_preimage_sha256": "c0ddf1bcf787d6fb1ac93d3d7bb1e03ab86c6d2e6714658a98cd1a56a93ad1dc",
+      "private_post_sha256": "489452b9b2b1fba30c4d727f87c60c8cc270e6eebc29f5f5fce306dd193a87ca"
+    },
+    {
+      "path": "app/Exceptions/MlbScoreReconciliationPersistenceException.php",
+      "sha256": "5ea54d925184dcfd33a95801a2319a186ebc43f5e2661d67a5050387d1d9323c",
+      "expected_preimage_sha256": null,
+      "private_post_sha256": "5ea54d925184dcfd33a95801a2319a186ebc43f5e2661d67a5050387d1d9323c"
+    },
+    {
+      "path": "tests/Feature/MLB/ReconcileFinalScorePersistenceBoundaryTest.php",
+      "sha256": "a31febe817b1e13e2941ecc88d25d85976303904fa9dc5d49a3d5fa4648e6458",
+      "expected_preimage_sha256": null,
+      "private_post_sha256": "a31febe817b1e13e2941ecc88d25d85976303904fa9dc5d49a3d5fa4648e6458"
+    }
+  ],
+  "deletions": [],
+  "evidence_hashes": {
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five-receipt.json": "5e3ea4f57c006aa5c3c348dded42ebd8f1fbbc387e827b54c160a9dc8ca92171",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five.log": "e25d17274fbe703e45bc22c14db65afe3194d4f38016594b08f26268eb9fcab4",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five.xml": "37b547ca9cb031620d593955093472bf63fc737442250140577a5cb33d8a8ad2",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five.original-setup.php": "ff91416b18b7846be2e6a51912db35f99b1080206034adf34e94924370d5e0e0",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five-v2-receipt.json": "7c803ddb8363706ffc34f9f8aa0871dea005d8ad7a25a98c25ac48420d840589",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five-v2.log": "eed0596d26b2d6874f44720e4b011afdcf0b754d582081389a2b2210ef814148",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five-v2.xml": "cb44d786c72b8ddc5088ba70adb3ad5c88bd55c63683f21a15e67a4213f00274",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-v2-raw-states.jsonl": "0e74573b4355a52e862067bb799304bd333f1bb65ccd725b761268f82976b184",
+    "/private/tmp/backend-reconcile-score-vd760kx3/expanded-before14-evidence-report.json": "b6e48320eaab1c696e2e58579d5ddd845a48a159e8c7e3ceb877808abd18835d",
+    "/private/tmp/backend-reconcile-score-vd760kx3/expanded-before14-receipt.json": "c479fb01c777e928e11d87ebf6f406b4c64972937ef09db9687bfdfa53d27f25",
+    "/private/tmp/backend-reconcile-score-vd760kx3/expanded-before14.log": "9f1351bc5ad6582b6a3c1c0bb2b0c084faf04dd1f4e9affd2691f89f26e1fbe6",
+    "/private/tmp/backend-reconcile-score-vd760kx3/expanded-before14.xml": "799e6b0e01d7c5736bef9f23a203325ea2d7da73345d289c35215aea7e26288f",
+    "/private/tmp/backend-reconcile-score-vd760kx3/expanded-before14-raw-states.jsonl": "8ab1835ac3d973e5547f22c2000a6ea2b638ee32f0b0c90b118c7f603c5344e6",
+    "/private/tmp/backend-reconcile-score-vd760kx3/expanded-before14-autoload.log": "4c648e97462b4661ef9c6aba4a2aa2ed0941e2cadeafba5fd03ad52c51a0bfc2",
+    "/private/tmp/backend-reconcile-score-vd760kx3/run-expanded-before14.prepared.py": "ed4bfdf91b3db2db5bf128b1b23d6f990fcd8b55eadec78410d25f870e515b71",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-focused14-receipt.json": "445038e6fd3170d3466e729bc459678ca22d4b170ffc2fa59d134a0dd707e054",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-focused14.log": "7722a34e735dc8fb627b16b0e550f22857468e480ae44c74cf526f9b1f0fbd0d",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-focused14.xml": "27b77e60eb0705617b769ac7ad40d14d98c1cf68ef2ebe54da98f06d85905241",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-compat-receipt.json": "e82cf92868631c35a09c2a1bd244e84e1fca14b9ba5d3ebacde67535519ba626",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-compat.log": "6dde5567f274fcc108f198092258250e43544f4bf1b34fc715d898702e989a8e",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-compat.xml": "a2cee6b7a2ec4c7dfc2f8c0c7bccbdb7f4747cd8e90b4c3d9489f5bc76c3c632",
+    "/private/tmp/backend-reconcile-score-vd760kx3/pint-unformatted-failure.json": "525c6cfbedad619f15485cbd33c902bfe26f70e916665b705963b299b2631dfb",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-final-compat-receipt.json": "77e31477f6bc6e50a9c4bb3e570c68d5aa13fe76b988d3215a498c293dd195ac",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-final-compat.log": "b5b73d4de4cb79c56b7bdc477a23b47bd807329e8999c4bf79909ceb909ac61f",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-final-compat.xml": "b6a01f839191062fc25ffe784ac380572a040aaf3e0e08ab5920bd94710651b8",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-final-compat-autoload.log": "1d05ca0ad25caf6ef10a6edd6b0c74efd824bc62389cc347bcc2017b4e6a3ee1",
+    "/private/tmp/backend-reconcile-score-vd760kx3/run-repair-final-compat.prepared.py": "44ce94977d4c587df6a94a2c1a2a699230a402df7d593269996ddccc8adfc27f",
+    "/private/tmp/backend-reconcile-score-vd760kx3/final-pint.log": "523e7370ab1fa4f64e0ede3a9dc8c0ed4be2d3da49c6f869b3e52b05e463a4ee",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-draft-manifest.json": "147d0ee6d53c76f885ac020041753985f04ccf25dd504e4d2bbe5a1dba5af9d9",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-runtime-draft.diff": "7323dd469b3b3999fc96fbfc43d43f8c2ed66b56cb99f1c99adcba349c097d7d"
+  },
+  "proof": {
+    "expanded_before": "10 failed related assertions/4 positive/64 assertions; no setup errors. Original3fail2positive and earlier5setup errors retained.",
+    "portable": "Final4-file44/236PASS256M,14 JUnit display identities retained; no opaque discovery canonical claim.",
+    "native": "Not qualified in this portable packet; no native proof transfer.",
+    "full12": "Precedes repair; no whole-suite pass transfer."
+  },
+  "limits": [
+    "SQLite only; native type/JSON/date/current-lock behavior not qualified.",
+    "Per-game sameConnection transaction; earlier successful CLI games may commit.",
+    "No rollback guarantee for earlier SyncGameDetails/provider/finalization/queue work.",
+    "No arbitrary foreign connection/physical PDO replacement or observer side-effect rollback certificate.",
+    "Temporary alternate table fixture has no full FK/index parity claim.",
+    "No score arithmetic, numeric admission, conflict/dryrun/force policy or model approval changes.",
+    "Full12 excludes this later repair."
+  ],
+  "shared_application_unchanged": true,
+  "xml_unchanged": true,
+  "xml_preimage_hashes": {
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/phpunit.mysql.xml": "4463db1c6bebe3e6c84b97762cc1e2c3823a875ec28f02b03cf02dccace70f34",
+    "/Users/bey/Herd/github/picksports/phpunit.mysql.xml": "ce8a3953fea446550db0270889d4eec091c7cdb6bf11f9e465b4fd0122d616e3"
+  },
+  "environment_presence_hashes_unchanged": true
+}

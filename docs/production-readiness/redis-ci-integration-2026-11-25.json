@@ -1,0 +1,27 @@
+{
+  "redis_version": "7.4.7",
+  "mock": {
+    "passed": 9,
+    "assertions": 54,
+    "seconds": 2.06
+  },
+  "native": {
+    "passed": 9,
+    "assertions": 37,
+    "seconds": 0.06
+  },
+  "exit_code": 0,
+  "fixture_identity_verified": true,
+  "tcp_disabled": true,
+  "server_stopped": true,
+  "owned_directory_removed": true,
+  "python_ast": "passed",
+  "phpunit_xml": "passed",
+  "workflow_yaml": "passed using Ruby YAML parser",
+  "hosted_ci_verified": false,
+  "source_sha256": {
+    "scripts/test-redis-pruning.py": "33be3db35949166bede4b17c76ca4d7d574883f1333466664f8fcbe39850d6ca",
+    "phpunit.mysql.xml": "bb556adf8e643c1a3e3b2e708eac6bf832221ca68989b81c419f5d465a6129ca",
+    ".github/workflows/tests.yml": "53e46a68a88a56f491459dcacd4cbbb190a47d4077feca1a523f1d877f8a38be"
+  }
+}

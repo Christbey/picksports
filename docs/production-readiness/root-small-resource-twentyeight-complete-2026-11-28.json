@@ -1,0 +1,9 @@
+{
+  "files": 28,
+  "lines": 777,
+  "review_depth": "complete_file_source_review",
+  "assigned_queue_sha256": "4169b59a5a221b69510eb022ac1f72b716bf6d73ed1c2f691c2d3918e114cb45",
+  "all_exact_current_hashes": true,
+  "no_source_changes_or_tests": true,
+  "limits": "Manual source semantics only, not parent/dependency or production correctness, browser, accessibility or end-to-end certificate."
+}

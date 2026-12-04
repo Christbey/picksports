@@ -1,0 +1,62 @@
+{
+  "utc": "2026-11-27T21:23:29.824507+00:00",
+  "results": [
+    {
+      "command": [
+        "npm",
+        "run",
+        "frontend:typecheck"
+      ],
+      "exit": 0,
+      "seconds": 2.8043130830000003,
+      "log_sha256": "5d028f9c49d63a01fa3aabb9d3c361a3b6d3ad0703fa7207aecc5d5575698c59"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "frontend:build"
+      ],
+      "exit": 0,
+      "seconds": 2.7230388750000003,
+      "log_sha256": "6214087dc652ed4d662508e3c6ab3be8a03b09db5331e9a6ebcd6cec992014c8"
+    },
+    {
+      "command": [
+        "node",
+        "tests/browser/slate-parity.mjs"
+      ],
+      "exit": 0,
+      "seconds": 9.422203166,
+      "log_sha256": "acb31768ecf444af0123b02e5e0e9a19ee8740b23360b89308016e28ed4512b1"
+    },
+    {
+      "command": [
+        "node",
+        "tests/browser/settings-page-split.mjs"
+      ],
+      "exit": 0,
+      "seconds": 11.978927875,
+      "log_sha256": "40e3f5bb02f9ada41e2bac08a03b69ba279a1218a77ddceb67591d39a4c8908d"
+    }
+  ],
+  "source_unchanged": true,
+  "node_delta": [],
+  "node_package_drift": [],
+  "assets_delta": [
+    "frontend/dist/assets/AppLayout.vue_vue_type_script_setup_true_lang-C2gyozPa.js",
+    "frontend/dist/assets/Game-BSIzQ7Be.js",
+    "frontend/dist/assets/Login-C_8rVuTk.js",
+    "frontend/dist/assets/NflPredictions-BP3Ajbb2.js",
+    "frontend/dist/assets/NotFound-5jEHRKjU.js",
+    "frontend/dist/assets/index-BPemaC5N.js",
+    "frontend/dist/assets/index-CVOAxHsH.js",
+    "frontend/dist/assets/index-zxg4wgmN.css",
+    "frontend/dist/assets/useForwardExpose-OX562O2z.js",
+    "frontend/dist/index.html"
+  ],
+  "environment_unchanged": true,
+  "plan_sha256": "d3c0af729fa87e4d9980f1559ecdbf68738e0f60103ad1127668dbd3237a8a2c",
+  "scope": "FrozenFull8 source, declared harness path-only adjustments, existingNode bytes. Synthetic localbrowser fixture and standalone static checks only, not SSRruntime/production/browserbaselinevisualparity. No install/externalnetwork/provider/model/PHPbackend; ephemeral loopback fixture server is intentional.",
+  "scope_wording_erratum": "Original summary used network shorthand despite intentional loopback; original receipt preserved, source/logs/results unchanged."
+}

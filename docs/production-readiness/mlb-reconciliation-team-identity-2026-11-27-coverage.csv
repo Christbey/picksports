@@ -1,0 +1,3 @@
+path,sha256,review_status,purpose
+app/Actions/MLB/ReconcileGameScoreFromTeamStats.php,d752c4bb31cc5dc2c900b697978d79fc5f7828303a865e212ac80012b7eb9a6b,full_read,exact game/team/side score reconciliation and actual synthetic regression
+tests/Feature/MLB/ReconcileTeamScoreIdentityTest.php,ee674bf4da43c53ddfd371077d64b71020cba5d19a5a17efc008b4bd198a3fe7,full_read,exact game/team/side score reconciliation and actual synthetic regression

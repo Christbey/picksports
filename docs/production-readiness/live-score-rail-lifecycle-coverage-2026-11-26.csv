@@ -1,0 +1,8 @@
+path,sha256,status,depth,scope
+resources/js/components/AppLiveScoreRail.vue,eeff09ea9e08d6cc34106d1652345475a8585c2b94f7744b93259b728aef9684,reviewed,full file,Lifecycle source chain read; delegated producer/date-window feature acceptance remains open
+resources/js/components/AppSidebarHeader.vue,96302aa9996294565b8566d109905e105e68691ce56726511a64bff73748c07f,reviewed,full file,Lifecycle source chain read; delegated producer/date-window feature acceptance remains open
+app/Services/Api/V2/LiveScoreboardPayloadService.php,ece730af11623b261e8a1f3daad4684b07bf54159f7f241b764a7aca76450284,reviewed,full file,Lifecycle source chain read; delegated producer/date-window feature acceptance remains open
+app/Http/Controllers/Api/V2/LiveScoreboardController.php,84fb2d4900d4bd26ac033060bb4d4e94d4768a9c32a9227caafa50558b50db9d,reviewed,full file,Lifecycle source chain read; delegated producer/date-window feature acceptance remains open
+app/Http/Controllers/LiveScoreboardController.php,30c56e89bdd35b65e24611c33c2a5f3e8e4a3f16ebcda71901765cb0c17a3985,reviewed,full file,Lifecycle source chain read; delegated producer/date-window feature acceptance remains open
+app/Http/Resources/DashboardPredictionResource.php,94b77f3b2397cabab89de098029d91c4db73dd9bbfdc08bf83c940b3495f4284,reviewed,full file,Lifecycle source chain read; delegated producer/date-window feature acceptance remains open
+tests/frontend/liveScoreRailLifecycle.test.mjs,92fed7eb76ec1fddd6e27729e015a728de7ad15294437a061a56a1dfaa2b8a15,reviewed,full file,Lifecycle source chain read; delegated producer/date-window feature acceptance remains open

@@ -1,0 +1,22 @@
+{
+  "finding_id": "NFL-HISTORICAL-QB-OBSERVATION-01",
+  "status": "open_reproduced",
+  "source": "app/Actions/NFL/GeneratePredictionFromHistoricalElo.php",
+  "source_sha256": "57f05a4a04a42590b393b9930a4746d8a87cac006825e176d17d2a634ae2dd90",
+  "before_cases": 3,
+  "genuine_failures": 2,
+  "supported_positives": 1,
+  "assertions": 9,
+  "errors": 0,
+  "skips": 0,
+  "effect": "A real qb-form profile consumes late imported NFLverse QB depth identity with NULL or backdated provider timestamps and changes persisted spread9.9 to11.2, yet records point_in_time_verified=true and availability_status=verified_reconstruction.",
+  "evidence_root": "/private/tmp/ops-nfl-qb-profile-before-plan-4e_tr_75",
+  "evidence_sha256": {
+    "before-junit.xml": "04c28a170476cf55fbfa3b7b12a7f53fb23b479b5e97ed6d4ac7301ab8e1a2dd",
+    "before-raw-trace.jsonl": "1722d09e9bc00a1d01316fa429b8301d248130fba38571b70908e1cfc15a3a6f",
+    "before-receipt.json": "4e72c19aa8cd5574175246967a08cfc84d98d14edf20819f19e4c787b05be954",
+    "before.log": "c8963d836513a17e20add65e0374372729c4a8d617ccfecb7d42d60fb7b79cad"
+  },
+  "qualification": "The numeric consumed-branch/identity prerequisites pass before lineage assertions. Elo-only remains one diagnostic compatibility positive. TrueEPA/depth-injury branches are disabled by named profiles and are not alleged defects. An actual observed-before-kickoff QB positive is required before a provenance repair.",
+  "scope": "Actual public actions in synthetic SQLite, unchanged runtime/source/vendor/assets/XML/env, no provider/production/native operations. Full12 includes original runtime; no repair adopted."
+}

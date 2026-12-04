@@ -1,0 +1,157 @@
+{
+  "status": "ACTIVE_AUTHORIZATION_PHYSICAL_ACK_AND_FINAL_EXPIRY_REPAIR_SCOPED_PASS",
+  "qualified_binding": "/private/tmp/root-cfb-resumed157-PREP/auth-ack-qualified-binding.json",
+  "execution_binding": "/private/tmp/root-cfb-resumed157-PREP/auth-ack-fixed-binding.json",
+  "work": "/private/tmp/root-cfb-auth-ack-fixed-7jr1ctxn/work",
+  "composition": {
+    "private_delta_paths": 122,
+    "new_paths": 79
+  },
+  "actual_origin_difference_paths": [
+    ".github/workflows/tests.yml",
+    "app/Services/CFB/Elo/CfbFinalStartRecoveryAuthorizations.php",
+    "phpunit.mysql.xml",
+    "tests/Integration/SQLite/CfbRecoveryAuthorizationAcknowledgementTest.php",
+    "tests/Integration/SQLite/CfbRecoveryAuthorizationExpiryTest.php"
+  ],
+  "superseded_inherited_equivalence_metadata": {
+    "source_equivalence_origin": "/private/tmp/root-cfb-resumed157-PREP/recovery-integration-ci-ready-binding.json",
+    "only_origin_difference": ".github/workflows/tests.yml"
+  },
+  "before_regressions": {
+    "sqlite": {
+      "tests": 3,
+      "unsuccessful": 2,
+      "assertions": 15
+    },
+    "native": {
+      "tests": 2,
+      "unsuccessful": 1,
+      "assertions": 9
+    },
+    "defects": [
+      "Acknowledged a substituted created_at_utc timestamp.",
+      "Acknowledged a preview expiring during the insert (SQLite callback control)."
+    ],
+    "additional_bound": "Oversized returned payload already refused after fetch; repair moves admission into bounded SQL projection via existing record reader."
+  },
+  "fixed_sqlite": {
+    "tests": 52,
+    "assertions": 382,
+    "scopes": [
+      2,
+      1,
+      47,
+      2
+    ],
+    "reconciliation_sha256": "aa4c724772a6a76ac50f0573fc3cf3c537c1f779cb0428d2895a61d4fded6e5f"
+  },
+  "fixed_native": {
+    "tests": 51,
+    "assertions": 321,
+    "binary_logging_enabled": true,
+    "scope": "Two cross-engine acknowledgment controls plus47 existing recovery/operator contracts and2 real rebuild/metrics/publication flow cases.",
+    "reconciliation_sha256": "7c4664a6ba757fc372b5f2099e04d7cdb518974e0b18dd1c81c9938c24e63131",
+    "owned_groups_actual_ESRCH": true,
+    "credentials_and_datadirs_removed": true
+  },
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-auth-ack-repair-irdmyueg",
+  "manifest_sha256": "82c266f1a88f8c5a3c4506f4f6afccec95a7895000c33f13a77a9aed35966e70",
+  "running_prior_source": {
+    "portable_session": 49281,
+    "portable_current_scope_at_snapshot": 5,
+    "portable_completed_scopes_at_snapshot": [
+      {
+        "plan": 1,
+        "expected": 2122,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "84bd4edc3e01ee33a4c64624d3a1f9ba566cab1daa7b9cbfab12182d88314088",
+        "limits": "1536M",
+        "executed": 2122,
+        "assertions": 20600,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 2,
+        "expected": 2219,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "9ad64b34833b539da278fc46f35bf104970a12421a1a9feb50ab973a92402cdd",
+        "limits": "1536M",
+        "executed": 2219,
+        "assertions": 11702,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 3,
+        "expected": 2154,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "203b9b8bc2b85a5d13d00a7a654b38ff44831fd512ad771aa4606fefe8e4c6fa",
+        "limits": "1536M",
+        "executed": 2154,
+        "assertions": 12350,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 4,
+        "expected": 2439,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "12d5264df5f092f6f219f47568f655faf6aac85a2a600fed98e62a5cce0acda5",
+        "limits": "1536M",
+        "executed": 2439,
+        "assertions": 14856,
+        "unsuccessful": 0
+      }
+    ],
+    "native_session": 28671,
+    "native_current_plan_at_snapshot": 3,
+    "native_completed_scopes_at_snapshot": [
+      {
+        "plan": 14,
+        "expected": 1,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_sha256": "6b3145e06568f3f0fd284871c6194e1a112224db19f90727b73cd0a7503742d1",
+        "executed": 1,
+        "assertions": 4,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 1,
+        "expected": 15,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_sha256": "5fdf0ac7d0a7bde1853b9d55f990db9616228a3348db059d63c3e7245158686f",
+        "executed": 15,
+        "assertions": 858,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 2,
+        "expected": 36,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_sha256": "5b44bf27f4a5e0332f00d78cb6b6021488063d6904f865cae2db1fdfdc95d095",
+        "executed": 36,
+        "assertions": 590,
+        "unsuccessful": 0
+      }
+    ],
+    "limits": "These full runs retain their earlier application source and do not qualify the acknowledgment repair."
+  },
+  "next": [
+    "Continue both prior frozen full runs through their actual handles without mutations/restarts.",
+    "Complete final path review; integrate qualified acknowledgment repair and hosted fixture YAML into the final source.",
+    "Refresh final catalogs/style and exact-source full/native/hosted verification as required; do not substitute prior-source passes.",
+    "Populated upgrade and remaining operational/runtime/recovery/fleet/manual-accessibility/rollout gates."
+  ],
+  "limits": [
+    "Expiry during insertion is directly controlled on SQLite; native proves physical timestamp/payload boundaries and existing lifecycle compatibility.",
+    "The qualified binding corrects inherited YAML-only equivalence metadata without changing either executed source or its execution binding.",
+    "No complete-source, hosted or production acceptance from these scoped contracts.",
+    "Source157 remains last accepted whole checkpoint; no staging or production mutation/deployment."
+  ]
+}

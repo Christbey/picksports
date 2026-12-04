@@ -1,0 +1,43 @@
+{
+  "version": "cfb-coordination-evaluation-v2",
+  "frozen_before_new_result_retrieval": false,
+  "training": "Verified frozen FPI-baseline predictions before October 10, 2026 America/Chicago",
+  "historical_validation": "October 10 through October 14, 2026; previously examined in the bias audit, so descriptive retrospective validation rather than a pristine blind test",
+  "new_result_check": "Completed games October 15 onward, evaluated only after model settings have been frozen; previously discussed Memphis live state is not a fully blinded observation",
+  "selection_objective": "Mean absolute error, separately for home margin and total; no betting profit or sportsbook price objective",
+  "team_model_candidate_weights": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "margin_alternative": "Frozen independent completed-results forecast",
+  "total_alternative": "Equal average of frozen completed-results and opponent-adjusted scoring forecasts",
+  "market_weights": [
+    0,
+    0.05,
+    0.1
+  ],
+  "market_caps": {
+    "maximum_weight": 0.1,
+    "maximum_margin_shift_points": 1,
+    "maximum_total_shift_points": 2,
+    "cannot_reverse_independent_winner": true
+  },
+  "indirect_market_policy": "Remove all football signal rules dependent on market spread, ATS cover rates, or over/under rates before forming the independent forecast; retain opaque assumptions already embedded in external FPI and historical Elo and disclose them",
+  "missing_evidence": "Retain the independent primary forecast without imputing alternative forecasts or substituting market forecasts; compare model candidates on identical complete cases and report full operational fallback coverage separately",
+  "tie_break": "Prefer lower market weight then lower alternative model weight when mean errors tie within 0.01 points",
+  "minimum_selection_samples": {
+    "training": 50,
+    "validation": 40
+  },
+  "promotion": "Require both margin and total mean errors not to worsen versus the same-game published baseline, an improvement in at least one, no worsening absolute mean bias, and sufficient new prospective evidence; do not promote on a handful of games or on a retrospective winner alone Winner accuracy must also not worsen; a lower margin error alone does not justify reversing more winners incorrectly.",
+  "prospective_minimum": {
+    "games": 100,
+    "kickoff_weeks": 4,
+    "purpose": "Monitoring target, not a claim that a historically evaluated forecast is prospectively validated."
+  },
+  "production_policy": "Do not overwrite historical predictions or change bet approval. Activate a new final forecast only if validation evidence supports it.",
+  "revision_note": "The first candidate reduced winner accuracy on the already-examined historical validation. This revision adds a market-cannot-reverse-the-independent-winner invariant. Its historical figures are exploratory rather than blind validation; the three later game results were also read before this revision."
+}

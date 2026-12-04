@@ -1,0 +1,30 @@
+{
+  "utc": "2026-11-27T21:14:48.950377+00:00",
+  "application_id": "app-a27d3482-11f3-4bdf-8824-a509bad594b0",
+  "environments": [
+    {
+      "id": "env-a27d3483-e0d2-445f-9993-e61fffd04683",
+      "name": "production",
+      "branch": "main",
+      "status": "running",
+      "phpMajorVersion": "8.5",
+      "currentDeploymentId": "depl-a3520bf3-045b-49e3-8fac-8bc491150648"
+    }
+  ],
+  "read_only": true,
+  "scope": "Existing application environment availability only; no commands/deployments/instances/settings changed. Names do not establish safe staging or qualifiedLinuxruntime.",
+  "local_runtime_tools": {
+    "docker": null,
+    "podman": null,
+    "colima": null,
+    "lima": null,
+    "limactl": null,
+    "qemu-system-aarch64": null,
+    "uv": null,
+    "python3.12": null
+  },
+  "local_docker_app_present": false,
+  "nonproduction_environment_found": false,
+  "source_receipt_sha256": "5fd0cea0e08dfe78a4e84af81c9fa6beb173fbdbd3ad72ce261fcdc378696051",
+  "limits": "This application list contains production only. Other accounts/projects or external runners were not enumerated. No provisioning/install/production command was attempted. Offline archive inspection and Mac canaries do not establishLinuxABI/import/PHP interoperability."
+}

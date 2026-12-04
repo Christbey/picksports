@@ -1,0 +1,19 @@
+{
+  "accepted": true,
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/nullable115-scoped-source-output-proof-20261128T091410Z-0ba857f58f93.tar.gz",
+  "archive_sha256": "6873f5641e4eb29f8156040758d2b42aa6dd2c9218e4a4d2a4b4cd279c3b5caa",
+  "archive_bytes": 9933580,
+  "members_full_streamed": 878,
+  "payloads": 875,
+  "uncompressed_bytes_read": 36768303,
+  "all_hashes_match": true,
+  "safe_unique_regular0600_members": true,
+  "parent0700": true,
+  "all_current_whitelist_source_evidence_hashes_match": true,
+  "index115_stable": true,
+  "author_receipt_sha256": "c20ab5abe490d16bed8e5efe66ad203b4d7457e6cc46867590ed74e383caebee",
+  "privacy_scope": "Namespace/exclusion plus allbody stream-hash validation; no claim of manual semanticread of875bodies or universal secretscanner. No actual env/dependency/Git/database/privatekey bodies.",
+  "preserved_failed_verifier66c_and_posthoc49fd_separate": true,
+  "no_extraction_application_execution_or_pointer_change": true,
+  "scope": "Producer-shaped savedAPI/mountedcomposable/compiledconsumerSSR nullablepresentation only; no pairedrealPHP lifecycle/productionreachability/browser/SSRserver/fullcurrent release certificate. Whitelist stream/hash/privacy namespace check, not manual semanticread ofeverybody."
+}

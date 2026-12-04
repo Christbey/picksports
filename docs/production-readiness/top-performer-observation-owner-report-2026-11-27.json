@@ -1,0 +1,78 @@
+{
+  "scope": "Private unadopted final-basketball top-performer presentation3; no appserver/provider/math change",
+  "before": "Initial5test4fail1positive stopped at incidental expecteddisplayname; preserved first-name-assertion test/log/receipt. Corrected numeric-focused unchangedsource5tests4genuinefail1positive; separate actualV2displayname companion combined6tests5genuinefail1positive. Whole actual BasketballGameInsights +actual flattenApiV2Stats +real TopPerformersCard compiledSSR, no child stubs.",
+  "after": "Final6new cases pass (table/list missing or explicitnull, partial+known0, allzero/0-0, scheduledhidden, display_name>legacyname>Player#ID). Fourfile scoped11/11Node pass; exact3Prettier/ESLint0; mainvue-tsc--noEmit0. Typecheck precedes test-only null-companion expansion; app2posthashes identical.",
+  "consumer": "ActualV2SportStatResource rawbag omitsnulls; useDetailedGameData fetches stats.players by game, flatten preserves omission and player.display_name; BasketballGameInsights gates FINAL+nonempty and passesrawperformers into actualcard. Synthetic source-shaped payload not actualbackendHTTP/browser claim.",
+  "repair": "Optionalnullable TopPerformer rawcount fields; finite number display preservesreal0, unavailable per missingPTS/REB/AST/FGfield; no count normalization, rate/math/sort/model adjustment. API display_name precedes legacyname thenexistingtruthyPlayerIDfallback, no ID policychange.",
+  "evidence": {
+    "combined-before-receipt.json": "b4245fc555a1b961c53b275e625731a6037f8b9505af607d94eaba42e2499004",
+    "final-lint-receipt.json": "d03995071fbd7723836ab07cd27c2b808591e9f0ff4be1750187f01e527dae7a",
+    "final-six.log": "ffc35ffdf328b00fbea28e84b8369406304e233a113cc42a2f1aed9fd2414ed1",
+    "combined-before.log": "09e7907af15476a074abc04bca2ce750bc8b3033a398a4db1df63d0ba6d6f829",
+    "run.py": "eca24fd3ed70660036a4d63349992555d00795d2730a50496c2e2382475f9884",
+    "first-name-assertion-test.mjs": "c1e4f504d7e8adde6a63ffb5ad97693e77aa4be050987257c9b0b3f02f4e104f",
+    "scoped-node-receipt.json": "1421810ff6176eda3e78a39f5f85d2acdcda70598c6162fee6507cb53ce06ecb",
+    "final-quality.log": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+    "final-six-receipt.json": "e57bb7b46c066dae8ffc1fcee3998e7f9790ebe13575584b664243ecd293373d",
+    "typecheck-receipt.json": "614cd9eb889a49febdfa05565363ad293c25665e29e4d357f9e9c716ad7a9257",
+    "format.log": "801e35c38cb54ff3f4f6d54f0f3968c1c315f647bb3829f06fa7317d6a087ffb",
+    "lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "capture.json": "df7c5aab53701f28a3f35fee224ac92ed4aa2fd3d7652d093ac98359ea683438",
+    "scoped-node.log": "b547d68b7050e37cda6abc42e329d3b26a0495143f05d0eb76b02dcd5373abab",
+    "after-receipt.json": "9dd55eb19822d4cb19b4a6a5933c4753d629783ffce44b5145f91fa52b9b91f5",
+    "before-receipt.json": "ea0e4691b84ccbfeeb0cc4873150802dff5e79d4f470954b78ab18e048ce6a8d",
+    "final-scoped-node.log": "b5d0cc6803efef34babec3939fa203c6db4133ee38e951ea0471c1eb67b29ecb",
+    "numeric-corrected-before-test.mjs": "2ee52753be8cfd7882f56682f710c6c6c7a1d16627df7fd2f489748d6720352a",
+    "lint-receipt.json": "84caadf0d8912ba3a17fc72df0634d1d6922362fd25001bb829cae32e5056f22",
+    "corrected-before.log": "a27ae3cdaba26971b1050912a5cbdc01f2c45091ccc040d556694ab5ad010d42",
+    "final-quality-receipt.json": "26c3027e6b8647045ca9a6a14ea5a999cf9be91f89355b3086274fb05c7ea66d",
+    "before.log": "6489e41997636bc24523ca3f685907a1ff19d38fb37d32f1ddf6d2a63b4a39cf",
+    "first-name-assertion-before-receipt.json": "ea0e4691b84ccbfeeb0cc4873150802dff5e79d4f470954b78ab18e048ce6a8d",
+    "final-scoped-node-receipt.json": "ca3af7757452db185a4a641c6993a2b70e0a3685cc0a9bfd00ce7e22b8902293",
+    "final-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "after.log": "46a2e6301609c44de87688bc647950408af73e0b923528c13b4964cc8a06b307",
+    "corrected-before-receipt.json": "9faf36cdf28a8a105b7a22ea06ccf2b72212047ced8efcf9aaa15abb30f2807c",
+    "first-name-assertion-before.log": "6489e41997636bc24523ca3f685907a1ff19d38fb37d32f1ddf6d2a63b4a39cf",
+    "test-before-temp-cache-change.mjs": "d8530a0d37b3e102169f1d11a45e840e932bc37bd980e6f0c841b2dd445657f7"
+  },
+  "limits": [
+    "Whole639Node/globalquality/clientSSR now passed on capturedacceptedbase+exactUI3; no adoption yet. Old633assets excludeUI until strictnewassetadoption.",
+    "Existing private lockedNode dependencies copied, no install/network; no exhaustive dependency-tree before/after invariant claimed for this smallproof.",
+    "No browser/SSRserver/backendAPI/provider/production/testmodel inference acceptance.",
+    "Contradictory known rawcounts are stillrawdisplay, no invented percentage/normalization."
+  ],
+  "changes": [
+    {
+      "path": "resources/js/components/game-page/TopPerformersCard.vue",
+      "source": "/private/tmp/top-performer-null-wgk7ohsc/overlay/source/resources/js/components/game-page/TopPerformersCard.vue",
+      "sha256": "a504ed5e9f08eb8594fc9dff5759c5fa1087d93a6a85a440675e85370e03affb",
+      "expected_preimage_sha256": "33e9bbe8dbf483dd5a426486347a4f4bb9db3e9ae64a969034f67a45a53213fd"
+    },
+    {
+      "path": "resources/js/types/sports.ts",
+      "source": "/private/tmp/top-performer-null-wgk7ohsc/overlay/source/resources/js/types/sports.ts",
+      "sha256": "015db4a626421a445a3e6b28727890794baeb6b39f443617df05f2a4e982297f",
+      "expected_preimage_sha256": "c5b16813d2199cb6666d0d55489d6c0fd6dd4422396c3c2b5957ff39f97b7360"
+    },
+    {
+      "path": "tests/frontend/topPerformerObservation.test.mjs",
+      "source": "/private/tmp/top-performer-null-wgk7ohsc/overlay/source/tests/frontend/topPerformerObservation.test.mjs",
+      "sha256": "ee2ab258b507d693888a61d8969f5f136a7b3d7d6682e9e1c2a192236cbf8a08",
+      "expected_preimage_sha256": null
+    }
+  ],
+  "final_test_cache": "Owned mkdtemp(tmpdir) per suite and afterclose finallyrm onlyowneddir, actual full639 and6new passed; oldpersistentcache sealedtest/logs preserved prior-before-temp-cache. No application code changed in this amendment.",
+  "full_frontend_proof": {
+    "root": "/private/tmp/frontend-top-performer-accepted-z160rkme",
+    "capture_sha256": "8b74116fcaaef3d5d4e9ddcb7cdefd16882b951c693ff419bb5ed0bf4e5b0242",
+    "proof_sha256": "c455237eb4791a270fb2720f474f10447edb7754ec625c0f0a4c850906f18ce5",
+    "node_catalog_sha256": "02b9f9b7742f1f9a9bd6e8116029286be69b12298e3757ac698c5912a00750c8",
+    "generated_token_proof_sha256": "a3cdcb74ae5eac1058ea639fd48367b8c254dfaef92674c04602f245dc5104e9",
+    "asset_manifest_sha256": "93d13c5d433827c1c771c2aa1ad67a84d4b77c9609ad3736a4d6e6ecfb2b5c45",
+    "results": "ALL639/639, prior633TAPtitles+existingtestsourceexact+new6; globalquality0; client+SSRstaticbuild0. Node/globalquality prebuildgeneratedcomments, scanner2files1918tokens equal;34@see linecomments only.",
+    "assets": "380outputs206client174SSR;200unchanged177added177deleted3updated,2generatedsource records; no adoption.",
+    "invariants": "source capture6680/vendor15859/Node25491/assets380 beforecopyafter exact;vendor/envunchanged;25490Nodeentries unchanged,only.vite/deps/_metadata.json modified; no new entries.",
+    "limits": "No SSRruntime/browser/backend/provider/model/science/fullPHP or latestlaterPHPepoch claim."
+  }
+}

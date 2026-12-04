@@ -1,0 +1,320 @@
+{
+  "advanced2026": {
+    "count": 138,
+    "sample": [
+      {
+        "season": 2026,
+        "team": "Air Force",
+        "conference": "Mountain West",
+        "offense": {
+          "plays": 124,
+          "drives": 17,
+          "ppa": 0.2890507568164416,
+          "totalPPA": 35.842293845238764,
+          "successRate": 0.5080645161290323,
+          "explosiveness": 0.9902060526165077,
+          "powerSuccess": 1,
+          "stuffRate": 0.0707070707070707,
+          "lineYards": 3.867676767676768,
+          "lineYardsTotal": 383,
+          "secondLevelYards": 1.202020202020202,
+          "secondLevelYardsTotal": 119,
+          "openFieldYards": 0.41414141414141414,
+          "openFieldYardsTotal": 41,
+          "totalOpportunies": 12,
+          "pointsPerOpportunity": 5.166666666666667,
+          "fieldPosition": {
+            "averageStart": 74.1,
+            "averagePredictedPoints": 1.003
+          },
+          "havoc": {
+            "total": 0.054,
+            "frontSeven": 0.014,
+            "db": 0.041
+          },
+          "standardDowns": {
+            "rate": 0.7419354838709677,
+            "ppa": 0.3253655554953521,
+            "successRate": 0.5978260869565217,
+            "explosiveness": 0.858103454199276
+          },
+          "passingDowns": {
+            "rate": 0.25806451612903225,
+            "ppa": 0.18464571061457394,
+            "successRate": 0.25,
+            "explosiveness": 1.8984114167349755
+          },
+          "rushingPlays": {
+            "rate": 0.7983870967741935,
+            "ppa": 0.30049174106624593,
+            "totalPPA": 29.748682365558345,
+            "successRate": 0.5252525252525253,
+            "explosiveness": 0.8438330519498809
+          },
+          "passingPlays": {
+            "rate": 0.1774193548387097,
+            "ppa": 0.3635011228749519,
+            "totalPPA": 7.997024703248942,
+            "successRate": 0.45454545454545453,
+            "explosiveness": 1.8935249948365764
+          }
+        },
+        "defense": {
+          "plays": 98,
+          "drives": 19,
+          "ppa": -0.05251654909875363,
+          "totalPPA": -5.146621811677856,
+          "successRate": 0.32653061224489793,
+          "explosiveness": 1.5480100953132423,
+          "powerSuccess": 0.8,
+          "stuffRate": 0.2,
+          "lineYards": 2.618181818181818,
+          "lineYardsTotal": 144,
+          "secondLevelYards": 0.8545454545454545,
+          "secondLevelYardsTotal": 47,
+          "openFieldYards": 0.6545454545454545,
+          "openFieldYardsTotal": 0,
+          "totalOpportunies": 6,
+          "pointsPerOpportunity": 4,
+          "fieldPosition": {
+            "averageStart": 68.7,
+            "averagePredictedPoints": -1.442
+          },
+          "havoc": {
+            "total": 0.142,
+            "frontSeven": 0.047,
+            "db": 0.094
+          },
+          "standardDowns": {
+            "rate": 0.6632653061224489,
+            "ppa": -0.16180542255174082,
+            "successRate": 0.36923076923076925,
+            "explosiveness": 1.2512910164641753
+          },
+          "passingDowns": {
+            "rate": 0.336734693877551,
+            "ppa": 0.16274941376319085,
+            "totalPPA": 0.03933136431493737,
+            "successRate": 0.24242424242424243,
+            "explosiveness": 2.438167331860444
+          },
+          "rushingPlays": {
+            "rate": 0.5612244897959183,
+            "ppa": -0.011068643902856638,
+            "totalPPA": -0.6087754146571152,
+            "successRate": 0.32727272727272727,
+            "explosiveness": 1.1259334501829694
+          },
+          "passingPlays": {
+            "rate": 0.3979591836734694,
+            "ppa": 0.00100849652089583,
+            "totalPPA": 0.03933136431493737,
+            "successRate": 0.358974358974359,
+            "explosiveness": 2.0906800676235937
+          }
+        }
+      },
+      {
+        "season": 2026,
+        "team": "Akron",
+        "conference": "Mid-American",
+        "offense": {
+          "plays": 157,
+          "drives": 30,
+          "ppa": 0.008140906916919996,
+          "totalPPA": 1.2781223859564395,
+          "successRate": 0.4267515923566879,
+          "explosiveness": 0.9968230889311331,
+          "powerSuccess": 0.6666666666666666,
+          "stuffRate": 0.1746031746031746,
+          "lineYards": 3.4015873015873015,
+          "lineYardsTotal": 214,
+          "secondLevelYards": 1.6031746031746033,
+          "secondLevelYardsTotal": 101,
+          "openFieldYards": 1.0634920634920635,
+          "openFieldYardsTotal": 67,
+          "totalOpportunies": 14,
+          "pointsPerOpportunity": 4.928571428571429,
+          "fieldPosition": {
+            "averageStart": 73.4,
+            "averagePredictedPoints": 1.149
+          },
+          "havoc": {
+            "total": 0.202,
+            "frontSeven": 0.141,
+            "db": 0.061
+          },
+          "standardDowns": {
+            "rate": 0.6751592356687898,
+            "ppa": -0.08893142599915942,
+            "successRate": 0.4811320754716981,
+            "explosiveness": 0.8656192803032446
+          },
+          "passingDowns": {
+            "rate": 0.3248407643312102,
+            "ppa": 0.20989908905622232,
+            "successRate": 0.3137254901960784,
+            "explosiveness": 1.4150352289325279
+          },
+          "rushingPlays": {
+            "rate": 0.4012738853503185,
+            "ppa": 0.0018765356973465958,
+            "totalPPA": 0.11822174893283553,
+            "successRate": 0.5079365079365079,
+            "explosiveness": 0.6924363756695932
+          },
+          "passingPlays": {
+            "rate": 0.5668789808917197,
+            "ppa": 0.062568734539013,
+            "totalPPA": 5.568617373972157,
+            "successRate": 0.39325842696629215,
+            "explosiveness": 1.2751195124845411
+          }
+        },
+        "defense": {
+          "plays": 148,
+          "drives": 30,
+          "ppa": 0.16628142837339277,
+          "totalPPA": 24.60965139926213,
+          "successRate": 0.39864864864864863,
+          "explosiveness": 1.4230494554385584,
+          "powerSuccess": 0.6923076923076923,
+          "stuffRate": 0.2631578947368421,
+          "lineYards": 2.2157894736842105,
+          "lineYardsTotal": 126,
+          "secondLevelYards": 0.7192982456140351,
+          "secondLevelYardsTotal": 41,
+          "openFieldYards": 1.1754385964912282,
+          "openFieldYardsTotal": 0,
+          "totalOpportunies": 16,
+          "pointsPerOpportunity": 4.1875,
+          "fieldPosition": {
+            "averageStart": 67.8,
+            "averagePredictedPoints": -1.542
+          },
+          "havoc": {
+            "total": 0.179,
+            "frontSeven": 0.101,
+            "db": 0.078
+          },
+          "standardDowns": {
+            "rate": 0.6418918918918919,
+            "ppa": -0.031356766064850515,
+            "successRate": 0.4421052631578947,
+            "explosiveness": 1.0952263251325458
+          },
+          "passingDowns": {
+            "rate": 0.3581081081081081,
+            "ppa": 0.5205385693476025,
+            "totalPPA": 41.48879046959137,
+            "successRate": 0.32075471698113206,
+            "explosiveness": 2.232965424429884
+          },
+          "rushingPlays": {
+            "rate": 0.38513513513513514,
+            "ppa": -0.16734727216753886,
+            "totalPPA": -9.538794513549716,
+            "successRate": 0.38596491228070173,
+            "explosiveness": 0.6791411443355154
+          },
+          "passingPlays": {
+            "rate": 0.5878378378378378,
+            "ppa": 0.4768826490757629,
+            "totalPPA": 41.48879046959137,
+            "successRate": 0.40229885057471265,
+            "explosiveness": 1.9374762302696382
+          }
+        }
+      }
+    ]
+  },
+  "wepa2025": {
+    "count": 136,
+    "sample": [
+      {
+        "year": 2025,
+        "teamId": 2534,
+        "team": "Sam Houston",
+        "conference": "CUSA",
+        "epa": {
+          "total": -0.07340546859764524,
+          "passing": -0.07515499928253011,
+          "rushing": 0.03593227108497947
+        },
+        "epaAllowed": {
+          "total": 0.19425027505014225,
+          "passing": 0.30595565690958065,
+          "rushing": 0.10753689218373624
+        },
+        "successRate": {
+          "total": 0.3591796641833161,
+          "standardDowns": 0.44573545748387083,
+          "passingDowns": 0.25250096787553244
+        },
+        "successRateAllowed": {
+          "total": 0.48723330201504267,
+          "standardDowns": 0.5321309238835227,
+          "passingDowns": 0.3190559281986245
+        },
+        "rushing": {
+          "lineYards": 2.6681876484809175,
+          "secondLevelYards": 1.0619819289340586,
+          "openFieldYards": 1.5512084780757305,
+          "highlightYards": 2.285524582389548
+        },
+        "rushingAllowed": {
+          "lineYards": 2.971976848952905,
+          "secondLevelYards": 1.2367810720085397,
+          "openFieldYards": 1.5201939700981186,
+          "highlightYards": 2.33469268471321
+        },
+        "explosiveness": 0.9796321912439772,
+        "explosivenessAllowed": 0.9542862962454878
+      },
+      {
+        "year": 2025,
+        "teamId": 48,
+        "team": "Delaware",
+        "conference": "CUSA",
+        "epa": {
+          "total": 0.08406089916028528,
+          "passing": 0.1681575897203894,
+          "rushing": 0.005982237162151641
+        },
+        "epaAllowed": {
+          "total": 0.19915117253196596,
+          "passing": 0.2948056671545334,
+          "rushing": 0.10187540096374523
+        },
+        "successRate": {
+          "total": 0.40525421915311943,
+          "standardDowns": 0.4730320318712235,
+          "passingDowns": 0.29200274192115283
+        },
+        "successRateAllowed": {
+          "total": 0.440247509233019,
+          "standardDowns": 0.4687724471613881,
+          "passingDowns": 0.3269340877619999
+        },
+        "rushing": {
+          "lineYards": 2.7510211452568765,
+          "secondLevelYards": 0.9323941549686243,
+          "openFieldYards": 1.2771504263063562,
+          "highlightYards": 1.9348129450484488
+        },
+        "rushingAllowed": {
+          "lineYards": 2.8878935917425537,
+          "secondLevelYards": 1.0197622033284175,
+          "openFieldYards": 1.4759352586985184,
+          "highlightYards": 2.1783410416969886
+        },
+        "explosiveness": 0.9720569751755991,
+        "explosivenessAllowed": 1.0290678433987879
+      }
+    ]
+  },
+  "wepa2026": {
+    "count": 0,
+    "sample": []
+  }
+}

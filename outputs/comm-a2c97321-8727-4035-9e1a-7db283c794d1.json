@@ -1,0 +1,5 @@
+{
+  "status": "command.success",
+  "output": "[{\"semantic_version\":\"1.0.0\",\"games\":73,\"first_kickoff\":\"2026-09-04 20:00:00\",\"last_kickoff\":\"2026-09-07 18:30:00\"},{\"semantic_version\":\"1.0.1\",\"games\":72,\"first_kickoff\":\"2026-09-05 11:00:00\",\"last_kickoff\":\"2026-09-07 18:30:00\"},{\"semantic_version\":\"1.1.0\",\"games\":193,\"first_kickoff\":\"2026-09-05 11:00:00\",\"last_kickoff\":\"2026-09-19 15:00:00\"},{\"semantic_version\":\"1.3.0\",\"games\":32,\"first_kickoff\":\"2026-09-18 21:30:00\",\"last_kickoff\":\"2026-09-19 15:00:00\"},{\"semantic_version\":\"1.4.0\",\"games\":19,\"first_kickoff\":\"2026-09-19 11:45:00\",\"last_kickoff\":\"2026-09-19 15:00:00\"},{\"semantic_version\":\"1.4.1\",\"games\":19,\"first_kickoff\":\"2026-09-19 11:45:00\",\"last_kickoff\":\"2026-09-19 15:00:00\"},{\"semantic_version\":\"1.5.1\",\"games\":15,\"first_kickoff\":\"2026-09-19 14:00:00\",\"last_kickoff\":\"2026-09-19 15:00:00\"}]\n",
+  "exitCode": 0
+}

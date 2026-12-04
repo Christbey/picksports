@@ -1,0 +1,27 @@
+{
+  "timezone": "America/Chicago",
+  "training_events": [
+    {
+      "expression": "40 6 * * 1",
+      "command": "php artisan ops:dispatch-scheduled 'sports:train-weekly-model-challenger mlb' --name='MLB: Weekly Model Challenger Training'",
+      "description": "MLB: Weekly Model Challenger Training",
+      "next_due_date": "2026-12-07 06:40:00 -06:00",
+      "next_due_date_human": "5 days from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    },
+    {
+      "expression": "40 12 * * 2",
+      "command": "php artisan ops:dispatch-scheduled 'sports:train-weekly-model-challenger nfl' --name='NFL: Weekly Model Challenger Training'",
+      "description": "NFL: Weekly Model Challenger Training",
+      "next_due_date": "2026-12-08 12:40:00 -06:00",
+      "next_due_date_human": "6 days from now",
+      "timezone": "America/Chicago",
+      "has_mutex": false,
+      "repeat_seconds": null,
+      "environments": []
+    }
+  ]
+}

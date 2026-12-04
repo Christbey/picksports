@@ -1,0 +1,20 @@
+path,sha256,total_lines,review_depth,reviewed_lines,proof_scope
+app/Console/Commands/CFB/ImportFpiRatingsCommand.php,a33afb054a28dfe1f47f95b812ab6d699f1ca8637762d935e4977055fd135706,453,full-file,453,private v5 module only; no production certification
+app/Console/Commands/CFB/ActivateFpiSeasonRefreshCommand.php,cc1313966108973b76b403896df01f91df545e0853a70697bf754693d076e102,61,full-file,61,private v5 module only; no production certification
+app/Services/CollegeFootballData/CollegeFootballDataService.php,effba8558152b177721a189c9b8cae81200dbebd19b4f12cbf41b1197cbf5009,411,full-file,411,private v5 module only; no production certification
+app/Services/CollegeFootballData/Fpi/BoundedFpiSink.php,ef4eb53b1a959bde5c181d7f0c76d53eb10cc3fd581d0f0a20955e9c32f2c404,30,full-file,30,private v5 module only; no production certification
+app/Services/CollegeFootballData/Fpi/FpiSourceCache.php,7f3a1e6d059c8a8083609ccfd3bc1c68a75c0f9ea16d8bd8036172f7ba815585,104,full-file,104,private v5 module only; no production certification
+app/Services/CollegeFootballData/Fpi/FpiSeasonCoordinator.php,b3f776be4c21e102e8b461258fab9a8b6f8df1a343e6827707428a6b836b5ef7,504,full-file,504,private v5 module only; no production certification
+app/Services/CollegeFootballData/Fpi/FpiSourceInventory.php,1bb5cc09fa2c03c537b21f88ebf04ac7a6da317145fd3c6a1ce20dccf2c7349e,190,full-file,190,private v5 module only; no production certification
+app/Services/CollegeFootballData/Fpi/FpiAcquisition.php,4114edf777ad72e4507c9c96db1f53acd9a267f5d72d214e93789e3ecff6f070,9,full-file,9,private v5 module only; no production certification
+database/migrations/2026_11_27_230000_create_cfbd_fpi_season_refresh_fencing.php,bcee0b47ea2ce2e4cd53c190a51931c85990e92cc3b556139553ea054cb270fb,66,full-file,66,private v5 module only; no production certification
+tests/Integration/SQLite/CFB/FpiBatchPersistenceBoundaryTest.php,cb1991fbaf19c8ea9e9dd841f87ab17aa81cd516ae4fe7c9d7348c887e3298fe,410,full-file,410,private v5 module only; no production certification
+tests/Integration/SQLite/CFB/ImportFpiAtomicAdmissionTest.php,a5dc3067d45b86308ae737e336d1611ca60f13b8e12815bc86ded76c896819be,71,full-file,71,private v5 module only; no production certification
+tests/Integration/SQLite/CFB/FpiSeasonAcquisitionBoundaryTest.php,a75665a6663d603ea82957bdc9462738d8e85ca95320b25d647b4072d6c1c92c,230,full-file,230,private v5 module only; no production certification
+tests/Integration/SQLite/CFB/FpiStorageDomainTest.php,70b145bf1f66657861d1883eecd5ecaf17ea7f1411ed1dc7c364024f38fa74e1,42,full-file,42,private v5 module only; no production certification
+tests/Integration/SQLite/CFB/ImportFpiRequiredDataTest.php,35c1d466f5e7022d82ce20f9930d7e06ba6db14703ba1700c2c1ee2ede0b28ab,91,full-file,91,private v5 module only; no production certification
+tests/Integration/SQLite/CFB/FpiSourceInventoryBudgetTest.php,cf4f657406644ddcd79c9bb3aa0939225bd399851e1f7272a303773550ad9645,76,full-file,76,private v5 module only; no production certification
+tests/Unit/CollegeFootballData/FpiResponseBudgetTest.php,ca0bcdb35ffc4c986f0fb317fe84df08d8dbcd5ae38253db01f2e424634344a5,87,full-file,87,private v5 module only; no production certification
+tests/Support/FpiSeasonFixture.php,39499f2a6e675e915ee7af8370d2c5bbff16d9d35525ec8cb4fa619627709235,15,full-file,15,private v5 module only; no production certification
+tests/Integration/MySql/FpiSeasonAcquisitionConcurrencyTest.php,8a9b8154799a4babdf4e1ffad34328aa4e4d287335400abc9bc32e10924ca2eb,231,full-file,231,private v5 module only; no production certification
+docs/production-readiness/fpi-atomic-batch-2026-11-26.md,b4252e0eb74e7031dfd4161aef1e90c713b64cd64b0194bf6d3381a16aa2fb8f,39,reviewed append; historical body retained,27,private v5 module only; no production certification

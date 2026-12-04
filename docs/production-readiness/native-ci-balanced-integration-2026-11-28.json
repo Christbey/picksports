@@ -1,0 +1,17 @@
+{
+  "status": "SCOPED_PRIVATE126_NATIVE_CI_PARTITION_SOURCE_INTEGRATION_HOSTED_REPLAY_PENDING",
+  "source_path": ".github/workflows/tests.yml",
+  "pre_sha256": "2b2460c5df0289dda8d0845e35302e2c309921902d01f3e5244aa2b3e75d07a1",
+  "post_sha256": "1b0da3b621702e7eb18b4cb73cfc02708685d06e7980aeef850a63fbf588a4cd",
+  "packet_sha256": "706300f607548cde327220e0b677cce86d86fbc743c4a5dec2713b49e25918bf",
+  "Root_source_review_sha256": "cc839d1fd01a57286d11e0a600f72e3a5e110dba730832fb2e14b44cef152f03",
+  "scope": "Only nativeMySQL CI jobpartition/discovery/genericstrictgate successor; standalone and7lanePHP/ARM allotherjobs preserved. Twelve service jobs30min/maxparallel4 plus schema1globalcredit/13plan nativeaggregate; no test/assertion/skip weakening or timeoutincrease. Actual1777 unique disjoint fullunion metadata fromBackend; repeated safetycontracts globallycreditedonce.",
+  "failures_preserved": "First hostedPHP4/native30minute timeouts remain failed; no assertionfailure invented and no newhostedbodypass transfer. Body-free discovery is not execution qualification.",
+  "source_count": 5139,
+  "coverage_counts": {
+    "complete_or_complete_delta": 5104,
+    "typed_nonmanual": 35,
+    "new_unique_paths": 0
+  },
+  "historical_epochs": "Full15 frozen121/10344/66675; Python273 andbrowser62 localqualifications remainexactseparate. SDKcore124/date125 kept."
+}

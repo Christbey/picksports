@@ -1,0 +1,25 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T14:11:56.726635+00:00",
+  "manifest": "/private/tmp/frontend-followups-2026-11-27/passkey-overlay/manifest.json",
+  "manifest_sha256": "fbf57ffa415d7b40ad5eb860824a29716060f9239c217978c39afa583899fd13",
+  "peer": "/private/tmp/ops-passkey-owner-source-evidence-peer-2026-11-27.json",
+  "peer_sha256": "76eb7139abf8de43888153ca0db69f717a62e864cd3faf05fbdbdc8dd2d15e15",
+  "changes": [
+    {
+      "path": "app/Http/Controllers/Auth/PasskeyController.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/work/app/Http/Controllers/Auth/PasskeyController.php",
+      "expected_preimage_sha256": "87ffc855f0917f265bed0c489e4987edad95213ea594b17bca2e6e8eca5bda50",
+      "sha256": "beebdbc0be6de1834bcbf4943dc219f5b5b684fb56797009bf1ab636cb51b95c"
+    },
+    {
+      "path": "tests/Feature/Auth/PasskeyRegistrationOwnershipTest.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/work/tests/Feature/Auth/PasskeyRegistrationOwnershipTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "bbfe694f169149c81aa7a51bfaea536c85f7a12d95d8e03433ccad69a50c697d"
+    }
+  ],
+  "full_four_excludes_these_changes": true,
+  "shared_application_changed": false,
+  "production_changed": false
+}

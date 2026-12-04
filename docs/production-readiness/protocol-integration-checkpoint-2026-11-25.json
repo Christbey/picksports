@@ -1,0 +1,20 @@
+{
+  "recorded_at_utc": "2026-11-26T03:39:44.673568+00:00",
+  "classification": "stable_runtime_checkpoint_with_one_obsolete_contract_assertion",
+  "outcome": {
+    "passed": 5521,
+    "failed": 1,
+    "skipped": 2,
+    "assertions": 42846,
+    "duration_seconds": 392.35,
+    "exit_code": 1
+  },
+  "failure": "Customer V1 retirement test assumed all api/* routes were customer APIv2, excluding intentionally separate private worker v1 protocol.",
+  "fix": "Test-only strict exact six-route worker protocol/middleware contract; customer-v1 absence and retired commands unchanged.",
+  "targeted_result": "13 passed /236 assertions;2.21seconds;exit0",
+  "full_rerun": "/tmp/picksports-integrity-protocol-full-php.log",
+  "source_manifest": "source-freeze-integrity-2026-11-25.json",
+  "source_runtime_changes_during_run": [],
+  "nonruntime_drift": "nonruntime-analysis-drift-2026-11-25.json",
+  "log_sha256": "9d450145d843f345bf68a2a7e917662b6152d47268dc964c8790e369d2c58add"
+}

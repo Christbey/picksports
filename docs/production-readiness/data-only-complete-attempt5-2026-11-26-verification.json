@@ -1,0 +1,28 @@
+{
+  "started_at_utc": "2026-11-26T20:10:27.884567+00:00",
+  "scope": "Private complete MLB numeric tabular and period prototypes plus bounded inventory; synthetic parity and negative controls only",
+  "source_files": 33,
+  "manifest_sha256": "4dce8b8fb937f5b990e226cd840819f7149136286f06b3730dff4a57a07ea16b",
+  "environment_allowlist_names": [
+    "HOME",
+    "LANG",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONNOUSERSITE",
+    "PYTHONPATH",
+    "PYTHONUTF8",
+    "TMPDIR",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "production_accessed": false,
+  "exit_code": 1,
+  "seconds": 15.53,
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T20:10:43.416716+00:00",
+  "log_sha256": "9a2bd3df3ce762da5a4b61303d59349c7422dc59dc71932381d05823deade7ef",
+  "terminal_summary": "hema.from_artifact(root / \"feature_schema.json\", expected_sha256=schema_descriptor[\"sha256\"], expected_bytes=schema_descriptor[\"bytes\"])\n        if manifest.get(\"feature_schema_version\") != schema.version:\n>           raise ValueError(\"Feature schema version does not match the run manifest\")\nE           ValueError: Feature schema version does not match the run manifest\n\nsrc/picksports_mlb_ml/inference.py:48: ValueError\n\nDuring handling of the above exception, another exception occurred:\n\nsynthetic_csv = PosixPath('/private/tmp/picksports-data-only-working-d2wn_e4p/pytest-temp/test_feature_schema_must_match0/mlb.csv')\nschema_path = PosixPath('/private/tmp/picksports-data-only-working-d2wn_e4p/pytest-temp/test_feature_schema_must_match0/feature_schema.yaml')\ntmp_path = PosixPath('/private/tmp/picksports-data-only-working-d2wn_e4p/pytest-temp/test_feature_schema_must_match0')\n\n    def test_feature_schema_must_match_manifest_semantic_hash(\n        synthetic_csv: Path,\n        schema_path: Path,\n        tmp_path: Path,\n    ) -> None:\n        result = train(\n            input_path=synthetic_csv,\n            schema_path=schema_path,\n            output_dir=tmp_path / \"artifacts\",\n            run_id=\"schema-tamper-run\",\n        )\n        run_dir = Path(result[\"run_dir\"])\n        schema_file = run_dir / \"feature_schema.json\"\n        schema_file.write_text(\n            schema_file.read_text(encoding=\"utf-8\").replace(\n                \"mlb-pregame-ml-v1\", \"mlb-pregame-ml-v1-tampered\", 1\n            ),\n            encoding=\"utf-8\",\n        )\n        manifest_file = run_dir / \"manifest.json\"\n        manifest = json.loads(manifest_file.read_text(encoding=\"utf-8\"))\n        manifest[\"artifacts\"][\"feature_schema.json\"] = {\n            \"sha256\": hashlib.sha256(schema_file.read_bytes()).hexdigest(),\n            \"bytes\": schema_file.stat().st_size,\n        }\n        manifest_file.write_text(\n            json.dumps(manifest, indent=2, sort_keys=True) + \"\\n\",\n            encoding=\"utf-8\",\n        )\n    \n>       with pytest.raises(ValueError, match=\"schema hash\"):\nE       AssertionError: Regex pattern did not match.\nE        Regex: 'schema hash'\nE        Input: 'Feature schema version does not match the run manifest'\n\ntests/test_training_and_inference.py:149: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_training_and_inference.py::test_feature_schema_must_match_manifest_semantic_hash\n1 failed, 89 passed in 14.96s\n"
+}

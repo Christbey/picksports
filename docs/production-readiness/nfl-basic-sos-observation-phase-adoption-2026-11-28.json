@@ -1,0 +1,29 @@
+{
+  "status": "fixed_private_pending_full_release",
+  "scope": "NFL basic SOS admits only observed complete opponent results in the requested phase.",
+  "manifest": "/private/tmp/ops-nfl-basic-sos-plan-9hq9qg47/final-overlay/manifest.json",
+  "manifest_sha256": "c16adb10ab8f27ed7f6e74aecaeba1b6bbf97f4f873da656c601d03f9dc5bacb",
+  "source_peer": "/private/tmp/backend-nfl-basic-sos-portable-source-peer-20261128.json",
+  "source_peer_sha256": "fd0e54879e54cbbbd681323a4564b25acc870248238e897ff88daa872993271f",
+  "before": "Actual9:4genuinefailures5positives51assertions.",
+  "after": "Same9pass63assertions; final36/185 including existing metric tests,2Pint. SQLite public action only.",
+  "limits": "No native/concurrent-source/allocation/production/calibration/approval certificate. Full12 excludes this later repair; existing zero/tie/formula policies preserved.",
+  "files": [
+    {
+      "path": "app/Actions/NFL/CalculateTeamMetrics.php",
+      "source": "/private/tmp/ops-nfl-basic-sos-plan-9hq9qg47/final-overlay/source/app/Actions/NFL/CalculateTeamMetrics.php",
+      "preimage_sha256": "afaf0a9b428167546c262024bd56db6767a828dd18e8192e0face1bf90133c2a",
+      "postimage_sha256": "91c2b74330b49a33911795fbb2d8e8dbfe8254a18993847259976f8c614edd95"
+    },
+    {
+      "path": "tests/Feature/NFL/BasicStrengthOfScheduleObservationTest.php",
+      "source": "/private/tmp/ops-nfl-basic-sos-plan-9hq9qg47/final-overlay/source/tests/Feature/NFL/BasicStrengthOfScheduleObservationTest.php",
+      "preimage_sha256": null,
+      "postimage_sha256": "61255f2b36b9a4fd02f136e6f6d4c98138712064cb858f8dc3d4f3389cc433d9"
+    }
+  ],
+  "prior_index_count": 103,
+  "new_index_count": 104,
+  "prior_index_sha256": "ded19eacdee76dd9efb1e2eadce9fee713c009f948473386526788bff117d2f2",
+  "guide_sha256": "52889d0001c07938623ecbac1d49457290e2f2371d08054a82cdc9346521545d"
+}

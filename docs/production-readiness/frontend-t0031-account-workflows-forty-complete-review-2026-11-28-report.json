@@ -1,0 +1,24 @@
+{
+  "scope": "40 complete current files / 4226 lines; source-only",
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "selection": "T0031 inventory-only, exact selection hashes still current after full reads",
+  "counts": {
+    "tests": 26,
+    "billing_services": 14
+  },
+  "coverage_sha256": "f01148c3c645863cb64b67ad15cf454dcdbcd2d3f752cae0f77fab3cd8a018ba",
+  "execution": "No PHP/application/database/browser/provider/test execution. No runtime mutation. Passing assertions read are not fresh passing results.",
+  "findings": [
+    "Player route metadata conflict lacks current endpoint companion; real player data route ownership is positively asserted. Actual HTTP reproduction queued after Full10.",
+    "BillingAccountDeletion ignores delete boolean; financial reservation/projection update paths include unchecked update acknowledgments. These are source concerns only; owning guards/listeners/callers and actual cancellation controls must establish supported failure before any repair.",
+    "Existing reset-password success test does not independently assert final persisted password hash. PasswordUpdate does. This is coverage granularity, not demonstrated reset defect."
+  ],
+  "qualifications": [
+    "Two-factor tests have feature-dependent skip branches.",
+    "Free authenticated sport web access versus API entitlement is intentional asserted policy.",
+    "Stored simulation/AI/forecast fixtures do not certify training, calibration, activation or provider refresh.",
+    "Complete test-file reading does not credit full delegated implementation files.",
+    "Initial combined read of files 5\u20139 was truncated and received no credit until separate complete rereads.",
+    "No exhaustive route, billing concurrency, primary-PDO or native claim."
+  ]
+}

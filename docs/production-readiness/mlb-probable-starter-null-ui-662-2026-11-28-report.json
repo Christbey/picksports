@@ -1,0 +1,96 @@
+{
+  "created_at_utc": "2026-11-28T03:30:10.570321+00:00",
+  "base": {
+    "accepted_index_count": 96,
+    "accepted_index_sha256": "82ac191f91931060eb2731d80c6ad682748bd0d0a1ce91eff8daf54761087304",
+    "source_files": 7165,
+    "source_after_overlay": 7166,
+    "vendor_files": 15859,
+    "node_files": 25491,
+    "client_ssr_assets_before": 380,
+    "env_contents_copied": false,
+    "source_env_testing_absent": true
+  },
+  "runtime_fix": "Only3 explicit null/undefined admission guards before existing numeric conversion+rounding; template bytes/source labels/grade/eligibility/math unchanged. Missing percentage omitted by existing branches; real0 preserved.",
+  "proof": {
+    "before": {
+      "actual_compiled_SFC_fail": 3,
+      "positive": 3,
+      "exit": 1
+    },
+    "after_scoped": {
+      "pass": 6,
+      "fail": 0,
+      "exit": 0
+    },
+    "allNode": {
+      "pass": 662,
+      "fail": 0,
+      "skip": 0,
+      "cancel": 0,
+      "todo": 0,
+      "conserved_prior_cases": 656,
+      "conserved_prior_test_helper_files": 133,
+      "exact_added": 6
+    },
+    "globalquality": "format:check resources + eslint . + vue-tsc --noEmit all exit0",
+    "build": "vite client + vite SSR static build exit0",
+    "stage_seconds": [
+      {
+        "label": "all-node",
+        "seconds": 42.366970083000005
+      },
+      {
+        "label": "global-quality",
+        "seconds": 21.056260957999996
+      },
+      {
+        "label": "main-ssr-build",
+        "seconds": 9.834516499999992
+      }
+    ]
+  },
+  "integrity": {
+    "source_build_delta": [],
+    "generated_route_delta": [],
+    "vendor_unchanged": true,
+    "tool6_external3_pins_unchanged": true,
+    "synthetic_env_unchanged": true,
+    "node_delta": [
+      {
+        "path": ".vite/deps/_metadata.json",
+        "before_sha256": "91679a9af37ab474f286b2b18c7faf2e34a40f08426eba8f54253960ccd17283",
+        "after_sha256": "1c2eb8910226da6db761e10106554d3b9a62dc939e3412f799113956f7de5c9c"
+      }
+    ],
+    "other_node_files_unchanged": 25490
+  },
+  "assets": {
+    "output_total": 380,
+    "client": 206,
+    "ssr": 174,
+    "old_total": 380,
+    "obsolete_deletes": 173,
+    "union_records": 553,
+    "unchanged_output_paths": 204,
+    "modified_same_paths": 3,
+    "new_output_paths": 173
+  },
+  "overlay": {
+    "records": 555,
+    "code_paths": 2,
+    "asset_writes": 380,
+    "obsolete_asset_deletes": 173,
+    "unchanged_assets_in_write_set": 204,
+    "no_source_deletions": true
+  },
+  "limits": [
+    "Main frontend accepted96 captured PHP byte base only, not current whole-app PHP qualification or separate frontend workspace proof.",
+    "Actualcompiled component SSR with source-shaped nullable payload; no actual PHP producer/HTTP/browser/runtimeSSR server/provider call.",
+    "No network/install/model training/default/grade/approval/payment/access policy changes.",
+    "No candidate/shared app/index/asset adoption performed; strict current preimages validated read-only.",
+    "Node dependency files not universally byteidentical: one declared Vite metadatafile changes; allother25490 entries exact.",
+    "All earlier656/380 proof and failed/default-format setup epochs remain immutable; final proof uses exact narrowpostsource.",
+    "380 outputs include206client+174SSR;173 obsolete generated asset paths are separate from application/source deletions."
+  ]
+}

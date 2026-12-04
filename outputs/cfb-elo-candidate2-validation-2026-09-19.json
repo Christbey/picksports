@@ -1,0 +1,22 @@
+{
+  "valid": true,
+  "games": 4002,
+  "rows": 8004,
+  "teams": 138,
+  "initializations": 801,
+  "source_formula_checks": 4002,
+  "integer_rounding_drift_games": 0,
+  "integer_rounding_drift_total": 0,
+  "seasons": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "season_gaps": [],
+  "errors": [],
+  "retrospective": true,
+  "accuracy_validated": false
+}

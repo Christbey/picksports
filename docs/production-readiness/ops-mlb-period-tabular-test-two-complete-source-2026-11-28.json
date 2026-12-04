@@ -1,0 +1,27 @@
+{
+  "scope": "Whole primary source only; no reviewer execution or transitive certification.",
+  "files": [
+    {
+      "path": "tests/Integration/SQLite/MlbInningSignalsTest.php",
+      "sha256": "45cd1af367e2d73d19e4ecf0cae2862b2313e83337fe099d60cf431a02d6c9b0",
+      "lines": 548,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole inning API/materialization/quote/grading controls; synthetic period promoted artifact/output is manually seeded for consumer lineage tests, not executed/fitted model or genuine promotion evidence. Mock event odds and synthetic wall-clock fixture; no reviewer execution."
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbTabularModelIntegrationTest.php",
+      "sha256": "0e0a3847fca53268c77c9f3ebef818c902045c07c5acdb3ac9151d5fa4d602ba",
+      "lines": 779,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole registration/bundle/extraction/fake-PHP-CLI shadow tests with single-actor SQLite serializer and synthetic dataset; no real Python fitting. Concrete test source caveat: earlier created-output branch includes both created-last-output dataset names, making later intended total-output mutation branches unreachable; those datasets instead alter spread identity. No runtime defect claimed."
+    }
+  ],
+  "source_questions": [
+    {
+      "path": "tests/Integration/SQLite/MlbTabularModelIntegrationTest.php",
+      "question": "Two last-output fault schedules are shadowed by earlier branch; historical titles are not proof those intended mutations executed."
+    }
+  ]
+}

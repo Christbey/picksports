@@ -1,0 +1,144 @@
+{
+  "recorded_at_utc": "2026-11-26T06:34:30.935717+00:00",
+  "scope": "IMM05 separately typed legacy CFB postgame closing evidence",
+  "before": {
+    "fixture_attempt_failed": 1,
+    "fixture_attempt_assertions": 0,
+    "fixture_error": "Explicit mutable IlluminateCarbon required by legacy odds recorder; corrected fixture only.",
+    "semantic_failed": 1,
+    "semantic_assertions": 3,
+    "semantic_seconds": 1.55,
+    "grade_count_and_timestamp_controls": "passed before strict snapshot byte preservation failed"
+  },
+  "proofs": {
+    "initial_new": {
+      "passed": 12,
+      "assertions": 39,
+      "seconds": 1.79
+    },
+    "expanded_new": {
+      "passed": 20,
+      "assertions": 75,
+      "seconds": 2.16
+    },
+    "old_closing_contract": {
+      "passed": 1,
+      "assertions": 6,
+      "seconds": 1.56
+    },
+    "final_combined": {
+      "passed": 167,
+      "assertions": 1825,
+      "seconds": 5.44,
+      "files": [
+        "tests/Feature/CFB/CfbClosingMarketEvidenceTest.php",
+        "tests/Feature/CFB/GeneratePredictionPriorSeasonEloTest.php",
+        "tests/Feature/Predictions/SnapshotProvenanceResolverTest.php",
+        "tests/Feature/Predictions/LegacyGradeAtomicityTest.php",
+        "tests/Feature/Api/V2/CfbPredictionBoardLiveTest.php",
+        "tests/Feature/Api/V2/SportPredictionEndpointContractTest.php"
+      ]
+    }
+  },
+  "pint_paths": 15,
+  "current_own_feature_cases": 23,
+  "own_feature_cases_covered_by_final_combined": 22,
+  "unexecuted_followup": "The23rd receipt-retaining migration-down regression was appended after167/1825; no runtime app change followed.",
+  "mysql": "Three standalone actual-engine current-state/UTC/concurrency cases prepared, not yet executed. Earlier core128/641 does not cover IMM05.",
+  "api_batch_measured": {
+    "snapshots": [
+      1,
+      10,
+      50
+    ],
+    "receipt_selects": [
+      1,
+      1,
+      1
+    ],
+    "batch_cap": 100
+  },
+  "quote_query_return_cap": 1,
+  "normalized_receipt_payload_budget_bytes": 1048576,
+  "hard_database_scan_or_vm_latency_slo_claimed": false,
+  "production_or_provider_calls": false,
+  "historical_repair_or_artifact_changes": false,
+  "logs": {
+    "picksports-cfb-closing-evidence-before.log": "70f33d3df0f4fd3558c4147a0056b111a4e61b4c98017c6a90f027821e24782c",
+    "picksports-cfb-closing-evidence-before2.log": "699f24eeda9d78e9d63fde3622cba297ee59167add300f8845229b20919084b6",
+    "picksports-cfb-closing-evidence-after.log": "84a45a226f26225024c742b19e9b65f5120c3f8ceb414732c6111fa0ae9624eb",
+    "picksports-cfb-closing-evidence-after2.log": "5f1fc9e03c5a2a75d14b66c7db77bffdff2a2070af9ad994630a8680fce19f43",
+    "picksports-cfb-closing-related.log": "ca9d7dbe1a2a3d19035e967a94de88312298154562e94c04487ccf92fd2c8c96"
+  },
+  "hashes": {
+    "app/Casts/UtcEvidenceDateTime.php": "a02098a696ac88d1fab71b82a19eba17154a446e4c7912a72ab69302612584dd",
+    "app/Models/PredictionPostgameEnrichment.php": "403291b9cf2fad616b1319adebfb184020226a1b29f3850f3cb4b4bc899ee42c",
+    "app/Services/CFB/CfbSnapshotCaptureIntegrity.php": "82b2a3ae1a11287069dce45880d234438b9e0826d382a990b1f66aa9fa84a4c5",
+    "app/Services/CFB/CfbClosingMarketEvidenceRecorder.php": "3f9d858fc9b1ed540f7eca5404e11a8207df93ca584e0b0e0a6957e420d42ec9",
+    "app/Services/Predictions/PredictionFeatureSnapshotRecorder.php": "274b91c0d5c8c218d93862307208651d429bf1a4859f4ba31998ec344173726a",
+    "app/Actions/CFB/GradePredictions.php": "505c593dbd595b037ac7933f3605d39e67fef5bc59b242ddaa79b6ae65e804fc",
+    "app/Services/Api/V2/CfbClosingMarketEvidenceQuery.php": "2c0f7f7cb64f10f677eae219a279e3b72c81a08bbb79a3384fb929a81c7fafb3",
+    "app/Services/Api/V2/SportPredictionPresentationData.php": "5ccdba24eb00561adf96d89300049718bc8aa71e871fb88aa01110a1a14e60e4",
+    "app/Services/Api/V2/SportPredictionPresentationService.php": "0ba9253fc6fce5c1ae0ca741cc7d11e5d42c1c9435e8f27ef98526abe48b4f3e",
+    "app/Http/Resources/Api/V2/SportPredictionResource.php": "acc9ca1e6bee77a0a525b2f8466c660b21f45605f2ecc2d774226a4403bdaa55",
+    "app/Console/Commands/CFB/RecordClosingMarketEvidenceCommand.php": "b29fadef9bb32d1537e225338a320b4a6f07117be2e03b609addad89e90a503a",
+    "database/migrations/2026_11_26_070000_create_prediction_postgame_enrichments.php": "8e02de3d0294e3dc1a90aecfb4e7bf3c4b2a19299895ec0a5fb5d840485e3e0d",
+    "tests/Feature/CFB/CfbClosingMarketEvidenceTest.php": "8f8782bc7ebd77f20165f6148703dc2c62c2cbf8167a5395d1041671ff79a8f4",
+    "tests/Feature/CFB/GeneratePredictionPriorSeasonEloTest.php": "6282ec8087a7134a3a8222391932c7f1cdb69eca8c19f4dc813dd6fd90e9a76a",
+    "tests/Integration/MySql/CfbClosingEvidenceCurrentStateTest.php": "d54e609656997af3faf427e7d59591cf6e7dd98e233b02a41200bbac3997ff26"
+  },
+  "native_schema_followup": {
+    "initial_error": "MySQL1059 automatic FK identifier exceeds64characters;5setupfailures0assertions; noCFBsemantics",
+    "fix": "Both new070foreignkeys explicitly named31/33characters, restrict retained",
+    "isolated_passed": 1,
+    "isolated_assertions": 17,
+    "isolated_seconds": 9.56,
+    "migration_rows": 372,
+    "tables": 262,
+    "functional_engine_acceptance": false,
+    "reported_by": "backend_database_audit/root; source4182paths unchanged; server socket/PID absent"
+  },
+  "open_followups": [
+    "Known literal cutoff/distinct positive team admission",
+    "Current locking recordForGame refresh discovery",
+    "CFBv2 method immutability/no promotion/provenance skip"
+  ],
+  "followup": {
+    "before": {
+      "failed": 18,
+      "assertions": 21,
+      "seconds": 1.93,
+      "log_sha256": "813bffb24d10b95814450d1e58b329cf6b017834a080ffb9cd2452531f6545e7"
+    },
+    "after": {
+      "passed": 41,
+      "assertions": 119,
+      "seconds": 2.58
+    },
+    "related": {
+      "passed": 240,
+      "assertions": 753,
+      "seconds": 6.53
+    },
+    "native_current_refresh": "fourth desired case unexecuted",
+    "source_sha256": {
+      "app/Services/CFB/CfbSnapshotCaptureIntegrity.php": "83cce7012ec6bf3ec79d47d0241dc87ccf0c2c79b9940af1f14921be8d4f2b3e",
+      "app/Services/CFB/CfbClosingMarketEvidenceRecorder.php": "3d7994dc8c382c90d419fea99475aee3ad9a7c59ea6bbe09d63011649007a0cf",
+      "app/Services/Predictions/CoreEvidenceMutationGuard.php": "8681eaad5bcc2ae874fad40511fd3e4e4af1dde15b60515659ea4cadee9cef01",
+      "app/Console/Commands/Sports/BackfillSnapshotProvenanceCommand.php": "0b5b6314c387eed6ca688648e2ee61c050fef385d404e6f1cc8155a85dd71374",
+      "tests/Feature/CFB/CfbClosingMarketEvidenceTest.php": "f34234103a0b695898dc584e1c4acc581a71941c746d0f8275dddf26022c7456",
+      "tests/Integration/MySql/CfbClosingEvidenceCurrentStateTest.php": "3e3bf0e4ae4783537392a2a1dbd6ac1f9433cb4ad5ea64a993d0ecf37f459d18"
+    }
+  },
+  "subsequent_frozen_copy_engine_checkpoint": {
+    "report": "current19-engine-checkpoint-2026-11-26.md",
+    "passed": 4,
+    "assertions": 30,
+    "seconds": 39.66,
+    "overall_tests": 32,
+    "overall_assertions": 656,
+    "production": false,
+    "scope": "exact frozen copy; later changes excluded",
+    "cleanup_receipt_sha256": "9a524ca7010fd7b8b352c0e809795483ce18094a2585a45f27408b56f252ca67"
+  }
+}

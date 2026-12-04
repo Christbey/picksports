@@ -1,0 +1,698 @@
+{
+  "status": "FULL25_REQUIREMENT_AUDIT_NOT_PRODUCTION_READINESS",
+  "created_at_utc": "2026-12-01T07:36:29.376986+00:00",
+  "candidate": {
+    "head": "91ed115bb2eec8426edfbf028f3088620c24d6e0",
+    "tree": "d093863404a5f8a1db935bd63eacdc196ae2fa8b",
+    "parent": "cdf5c7972de42f47abaf76bcc4e024d3bb9457a1",
+    "pr": 198,
+    "pushed": true,
+    "merge_deploy_performed": false
+  },
+  "source_register": {
+    "path": "/Users/bey/Herd/github/picksports/docs/production-readiness/work-items.csv",
+    "sha256": "d68ba84231767471b4d87b775dd8a5ebaaa3ccfc4cf248cb1063ef53bfb3c5e1"
+  },
+  "evidence": {
+    "source": {
+      "path": "/private/tmp/root-cfb-resumed157-PREP/ci-balance-commit-source-readback.json",
+      "sha256": "bef445d1b71b1a1842daa0e577637bf6f5c3baba174ae7b773e6a4b082e2e16f"
+    },
+    "attribution": {
+      "path": "/private/tmp/root-cfb-resumed157-PREP/ci-balance-review-freeze.json",
+      "sha256": "c3b7a401d3ded4bfd251606656d42a712928fd783a34642871d58ae0fc6dff9e"
+    },
+    "cases": {
+      "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/core-terminal/complete-epoch-case-reconciliation.json",
+      "sha256": "cf4f62f03e3f90c6896c801afb411b268fc62104e73bfdab55f2ddbfd104f1e0"
+    },
+    "raw": {
+      "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/core-terminal/raw-source-terminal-reconciliation.json",
+      "sha256": "91760853b3668012c3adc3d2b23684a35805cbe9ca6ab216ed814a921fe0e262"
+    },
+    "supplemental": {
+      "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/supplemental-terminal/source-terminal-reconciliation.json",
+      "sha256": "7dc5ed492827fd806ffb75681c8e1a6be736dcab04163657c3d0b4697d36dbeb"
+    },
+    "runtime": {
+      "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/supplemental-terminal/owned-prefix-offline-readback.json",
+      "sha256": "e92587f764c9ac659a8269b8941d3070bd5d430b6eea4e2841e43c02d4a37f7c"
+    },
+    "review": {
+      "path": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/review-input-91ed-original/packet.json",
+      "sha256": "4c9fe1db5be9f22338d2e2988217775b8284143f6bc7fb812ab3bf8cd70afb2f"
+    },
+    "upgrade": {
+      "path": "/private/tmp/root-cfb-resumed157-PREP/current389-upgrade-attempt2-reconciliation.json",
+      "sha256": "ed76215e5e17800fe0e4775687863582bd5a7687587d8bc9748fec523b626fd8"
+    },
+    "schema": {
+      "path": "/private/tmp/root-cfb-resumed157-PREP/current389-physical-schema-reconciliation.json",
+      "sha256": "c1037da8b2df518e9a99dd9590894dfc67dae1003bdcfd904d2b5422b021afe4"
+    },
+    "connections": {
+      "path": "/Users/bey/Herd/github/picksports/docs/production-readiness/connections.md",
+      "sha256": "adedd0e07a39193fcf74ad0689babe75ea3815c4f5988ba0c7e90b3c81d5674c"
+    },
+    "workers": {
+      "path": "/Users/bey/Herd/github/picksports/docs/production-readiness/production-configured-workers-2026-11-28.md",
+      "sha256": "478837e1d3d49aeec502415b8a6788d9fa0c53593debc88102a5b7dfcce7aea7"
+    },
+    "effective": {
+      "path": "/Users/bey/Herd/github/picksports/docs/production-readiness/production-effective-connections-2026-11-28.md",
+      "sha256": "8c97f8609250c134f531f21b82a75009ba95e748743aa36908d0d591c92567d9"
+    },
+    "accessibility": {
+      "path": "/Users/bey/Herd/github/picksports/docs/operations/accessibility-fixtures.md",
+      "sha256": "1e8e3cc005af63aaf579761b8ff5652d7f890f7f59299da55682bf83f83b5a96"
+    },
+    "recovery": {
+      "path": "/Users/bey/Herd/github/picksports/docs/production-readiness/cloud-isolated-restore-drill-2026-11-25.md",
+      "sha256": "35129639d12c9976350fd9ef67943c722dd66359636719d04f3736c7c069ec80"
+    }
+  },
+  "test_target_safety": {
+    "source_files": [
+      {
+        "path": "/private/tmp/psb-epvee9m6/w/tests/Support/TestDatabaseSafety.php",
+        "sha256": "55e1fe6f0953740c013223f2734189c1ea30a1832bf82c947c1d0d68baccddb8"
+      },
+      {
+        "path": "/private/tmp/psb-epvee9m6/w/tests/TestCase.php",
+        "sha256": "d6fd2ea54c026dd67dfc2739e9e4e19fc63570d76b7c956f4bfe32e280641ec5"
+      },
+      {
+        "path": "/private/tmp/psb-epvee9m6/w/tests/Unit/Operations/TestDatabaseSafetyTest.php",
+        "sha256": "dd94994a417226c3ff8dc4d30d4cdfde2f39fe573feb59a6ce2375cbcb268ff3"
+      }
+    ],
+    "full_catalog_passed_ids": [
+      "P\\Tests\\Unit\\Operations\\TestDatabaseSafetyTest::__pest_evaluable_it_accepts_only_the_intended_in_memory_SQLite_default_without_opt_in",
+      "P\\Tests\\Unit\\Operations\\TestDatabaseSafetyTest::__pest_evaluable_it_rejects_inherited_or_cached_unsafe_test_targets#dataset \"production environment\"",
+      "P\\Tests\\Unit\\Operations\\TestDatabaseSafetyTest::__pest_evaluable_it_rejects_inherited_or_cached_unsafe_test_targets#dataset \"cached testing configuration\"",
+      "P\\Tests\\Unit\\Operations\\TestDatabaseSafetyTest::__pest_evaluable_it_rejects_inherited_or_cached_unsafe_test_targets#dataset \"persistent sqlite file\"",
+      "P\\Tests\\Unit\\Operations\\TestDatabaseSafetyTest::__pest_evaluable_it_rejects_inherited_or_cached_unsafe_test_targets#dataset \"SQLite read override\"",
+      "P\\Tests\\Unit\\Operations\\TestDatabaseSafetyTest::__pest_evaluable_it_rejects_inherited_or_cached_unsafe_test_targets#dataset \"SQLite write override\"",
+      "P\\Tests\\Unit\\Operations\\TestDatabaseSafetyTest::__pest_evaluable_it_rejects_inherited_or_cached_unsafe_test_targets#dataset \"SQLite URL read/write overrides\"",
+      "P\\Tests\\Unit\\Operations\\TestDatabaseSafetyTest::__pest_evaluable_it_rejects_inherited_or_cached_unsafe_test_targets#dataset \"null read override\"",
+      "P\\Tests\\Unit\\Operations\\TestDatabaseSafetyTest::__pest_evaluable_it_rejects_inherited_or_cached_unsafe_test_targets#dataset \"empty write override\"",
+      "P\\Tests\\Unit\\Operations\\TestDatabaseSafetyTest::__pest_evaluable_it_rejects_inherited_or_cached_unsafe_test_targets#dataset \"URL overrides safe defaults\"",
+      "P\\Tests\\Unit\\Operations\\TestDatabaseSafetyTest::__pest_evaluable_it_rejects_inherited_or_cached_unsafe_test_targets#dataset \"no MySQL opt-in\"",
+      "P\\Tests\\Unit\\Operations\\TestDatabaseSafetyTest::__pest_evaluable_it_rejects_inherited_or_cached_unsafe_test_targets#dataset \"remote server even with opt-in\"",
+      "P\\Tests\\Unit\\Operations\\TestDatabaseSafetyTest::__pest_evaluable_it_rejects_inherited_or_cached_unsafe_test_targets#dataset \"production schema even with opt-in\"",
+      "P\\Tests\\Unit\\Operations\\TestDatabaseSafetyTest::__pest_evaluable_it_rejects_inherited_or_cached_unsafe_test_targets#dataset \"privileged MySQL user\"",
+      "P\\Tests\\Unit\\Operations\\TestDatabaseSafetyTest::__pest_evaluable_it_accepts_an_explicitly_selected_loopback_disposable_MySQL_database",
+      "P\\Tests\\Unit\\Operations\\TestDatabaseSafetyTest::__pest_evaluable_it_requires_a_matching_private_temporary_socket_opt_in"
+    ],
+    "scope": "Read source plus complete hosted identity join; no new tests executed."
+  },
+  "packages": [
+    {
+      "id": "PR-01",
+      "owner": "integration",
+      "scope": "Reconcile every modified/deleted/untracked path against the release intent. Separate local analysis artifacts, required runtime data and deployable source. Verify lockfiles, generated route helpers, asset manifests and Python packaging. All39 pending-deletion preimages reviewed/hash-verified; unresolved release intent and partial successors remain documented. Nested artifact dependency symlink excluded via ignore rule without deletion; other local artifact dispositions remain open.",
+      "acceptance": "Clean-clone build reproduces the candidate; every difference has disposition; no required file exists only locally.",
+      "dependencies": "Phase 0",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "source",
+        "attribution",
+        "cases",
+        "supplemental"
+      ],
+      "qualified_scope": "Committed5366-file source and hosted clean-checkout builds qualify source/test reproducibility.",
+      "remaining_requirement": "Exact independent packaging/runtime-data and fresh-clone acceptance remains required.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-02",
+      "owner": "frontend-api",
+      "scope": "Review every route and its actual middleware stack, including Fortify, Passport, Sanctum, Cashier and vendor endpoints. Record audience, entitlement/scope, CSRF, validation, rate limit, ownership and side effects.",
+      "acceptance": "Guest/free/paid/admin, cross-account, unverified/onboarding, revoked/expired/read-only-token tests; explicit capability/exclusion for all registered routes.",
+      "dependencies": "PR-01",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "source",
+        "attribution",
+        "cases",
+        "review"
+      ],
+      "qualified_scope": "Primary route/auth source attribution and complete regression execution are retained.",
+      "remaining_requirement": "Independent exact-source route capability/entitlement/ownership acceptance is unproven; tests alone do not certify every route.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-03",
+      "owner": "frontend-api",
+      "scope": "Review every controller, Form Request, Resource, query/read model and frontend API consumer. Align filters, pagination, sorting, nullable/withheld values, errors, request IDs and OpenAPI. Distinguish 204 from HTML/invalid JSON successes. Subsequent API continuation: admin nested-array filters now return422; endpoint table reconciles89/89 method/path entries. November27 generated artifact exactbyte drift was three whitespace lines only and privately corrected; full generator source review separately found actual schema/request/payload gaps requiring remediation. Generation equality alone is not contract completeness.",
+      "acceptance": "Generated OpenAPI matches source; typed contracts and protocol-failure tests; consumers distinguish empty, stale, partial, restricted and failed requests.",
+      "dependencies": "PR-02",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "source",
+        "attribution",
+        "cases",
+        "supplemental",
+        "review"
+      ],
+      "qualified_scope": "Contract/SDK/frontend checks and primary source attribution are retained.",
+      "remaining_requirement": "Independent contract completeness across all consumers remains unproven; generator equality is insufficient.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-04",
+      "owner": "backend-database",
+      "scope": "Review every service/action/DTO/contract for ownership, finite values, units, signs, defaults, hidden fallbacks and persistence boundaries. Preserve pure deterministic calculators and immutable inputs. November27 full8 exposed one deterministic post-preview MLB capture/metadata second-boundary mismatch and a retained-history read regression; repairs are separate from immutable failed run.",
+      "acceptance": "Valid/invalid boundary regressions; no writes/provider calls inside pure calculation; all source paths signed off.",
+      "dependencies": "PR-01",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "source",
+        "attribution",
+        "cases",
+        "review"
+      ],
+      "qualified_scope": "Primary reviewed source and full portable/native boundary execution qualify their recorded scopes.",
+      "remaining_requirement": "Independent semantic acceptance of the exact changed calculation/persistence source remains open.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-05",
+      "owner": "backend-database",
+      "scope": "Design native calculation retry attempts and ownership leases without weakening immutable run identity. Add bounded retry classifications, expiry, fencing, operator reconciliation and durable diagnostics. November25 continuation: Durable attempt/lease/fencing implementation and actual MySQL races pass; controlled legacy-worker drain/operator rollout remains required.",
+      "acceptance": "Same-input transient retry succeeds exactly once; killed/late workers cannot overwrite results; successful runs remain idempotent; MySQL race tests.",
+      "dependencies": "PR-04, PR-09",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "cases",
+        "review",
+        "workers"
+      ],
+      "qualified_scope": "Synthetic native retry/lease/fencing/concurrency cases are included in the complete passing catalog.",
+      "remaining_requirement": "Independent review and controlled legacy-worker drain/running-fleet rollout evidence remain open.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-06",
+      "owner": "backend-database",
+      "scope": "Enforce one selected publication per event/phase, monotonic revision selection, durable post-commit work and cache reconciliation. Trace canonical/legacy/live/imported reads and writers. November25 continuation: Event-first current-read publication and transactional publication-effect intents implemented with bounded scheduler recovery/exhausted receipts; hosted delivery/monitoring and cutover remain open.",
+      "acceptance": "Older drafts never replace newer publications; real concurrent writers leave one selected result; missed callbacks reconcile; no cross-path forecast substitution.",
+      "dependencies": "PR-05, PR-09",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "cases",
+        "review",
+        "workers"
+      ],
+      "qualified_scope": "Synthetic publication ownership/current-read/effect reconciliation controls passed within full CI.",
+      "remaining_requirement": "Independent exact-source review, actual delivery/monitoring and production cutover remain open.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-07",
+      "owner": "frontend-api",
+      "scope": "Audit every idempotent mutation. Make local multi-write operations atomic; preserve ambiguous outcomes rather than deleting evidence after possible persistence. Design outbox/provider idempotency for external effects. November27 actual fake-notification alert path reproduced cancellation/rewritten reservation acknowledgement; private two-file repair is awaiting native qualification and adoption. Ambiguous transport remains no-auto-replay.",
+      "acceptance": "Crash/failure before and after business commit/receipt storage; same-key replay and conflicting-key tests; no duplicate group, payment, alert or tracked bet.",
+      "dependencies": "PR-02, PR-09",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "cases",
+        "review",
+        "connections"
+      ],
+      "qualified_scope": "Crash/replay/identity synthetic regression scopes passed; no real charge/message was sent.",
+      "remaining_requirement": "Independent review and explicitly authorized provider lifecycle/ambiguous-outcome acceptance remain open.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-08",
+      "owner": "backend-database",
+      "scope": "Review all models, relationships, casts, identity and immutability checks. Verify query-builder bypass paths, mass assignment, cross-sport keys, cascades and nullable references. November25 continuation: Twelve evidence models fully reviewed; released-market ownership and persisted deletion guards fixed. Remaining models, query-builder/cascade archival boundaries and cross-event database constraints remain open.",
+      "acceptance": "Schema/model inventory; bounded duplicate/orphan audits; invalid identity and evidence mutation rejection tests.",
+      "dependencies": "PR-09",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "source",
+        "attribution",
+        "cases",
+        "schema",
+        "connections"
+      ],
+      "qualified_scope": "Model/schema source attribution and synthetic identity/immutability controls are retained.",
+      "remaining_requirement": "Current bounded production duplicate/orphan/relationship compatibility audits and independent acceptance remain unproven.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-09",
+      "owner": "backend-database",
+      "scope": "Review every migration and actual schema, indexes, FK types/defaults/nullability/collations/JSON behavior. Inspect query plans and table growth. Verify MySQL version, timezone, SQL modes, TLS and grants. November25 continuation: Recovered thirteen byte-exact deployed migrations; read-only production fingerprints, synthetic MySQL upgrades and three-migration real clone rehearsal completed. Fourth outbox migration has local MySQL upgrade evidence; production gates remain. Later correction checkpoint: six additive local migrations/362 total, 245 expected tables; only three candidate migrations rehearsed on Cloud copy. Missing-file/version health and metadata-aware index hints fixed; relationship diagnostics now connection-aware, null-safe and bounded with explicit incomplete results. Later CFB assessment migration under development; actual final accounting required. Seventh local additive migration introduces CFB source assessment history (363 migration files); source/consumer integration and existing-data engine rehearsal still in progress. November27 current private history review: all382 migration source hashes have explicit full-file coverage; final157 reads8629lines. Fresh disposable MySQL latest scoped epochs382ledger/269tables. This does not close all upgrade/partial-DDL/rollback or production schema gates.",
+      "acceptance": "Empty install and upgrade on disposable production-shaped MySQL; migration ledger/fingerprint match; no unreviewed destructive operation; recovery for partial DDL.",
+      "dependencies": "PR-01, PR-21",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "upgrade",
+        "schema",
+        "connections"
+      ],
+      "qualified_scope": "Selected populated356-to389 local8.4.6 rehearsal preserves143 application rows and qualifies273-table physical schema.",
+      "remaining_requirement": "Actual production8.4.7-7 populated compatibility, fresh ledger/schema comparison and controlled drain/partial-forward repair remain open.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-10",
+      "owner": "backend-database",
+      "scope": "Review every ingestion/provider client and parser: pagination, identity matching, schema changes, timezones, partial/empty/error/cache receipts, rate/quota/cost and retry limits. Later continuation: basketball observed-value/header/batch safety fixed; actual provider contract remains a release gate. Verified NFL/CFB/MLB parser and assessment gaps plus outbound asset/reference admission are assigned and in progress. Outbound exact-host HTTPS/DNS-pinned bounded transports and research single-hop provenance guards now pass266/1166 scoped checks; configured asset host catalog/staged formats remain release gates. Independent parser review found defensive nonfinite fallback, conflicting aliases and duplicate athlete overwrites; backend fixes under active review.",
+      "acceptance": "Complete receipts distinguish no records from failed/incomplete fetches; unmatched entities retained; source observation time survives caching; no uncontrolled refresh loops.",
+      "dependencies": "PR-04, PR-16",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "source",
+        "attribution",
+        "cases",
+        "connections"
+      ],
+      "qualified_scope": "Source/receipt/parser regression scopes are qualified by source attribution and complete execution.",
+      "remaining_requirement": "Actual per-provider/per-sport stored-format and completeness coverage acceptance is unproven; no refresh or paid call authorized.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-11",
+      "owner": "backend-database",
+      "scope": "Review each sport's schedule, season/type/cutoff rules, score/status normalization, metrics, forecasts, markets, props, injuries, trends, futures and playoff logic. Verify unsupported capabilities are explicit. November25 continuation: Seven-sport canonical/legacy finalization admission covered; full separate ingestion-to-market capability matrices and unsupported-market lifecycle still require review.",
+      "acceptance": "Seven separate sport workflow matrices; current-season facts separated from historical/market assumptions; zero/tie/postponed/cancelled/overtime/correction cases.",
+      "dependencies": "PR-03\u2013PR-10",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "source",
+        "attribution",
+        "cases",
+        "review"
+      ],
+      "qualified_scope": "Seven-sport source attribution and executed regressions are retained.",
+      "remaining_requirement": "Independent acceptance of all seven workflow/capability matrices and every supported lifecycle remains unproven.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-12",
+      "owner": "backend-database",
+      "scope": "Certify results and grading: same prediction/selection/quote identity shown to users; final status mapping; pushes/ties/voids/corrections; delayed and repeated finalization. November25 continuation: Current-result grades, current-score settlement locks, atomic legacy grade/evaluation, prop identity/missing-data/push handling and both final statuses repaired. Historical correction fingerprints/backfill, MLB writer reconciliation and void policy remain open.",
+      "acceptance": "Ingestion-to-final-grade tests for every supported market; corrected results retain history; no permanently ungraded admitted final state.",
+      "dependencies": "PR-06, PR-11",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "source",
+        "cases",
+        "review"
+      ],
+      "qualified_scope": "Identity-bound settlement/grading/correction regression execution is retained.",
+      "remaining_requirement": "Independent supported-market lifecycle/correction/void policy coverage and actual release acceptance remain open.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-13",
+      "owner": "backend-database",
+      "scope": "Review research source admission, exact provenance, completeness per team/topic, freshness, review deadlines, deduplication, spend reservations and paid-response recovery.",
+      "acceptance": "No empty/partial feed labeled complete; refreshed receipts do not silently renew original paid validity; stale or insufficient evidence cannot create approval.",
+      "dependencies": "PR-10, PR-16",
+      "status": "open",
+      "original_status": "open",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "source",
+        "attribution",
+        "cases",
+        "review"
+      ],
+      "qualified_scope": "Primary research/provenance/spend source attribution and passing regression scopes are retained.",
+      "remaining_requirement": "Exact independent admission/completeness/deadline/paid-response-recovery acceptance remains unproven; do not infer it from aggregate green tests.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-14",
+      "owner": "operations-quality",
+      "scope": "Review NFL/MLB Python code, feature builders, training cutoffs, calibration, artifact hashes and inference runtime. Evaluate each sport/market independently and separate research/shadow/promoted states.",
+      "acceptance": "Deterministic inference and exact artifact manifest; out-of-time evaluation/leakage checks; prediction and approval claims match validation; missing runtime fails visibly.",
+      "dependencies": "PR-04, PR-11, PR-21",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "runtime",
+        "supplemental",
+        "cases",
+        "connections"
+      ],
+      "qualified_scope": "Hashed owned ARM runtime/34 wheels and deterministic scoped ML/interop evidence qualify their exact scopes.",
+      "remaining_requirement": "Actual effective web/worker runtime and per-market scientific/out-of-time approval evidence remain unproven; activation remains separate.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-15",
+      "owner": "frontend-api",
+      "scope": "Review every page, component, composable, CSS and asset in both Vue applications, plus emails and exports. Verify mobile/desktop, loading/errors/retries, races, navigation and accessibility. November25 continuation: Reviewed account/settings/subscription UI families; secret lifecycle, stale member selection, profile reactivity, partial plans and billing controls fixed. Complete page/device/accessibility/browser acceptance remains open.",
+      "acceptance": "Browser evidence for every page family; keyboard/focus/labels/contrast checks; no stale request overwrites; exports safe and ownership filtered.",
+      "dependencies": "PR-03, PR-11",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "supplemental",
+        "accessibility",
+        "review"
+      ],
+      "qualified_scope": "Browser/Node selected synthetic flows and accessibility controls passed.",
+      "remaining_requirement": "All-page/device and manual keyboard/date/screen-reader/contrast/zoom/reflow acceptance remains open.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-16",
+      "owner": "operations-quality",
+      "scope": "Review all jobs, commands and schedules. Inventory actual queue/connection, worker, timeout/lease, attempts/backoff, locks, uniqueness, completion receipts, dependencies, timezone/DST and catch-up behavior.",
+      "acceptance": "Every named queue has an actual worker and matching contract; lease exceeds timeout; killed-worker and poison-job drills; provider costs bounded.",
+      "dependencies": "PR-05, PR-10, PR-21",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "workers",
+        "effective",
+        "cases"
+      ],
+      "qualified_scope": "Configured default/sync worker contracts and synthetic queue/lease regressions are retained.",
+      "remaining_requirement": "Every actual queue consumer, process liveness/running release, redelivery/ack/poison-job recovery and completion alarms remain unproven.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-17",
+      "owner": "frontend-api",
+      "scope": "Review signup/login/2FA/passkeys/OAuth/Passport keys, subscriptions/checkout/portal/webhooks, groups, tracker, preferences, admin tools and account deletion. November25 continuation: Account/group/admin/tier source review and regression fixes completed for targeted files; verification rollout/mail readiness, historical entitlement grants and real staged provider lifecycle remain open. Later continuation: unsubscribed management response, retired-tier checkout and mandatory Stripe signature/precise CSRF admission fixed locally; synthetic signature/CSRF checks pass. Live test-mode provider lifecycle, event order/replay and durable role reconciliation remain open. Known-customer subscription writes/roles now atomic in standalone handlers; provider lookup before locks/current-read drift detection covered on MySQL. Native registration now current-session/ownership fenced, token connection boundaries/no-store explicit. Provider order/replay recovery and cross-account device-switch workflow remain open.",
+      "acceptance": "Isolated full user lifecycle and denied-role tests; webhook replay/order/signature tests; no customer data leaks or accidental live charges/messages.",
+      "dependencies": "PR-02, PR-07",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "cases",
+        "connections",
+        "review"
+      ],
+      "qualified_scope": "Synthetic account/billing/webhook/cross-account regression scopes passed.",
+      "remaining_requirement": "Independent review and explicitly authorized isolated provider lifecycle/delivery/cutover acceptance remain open.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-18",
+      "owner": "frontend-api",
+      "scope": "Review mail/SMS/push/digests/alerts and consent, deduplication, quiet hours, unsubscribe, entitlement and delivery failures. Review AI narrative independence from protected calculations. November25 continuation: Push transport/ownership plus durable originally-admitted publication effects repaired; all-channel delivery guarantees, consent/quiet-hours and actual delivery monitoring still require evidence.",
+      "acceptance": "Synthetic delivery tests; no alert of superseded/ineligible forecast; retries do not duplicate delivery; failures visible; no numerical/approval invention.",
+      "dependencies": "PR-06, PR-16, PR-17",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "cases",
+        "connections",
+        "review"
+      ],
+      "qualified_scope": "Synthetic notification/publication eligibility/retry controls passed.",
+      "remaining_requirement": "All-channel consent/quiet-hours/durable delivery and actual monitoring acceptance remain unproven.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-19",
+      "owner": "operations-quality",
+      "scope": "Security pass over configuration, scripts, dependencies and user inputs. Secret/redaction review, cookies/CORS/proxy/TLS, CSP rollout, uploads/URLs/SSRF, exports, injection, logs and self-hosted runners. Public advisory audit blocked pending explicit dependency metadata egress consent; no vulnerability clearance claimed.",
+      "acceptance": "Threat/denial tests and dependency advisory dispositions; sensitive values excluded from evidence; enforced policies rehearsed without breaking required flows.",
+      "dependencies": "PR-02, PR-15, PR-21",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "source",
+        "attribution",
+        "supplemental",
+        "connections"
+      ],
+      "qualified_scope": "Source dependency/security dispositions, quality and synthetic denial/CSP checks are retained.",
+      "remaining_requirement": "Effective production transport/grants/policy enforcement and independent security acceptance remain open; no universal security clearance.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-20",
+      "owner": "operations-quality",
+      "scope": "Complete test architecture: all directories discovered, isolated test target guard, MySQL integration, browser CI, ML tests, OpenAPI/SDK checks and reproducible fixtures. Latest local checkpoint: PHP5112/41102 with two shared-run memory skips, both executed in current isolated13/52 zero-skip run; MySQL expanded240/1474 and overlapping finalgrading129/575; frontend436; NFL58/MLB40; browser28+10; quality/build/Pint/OpenAPI passed. Isolated Git inventory provenance regression and CIjob added. Clean candidate hostedCI remains required.",
+      "acceptance": "Candidate-bound complete run with zero unexplained failures/skips; tests cannot select production; no weakening tests to pass.",
+      "dependencies": "PR-01 and affected fixes",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "SATISFIED_CURRENT_CANDIDATE_TEST_EXECUTION_ONLY",
+      "evidence_keys": [
+        "source",
+        "cases",
+        "raw",
+        "supplemental"
+      ],
+      "qualified_scope": "All11207 portable/2413 native cases reconcile exactly, zero unsuccessful/skipped/unexecuted;16 target-safety controls passed. Guard source runs before providers/database traits and rejects cached/non-testing/unsafe targets.",
+      "remaining_requirement": "Current candidate test-execution acceptance is satisfied. This is not independent source or operational readiness.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-21",
+      "owner": "operations-quality",
+      "scope": "Certify every enabled external/internal connection and secret reference: DB, cache, queue, sessions, files, mail, auth, billing, AI, providers and monitoring. Confirm active Cloud config/build/deploy and all staged settings. November25 continuation: Current Cloud process API confirms configured Redis default/sync workers matching contracts and no nba-sources worker. Liveness, completed heartbeat, Redis authentication/redelivery and configured-versus-running equivalence remain open.",
+      "acceptance": "[Connection register](connections.md) complete with verification times, permissions, failure modes and owner; no environment dumps or secret values.",
+      "dependencies": "PR-01",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "connections",
+        "workers",
+        "effective"
+      ],
+      "qualified_scope": "Dated actual DB/Redis TLS-PING/SMTP-auth/S3-HEAD and configuration observations retain their narrow scopes.",
+      "remaining_requirement": "Fresh effective candidate/fleet/secret-reference/least-privilege/object-role/delivery/failure-owner certification remains open.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-22",
+      "owner": "operations-quality",
+      "scope": "Establish operational SLOs: route latency/error rate, DB headroom, queue age, completed pipeline freshness, per-team completeness, grading lag and spend. Exercise bounded load and dependency failures.",
+      "acceptance": "Measured peak-slate capacity; actionable alarms with operator; distinguish healthy HTTP from fresh complete sports evidence.",
+      "dependencies": "PR-16, PR-21",
+      "status": "open",
+      "original_status": "open",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "effective",
+        "connections"
+      ],
+      "qualified_scope": "Synthetic allocation/cardinality checks and configuration observations are scoped evidence only.",
+      "remaining_requirement": "Owner SLO/alarm/spend targets, measured peak workload/headroom and operator alarm acceptance remain missing.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-23",
+      "owner": "operations-quality",
+      "scope": "Backup/restore/retention: database and object references, stable APP_KEY/Passport keys, PITR window, RPO/RTO, archive read/hash and retention constraints. Actual isolated snapshot restore and clone-only three-migration rehearsal completed/deleted Nov25; PITR, RPO/RTO, owner, encrypted/object recovery and attachability remain open. OQ-22 forbids missing-ID CLI destructive retries; literal-ID API/SDK required.",
+      "acceptance": "Isolated restore drill with measured loss/recovery time and identity/schema checks; no destructive production rollback; documented recovery owner.",
+      "dependencies": "PR-09, PR-21",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "recovery",
+        "upgrade",
+        "connections"
+      ],
+      "qualified_scope": "Dated snapshot restore/three-migration clone drill and current synthetic schema rehearsal are retained.",
+      "remaining_requirement": "Owner RPO/RTO, PITR, full objects/APP_KEY/Passport-key recovery and application attachability remain unproven. No new clone/staging authorized.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-24",
+      "owner": "integration",
+      "scope": "Consolidate onboarding, architecture, feature capabilities, schema, connections, operations, incidents, deployments and recovery. Review every existing document/link/command against owning source. Corrected surviving MLB formulas/source docblocks and current worker commands; mapped39 deleted preimages to successors/history/unresolved continuity without restoring them blindly. Later correction checkpoint and billing webhook guide document bounded repair defaults, audit limits and exact full-suite/scoped-replay evidence.",
+      "acceptance": "Independent fresh-clone setup and staged incident walkthrough; historical reports clearly dated; every operational command states target, effects and recovery.",
+      "dependencies": "All packages",
+      "status": "in_progress",
+      "original_status": "in_progress",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "source",
+        "attribution",
+        "review",
+        "connections"
+      ],
+      "qualified_scope": "Owning guides, typed historical evidence and exact review packet are retained.",
+      "remaining_requirement": "Independent fresh-clone setup and incident walkthrough remain unassigned; staging creation remains excluded.",
+      "status_not_changed_in_original_register": true
+    },
+    {
+      "id": "PR-25",
+      "owner": "integration",
+      "scope": "Final independent review and rollout of exact candidate, including staged configuration and pending migrations; smoke supported flows after deployment and verify live coverage/grade freshness.",
+      "acceptance": "Release record links candidate SHA, migration state, CI evidence, backup/restore, operator, rollback and post-release observations; all mandatory gates closed.",
+      "dependencies": "PR-01\u2013PR-24",
+      "status": "open",
+      "original_status": "open",
+      "assessment": "INCOMPLETE_OR_UNPROVEN",
+      "evidence_keys": [
+        "source",
+        "cases",
+        "raw",
+        "review",
+        "recovery"
+      ],
+      "qualified_scope": "Exact candidate/CI/upgrade/recovery records are assembled; all seven gates remain explicit.",
+      "remaining_requirement": "Independent and operational mandatory gates remain open. Separate explicit production mutation/rollout approval is required; no merge/deploy authorized.",
+      "status_not_changed_in_original_register": true
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "id": "ENGINEERING_EXACT_SOURCE",
+      "status": "LOCAL_FULL_AFFECTED_AND_COMPLETE_HOSTED_PASS_INDEPENDENT_OPEN",
+      "evidence": [
+        "/private/tmp/root-cfb-resumed157-PREP/recovery-current-native-full-reconciliation.json",
+        "/private/tmp/root-cfb-resumed157-PREP/recovery-current-portable-full-reconciliation.json",
+        "/private/tmp/root-cfb-resumed157-PREP/local-review-commit-source-readback.json",
+        "/private/tmp/root-cfb-resumed157-PREP/local-review-commit-primary-attribution.json",
+        "/private/tmp/root-cfb-resumed157-PREP/ci-balance-commit-source-readback.json",
+        "outputs/production-readiness/resumed-independent-review-91ed115b.json"
+      ],
+      "required": [
+        "Terminal successor hosted11/14 canonical/JUnit/catalog union and actual checkout/tree binding",
+        "Independent review of exact current126-path delta and final tree; address findings in separate successors"
+      ],
+      "limits": "Primary5329 reviewed/37 typed attribution is not independent signoff.",
+      "satisfied_requirements": [
+        "Terminal successor hosted11/14 canonical/JUnit/catalog union and actual checkout/tree binding"
+      ],
+      "remaining_requirements": [
+        "Independent review of exact current126-path delta and final tree; address findings in separate successors"
+      ]
+    },
+    {
+      "id": "DATABASE_UPGRADE",
+      "status": "SELECTED_SCHEMA_SYNTHETIC389_PASS_ACTUAL_POPULATED_PRODUCTION_COMPATIBILITY_OPEN",
+      "evidence": [
+        "/private/tmp/root-cfb-resumed157-PREP/current389-upgrade-attempt2-reconciliation.json",
+        "/private/tmp/root-cfb-resumed157-PREP/current389-physical-schema-reconciliation.json"
+      ],
+      "required": [
+        "Fresh authorized read-only production migration/metadata comparison",
+        "Controlled writer drain and approved production upgrade/partial-forward-repair procedure",
+        "Actual populated-data compatibility evidence for all required pending migrations"
+      ],
+      "limits": "Dated356 baseline/33 pending and local8.4.6 rehearsal do not certify actual8.4.7-7 production."
+    },
+    {
+      "id": "RUNTIME_CONNECTIONS_WORKERS_DELIVERY",
+      "status": "DATED_SCOPES_ONLY_FLEET_ACCEPTANCE_OPEN",
+      "evidence": [
+        "docs/production-readiness/connections.md",
+        "docs/production-readiness/production-connection-metadata-actual-scopes-2026-11-28.md",
+        "docs/production-readiness/production-configured-workers-2026-11-28.md"
+      ],
+      "required": [
+        "Bind effective web/worker interpreter, installed candidate artifacts, process liveness and running source",
+        "Match every named queue to actual worker and lease/timeout/drain contract",
+        "Verify actual storage-role permissions/objects and controlled delivery/ack behavior"
+      ],
+      "limits": "DB read, Redis TLS/PING, SMTP auth/QUIT and default S3 HEAD are dated narrow observations; no real charges/messages/provider refresh authorized."
+    },
+    {
+      "id": "CAPACITY_SLOS_ALARMS",
+      "status": "OPEN_OWNER_TARGETS_AND_MEASURED_WORKLOAD_REQUIRED",
+      "evidence": [
+        "docs/production-readiness/work-items.csv"
+      ],
+      "required": [
+        "Owner-approved latency/error/freshness/queue-age/grading-lag/spend targets",
+        "Bounded production-shaped workload/resource measurement and actionable alarm ownership"
+      ],
+      "limits": "Passing tests, synthetic cardinalities and local memory measurements do not establish peak-slate throughput."
+    },
+    {
+      "id": "RECOVERY",
+      "status": "OPEN_OWNER_RPO_RTO_PITR_OBJECT_KEY_AND_FULL_APPLICATION_RECOVERY",
+      "evidence": [
+        "docs/production-readiness/cloud-isolated-restore-drill-2026-11-25.md",
+        "docs/production-readiness/cloud-isolated-restore-drill-2026-11-25.json"
+      ],
+      "required": [
+        "Owner-approved maximum data loss and recovery-time targets",
+        "Measured complete DB/PITR plus object/APP_KEY/Passport-key and application attachability recovery",
+        "Strict literal resource UUID requests for any later authorized destructive Cloud cleanup"
+      ],
+      "limits": "Dated daily-snapshot restore plus three migrations is scoped; external CLI resolver fallback OQ-22 remains a documented hazard. No destructive request is authorized here."
+    },
+    {
+      "id": "MANUAL_ACCESSIBILITY",
+      "status": "AUTOMATED_FIXTURE_SCOPES_PASS_MANUAL_ACCEPTANCE_OPEN",
+      "evidence": [
+        "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/supplemental-terminal/source-terminal-reconciliation.json"
+      ],
+      "required": [
+        "Actual OS keyboard/date control and assistive-technology walkthrough on supported user flows",
+        "Record affected browser/OS, observations, defects and owner acceptance"
+      ],
+      "limits": "Printed20 accessibility controls,13 supplemental profiles and CSP4 are automated fixtures; no blanket WCAG/screen-reader claim."
+    },
+    {
+      "id": "ROLLOUT_AND_BINARY_RECOVERY",
+      "status": "HOLD_NO_MERGE_OR_DEPLOY_AUTHORIZATION",
+      "evidence": [
+        "docs/production-readiness/scope-of-work.md",
+        "docs/operations/cfb-final-start-recovery.md"
+      ],
+      "required": [
+        "Concrete source/schema/backup/operator/drain/monitoring/stop/forward-recovery decision after all mandatory gates",
+        "Explicit separate approval for any production mutation/deployment",
+        "Verify binary compatibility before rollback; retain forward-only audit/provenance schema and immutable history"
+      ],
+      "limits": "Do not combine engineering deployment with scientific release approval, managed writer activation, calibration or paid-provider refresh. Staging creation is excluded."
+    }
+  ],
+  "decisions_pending": [
+    "Independent reviewer: human review or explicit permission for separate agent review.",
+    "Owner maximum data loss/recovery time targets (RPO/RTO).",
+    "Owner capacity/freshness/latency/error/queue-age/grading-lag/spend SLOs and alarm owner.",
+    "Concrete separately authorized operational verification scope consistent with no staging/no production mutation."
+  ],
+  "limits": [
+    "All25 original acceptance texts preserved; no package silently waived or narrowed.",
+    "Unproven is not a claim that implementation is absent or defective.",
+    "No staging, production mutation, merge/deploy, provider refresh or external messages performed."
+  ],
+  "review_assignment_current": {
+    "path": "/Users/bey/Herd/github/picksports/outputs/production-readiness/resumed-independent-review-91ed115b.json",
+    "sha256": "d2ab5f32cb7cbcc40030eb2e3dd438206a7931b44d9d6b0b77fd9fb9bdd8a28c",
+    "scope": "Assignment status changed;126 exact source rows and review requirements unchanged."
+  }
+}

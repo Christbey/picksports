@@ -1,0 +1,7 @@
+# Migration expansion guard integration repair
+
+The full checkpoint correctly flagged the two new in-place expansions as undocumented to the architecture guard. Migration 140 now declares its existing DECIMAL(5,2) to DECIMAL(6,3) expansion and uses the conventional closure variable; migration 170 declares its existing NFL TIME nullability expansion. Neither repair changes their executed DDL. Existing forward-only rollback refusals remain.
+
+The architecture classifier now recognizes a declared decimal expansion when fractional scale does not decrease and integer-digit capacity does not decrease. Precision/scale bounds, nullable signed columns, optional NULL default and fully accounted change chains are required. Negative controls retain narrowing, reduced integer capacity, changed defaults, unsigned conversions, invalid precision/scale and unrelated changes. This is a static guard, not schema-drift or deployment certification.
+
+The exact private overlay passed **28 tests/29 assertions at128MiB**; [receipt](migration-expansion-after-2026-11-26.json) and [overlay](migration-expansion-after-overlay-2026-11-26.json) retain source/dependency/environment integrity. The test also passes in the root combined **311/1,754** integration cohort. Earlier native precision and unknown-clock fixtures remain evidence only for their recorded source and database state; this replay did not start MySQL or establish production migration capacity, rollback or backup readiness.

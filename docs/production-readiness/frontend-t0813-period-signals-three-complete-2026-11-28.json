@@ -1,0 +1,32 @@
+{
+  "files": 3,
+  "lines": 507,
+  "coverage_sha256": "1b1823dfa9061e4bbbdb028f3f5bf510194e9b7334a759ec7c54990f91b413d8",
+  "rows": [
+    {
+      "path": "resources/js/components/mlb/MlbMatchupPeriodInsights.vue",
+      "sha256": "8dbfe6e6888dc8c95ee7e4ba3355b1634a4c209c73569c181d043290d99c6a57",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 171,
+      "semantic_notes": "Full period descriptive form/starter/market availability, sample/confidence/risk/source-state labels via reviewed helper; actual MLB drawer consumer traced. Pregame-safe/candidate flags are DTO evidence, not newly certified by presentation."
+    },
+    {
+      "path": "resources/js/components/mlb/MlbMatchupPeriodModels.vue",
+      "sha256": "598e58baa0034dc9088ba5df3fb5ff451df5f0e8ca2de99fd00eab2ed195c7b3",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 141,
+      "semantic_notes": "Actual drawer period model tracking with distinct shadow/qualified states, home/away/tie uncertainty and exact artifact/run/dataset/feature lineage, decision eligibility reasons preserved. No promotion/model action."
+    },
+    {
+      "path": "resources/js/components/nfl/NflSignalsPanel.vue",
+      "sha256": "37748d392576b67ae211517fe9c97614b1aa6608d2e46f14308d906a92998684",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 195,
+      "semantic_notes": "Stored signals read onmount, loading/error/empty and week/futures/edge/streak distinct, null percentage unavailable. Actual board insights uses selectedSeason key so season changes remount; missing-watch suspicion refuted. Optional missing projected_wins currently formats0.0, producer reachability/control still required before defect."
+    }
+  ],
+  "scope": "Complete private current source; parent import/key snippets supplemental only. No API/model/provider/activation or new confirmed defect."
+}

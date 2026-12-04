@@ -1,0 +1,58 @@
+{
+  "scope": "Current local shared injury repair; SQLite/fake HTTP only, no production or native engine acceptance",
+  "before": {
+    "tests_failed": 17,
+    "tests_passed": 2,
+    "assertions": 22,
+    "seconds": 4.11
+  },
+  "duplicate_before": {
+    "failed": 2,
+    "assertions": 2,
+    "seconds": 1.64
+  },
+  "partial_before": {
+    "failed": 1,
+    "assertions": 1,
+    "seconds": 1.6
+  },
+  "final": {
+    "tests_passed": 110,
+    "assertions": 420,
+    "seconds": 6.98
+  },
+  "hashes": {
+    "app/Actions/ESPN/AbstractSyncPlayerInjuries.php": "dd9ec746d4ebb43ae8aae79766c82d4da5d66a23af1d46d82775ed6822de1215",
+    "app/Actions/ESPN/NFL/SyncPlayerInjuries.php": "02903499ced8056eb419d31b937bda19be12ba32376fa8aa69d8b391ebc4fdc0",
+    "app/Actions/ESPN/NBA/SyncPlayerInjuries.php": "218d055ef369e4c706cb14d0218a0e7c4693b403996c449ea7fed33f3bbfb34b",
+    "tests/Feature/ESPN/InjuryRefreshIntegrityTest.php": "c27a812520cdb84186fdbf0a50eb07a915ae4b87569e5b7fe859932e03326b79"
+  },
+  "current19_frozen_copy_includes_these_changes": false,
+  "providers_contacted": false,
+  "production_mutated": false,
+  "queue_followup": {
+    "before": {
+      "failed": 12,
+      "passed": 1,
+      "assertions": 14,
+      "seconds": 1.77
+    },
+    "final": {
+      "passed": 130,
+      "assertions": 457,
+      "seconds": 7.43
+    },
+    "hashes": {
+      "app/Actions/ESPN/AbstractSyncPlayerInjuries.php": "e260f6e4e2a2c4d7d1b3069838169fc2c3a37a02ce73ea809133d1f067ba2797",
+      "app/Jobs/ESPN/CFB/FetchPlayerInjuries.php": "44880dcbe66ef64372141e6fe4e21ff355b31940685c490628abb04746d2052f",
+      "app/Jobs/ESPN/MLB/FetchPlayerInjuries.php": "855b0da17880cacd4a286d811a0dff245d4e17b07bd1a16d69feb1e70275362a",
+      "app/Jobs/ESPN/NBA/FetchPlayerInjuries.php": "99dbac654123f5b8ab44190e8ccf2ccb0e7a43d829a47e71f7c149122f2d9490",
+      "app/Jobs/ESPN/NFL/FetchPlayerInjuries.php": "9ed91db6cc0820531bfc1900018d2ffb397df4db0afa061fbe21fe0be538f365",
+      "app/Jobs/ESPN/WCBB/FetchPlayerInjuries.php": "edf83f487118b5fbb4cf214e8a0af0b17bc8b6d1f6def6e47c0dda8631f86cba",
+      "app/Jobs/ESPN/WNBA/FetchPlayerInjuries.php": "0aac6fd6664e45847a69149c02c4717cf4c38731a37002634677cb081ffc756e",
+      "tests/Feature/ESPN/InjuryJobReliabilityTest.php": "0e0003976694bf059bb76639e1de528d54069923708163c97d3e7d891d89c495"
+    },
+    "isolated_sqlite_copy_includes_revision": true,
+    "current19_mysql_copy_includes_revision": false
+  }
+}

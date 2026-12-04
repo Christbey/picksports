@@ -1,0 +1,54 @@
+{
+  "observed_at_utc": "2026-11-28T05:09:00.161149+00:00",
+  "user_explicit_approval_received": true,
+  "prior_rejection_preserved_and_authorization_gap_closed": true,
+  "lockfiles": {
+    "composer.lock": "f1599beee8adb291541c7d37f153c03fb87d9d16dd74dcc034a006072f5c9440",
+    "package-lock.json": "cd52067bef94e3519982ecbb631cb44f3239efde072e42ec81a9dd3ffc43f4e2"
+  },
+  "results": {
+    "composer": {
+      "raw_entry_matches": 32,
+      "unique_package_version_advisory_classification_matches": 32,
+      "affected_package_names": 12,
+      "severity_counts": {
+        "low": 3,
+        "critical": 1,
+        "medium": 4,
+        "high": 3,
+        "unspecified": 21
+      }
+    },
+    "npm": {
+      "raw_entry_matches": 135,
+      "unique_package_version_advisory_classification_matches": 103,
+      "affected_package_names": 22,
+      "severity_counts": {
+        "high": 52,
+        "moderate": 46,
+        "low": 4,
+        "critical": 1
+      }
+    }
+  },
+  "classification_limit": "Lock runtime/development markers are not deployment reachability; build tools may be marked runtime in npm locks. Duplicate installed entries are counted separately only in raw_entry_matches. Package names/version ranges matched locally using Composer Semver and npm semver; official raw responses retained privately.",
+  "laravel_token_guard_reachability": "Framework12.66 matches upstream critical GHSA-f9x3-7vq9-cph6. Current source auth guards are session/Passport/custom viaRequest, not built-in framework TokenGuard; no exploitable application path established. Effective production config and other advisory reachability remain unverified.",
+  "source_advisory": "https://github.com/laravel/framework/security/advisories/GHSA-f9x3-7vq9-cph6",
+  "raw_evidence_root": "/private/tmp/picksports-authorized-dependency-advisory-20261128",
+  "raw_evidence_sha256": {
+    "packagist-2.response.json": "daada43ff67baf828d2225833a4d8c132e67266e1bbfc471c228f4607d0564ff",
+    "match-composer.php": "4ed4cab160abb5fb46bfbb7e74f850d1e6d627f233baf94bf1dfe832824c54c1",
+    "npm-locked-matches.json": "ead7b5cc1d7c38b396246c27a0e793e0670706d26b22ae33421f5b0302dcf039",
+    "packagist-1.response.json": "b7329b6383fab708edf77548bc6399794300af8537f4be3d873ca28aa70cf229",
+    "retrieval-receipt.json": "7de31ed3cf87bdc3d9b24b3ba9ef6f1bf08e59946d8c2b4ec3e7308c69726c38",
+    "match-npm.cjs": "36bb2264a8e04b7724406f123863ed634656e97859feb993affdbf02a9f4ed69",
+    "npm-bulk.response.json": "712989908f6cf372349c6e2f6a42b6965e7e06010734860dc1008d9a573e0da3",
+    "npm-approved-bulk-request.json": "97806aa726a933af1161c74cd824fe752bf71b62d9d6bf48c20d4dc1d899af1d",
+    "retrieve-approved-advisories.py": "a5d744b6a86f5fdd6c8caaa06917662f063023d9db53841c99e1b6624a864c39",
+    "packagist-3.response.json": "0f002490e2da131d74fa518502598ef5a0fc7759bffdc725aeda036f856b9b72",
+    "composer-locked-matches.json": "a3c431aa436b26e42520a6c73ec1f4dab7f51933c04105b5b39a8f79fa0152c6",
+    "composer-all-advisories.json": "5de7c5bab58bff5ff4901889142df2ce746fe462e81dcf77946d1afc04c9e98c"
+  },
+  "status": "affected_locked_versions_remediation_and_reachability_pending",
+  "source_or_lock_changed": false
+}

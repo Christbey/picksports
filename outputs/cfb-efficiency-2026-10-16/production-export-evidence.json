@@ -1,0 +1,5 @@
+{
+  "command_id": "comm-a3001372-9a1f-4e6f-9277-60531b9353a7",
+  "exit_code": 0,
+  "output": "   Illuminate\\Database\\QueryException  SQLSTATE[HY001]: Memory allocation error: 1038 Out of sort memory, consider increasing server sort buffer size (Connection: mysql, Host: db-a280d080-a70b-4a0d-88de-ce496ac6753f.us-east-2.db.laravel.cloud, Port: 3306, Database: production, SQL: select * from `event_input_snapshots` where `sport_event_id` = 202 and `sport` = cfb and `phase` = pregame and `captured_at` < 2026-09-19 18:00:00 and `created_at` < 2026-09-19 18:00:00 and (`latest_source_available_at` is null or `latest_source_available_at` < 2026-09-19 18:00:00) order by `captured_at` desc limit 1).\n"
+}

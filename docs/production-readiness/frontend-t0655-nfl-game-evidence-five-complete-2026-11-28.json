@@ -1,0 +1,63 @@
+{
+  "status": "COMPLETE_FILE_SOURCE_REVIEW_ONLY",
+  "files": 5,
+  "lines": 726,
+  "coverage_sha256": "1d5f8de4684c1a6d9abaaffe6e130493d047ab03a4058807452c7f0b5f3c9108",
+  "source": [
+    {
+      "path": "resources/js/components/game-page/NFLBoxScoreCard.vue",
+      "sha256": "dc0eab6b76b12968bdc1f32fccad8afd49b0a75051464d6c7cf991428a8b113c",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 99,
+      "prior_status": "inventoried_only",
+      "semantic_notes": "Box-score card delegates nullable row composition to nflBoxScoreRows, counts complete rows per side and displays stored update timestamps. Explicitly says populated fields do not certify final sync; region keyboard focus/labels and lower-level missing markers preserved. No direct fetch/write or delegated helper credit.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/components/game-page/NflEpaMatchupContext.vue",
+      "sha256": "b78df8448a996f7ac24c82c4e4cb79ab2578434ed7b4888dcd26fbc613d7360e",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 123,
+      "prior_status": "inventoried_only",
+      "semantic_notes": "EPA context uses finite-number unavailable formatting, eligible-sample checks, directional offense/defense definitions, play/game/through-date coverage, resampling intervals and opponent/recent context. Copy separates descriptive uncertainty/rank bands from future/betting confidence. No model math or report calculation here.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/components/game-page/NflPositionEpaMatchups.vue",
+      "sha256": "47b643225999162f310513db8c8510e4e8ffbf486ae04ecb9121d97b6f09e329",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 117,
+      "prior_status": "inventoried_only",
+      "semantic_notes": "Position EPA details require eligible sample for values/ranks, preserve null unavailable, show measured plays/games and mapping coverage. Explains targets/defensive-unit outcomes and no prediction adjustment; small-sample/defaultcount policy consumes existing typed report, not inferred scientific authority.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/components/game-page/NflMatchupSignals.vue",
+      "sha256": "91d503a1a3d2ac5849c6a6e298deb73b4de0f57670ef9174549c0e0864d511c9",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 113,
+      "prior_status": "inventoried_only",
+      "semantic_notes": "Game evidence loads only on expansion through actual games.matchupSignals client, windowselect resets cached data, aborts previous request and owns current response/finally by controller identity. Error has explicit no-result-inferred/Retry copy, unmount abort. GET only in this file, no paid/provider refresh or model write. Admin flag is presentation only.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/components/game-page/NflMatchupSignalEvidence.vue",
+      "sha256": "25342cde79adce8c326533bde580548c44ba278f81fb4aa223ff372108854d35",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 274,
+      "prior_status": "inventoried_only",
+      "semantic_notes": "Presentation caps4highlights with oneEPAperoffense then distinctother signals; preserves unavailable/finite values, current-vs-historical baseline/cutoff labels and nonindependent/descriptive warnings. Situational minsample filters/admin diagnostics show current coverage, not approval. Empty-state predicate differs from visible minsample filter, requiring actual partialhistory control before defect claim.",
+      "execution": "none_source_only"
+    }
+  ],
+  "reachable_contract": "NflMatchupSignals owns actual client GET by current game/window, lazy expansion/abort/retry; evidence children consume typed report. Stored game box score props and rowbuilder/freshness helpers delegated.",
+  "qualified_question": "Situational rows filter nonadmin sample>=minimum but no-history copy checks only any sample>0. Producer-shaped sample1/2 with minimum3 and no qualifiedrecords needs actual rendered control before claiming a missing-state defect. No execution/proven productionincidence.",
+  "no_established_new_runtime_defect": true,
+  "limits": "No PHP/Node/browser/provider/tests/model/fit/currentapp/index changes. No transitive helper/controller/type/module, scientificmethodology, forecastapproval/entitlement or backend authorization certificate.",
+  "utc": "2026-11-28T07:20:44.510349+00:00"
+}

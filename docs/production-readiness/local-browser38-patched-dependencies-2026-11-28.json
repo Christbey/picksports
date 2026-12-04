@@ -1,0 +1,150 @@
+{
+  "success": true,
+  "script_sha256": "2cef8afe8b607ed177aa5a1290833c217254b2b25aa667a403b7a138fbc9f875",
+  "support_sha256": "8cd3cb7cb798730509856f83b3478497413f383fa2106e63ec538de9c29a7d9f",
+  "capture_sha256": "c599c83ed7aae4c47a88ceaa788feac0adcee590bff8d9b649d4d51ca33d8473",
+  "commands": [
+    {
+      "command": [
+        "/private/tmp/picksports-node24-qualification-20261128/runtime/node-v24.22.3-darwin-arm64/bin/node",
+        "tests/browser/slate-parity.mjs"
+      ],
+      "exit": 0,
+      "error": null,
+      "cleanup_errors": [],
+      "seconds": 8.503488041,
+      "owned_pgid": 24147,
+      "child_terminal": true,
+      "members_remaining_before_final_cleanup": [],
+      "members_remaining_after_cleanup": [],
+      "log_sha256": "f81bc85bfc9345b42e1b52760f93fb23877de8acaa03e97096a3f9f7e8e83d77",
+      "log_bytes": 202,
+      "maximum_work_seconds": 240
+    },
+    {
+      "command": [
+        "/private/tmp/picksports-node24-qualification-20261128/runtime/node-v24.22.3-darwin-arm64/bin/node",
+        "tests/browser/settings-page-split.mjs"
+      ],
+      "exit": 0,
+      "error": null,
+      "cleanup_errors": [],
+      "seconds": 11.85240975,
+      "owned_pgid": 24177,
+      "child_terminal": true,
+      "members_remaining_before_final_cleanup": [],
+      "members_remaining_after_cleanup": [],
+      "log_sha256": "4bfe8ef4056ba7d0b12df7f6bdbf5179c349750cf3dee52fc7b4d1d56b40060f",
+      "log_bytes": 331,
+      "maximum_work_seconds": 240
+    }
+  ],
+  "network_receipts": {
+    "slate-parity": {
+      "contexts": [
+        {
+          "origin": "http://127.0.0.1:56792",
+          "allowed": 815,
+          "denied": [],
+          "websockets": 0,
+          "webSocketUrls": []
+        },
+        {
+          "origin": "http://127.0.0.1:56792",
+          "allowed": 815,
+          "denied": [],
+          "websockets": 0,
+          "webSocketUrls": []
+        },
+        {
+          "origin": "http://127.0.0.1:56792",
+          "allowed": 815,
+          "denied": [],
+          "websockets": 0,
+          "webSocketUrls": []
+        },
+        {
+          "origin": "http://127.0.0.1:56792",
+          "allowed": 815,
+          "denied": [],
+          "websockets": 0,
+          "webSocketUrls": []
+        }
+      ],
+      "admissions": {
+        "allowed": 3428,
+        "denied": []
+      }
+    },
+    "settings-page-split": {
+      "contexts": [
+        {
+          "origin": "http://127.0.0.1:56830",
+          "allowed": 0,
+          "denied": [],
+          "websockets": 0,
+          "webSocketUrls": []
+        }
+      ],
+      "admissions": {
+        "allowed": 448,
+        "denied": []
+      }
+    }
+  },
+  "source_node_assets_unchanged": true,
+  "seconds": 28.172477208,
+  "error": null,
+  "outputs": {
+    "slate-parity/browser.log": "f81bc85bfc9345b42e1b52760f93fb23877de8acaa03e97096a3f9f7e8e83d77",
+    "slate-parity/network.jsonl": "87bdc28772afb4e0cca47ec4c22fe5f18cd66a4bcdf32171b190a7b3fc64b941",
+    "slate-parity/cache/deps/_metadata.json": "0cf63d35cc570535bff374f7955945f06060094d6e9328428da47ec9cfed3763",
+    "slate-parity/cache/deps/clsx.js.map": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+    "slate-parity/cache/deps/chunk-7JMKFFLA.js": "7f313ec7a7b07e39d06a5c1a1ce77ff8ca4c12bcfdff7c35c420f28cea26b9b7",
+    "slate-parity/cache/deps/tailwind-merge.js.map": "fd2be9ca6dfbbf650359f4e9a896a5a4ca0c821fc9f04f4b7e4e5f4d46e0a445",
+    "slate-parity/cache/deps/chunk-ALH2JIWT.js": "b98000f757fe9def526e2bc0fb8b0a4f542761e8aed96063c85daa5b21e2c6d1",
+    "slate-parity/cache/deps/class-variance-authority.js": "8f5c62063fe3e9f594aa2d4b6376a55a3632c93d8c22365f04fac0e2f60f2af1",
+    "slate-parity/cache/deps/chunk-ALH2JIWT.js.map": "9bb1cd5a9d4175352e124489471ed05c3ce62e59f044c2d8a9c161b1eff0fc12",
+    "slate-parity/cache/deps/lucide-vue-next.js.map": "8948cb6d1a95e2eee16b0cbdfdc6ada5d809faaf751febf33a7a52341246e462",
+    "slate-parity/cache/deps/class-variance-authority.js.map": "09be32be053a4648e648919cc8ae277e6adc5c672509c7c124b6f1db3d4ea9ea",
+    "slate-parity/cache/deps/lucide-vue-next.js": "61e47902d780f9602b19af3896fdb3a83c59cade9039634f3e53d2cb0c39ec0f",
+    "slate-parity/cache/deps/chunk-PZ5AY32C.js": "30c77128186890ab8043f3a2502ab91c7d9dec358dd35ee0d89835189b1caa03",
+    "slate-parity/cache/deps/@vueuse_core.js.map": "23d7e4b0b068aeecc48bb6837ae20d98e3b3e96c475b2e7a2f2786c62cbf29b2",
+    "slate-parity/cache/deps/package.json": "3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a",
+    "slate-parity/cache/deps/reka-ui.js.map": "6e97bdd70cc2a0cc3cd1dce0cd47b693ccc3f863c0116f11bcffc479daa1c6bd",
+    "slate-parity/cache/deps/vue.js": "e7f019505538a4c566a76fb4045f803d669c86a25e49598da2bbdc3e0f20d8af",
+    "slate-parity/cache/deps/chunk-PZ5AY32C.js.map": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+    "slate-parity/cache/deps/tailwind-merge.js": "7824bca39d5c05d3928ac0cfb5d8504282898cc3af6cc5d68d310cf30259c060",
+    "slate-parity/cache/deps/vue.js.map": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+    "slate-parity/cache/deps/reka-ui.js": "ddcf74fbf7a4f22d02142771a30bf4e215004e119a81e6ef43a91a807d07db8b",
+    "slate-parity/cache/deps/clsx.js": "ec18dd6c4a1369f7e78d5452b465102a113ab97f7a05e6b86f480ce317c38540",
+    "slate-parity/cache/deps/@vueuse_core.js": "1b3dc8fd538052ef96ae778158fd043fa3b2b86c1fba69a2efc95e612c4e23a2",
+    "slate-parity/cache/deps/chunk-7JMKFFLA.js.map": "dc7eba7e71af7380f14d56949e47156a08eac03dd29783bf515a44a294a3e246",
+    "settings-page-split/browser.log": "4bfe8ef4056ba7d0b12df7f6bdbf5179c349750cf3dee52fc7b4d1d56b40060f",
+    "settings-page-split/network.jsonl": "3b38fdddac7038268bada09edbd32c979b7136432d2a1a46b53d6eeec4c45359",
+    "settings-page-split/cache/deps/_metadata.json": "fb94ce54c0c7fb766d1388cacedde293aef0246b8295e47a901d468523b0b328",
+    "settings-page-split/cache/deps/clsx.js.map": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+    "settings-page-split/cache/deps/chunk-7JMKFFLA.js": "7f313ec7a7b07e39d06a5c1a1ce77ff8ca4c12bcfdff7c35c420f28cea26b9b7",
+    "settings-page-split/cache/deps/tailwind-merge.js.map": "fd2be9ca6dfbbf650359f4e9a896a5a4ca0c821fc9f04f4b7e4e5f4d46e0a445",
+    "settings-page-split/cache/deps/chunk-ALH2JIWT.js": "b98000f757fe9def526e2bc0fb8b0a4f542761e8aed96063c85daa5b21e2c6d1",
+    "settings-page-split/cache/deps/class-variance-authority.js": "8f5c62063fe3e9f594aa2d4b6376a55a3632c93d8c22365f04fac0e2f60f2af1",
+    "settings-page-split/cache/deps/chunk-ALH2JIWT.js.map": "9bb1cd5a9d4175352e124489471ed05c3ce62e59f044c2d8a9c161b1eff0fc12",
+    "settings-page-split/cache/deps/lucide-vue-next.js.map": "8948cb6d1a95e2eee16b0cbdfdc6ada5d809faaf751febf33a7a52341246e462",
+    "settings-page-split/cache/deps/class-variance-authority.js.map": "09be32be053a4648e648919cc8ae277e6adc5c672509c7c124b6f1db3d4ea9ea",
+    "settings-page-split/cache/deps/lucide-vue-next.js": "61e47902d780f9602b19af3896fdb3a83c59cade9039634f3e53d2cb0c39ec0f",
+    "settings-page-split/cache/deps/chunk-PZ5AY32C.js": "30c77128186890ab8043f3a2502ab91c7d9dec358dd35ee0d89835189b1caa03",
+    "settings-page-split/cache/deps/@vueuse_core.js.map": "23d7e4b0b068aeecc48bb6837ae20d98e3b3e96c475b2e7a2f2786c62cbf29b2",
+    "settings-page-split/cache/deps/package.json": "3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a",
+    "settings-page-split/cache/deps/reka-ui.js.map": "6e97bdd70cc2a0cc3cd1dce0cd47b693ccc3f863c0116f11bcffc479daa1c6bd",
+    "settings-page-split/cache/deps/vue.js": "e7f019505538a4c566a76fb4045f803d669c86a25e49598da2bbdc3e0f20d8af",
+    "settings-page-split/cache/deps/chunk-PZ5AY32C.js.map": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+    "settings-page-split/cache/deps/tailwind-merge.js": "7824bca39d5c05d3928ac0cfb5d8504282898cc3af6cc5d68d310cf30259c060",
+    "settings-page-split/cache/deps/vue.js.map": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+    "settings-page-split/cache/deps/reka-ui.js": "ddcf74fbf7a4f22d02142771a30bf4e215004e119a81e6ef43a91a807d07db8b",
+    "settings-page-split/cache/deps/clsx.js": "ec18dd6c4a1369f7e78d5452b465102a113ab97f7a05e6b86f480ce317c38540",
+    "settings-page-split/cache/deps/@vueuse_core.js": "1b3dc8fd538052ef96ae778158fd043fa3b2b86c1fba69a2efc95e612c4e23a2",
+    "settings-page-split/cache/deps/chunk-7JMKFFLA.js.map": "dc7eba7e71af7380f14d56949e47156a08eac03dd29783bf515a44a294a3e246"
+  },
+  "utc": "2026-11-28T07:12:38.167687+00:00",
+  "scope": "Frozen105+4revieweddependencyoverlays, two actual local Vite fixture browsers with real pages and synthetic API/Inertia/push data. Expected28slatecomparisons and10settingsvariants. Screenshotcomparisons0; no baselinevisual/productionAPI/entitlement/SSRserver/Linux/fullcurrentapplication certificate. No PHP/models/provider/training/install/download or candidate/index/assets writes. Network routing constrains page requests to exact owned origin/ephemeralport; no OS-wide/process-egress certificate."
+}

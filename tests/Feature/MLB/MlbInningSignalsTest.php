@@ -18,6 +18,7 @@ use App\Services\MLB\Picks\MlbPickGradingService;
 use App\Services\OddsApi\GameOddsSnapshotRecorder;
 use App\Services\OddsApi\OddsApiService;
 use App\Services\Predictions\ModelRunRecorder;
+use App\Support\MLB\MlbGameStart;
 use App\Support\SportsViewCache;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
@@ -36,7 +37,7 @@ afterEach(function (): void {
 it('exposes quote-independent F3 and F5 insights on the predictions API', function (): void {
     Carbon::setTestNow('2026-07-30 10:00:00');
     [$game, $home, $away] = inningSignalGame(now()->addDay());
-    Game::factory()->create([
+    Game::factory()->withSyntheticWallStart((string) config('app.timezone'))->create([
         'season' => 2026,
         'season_type' => config('mlb.season.types.regular'),
         'game_date' => '2026-07-29',
@@ -50,6 +51,7 @@ it('exposes quote-independent F3 and F5 insights on the predictions API', functi
         'away_linescores' => [0, 0, 0, 0, 0, 1, 0, 0, 0],
     ]);
     $prediction = inningSignalPrediction($game);
+    app(MlbPeriodFeatureStore::class)->materialize(collect([$game]));
 
     Sanctum::actingAs(User::factory()->create());
     $this->getJson('/api/v2/sports/mlb/predictions?season=2026&from_date=2026-07-31&to_date=2026-07-31')
@@ -68,7 +70,7 @@ it('exposes quote-independent F3 and F5 insights on the predictions API', functi
 it('serves the composite mlb game page with timing and without request-time history replay', function (): void {
     Carbon::setTestNow('2026-07-30 10:00:00');
     [$game, $home, $away] = inningSignalGame(now()->addDay());
-    Game::factory()->create([
+    Game::factory()->withSyntheticWallStart((string) config('app.timezone'))->create([
         'season' => 2026,
         'season_type' => config('mlb.season.types.regular'),
         'game_date' => '2026-07-29',
@@ -229,13 +231,14 @@ it('uses promoted period probabilities and exposes shadow lineage on the predict
         'odds_updated_at' => now(),
     ]);
     $prediction = inningSignalPrediction($game);
+    app(MlbPeriodFeatureStore::class)->materialize(collect([$game]));
     $trainingRun = app(ModelRunRecorder::class)->create(
         sport: 'mlb',
         runType: 'training',
         modelVersion: 'mlb-period-multiclass-v1',
         featureVersion: 'mlb-period-moneyline-v1',
         blendVersion: 'mlb-period-multiclass-v1',
-        metadata: ['python_model_run_id' => 'period-python-run'],
+        metadata: ['python_model_run_id' => 'period-python-run', 'python_manifest' => ['timing_policy' => MlbGameStart::TIMING_POLICY, 'source_availability_verified' => true]],
         status: 'completed',
         completedAt: now()->subDay(),
         configHash: str_repeat('1', 64),
@@ -437,7 +440,7 @@ function inningSignalGame(CarbonInterface $date): array
         'name' => 'Cardinals',
         'abbreviation' => 'STL',
     ]);
-    $game = Game::factory()->create([
+    $game = Game::factory()->withSyntheticWallStart((string) config('app.timezone'))->create([
         'season' => 2026,
         'season_type' => config('mlb.season.types.regular'),
         'game_date' => $date->toDateString(),

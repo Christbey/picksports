@@ -1,0 +1,28 @@
+{
+  "receipt": {
+    "schema": "durable-private-completed-full10-checkpoint-v1",
+    "created_utc": "2026-11-28T01:42:35.897657+00:00",
+    "script_sha256": "fe98fc97044abe68a9f6b81ccea0c1903b3bf22c2f5a660b0957aef2cdbad1a3",
+    "full10_accepted": true,
+    "full10_outcomes": {
+      "passed": 10101,
+      "assertions": 64610,
+      "unsuccessful": 0,
+      "junit_failures": 0,
+      "junit_errors": 0,
+      "skipped": 0,
+      "planned": 10101
+    },
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/accepted-private-candidate-20261128T014234Z.tar.gz",
+    "archive_sha256": "9540fbde79a429fe5730dd03d80b7157b1f72501e5a8e1c1678c8af4c6461915",
+    "archive_bytes": 56274790,
+    "source_files": 7211,
+    "entries": 7555,
+    "archive_readback_verified": true,
+    "source_unchanged_during_archive": true,
+    "manifest_sha256": "80e9d533b18372d03385de555e2f043db0042a35136b6f215a94226325b07dad",
+    "scope": "Durable local private integrated source/evidence backup. Includes current accepted private source and completed passing tenth-full raw evidence, strict gate and exact-ID reconciliation:10101 passed/assertion count bound by reconciliation/zero failed,error,skipped or unsuccessful. Exact frozen manifest controls the tested application scope; current documentation and any later accepted changes remain separately attributed. Exact hashes control scope; not a release or production-readiness certificate."
+  },
+  "receipt_sha256": "01dddc1c63660d8bf9a42e63584198960b4f14616eb2ba809e5f9acaf498f286",
+  "scope": "Exact archive backup only; later changes separate"
+}

@@ -1,0 +1,40 @@
+{
+  "files": 4,
+  "lines": 582,
+  "coverage_sha256": "45ca063d58e45134b27499b90702658b332b4f4cbec7d0322316b6ef61a05b7d",
+  "rows": [
+    {
+      "path": "resources/js/pages/Admin/NflExperimentalRatings.vue",
+      "sha256": "14bf47b1dc975fc86fb1225d85bcbea16d360a19d75d0dd12c556515900f13dd",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 101,
+      "semantic_notes": "Read-only stored regular-season custom EP display, quarantine/source/unknown calculation time explicitly distinguished, identity-order versus validated power rank disclaimer; owning route targeted trace auth+admin. No model activation or automatic refresh."
+    },
+    {
+      "path": "resources/js/layouts/app/AppSidebarLayout.vue",
+      "sha256": "1b79d2a087e926b7e19d62bed0575e72c4cc2f9104d02e48b55b511c270b6838",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 163,
+      "semantic_notes": "Theme context and impersonation banner, explicit stop POST; authenticated visible-only heartbeat30s guard/60s interval with initialdelay, listener/timer cleanup and ignored transient failures. No heartbeat/body executed."
+    },
+    {
+      "path": "resources/js/lib/nflUnitMetrics.json",
+      "sha256": "0d44a95f950338c0f1c137dedc3aa5b60ffd2d4ca300aad24ad94a6cb1073264",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 92,
+      "semantic_notes": "All92line static descriptor table: offense/defense/specialteams IDs, labels, higher/lower and attribution caveats. Actual import NflMarketHistory identified; structured descriptions are not evidence of populated metrics."
+    },
+    {
+      "path": "resources/js/pages/Debug/PredictionAccess.vue",
+      "sha256": "09fc464dc43289ead315c8aa48d3a60605788d60b782988b956bd5a07a1d4a7b",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 226,
+      "semantic_notes": "Read-only authenticated own-account effective permission and tier-sync diagnostic render, sport query URL encoded, permission sources kept distinct. Targeted route trace auth/onboarded/verified; no delegated controller whole credit or authorization bypass inferred."
+    }
+  ],
+  "scope": "Current private whole source and supplemental owning route/import traces; no runtime/account/provider/model operation or new confirmed defect."
+}

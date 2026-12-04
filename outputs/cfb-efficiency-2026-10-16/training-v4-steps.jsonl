@@ -1,0 +1,63 @@
+{"at": "2026-10-17T04:53:12.880099+00:00", "phase": "fit_started", "cutoff": "2026-09-14T00:00:00+00:00"}
+{"at": "2026-10-17T13:30:56.476768+00:00", "phase": "fit_finished", "games": 827, "seconds": 132.81, "efficiency_keys": ["pass", "rush", "pass_epa", "rush_epa", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T13:30:56.479017+00:00", "phase": "evaluation_started", "games": 221, "benchmark": false, "regulation_only": true}
+{"at": "2026-10-17T13:31:11.169317+00:00", "phase": "evaluation_finished", "games": 216, "excluded": {"Opponent has no connected observed history": 5}, "seconds": 14.69}
+{"at": "2026-10-17T13:31:11.169539+00:00", "phase": "fit_started", "cutoff": "2026-09-14T00:00:00+00:00"}
+{"at": "2026-10-17T13:32:46.301404+00:00", "phase": "fit_finished", "games": 827, "seconds": 95.13, "efficiency_keys": ["pass", "rush", "pass_epa", "rush_epa", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T13:32:46.302272+00:00", "phase": "evaluation_started", "games": 221, "benchmark": false, "regulation_only": true}
+{"at": "2026-10-17T13:33:01.247496+00:00", "phase": "evaluation_finished", "games": 216, "excluded": {"Opponent has no connected observed history": 5}, "seconds": 14.95}
+{"at": "2026-10-17T13:33:01.247885+00:00", "phase": "fit_started", "cutoff": "2026-09-14T00:00:00+00:00"}
+{"at": "2026-10-17T13:34:37.964269+00:00", "phase": "fit_finished", "games": 827, "seconds": 96.72, "efficiency_keys": ["pass", "rush", "pass_epa", "rush_epa", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T13:34:37.965160+00:00", "phase": "evaluation_started", "games": 221, "benchmark": false, "regulation_only": true}
+{"at": "2026-10-17T13:34:53.023592+00:00", "phase": "evaluation_finished", "games": 216, "excluded": {"Opponent has no connected observed history": 5}, "seconds": 15.06}
+{"at": "2026-10-17T13:34:53.023911+00:00", "phase": "fit_started", "cutoff": "2026-09-14T00:00:00+00:00"}
+{"at": "2026-10-17T13:36:15.771609+00:00", "phase": "fit_finished", "games": 827, "seconds": 82.75, "efficiency_keys": ["pass", "rush", "pass_epa", "rush_epa", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T13:36:15.772420+00:00", "phase": "evaluation_started", "games": 221, "benchmark": false, "regulation_only": true}
+{"at": "2026-10-17T13:36:31.193522+00:00", "phase": "evaluation_finished", "games": 216, "excluded": {"Opponent has no connected observed history": 5}, "seconds": 15.42}
+{"at": "2026-10-17T13:36:31.193944+00:00", "phase": "fit_started", "cutoff": "2026-09-14T00:00:00+00:00"}
+{"at": "2026-10-17T13:38:04.910296+00:00", "phase": "fit_finished", "games": 827, "seconds": 93.72, "efficiency_keys": ["pass", "rush", "pass_epa", "rush_epa", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T13:38:04.911341+00:00", "phase": "evaluation_started", "games": 221, "benchmark": false, "regulation_only": true}
+{"at": "2026-10-17T13:38:20.680609+00:00", "phase": "evaluation_finished", "games": 216, "excluded": {"Opponent has no connected observed history": 5}, "seconds": 15.77}
+{"at": "2026-10-17T13:38:20.681981+00:00", "phase": "fit_started", "cutoff": "2026-09-14T00:00:00+00:00"}
+{"at": "2026-10-17T13:40:06.074362+00:00", "phase": "fit_finished", "games": 827, "seconds": 105.39, "efficiency_keys": ["pass", "rush", "pass_epa", "rush_epa", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T13:40:06.075315+00:00", "phase": "evaluation_started", "games": 221, "benchmark": false, "regulation_only": true}
+{"at": "2026-10-17T13:40:21.741835+00:00", "phase": "evaluation_finished", "games": 216, "excluded": {"Opponent has no connected observed history": 5}, "seconds": 15.67}
+{"at": "2026-10-17T13:40:21.742246+00:00", "phase": "fit_started", "cutoff": "2026-09-14T00:00:00+00:00"}
+{"at": "2026-10-17T13:41:12.079505+00:00", "phase": "fit_finished", "games": 827, "seconds": 50.34, "efficiency_keys": ["pass", "rush", "pass_epa", "rush_epa", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T13:41:12.080553+00:00", "phase": "evaluation_started", "games": 221, "benchmark": false, "regulation_only": true}
+{"at": "2026-10-17T13:41:28.039775+00:00", "phase": "evaluation_finished", "games": 216, "excluded": {"Opponent has no connected observed history": 5}, "seconds": 15.96}
+{"at": "2026-10-17T13:41:28.040203+00:00", "phase": "fit_started", "cutoff": "2026-09-14T00:00:00+00:00"}
+{"at": "2026-10-17T13:42:22.391280+00:00", "phase": "fit_finished", "games": 827, "seconds": 54.35, "efficiency_keys": ["pass", "rush", "pass_epa", "rush_epa", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T13:42:22.392290+00:00", "phase": "evaluation_started", "games": 221, "benchmark": false, "regulation_only": true}
+{"at": "2026-10-17T13:42:38.336090+00:00", "phase": "evaluation_finished", "games": 216, "excluded": {"Opponent has no connected observed history": 5}, "seconds": 15.94}
+{"at": "2026-10-17T13:42:38.336533+00:00", "phase": "fit_started", "cutoff": "2026-09-14T00:00:00+00:00"}
+{"at": "2026-10-17T13:43:37.158820+00:00", "phase": "fit_finished", "games": 827, "seconds": 58.82, "efficiency_keys": ["pass", "rush", "pass_epa", "rush_epa", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T13:43:37.159864+00:00", "phase": "evaluation_started", "games": 221, "benchmark": false, "regulation_only": true}
+{"at": "2026-10-17T13:43:53.503862+00:00", "phase": "evaluation_finished", "games": 216, "excluded": {"Opponent has no connected observed history": 5}, "seconds": 16.34}
+{"at": "2026-10-17T13:43:53.504302+00:00", "phase": "fit_started", "cutoff": "2026-09-14T00:00:00+00:00"}
+{"at": "2026-10-17T13:44:47.725703+00:00", "phase": "fit_finished", "games": 827, "seconds": 54.22, "efficiency_keys": ["pass", "rush", "pass_epa", "rush_epa", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T13:45:05.220794+00:00", "phase": "fit_started", "cutoff": "2026-09-28T00:00:00+00:00"}
+{"at": "2026-10-17T13:46:31.895714+00:00", "phase": "fit_finished", "games": 1048, "seconds": 86.67, "efficiency_keys": ["pass", "rush", "pass_epa", "rush_epa", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T13:46:31.912917+00:00", "phase": "fit_started", "cutoff": "2026-08-31T00:00:00+00:00"}
+{"at": "2026-10-17T13:47:01.027746+00:00", "phase": "fit_finished", "games": 587, "seconds": 29.11, "efficiency_keys": ["pass", "rush", "pass_epa", "rush_epa", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T13:47:01.028146+00:00", "phase": "evaluation_started", "games": 73, "benchmark": false, "regulation_only": false}
+{"at": "2026-10-17T13:47:02.484689+00:00", "phase": "evaluation_finished", "games": 0, "excluded": {"No eligible FPI distribution benchmark": 30, "Opponent has no connected observed history": 43}, "seconds": 1.46}
+{"at": "2026-10-17T13:47:02.486078+00:00", "phase": "fit_started", "cutoff": "2026-09-07T00:00:00+00:00"}
+{"at": "2026-10-17T13:47:41.943257+00:00", "phase": "fit_finished", "games": 705, "seconds": 39.46, "efficiency_keys": ["pass", "rush", "pass_epa", "rush_epa", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T13:47:41.943818+00:00", "phase": "evaluation_started", "games": 87, "benchmark": false, "regulation_only": false}
+{"at": "2026-10-17T13:47:48.173712+00:00", "phase": "evaluation_finished", "games": 39, "excluded": {"Opponent has no connected observed history": 2, "Missing original FPI evidence": 46}, "seconds": 6.23}
+{"at": "2026-10-17T13:47:48.175145+00:00", "phase": "fit_started", "cutoff": "2026-09-14T00:00:00+00:00"}
+{"at": "2026-10-17T13:48:38.797617+00:00", "phase": "fit_finished", "games": 827, "seconds": 50.62, "efficiency_keys": ["pass", "rush", "pass_epa", "rush_epa", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T13:48:38.798215+00:00", "phase": "evaluation_started", "games": 75, "benchmark": false, "regulation_only": false}
+{"at": "2026-10-17T13:48:45.557647+00:00", "phase": "evaluation_finished", "games": 56, "excluded": {"Missing original FPI evidence": 19}, "seconds": 6.76}
+{"at": "2026-10-17T13:48:45.559122+00:00", "phase": "fit_started", "cutoff": "2026-09-21T00:00:00+00:00"}
+{"at": "2026-10-17T13:49:55.461986+00:00", "phase": "fit_finished", "games": 938, "seconds": 69.9, "efficiency_keys": ["pass", "rush", "pass_epa", "rush_epa", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T13:49:55.462623+00:00", "phase": "evaluation_started", "games": 99, "benchmark": false, "regulation_only": false}
+{"at": "2026-10-17T13:50:03.578557+00:00", "phase": "evaluation_finished", "games": 57, "excluded": {"Missing original FPI evidence": 42}, "seconds": 8.12}
+{"at": "2026-10-17T13:50:14.770978+00:00", "phase": "evaluation_started", "games": 96, "benchmark": false, "regulation_only": false}
+{"at": "2026-10-17T13:50:26.001242+00:00", "phase": "evaluation_finished", "games": 55, "excluded": {"Missing original FPI evidence": 41}, "seconds": 11.23}
+{"at": "2026-10-17T13:50:26.001718+00:00", "phase": "evaluation_started", "games": 96, "benchmark": true, "regulation_only": false}
+{"at": "2026-10-17T13:50:30.396565+00:00", "phase": "evaluation_finished", "games": 55, "excluded": {"Missing original FPI evidence": 41}, "seconds": 4.39}
+{"at": "2026-10-17T13:50:30.409200+00:00", "phase": "fit_started", "cutoff": "2026-10-17T04:53:10.549169+00:00"}
+{"at": "2026-10-17T13:52:26.397239+00:00", "phase": "fit_finished", "games": 1249, "seconds": 115.99, "efficiency_keys": ["pass", "rush", "pass_epa", "rush_epa", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T13:52:26.443961+00:00", "phase": "complete", "artifact": "/Users/bey/Herd/github/picksports/outputs/cfb-efficiency-2026-10-16/model-v4.json", "sha256": "e67bf8dc1fda10c14997b3e73d4a3ec1e11df4ca17a5be10ccbf5efeafe25c90", "test_games": 55, "evaluation_artifact": "/Users/bey/Herd/github/picksports/outputs/cfb-efficiency-2026-10-16/model-v4.json.evaluation.json", "excluded": {"Missing original FPI evidence": 41}, "status": "challenger"}

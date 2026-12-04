@@ -1,0 +1,68 @@
+{
+  "status": "PRIVATE_DOC_ONLY_ADOPTED_NOT_FULL15_REQUALIFICATION",
+  "ordinal": 122,
+  "manifest_sha256": "85da36ea3eff07730fd5338e133eb72edee1fa6316700d786597f73a6243c6dc",
+  "rows": [
+    {
+      "target": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-clean-source/source121-nq234i5k/checkout/SCHEDULER_REFERENCE.md",
+      "pre_sha256": "93b13d53762e594bc5c20bb9e09fa76888eda8ce9fc67ce2f44a7d45653833bb",
+      "post_sha256": "b89a7a6d63da5e9ad91409645a607bcfc98afa812f95de5794183209bf3042cc",
+      "mode": 384,
+      "staged": "/private/tmp/backend-scheduler-doc122-prep-20261128/clean-SCHEDULER_REFERENCE.md",
+      "old_occurrences": 1,
+      "changed_lines": 1,
+      "kind": "scheduler_cadence"
+    },
+    {
+      "target": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/SCHEDULER_REFERENCE.md",
+      "pre_sha256": "ef1c6635c3f90a2ef7f6afae7ee4d7f3497558a9965f41b5bf8f70dfe404caec",
+      "post_sha256": "7f011e021b7eed0054cd64b933db67ec2064a429ee1cd6a4259b62796a9f0075",
+      "mode": 420,
+      "staged": "/private/tmp/backend-scheduler-doc122-prep-20261128/private-SCHEDULER_REFERENCE.md",
+      "old_occurrences": 1,
+      "changed_lines": 1,
+      "kind": "scheduler_cadence"
+    },
+    {
+      "target": "/Users/bey/Herd/github/picksports/SCHEDULER_REFERENCE.md",
+      "pre_sha256": "eafc58bcde741222b575af787461b0e4dc914795a8607d61aa06e02b81eecea6",
+      "post_sha256": "5c94b89308c49fd85580486224d4fa8ccaba583d10e4cea3806e2b16402635c9",
+      "mode": 420,
+      "staged": "/private/tmp/backend-scheduler-doc122-prep-20261128/shared-SCHEDULER_REFERENCE.md",
+      "old_occurrences": 1,
+      "changed_lines": 1,
+      "kind": "scheduler_cadence"
+    },
+    {
+      "target": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/operations/accessibility-fixtures.md",
+      "pre_sha256": "2c52cf3f2b0181900eea700248284649652cf4c52fe87642e64c54113edab13c",
+      "post_sha256": "1e8e3cc005af63aaf579761b8ff5652d7f890f7f59299da55682bf83f83b5a96",
+      "mode": 420,
+      "staged": "/private/tmp/frontend-a11y120-preparation-20261128/build-first62-doc-proposal-v1/guide-post.md",
+      "changed_lines": 1,
+      "kind": "browser_build_prerequisite"
+    },
+    {
+      "target": "/Users/bey/Herd/github/picksports/docs/operations/accessibility-fixtures.md",
+      "pre_sha256": null,
+      "post_sha256": "1e8e3cc005af63aaf579761b8ff5652d7f890f7f59299da55682bf83f83b5a96",
+      "mode": 384,
+      "staged": "/private/tmp/frontend-a11y120-preparation-20261128/build-first62-doc-proposal-v1/guide-post.md",
+      "changed_lines": 1,
+      "kind": "browser_build_prerequisite"
+    },
+    {
+      "target": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-clean-source/source121-nq234i5k/checkout/docs/operations/accessibility-fixtures.md",
+      "pre_sha256": "2c52cf3f2b0181900eea700248284649652cf4c52fe87642e64c54113edab13c",
+      "post_sha256": "1e8e3cc005af63aaf579761b8ff5652d7f890f7f59299da55682bf83f83b5a96",
+      "mode": 384,
+      "staged": "/private/tmp/frontend-a11y120-preparation-20261128/build-first62-doc-proposal-v1/guide-post.md",
+      "changed_lines": 1,
+      "kind": "browser_build_prerequisite"
+    }
+  ],
+  "root_peer_sha256": "fb571c0c9411f3e224bcd4db4695cc000d954dbc0ebb75b19dc74b91f8428226",
+  "browser_peer_sha256": "3446a2d52262ca2b3ba169a74caaf12cf91228e758dcc572e22d31e2de9d0170",
+  "full15_frozen_source121_preserved": true,
+  "scope": "NFL player-prop scheduler sentence and browser-guide build prerequisite only; no runtime, worker, provider, deployment or staging changes."
+}

@@ -1,0 +1,15 @@
+{
+  "accepted": true,
+  "targets_rehashed": 572,
+  "all_preimage_backups_rehashed": true,
+  "both_indexes_sha256": "3bcad31e5689ce73b74cb6192f8747e9b682983ec9769ec1f0c46c588c00d021",
+  "prefix113_preserved": true,
+  "shared_source4_unchanged": true,
+  "source_assets": 557,
+  "standalone_dist_adopted": false,
+  "journal_sha256": "12cb14158dfb1b1e548a1fc0ff9a78b3a44fec3a91e6014123ac727c4c538435",
+  "commit_sha256": "1362928c2ab44ff506bfb30b5fa2c1849c4b29b9f30ade28f17de300c6eb670b",
+  "receipt_sha256": "891f4b867aa400dfb89cf459f6dc7795e1a7738c2da627be8ab2a4989e2f3da5",
+  "scope": "Independent byte/journal/index readback only; no bodies/bootstrap/SQL. Shared full-application guard attributed to author commit; reviewer rechecked exact pinned shared4.",
+  "journal": "/private/tmp/nfl-monitor114-adoption-k161s6hg/journal-before-all-writes.json"
+}

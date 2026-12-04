@@ -1,0 +1,32 @@
+{
+  "files": 3,
+  "lines": 758,
+  "coverage_sha256": "e451bddbf2be6e8c6bd86eb7c68483e60999fddef8fe6f6904afaaaf2d55ce46",
+  "rows": [
+    {
+      "path": "resources/js/composables/useWebAuthnSignal.ts",
+      "sha256": "b88d76eaabedb0fc2d4e44e5b266c1dfa262b9bae6b74f4236ccdc7de2faf301",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 67,
+      "semantic_notes": "Optional browser signal capability gate and one current-user-details invocation, text-encoded user identity and pseudo credential ID. Browser specification/real authenticator compatibility remains unqualified; no credential content read or actual browser API invoked."
+    },
+    {
+      "path": "resources/js/composables/usePasskeys.ts",
+      "sha256": "6c39857fa32b0c07cfa53be9317f32bc822bac16a87278483fcdc6345e770164",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 460,
+      "semantic_notes": "Full creation/assertion binary/base64url transport, secure-context gate, server challenge ID, one CSRF refresh retry and one expired-challenge reauthentication retry; explicit list error, DELETE401/404 guidance, server redirect navigation, label fallback. No crypto/actual browser ceremony certificate."
+    },
+    {
+      "path": "resources/js/composables/useWebPushPreferences.ts",
+      "sha256": "a7761b01c3d83d89c991fb1d0abdba3fddf30780fd32f9a9532ac1877ffe5a32",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 231,
+      "semantic_notes": "Permission/config/support admission, service-worker subscription and persisted success only on enable responseOK; device unsubscribe precedes server delete, whose response status is currently not checked. Qualified source question: distinguish device-disabled from server cleanup acknowledgement with actual component/server-failure control before finding. No notification/provider request performed."
+    }
+  ],
+  "scope": "Current private complete source; no browser/device/network/crypto execution or new confirmed defect."
+}

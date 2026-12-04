@@ -1,0 +1,26 @@
+{
+  "files": 2,
+  "lines": 1394,
+  "coverage_sha256": "617319ef496a8f06fb44f0cffc340879705bad5bd11e31d895f58ffbed6aa638",
+  "rows": [
+    {
+      "path": "resources/js/types/api-v2.ts",
+      "sha256": "a400dce221f5ef2b08a81740b70c1ef2d50a749c2dba4b8a096f60031e4932b6",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 437,
+      "semantic_notes": "Whole437line transport surface; extensible sport/ID/meta and collection/item generics, nullable observed start/scores/clock provenance, source timestamps and market/grade fields, nested period context. Generic Record extensions are not runtime schema or authentication validation."
+    },
+    {
+      "path": "resources/js/types/sports.ts",
+      "sha256": "015db4a626421a445a3e6b28727890794baeb6b39f443617df05f2a4e982297f",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 957,
+      "semantic_notes": "Whole957line current domain revalidation: market recommendation versus probability/approval statuses, observed/provisional live clocks, canonical spread conventions, nullable projection/top-performer values, sample-bound NFL windows, historical reconstruction and pitcher forecast lineage. TS required/nullable fields do not certify actual producer storage or model authority."
+    }
+  ],
+  "publication_status": "PUBLISHED_AFTER_ROOT_CAPTURE_RELEASE",
+  "scope": "Whole private current types; no application body or transitive producer/schema certification.",
+  "held_draft_sha256": "b29eb0a1d784743f2fc8c57df497d061a11f54b15dece43ac1bcaaac3c9a4bed"
+}

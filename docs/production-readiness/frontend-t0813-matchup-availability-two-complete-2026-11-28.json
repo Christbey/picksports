@@ -1,0 +1,24 @@
+{
+  "files": 2,
+  "lines": 968,
+  "coverage_sha256": "768075191e513fd7e9c4a1eed292ee8806bfda07d604593979f8c97dd195656f",
+  "rows": [
+    {
+      "path": "resources/js/components/game-page/InjuryReportCard.vue",
+      "sha256": "f2d367ff79cd15e3f0a19bdc01c6f40a052546efe45509fd18b4ac00b1eac2bd",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 531,
+      "semantic_notes": "Whole531line current availability rendering, available versus unavailable/stored listings and source-clock caveats, nullable report/date labels,3row expansion and explicit model-impact notes. Fallback impact heuristics are display classifications, not independent medical/source freshness or betting approval evidence."
+    },
+    {
+      "path": "resources/js/components/game-page/MatchupHero.vue",
+      "sha256": "0a060fe6bd804bab7ef215db82e4bb952afae59ac3c9348d95e2b468167fad1f",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 437,
+      "semantic_notes": "Whole437line identity/compact display, linkTeams false yields nonlink div and nohref, safe teamcolor, explicit observed starts_at clock vs unavailable, existing result/total grades require actual line/total, nullable starter rating omitted. Unknown score presentation not inventedzero; no canonical kickoff authority certified by formatting alone."
+    }
+  ],
+  "scope": "Complete private current source; no provider/health guidance/browser/model/endpoint execution or new confirmed defect."
+}

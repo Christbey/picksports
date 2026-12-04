@@ -1,0 +1,28 @@
+{
+  "started_at_utc": "2026-11-26T20:08:47.968118+00:00",
+  "scope": "Private complete MLB numeric tabular and period prototypes plus bounded inventory; synthetic parity and negative controls only",
+  "source_files": 33,
+  "manifest_sha256": "9de8fc9478a478724dfc4b13a63c2c5937224dd8f044fcdc69437ea1e1dfc807",
+  "environment_allowlist_names": [
+    "HOME",
+    "LANG",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONNOUSERSITE",
+    "PYTHONPATH",
+    "PYTHONUTF8",
+    "TMPDIR",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "production_accessed": false,
+  "exit_code": 1,
+  "seconds": 3.15,
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T20:08:51.121974+00:00",
+  "log_sha256": "6f810a1ac1ab557e7fda37b71732ed52bf1ce4f7e64c8f649d7bb96b65d205e3",
+  "terminal_summary": "a-only-working-d2wn_e4p/pytest-temp/test_manifest_schema_version_r0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x115be88f0>\n\n    def test_manifest_schema_version_refuses_before_constructor(synthetic_csv, schema_path, tmp_path, monkeypatch):\n        result = train(synthetic_csv, schema_path, tmp_path / 'artifacts', run_id='schema-version-admission')\n        root = Path(result['run_dir'])\n        path = root / 'manifest.json'\n        manifest = json.loads(path.read_text())\n        manifest['feature_schema_version'] = 'different-schema-version'\n        path.write_text(json.dumps(manifest))\n        monkeypatch.setattr(XGBClassifier, '__init__', lambda *args, **kwargs: pytest.fail('Native constructor reached with a mismatched schema version'))\n        with pytest.raises(ValueError, match='schema version'):\n>           InferenceBundle.load(root)\n\ntests/test_numeric_role_admission.py:133: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/picksports_mlb_ml/inference.py:65: in load\n    classifier = load_tree(states[\"classifier\"], expected_kind=\"xgboost_binary_classifier\", feature_count=len(schema.feature_names))\nsrc/picksports_mlb_ml/numeric_artifacts.py:436: in load_tree\n    estimator = XGBRegressor(n_jobs=1) if expected_kind == \"xgboost_regressor\" else XGBClassifier(n_jobs=1)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nargs = (<[RuntimeError(\"scikit-learn estimators should always specify their parameters in the signature of their __init__ (no...nstructor (*args, **kwargs) doesn't  follow this convention.\") raised in repr()] XGBClassifier object at 0x11564fdd0>,)\nkwargs = {'n_jobs': 1}\n\n>   monkeypatch.setattr(XGBClassifier, '__init__', lambda *args, **kwargs: pytest.fail('Native constructor reached with a mismatched schema version'))\nE   Failed: Native constructor reached with a mismatched schema version\n\ntests/test_numeric_role_admission.py:131: Failed\n=========================== short test summary info ============================\nFAILED tests/test_numeric_role_admission.py::test_binary_native_base_score_refuses_before_constructor[0]\nFAILED tests/test_numeric_role_admission.py::test_binary_native_base_score_refuses_before_constructor[1]\nFAILED tests/test_numeric_role_admission.py::test_binary_native_base_score_refuses_before_constructor[-1]\nFAILED tests/test_numeric_role_admission.py::test_manifest_schema_version_refuses_before_constructor\n4 failed, 11 deselected in 2.27s\n"
+}

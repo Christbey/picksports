@@ -1,6 +1,17 @@
 <?php
 
 return [
+    'props' => [
+        'probability_experiment_enabled' => (bool) env('NFL_PROP_PROBABILITY_EXPERIMENT_ENABLED', true),
+        'shadow' => [
+            'enabled' => (bool) env('NFL_PROP_SHADOW_ENABLED', false),
+            'bundle_path' => env('NFL_PROP_SHADOW_BUNDLE_PATH', storage_path('app/ml/nfl-prop-shadow/frozen.json')),
+            'bundle_sha256' => env('NFL_PROP_SHADOW_BUNDLE_SHA256'),
+        ],
+        // Keep the opportunity candidate in shadow until chronological evaluation supports promotion.
+        'opportunity_projection_enabled' => env('NFL_PROP_OPPORTUNITY_PROJECTION_ENABLED', false),
+    ],
+
     'matchup_win_rate_sources' => [
         2026 => 'https://www.espn.com/nfl/story/_/id/49742016/2026-win-rates-team-player-rankings-pass-rush-run-stop-blocking',
     ],
@@ -34,6 +45,7 @@ return [
 
     'season' => [
         'default' => env('NFL_DEFAULT_SEASON', 2026),
+        'team_count' => 32,
         'types' => [
             'preseason' => 1,
             'regular' => 2,
@@ -538,6 +550,8 @@ return [
             'strong_model_signal_threshold' => env('NFL_ANALYSIS_STRONG_MODEL_SIGNAL_THRESHOLD', 65.0),
         ],
 
+        // Historical unverified configuration inventory. These figures are retained
+        // for audit only; matcher/public readers do not certify or expose them as current validation.
         'validated_signal_combos' => [
             [
                 'name' => 'home_pass_protection_rest_spot',
@@ -1151,7 +1165,8 @@ return [
     |
     */
     'player_futures' => [
-        'default_regular_season_games' => 18,
+        // Compatibility value only. Projection fallback uses the shared season-aware16/17 games rule, not18 schedule weeks.
+        'default_regular_season_games' => 17,
         'prior_games' => 4,
         'prior_share_games' => 6,
         'direct_rate_weight' => 0.45,
@@ -1337,8 +1352,6 @@ return [
         'recent_form_signal_scale' => 20.0,
         'sos_signal_scale' => 25.0,
         'injury_signal_scale' => 1.5,
-        'win_total_probability_scale' => 0.90,
-        'win_total_variance_floor' => 0.85,
         'preseason_prior_games' => 6,
         'preseason_prior_lookback_seasons' => 3,
         'preseason_prior_season_decay' => 0.55,

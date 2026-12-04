@@ -1,0 +1,39 @@
+{
+  "status": "blocked_external_advisory_egress_not_approved",
+  "audited_at_utc": "2026-11-26T00:28:20.342084+00:00",
+  "advisory_counts": null,
+  "runtime_high_critical_status": "unknown_not_audited",
+  "locks": {
+    "composer.lock": {
+      "sha256": "f1599beee8adb291541c7d37f153c03fb87d9d16dd74dcc034a006072f5c9440"
+    },
+    "package-lock.json": {
+      "sha256": "cd52067bef94e3519982ecbb631cb44f3239efde072e42ec81a9dd3ffc43f4e2"
+    }
+  },
+  "composer": {
+    "runtime_packages": 120,
+    "development_packages": 51
+  },
+  "npm": {
+    "lockfile_version": 3,
+    "package_entries": 508,
+    "runtime_entries": 183,
+    "development_only_entries": 325
+  },
+  "attempts": [
+    {
+      "name": "npm_all",
+      "success": false,
+      "has_advisory_metadata": false,
+      "error_code": null
+    },
+    {
+      "name": "npm_production",
+      "success": false,
+      "has_advisory_metadata": false,
+      "error_code": null
+    }
+  ],
+  "reason": "Sandbox network unavailable; network escalation automatically rejected because public advisory requests transmit repository dependency names/versions. No advisory request succeeded; no clean audit claimed."
+}

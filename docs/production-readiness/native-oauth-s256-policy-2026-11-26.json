@@ -1,0 +1,68 @@
+{
+  "finding": "NATIVE-PKCE-01",
+  "status": "fixed_local_scoped_acceptance_current_full_integration_pending",
+  "source": [
+    {
+      "path": "app/Services/Auth/NativeOAuthPkcePolicy.php",
+      "sha256": "7b4f7185980e8c45a5e50a50485420e6c673455c1139243761377235251b5477",
+      "review": "full; production integration and synthetic regression"
+    },
+    {
+      "path": "app/Services/Auth/NativeAuthCodeGrant.php",
+      "sha256": "a6e2227150a02422f5e908f42bab628ed3fe249756006841a404d1d6a7170a8f",
+      "review": "full; production integration and synthetic regression"
+    },
+    {
+      "path": "app/Providers/NativeOAuthServiceProvider.php",
+      "sha256": "5d0c23dd750191002c084b0e7128a0027fe4b35e892c939118335ddd313b5479",
+      "review": "full; production integration and synthetic regression"
+    },
+    {
+      "path": "bootstrap/providers.php",
+      "sha256": "37c6d4264b1b2a4a0151aae196a048a3cbfffb0a942f00b4f8a56d3d525dfe7f",
+      "review": "full; production integration and synthetic regression"
+    },
+    {
+      "path": "app/Console/Commands/Auth/ConfigureNativeOAuthClientCommand.php",
+      "sha256": "e8a05721105c0f07233cf7e6a771bcf1c1e33c44e1f6c6869067ca638032fbc5",
+      "review": "full; production integration and synthetic regression"
+    },
+    {
+      "path": "tests/Feature/Auth/NativeOAuthPkcePolicyTest.php",
+      "sha256": "ae72f2ab4a35469f92c9f98db722eb67f039a4463b72900382c06a8d944f913d",
+      "review": "full; production integration and synthetic regression"
+    },
+    {
+      "path": "tests/Support/NativePkceRouteProbe.php",
+      "sha256": "c59a528de0e11fc7c8c8f6f4f4a45244025b08689f800770f4e6475a57a01aef",
+      "review": "full; production integration and synthetic regression"
+    }
+  ],
+  "before": {
+    "log": "/private/tmp/native-oauth-pkce-before-corrected.log",
+    "failed": 6,
+    "passed": 4,
+    "assertions": 36,
+    "seconds": 2.9
+  },
+  "after": {
+    "log": "/private/tmp/native-oauth-pkce-final.log",
+    "passed": 45,
+    "assertions": 235,
+    "seconds": 3.99
+  },
+  "pint": {
+    "log": "/private/tmp/native-oauth-pkce-final-pint.log",
+    "exit": 0,
+    "paths": 7
+  },
+  "limits": [
+    "Synthetic keyless response; no production JWT/key/fleet acceptance",
+    "No concurrent client ownership mutation or native-engine acceptance",
+    "Existing issued access/refresh credentials are not revoked"
+  ],
+  "references": [
+    "https://www.rfc-editor.org/rfc/rfc8252.html#section-7.3",
+    "https://www.rfc-editor.org/rfc/rfc7636.html#section-4.2"
+  ]
+}

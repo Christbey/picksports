@@ -3,6 +3,9 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "test:browser:slate-parity": "node tests/browser/slate-parity.mjs",
+        "test:browser:settings": "node tests/browser/settings-page-split.mjs",
+        "test:browser:ci": "npm run test:browser:slate-parity && npm run test:browser:settings",
         "build": "vite build",
         "build:ssr": "vite build && vite build --ssr",
         "dev": "vite",
@@ -30,6 +33,7 @@
         "eslint-import-resolver-typescript": "^4.4.4",
         "eslint-plugin-import": "^2.32.0",
         "eslint-plugin-vue": "^9.32.0",
+        "playwright": "1.65.1",
         "prettier": "^3.4.2",
         "prettier-plugin-tailwindcss": "^0.6.11",
         "typescript": "^5.2.2",

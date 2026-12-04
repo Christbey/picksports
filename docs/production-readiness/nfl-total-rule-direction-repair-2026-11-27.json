@@ -1,0 +1,41 @@
+{
+  "scope": "Rule-local total support directional consistency only",
+  "changes": [
+    {
+      "path": "app/Services/NFL/NflTotalRuleSupport.php",
+      "source": "/private/tmp/ops-nfl-total-direction-E4CYEl/overlay/app/Services/NFL/NflTotalRuleSupport.php",
+      "expected_preimage_sha256": "93ad94c9f4adc40b60f85a3c62f0a89b2b8921779afdd0a1cc310cc96d0403f5",
+      "sha256": "0100c9f03709d97550549a93752edfcc1d3eba785d8b23bf893e153c94fedc74"
+    },
+    {
+      "path": "tests/Unit/NFL/NflTotalRuleDirectionBoundaryTest.php",
+      "source": "/private/tmp/ops-nfl-total-direction-E4CYEl/overlay/tests/Unit/NFL/NflTotalRuleDirectionBoundaryTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "e8e50b1c65facfc200b313caeb34e33a3aaa93f8659e02b24c396e751bddf2fd"
+    }
+  ],
+  "source_contract": "Engine emits name/label/action/market only. Global matching market_total_edge remains prerequisite. Rule-local standalone opposite over/under token in ASCII nonalphanumeric boundary refuses, including both tokens. No local direction remains eligible for existing globaledge, preserving generic total_market_edge_play. No current config/schema/probability/approval/action grading changes.",
+  "before": "Actual configured rule engine+service3 failures5positive14assert0.43s, unchanged runtime. Opposite weather/dome misattribution and mixed filtering.",
+  "after": "18 newcases25assert focused, final4files130/849 PASS5.66s256M;2Pint--test pass, source unchanged during test.",
+  "preserved_setup_limitation": "First compatibility129pass1fail841 due inherited SOURCE_VERSION nonhash string from previous template. Final runner uses SHA1(current service bytes) synthetic code identifier; no app/test assertions changed. Previous log preserved, not code defect.",
+  "limits": "No provider/model fit/native execution; pure rule filtering needs no native engine proof. Existing callers unchanged. Local direction does not certify probability or rule performance.",
+  "evidence": {
+    "run-after.py": "83dd86cfe1313a95a7d964c1046784da2e537799718ccadbb719224d12705bce",
+    "review.diff": "ef62c7205cd755b6d6a9997c8a98d0c4bac2a395bde7b23b78e53a7aebd454fa",
+    "formatted-compatibility-summary.json": "f9ed799c9a36f1a2fcf8811f1ec6d3716f310e1460ac02f089bab5904df71ddb",
+    "formatted-final-compatibility-receipt.json": "59a923d39e3f3c694808551100274453051028fc2620909787bd09ea6c430cd6",
+    "run-final-compatibility.py": "3eca17ac3b86297fc30074d488bd706f25957cc1b7c739438e49b5810b2b9aa8",
+    "final-compatibility-summary.json": "9947cc6f053dcc655f8d8c040525462094b8baaebc3b210432b9ded7de06384b",
+    "after-receipt.json": "692ae1b1c73b58490b102db8e75cb01163a1dd4346e41652f69d2e15863df564",
+    "before-receipt.json": "7562c31df919615e73087dda114a528068f14e113629d1065fbf59783266693c",
+    "run-compatibility.py": "9ea6b043e77354c67990ec60f0ad2dd2e208ac5626fd3f4d2f775dd72434a74b",
+    "formatted-final-compatibility.log": "d7a252c92f129ad293fd19fccf9835a5f6f77117dcdf44c71864b98d1787d56f",
+    "NflTotalRuleSupport-before.php": "93ad94c9f4adc40b60f85a3c62f0a89b2b8921779afdd0a1cc310cc96d0403f5",
+    "before.log": "1ce8b30fc1acbb88606d3cb1ef01518349b2f8fb4143b7d60ec776544e30d298",
+    "run-before.py": "f121595c4302e2400d25d059e09056f9c1f1c0daa090c05fbcc75ded0a61d3ea",
+    "formatted-compatibility-receipt.json": "b930f1c4f499f86acdcc9618de9dd30d1725eba0237ffac52a7d948ca808445f",
+    "formatted-compatibility.log": "9959f95e00478138360a7355751e2bbe8a8f030159c5aeb2b48660a70736f040",
+    "source-plan.json": "2ced3c8a96e269ada7d16698262acbf9764e1059d7d2aebe9e4cf6f79bce8e5e",
+    "after.log": "0721ebc1e626bef27e5a04ff2583de95967a7152e71009098ea575eb7b41d1b9"
+  }
+}

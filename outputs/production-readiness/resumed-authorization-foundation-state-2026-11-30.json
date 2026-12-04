@@ -1,0 +1,125 @@
+{
+  "status": "ACTIVE_AUTHORIZATION_FOUNDATION_AND_LIVE_FIXTURE_SUCCESSOR_SCOPED_PASS_WHOLE_PRIOR_SOURCE_RUNNING",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/live-fixture-lifecycle-binding.json",
+  "work": "/private/tmp/root-cfb-live-fixture-lifecycle-8n4eghzs/work",
+  "composition": {
+    "private_delta_paths": 109,
+    "new_paths": 66
+  },
+  "sqlite": {
+    "tests": 85,
+    "assertions": 299,
+    "scopes": [
+      {
+        "tests": 19,
+        "assertions": 134
+      },
+      {
+        "tests": 27,
+        "assertions": 121
+      },
+      {
+        "tests": 39,
+        "assertions": 44
+      }
+    ]
+  },
+  "native": {
+    "tests": 19,
+    "assertions": 115,
+    "reconciliation_sha256": "ec9aa72da1fa6fe3ea35f9a8da21d9ea6144b6de89df57e32d5f172c05c0b1da",
+    "all_groups_actual_ESRCH": true,
+    "credentials_and_datadir_removed": true,
+    "native_app_and_planner_bytes_match_final_source": true,
+    "unexercised_fixture_only_difference": "tests/Feature/CFB/LiveBettingTest.php"
+  },
+  "preserved_fixture_replays": [
+    {
+      "cause": "CalculationRun key is string, not int.",
+      "unsuccessful": 3
+    },
+    {
+      "cause": "Linked canonical markets must be created while prediction is draft.",
+      "unsuccessful": 3
+    }
+  ],
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-recovery-authorization-foundation-pgsw0xbu",
+  "manifest_sha256": "c30fa8d4941e47fb3533cb75c0bf88a7dd240bc582d06c893cdf09f29e65d7a9",
+  "whole_portable": {
+    "session_id": 86943,
+    "owner": "/private/tmp/root-cfb-mutation-postimage-ghp4lqbm/portable-full-attempt1",
+    "status_at_snapshot": "RUNNING_COMBINED_PRIVATE_PORTABLE_PLANS",
+    "current_scope_at_snapshot": 6,
+    "completed_scopes_at_snapshot": [
+      {
+        "plan": 1,
+        "expected": 2122,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "cf2098f95097298ae7896cd0a5d4881e3b756acb807de9b7db0b88992b31a6a1",
+        "limits": "1536M",
+        "executed": 2122,
+        "assertions": 20600,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 2,
+        "expected": 2219,
+        "exit_code": 1,
+        "reason": null,
+        "metadata_ids_sha256": "27ed17e4985754e71bff3321477464c0261e3fd68aad08d6ed38d597203a653c",
+        "limits": "1536M",
+        "executed": 2219,
+        "assertions": 11692,
+        "unsuccessful": 3
+      },
+      {
+        "plan": 3,
+        "expected": 2154,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "96cf1ddb080421799e0446ff97f3b5d76cbb8705b6b0181e366a07eb1fb22d1f",
+        "limits": "1536M",
+        "executed": 2154,
+        "assertions": 12350,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 4,
+        "expected": 2439,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "990a9f7a0387432e67f019ad731f6c224262d9f92e5eeacef63d53fe0df528e9",
+        "limits": "1536M",
+        "executed": 2439,
+        "assertions": 14853,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 5,
+        "expected": 529,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "e292a950a97e672f7ce66c6ea0f70e36c590e7025a3e22bea80e393705a484eb",
+        "limits": "1536M",
+        "executed": 529,
+        "assertions": 3773,
+        "unsuccessful": 0
+      }
+    ],
+    "source_drift_at_snapshot": {},
+    "limits": "Actual frozen pre-authorization source; retain its three CFB LiveBetting fixture failures. Poll real session; snapshot alone is not liveness proof."
+  },
+  "next": [
+    "Continue current whole portable run through actual session86943 without changing its frozen source or binding.",
+    "Implement revocation and atomic release-first clock apply with physical pre/postimage checks and append-only applied receipt, using the explicit independent authorization record.",
+    "Finish native concurrency, populated upgrade and final catalogs/style/whole/native/hosted verification on the final integrated source.",
+    "Complete final per-path attribution and outstanding operational/recovery/accessibility/fleet gates."
+  ],
+  "limits": [
+    "Authorization table/service currently records explicit requests only; no source-clock writer or revocation workflow is implemented.",
+    "No scientific release approval/status or source clock is changed by authorizing a preview.",
+    "New migration exercised only in synthetic SQLite/MySQL; no production DDL or populated upgrade claim.",
+    "Source157 remains last accepted whole checkpoint; no staging or production mutation/deployment."
+  ]
+}

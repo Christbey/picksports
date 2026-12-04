@@ -1,0 +1,75 @@
+{
+  "scope": "Narrow private worker execution serialization, no adoption",
+  "policy": {
+    "grouping": "NFL exact command verbs pipeline/readiness share existing logical group; MLB exact full command bytes share independent of schedule name; all other jobs unchanged",
+    "pending_unique": "uniqueId and uniqueFor unchanged",
+    "retry": "new grouped jobs constructor-fixed deadline now+86400; tries=1 preserved because actual Laravel retryUntil admission takes precedence; maxExceptions=1 makes first ordinary exception terminal",
+    "contention": "attached queued job release30 before any success heartbeat or callee; unattached direct contention throws visibly",
+    "lease": "job timeout+60 (1760 sync) required strictly below configured redis.retry_after (default2100), owner-safe cache Lock.release in finally",
+    "backward_compatibility": "new properties have defaults; preexisting serialized payload keeps its original maxTries/retryUntil/maxExceptions. No missing-property failure. An old payload cannot acquire the new retry metadata retroactively: contention retains old one-attempt failure semantics, not unlimited retries."
+  },
+  "before": {
+    "result": "2 genuine failures/2 positives/11 assertions1.86s256M",
+    "preserved_test": "/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/ops-scheduler-boundary-kcoglzfx/work/tests/Feature/ScheduledWorkerMutexBoundaryTest.before.php.txt",
+    "test_sha256": "f203b0f9633da482464c84efd5fb59a6fef04b7f2291485c76f5679238527a64",
+    "runtime": "/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/ops-scheduler-boundary-kcoglzfx/work/app/Jobs/RunScheduledCommand.before.php.txt",
+    "runtime_sha256": "00c783b93c960459a13884fc9e254248cae4eec04898535719b1ce92086c057b"
+  },
+  "after": {
+    "final": "19 tests/517 assertions PASS1.92s256M",
+    "initial_after": "15 pass/3 protected createPayload fixture errors, no runtime conclusion; corrected ReflectionMethod invokes actual framework payload generation",
+    "format": "exact2 Pint PASS after explicit temp directory; initial phar temporary-file setup error preserved",
+    "actual_worker": "Worker.process and CallQueuedHandler real payloads with SyncJob transport test subclass only overrides reservation attempts/delay; contention attempt2 releases30, identical payload attempt3 completes; unique pending lock retained then released; maxExceptions1 ordinary failure attempt4 terminal; fixed deadline expiry refused",
+    "other_controls": [
+      "owner-only release preserves successor owner",
+      "exception release and success release",
+      "different exact MLB commands not globally serialized",
+      "unchanged unique dispatch semantics",
+      "old absent serialized fields/defaults",
+      "invalid lease reservation refuses"
+    ]
+  },
+  "evidence": {
+    "scheduler-worker-before.log": {
+      "path": "/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/ops-scheduler-boundary-kcoglzfx/scheduler-worker-before.log",
+      "sha256": "79912423b559e2f68a6b9c3923601b3e16f0f440803ba3a48bb7453531c7a3ad"
+    },
+    "scheduler-worker-after1.log": {
+      "path": "/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/ops-scheduler-boundary-kcoglzfx/scheduler-worker-after1.log",
+      "sha256": "97c9d0d6444408ec6ce7e97e3dfa99e65b491e6f23ae6add1c47f29cd8532e6f"
+    },
+    "scheduler-worker-after2.log": {
+      "path": "/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/ops-scheduler-boundary-kcoglzfx/scheduler-worker-after2.log",
+      "sha256": "c5d1f604a61b16611c3a4e6aa14682ee673d1ddcd825becbb89ea55f51b1d5c2"
+    },
+    "scheduler-worker-after3.log": {
+      "path": "/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/ops-scheduler-boundary-kcoglzfx/scheduler-worker-after3.log",
+      "sha256": "eed992b5532007b1ea1df9920217a56a919ff64c16e5f870974fcd0876577ad1"
+    },
+    "scheduler-worker-final.log": {
+      "path": "/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/ops-scheduler-boundary-kcoglzfx/scheduler-worker-final.log",
+      "sha256": "2eb5165deea5ccb9a35a610e250bc459038e0aea587f3ed0e68bf7a3a24aefd2"
+    },
+    "scheduler-pint.log": {
+      "path": "/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/ops-scheduler-boundary-kcoglzfx/scheduler-pint.log",
+      "sha256": "233b8c925aece1f96beb0dc3bbb01999b9361fa6066915414884c6d86c558191"
+    },
+    "scheduler-pint2.log": {
+      "path": "/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/ops-scheduler-boundary-kcoglzfx/scheduler-pint2.log",
+      "sha256": "236c8dcfe1d8e8f6d58015e028bfe18cbb7f42453d30cd9bf9dae3e5e2183881"
+    }
+  },
+  "pinned_framework": {
+    "vendor/laravel/framework/src/Illuminate/Queue/Worker.php": "c02ad0fd72292d21bd59132091b7a4b63d7969f0402e7ba5f050604f84bcbbcb",
+    "vendor/laravel/framework/src/Illuminate/Queue/Queue.php": "51d6e9301df87ddb521520557d0e505e9a14231e2bc32be1d753e4648b4e7138",
+    "vendor/laravel/framework/src/Illuminate/Queue/CallQueuedHandler.php": "4d8e78d594cddd68da62252fd1aa4f8570295c91954e0fb233c7817eff224753",
+    "vendor/laravel/framework/src/Illuminate/Queue/Console/WorkCommand.php": "ab7f19f45217a7f11d6cdbf07535411bace3396d29d937be68adb7a6ce811448",
+    "vendor/laravel/framework/src/Illuminate/Cache/ArrayLock.php": "3892be6df8312bb428f7cc739f8ccac289f8f9357b61596f543a5c1b81f5e147"
+  },
+  "limitations": [
+    "Array cache/SQLite deterministic same-process tests, not Redis cross-process/fleet proof. Deployment must use the same shared lock-capable cache across workers, as scheduler/unique locking already require.",
+    "1700-second worker hard timeout and queue reservation contract must actually apply; fake time successor-owner test is release ownership only, not evidence a long running command can safely outlive lease.",
+    "No providers, model fit, production settings, scientific math or defaults changed; no native server/process active.",
+    "No claim arbitrary direct Artisan invocations outside RunScheduledCommand serialized."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "status": "ACTIVE_EXPLICIT_OPERATOR_WORKFLOW_SCOPED_PASS",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/recovery-operator-fixtures-binding.json",
+  "binding_sha256": "1518cc1eb46c83bdee1b9ec2c422cead57d5aaef6fadbef87ac665e46bf0e3bd",
+  "work": "/private/tmp/root-cfb-recovery-operator-fixtures-d796og5t/work",
+  "composition": {
+    "private_delta_paths": 116,
+    "new_paths": 73
+  },
+  "sqlite": {
+    "tests": 47,
+    "assertions": 309,
+    "reconciliation_sha256": "465ad010057afb0a98ef829eff093c9e724006a41162889312add71c764730ed"
+  },
+  "native": {
+    "tests": 47,
+    "assertions": 262,
+    "reconciliation_sha256": "ba449d3cd99d080fe552672f0efbfe4a226aca397023ab330811fbb194e2c5cd",
+    "owned_groups_actual_ESRCH": true,
+    "credentials_and_datadirs_removed": true
+  },
+  "preserved_failures": {
+    "sqlite": 8,
+    "native": 8,
+    "cause": "Seven Pest assertions used Throwable as a message string; one assertion queried a nonexistent canonical_predictions table. Corrected concrete exception types and owning model count; application source unchanged."
+  },
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-recovery-operator-x0ypep2o",
+  "manifest_sha256": "8e062f939c2679cc26ab244794b078482bda18b3eb81097025470be8586369e0",
+  "operator_guide": "docs/operations/cfb-final-start-recovery.md",
+  "whole_portable_terminal_state": "outputs/production-readiness/resumed-mutation-full-terminal-2026-11-30.json",
+  "next": [
+    "Qualify actual clock apply through explicit rebuild candidate and activation, metrics and safe future publication.",
+    "Final attribution, populated upgrade, catalogs/style and exact-source whole/native/hosted verification.",
+    "Operational recovery, fleet, accessibility and rollout gates."
+  ],
+  "limits": [
+    "New trusted internal CLI only, not deployed and not an independent authorization/login boundary.",
+    "No provider acquisition, rebuild, scientific approval or publication performed by clock CLI.",
+    "Runbook added to shared documentation separately; frozen application/test bytes unchanged.",
+    "No populated upgrade or final whole-source acceptance.",
+    "Source157 remains last accepted whole checkpoint; no staging or production mutation/deployment."
+  ]
+}

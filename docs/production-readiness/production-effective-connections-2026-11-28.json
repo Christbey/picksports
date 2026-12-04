@@ -1,0 +1,79 @@
+{
+  "result": {
+    "command_id": "comm-a3551811-93e0-4463-914a-648b2449b9c1",
+    "status": "command.success",
+    "exit_code": 0,
+    "probe": {
+      "schema": "production_effective_metadata_v1",
+      "php": "8.5.13",
+      "sql": {
+        "version": "8.4.7-7",
+        "session_time_zone": "SYSTEM",
+        "query_utc": "2026-11-28 09:38:33",
+        "account_identity_hash": "698f3037646a690d9f158a487452bdbcca6582409606af42ec549474a0383b3e"
+      },
+      "grants": {
+        "rows": 1,
+        "global_scope_present": true,
+        "global_all_privileges": false,
+        "grant_option_present": false,
+        "raw_grants_sha256": "54fd73692ff57bc94555c4f104dc8039018e18a9c9770f9a1e0688e731c6870d"
+      },
+      "connection": {
+        "configured_timezone": null,
+        "ssl_ca_option_present": false,
+        "session_cipher_present": false
+      },
+      "configuration": {
+        "queue_connection": "redis",
+        "queue_driver": "redis",
+        "queue_retry_after": 2100,
+        "cache_store": "redis",
+        "cache_driver": "redis",
+        "session_driver": "redis",
+        "session_secure_cookie": true,
+        "mail_default": "smtp",
+        "filesystem_default": "s3"
+      },
+      "queue_table_estimates": [
+        {
+          "TABLE_NAME": "failed_jobs",
+          "ENGINE": "InnoDB",
+          "TABLE_ROWS": 3596
+        },
+        {
+          "TABLE_NAME": "job_batches",
+          "ENGINE": "InnoDB",
+          "TABLE_ROWS": 0
+        },
+        {
+          "TABLE_NAME": "jobs",
+          "ENGINE": "InnoDB",
+          "TABLE_ROWS": 0
+        }
+      ],
+      "command_instance_processes": {
+        "queue_work": 0,
+        "schedule_work": 0,
+        "scope": "Only the command-run instance PID namespace; not the worker fleet"
+      },
+      "read_only_transaction_closed": true
+    },
+    "instance_relation": {
+      "available": false,
+      "reason": "Requested optional instance relationship omitted by Cloud response; actual command PID namespace only, no App/Bulk identity inference"
+    },
+    "identity_before_after_equal": true,
+    "original_submit_wrapper_sha256": "e907da0f4d28a4489e701eaf8e2a7dd6024c2cdc3ebdadec86499e37f5780532",
+    "saved_response_sha256": "3881dadddca95ec7c7325a111a7111f05be7b3449a14d83b5433ea6230b16907",
+    "probe_sha256": "0765641efe48aaaf259a3c3eebde4400cf659c9f6d87b1d80a7008b8c3359213",
+    "successor_collector_sha256": "c0f622594e387cf8d9403a1ca1598ae61402250794ce6abe453d99f38fa08240",
+    "collected_at_utc": "2026-11-28T09:40:33.557578+00:00",
+    "original_collector_refused_optional_relation": true,
+    "remote_probe_reexecuted": false
+  },
+  "independent_peer_sha256": "ed0baa47d5f07606dbc90b64dde5bd78f7a6ba428908d382cd4d2c9bb42de972",
+  "limits": [
+    "Metadata/configuration only; all enabled connection, worker/delivery and transport/recovery acceptance gates remain separate."
+  ]
+}

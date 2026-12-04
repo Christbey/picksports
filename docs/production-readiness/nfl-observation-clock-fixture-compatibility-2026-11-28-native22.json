@@ -1,0 +1,237 @@
+{
+  "status": "PASS_NATIVE_AFTERONLY_COMPONENT_QUALIFICATION_NO_ADOPTION",
+  "completed_at_utc": "2026-11-28T04:08:05.897381+00:00",
+  "scope": "One currentprivate97 child plus exact6 overlays; same8NFLclockmatrix+4CBBchronological+2existingCBB+8CBBforecast. No other9NFLfixturefiles included.",
+  "root": "/private/tmp/combined-native22-iraptuso/work",
+  "effective_sha256": "69926516ef7eda04c51211b612a721b29f0880b6302e09ad31dd5d95d363a2ad",
+  "parent_index97_sha256": "740681a3b2de84f265f5c325c0799db4f994470654fb91808f194cde82ea3edf",
+  "source_count": 7421,
+  "vendor_count": 15859,
+  "asset_count": 206,
+  "overlays": [
+    {
+      "path": "tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "23341111c1c4236b67d9e33efb5963823dcb7b3de3d060612b3eef6b7d3044d2"
+    },
+    {
+      "path": "app/Actions/CBB/CalculatePossessionMetrics.php",
+      "source": "/private/tmp/root-cbb-possession-order-223avz3t/source/app/Actions/CBB/CalculatePossessionMetrics.php",
+      "expected_preimage_sha256": "5a4d8cd76d52c031850a40dec65c55449ee2cadc54056c41038b65be1ff3882e",
+      "sha256": "f45b8cd34e6e4119f53ea77a5f9d44f1d4802c8947776ef95b3cddd14af3485d"
+    },
+    {
+      "path": "tests/Feature/CBB/PossessionMetricChronologicalBatchTest.php",
+      "source": "/private/tmp/root-cbb-possession-order-223avz3t/final/tests/Feature/CBB/PossessionMetricChronologicalBatchTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "f5e4d9c6bc0515c8b4f6fbb668679e78ce2e85310596dc07327d59533e1db89d"
+    },
+    {
+      "path": "app/Services/Api/V2/LiveScoreboardPayloadService.php",
+      "source": "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/source/app/Services/Api/V2/LiveScoreboardPayloadService.php",
+      "expected_preimage_sha256": "35b1f39cd5f81e1ecb09eba34e8ca779eba01297ac863550978f7d149824ccf4",
+      "sha256": "f4e6972f9340d522e740027ec5243fc88b0b0b9c741ecb4517b268a2c10e855b"
+    },
+    {
+      "path": "app/Services/Api/V2/SportForecastQuery.php",
+      "source": "/private/tmp/cbb-forecast-score-completeness-20261128/final-overlay/source/app/Services/Api/V2/SportForecastQuery.php",
+      "expected_preimage_sha256": "0ffef7ae9e7b146939aef66e11437c39a5456fdb2fddebc7d1729b4af358f498",
+      "sha256": "e9f1303f6264f9a9c384fbd54ee1c295c612db331b6a33fc13b68f75507407a2"
+    },
+    {
+      "path": "tests/Feature/Api/V2/CbbForecastScoreCompletenessTest.php",
+      "source": "/private/tmp/cbb-forecast-score-completeness-20261128/final-overlay/source/tests/Feature/Api/V2/CbbForecastScoreCompletenessTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "abd297619564159d9ac1e2462da2bd6fb4d6dd8811239a1e0fcd2cc80a9c3707"
+    }
+  ],
+  "cases": 22,
+  "assertions": 364,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "strict_verifier_exit": 0,
+  "memory_limit": "128M",
+  "pest_seconds": 10.55,
+  "test_wrapper_seconds": 10.636766542,
+  "total_lifecycle_seconds": 15.249548917,
+  "canonical_partitions": {
+    "matrix8": {
+      "files": [
+        "tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php"
+      ],
+      "count": 8,
+      "ids": [
+        "P\\Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest::__pest_evaluable_it_round_trips_actual_configured_UTC_and_Chicago_snapshot_clocks_without_changing_instants#('UTC', '2026-11-28T12:00:00Z', '2026-11-28 12:00:00')",
+        "P\\Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest::__pest_evaluable_it_round_trips_actual_configured_UTC_and_Chicago_snapshot_clocks_without_changing_instants#('America/Chicago', '2026-11-28T12:00:00Z', '2026-11-28 06:00:00')",
+        "P\\Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest::__pest_evaluable_it_round_trips_actual_configured_UTC_and_Chicago_snapshot_clocks_without_changing_instants#('America/Chicago', '2026-11-28T06:00:00Z', '2026-11-28 00:00:00')",
+        "P\\Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest::__pest_evaluable_it_round_trips_actual_configured_UTC_and_Chicago_snapshot_clocks_without_changing_instants#('America/Chicago', '2026-07-01T12:00:00Z', '2026-07-01 07:00:00')",
+        "P\\Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest::__pest_evaluable_it_round_trips_actual_configured_UTC_and_Chicago_snapshot_clocks_without_changing_instants#('America/Chicago', '2026-03-08T07:59:59Z', '2026-03-08 01:59:59')",
+        "P\\Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest::__pest_evaluable_it_round_trips_actual_configured_UTC_and_Chicago_snapshot_clocks_without_changing_instants#('America/Chicago', '2026-03-08T08:00:00Z', '2026-03-08 03:00:00')",
+        "P\\Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest::__pest_evaluable_it_round_trips_actual_configured_UTC_and_Chicago_snapshot_clocks_without_changing_instants#('America/Chicago', '2026-11-01T06:30:00Z', '2026-11-01 01:30:00')",
+        "P\\Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest::__pest_evaluable_it_refuses_the_later_repeated_Chicago_hour_when_the_existing_wall_carrier_cannot_round_trip_its_instant"
+      ],
+      "xml": "/private/tmp/backend-combined-native22-plan/native-plan/matrix8.xml",
+      "xml_sha256": "cea618d7c9b0e17fcfe4f0d8e0c3a86d2eff82679c4f0cb67a2e11276382d4f8"
+    },
+    "chronological4": {
+      "files": [
+        "tests/Feature/CBB/PossessionMetricChronologicalBatchTest.php"
+      ],
+      "count": 4,
+      "ids": [
+        "P\\Tests\\Feature\\CBB\\PossessionMetricChronologicalBatchTest::__pest_evaluable_it_processes_each_selected_final_game_once_in_chronological_possession_windows#dataset \"chronological IDs across two batches\"",
+        "P\\Tests\\Feature\\CBB\\PossessionMetricChronologicalBatchTest::__pest_evaluable_it_processes_each_selected_final_game_once_in_chronological_possession_windows#dataset \"reverse chronological IDs across two batches\"",
+        "P\\Tests\\Feature\\CBB\\PossessionMetricChronologicalBatchTest::__pest_evaluable_it_processes_each_selected_final_game_once_in_chronological_possession_windows#dataset \"reverse IDs in one batch\"",
+        "P\\Tests\\Feature\\CBB\\PossessionMetricChronologicalBatchTest::__pest_evaluable_it_processes_each_selected_final_game_once_in_chronological_possession_windows#dataset \"reverse IDs with an explicit chronological game limit\""
+      ],
+      "xml": "/private/tmp/backend-combined-native22-plan/native-plan/chronological4.xml",
+      "xml_sha256": "93c6d5701a1f1c00a5bcced38756216b8d2506e427b60ba5e6666dcc2d78d958"
+    },
+    "existing2": {
+      "files": [
+        "tests/Feature/CBB/CalculatePossessionMetricsTest.php",
+        "tests/Feature/Actions/CBB/CalculatePossessionMetricsCommandTest.php"
+      ],
+      "count": 2,
+      "ids": [
+        "P\\Tests\\Feature\\CBB\\CalculatePossessionMetricsTest::__pest_evaluable_it_builds_team_possession_metrics_from_play_by_play_data",
+        "P\\Tests\\Feature\\Actions\\CBB\\CalculatePossessionMetricsCommandTest::__pest_evaluable_it_calculates_possession_metrics_from_the_command"
+      ],
+      "xml": "/private/tmp/backend-combined-native22-plan/native-plan/existing2.xml",
+      "xml_sha256": "f0dfee2005a29368106c12dace9c25cc3fa9c5ee55073feaac65929931da6c81"
+    },
+    "forecast8": {
+      "files": [
+        "tests/Feature/Api/V2/CbbForecastScoreCompletenessTest.php"
+      ],
+      "count": 8,
+      "ids": [
+        "P\\Tests\\Feature\\Api\\V2\\CbbForecastScoreCompletenessTest::__pest_evaluable_it_requires_complete_final_scores_before_eliminating_a_stored_CBB_forecast#dataset \"unknown away score cannot establish a home win\"",
+        "P\\Tests\\Feature\\Api\\V2\\CbbForecastScoreCompletenessTest::__pest_evaluable_it_requires_complete_final_scores_before_eliminating_a_stored_CBB_forecast#dataset \"unknown home score cannot establish an away win\"",
+        "P\\Tests\\Feature\\Api\\V2\\CbbForecastScoreCompletenessTest::__pest_evaluable_it_requires_complete_final_scores_before_eliminating_a_stored_CBB_forecast#dataset \"observed home zero is a genuine loss\"",
+        "P\\Tests\\Feature\\Api\\V2\\CbbForecastScoreCompletenessTest::__pest_evaluable_it_requires_complete_final_scores_before_eliminating_a_stored_CBB_forecast#dataset \"observed away zero is a genuine loss\"",
+        "P\\Tests\\Feature\\Api\\V2\\CbbForecastScoreCompletenessTest::__pest_evaluable_it_requires_complete_final_scores_before_eliminating_a_stored_CBB_forecast#dataset \"complete home win still eliminates away\"",
+        "P\\Tests\\Feature\\Api\\V2\\CbbForecastScoreCompletenessTest::__pest_evaluable_it_requires_complete_final_scores_before_eliminating_a_stored_CBB_forecast#dataset \"complete away win still eliminates home\"",
+        "P\\Tests\\Feature\\Api\\V2\\CbbForecastScoreCompletenessTest::__pest_evaluable_it_requires_complete_final_scores_before_eliminating_a_stored_CBB_forecast#dataset \"both scores unavailable withhold elimination\"",
+        "P\\Tests\\Feature\\Api\\V2\\CbbForecastScoreCompletenessTest::__pest_evaluable_it_requires_complete_final_scores_before_eliminating_a_stored_CBB_forecast#dataset \"nonfinal score lead does not eliminate a team\""
+      ],
+      "xml": "/private/tmp/backend-combined-native22-plan/native-plan/forecast8.xml",
+      "xml_sha256": "bccb6ad9225cd94761a84bb6c93194aebb2c6e7f38a304723ecc784af8a1408b"
+    }
+  },
+  "junit_by_class": {
+    "Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest": {
+      "cases": 8,
+      "assertions": 68
+    },
+    "Tests\\Feature\\CBB\\PossessionMetricChronologicalBatchTest": {
+      "cases": 4,
+      "assertions": 32
+    },
+    "Tests\\Feature\\CBB\\CalculatePossessionMetricsTest": {
+      "cases": 1,
+      "assertions": 10
+    },
+    "Tests\\Feature\\Actions\\CBB\\CalculatePossessionMetricsCommandTest": {
+      "cases": 1,
+      "assertions": 2
+    },
+    "Tests\\Feature\\Api\\V2\\CbbForecastScoreCompletenessTest": {
+      "cases": 8,
+      "assertions": 252
+    }
+  },
+  "components": {
+    "nfl_matrix8": {
+      "cases": 8,
+      "assertions": 68,
+      "test_sha256": "23341111c1c4236b67d9e33efb5963823dcb7b3de3d060612b3eef6b7d3044d2"
+    },
+    "cbb_chronological4": {
+      "cases": 4,
+      "assertions": 32
+    },
+    "cbb_existing2": {
+      "cases": 2,
+      "assertions": 12
+    },
+    "cbb_forecast8": {
+      "cases": 8,
+      "assertions": 252
+    }
+  },
+  "schema": {
+    "migrations": 384,
+    "tables": 271
+  },
+  "lifecycle": {
+    "exact_owned_identity_verified_before_after_shutdown": true,
+    "server_stopped_socket_pid_absent": true,
+    "zero_grants_instrument_changes": true,
+    "all_source_vendor_assets_environment_static_pins_stable": true,
+    "watchdog_triggered": false,
+    "reservation_released": true
+  },
+  "limits": [
+    "Native AFTERONLY; all historical portable failures remain separate immutable evidence, not nativebefore.",
+    "Scoreboard service overlay present but NOT directly qualified by these22 cases.",
+    "Only matrix8 of NFLfixture10 paths included; native22 does not transfer nativecredit to other nine NFL fixturefiles or full53 portablecohort.",
+    "Singleowned MySQL8.4.6 lifecycle; no concurrent/fleet/production/no-deadlock/provider or whole-suite release claim.",
+    "Measured180TOTAL/140work budget; timer installedafterpreflight, no hardpreflight/filesystemstall certificate.",
+    "No automatic retry/split/budget extension, no sourcechanges during execution, no adoption/index/XML/sharedapp writes."
+  ],
+  "evidence": {
+    "/private/tmp/backend-combined-native22-plan/native-plan/preexecution-packet.json": "3f8ba9db80a5decae906a2e19a08de0f958940941dc4f45d1b87bae04b28b72d",
+    "/private/tmp/backend-combined-native22-plan/native-plan/run-native-combined22.prepared.py": "72254e384df7967828d61c2d1d9e9c92edfbdddcba295962b389b13c7b8720d6",
+    "/private/tmp/backend-combined-native22-plan/native-plan/captured-state.json": "9306559f936c4702b25b71b9f6707b2a85003caa83a16c8104f0f83182baa572",
+    "/private/tmp/combined-native22-iraptuso/work/verification-effective-source-manifest.json": "69926516ef7eda04c51211b612a721b29f0880b6302e09ad31dd5d95d363a2ad",
+    "/private/tmp/backend-combined-native22-plan/native-plan/partition22.json": "4d5a8bf1ad87ca53f55bbf49edfb6e45f94c4651d7faa96b43fb1f8f7e0e8f36",
+    "/private/tmp/backend-combined-native22-plan/native-plan/map-validation.json": "9f3b64ad5f01f67b8e7132b81fa8cee3a64b1d6426fd17c957a6b23db05e79c1",
+    "/private/tmp/backend-combined-native22-plan/native-plan/reflection.log": "c2848342d1cc519a2f2eace45fb3476d7047280d29ff2b39f30a89d43c187f23",
+    "/private/tmp/backend-combined-native22-plan/capture.json": "a0d51912cfc36f99f73cb580d45072a46b5da892c87ebd1cc5586c6784a39f43",
+    "/private/tmp/backend-combined-native22-plan/overlays.json": "50db284e271b13e19c211c3ab87f1b3c0fe831747cfe24e058557a2bf3ebda4d",
+    "/private/tmp/capture-combined-native22-v2.prepared.py": "b9c5a2e5df2ba9a501a3e7831116649ff537c1bccfa268f7d0176ddd0b20e0a5",
+    "/private/tmp/combined-native22-iraptuso/native-combined22-attempt1-cleanup.json": "7a7f9de5c97fa6b069d1bfd9cbf472e69d0a55e1572d304326163d3f2d56bae5",
+    "/private/tmp/combined-native22-iraptuso/native-combined22-attempt1-pest.log": "eddee4933e71068e1386dba4184d8422edd3268693fb34a68f0167d7dacc1121",
+    "/private/tmp/combined-native22-iraptuso/native-results/full.xml": "847270926be80add2804b4b469bed8f2c39a4202b27bb8171e9ebcaf740dc1a0",
+    "/private/tmp/combined-native22-iraptuso/native-results/planned-1.xml": "847270926be80add2804b4b469bed8f2c39a4202b27bb8171e9ebcaf740dc1a0",
+    "/private/tmp/combined-native22-iraptuso/native-results/events-1.jsonl": "8a66957394607aa682cc46192456b38a522109c504fee182da1870aad600047a",
+    "/private/tmp/combined-native22-iraptuso/native-results/junit-1.xml": "2d7127f4b5fc1e38cf73a14e55b1b6183326f1e09b8acd7c821957191e95c7ae",
+    "/private/tmp/combined-native22-iraptuso/native-results/strict-verifier.log": "c69cce9ce85e4e91e51f21d4201281bdd4ca1f3b0da8e0392e27f026087f0e26",
+    "/private/tmp/ops-combined-native22-preexecution-source-peer-20261128.json": "c3adc73720b2b56802ef3d3feb8e69fe85a2350cab9f19ef830078b73e31ae6c",
+    "/private/tmp/backend-combined-native22-plan/native-plan/full-discovery.log": "267bfecb3912aaa043e77026580979be1fdcacc97d5f0d8fe91a71332cc55493",
+    "/private/tmp/backend-combined-native22-plan/native-plan/existing2-discovery.log": "ab84e0102212f874ea0afc181cf95c0c1d64bf95a4190b2645f35325cb20934d",
+    "/private/tmp/backend-combined-native22-plan/native-plan/forecast8-discovery.log": "1c776bf3762323d0fd0d42a4be51a0ae477e9f07574ebe0997396f017b9bdd76",
+    "/private/tmp/backend-combined-native22-plan/native-plan/chronological4-discovery.log": "4e0bfa21a30700be4d2a8f8cf02f159bffec703da1a72f296dded5d06ea13573",
+    "/private/tmp/backend-combined-native22-plan/native-plan/matrix8-discovery.log": "82a10815988b9c18d09331d0e6c26693df28a38eafa508b5f2ddf438670607a5",
+    "/private/tmp/backend-combined-native22-plan/native-plan/planned-1-discovery.log": "049cb1fe689d825c8837a5746bc9199bd4cea478f87d573fbdeb0d6cfa187a0f",
+    "/private/tmp/backend-combined-native22-plan/native-plan/full.xml": "847270926be80add2804b4b469bed8f2c39a4202b27bb8171e9ebcaf740dc1a0",
+    "/private/tmp/backend-combined-native22-plan/native-plan/planned-1.xml": "847270926be80add2804b4b469bed8f2c39a4202b27bb8171e9ebcaf740dc1a0",
+    "/private/tmp/combined-native22-iraptuso/work/scripts/php-ci-bootstrap.php": "e77384a7462ac605b02788f6594515b00409b24604f3a252cb7db24651f05c4b",
+    "/private/tmp/combined-native22-iraptuso/work/scripts/verify-php-ci-results.py": "1a3eb7508a29cd54027664d64d84c7f0d684f0c9d96a6acbb674628e62d04207",
+    "/private/tmp/combined-native22-iraptuso/work/phpunit.mysql.xml": "4463db1c6bebe3e6c84b97762cc1e2c3823a875ec28f02b03cf02dccace70f34",
+    "/private/tmp/combined-native22-iraptuso/work/tests/TestCase.php": "d6fd2ea54c026dd67dfc2739e9e4e19fc63570d76b7c956f4bfe32e280641ec5",
+    "/private/tmp/combined-native22-iraptuso/work/tests/Support/TestDatabaseSafety.php": "55e1fe6f0953740c013223f2734189c1ea30a1832bf82c947c1d0d68baccddb8",
+    "/Users/bey/Library/Application Support/Herd/bin/php85": "4f7af87083b643710922eb73172c18470d137c7a3c8be473a554da112518d2d2",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php": "23341111c1c4236b67d9e33efb5963823dcb7b3de3d060612b3eef6b7d3044d2",
+    "/private/tmp/root-cbb-possession-order-223avz3t/source/app/Actions/CBB/CalculatePossessionMetrics.php": "f45b8cd34e6e4119f53ea77a5f9d44f1d4802c8947776ef95b3cddd14af3485d",
+    "/private/tmp/root-cbb-possession-order-223avz3t/final/tests/Feature/CBB/PossessionMetricChronologicalBatchTest.php": "f5e4d9c6bc0515c8b4f6fbb668679e78ce2e85310596dc07327d59533e1db89d",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/source/app/Services/Api/V2/LiveScoreboardPayloadService.php": "f4e6972f9340d522e740027ec5243fc88b0b0b9c741ecb4517b268a2c10e855b",
+    "/private/tmp/cbb-forecast-score-completeness-20261128/final-overlay/source/app/Services/Api/V2/SportForecastQuery.php": "e9f1303f6264f9a9c384fbd54ee1c295c612db331b6a33fc13b68f75507407a2",
+    "/private/tmp/cbb-forecast-score-completeness-20261128/final-overlay/source/tests/Feature/Api/V2/CbbForecastScoreCompletenessTest.php": "abd297619564159d9ac1e2462da2bd6fb4d6dd8811239a1e0fcd2cc80a9c3707",
+    "/private/tmp/combined-native22-iraptuso/work/tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php": "23341111c1c4236b67d9e33efb5963823dcb7b3de3d060612b3eef6b7d3044d2",
+    "/private/tmp/combined-native22-iraptuso/work/tests/Feature/CBB/PossessionMetricChronologicalBatchTest.php": "f5e4d9c6bc0515c8b4f6fbb668679e78ce2e85310596dc07327d59533e1db89d",
+    "/private/tmp/combined-native22-iraptuso/work/tests/Feature/CBB/CalculatePossessionMetricsTest.php": "9b9dc2fb093364ee9eda26f3e3ba8b23082d56c73396e56c29afab84c981ef28",
+    "/private/tmp/combined-native22-iraptuso/work/tests/Feature/Actions/CBB/CalculatePossessionMetricsCommandTest.php": "a4793a124afcea22b0deb0cc602f269e668ba63228abe31fb5cedcd8b7e158da",
+    "/private/tmp/combined-native22-iraptuso/work/tests/Feature/Api/V2/CbbForecastScoreCompletenessTest.php": "abd297619564159d9ac1e2462da2bd6fb4d6dd8811239a1e0fcd2cc80a9c3707",
+    "/private/tmp/combined-native22-iraptuso/work/app/Actions/CBB/CalculatePossessionMetrics.php": "f45b8cd34e6e4119f53ea77a5f9d44f1d4802c8947776ef95b3cddd14af3485d",
+    "/private/tmp/combined-native22-iraptuso/work/app/Services/Api/V2/LiveScoreboardPayloadService.php": "f4e6972f9340d522e740027ec5243fc88b0b0b9c741ecb4517b268a2c10e855b",
+    "/private/tmp/combined-native22-iraptuso/work/app/Services/Api/V2/SportForecastQuery.php": "e9f1303f6264f9a9c384fbd54ee1c295c612db331b6a33fc13b68f75507407a2",
+    "/private/tmp/backend-combined-native22-plan/native-plan/matrix8.xml": "cea618d7c9b0e17fcfe4f0d8e0c3a86d2eff82679c4f0cb67a2e11276382d4f8",
+    "/private/tmp/backend-combined-native22-plan/native-plan/chronological4.xml": "93c6d5701a1f1c00a5bcced38756216b8d2506e427b60ba5e6666dcc2d78d958",
+    "/private/tmp/backend-combined-native22-plan/native-plan/existing2.xml": "f0dfee2005a29368106c12dace9c25cc3fa9c5ee55073feaac65929931da6c81",
+    "/private/tmp/backend-combined-native22-plan/native-plan/forecast8.xml": "bccb6ad9225cd94761a84bb6c93194aebb2c6e7f38a304723ecc784af8a1408b"
+  }
+}

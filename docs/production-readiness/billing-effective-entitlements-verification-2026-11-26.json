@@ -1,0 +1,123 @@
+{
+  "recorded_at_utc": "2026-11-26T07:32:03.778654+00:00",
+  "scope": "billing-derived entitlement expiry/provenance candidate110, not deployed",
+  "before": {
+    "actual_production_API_failure": "fresh subscribed false, actual GET /api/v2/sports/nba/teams200 at exact end",
+    "withdrawn_web_claim": "/nba/predictions deliberately permission-free; initial200 is not web-bypass evidence",
+    "web_regression": "synthetic actual HTTP web/auth/permission middleware route",
+    "fixture_error": "Initial SSR attempted render request blocked; test SSR disabled, no provider request"
+  },
+  "proofs": {
+    "owned_sqlite": {
+      "passed": 21,
+      "assertions": 173,
+      "seconds": 29.01
+    },
+    "related_existing": {
+      "files": 8,
+      "passed": 45,
+      "assertions": 164,
+      "seconds": 2.72
+    },
+    "pint": {
+      "paths": 13,
+      "completed": true
+    }
+  },
+  "pending": [
+    "native110 migration and two old-RR/current provenance controls in fresh isolated19 checkpoint",
+    "fleet activation/cache and query-lock budget",
+    "broader financial/operator independently owned integration acceptance"
+  ],
+  "source_sha256": {
+    "app/Services/Billing/BillingRoleEntitlements.php": "fbd97c60cdfebc40000ea50d78e3a4154e423ef941c241d66d217b13de71705f",
+    "app/Models/BillingRoleEntitlementEvent.php": "a107b96d99447a5b4c666cc3b93fbeed5da3476aeabb5161258a3c953c201e0d",
+    "app/Models/User.php": "544e74ef59f8520ee958a491e8144a971eb67ce7ee0a7c4de661d2f39f8b272f",
+    "app/Support/UserTierResolver.php": "61ae38aa53764217ca90bdfe25a094f57793967838e157bdba1ca0c3ede612a5",
+    "app/Services/Billing/BillingProjectionWriter.php": "fc9208c36be90a76c18854398abb42d7ed8d52b579b937722f3dc0debf62bc72",
+    "app/Services/Billing/BillingReconciliationCoordinator.php": "e9ba3f13d92c46979fe7af348a6c78e4f9db8d9ec35b36db300a33e9a8a9a313",
+    "app/Http/Controllers/Admin/SubscriptionController.php": "73c4b8e5a5edf509ffb44fd4cdf021b7c5ac867823b9091c32871c4927424254",
+    "app/Console/Commands/Billing/ClearManualTierOverrideCommand.php": "ba8b0e8ecda8876ced599dd27f5b7bb2826d3e5bf2974de87427c4259ba2d7fc",
+    "config/billing.php": "191ff0c537ed60e7bd2aaee02bc037c0108b67e07a97e4305aac2dff36641724",
+    "database/migrations/2026_11_26_110000_create_billing_role_entitlements.php": "d83626777205ff95d06b0110e2077de9b9bb49b54460f09943aa5c7d3e39b5f4",
+    "tests/Integration/SQLite/BillingEffectiveEntitlementTest.php": "d4ab3fc3158de50a4e03586bdc47a13b100d07b47531bf4fa851b8d382e59089",
+    "tests/Integration/MySql/BillingEffectiveEntitlementCurrentStateTest.php": "dcae501088d1f88be284aca107cd75ea46557e2010b3af505eab8c5b5b37e717",
+    "tests/Fixtures/billing-effective-entitlements.php": "4a429b97b3ae4a1d40d728d035dfff2ad0210cf793160111aa08b8f109ab3d80"
+  },
+  "log_sha256": {
+    "/private/tmp/picksports-billing-entitlement-before.log": "eacae8fbbe1d7c911f99854d807dd6ae45b35d25d5a45d66a993fad72689c351",
+    "/private/tmp/picksports-billing-entitlement-before2.log": "9ba6138d7225139d1d168069baecb2197d9fe14c6dc8efee0ab682c6f549520e",
+    "/private/tmp/picksports-billing-entitlement-final-own.log": "a803faff0fef5066f8cce32ba16d63e5fe4c17f5c15e9055c675a5b2c1521539",
+    "/private/tmp/picksports-billing-entitlement-related.log": "a98a865f3fed9d4f10cb4870f27ebba3071f10c8563ab133eaefb30c0c9a1397"
+  },
+  "pending_charge_followup": {
+    "passed": 6,
+    "assertions": 54,
+    "seconds": 10.24,
+    "log_sha256": "cac2a6676276b0b94335267afd3aeca12292bbf19bdcb2e8ba804988b4943e67",
+    "source_sha256": {
+      "app/Services/Billing/BillingRoleEntitlements.php": "088a1e95011b8cfd4119b9b3e247bdedeac9635b780cf011e69bff832a3e2883",
+      "tests/Integration/SQLite/BillingEffectiveEntitlementTest.php": "2223fdd9b823a4f09ac51f54b53363938255d9073d1985f49beb8a43b084ceaf"
+    }
+  },
+  "latest_scoped_checkpoint": {
+    "owned_entitlement_new_account": {
+      "passed": 38,
+      "assertions": 305,
+      "seconds": 53.89
+    },
+    "legacy_registration_oauth": {
+      "passed": 6,
+      "assertions": 33,
+      "seconds": 1.76
+    },
+    "combined_new_account_wcbb_contract": {
+      "passed": 14,
+      "assertions": 118,
+      "seconds": 6.05
+    },
+    "signup_oauth_before": {
+      "semantic_failures": 2,
+      "controls_passed": 1,
+      "assertions": 12,
+      "seconds": 4.39
+    },
+    "pint_exact_paths": 9,
+    "source_sha256": {
+      "app/Services/Billing/BillingRoleEntitlements.php": "6e498f2e65545103b818470314bd7e1d7d61382ce4b06d732a459cb57b55e5b5",
+      "app/Models/BillingRoleEntitlementEvent.php": "a107b96d99447a5b4c666cc3b93fbeed5da3476aeabb5161258a3c953c201e0d",
+      "app/Models/User.php": "544e74ef59f8520ee958a491e8144a971eb67ce7ee0a7c4de661d2f39f8b272f",
+      "app/Support/UserTierResolver.php": "61ae38aa53764217ca90bdfe25a094f57793967838e157bdba1ca0c3ede612a5",
+      "app/Services/Billing/BillingProjectionWriter.php": "b4aea4096069ae8aefba0af0d2455eb901e596e2779310458316547ad1c17231",
+      "app/Services/Billing/BillingReconciliationCoordinator.php": "3efc311e400760548444a60eedb81943f05b9bd82bb667cab86917df44e19396",
+      "app/Http/Controllers/Admin/SubscriptionController.php": "43701cf4875f89cb984b957c85ba05f7ea205a3329f547e388caac1d9df65331",
+      "app/Console/Commands/Billing/ClearManualTierOverrideCommand.php": "ba8b0e8ecda8876ced599dd27f5b7bb2826d3e5bf2974de87427c4259ba2d7fc",
+      "config/billing.php": "c56783b0d4260c6c446e119c2f98180e09b1814fd76207682c0846f624b5a308",
+      "database/migrations/2026_11_26_110000_create_billing_role_entitlements.php": "d83626777205ff95d06b0110e2077de9b9bb49b54460f09943aa5c7d3e39b5f4",
+      "tests/Integration/SQLite/BillingEffectiveEntitlementTest.php": "2d2ca734d4115f3e7421c17639710b429bb82b8ca83555ba4585f39d4af0d4d9",
+      "tests/Integration/MySql/BillingEffectiveEntitlementCurrentStateTest.php": "dcae501088d1f88be284aca107cd75ea46557e2010b3af505eab8c5b5b37e717",
+      "tests/Fixtures/billing-effective-entitlements.php": "4a429b97b3ae4a1d40d728d035dfff2ad0210cf793160111aa08b8f109ab3d80",
+      "app/Actions/Fortify/CreateNewUser.php": "1fc5d8f5480f353094ac50327832b8839ae4103a58431533c22e98980936fac1",
+      "app/Http/Controllers/Auth/OauthController.php": "d340ce08ea69e9e2baad5af267ea79a76bf6902dc690b46060005dcac51b819b",
+      "tests/Integration/SQLite/BillingNewAccountDefaultProvenanceTest.php": "3b442ed7d7949321b84f8da0963d223ef6e4cc1ff466ce6e419096276490c108"
+    },
+    "log_sha256": {
+      "/private/tmp/picksports-new-account-default-before.log": "258a51e31073d472e6c77758c6c5e5f3d78bacc56b2636359e6df05464d6f6ee",
+      "/private/tmp/picksports-entitlement-new-account-final.log": "2d198d7a6b3fc5b320e86437ec27465095ac66ccf4023d9788220605fef1b626",
+      "/private/tmp/picksports-new-account-legacy-auth.log": "18fb7bdd3ab0204cc54dcf326964d298058d4b35d8f7771b105550f91328c3da",
+      "/private/tmp/picksports-new-account-wcbb-after.log": "8e819858811db801da05e4af8dbc9e9b038183e32df00f2c78c4b53c42b3595b",
+      "/private/tmp/picksports-new-account-wcbb-after2.log": "a3979c871fa072a2fa456a5e2c352ad866b914f02d30ea5ccfdf336dcc206baa"
+    }
+  },
+  "subsequent_frozen_copy_engine_checkpoint": {
+    "report": "current19-engine-checkpoint-2026-11-26.md",
+    "passed": 2,
+    "assertions": 16,
+    "seconds": 19.27,
+    "overall_tests": 32,
+    "overall_assertions": 656,
+    "production": false,
+    "scope": "exact frozen copy; later changes excluded",
+    "cleanup_receipt_sha256": "9a524ca7010fd7b8b352c0e809795483ce18094a2585a45f27408b56f252ca67"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/adopted-98-100-native22-private-proof-20261128.tar.gz",
+  "sha256": "8bad623ed250d4bf77d4fc9194ec508747f0d5fe12c38934ca256a7d747b9cd1",
+  "bytes": 6232494,
+  "members": 250,
+  "regular_unique_members_mode0600": true,
+  "streamed_full_readback_verified": true,
+  "all_whitelist_sources_unchanged": true,
+  "private_fifteen_posts_before_after": {
+    "tests/Feature/NFL/MetricCaptureObservationClockTest.php": "cc72fc3b381fe5cb08a9528305d91347592df184c057af2b458a7549961dbb7f",
+    "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php": "ba9993c6cb566fb7162c90d5ee48e739dbea9727b89669642db6f1b60f7cd3a5",
+    "tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php": "e5530ba50302f6bceb5af4639223dcc487a88d0ed2fa284ff3321b4745a593c6",
+    "tests/Feature/NFL/PlayoffForecastApiTest.php": "c50d4b009b7cbabbede55593831e34ae04dc231ce49df494e131a67b98494486",
+    "tests/Feature/NFL/ReportRegressionRiskCommandTest.php": "991e1b5c2e9feecb2040129625af5eaf34316a23b62ed0e67032001ce79e38c0",
+    "tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php": "3e870c9ce59c2a69352399da82c7c421c7c2eacbd433fa06c0360999d47c04ab",
+    "tests/Feature/NFL/TeamFuturesProjectionServiceTest.php": "f06905fcb71bc3b72bf69637aa9313a723f10ba58cd5d72ae6529829bda8a39f",
+    "tests/Support/NflFutures.php": "83d845815fa55f570b749f1c16cb159cfdabeeb5894a105e70a4ac9f5a71c78d",
+    "tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php": "23341111c1c4236b67d9e33efb5963823dcb7b3de3d060612b3eef6b7d3044d2",
+    "tests/Feature/NFL/FuturesCalculationIntegrityTest.php": "13d0de9c5637f7827a74ac400fb040d78bfa9ae6173590738e367ac4467e5b95",
+    "app/Actions/CBB/CalculatePossessionMetrics.php": "f45b8cd34e6e4119f53ea77a5f9d44f1d4802c8947776ef95b3cddd14af3485d",
+    "app/Services/Api/V2/LiveScoreboardPayloadService.php": "f4e6972f9340d522e740027ec5243fc88b0b0b9c741ecb4517b268a2c10e855b",
+    "tests/Feature/CBB/PossessionMetricChronologicalBatchTest.php": "f5e4d9c6bc0515c8b4f6fbb668679e78ce2e85310596dc07327d59533e1db89d",
+    "app/Services/Api/V2/SportForecastQuery.php": "e9f1303f6264f9a9c384fbd54ee1c295c612db331b6a33fc13b68f75507407a2",
+    "tests/Feature/Api/V2/CbbForecastScoreCompletenessTest.php": "abd297619564159d9ac1e2462da2bd6fb4d6dd8811239a1e0fcd2cc80a9c3707"
+  },
+  "adoption_receipts": {
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-observation-clock-fixture-adoption-receipt.json": "3b9df28031d6476b27dc041835d3ee334e2edaff9ec69ab0c7e63c5c89500bee",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cbb-pagination-scoreboard-preload-adoption-receipt.json": "b16b319d319010585a4737536a5e7f879229c7df328eee1939095789eb7b2718",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cbb-forecast-score-adoption-receipt.json": "4b903864945a4ed4ce71ff01ffa944671cae74450652bbb3f63c671c930878db"
+  },
+  "historical_index100": {
+    "private": {
+      "path": "/private/tmp/backend-adopted98-100-proof-plan/historical-index100-private.json",
+      "sha256": "89c91d1ce05da02e3696bf507f47cc5b72d83be2e68e5007248e983dd6bd736d"
+    },
+    "shared": {
+      "path": "/private/tmp/backend-adopted98-100-proof-plan/historical-index100-shared.json",
+      "sha256": "89c91d1ce05da02e3696bf507f47cc5b72d83be2e68e5007248e983dd6bd736d"
+    }
+  },
+  "current_index_before_after": {
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/production-readiness/actual-main-scoped-repair-adoptions-2026-11-27.json": {
+      "sha256": "85192eac0156876c076a30d99905f0fdbaabc226582b99d26f41201a03c56717",
+      "entries": 102
+    },
+    "/Users/bey/Herd/github/picksports/docs/production-readiness/actual-main-scoped-repair-adoptions-2026-11-27.json": {
+      "sha256": "85192eac0156876c076a30d99905f0fdbaabc226582b99d26f41201a03c56717",
+      "entries": 102
+    }
+  },
+  "excluded_actual_environment_mysql_state_configuration_dependency_git_bodies": true,
+  "hash_only_excluded_refs": {
+    "/Users/bey/Library/Application Support/Herd/bin/php85": {
+      "sha256": "4f7af87083b643710922eb73172c18470d137c7a3c8be473a554da112518d2d2",
+      "reason": "Configuration/environment/dependency/executable body excluded; hash reference only."
+    },
+    "/private/tmp/combined-native22-iraptuso/work/phpunit.mysql.xml": {
+      "sha256": "4463db1c6bebe3e6c84b97762cc1e2c3823a875ec28f02b03cf02dccace70f34",
+      "reason": "Configuration/environment/dependency/executable body excluded; hash reference only."
+    }
+  },
+  "root_peer_sha256": "1c17aa8cdc9d3b81756925a07c32240be5b7a66ec2accddaf03f29a21ae18278",
+  "archive_script_sha256": "0594e28844f289966eed7689a96b6a9ea4785626b764840282c420a404c07bf6",
+  "no_publication_index_runtime_or_success_pointer_writes": true
+}

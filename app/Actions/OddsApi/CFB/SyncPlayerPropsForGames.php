@@ -70,7 +70,7 @@ class SyncPlayerPropsForGames
                         }
                         foreach ($lines as $key => $line) {
                             $prop = PlayerProp::where('quote_key', $key)->first() ?? new PlayerProp;
-                            if ($prop->graded_at) {
+                            if ($prop->graded_at || ($prop->exists && $prop->gradeRevisions()->lockForUpdate()->first() !== null)) {
                                 continue;
                             }
                             $player = CfbPropEligibility::matchPlayer($game, $line['player_name']);

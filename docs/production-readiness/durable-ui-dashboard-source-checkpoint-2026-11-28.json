@@ -1,0 +1,27 @@
+{
+  "backup": {
+    "schema": "durable-private-completed-full9-checkpoint-v1",
+    "created_utc": "2026-11-28T00:04:00.319776+00:00",
+    "script_sha256": "39096baa766e1f6950c40aa78b12487fb1b4fdc7380f877959015e2b9141f38f",
+    "full9_accepted": true,
+    "full9_outcomes": {
+      "passed": 9741,
+      "assertions": 62794,
+      "unsuccessful": 0,
+      "junit_failures": 0,
+      "junit_errors": 0,
+      "skipped": 0,
+      "planned": 9741
+    },
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/accepted-private-candidate-20261128T000358Z.tar.gz",
+    "archive_sha256": "f8396a8e4bea4d9dca3106af1ef2f85448f0961d0eaa4f2ab490f782f0f115c8",
+    "archive_bytes": 53466142,
+    "source_files": 6964,
+    "entries": 7304,
+    "archive_readback_verified": true,
+    "source_unchanged_during_archive": true,
+    "manifest_sha256": "0a05c1ca87861d5dc58cee976cd792300267865aa270abcf8843c4de05a539fe",
+    "scope": "Durable local private integrated source/evidence backup. Includes current accepted private source and completed passing ninth-full raw evidence, strict gate and exact-ID reconciliation:9741 passed/62794 assertions/zero failed,error,skipped or unsuccessful. Later accepted CLI/legacy/input/OpenAPI/Release/Asset/CI fixes are included only if present in current accepted source/index, explicitly excluded from frozen9 proof. Exact hashes control scope; not a release or production-readiness certificate."
+  },
+  "limits": "Current accepted source includesUI656 andDashboard74/1534; frozen9 only certifies its oldsource9741/62794. FPIprototype excluded; privatebackup notcleanrelease."
+}

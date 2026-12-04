@@ -1,0 +1,17 @@
+{
+  "prior_tests": 633,
+  "current_tests": 639,
+  "prior_title_multiset_preserved": true,
+  "added_titles": {
+    "actual final basketball table preserves missing top-performer observations": 1,
+    "actual final basketball table preserves partial counts and real zero": 1,
+    "actual final basketball list preserves missing top-performer observations": 1,
+    "actual final basketball list preserves partial counts and real zero": 1,
+    "actual parent keeps known-zero shooting and hides pending-game impact players": 1,
+    "actual V2 display name reaches final performer card while legacy name and ID fallback stay available": 1
+  },
+  "existing_frontend_source_files_unchanged": 130,
+  "prior_node_log_sha256": "26d278c0af23ffff865c2fb121218fd73a883b42aca44058003480b3c1ea9908",
+  "current_node_log_sha256": "27e9b33320547dc1000a60a9bc4cc6ea5a2e9932c3fcb87a8ab80ceabef6c069",
+  "scope": "Exact TAP title multiset plus unchanged existing test/helper source, not new PHPUnit canonical-ID certificate"
+}

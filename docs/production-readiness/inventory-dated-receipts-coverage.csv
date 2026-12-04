@@ -1,0 +1,3 @@
+path,sha256,status,review_scope,owner
+scripts/production-readiness-inventory.py,e80a936daf9f4ed5d16164d05a6f6d097535b19ff788971a675cc99ec93db280,reviewed,Full script/test review of filename discovery and current-hash provenance accounting; stale and dated regressions in isolated Git fixture,integration
+tests/scripts/test_production_readiness_inventory.py,4d9060830fdb00e7d2596061d0dbad81af7375fd066dbd1ceca6435f7dc8fa08,reviewed,Full script/test review of filename discovery and current-hash provenance accounting; stale and dated regressions in isolated Git fixture,integration

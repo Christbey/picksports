@@ -1,0 +1,18 @@
+{
+  "queried_at": "2026-10-16T21:28:29-05:00",
+  "source": "Authorized read-only PickSports production database",
+  "record_ids": [
+    {
+      "game_id": 453,
+      "prediction_id": "01m50ee1d6r5fsqsb59104n4mn"
+    },
+    {
+      "game_id": 454,
+      "prediction_id": "01m50ee3q1p6kpjkpm8td4p59y"
+    },
+    {
+      "game_id": 455,
+      "prediction_id": "01m50zm9bcx5c27tgkbbxe07ny"
+    }
+  ]
+}

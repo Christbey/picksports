@@ -1,0 +1,16 @@
+{
+  "verdict": "accepted_scoped_streamed_archive",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/nfl-market-cohort-private-proof-20261128.tar.gz",
+  "archive_sha256": "d43072f088f4b14846d99fa0f6f52eac30809c044e9abbfcf4cf048d356c48e5",
+  "bytes": 54702,
+  "members": 51,
+  "payloads": 50,
+  "allhashsizes_safeunique_regular0600": true,
+  "adoption_sha256": "ceb7db67faf175d107fb8cddf77cf11ab1a85459162b7de3d47344a679779aea",
+  "index_sha256": "0a24dd331b3f2f056830376bdb371445dcc7ef2ef760499c5dfba954fe66c621",
+  "limits": [
+    "Archivebyte/provenance acceptance only; no additional whole scientificsource peer or model correctness claim",
+    "No extraction/referencedexecution/dataset/modelbundle/envcredentialbodies",
+    "Historicalbefore/after and epochlimits preserved, noFull10coverage transfer"
+  ]
+}

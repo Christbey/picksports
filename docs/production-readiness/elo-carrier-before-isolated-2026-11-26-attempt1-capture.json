@@ -1,0 +1,20 @@
+{
+  "captured_at_utc": "2026-11-26T12:37:34.803431+00:00",
+  "base_path": "/private/tmp/picksports-elo-admission-verification-_t6jpok9",
+  "copy_path": "/private/tmp/picksports-elo-carrier-before-verification-dcv4jw_t",
+  "base_source_paths": 4278,
+  "base_source_unchanged_during_capture": true,
+  "declared_overlay_paths": {
+    "tests/Feature/Sports/EloForecastInputAdmissionTest.php": "1a251e99d6ecf5e660cc8c63338b9988668cf5ae406a59510ee6a2cd673b8899"
+  },
+  "actual_vendor_cloned_files": 15861,
+  "vendor_dependency_bytes_match": true,
+  "vendor_bytes_match_including_generated_cache": true,
+  "allowed_generated_vendor_path": "vendor/pestphp/pest/.temp/test-results",
+  "generated_vendor_differences_during_capture": [],
+  "external_symlinks": false,
+  "real_environment_copied": false,
+  "configuration_cache_present": false,
+  "scope": "Historical scoped21 admission implementation retaining UTC capture override plus only current corrected test fixture; expected-before proof, not current candidate acceptance",
+  "base_capture_receipt_sha256": "9f937dc43b1a9fb2f43fc2c44f550f3514f1ba2250f7db734467c588c1a68a1e"
+}

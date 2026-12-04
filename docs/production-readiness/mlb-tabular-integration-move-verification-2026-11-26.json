@@ -1,0 +1,39 @@
+{
+  "old_path": "tests/Feature/MLB/MlbTabularModelIntegrationTest.php",
+  "old_sha256": "56adc948f60eee598ea55f5e94db365cd573a739693fbdb7f7e7f2b4d4b6bd7a",
+  "new_path": "tests/Integration/SQLite/MlbTabularModelIntegrationTest.php",
+  "new_initial_sha256": "ef811e35fee0a84d3aa1ec3cb2fe134b2c2f07f9ad113e290b646618de84efa0",
+  "assertions": "Original four test bodies preserved except explicit exact-dataset arguments; synthetic input helpers now actual observed/capture/quote writers; no training.",
+  "new_final_sha256": "0243146325de4f0913ae9d06acf27dd76f23c21316543f3d93f773b229911c3d",
+  "discovery": "phpunit.xml SQLiteIntegration includes directory; no active script/CI/explicit suite references to old path; historical frozen manifests retained",
+  "result": {
+    "tests": 4,
+    "assertions": 101,
+    "seconds": 6.32,
+    "memory_limit": "128M",
+    "engine": "SQLite standalone; existing fake PHP predictor, no model training/deserialization"
+  },
+  "environment": {
+    "before": {
+      "failed": 1,
+      "assertions": 24,
+      "seconds": 1.69
+    },
+    "after": {
+      "passed": 1,
+      "assertions": 42,
+      "seconds": 1.95
+    },
+    "claim": "actual production Process path with harmless synthetic sentinel; no filesystem isolation or safe pickle execution claim"
+  },
+  "logs": {
+    "/private/tmp/picksports-mlb-tabular-moved-first.log": "fee8bb08d227f966c216136d67b7f21a82f4cb3a5dcda9a91015150a21aa6a01",
+    "/private/tmp/picksports-mlb-tabular-moved-second.log": "5f1c7e82d7d4e7dc64ba4781a627377958ae0ca7310759f590cd462a04ec2587",
+    "/private/tmp/picksports-mlb-tabular-moved-third.log": "29040e68d8e5fe489dd56b08c02b350f598479eb52fa2373ba58a8f1d0b71c27",
+    "/private/tmp/picksports-mlb-tabular-moved-quote-after.log": "12893727007306d9e8816796fbfd9c6ea7a0b005ba64dafc48f87238012d1634",
+    "/private/tmp/picksports-mlb-tabular-moved-final.log": "b4a60457046a387257d0a096f609144b61fcdf6f427e87dd32028990331ba3c8",
+    "/private/tmp/picksports-mlb-inference-env-before.log": "224480cc146a3d51286e0c1e55b6381b6a0e170390a4107818010e16d47b4890",
+    "/private/tmp/picksports-mlb-inference-env-after.log": "f124662226055b7580e2cb696fbb58cf5c3242c4ceea7438c75f8c2a25ce2a20"
+  },
+  "remaining_scope": "Generic timing lifecycle/remote/cohort/pinned gates and new data-only execution format are not certified by this moved-fixture checkpoint."
+}

@@ -1,0 +1,16 @@
+{
+  "version": "nflverse_archive_repair_plan_v1",
+  "from_season": 2009,
+  "to_season": 2025,
+  "generated_at": "2026-09-21T17:41:02-05:00",
+  "production_modified": false,
+  "apply_allowed": false,
+  "snapshots": 4630,
+  "statuses": {
+    "spread_correction_required": 4625,
+    "provenance_review_required": 5
+  },
+  "timezone_requires_original_source": 4630,
+  "items": [],
+  "next_step": "Review original schedule CSV, backup originals, reconcile kickoff/market dependencies, and approve a separately implemented transactional repair. Do not regenerate historical predictions."
+}

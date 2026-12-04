@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/Users/bey/Library/Application Support/Herd/bin/php85",
+    "-d",
+    "memory_limit=256M",
+    "vendor/bin/pest",
+    "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+    "--filter=owning regular season",
+    "--colors=never"
+  ],
+  "exit_code": 1,
+  "elapsed": 4.163708925247192,
+  "source_before": {
+    "app/Services/NFL/TeamMetricSnapshotService.php": "68b0712f923cf60c55b20642b6d5fbfbf1c0ea739f20df8889329ba59d44969a",
+    "tests/Feature/NFL/MetricCaptureObservationClockTest.php": "11e4dbcca8b5d90264d6610d0aa83c73ff5e9ab9a9a4e35befbef8226c6f5523"
+  },
+  "source_after": {
+    "app/Services/NFL/TeamMetricSnapshotService.php": "68b0712f923cf60c55b20642b6d5fbfbf1c0ea739f20df8889329ba59d44969a",
+    "tests/Feature/NFL/MetricCaptureObservationClockTest.php": "11e4dbcca8b5d90264d6610d0aa83c73ff5e9ab9a9a4e35befbef8226c6f5523"
+  },
+  "log_sha256": "1e798899c8c14a1a429f87f3501c8cd9d15b8032786f1f75af3729051acd0db0"
+}

@@ -1,0 +1,32 @@
+{
+  "status": "ACCEPTED_TEST_SUPPORT_PORTABLE_NO_ADOPTION_NATIVE_MATRIX_PENDING",
+  "manifest_sha256": "3e896fe38d03788e3fdc30e0096559f03480c1609fb1f2259cdfd25f603e2dc6",
+  "report_sha256": "3b62a6f1f3e077f39eceb803a78ae5efcd7a12a90549408a94cee49df06afc64",
+  "prior_whole_source_peer_and_erratum": [
+    "ops-nfl-fixture-v4-preliminary-source-peer-20261128.json",
+    "ops-nfl-fixture-v4-source-peer-erratum-permit-20261128.json"
+  ],
+  "review": "Complete10pathfrozen-to-v5diff read; priorwhole7originals/helper/matrix andunchangedFuturesCalculationIntegrity reused; importaliases/formattingonlyv4delta plusactual32before/afterandlineage assertions. All10currentpre/posts/27evidenceverified.",
+  "actual_before": {
+    "cases": 34,
+    "failures": 11,
+    "positive": 23,
+    "assertions": 101
+  },
+  "actual_after": {
+    "cases": 53,
+    "assertions": 670,
+    "fail_error_skip": 0,
+    "strict1_exit": 0
+  },
+  "canonical_exact_unique45old_retained_plus8new": true,
+  "nonvacuous_injury_comparison": "32current_capture before,32legacy_unverified after rawreceiptvalue alteration; unchanged originalprojectedtotal equality. DescriptivepointInTime=false scope explicitly retained; strictlineage exclusion not claimed for thiscaller.",
+  "clock_scope": "ActualsyntheticTeamMetric\u2192servicecapture atfrozenexplicitinstant, no inventeddescriptor; calendar-onlyhelperpreserves app-localmidnight; sevenUTC/Chicago/DST successes andlaterfoldcarrierrefusal.",
+  "findings": [],
+  "limits": [
+    "V4pass53/666stylefailure/earlierorderedlistgatefailure remainseparateepochs; no inventedcachecause.",
+    "No applicationruntime/calibration/approval/defaultretune; testfixtureobservation notproductionPITproof.",
+    "Native8matrix pending, no nativepermit/startup/adoption from thisreview.",
+    "No reviewerPHP/test/database/source/indexpublication execution."
+  ]
+}

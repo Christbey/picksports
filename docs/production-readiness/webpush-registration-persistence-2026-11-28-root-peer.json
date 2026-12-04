@@ -1,0 +1,9 @@
+{
+  "reviewed_at_utc": "2026-11-28T03:14:06.115018+00:00",
+  "status": "accepted_exact_private_two_file_adoption",
+  "script_sha256": "02876533b1aed5d04fc13c26cf63cd9293725905062fb75d51b9faadbc933d92",
+  "manifest_sha256": "71304b7ca2f0ced3622a8fcdb0cc74117b020263ba99e479ef780a355e540987",
+  "independent_peer_sha256": "5fd1b00fcd77c669abfc7663b7032ecfe3bb3abab363765e059dc5b556b97a03",
+  "root_manual_review": "Whole original service/controller/request/model; entire runtime deltas incl symmetric NULL and user-visible literal; complete17-test source via original/delta/new2tail; guide append, entire v2native runner+v3delta and entire adoption script read.110evidence hashes rechecked.",
+  "scope": "Two private paths, separate owning-guide append, both review publications and95 preserved index receipts\u219296. Shared application/XML unchanged. No application/DB/bootstrap/provider execution during adoption. Initial reservation/concurrency/PDO/provider limits preserved."
+}

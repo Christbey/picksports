@@ -1,0 +1,8 @@
+{
+  "status": "ROOT_INDEPENDENT_STREAM_READBACK_PASS",
+  "archive_sha256": "d365eae26c168692f5bc1d86692c0033304b268722bbcbb59ed6cb37d06c610d",
+  "members": 79,
+  "literal_payloads": 78,
+  "no_extraction": true,
+  "scope": "Scoped adopted106 nfl-historical-qb-provenance private proof. Failed/setup/style epochs and original source preserved; no Full12/native/production transfer. Literal payload barriers. Actual historical index preimages plus current-prefix value conservation, not fabricated historical index bytes."
+}

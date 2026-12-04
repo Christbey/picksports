@@ -1,0 +1,6 @@
+path,sha256,lines,review_depth,scope
+docs/api/v2/CHANGELOG.md,12389db9945b09b9464921a11c754215c3b98c877e3015b3812783936a88ff4e,32,complete_file_source_review,Whole operational document read; route/command names targeted trace; no deployment/SLO/legal/production certification
+docs/api/v2/README.md,60eae446b0f3193c60c6a5f709c7fdc79af5a23dfdc1d5088be53ee9b86f0247,23,complete_file_source_review,Whole operational document read; route/command names targeted trace; no deployment/SLO/legal/production certification
+docs/api/v2/deprecation-policy.md,b549acc47cbaf9d4998c8806bc05a55bcf6b983a962f59b56d910c2995d71387,19,complete_file_source_review,Whole operational document read; route/command names targeted trace; no deployment/SLO/legal/production certification
+docs/api/v2/sandbox.md,8d0d02b926df295924a09f4da6728d985b4366a05ae3f586227f115c84279533,30,complete_file_source_review,Whole operational document read; route/command names targeted trace; no deployment/SLO/legal/production certification
+docs/api/v2/sla.md,a763c27652eab260fdf10b52dc889aba1831b3d988889e0ce577cb432d489744,25,complete_file_source_review,Whole operational document read; route/command names targeted trace; no deployment/SLO/legal/production certification

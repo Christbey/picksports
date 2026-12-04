@@ -1,0 +1,26 @@
+{
+  "schema": "independent-trend-two-source-evidence-peer-v1",
+  "at_utc": "2026-11-27T23:32:36.137102+00:00",
+  "status": "accepted narrow observed-count repair",
+  "manifest_sha256": "51e9dc759d300b2f2dfe1dde0eb092d5b8f70c73b8fb9d9557af132e0c7a13c6",
+  "report_sha256": "d856782c1b1d8ac62bf74f78de57214c02be3648e980813b1048f8af075c4ebd",
+  "evidence_files_verified": 33,
+  "dependencies_verified": {
+    "app/Actions/Trends/TrendCollector.php": "c14fdebdd4b2b3ac82e93a547759e8631a4a7c5483385b63214755a405b87816",
+    "config/trends.php": "ffd50c90442e559a26f0933fd9bd741f87804946e3d52dc3c40e67054f92da33"
+  },
+  "whole_read": "Original/final fullcollector and complete newUnit29case file read; finalnegative helper/testdelta inspected, original baseTrendCollector fullread earlier. No whole8compatibilityfile reread claim.",
+  "football_method_exact_unchanged": true,
+  "proof": "Initial10genuinefail5positive52; expanded15semanticfail7positive+1NANaccessorerror separate; withheldprototype4negativefail25positive96; final85/643at256M3.87Pest4.043wrapper8files;29new controls0queries/HTTP",
+  "pint": {
+    "label": "trend",
+    "exit": 0,
+    "log": "/private/tmp/root-trend-final-two-pint-20261127.log",
+    "sha256": "1e01d02d2cb94fb59b56f79e03119ad172f19f4014e72ffc4c2de02625ba631e"
+  },
+  "limits": [
+    "No native storage acceptance for negative/nonfinite synthetic model data.",
+    "Preserve realzero/paired arithmetic/thresholds, rejects negative count data, not calibration.",
+    "Full9 excludes this source; combined acceptance remains pending."
+  ]
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="CLI Arguments" tests="7" assertions="71" errors="0" failures="0" skipped="0" time="10.783712">
+    <testsuite name="Tests\Feature\NFL\SnapshotTeamMetricsCommandTest" file="tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php" tests="1" assertions="9" errors="0" failures="0" skipped="0" time="10.605356">
+      <testcase name="it can backfill nfl team metric snapshots from game records across dates" file="tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php::it can backfill nfl team metric snapshots from game records across dates" class="Tests\Feature\NFL\SnapshotTeamMetricsCommandTest" classname="Tests.Feature.NFL.SnapshotTeamMetricsCommandTest" assertions="9" time="10.605356"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\NFL\TeamFuturesProjectionServiceTest" file="tests/Feature/NFL/TeamFuturesProjectionServiceTest.php" tests="3" assertions="9" errors="0" failures="0" skipped="0" time="0.064427">
+      <testcase name="it prefers historical team metric snapshots for as-of team futures projections" file="tests/Feature/NFL/TeamFuturesProjectionServiceTest.php::it prefers historical team metric snapshots for as-of team futures projections" class="Tests\Feature\NFL\TeamFuturesProjectionServiceTest" classname="Tests.Feature.NFL.TeamFuturesProjectionServiceTest" assertions="4" time="0.025966"/>
+      <testcase name="it can require historical team metric snapshots for as-of projections" file="tests/Feature/NFL/TeamFuturesProjectionServiceTest.php::it can require historical team metric snapshots for as-of projections" class="Tests\Feature\NFL\TeamFuturesProjectionServiceTest" classname="Tests.Feature.NFL.TeamFuturesProjectionServiceTest" assertions="1" time="0.017674"/>
+      <testcase name="it produces different preseason win projections for teams with different historical strengths" file="tests/Feature/NFL/TeamFuturesProjectionServiceTest.php::it produces different preseason win projections for teams with different historical strengths" class="Tests\Feature\NFL\TeamFuturesProjectionServiceTest" classname="Tests.Feature.NFL.TeamFuturesProjectionServiceTest" assertions="4" time="0.020787"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\NFL\ReportTeamFuturesBetsCommandTest" file="tests/Feature/NFL/ReportTeamFuturesBetsCommandTest.php" tests="1" assertions="23" errors="0" failures="0" skipped="0" time="0.040046">
+      <testcase name="it writes an nfl team futures bets report with ranked edges" file="tests/Feature/NFL/ReportTeamFuturesBetsCommandTest.php::it writes an nfl team futures bets report with ranked edges" class="Tests\Feature\NFL\ReportTeamFuturesBetsCommandTest" classname="Tests.Feature.NFL.ReportTeamFuturesBetsCommandTest" assertions="23" time="0.040046"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\NFL\ReportTeamFuturesBacktestCommandTest" file="tests/Feature/NFL/ReportTeamFuturesBacktestCommandTest.php" tests="2" assertions="30" errors="0" failures="0" skipped="0" time="0.073883">
+      <testcase name="it writes an nfl team futures backtest report" file="tests/Feature/NFL/ReportTeamFuturesBacktestCommandTest.php::it writes an nfl team futures backtest report" class="Tests\Feature\NFL\ReportTeamFuturesBacktestCommandTest" classname="Tests.Feature.NFL.ReportTeamFuturesBacktestCommandTest" assertions="26" time="0.047708"/>
+      <testcase name="it can require historical team metric snapshots in the backtest command" file="tests/Feature/NFL/ReportTeamFuturesBacktestCommandTest.php::it can require historical team metric snapshots in the backtest command" class="Tests\Feature\NFL\ReportTeamFuturesBacktestCommandTest" classname="Tests.Feature.NFL.ReportTeamFuturesBacktestCommandTest" assertions="4" time="0.026176"/>
+    </testsuite>
+  </testsuite>
+</testsuites>

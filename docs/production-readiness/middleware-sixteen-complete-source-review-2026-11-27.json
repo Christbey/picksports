@@ -1,0 +1,159 @@
+{
+  "schema": "complete-source-review-v1",
+  "observed_at_utc": "2026-11-27T22:24:25.349667+00:00",
+  "files": 16,
+  "lines": 1026,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "scope": "All16 current middleware full source read, not automatically16 newly reviewed unique paths. No target connections, credential reads or source changes. Hash-bound source review does not certify all delegated security/service behavior.",
+  "rows": [
+    {
+      "path": "app/Http/Middleware/AddSecurityHeaders.php",
+      "sha256": "d3a29ce12310f2c9405d237b4f627d9e13fd82e99b0dd98a65cf311e50662bcb",
+      "lines": 68,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Sensitive GET Inertia hardnavigation/no-store/no-referrer; security headers/HSTS and CSP+integrity REPORT-ONLY explicitly retained. Not enforcement certificate; CSP inline allowances existing intentional stage."
+    },
+    {
+      "path": "app/Http/Middleware/AddServerTiming.php",
+      "sha256": "311f322dc16d63f51311b3250b1b39f87378b1e3c5ee13966ea56e28d1253f3f",
+      "lines": 53,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current file read; request/response branches and delegated ownership inspected. Source-only scope; owning services, effective deployment and per-route coverage are separately qualified."
+    },
+    {
+      "path": "app/Http/Middleware/AuthenticateApiV2Client.php",
+      "sha256": "00e0c9b71bf21726d706d80fbd7717a8b3fd3fce074a9318da40db89e5589ec1",
+      "lines": 98,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Session/Sanctum/Passport User resolution and safe-method read vs unsafe write scopes fully read. Passport exceptions return unauthenticated; delegated token guards and revocation not independently certified."
+    },
+    {
+      "path": "app/Http/Middleware/AuthenticateTrainingWorker.php",
+      "sha256": "a60e8e4c877c5c1b0c9aacc3d1299716817ed33108df9df4db5650f418746856",
+      "lines": 26,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Remote gate/token length/hash lookup/revocation/expiry/strict ability/no-store success; rejected/error cache semantics and worker model contracts separate."
+    },
+    {
+      "path": "app/Http/Middleware/EnforceDeveloperApiEntitlement.php",
+      "sha256": "c78ef7b9d92d1fc1d1191d46da4fd9aa368c1292a47c9fbf453a09556504cecf",
+      "lines": 103,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current file read; request/response branches and delegated ownership inspected. Source-only scope; owning services, effective deployment and per-route coverage are separately qualified."
+    },
+    {
+      "path": "app/Http/Middleware/EnsureIdempotentApiRequest.php",
+      "sha256": "3ba4c4f8f691d2465e690fad61f66551caa06b3df4518cdd30fd7b27d1185aee",
+      "lines": 219,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Atomic allowlist+connection admission, durable scoped reservation, locked current receipt, fingerprint/replay/expired recycle, response>=400 rollback fully read. Receipt save boolean/postimage unchecked; cancellation/rewrite may allow committed business effect without durable replay outcome; unverified concern pending actual synthetic control. No general concurrency/capacity certificate."
+    },
+    {
+      "path": "app/Http/Middleware/EnsureUserCompletedOnboarding.php",
+      "sha256": "e344c3045d5c97117dcc6a8c910ae6d989987e8bcbf2c82ca3d04eab7bc5b971",
+      "lines": 30,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current file read; request/response branches and delegated ownership inspected. Source-only scope; owning services, effective deployment and per-route coverage are separately qualified."
+    },
+    {
+      "path": "app/Http/Middleware/EnsureUserHasPermission.php",
+      "sha256": "f97a188db4d25967f38187368499f42e687b1a002f0810cef8e009337e8fab94",
+      "lines": 55,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current file read; request/response branches and delegated ownership inspected. Source-only scope; owning services, effective deployment and per-route coverage are separately qualified."
+    },
+    {
+      "path": "app/Http/Middleware/EnsureUserIsAdmin.php",
+      "sha256": "526d4cefc490974a615d006bc285f6b3aeac816e9b2de1a83f0e5e035af4a35f",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current file read; request/response branches and delegated ownership inspected. Source-only scope; owning services, effective deployment and per-route coverage are separately qualified."
+    },
+    {
+      "path": "app/Http/Middleware/EnsureUserIsSubscribed.php",
+      "sha256": "7adab62086f44fb9335129d01ba5b3957314dca0e71ac97e48ecfeeda76c5997",
+      "lines": 96,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Subscription/founding/bypass and ordered tier rules fully read. Unknown required tier array_search=false not explicitly rejected; reachability/config and actual controls delegated before classifying defect."
+    },
+    {
+      "path": "app/Http/Middleware/EnsureV2SportApiAccess.php",
+      "sha256": "42b9d8bc058413460cec39e8b9ed021b603d9a63b218fe904ec456024c62cc4d",
+      "lines": 54,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Route-name/config-sport/user guards intentionally delegate authentication and sport validation to route stack; alone not authentication. Actual route composition remains separate evidence."
+    },
+    {
+      "path": "app/Http/Middleware/HandleApiV2Transport.php",
+      "sha256": "76194cd059ccaa2a36a2927ff9e8835fdfade536cf379bc5c55804b948ca064e",
+      "lines": 29,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current file read; request/response branches and delegated ownership inspected. Source-only scope; owning services, effective deployment and per-route coverage are separately qualified."
+    },
+    {
+      "path": "app/Http/Middleware/HandleAppearance.php",
+      "sha256": "0615a413bb12e39cb1c4a6baa93dfc2877c0988bfe31732d9e9cb8ef2b0523df",
+      "lines": 23,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current file read; request/response branches and delegated ownership inspected. Source-only scope; owning services, effective deployment and per-route coverage are separately qualified."
+    },
+    {
+      "path": "app/Http/Middleware/HandleInertiaRequests.php",
+      "sha256": "d01e19c4c50354379e10f78737ae62fdd24f14dfe7b3820aa4b6e822d6623ab8",
+      "lines": 81,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current file read; request/response branches and delegated ownership inspected. Source-only scope; owning services, effective deployment and per-route coverage are separately qualified."
+    },
+    {
+      "path": "app/Http/Middleware/UpdateUserLastActive.php",
+      "sha256": "fb21dd66ea6009aad3bff5c0ff566e3fc2aa8dea8e52175d80019cf026a7214d",
+      "lines": 42,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Five-minute cache throttle around quiet save; non-atomic has/put can duplicate benign timestamp writes, unchecked quiet save not reproduced data-loss issue."
+    },
+    {
+      "path": "app/Http/Middleware/VerifyStripeWebhookSignature.php",
+      "sha256": "b028cad59730060de04d39bfb0114c6899e3235b67a4716923824c262b373ce1",
+      "lines": 25,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Missing secret refuses503; durable mode limits declared and actual original bytes before vendor verification; proxy/PHP buffering acknowledged, vendor signature/current billing semantics separate."
+    }
+  ],
+  "open_concerns": [
+    "Unknown required tier handling pending route reachability and actual synthetic controls",
+    "Idempotent response receipt save acknowledgement pending actual synthetic cancellation/rewrite controls"
+  ],
+  "runtime_checks": "None in this read-only batch; no exploit or production exposure claim."
+}

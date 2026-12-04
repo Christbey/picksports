@@ -1,0 +1,7 @@
+# Independent92-checkpoint anchor-policy delta
+
+Compared the two exact changed files with90-checkpoint bytes. The old90 bytes were reconstructed from the immutable86 copy and saved exact90delta, then SHA256 matched against the90manifest before comparison. Current read hashes match the92manifest. Runtime review is targeted to execution-manifest ordering/policy; test-file review is cumulative complete90source plus the exact92addition. No project Python/native code was executed by this reviewer.
+
+The new guard checks consumed schema blend shape, boolean enabled and finite0..1 maximum before native construction. Two new controls update declared weights/schema descriptors coherently and trap the constructor, so they exercise policy admission rather than incidental hash failure. Root reports two genuine before traps and final92 passed/19.65seconds; that remains owner execution.
+
+Two residual boundaries were reported and accepted by root for follow-up: the common1e-12 tolerance permits a tiny positive anchor when disabled, and existing producer int(round(maximum*10)) may choose0.7 with a non-grid0.66 maximum. The latter correctly refuses at the new loader, but needs producer boundary alignment. Root plans exact disabled zero and floor on the existing selection grid, with actual producer regressions; no stored fitted artifact reweighting or objective retuning. This receipt does not certify the future follow-up or claim global native-parser/host/volume/activation acceptance.

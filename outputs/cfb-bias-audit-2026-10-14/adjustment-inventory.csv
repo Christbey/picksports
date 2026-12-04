@@ -1,0 +1,23 @@
+adjustment,parameters,scenario,status,changed_spread_games,changed_total_games
+Remove direct home field,"{""elo.home_field_advantage"": 55, ""elo.points_per_spread_point"": 25}",no_home_field,direct counterfactual tested,449,0
+Remove spread regression toward zero,"{""spread.output_regression_weight"": 0.1}",no_spread_shrinkage,direct counterfactual tested,392,0
+Remove total regression toward league prior,"{""total.output_regression_weight"": 0.2, ""total.average_total"": 56}",no_total_regression,direct counterfactual tested,0,387
+Remove recent-form total adjustment only,"{""context.recent_total_weight"": 0.08}",no_recent_total_adjustment,direct counterfactual tested,0,382
+Remove recent-form spread adjustment only,"{""context.recent_spread_weight"": 0.1}",no_recent_spread_adjustment,direct counterfactual tested,378,0
+Remove turnover adjustment,"{""context.turnover_spread_weight"": 0.2}",no_turnover_adjustment,direct counterfactual tested,283,0
+Remove rest/travel fatigue adjustments,"{""context.fatigue_spread_weight"": 0.15, ""context.fatigue_total_weight"": 0.15}",no_fatigue_adjustment,direct counterfactual tested,177,254
+Remove injury-rating adjustment,"{""context.injury_rating_spread_weight"": 0.025}",no_injury_rating_adjustment,direct counterfactual tested,6,0
+Remove injury availability penalties,"{""injuries.out_spread_penalty"": 0.6, ""injuries.questionable_spread_penalty"": 0.2, ""injuries.out_total_penalty"": 0.25, ""injuries.questionable_total_penalty"": 0.1}",no_injury_availability,direct counterfactual tested,7,7
+Remove additive power-rating bonus,"{""spread.power_rating_weight"": 0.15}",no_additive_power_bonus,direct counterfactual tested,206,0
+Remove small-sample weighting,"{""spread.minimum_metric_games"": 6}",no_small_sample_shrinkage,direct counterfactual tested,269,179
+Use Elo without scoring-margin mixture (structural reference),"{""spread.metric_weight"": 0.5}",no_scoring_margin_blend,direct counterfactual tested,122,0
+Remove all fitted football signals,"{""football_signals.maximum_spread_adjustment"": 2, ""football_signals.maximum_total_adjustment"": 3}",no_fitted_signals,direct counterfactual tested,123,0
+Previous-season scoring priors,"{""policy"": ""Blend observed current scoring with prior-season metrics when sample is below six; retain fallbacks when current data are absent""}",no_previous_season_scoring_blend,tested on 164 games with valid current-season scoring for both teams,,
+Missing scoring-data default,"{""total.default_team_points"": 28}",,retained when data absent; removing it cannot produce an evidence-based forecast,,
+Results-rating prior season weighting,"{""prior_season_weight"": 0.5}",no_result_previous_season,refitted on original source rows; only 39 of 42 games remain predictable without prior-season evidence,,
+Results-rating rating/scoring regularization,"{""effective_games"": 2}",no_result_rating_ridge / no_result_scoring_prior,rating and scoring shrinkage tested separately,,
+Results-rating home-field regularization,"{""effective_games"": 20}",no_result_home_ridge,tested separately from removing/refitting home-field effect,,
+FPI source assumptions,"{""model"": ""External point rating""}",,embedded effects retained; not identifiable from the stored scalar ratings,,
+Pre-snapshot Elo history and preseason regression,"{""conversion_points_per_spread_point"": 25}",,embedded history retained; input Elo was not reconstructed from an alternative historical pipeline,,
+Win probability transformation,"{""logistic_scale"": 6}",,retained; not a spread/total adjustment and cannot be removed while defining a probability,,
+Promoted scoring challenger / market blend,"{""role"": ""separate candidate tracking""}",,not applied to primary forecasts in this completed sample,,

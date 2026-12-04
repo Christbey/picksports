@@ -1,0 +1,366 @@
+{
+  "games": 202,
+  "states": 1676,
+  "most_common": [
+    {
+      "state": [
+        5,
+        true,
+        0,
+        1,
+        10,
+        25
+      ],
+      "frequency": 87,
+      "distinct_match_games": 60
+    },
+    {
+      "state": [
+        5,
+        false,
+        0,
+        1,
+        10,
+        25
+      ],
+      "frequency": 70,
+      "distinct_match_games": 69
+    },
+    {
+      "state": [
+        5,
+        true,
+        -7,
+        1,
+        10,
+        25
+      ],
+      "frequency": 63,
+      "distinct_match_games": 61
+    },
+    {
+      "state": [
+        5,
+        true,
+        -3,
+        1,
+        10,
+        25
+      ],
+      "frequency": 26,
+      "distinct_match_games": 26
+    },
+    {
+      "state": [
+        5,
+        true,
+        0,
+        2,
+        10,
+        25
+      ],
+      "frequency": 19,
+      "distinct_match_games": 33
+    },
+    {
+      "state": [
+        6,
+        false,
+        0,
+        1,
+        10,
+        25
+      ],
+      "frequency": 12,
+      "distinct_match_games": 12
+    },
+    {
+      "state": [
+        5,
+        true,
+        -7,
+        2,
+        10,
+        25
+      ],
+      "frequency": 10,
+      "distinct_match_games": 18
+    },
+    {
+      "state": [
+        5,
+        true,
+        0,
+        1,
+        10,
+        14
+      ],
+      "frequency": 10,
+      "distinct_match_games": 27
+    },
+    {
+      "state": [
+        5,
+        false,
+        0,
+        2,
+        10,
+        25
+      ],
+      "frequency": 10,
+      "distinct_match_games": 25
+    },
+    {
+      "state": [
+        5,
+        true,
+        0,
+        2,
+        8,
+        23
+      ],
+      "frequency": 9,
+      "distinct_match_games": 40
+    },
+    {
+      "state": [
+        5,
+        false,
+        0,
+        1,
+        10,
+        12
+      ],
+      "frequency": 9,
+      "distinct_match_games": 42
+    },
+    {
+      "state": [
+        5,
+        true,
+        0,
+        1,
+        10,
+        12
+      ],
+      "frequency": 8,
+      "distinct_match_games": 30
+    },
+    {
+      "state": [
+        5,
+        false,
+        0,
+        1,
+        10,
+        15
+      ],
+      "frequency": 8,
+      "distinct_match_games": 29
+    },
+    {
+      "state": [
+        5,
+        true,
+        7,
+        1,
+        10,
+        25
+      ],
+      "frequency": 8,
+      "distinct_match_games": 8
+    },
+    {
+      "state": [
+        5,
+        true,
+        0,
+        2,
+        7,
+        22
+      ],
+      "frequency": 8,
+      "distinct_match_games": 30
+    },
+    {
+      "state": [
+        5,
+        false,
+        0,
+        1,
+        10,
+        14
+      ],
+      "frequency": 8,
+      "distinct_match_games": 35
+    },
+    {
+      "state": [
+        5,
+        false,
+        3,
+        1,
+        10,
+        25
+      ],
+      "frequency": 7,
+      "distinct_match_games": 7
+    },
+    {
+      "state": [
+        6,
+        true,
+        -6,
+        1,
+        10,
+        25
+      ],
+      "frequency": 7,
+      "distinct_match_games": 7
+    },
+    {
+      "state": [
+        5,
+        true,
+        0,
+        1,
+        10,
+        13
+      ],
+      "frequency": 7,
+      "distinct_match_games": 28
+    },
+    {
+      "state": [
+        5,
+        true,
+        0,
+        2,
+        5,
+        20
+      ],
+      "frequency": 7,
+      "distinct_match_games": 25
+    },
+    {
+      "state": [
+        5,
+        false,
+        0,
+        1,
+        10,
+        13
+      ],
+      "frequency": 6,
+      "distinct_match_games": 40
+    },
+    {
+      "state": [
+        5,
+        true,
+        -7,
+        2,
+        7,
+        22
+      ],
+      "frequency": 6,
+      "distinct_match_games": 12
+    },
+    {
+      "state": [
+        5,
+        false,
+        0,
+        1,
+        10,
+        11
+      ],
+      "frequency": 6,
+      "distinct_match_games": 37
+    },
+    {
+      "state": [
+        5,
+        false,
+        0,
+        3,
+        5,
+        20
+      ],
+      "frequency": 6,
+      "distinct_match_games": 15
+    },
+    {
+      "state": [
+        5,
+        true,
+        0,
+        2,
+        6,
+        21
+      ],
+      "frequency": 6,
+      "distinct_match_games": 31
+    },
+    {
+      "state": [
+        5,
+        true,
+        3,
+        1,
+        10,
+        25
+      ],
+      "frequency": 6,
+      "distinct_match_games": 6
+    },
+    {
+      "state": [
+        5,
+        false,
+        0,
+        4,
+        3,
+        18
+      ],
+      "frequency": 6,
+      "distinct_match_games": 15
+    },
+    {
+      "state": [
+        6,
+        true,
+        -3,
+        1,
+        10,
+        25
+      ],
+      "frequency": 6,
+      "distinct_match_games": 6
+    },
+    {
+      "state": [
+        6,
+        true,
+        -8,
+        1,
+        10,
+        25
+      ],
+      "frequency": 6,
+      "distinct_match_games": 6
+    },
+    {
+      "state": [
+        5,
+        false,
+        0,
+        1,
+        10,
+        10
+      ],
+      "frequency": 5,
+      "distinct_match_games": 31
+    }
+  ]
+}

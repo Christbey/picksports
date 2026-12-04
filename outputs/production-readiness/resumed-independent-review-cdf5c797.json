@@ -1,0 +1,810 @@
+{
+  "status": "EXACT_LOCAL_COMMIT_INDEPENDENT_REVIEW_PACKET_NOT_ASSIGNED",
+  "source_root": "/private/tmp/ps-final-review-br2kd06a/checkout",
+  "base_accepted_commit": "a048b0662f705492cf6f1755b72fef170d48606d",
+  "delta_paths": [
+    {
+      "path": ".github/workflows/tests.yml",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/.github/workflows/tests.yml",
+      "sha256": "0668660aad36e70938081d0ee70827120761fa457156d81c1047eab1356020a9",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Actions/CFB/CalculateElo.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Actions/CFB/CalculateElo.php",
+      "sha256": "da6d1d4dfe7ceda7764d8d6597a2cbfc50e45a04b33ee87a23d1726536f9e242",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Actions/CFB/CalculateTeamMetrics.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Actions/CFB/CalculateTeamMetrics.php",
+      "sha256": "c16ba9a6cbd8cb884adc13d4b0ade6c31e78c38049142de8d1bb7f727e07857e",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Actions/CFB/GeneratePrediction.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Actions/CFB/GeneratePrediction.php",
+      "sha256": "3b825945eaf38652a92971554990ba709e31cf73561c1e3105a9b003d76033ac",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Actions/ESPN/AbstractSyncGames.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Actions/ESPN/AbstractSyncGames.php",
+      "sha256": "1a699fc5f0ee3c00fbd333efc87f9d8ff879f1991fbe969716f78b41ca038228",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Actions/ESPN/AbstractSyncGamesFromSchedule.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Actions/ESPN/AbstractSyncGamesFromSchedule.php",
+      "sha256": "f18fbe990316bbf3431a9c4d037c5bef7ee5027bc94eeca212ace25af470e0e5",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Actions/ESPN/AbstractSyncGamesFromScoreboard.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Actions/ESPN/AbstractSyncGamesFromScoreboard.php",
+      "sha256": "c2a305049af668429490e1613317127625150181bd6158170f182e58949207f8",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/Concerns/CoordinatesCfbGameWrites.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Actions/ESPN/CFB/Concerns/CoordinatesCfbGameWrites.php",
+      "sha256": "3e4ece1d1151a4d3b92cf342ad503e80fa0ebcce5ccefb3c12f13c494f433b2f",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGameDetails.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Actions/ESPN/CFB/SyncGameDetails.php",
+      "sha256": "75ca69d300c87ba491b8b6e43135f6e007399fccdf558e25cbacb649460fe104",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGameMetadata.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Actions/ESPN/CFB/SyncGameMetadata.php",
+      "sha256": "1ca80ce90e62ddcaaaf7887e8fc0f1d83e08143ed4fca1232abffbd1166697ce",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGames.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Actions/ESPN/CFB/SyncGames.php",
+      "sha256": "783e3aa0c762f2286b360b7da2080d65a60c50a7e45808d45fc31bc1732d972f",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGamesFromSchedule.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Actions/ESPN/CFB/SyncGamesFromSchedule.php",
+      "sha256": "6e844992d9315e11ec1fa73c238f3a9fffe1dd1fd0e849303bfc32cda288c8a5",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGamesFromScoreboard.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Actions/ESPN/CFB/SyncGamesFromScoreboard.php",
+      "sha256": "9165f75cbeae84a8aa698093a627f6ac21e3c5a5a677c3f773277b9dcbd9ad7a",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Actions/ESPN/Concerns/CoordinatesProviderGameWrites.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Actions/ESPN/Concerns/CoordinatesProviderGameWrites.php",
+      "sha256": "24d50ef07c0420eed5353a45f57a2a51c5388a60ee84f98682528674b4eaa492",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Actions/Sports/Concerns/CalculatesTeamTrueEpaFromPlays.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Actions/Sports/Concerns/CalculatesTeamTrueEpaFromPlays.php",
+      "sha256": "b01a30d709769a2b723dc54d583a2ddc11756c02dff831d017b58dca992e1fe3",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Concerns/FiltersTeamGames.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Concerns/FiltersTeamGames.php",
+      "sha256": "fbfeeaf8d77c9dff9a4d4426a2c34bcfe6e2bee332c0200e1faddb4506d6739e",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Console/Commands/CFB/FinalStartRecoveryCommand.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Console/Commands/CFB/FinalStartRecoveryCommand.php",
+      "sha256": "fc310610ff51f3ed318f9c94143ff078984b89c1d508864979ecf0e91f2ff352",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Console/Commands/CFB/InspectFinalStartRecoveryCommand.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Console/Commands/CFB/InspectFinalStartRecoveryCommand.php",
+      "sha256": "bf5f025da8c20dfb55a533456979e079c375bfdc1f77952ccf6fa179d3858ce0",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Console/Commands/CFB/RegisterCalculationReleaseCommand.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Console/Commands/CFB/RegisterCalculationReleaseCommand.php",
+      "sha256": "794881ab868580d1492d678d578e697bf57a0d38310de6b859f4d18cffdaa644",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Models/CanonicalPrediction.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Models/CanonicalPrediction.php",
+      "sha256": "97a1613861dfa6aab753ae5b24ab528b53111728a05186562cd5828d59a7b288",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Models/CfbFinalStartRecoveryRecord.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Models/CfbFinalStartRecoveryRecord.php",
+      "sha256": "4001241767c84d16523086bd4626613f673789ceba00a2f28a00d237db585670",
+      "primary_disposition": "PRIMARY_AGENT_RECOVERY_WRITE_SOURCE_REVIEW_RETAINED"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbCurrentReleaseAuthority.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbCurrentReleaseAuthority.php",
+      "sha256": "5cf5b4654ed5d9104eaed327e38199d29876ceb1b3559fa24b2fa0bd77dbf959",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbCurrentReleaseExpectation.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbCurrentReleaseExpectation.php",
+      "sha256": "5158bb2de3f567f76922c5b4ff0e409aef2c92e3044ee073342ff6d160ff8e91",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloActiveContext.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbEloActiveContext.php",
+      "sha256": "538a61f22946d6497c9b369ed939bc41ad59dad6944d91a69f0a18051bb73b25",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloContextResolver.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbEloContextResolver.php",
+      "sha256": "a4a7b724763853d77ae93d08b70468017238266491545005871752b599bde455",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloExecutionProfile.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbEloExecutionProfile.php",
+      "sha256": "75d07ac953fd838dacba971c651959d497df64efb084ee50e8ddaf63bda2eb12",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloProfileRouter.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbEloProfileRouter.php",
+      "sha256": "5aae09390e3c56cf84cdce8132ea5ef68dd844d6b213fb8c4ca06810645864da",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloReceipt.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbEloReceipt.php",
+      "sha256": "f455622daf58e5a118ae42b706665c5de2105b803585be24e410e44f1bf8bf3f",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloReleaseClock.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbEloReleaseClock.php",
+      "sha256": "507625da329f8425971563bec87c31f8bbcb540d8f351c219951e631be7b6e6b",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloReleaseReadStore.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbEloReleaseReadStore.php",
+      "sha256": "c48871e0b8ca5ab1ba5a80f690922d31e793d3a62722f174f9862fb647b333e2",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloReleaseSelection.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbEloReleaseSelection.php",
+      "sha256": "62b01cef3437be08aa1b1492188d9544f5f0d4e82af8f05ee4bcfb2d9b596791",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloStartEvidence.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbEloStartEvidence.php",
+      "sha256": "9ef0d0347eec0ae9661f99a01dcf57b6aa45e378901f276152ea0586f5cccf02",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_CURRENT_SOURCE_REREVIEW"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartLinkedReview.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbFinalStartLinkedReview.php",
+      "sha256": "609430a473d31033c1cd4a7d38bddbdbdf2f4244d66ae75b25777c693bd7c2ad",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartMutationPreview.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbFinalStartMutationPreview.php",
+      "sha256": "26fb8ab1dbbc7c84c8151689fede62419af4ee588ddc592fd3919503b5742896",
+      "primary_disposition": "PRIMARY_AGENT_RECOVERY_WRITE_SOURCE_REVIEW_RETAINED"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartObservation.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbFinalStartObservation.php",
+      "sha256": "b92d4f89615533f61f766dfb11ee7dab1fbdf52cf31f898d4d0302219a73caa3",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartPlanAdmission.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbFinalStartPlanAdmission.php",
+      "sha256": "985c5b3ba8240304ef13755492a9ebe63470dae7854c885ed0739b3d31240ffb",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartPreviewAdmission.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbFinalStartPreviewAdmission.php",
+      "sha256": "1144322269b6d2d6eefc802c3557c685c1c6f71de42e2c9952103898c3ee8e62",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartRecoveryApply.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbFinalStartRecoveryApply.php",
+      "sha256": "1ffcb134b8960c9f1011c2ac1189cebe3a99d6718cde423b979138c87e1addb0",
+      "primary_disposition": "PRIMARY_AGENT_RECOVERY_WRITE_SOURCE_REVIEW_RETAINED"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartRecoveryAuthorizations.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbFinalStartRecoveryAuthorizations.php",
+      "sha256": "8228d1562328a50e43fd905ff7ff6ed23301d008ad1e0f4300a3a0ad78fd6ae7",
+      "primary_disposition": "PRIMARY_AGENT_RECOVERY_WRITE_SOURCE_REVIEW_RETAINED"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartRecoveryDocumentFile.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbFinalStartRecoveryDocumentFile.php",
+      "sha256": "4a243410bd9240455afd52eedea84f40f651ed3d0874762d0742f07f0ce9a88a",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartRecoveryPlanFile.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbFinalStartRecoveryPlanFile.php",
+      "sha256": "5e277453d2047f6977927e284d06a85148eafd8cee02f71b7c8006aa95927f00",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartRecoveryPlanReader.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbFinalStartRecoveryPlanReader.php",
+      "sha256": "37df3c74cd4d1e69bd0d158134cca213d3141b60fd6cd961e2ad9395077a6339",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartRecoveryPlanner.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbFinalStartRecoveryPlanner.php",
+      "sha256": "bbd3e417ed1284b0dca63a253cd4f24b68ec7c4697a390747e217d2cb48aa1ec",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartRecoverySources.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbFinalStartRecoverySources.php",
+      "sha256": "03cb44f380adbaf49fdb1a1c9a52c04f328a3301f4cf8e0863da46344291dee2",
+      "primary_disposition": "PRIMARY_AGENT_RECOVERY_WRITE_SOURCE_REVIEW_RETAINED"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartRecoveryStore.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbFinalStartRecoveryStore.php",
+      "sha256": "420907167b18e178cc28f992cc09ce511c94dfdf0f39863c56f4c76f37bfe342",
+      "primary_disposition": "PRIMARY_AGENT_RECOVERY_WRITE_SOURCE_REVIEW_RETAINED"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbGameProducerCoordinator.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbGameProducerCoordinator.php",
+      "sha256": "da018989c7638c981b9a1317de624320a1225df7b90875b804f5c6d7c45a8c8d",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbMetricSourceReads.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbMetricSourceReads.php",
+      "sha256": "e396ab50e7e555f98f91837ac0c11e61d9479013032fb536255a0c480e3c38c1",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbProducerClockReconciliation.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/CfbProducerClockReconciliation.php",
+      "sha256": "cbd4942693a8aeeb1c0482d1b9ddc9b15fa411a8a9e0201963b3618746c3caff",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Elo/EloRebuildService.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Elo/EloRebuildService.php",
+      "sha256": "84d4e645e3b2f34cbda97c7e7e77f09a54cc46a6c02d3ca67247ab3d15c58dff",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Services/CFB/Live/LiveSnapshotRecorder.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Live/LiveSnapshotRecorder.php",
+      "sha256": "ac888215164f4fcd746c70bbda9b4415aa60cf406b49124544969816601322f8",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Services/CFB/PlayerAvailabilityImpactService.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/PlayerAvailabilityImpactService.php",
+      "sha256": "47700c8a0bfabd49ec420dc366404d1855cdc12ef261cf5e57ec127a7df4035f",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbCalculationReleaseRegistrar.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Predictions/CfbCalculationReleaseRegistrar.php",
+      "sha256": "0f48bd85b9caa5495ffdcd5210b8d97e5db196f4c62ff212acb1783523002b95",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbEloInputCapture.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Predictions/CfbEloInputCapture.php",
+      "sha256": "981e2175924dc70a92fd813fb165d088acd340badbdfd89624eda3047f6c7f10",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbFrozenBaselineComparison.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Predictions/CfbFrozenBaselineComparison.php",
+      "sha256": "7e7fc52f7ea09e929e6284bab17f068007b78a90634c140404535bfaa69b1b08",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbInputSnapshotBuilder.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Predictions/CfbInputSnapshotBuilder.php",
+      "sha256": "d4d54842f77c2ef7f49707cc8be7f97f297b8aca01b54ba506aee545c5361940",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbPointInTimeElo.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Predictions/CfbPointInTimeElo.php",
+      "sha256": "d1eb11dace05e03a1b583638c2c8ff224faafef42f498f0e8b340d7555706a21",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbProspectiveCalculationReleaseDefinition.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Predictions/CfbProspectiveCalculationReleaseDefinition.php",
+      "sha256": "81b2ca25d7cc1536a6ccd772fcc94d7635776e6f5e76d7b21d91372429db63de",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbReleaseApprovalPolicy.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/CFB/Predictions/CfbReleaseApprovalPolicy.php",
+      "sha256": "422ba05ffef822f9a22207fbc917d77fbb9a48e6fb1c53c3baf3ed69ff52c3fc",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_SOURCE_REVIEW_NO_NEW_DEFECT_FOUND"
+    },
+    {
+      "path": "app/Services/Predictions/CalculationReleaseManager.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/Predictions/CalculationReleaseManager.php",
+      "sha256": "306797b7770b9d7d167b4748962fd4da6299c57160772e7b9300e6ba7d0672a4",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Services/Predictions/CanonicalRulesReleaseRegistrar.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/Predictions/CanonicalRulesReleaseRegistrar.php",
+      "sha256": "5ce714db621625d9027d0edf3de947d7c5a903f419de0d37fec546b5eab05465",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Services/Predictions/LivePredictionStore.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/Predictions/LivePredictionStore.php",
+      "sha256": "be1aa6d7e25caa2debcf63aa1135b171472d6f11d3df4b20bfa1c10f5d70b5ad",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Services/Predictions/PredictionPublisher.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/Predictions/PredictionPublisher.php",
+      "sha256": "92b665fd07debd4e3f596c78ce79ff934d319a8bef6ec358649ac4da7124132d",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Services/Predictions/PublicationEffectDelivery.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/Predictions/PublicationEffectDelivery.php",
+      "sha256": "3c027555eb6c6d7f524565bf5fed30c09b113248abcd273bd1328751d891b827",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "app/Services/Sports/Elo/EloWriteTargetIdentity.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/app/Services/Sports/Elo/EloWriteTargetIdentity.php",
+      "sha256": "7d049d92b1428ca78a5d9670fa6cde6ff0c107ee04c891a00e6336a6bdec4bb6",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "database/migrations/2026_11_30_010000_create_cfb_final_start_recovery_records.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/database/migrations/2026_11_30_010000_create_cfb_final_start_recovery_records.php",
+      "sha256": "40682901b4d70a72a778c3d54ab79acfb8112392fb1f5185b762e589cd1b8780",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_ADDITIVE_MIGRATION_REVIEW"
+    },
+    {
+      "path": "docs/contracts/publication-effects.md",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/docs/contracts/publication-effects.md",
+      "sha256": "a3af6fc1867a64dc40b31c9040c0ee025ff0c3f784c310cb846583cb3ce5d941",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_DOC_REVIEW"
+    },
+    {
+      "path": "docs/model-lifecycle.md",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/docs/model-lifecycle.md",
+      "sha256": "dcbf9039b553a17bea89652e77b44704a687d010f9f847be206879491c7bb908",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_DOC_REVIEW"
+    },
+    {
+      "path": "docs/operations/cfb-final-start-recovery.md",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/docs/operations/cfb-final-start-recovery.md",
+      "sha256": "0b36843c2df52e9d0c778c3c788780d52d70b287486f2f2bb8334f8300059f44",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_DOC_REVIEW"
+    },
+    {
+      "path": "docs/operations/cfb-pregame-pipeline.md",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/docs/operations/cfb-pregame-pipeline.md",
+      "sha256": "2c99f2a629b02d887cfad0a06c9839f8ed24d83901efa7c3620d06e6ca7c6d27",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_DOC_REVIEW"
+    },
+    {
+      "path": "docs/production-readiness/continuing-remediation-2026-11-29.md",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/docs/production-readiness/continuing-remediation-2026-11-29.md",
+      "sha256": "e4f5428c5261bbb40ade7243587a0e9d004386ffe9985201242fdad1c318274b",
+      "primary_disposition": "TYPED_FROZEN_HISTORICAL_EVIDENCE_INDEX_NOT_CURRENT_OPERATIONAL_ACCEPTANCE"
+    },
+    {
+      "path": "docs/production-readiness/scope-of-work.md",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/docs/production-readiness/scope-of-work.md",
+      "sha256": "b21df4b26cabefe5901e8633ede63abdb0cda6ab05b892f789783766bf077afb",
+      "primary_disposition": "TYPED_FROZEN_HISTORICAL_EVIDENCE_INDEX_NOT_CURRENT_OPERATIONAL_ACCEPTANCE"
+    },
+    {
+      "path": "phpunit.mysql.xml",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/phpunit.mysql.xml",
+      "sha256": "0e84bd2b48c614d86f79a62eb6f3a114cb1ecbd07f2749d4b93b78bf6c540d66",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "tests/Feature/CFB/LiveBettingTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Feature/CFB/LiveBettingTest.php",
+      "sha256": "fc745b27dbfa529187914414f212cc1cae629637f2e2694bd9bead2ace4a79b6",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_TEST_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "tests/Feature/DashboardBoardSelectionTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Feature/DashboardBoardSelectionTest.php",
+      "sha256": "1ad098a5bf1a78ce0ba3daa0d52ec8fb7c7a8bac40e3836f50e0b018f6852e69",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_TEST_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "tests/Feature/Predictions/PublicationEffectDeliveryTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Feature/Predictions/PublicationEffectDeliveryTest.php",
+      "sha256": "e2bb659229e1987d29ed224909ffc16fab3e211837adf7abf51c211ba9845942",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_TEST_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "tests/Feature/Sports/LivePredictionRetirementTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Feature/Sports/LivePredictionRetirementTest.php",
+      "sha256": "68831b093d456b00ac7d2ffb6598ba819546bd7c69fcc813034f24154ad676df",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_TEST_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "tests/Fixtures/cfb-final-start-recovery-worker.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Fixtures/cfb-final-start-recovery-worker.php",
+      "sha256": "7ead15bd4892a7da3d9a79b80a199b8b68ab4c13f92189b939dc24340d7dd24e",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_OR_FIXTURE_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Fixtures/cfb_prospective_producer.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Fixtures/cfb_prospective_producer.php",
+      "sha256": "3c65318bb0d5388109108852efb413a43bae5bb5c0154c2ffed916bd3fcbc815",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_OR_FIXTURE_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Fixtures/cfb_qualified_live_prediction.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Fixtures/cfb_qualified_live_prediction.php",
+      "sha256": "39f74872f43485106dd8359ca114a602654260908242ce3e426f2ab3a70f22b8",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_OR_FIXTURE_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/MySql/CfbCurrentReleaseNativeBoundaryTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/MySql/CfbCurrentReleaseNativeBoundaryTest.php",
+      "sha256": "36cef2237f18e65ac990d1b06b885eeb6216e64b913a1d87143de962aab06bd3",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_NATIVE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/MySql/CfbFinalStartRecoveryContentionTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/MySql/CfbFinalStartRecoveryContentionTest.php",
+      "sha256": "68622c48fb7ee7bf30358abea398496a6075254959ca8dfa0487dd8882e1fa64",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_NATIVE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/MySql/CfbKickoffObservationTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/MySql/CfbKickoffObservationTest.php",
+      "sha256": "43c48065f76ba805e6dce3c853cd8a51ded1adb85f01d5012f7fe3421c892c53",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_TEST_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "tests/Integration/MySql/PublicationSnapshotConcurrencyTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/MySql/PublicationSnapshotConcurrencyTest.php",
+      "sha256": "db10b67a75b4bc5efdbecca85c4160b4789d37fc015a4b4afe391e0c47b8d001",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_TEST_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "tests/Integration/SQLite/CanonicalReleaseBindingRegistrationTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CanonicalReleaseBindingRegistrationTest.php",
+      "sha256": "cf9ffa99d66ebc26ff44af4a1a045f05704290c00f77edd071a622d1dd7cb49e",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbAuthorizedProfileWritersTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbAuthorizedProfileWritersTest.php",
+      "sha256": "f4c4b9f4a456c4ab8b48cdbe4f95807c539bb09a8b65bd895bc2759a8fa490fa",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbClockRecoveryRebuildFlowTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbClockRecoveryRebuildFlowTest.php",
+      "sha256": "f25908db8b4bcb00ec1465151c97534ef02e2630fd43bec0c2ba346688028bae",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbCurrentReleaseAuthorityTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbCurrentReleaseAuthorityTest.php",
+      "sha256": "b35e16eabd98141a8e0054ea1eda75ddc937b19100cb973f25e4763ea209d656",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbCurrentReleaseUtcBoundaryTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbCurrentReleaseUtcBoundaryTest.php",
+      "sha256": "aa000bcdf614f555eda1427c5d2dedb0a0fb74bd77fd0f420e6ff5327f977585",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbDefaultReleaseWritersTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbDefaultReleaseWritersTest.php",
+      "sha256": "0c3a4c3f2e522e2b5cabfbafc56d1a4e379f69b284066ef71629eb8dbbd14112",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbDetailsReceiptProducerTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbDetailsReceiptProducerTest.php",
+      "sha256": "f7d450021e78ee869017b8b1ef8fb5a41d1c2addde99d1913bcb675759d8acab",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbEloAncestorClockBoundaryTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbEloAncestorClockBoundaryTest.php",
+      "sha256": "a9043a26fd41302e601a38eb38a079f4fe1e8f22d14c1e61b0f0f2b164221b5c",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbEloContextResolverTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbEloContextResolverTest.php",
+      "sha256": "4e2d9647140b860597cc0de0edad91543fd36aafc0f5041fa9b9a66ab0cd5642",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbEloOwnedCaptureBoundaryTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbEloOwnedCaptureBoundaryTest.php",
+      "sha256": "c6e8398c2fd6c575dd410ce5a36c554d3b0bfe55d5fd7479e12857572a325736",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbFinalStartRecoveryPlannerTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbFinalStartRecoveryPlannerTest.php",
+      "sha256": "69e80262fc1cd1231b987655a5b71504748b9e7ec9f07f3927850a935eaed7a2",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbIdempotentApplyExpiryTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbIdempotentApplyExpiryTest.php",
+      "sha256": "85557e159e5f06943c7f5ac50775c8d17d22d0f46fb34b8de3a4685ebf733739",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbLegacyReleaseBarrierTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbLegacyReleaseBarrierTest.php",
+      "sha256": "74b286551890941f66750335cafd3dde80b2f825f52f103104e7115d90346ea1",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbMetricProspectiveCapacityTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbMetricProspectiveCapacityTest.php",
+      "sha256": "7d4a9976a9a7061fa44351b148ae909f1d5b01ac67cb1ada0368dd746fd82b8f",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbMetricSourceCapacityTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbMetricSourceCapacityTest.php",
+      "sha256": "d4e2853bd88bce3d56e99e2fbd256a2f6a9ec4f90b7556f3379d00f69e493cee",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbMetricWriterAuthorityTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbMetricWriterAuthorityTest.php",
+      "sha256": "30c38b9ac54ac3374ecb5a6be1c107b2ebd0d549f560525d713c20dd1e91c14c",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProducerExistingFinalGuardsTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbProducerExistingFinalGuardsTest.php",
+      "sha256": "1d73b8293b17bd60e1890a016683503bf40d1351af7c7a90e493cca1b65e31ea",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProfileCaptureRoutingTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbProfileCaptureRoutingTest.php",
+      "sha256": "54f46c8eaf13aff44b07ce0b9395939c24218fb188794ba3455ee0696eb7058f",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProfileDefaultConservationTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbProfileDefaultConservationTest.php",
+      "sha256": "569fd27a3f60a6726d426765c2adfd9b0a5d0b09146c45b7243f61e008c61c7d",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProfileLegacyPreviewTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbProfileLegacyPreviewTest.php",
+      "sha256": "28ecdb9b1ab04d97b8bd7c6aa76bf2805d0b1296dd3d159a4341078dc74e5445",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProfilePointInTimeEloTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbProfilePointInTimeEloTest.php",
+      "sha256": "4a39b1151e9268fee0e36a609687f6bfc956b1b37bce365334b87c7a5a455f9a",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProfileSnapshotRoutingTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbProfileSnapshotRoutingTest.php",
+      "sha256": "6a78bd09c8553791c9039acefe94a6f6cacd8b04f0cc8291524991803faef019",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProspectiveConsumerRoutingTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbProspectiveConsumerRoutingTest.php",
+      "sha256": "87f0de77f11a8a8e9a246f9edfc3144d0bbd000482bf99d05b30b5fc779ac73b",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProspectiveMetricsVersionTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbProspectiveMetricsVersionTest.php",
+      "sha256": "d2e85a4eaae5f27d353380003364606c0194985e891d569f2453214b7a5a259d",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProspectiveRegistrationTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbProspectiveRegistrationTest.php",
+      "sha256": "cbd41ca38b8b103142d56af4ba4ea443315706a4d6cdbeb1e4cf35eebe0c881b",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProspectiveReleaseApprovalTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbProspectiveReleaseApprovalTest.php",
+      "sha256": "3d5384f30e46db0c11d94c623a6fe90596a62d18de31338302cf3f363e10ebad",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProviderWriteCoordinationTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbProviderWriteCoordinationTest.php",
+      "sha256": "bfa1abba0d1fe03e8822fcb52a7615d53645d37c9f16d15fbd71ac3ebde4e9b2",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbRecoveryAuthorizationAcknowledgementTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbRecoveryAuthorizationAcknowledgementTest.php",
+      "sha256": "93da1ca1f2f7825507eb1bfdc2f7d5f863096c2d405374f90932947c12e42b32",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbRecoveryAuthorizationExpiryTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbRecoveryAuthorizationExpiryTest.php",
+      "sha256": "b6a08b81b71ebaa3546707f85bf1c54832a00b4b70dcac5ac859c4a3e9ac95cc",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbRecoveryPopulatedUpgradeTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbRecoveryPopulatedUpgradeTest.php",
+      "sha256": "0e0f4327d7303cf9425469e5a34880fa6c8cabc426eb4e6308cb100fa4e09d4e",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbRecoveryReleaseAuthorityTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbRecoveryReleaseAuthorityTest.php",
+      "sha256": "30719cd454496ce04a85f0f4187cc1f0408ee0d15cbe40ed732127481f6ff89f",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbRecoverySnapshotCompatibilityTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbRecoverySnapshotCompatibilityTest.php",
+      "sha256": "7d364971165e83e138888c2a02ecd8c6b9f9a10e643c024a9030e7ace06c07f1",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbReleaseReadStoreTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/CfbReleaseReadStoreTest.php",
+      "sha256": "3b7392c6b4713ffa7707ed070b866b8277cd9bba318099c8c7c60ee05c7688bf",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Integration/SQLite/EloOwnedTargetIdentityTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Integration/SQLite/EloOwnedTargetIdentityTest.php",
+      "sha256": "9b3389485882ab7c46315be50955c373d60c2370760bff47086438769b90d690",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Pest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Pest.php",
+      "sha256": "da8025fc2ce01f95794a4437b3eb90e2010504455ec85a04bf31baf26e62b4d6",
+      "primary_disposition": "PRIMARY_AGENT_REVIEWED_DELTA_OVER_ACCEPTED_SOURCE157"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbCurrentReleaseExpectationTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Unit/CFB/CfbCurrentReleaseExpectationTest.php",
+      "sha256": "a5476f5c0a9d7645fda63fba998535f6caa3b6cd8a07529806e7fe3d09d30774",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_OR_FIXTURE_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbEloExecutionProfileTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Unit/CFB/CfbEloExecutionProfileTest.php",
+      "sha256": "1513877a16a2477a6bec9acf3c95b6077544dc5cec93cbd10adb627982198b08",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_OR_FIXTURE_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbFinalStartObservationTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Unit/CFB/CfbFinalStartObservationTest.php",
+      "sha256": "dd034a2c80e853ec0f4fdcf8966c9d30b9d57a8ae15c66b57169f7602cdba321",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_OR_FIXTURE_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbFinalStartRecoveryPlanFileTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Unit/CFB/CfbFinalStartRecoveryPlanFileTest.php",
+      "sha256": "c267691e4d00e5be35566b5d03dbf5baf9453831f532058cf2575ee8149b5753",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_OR_FIXTURE_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbProducerClockReconciliationTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Unit/CFB/CfbProducerClockReconciliationTest.php",
+      "sha256": "31346d771d76a6b310c4177981460ad6874ea307e7e4bc1bcc5d4d5fc8d3d08f",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_OR_FIXTURE_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbProfileFrozenComparisonTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Unit/CFB/CfbProfileFrozenComparisonTest.php",
+      "sha256": "d76c2a505269a64a5d8ae9feaaeb5f2824b5ec6b7c76f956453a194fd5a5c59b",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_OR_FIXTURE_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbRecoveryReleaseVersionTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Unit/CFB/CfbRecoveryReleaseVersionTest.php",
+      "sha256": "6c4f4c2d13e838ea33d25c81f57357ff3e66495b5aa13b111b256ec6dba10620",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_OR_FIXTURE_SOURCE_REVIEW"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbStartEvidenceAndPlanAdmissionTest.php",
+      "file": "/private/tmp/ps-final-review-br2kd06a/checkout/tests/Unit/CFB/CfbStartEvidenceAndPlanAdmissionTest.php",
+      "sha256": "295f9b1327282dd5399b264e696066b03b990ce37a9a0fdfde9fda7c95796a44",
+      "primary_disposition": "PRIMARY_AGENT_COMPLETE_TEST_OR_FIXTURE_SOURCE_REVIEW"
+    }
+  ],
+  "current_document_overlay": {
+    "adopted_into_local_commit": true,
+    "bridge": "/private/tmp/root-cfb-resumed157-PREP/terminal-local-to-review-candidate-bridge.json",
+    "bridge_sha256": "fb70e7547109a04e6b2dbe934f8d4bed47af04e8472838ac99d71b96e2949d99"
+  },
+  "document_overlay_proof": "/private/tmp/root-cfb-resumed157-PREP/terminal-local-to-review-candidate-bridge.json",
+  "document_overlay_proof_sha256": "fb70e7547109a04e6b2dbe934f8d4bed47af04e8472838ac99d71b96e2949d99",
+  "required_review": [
+    "Independently inspect exact changed app/config/migration/test/operational-contract source and compare accepted baseline where modified. Prior primary notes are context, not independent review credit.",
+    "Trace release approval/retirement/invalidation, historical vs current evidence, genuine UTC provenance, raw SQL locking/PDO and immutable prediction lineage through producer/write/read/live/effect/recovery paths.",
+    "Inspect preview/authorization/revocation/apply exact preimage/postimage, audit hash/expiry/idempotent acknowledgment, callback commit and final current-source validation without fabricated scientific approval.",
+    "Review actual native distinct-session contention and metadata test selection, synthetic fixture qualification, long-path failures and short-source equivalence. Do not infer test quality or correctness from green output alone.",
+    "Inspect docs overlay as current delta while retaining typed historical index boundaries.",
+    "Report concrete actionable defects with source lines, reproducible trigger, severity and required correction. State reviewed paths and gaps explicitly; no independent-review-complete claim from hash inventory alone."
+  ],
+  "constraints": [
+    "Read-only review; do not modify source, database, settings or active runner worktrees.",
+    "Do not restart suites or invoke providers/network sports research.",
+    "No production/staging mutation or deployment.",
+    "Do not print/archive credentials or datadirs.",
+    "Use exact frozen current bytes; final refreshed docs or later code changes need separate delta review."
+  ],
+  "evidence": {
+    "delta_primary_review": "/private/tmp/root-cfb-resumed157-PREP/current-delta-review-ledger.json",
+    "metadata": "/private/tmp/root-cfb-resumed157-PREP/native-live-query-grammar-metadata-reconciliation.json",
+    "current_suite_state": "/Users/bey/Herd/github/picksports/outputs/production-readiness/resumed-current-native-continuation-state-2026-11-30.json",
+    "upgrade_rows": "/private/tmp/root-cfb-resumed157-PREP/current389-upgrade-attempt2-reconciliation.json",
+    "upgrade_physical": "/private/tmp/root-cfb-resumed157-PREP/current389-physical-schema-reconciliation.json",
+    "portable_full": "/private/tmp/root-cfb-resumed157-PREP/recovery-current-portable-full-reconciliation.json",
+    "native_full": "/private/tmp/root-cfb-resumed157-PREP/recovery-current-native-full-reconciliation.json"
+  },
+  "limits": [
+    "Prepared exact committed126-path review input only; no reviewer assigned, no user approval inferred.",
+    "Local full results use the explicitly documented two-report-only bridge; exact new hosted results and final independent signoff remain open."
+  ],
+  "commit": "cdf5c7972de42f47abaf76bcc4e024d3bb9457a1",
+  "tree": "2c7789c4f6cb2d92a8665318d335907d6203035b",
+  "git_parent": "a048b0662f705492cf6f1755b72fef170d48606d",
+  "source_readback": "/private/tmp/root-cfb-resumed157-PREP/local-review-commit-source-readback.json",
+  "source_readback_sha256": "094b44b0a97b14668fdb3458674b1d1a593238ec18f0118c0d019336309c4678",
+  "source_attribution": "/private/tmp/root-cfb-resumed157-PREP/local-review-commit-primary-attribution.json",
+  "source_attribution_sha256": "0a3e0b818bbf494af0d3130f9e8f58d0b78bda18e970a9e2305e7b88eb69b6ba",
+  "tested_snapshot_source_binding": "/private/tmp/root-cfb-resumed157-PREP/native-live-query-grammar-binding.json",
+  "tested_snapshot_source_binding_sha256": "2c9cd8aa29b03c4e03ce2e0f67df10fcdc23a3db3de22b45645358f0f59f3559",
+  "source_map": "/private/tmp/ps-final-review-br2kd06a/terminal-source-map.json",
+  "source_map_sha256": "6dca6f49a90b76ec0e4cd88904c519811cb9924400117a490eec64148d18049c",
+  "tested_snapshot_primary_attribution": "/private/tmp/root-cfb-resumed157-PREP/current-whole-source-primary-attribution.json"
+}

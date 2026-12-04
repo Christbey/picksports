@@ -1,0 +1,52 @@
+{
+  "scope": "source-only qualification, no application execution",
+  "sources": [
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGameMetadata.php",
+      "sha256": "baef26a91c15156a684991f04f1cd5dcc9e586f3d988233cbe4251619bf0c7cb",
+      "review_scope": "targeted_caller_trace; not new complete-file credit"
+    },
+    {
+      "path": "app/Services/Sports/SportEventIdentitySynchronizer.php",
+      "sha256": "c84861299d288348324a3590648d72e76449d91012c3b6477c3be210b3c54fb4",
+      "review_scope": "targeted_caller_trace; not new complete-file credit"
+    },
+    {
+      "path": "app/Support/CFB/CfbGameStart.php",
+      "sha256": "cd8971d245187172e9f9d7f83117566123f80948554390d42499f944086a310d",
+      "review_scope": "targeted_caller_trace; not new complete-file credit"
+    },
+    {
+      "path": "app/Http/Controllers/Api/V2/Admin/GameAnalysisRetryController.php",
+      "sha256": "da5cf7726747a652a9197d16ce5fa937c543936502907295de7d4d133e353030",
+      "review_scope": "targeted_caller_trace; not new complete-file credit"
+    },
+    {
+      "path": "app/Http/Controllers/Api/V2/GameResearchController.php",
+      "sha256": "2f0e0b15e2c72cfb0e0fc2bcb4642390d4e9c80e83e63ea4b1fe658efc86d52e",
+      "review_scope": "targeted_caller_trace; not new complete-file credit"
+    },
+    {
+      "path": "app/Jobs/Predictions/RefreshGameAnalysis.php",
+      "sha256": "34a8e421679370b13cfc841c9dafd6819b209208066b783b42b00c05dd37c844",
+      "review_scope": "targeted_caller_trace; not new complete-file credit"
+    },
+    {
+      "path": "app/Services/Research/GameResearchService.php",
+      "sha256": "46f094265e1e713c49473955061bb59b6efd641fc83d4534f006169e6c0c64cb",
+      "review_scope": "targeted_caller_trace; not new complete-file credit"
+    }
+  ],
+  "positive": "SyncGameMetadata records explicit unconfirmed kickoff observation while retaining carriers; synchronizer explicitly clears Event.starts_at when current observation is non-null and CfbGameStart::for is null. The action then throws after recording downgrade. Thus actual same-event downgrade does not establish a stale-Event retry defect.",
+  "pending": "GameResearchService assess and forGame independently fall back from null Event.starts_at to generic gameDateTimeUtc carriers. RefreshGameAnalysis reloads Game and can call assess. Reachability is source-backed; actual unsupported admission remains unproven until queued synthetic service control.",
+  "next_controls": [
+    "Real synthetic SyncGameMetadata known-to-unknown transition: assert Event cleared, carriers retained, authorized HTTP retry refuses and can_retry false.",
+    "Direct assessment on resulting current unknown Game with fake assessment/evidence boundary: determine whether raw carrier fallback admits work; no provider access.",
+    "Known current kickoff continuation and real UTC midnight positives; preserve access checks and recorded research history."
+  ],
+  "limits": [
+    "No PHP, queue execution, provider call, native or production access.",
+    "No claim all GameResearchService or synchronizer methods fully reviewed in this receipt.",
+    "Legacy contradictory Event fixtures are not evidence of actual current ingestion behavior."
+  ]
+}

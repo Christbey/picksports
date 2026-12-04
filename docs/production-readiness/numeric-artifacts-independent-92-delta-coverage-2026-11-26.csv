@@ -1,0 +1,3 @@
+path,sha256,status,depth,scope
+ml/mlb/src/picksports_mlb_ml/inference.py,11d26e11d11aa3e6c4011326e6821b2c34acde05182103585fef31bfc7731222,reviewed,targeted-delta-boundary,Independent source-only92checkpoint anchor-policy delta; two residual bounds/producer-grid notes accepted by root for follow-up. Owner92 execution only; no project Python/native execution by reviewer.
+ml/mlb/tests/test_numeric_role_admission.py,af206c29919b77bfc1160d215153a69dcd260e1f051c6ee73611fe5e9718c721,reviewed,full-file-cumulative,Independent source-only92checkpoint anchor-policy delta; two residual bounds/producer-grid notes accepted by root for follow-up. Owner92 execution only; no project Python/native execution by reviewer.

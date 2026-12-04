@@ -1,0 +1,46 @@
+{
+  "files": 4,
+  "lines": 1801,
+  "coverage_sha256": "b28e572f4a977d5c26176466a2a138d474d282bb0f51e9a7d4b7c364bf2c146c",
+  "rows": [
+    {
+      "path": "resources/js/config/sport-team-metrics-configs.ts",
+      "sha256": "345ae20b00ea11e6594e09cc9f0552d5fd1d93571b9d9dd71ec1c2bc886210d1",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 878,
+      "semantic_notes": "Whole878line per-sport config, required both observed split inputs, adjusted/raw nullable fallbacks and explicit regular-season defaults where configured, direction/precision and descriptive Elo labels. Formatting/color thresholds are existing display policy; no model calculation or retune.",
+      "first_read_credit": "current_complete_read"
+    },
+    {
+      "path": "resources/js/lib/analytics.ts",
+      "sha256": "417611ce4d552512053f13291062222ea5e9f4f3e3aefdb605dd17b69daccad5",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 297,
+      "semantic_notes": "Whole current297lines revalidation of previously repaired pending-event types; rejects legacy purchase, only login/signup staged TTL+authenticated nonauth-route flush, URL sanitation/sensitive-route guard and page/view dedup. No GTM/container/thirdparty privacy or consent compliance certificate.",
+      "first_read_credit": "false"
+    },
+    {
+      "path": "resources/js/pages/Subscription/Plans.vue",
+      "sha256": "b6f0c0b3ca57a2ac37b4593a2d97d00af0cc28f3695b93a65cb27c038c84229b",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 309,
+      "semantic_notes": "Whole309line current revalidation: nullable/omitted feature distinctions, selected billing intent event only begin_checkout, no stagedpurchase; POST pending/error path without paidaccess change. Prices server-configured, no checkout/provider execution.",
+      "first_read_credit": "false"
+    },
+    {
+      "path": "resources/js/pages/settings/Profile.vue",
+      "sha256": "1add494736168278b4574295281b29c2df2babf58a38b5c23ecda21895075b8d",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 317,
+      "semantic_notes": "Whole317line current revalidation: generation-owned passkey success/error/finally list states, cachedlist retained onerror versus readyempty, retries and post-create/delete refresh, best-effort optionalbrowser signal separate from profile success. Prior accepted repair proof reused, no new defect/firstread credit.",
+      "first_read_credit": "false"
+    }
+  ],
+  "publication_status": "PUBLISHED_AFTER_ROOT_CAPTURE_RELEASE",
+  "scope": "Whole current revalidation. Three already reviewed accepted repair sources explicitly no new first-read credit; config whole firstcurrent attribution. No runtime execution.",
+  "held_draft_sha256": "7f112b2a65286e0046b440291e3e05113fc9b74da477e4993ed927385fdb1441"
+}

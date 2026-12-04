@@ -1,0 +1,23 @@
+{
+  "schema": "root-generator-final-native-private-adoption-peer-v1",
+  "utc": "2026-11-28T01:03:20.266908+00:00",
+  "status": "accepted_for_strict_private_adoption",
+  "manifest_sha256": "4ba7da8de26cf3233605fbe63f85feec90cc146cab987d71b239f1a8d0e4b8d2",
+  "report_sha256": "1864db6528539c075864baae154b942a1953a13e396783c7f369dbbbaba044f3",
+  "guide_manifest_sha256": "644bacad4511c0e4ea0e9e9af3cc95faf0b971d13353816626f84c81ba94879f",
+  "portable_source_peer_sha256": "47bd10b4e0544d4b03ba34efb4a12953e848bde4f708c95475d060693ffd775c",
+  "review": "Prior complete3runtime+SQLite260 source read retained exact4hashes; native16 body exactportable after declaredguard/helper adaptation plus whole newGame1205schedule source read. Fullowningguide read, all5current pre/postimages/66evidence+guideabsence checks, currentXMLdirectorycoverage unchanged.",
+  "native_independent_checks": "Rehashed7048source15859vendor/syntheticenv currentfrozenCOW; actual3planned/events passed=finished/end disjointunion17 andactualJUnit139assert/no failure/error/skipped. EarlierRootinspection all3cleanup383/271/stopped/socketPIDabsent/sameinstruments/emptyaddedgrants/rawfooters6/60+5/44+6/35 passed. Coordinator requiresstrictverifier0; oldtimeout124/200-120 remainsfailed.",
+  "evidence_count": 66,
+  "native_passed": 17,
+  "native_assertions": 139,
+  "not_whole_candidate_or_production": true,
+  "limits": [
+    "No all-sport/all-writer deadlock freedom, arbitrary observer/PDO resistance or global source-concurrency guarantee.",
+    "No scientific/approval/provenance elevation. Historical/inherited MLB stays unsafe as before.",
+    "Existing metadata compression/resolution and inherited downstream IO remain; no all-IO-outside-SQL or allocation certificate.",
+    "Original expanded late-failure assertion stops at retained prediction count; post-failure parent count is not retrospectively credited (parent existence was observed inside real listener).",
+    "Fakes prevent external provider/notification work; no production/model fit/native activity.",
+    "Native17 is now scoped and qualified exactly as the final gate; no production/latestwholecandidate/global lock-order/allocation certificate."
+  ]
+}

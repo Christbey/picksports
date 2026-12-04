@@ -1,0 +1,6 @@
+path,sha256,review_status,purpose
+app/Services/NFL/NflGameQuarterbackIdentitySync.php,1278b532c1d5e940c8d650193936c3fb780aca162a72975528bb947beb266a6b,full_read,Source identity/current supplied-clock admission or regression; shared whole-score parser reused unchanged
+app/Services/NFL/GameDepthChartLinkRecorder.php,166bea30046122509b58a847e04fde1fc2f32abcb271bc29f63b7c75c5d670dd,full_read,Source identity/current supplied-clock admission or regression; shared whole-score parser reused unchanged
+tests/Feature/NFL/QuarterbackRepairSourceIdentityTest.php,267565b2dc18065e63c145b471ef2556efd68f3117c91080b96db14630a81213,full_read,Source identity/current supplied-clock admission or regression; shared whole-score parser reused unchanged
+tests/Feature/NFL/DepthChartImportedClockAdmissionTest.php,69dc11405fb39b35e9ff88bb34efd51c1750e0abd9530fbfd9dcf68ae635d8b9,full_read,Source identity/current supplied-clock admission or regression; shared whole-score parser reused unchanged
+app/Support/ScoreObservation.php,0a54210c1b45276b53df69e650e27418de2a8c194dda3ff705a94cef7852a99e,full_read,Source identity/current supplied-clock admission or regression; shared whole-score parser reused unchanged

@@ -1,0 +1,109 @@
+{
+  "status": "ACTIVE_NATIVE_RECOVERY_AND_SOURCE_CONTENTION_SCOPED_PASS",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/recovery-source-contention-binding.json",
+  "work": "/private/tmp/root-cfb-recovery-source-races-ez_0ytq0/work",
+  "composition_recomputed_from_exact_delta": {
+    "private_delta_paths": 114,
+    "new_paths": 71
+  },
+  "inherited_binding_composition_is_stale_not_used": {
+    "private_delta_paths": 112,
+    "new_paths": 69
+  },
+  "native": {
+    "tests": 9,
+    "assertions": 204,
+    "actors": [
+      {
+        "first": "apply",
+        "second": "revoke",
+        "parent_session": 9,
+        "worker_session": 10,
+        "worker_pid": 36056,
+        "worker_exit": 0
+      },
+      {
+        "first": "revoke",
+        "second": "apply",
+        "parent_session": 11,
+        "worker_session": 12,
+        "worker_pid": 36057,
+        "worker_exit": 0
+      },
+      {
+        "first": "apply",
+        "second": "apply",
+        "parent_session": 13,
+        "worker_session": 14,
+        "worker_pid": 36062,
+        "worker_exit": 0
+      },
+      {
+        "order": "apply-first",
+        "source": "event",
+        "parent_session": 15,
+        "worker_session": 16,
+        "worker_pid": 36063,
+        "worker_exit": 0
+      },
+      {
+        "order": "apply-first",
+        "source": "game",
+        "parent_session": 17,
+        "worker_session": 18,
+        "worker_pid": 36064,
+        "worker_exit": 0
+      },
+      {
+        "order": "apply-first",
+        "source": "team",
+        "parent_session": 19,
+        "worker_session": 20,
+        "worker_pid": 36067,
+        "worker_exit": 0
+      },
+      {
+        "order": "source-first",
+        "source": "event",
+        "parent_session": 21,
+        "worker_session": 22,
+        "worker_pid": 36069,
+        "worker_exit": 0
+      },
+      {
+        "order": "source-first",
+        "source": "game",
+        "parent_session": 23,
+        "worker_session": 24,
+        "worker_pid": 36070,
+        "worker_exit": 0
+      },
+      {
+        "order": "source-first",
+        "source": "team",
+        "parent_session": 25,
+        "worker_session": 26,
+        "worker_pid": 36071,
+        "worker_exit": 0
+      }
+    ],
+    "worker_pids_and_owned_groups_actual_ESRCH": true,
+    "credentials_and_datadir_removed": true,
+    "reconciliation_sha256": "cfe37f5013f28831c38019beb9b310160d5f43ffe828376e6e4219f111451b39"
+  },
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-recovery-source-contention-tfvl2ydi",
+  "manifest_sha256": "0a4f4f54cb6ca51161574078e901999d68616ad7116fd34ac06bf8f3d5e3e66f",
+  "whole_portable_terminal_state": "outputs/production-readiness/resumed-mutation-full-terminal-2026-11-30.json",
+  "next": [
+    "Complete explicit operator workflow and downstream rebuild coherence.",
+    "Final attribution, populated upgrade, catalogs/style and exact-source whole/native/hosted verification.",
+    "Operational recovery, fleet, accessibility and rollout gates."
+  ],
+  "limits": [
+    "Two-process actor and raw source SQL contention tested with driver HY000/1205 timeouts; no provider acquisition/integration, production throughput or scheduling guarantee.",
+    "Repeated apply acknowledges historical receipt and deliberately preserves later source changes.",
+    "No operator CLI/public endpoint, populated upgrade, downstream rebuild or final whole-source acceptance.",
+    "Earlier three actor cases overlap these nine and are not additive.",
+    "Source157 remains last accepted whole checkpoint; no staging or production mutation/deployment."
+  ]
+}

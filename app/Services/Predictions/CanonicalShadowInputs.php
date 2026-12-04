@@ -5,6 +5,7 @@ namespace App\Services\Predictions;
 use App\Application\Sports\ReadModels\CanonicalShadowSnapshot;
 use App\Models\CanonicalPrediction;
 use App\Services\Api\V2\CanonicalSportPredictionQuery;
+use App\Support\Sports\CanonicalEventStart;
 use Illuminate\Support\Collection;
 
 class CanonicalShadowInputs
@@ -13,7 +14,7 @@ class CanonicalShadowInputs
     {
         $query = app(CanonicalSportPredictionQuery::class)->queryForSport($sport)
             ->withOnly(['markets', 'calculationRun.inputSnapshot', 'calculationRun.release', 'sportEvent.'.$sport.'Game'])
-            ->where('sport_events.starts_at', '>', now())->where("{$sport}_games.status", 'STATUS_SCHEDULED')
+            ->tap(fn ($query) => CanonicalEventStart::future($query, $sport, now()))->where("{$sport}_games.status", 'STATUS_SCHEDULED')
             ->when($gameId !== null, fn ($query) => $query->where("{$sport}_games.id", $gameId))
             ->reorder()->orderBy('sport_events.starts_at')->orderBy("{$sport}_games.id");
         if ($limit > 0) {
@@ -28,7 +29,11 @@ class CanonicalShadowInputs
         $prediction->loadMissing('calculationRun.inputSnapshot', 'calculationRun.release', 'sportEvent.'.$prediction->sport.'Game', 'markets');
         $input = $prediction->calculationRun?->inputSnapshot;
         $game = $prediction->sportEvent?->getRelation($prediction->sport.'Game');
-        $start = $prediction->sportEvent?->starts_at;
+        $event = $prediction->sportEvent;
+        $start = $event === null ? null : CanonicalEventStart::forEvent($event);
+        if ($event !== null && ! CanonicalEventStart::snapshot($event, $input)) {
+            return null;
+        }
         if ($prediction->calculationRun?->status !== 'succeeded'
             || ! in_array($prediction->calculationRun?->release?->status, ['approved', 'retired'], true)
             || ! $input || ! $game || ! $start || $input->pregame_safety_status !== 'verified'

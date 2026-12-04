@@ -1,0 +1,112 @@
+{
+  "status": "completed",
+  "commit": "f790d16522fffdfe1440340ce1f5f6e4e713e453",
+  "deployment": "depl-a2c8d5de-8f27-4791-8ab5-438ff2f15221",
+  "tests": {
+    "passed": 220,
+    "assertions": 1041
+  },
+  "membership_candidate_command": "comm-a2c8d696-6627-4e53-b0be-976d3c9329c9",
+  "backup": "cfb-pre-repair-backup-2026-09-19.json",
+  "backup_elo_rows": 6892,
+  "followup_commit": "6e6c64512837193e9ec19518ceda92a5aeb0fc08",
+  "followup_deployment": "depl-a2c8d805-bb27-4eb7-9abb-22e7df1706be",
+  "affiliation_coverage": {
+    "2021": 130,
+    "2022": 131,
+    "2023": 133,
+    "2024": 134,
+    "2025": 136,
+    "2026": 138
+  },
+  "fpi_coverage": {
+    "2021": 130,
+    "2022": 131,
+    "2023": 133,
+    "2024": 134,
+    "2025": 136,
+    "2026": 138
+  },
+  "fpi_command": "comm-a2c8d794-9f5e-4b6a-8463-c3b3b0a12cc6",
+  "candidate_1": {
+    "id": 1,
+    "games": 4002,
+    "teams": 138,
+    "activated": false,
+    "replaced_because": "431 games minted one point from independent endpoint rounding; fixed in 2.0.1"
+  },
+  "candidate_2": {
+    "id": 2,
+    "model": "cfb-elo-2.0.1",
+    "activated": true,
+    "validation": {
+      "valid": true,
+      "games": 4002,
+      "rows": 8004,
+      "teams": 138,
+      "initializations": 801,
+      "source_formula_checks": 4002,
+      "integer_rounding_drift_games": 0,
+      "integer_rounding_drift_total": 0,
+      "seasons": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "season_gaps": [],
+      "errors": [],
+      "retrospective": true,
+      "accuracy_validated": false
+    }
+  },
+  "active_release": "1.4.1",
+  "activation_command": "comm-a2c8d9c9-c497-465e-bf47-e454e8fc0128",
+  "release_command": "comm-a2c8db9f-e385-4ef3-b07f-a2b5c793f61f",
+  "pipeline_command": "comm-a2c8dbc2-31e1-45e5-a7bf-c50395146f8c",
+  "metrics_refreshed": {
+    "2021": 130,
+    "2022": 131,
+    "2023": 133,
+    "2024": 134,
+    "2025": 136,
+    "2026": 138
+  },
+  "post_activation_integrity_passed": true,
+  "accuracy_comparison": "insufficient_paired_contemporaneous_evidence",
+  "final_commit": "4ade26f583c66879e9f63e99b97b6bcff88e096f",
+  "final_deployment": "depl-a2c8de53-ad32-491d-8f91-76aa4ce4ab96",
+  "publication_patch_tests": {
+    "passed": 212,
+    "assertions": 992
+  },
+  "frontend_checks": [
+    "targeted ESLint passed",
+    "Vite production build passed"
+  ],
+  "first_refresh": {
+    "succeeded": 57,
+    "withheld": 2,
+    "cause": "metadata negative zero normalized by database JSON; fixed without changing immutable records"
+  },
+  "final_generation_command": "comm-a2c8df03-409f-494b-b1ce-1f6d82f4688a",
+  "final_audit_command": "comm-a2c8df41-9b78-47b2-a537-cb31bc59a43f",
+  "final_generation": {
+    "succeeded": 59,
+    "failed": 0
+  },
+  "final_audit": {
+    "integrity_passed": true,
+    "failures": [],
+    "scheduled_with_release_1_4_1": 59,
+    "started_preserved": 12,
+    "qualified_spread_signals": 17
+  },
+  "remaining_limitations": [
+    "No paired contemporaneous historical evidence establishes superiority of FPI, corrected Elo, or a blend.",
+    "Cover probabilities remain uncalibrated; rule-qualified signals do not establish ATS accuracy.",
+    "FPI remains primary; additional features listed in feature coverage are not automatically introduced without validation."
+  ]
+}

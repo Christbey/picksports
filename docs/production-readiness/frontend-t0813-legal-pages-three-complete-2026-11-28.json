@@ -1,0 +1,32 @@
+{
+  "files": 3,
+  "lines": 1124,
+  "coverage_sha256": "f64e8dbdb6980e6518a68775b924616414514027b50f7337fc314aab1437f36e",
+  "rows": [
+    {
+      "path": "resources/js/pages/Legal/Privacy.vue",
+      "sha256": "461034256fbca87e55a6e7faa30e649e01d468669d65b4a0bc1deb79b319cd11",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 354,
+      "semantic_notes": "Whole354line static policy source, stated collection/provider/retention/rights/DNT/minimum-age copy and external resource boundaries. This audit does not verify legal claims, actual thirdparty collection, GTM/container behavior, rights operations or current laws."
+    },
+    {
+      "path": "resources/js/pages/Legal/ResponsibleGambling.vue",
+      "sha256": "f52a135e4041c73bd86fa7b25ce1acaa9f264583c47468e67d17f3b9753f2be2",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 491,
+      "semantic_notes": "Whole491line static content and fixed external resource links, tracking-coming-soon/ROI tool references and age reminder. Existing business-policy/eligibility/external-resource verification gates retained; no legal/helpline correctness claim or age-policy rewrite."
+    },
+    {
+      "path": "resources/js/pages/Legal/Terms.vue",
+      "sha256": "aa0ce7daee8b198e99e1c65b78d6f67fce126d4c8401acf753ed891e79f81e53",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 279,
+      "semantic_notes": "Whole279line static platform terms, stated18 access age, subscriptions/disclaimer/geography and responsible-gambling link. Wagering reminders and platform eligibility must be distinguished by business authority; no legal interpretation or validation performed."
+    }
+  ],
+  "scope": "Complete local source only. No external browsing, legal advice/compliance or external support-resource validation. Existing qualified policy questions not new findings."
+}

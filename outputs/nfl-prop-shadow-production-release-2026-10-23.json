@@ -1,0 +1,70 @@
+{
+  "pull_request": "https://github.com/Christbey/picksports/pull/14",
+  "commit": "9865a4ebb99aca8f083ab049df3f364cd94a1028",
+  "deployment_id": "depl-a30e0adb-796b-46a2-983c-6ff6b60773e4",
+  "deployment_status": "deployment.succeeded",
+  "deployment_finished_at": "2026-10-24T01:59:12Z",
+  "release_ci_checks_passed": 6,
+  "production_health_http_status": 200,
+  "production_forecasts_unchanged": true,
+  "before": {
+    "observed_at": "2026-10-23T20:38:37-05:00",
+    "production_prop_rows": 7396,
+    "forecast_sha256": "03232e4c389192a2a5c18f489e1d4e57d4f2f191dde46e48f903761d24f01969",
+    "opportunity_projection_enabled": false,
+    "shadow_enabled": false
+  },
+  "after": {
+    "observed_at": "2026-10-23T21:01:36-05:00",
+    "shadow_enabled": true,
+    "opportunity_projection_enabled": false,
+    "bundle_sha256": "bf629101dd5d96d83491778f4550756a8d6625b1f4697f638fd2cee9ef552730",
+    "markets": [
+      "player_pass_attempts",
+      "player_pass_completions",
+      "player_pass_tds",
+      "player_pass_yds",
+      "player_reception_yds",
+      "player_receptions",
+      "player_rush_attempts"
+    ],
+    "production_prop_rows": 7396,
+    "forecast_sha256": "03232e4c389192a2a5c18f489e1d4e57d4f2f191dde46e48f903761d24f01969",
+    "schedules": [
+      {
+        "name": "NFL: Snapshot Prop Shadow",
+        "expression": "15,45 8-23 * * *",
+        "on_one_server": true
+      },
+      {
+        "name": "NFL: Grade Prop Shadow",
+        "expression": "45 8 * * *",
+        "on_one_server": true
+      },
+      {
+        "name": "NFL: Report Prop Shadow",
+        "expression": "55 8 * * 1",
+        "on_one_server": true
+      }
+    ]
+  },
+  "capture": {
+    "status": "completed",
+    "created": 0,
+    "considered": 0,
+    "bundle_sha256": "bf629101dd5d96d83491778f4550756a8d6625b1f4697f638fd2cee9ef552730"
+  },
+  "grading": {
+    "graded": 0,
+    "pending_missing_actual": 0
+  },
+  "report": {
+    "season": 2026,
+    "experiments": [],
+    "production_promotion": false,
+    "probabilities_evaluated": false
+  },
+  "next_capture_window_opens_at": "2026-10-24T08:30:00-05:00",
+  "fresh_pregame_quote_required": true,
+  "source": "Authenticated Laravel Cloud operational commands; aggregate verification only."
+}

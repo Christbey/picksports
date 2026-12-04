@@ -1,0 +1,9 @@
+{
+  "exact_replayed_forecasts": 455,
+  "independent_hand_checks": 7,
+  "frozen_quote_time_checks": 1050,
+  "independent_counterfactual_settlement_checks": 18096,
+  "training_runs_checked": 4,
+  "fit_convergence_max_difference": 0,
+  "passed": true
+}

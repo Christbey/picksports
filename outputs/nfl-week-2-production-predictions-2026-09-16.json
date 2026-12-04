@@ -1,0 +1,2147 @@
+{
+  "source": "Laravel Cloud production env-a27d3483-e0d2-445f-9993-e61fffd04683; read-only database report",
+  "as_of": "2026-09-16T22:07:50-05:00",
+  "count": 16,
+  "notes": [
+    "Current saved legacy forecasts are the production read authority; canonical read cutover remains disabled.",
+    "Market comparisons are model directions, not approved wagers. Latest stored research revisions can predate the latest numerical forecast regeneration.",
+    "Week 2 contains 16 games; the prior 17-game pipeline run also included one Week 3 game."
+  ],
+  "games": [
+    {
+      "id": 1722,
+      "date": "2026-09-17T19:15:00-05:00",
+      "raw_date": "2026-09-18T05:00:00.000000Z",
+      "time": "00:15:00",
+      "away": "DET",
+      "home": "BUF",
+      "status": "STATUS_SCHEDULED",
+      "prediction": {
+        "predicted_spread": "5.4",
+        "predicted_total": "46.1",
+        "win_probability": "0.650",
+        "confidence_score": "64.87",
+        "updated_at": "2026-09-17T02:58:54.000000Z"
+      },
+      "qb": {
+        "home": "Josh Allen",
+        "away": "Jared Goff"
+      },
+      "analysis": {
+        "classification": "model_rule_watchlist",
+        "market": {
+          "pick_side": "home",
+          "total_edge": -8.441,
+          "key_numbers": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "model_total": 46.059,
+          "spread_edge": 0.873,
+          "market_total": 54.5,
+          "model_spread": 5.373,
+          "spread_price": -118,
+          "market_spread": 4.5,
+          "crossed_3_and_7": false,
+          "win_probability": 0.648667,
+          "near_key_numbers": [
+            5
+          ],
+          "teaser_candidate": false,
+          "crossed_key_numbers": [
+            5
+          ],
+          "line_movement_points": 1.5,
+          "closing_line_value_points": null
+        },
+        "tier": "pass",
+        "spread_tier": "pass",
+        "total_tier": "watchlist"
+      },
+      "odds_updated": "2026-09-17T02:58:51.000000Z",
+      "book": {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Buffalo Bills",
+                "price": -238
+              },
+              {
+                "name": "Detroit Lions",
+                "price": 195
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "Buffalo Bills",
+                "point": -4.5,
+                "price": -118
+              },
+              {
+                "name": "Detroit Lions",
+                "point": 4.5,
+                "price": -102
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 54.5,
+                "price": -118
+              },
+              {
+                "name": "Under",
+                "point": 54.5,
+                "price": -102
+              }
+            ]
+          }
+        ]
+      },
+      "research": {
+        "revision": 551,
+        "created": "2026-09-17T01:37:45.000000Z",
+        "revised": {
+          "model_version": "nfl-historical-elo-v2-career-regular-v2",
+          "predicted_total": 45.9,
+          "win_probability": 0.645,
+          "confidence_score": 64.47,
+          "predicted_spread": 5.1
+        },
+        "eligibility": {
+          "status": "pass",
+          "reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "eligible": false,
+          "data_reasons": [],
+          "data_complete": true,
+          "model_reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "model_approved": false
+        },
+        "report_status": "ready",
+        "report_updated": "2026-09-17T01:37:45.000000Z"
+      }
+    },
+    {
+      "id": 1723,
+      "date": "2026-09-20T12:00:00-05:00",
+      "raw_date": "2026-09-20T05:00:00.000000Z",
+      "time": "17:00:00",
+      "away": "CAR",
+      "home": "ATL",
+      "status": "STATUS_SCHEDULED",
+      "prediction": {
+        "predicted_spread": "1.4",
+        "predicted_total": "38.9",
+        "win_probability": "0.570",
+        "confidence_score": "56.55",
+        "updated_at": "2026-09-17T02:58:56.000000Z"
+      },
+      "qb": {
+        "home": "Michael Penix Jr.",
+        "away": "Bryce Young"
+      },
+      "analysis": {
+        "classification": "no_bet_rule_pass",
+        "market": {
+          "pick_side": "home",
+          "total_edge": -4.601,
+          "key_numbers": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "model_total": 38.899,
+          "spread_edge": 3.923,
+          "market_total": 43.5,
+          "model_spread": 1.423,
+          "spread_price": -102,
+          "market_spread": -2.5,
+          "crossed_3_and_7": false,
+          "win_probability": 0.565493,
+          "near_key_numbers": [
+            3
+          ],
+          "teaser_candidate": false,
+          "crossed_key_numbers": [],
+          "line_movement_points": -4,
+          "closing_line_value_points": null
+        },
+        "tier": "pass",
+        "spread_tier": "pass",
+        "total_tier": "watchlist"
+      },
+      "odds_updated": "2026-09-17T02:58:51.000000Z",
+      "book": {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Atlanta Falcons",
+                "price": 124
+              },
+              {
+                "name": "Carolina Panthers",
+                "price": -148
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "Atlanta Falcons",
+                "point": 2.5,
+                "price": -102
+              },
+              {
+                "name": "Carolina Panthers",
+                "point": -2.5,
+                "price": -118
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 43.5,
+                "price": -115
+              },
+              {
+                "name": "Under",
+                "point": 43.5,
+                "price": -105
+              }
+            ]
+          }
+        ]
+      },
+      "research": {
+        "revision": 534,
+        "created": "2026-09-17T00:52:46.000000Z",
+        "revised": {
+          "model_version": "nfl-historical-elo-v2-career-regular-v2",
+          "predicted_total": 38.5,
+          "win_probability": 0.517,
+          "confidence_score": 51.73,
+          "predicted_spread": 0.9
+        },
+        "eligibility": {
+          "status": "hold",
+          "reasons": [
+            "research_incomplete_or_stale",
+            "unresolved_research_questions",
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "eligible": false,
+          "data_reasons": [
+            "research_incomplete_or_stale",
+            "unresolved_research_questions"
+          ],
+          "data_complete": false,
+          "model_reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "model_approved": false
+        },
+        "report_status": "insufficient",
+        "report_updated": "2026-09-17T00:52:42.000000Z"
+      }
+    },
+    {
+      "id": 1724,
+      "date": "2026-09-20T12:00:00-05:00",
+      "raw_date": "2026-09-20T05:00:00.000000Z",
+      "time": "17:00:00",
+      "away": "MIN",
+      "home": "CHI",
+      "status": "STATUS_SCHEDULED",
+      "prediction": {
+        "predicted_spread": "0.2",
+        "predicted_total": "46.4",
+        "win_probability": "0.500",
+        "confidence_score": "50.45",
+        "updated_at": "2026-09-17T02:58:57.000000Z"
+      },
+      "qb": {
+        "home": "Caleb Williams",
+        "away": "Kyler Murray"
+      },
+      "analysis": {
+        "classification": "no_bet_rule_pass",
+        "market": {
+          "pick_side": "away",
+          "total_edge": -2.141,
+          "key_numbers": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "model_total": 46.359,
+          "spread_edge": -4.277,
+          "market_total": 48.5,
+          "model_spread": 0.223,
+          "spread_price": -112,
+          "market_spread": 4.5,
+          "crossed_3_and_7": false,
+          "win_probability": 0.504491,
+          "near_key_numbers": [
+            5
+          ],
+          "teaser_candidate": false,
+          "crossed_key_numbers": [
+            3
+          ],
+          "line_movement_points": 1.5,
+          "closing_line_value_points": null
+        },
+        "tier": "pass",
+        "spread_tier": "pass",
+        "total_tier": "pass"
+      },
+      "odds_updated": "2026-09-17T02:58:51.000000Z",
+      "book": {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Chicago Bears",
+                "price": -205
+              },
+              {
+                "name": "Minnesota Vikings",
+                "price": 170
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "Chicago Bears",
+                "point": -4.5,
+                "price": -108
+              },
+              {
+                "name": "Minnesota Vikings",
+                "point": 4.5,
+                "price": -112
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 48.5,
+                "price": -110
+              },
+              {
+                "name": "Under",
+                "point": 48.5,
+                "price": -110
+              }
+            ]
+          }
+        ]
+      },
+      "research": {
+        "revision": 555,
+        "created": "2026-09-17T02:23:13.000000Z",
+        "revised": {
+          "model_version": "nfl-historical-elo-v2-career-regular-v2",
+          "predicted_total": 45.8,
+          "win_probability": 0.519,
+          "confidence_score": 51.91,
+          "predicted_spread": 1
+        },
+        "eligibility": {
+          "status": "hold",
+          "reasons": [
+            "research_incomplete_or_stale",
+            "unresolved_research_questions",
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "eligible": false,
+          "data_reasons": [
+            "research_incomplete_or_stale",
+            "unresolved_research_questions"
+          ],
+          "data_complete": false,
+          "model_reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "model_approved": false
+        },
+        "report_status": "insufficient",
+        "report_updated": "2026-09-17T02:23:13.000000Z"
+      }
+    },
+    {
+      "id": 1725,
+      "date": "2026-09-20T12:00:00-05:00",
+      "raw_date": "2026-09-20T05:00:00.000000Z",
+      "time": "17:00:00",
+      "away": "PHI",
+      "home": "TEN",
+      "status": "STATUS_SCHEDULED",
+      "prediction": {
+        "predicted_spread": "-9.8",
+        "predicted_total": "39.6",
+        "win_probability": "0.270",
+        "confidence_score": "73.04",
+        "updated_at": "2026-09-17T02:58:59.000000Z"
+      },
+      "qb": {
+        "home": "Cam Ward",
+        "away": "Jalen Hurts"
+      },
+      "analysis": {
+        "classification": "model_rule_watchlist",
+        "market": {
+          "pick_side": "away",
+          "total_edge": 0.139,
+          "key_numbers": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "model_total": 39.639,
+          "spread_edge": -2.777,
+          "market_total": 39.5,
+          "model_spread": -9.777,
+          "spread_price": -112,
+          "market_spread": -7,
+          "crossed_3_and_7": false,
+          "win_probability": 0.269608,
+          "near_key_numbers": [
+            7
+          ],
+          "teaser_candidate": false,
+          "crossed_key_numbers": [],
+          "line_movement_points": -1.5,
+          "closing_line_value_points": null
+        },
+        "tier": "pass",
+        "spread_tier": "pass",
+        "total_tier": "pass"
+      },
+      "odds_updated": "2026-09-17T02:58:51.000000Z",
+      "book": {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Philadelphia Eagles",
+                "price": -325
+              },
+              {
+                "name": "Tennessee Titans",
+                "price": 260
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "Philadelphia Eagles",
+                "point": -7,
+                "price": -112
+              },
+              {
+                "name": "Tennessee Titans",
+                "point": 7,
+                "price": -108
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 39.5,
+                "price": -110
+              },
+              {
+                "name": "Under",
+                "point": 39.5,
+                "price": -110
+              }
+            ]
+          }
+        ]
+      },
+      "research": {
+        "revision": 540,
+        "created": "2026-09-17T01:06:23.000000Z",
+        "revised": {
+          "model_version": "nfl-historical-elo-v2-career-regular-v2",
+          "predicted_total": 39.5,
+          "win_probability": 0.267,
+          "confidence_score": 73.33,
+          "predicted_spread": -10
+        },
+        "eligibility": {
+          "status": "pass",
+          "reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "eligible": false,
+          "data_reasons": [],
+          "data_complete": true,
+          "model_reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "model_approved": false
+        },
+        "report_status": "ready",
+        "report_updated": "2026-09-17T01:06:19.000000Z"
+      }
+    },
+    {
+      "id": 1726,
+      "date": "2026-09-20T12:00:00-05:00",
+      "raw_date": "2026-09-20T05:00:00.000000Z",
+      "time": "17:00:00",
+      "away": "PIT",
+      "home": "NE",
+      "status": "STATUS_SCHEDULED",
+      "prediction": {
+        "predicted_spread": "1.3",
+        "predicted_total": "39.6",
+        "win_probability": "0.520",
+        "confidence_score": "52.36",
+        "updated_at": "2026-09-17T02:59:01.000000Z"
+      },
+      "qb": {
+        "home": "Drake Maye",
+        "away": "Aaron Rodgers"
+      },
+      "analysis": {
+        "classification": "no_bet_rule_pass",
+        "market": {
+          "pick_side": "away",
+          "total_edge": -1.901,
+          "key_numbers": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "model_total": 39.599,
+          "spread_edge": -4.227,
+          "market_total": 41.5,
+          "model_spread": 1.273,
+          "spread_price": -115,
+          "market_spread": 5.5,
+          "crossed_3_and_7": false,
+          "win_probability": 0.523609,
+          "near_key_numbers": [
+            5
+          ],
+          "teaser_candidate": false,
+          "crossed_key_numbers": [
+            3,
+            5
+          ],
+          "line_movement_points": 1,
+          "closing_line_value_points": null
+        },
+        "tier": "watchlist",
+        "spread_tier": "watchlist",
+        "total_tier": "watchlist"
+      },
+      "odds_updated": "2026-09-17T02:58:51.000000Z",
+      "book": {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "New England Patriots",
+                "price": -218
+              },
+              {
+                "name": "Pittsburgh Steelers",
+                "price": 180
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "New England Patriots",
+                "point": -5.5,
+                "price": -105
+              },
+              {
+                "name": "Pittsburgh Steelers",
+                "point": 5.5,
+                "price": -115
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 41.5,
+                "price": -112
+              },
+              {
+                "name": "Under",
+                "point": 41.5,
+                "price": -108
+              }
+            ]
+          }
+        ]
+      },
+      "research": {
+        "revision": 556,
+        "created": "2026-09-17T02:24:18.000000Z",
+        "revised": {
+          "model_version": "nfl-historical-elo-v2-career-regular-v2",
+          "predicted_total": 39.6,
+          "win_probability": 0.524,
+          "confidence_score": 52.36,
+          "predicted_spread": 1.3
+        },
+        "eligibility": {
+          "status": "pass",
+          "reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "eligible": false,
+          "data_reasons": [],
+          "data_complete": true,
+          "model_reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "model_approved": false
+        },
+        "report_status": "ready",
+        "report_updated": "2026-09-17T02:24:18.000000Z"
+      }
+    },
+    {
+      "id": 1727,
+      "date": "2026-09-20T12:00:00-05:00",
+      "raw_date": "2026-09-20T05:00:00.000000Z",
+      "time": "17:00:00",
+      "away": "GB",
+      "home": "NYJ",
+      "status": "STATUS_SCHEDULED",
+      "prediction": {
+        "predicted_spread": "-1.7",
+        "predicted_total": "39.7",
+        "win_probability": "0.430",
+        "confidence_score": "57.10",
+        "updated_at": "2026-09-17T02:59:04.000000Z"
+      },
+      "qb": {
+        "home": "Geno Smith",
+        "away": "Jordan Love"
+      },
+      "analysis": {
+        "classification": "lean",
+        "market": {
+          "pick_side": "home",
+          "total_edge": -4.841,
+          "key_numbers": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "model_total": 39.659,
+          "spread_edge": 1.773,
+          "market_total": 44.5,
+          "model_spread": -1.727,
+          "spread_price": -108,
+          "market_spread": -3.5,
+          "crossed_3_and_7": false,
+          "win_probability": 0.429022,
+          "near_key_numbers": [
+            3
+          ],
+          "teaser_candidate": false,
+          "crossed_key_numbers": [
+            3
+          ],
+          "line_movement_points": 2,
+          "closing_line_value_points": null
+        },
+        "tier": "pass",
+        "spread_tier": "pass",
+        "total_tier": "lean"
+      },
+      "odds_updated": "2026-09-17T02:58:51.000000Z",
+      "book": {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Green Bay Packers",
+                "price": -192
+              },
+              {
+                "name": "New York Jets",
+                "price": 160
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "Green Bay Packers",
+                "point": -3.5,
+                "price": -112
+              },
+              {
+                "name": "New York Jets",
+                "point": 3.5,
+                "price": -108
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 44.5,
+                "price": -110
+              },
+              {
+                "name": "Under",
+                "point": 44.5,
+                "price": -110
+              }
+            ]
+          }
+        ]
+      },
+      "research": {
+        "revision": 552,
+        "created": "2026-09-17T01:38:35.000000Z",
+        "revised": {
+          "model_version": "nfl-historical-elo-v2-career-regular-v2",
+          "predicted_total": 39.7,
+          "win_probability": 0.429,
+          "confidence_score": 57.1,
+          "predicted_spread": -1.7
+        },
+        "eligibility": {
+          "status": "pass",
+          "reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "eligible": false,
+          "data_reasons": [],
+          "data_complete": true,
+          "model_reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "model_approved": false
+        },
+        "report_status": "ready",
+        "report_updated": "2026-09-17T01:38:35.000000Z"
+      }
+    },
+    {
+      "id": 1728,
+      "date": "2026-09-20T12:00:00-05:00",
+      "raw_date": "2026-09-20T05:00:00.000000Z",
+      "time": "17:00:00",
+      "away": "CLE",
+      "home": "TB",
+      "status": "STATUS_SCHEDULED",
+      "prediction": {
+        "predicted_spread": "11.0",
+        "predicted_total": "40.1",
+        "win_probability": "0.740",
+        "confidence_score": "74.41",
+        "updated_at": "2026-09-17T02:59:06.000000Z"
+      },
+      "qb": {
+        "home": "Baker Mayfield",
+        "away": "Deshaun Watson"
+      },
+      "analysis": {
+        "classification": "model_rule_watchlist",
+        "market": {
+          "pick_side": "home",
+          "total_edge": -1.421,
+          "key_numbers": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "model_total": 40.079,
+          "spread_edge": 2.523,
+          "market_total": 41.5,
+          "model_spread": 11.023,
+          "spread_price": -108,
+          "market_spread": 8.5,
+          "crossed_3_and_7": false,
+          "win_probability": 0.744095,
+          "near_key_numbers": [],
+          "teaser_candidate": false,
+          "crossed_key_numbers": [
+            10
+          ],
+          "line_movement_points": 2,
+          "closing_line_value_points": null
+        },
+        "tier": "pass",
+        "spread_tier": "pass",
+        "total_tier": "pass"
+      },
+      "odds_updated": "2026-09-17T02:58:51.000000Z",
+      "book": {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Cleveland Browns",
+                "price": 340
+              },
+              {
+                "name": "Tampa Bay Buccaneers",
+                "price": -440
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "Cleveland Browns",
+                "point": 8.5,
+                "price": -112
+              },
+              {
+                "name": "Tampa Bay Buccaneers",
+                "point": -8.5,
+                "price": -108
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 41.5,
+                "price": -110
+              },
+              {
+                "name": "Under",
+                "point": 41.5,
+                "price": -110
+              }
+            ]
+          }
+        ]
+      },
+      "research": {
+        "revision": 542,
+        "created": "2026-09-17T01:07:42.000000Z",
+        "revised": {
+          "model_version": "nfl-historical-elo-v2-career-regular-v2",
+          "predicted_total": 40.1,
+          "win_probability": 0.744,
+          "confidence_score": 74.41,
+          "predicted_spread": 11
+        },
+        "eligibility": {
+          "status": "pass",
+          "reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "eligible": false,
+          "data_reasons": [],
+          "data_complete": true,
+          "model_reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "model_approved": false
+        },
+        "report_status": "ready",
+        "report_updated": "2026-09-17T01:07:39.000000Z"
+      }
+    },
+    {
+      "id": 1729,
+      "date": "2026-09-20T12:00:00-05:00",
+      "raw_date": "2026-09-20T05:00:00.000000Z",
+      "time": "17:00:00",
+      "away": "NO",
+      "home": "BAL",
+      "status": "STATUS_SCHEDULED",
+      "prediction": {
+        "predicted_spread": "10.9",
+        "predicted_total": "42.6",
+        "win_probability": "0.740",
+        "confidence_score": "74.25",
+        "updated_at": "2026-09-17T02:59:08.000000Z"
+      },
+      "qb": {
+        "home": "Lamar Jackson",
+        "away": "Tyler Shough"
+      },
+      "analysis": {
+        "classification": "model_rule_watchlist",
+        "market": {
+          "pick_side": "home",
+          "total_edge": -3.881,
+          "key_numbers": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "model_total": 42.619,
+          "spread_edge": 2.373,
+          "market_total": 46.5,
+          "model_spread": 10.873,
+          "spread_price": -105,
+          "market_spread": 8.5,
+          "crossed_3_and_7": false,
+          "win_probability": 0.742526,
+          "near_key_numbers": [],
+          "teaser_candidate": false,
+          "crossed_key_numbers": [
+            10
+          ],
+          "line_movement_points": 1,
+          "closing_line_value_points": null
+        },
+        "tier": "pass",
+        "spread_tier": "pass",
+        "total_tier": "pass"
+      },
+      "odds_updated": "2026-09-17T02:58:51.000000Z",
+      "book": {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Baltimore Ravens",
+                "price": -380
+              },
+              {
+                "name": "New Orleans Saints",
+                "price": 300
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "Baltimore Ravens",
+                "point": -8.5,
+                "price": -105
+              },
+              {
+                "name": "New Orleans Saints",
+                "point": 8.5,
+                "price": -115
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 46.5,
+                "price": -118
+              },
+              {
+                "name": "Under",
+                "point": 46.5,
+                "price": -102
+              }
+            ]
+          }
+        ]
+      },
+      "research": {
+        "revision": 544,
+        "created": "2026-09-17T01:08:29.000000Z",
+        "revised": {
+          "model_version": "nfl-historical-elo-v2-career-regular-v2",
+          "predicted_total": 42.4,
+          "win_probability": 0.745,
+          "confidence_score": 74.51,
+          "predicted_spread": 11.1
+        },
+        "eligibility": {
+          "status": "hold",
+          "reasons": [
+            "research_incomplete_or_stale",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "eligible": false,
+          "data_reasons": [
+            "research_incomplete_or_stale"
+          ],
+          "data_complete": false,
+          "model_reasons": [
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "model_approved": false
+        },
+        "report_status": "partial",
+        "report_updated": "2026-09-17T01:08:27.000000Z"
+      }
+    },
+    {
+      "id": 1730,
+      "date": "2026-09-20T12:00:00-05:00",
+      "raw_date": "2026-09-20T05:00:00.000000Z",
+      "time": "17:00:00",
+      "away": "CIN",
+      "home": "HOU",
+      "status": "STATUS_SCHEDULED",
+      "prediction": {
+        "predicted_spread": "0.5",
+        "predicted_total": "43.7",
+        "win_probability": "0.510",
+        "confidence_score": "51.00",
+        "updated_at": "2026-09-17T02:59:10.000000Z"
+      },
+      "qb": {
+        "home": "C.J. Stroud",
+        "away": "Joe Burrow"
+      },
+      "analysis": {
+        "classification": "no_bet_no_edge",
+        "market": {
+          "pick_side": "away",
+          "total_edge": -2.801,
+          "key_numbers": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "model_total": 43.699,
+          "spread_edge": -1.977,
+          "market_total": 46.5,
+          "model_spread": 0.523,
+          "spread_price": -102,
+          "market_spread": 2.5,
+          "crossed_3_and_7": false,
+          "win_probability": 0.509967,
+          "near_key_numbers": [
+            3
+          ],
+          "teaser_candidate": false,
+          "crossed_key_numbers": [],
+          "line_movement_points": 0,
+          "closing_line_value_points": null
+        },
+        "tier": "pass",
+        "spread_tier": "pass",
+        "total_tier": "pass"
+      },
+      "odds_updated": "2026-09-17T02:58:51.000000Z",
+      "book": {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Cincinnati Bengals",
+                "price": 120
+              },
+              {
+                "name": "Houston Texans",
+                "price": -142
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "Cincinnati Bengals",
+                "point": 2.5,
+                "price": -102
+              },
+              {
+                "name": "Houston Texans",
+                "point": -2.5,
+                "price": -118
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 46.5,
+                "price": -105
+              },
+              {
+                "name": "Under",
+                "point": 46.5,
+                "price": -115
+              }
+            ]
+          }
+        ]
+      },
+      "research": {
+        "revision": 557,
+        "created": "2026-09-17T02:25:23.000000Z",
+        "revised": {
+          "model_version": "nfl-historical-elo-v2-career-regular-v2",
+          "predicted_total": 43.7,
+          "win_probability": 0.51,
+          "confidence_score": 51,
+          "predicted_spread": 0.5
+        },
+        "eligibility": {
+          "status": "hold",
+          "reasons": [
+            "research_incomplete_or_stale",
+            "unresolved_research_questions",
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "eligible": false,
+          "data_reasons": [
+            "research_incomplete_or_stale",
+            "unresolved_research_questions"
+          ],
+          "data_complete": false,
+          "model_reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "model_approved": false
+        },
+        "report_status": "partial",
+        "report_updated": "2026-09-17T02:25:23.000000Z"
+      }
+    },
+    {
+      "id": 1731,
+      "date": "2026-09-20T15:05:00-05:00",
+      "raw_date": "2026-09-20T05:00:00.000000Z",
+      "time": "20:05:00",
+      "away": "JAX",
+      "home": "DEN",
+      "status": "STATUS_SCHEDULED",
+      "prediction": {
+        "predicted_spread": "2.7",
+        "predicted_total": "41.3",
+        "win_probability": "0.590",
+        "confidence_score": "58.78",
+        "updated_at": "2026-09-17T02:59:11.000000Z"
+      },
+      "qb": {
+        "home": "Bo Nix",
+        "away": "Trevor Lawrence"
+      },
+      "analysis": {
+        "classification": "lean",
+        "market": {
+          "pick_side": "home",
+          "total_edge": -4.181,
+          "key_numbers": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "model_total": 41.319,
+          "spread_edge": 0.173,
+          "market_total": 45.5,
+          "model_spread": 2.673,
+          "spread_price": -118,
+          "market_spread": 2.5,
+          "crossed_3_and_7": false,
+          "win_probability": 0.587832,
+          "near_key_numbers": [
+            3
+          ],
+          "teaser_candidate": false,
+          "crossed_key_numbers": [],
+          "line_movement_points": -0.5,
+          "closing_line_value_points": null
+        },
+        "tier": "pass",
+        "spread_tier": "pass",
+        "total_tier": "watchlist"
+      },
+      "odds_updated": "2026-09-17T02:58:51.000000Z",
+      "book": {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Denver Broncos",
+                "price": -148
+              },
+              {
+                "name": "Jacksonville Jaguars",
+                "price": 124
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "Denver Broncos",
+                "point": -2.5,
+                "price": -118
+              },
+              {
+                "name": "Jacksonville Jaguars",
+                "point": 2.5,
+                "price": -102
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 45.5,
+                "price": -108
+              },
+              {
+                "name": "Under",
+                "point": 45.5,
+                "price": -112
+              }
+            ]
+          }
+        ]
+      },
+      "research": {
+        "revision": 553,
+        "created": "2026-09-17T01:39:14.000000Z",
+        "revised": {
+          "model_version": "nfl-historical-elo-v2-career-regular-v2",
+          "predicted_total": 41.3,
+          "win_probability": 0.588,
+          "confidence_score": 58.78,
+          "predicted_spread": 2.7
+        },
+        "eligibility": {
+          "status": "pass",
+          "reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "eligible": false,
+          "data_reasons": [],
+          "data_complete": true,
+          "model_reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "model_approved": false
+        },
+        "report_status": "ready",
+        "report_updated": "2026-09-17T01:39:14.000000Z"
+      }
+    },
+    {
+      "id": 1732,
+      "date": "2026-09-20T15:05:00-05:00",
+      "raw_date": "2026-09-20T05:00:00.000000Z",
+      "time": "20:05:00",
+      "away": "LV",
+      "home": "LAC",
+      "status": "STATUS_SCHEDULED",
+      "prediction": {
+        "predicted_spread": "6.0",
+        "predicted_total": "39.1",
+        "win_probability": "0.700",
+        "confidence_score": "69.77",
+        "updated_at": "2026-09-17T02:59:13.000000Z"
+      },
+      "qb": {
+        "home": "Justin Herbert",
+        "away": "Kirk Cousins"
+      },
+      "analysis": {
+        "classification": "model_rule_watchlist",
+        "market": {
+          "pick_side": "away",
+          "total_edge": -4.421,
+          "key_numbers": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "model_total": 39.079,
+          "spread_edge": -0.477,
+          "market_total": 43.5,
+          "model_spread": 6.023,
+          "spread_price": -102,
+          "market_spread": 6.5,
+          "crossed_3_and_7": false,
+          "win_probability": 0.697717,
+          "near_key_numbers": [
+            7
+          ],
+          "teaser_candidate": false,
+          "crossed_key_numbers": [],
+          "line_movement_points": -3,
+          "closing_line_value_points": null
+        },
+        "tier": "pass",
+        "spread_tier": "pass",
+        "total_tier": "watchlist"
+      },
+      "odds_updated": "2026-09-17T02:58:52.000000Z",
+      "book": {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Las Vegas Raiders",
+                "price": 245
+              },
+              {
+                "name": "Los Angeles Chargers",
+                "price": -305
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "Las Vegas Raiders",
+                "point": 6.5,
+                "price": -102
+              },
+              {
+                "name": "Los Angeles Chargers",
+                "point": -6.5,
+                "price": -118
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 43.5,
+                "price": -110
+              },
+              {
+                "name": "Under",
+                "point": 43.5,
+                "price": -110
+              }
+            ]
+          }
+        ]
+      },
+      "research": {
+        "revision": 547,
+        "created": "2026-09-17T01:10:00.000000Z",
+        "revised": {
+          "model_version": "nfl-historical-elo-v2-career-regular-v2",
+          "predicted_total": 38.9,
+          "win_probability": 0.655,
+          "confidence_score": 65.49,
+          "predicted_spread": 5.8
+        },
+        "eligibility": {
+          "status": "pass",
+          "reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "eligible": false,
+          "data_reasons": [],
+          "data_complete": true,
+          "model_reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "model_approved": false
+        },
+        "report_status": "ready",
+        "report_updated": "2026-09-17T01:09:59.000000Z"
+      }
+    },
+    {
+      "id": 1733,
+      "date": "2026-09-20T15:25:00-05:00",
+      "raw_date": "2026-09-20T05:00:00.000000Z",
+      "time": "20:25:00",
+      "away": "WSH",
+      "home": "DAL",
+      "status": "STATUS_SCHEDULED",
+      "prediction": {
+        "predicted_spread": "3.4",
+        "predicted_total": "43.2",
+        "win_probability": "0.600",
+        "confidence_score": "59.48",
+        "updated_at": "2026-09-17T02:59:15.000000Z"
+      },
+      "qb": {
+        "home": "Dak Prescott",
+        "away": "Jayden Daniels"
+      },
+      "analysis": {
+        "classification": "lean",
+        "market": {
+          "pick_side": "away",
+          "total_edge": -7.301,
+          "key_numbers": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "model_total": 43.199,
+          "spread_edge": -1.077,
+          "market_total": 50.5,
+          "model_spread": 3.423,
+          "spread_price": -115,
+          "market_spread": 4.5,
+          "crossed_3_and_7": false,
+          "win_probability": 0.594793,
+          "near_key_numbers": [
+            5
+          ],
+          "teaser_candidate": false,
+          "crossed_key_numbers": [],
+          "line_movement_points": 0,
+          "closing_line_value_points": null
+        },
+        "tier": "pass",
+        "spread_tier": "pass",
+        "total_tier": "watchlist"
+      },
+      "odds_updated": "2026-09-17T02:58:52.000000Z",
+      "book": {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Dallas Cowboys",
+                "price": -218
+              },
+              {
+                "name": "Washington Commanders",
+                "price": 180
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "Dallas Cowboys",
+                "point": -4.5,
+                "price": -105
+              },
+              {
+                "name": "Washington Commanders",
+                "point": 4.5,
+                "price": -115
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 50.5,
+                "price": -108
+              },
+              {
+                "name": "Under",
+                "point": 50.5,
+                "price": -112
+              }
+            ]
+          }
+        ]
+      },
+      "research": {
+        "revision": 541,
+        "created": "2026-09-17T01:07:07.000000Z",
+        "revised": {
+          "model_version": "nfl-historical-elo-v2-career-regular-v2",
+          "predicted_total": 42.7,
+          "win_probability": 0.608,
+          "confidence_score": 60.75,
+          "predicted_spread": 4.2
+        },
+        "eligibility": {
+          "status": "hold",
+          "reasons": [
+            "research_incomplete_or_stale",
+            "unresolved_research_questions",
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "eligible": false,
+          "data_reasons": [
+            "research_incomplete_or_stale",
+            "unresolved_research_questions"
+          ],
+          "data_complete": false,
+          "model_reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "model_approved": false
+        },
+        "report_status": "partial",
+        "report_updated": "2026-09-17T01:06:59.000000Z"
+      }
+    },
+    {
+      "id": 1734,
+      "date": "2026-09-20T15:25:00-05:00",
+      "raw_date": "2026-09-20T05:00:00.000000Z",
+      "time": "20:25:00",
+      "away": "SEA",
+      "home": "ARI",
+      "status": "STATUS_SCHEDULED",
+      "prediction": {
+        "predicted_spread": "-5.8",
+        "predicted_total": "41.0",
+        "win_probability": "0.340",
+        "confidence_score": "65.58",
+        "updated_at": "2026-09-17T02:59:16.000000Z"
+      },
+      "qb": {
+        "home": "Jacoby Brissett",
+        "away": "Drew Lock"
+      },
+      "analysis": {
+        "classification": "lean",
+        "market": {
+          "pick_side": "away",
+          "total_edge": 0.499,
+          "key_numbers": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "model_total": 40.999,
+          "spread_edge": -2.327,
+          "market_total": 40.5,
+          "model_spread": -5.827,
+          "spread_price": -120,
+          "market_spread": -3.5,
+          "crossed_3_and_7": false,
+          "win_probability": 0.344235,
+          "near_key_numbers": [
+            3
+          ],
+          "teaser_candidate": false,
+          "crossed_key_numbers": [
+            5
+          ],
+          "line_movement_points": 1,
+          "closing_line_value_points": null
+        },
+        "tier": "pass",
+        "spread_tier": "pass",
+        "total_tier": "pass"
+      },
+      "odds_updated": "2026-09-17T02:58:52.000000Z",
+      "book": {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Arizona Cardinals",
+                "price": 180
+              },
+              {
+                "name": "Seattle Seahawks",
+                "price": -218
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "Arizona Cardinals",
+                "point": 3.5,
+                "price": 100
+              },
+              {
+                "name": "Seattle Seahawks",
+                "point": -3.5,
+                "price": -120
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 40.5,
+                "price": -118
+              },
+              {
+                "name": "Under",
+                "point": 40.5,
+                "price": -102
+              }
+            ]
+          }
+        ]
+      },
+      "research": {
+        "revision": 558,
+        "created": "2026-09-17T03:01:30.000000Z",
+        "revised": {
+          "model_version": "nfl-historical-elo-v2-career-regular-v2",
+          "predicted_total": 41,
+          "win_probability": 0.344,
+          "confidence_score": 65.58,
+          "predicted_spread": -5.8
+        },
+        "eligibility": {
+          "status": "pass",
+          "reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "eligible": false,
+          "data_reasons": [],
+          "data_complete": true,
+          "model_reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "model_approved": false
+        },
+        "report_status": "ready",
+        "report_updated": "2026-09-17T03:01:30.000000Z"
+      }
+    },
+    {
+      "id": 1735,
+      "date": "2026-09-20T15:25:00-05:00",
+      "raw_date": "2026-09-20T05:00:00.000000Z",
+      "time": "20:25:00",
+      "away": "MIA",
+      "home": "SF",
+      "status": "STATUS_SCHEDULED",
+      "prediction": {
+        "predicted_spread": "8.0",
+        "predicted_total": "39.9",
+        "win_probability": "0.710",
+        "confidence_score": "70.74",
+        "updated_at": "2026-09-17T02:59:18.000000Z"
+      },
+      "qb": {
+        "home": "Brock Purdy",
+        "away": "Malik Willis"
+      },
+      "analysis": {
+        "classification": "no_bet_rule_pass",
+        "market": {
+          "pick_side": "away",
+          "total_edge": -4.601,
+          "key_numbers": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "model_total": 39.899,
+          "spread_edge": -5.477,
+          "market_total": 44.5,
+          "model_spread": 8.023,
+          "spread_price": -115,
+          "market_spread": 13.5,
+          "crossed_3_and_7": false,
+          "win_probability": 0.707393,
+          "near_key_numbers": [],
+          "teaser_candidate": false,
+          "crossed_key_numbers": [
+            10
+          ],
+          "line_movement_points": 1,
+          "closing_line_value_points": null
+        },
+        "tier": "watchlist",
+        "spread_tier": "pass",
+        "total_tier": "lean"
+      },
+      "odds_updated": "2026-09-17T02:58:52.000000Z",
+      "book": {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Miami Dolphins",
+                "price": 625
+              },
+              {
+                "name": "San Francisco 49ers",
+                "price": -950
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "Miami Dolphins",
+                "point": 13.5,
+                "price": -115
+              },
+              {
+                "name": "San Francisco 49ers",
+                "point": -13.5,
+                "price": -105
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 44.5,
+                "price": -115
+              },
+              {
+                "name": "Under",
+                "point": 44.5,
+                "price": -105
+              }
+            ]
+          }
+        ]
+      },
+      "research": {
+        "revision": 548,
+        "created": "2026-09-17T01:23:21.000000Z",
+        "revised": {
+          "model_version": "nfl-historical-elo-v2-career-regular-v2",
+          "predicted_total": 39.9,
+          "win_probability": 0.707,
+          "confidence_score": 70.74,
+          "predicted_spread": 8
+        },
+        "eligibility": {
+          "status": "pass",
+          "reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "eligible": false,
+          "data_reasons": [],
+          "data_complete": true,
+          "model_reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "model_approved": false
+        },
+        "report_status": "ready",
+        "report_updated": "2026-09-17T01:23:21.000000Z"
+      }
+    },
+    {
+      "id": 1736,
+      "date": "2026-09-20T19:20:00-05:00",
+      "raw_date": "2026-09-21T05:00:00.000000Z",
+      "time": "00:20:00",
+      "away": "IND",
+      "home": "KC",
+      "status": "STATUS_SCHEDULED",
+      "prediction": {
+        "predicted_spread": "8.1",
+        "predicted_total": "44.7",
+        "win_probability": "0.710",
+        "confidence_score": "70.81",
+        "updated_at": "2026-09-17T02:59:20.000000Z"
+      },
+      "qb": {
+        "home": "Patrick Mahomes",
+        "away": "Daniel Jones"
+      },
+      "analysis": {
+        "classification": "model_rule_watchlist",
+        "market": {
+          "pick_side": "home",
+          "total_edge": -1.841,
+          "key_numbers": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "model_total": 44.659,
+          "spread_edge": 1.573,
+          "market_total": 46.5,
+          "model_spread": 8.073,
+          "spread_price": -120,
+          "market_spread": 6.5,
+          "crossed_3_and_7": false,
+          "win_probability": 0.70806,
+          "near_key_numbers": [
+            7
+          ],
+          "teaser_candidate": false,
+          "crossed_key_numbers": [
+            7
+          ],
+          "line_movement_points": 0,
+          "closing_line_value_points": null
+        },
+        "tier": "pass",
+        "spread_tier": "pass",
+        "total_tier": "watchlist"
+      },
+      "odds_updated": "2026-09-17T02:58:52.000000Z",
+      "book": {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Indianapolis Colts",
+                "price": 230
+              },
+              {
+                "name": "Kansas City Chiefs",
+                "price": -285
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "Indianapolis Colts",
+                "point": 6.5,
+                "price": 100
+              },
+              {
+                "name": "Kansas City Chiefs",
+                "point": -6.5,
+                "price": -120
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 46.5,
+                "price": -110
+              },
+              {
+                "name": "Under",
+                "point": 46.5,
+                "price": -110
+              }
+            ]
+          }
+        ]
+      },
+      "research": {
+        "revision": 549,
+        "created": "2026-09-17T01:24:28.000000Z",
+        "revised": {
+          "model_version": "nfl-historical-elo-v2-career-regular-v2",
+          "predicted_total": 44.7,
+          "win_probability": 0.708,
+          "confidence_score": 70.81,
+          "predicted_spread": 8.1
+        },
+        "eligibility": {
+          "status": "pass",
+          "reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "eligible": false,
+          "data_reasons": [],
+          "data_complete": true,
+          "model_reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "model_approved": false
+        },
+        "report_status": "ready",
+        "report_updated": "2026-09-17T01:24:28.000000Z"
+      }
+    },
+    {
+      "id": 1737,
+      "date": "2026-09-21T19:15:00-05:00",
+      "raw_date": "2026-09-22T05:00:00.000000Z",
+      "time": "00:15:00",
+      "away": "NYG",
+      "home": "LAR",
+      "status": "STATUS_SCHEDULED",
+      "prediction": {
+        "predicted_spread": "5.8",
+        "predicted_total": "45.7",
+        "win_probability": "0.660",
+        "confidence_score": "65.57",
+        "updated_at": "2026-09-17T02:59:21.000000Z"
+      },
+      "qb": {
+        "home": "Matthew Stafford",
+        "away": "Jaxson Dart"
+      },
+      "analysis": {
+        "classification": "lean",
+        "market": {
+          "pick_side": "away",
+          "total_edge": -1.841,
+          "key_numbers": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "model_total": 45.659,
+          "spread_edge": -1.177,
+          "market_total": 47.5,
+          "model_spread": 5.823,
+          "spread_price": -105,
+          "market_spread": 7,
+          "crossed_3_and_7": false,
+          "win_probability": 0.655701,
+          "near_key_numbers": [
+            7
+          ],
+          "teaser_candidate": false,
+          "crossed_key_numbers": [],
+          "line_movement_points": 0,
+          "closing_line_value_points": null
+        },
+        "tier": "pass",
+        "spread_tier": "pass",
+        "total_tier": "pass"
+      },
+      "odds_updated": "2026-09-17T02:58:52.000000Z",
+      "book": {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Los Angeles Rams",
+                "price": -355
+              },
+              {
+                "name": "New York Giants",
+                "price": 280
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "Los Angeles Rams",
+                "point": -7,
+                "price": -115
+              },
+              {
+                "name": "New York Giants",
+                "point": 7,
+                "price": -105
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 47.5,
+                "price": -115
+              },
+              {
+                "name": "Under",
+                "point": 47.5,
+                "price": -105
+              }
+            ]
+          }
+        ]
+      },
+      "research": {
+        "revision": 545,
+        "created": "2026-09-17T01:08:34.000000Z",
+        "revised": {
+          "model_version": "nfl-historical-elo-v2-career-regular-v2",
+          "predicted_total": 45.7,
+          "win_probability": 0.656,
+          "confidence_score": 65.57,
+          "predicted_spread": 5.8
+        },
+        "eligibility": {
+          "status": "hold",
+          "reasons": [
+            "research_incomplete_or_stale",
+            "unresolved_research_questions",
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "eligible": false,
+          "data_reasons": [
+            "research_incomplete_or_stale",
+            "unresolved_research_questions"
+          ],
+          "data_complete": false,
+          "model_reasons": [
+            "general_model_does_not_approve",
+            "specialist_tier_does_not_approve",
+            "specialist_market_scores_spread_tier_does_not_approve"
+          ],
+          "model_approved": false
+        },
+        "report_status": "partial",
+        "report_updated": "2026-09-17T01:08:29.000000Z"
+      }
+    }
+  ]
+}

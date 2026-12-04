@@ -1,0 +1,11 @@
+# Provider materialization resource test isolation
+
+The frozen full suite correctly rejected dense JSON and admitted the bounded explicit-zero list, but two tests compared a process-global peak to 128 MiB after unrelated prior tests had already raised that peak to 495,452,160 bytes. Those two integrated failures did not identify provider allocation growth. Their original failures remain in the parent full-suite receipt.
+
+The two scenarios now run in fresh subprocesses with an explicit `memory_limit=128M`, bounded process deadlines, isolated SQLite testing configuration and fake-only HTTP. They retain the absolute peak assertion, raw response-limit check, single request count, dense-body refusal, 2,000-row admission and explicit final zero. A separate intermediate parent deliberately allocates 140 MiB under a 256 MiB ceiling, retains that allocation, and launches the same fresh 128 MiB dense-resource child. The test asserts the parent peak exceeds 128 MiB while the resource child stays within its unchanged limit. No global peak reset or subtraction masks overflow.
+
+The worker refuses cached configuration or a non-testing/non-memory database configuration. It does not query or mutate a database and does not call a provider. The larger intermediate parent is only a test fixture; the actual transport scenario remains limited to 128 MiB.
+
+All nine resource cases passed in the seven-file **154-test / 599-assertion cohort, 8.14 seconds under 128 MiB**. The cohort also verifies the unrelated guarded MLB source prerequisite. Exact owned-path Pint passed; [coverage hashes](provider-refresh-resource-isolation-2026-11-26-coverage.csv) bind the two test-only files. No runtime provider implementation changed for this test-isolation repair. Current whole-suite acceptance remains the parent’s separate gate.
+
+The same nine resource controls also passed in the scoped actual MySQL affected cohort: 167 tests / 622 assertions with two unrelated explicit SQLite-PDO-only skips in 19.58 seconds at 128 MiB. The resource subprocesses intentionally remain SQLite-memory, fake-HTTP tests even when their parent suite targets MySQL. [The bounded run/cleanup receipt](elo-clock-isolated-mysql-2026-11-26-attempt1-cleanup.json) binds the runtime/source snapshot and confirms exact private server cleanup. This is not whole-suite acceptance.

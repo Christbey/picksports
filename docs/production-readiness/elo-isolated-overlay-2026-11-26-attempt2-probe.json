@@ -1,0 +1,16 @@
+{
+  "base_path": "/private/tmp/picksports-elo-verification-v2-c9h2xspw",
+  "storage_path": "/private/tmp/picksports-elo-verification-v2-c9h2xspw/storage",
+  "environment": "testing",
+  "database_driver": "sqlite",
+  "configuration_cached": false,
+  "class_paths": {
+    "App\\Services\\Sports\\Elo\\EloCoordinatedWriter": "/private/tmp/picksports-elo-verification-v2-c9h2xspw/app/Services/Sports/Elo/EloCoordinatedWriter.php",
+    "App\\Services\\Sports\\Elo\\EloEligibilityPolicy": "/private/tmp/picksports-elo-verification-v2-c9h2xspw/app/Services/Sports/Elo/EloEligibilityPolicy.php",
+    "App\\Services\\Sports\\Elo\\EloSourceContext": "/private/tmp/picksports-elo-verification-v2-c9h2xspw/app/Services/Sports/Elo/EloSourceContext.php",
+    "App\\Models\\User": "/private/tmp/picksports-elo-verification-v2-c9h2xspw/app/Models/User.php",
+    "Tests\\TestCase": "/private/tmp/picksports-elo-verification-v2-c9h2xspw/tests/TestCase.php",
+    "Illuminate\\Foundation\\Application": "/private/tmp/picksports-elo-verification-v2-c9h2xspw/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+    "PHPUnit\\Framework\\TestCase": "/private/tmp/picksports-elo-verification-v2-c9h2xspw/vendor/phpunit/phpunit/src/Framework/TestCase.php"
+  }
+}

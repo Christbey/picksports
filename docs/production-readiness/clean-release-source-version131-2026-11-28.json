@@ -1,0 +1,302 @@
+{
+  "status": "DATED_SOURCE131_FINAL_HOSTED_QA_RECORD",
+  "prepared_UTC": "2026-11-28T20:21:20.306050+00:00",
+  "actual_private_index": {
+    "ordinal": 131,
+    "sha256": "bd884b17ccfbd1338c21a8316bb0d89a710afe28c57aca1f57f30332f905b709"
+  },
+  "candidate_git": {
+    "head": "bf812c59f330a3a3d8aa32c620f7c2b0f96e12f0",
+    "tree": "81b0c4a5038fe6fbce13c5907fcf6a89b22b55fb",
+    "parent": "2e754116a1ff6967a9bce434caffa06508e9e1d8",
+    "commit_receipt": {
+      "path": "/private/tmp/root-candidate131-git-preparation/commit131-receipt.json",
+      "sha256": "afa46cd6590625a86f3093e43bce39525a2e6727670db3abd4a67aa0d59826bc"
+    },
+    "source_count": 5141,
+    "production_deployment": false
+  },
+  "semantic_source_coverage": {
+    "selected": 5141,
+    "complete_current_or_complete_preimage_plus_reviewed_delta": 5106,
+    "typed_nonmanual": 35,
+    "unattributed": 0,
+    "zero_new_manual_read_credit_by_join": true,
+    "CSV": {
+      "path": "/private/tmp/ops-final131-coverage-prep/final-v5/clean-release-source-semantic-coverage-2026-11-28.csv",
+      "sha256": "0cb7ee33fbc16e0733e0d5c5546d151ee2edfe495270abb2c99372a1e33c6624"
+    },
+    "JSON": {
+      "path": "/private/tmp/ops-final131-coverage-prep/final-v5/clean-release-source-semantic-coverage-2026-11-28.json",
+      "sha256": "6f48248999f54fe685417891852841ce4955d0ce0063692d0bbcb59a31805b33"
+    },
+    "inherited_method_labels_corrected22": {
+      "extraction": "/private/tmp/ops-final130-coverage-prep/v2-depth-attribution/depth22-primary-receipt-extraction.json",
+      "sha256": "1e3655d9dedfbe594c371077e281e748b525d9d043eb38a9e2cf1b3c705c9b93",
+      "counts_and_manual_credit_unchanged": true
+    },
+    "relative126": {
+      "unchanged": 5130,
+      "existing_updated": 9,
+      "new_paths": 2
+    },
+    "relative130": {
+      "unchanged": 5140,
+      "existing_updated": 1,
+      "new_paths": 0
+    }
+  },
+  "current130_declaration_only": {
+    "receipt": "/private/tmp/ops-final130-light-metadata-prep/actual-final130-metadata-independent-readback.json",
+    "sha256": "d9fe3af8379fbef204b7c45cf8d3bbf6c9af6d9a39a79d502dcdd41c4c25d2cc",
+    "defaultPHP10352": true,
+    "PHP7_counts": [
+      2215,
+      2440,
+      2412,
+      2778,
+      273,
+      230,
+      4
+    ],
+    "nativeapplicable1777_unfiltered1781_minusexactSQLite4": true,
+    "native13_counts": [
+      32,
+      32,
+      46,
+      36,
+      31,
+      31,
+      31,
+      31,
+      250,
+      457,
+      250,
+      549,
+      1
+    ],
+    "newUnit8_actual_IDs": true,
+    "isolated4_unchanged": true,
+    "scope": "No bodies/SQL/server/Node bymetadata; no complete-suite pass fromcatalogs."
+  },
+  "current130_hosted_scoped10": {
+    "receipt": "/private/tmp/frontend-hosted198-2e754116-xkx0arxh/all10-sdk-quality-fast6-terminal-readback.json",
+    "sha256": "a17eaee310ed740cae90afb2d3624b29f4b7564ddc131810fd20fd840f0b0df3",
+    "actual_PR_checkout": "196a612530e0eb80f842d68f4d75c869c4ca3ce6",
+    "tree_identity_sha256": "d68d0135ee2aa2c1206c74a5b506ac7f0a99b9feffd0130db45f1cc6cdd64559",
+    "SDK": {
+      "adapter8": true,
+      "runtime6": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "runtime6_exact_ID_conservation": true,
+      "CJS_ESM_compile": true,
+      "typescript_pinned_template_pre": "e194423998171cd1eaed32d16a817384075a8ace37ea677d7d34888e9135bdc5",
+      "typescript_pinned_template_post": "66cddb51f5fc7e3750d3d60098a3d72fc2fa7ad0a4bcb17823bf6441dcf7472e",
+      "generator_scope": "TypeScript/Kotlin workflow7.14.0 Docker tag; Swift exactSHA-verified7.14JAR. No generic binary/digest equality claim.",
+      "Swift_build": true,
+      "Kotlin_build": true
+    },
+    "standalone": {
+      "Node": {
+        "tests": 673,
+        "pass": 673,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "all673_unique_titles_equal_previous126_raw": true,
+      "actual_title_catalog_sha256": "21cfc91217acadf52a57dae26120a50819248e286eba55eff789bd760065cc78",
+      "type_build_successful_steps": true
+    },
+    "browser": {
+      "whole_unchanged_command_success": true,
+      "slate_printed": 28,
+      "settings_printed": 10,
+      "accessibility_actual20ids": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "E01",
+        "E02"
+      ],
+      "ownership4": "Successful unchanged command in aggregate; silent on success, sourcecatalog four only, no new per-ID artifact claim.",
+      "pixel_comparisons": 0,
+      "manual_limits": "No manual native keyboard/screen-reader/visual conformance or production backend/delivery claim."
+    },
+    "science": {
+      "NFL": 154,
+      "MLB": 99,
+      "platform": "ARM CPython3.12.16",
+      "tiny_synthetic_fits_included": true,
+      "no_production_activation": true
+    },
+    "inventory_separate": [
+      19,
+      20
+    ],
+    "Redis_separate_cohorts": [
+      [
+        9,
+        54
+      ],
+      [
+        9,
+        37
+      ]
+    ],
+    "quality": {
+      "job_id": 141088143392,
+      "conclusion": "success",
+      "Pint_files": 3923,
+      "format_check": true,
+      "ESLint": true,
+      "root_typecheck": true,
+      "raw_log_sha256": "ff70a0c8298fc138257688aa11842274fa9b0c5e6a64eb563c26da501b6e57cc"
+    },
+    "scope": "Exactnewhead raw10successonly. ActualcheckoutisPRmerge196a, nothead2e; verifiedsameTREE440e. PHP7/native13strictgates explicitlyexcluded/pendingseparateproof.",
+    "same_tree_as_source130_candidate": true
+  },
+  "local_source128_scoped": {
+    "Rootreview": "/private/tmp/root-final128-source-and-scoped-qualification-review.json",
+    "sha256": "58e98068d6a8118c605ca87e6c847ca9141aae97da54cc2df8dc6f5464e82e7a",
+    "native4_grammar_NFL_provider_account2": "17distinctcases/121assertions acrossfivefreshservices; notfull1777suite",
+    "build": "Real206mainassets fromfrozenNode, notnpmci/SSR",
+    "failed_account1": "Originalbody1/4strict0butwrapperFAILEDexact7artifactallowlist, preserved; freshaccount2passed1/4+exact7sourcebackedoutputs."
+  },
+  "local_CFB129": {
+    "receipt": "/private/tmp/backend-native-cfb5-publication3-prep-20261128/clean-cfb5-independent-source-evidence-receipt.json",
+    "sha256": "c2ce6141491e8a2e71c926cd4aade41717c5e4232be2e3f58b8e3a7ae3363b2e",
+    "scope": "Actualfreshnative5/47 appJSONreplay/EPA+observedkickofffixture compatibility; notwholehostedCI."
+  },
+  "historical_complete_default_suite": {
+    "Full15": "Frozen12110344/66675 independentgatepass, notcurrent130",
+    "hosted126": "Head6d9/tree402a exactPHP7strict10344/66675, oldnativeREFUSED1738pass/10fail/24error/4skip +preflight1 keptseparate."
+  },
+  "current130_remaining_acceptance": "Historical source130 native strict REFUSED remains preserved. Source131 hosted PHP10352/66683 and native1777/9784 strict gates accepted; all ten SDK/quality/fast6 jobs succeeded. This closes current source automated replay, not production deployment, scientific activation or manual accessibility acceptance.",
+  "production_configured_command_context": {
+    "receipt": "/private/tmp/backend-cloud-staging-defaults-readonly-20261128/root-actual-command-reference-observation.json",
+    "sha256": "33eccac98eebb1397788ca8dd0e72370019690ebb8ad42938fe918a2e5914851",
+    "observed_UTC": "2026-11-28 18:27:50 UTC",
+    "scoped_facts": "Actualconfigureddeploycommand referencesartisanmigrate; build/deploy nonempty; neither referencespost-deploy.sh/install-ml-packages/--if-available. Rawcommandsnotretained.",
+    "limit": "Repositoryscriptorderingassessment is source-only, not actualconfiguredrolloutproof. ActualequivalentMLruntimepreparation beforeliveDDL remainsunresolved; no deployment/writeperformed."
+  },
+  "scope_limits": [
+    "PrivateQAonly; no source/Git/index/dependency/productionwrites bythispublicationprep.",
+    "Acceptedsource/typedcoverage isnot blanketphysicaldata, licenseauthentication, scientificcalibration orfullaccessibilitycertificate.",
+    "Target34wheel/metadata/313ELFstaticverification and34installedmetadata equivalence are separate; no claiminstalled313ELFbyteidentity.",
+    "Source/fullCI/privacy outcomes remainseparatelydated; immutablefailedhistoricalproofsnotrewritten."
+  ],
+  "actual_preview_settings_readonly": {
+    "path": "/private/tmp/root-cloud-preview-ui-readonly-20261128/sanitized-preview-settings-readback-v2.json",
+    "sha256": "9a882d6522139cf6949cce1b783e8246b1e26092c797fa60e56f1b290da33892",
+    "observed_at_utc": "2026-11-28T19:24:21.841081+00:00",
+    "existing_configuration": "Preview environments are not configured.",
+    "unsaved_defaults": "AutoDeploy ON, AutoDelete ON, BasicAuth OFF; fresh compute/database/cache with scale-to-zero and new buckets; no production variable inheritance or linked secrets; no email/websocket service by default.",
+    "required_before_any_creation": "AutoDeploy OFF, explicit isolated variables/dependencies/access controls and no production activation.",
+    "dashboard_alert_scope": "Provider alert showed DB storage above75% full and age1day; observational UI alert, not a capacity benchmark or fresh measured utilization.",
+    "no_mutation": "No Create, Save, Deploy or variable-value view. Raw AX/screenshots/draft-generated key values are not retained or included."
+  },
+  "source131_light_only": {
+    "path": "/private/tmp/backend-native131-mlb-observed-fixture-proposal-20261128/light-attempt1/receipt.json",
+    "sha256": "9fb24c0bf23bace87fbd97b308a483c015ee4db3a0d5c9c19f37230fdb61195b"
+  },
+  "source130_terminal": {
+    "path": "/private/tmp/root-source130-terminal-independent-acceptance.json",
+    "sha256": "19e9f707fff40cf4a6ce8e768a8518f7f12f1eab13ea7d7b3ad6024fcad4b686"
+  },
+  "source131_hosted": {
+    "tests_run": 46183578466,
+    "quality_run": 46183578471,
+    "SDK_run": 46183578483,
+    "status": "ACTUAL_PHP_NATIVE_STRICT_ACCEPTED_WITH_SCOPED10_SUCCESS",
+    "SDK_quality_fast6": "ACTUAL_SUCCESS_10_SCOPED_JOBS",
+    "actual_checkout": "3e5df3d1a810f5d83b4722d2828adf281ea4343f",
+    "tested_tree": "81b0c4a5038fe6fbce13c5907fcf6a89b22b55fb",
+    "checkout_vs_candidate": "Different commit IDs; exact same tree verified by named current131 peer."
+  },
+  "current131_hosted_scoped10": {
+    "path": "/private/tmp/frontend-hosted198-bf812c59-f54btcgn/all10-sdk-quality-fast6-terminal-readback.json",
+    "sha256": "2565ebb23594ab575afe203f5ee9e507e58a0d571712c01b1eedfb1bbbd6ad2c",
+    "Root_review": {
+      "path": "/private/tmp/root-source131-hosted-ten-job-review.json",
+      "sha256": "ee360f82187c4b3f91561289db37dd1b5e665859de5544ccb31ccb5c6dfd36f5"
+    }
+  },
+  "current131_PHP_strict_job": {
+    "tests": 10352,
+    "assertions": 66683,
+    "all7_and_hosted_strict_job": "SUCCESS",
+    "job": 141102639437,
+    "raw_log": {
+      "path": "/private/tmp/backend-hosted-pr198-source131-20261128/network-attempt2/run-46183578466/job-141102639437.log",
+      "sha256": "b67236c605943c3d08676c8c1436fee69f9963fd3e64b3cf48e55c3aa7b92436"
+    },
+    "scope": "Actual hosted PHP body/strict success; later independent all31 raw ZIP/catalog reconciliation accepted, separately bound."
+  },
+  "staging_user_decision": {
+    "path": "/private/tmp/root-staging131-user-decision.json",
+    "sha256": "bec9f4380f7e05d7323b5665a662cd2fc602ef4119a6ed6c24e9b1ee864af145",
+    "status": "USER_DECLINED_CREATION",
+    "scope": "No resource/spend/accountquote/deploy authorization; no staging acceptance or production readiness inferred."
+  },
+  "current131_backend_terminal": {
+    "path": "/private/tmp/backend-hosted-pr198-source131-20261128/network-attempt2/run-46183578466/independent-terminal-backend-reconciliation.json",
+    "sha256": "1cec1094b32d27760bf94ef85c9d2636d3c2adac2decc8c67a37a5cb84c3cc6e"
+  },
+  "current131_backend_raw_allowlist": {
+    "path": "/private/tmp/backend-hosted-pr198-source131-20261128/finite131-terminal-backend-proof-allowlist.json",
+    "sha256": "2f4110e2cc8cf281076b4f509e4120d1e43012c9b663ddede96a05859803f106"
+  },
+  "current131_hosted_totals": {
+    "PHP": {
+      "tests": 10352,
+      "assertions": 66683,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "native": {
+      "tests": 1777,
+      "assertions": 9784,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "scope": "Seven PHP plans and thirteen native plans have exact raw IDs/strict acceptance. No new local25-catalog execution is claimed."
+  },
+  "current131_backend_actual_checkout_identity": {
+    "path": "/private/tmp/backend-hosted-pr198-source131-20261128/network-attempt2/run-46183578466/independent-all21-backend-checkout-tree-identity.json",
+    "sha256": "b560499458d681474efce02c126ea2ee1c77e884cabee46ce74df582e5e13f12"
+  },
+  "Root_final_current131_CI_verdict": {
+    "path": "/private/tmp/root-source131-final-ci-independent-verdict.json",
+    "sha256": "c124c502a88498de33ba1fba28ac74d7bdd183716d5eb5067f0117c9211b36cd"
+  },
+  "operational_exceptions_review": {
+    "path": "/private/tmp/root-source131-operational-exceptions-review.json",
+    "sha256": "9fe8a8b35a7148e4661d47ea7dde34d68fff66349d945131cd2e13fb87777366"
+  },
+  "release_boundary": "Seven operational exceptions remain explicitly outside automated source acceptance. User declined isolated staging creation; no resource/spend/deploy authority or production certificate."
+}

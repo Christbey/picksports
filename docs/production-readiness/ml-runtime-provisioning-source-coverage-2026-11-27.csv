@@ -1,0 +1,11 @@
+path,sha256,status,review_depth,limits
+scripts/post-deploy.sh,9b648a840ce7cdf2965f7f11954e70a880f733fca3bb9cb109960e925f6503ef,reviewed,complete_file_source_only,"No provisioning, platform wheel resolution, native Linux import or deployed hook verification"
+scripts/install-ml-packages.sh,f68a97b6b6a875e0ee100a883c95731a799a762485cb9a0da5e1af8055c7545c,reviewed,complete_file_source_only,"No provisioning, platform wheel resolution, native Linux import or deployed hook verification"
+.github/workflows/deploy-staging.yml,e20b3218b1afbda6d2768f8fa071b3c4e3db8fb51edc0c78b6fd8383cbf0800b,reviewed,complete_file_source_only,"No provisioning, platform wheel resolution, native Linux import or deployed hook verification"
+app/Support/Processes/InferenceProcessEnvironment.php,8c16f930055008129f10a291cc5937511dd60e6cc4d3231b95f10890e041c513,reviewed,complete_file_source_only,"No provisioning, platform wheel resolution, native Linux import or deployed hook verification"
+ml/mlb/Dockerfile,0a222de0950ef2dc0e0e776efe990e452e6449d160b996a7a695368e290e9e65,reviewed,complete_file_source_only,"No provisioning, platform wheel resolution, native Linux import or deployed hook verification"
+ml/nfl/Dockerfile,2ce5142b45302fe71ddb5aad1ffaf57c5a8ff6e7e0073554bed6bbbc38179d14,reviewed,complete_file_source_only,"No provisioning, platform wheel resolution, native Linux import or deployed hook verification"
+ml/mlb/pyproject.toml,495c585aa8e1ac5863c9b31278af570227a096a2cd6768fadf7e650b4567ef4f,reviewed,complete_file_source_only,"No provisioning, platform wheel resolution, native Linux import or deployed hook verification"
+ml/nfl/pyproject.toml,632cf2efd42ed1321db68d0ff393492d3f346984b025665ae42e9f563195f7b6,reviewed,complete_file_source_only,"No provisioning, platform wheel resolution, native Linux import or deployed hook verification"
+ml/mlb/requirements.lock.txt,a74b9032d261b62646c0fdf84433bf48af50906dfec335a78867bc393da756be,reviewed,complete_file_source_only,"No provisioning, platform wheel resolution, native Linux import or deployed hook verification"
+ml/nfl/requirements.lock.txt,27c946769d1fd752809251ca4f5ed93cb565da635fc9398425efbbe5d833a8c5,reviewed,complete_file_source_only,"No provisioning, platform wheel resolution, native Linux import or deployed hook verification"

@@ -1,0 +1,69 @@
+{
+  "status": "ACTIVE_SINGLE_POPULATED_ADDITIVE_MIGRATION_SCOPED_PASS",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/recovery-populated-upgrade-binding.json",
+  "work": "/private/tmp/root-cfb-recovery-populated-upgrade-eie26_wg/work",
+  "composition": {
+    "private_delta_paths": 123,
+    "new_paths": 80
+  },
+  "only_prior_qualified_source_difference": [
+    "phpunit.mysql.xml",
+    "tests/Integration/SQLite/CfbRecoveryPopulatedUpgradeTest.php"
+  ],
+  "application_source_unchanged_from_auth_ack_qualified_repair": true,
+  "sqlite": {
+    "tests": 1,
+    "assertions": 20,
+    "reconciliation_sha256": "5ffd3f5b0015cc000426b5d98d758d7bd7dd7ac949422a7055d347cdce56e3c4"
+  },
+  "native": {
+    "tests": 1,
+    "assertions": 30,
+    "binary_logging_enabled": true,
+    "reconciliation_sha256": "f463a6f79e0ff2e5b06f5f0b1f6a9d315fe54a82d0a1d26af75e30ad4a991fd0",
+    "owned_groups_actual_ESRCH": true,
+    "credentials_and_datadir_removed": true
+  },
+  "rehearsal_scope": {
+    "migration": "2026_11_30_010000_create_cfb_final_start_recovery_records",
+    "predecessor": "Current synthetic migrated schema minus only the initially empty recovery table and its ledger row.",
+    "populated_tables_preserved": [
+      "cfb_teams",
+      "cfb_games",
+      "sport_events",
+      "cfb_elo_ratings",
+      "CanonicalPrediction owning table",
+      "calculation_releases"
+    ],
+    "proofs": [
+      "Actual migrate --path invocation records one new migration entry and preserves all other ledger rows.",
+      "Existing populated rows, columns, indexes and foreign keys remain identical.",
+      "Preview/kind uniqueness, parent foreign key and restricted deletion enforce native constraints.",
+      "Existing-table up and forward-only down both refuse while retaining the new audit rows.",
+      "MySQL confirms ascii/ascii_bin CHAR64 hashes, native JSON and datetime6."
+    ]
+  },
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-recovery-populated-upgrade-25e2ulst",
+  "manifest_sha256": "29536600575625c489484d5a15e162345cd4052bae631154749211dee21d73cf",
+  "open_source_review": {
+    "review": "/private/tmp/root-cfb-resumed157-PREP/idempotent-apply-expiry-review.json",
+    "status": "Unproven source-derived concern: idempotent applied receipt lacks a final expiry recheck after potentially waiting reads; targeted regression next."
+  },
+  "full_runs": {
+    "portable_session": 49281,
+    "native_session": 28671,
+    "limits": "Earlier application source, still separately frozen; snapshots do not establish subsequent liveness."
+  },
+  "next": [
+    "Reproduce or dismiss the idempotent apply expiry concern using the recorded targeted control, then repair if proven.",
+    "Continue original full portable49281/native28671 handles without mutations or timeout restarts; retain terminal outcomes.",
+    "Finish final per-path review, integration and current exact-source catalogs/style/full/native/hosted acceptance.",
+    "Broader production-shaped upgrade and operational/runtime/recovery/fleet/manual-accessibility/rollout gates."
+  ],
+  "limits": [
+    "Populated fixture includes synthetic legacy sentinels; no claim of authentic scientific history or production data.",
+    "This covers one additive migration, not the complete production migration backlog, production capacity or a live upgrade.",
+    "No skip or native engine exclusion added; the new cross-engine test is explicitly admitted to native CI.",
+    "Source157 remains last accepted whole checkpoint; no staging or production mutation/deployment."
+  ]
+}

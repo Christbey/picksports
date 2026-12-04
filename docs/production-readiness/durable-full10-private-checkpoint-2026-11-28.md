@@ -1,0 +1,5 @@
+# Durable tenth checkpoint
+
+The private candidate and accepted tenth local PHP checkpoint are preserved in the local private archive referenced by the companion receipt. Full10 passed10,101 tests/64,610 assertions with zero missing, duplicate, skipped or failed tests. The archive contains7,211 selected source files and7,555 hash-bound entries, including the source manifest, five-plan raw evidence, final gate, independent reconciliation and91 private adoption receipts. Complete archive readback and source barriers passed.
+
+The archive preserves two generated storage-route helpers under a corrected root-anchored storage filter; those helpers were omitted from the frozen PHP source manifest and retain separate frontend/generated-artifact qualification. Later documentation and source edits do not inherit the frozen test verdict. Dependencies, real environments, private Git and sibling runtime/prototype directories are excluded. No production, hosted CI, every-file review or release certification is implied.

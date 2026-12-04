@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Models\GuardsCoreEvidenceMutations;
 use App\Support\SportCatalog;
 use Database\Factories\CanonicalPredictionFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -16,6 +17,8 @@ use LogicException;
 
 class CanonicalPrediction extends Model
 {
+    use GuardsCoreEvidenceMutations;
+
     /** @use HasFactory<CanonicalPredictionFactory> */
     use HasFactory, HasUlids;
 
@@ -126,7 +129,7 @@ class CanonicalPrediction extends Model
         });
 
         static::deleting(function (self $prediction): void {
-            if ($prediction->calculation_run_id !== null) {
+            if ($prediction->getOriginal('calculation_run_id') !== null) {
                 throw new LogicException('Canonical prediction revisions cannot be deleted.');
             }
         });
@@ -259,7 +262,16 @@ class CanonicalPrediction extends Model
 
     public function latestEvaluation(): HasOne
     {
-        return $this->hasOne(PredictionEvaluation::class)->latestOfMany('evaluation_revision');
+        // Public grades and performance aggregates must not retain a grade for
+        // an earlier result while a correction is awaiting evaluation. History
+        // remains available through evaluations().
+        return $this->hasOne(PredictionEvaluation::class)
+            ->latestOfMany('evaluation_revision')
+            ->where('prediction_evaluations.sport_event_result_id', SportEventResult::query()
+                ->select('id')
+                ->whereColumn('sport_event_results.sport_event_id', 'prediction_evaluations.sport_event_id')
+                ->orderByDesc('revision')
+                ->limit(1));
     }
 
     /** @param Builder<self> $query */

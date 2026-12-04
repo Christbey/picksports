@@ -1,0 +1,24 @@
+{
+  "schema": "independent-nba-live-input-two-source-evidence-peer-v1",
+  "at_utc": "2026-11-27T23:32:36.137102+00:00",
+  "status": "accepted narrow input-admission repair",
+  "manifest_sha256": "39f9e479d05cc221586d4483727fa36a66b2d78d0ba9a9ebcf34d17f4ce0d851",
+  "report_sha256": "0f289a90823a2ca987a8048701dd3a840cc4dbfb984cd90439dbf0d20a13904e",
+  "evidence_files_verified": 22,
+  "whole_read": "WholeoriginalNBA action reviewed in priorlive12batch; currentexecute/preview/newhelpers and fullnew23case test read, protectedmathtail exactbytecomparison to wholeoriginal. Not whole4existing test reread.",
+  "math_tail_exact_unchanged": true,
+  "proof": "Actual16fail5validpositive46\u2192formatted62/297256M3.51Pest3.604wrapper;23new includes rawcurrentinteger/PDOstringexecute positives, sixvalid old/new parity arrays",
+  "pint": {
+    "label": "nba",
+    "exit": 0,
+    "log": "/private/tmp/root-nba-final-two-pint-20261127.log",
+    "sha256": "1e01d02d2cb94fb59b56f79e03119ad172f19f4014e72ffc4c2de02625ba631e"
+  },
+  "limits": [
+    "New invalid execute controls mock only LivePredictionStore persistence boundary; actual canonical/legacy persistence exercised separately by existing cohort.",
+    "No provider calls, native database, concurrent execution, model retune or broad NBA source certification.",
+    "Frozen9-derived private copy NBA dependencies hash-equal current accepted at preparation; later unrelated source excluded.",
+    "No adoption, shared app or resolution runtime writes."
+  ],
+  "qualification": "Invalid executestore boundary mocked; existingactualpersistencecohort distinct, no SQL/native/concurrency/sciencecertificate. No invented OT cap, overflowonly; no new denial from stale original attributes."
+}

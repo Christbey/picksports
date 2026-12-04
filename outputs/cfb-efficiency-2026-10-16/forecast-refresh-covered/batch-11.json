@@ -1,0 +1,30 @@
+{
+  "rows": [
+    {
+      "game_id": 509,
+      "exit_code": 0,
+      "output": "Canonical CFB generation complete: 1 succeeded, 0 failed.",
+      "error": "",
+      "prediction_id": "01m553a6bxf6dpq4fdb9mm74d1",
+      "published_at": "2026-10-17T09:12:36-05:00",
+      "release": "1.10.1",
+      "shadow_state": "ready",
+      "shadow_reason": null,
+      "promoted": false,
+      "fpi_weight": 1
+    },
+    {
+      "game_id": 510,
+      "exit_code": 0,
+      "output": "Canonical CFB generation complete: 1 succeeded, 0 failed.",
+      "error": "",
+      "prediction_id": "01m553a9q2zqp0pjymd1gsjyrz",
+      "published_at": "2026-10-17T09:12:39-05:00",
+      "release": "1.10.1",
+      "shadow_state": "ready",
+      "shadow_reason": null,
+      "promoted": false,
+      "fpi_weight": 1
+    }
+  ]
+}

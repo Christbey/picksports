@@ -1,0 +1,24 @@
+{
+  "files": 2,
+  "lines": 803,
+  "coverage_sha256": "4b78762d6d4ac0569a1e770a9091b29deab96d3ba86219d1e8a789c3cbb0b20d",
+  "rows": [
+    {
+      "path": "resources/js/components/game-page/NflMarketHistory.vue",
+      "sha256": "7c045cfa443e492351837c722641bf9a6bcef0c8bb16afa265f1afea67770c5a",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 491,
+      "semantic_notes": "Whole491line stored exact-line cohort read: abort-owned identity reload, lazy opening, hypothetical line labeled, opt-in unit filter exact echoed scope required or refusal,422distinctguidance; sample/unique games/coachQB coverage, retrospective versus saved quotes and overlapping samples disclosed. No line refresh/provider or present-game strength inferred."
+    },
+    {
+      "path": "resources/js/components/game-page/NFLPredictionModelCard.vue",
+      "sha256": "42f2e422a0fcdc5ccd334e85e82c9ee3c25c08447e9ef4f63ac3d667bf988f98",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 312,
+      "semantic_notes": "Whole312line current forecast display: finite observed spread/nonnegative total and bounded home probability, home/away complement display, pregame versus live timing, historical rating and weather source labels, model/AI/approval and winning/covering distinctions. No new model probabilities or betting upgrade."
+    }
+  ],
+  "scope": "Complete private current source only; no runtime/query/provider or forecast authority certificate/new confirmed defect."
+}

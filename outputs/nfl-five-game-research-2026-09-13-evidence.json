@@ -1,0 +1,1547 @@
+{
+  "models": [
+    {
+      "id": 1711,
+      "p": {
+        "predicted_spread": "-7.4",
+        "predicted_total": "44.4",
+        "confidence_score": "71.69",
+        "updated_at": "2026-09-08T15:34:35.000000Z"
+      },
+      "qb": {
+        "away": {
+          "qb_id": 2208,
+          "score": 3.309,
+          "qb_name": "Lamar Jackson",
+          "experience": 9,
+          "prior_games": 75,
+          "game_attempts": 0,
+          "prior_td_rate": 0.0615,
+          "prior_attempts": 2050,
+          "prior_int_rate": 0.0195,
+          "prior_sack_rate": 0.0774,
+          "depth_chart_name": "3WR 1TE",
+          "experience_bucket": "elite_veteran",
+          "depth_chart_updated_at": null,
+          "prior_yards_per_attempt": 8.002,
+          "depth_chart_snapshot_uuid": "4aa3ee0c-072b-4af8-a7e0-8dd72fc9a2ad",
+          "prior_rush_yards_per_game": 51.867,
+          "projected_from_depth_chart": true
+        },
+        "home": {
+          "qb_id": 196,
+          "score": 2.148,
+          "qb_name": "Daniel Jones",
+          "experience": 8,
+          "prior_games": 15,
+          "game_attempts": 0,
+          "prior_td_rate": 0.0457,
+          "prior_attempts": 416,
+          "prior_int_rate": 0.0192,
+          "prior_sack_rate": 0.0524,
+          "depth_chart_name": "3WR 1TE",
+          "experience_bucket": "elite_veteran",
+          "depth_chart_updated_at": null,
+          "prior_yards_per_attempt": 8.043,
+          "depth_chart_snapshot_uuid": "5243932c-0d01-4997-a1c0-d37bf6acc97a",
+          "prior_rush_yards_per_game": 10.933,
+          "projected_from_depth_chart": true
+        },
+        "applied": true,
+        "enabled": true,
+        "base_weight": 0.22,
+        "sample_weight": 1,
+        "signal_spread": -1.161,
+        "blended_spread": -9.759,
+        "effective_weight": 0.22,
+        "raw_signal_spread": -1.161,
+        "early_season_multiplier": 1,
+        "experience_signal_spread": 0
+      },
+      "trench": {
+        "away": {
+          "games": 20,
+          "def_sack_rate": 0.0523,
+          "def_pass_attempts": 726,
+          "def_rush_attempts": 508,
+          "off_pass_attempts": 506,
+          "off_rush_attempts": 622,
+          "off_sack_allowed_rate": 0.0929,
+          "off_rush_yards_per_attempt": 4.966,
+          "def_rush_yards_allowed_per_attempt": 4.085
+        },
+        "home": {
+          "games": 21,
+          "def_sack_rate": 0.0645,
+          "def_pass_attempts": 729,
+          "def_rush_attempts": 596,
+          "off_pass_attempts": 705,
+          "off_rush_attempts": 539,
+          "off_sack_allowed_rate": 0.0525,
+          "off_rush_yards_per_attempt": 4.558,
+          "def_rush_yards_allowed_per_attempt": 4.003
+        },
+        "weight": 0.18,
+        "applied": true,
+        "enabled": true,
+        "total_signal": -2.522,
+        "away_run_edge": 0.963,
+        "blended_total": 46.262,
+        "home_run_edge": 0.473,
+        "signal_spread": 1.127,
+        "blended_spread": -9.556,
+        "away_matchup_score": -4.052,
+        "away_pressure_edge": 0.1574,
+        "home_matchup_score": -2.925,
+        "home_pressure_edge": 0.1048
+      },
+      "epa": {
+        "reason": "missing_net_true_epa",
+        "applied": false,
+        "enabled": true
+      },
+      "market_blend": {
+        "applied": true,
+        "enabled": true,
+        "market_total": 47.5,
+        "blended_total": 44.43,
+        "market_spread": -3.5,
+        "blended_spread": -7.38,
+        "total_model_weight": 0.6,
+        "spread_model_weight": 0.5
+      },
+      "classification": "bet",
+      "pro_tier": "pass",
+      "spread_tier": {
+        "tier": "watchlist",
+        "score": 44,
+        "components": {
+          "base": 16,
+          "spread_edge": 19,
+          "key_number_3": 0,
+          "key_number_7": 3,
+          "positive_clv": 0,
+          "roof_context": 2,
+          "near_key_number": 2,
+          "teaser_corridor": 0,
+          "division_penalty": 0,
+          "low_data_penalty": 0,
+          "trenches_context": 4,
+          "dead_number_penalty": 0,
+          "rest_travel_context": 2,
+          "turnover_regression": 0,
+          "key_number_5_penalty": -4,
+          "low_total_key_number": 0,
+          "negative_clv_penalty": 0,
+          "key_number_10_penalty": 0,
+          "market_overreaction_penalty": 0
+        }
+      },
+      "risk": [
+        "new_head_coach_uncertainty"
+      ],
+      "report": {
+        "id": 94,
+        "status": "ready",
+        "summary": "As of September 12, 2026 at 5:36 p.m. CT, Baltimore visits Indianapolis for the regular-season opener on Sunday, September 13 at 1:00 p.m. ET. Both teams have identified their starting quarterbacks: Lamar Jackson for Baltimore and Daniel Jones for Indianapolis. Baltimore has two confirmed defensive absences—Nnamdi Madubuike and Teddye Buchanan—while Zay Flowers is cleared and Devontez Walker is questionable. Indianapolis expects Alec Pierce to play, though his workload may be managed; Austin Ajiake is questionable and Grover Stewart missed Friday practice. The game is indoors at Lucas Oil Stadium; outside conditions are warm with a possible afternoon storm, but the roof status was still listed as TBD. A FanDuel snapshot showed Baltimore -3.5, moneyline -178, and total 47.5, with movement from -205 and 48.5 at open. These are secondary market observations and not a substitute for a synced sportsbook feed.",
+        "researched_at": "2026-09-12T22:37:12.000000Z",
+        "expires_at": "2026-09-13T04:37:12.000000Z"
+      }
+    },
+    {
+      "id": 1718,
+      "p": {
+        "predicted_spread": "10.2",
+        "predicted_total": "41.6",
+        "confidence_score": "73.53",
+        "updated_at": "2026-09-08T15:34:50.000000Z"
+      },
+      "qb": {
+        "away": {
+          "qb_id": 1842,
+          "score": 1.896,
+          "qb_name": "Jayden Daniels",
+          "experience": 3,
+          "prior_games": 29,
+          "game_attempts": 0,
+          "prior_td_rate": 0.0477,
+          "prior_attempts": 797,
+          "prior_int_rate": 0.0163,
+          "prior_sack_rate": 0.0797,
+          "depth_chart_name": "3WR 1TE",
+          "experience_bucket": "veteran",
+          "depth_chart_updated_at": null,
+          "prior_yards_per_attempt": 7.246,
+          "depth_chart_snapshot_uuid": "bd213171-8db2-484c-b931-cba71aa26a77",
+          "prior_rush_yards_per_game": 45.517,
+          "projected_from_depth_chart": true
+        },
+        "home": {
+          "qb_id": 1200,
+          "score": 2.02,
+          "qb_name": "Jalen Hurts",
+          "experience": 7,
+          "prior_games": 90,
+          "game_attempts": 0,
+          "prior_td_rate": 0.0455,
+          "prior_attempts": 2549,
+          "prior_int_rate": 0.0173,
+          "prior_sack_rate": 0.0707,
+          "depth_chart_name": "3WR 1TE",
+          "experience_bucket": "veteran",
+          "depth_chart_updated_at": null,
+          "prior_yards_per_attempt": 7.432,
+          "depth_chart_snapshot_uuid": "a6ee03f6-d381-437b-8279-5e6768b4069f",
+          "prior_rush_yards_per_game": 39.989,
+          "projected_from_depth_chart": true
+        },
+        "applied": true,
+        "enabled": true,
+        "base_weight": 0.22,
+        "sample_weight": 1,
+        "signal_spread": 0.124,
+        "blended_spread": 10.504,
+        "effective_weight": 0.22,
+        "raw_signal_spread": 0.124,
+        "early_season_multiplier": 1,
+        "experience_signal_spread": 0
+      },
+      "trench": {
+        "away": {
+          "games": 20,
+          "def_sack_rate": 0.0706,
+          "def_pass_attempts": 637,
+          "def_rush_attempts": 598,
+          "off_pass_attempts": 559,
+          "off_rush_attempts": 565,
+          "off_sack_allowed_rate": 0.0698,
+          "off_rush_yards_per_attempt": 4.71,
+          "def_rush_yards_allowed_per_attempt": 4.604
+        },
+        "home": {
+          "games": 21,
+          "def_sack_rate": 0.0721,
+          "def_pass_attempts": 680,
+          "def_rush_attempts": 593,
+          "off_pass_attempts": 629,
+          "off_rush_attempts": 594,
+          "off_sack_allowed_rate": 0.0652,
+          "off_rush_yards_per_attempt": 3.993,
+          "def_rush_yards_allowed_per_attempt": 4.229
+        },
+        "weight": 0.18,
+        "applied": true,
+        "enabled": true,
+        "total_signal": -3,
+        "away_run_edge": 0.481,
+        "blended_total": 46.519,
+        "home_run_edge": -0.611,
+        "signal_spread": -1.267,
+        "blended_spread": 10.276,
+        "away_matchup_score": -4.175,
+        "away_pressure_edge": 0.1419,
+        "home_matchup_score": -5.442,
+        "home_pressure_edge": 0.1358
+      },
+      "epa": {
+        "reason": "missing_net_true_epa",
+        "applied": false,
+        "enabled": true
+      },
+      "market_blend": {
+        "applied": true,
+        "enabled": true,
+        "market_total": 44.5,
+        "blended_total": 41.55,
+        "market_spread": 5.5,
+        "blended_spread": 10.22,
+        "total_model_weight": 0.6,
+        "spread_model_weight": 0.5
+      },
+      "classification": "no_bet_rule_pass",
+      "pro_tier": "watchlist",
+      "spread_tier": {
+        "tier": "pass",
+        "score": 20,
+        "components": {
+          "base": 16,
+          "spread_edge": 23,
+          "key_number_3": 0,
+          "key_number_7": 3,
+          "positive_clv": 0,
+          "roof_context": 0,
+          "near_key_number": 2,
+          "teaser_corridor": 0,
+          "division_penalty": -8,
+          "low_data_penalty": 0,
+          "trenches_context": 4,
+          "dead_number_penalty": 0,
+          "rest_travel_context": 2,
+          "turnover_regression": 0,
+          "key_number_5_penalty": 0,
+          "low_total_key_number": 0,
+          "negative_clv_penalty": 0,
+          "key_number_10_penalty": -10,
+          "market_overreaction_penalty": -12
+        }
+      },
+      "risk": [
+        "division_rivalry",
+        "adaptive_calibration_moved_probability"
+      ],
+      "report": {
+        "id": 89,
+        "status": "ready",
+        "summary": "As of September 12, 2026 at 2:36:06 p.m. CT, Washington visits Philadelphia in a Week 1 regular-season game on Sunday, September 13 at 4:25 p.m. ET. The best-supported context is that both expected starting quarterbacks—Jalen Hurts and Jayden Daniels—are available, with no reported QB limitation. Philadelphia has one confirmed defensive loss, OLB Jonathan Greenard, while TE Eli Stowers is questionable. Washington has no official game-status designations, but multiple defensive players and RB Jacory Croskey-Merritt were limited during the week; Washington also enters without LT Laremy Tunsil and CB Trey Amos. The market has moved toward Philadelphia and toward a lower total: representative snapshots range from PHI -5 to -5.5, moneyline roughly -218 to -250, and total 44 to 44.5, versus an earlier FanDuel snapshot of PHI -4.5 and total 47.5. Philadelphia forecast: humid, about 84°F, with possible early rain/thunderstorms but some afternoon sun. No relevant joint-practice effect was identified in the available sources.",
+        "researched_at": "2026-09-12T19:36:46.000000Z",
+        "expires_at": "2026-09-13T01:36:46.000000Z"
+      }
+    },
+    {
+      "id": 1714,
+      "p": {
+        "predicted_spread": "11.8",
+        "predicted_total": "38.9",
+        "confidence_score": "75.12",
+        "updated_at": "2026-09-08T15:34:41.000000Z"
+      },
+      "qb": {
+        "away": {
+          "qb_id": 2503,
+          "score": -1.288,
+          "qb_name": "Deshaun Watson",
+          "experience": 10,
+          "prior_games": 22,
+          "game_attempts": 0,
+          "prior_td_rate": 0.0348,
+          "prior_attempts": 575,
+          "prior_int_rate": 0.0209,
+          "prior_sack_rate": 0.1085,
+          "depth_chart_name": "3WR 1TE",
+          "experience_bucket": "elite_veteran",
+          "depth_chart_updated_at": null,
+          "prior_yards_per_attempt": 6.045,
+          "depth_chart_snapshot_uuid": "0dafb09c-1922-40ee-a50e-db0c7fe8cdcd",
+          "prior_rush_yards_per_game": 22.091,
+          "projected_from_depth_chart": true
+        },
+        "home": {
+          "qb_id": 2121,
+          "score": 0.591,
+          "qb_name": "Trevor Lawrence",
+          "experience": 6,
+          "prior_games": 91,
+          "game_attempts": 0,
+          "prior_td_rate": 0.0402,
+          "prior_attempts": 2834,
+          "prior_int_rate": 0.0233,
+          "prior_sack_rate": 0.0544,
+          "depth_chart_name": "3WR 1TE",
+          "experience_bucket": "veteran",
+          "depth_chart_updated_at": null,
+          "prior_yards_per_attempt": 6.869,
+          "depth_chart_snapshot_uuid": "7ec7b839-fdac-4263-9018-99462733ab8b",
+          "prior_rush_yards_per_game": 17.055,
+          "projected_from_depth_chart": true
+        },
+        "applied": true,
+        "enabled": true,
+        "base_weight": 0.22,
+        "sample_weight": 1,
+        "signal_spread": 1.739,
+        "blended_spread": 12.717,
+        "effective_weight": 0.22,
+        "raw_signal_spread": 1.879,
+        "early_season_multiplier": 1,
+        "experience_signal_spread": -0.14
+      },
+      "trench": {
+        "away": {
+          "games": 20,
+          "def_sack_rate": 0.109,
+          "def_pass_attempts": 569,
+          "def_rush_attempts": 536,
+          "off_pass_attempts": 656,
+          "off_rush_attempts": 504,
+          "off_sack_allowed_rate": 0.096,
+          "off_rush_yards_per_attempt": 3.95,
+          "def_rush_yards_allowed_per_attempt": 4.013
+        },
+        "home": {
+          "games": 21,
+          "def_sack_rate": 0.0556,
+          "def_pass_attempts": 773,
+          "def_rush_attempts": 461,
+          "off_pass_attempts": 700,
+          "off_rush_attempts": 579,
+          "off_sack_allowed_rate": 0.0643,
+          "off_rush_yards_per_attempt": 4.133,
+          "def_rush_yards_allowed_per_attempt": 3.848
+        },
+        "weight": 0.18,
+        "applied": true,
+        "enabled": true,
+        "total_signal": -3,
+        "away_run_edge": 0.102,
+        "blended_total": 43.864,
+        "home_run_edge": 0.12,
+        "signal_spread": -0.714,
+        "blended_spread": 12.588,
+        "away_matchup_score": -5.017,
+        "away_pressure_edge": 0.1516,
+        "home_matchup_score": -5.73,
+        "home_pressure_edge": 0.1733
+      },
+      "epa": {
+        "reason": "missing_net_true_epa",
+        "applied": false,
+        "enabled": true
+      },
+      "market_blend": {
+        "applied": true,
+        "enabled": true,
+        "market_total": 40.5,
+        "blended_total": 38.87,
+        "market_spread": 8.5,
+        "blended_spread": 11.75,
+        "total_model_weight": 0.6,
+        "spread_model_weight": 0.5
+      },
+      "classification": "model_rule_watchlist",
+      "pro_tier": "pass",
+      "spread_tier": {
+        "tier": "pass",
+        "score": 24,
+        "components": {
+          "base": 16,
+          "spread_edge": 16,
+          "key_number_3": 0,
+          "key_number_7": 0,
+          "positive_clv": 0,
+          "roof_context": 0,
+          "near_key_number": 0,
+          "teaser_corridor": 0,
+          "division_penalty": 0,
+          "low_data_penalty": 0,
+          "trenches_context": 0,
+          "dead_number_penalty": 0,
+          "rest_travel_context": 2,
+          "turnover_regression": 0,
+          "key_number_5_penalty": 0,
+          "low_total_key_number": 0,
+          "negative_clv_penalty": 0,
+          "key_number_10_penalty": -10,
+          "market_overreaction_penalty": 0
+        }
+      },
+      "risk": [
+        "new_head_coach_uncertainty",
+        "adaptive_calibration_moved_probability"
+      ],
+      "report": {
+        "id": 85,
+        "status": "partial",
+        "summary": "As of September 12, 2026 at 11:36 AM CT, Cleveland visits Jacksonville for a Week 1 regular-season game at EverBank Stadium on Sunday, September 13 at 1:00 PM ET/noon CT. Both teams have identified starting quarterbacks: Trevor Lawrence for Jacksonville and Deshaun Watson for Cleveland. The confirmed injury concerns are modest but include Cleveland starting guard Teven Jenkins being out, center Parker Brailsford questionable, and Jacksonville running back LeQuint Allen questionable. Cleveland begins the season with two consecutive road games, while Jacksonville is at home. A web sportsbook snapshot showed Jacksonville -8.5, moneyline -460, and total 40.5, with the spread moving from -7.5; this is not a substitute for the application’s synced market feed. Weather sources forecast hot, humid conditions with a chance of thunderstorms, but the available weather evidence is secondary and somewhat inconsistent, so the effect is treated as unknown rather than a strong scoring adjustment. No reliable evidence of joint practices was found. The context is partial because current official coach-intent information and a fully verified, time-stamped market snapshot at the supplied timestamp were not available.",
+        "researched_at": "2026-09-12T16:36:33.000000Z",
+        "expires_at": "2026-09-12T22:36:33.000000Z"
+      }
+    },
+    {
+      "id": 1709,
+      "p": {
+        "predicted_spread": "9.6",
+        "predicted_total": "42.8",
+        "confidence_score": "72.42",
+        "updated_at": "2026-09-08T15:34:31.000000Z"
+      },
+      "qb": {
+        "away": {
+          "qb_id": 853,
+          "score": 0.122,
+          "qb_name": "Tyler Shough",
+          "experience": 2,
+          "prior_games": 14,
+          "game_attempts": 0,
+          "prior_td_rate": 0.0289,
+          "prior_attempts": 381,
+          "prior_int_rate": 0.0184,
+          "prior_sack_rate": 0.0863,
+          "depth_chart_name": "3WR 1TE",
+          "experience_bucket": "developing",
+          "depth_chart_updated_at": null,
+          "prior_yards_per_attempt": 7.131,
+          "depth_chart_snapshot_uuid": "f4e6232b-637e-4e3f-b3a2-fa75430bfbf9",
+          "prior_rush_yards_per_game": 14.929,
+          "projected_from_depth_chart": true
+        },
+        "home": {
+          "qb_id": 2743,
+          "score": 1.693,
+          "qb_name": "Jared Goff",
+          "experience": 11,
+          "prior_games": 88,
+          "game_attempts": 0,
+          "prior_td_rate": 0.0519,
+          "prior_attempts": 2967,
+          "prior_int_rate": 0.0169,
+          "prior_sack_rate": 0.0533,
+          "depth_chart_name": "3WR 1TE",
+          "experience_bucket": "elite_veteran",
+          "depth_chart_updated_at": null,
+          "prior_yards_per_attempt": 7.652,
+          "depth_chart_snapshot_uuid": "0f6385cd-b550-4af5-871f-f29678a125cf",
+          "prior_rush_yards_per_game": 3.364,
+          "projected_from_depth_chart": true
+        },
+        "applied": true,
+        "enabled": true,
+        "base_weight": 0.22,
+        "sample_weight": 1,
+        "signal_spread": 1.886,
+        "blended_spread": 11.241,
+        "effective_weight": 0.22,
+        "raw_signal_spread": 1.571,
+        "early_season_multiplier": 1,
+        "experience_signal_spread": 0.315
+      },
+      "trench": {
+        "away": {
+          "games": 20,
+          "def_sack_rate": 0.086,
+          "def_pass_attempts": 593,
+          "def_rush_attempts": 604,
+          "off_pass_attempts": 705,
+          "off_rush_attempts": 493,
+          "off_sack_allowed_rate": 0.0851,
+          "off_rush_yards_per_attempt": 3.706,
+          "def_rush_yards_allowed_per_attempt": 3.969
+        },
+        "home": {
+          "games": 21,
+          "def_sack_rate": 0.0806,
+          "def_pass_attempts": 682,
+          "def_rush_attempts": 529,
+          "off_pass_attempts": 676,
+          "off_rush_attempts": 557,
+          "off_sack_allowed_rate": 0.074,
+          "off_rush_yards_per_attempt": 4.494,
+          "def_rush_yards_allowed_per_attempt": 4.253
+        },
+        "weight": 0.18,
+        "applied": true,
+        "enabled": true,
+        "total_signal": -3,
+        "away_run_edge": -0.547,
+        "blended_total": 46.019,
+        "home_run_edge": 0.525,
+        "signal_spread": 1.641,
+        "blended_spread": 11.536,
+        "away_matchup_score": -6.372,
+        "away_pressure_edge": 0.1657,
+        "home_matchup_score": -4.731,
+        "home_pressure_edge": 0.16
+      },
+      "epa": {
+        "reason": "missing_net_true_epa",
+        "applied": false,
+        "enabled": true
+      },
+      "market_blend": {
+        "applied": true,
+        "enabled": true,
+        "market_total": 49.5,
+        "blended_total": 42.77,
+        "market_spread": 7,
+        "blended_spread": 9.57,
+        "total_model_weight": 0.6,
+        "spread_model_weight": 0.5
+      },
+      "classification": "bet",
+      "pro_tier": "pass",
+      "spread_tier": {
+        "tier": "pass",
+        "score": 38,
+        "components": {
+          "base": 16,
+          "spread_edge": 12,
+          "key_number_3": 0,
+          "key_number_7": 0,
+          "positive_clv": 0,
+          "roof_context": 2,
+          "near_key_number": 2,
+          "teaser_corridor": 0,
+          "division_penalty": 0,
+          "low_data_penalty": 0,
+          "trenches_context": 4,
+          "dead_number_penalty": 0,
+          "rest_travel_context": 2,
+          "turnover_regression": 0,
+          "key_number_5_penalty": 0,
+          "low_total_key_number": 0,
+          "negative_clv_penalty": 0,
+          "key_number_10_penalty": 0,
+          "market_overreaction_penalty": 0
+        }
+      },
+      "risk": [
+        "adaptive_calibration_moved_probability"
+      ],
+      "report": {
+        "id": 92,
+        "status": "ready",
+        "summary": "As of September 12, 2026 at 5:35:41 p.m. CT, this is a Week 1 regular-season game at indoor Ford Field. Jared Goff is identified as Detroit's quarterback and Tyler Shough as New Orleans' quarterback. The principal injury uncertainty is Alvin Kamara, listed questionable after practicing fully Friday. New Orleans will be without TE Oscar Delp, RB Audric Estimé, and EDGE Cameron Jordan; Detroit has only CB Christian Izien listed questionable in the final injury information located. Market snapshots show Detroit favored by approximately 6.5 to 7 points, with a total near 49.5 to 50.5. The market moved toward New Orleans and upward on the total relative to the cited FanDuel opener. No joint-practice factor is material for this regular-season game.",
+        "researched_at": "2026-09-12T22:36:06.000000Z",
+        "expires_at": "2026-09-13T04:36:06.000000Z"
+      }
+    },
+    {
+      "id": 1717,
+      "p": {
+        "predicted_spread": "4.1",
+        "predicted_total": "42.7",
+        "confidence_score": "60.31",
+        "updated_at": "2026-09-08T15:34:47.000000Z"
+      },
+      "qb": {
+        "away": {
+          "qb_id": 2840,
+          "score": 1.786,
+          "qb_name": "Jordan Love",
+          "experience": 7,
+          "prior_games": 69,
+          "game_attempts": 0,
+          "prior_td_rate": 0.0553,
+          "prior_attempts": 1809,
+          "prior_int_rate": 0.0227,
+          "prior_sack_rate": 0.0403,
+          "depth_chart_name": "3WR 1TE",
+          "experience_bucket": "veteran",
+          "depth_chart_updated_at": null,
+          "prior_yards_per_attempt": 7.467,
+          "depth_chart_snapshot_uuid": "cd4227c7-a906-4314-a9e5-3544b6c47d97",
+          "prior_rush_yards_per_game": 9.739,
+          "projected_from_depth_chart": true
+        },
+        "home": {
+          "qb_id": 666,
+          "score": -4,
+          "qb_name": "Kyler Murray",
+          "experience": 8,
+          "prior_games": 0,
+          "game_attempts": 0,
+          "prior_td_rate": 0,
+          "prior_attempts": 0,
+          "prior_int_rate": 0,
+          "prior_sack_rate": 0,
+          "depth_chart_name": "3WR 1TE",
+          "experience_bucket": "first_year_starter",
+          "depth_chart_updated_at": null,
+          "prior_yards_per_attempt": 0,
+          "depth_chart_snapshot_uuid": "fde56359-14b4-4c74-a4e5-eb1f6fd66892",
+          "prior_rush_yards_per_game": 0,
+          "projected_from_depth_chart": true
+        },
+        "reason": "insufficient_prior_attempts",
+        "applied": false,
+        "enabled": true,
+        "min_prior_attempts": 30
+      },
+      "trench": {
+        "away": {
+          "games": 21,
+          "def_sack_rate": 0.0623,
+          "def_pass_attempts": 690,
+          "def_rush_attempts": 588,
+          "off_pass_attempts": 609,
+          "off_rush_attempts": 615,
+          "off_sack_allowed_rate": 0.064,
+          "off_rush_yards_per_attempt": 4.154,
+          "def_rush_yards_allowed_per_attempt": 4.19
+        },
+        "home": {
+          "games": 20,
+          "def_sack_rate": 0.1,
+          "def_pass_attempts": 540,
+          "def_rush_attempts": 610,
+          "off_pass_attempts": 596,
+          "off_rush_attempts": 478,
+          "off_sack_allowed_rate": 0.1124,
+          "off_rush_yards_per_attempt": 4.354,
+          "def_rush_yards_allowed_per_attempt": 3.966
+        },
+        "weight": 0.18,
+        "applied": true,
+        "enabled": true,
+        "total_signal": -3,
+        "away_run_edge": 0.188,
+        "blended_total": 45.11,
+        "home_run_edge": 0.164,
+        "signal_spread": -0.396,
+        "blended_spread": 3.132,
+        "away_matchup_score": -5.322,
+        "away_pressure_edge": 0.164,
+        "home_matchup_score": -5.718,
+        "home_pressure_edge": 0.1747
+      },
+      "epa": {
+        "reason": "missing_net_true_epa",
+        "applied": false,
+        "enabled": true
+      },
+      "market_blend": {
+        "applied": true,
+        "enabled": true,
+        "market_total": 46.5,
+        "blended_total": 42.65,
+        "market_spread": 1.5,
+        "blended_spread": 4.12,
+        "total_model_weight": 0.6,
+        "spread_model_weight": 0.5
+      },
+      "classification": "no_bet_rule_pass",
+      "pro_tier": "pass",
+      "spread_tier": {
+        "tier": "pass",
+        "score": 25,
+        "components": {
+          "base": 16,
+          "spread_edge": 13,
+          "key_number_3": 6,
+          "key_number_7": 0,
+          "positive_clv": 0,
+          "roof_context": 2,
+          "near_key_number": 0,
+          "teaser_corridor": 0,
+          "division_penalty": -8,
+          "low_data_penalty": -6,
+          "trenches_context": 0,
+          "dead_number_penalty": 0,
+          "rest_travel_context": 2,
+          "turnover_regression": 0,
+          "key_number_5_penalty": 0,
+          "low_total_key_number": 0,
+          "negative_clv_penalty": 0,
+          "key_number_10_penalty": 0,
+          "market_overreaction_penalty": 0
+        }
+      },
+      "risk": [
+        "division_rivalry",
+        "home_qb_experience_risk",
+        "adaptive_calibration_moved_probability"
+      ],
+      "report": {
+        "id": 88,
+        "status": "ready",
+        "summary": "As of September 12, 2026 at 2:35:28 p.m. CT, Green Bay visits Minnesota on Sunday, September 13 at 3:25 p.m. CT in Week 1. Both teams have identified starting quarterbacks: Jordan Love for Green Bay and Kyler Murray for Minnesota. Minnesota has no players with a game-status designation; Green Bay lists DT Warren Brinson out and OL Zach Bako-Bewele, G Aaron Banks and LB Ty'Ron Hopper questionable. The game is indoors at U.S. Bank Stadium, so outdoor weather should have no direct game effect. A FanDuel market snapshot showed Minnesota -1.5, moneyline Minnesota -122/Green Bay +104, and total 46.5, with the total moving from 45.5 at open; this is only a secondary market snapshot and not a substitute for the application's sportsbook feed. ([nfl.com](https://www.nfl.com/news/nfl-week-1-injury-report-2026-season?utm_source=openai))",
+        "researched_at": "2026-09-12T19:36:06.000000Z",
+        "expires_at": "2026-09-13T01:36:06.000000Z"
+      }
+    }
+  ],
+  "odds": [
+    {
+      "id": 1711,
+      "home": "Colts",
+      "away": "Ravens",
+      "fetched_at": "2026-09-12T18:15:37-05:00",
+      "odds": {
+        "id": "b6cfdcbafa61ce220ba87dc2d9b80c77",
+        "sport_key": "americanfootball_nfl",
+        "sport_title": "NFL",
+        "commence_time": "2026-09-13T17:00:00Z",
+        "home_team": "Indianapolis Colts",
+        "away_team": "Baltimore Ravens",
+        "bookmakers": [
+          {
+            "key": "draftkings",
+            "title": "DraftKings",
+            "markets": [
+              {
+                "key": "h2h",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Baltimore Ravens",
+                    "price": -175
+                  },
+                  {
+                    "name": "Indianapolis Colts",
+                    "price": 145
+                  }
+                ]
+              },
+              {
+                "key": "spreads",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Baltimore Ravens",
+                    "price": -105,
+                    "point": -3.5
+                  },
+                  {
+                    "name": "Indianapolis Colts",
+                    "price": -115,
+                    "point": 3.5
+                  }
+                ]
+              },
+              {
+                "key": "totals",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Over",
+                    "price": -115,
+                    "point": 47.5
+                  },
+                  {
+                    "name": "Under",
+                    "price": -105,
+                    "point": 47.5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "fanduel",
+            "title": "FanDuel",
+            "markets": [
+              {
+                "key": "h2h",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Baltimore Ravens",
+                    "price": -176
+                  },
+                  {
+                    "name": "Indianapolis Colts",
+                    "price": 148
+                  }
+                ]
+              },
+              {
+                "key": "spreads",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Baltimore Ravens",
+                    "price": -102,
+                    "point": -3.5
+                  },
+                  {
+                    "name": "Indianapolis Colts",
+                    "price": -120,
+                    "point": 3.5
+                  }
+                ]
+              },
+              {
+                "key": "totals",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Over",
+                    "price": -114,
+                    "point": 47.5
+                  },
+                  {
+                    "name": "Under",
+                    "price": -106,
+                    "point": 47.5
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 1718,
+      "home": "Eagles",
+      "away": "Commanders",
+      "fetched_at": "2026-09-12T18:15:37-05:00",
+      "odds": {
+        "id": "17885cb8dcade8f6c3bce14b2de805e8",
+        "sport_key": "americanfootball_nfl",
+        "sport_title": "NFL",
+        "commence_time": "2026-09-13T20:25:00Z",
+        "home_team": "Philadelphia Eagles",
+        "away_team": "Washington Commanders",
+        "bookmakers": [
+          {
+            "key": "draftkings",
+            "title": "DraftKings",
+            "markets": [
+              {
+                "key": "h2h",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Philadelphia Eagles",
+                    "price": -250
+                  },
+                  {
+                    "name": "Washington Commanders",
+                    "price": 205
+                  }
+                ]
+              },
+              {
+                "key": "spreads",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Philadelphia Eagles",
+                    "price": -108,
+                    "point": -6
+                  },
+                  {
+                    "name": "Washington Commanders",
+                    "price": -112,
+                    "point": 6
+                  }
+                ]
+              },
+              {
+                "key": "totals",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Over",
+                    "price": -105,
+                    "point": 44.5
+                  },
+                  {
+                    "name": "Under",
+                    "price": -115,
+                    "point": 44.5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "fanduel",
+            "title": "FanDuel",
+            "markets": [
+              {
+                "key": "h2h",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Philadelphia Eagles",
+                    "price": -250
+                  },
+                  {
+                    "name": "Washington Commanders",
+                    "price": 205
+                  }
+                ]
+              },
+              {
+                "key": "spreads",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Philadelphia Eagles",
+                    "price": -110,
+                    "point": -5.5
+                  },
+                  {
+                    "name": "Washington Commanders",
+                    "price": -110,
+                    "point": 5.5
+                  }
+                ]
+              },
+              {
+                "key": "totals",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Over",
+                    "price": -105,
+                    "point": 44.5
+                  },
+                  {
+                    "name": "Under",
+                    "price": -115,
+                    "point": 44.5
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 1714,
+      "home": "Jaguars",
+      "away": "Browns",
+      "fetched_at": "2026-09-12T18:15:37-05:00",
+      "odds": {
+        "id": "e55c6fe19fce094ce214c8b0e5b504e9",
+        "sport_key": "americanfootball_nfl",
+        "sport_title": "NFL",
+        "commence_time": "2026-09-13T17:00:00Z",
+        "home_team": "Jacksonville Jaguars",
+        "away_team": "Cleveland Browns",
+        "bookmakers": [
+          {
+            "key": "draftkings",
+            "title": "DraftKings",
+            "markets": [
+              {
+                "key": "h2h",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Cleveland Browns",
+                    "price": 350
+                  },
+                  {
+                    "name": "Jacksonville Jaguars",
+                    "price": -455
+                  }
+                ]
+              },
+              {
+                "key": "spreads",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Cleveland Browns",
+                    "price": -108,
+                    "point": 8.5
+                  },
+                  {
+                    "name": "Jacksonville Jaguars",
+                    "price": -112,
+                    "point": -8.5
+                  }
+                ]
+              },
+              {
+                "key": "totals",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Over",
+                    "price": -118,
+                    "point": 39.5
+                  },
+                  {
+                    "name": "Under",
+                    "price": -102,
+                    "point": 39.5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "fanduel",
+            "title": "FanDuel",
+            "markets": [
+              {
+                "key": "h2h",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Cleveland Browns",
+                    "price": 360
+                  },
+                  {
+                    "name": "Jacksonville Jaguars",
+                    "price": -460
+                  }
+                ]
+              },
+              {
+                "key": "spreads",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Cleveland Browns",
+                    "price": -108,
+                    "point": 8.5
+                  },
+                  {
+                    "name": "Jacksonville Jaguars",
+                    "price": -112,
+                    "point": -8.5
+                  }
+                ]
+              },
+              {
+                "key": "totals",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Over",
+                    "price": -102,
+                    "point": 40.5
+                  },
+                  {
+                    "name": "Under",
+                    "price": -120,
+                    "point": 40.5
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 1709,
+      "home": "Lions",
+      "away": "Saints",
+      "fetched_at": "2026-09-12T18:15:37-05:00",
+      "odds": {
+        "id": "c1d3fcec25aaeb06ebd2244d33d338e0",
+        "sport_key": "americanfootball_nfl",
+        "sport_title": "NFL",
+        "commence_time": "2026-09-13T17:00:00Z",
+        "home_team": "Detroit Lions",
+        "away_team": "New Orleans Saints",
+        "bookmakers": [
+          {
+            "key": "draftkings",
+            "title": "DraftKings",
+            "markets": [
+              {
+                "key": "h2h",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Detroit Lions",
+                    "price": -340
+                  },
+                  {
+                    "name": "New Orleans Saints",
+                    "price": 270
+                  }
+                ]
+              },
+              {
+                "key": "spreads",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Detroit Lions",
+                    "price": -110,
+                    "point": -7
+                  },
+                  {
+                    "name": "New Orleans Saints",
+                    "price": -110,
+                    "point": 7
+                  }
+                ]
+              },
+              {
+                "key": "totals",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Over",
+                    "price": -112,
+                    "point": 49.5
+                  },
+                  {
+                    "name": "Under",
+                    "price": -108,
+                    "point": 49.5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "fanduel",
+            "title": "FanDuel",
+            "markets": [
+              {
+                "key": "h2h",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Detroit Lions",
+                    "price": -335
+                  },
+                  {
+                    "name": "New Orleans Saints",
+                    "price": 270
+                  }
+                ]
+              },
+              {
+                "key": "spreads",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Detroit Lions",
+                    "price": -122,
+                    "point": -6.5
+                  },
+                  {
+                    "name": "New Orleans Saints",
+                    "price": 100,
+                    "point": 6.5
+                  }
+                ]
+              },
+              {
+                "key": "totals",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Over",
+                    "price": -115,
+                    "point": 49.5
+                  },
+                  {
+                    "name": "Under",
+                    "price": -105,
+                    "point": 49.5
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 1717,
+      "home": "Vikings",
+      "away": "Packers",
+      "fetched_at": "2026-09-12T18:15:38-05:00",
+      "odds": {
+        "id": "cb77efed7e711d25a72c1a2a0a1af119",
+        "sport_key": "americanfootball_nfl",
+        "sport_title": "NFL",
+        "commence_time": "2026-09-13T20:25:00Z",
+        "home_team": "Minnesota Vikings",
+        "away_team": "Green Bay Packers",
+        "bookmakers": [
+          {
+            "key": "draftkings",
+            "title": "DraftKings",
+            "markets": [
+              {
+                "key": "h2h",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Green Bay Packers",
+                    "price": 110
+                  },
+                  {
+                    "name": "Minnesota Vikings",
+                    "price": -130
+                  }
+                ]
+              },
+              {
+                "key": "spreads",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Green Bay Packers",
+                    "price": -115,
+                    "point": 2.5
+                  },
+                  {
+                    "name": "Minnesota Vikings",
+                    "price": -105,
+                    "point": -2.5
+                  }
+                ]
+              },
+              {
+                "key": "totals",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Over",
+                    "price": -108,
+                    "point": 46.5
+                  },
+                  {
+                    "name": "Under",
+                    "price": -112,
+                    "point": 46.5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "fanduel",
+            "title": "FanDuel",
+            "markets": [
+              {
+                "key": "h2h",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Green Bay Packers",
+                    "price": 108
+                  },
+                  {
+                    "name": "Minnesota Vikings",
+                    "price": -126
+                  }
+                ]
+              },
+              {
+                "key": "spreads",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Green Bay Packers",
+                    "price": -110,
+                    "point": 1.5
+                  },
+                  {
+                    "name": "Minnesota Vikings",
+                    "price": -110,
+                    "point": -1.5
+                  }
+                ]
+              },
+              {
+                "key": "totals",
+                "last_update": "2026-09-12T23:15:13Z",
+                "outcomes": [
+                  {
+                    "name": "Over",
+                    "price": -108,
+                    "point": 46.5
+                  },
+                  {
+                    "name": "Under",
+                    "price": -112,
+                    "point": 46.5
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "refreshedJaguarsReport": {
+    "id": 95,
+    "status": "ready",
+    "summary": "As of September 12, 2026 at 6:15 PM CT, Cleveland at Jacksonville is a confirmed Week 1 regular-season game on Sunday, September 13 at 1:00 PM ET. Trevor Lawrence is Jacksonville's expected starter, and Cleveland officially named Deshaun Watson its Week 1 starter. The principal confirmed injury issue is Cleveland RG Teven Jenkins being out; C Parker Brailsford is questionable. Jacksonville lists RB LeQuint Allen Jr. as questionable, while WR Jakobi Meyers and OL Cole Van Lanen were limited earlier in the week without a listed game designation. Market snapshots show Jacksonville around -8.5, with the total ranging from 39.5 to 40.5. Forecasts indicate hot, mostly sunny conditions with light wind and some late rain risk; weather is unlikely to be a major scoring suppressor, though heat may affect workload and pace.",
+    "sources": [
+      {
+        "url": "https://www.nfl.com/schedules/2026/by-team/jacksonville-jaguars",
+        "title": "2026 NFL Jacksonville Jaguars Schedule",
+        "publisher": "NFL.com",
+        "published_at": null,
+        "source_type": "official",
+        "provider_citation": true
+      },
+      {
+        "url": "https://www.jaguars.com/game-day/2026/reg-week1/browns-at-jaguars/",
+        "title": "Jacksonville Jaguars Game Day: Browns at Jaguars",
+        "publisher": "Jacksonville Jaguars",
+        "published_at": null,
+        "source_type": "official",
+        "provider_citation": true
+      },
+      {
+        "url": "https://www.clevelandbrowns.com/game-day/2026/reg-week1/browns-at-jaguars/",
+        "title": "Browns vs. Jaguars Game Center",
+        "publisher": "Cleveland Browns",
+        "published_at": null,
+        "source_type": "official",
+        "provider_citation": true
+      },
+      {
+        "url": "https://www.nfl.com/news/browns-deshaun-watson-starting-qb-week-1-2026-season",
+        "title": "Browns name Deshaun Watson starting QB for Week 1 of 2026 season",
+        "publisher": "NFL.com",
+        "published_at": "2026-09-11",
+        "source_type": "official",
+        "provider_citation": true
+      },
+      {
+        "url": "https://www.clevelandbrowns.com/news/teven-jenkins-out-for-week-1-vs-jaguars-injury-report",
+        "title": "Teven Jenkins out for Week 1 vs. Jaguars",
+        "publisher": "Cleveland Browns",
+        "published_at": "2026-09-11",
+        "source_type": "official",
+        "provider_citation": true
+      },
+      {
+        "url": "https://www.jaguars.com/team/injury-report/week/reg-1",
+        "title": "Jaguars Week 1 Injury Report",
+        "publisher": "Jacksonville Jaguars",
+        "published_at": null,
+        "source_type": "official",
+        "provider_citation": true
+      },
+      {
+        "url": "https://www.nfl.com/injuries/",
+        "title": "Official Latest NFL Injury Report for Players - Week 1 of the 2026 Season",
+        "publisher": "NFL.com",
+        "published_at": null,
+        "source_type": "official",
+        "provider_citation": true
+      },
+      {
+        "url": "https://www.jaguars.com/news/jaguars-wednesday-you-want-to-start-fast",
+        "title": "HC Liam Coen Previews Week 1 vs. Browns",
+        "publisher": "Jacksonville Jaguars",
+        "published_at": "2026-09-09",
+        "source_type": "official",
+        "provider_citation": true
+      },
+      {
+        "url": "https://www.fanduel.com/research/nfl/matchups/9158/browns-jaguars",
+        "title": "Cleveland Browns vs. Jacksonville Jaguars Odds, Betting Lines, Score & Stats",
+        "publisher": "FanDuel Research",
+        "published_at": null,
+        "source_type": "odds_market",
+        "provider_citation": true
+      },
+      {
+        "url": "https://wageronweather.com/venues/weather/nfl/jacksonville",
+        "title": "EverBank Stadium Weather - Jacksonville Jaguars Game-Day Forecast",
+        "publisher": "Wager on Weather",
+        "published_at": null,
+        "source_type": "secondary",
+        "provider_citation": true
+      },
+      {
+        "url": "https://weather.football/nfl/game/2026-01-cle-at-jax",
+        "title": "Cleveland Browns at Jacksonville Jaguars Weather Forecast",
+        "publisher": "Weather.Football",
+        "published_at": null,
+        "source_type": "secondary",
+        "provider_citation": true
+      }
+    ],
+    "facts": [
+      {
+        "category": "schedule",
+        "team_side": "both",
+        "claim": "Cleveland visits Jacksonville in Week 1 of the 2026 regular season on Sunday, September 13, 2026, with a listed kickoff of 1:00 PM ET at EverBank Stadium.",
+        "certainty": "confirmed",
+        "source_urls": [
+          "https://www.nfl.com/schedules/2026/by-team/jacksonville-jaguars",
+          "https://www.clevelandbrowns.com/game-day/2026/reg-week1/browns-at-jaguars/"
+        ]
+      },
+      {
+        "category": "qb_rotation",
+        "team_side": "away",
+        "claim": "Deshaun Watson was named Cleveland's Week 1 starting quarterback over Shedeur Sanders.",
+        "certainty": "confirmed",
+        "source_urls": [
+          "https://www.nfl.com/news/browns-deshaun-watson-starting-qb-week-1-2026-season"
+        ]
+      },
+      {
+        "category": "qb_rotation",
+        "team_side": "home",
+        "claim": "Trevor Lawrence is the Jacksonville quarterback featured in the official Week 1 game-center preparation coverage; no contrary availability report was found.",
+        "certainty": "reported",
+        "source_urls": [
+          "https://www.jaguars.com/game-day/2026/reg-week1/browns-at-jaguars/"
+        ]
+      },
+      {
+        "category": "injury",
+        "team_side": "away",
+        "claim": "Cleveland guard Teven Jenkins is out for Week 1 with a back injury, and Austin Barber is expected to start at right guard.",
+        "certainty": "confirmed",
+        "source_urls": [
+          "https://www.clevelandbrowns.com/news/teven-jenkins-out-for-week-1-vs-jaguars-injury-report"
+        ]
+      },
+      {
+        "category": "injury",
+        "team_side": "away",
+        "claim": "Cleveland center Parker Brailsford is questionable with a thumb injury after limited practices Wednesday and Thursday.",
+        "certainty": "confirmed",
+        "source_urls": [
+          "https://www.clevelandbrowns.com/news/teven-jenkins-out-for-week-1-vs-jaguars-injury-report",
+          "https://www.nfl.com/injuries/"
+        ]
+      },
+      {
+        "category": "injury",
+        "team_side": "home",
+        "claim": "Jacksonville lists RB LeQuint Allen Jr. as questionable with a hip injury; WR Jakobi Meyers and OL Cole Van Lanen were limited earlier in the week without a listed game designation.",
+        "certainty": "confirmed",
+        "source_urls": [
+          "https://www.jaguars.com/team/injury-report/week/reg-1",
+          "https://www.nfl.com/injuries/"
+        ]
+      },
+      {
+        "category": "coaching",
+        "team_side": "home",
+        "claim": "Jacksonville head coach Liam Coen emphasized starting fast in the regular-season opener.",
+        "certainty": "confirmed",
+        "source_urls": [
+          "https://www.jaguars.com/news/jaguars-wednesday-you-want-to-start-fast"
+        ]
+      },
+      {
+        "category": "weather",
+        "team_side": "both",
+        "claim": "Forecasts call for hot conditions near kickoff, roughly 88–90°F, mostly sunny or clear skies, light wind, and some possibility of later rain.",
+        "certainty": "reported",
+        "source_urls": [
+          "https://wageronweather.com/venues/weather/nfl/jacksonville",
+          "https://weather.football/nfl/game/2026-01-cle-at-jax"
+        ]
+      },
+      {
+        "category": "market",
+        "team_side": "home",
+        "claim": "Web-observed prices show Jacksonville approximately -8.5 with a moneyline near -460, while the total is shown at 39.5–40.5 depending on source and timing.",
+        "certainty": "reported",
+        "source_urls": [
+          "https://www.fanduel.com/research/nfl/matchups/9158/browns-jaguars",
+          "https://wageronweather.com/venues/weather/nfl/jacksonville"
+        ]
+      },
+      {
+        "category": "market_movement",
+        "team_side": "home",
+        "claim": "FanDuel's displayed line history shows Jacksonville moving from -7.5 to -8.5 and from -430 to -460 on the moneyline.",
+        "certainty": "reported",
+        "source_urls": [
+          "https://www.fanduel.com/research/nfl/matchups/9158/browns-jaguars"
+        ]
+      }
+    ],
+    "risk_flags": [
+      "The supplied packet's kickoff_at_utc is inconsistent with the official listed kickoff: 1:00 PM ET on September 13, 2026 corresponds to 17:00 UTC, so the packet's UTC value is consistent; the local packet value of 12:00 PM CT is also consistent with 1:00 PM ET.",
+      "The official Jaguars injury page displays blank Friday practice entries and no explicit game-status field for several players; late Saturday updates could still change availability.",
+      "Parker Brailsford's questionable status could materially affect Cleveland's interior offensive-line continuity.",
+      "The web market is not a synchronized sportsbook feed; use the application's line for eligibility and pricing.",
+      "Weather sources disagree slightly on temperature and total/rain probability, but agree on heat and light wind.",
+      "No reliable source established a specific joint-practice readiness effect, so it is classified neutral.",
+      "No explicit official travel-rest disadvantage beyond Cleveland playing on the road was identified."
+    ],
+    "researched_at": "2026-09-12T23:15:44.000000Z",
+    "expires_at": "2026-09-13T05:15:44.000000Z"
+  }
+}

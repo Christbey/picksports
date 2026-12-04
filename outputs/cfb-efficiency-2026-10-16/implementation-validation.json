@@ -1,0 +1,110 @@
+{
+  "deployed_commit": "0ed81f96b5fb6ae8f88b7cfefc6dbb7d2274cc82",
+  "deployment_id": "depl-a300f9e5-81f6-428e-80b0-b5acea0ded1d",
+  "php_suite": {
+    "passed": 491,
+    "assertions": 3434
+  },
+  "offline_model_suite": {
+    "passed": 15
+  },
+  "features": {
+    "opponent_aware_possession_pace": true,
+    "learned_venue_effects": true,
+    "frozen_context_features_with_minimum_support": true,
+    "market_dependent_rules_excluded": true,
+    "postgame_efficiency_expectancy": true,
+    "preserved_pretest_evaluation_artifact": true,
+    "accepted_reconciled_epa_training": true,
+    "possession_boundary_reference_bug_fixed": true
+  },
+  "forecast_promotion": false,
+  "price_selection_changes": false,
+  "deployment_status": "deployment.succeeded",
+  "production_epa_backfill": {
+    "games": 1249,
+    "by_season": {
+      "2026": 711,
+      "2025": 538
+    },
+    "observations": {
+      "2026": 92391,
+      "2025": 70480
+    },
+    "non_null_epa": {
+      "2026": 91605,
+      "2025": 0
+    },
+    "sha256": "5cddfdbfd86d06771756b8fba54aa9643613dcc2b39060dc08dd56347f1977f2",
+    "held_2026_game_ids": []
+  },
+  "postgame_research_report": {
+    "evaluated_games": 39,
+    "excluded_games": 1210,
+    "calibrated": false
+  },
+  "frontend_build": "passed",
+  "typecheck_after_route_generation": "passed",
+  "artifact": {
+    "artifact_id": "01a14a24-f244-70ab-81d0-cbc2f14d23f7",
+    "sha256": "e67bf8dc1fda10c14997b3e73d4a3ec1e11df4ca17a5be10ccbf5efeafe25c90",
+    "status": "challenger",
+    "feature_policy": "cfb-efficiency-context-v2",
+    "feature_coverage": {
+      "drive": 31294,
+      "pace": 2498,
+      "pass": 79435,
+      "pass_epa": 44998,
+      "pass_explosive": 79435,
+      "pass_success": 79435,
+      "postgame_performance": 29871,
+      "rush": 82749,
+      "rush_epa": 46392,
+      "rush_explosive": 82749,
+      "rush_success": 82749,
+      "sacks": 79435
+    }
+  },
+  "selected_fpi_weight": 1.0,
+  "selected_efficiency_weight": 0.0,
+  "pure_efficiency_preview_persisted_as_forecast": false,
+  "release": {
+    "release_id": 24,
+    "version": "1.10.1",
+    "status": "approved",
+    "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+    "artifact_id": "01a14a24-f244-70ab-81d0-cbc2f14d23f7",
+    "normalizer_version": "5",
+    "retired_release_ids": [
+      23
+    ],
+    "effective_at": "2026-10-17T09:06:57-05:00"
+  },
+  "pure_fpi_simulation_reuse": "verified against the original seeded simulation to 1e-8; avoids unused and duplicate draws",
+  "slate_refresh": {
+    "captured_at": "2026-10-17T09:09:37-05:00",
+    "games": 52,
+    "published": 52,
+    "shadow_states": {
+      "ready": 46,
+      "unavailable": 6
+    },
+    "shadow_reasons": {
+      "Missing original FPI benchmark evidence": 3,
+      "incomplete_historical_play_evidence": 3
+    },
+    "promoted_count": 0
+  },
+  "final_production_snapshot_verified": true,
+  "view_cache_refresh": {
+    "completed_at": "2026-10-17T09:13:57-05:00",
+    "segments": [
+      "dashboard",
+      "live_scoreboard",
+      "predictions_index",
+      "predictions_by_game",
+      "predictions_available_dates",
+      "predictions_available_seasons"
+    ]
+  }
+}

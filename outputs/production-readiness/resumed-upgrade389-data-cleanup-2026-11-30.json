@@ -1,0 +1,25 @@
+{
+  "status": "OWNED_TERMINAL_SYNTHETIC_UPGRADE_DATADIRS_REMOVED_AFTER_EVIDENCE_RETENTION",
+  "records": [
+    {
+      "owner": "/private/tmp/psu-vmldmozn/upgrade-attempt1",
+      "receipt_sha256": "27f818febaec15cea3851ce835fe9f9dd01656d79bbaa742acfde2c488b877a7",
+      "actual_ESRCH": true
+    },
+    {
+      "owner": "/private/tmp/psu-vmldmozn/upgrade-attempt2",
+      "receipt_sha256": "e98d6dc60a55043e27fdb474d9c755f3d7df324db3dca5cf1a808ab7961733bf",
+      "actual_ESRCH": true
+    },
+    {
+      "owner": "/private/tmp/psu-vmldmozn/physical-inspect-attempt1",
+      "receipt_sha256": "49dfc4fc034f73b4d587b9cf735390229b2df5e633cc006a46b99543927577ef",
+      "actual_ESRCH": true
+    }
+  ],
+  "removed": [
+    "/private/tmp/psu-vmldmozn/upgrade-attempt1/data",
+    "/private/tmp/psu-vmldmozn/upgrade-attempt2/data"
+  ],
+  "limits": "Raw physical database files were ephemeral synthetic fixtures, excluded from archives; source, logical rows/schema and terminal failures retained."
+}

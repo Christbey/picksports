@@ -1,0 +1,17 @@
+{
+  "status": "archived_scoped_proof_no_release_certificate",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/nfl-basic-sos-private-proof-20261128-final.tar.gz",
+  "sha256": "de87060f595e406ccc90ba8aa650b1ea4a82986c97ccc9a4b7a6d2a04e12ae89",
+  "bytes": 118087,
+  "payloads": 48,
+  "members": 49,
+  "full_stream_readback": true,
+  "mode": "0600",
+  "historical_prefix": 104,
+  "current_index_count": 106,
+  "current_index_sha256": "97895966e7e0114b9fd1cd3e4e360839dd441ea747617f8385b65176426193c8",
+  "scope": "SOS SQLite9before4fail5positive51\u21929/63+36/185/Pint2; exact2adoption104. No native/Full12/whole-source transfer.",
+  "source_index_environment_barriers": true,
+  "no_extraction_or_runtime_index_pointer_mutation": true,
+  "completed_at_utc": "2026-11-28T06:00:41.912790+00:00"
+}

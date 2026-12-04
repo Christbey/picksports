@@ -1,0 +1,16 @@
+{
+  "recorded_at_utc": "2026-11-26T02:39:47.802576+00:00",
+  "production_deployed": false,
+  "runs": {
+    "sqlite": {
+      "local_log": "/tmp/picksports-native-push-after.log",
+      "sha256": "913bd307f075ef524cfb8abab667931e2ff132c372d149370c678d24788b1873",
+      "summary": "13 passed / 97 assertions"
+    },
+    "mysql_before_final_connection_guard": {
+      "local_log": "/tmp/picksports-native-push-mysql.log",
+      "sha256": "97efadd3cbc0e0c35564c78d9d9ca01f10b77e42f1dec6fd477ef05efafd5c24",
+      "summary": "14 passed / 103 assertions, two independent snapshot cases"
+    }
+  }
+}

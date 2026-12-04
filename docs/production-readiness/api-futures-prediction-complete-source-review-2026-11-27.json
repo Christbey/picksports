@@ -1,0 +1,81 @@
+{
+  "utc": "2026-11-27T21:07:55.751678+00:00",
+  "files": [
+    {
+      "path": "app/Http/Controllers/Api/V2/SportFuturesOddController.php",
+      "sha256": "404cbe6245c9e737ef7a67719edf7d9ae46977b16153d1590ff71656d97e9bac",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "lines": 87,
+      "scope": "Full source read on frozen8; no new execution outcome transfer"
+    },
+    {
+      "path": "app/Http/Requests/Api/V2/SportFuturesOddIndexRequest.php",
+      "sha256": "d8738a5e8ad90c084e735425ebf5004e9dbf626be9781b72dd5bfde5c3fca046",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "lines": 67,
+      "scope": "Full source read on frozen8; no new execution outcome transfer"
+    },
+    {
+      "path": "app/Services/Api/V2/SportFuturesOddQuery.php",
+      "sha256": "12d810b6b5424d9d4fd3c747f7e9613a91b18e7a3c9ce850abb43426830e1c38",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "lines": 79,
+      "scope": "Full source read on frozen8; no new execution outcome transfer"
+    },
+    {
+      "path": "tests/Feature/Api/V2/SportFuturesOddEndpointContractTest.php",
+      "sha256": "67117b794fa0b89218979958ccf0824d3794f6a3df4802052c2fb853283cc29d",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "lines": 194,
+      "scope": "Full source read on frozen8; no new execution outcome transfer"
+    },
+    {
+      "path": "app/Services/Api/V2/SportPredictionReader.php",
+      "sha256": "dd14ea05dccdfcfdc28f3658402f8db5cceda23b33cb916dd87db5f4adabaf2d",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "lines": 133,
+      "scope": "Full source read on frozen8; no new execution outcome transfer"
+    },
+    {
+      "path": "app/Services/Api/V2/SportPredictionQuery.php",
+      "sha256": "bffe8611820c149267cef590072ba084484aeffcc3f73190a9f538517e68bf71",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "lines": 282,
+      "scope": "Full source read on frozen8; no new execution outcome transfer"
+    },
+    {
+      "path": "app/Services/Api/V2/CanonicalSportPredictionQuery.php",
+      "sha256": "39dfd1315f936352de990c0ff1c9b7bb8e40e72c8dfe43a768afb4db95de9fe7",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "lines": 223,
+      "scope": "Full source read on frozen8; no new execution outcome transfer"
+    }
+  ],
+  "lines": 1065,
+  "scope": "Full reads of7 exact frozen8 files; SportGameQuery partial reference only, not full credit. Existing coverage may overlap; no unique-first-review claim.",
+  "findings": [
+    "Futures team route is cast after request query-only validation; truthy query ID predicate can omit zero. Backend assigned actual HTTP reproduction and positive controls before a defect/fix claim.",
+    "Legacy findForGame cast/truthy predicate is a separate selector risk; canonical branch resolves Game and uses explicit game_id predicate. Do not extrapolate one fix to every sport/mode.",
+    "Canonical source checks published pregame, succeeded run, verified snapshot and approved/retired release, plus sport-specific evidence boundaries; source review does not establish predictive calibration or complete PIT independence.",
+    "Canonical paginate sorts IDs then hydrates selected page; available date/season retrieval still aggregates all matching rows and requires capacity validation.",
+    "Reader composes canonical-vs-legacy resources and preloads injury/live/board context; delegated hydration/access math reviewed separately."
+  ],
+  "limitations": [
+    "No tests, external requests, data writes or production access in this read.",
+    "Futures route repair and legacy selector investigation remain separate candidates outside frozen8."
+  ]
+}

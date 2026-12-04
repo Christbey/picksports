@@ -1,0 +1,8 @@
+{
+  "path": ".github/workflows/tests.yml",
+  "before_sha256": "1c04f6f0edf4ecc9fe29812454dae062fc3f62794225d01b6570be3976ed0c12",
+  "after_sha256": "24759f7e91df47d8cdd054c3e1c803f4fe852bed668db17d83be196713ac231d",
+  "scope": "Disposable CI MySQL container only; no production or application permission mutation; workflow not executed locally",
+  "yaml_parse_passed": true,
+  "native_test_discovery": "Existing directory tests/Integration/MySql in phpunit.mysql.xml"
+}

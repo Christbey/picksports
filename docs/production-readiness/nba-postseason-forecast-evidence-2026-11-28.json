@@ -1,0 +1,54 @@
+{
+  "status": "PORTABLE_QUALIFIED_PENDING_INDEPENDENT_PEER_NO_ADOPTION",
+  "finding_id": "NBA-FINALS-OBSERVATION-PHASE-01",
+  "original_before4": {
+    "failures": 1,
+    "positives": 3,
+    "assertions": 18
+  },
+  "policy_before7": {
+    "failures": 4,
+    "positives": 3,
+    "assertions": 27
+  },
+  "after7": {
+    "passed": 7,
+    "assertions": 35
+  },
+  "final": {
+    "passed": 10,
+    "assertions": 46,
+    "memory": "256M",
+    "Pint_paths": 3,
+    "Pint_exit": 0
+  },
+  "policy": "Two-team certainty shortcut requires stored configured postseason. No month/round heuristic or numeric formula change.",
+  "owning_test_migration": {
+    "old_title": "detects an active NBA finals matchup even when season type is not marked postseason",
+    "new_title": "retains the ordinary NBA forecast pool when games are not marked postseason",
+    "change": "Original sameJune regular-phase inputs now expect all3ordinarypool teams. Oldtestpreimage and original4legacypositive proof immutable. Explicit contract migration, not reclassification.",
+    "identity": "One owning JUnit display title changes; future opaque catalog removal/addition must be explicitly mapped from actual discovery, no reverseTestDox claim."
+  },
+  "positive_conservation": {
+    "postseason-June": {
+      "returned_ids_exact": true,
+      "all_persisted_forecast_fields_exact": true
+    },
+    "postseason-November": {
+      "returned_ids_exact": true,
+      "all_persisted_forecast_fields_exact": true
+    }
+  },
+  "ordinary_absent_limit": {
+    "initial_comparison": "Attempted all3positives including absent ordinary pool; refused before final receipt on absent division_win_probability .33\u2192.358 and .67\u2192.642.",
+    "scope": "Existing ordinary simulation uses randomNormal; exact numeric conservation only asserted for requested two postseason positives. No rerun or output rewrite."
+  },
+  "source": "Only one configured postseason where predicate added; private Game helper uses same configured numeric/string value.",
+  "limits": [
+    "SQLite only, no native/production/calibration/approval guarantee.",
+    "Stored postseason necessary, not an independent Finals-round classifier.",
+    "No concurrency/allocation/currentobservation certificate.",
+    "Full12 excludes later repair; unrelated acceptedSOS patch present in ownedtestCOW, NBA beforeaction exactoriginal.",
+    "Initial Pintfailure kept, formatting followed by exactfinal10replay/Pint3."
+  ]
+}

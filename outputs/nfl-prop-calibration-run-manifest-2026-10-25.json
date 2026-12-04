@@ -1,0 +1,11 @@
+{
+  "files": {
+    "outputs/nfl-prop-calibration-retrospective-2026-10-25.json": "e177c4c3462f8ce82b20d88a9e8b7ca5877e09a568af533f542d4957d012b53b",
+    "outputs/nfl-prop-prospective-capture-corrected-2026-10-25.json": "6fa36106a974ae5e3232f998c1dab8fd7000c9defe28f27b9981f43bd52f5a9f"
+  },
+  "automatic_promotion": false,
+  "follow_up_automation": "monitor-nfl-prop-calibration",
+  "application_schedule_deployed": true,
+  "deployed_commit": "ab72c6c4a5ad538b99bcad0a59d7e526126ef7d7",
+  "release_receipt": "outputs/nfl-position-epa-production-release-2026-10-25.json"
+}

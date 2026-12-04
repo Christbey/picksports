@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-03T22:53:37.916249+00:00",
+  "status": "CONTROLLED_ANALYSIS_COMPLETED_FULL_ENRICHED_MODEL_BENCHMARK_PENDING",
+  "request": "Compare models using the same available inputs and assess direct injury/weather coverage before deciding superiority.",
+  "feature_contract_audit": {
+    "observed_at_utc": "2026-12-03T22:45:13+00:00",
+    "artifact_id": "f5be9e60-8470-42bc-a9fa-d86c63a516b6",
+    "dataset_sha256": "6848b09d7fe01c006f666554907061f393b352fe7cb019e4343ee4086235285f",
+    "declared_feature_count": 84,
+    "declared_weather_injury_or_position_grade_features": [
+      "feature_player_position_grades__home__summary__coverage_rate",
+      "feature_player_position_grades__away__summary__coverage_rate",
+      "feature_player_position_grades__home__summary__grade_confidence",
+      "feature_player_position_grades__away__summary__grade_confidence",
+      "feature_player_position_grades__home__summary__expected_grade_delta",
+      "feature_player_position_grades__away__summary__expected_grade_delta"
+    ],
+    "training_rows": 2382,
+    "raw_training_weather_and_injury_columns": [
+      {
+        "name": "feature_actual_weather__applied",
+        "declared_in_model_schema": false,
+        "nonnull": 2382,
+        "nonzero": 0,
+        "values": [
+          "0"
+        ]
+      },
+      {
+        "name": "feature_actual_weather__enabled",
+        "declared_in_model_schema": false,
+        "nonnull": 2382,
+        "nonzero": 0,
+        "values": [
+          "0"
+        ]
+      },
+      {
+        "name": "feature_depth_chart_injuries__applied",
+        "declared_in_model_schema": false,
+        "nonnull": 2382,
+        "nonzero": 0,
+        "values": [
+          "0"
+        ]
+      },
+      {
+        "name": "feature_depth_chart_injuries__enabled",
+        "declared_in_model_schema": false,
+        "nonnull": 2382,
+        "nonzero": 0,
+        "values": [
+          "0"
+        ]
+      }
+    ],
+    "frozen_challenger_profile_outputs": {
+      "predicted_total": 46.6,
+      "win_probability": 0.556,
+      "confidence_score": 55.63,
+      "predicted_spread": 1.6
+    },
+    "frozen_direct_weather_injury_or_position_grade_values": {
+      "actual_weather__applied": 0,
+      "actual_weather__enabled": 0,
+      "depth_chart_injuries__applied": 0,
+      "depth_chart_injuries__enabled": 0,
+      "player_position_grades__applied": 1,
+      "player_position_grades__enabled": 1,
+      "player_position_grades__edges__db": 0.6,
+      "player_position_grades__edges__lb": 0.4,
+      "player_position_grades__edges__ol": -1,
+      "player_position_grades__edges__qb": -13,
+      "player_position_grades__edges__rb": -6.2,
+      "player_position_grades__edges__st": 10.7,
+      "player_position_grades__away__season": 2026,
+      "player_position_grades__edges__wr_te": -5.1,
+      "player_position_grades__home__season": 2026,
+      "player_position_grades__edges__dl_edge": -2.5,
+      "player_position_grades__edges__overall": -4.1,
+      "player_position_grades__min_coverage_rate": 0.25,
+      "player_position_grades__away__groups__db__grade": 65.7,
+      "player_position_grades__away__groups__lb__grade": 65.8,
+      "player_position_grades__away__groups__ol__grade": 78.3,
+      "player_position_grades__away__groups__qb__grade": 85.2,
+      "player_position_grades__away__groups__rb__grade": 81.6,
+      "player_position_grades__away__groups__st__grade": 56.7,
+      "player_position_grades__home__groups__db__grade": 66.3,
+      "player_position_grades__home__groups__lb__grade": 66.2,
+      "player_position_grades__home__groups__ol__grade": 77.3,
+      "player_position_grades__home__groups__qb__grade": 72.2,
+      "player_position_grades__home__groups__rb__grade": 75.4,
+      "player_position_grades__home__groups__st__grade": 67.4,
+      "player_position_grades__away__groups__db__players": 11,
+      "player_position_grades__away__groups__lb__players": 5,
+      "player_position_grades__away__groups__ol__players": 16,
+      "player_position_grades__away__groups__qb__players": 3,
+      "player_position_grades__away__groups__rb__players": 5,
+      "player_position_grades__away__groups__st__players": 13,
+      "player_position_grades__home__groups__db__players": 11,
+      "player_position_grades__home__groups__lb__players": 12,
+      "player_position_grades__home__groups__ol__players": 14,
+      "player_position_grades__home__groups__qb__players": 4,
+      "player_position_grades__home__groups__rb__players": 4,
+      "player_position_grades__home__groups__st__players": 14,
+      "player_position_grades__away__groups__wr_te__grade": 70.2,
+      "player_position_grades__away__summary__if_in_grade": 74,
+      "player_position_grades__home__groups__wr_te__grade": 65.1,
+      "player_position_grades__home__summary__if_in_grade": 69.9,
+      "player_position_grades__away__summary__if_out_grade": 70.1,
+      "player_position_grades__home__summary__if_out_grade": 67.6,
+      "player_position_grades__away__groups__dl_edge__grade": 66.8,
+      "player_position_grades__away__groups__wr_te__players": 14,
+      "player_position_grades__away__summary__coverage_rate": 0.474,
+      "player_position_grades__away__summary__depth_entries": 78,
+      "player_position_grades__away__summary__overall_grade": 74,
+      "player_position_grades__home__groups__dl_edge__grade": 64.3,
+      "player_position_grades__home__groups__wr_te__players": 14,
+      "player_position_grades__home__summary__coverage_rate": 0.5,
+      "player_position_grades__home__summary__depth_entries": 80,
+      "player_position_grades__home__summary__overall_grade": 69.9,
+      "player_position_grades__away__summary__expected_grade": 70.3,
+      "player_position_grades__away__summary__graded_players": 37,
+      "player_position_grades__home__summary__expected_grade": 67.6,
+      "player_position_grades__home__summary__graded_players": 40,
+      "player_position_grades__away__groups__dl_edge__players": 11,
+      "player_position_grades__home__groups__dl_edge__players": 7,
+      "player_position_grades__away__availability__if_in_grade": 74,
+      "player_position_grades__away__groups__db__coverage_rate": 1,
+      "player_position_grades__away__groups__lb__coverage_rate": 1,
+      "player_position_grades__away__groups__ol__coverage_rate": 1,
+      "player_position_grades__away__groups__qb__coverage_rate": 0.333,
+      "player_position_grades__away__groups__rb__coverage_rate": 0.4,
+      "player_position_grades__away__groups__st__coverage_rate": 0.077,
+      "player_position_grades__away__summary__grade_confidence": 0.944,
+      "player_position_grades__home__availability__if_in_grade": 69.9,
+      "player_position_grades__home__groups__db__coverage_rate": 0.909,
+      "player_position_grades__home__groups__lb__coverage_rate": 0.833,
+      "player_position_grades__home__groups__ol__coverage_rate": 1,
+      "player_position_grades__home__groups__qb__coverage_rate": 0.25,
+      "player_position_grades__home__groups__rb__coverage_rate": 0.75,
+      "player_position_grades__home__groups__st__coverage_rate": 0.071,
+      "player_position_grades__home__summary__grade_confidence": 0.85,
+      "player_position_grades__away__availability__if_out_grade": 70.1,
+      "player_position_grades__away__groups__db__graded_players": 11,
+      "player_position_grades__away__groups__lb__graded_players": 5,
+      "player_position_grades__away__groups__ol__graded_players": 0,
+      "player_position_grades__away__groups__qb__graded_players": 1,
+      "player_position_grades__away__groups__rb__graded_players": 2,
+      "player_position_grades__away__groups__st__graded_players": 1,
+      "player_position_grades__home__availability__if_out_grade": 67.6,
+      "player_position_grades__home__groups__db__graded_players": 10,
+      "player_position_grades__home__groups__lb__graded_players": 10,
+      "player_position_grades__home__groups__ol__graded_players": 0,
+      "player_position_grades__home__groups__qb__graded_players": 1,
+      "player_position_grades__home__groups__rb__graded_players": 3,
+      "player_position_grades__home__groups__st__graded_players": 1,
+      "player_position_grades__away__availability__expected_grade": 70.3,
+      "player_position_grades__away__groups__wr_te__coverage_rate": 0.571,
+      "player_position_grades__home__availability__expected_grade": 67.6,
+      "player_position_grades__home__groups__wr_te__coverage_rate": 0.571,
+      "player_position_grades__away__groups__wr_te__graded_players": 8,
+      "player_position_grades__away__summary__expected_grade_delta": -3.74,
+      "player_position_grades__home__groups__wr_te__graded_players": 8,
+      "player_position_grades__home__summary__expected_grade_delta": -2.33,
+      "player_position_grades__away__groups__dl_edge__coverage_rate": 0.818,
+      "player_position_grades__home__groups__dl_edge__coverage_rate": 1,
+      "player_position_grades__away__groups__dl_edge__graded_players": 9,
+      "player_position_grades__home__groups__dl_edge__graded_players": 7,
+      "player_position_grades__away__availability__expected_grade_delta": -3.74,
+      "player_position_grades__home__availability__expected_grade_delta": -2.33
+    },
+    "frozen_qb_availability_exclusions": {
+      "home": [
+        {
+          "source": "injury_snapshot",
+          "status": "Injured Reserve",
+          "player_id": 465,
+          "player_name": "Matthew Caldwell",
+          "published_at": "2026-08-29T17:20:00-05:00",
+          "snapshot_uuid": "4739556c-9705-4b7e-8eef-73f38e8a95d9"
+        }
+      ],
+      "away": []
+    },
+    "current_stored_weather": {
+      "row_id": 4817,
+      "observed_at_utc": "2026-12-04T01:00:00+00:00",
+      "updated_at_utc": "2026-12-03T20:05:11+00:00",
+      "is_indoor": false,
+      "roof_status": "covered_open_air",
+      "temperature_f": "61.90",
+      "wind_speed_mph": "5.10",
+      "precipitation_inches": "0.157"
+    },
+    "weather_application_policy": "Weather adjustment refuses missing/stale rows, unconfirmed retractable roof or covered-open-air uncalibrated status; indoor produces no outdoor-weather adjustment.",
+    "inference_training_or_forecast_publication_triggered": false,
+    "provider_calls": false,
+    "database_writes": false
+  },
+  "controlled_current_preview": {
+    "status": "COMPLETED_CONTROLLED_NONPERSISTING_PROFILE_COMPARISON_NOT_A_PERFORMANCE_VERDICT",
+    "observed_at_utc": "2026-12-03T22:51:19+00:00",
+    "shared_as_of_utc": "2026-12-03T22:51:06+00:00",
+    "source": {
+      "game_id": 1885,
+      "home_team": "Rams",
+      "away_team": "Chiefs",
+      "kickoff_utc": "2026-12-04T01:15:00+00:00",
+      "game_raw_hash": "7a4c4129f9e0bcad2664f08ecedae0167231812e8bb0dc56e61d713386b69318",
+      "weather_row_id": 4817,
+      "weather_raw_hash": "fa8036d4eb424b8be57f0ea770c25ac732f0d3922992336ebd49d496d0e83abe"
+    },
+    "database_capture": "One REPEATABLE READ, READ ONLY transaction; common as-of clock; SQL writes prohibited during capture. Session defaults restored.",
+    "approved_configured_preview": {
+      "outputs": {
+        "predicted_spread": 0,
+        "predicted_total": 44.2,
+        "win_probability": 0.499,
+        "confidence_score": 50.08
+      },
+      "model_version": "nfl-historical-elo-v2-career-regular-v2-ats-v3-season-adaptive-v1-integrity-v5",
+      "weather": {
+        "enabled": true,
+        "applied": false,
+        "reason": "covered_open_air_weather_uncalibrated"
+      },
+      "direct_injuries": {
+        "enabled": true,
+        "applied": true,
+        "spread_adjustment": 0.32,
+        "total_adjustment": -3
+      },
+      "QB_availability_filters_retained": true,
+      "position_grades_retained": true
+    },
+    "approved_only_direct_injury_weather_off_preview": {
+      "outputs": {
+        "predicted_spread": -0.2,
+        "predicted_total": 46,
+        "win_probability": 0.493,
+        "confidence_score": 50.67
+      },
+      "model_version": "nfl-historical-elo-v2-career-regular-v2-ats-v3-season-adaptive-v1-integrity-v5",
+      "weather": {
+        "enabled": false,
+        "applied": false,
+        "reason": "feature_disabled"
+      },
+      "direct_injuries": {
+        "enabled": false,
+        "applied": false,
+        "reason": "feature_disabled"
+      },
+      "QB_availability_filters_retained": true,
+      "position_grades_retained": true
+    },
+    "direct_module_effect_full_minus_off": {
+      "home_win_probability": 0.006000000000000005,
+      "home_margin": 0.2,
+      "total": -1.7999999999999972
+    },
+    "shared_core_statistical_preview": {
+      "outputs": {
+        "predicted_spread": 1.6,
+        "predicted_total": 46.6,
+        "win_probability": 0.556,
+        "confidence_score": 55.63
+      },
+      "model_version": "nfl-historical-elo-v2-career-regular-v2-ats-v3-season-adaptive-v1-integrity-v5-full-historical",
+      "weather": {
+        "enabled": false,
+        "applied": false,
+        "reason": "feature_disabled"
+      },
+      "direct_injuries": {
+        "enabled": false,
+        "applied": false,
+        "reason": "feature_disabled"
+      },
+      "QB_availability_filters_retained": true,
+      "position_grades_retained": true
+    },
+    "shared_core_input_sha256": "2db20a12cb248f9ce4fdb3799e36c2609bf5ac1ec8c7fd42c946bf3b0877c97d",
+    "new_model_on_same_shared_core_frame": {
+      "home_win_probability": 0.656049,
+      "expected_home_margin": 2.7138,
+      "expected_total": 46.6,
+      "home_cover_probability": null,
+      "over_probability": null,
+      "uncertainty": 0.82751,
+      "model_run_id": "3b182e16-0111-41b5-ad1f-169e4fb9c1ca",
+      "artifact_id": "f5be9e60-8470-42bc-a9fa-d86c63a516b6",
+      "dataset_hash": "6848b09d7fe01c006f666554907061f393b352fe7cb019e4343ee4086235285f",
+      "feature_hash": "aca2e9e41dd45b77d6a95396909a183d3fa8fe9b2ed96b6136136ec9fea7a69d"
+    },
+    "original_profile_and_SQL_session_defaults_restored": true,
+    "protected_release_candidate_and_evidence_state_unchanged": true,
+    "published_forecasts_written": false,
+    "provider_calls": false,
+    "training_performed": false,
+    "live_evidence_credit": false,
+    "full_weather_injury_aware_new_model_comparison": "Not performed: existing candidate has no dedicated weather/general-injury schema features and was trained with both direct modules disabled. Enriched comparison requires a separately trained candidate.",
+    "elapsed_seconds": 13.22069787979126,
+    "owned_capacity_released": true
+  },
+  "interpretation": {
+    "no_performance_winner_declared": true,
+    "direct_injury_weather_effect_on_current_approved_probability_percentage_points": 0.6000000000000005,
+    "direct_injury_weather_effect_on_current_approved_home_margin": 0.2,
+    "direct_weather_not_applied_reason": "covered_open_air_weather_uncalibrated",
+    "direct_injury_adjustment_favors": "Rams",
+    "current_approved_direct_weather_injury_off_probability": 0.493,
+    "same_core_statistical_probability": 0.556,
+    "same_core_ML_probability": 0.656049,
+    "key_limit": "First and last rows still use different profiles. Only the shared-core pair is an algorithm comparison on its common source frame. Neither a single-game forecast nor the previous stale-input diagnostic proves which model performs better."
+  },
+  "required_next_comparison": {
+    "status": "MATCHED_INFORMATION_BENCHMARK_REQUIRED_BEFORE_SUPERIORITY_CLAIM",
+    "existing_candidate": "Keep immutable artifact f5be9e60-8470-42bc-a9fa-d86c63a516b6, original training/evaluation, private evidence and approved baseline unchanged.",
+    "current_valid_partial_comparison": "Baseline profile outputs and ML use the same freshly captured full-historical core feature frame. It omits direct weather/general-injury adjustments but retains QB availability and position-grade information. This single-game preview is not a performance verdict.",
+    "full_comparison_not_yet_available": "Current84-feature schema has no dedicated weather/general-injury columns; its2382 training rows have both direct modules disabled. Turning them on only at prediction time would change the input regime without training the candidate for that regime.",
+    "paired_benchmark_requirements": [
+      "Use one immutable source snapshot/as-of per game: same team/QB availability, injury source observations, weather forecast issue/availability time, valid game time/roof status, metrics and stored quotes. Do not substitute current data into historical snapshots.",
+      "Keep the approved method as the full configured control. Train a separate candidate with aligned full-profile source semantics, using the actual approved forecast as its baseline feature/comparator rather than a different historical profile. Declare any dedicated injury/weather features, missingness and source/provenance contract.",
+      "Predeclare the same market-information policy and forecast cutoff for both methods. Evaluate both on exactly the same eligible games and timestamps.",
+      "Run paired injury/weather ablations so both methods have the same available information within each arm. Retain and disclose indirect injury effects through QB availability/position grades unless explicitly removing those too.",
+      "Use chronological train/calibration/test splits; exclude target-game outcomes from training. Report source coverage per window; do not claim benefit for injury/weather features that were absent or constant in the evaluation data.",
+      "Compare paired winner Brier/log loss and accuracy, scoring-margin MAE, subgroup/sample counts and settled private forecasts. Preserve original offline/live thresholds and require explicit approval before any customer activation.",
+      "If historical pregame injury/weather availability cannot be demonstrated, exclude those historical rows or record honest missingness and collect prospectively; do not fabricate historical availability."
+    ],
+    "implementation_or_training_performed": false,
+    "collection_policy_changed": false,
+    "activation_policy_changed": false
+  },
+  "evidence": {
+    "matched-input-feature-audit-20261203.json": {
+      "cloud_command_id": "comm-a3604050-c3a6-4f74-a5a9-bb512c464509",
+      "record_sha256": "97f561795f280ca9998b996b15113c0ffee8363997ed3578bbc6d3dd60472126",
+      "private_record": "/private/tmp/picksports-mini-goal/matched-input-feature-audit-20261203.json"
+    },
+    "matched-input-preview-20261203.json": {
+      "cloud_command_id": "comm-a360426b-fb60-44e1-a16e-7f22c8953822",
+      "record_sha256": "8da2f6674d1356632cb7929a091ac72fe83032d79aa6ab0ed809fe0377d90274",
+      "private_record": "/private/tmp/picksports-mini-goal/matched-input-preview-20261203.json"
+    }
+  },
+  "safeguards": {
+    "published_forecasts_written": false,
+    "model_approval_changed": false,
+    "private_original_evidence_changed": false,
+    "training_performed": false,
+    "provider_refreshes": false,
+    "live_evidence_credit": false,
+    "temporary_configuration_restored": true,
+    "SQL_capture_read_only": true,
+    "owned_capacity_released": true
+  }
+}

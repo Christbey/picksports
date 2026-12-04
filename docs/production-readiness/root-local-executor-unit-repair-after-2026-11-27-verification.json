@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "seconds": 0.66,
+  "source_hashes": {
+    "app/Services/ML/LocalTrainingExecutor.php": "74f94b71e9c44e48ed5ec5a22858d1994f2a0b7d9ae108b721f169d96ae1d3bb",
+    "app/Support/BoundedTrainingSourceInventory.php": "d576c1105cf05ff94f9f2a1704826494c3afb3c37ba95c7b566d81fd5b0c0205",
+    "app/Support/Json/JsonAllocationBudget.php": "d5235888dcb5682e9d1edfe45b5ce1b8adb4b11d95071ff01ec8ea593ca1ce5c",
+    "app/Support/Processes/InferenceProcessEnvironment.php": "8c16f930055008129f10a291cc5937511dd60e6cc4d3231b95f10890e041c513",
+    "tests/Unit/ML/LocalTrainingExecutorTest.php": "d6710434b467786e758f9ed8f938b42e46a95b5ac5a08238c658ed01ae982365"
+  },
+  "source_unchanged": true,
+  "scope": "Updated existing process fake expectations plus actual tiny PHP output child; no model/Python execution, database, or provider",
+  "memory_limit": "128M"
+}

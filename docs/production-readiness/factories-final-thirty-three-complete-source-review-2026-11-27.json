@@ -1,0 +1,315 @@
+{
+  "schema": "complete-source-review-v1",
+  "observed_at_utc": "2026-11-27T23:26:18.119507+00:00",
+  "files": 33,
+  "lines": 1091,
+  "rows": [
+    {
+      "path": "database/factories/NflPlayerFactory.php",
+      "sha256": "75afb3796e50f314a0584dab1faa8654be6c4470b27fc04952d57f4d5cf22fb4",
+      "lines": 38,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/NflPlayerStatFactory.php",
+      "sha256": "170842db6cf8e555947a46c86a23df96d69485ccdde92341692588fb58704a0d",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/NflPredictionFactory.php",
+      "sha256": "1577dccbb337cf2497f5c6201e2e18a3f0d7e76e414f7b5dc19738badec10a77",
+      "lines": 26,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/NflTeamStatFactory.php",
+      "sha256": "03d23aefb0e5cca998df664bb9deae61db0f2ed3a113d27c529579f0a9b56b4c",
+      "lines": 60,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/NotificationTemplateFactory.php",
+      "sha256": "56e276bac6d95e899a27b0dfe4b6be18d282933cb7980ad8e542d933595e95ed",
+      "lines": 32,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/PredictionMarketFactory.php",
+      "sha256": "5336ca1bae72b6c1f550c0232721efc7ae0bcf548480f81330c7a7755ef8a68d",
+      "lines": 26,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/ProviderImportManifestFactory.php",
+      "sha256": "402ef6dd40cc6f728a7649d993ec8d58592f970e3ef3298e8c4ba10fa1f7a577",
+      "lines": 31,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/ProviderSourceFileFactory.php",
+      "sha256": "56d08334ef2319213227b83ce15125fe5b52a363430e2f15fe39f0c90df085d7",
+      "lines": 33,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/SportEventFactory.php",
+      "sha256": "8caffce37ca25930622d020569126ab23fb2a80191fea0e164ceae2c77cb4738",
+      "lines": 35,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/SportEventProviderMappingFactory.php",
+      "sha256": "22f19a7c96a986fda539613e1492a1f2d8f5edf6730609c826707b223f1091d8",
+      "lines": 30,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/SportEventResultFactory.php",
+      "sha256": "c3db091b0f4a5f3055a30d4768515bf29dad1c2d699594025fe192a0132b5f66",
+      "lines": 32,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/SubscriptionTierFactory.php",
+      "sha256": "2c6158b38fd876d46a925532e4556d2f913a8bed74c57aa7535dc3b6a7e57ac5",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/UserAlertPreferenceFactory.php",
+      "sha256": "86e6d2d62ec62663c0320255c06d13614d24e62d736f60e9fc7c756dec94b15d",
+      "lines": 35,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/UserBetFactory.php",
+      "sha256": "5f35df62e566b4cede3a3bd8f82a1b1c0ede7bb3e2a18acc1d80b44e768efd4b",
+      "lines": 52,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/UserFactory.php",
+      "sha256": "e76c5f8b2b423b94190cfe8f58b7ae87fe3fa749e2aa820222b65fbd0104df3c",
+      "lines": 79,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WcbbEloRatingFactory.php",
+      "sha256": "19eefdc589ef9c78af59d838aee011b273c599d03a215642bea76613a89ac500",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WcbbGameFactory.php",
+      "sha256": "a8adb8ec20ebe37de896fbd254737ec06aaf76d4037eeb7b6b6968b14e82bd01",
+      "lines": 42,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WcbbPlayFactory.php",
+      "sha256": "c23589e250ba67c6626484efc8471796061f204cbad00800ddb64d7b5bd9ec6e",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WcbbPlayerFactory.php",
+      "sha256": "c2f3166cc5593532cbd33d5546e95beb61f510f41289aba507b1d1b4b1162927",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WcbbPlayerStatFactory.php",
+      "sha256": "1e04f380d72bc79d53c1c0b6402bfc4367d405725f12ebdc266b5cfeea163ddf",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WcbbPredictionFactory.php",
+      "sha256": "734e7291ac12560778f2dad6e50875aa2ae534dc59451a7b13e70115885fff20",
+      "lines": 26,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WcbbTeamFactory.php",
+      "sha256": "a697834419ea931260fe1b07f4533b1da3b3fc490354e83ff276d0a4e3be8db0",
+      "lines": 33,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WcbbTeamMetricFactory.php",
+      "sha256": "d66a436a838f66ad58ee0c8130468ae7a7fa82afe6e5cf54c780f5af2443efb2",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WcbbTeamStatFactory.php",
+      "sha256": "73dd0b230563994fbe1d1de04a1433f3f58e3a6b3ddf292fc129ba2fccbe9baf",
+      "lines": 59,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WcbbTournamentForecastFactory.php",
+      "sha256": "1b5e1fb300d423d06f4c3dedbc4d11f6c503bbc8f1928bb1d0af6df3fd7cb208",
+      "lines": 44,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WnbaEloRatingFactory.php",
+      "sha256": "4781bbf6fe962f48f00f77f2702dd0a7677eb48cefe6a73dd91acf558c784e7b",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WnbaGameFactory.php",
+      "sha256": "828ce8820d2da14997fb9b85dc596559d31a2cdb85dd16396ce9a0bc768e3af7",
+      "lines": 42,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WnbaPlayFactory.php",
+      "sha256": "ebdcb3c225f6c0c1e8e07db58e64cd4195fb234bb7fd529f3980c770431a19c6",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WnbaPlayerFactory.php",
+      "sha256": "0eec7563b1ef74c22d0c2fab8b2147daf5062305b704aeee41d1e65dd276aae0",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WnbaPlayerStatFactory.php",
+      "sha256": "213bcd67844ff9360ce7cc4d9814dd8c0934f190a4162148c88b0058f09745c9",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WnbaPredictionFactory.php",
+      "sha256": "546d13f3964b54fe0988ad0b71776704eac7cd242bdb8225d98958de9e9ebf31",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WnbaTeamMetricFactory.php",
+      "sha256": "c42a15c93c1e175ad9064afb9d55d4fa6ccb234a933de11b9a3099bb1f40ac6b",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "database/factories/WnbaTeamStatFactory.php",
+      "sha256": "37813cfc0ede644f0575acffcc82637ba7f57ee4d51f19294ecd3e40c7aaa45e",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    }
+  ],
+  "observations": [
+    "Full33current factory definitions read; combined with earlier60 covers93files previouslyinventory-only atT2228, not allfactoryfiles or unique globalcredit.",
+    "NFL TeamStat derives totalyards and constrains completions/fumbleslost but independently samples third/fourth/redzone counts; synthetic conversions can exceed attempts. No globalphysicallyvalid fixture guarantee; tests exercising suchratio admission need explicit paired inputs.",
+    "Canonical market/results/provider factories use independently selected Event/sport and invented hashes/provenance labels; these are fixturebuilders, not actual sport data or trusted publication proofs. UserBet random prediction ID can reference no physical row; meaningful ownership tests must bind actual artifacts.",
+    "UserFactory defaults nonadmin, email/ageverified, fixedhashedsyntheticpassword, no2FA; admin/unverified/withoutAge/legacyencrypted2FA are explicit states. withTwoFactor encrypts suppliedtestsecret manually; full current model cast/authentication semantics not independently inferred by this factory read.",
+    "NotificationTemplate fake text/variables and UserAlertPreference randomized channels/thresholds are only rowdefaults, no real send/provider subscription. Missingphone/channels interplay remains owning transport contract.",
+    "WCBB/WNBA empty stubs require caller attributes. WCBBgames randomlegacy status/date/clock, WNBA explicitfeedstatus; tournament probabilities/counts independently sampled rather than conserving nested-event probability/simulation totals.",
+    "No factoryexecuted, DB/provider calls or source edits in this source-only33batch. SeparateNBAfactory correction has actual10rowprobe and42testcohort, not attributed here."
+  ],
+  "changes": "None. No provider, forecast generation, database mutation, jobs or fits executed."
+}

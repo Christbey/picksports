@@ -1,0 +1,18 @@
+{
+  "base_path": "/private/tmp/picksports-provider-verification-xzrlmyp3",
+  "storage_path": "/private/tmp/picksports-provider-verification-xzrlmyp3/storage",
+  "environment": "testing",
+  "database_driver": "sqlite",
+  "configuration_cached": false,
+  "class_paths": {
+    "App\\Services\\ProviderData\\Refresh\\ProviderRefreshCoordinator": "/private/tmp/picksports-provider-verification-xzrlmyp3/app/Services/ProviderData/Refresh/ProviderRefreshCoordinator.php",
+    "App\\Models\\ProviderRefreshAttempt": "/private/tmp/picksports-provider-verification-xzrlmyp3/app/Models/ProviderRefreshAttempt.php",
+    "App\\Models\\ProviderRefreshHead": "/private/tmp/picksports-provider-verification-xzrlmyp3/app/Models/ProviderRefreshHead.php",
+    "App\\Services\\ESPN\\BaseEspnService": "/private/tmp/picksports-provider-verification-xzrlmyp3/app/Services/ESPN/BaseEspnService.php",
+    "App\\Services\\Http\\ApprovedHostGet": "/private/tmp/picksports-provider-verification-xzrlmyp3/app/Services/Http/ApprovedHostGet.php",
+    "App\\Models\\User": "/private/tmp/picksports-provider-verification-xzrlmyp3/app/Models/User.php",
+    "Tests\\TestCase": "/private/tmp/picksports-provider-verification-xzrlmyp3/tests/TestCase.php",
+    "Illuminate\\Foundation\\Application": "/private/tmp/picksports-provider-verification-xzrlmyp3/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+    "PHPUnit\\Framework\\TestCase": "/private/tmp/picksports-provider-verification-xzrlmyp3/vendor/phpunit/phpunit/src/Framework/TestCase.php"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "decision": "ACCEPTED as unactivated offline candidate source, not actual target qualification",
+  "manifest_sha256": "8c6eaeb5bf1e84196b8a24f484287689bfa07ed7078694dd8eb39abbb103bd54",
+  "report_sha256": "432142795e8657ba17a45c2c4f46e3cfd605d3d4e26fc41d365378898d137ba2",
+  "complete_reviewed_paths": [
+    "scripts/ml_runtime_contract.py",
+    "scripts/prepare-ml-runtime-wheelhouse.py",
+    "scripts/provision-ml-runtime.py",
+    "scripts/qualify-ml-runtime.py",
+    "scripts/test_ml_runtime_contract.py",
+    "scripts/verify-ml-runtime-wheelhouse.py",
+    "docs/production-readiness/offline-linux-aarch64-runtime-candidate-2026-11-27.md",
+    "docs/production-readiness/runtime-candidates/linux-aarch64-cp312/runtime-manifest-complete-source.json",
+    "docs/production-readiness/runtime-candidates/linux-aarch64-cp312/requirements-linux-aarch64-cp312.lock"
+  ],
+  "review_scope": "Six complete Python scripts922lines, full guide, entire parsed manifest+lock; actual package __main__, unchanged installer, canary and owner evidence metadata. Reviewer stdlib read/hash/tar streaming only, no import/tests/PHP/native/network.",
+  "hash_receipt_sha256": "68e6b463cc9f8f7dc0cf1a71965e43b794e74eea046bb8e94fd78dadb7fcfe65",
+  "archive_receipt_sha256": "1f0ce57f980a2df2597f665892cac66924a052a4074a1a8df536a79363024b48",
+  "verified": [
+    "212 source/evidence/wheel hashes exact;9 targetnewfileabsences verified. Independent streamed archive201files exactstandalone without extracting, symlinks/unsafe names absent.",
+    "33wheels193388303bytes/52sourcebindings/38targetedges, lock exactly matches records. TargetCPython3.12.3/Linuxaarch64/glibc2.28 explicitly assumed requirements, ELFmetadata not loadedABI proof.",
+    "Provisioning defaultsplan; explicitexecute requires qualifiedOS/arch/patch/libc/libgomp/nonroot and newdirectory. pipnoindex/hashlock, unchangedtrustedlocalinstaller; no activepointer/config/worker mutation.",
+    "Canary defaultsplan, targetvenv execution only. Uses actual package -m __main__ calling cli.main, fixedvenvmoduleorigins/CPUbuild/help/1+3row numericchecks; no trainingcommand. Old empty package.cli attempt retained.",
+    "Owner20data-onlytests and verifier/plans exactlogs. Bothdefaultplans create no destination and keep falsequalification. MacMLB exactreference is neither Linuxproof nor independentmodeloracle/PHPtrainingauthority."
+  ],
+  "qualifications": [
+    "ActualLinux imports/linking/ABI/baseOS/numeric+PHPinterop/endtoend UNEXECUTED; no activation/deployment/advisory/production acceptance.",
+    "Ownedquiescentinputs required; futureexecute runs trustedrelease buildcode, not hostilecode sandbox/sameUIDraceguard.",
+    "Verifier asserts depend on recorded ordinary nonoptimized -I -B invocation; deliberate -O outside qualifiedinvocation.",
+    "No reviewer wheelimport/install/fit/model/pickle/native/provider execution or sourceadoption."
+  ]
+}

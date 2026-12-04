@@ -1,0 +1,885 @@
+{
+  "private_resolution": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "immutable_failed_parent_manifest": "95b306dc402f787d80f1145835f211144b09870e9f80741bdfb7746dcac1c96d",
+  "shared_application_unchanged": true,
+  "receipts": [
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/root-full-repair-adoption-receipt.json",
+      "sha256": "4cb8e8242b6801c55dce26e42e2ddcb1d89e646037c217cdd488ac93a640f9f3",
+      "proof": "233tests/1019assertions",
+      "scope": "Separate overlapping scoped proof; not aggregate/full acceptance"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/frontend-php-repair-adoption-receipt.json",
+      "sha256": "9f9b3a87c914c0441a6f892958a048ac0fa46e19080be8d93f34721d26319338",
+      "proof": "93tests/1873assertions",
+      "scope": "Separate overlapping scoped proof; not aggregate/full acceptance"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/ops-mlb-triage-adoption-receipt.json",
+      "sha256": "e3a1a8d1b23b8dc173df6b74413e359c610eb80714d4bd899999362df21dfbd6",
+      "proof": "334tests/2015assertions",
+      "scope": "Separate overlapping scoped proof; not aggregate/full acceptance"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cfb-created-cutoff-adoption-receipt.json",
+      "sha256": "3f7075baa20484d954e6b4be452e2fc534308ca09e31573faee45c9073aff0cf",
+      "proof": "28tests/103assertions",
+      "scope": "Separate overlapping scoped proof; not aggregate/full acceptance"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/native-compact-proof-adoption-receipt.json",
+      "sha256": "f04f75d4f83bfae592461a0ac7f134f2332496247396bcaa15fdd7f5d5bf107c",
+      "proof": "Native compact metadata 4tests/65assertions on disposable MySQL; no production grant certification",
+      "scope": "Scoped source-bound proof; not aggregate/full acceptance"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/frontend-nfl-live-adoption-receipt.json",
+      "sha256": "27530ded94636992b3dea629000979bbbf13520f16ee51aae51528f378d2ab93",
+      "proof": "HTTP16tests/739assertions; final frontend594tests; separate overlapping cohorts",
+      "scope": "Scoped source-bound proof; not aggregate/full acceptance"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/frontend-accepted-nfl-build-receipt.json",
+      "sha256": "b52cf4beb9042d53048484c3b6d83a40bc0ac94d8f4c2a6b1da5271077994a25",
+      "proof": "Main quality, main build5.54s and SSR build2.85s; no SSR server acceptance",
+      "scope": "Scoped source-bound proof; not aggregate/full acceptance"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cfb-training-boundary-adoption-receipt.json",
+      "sha256": "461e3c4b86749f7a4305f4c1431782badfc36200ddeba53198aebfa0082f2987",
+      "proof": "56tests/189assertions directPest256M; fakechild; independent source peer",
+      "scope": "Separate overlapping scoped proof; not aggregate/full acceptance"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/basketball-final23-adoption-receipt.json",
+      "sha256": "219a55df7899ff693f631ddf6640636aafa82d34f3544e8fb6eae56a75fd2a59",
+      "proof": "600tests/2438assertions256M; separate raw31/101 and ownership6/37128M; independent source peer",
+      "scope": "Separate overlapping scoped cohorts; not aggregate/full acceptance"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-boxscore-allocation-adoption-receipt.json",
+      "sha256": "85964094d90b9f34d93a6c5dbfe9e79370b93eea73599547f4f96994a6be9549",
+      "proof": "18tests/56assertions256M; independent source peer",
+      "scope": "Later post-capture private repair; explicitly EXCLUDED from immutable attempt2"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/group-acceptance-adoption-receipt.json",
+      "sha256": "8ad2f0a18ea5dd4da598dc7aee908a3f23acdb9aeb8c2df9bfe6d2bf9029f18e",
+      "proof": "31tests/144assertions256M, independent source peer; GET/HEAD/CSRF/current-token/atomic failure channels",
+      "scope": "Later post-capture private repair; explicitly EXCLUDED from immutable attempt2"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/period-instance-adoption-receipt.json",
+      "sha256": "efd33fdb5af9d81249794c9467c492d70dc8d6b18a1109283d42b773cfbfbab4",
+      "proof": "12tests94assert128M SQLite; independent source peer",
+      "scope": "Later private source-bound proof; EXCLUDED from immutable second complete checkpoint"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nullable-live-total-adoption-receipt.json",
+      "sha256": "3676abd70f7df30040fa100f024ca0be10b0068cdf880e9e10429e3e09a27f5c",
+      "proof": "42tests168assert256M PHP missing-total propagation; UI proof separate",
+      "scope": "Later private source-bound proof; EXCLUDED from immutable second complete checkpoint"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nullable-card-adoption-receipt.json",
+      "sha256": "6058e083f5ac99b712869e7efa2fe50250d0e7c401169eb76a300e1ec938445c",
+      "proof": "606 frontend tests; independent consumer-chain source peer",
+      "scope": "Later private source-bound proof; EXCLUDED from immutable second complete checkpoint"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cbb-receipt-cancellation-adoption-receipt.json",
+      "sha256": "68607d8c691b47b338289d857b644a520b438864bef8eaa80e41ad0b1528675a",
+      "proof": "33tests109assert128M; actual cancelled receipt beforecontrols",
+      "scope": "Later private source-bound proof; EXCLUDED from immutable second complete checkpoint"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/native-cbb-group-tests-adoption-receipt.json",
+      "sha256": "2e848e7dbf5656f9814923371381afb44919072a604d026e9352e87e948e661d",
+      "proof": "CBB5/79 and group9/84 separately scoped native proof; retained test files",
+      "scope": "Later private source-bound proof; EXCLUDED from immutable second complete checkpoint"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/period-native-regression-adoption-receipt.json",
+      "sha256": "183fbcdf5dd4057a6f8606b688b7170963f7a8fb72792ea42b3c92ee08817991",
+      "proof": "Period3/86 native proof, independent source peer",
+      "scope": "Later private source-bound proof; EXCLUDED from immutable second complete checkpoint"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/ci-canonical-identity-adoption-receipt.json",
+      "sha256": "6c69da959672680e9bedcc0a18d842215e4722cc38487a1ce3e4d5f30ba14b61",
+      "proof": "Python12/12 and actual mixedPHP12/12 protocol; CI workflow/source peer",
+      "scope": "Later private source-bound proof; EXCLUDED from immutable second complete checkpoint"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/mlb-selector-final-adoption-receipt.json",
+      "sha256": "ea81b9efda5d6a764e474f7e76574db3ef6a859fa7e2c5305496dd3d39531bc2",
+      "proof": "Native8/172128M plus finalportable13/42256M; independent source peer",
+      "scope": "Later private source-bound proof; EXCLUDED from immutable second complete checkpoint"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/frontend-accepted-combined-nov27-receipt.json",
+      "sha256": "922dda7c9643c9434ea82f4a1a62144102adfcf906062317fbb1d43e634cb28c",
+      "proof": "Current UI quality/main5.47s/SSR2.88s builds; expected generated new POST route helpers",
+      "scope": "Later private source-bound proof; EXCLUDED from immutable second complete checkpoint"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/checkout-return-adoption-receipt.json",
+      "sha256": "621e9a3eba1d78f8585bfe3211ed844331b864236e186edb0c38390164eba7ea",
+      "proof": "12tests44assertions256M; ordered SQLite webhook plus checkout GET/HEAD and existing POST cohort; root source peer",
+      "scope": "Post-third-capture private change; EXCLUDED from immutable third checkpoint"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/group-contract-migration-adoption-receipt.json",
+      "sha256": "3c2a14b2bf9d23ceffc7bceeaac8e4f4a44ef0c487c6fe5a4d825c412088c6cf",
+      "proof": "30tests136assertions256M; test-only old contract migration; root source peer",
+      "scope": "Post-third-capture private change; EXCLUDED from immutable third checkpoint"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/account-access-native-evidence-update.json",
+      "sha256": "a68cff39fea5c520ed9b5cb7befde8c975660065f9178a9d2b051a054afbf265",
+      "proof": "Documentation qualification only: links existing native group9/84 evidence without universal HTTP or production claims",
+      "scope": "Post-third-capture private change; EXCLUDED from immutable third checkpoint"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/ci-isolated-fifth-lane-adoption-receipt.json",
+      "sha256": "903a991bc36e34fd0bef5a79c611446ccff2204b11f290e7afdf8fd36f0f4007",
+      "proof": "Six CI/test paths+two reports; exact9434 five-plan union and isolated actual4/38x2; independent peer; aggregate pipefail controls",
+      "scope": "Post-third private source change; no full or hosted certification"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/basketball-grading-season-adoption-receipt.json",
+      "sha256": "af3b5a36921f132fa0f9308fe34e5c7c878403960928916ada91c33078196b7d",
+      "proof": "CLI16/57 after4genuine failures; independent root source peer",
+      "scope": "Post-third private two-wrapper default-season correction+one regression file; no grading/math activation"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/mlb-existing-storage-adoption-receipt.json",
+      "sha256": "92087fdbe6dae79552432ea8cdffd97539af4fdfd71d237f775ca052a7603992",
+      "proof": "Currentportable21/126; native5/88 plus separate overlap1/51; independent source peer",
+      "scope": "Post-third private six-path storage/report repair; not promotion, lifecycle retirement or final inference closure"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/three-model-style-adoption-receipt.json",
+      "sha256": "a83ab3a97ec0b45ee488089a458ce71a341e184b7beb6053c8a50cd969fcaef1",
+      "proof": "Global3818check found3issues; corrected3focusedpass; exactPHPnonwhitespace tokens+comments unchanged",
+      "scope": "Post-fourth private3blankline correction; no behavior change or originalfullrelabelling"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/mlb-final-output-commit-adoption-receipt.json",
+      "sha256": "60adfd7f04d5c031255fa48a7218a76e12c6f76d63aa10e49475bc1bd06ad967",
+      "proof": "23/201 controls,98/1411 currentformattedcompat,native4/67 preformatwithtoken/importmapping; independentfullsource/evidencepeer",
+      "scope": "Post-fourth8code+2reports qualifiedtabularfinalwrite repair; no generic/period/filearchive/wholeappclosure"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/registry-cache-writers-adoption-receipt.json",
+      "sha256": "02defa25aa4f57c853c356a6958bcf33de7b41f3154f0f051fad28b46491e0b3",
+      "proof": "19/87 portable; 2/27 retained NFL; native4/70, separate cohorts",
+      "scope": "Privately adopted after fourth complete checkpoint; not full integration acceptance"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/passkey-owner-adoption-receipt.json",
+      "sha256": "df1521af7a95746a5934aa4e69582b3cc5bb9a85f82b941b7ebeed9f78f3e01c",
+      "proof": "11/68 ownership/RSA/auth compatibility",
+      "scope": "Privately adopted after fourth complete checkpoint; not full integration acceptance"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/team-route-identifier-adoption-receipt.json",
+      "sha256": "937e6a1ebc674ae21d06c5ad90ceca1e4e2ebc94c7ceb56c9653508291af71a7",
+      "proof": "92/1306 local HTTP/query compatibility",
+      "scope": "Private accepted after fourth full checkpoint; no complete integration claim"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cfb-live-clock-defensive-adoption-receipt.json",
+      "sha256": "9dbf133d3a8081c162bbd2815f64eaed9f6007479b73896bdc801c6b9be07407",
+      "proof": "24/120 local defensive endpoint compatibility; invalid SQLite TIME fixture, no producer closure",
+      "scope": "Private accepted after fourth full checkpoint; no complete integration claim"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/oauth-persistence-adoption-receipt.json",
+      "sha256": "cb412f78ee15cb9eb80e9949e84b265be1fdd5edcd99c31cd297e0e9d7dc693d",
+      "proof": "14/107 formatted local HTTP compatibility; separate2fail1positive before",
+      "scope": "Post-fourth private only; native/connection/fleet gates remain"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/passkey-schema-adoption-receipt.json",
+      "sha256": "b5854174f26b178963583b130d97480de72aefa05444b924faf22606cc3557d3",
+      "proof": "Native4/44; portable50/112; separate local scopes",
+      "scope": "Post-fourth private candidate, no productionDDL/release acceptance"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/scheduled-worker-adoption-receipt.json",
+      "sha256": "063fa524d200b9fbc9183fc43550e90678bfee753e88b4f9e792576c4d6f9227",
+      "proof": "19/517 actualframework local queue/worker controls",
+      "scope": "Post-fourth private only; no Redis/fleet/hardtimeout certification"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/oauth-subject-adoption-receipt.json",
+      "sha256": "c2a216a2a1571106b049911002d16dea2c5345219e8a1137b07500ce99a58ea4",
+      "proof": "Finalcontroller+oldhelper combined17/131; self-contained testfinal3/24 and exacthelper/bodyequivalence; no relabel",
+      "scope": "Post-fourth private; malformed mockedprovider subject only, no externalexploit claim"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cfb-current-clock-adoption-receipt.json",
+      "sha256": "b7f20b5c0d3028108400f82a63b0d5b695e08d565b80f6cc5bedb0ac06962594",
+      "proof": "Portable152/1443 at256M; nativefinal6/73 at128M; exact41PHP Pint; Node8/globalquality/typecheck/mainSSR with unchangedJSinputs and explicit latePHPepoch limits",
+      "scope": "Privateafterfailedfull5; genericdatewindows/wholeCFB/productionupgrade remainopen"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/full5-retirement-fixture-adoption-receipt.json",
+      "sha256": "0c2357decc4fefae65d39733b8b945808e72e8379b211de1cfa86892dcdc2063",
+      "proof": "Separatefrozen5runtime standalone1/32at128M; originalassertiontail retained, realqualifiedregistration/publicrerun",
+      "scope": "Test-onlypost-failedfull5; no runtimeweakening, nextcompleteepochrequired"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/model-run-cache-adoption-receipt.json",
+      "sha256": "3502484d18af15eab6fd0fbdf2ca4c268899b9293bcc5daa62c0d1f929fef611",
+      "proof": "Actual3oldfail1positive; draftshape1fail4positive; final37/250at256M/exact2Pint",
+      "scope": "Privatepost-failedfull5; API/configHash unchanged, nextcombinedepochrequired"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/dataset-p2-adoption-receipt.json",
+      "sha256": "c0c5c8f1389623118bf932eca6e56b010dc2e2a604482444fccaf0d0da211a9a",
+      "proof": "Corrected portable37/196 and native5/82 at128M; separate actual native-before2fail/25assert; exact5Pint",
+      "scope": "Private post-failed-full5; native381 epoch predates CFB382; combined run pending"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cfb-generic-window-adoption-receipt.json",
+      "sha256": "324eb8c66a5fb90a0806e8bc6fdc90ae8254256d2d832bd762e7bacbc4bf46a9",
+      "proof": "Separate portable139/614 and native3/41; source-bound11posts, no production effects",
+      "scope": "Post-failed-full5 private only; fresh combined full run pending"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/generic-period-writers-adoption-receipt.json",
+      "sha256": "af4e54849449c2d730d0597bc56b5a388158a587dc76d0f0efea9ee3014d2baa",
+      "proof": "Current34/275 and supported4/65, one overlap; older native3/31 explicitly separate",
+      "scope": "Post-failed-full5 private; no period training implementation or whole-output certificate"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/team-metrics-display-adoption-receipt.json",
+      "sha256": "31f92b2a1632b8be33c19139022f280946a55495135386eb76307909e2f93835",
+      "proof": "29focused Node/compiledSSR tests; exactlint/format/mainTypeScript0",
+      "scope": "Private source after frozen7; combined fullfrontend/build pending,206oldassets unchanged"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cfb-owning-fixtures-adoption-receipt.json",
+      "sha256": "be4260b296d340b78335b0a3434e7b46e85ae016b50c8c02c859a7e39852c324",
+      "proof": "92/434 test-only owningfixtures; exactcanonicalIDs retained",
+      "scope": "Afterfrozen7; actualsummarybeforecapture, no runtime/guard/factoryweakening"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cfb-lifecycle-fixtures-adoption-receipt.json",
+      "sha256": "028797ec58c39c87ef169964645c7803c13f2902b2b7d66c0034d89b41379fcb",
+      "proof": "84/517 test-only/exact84IDs/5Pint",
+      "scope": "Postfailed7 only; original numeric/history guards unchanged, no oldresult relabel"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/ai-command-acknowledgement-adoption-receipt.json",
+      "sha256": "e63be35f597c1649d861f9788fea5385eb407cd3909eff4d7ccc73c62771b460",
+      "proof": "Separate28/271 portable and3/70 native; native schema382/269",
+      "scope": "Afterfrozen7 only; scoped command acknowledgement, no science/approval/default change"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/generic-output-values-adoption-receipt.json",
+      "sha256": "a5404da4a0076fb86701449371a1ee619cdef49706296976399ba638933b9384",
+      "proof": "Separate portable33/284 and supported4/65(oneoverlap), nativebefore3fail1positive53 thenafter4/60at128M; exact3Pint",
+      "scope": "Afterfailed7 privately; exactnative scopes only, fullcombinedcheckpointpending"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cfb-correlation-adoption-receipt.json",
+      "sha256": "083434a74f12dfc953a19237899842573fa6d3f11f1a3428abfec6a49d700504",
+      "proof": "Separate portable198/4167, actualnativebefore1SQL1054fail2assert thenafter4/46at128M, schema382/269",
+      "scope": "Afterfailed7 privately; exactnative scopes only, fullcombinedcheckpointpending"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cfb-readiness-adoption-receipt.json",
+      "sha256": "48bd144b67ed548ee2d4522855e02dae7c5e835fb0097a7645602b3764896340",
+      "proof": "Separate8/19portable and8/19native; actualsyncappwallclockpositive; exact2Pint+XMLunique",
+      "scope": "Postfailed7 only; scoped CFBdiagnostic, no forecast/history/settings writes"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/accepted-current-frontend-build-adoption-receipt.json",
+      "sha256": "c7c2eadb9633286569f37c10d23b3190c4f977f83a26c41d3c5a91b81ba24c06",
+      "proof": "623/623 globalNode+quality/staticclientSSR builds;380outputs+5token-equivalentgeneratedsources",
+      "scope": "Privateafterfailed7;179obsoleteoutputs removed byhash, no browser/SSRserver/wholePHPcertificate"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/slate-adapter-adoption-receipt.json",
+      "sha256": "25c43e9ec3d6318f3cd5f595ab3fa83fe2186730741813e6bccf28f021933dc3",
+      "proof": "27focusedNode+mainTS/scopedlint/format;8realbeforefailures",
+      "scope": "Post623/postfrozen7, sourceonly untilrebuild; no math/authority/default change"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-metadata-adoption-receipt.json",
+      "sha256": "71224ea934b2bb85bfb6eec43f16657c1eacf457ac68968056406a9618fd93b2",
+      "proof": "Separate24/115portable and15/72native; actualcurrentneutralinput andfrozenhistory controls",
+      "scope": "Postfailed7 PHPonly5paths, no modelmath/approval/default changes"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/frontend633-adoption-receipt.json",
+      "sha256": "8c24a50137eedf11d103bb573c18caa069af4a21dafce0a9a310954fd0e40225",
+      "proof": "633 frontend tests/zero skips; globalquality/static client+SSR build exit0",
+      "scope": "Private UI4+NFL5 source plus explicit one-test expectation migration; not whole application acceptance"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/period-training-workflow-adoption-receipt.json",
+      "sha256": "19896701dbaa9392eab5f0f61f9bb31e56989acd852b97982a357e2981a1ec5c",
+      "proof": "24/150 current command+fullscheduler portable at128M; separate original4/15, schedulerbefore2policyfail1positive; exact6Pint",
+      "scope": "Private8: retire automatically scheduled unsupported default period registration; retain manualclearrefusal/no-register sourcegate and period inference/defaults. No fits/providers/native."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/prop-route-selector-adoption-receipt.json",
+      "sha256": "43f3710a8a1f5a15cfc1f9cfd95ff7595690cfe3a19ef97fb18cdca54fa8ee32",
+      "proof": "HTTP10malformedfail2positive before;36/649after256M+3Pint, independently source/evidence peer accepted",
+      "scope": "Private3paths; route selector validation/query presence only. No shared application write or whole-application result."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/openapi-format-adoption-receipt.json",
+      "sha256": "e7347728e9a6806ae2a7e64280907f58396a3f4c43544af8474e18ce67b0a199",
+      "proof": "OpenAPIgenerator exit0;3linewhitespaceonly/JSONsemanticidentical",
+      "scope": "Private artifact formatting correction afterfrozen8; initial exactcomparisonfailed preserved"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/mlb-history-read-adoption-receipt.json",
+      "sha256": "0f6820664df0ca1c7387bb301e9f22a0a1b8daa989dc798d5d92b0a2d1a9f22d",
+      "proof": "39tests330assert256M and2Pint; independent full2source peer",
+      "scope": "Postfrozen8 private retained-history read repair; no new MLB inference authority"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/futures-selector-adoption-receipt.json",
+      "sha256": "3055c4f7a794c07523d77c18db8b26a5f89823153c9ebb44f40dcf718d6921fc",
+      "proof": "38tests353assert128M and4Pint; independentfull4sourcepeer",
+      "scope": "Private afterfrozen8 futuresroute validation; no native alias or allroute closureclaim"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/mlb-capture-clock-adoption-receipt.json",
+      "sha256": "55c546d215e671621582d50823d95409d9a20b3811d29e43c6b639aa00d72e58",
+      "proof": "Portable genuine second-boundary before1fail; final14/66 SQLite plus after-only native14/66 MySQL8.4.6 at128M;2Pint",
+      "scope": "Post-frozen-Full8 MLB capture-clock2; shared application unchanged"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/alert-reservation-adoption-receipt.json",
+      "sha256": "e3aa1274efc6e75528f91d32954fdaddc02ac412b3cfef72bed918e2725502ab",
+      "proof": "37/134portable andsame7/43native128M; full2sourceRootpeer",
+      "scope": "Afterfrozen8 private reservationacknowledgement; no realmessage/transport/concurrencycert"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/runtime-native-ci-registration-adoption-receipt.json",
+      "sha256": "8bfb94e21a07638386a17ed7957d8b716cb99ac8668f4834b48a3d35c43452b9",
+      "proof": "20runtimeunit/native7+14alreadyqualified; exactregistrationdelta reviewed",
+      "scope": "PrivateCIconfigpost8; hostedexecutionpending"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/alert-command-scope-adoption-receipt.json",
+      "sha256": "6bf2c518e35b857ee914cc33b9de7ce8eb6a14014b491bfafc2fed0d8d8a81c8",
+      "proof": "6beforefail2positive;8/34after256M+2Pint, actualmockedservice command only",
+      "scope": "Postninth private2CLIpaths; explicit selector before service and dispatch terminology only, no send/provider or wholeapplication proof"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/legacy-prediction-selector-adoption-receipt.json",
+      "sha256": "3488a37a09e9ee247132bfeb7602500986fff85eda8c9018a1ad5b881674ba5c",
+      "proof": "58tests1350assert128M/2Pint; independentruntime+testdelta peer",
+      "scope": "Privatepostfrozen9 legacyselectorfix; canonicalbranchunchanged"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/operational-command-selector-adoption-receipt.json",
+      "sha256": "4ce46bfb07e733a086fb4dab599a0eafdead7f5fd80379e152ae6aa477fa25af",
+      "proof": "32tests71assert256M4Pint; independentcommand/inputdelta peer",
+      "scope": "Postfrozen9 commandonly validation; no actualdelegate mutationcertificate"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/openapi-selected-contract-adoption-receipt.json",
+      "sha256": "8992380bf1878c46013df135febd5be5f7e42e05aabe02de20d7edcb49decd70",
+      "proof": "79tests1652assert256M/2Pint; independentselectedsource+artifact18hashpeer",
+      "scope": "Privatepostfrozen9 generator/JSON/testonlyselectedcontracts; sharedOpenAPIartifact untouched"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/release-manager-persistence-adoption-receipt.json",
+      "sha256": "f49432410d550f888123da9d5701eb1106eab4e40a30eb0f373287345f7a53b5",
+      "proof": "Originalruntime7fail1existingrefusal;33/187portable128M+native8/17after-only128M+2Pint",
+      "scope": "Post-frozen-Full9 calculation-release persistence2; shared application unchanged"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/asset-mirror-persistence-adoption-receipt.json",
+      "sha256": "19ada61bdba1092deee087a0d1d92331ff92c36274133de1d427c069fb748102",
+      "proof": "40/151portable andsame31/125native128M/4Pint; independentfull4+nativepeers",
+      "scope": "Privatepostfrozen9 assetpaths commit; no realobject/provider/globalconcurrency claim"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/native-release-asset-ci-registration-receipt.json",
+      "sha256": "0b397678687dbd409cfeb030c1ee9f7e88762cb8be90343d337b6adc4c2478e0",
+      "proof": "XMLparsed75entries/2newonce/alloldpreserved; alreadyactualnative8+31qualified",
+      "scope": "Privatepost9 nativeCIregistration, nothosted/fullmatrixresult"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cbb-tournament-persistence-adoption-receipt.json",
+      "sha256": "4b16e8532432e9b54a9926c3d51101a9bf2e41d05b79ef5d1fe62f6028a5fcea",
+      "proof": "Original9fail2positive34assert; draftPKbefore1fail2assert; correctedportable13/81 and sameFeature12/72native128M; exact2Pint",
+      "scope": "Private postFull9 CBB same-connection tournament persistence; no global allocator/capacity claim"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cbb-tournament-native-ci-registration-receipt.json",
+      "sha256": "c5a15a97daf711a79c1f9e7a468a1ad68b0d274a9ff35756e45b1ab2a9fe8a5d",
+      "proof": "Same Feature12/72native proof preceded registration; no rerun or hostedCI claim",
+      "scope": "Private postFull9 explicit MySQL Feature registration only"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/idempotency-receipt-persistence-adoption-receipt.json",
+      "sha256": "439d1311ab43596fe93b84367bb57b6f4e18f4eaa44e97241f12ce52d8a964c1",
+      "proof": "Portable39/324 +native8/99@128M;10.64Pest/10.78wrapper, exact2Pint",
+      "scope": "Private postFull9 atomic response-receipt acknowledgement; not broad observer/driver/transport certification"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/idempotency-receipt-native-ci-registration-receipt.json",
+      "sha256": "5b2072d10e1f3295b8b64409dc15762baf06414f78b26c2afc0a47ed86a1f2de",
+      "proof": "Same Feature8/99native proof preceded registration; no rerun or hostedCI claim",
+      "scope": "Private postFull9 explicit MySQL Feature registration only"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/group-update-persistence-adoption-receipt.json",
+      "sha256": "4ece34551bf626a3a09165162bda04e8ab30480d523bde0849207067ff4a79ac",
+      "proof": "Before6:5genuinefail1positive18assert; formatted3file43/294portable; native SAME final7/40@128M12.04Pest12.17wrapper. Added retry seventh not retrocredited before.",
+      "scope": "Private postFull9 Group PATCH persistence acknowledgement2; shared application/frozen9 unchanged"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/group-update-native-ci-registration-receipt.json",
+      "sha256": "7d15b0db50f18598a4e80cb30ec7afcd163c50e07e8cb097f94bb9082a986688",
+      "proof": "SAME7/40 native before registration; no hostedCI or rerun claim",
+      "scope": "Private native registration only; same7native proof precedes this XML registration, no rerun/hostedCI claim"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/operations-ai-validity-adoption-receipt.json",
+      "sha256": "ce2e56a7346cc04cad264cffa241bcda19a736a103dc2e792c0ae7397bf6415b",
+      "proof": "Actual recorder before3failed2positive28assert; corrected9/70PASS1.96s256M includes4original command cases;exact2Pint--test",
+      "scope": "Private postFull9 operational report validity only; no publishing/model/freshness authority"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cbb-roster-quiet-adoption-receipt.json",
+      "sha256": "280b69162b5354092d4ebc7794ebf8d6b3e2cc2df3d5e32131f5e449a2ba3edb",
+      "proof": "Before10quietfail4ordinary+1creationpositive29assert;formatted74/775portable;nativeSAME15/49@128M11.25Pest11.37wrapper,6763source15859vendor206client/envstable,382/269,zero grants/instruments,stopped/socketPIDabsent.",
+      "scope": "Two CBB roster models reuse existing immutable-model guard+new15caseFeature,originalerror/newcreation/knownAt androsterAPIcohort retained;Full9 excludeslatercode."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cbb-roster-native-ci-registration-receipt.json",
+      "sha256": "67bebeaeaa7bdb44ee71287d4fd93a51b36c7e14fbb70eb2617faeb631b55a51",
+      "proof": "Exactsame15native Feature previouslypassed; oldfileorder/envpreserved. Registration only,no test rerun/hostedCIclaim.",
+      "scope": "Exactsame15native Feature previouslypassed; oldfileorder/envpreserved. Registration only,no test rerun/hostedCIclaim."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-signal-observation-adoption-receipt.json",
+      "sha256": "9c4b3d84c00932b04ab6e0930745ccfc14ecb2b512679eba54aa194b4b7068ca",
+      "proof": "Portable59/444;nativeSAME18/134@128M13.12Pest13.23wrapper;2Pint",
+      "scope": "Private postFull9 NFL observation instance immutability only, rawSQL/cascades/privileged state separate"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-signal-observation-native-ci-registration-receipt.json",
+      "sha256": "c3838fa495397631320170e7e87a627aa12bca5bfe5056f82879c3a40e813035",
+      "proof": "Same Feature18/134native after-only proof preceded registration; no rerun/hostedCI claim",
+      "scope": "Private postFull9 explicit MySQL Feature registration only"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/top-performer-current-frontend-adoption-receipt.json",
+      "sha256": "84215f6aaa8ed623811873fc6a4dd9ea5ed8457afac5032589bf89941b858294",
+      "proof": "639Node/globalquality/clientSSR+2scanner-equivalent generated files; no wholecurrentPHP/SSRruntime claim",
+      "scope": "Private UI3+380buildoutputs177assetdeletes+2generatedcomments,562pre/postunion; laterNFLPHP distinctepoch"
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/subscription-tier-boundary-adoption-receipt.json",
+      "sha256": "791426dd719ee2787fc6477dd3424cde90e8675ce5e6d809015534245d6677d3",
+      "proof": "Before8actualsyntheticrouteHTTP200fail4configuredpositive16assert; formatted21/46PASS256M2.10Pest/2.189wrapper +2Pint0; all9originalsubscriptioncases retained.",
+      "scope": "Unknown explicit tier refusal; null omission/configured tier ordering/auth/subscription and explicit bypass preserved. Defensive middleware only; no production alias route usage found."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nba-playerstat-factory-adoption-receipt.json",
+      "sha256": "b801978e15e2564b0802a5c7a330dbd9b10b80bfe2a024921b1f1c7bdc7153ed",
+      "proof": "ActualFactory::raw seeded3invariantfailures20assert\u2192same3temporaryprobes+existingmetrics/API42/678PASS256M2.61Pest2.691wrapper;1Pint0/postformatbyteidentical.",
+      "scope": "Exactly3syntheticfactorylines:made/attempted threes bounded by allFG, points count3Ponceabove2*allFG; no newpermanenttest or productionmath."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/offensive-trend-data-adoption-receipt.json",
+      "sha256": "4f3c33dcd9535a625b89c6459af6541cb12b1688b24449f05481fc21a37826f2",
+      "proof": "Before10fail5positive52; expanded15semanticfail7positive+1NAN accessor error separate. Withheldprototype4negativefail25positive96; final8file85/643PASS256M3.87Pest4.043wrapper,29new0query/HTTP controls;2independentRootPint0.",
+      "scope": "Basketball/baseball observed-count admission and means, nonnegativefinite perfieldpairs; realzero kept, footballmethod/thresholds unchanged."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nba-live-input-adoption-receipt.json",
+      "sha256": "a3c3ef623394ce4cacdc3a67e3d3962a454f253b3fa7f1c610af3ec11f3b6be1",
+      "proof": "Before16fail5positive46; final4file62/297PASS256M3.51Pest3.604wrapper,23newcontrols,6valid old/new arrays equal;2independentRootPint0.",
+      "scope": "NBA current rawinteger score/period/clock admission beforecoercion/baseline; invalidstateclear; exactmathtail/defaults unchanged, overflow-only max, no inventedOTcount."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-total-rule-direction-adoption-receipt.json",
+      "sha256": "db5054051283779f489259845ed53968aa0880d9ec7508cb13a4a360dc93ea9b",
+      "proof": "Actualcurrentengine/config3fail5positive14; final4file130/849PASS256M5.66Pest,18newcases/2RootPint0. First SOURCE_VERSIONsetupfailure preserved, testenvironment corrected only.",
+      "scope": "Rule-local standalone opposite totaldirection refuses, ambiguousbothrefuses; neutral rules retain existingglobalmatchingedge prerequisite. No engine/schema/probability/approvalchange."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/account-ui-current-frontend-adoption-receipt.json",
+      "sha256": "c9c8289b41528848fc582dcb9b16e54b407929a54626006e5bb5205a0aefc75b",
+      "proof": "656Node zero skips, prior639titles/131testhelpers retained; globalquality/staticclientSSR",
+      "scope": "Private UI6+380outputs173obsolete generated deletes;559union exact pre/posts. No generated source delta, no wholePHP/browser/SSRserver claim."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/dashboard-health-status-adoption-receipt.json",
+      "sha256": "f38cc5a3d754e893a8015fb5609a31d4200f0f5cdcc8046d35e6450c9605f515",
+      "proof": "Actual authenticatedDashboard11case before7misclassifications4positives150assert; final13new+3existingfiles74/1534PASS256M5.10Pest;2Pint. Initial SSRblocked500 setup stage preserved.",
+      "scope": "Inclusive onehour storedobservation status only, freshfailing dominates; absent/unrecognizedunknown; warningoverpassing. No cache/sports/permission/date policy or JSchanges."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/fpi-season-fence-adoption-receipt.json",
+      "sha256": "12ca3b9306f36a2687942375e4aef6a6c50aa91f8150aa2fd77d1728e3f7f3d9",
+      "proof": "FPIv5 portable89/420128M +native6/101128M383/271; original15 identities conserved; v4failed common-schema epoch retained.",
+      "scope": "Dedicated activated/drained season-source fence/privateonly; acceptedempty originalTTL and intentional refusednonempty retrycost; no model/math/default/approval/production activation or fullcandidate certificate."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/mlb-home-outcome-alias-adoption-receipt.json",
+      "sha256": "7a00cacdfea8a9da40c8183a8268bf9068aaf636ffd2e3f98812a9420f0253af",
+      "proof": "Original5fail2positive +draftwhitespace3fail7positive; final17/43 andseparate realgeneration1/9,Pint2.",
+      "scope": "MLB onlyempty/whitespace alias guard, actualModel runline extraction; no line sign/model/weights/approval or production wrongline incidence claim."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/legacy-generator-atomic-adoption-receipt.json",
+      "sha256": "e0471a8112fa45a3e016ed1cb494eb71caebfaa592fec8b856f417f4a0cbef1d",
+      "proof": "Portable30/203@256M; native after-only17/139@128M in exact6/5/6 disjoint plans,canonicalevents/JUnit/strict0 and3clean383/271 lifecycles,selected7048/15859/206/env stable; original124timeout and0filter setup remainfailed.",
+      "scope": "Exception/save-cancellation atomic prediction+run+snapshot writes, standaloneGamefirst and outerafterCommit dispatch identity; real current/nativeMLBmatcher02da compatible no-odds companions."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cfb-stage-receipt-generation-adoption-receipt.json",
+      "sha256": "f9cc2a7f74a1294fe7a7daa2d27938427c2acf2feb27c85b21cb8ea6d1c4cf4e",
+      "proof": "Stage portable7/52+existing4/14; nativeAFTERONLY7/59 strict1zero383/271 allstable/stopped",
+      "scope": "Supersededgeneration receipt CAS only; no arbitrarycallback rollback/inheriteddurability/deadlock-free/nativeallrace/production claim; no oldIDmoves."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-diagnostic-output-adoption-receipt.json",
+      "sha256": "a4b380f314960d65e9c959cede481b8add0483854c710d4686ec2a1eca71c7f1",
+      "proof": "Final formatted same8 controls: actual6fail2positive six protected files overwritten before;8pass after, no fits, real schema/dataset/folds/file IO with computation stubs.",
+      "scope": "Diagnostic dataset/schema alias refusal only; postFull10 source and no fit or activation."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/developer-meter-persistence-adoption-receipt.json",
+      "sha256": "d21d1817498cfdfec4cfe646421d3c908d0e0635480aa15b6f2b5090186db183",
+      "proof": "Debug-free10/62portable;AFTERONLYnative6/50strict1zero383/271/allstable/stopped",
+      "scope": "Pending-meter staged fields/finalmembership persistence only; historical replay unchanged, no provider export/Full10 transfer/production certificate."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-market-cohort-comparison-adoption-receipt.json",
+      "sha256": "ceb7db67faf175d107fb8cddf77cf11ab1a85459162b7de3d47344a679779aea",
+      "proof": "Same15 nofit before9fail6positive\u219215pass;39focusedcompatibility;rawJUnit/sourcebound",
+      "scope": "Paired observed-market evaluation bookkeeping; no model/math/default/publicapproval/production/Full10 transfer."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-metric-observation-adoption-receipt.json",
+      "sha256": "927005cc1a93221146a714bf50155932ee79b25f904f354250bad6ef94fbc508",
+      "proof": "Same31/154 portable and exact4-native-shard31/154; legacy383\u2192384 preservation separately verified.",
+      "scope": "NFL metric receipts/lineage; no fullforecast/Python/production/activation/Full10 transfer."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/webpush-registration-persistence-adoption-receipt.json",
+      "sha256": "fd74e25739e5567da32566abef6fe335809184593d7f4450c9d1d7a05933d6a1",
+      "proof": "Currentcopy74/383portable;AFTERONLYsame17/143native strict1zero; historical failedstates/epochs retained.",
+      "scope": "Final persisted registration acknowledgement; initialreservation/concurrency/provider/Full10 limits retained."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/mlb-probable-starter-null-ui-adoption-receipt.json",
+      "sha256": "d6f2f6cbd8524c04b32b91dffd45ef985f1648fd41ed97a3917b60be160ab446",
+      "proof": "Actual compiledSSR3fail3positive\u21926pass; fresh main662 conserved656/globalquality/staticclientSSR pass.",
+      "scope": "Probable-starter nullable display only;380generatedoutputs173obsoletepaths; Full11frozen96 excludes this laterUI/build epoch."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-observation-clock-fixture-adoption-receipt.json",
+      "sha256": "3b9df28031d6476b27dc041835d3ee334e2edaff9ec69ab0c7e63c5c89500bee",
+      "proof": "Pristine11fail/23positive;final53/670portable strict0;nativeSAME8matrix/68within22/364 only.",
+      "scope": "10test/support fixturepaths only; runtime/math/default/PITunchanged;45oldIDs+8matrix conserved; failedFull11notrewritten."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cbb-pagination-scoreboard-preload-adoption-receipt.json",
+      "sha256": "b16b319d319010585a4737536a5e7f879229c7df328eee1939095789eb7b2718",
+      "proof": "CBB4+old2 portable/native44; scoreboard11portable68; combined17portable112.",
+      "scope": "Chronological pagination and removal of a duplicate preload;3source/testpaths, full integration/release still pending."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cbb-forecast-score-adoption-receipt.json",
+      "sha256": "4b903864945a4ed4ce71ff01ffa944671cae74450652bbb3f63c671c930878db",
+      "proof": "Same8/252; complete existing compatibility cohort36/462. Native AFTERONLY exact8/252 within combined22/364; attributed only to separately pinned peer.",
+      "scope": "CBB final tournament elimination requires both observed scores; genuine zero/winner and all existing policies preserved. No probability formulas, model/default/approval changes; public false-zero values are corrected. No producer/provider change; no whole-suite/release claim. Full11 frozen96 excludes this later repair."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cbb-live-observation-adoption-receipt.json",
+      "sha256": "fb63392bfc751d3527d8b65af714284116b1c0e469b7b0e2baa9fa2ea1e8c330",
+      "proof": "Same21/143PASS; formatted whole existing action/live-retirement compatibility56/298PASS128M. Five valid arrays/formula suffix unchanged; no native proof.",
+      "scope": "CBB live projection requires observed current raw scores/period and a valid bounded colon clock; unavailable current state clears stale projection while historical snapshots remain unchanged. No probability formulas, model/default/approval/shared-parser/baseline-policy changes. Missing-state live projections are withheld; no canonical missing-input negative/native/full-suite/release qualification. Full11 frozen96 excludes this later repair."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cbb-possession-cli-selector-adoption-receipt.json",
+      "sha256": "7f0577c1368fb1fb1115f2a3a33d87dcdde9ab0e75a9a99a0cb8ee9376396cee",
+      "proof": "Same expanded23pass; final29/96 including existing6,2Pint. SQLite actual CLI/action only.",
+      "scope": "Strict CBB possession CLI season/game/limit selector admission before any maintenance writes; intentional rebuild scope preserved. No native command proof transfer from prior native22. No concurrent source/whole-suite/production/provider/deployment certificate. Rebuild remains season-wide even with narrow input."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/mlb-score-reconciliation-persistence-adoption-receipt.json",
+      "sha256": "7dc3d8e045ac8543f21704e6f57457aafe9f8b2dc007ccb6fd588ecc181d8a84",
+      "proof": "Portable44/236; expandedbefore10fail4positive64; originalrawproof retained. JUnit identity only.",
+      "scope": "Per-game final-score/source acknowledgement; native and whole-suite qualification not claimed."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-basic-sos-observation-phase-adoption-receipt.json",
+      "sha256": "f97bf0e426d6a6ca90444b3608e2ee06acd9a3c5bfb41abcf5310982e7f41404",
+      "proof": "Same9pass63assertions; final36/185 including existing metric tests,2Pint. SQLite public action only.",
+      "scope": "NFL basic SOS admits only observed complete opponent results in the requested phase. No native/concurrent-source/allocation/production/calibration/approval certificate. Full12 excludes this later repair; existing zero/tie/formula policies preserved."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cbb-tournament-incomplete-result-adoption-receipt.json",
+      "sha256": "0f3d393f746c5c3d1e75b3f9c11f52e51ca1671ca5c3119c07cd1d0d53ea0ec7",
+      "proof": "Formatted same16/172 plus owning5file70/541 at256M; Pint3. Ten known-positive full arrays/generated2026 rows conserved.",
+      "scope": "CBB tournament records require paired observed final scores; incomplete finals refuse outlook publication before new snapshot/output writes. PortableSQLite only; native pending. Crossseason2025 history preservation only, not same-season multiversion guarantee. No probability formulas, model/default/approval changes, no replacement probabilities or equal-score policy change. No provider/production/schema/bootstrap execution. Full12 frozen102 predates this repair; no whole-suite or release transfer."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-historical-qb-observation-adoption-receipt.json",
+      "sha256": "d59cb00ce7d222ed41cdce04dc967f8f8306cedf47ee180342bca80407fb4b39",
+      "proof": "Same5pass34assertions; final40/271 including existing generator/provenance tests,2Pint. All five cases retain six numeric prediction fields and entire snapshot outputs exactly.",
+      "scope": "Applied historical QB form retains numeric reconstruction but does not attest PIT without supported consumed-form observation provenance. SQLite only, no native/production/all-input PIT guarantee. Full12 excludes this later repair. Real observed depth identity remains unverified form; no old history/approval/numeric changes."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nba-postseason-forecast-evidence-adoption-receipt.json",
+      "sha256": "db179a1ade93ff61993f04e892277b361e01da468b411bd17b22ccc9639cf651",
+      "proof": "Portable10/46/Pint3;7before4fail3positive27; exactnumericconservation onlytwo postseasoncases.",
+      "scope": "Storedpostseason admission for existingNBA two-team shortcut; one explicitowningtitle migration requires future actualopaque mapping; no native/round/approval/full12 transfer."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/combined-dependency-security-adoption-receipt.json",
+      "sha256": "020a39bce6cab0a3687ea378abe3c86728589586c602a82c4811bb90ead6ca98",
+      "proof": "Frozen105+dependency4; Node662/134hashes, root+standalone quality/static build; focusednewPHP132/539. Attempt1 refused preserved.",
+      "scope": "Private dependency source4/vendor+Node tree replacement/static380 outputs and300 obsolete deletes/private2 runtime-cache removal. Excludes standalone dist, later106/107 wholeapp transfer, production/browser/runtimeSSR/full13."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/mlb-live-observed-state-adoption-receipt.json",
+      "sha256": "a424e2020dc57192b140cef791442c55c71bec34de5acabdfb6661a516183021",
+      "proof": "Portable22/277 and owning53/491; native10855/531strict0 with53owning+2private diagnostic; allstability/384271/stopped.",
+      "scope": "ObservedMLBlive score+inning input admission and localordinal normalization; ONLY2paths, no privatecapacitytest/DDL/math/approval/fullrelease transfer."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cfb-adaptive-calibration-storage-adoption-receipt.json",
+      "sha256": "8d07b398fddfdcfd9bc6d81a598997f8e9737ae3601b9696ff2687fe6386aa07",
+      "proof": "Same4 plus unchanged public-handle compatibility:5/44; successful current-byte Pint receipt separately required.",
+      "scope": "CFB calibration replacement storage atomicity and cancelled-create acknowledgement. SQLite only; tiny synthetic PHP learning compatibility; no native/concurrent activation uniqueness/production/approval/full-candidate certificate. Learning math/defaults unchanged."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-bundle-extraction-cleanup-adoption-receipt.json",
+      "sha256": "afb8fcb632794b05ef806ad67ebac37553e9cfd93540005f873d9998729ccd97",
+      "proof": "Final formatted4/49; two-file Pint--test0, original2 actual IDs conserved.",
+      "scope": "Local registered opaque-container/filesystem cleanup only. No Python/model inference/fitting/native/fullsuite/production/activation. Shared application/XML/env/dependencies/assets unchanged; no bootstrap/schema/package/service cache operations."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/public-asset-metadata-adoption-receipt.json",
+      "sha256": "5c69cdce0cb8afb0f442d05d0b774d8cba03612b219174ca25ac2fe2d5d6f50f",
+      "proof": "Static all4manifest PNG IHDR dimension checks; independent exact2diff peer.",
+      "scope": "Manifest actual apple512 declaration and removal of unsupported fixed OG dimensions only. No image edits/remoteobject or browser/production/fullsuite certificate."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/daily-digest-missing-probability-adoption-receipt.json",
+      "sha256": "c568093398268522ad6b48eec40a18d6b1025e994f19299a2b2768d867d6ce5d",
+      "proof": "Finalformatted4/33 subsetofowning19/97 strict0, Pint2; threepositivepayloadsexact; missing-onlynull.",
+      "scope": "SQLite synthetic only; existing qualifyingrecommendationboundary mocked. No provider/mail/notification/production/native/fullcurrent certificate; math/default/approval unchanged."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-monitoring-market-display-adoption-receipt.json",
+      "sha256": "891f4b867aa400dfb89cf459f6dc7795e1a7738c2da627be8ab2a4989e2f3da5",
+      "proof": "PHP7/70; separate compatibility14/166; Pint2; fresh Node668/old662+6 and134 retained test/helper hashes; globalquality/static clientSSR/standalone builds.",
+      "scope": "Monitoring DTO/display only; no probability formulas, model/default/approval changes. Frozen113 plus monitoring4; no full-current PHP/browser/SSR-server/production certificate."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-live-nullable-pregame-adoption-receipt.json",
+      "sha256": "f1a34667efd6a17408e4afda703035dfaddf233e850d5d7d58bb95c2f89ff3b9",
+      "proof": "Producer-shaped boundary4 controls and separate27 compatibility bodies; original verifier-refused receipt retained with offline posthoc verification. Fresh Node672/old668+4 and135 prior test/helper hashes, globalquality/static builds.",
+      "scope": "Nullable pregame display boundary only; no probability formulas, model/default/approval changes. Qualified application inputs equal114 plus nullable2. No paired PHP producer lifecycle/browser/SSR-server/production/full-current release certificate."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/mlb-last-output-test-routing-adoption-receipt.json",
+      "sha256": "01fa72d0f5cd1da372a2f6ff4cf053f60bfbfae94503efff59aa22bb65b3d2ec",
+      "proof": "Actual3/30 SQLite, strict0, Pint1, exact27 owning opaque IDs conserved; no runtime defect/native/Python fitting claim.",
+      "scope": "One private existing SQLite test routing condition only; no runtime/sharedapp/XML/deps/environment mutation. Historical title coverage caveat preserved."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-reason-explanation-adoption-receipt.json",
+      "sha256": "52d610854f60cd52fa5e5b7646a8c9d7cc1c78486cf546a264062b635d979b90",
+      "proof": "Actual original23:15fail8positive243; prototype23:8fail15positive258; final23/265; fresh67/538 compatibility and Pint3. All canonical IDs, six guards and owned groups qualified.",
+      "scope": "Two private NFL runtime files and new23 control test; owning guides and exactly two findings. No shared application/dependency/XML/environment mutation."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-calibration-domain-adoption-receipt.json",
+      "sha256": "ef18515858f6521b6b666be90d46a4ee6ad434d7b7330e57c81b96b55d23ffae",
+      "proof": "Actual public-chain plus reader8/80 and separate23/282 compatibility; compiled label1. Fresh673 conserving672 prior identities and136 prior test/helper files; globalquality/static builds.",
+      "scope": "Monitoring probability-statistic cohort and observation-count label only; no probability formulas, model/default/approval changes. Qualified immutable117 plus calibration6. No scientific approval/browser/SSR-server/production/full-current release certificate."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/security34-ci119-private-adoption-receipt.json",
+      "sha256": "b26e13b4645a30f119aaba0baf5dd9a4630339212d94161a948e98d032bc7551",
+      "proof": "Fresh offline34 runtime:154NFL/99MLB/20contract, exact canaries and both Parquet loaders; all34 publicmetadata available/no reported advisories; independent source/readback and canonical YAML AST.",
+      "scope": "Security dependency closure, CI ARM3.12.16 contract and c6e Linux memory test measurement only; hosted execution and production remain pending."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/women-play120-private-adoption-receipt.json",
+      "sha256": "3e4768e8fde9892fd02d4ad1634962ef254382487735e55c812ae98c396842ac",
+      "proof": "Actual8fail/4pass BEFORE, final12pass/82assertions strict0/Pint5; independent DTO/row/resource and source peer.",
+      "scope": "Four women play model/resource fields plus regression and guide; WCBB default disabled, no historical reconstruction/math/production qualification."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/ui121-private-adoption-receipt.json",
+      "sha256": "8a05154b956a8aee517c29f07ad4f5b78c69c2db73ac28b631fca318303bdc8b",
+      "proof": "Actual canonical v5 permanent24, fresh existing38 and global673 success explicitly Root-bound.",
+      "scope": "Private4UI+6permanentMJS+package script+guide; ignored generated client/SSR outputs, not automatic Git inclusion."
+    },
+    {
+      "receipt": "/private/tmp/backend-scheduler-doc122-prep-20261128/scheduler122-adoption-receipt.json",
+      "sha256": "88fe81030eb6c9fba6f2743485d043dc0cb12451f05dc59afc52e6a11d629dea",
+      "proof": "Source-only daily10:10 scheduler correction, exact whole-document review and Root-authorized final browser-peer prerequisite.",
+      "scope": "NFL player-prop scheduler sentence and browser-guide build prerequisite only; no runtime, worker, provider, deployment or staging changes."
+    },
+    {
+      "receipt": "/private/tmp/root-eof123-pure-whitespace-prep/adoption-receipt.json",
+      "sha256": "a5e65dc72a8780a74a31b5ba99641820f9e37eed71ef8682d0dfb30623511f29",
+      "proof": "Exact one-byte EOF trim; complete-preimage receipt and independent AST/compiled-code conservation bound.",
+      "scope": "Exactly one redundant LF removed at EOF in private candidate and durable clean source only. AST including positions and compiled marshalled code identical on pinned CPython3.12.14; no module execution or numeric/model/policy/config/dependency change. Shared application source and frozen qualification epochs remain unchanged."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/ci-prerequisite-sdk124-private-adoption-receipt.json",
+      "sha256": "1a590b774577ae2d010b71aa364d07e15757c78ced172c7021ce47f63053eeb9",
+      "proof": "Root-reviewed combined three-file integration124; exact scoped local outcomes and source peers bound.",
+      "scope": "Three source files only in private candidate and clean checkout. Existing Node673 tests/assertions preserved; local helper generation673pass, hosted after-pass not transferred. SDK nullable number normalization bounded by exact accepted fixture and peer. No shared application changes, Git index staging/commit/push/deployment or production/model execution."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/sdk-nullable-date125-private-adoption-receipt.json",
+      "sha256": "8b5e23923f7a4390bbaeb15a1b1db980809d27c8c0b2b07dd0908aba21b12fef",
+      "proof": "Root-reviewed nullable-date three-file integration125; exact scoped local outcomes and source peers bound.",
+      "scope": "Only SDKworkflow plus pinned required-nullable TypeScript template helper and six-case runtime test in private candidate/cleancheckout; no sharedapplication, Git staging/push/deploy or normativeAPI change. Same6 actual2fail4positive\u21926pass/fullTScompile qualified; hostedreplay pending."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/native-ci126-private-adoption-receipt.json",
+      "sha256": "8e19bd32c6c7d8ac39c3c761a4c0f575457135de257577f08ac214de88a92973",
+      "proof": "Root-reviewed nativeCI one-file integration126; exact scoped local outcomes and source peers bound.",
+      "scope": "Only nativeCI workflow successor in private candidate/cleancheckout; exact1777 disjoint declaration metadata bound, no hostedbodypass transfer. Existing standalone7PHP/SDK source retained; no sharedapplication/Gitstage/push/deploy or production change."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/native-ci-utc127-private-adoption-receipt.json",
+      "sha256": "429d2da41653617d95570b44a24551e226333e64c1ded29130d2d952c67f3d48",
+      "proof": "Root-reviewed nativeCI UTC-prerequisite one-file integration127; exact scoped local outcomes and source peers bound.",
+      "scope": "Only nativeCI disposableUTC prerequisite andparallelism workflow successor; exact qualifiedlocal evidence andRootreview required. No apppolicy/test/ID/productionchange orguardweakening; no hostedafterpass transfer."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/native-profile-compat128-private-adoption-receipt.json",
+      "sha256": "4f4021ecd184c9ac2ada5dd5f84bb9b96bd3b10c30f601cc9102fcc9bcf0b24b",
+      "proof": "Root-reviewed six-source profile/fixture integration128; exact scoped local outcomes and actualcanonical metadata bound.",
+      "scope": "NativeCI engineprofile/realbuild/testing-env prerequisites plus portablefixture corrections and4newnative engineboundary controls. DefaultPHP4retained; actualoneNFLdatasetIDmigration. No application policy/formula/productionDDL or privilegechange; no fullnativehostedpass transfer."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cfb-play-source-equality-adoption-receipt.json",
+      "sha256": "d9d88990877a033261c2d1929cc22c93e8553b52ec0cb2da1fb7382a30eab66c",
+      "proof": "Root-reviewed native5/47, separatePure8/8 and exactCFB3 source integration",
+      "scope": "Same exact three sourceposts in R and C; S originalapplication unchanged. Observed native closingfixture plus local type/list-preserving source_state map-order comparison. No global hash, formula, policy or production change."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/publication-consistent-snapshot-worker-adoption-receipt.json",
+      "sha256": "74d784dcc03cdaa7fea227e1ac87653f5a4795e7be09b63857cfc491fdce0fee",
+      "proof": "Root-reviewed clean worker-only native2/16 and exactone-worker source integration",
+      "scope": "Same exact clean workerpost in R and C; original parent test and S application unchanged. Explicit nonlocking inherited snapshot prime precedes publication admission locks. No diagnostic helper/logger, deadline, final assertion, application lock/policy or production change."
+    },
+    {
+      "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/native-mlb-observed-fixture131-private-adoption-receipt.json",
+      "sha256": "e9435fc6d407d1280bd5d756d7ce0419419d2653292266f82ce816e2188d7859",
+      "proof": "Root-reviewed nativeMLB observed fixture-only one-file integration131; exactlight/sourcepeers bound, hostedqualificationpending.",
+      "scope": "Only two supported observed-UTC MLBfactory opt-ins inoneexistingnativeElo concurrency fixture. No runtime/globalfactory/guard/assertion/ID/timebudget changes. Source/lightqualificationonly; freshhostedstrict replay remainsrequired."
+    },
+    {
+      "receipt": "/private/tmp/root-source132-adoption-composite-retrospective.json",
+      "sha256": "172253a8ca4c5b10bf561cdd5a29de98fb8533183ccc2d0b33757598c03a20e9",
+      "proof": "Retrospective exact historical source132 composite; actual Git56posts and original integration/format/docs/peer records, not a new adoption/manual/CI credit.",
+      "scope": "LegacyElo/billing/NFL outside-SQL completion and owning docs; failed132MLBscorecontrols preserved."
+    },
+    {
+      "receipt": "/private/tmp/root-source133-adoption.json",
+      "sha256": "9c764eb89c401ab38c97bc2f8a3c846355130ad5ce1ea625d951f189612f0dca",
+      "proof": "Actual Root-performed source133 integration; literal original adoption receipt. Current138 CI acceptance is separate from each historical source epoch.",
+      "scope": "Three-path malformedMLBscore caller preflight/test/guide; targeted42/160; native133failed retained."
+    },
+    {
+      "receipt": "/private/tmp/root-source134-adoption.json",
+      "sha256": "d11caba0d4a83646b79bedcb59404aff9126e3858ef59e3e168c52efdd08a22a",
+      "proof": "Actual Root-performed source134 integration; literal original adoption receipt. Current138 CI acceptance is separate from each historical source epoch.",
+      "scope": "Two CI isolation/diagnostics files only; not an application repair."
+    },
+    {
+      "receipt": "/private/tmp/root-source135-adoption.json",
+      "sha256": "55831aadfd26a3c766691366d017d1ff31febf4de1db661bcbeae5ccc09b8c87",
+      "proof": "Actual Root-performed source135 integration; literal original adoption receipt. Current138 CI acceptance is separate from each historical source epoch.",
+      "scope": "Native test lifecycle+real-service diagnostic proxy; SQLite55/717; hostedinitialPDOsetuprefusal retained."
+    },
+    {
+      "receipt": "/private/tmp/root-source136-adoption.json",
+      "sha256": "3d0f6deff659b4f67fee1e3e26c657b50ba0d3abb728e6a5bbe9ef9bc1da79ac",
+      "proof": "Actual Root-performed source136 integration; literal original adoption receipt. Current138 CI acceptance is separate from each historical source epoch.",
+      "scope": "One test-helper initialframeworkPDOreconnect correction; nativeactual1406pathoverflow retained; no wholePHPpass."
+    },
+    {
+      "receipt": "/private/tmp/root-source137-adoption.json",
+      "sha256": "048efddd052e57d226156ebff905d116dc7f25aa3a615636209c374158404892",
+      "proof": "Actual Root-performed source137 integration; literal original adoption receipt. Current138 CI acceptance is separate from each historical source epoch.",
+      "scope": "Four-path compact prepared local-cache correction, regressions and guide; protected object namespace unchanged; targeted SQLite25/489, hosted PHP10461/68554 and native13 55/686 passed. Native2 later reached its deadline with one unfinished case; whole137 remained failed. Current138 acceptance is bound separately at the final checkpoint."
+    },
+    {
+      "receipt": "/private/tmp/root-source138-adoption.json",
+      "sha256": "6037a3ce066bc3d5211844488e9d84fe9a559eea5dcc7b54a58a6e909718115d",
+      "proof": "Actual Root source138 one-workflow integration; exact four selection lines only, whole-class partition moves.",
+      "scope": "Unchanged Clock10 2\u21925 and CFB7 7\u21926; actual prior1899-ID Counter conserved. At adoption fresh138 fullCI remained required; final current checkpoint now binds accepted138 all32. Source137 native2 timeout remains historical. No application/runtime/test/XML/timeout changes."
+    }
+  ],
+  "pending": [
+    "New combined-source verification after privately accepted final-output repair and pending cache-writer changes; fourth result remains own frozenepoch",
+    "Remaining artifact promotion/archive/report/period registration and final inference-output protocols",
+    "Exhaustive file/route/workflow review",
+    "Dependency advisory metadata authorization and actual audit",
+    "Production connections, scientific validation where required, recovery and exact-release acceptance"
+  ],
+  "complete_default_checkpoint": {
+    "manifest_sha256": "46ddc1cbfd3a4afd1ecc4293de0ceb63a3262f90278d8d07442d7e3ad86196ae",
+    "passed": 9467,
+    "failed": 0,
+    "skipped": 0,
+    "assertions": 61203,
+    "isolated_lane_included": true,
+    "strict_five_plan_verified": true,
+    "known_external_before_controls_open": 6,
+    "later_private_changes_excluded": true
+  },
+  "backend_migration_source_review": {
+    "report": "backend-migration-history-complete-2026-11-27.json",
+    "sha256": "dd7bd691e912c3873b90df5daad036e1b09e2df9fd6bd48a1259130a9daf5503",
+    "coverage": "backend-migration-history-complete-2026-11-27-coverage.csv",
+    "coverage_sha256": "4ac7144db2bb3dd7c977c6f3242ed06803021c03ae9fb1cdb7402d57238d5c21",
+    "new_full_files": 157,
+    "lines": 8629,
+    "current382_exact_CSV_union_remaining": 0,
+    "limits": "Source-only historical up/down plus targeted owners; no production/populatedupgrade/down/onlineDDL certificate."
+  },
+  "current_source_checkpoint": {
+    "status": "ROOT_ALL32_CURRENT_SOURCE138_CI_ACCEPTED",
+    "head": "ec08bd3cc549f42a36407b45f9d1fdd073e03e8d",
+    "tree": "30123e8e9b8ac02a938bc551b4bc230f0b907a56",
+    "Root_final_CI_verdict_sha256": "bf8305384b04b211e5b92f500c47ac99141b7ca51ce813de2203cc2f2ba01dfe",
+    "limits": "CI/source accepted only when literal Root verdict bound; user declined staging; no production/scientific certificate.",
+    "PHP": {
+      "tests": 10461,
+      "assertions": 68554,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "nativeMySQL": {
+      "tests": 1899,
+      "assertions": 10761,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "checks": 32
+  }
+}

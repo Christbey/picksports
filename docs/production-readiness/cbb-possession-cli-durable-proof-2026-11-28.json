@@ -1,0 +1,10 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/cbb-possession-cli-private-proof-20261128T043323Z.tar.gz",
+  "sha256": "997c3c7046576bb727ccdb979f585a17529003f082bb80ae3c1912aac68c74c9",
+  "bytes": 1211071,
+  "payloads": 47,
+  "members": 48,
+  "full_readback": true,
+  "source_barriers": true,
+  "scope": "Accepted scoped CLI2 repair and immutable synthetic before/after evidence; not Full12 result or native command proof."
+}

@@ -1,0 +1,269 @@
+
+   FAIL  Tests\Feature\NFL\MetricCaptureObservationClockTest
+  ⨯ it refuses receipt metadata drift rather than relabeling its source… 1.53s  
+  ⨯ it refuses receipt metadata drift rather than relabeling its source… 0.02s  
+  ⨯ it refuses receipt metadata drift rather than relabeling its source… 0.02s  
+  ⨯ it refuses receipt metadata drift rather than relabeling its source… 0.02s  
+  ⨯ it refuses receipt metadata drift rather than relabeling its source… 0.02s  
+  ⨯ it round trips the declared application wall carrier including real… 0.02s  
+  ⨯ it round trips the declared application wall carrier including real… 0.02s  
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NFL\MetricCaptureObservationClockTest > it refuses…    
+  Failed asserting that two arrays are identical.
+  -Array &0 []
+  +Array &0 [
+  +    1 => Array &1 [
+  +        'wins' => 9,
+  +        'losses' => 3,
+  +        'predictive_rating' => 1700.0,
+  +        'future_strength_of_schedule' => 1500.0,
+  +        'recent_form_rating' => 0.5,
+  +        'injury_total_adjustment' => 0.0,
+  +        'calculation_date' => '2026-10-01',
+  +        '_source' => 'snapshot',
+  +        '_metric_evidence' => Array &2 [
+  +            'mode' => 'current_capture',
+  +            'observed_at' => '2026-11-27T00:00:00+00:00',
+  +            'cutoff_at' => '2026-11-28T12:00:00+00:00',
+  +            'source' => Array &3 [
+  +                'metric_id' => 1,
+  +                'season_type' => '2',
+  +            ],
+  +            'values_hash' => '959d802bd004ecdc275e093806eefde36c441012937262b9e41c05648e110080',
+  +            'historical_availability_proven' => true,
+  +            'limitation' => 'Captured metric values were observed at this receipt time; other forecast inputs are not certified.',
+  +        ],
+  +    ],
+  +]
+  
+
+  at tests/Feature/NFL/MetricCaptureObservationClockTest.php:253
+    249▕     }
+    250▕     $stored->observation = $receipt;
+    251▕     $stored->save();
+    252▕     $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
+  ➜ 253▕     expect($method->invoke(app(TeamFuturesProjectionService::class), 2026, now(), true, true))->toBe([]);
+    254▕ })->with(['relative-clock', 'source-identity', 'extra-source-field', 'cutoff-identity', 'mode-identity']);
+    255▕ 
+    256▕ it('round trips the declared application wall carrier including real local midnight', function (string $instant, string $wall) {
+    257▕     config(['app.timezone' => 'America/Chicago']);
+
+  1   tests/Feature/NFL/MetricCaptureObservationClockTest.php:253
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NFL\MetricCaptureObservationClockTest > it refuses…    
+  Failed asserting that two arrays are identical.
+  -Array &0 []
+  +Array &0 [
+  +    1 => Array &1 [
+  +        'wins' => 9,
+  +        'losses' => 3,
+  +        'predictive_rating' => 1700.0,
+  +        'future_strength_of_schedule' => 1500.0,
+  +        'recent_form_rating' => 0.5,
+  +        'injury_total_adjustment' => 0.0,
+  +        'calculation_date' => '2026-10-01',
+  +        '_source' => 'snapshot',
+  +        '_metric_evidence' => Array &2 [
+  +            'mode' => 'current_capture',
+  +            'observed_at' => '2026-11-28T12:00:00+00:00',
+  +            'cutoff_at' => '2026-11-28T12:00:00+00:00',
+  +            'source' => Array &3 [
+  +                'metric_id' => 999999,
+  +                'season_type' => '2',
+  +            ],
+  +            'values_hash' => '959d802bd004ecdc275e093806eefde36c441012937262b9e41c05648e110080',
+  +            'historical_availability_proven' => true,
+  +            'limitation' => 'Captured metric values were observed at this receipt time; other forecast inputs are not certified.',
+  +        ],
+  +    ],
+  +]
+  
+
+  at tests/Feature/NFL/MetricCaptureObservationClockTest.php:253
+    249▕     }
+    250▕     $stored->observation = $receipt;
+    251▕     $stored->save();
+    252▕     $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
+  ➜ 253▕     expect($method->invoke(app(TeamFuturesProjectionService::class), 2026, now(), true, true))->toBe([]);
+    254▕ })->with(['relative-clock', 'source-identity', 'extra-source-field', 'cutoff-identity', 'mode-identity']);
+    255▕ 
+    256▕ it('round trips the declared application wall carrier including real local midnight', function (string $instant, string $wall) {
+    257▕     config(['app.timezone' => 'America/Chicago']);
+
+  1   tests/Feature/NFL/MetricCaptureObservationClockTest.php:253
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NFL\MetricCaptureObservationClockTest > it refuses…    
+  Failed asserting that two arrays are identical.
+  -Array &0 []
+  +Array &0 [
+  +    1 => Array &1 [
+  +        'wins' => 9,
+  +        'losses' => 3,
+  +        'predictive_rating' => 1700.0,
+  +        'future_strength_of_schedule' => 1500.0,
+  +        'recent_form_rating' => 0.5,
+  +        'injury_total_adjustment' => 0.0,
+  +        'calculation_date' => '2026-10-01',
+  +        '_source' => 'snapshot',
+  +        '_metric_evidence' => Array &2 [
+  +            'mode' => 'current_capture',
+  +            'observed_at' => '2026-11-28T12:00:00+00:00',
+  +            'cutoff_at' => '2026-11-28T12:00:00+00:00',
+  +            'source' => Array &3 [
+  +                'metric_id' => 1,
+  +                'season_type' => '2',
+  +                'unreviewed_extra' => 'must not escape',
+  +            ],
+  +            'values_hash' => '959d802bd004ecdc275e093806eefde36c441012937262b9e41c05648e110080',
+  +            'historical_availability_proven' => true,
+  +            'limitation' => 'Captured metric values were observed at this receipt time; other forecast inputs are not certified.',
+  +        ],
+  +    ],
+  +]
+  
+
+  at tests/Feature/NFL/MetricCaptureObservationClockTest.php:253
+    249▕     }
+    250▕     $stored->observation = $receipt;
+    251▕     $stored->save();
+    252▕     $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
+  ➜ 253▕     expect($method->invoke(app(TeamFuturesProjectionService::class), 2026, now(), true, true))->toBe([]);
+    254▕ })->with(['relative-clock', 'source-identity', 'extra-source-field', 'cutoff-identity', 'mode-identity']);
+    255▕ 
+    256▕ it('round trips the declared application wall carrier including real local midnight', function (string $instant, string $wall) {
+    257▕     config(['app.timezone' => 'America/Chicago']);
+
+  1   tests/Feature/NFL/MetricCaptureObservationClockTest.php:253
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NFL\MetricCaptureObservationClockTest > it refuses…    
+  Failed asserting that two arrays are identical.
+  -Array &0 []
+  +Array &0 [
+  +    1 => Array &1 [
+  +        'wins' => 9,
+  +        'losses' => 3,
+  +        'predictive_rating' => 1700.0,
+  +        'future_strength_of_schedule' => 1500.0,
+  +        'recent_form_rating' => 0.5,
+  +        'injury_total_adjustment' => 0.0,
+  +        'calculation_date' => '2026-10-01',
+  +        '_source' => 'snapshot',
+  +        '_metric_evidence' => Array &2 [
+  +            'mode' => 'current_capture',
+  +            'observed_at' => '2026-11-28T12:00:00+00:00',
+  +            'cutoff_at' => '2026-11-27T12:00:00+00:00',
+  +            'source' => Array &3 [
+  +                'metric_id' => 1,
+  +                'season_type' => '2',
+  +            ],
+  +            'values_hash' => '959d802bd004ecdc275e093806eefde36c441012937262b9e41c05648e110080',
+  +            'historical_availability_proven' => true,
+  +            'limitation' => 'Captured metric values were observed at this receipt time; other forecast inputs are not certified.',
+  +        ],
+  +    ],
+  +]
+  
+
+  at tests/Feature/NFL/MetricCaptureObservationClockTest.php:253
+    249▕     }
+    250▕     $stored->observation = $receipt;
+    251▕     $stored->save();
+    252▕     $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
+  ➜ 253▕     expect($method->invoke(app(TeamFuturesProjectionService::class), 2026, now(), true, true))->toBe([]);
+    254▕ })->with(['relative-clock', 'source-identity', 'extra-source-field', 'cutoff-identity', 'mode-identity']);
+    255▕ 
+    256▕ it('round trips the declared application wall carrier including real local midnight', function (string $instant, string $wall) {
+    257▕     config(['app.timezone' => 'America/Chicago']);
+
+  1   tests/Feature/NFL/MetricCaptureObservationClockTest.php:253
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NFL\MetricCaptureObservationClockTest > it refuses…    
+  Failed asserting that two arrays are identical.
+  -Array &0 []
+  +Array &0 [
+  +    1 => Array &1 [
+  +        'wins' => 9,
+  +        'losses' => 3,
+  +        'predictive_rating' => 1700.0,
+  +        'future_strength_of_schedule' => 1500.0,
+  +        'recent_form_rating' => 0.5,
+  +        'injury_total_adjustment' => 0.0,
+  +        'calculation_date' => '2026-10-01',
+  +        '_source' => 'snapshot',
+  +        '_metric_evidence' => Array &2 [
+  +            'mode' => 'historical_reconstruction',
+  +            'observed_at' => '2026-11-28T12:00:00+00:00',
+  +            'cutoff_at' => '2026-11-28T12:00:00+00:00',
+  +            'source' => Array &3 [
+  +                'calculator' => 'App\Services\NFL\HistoricalTeamMetricCalculator',
+  +                'reconstruct_score_priors' => false,
+  +            ],
+  +            'values_hash' => '959d802bd004ecdc275e093806eefde36c441012937262b9e41c05648e110080',
+  +            'historical_availability_proven' => false,
+  +            'limitation' => 'Computed later from the historical calculator; not a contemporaneous observed forecast.',
+  +        ],
+  +    ],
+  +]
+  
+
+  at tests/Feature/NFL/MetricCaptureObservationClockTest.php:253
+    249▕     }
+    250▕     $stored->observation = $receipt;
+    251▕     $stored->save();
+    252▕     $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
+  ➜ 253▕     expect($method->invoke(app(TeamFuturesProjectionService::class), 2026, now(), true, true))->toBe([]);
+    254▕ })->with(['relative-clock', 'source-identity', 'extra-source-field', 'cutoff-identity', 'mode-identity']);
+    255▕ 
+    256▕ it('round trips the declared application wall carrier including real local midnight', function (string $instant, string $wall) {
+    257▕     config(['app.timezone' => 'America/Chicago']);
+
+  1   tests/Feature/NFL/MetricCaptureObservationClockTest.php:253
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NFL\MetricCaptureObservationClockTest > it round tr…   
+  Failed asserting that two strings are identical.
+  -'2026-11-28 06:00:00'
+  +'2026-11-28 12:00:00'
+  
+
+  at tests/Feature/NFL/MetricCaptureObservationClockTest.php:262
+    258▕     $this->travelTo(Carbon::parse($instant));
+    259▕     $metric = metricCaptureClockFixture();
+    260▕     expect(Artisan::call('nfl:snapshot-team-metrics', ['--season' => 2026]))->toBe(0);
+    261▕     $stored = TeamMetricSnapshot::firstOrFail();
+  ➜ 262▕     expect($stored->getRawOriginal('captured_at'))->toBe($wall)
+    263▕         ->and($stored->observation['cutoff_at'])->toBe(now()->utc()->toIso8601String())
+    264▕         ->and($stored->observation['storage_timezone'])->toBe('America/Chicago');
+    265▕     $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
+    266▕     $rows = $method->invoke(app(TeamFuturesProjectionService::class), 2026, now(), true, true);
+
+  1   tests/Feature/NFL/MetricCaptureObservationClockTest.php:262
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NFL\MetricCaptureObservationClockTest > it round tr…   
+  Failed asserting that two strings are identical.
+  -'2026-11-28 00:00:00'
+  +'2026-11-28 06:00:00'
+  
+
+  at tests/Feature/NFL/MetricCaptureObservationClockTest.php:262
+    258▕     $this->travelTo(Carbon::parse($instant));
+    259▕     $metric = metricCaptureClockFixture();
+    260▕     expect(Artisan::call('nfl:snapshot-team-metrics', ['--season' => 2026]))->toBe(0);
+    261▕     $stored = TeamMetricSnapshot::firstOrFail();
+  ➜ 262▕     expect($stored->getRawOriginal('captured_at'))->toBe($wall)
+    263▕         ->and($stored->observation['cutoff_at'])->toBe(now()->utc()->toIso8601String())
+    264▕         ->and($stored->observation['storage_timezone'])->toBe('America/Chicago');
+    265▕     $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
+    266▕     $rows = $method->invoke(app(TeamFuturesProjectionService::class), 2026, now(), true, true);
+
+  1   tests/Feature/NFL/MetricCaptureObservationClockTest.php:262
+
+
+  Tests:    7 failed (9 assertions)
+  Duration: 1.69s
+

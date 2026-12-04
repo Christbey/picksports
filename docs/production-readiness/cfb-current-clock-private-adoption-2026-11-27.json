@@ -1,0 +1,337 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T15:29:50.200843+00:00",
+  "manifest": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/manifest.json",
+  "manifest_sha256": "f0a05087bcf0cfef689e2325f7f6aa56a3247cd6d60b212bb8f7feeee7d5b2b4",
+  "peer": "/private/tmp/ops-cfb45-final-source-evidence-peer-2026-11-27.json",
+  "peer_sha256": "a45b4e908e06be5e0282078d81d36d9fb44cf437ca1153b5b800f2f0511b2033",
+  "changes": [
+    {
+      "path": "app/Actions/ESPN/AbstractSyncGamesFromScoreboard.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Actions/ESPN/AbstractSyncGamesFromScoreboard.php",
+      "sha256": "7ccfc5fc77b57e3a0927c779a026341a109038e9e68a55ba53ca602ee21249b3",
+      "expected_preimage_sha256": "889b858af3e70ba4dc73fb1c1d83ee3df8b468a9cdce11b7c841c376a6c1d4fd",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Actions/ESPN/AbstractSyncGamesFromScoreboard.php"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGameDetails.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Actions/ESPN/CFB/SyncGameDetails.php",
+      "sha256": "a6762afac5f48ffebc5653efb8bfb915d25efa8aa775f9c9eccb8a90338410df",
+      "expected_preimage_sha256": "d681870aa54887607d566059e3f72d11fda776ef01248cce064938b4fbf68e47",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Actions/ESPN/CFB/SyncGameDetails.php"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGameMetadata.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Actions/ESPN/CFB/SyncGameMetadata.php",
+      "sha256": "baef26a91c15156a684991f04f1cd5dcc9e586f3d988233cbe4251619bf0c7cb",
+      "expected_preimage_sha256": "6e714e8f861073b866df43bafbfcd46ddc0d33dbd5fc977b414482125b1aaa9e",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Actions/ESPN/CFB/SyncGameMetadata.php"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGamesFromSchedule.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Actions/ESPN/CFB/SyncGamesFromSchedule.php",
+      "sha256": "0e1fa7ade929aa525f1b79feebdb12be09fb34867906e6fef58010f38cec3041",
+      "expected_preimage_sha256": "175c160297a15a7d329c70630d3b2dda2857140706c41e417cecdf87c27865b9",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Actions/ESPN/CFB/SyncGamesFromSchedule.php"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGamesFromScoreboard.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Actions/ESPN/CFB/SyncGamesFromScoreboard.php",
+      "sha256": "302e2cbc632c3db547fa4ddde7552ea1a4a0f0c05599bc8c4fcdaafbacde6e3e",
+      "expected_preimage_sha256": "2429239d7d48983fbd6f835c32a35111753954c5b1e00801f59582ae09b3a984",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Actions/ESPN/CFB/SyncGamesFromScoreboard.php"
+    },
+    {
+      "path": "app/Actions/OddsApi/CFB/SyncPlayerPropsForGames.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Actions/OddsApi/CFB/SyncPlayerPropsForGames.php",
+      "sha256": "39eb0f2d903655e44f1c4c1409ef6b40a3e37a360a884b0bd7d954702447b275",
+      "expected_preimage_sha256": "4b50660f038287acb6e61e8f3bd08186fb5bc52d28fe2c332286d5953004c20e",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Actions/OddsApi/CFB/SyncPlayerPropsForGames.php"
+    },
+    {
+      "path": "app/Application/Sports/ReadModels/GameSummaryMapper.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Application/Sports/ReadModels/GameSummaryMapper.php",
+      "sha256": "83c9e67baa0ff216e262cfe466dbacdb56da077ec432c5aa11c00b08b066ee9d",
+      "expected_preimage_sha256": "410533357baf50f021a084c7d855eebabb0cd7c8f2dd283c88eccb499bb885d4",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Application/Sports/ReadModels/GameSummaryMapper.php"
+    },
+    {
+      "path": "app/Console/Commands/Api/V2OpenApiGenerateCommand.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Console/Commands/Api/V2OpenApiGenerateCommand.php",
+      "sha256": "082ebdade63d9d45477976c5c3f1670579aaa83c7afda8d55e2c393a26ac24dc",
+      "expected_preimage_sha256": "e5249211943f4f1249f440cecd2555ca9d58275fa49de6b7b2ce1e8eef4bdac3",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Console/Commands/Api/V2OpenApiGenerateCommand.php"
+    },
+    {
+      "path": "app/Console/Commands/CFB/DailyBoardCommand.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Console/Commands/CFB/DailyBoardCommand.php",
+      "sha256": "a82a6a875a3770879f9a794fdd9e8624ca69e45f37a8aebceb8705db7fabb8fc",
+      "expected_preimage_sha256": "ef8f0e25ea07f0281b6c4d701f9b01b536fab0ede436ec996ce5380332aef57c",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Console/Commands/CFB/DailyBoardCommand.php"
+    },
+    {
+      "path": "app/Console/Commands/CFB/PreparePlayerPropsCommand.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Console/Commands/CFB/PreparePlayerPropsCommand.php",
+      "sha256": "dff176810f450a15658c8b198ada03f5b19590d7e6c0b80029ef4ff7ca74839d",
+      "expected_preimage_sha256": "1e13dc84dc5e4de0e8e0d1813652cd82372a5b5c11116644a2e2808e7d5be0d3",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Console/Commands/CFB/PreparePlayerPropsCommand.php"
+    },
+    {
+      "path": "app/Console/Commands/CFB/SyncPlayerPropsCommand.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Console/Commands/CFB/SyncPlayerPropsCommand.php",
+      "sha256": "58a2727e6b18390b9b6777c0ebea5e383553a5c4e15068b54dfdbd70aaad9d51",
+      "expected_preimage_sha256": "29390d953bc91df7d938570a01c0ce312e0d331512d34a4f03f4865dae3742bc",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Console/Commands/CFB/SyncPlayerPropsCommand.php"
+    },
+    {
+      "path": "app/Http/Resources/Api/V2/SportGameResource.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Http/Resources/Api/V2/SportGameResource.php",
+      "sha256": "78a92fb46550f6ac4908a6fbaf417afb876bfb95274e4512a0bd180ccc9e4982",
+      "expected_preimage_sha256": "9df27e10d7e173f4bb53c84539aa422604b92f4b7700fc40f69cc888bac1249a",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Http/Resources/Api/V2/SportGameResource.php"
+    },
+    {
+      "path": "app/Http/Resources/CFB/GameResource.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Http/Resources/CFB/GameResource.php",
+      "sha256": "d20eacf45cd8ff7c53635ea354e1929487c372b0d9c4a5be1249d214b93b1d52",
+      "expected_preimage_sha256": "9ad5f3e115fa7542b331f44002a88f59f1189c9295e68166bda487e2190ed7cc",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Http/Resources/CFB/GameResource.php"
+    },
+    {
+      "path": "app/Models/CFB/Game.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Models/CFB/Game.php",
+      "sha256": "60d34d2d568d3e9d19617415f1260f03e6d5fb27ae059e94b4fb1b99056e41d3",
+      "expected_preimage_sha256": "7331125242318e63df24341cf9ab3b06144231279ab80af61a82c09903234d97",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Models/CFB/Game.php"
+    },
+    {
+      "path": "app/Services/BettingRecommendations/CfbPropCalendarRead.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Services/BettingRecommendations/CfbPropCalendarRead.php",
+      "sha256": "c4139eec31a2ec94aec168e070aa9aba001c873baf574ea79ed140ccdaeb42cb",
+      "expected_preimage_sha256": null,
+      "preimage_source": null
+    },
+    {
+      "path": "app/Services/BettingRecommendations/CfbPropEligibility.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Services/BettingRecommendations/CfbPropEligibility.php",
+      "sha256": "a7ee519dd6284a94e80ae79d2fbdc5c81f3465c0899ad7a201f1902e7af0ce4a",
+      "expected_preimage_sha256": "a347970b9daf1d4f02f0f7dc37cea6560b4e9397a23bed19a8004d199d1ce9ca",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Services/BettingRecommendations/CfbPropEligibility.php"
+    },
+    {
+      "path": "app/Services/BettingRecommendations/PlayerPropAnalyzer.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Services/BettingRecommendations/PlayerPropAnalyzer.php",
+      "sha256": "91cb9c398d6520f7059caca4b321edce4a9d137235b1b5b789a50ca72186a78e",
+      "expected_preimage_sha256": "99417844e15e735bca681ab51408aeaa3e90451821202710dbfea2a07f78d645",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Services/BettingRecommendations/PlayerPropAnalyzer.php"
+    },
+    {
+      "path": "app/Services/CFB/CfbPropScoringShadowRecorder.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Services/CFB/CfbPropScoringShadowRecorder.php",
+      "sha256": "b0bab942bf864c1fc16a22800a0507fead463b32a6fd91fdfd90d57cc2e84418",
+      "expected_preimage_sha256": "cf5f8473adc4457f35e44275240e0a3f4dd9f956b55726b72144a4742197c5f3",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Services/CFB/CfbPropScoringShadowRecorder.php"
+    },
+    {
+      "path": "app/Services/CFB/Data/CfbOfficialGamebookSource.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Services/CFB/Data/CfbOfficialGamebookSource.php",
+      "sha256": "74cfd94e9a82f584cb4fa5dcf2381227e76e01268e73f145089800344cb438d6",
+      "expected_preimage_sha256": "f411fe3942a71ff9459a75441dd53747cab22af5a235ff538bed0faf59eece33",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Services/CFB/Data/CfbOfficialGamebookSource.php"
+    },
+    {
+      "path": "app/Services/CFB/Live/LivePropProjector.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Services/CFB/Live/LivePropProjector.php",
+      "sha256": "f1d35c634135f397d3590e354c49dd01b65013449487fb316caa1499f4e4319c",
+      "expected_preimage_sha256": "81d5c493fde84b41c743dca4658979c00b1850ae528f8e3c23fb7f18a61d1340",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Services/CFB/Live/LivePropProjector.php"
+    },
+    {
+      "path": "app/Services/CFB/Live/LiveSnapshotRecorder.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Services/CFB/Live/LiveSnapshotRecorder.php",
+      "sha256": "24542dccd3e7c8eb2eb2d576a7e396ff246536c4648d07cb045b7049188bf75c",
+      "expected_preimage_sha256": "ca03efb4e0ec25e0a5d909224b5b1f9dcccfcab07e91c7dcc27da5aa7d2ba92b",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Services/CFB/Live/LiveSnapshotRecorder.php"
+    },
+    {
+      "path": "app/Services/Predictions/CalculationRunRecovery.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Services/Predictions/CalculationRunRecovery.php",
+      "sha256": "ba5f9d8e33cea085e388b8ce0327308fd1ec9a6a7f1e311f80140298e0d760b9",
+      "expected_preimage_sha256": "913b663c0ae272be4c3538129a744f40f37cb681ced240723d7cedaacfe67848",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Services/Predictions/CalculationRunRecovery.php"
+    },
+    {
+      "path": "app/Services/Predictions/CanonicalTeamGameEvaluator.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Services/Predictions/CanonicalTeamGameEvaluator.php",
+      "sha256": "2af2b073ddc044319e288403134447e060a7ae0870edd9e87cf156de7e8535b2",
+      "expected_preimage_sha256": "4527f2ae1126cb55a35d9edd109ed52f9f0b6cc914c2f333203ad74fe801d7c8",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Services/Predictions/CanonicalTeamGameEvaluator.php"
+    },
+    {
+      "path": "app/Services/Predictions/CanonicalTeamInputSnapshotBuilder.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Services/Predictions/CanonicalTeamInputSnapshotBuilder.php",
+      "sha256": "afe3fc6768a8306911e76b75248360a4b2d03b78bc87e57da91ab5aa7bc9f0f1",
+      "expected_preimage_sha256": "378b57605d8075ea7a49dd4d4b94325529a730c11ff6e26541dbe03eb68db866",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Services/Predictions/CanonicalTeamInputSnapshotBuilder.php"
+    },
+    {
+      "path": "app/Services/Predictions/PredictionPublisher.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Services/Predictions/PredictionPublisher.php",
+      "sha256": "38889380bc477e13b7c6acaff15d34312e4c0ed202896d139470d96946200f5a",
+      "expected_preimage_sha256": "a00a43a7b8efe508c38d109b9abb0b0d9e95dd29d856090b24c02601e0cf8057",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Services/Predictions/PredictionPublisher.php"
+    },
+    {
+      "path": "app/Services/Predictions/PublicationEffectDelivery.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Services/Predictions/PublicationEffectDelivery.php",
+      "sha256": "563ba548bca72bc1572555a4387fe0f2f4bd66bacaaf817f1125d0c22cdba90d",
+      "expected_preimage_sha256": "3958c0f05ce55c2ffe33a0ce93d408e52cc7f9b3440875998d4abacf62c1d7e9",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Services/Predictions/PublicationEffectDelivery.php"
+    },
+    {
+      "path": "app/Services/Sports/SportEventIdentitySynchronizer.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Services/Sports/SportEventIdentitySynchronizer.php",
+      "sha256": "c84861299d288348324a3590648d72e76449d91012c3b6477c3be210b3c54fb4",
+      "expected_preimage_sha256": "6a38185cbcc6f377975cc044cef1bd29d877fa630f6dd57803e1d672291f1b1c",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Services/Sports/SportEventIdentitySynchronizer.php"
+    },
+    {
+      "path": "app/Support/CFB/CfbGameStart.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Support/CFB/CfbGameStart.php",
+      "sha256": "cd8971d245187172e9f9d7f83117566123f80948554390d42499f944086a310d",
+      "expected_preimage_sha256": null,
+      "preimage_source": null
+    },
+    {
+      "path": "app/Support/Sports/CanonicalEventStart.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Support/Sports/CanonicalEventStart.php",
+      "sha256": "07bc2c5e9010c716eb88306d5bfffea2f7a7d28cb57d3d34fb8149aa9967287e",
+      "expected_preimage_sha256": "d21f8c8ad32b47db3681ab202c792502c4ea682a6d5a672fe3a5c78f9035b976",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Support/Sports/CanonicalEventStart.php"
+    },
+    {
+      "path": "app/Support/Sports/GameDateTimePresenter.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/app/Support/Sports/GameDateTimePresenter.php",
+      "sha256": "69f95fb0902f59d104cfdd81259362acf89c7245a335478e0d82f4aeccbf9856",
+      "expected_preimage_sha256": "05c914e811ba95aa6131b3184ad53192a0cd6bf128ba7e2995a8a7a4dc8505cb",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/app/Support/Sports/GameDateTimePresenter.php"
+    },
+    {
+      "path": "database/migrations/2026_11_27_210000_add_cfb_kickoff_observation.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/database/migrations/2026_11_27_210000_add_cfb_kickoff_observation.php",
+      "sha256": "2eeb3afc50532760233a96cb502910db63d181a408ea2773a07bdb9c40b77707",
+      "expected_preimage_sha256": null,
+      "preimage_source": null
+    },
+    {
+      "path": "docs/api-v2-endpoint-contracts.md",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/docs/api-v2-endpoint-contracts.md",
+      "sha256": "decb8a9b01de03c02fe59da2c0072eff1487b92c5b47856e7f6e00652bdec6a8",
+      "expected_preimage_sha256": "4ea634d50a28d285989eb19c95933cfeaac1b72c74d63c4998f0ac4281865570",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/docs/api-v2-endpoint-contracts.md"
+    },
+    {
+      "path": "docs/openapi-v2.json",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/docs/openapi-v2.json",
+      "sha256": "5dab9db9ce1faef1d06351c9bd7c2141f34e017603fb5cba2a8980e7d24e8e3c",
+      "expected_preimage_sha256": "9ab2100e734568bf434372981068c7d676a80a268a46b6754ee95a57abb06816",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/docs/openapi-v2.json"
+    },
+    {
+      "path": "resources/js/components/game-page/CfbLiveBettingCard.vue",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/resources/js/components/game-page/CfbLiveBettingCard.vue",
+      "sha256": "317c815804a55d02c63e3979bc185b299152025f7978287f1220cd9ba25b9480",
+      "expected_preimage_sha256": "5c1c41fcaa0a3fef30c89b1c0b564d1f73eb431ab46979e0998d377892128669",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/resources/js/components/game-page/CfbLiveBettingCard.vue"
+    },
+    {
+      "path": "tests/Feature/Api/V2/CfbLiveBettingKickoffBoundaryTest.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/tests/Feature/Api/V2/CfbLiveBettingKickoffBoundaryTest.php",
+      "sha256": "df6362a17b589b1b8dd6f854face6f6e732cb762819db9236a3a90dc67dd57b4",
+      "expected_preimage_sha256": "2b3f758c8e60d8791439a0dc5b3a3d0661af22e10c70907bbd1bb83d4e2e627a",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/tests/Feature/Api/V2/CfbLiveBettingKickoffBoundaryTest.php"
+    },
+    {
+      "path": "tests/Feature/CFB/CfbOfficialSourceRepairTest.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/tests/Feature/CFB/CfbOfficialSourceRepairTest.php",
+      "sha256": "6252a8732a4363e2412428125deb8808b6dd750e1e02cd51db6cb0b3d70cbb0c",
+      "expected_preimage_sha256": "1f825a0e93c8209fd30e7b23ed47c8864792e83cde4605e1f6b7d9b773fee5b7",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/tests/Feature/CFB/CfbOfficialSourceRepairTest.php"
+    },
+    {
+      "path": "tests/Feature/CFB/CfbPregameMetadataTest.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/tests/Feature/CFB/CfbPregameMetadataTest.php",
+      "sha256": "cc7b28f7b1ebb9688997ca3b99da9897a97579257657026af3b2b9a9e709295d",
+      "expected_preimage_sha256": "d5800e6d359e46c8e640f9820852d23515f0da41d6951e20a20ba04d8be76fef",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/tests/Feature/CFB/CfbPregameMetadataTest.php"
+    },
+    {
+      "path": "tests/Feature/CFB/CfbPropScoringShadowTest.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/tests/Feature/CFB/CfbPropScoringShadowTest.php",
+      "sha256": "0bddbe64a0bb116a2060ea25ceb631b6a9a48410735a5c2e3e9c27daef9f43f3",
+      "expected_preimage_sha256": "1e8e5de310153df2ddea50c9cdc8a2d7075ba4fd3eb39bfbbe4b58029574a20a",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/tests/Feature/CFB/CfbPropScoringShadowTest.php"
+    },
+    {
+      "path": "tests/Feature/CFB/CfbScheduleClockObservationTest.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/tests/Feature/CFB/CfbScheduleClockObservationTest.php",
+      "sha256": "0b0ffff1ffd55d84b528d6c412acc0ae49b1d3496bf57c806ef6e794e1cdc78b",
+      "expected_preimage_sha256": null,
+      "preimage_source": null
+    },
+    {
+      "path": "tests/Feature/CFB/DailyBoardCommandTest.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/tests/Feature/CFB/DailyBoardCommandTest.php",
+      "sha256": "3f4090731138ab08bc41609c3657da0b6c4090d0a9c4843e230f33dfa8d39b17",
+      "expected_preimage_sha256": "d5bc36418d2edf15c3e6bea9d8f9462e4ff4dc287f9764724a492ea004697995",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/tests/Feature/CFB/DailyBoardCommandTest.php"
+    },
+    {
+      "path": "tests/Feature/CFB/LiveBettingTest.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/tests/Feature/CFB/LiveBettingTest.php",
+      "sha256": "8684495470fc6d2963eca3e0130c5b918c7ee26eb06d8cf651f2f64f45dda436",
+      "expected_preimage_sha256": "645d0833d3a33cea4c776040789ec8bb1c8170a683b8d0898ee0f22c4a7cae24",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/tests/Feature/CFB/LiveBettingTest.php"
+    },
+    {
+      "path": "tests/Feature/CFB/PlayerPropsPipelineTest.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/tests/Feature/CFB/PlayerPropsPipelineTest.php",
+      "sha256": "ff8494d51f83cc4ed15445c962ffc0b890201dfe19a3c31d76036d341c70010a",
+      "expected_preimage_sha256": "d46fc94f9354a0869c2fee2bb61c550866303d96bed32718d7e5e047bc338b9e",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/tests/Feature/CFB/PlayerPropsPipelineTest.php"
+    },
+    {
+      "path": "tests/Feature/Events/CanonicalGameFinalizationTest.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/tests/Feature/Events/CanonicalGameFinalizationTest.php",
+      "sha256": "8f01a7e8e7117cf36d5b4e34e239b4c2be794fc4d51aa0ac84b404031f0b3be0",
+      "expected_preimage_sha256": "e40c3d804ce180cc0a11ad28ba01160cae79dd884cac0f52baf082e736b4a3aa",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/preimages/tests/Feature/Events/CanonicalGameFinalizationTest.php"
+    },
+    {
+      "path": "tests/Integration/MySql/CfbKickoffObservationTest.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/tests/Integration/MySql/CfbKickoffObservationTest.php",
+      "sha256": "ba46619b1032ceb0ea8bc58629d0d0f65be7f4a91917ba6ee0d3953100eb7b7d",
+      "expected_preimage_sha256": null,
+      "preimage_source": null
+    },
+    {
+      "path": "tests/frontend/cfbKickoffObservationUi.test.mjs",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-kickoff-final-handoff/source/tests/frontend/cfbKickoffObservationUi.test.mjs",
+      "sha256": "1b0b7208c871130bb49c040178bb88a15899110aa1d244458691b6fdee22bd49",
+      "expected_preimage_sha256": null,
+      "preimage_source": null
+    }
+  ],
+  "native_effective_manifest_sha256": "b7c2ed8528230331d9e2888b349ad77b6511540df5d6c3cf31593f654e9b490e",
+  "scope": "CFB observed-clock/minimal header calendar/live baseline identity/current admission and clock-independent final-stat retention; no scientific activation or history rewrite",
+  "proof": "Portable152/1443 at256M; nativefinal6/73 at128M; exact41PHP Pint; Node8/globalquality/typecheck/mainSSR with unchangedJSinputs and explicit latePHPepoch limits",
+  "full_five_excludes_these_changes": true,
+  "shared_application_changed": false,
+  "production_migration_executed": false,
+  "remaining": [
+    "Generic SportsDateWindowService/SportGameQuery raw CFB clock filters and pregame horizon recovery require additional controls",
+    "Descriptor current-only, not append-only historical availability proof",
+    "Production populated-schema upgrade, mixed-fleet drain/reingestion and runtime acceptance open",
+    "Not all transitive CFB readers/writers or every-file certification"
+  ]
+}

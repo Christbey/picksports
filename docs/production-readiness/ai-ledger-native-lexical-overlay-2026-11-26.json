@@ -1,0 +1,8 @@
+{
+  "base_native_manifest_sha256": "677b4ed63fc31d366b09c54f5a7466c970e8b10105516e4092b6df6cc5f910da",
+  "scope": "Two-file peer-found exponent lexical correction; original native46/185 source remains separately bound",
+  "updated_hashes": {
+    "app/Services/Predictions/Review/ReviewSpendAdmission.php": "21bff2bf2a6b93a95054c745a51b36f4dd2cc901370e94156db190d5f4b77d78",
+    "tests/Feature/Predictions/ReviewSpendAdmissionIntegrityTest.php": "b65c05ff78b6f2d60dcafc3b48193c69064a8804f7333cc99fdbbe9a92491ffd"
+  }
+}

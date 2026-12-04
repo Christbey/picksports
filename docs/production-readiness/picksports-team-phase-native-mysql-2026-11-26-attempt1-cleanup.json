@@ -1,0 +1,59 @@
+{
+  "snapshot_root": "/private/tmp/picksports-team-phase-native-flqt6uoc",
+  "started_at_utc": "2026-11-26T14:32:17.375896+00:00",
+  "source_files": 5713,
+  "dependency_files": 15860,
+  "source_manifest_sha256": "c10c08dab80d34550438f9f5864122d6cc0b52ea92b20c339761acb208c37c26",
+  "production_accessed": false,
+  "environment_allowlist": true,
+  "memory_limit": "128M",
+  "chunks": [
+    {
+      "name": "phase-zero-and-averages",
+      "path": "tests/Integration/MySql/TeamSeasonPhaseIntegrityTest.php",
+      "exit_code": 1,
+      "seconds": 14.34,
+      "summary": "1 failed (3 assertions)",
+      "log_sha256": "1b5ecc6e74de1e86858a2fbd12461cb78c46d99b6df8366d33e2ec9b348e6a2d"
+    }
+  ],
+  "identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "identity_after": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "migration_rows": 379,
+  "tables": 269,
+  "shutdown_identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "server_stopped": true,
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "source_unchanged": true,
+  "dependencies_unchanged_except_declared_generated_cache": true,
+  "synthetic_environment_unchanged": true,
+  "completed_at_utc": "2026-11-26T14:32:34.513235+00:00"
+}

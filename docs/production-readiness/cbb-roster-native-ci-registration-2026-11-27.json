@@ -1,0 +1,10 @@
+{
+  "schema": "native-cbb-roster-registration-v1",
+  "path": "phpunit.mysql.xml",
+  "pre_sha256": "f98f92dd51ac4b43780bb389fddaf230c54443b8d2c584bf82482be9a8844b57",
+  "post_sha256": "6ea3615f967b4c20e1dfd6cb8cef3b6c484c9a43424e6d9760bdad29bed780ce",
+  "prior_entries": 78,
+  "current_entries": 79,
+  "added": "tests/Feature/CBB/RosterObservationImmutabilityBoundaryTest.php",
+  "scope": "Exactsame15native Feature previouslypassed; oldfileorder/envpreserved. Registration only,no test rerun/hostedCIclaim."
+}

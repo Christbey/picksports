@@ -1,0 +1,227 @@
+{
+  "reviewed_at": "2026-11-27T22:34:26.951559+00:00",
+  "source": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "files": 30,
+  "lines": 1057,
+  "selection_inventory": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/production-readiness/private-candidate-current-file-inventory-2026-11-27T2228Z.csv",
+  "selection_inventory_sha256": "8aae10140dc82d3b0b6b3a6eec221ec08c43431e28a14783ebcf31556ebdc7f8",
+  "selection": "Only inventoried_only exact-current hashes; excludes current complete/targeted/unspecified receipts from this batch",
+  "review_depth": "Complete file source read, not full transitive execution-flow certification",
+  "source_unchanged_through_review": true,
+  "findings": [
+    {
+      "path": "app/Console/Commands/CFB/PipelineStatusCommand.php",
+      "status": "source_only_unexecuted",
+      "observation": "Display --limit is applied after latest-ID group pluck and full matching row hydration/JSON materialization. It does not bound query/body memory. No measured capacity failure or production incident claimed."
+    },
+    {
+      "path": "app/Console/Commands/CFB/PromoteScoringChallengerCommand.php",
+      "status": "source_only_requires_current_admission_trace_and_before_control",
+      "observation": "Rollback ignores model update return; promotion evaluates then updates solely by artifact id. Current artifact ownership/role/source revalidation and cancellation behavior need actual eligible no-fit fixture and consumer trace before any bug/repair claim."
+    },
+    {
+      "paths": [
+        "app/Console/Commands/NFL/CalibrateProspectivePropsCommand.php",
+        "app/Console/Commands/CFB/EvaluateScoringChallengerCommand.php",
+        "app/Console/Commands/CFB/ReviewModelCandidatesCommand.php"
+      ],
+      "status": "source_only_not_confirmed",
+      "observation": "Report writes do not inspect returned byte count. Laravel warning-to-exception behavior can already prevent successful acknowledgement; actual public-command controls needed, no confirmed false success."
+    },
+    {
+      "path": "app/Console/Commands/CFB/ReportPostgameExpectancyCommand.php",
+      "status": "source_only_unqualified_process_boundary",
+      "observation": "Process invocation sets timeout but no explicit environment allowlist in this leaf. No provider/credential leak or exploit demonstrated; pinned process delegation and existing helper policy need separate review."
+    }
+  ],
+  "limits": [
+    "No production/provider/paid API, fitting, external messages, app bootstrap or native tests ran for this source review",
+    "No approval, calibration, default activation, settings or scientific parameters changed",
+    "Parent classes/services are named dependencies, not credited as fully reviewed in this30-file batch",
+    "Inventory-only selection does not prove never historically read: exact receipt/status controls only",
+    "No semantic_complete or release/production/every-file-review claim"
+  ],
+  "files_reviewed": [
+    {
+      "path": "app/Console/Commands/NFL/CalibrateProspectivePropsCommand.php",
+      "sha256": "ba91f1e370d15de68e7bbba92a33e52e682d3e1df089e7982608d7366507b5e9",
+      "lines": 31,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/WCBB/EvaluateCanonicalPredictionsCommand.php",
+      "sha256": "8d5212078e4a181c242c4c05819134bfe8a5fcee0149be8ec9aca971ae1d4a15",
+      "lines": 31,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/WNBA/EvaluateCanonicalPredictionsCommand.php",
+      "sha256": "865dbb1f5a3f5018491f576b2f331941ad0d7509af144e1313471d96939a13f3",
+      "lines": 31,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/CFB/NormalizeGameCommand.php",
+      "sha256": "f92b9d2aee0f3d74f852d1d5567534bbdafa0f19b2614884016be2dd5d23f8be",
+      "lines": 32,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/CFB/PipelineStatusCommand.php",
+      "sha256": "ee31ebe8ed67067791571c28f6644f8f3e0de3d00fcba618cfc7b23786cafe48",
+      "lines": 32,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/ESPN/MLB/SyncGameDetailsCommand.php",
+      "sha256": "48c9bb3a93b1ecc407682a886864141a84d9b5fe9619a0c410131fbfaa3828e1",
+      "lines": 32,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/CFB/EvaluateScoringChallengerCommand.php",
+      "sha256": "683f8722573c257eb0db20bed6aaf41ca4f80229d136b2a0ebc23db91c00888a",
+      "lines": 33,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/CFB/ReportPostgameExpectancyCommand.php",
+      "sha256": "bfc7aefd516c2fe8111afbbb9185f1ea87ccfd2d70ca3e89444577035798f3a7",
+      "lines": 33,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/CBB/CalculatePlayEpaCommand.php",
+      "sha256": "fb0683987bb2fba0f0128d4001e396fe04ecee4ac6ce31dc9b7c563bd951e9e2",
+      "lines": 34,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/CBB/GenerateCanonicalPredictionsCommand.php",
+      "sha256": "c8910f41d934f8aa1144c7f46f2818423c53369f959e5078f491f9ee4940b5b9",
+      "lines": 34,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/ESPN/CFB/SyncGameDetailsCommand.php",
+      "sha256": "1ced9f472fcb8f173f7c8c9fae65ea3e6c0e9daaa61d27a2698b10ee11395a88",
+      "lines": 34,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/NBA/CalculatePlayEpaCommand.php",
+      "sha256": "6d4c603fa7f81e390a20f633667951e45e46dfd4ed0f29f01000af4d89736e30",
+      "lines": 34,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/NFL/PropProbabilityExperimentCommand.php",
+      "sha256": "4a4b4b6777a23c631446b99c4997d557076f4a266892bfe53f54ceda3b83774f",
+      "lines": 34,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/NFL/ReportCalibrationCommand.php",
+      "sha256": "6f7cfa1263462688e4540146ea8aafd92c10bcaa02bf4da339f5fd94b904a244",
+      "lines": 34,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/WCBB/CalculatePlayEpaCommand.php",
+      "sha256": "e423d4205628b2ecb5125131725e0af8312fa305a81aadf2133ee433f018e1fa",
+      "lines": 34,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/CFB/RecordCanonicalBetDecisionsCommand.php",
+      "sha256": "e8d08b9527317fac1e6e8083e54cf8e1ee1e39cef8af1445324ed56c07810fe7",
+      "lines": 35,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/CFB/ReviewModelCandidatesCommand.php",
+      "sha256": "dd7d596417fc0c375c9c2fa576032e6dc53bb293b88987c529b12d0fe6ad4d6b",
+      "lines": 35,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/NFL/ReplayFrozenSpreadsCommand.php",
+      "sha256": "2f9eb4d69c8924c79dd363489de3da7914778295adde7b42521e8f59ef4848d4",
+      "lines": 35,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/Sports/RefreshNbaOvernightSourcesCommand.php",
+      "sha256": "ff97fcc77dca689d2aeac1420bed1b43372625f29f80aa551082573c979d6300",
+      "lines": 35,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/NFL/RefreshModelMonitorCommand.php",
+      "sha256": "250b6ef745df4302d9335030a5c5bcd504c5a7ca5a33da0f58aef6228f042466",
+      "lines": 36,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/CFB/ReportPersonnelEvidenceCommand.php",
+      "sha256": "7c1478688dd78641c78b070a43d89b33cec77885e5d9afa6e33430bfc4454042",
+      "lines": 37,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/MLB/ReconcileStaleGamesCommand.php",
+      "sha256": "e7920a2f8aa7e9102b0eb496a89a2283f11c0f151e7bd65e4a3a34e2c1ce1dac",
+      "lines": 37,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/WCBB/RegisterCalculationReleaseCommand.php",
+      "sha256": "f876f6e683ffeb69dbbf632532a9142b50ffd962231f03b8d5f3c26d9c9d3d89",
+      "lines": 37,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/CFB/GradePredictionsCommand.php",
+      "sha256": "9f5423bd450168ce1cc28c40bc5853801e7f0382a7b833aee02376245198cb1e",
+      "lines": 38,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/CFB/PromoteScoringChallengerCommand.php",
+      "sha256": "3e3e141e2a950aeb0e33bf2aaf3120b469094384bd1c5c7fc5d4f83a9fc026e5",
+      "lines": 39,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/MLB/RegisterTabularModelRunCommand.php",
+      "sha256": "ca0770a278b883534988e666c06a922f889bdfa1a363b88d6d5c56364f08868e",
+      "lines": 40,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/NFL/RegisterTabularModelRunCommand.php",
+      "sha256": "a88c02c0924487b8ae8a5145c21df245c0390713370ed026052a0fe16e29c139",
+      "lines": 40,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/NFL/ResearchReadinessCommand.php",
+      "sha256": "2c2dd9d1f9799fa33215ed3aeaf38f47e224860bd1e5c1ebc294425c38c3d889",
+      "lines": 40,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/NFL/SyncGameQuarterbacksCommand.php",
+      "sha256": "5144a66adbae5dc903d85b66d9c1b2fe0adf87a0bf0419e058aedb293bb40ef4",
+      "lines": 40,
+      "prior_status": "inventoried_only"
+    },
+    {
+      "path": "app/Console/Commands/NFL/SyncPlayerPropsCommand.php",
+      "sha256": "d744ce4a45a3b73f7eb3aca1c0af88912ae4f2d9bf23d694314d191a56a5e06a",
+      "lines": 40,
+      "prior_status": "inventoried_only"
+    }
+  ],
+  "coverage_sha256": "13222cbbad7b8b5050fb440c17774f64033e0f31a6673be4fd946b54d9c92013"
+}

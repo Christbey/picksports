@@ -1,0 +1,66 @@
+{
+  "status": "PORTABLE_TEST_ONLY_QUALIFIED_PENDING_ROOT_ADOPTION",
+  "source_epoch": 114,
+  "candidate_preimage_checked_at_index115": true,
+  "source_changes": [
+    {
+      "path": "tests/Integration/SQLite/MlbTabularModelIntegrationTest.php",
+      "pre_sha256": "0e0a3847fca53268c77c9f3ebef818c902045c07c5acdb3ac9151d5fa4d602ba",
+      "post_sha256": "bd638ad57ce1a2e79c6591d1dc45ad61c80c65476ebae89cfb2edaac742a0007",
+      "change": "Remove exactly2 names from earlier branch; existing dedicated last-total-output fault callbacks now reachable. No other source bytes changed."
+    }
+  ],
+  "actual_test_result": {
+    "cases": 3,
+    "assertions": 30,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "body_exit": 0,
+    "strict_exit": 0,
+    "pint_files": 1,
+    "pint_exit": 0,
+    "all_six_guards": true,
+    "owned_groups_absent": true
+  },
+  "catalog_conservation": "All27 actual owning-class opaque IDs/order equal Full12 and fresh declaration; only targeted3 bodies run. No reverse TestDox inference.",
+  "source_review_depth": "Entire original779-line primary source read plus exact one-line composite delta review; no new fullmanual-read count for postimage.",
+  "historical_caveat": "Original two last-output labels entered prior spread-identity branch. Historical passing suite/title evidence does not prove intended last-output mutations. Original source and all historical passing epochs untouched; corrected actual two schedules plus unchanged canonical companion now pass.",
+  "limits": [
+    "No runtime/app defect established or repair needed by these results.",
+    "Synthetic PHP inference child and synthetic observed dataset fixtures, not Python model fitting or scientific promotion evidence.",
+    "No native/provider/production/current115/full-suite acceptance transfer.",
+    "No assertions/titles/fixtures/datasets weakened, XML registration or model/default changes."
+  ],
+  "evidence": {
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/plan.json": "d0ee62eeacc57d8c1bb2ed088369c372682fa92d883c766aebf58655325a6b48",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/review.diff": "3a8db7930d83081ffdb37dc3390a819464fbd15863190a0bd285f4d87779d22a",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/original.php": "0e0a3847fca53268c77c9f3ebef818c902045c07c5acdb3ac9151d5fa4d602ba",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/proposed.php": "bd638ad57ce1a2e79c6591d1dc45ad61c80c65476ebae89cfb2edaac742a0007",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/expected-three-identities.json": "f621ca5da63fae65a1e67b7b4314c131db24d07a443d91b343c19079a43a4b8e",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/capture.prepared.py": "c77051791b604a423d3c6e2d0349022403f6774c91584e8c13ebbe33096bcf74",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/qualify-three-v2.prepared.py": "d1f8924b79f3ef3f09a043d8b14e3c2a6805695f476874883385936335666da6",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/qualification-preexecution-packet-v2.json": "9fd2eaad5643ec0168a7ae421442186681278f3d4a111c00e14099b8730a314a",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/captured.json": "a5feebb058daf1e37be35928882085626bf37a3a545bf2d8c7429914517ced5e",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/independent-capture-readback.json": "e92d6336bfc9d7f03e8de5d7248f68dbba02ec66ab712bd5ef1b5a341737b86b",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/declaration.json": "eecd5fd4ae336129a83d1d03eebfdff779065de864961f9fdd8d2c5f9c4ea20c",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/declare-receipt.json": "4859b0573821d98c225fe5cfdcdeef360a8b51aadb41522d88cd48141325907a",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/full.xml": "0e4a3b591848f2e66401dd50294a7429d46584cb32b2ebc6716e0beceb3afbd6",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/planned-1.xml": "13838dd23b1d8d3440239c7ebc8ba165ce4b65c59d8ffb804e50605b66c872bf",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/full.log": "7fcc3d2a3e53d1bfa1f69c72075e9d4e1b69632a2e77ec00627febf9256a9bc3",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/planned-1.log": "7c0b15a6f2cba4c656c0d24f58c2b5e02c3d5821e9890f21ff50ce9e4acd8fa1",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/reflection.log": "ec9f616bd14d9b87f540db759fe0f3d71f7150bf901489ac04d6f0c36302fd7b",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/body-receipt.json": "f62262f6489da0954712b65f624fd6da6bd60220f997573c65b034e234ef7d7a",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/before-body.log": "867edfd3129539494b21c9cdae2ca47eab5fec6bc7fb282b247df4f918f5870e",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/before-strict.log": "af11108ea2708a3726e3f7db8b0c90bd12b4f74fd915eddd82286157ab103fd1",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/results/full.xml": "13838dd23b1d8d3440239c7ebc8ba165ce4b65c59d8ffb804e50605b66c872bf",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/results/planned-1.xml": "13838dd23b1d8d3440239c7ebc8ba165ce4b65c59d8ffb804e50605b66c872bf",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/results/events-1.jsonl": "d464691ea763bf0a152f90ca2e28c3055caa1283e509749023d7a7558a17821c",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/results/junit-1.xml": "64739b77da4a5b560fda74644d2e9275e09107d0f410db44c8fe8a8fccb2caab",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/independent-corrected-three-outcome-peer.json": "354a0a400e1b0963a01d88ef114139ad2186d509363bd458080c133c4c4eedbf",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/whole-owning-class-identity-conservation.json": "ab41669aacafd6e5aab65eb3567215f1972b0473b682de7dea19066a778d2415",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/pint-one.prepared.py": "0653b6aa1bbf22730defa0f4183b44fe38c5b170d9c2cc7766d8a63c541837da",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/pint-receipt.json": "17653fbe2107f8d9a284ca6b848117a013c4263629b1879965cbb71fe6a9eadb",
+    "/private/tmp/ops-mlb-last-output-test-routing-prep-20261128/pint-test.log": "2455685e40fbae645c7ad362a1a4b7954b8d36529fa4af2744d485251436a4d2"
+  }
+}

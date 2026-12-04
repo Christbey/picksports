@@ -1,0 +1,14 @@
+{
+  "files": 1,
+  "coverage_sha256": "5c644007696203f4734026afc0981ad3bd58e537b83dbc2a92f3221a68136170",
+  "row": {
+    "path": "resources/js/composables/useNflGamePage.ts",
+    "sha256": "37f229e1c5be1a3d571b63f456cfd5a02cf63969ea9eeeeeff81c55c444a3c02",
+    "status": "reviewed",
+    "depth": "complete_file_source_review",
+    "lines": 583,
+    "semantic_notes": "Whole583line owner: canonical sign/nullable normalization, page versus legacy history separation, bounded kickoff-only recent games, supplemental season evidence, coherent live snapshot polling with visible/unmount guards and limited stats refresh. Qualified pending actual control: liveData pregame Number(empty/missing) fabricates0 after normalization preserves unavailable; no defect/repair claimed without supported producer+compiled consumer control."
+  },
+  "supplemental_trace": "Existing nflLivePage unavailable-normalization test + actual NflLiveSnapshotController delegates separate LivePredictionStore baseline; supplemental snippets no new whole app/test credit.",
+  "scope": "Complete current private source only; no bodies/provider/model or new confirmed finding."
+}

@@ -1,0 +1,8 @@
+path,sha256,review_status,review_depth,reviewer,lines,scope
+app/Http/Controllers/Api/V2/SportFuturesOddController.php,404cbe6245c9e737ef7a67719edf7d9ae46977b16153d1590ff71656d97e9bac,reviewed,complete_file_source_review,root,87,Full source read on frozen8; no new execution outcome transfer
+app/Http/Requests/Api/V2/SportFuturesOddIndexRequest.php,d8738a5e8ad90c084e735425ebf5004e9dbf626be9781b72dd5bfde5c3fca046,reviewed,complete_file_source_review,root,67,Full source read on frozen8; no new execution outcome transfer
+app/Services/Api/V2/SportFuturesOddQuery.php,12d810b6b5424d9d4fd3c747f7e9613a91b18e7a3c9ce850abb43426830e1c38,reviewed,complete_file_source_review,root,79,Full source read on frozen8; no new execution outcome transfer
+tests/Feature/Api/V2/SportFuturesOddEndpointContractTest.php,67117b794fa0b89218979958ccf0824d3794f6a3df4802052c2fb853283cc29d,reviewed,complete_file_source_review,root,194,Full source read on frozen8; no new execution outcome transfer
+app/Services/Api/V2/SportPredictionReader.php,dd14ea05dccdfcfdc28f3658402f8db5cceda23b33cb916dd87db5f4adabaf2d,reviewed,complete_file_source_review,root,133,Full source read on frozen8; no new execution outcome transfer
+app/Services/Api/V2/SportPredictionQuery.php,bffe8611820c149267cef590072ba084484aeffcc3f73190a9f538517e68bf71,reviewed,complete_file_source_review,root,282,Full source read on frozen8; no new execution outcome transfer
+app/Services/Api/V2/CanonicalSportPredictionQuery.php,39dfd1315f936352de990c0ff1c9b7bb8e40e72c8dfe43a768afb4db95de9fe7,reviewed,complete_file_source_review,root,223,Full source read on frozen8; no new execution outcome transfer

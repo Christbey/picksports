@@ -1,0 +1,18 @@
+path,sha256,status,scope
+tests/Feature/Api/V2/PredictionSourceSelectionTest.php,36e5ff53df96a71a94e7c34e3ce560fce39d5dd0f6f1405bee57a4b656012478,reviewed,full-file: integration fixture and producer/consumer contract review
+tests/Feature/Api/V2/SportGameEndpointContractTest.php,a7db94786a162a3ac5ca5cab4318e3ace0483a2cd6aa08f373a789da83e4c669,reviewed,full-file: integration fixture and producer/consumer contract review
+tests/Feature/Api/V2/SportGameRecentFilterTest.php,82758f386c5feff1913b5300c0825b9bbb9992197dd66288770038aa9465f0eb,reviewed,full-file: integration fixture and producer/consumer contract review
+tests/Feature/CanonicalVuePredictionSourcesTest.php,f441f53bc97bdb2918de440e1144bb802666a4f35963a6d48ba41572045308f9,reviewed,full-file: integration fixture and producer/consumer contract review
+tests/Feature/DashboardBoardSelectionTest.php,d3e87c6fcb9b5e0ac27cc34740c8efcecdfb50cf9f644b860ffd59d02b17ec50,reviewed,full-file: integration fixture and producer/consumer contract review
+tests/Feature/DashboardTest.php,58468660272ce379cf35690cedd02b50a566b43a9893fbf9bbed5007faff8848,reviewed,full-file: integration fixture and producer/consumer contract review
+tests/Support/ObservedMlbGameFixture.php,4e8876c18dcfc81297e9cadb39e2e42dcd2237ebe6f57844fe40c747702850fc,reviewed,full-file: integration fixture and producer/consumer contract review
+app/Services/MLB/MlbStartingPitcherForecastService.php,7a00a0f0fe561b58231553feb4ea59b8b1ad6f3ed0ebeb5bfcafa175a13f4acc,reviewed,full-file: integration fixture and producer/consumer contract review
+app/Models/MLB/StartingPitcherForecast.php,177fdf83089d7ec4dd38d8723b23cbc0408bdaa6e61474f88c4324d8a0a37493,reviewed,full-file: integration fixture and producer/consumer contract review
+resources/js/components/game-page/PredictionSummaryCard.vue,fb8de3f1c81557e9f632738871fae029260ecfdc495384193ec77a4c08a7496b,reviewed,full-file: integration fixture and producer/consumer contract review
+tests/Feature/CFB/PreseasonReadinessCommandTest.php,4f07fe3904c17ab3b49c675ec09e65c35ac374f944bd490a1860aef96aaaaf40,reviewed,targeted: readiness spread presentation wiring; source-text assertion replaced by compiled behavioral coverage
+tests/frontend/gamePredictionIntegrity.test.mjs,4b8f30330b93585cdfcbf9ee27813c5c8e918e3edc2b7f4fbe2b13bb207bdef2,reviewed,"targeted: existing SSR harness, missing markets, CFB conversion, new rendered spread/favorite/zero/missing controls"
+app/Support/MLB/MlbGameStart.php,c0b9bb0cdbcd97798a24f9f0305e18f58414bb2a2cbdf3cd5382b28f04d4f763,reviewed,targeted: source capture/context and pregame/current admission contract
+app/Services/Api/V2/CanonicalSportPredictionQuery.php,62fd822633b485fbb7cc9b130a0206eb41c6bc361365e216c8a47df05b3b862c,reviewed,targeted: MLB timing metadata/context/cutoff/current source SQL admission
+app/Models/MLB/Game.php,01f18f23d07ff9398ceb3089568d8bbebd90740ed03e3bfd4391ad2a2c36397c,reviewed,targeted: projection timing admissibility and latest-of-many forecast relations
+app/Http/Resources/DashboardPredictionResource.php,94b77f3b2397cabab89de098029d91c4db73dd9bbfdc08bf83c940b3495f4284,reviewed,targeted: observed starts_at serialization
+app/Http/Resources/Api/V2/SportGameResource.php,9df27e10d7e173f4bb53c84539aa422604b92f4b7700fc40f69cc888bac1249a,reviewed,targeted: owned pitcher forecast response/loaded relation serialization

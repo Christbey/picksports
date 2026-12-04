@@ -1,0 +1,11 @@
+path,sha256,review_depth,disposition,status
+app/Support/MLB/MlbGameStart.php,c0b9bb0cdbcd97798a24f9f0305e18f58414bb2a2cbdf3cd5382b28f04d4f763,targeted MLB observed-time/quote integration,local regression verified; no whole-math certification,reviewed
+app/Services/MLB/MlbMarketAwareProjectionService.php,3e3c531922e574b8422087ce47235bc40a6b964698cd173ffa1e8ae83f470278,targeted MLB observed-time/quote integration,local regression verified; no whole-math certification,reviewed
+tests/Feature/ESPN/MLB/FetchGamesFromScoreboardTest.php,724fc7a44f1f46de91128e81cc466ada2c8f95e602aaa3e2c2fdef8946c64b1f,targeted MLB observed-time/quote integration,local regression verified; no whole-math certification,reviewed
+tests/Feature/MLB/BackfillMarketQuotesCommandTest.php,d04691d46c2c83c8f98eae87f659693eddea0aa0a109490a8680f7c8ad813b22,targeted MLB observed-time/quote integration,local regression verified; no whole-math certification,reviewed
+tests/Feature/MLB/GameOddsSnapshotsTest.php,4fd7d05105c730da21aa37a6114ce7d0af4733d79e156bd5708e3ef4bd16ef8f,targeted MLB observed-time/quote integration,local regression verified; no whole-math certification,reviewed
+tests/Feature/MLB/HistoricalTrainingCommandsTest.php,2b36cf56d2f41cf24fe3123988b8ef3f59f2399e7e091c9676d98769390c0b80,targeted MLB observed-time/quote integration,local regression verified; no whole-math certification,reviewed
+tests/Feature/MLB/MlbBackendSafetyTest.php,bed65577d8642037fcb01174a02a9f05e8513546ef91bfdbcc2adae3bac01cb9,targeted MLB observed-time/quote integration,local regression verified; no whole-math certification,reviewed
+tests/Feature/MLB/MlbPredictionRecommendationContractTest.php,31189ac2c7cd479a58fa9e14e2253564a2862c4b202408a421e30390f267b0d3,targeted MLB observed-time/quote integration,local regression verified; no whole-math certification,reviewed
+tests/Feature/MLB/ResearchMarketBlendsCommandTest.php,40c354b15dc285a42f2145fe708eadf6ff2688f8f6b22ff1b143ef4f93036fbb,targeted MLB observed-time/quote integration,local regression verified; no whole-math certification,reviewed
+tests/Feature/MLB/MlbObservedStartContractTest.php,37a08654b8a04e74cf921f40bce81a35eb71b6e2d9f23be5afeb227f53b9cbc1,targeted MLB observed-time/quote integration,local regression verified; no whole-math certification,reviewed

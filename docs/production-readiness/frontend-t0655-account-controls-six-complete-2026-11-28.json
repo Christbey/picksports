@@ -1,0 +1,72 @@
+{
+  "status": "COMPLETE_FILE_SOURCE_REVIEW_ONLY",
+  "files": 6,
+  "lines": 959,
+  "coverage_sha256": "2ac2a5fca6fb5cc6ec05dd11da053bfa66a073848327d12993f4f6b6ff5119cf",
+  "source": [
+    {
+      "path": "resources/js/components/DeleteUser.vue",
+      "sha256": "62bdd2fa4b57d26f535b1b97ac113c9103484d9515540fec3899056cbca4bb4d",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 122,
+      "prior_status": "reviewed_depth_unspecified",
+      "semantic_notes": "Account-deletion dialog uses actualgeneratedProfile destroyform, passwordconfirmation, processingdisable/errorfocus and billingrefusal alert. Cancelclearsform/errors; reset-success semantics delegatedtoInertia. Explicitpermanence/audithistorycopy not billingpolicy authority. No deletion request executed.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/components/TwoFactorRecoveryCodes.vue",
+      "sha256": "8b990f0b6311d0ed82231169c37c51b9d24edcc8bc17dc5deb6684af42a6446e",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 131,
+      "prior_status": "reviewed_targeted",
+      "semantic_notes": "Recoverypanel prefetches authenticatedcodes onmount through reviewed revocable helper, toggles hidden/inert/ariaexpanded view, displays errors and explicitregenerationPOSTform onlywhenvisiblecodespresent. Regenerationrefresheshelper; no codevalue read or credentialrequest performed inreview.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/components/TwoFactorSetupModal.vue",
+      "sha256": "e2cf1cc858b0f486fb30c3432a38bb616c5ca7966fcddd1fd6ed6f9c235899bb",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 310,
+      "prior_status": "reviewed_targeted",
+      "semantic_notes": "Setupmodal handles currentenabled/configured-confirmation steps, fetches sharedsetup onopen, resetscode/step onclose and clearssetup whenenabled, submits generatedconfirmform with OTP6/processing gates. QR v-html trusts authenticatedFortify-generatedSVG, not evidencearbitraryuserHTML safe. Callback/secret/helper lifecycle remainsseparate; no crypto/session/globalprivacy certificate.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/components/UpgradeCard.vue",
+      "sha256": "03b97758c2e5f9bde9cd1594ef2bb6b93a52855b4327dd5053ac19b79c03a516",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 94,
+      "prior_status": "reviewed_depth_unspecified",
+      "semantic_notes": "Upgradecard consumes server subscription presentation, hides whenpremium/tiersdisabled, chooses explicitpropsor existingtiercopy/defaultfeaturelist, and links plans. No checkout event/payment/accesswrite; productcopy not legal/security approval.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/components/SubscriptionBanner.vue",
+      "sha256": "211a68d75ad7ca7e6d25d0038bf1888976677c92256733d6c7ae1c81ed4c09f6",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 142,
+      "prior_status": "reviewed_depth_unspecified",
+      "semantic_notes": "Banner uses sameisPremium/tiercopy, per-sessiondismiss flag with typedstoragekey, choosespresentationvariants andplanslink. Browser sessionStorage read/write exceptions notcontrolledhere; existing storage-denial question remainsunexecuted, no newduplicatefinding.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/components/UserSearchInput.vue",
+      "sha256": "f8977d4ad59fb3808105b12f716b854dcdc68d1b24f94c4eef17c93b96d31e27",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 160,
+      "prior_status": "reviewed_targeted",
+      "semantic_notes": "Autocomplete input pure controlledtext/suggestions emits; SSRstableuseId, resetactiveindex onquery/results, arrowwrap/enterselection/escape/tab/focusoutdismiss, pointerdownprevent preserves clickselectionfocus, roles/status/aria linking. Doesnotfetch or authorize selectedusers; parentsearch/serverownership delegated.",
+      "execution": "none_source_only"
+    }
+  ],
+  "no_established_new_runtime_defect": true,
+  "scope": "Current account/security/subscription/autocomplete presentation and explicitevent/form sideeffect boundaries. Previousreviewedhelper lifecycle informstrace only; no delegated completecode credit added.",
+  "limits": "No actualsecret/credential/account/billing/provider/messages/crypto,Node/PHP/browser/test or model/fit calls; no currentapp/index mutations. No legalcopy rewrite, billingauthority/crypto/accessibility/SSRsafety/globalprivacy or arbitrarySVG safety certificate.",
+  "utc": "2026-11-28T07:38:40.596832+00:00"
+}

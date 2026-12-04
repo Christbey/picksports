@@ -1,0 +1,20 @@
+{
+  "status": "independent_stream_readback_pass",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/cbb-possession-cli-private-proof-20261128T043323Z.tar.gz",
+  "archive_sha256": "997c3c7046576bb727ccdb979f585a17529003f082bb80ae3c1912aac68c74c9",
+  "archive_bytes": 1211071,
+  "members": 48,
+  "payloads": 47,
+  "all_regular_unique_member_and_archive_mode0600": true,
+  "exact_literal_scriptpins_equal_archive_manifest": true,
+  "all_payloads_stream_hashed_and_current_originals_reconciled": true,
+  "current_private_posts": {
+    "app/Console/Commands/CBB/CalculatePossessionMetricsCommand.php": "6bb2890faa9f6542f8e551bb152d43c6d16547d53054caa7feff414968f93a90",
+    "tests/Feature/Actions/CBB/PossessionMetricSelectorBoundaryTest.php": "be4dc8fff6c1767e2f6f0a85dd43217de835d50076dd1e7dfc4ff68c5fed5fbd"
+  },
+  "current_index102_sha256": "85192eac0156876c076a30d99905f0fdbaabc226582b99d26f41201a03c56717",
+  "adoption_receipt_sha256": "7f0577c1368fb1fb1115f2a3a33d87dcdde9ab0e75a9a99a0cb8ee9376396cee",
+  "script_sha256": "e8e55759de4f3ddd3e286a0be5bbc5e5e40f410f1b067632ca4b340e74734fbd",
+  "scope": "Credential-free scoped CLI2 proof archive; literal staged pin barriers, not complete currenttree barrier. No native command or Full12 outcome credit. No PHP/DB/runner execution or extraction by reviewer; no candidate/docs/index writes.",
+  "reviewed_at_utc": "2026-11-28T04:34:40.085575+00:00"
+}

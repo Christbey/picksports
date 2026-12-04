@@ -1,0 +1,37 @@
+{
+  "scope": "Independent source review of private NFL numeric candidate; no Python/native execution by coordinator",
+  "candidate_root": "/private/tmp/picksports-nfl-numeric-1u07og6e/work",
+  "owner_checkpoint": "/private/tmp/picksports-nfl-numeric-1u07og6e/numeric-python-122-attempt1.json",
+  "owner_checkpoint_sha256": "b986d304831d21622d96210415dfe1184896e2a19ed17762f0d284058eea8eb4",
+  "owner_test_count": 122,
+  "owner_test_count_is_attributed_not_independently_executed": true,
+  "entire_candidate_41_hashes_match_owner_receipt": true,
+  "source_hashes": {
+    "ml/nfl/src/picksports_nfl_ml/numeric_artifacts.py": "75c36b86eabbf23006e92f4912c32c6624f59532f8c6db7385f302976cf2f544",
+    "ml/nfl/src/picksports_nfl_ml/inference.py": "d884a52833b8cb749b9243cc7aa2f50ad7dfcd0c30826ce2f2f6aaee041886c2",
+    "ml/nfl/src/picksports_nfl_ml/artifacts.py": "e963a24d70e0d6bf59a0eacbc07ef1f4f06a4f646458c08b88b25ff2f9eb385f",
+    "ml/nfl/src/picksports_nfl_ml/schema.py": "ee95c4a77dfcb917b45d7b4b11f6b5c0a9b56b4e73f24afa2c167fea716a1988",
+    "ml/nfl/src/picksports_nfl_ml/totals.py": "6781e8fc3e6dcadb24375a3303595f12da45c1aa09fd8136782f6b1efc471822",
+    "ml/nfl/src/picksports_nfl_ml/cli.py": "98e81326dd421c5743077fd5961e176d9a87ee8b6a178329e7496a06c95598d2"
+  },
+  "full_read": [
+    "ml/nfl/src/picksports_nfl_ml/numeric_artifacts.py",
+    "ml/nfl/src/picksports_nfl_ml/inference.py",
+    "ml/nfl/src/picksports_nfl_ml/artifacts.py",
+    "ml/nfl/src/picksports_nfl_ml/schema.py",
+    "ml/nfl/src/picksports_nfl_ml/totals.py"
+  ],
+  "targeted_read": [
+    "ml/nfl/src/picksports_nfl_ml/cli.py"
+  ],
+  "findings_reproduced_by_owner": [
+    "Inventory hashing could consume beyond admitted size after growth",
+    "Fixed total/classifier policy header not bound to consumed schema",
+    "Undeclared baseline input could influence prediction outside declared feature_hash"
+  ],
+  "owner_before_counts": [
+    5,
+    2
+  ],
+  "source_disposition": "Addressed in current private candidate; PHP registration/remote/storage/runtime and rollout acceptance remain separate"
+}

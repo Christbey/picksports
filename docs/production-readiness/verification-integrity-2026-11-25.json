@@ -1,0 +1,102 @@
+{
+  "recorded_at_utc": "2026-11-26T04:04:48.272661+00:00",
+  "production_deployed": false,
+  "production_mutated_by_this_pass": false,
+  "semantic_file_review_complete": false,
+  "release_acceptance_complete": false,
+  "source_manifest": "source-freeze-protocol-integration-2026-11-25.json",
+  "source_manifest_sha256": "0d297bf6cae8991e00aae86db33c5b4aeb1d67ddfb813857d7e0ff6579c8637d",
+  "source_paths": 4605,
+  "runtime_config_build_changes_after_freeze": [],
+  "test_only_changes_after_full_runs": [
+    {
+      "path": "tests/Feature/ML/TrainingAttemptServiceTest.php",
+      "before_sha256": "a7e7e46f3c52a85459c145b3d315af8cb14a443fe7fabed7bd53a4fa1da6a505",
+      "after_sha256": "3e54cd5d05c716f2cc25289fe15fd0498f37b6417eca9cfc02de36f0cc2ee6d0"
+    },
+    {
+      "path": "tests/Feature/ML/WeeklyTrainingRecoveryTest.php",
+      "before_sha256": "8a84b938eac37f18d1bd9ad6e297f5830ae4609641315e996872d34ed44b7c11",
+      "after_sha256": "fd5a2f83987631dd184f3694d9c4559921a9d26ab34ca76ae377cccccf76f148"
+    }
+  ],
+  "change_reason": "MySQL native JSON reorders object members; sort only flat associative receipt keys before strict toBe, preserving every value/type/key and callback/count/conflict checks. Both entire affected files replayed on both engines.",
+  "mysql_scope_limit": "The broad run was not rerun after test-only corrections. Its3 failures remain recorded, with clean16-case replay covering each. Do not add overlapping test counts.",
+  "exclusive_test_storage": true,
+  "runs": {
+    "php_full": {
+      "local_log": "/tmp/picksports-integrity-protocol-full-php.log",
+      "sha256": "76b1c8c94428adec958264b470ba6f872991945992ac0cfcf57e132cd3b22a06",
+      "summary": "5522 passed /42878 assertions;2 explained shared-process skips",
+      "exit_code": 0
+    },
+    "php_isolated_memory": {
+      "local_log": "/tmp/picksports-integrity-protocol-isolated-memory.log",
+      "sha256": "824388466ea388331d28fa249b8ccca0d34404d8ba14697b6db7f0d7f9db63da",
+      "summary": "13 passed /52 assertions;zero skips",
+      "exit_code": 0
+    },
+    "mysql_broad": {
+      "local_log": "/tmp/picksports-integrity-stable-full-mysql.log",
+      "sha256": "1ff29afd588439186779ce161184f6ca8ff314191631acbbcbb903ecd26493a4",
+      "summary": "792 passed;3 JSON-object-order assertion failures;4048 assertions;610.91seconds",
+      "exit_code": 1
+    },
+    "mysql_ml_replay": {
+      "local_log": "/tmp/picksports-integrity-ml-replay-mysql.log",
+      "sha256": "1bb15a9138af9b15880508f0e0d208eb0b12716035c235d7b3e406a01f304922",
+      "summary": "16 passed /106 assertions;12.58seconds;all3 failed cases covered",
+      "exit_code": 0
+    },
+    "sqlite_ml_replay": {
+      "local_log": "/tmp/picksports-integrity-ml-replay-sqlite.log",
+      "sha256": "2593a5ce2d4fd0371a45a5d928061e31186a6d70c216727529e2f914f6cfa69c",
+      "summary": "16 passed /106 assertions;2.18seconds",
+      "exit_code": 0
+    },
+    "scripts": {
+      "local_log": "/tmp/picksports-integrity-script-tests.log",
+      "sha256": "7fdd0de30be9deec805531c85c16188cea10c2e56a950aa06ec795755a9876b2",
+      "summary": "9 tests passed (worker client8 + inventory1)",
+      "exit_code": 0
+    },
+    "cfb_python": {
+      "local_log": "/tmp/picksports-integrity-cfb-python.log",
+      "sha256": "e37f17112df2fd65e16b88ec981b5fe52c25666d74f3a32005853f77d407d64f",
+      "summary": "18 tests passed;37.932seconds",
+      "exit_code": 0
+    },
+    "pint": {
+      "local_log": "/tmp/picksports-integrity-protocol-pint.log",
+      "sha256": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e",
+      "summary": "Global result pass;later two-test assertion correction also scoped Pint pass",
+      "exit_code": 0
+    }
+  },
+  "openapi": {
+    "fresh_generator_matches_stored": true,
+    "generated_sha256": "1777818e3834ef164c9ceeb085e4d9db0a9330e9a0865d3ce42a82018755b15c"
+  },
+  "routes": {
+    "application": 280,
+    "customer_api_v2": 89,
+    "worker_protocol": 6,
+    "including_framework_vendor": 319
+  },
+  "mysql_cleanup": "disposable-mysql-cleanup-integrity-2026-11-25.json",
+  "prior_evidence_not_rerun": {
+    "source": "verification-2026-11-25.json",
+    "frontend_tests": 436,
+    "browser_slates": 28,
+    "browser_settings": 10,
+    "nfl_python": 58,
+    "mlb_python": 40
+  },
+  "gates": [
+    "Known CFB export false-write registration/stream cleanup defect remains open for next repair batch",
+    "Remote training remains disabled; completion staging/read deadlines and object-storage/recovery/live Mac verification remain activation gates",
+    "Billing event ordering/reconciliation and legacy login-token policy unresolved",
+    "Provider payload compatibility, reviewed CFB historical reassessment, artifact authenticity/scientific validation, full file/route/connection review, hosted CI, clean candidate and recovery acceptance incomplete",
+    "Public dependency advisory egress rejected by automatic approval review; no audit success/vulnerability-clear result"
+  ]
+}

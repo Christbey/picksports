@@ -1,0 +1,4 @@
+path,sha256,status,review_scope
+app/Services/MLB/MlbStartingPitcherProjectionService.php,02206deb4655a1a2a6fff928c61fffd2d3267c18ad29746b0f4483f4b56808c4,reviewed,"Full file; pitching workload role, bounded latest-per-player reads, total64 candidate refusal, command outcomes and semantic projection change detection; local19/70"
+app/Console/Commands/MLB/RefreshProbablePitchersCommand.php,fe66e89496e355bf2ab4b3c1166c8db3d85461239e6e9cbdd5d09074eef1950d,reviewed,"Full file; pitching workload role, bounded latest-per-player reads, total64 candidate refusal, command outcomes and semantic projection change detection; local19/70"
+tests/Feature/MLB/MlbProjectionWorkloadBudgetTest.php,f4fa65c1e1bb123b2e3dc0d57dd27e6769ea95b77de7c221fbeee8af58d59ebe,reviewed,"Full file; pitching workload role, bounded latest-per-player reads, total64 candidate refusal, command outcomes and semantic projection change detection; local19/70"

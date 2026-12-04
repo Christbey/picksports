@@ -1,0 +1,30 @@
+{
+  "status": "fixed_private_pending_full_release",
+  "scope": "CBB final tournament elimination requires both observed scores; genuine zero/winner and all existing policies preserved.",
+  "manifest": "/private/tmp/cbb-forecast-score-completeness-20261128/final-overlay/manifest.json",
+  "manifest_sha256": "0915c7648126068a96d64d3345fc68a4da8cef5a462adf271876239196be37f3",
+  "portable_peer": "/private/tmp/ops-cbb-forecast-score-portable-source-evidence-peer-20261128.json",
+  "portable_peer_sha256": "5ceadd27b74c8cd17294b3e333d7b9f08ed4eb00e2406d5702d1ce472d2a898c",
+  "native_peer": "/private/tmp/ops-combined-native22-final-source-evidence-peer-20261128.json",
+  "native_peer_sha256": "efbcc365e336fea54857b2eef6a2783bb14f57206c548dedd344fc9cf4569c26",
+  "before": "Actual authenticated eight:2 genuine incomplete-score failures6 positives; all raw responses preserved.",
+  "portable_after": "Same8/252; complete existing compatibility cohort36/462. Native AFTERONLY exact8/252 within combined22/364; attributed only to separately pinned peer.",
+  "limits": "No probability formulas, model/default/approval changes; public false-zero values are corrected. No producer/provider change; no whole-suite/release claim. Full11 frozen96 excludes this later repair.",
+  "files": [
+    {
+      "path": "app/Services/Api/V2/SportForecastQuery.php",
+      "source": "/private/tmp/cbb-forecast-score-completeness-20261128/final-overlay/source/app/Services/Api/V2/SportForecastQuery.php",
+      "preimage_sha256": "0ffef7ae9e7b146939aef66e11437c39a5456fdb2fddebc7d1729b4af358f498",
+      "post_sha256": "e9f1303f6264f9a9c384fbd54ee1c295c612db331b6a33fc13b68f75507407a2"
+    },
+    {
+      "path": "tests/Feature/Api/V2/CbbForecastScoreCompletenessTest.php",
+      "source": "/private/tmp/cbb-forecast-score-completeness-20261128/final-overlay/source/tests/Feature/Api/V2/CbbForecastScoreCompletenessTest.php",
+      "preimage_sha256": null,
+      "post_sha256": "abd297619564159d9ac1e2462da2bd6fb4d6dd8811239a1e0fcd2cc80a9c3707"
+    }
+  ],
+  "prior_index_count": 99,
+  "new_index_count": 100,
+  "prior_index_sha256": "6a363119415489aae363adc10b1d7e0f24bb376d96bf8254f081e087878a77cd"
+}

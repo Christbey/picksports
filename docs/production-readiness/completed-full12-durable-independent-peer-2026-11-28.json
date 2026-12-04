@@ -1,0 +1,22 @@
+{
+  "status": "ACCEPTED_SCOPED_FULL_STREAM_READBACK",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/passed-full12-frozen102-evidence-20261128T045917Z.tar.gz",
+  "archive_sha256": "c7d82559bda6744d9b6af699fab7d6f2d8cc08463bb12c269b597577033946fd",
+  "bytes": 62466193,
+  "members": 7879,
+  "payloads": 7878,
+  "author_receipt_sha256": "26a43c195402644538445b4bbb6386b7721a78b872080fc4c8f518b7a13ac2fc",
+  "non_doc_source_exact_frozen": true,
+  "archived_docs_bound_separately_not_equated_current_or_frozen": true,
+  "retained_historical_outputs": 29,
+  "storage_helpers": 2,
+  "adoption_receipts_verified": 102,
+  "raw_full_proof_allowlist": 33,
+  "canonical_passed": 10211,
+  "assertions": 65425,
+  "gate_accepted": true,
+  "all_recorded_stability_true": true,
+  "safe_regular0600_members_and_exclusion_paths_verified": true,
+  "scope": "Independent streaming hashes/content accounting; no extraction/application execution,latestpointer writes,productionorreleasecertification. Actual secret/environment/dependency/Git bodies excluded by explicit archive path policy; no blanket semantic source security certificate.",
+  "review_setup_note": "Initial read-only probe incorrectly assumed firstmember JSON; archive source-first layout corrected; no archive/source/evidence mutations."
+}

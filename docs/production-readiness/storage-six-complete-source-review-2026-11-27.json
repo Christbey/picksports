@@ -1,0 +1,71 @@
+{
+  "schema": "complete-source-review-v1",
+  "observed_at_utc": "2026-11-27T22:26:46.628282+00:00",
+  "files": 6,
+  "lines": 1449,
+  "rows": [
+    {
+      "path": "app/Services/SportsAssetStorage.php",
+      "sha256": "ca2991daadc7b1e8a1c44b0a72da955c908e83490ae6642387227b7fe3e92bc0",
+      "lines": 211,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete source independently read; source-only current hash, not necessarily new unique coverage. External object I/O/permissions/concurrency not run in this batch."
+    },
+    {
+      "path": "app/Services/ProviderData/ProviderSourceStorage.php",
+      "sha256": "71782440dc7422dd760a0f1ee3332b6c594233e8d8950eaaa82dff778e3ae03e",
+      "lines": 218,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete source independently read; source-only current hash, not necessarily new unique coverage. External object I/O/permissions/concurrency not run in this batch."
+    },
+    {
+      "path": "app/Services/ProviderData/CompressedJsonPayloadStorage.php",
+      "sha256": "985dd0fa62454b51444760ea071582e2ee75ffc952fc6f58b3dc3d25ffdfbe0e",
+      "lines": 231,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete source independently read; source-only current hash, not necessarily new unique coverage. External object I/O/permissions/concurrency not run in this batch."
+    },
+    {
+      "path": "app/Services/ML/MlArtifactStorage.php",
+      "sha256": "84420e24b1b35eff0d7766f3ed843e4249cf30bb99f678a1e388e2c7577c1616",
+      "lines": 393,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete source independently read; source-only current hash, not necessarily new unique coverage. External object I/O/permissions/concurrency not run in this batch."
+    },
+    {
+      "path": "app/Services/MLB/MlbExistingArtifactStorage.php",
+      "sha256": "ff4ea556fa2dc753f458e24f26d60c715fdcc32e572a795f046e71b88c0d07e9",
+      "lines": 317,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete source independently read; source-only current hash, not necessarily new unique coverage. External object I/O/permissions/concurrency not run in this batch."
+    },
+    {
+      "path": "app/Services/CFB/Signals/CfbFootballSignalArtifactStore.php",
+      "sha256": "62d052cf5017b06a424aa080f5d44865825d961cf1f45acd11922e9d6463715a",
+      "lines": 79,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete source independently read; source-only current hash, not necessarily new unique coverage. External object I/O/permissions/concurrency not run in this batch."
+    }
+  ],
+  "observations": [
+    "Asset mirror normalizes approved host before cache lookup, bounded transport/raster dimensions and MIME; disk put bool checked, failure logs only sport/type/exception class and returns retained source URL. Object identity/source collision and trusted preexisting object bytes not newly qualified.",
+    "Provider source archive streams SHA checks before/after upload and verifies existing object; private visibility acknowledgement, source TOCTOU/aggregate bound and row receipt save require owning qualification. Import manifest counts clamp negative but do not prove source ownership or complete import.",
+    "Compressed JSON archives exacthash/length bounded decompression and named manifest/disk/path; strict array readback. Prefetch max4/aggregate4MiB; actual S3 range/body buffering and partial-promise cleanup behavior not verified here.",
+    "ML bounded branch stages verified anonymous owned bytes then current stored/cache exact checks; legacy no-length branch remains separate unbounded streaming contract. Concurrent source/backend writes and path/visibility policies not globally qualified.",
+    "MLB relocation uses owned WeakMap prepared context/current source/cohort serialization and strict save; dataset cache pointer has persisted comparison, other pointer requested-postimage acknowledgment not independently reproduced here. Existing native tests cover cancellation/source/owner/PDO changes; excerpt reads of those tests are not full-test review credit.",
+    "CFB signal history uses configured disk/cache,release baseline on disk read and no-empty-source-gameids write; checkpoint freshness24h. Whole-file JSON/cached artifact admission and actual size/concurrency/corruption behavior remain separate checks."
+  ],
+  "changes": "None; no newly reproduced defect or cloud storage/production certificate in this batch."
+}

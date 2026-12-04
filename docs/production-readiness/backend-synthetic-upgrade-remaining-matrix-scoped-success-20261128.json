@@ -1,0 +1,64 @@
+{
+  "status": "scoped_synthetic_remaining_matrix_verified_not_production_upgrade_approval",
+  "execution_owner": "Root; reviewer performed read-only file/hash/group-absence reconciliation only",
+  "fixture_scope": "Existing isolated synthetic MySQL8.4.6 sole UUID/schema; no production SQL writes or secondserver",
+  "source_scope": "Exact384 migration bytes from qualified immutable111 source, unchanged through current117. This does not certify every later runtime path.",
+  "actual_result": {
+    "baseline_ledger": 356,
+    "final_ledger": 384,
+    "baseline_tables": 241,
+    "final_tables": 271,
+    "preupgrade_rows": 505,
+    "final_rows": 539,
+    "old_application_rows_preserved": 149,
+    "legacy_token_device_refresh_rows": 9,
+    "futures_rows": 2,
+    "exact_original_source_refusals": 6,
+    "post_expansion_control_groups": 6,
+    "marker_values_checked_null": 85,
+    "new_protocol_tables": 30,
+    "new_protocol_seed_rows": 6,
+    "activation": false
+  },
+  "controls": {
+    "six_refusals": [
+      "duplicate_futures_keys",
+      "conflicting_futures_index",
+      "invisible_required_futures_index",
+      "unknown_probability_comment",
+      "unknown_passkey_collation",
+      "unknown_submission_capacity"
+    ],
+    "refusal_scope": "Each exact expected original-source error left whole postsetup rows/schema unchanged. Only literal known fixture inverses restored original seeded baseline; no generic migration down/reset/retry.",
+    "chronology": "All28 actual ordered migration ledger prefixes independently checked, including real missing lookup repair.",
+    "partial_recovery": "Controlled exception after THREE successful precision ALTER statements; exact partial shape and no false ledger entry, then ONE specifically authorized forward resume. Not true during-DDL failure/server crash/PITR.",
+    "state_conservation": "All149 old application rows, nine real synthetic legacy records, futures pair and NULL new provenance/policy markers preserved.",
+    "new_protocol_seeds": "One transfer-budget singleton and five disabled Elo gates only; other new protocol tables empty, no activation.",
+    "constraints": "Exact2048 URL, two case-distinct512 credentials, duplicate1062, orphanFK1452, NFL nulltime, seven fractional precision storage cases; logical rollback equality, not AUTO_INCREMENT/physical rollback.",
+    "schema": "Final raw271table attributes exactly match preserved384reference AND explicit per-migration literal column/index/FK/newtable allowlist against actual356baseline.",
+    "clock": "Actual default LaravelConnector SYSTEM retained in evidence; +00:00 was synthetic child-only override, not production config change/proof.",
+    "supervision": "Four pre-exec PID/PGID journals plus server/lifecycle groups independently ESRCH; socket/PID/reservations absent. EPERM never counted as absence.",
+    "sensitive_preservation": "Original384 and final stopped-copy full hashes verified; physical copies and raw synthetic credential snapshots remain sensitive local-only, never archived or published."
+  },
+  "evidence_hashes": {
+    "root_execution_permit": "b631af823da967bbba06704ba29eb7ccde7c68616e73dfc1f4b676107230e72c",
+    "wrapper_terminal": "378e4ecff2062cffaf317f03b1aad0c58302a0d966be65bd074fb7e9786530f5",
+    "lifecycle_terminal": "d631da9cabd2e819a82323569b88ad7cf6f071a40e523b0671228a9c265b8775",
+    "independent_outcome": "d54c08ed257bdc817ef1254bbdccd1364d648dfd53f58597d118f3025bcd6b7c",
+    "independent_markers_and_seeds": "55621a353791c04c4b6694e861f831e29e4b574294e54b8cc9c1f3d9b4f1dff7"
+  },
+  "historical_epochs_retained": [
+    "Original inspect384/271 success.",
+    "Attempt1 minimal-harness missingglobalDB alias setupfailure; not application migration defect.",
+    "Attempt2 successful356baseline then synthetic abbreviation-width fixture failure; not application migration defect.",
+    "Successful no-reset width-aware continuation scoped138oldrows.",
+    "Initial pureprocess v6 redundantSIGKILL EPERM failure and separately qualified v7 threecase successor."
+  ],
+  "remaining_gates": [
+    "Actual production full static schema attributes vs synthetic356 comparison remains PREP/unexecuted.",
+    "Production live-data/backfill compatibility and writer-drain/effective-grants/TLS/liveness gates remain separate.",
+    "No unsupported-engine/fleetconcurrency/true during-DDL crash/PITR/onlineDDL/production restore/deploy certificate."
+  ],
+  "index_or_latest_success_pointer_changed": false,
+  "raw_rows_credentials_grants_PFS_or_physical_data_included": false
+}

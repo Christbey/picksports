@@ -1,0 +1,34 @@
+{
+  "schema": "five-private-fix-findings-reconciliation-v1",
+  "at_utc": "2026-11-27T23:40:52.070129+00:00",
+  "added_ids": [
+    "SUBSCRIPTION-TIER-EXPLICIT-01",
+    "NBA-PLAYERSTAT-FACTORY-01",
+    "OFFENSIVE-TREND-OBSERVATIONS-01",
+    "NBA-LIVE-INPUT-ADMISSION-01",
+    "NFL-TOTAL-RULE-DIRECTION-01"
+  ],
+  "adoptions_verified": {
+    "subscription-tier-boundary": "791426dd719ee2787fc6477dd3424cde90e8675ce5e6d809015534245d6677d3",
+    "nba-playerstat-factory": "b801978e15e2564b0802a5c7a330dbd9b10b80bfe2a024921b1f1c7bdc7153ed",
+    "offensive-trend-data": "4f3c33dcd9535a625b89c6459af6541cb12b1688b24449f05481fc21a37826f2",
+    "nba-live-input": "a3c3ef623394ce4cacdc3a67e3d3962a454f253b3fa7f1c610af3ec11f3b6be1",
+    "nfl-total-rule-direction": "db5054051283779f489259845ed53968aa0880d9ec7508cb13a4a360dc93ea9b"
+  },
+  "backup": "/private/tmp/picksports-five-fix-findings-before-drpn_pzx",
+  "records": [
+    {
+      "tree": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+      "before": "9f5d982f73795afe4db7db924844b79e542af90fa89ee48c5dee1e29957c3484",
+      "after": "22e1a5323b6fccf4eb34328e12b4ad3e463e184c1e87bc08ef78ecdabbf674b9",
+      "current_rows": 241
+    },
+    {
+      "tree": "/Users/bey/Herd/github/picksports",
+      "before": "9f5d982f73795afe4db7db924844b79e542af90fa89ee48c5dee1e29957c3484",
+      "after": "22e1a5323b6fccf4eb34328e12b4ad3e463e184c1e87bc08ef78ecdabbf674b9",
+      "current_rows": 241
+    }
+  ],
+  "limit": "AlllaterthanFull9, pendingcombinedcurrent/release; no productionreadiness/whole-filecompletion claim."
+}

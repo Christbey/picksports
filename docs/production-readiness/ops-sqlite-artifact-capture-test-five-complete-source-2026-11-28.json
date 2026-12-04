@@ -1,0 +1,50 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_NO_EXECUTION",
+  "files": [
+    {
+      "path": "tests/Integration/SQLite/LegacyPregamePeriodRetirementTest.php",
+      "sha256": "7ee216bae3a26f166136c735911568aae5285fdb035af744973f91ed0c33f241",
+      "lines": 120,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Fresh synthetic canonical forecast/observed MLB fixture inputs, Reflection snapshots and mocked period inference/generation preserve legacy retirement paths; no real model binary or provider/production switch activation."
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbObservedPeriodCaptureContractTest.php",
+      "sha256": "b7082c0578d58b68d27e585e5fd9f49cb9c7a224fe4a83084e58d45c91e2708e",
+      "lines": 123,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Actual store synthetic observed venue clocks verifies schedule/corruption/latest-unsafe refusal and ABA append; feature-builder mock only ABA case, SQL corruption explicit, no all-source immutability."
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbArtifactTimingAdmissionTest.php",
+      "sha256": "1b0925cbe5d3bc3b12927d94ca8ebbc5f388a53cb709670b947bd3cdf49371a4",
+      "lines": 158,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Real registrar with synthetic bundle/observed dataset fixture and single-actor SQLite serializer; mocked materialization and instrumented stream enforce pre-read admission and recorded-size+1 bound; no multi-writer range or real learned model validation."
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbArchiveReportOwnershipBoundaryTest.php",
+      "sha256": "29f946c374d83691be5e9d9a1831db45e85a2f80af1231668e9f4c5cbd7dbeb0",
+      "lines": 156,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Fake storage/opaque never-loaded bytes and current raw owner rows test refusal, metadata preservation, canceled saves, missing-file invalidation and drift. Same-process staging mutation, no actual concurrent process/backend."
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbExistingArtifactSelectionBoundaryTest.php",
+      "sha256": "be1e99a8de90eb90e131973b0410484b04ab641bd61c757064f86da9a5776c69",
+      "lines": 135,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Synthetic artifact/status rows test unsupported MLB refusal/current ownership and NFL compatibility/cancel rollback; fake never-opened paths/hashes are not qualified artifacts or approval evidence."
+    }
+  ],
+  "csv_sha256": "c51856b902a36c05135239978c5a42f0b5df21215dda05dff7b860e2a6b39b9c",
+  "limits": [
+    "Whole primary tests read, no test execution/import/model fitting/provider/native action.",
+    "Referenced shared fixture bodies not transitively credited; SQLite single-actor collaborators do not establish native concurrency."
+  ]
+}

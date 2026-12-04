@@ -1,0 +1,111 @@
+{
+  "status": "QUALIFIED_STATIC_FRONTEND_STAGED_NOT_ADOPTED",
+  "root": "/private/tmp/frontend-account-ui-accepted-uc09fsev/work",
+  "source_parent": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "source_capture_counts": {
+    "source": 6762,
+    "vendor_declared": 15859,
+    "node": 25491,
+    "assets": 380
+  },
+  "capture_before_copy_after_equal": true,
+  "environment_boundary": {
+    "source_env_testing": null,
+    "own_comment_only_testing_file_created": true,
+    "both_final_env_hashes": {
+      ".env": "e75bbba8682cc96675877eeb2c551b3ef3ca9b22c0825f2c69eb56dc65563493",
+      ".env.testing": "fbcaee76aea86643153d7ee6702f9c10c47650b9802dca92a2a6ab6c2709d195"
+    },
+    "values": "Explicit allowlisted synthetic testing env, SQLite :memory:, array cache/session/mail,sync queue,local disks; no production dotenv or config cache."
+  },
+  "failed_epochs": [
+    "Initial v2 capture guard stopped before copy because accepted source .env.testing absent; script preserved. Absence was then explicitly bound in v3 capture and only ownCOW synthetic comment file created. Initial failure is retained in tool transcript, not presented as a redirected filesystem log.",
+    "First all656 passed, then globalESLint failed1unused h import in NEW test. Exact script/logs/receipts/source retained attempt1-failed-quality. No build attempted in that epoch.",
+    "Only post-source-peer correction removes unused h import from new Profile test; root UI6 runtime/app/docs and assertions/titles unchanged. Final exact source reran whole656,quality,build."
+  ],
+  "qualification": {
+    "all_node": {
+      "passed": 656,
+      "failed": 0,
+      "skipped": 0,
+      "wrapper_seconds": 43.891804457999996
+    },
+    "existing639_catalog_retained": true,
+    "new_tests": 17,
+    "old_test_helper_files_hash_retained": 131,
+    "global_quality_exit": 0,
+    "client_ssr_static_build_exit": 0,
+    "all_command_source_deltas": [],
+    "generated_source_delta": []
+  },
+  "dependency_boundary": {
+    "vendor_unchanged": true,
+    "vendor_mutable_exclusions": [
+      "pestphp/pest/.temp/test-results"
+    ],
+    "node_original_entries": 25491,
+    "node_original_to_final_only_changed": [
+      ".vite/deps/_metadata.json"
+    ],
+    "other25490_entries_exact": true,
+    "new_or_removed_node_entries": [],
+    "attempt2_node_delta": [],
+    "both_synthetic_env_unchanged": true
+  },
+  "staged_outputs": {
+    "ui_records": 6,
+    "asset_union_records": 553,
+    "outputs": 380,
+    "client": 206,
+    "ssr": 174,
+    "unchanged_assets": 204,
+    "added_assets": 173,
+    "updated_assets": 3,
+    "obsolete_asset_deletions": 173,
+    "generated_source_changes": 0,
+    "all_preimages_checked_against_current_accepted": true
+  },
+  "limits": [
+    "No deployment, shared app changes, resolution adoption or production/provider/network/install/advisory/model work.",
+    "Static SSR build is not SSR server/browser/real backend or current full-PHP acceptance.",
+    "Captured source includes accepted changes at this distinct epoch; unadopted FPI prototype excluded. Later PHP changes cannot inherit this source fingerprint.",
+    "Title multiset conservation does not claim PHPUnit canonical event identity.",
+    "Node dependency bytes are qualified with the one declared cache metadata change, not blanket unchanged.",
+    "Pending source concerns/report corrections preserved, no completed payment producer invented."
+  ],
+  "checks": {
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/capture-manifest.json": "c222a0160ae75ed709256a6c1b8eaf90426fd26817efd5fe9e6a7966f17645b9",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/six-overlay-application.json": "0c8fcb947d01e7b8da2b950a0865bf885eb500cdcf2e7fc9f2ea089c478e0997",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/qualified-six-overlay-inputs.json": "2b3b53657852f5aa20caa54e97542cb13b44beac230b77641df9c18e4688d07a",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/attempt2-node-baseline.json": "0a8bcaed15d7b7137640eebefa5b947e55fcf081f0e21111428e2e2f558a228f",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/old-test-helper-source-conservation.json": "aed6f20f610b7c6995ac2b7cc3265884d9e8c94bfcc7d9d105b1016dc7c52a8c",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/node-catalog-reconciliation.json": "bc07859ac6461bb0a4ccda6b29995ede66f99f109ec68628e54f2ddfd3f6acd8",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/final-invariants.json": "5b2ac1f78b697505138c94bd0d96f3a5663857578bc09e769dba64384d3baa18",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/proof-receipt.json": "21057cdb976d587b80211b11332824bc85de0a7c60bf0c61d89ed086883584f0",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/all-node.log": "13e217fb9b0eeea8902b6b13f661d5a4680d9595c5c694a965394ddfb819c571",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/all-node-receipt.json": "fdde03c2be56304f6c09fd7f201487a220a175a51b3cc22eb942f4ffacdbe449",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/global-quality.log": "1e3c71ad2bb65e8a1c9c4ad3122958ff6e6642d2efe5be1b24cbd0c50e75d474",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/global-quality-receipt.json": "3f7f1228242df1cf76f67d59d33a8a40446bdfc93e3662ee33ab5bc72be888b5",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/main-ssr-build.log": "cc735f17689495633e634108183d3a6ec2414e552c3ff7717aed1d0b26b2213c",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/main-ssr-build-receipt.json": "b5705497e16284c7695726c847a5547ef8168530d7fe9fa5b9d8fbb1b6823e9d",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/run-frontend-proof-attempt2.py": "fff5d992d78d790819b83996a05e619cedb350679090bc17b7778d90cef355d8",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/source-before.json": "db1cf6d580403f4f845cda6ee6133aa9770dc8fb804ad5e196cf860a96c58999",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/source-after.json": "db1cf6d580403f4f845cda6ee6133aa9770dc8fb804ad5e196cf860a96c58999",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/assets-after.json": "d1257c14a6595c1be0fe9fe979598b4ea8f6bd7f1601a8a47058f8060a59809e",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/node-after.json": "0a8bcaed15d7b7137640eebefa5b947e55fcf081f0e21111428e2e2f558a228f",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/qualified-ui-batch/manifest.json": "bfb6e66e2640c9a2bd5a6d79bcf36ff828c67fd5e826886a487a2d480cc6a01a",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/qualified-ui-batch/post-peer-test-only.diff": "97db9de7289e05cbbdb53d4c9013fb6e211a34ac1b7a0839ecb63b461009ef2a",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/manifest.json": "48d8cd25c73aa2ae4353838e9eba2bbdbe088da8100f9c3291065815779b2258",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/attempt1-failed-quality/proof-receipt.json": "d087cc380f1054c4fa55def36283e81994865953705e119e63822805a471dcbe",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/attempt1-failed-quality/global-quality.log": "6d019d53ae50bf630344ad80643c3dbd47df8420dad28ce02e0417c6842de755",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/attempt1-failed-quality/all-node.log": "4939fdf794aeeb3d64503c84e674a1d1b5cf63c96de2db22b5b6a0ffa96e5fcd",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/attempt1-failed-quality/run-frontend-proof.py": "f8d7b28f53dd0db05ac390085b14577bcac18c7a8b7ecd2cff1b0399b5c1a790",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/attempt1-failed-quality/profile-test-before-unused-import-fix.mjs": "873d7c64d15a0e6d34e3ab4cfe8de3d875d5cc42d57c4ff257acddba01ed515c",
+    "/private/tmp/capture-account-ui-accepted-build.py": "db920b749171e14c134f2e8bca474bb2d70f1fb3c6abb29f2c9efaab2c670e20",
+    "/private/tmp/capture-account-ui-accepted-build-v2.py": "186276461caa9b05f8eb84564da86721da0cddfab76178c15d06d1d68eab148e",
+    "/private/tmp/capture-account-ui-accepted-build-v3.py": "fbe94269a5281f8a83ed1b82b9e88638f226a20fd142961ddf05c37768bed386",
+    "/private/tmp/profile-passkey-list-pidxvt_r/final-ui-batch/manifest.json": "dc432e5b12352a8e55b97bdbd1ba16d68d84ac6a6a536a1b3df914ae8c25948d",
+    "/private/tmp/profile-passkey-list-pidxvt_r/final-ui-batch/report.json": "162b340f213b733a0884bc3f7e69470ded9374caa72d2869bf39cf4d6f1cfff8",
+    "/private/tmp/root-account-ui-six-source-peer-2026-11-27.json": "b27cb90b2c8ef416e7f9b8830f1dc833d927beaf00597d340fd4d004ce053ace"
+  }
+}

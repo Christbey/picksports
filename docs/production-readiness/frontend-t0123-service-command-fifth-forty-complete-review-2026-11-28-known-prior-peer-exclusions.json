@@ -1,0 +1,12 @@
+[
+  {
+    "path": "app/Services/Predictions/LivePredictionStore.php",
+    "sha256": "602c499616e2bd761c6af7aa6d865db351e6204504bf92a70690ae2ae306786e",
+    "reason": "Previously complete owner/peer reading in live nullable-market and CFB live baseline work; no new credit despite lacking matching standard row."
+  },
+  {
+    "path": "app/Console/Commands/ESPN/CFB/SyncSchedulesCommand.php",
+    "sha256": "89c5f14146e31b68ad1295ed460bbbb5c4707637ada0500009e144242f378bd6",
+    "reason": "Owned CFB provenance45 complete producer read; no new credit."
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-27T14:39:50.201786+00:00",
+  "manifest_sha256": "3c2f2f0eef6b1a3f2e2b79c24c7946794d42f94ecd0015f09124603138792f00",
+  "before": "OnacceptedP1 baseline, actualHTTP2genuinefail4positive37assert1.74s256M; authenticated principal exactly unrelated existing malformed-subject owner despite different verified email",
+  "after": "Finalformatted17/131PASS1.93s256M inclnew3+acceptedP1/currentemail-positive/existingOauth/onboarding/serialization/impersonation; exact2PintPASS; self-contained newtest standalone3/24PASS4.10s with exact2Pint--testPASS",
+  "repair": [
+    "Reject absent/nonstring-noninteger/empty/control-whitespace/over255byte provider subjects before lookup",
+    "Freeze admitted string subject across transaction and persisted header admission; opaque stringzero remains valid",
+    "No deletion/backfill of historical malformed identity rows; refusal preserves them unchanged"
+  ],
+  "limitations": [
+    "Mocked Socialite verified identity, not an external Google exploit or assertion that Google emits invalid subjects",
+    "Default model connection/read routing/native provider collation/concurrent new-account uniqueness, inherited transaction and token encryption remain unclosed",
+    "255byte bound conservatively fits current credential subject VARCHAR255; onlyconfigured provider Google, no broad Unicode-subject support certification"
+  ],
+  "evidence": {
+    "/private/tmp/picksports-oauth-boundary-co7731m1/subject-before.log": "5d9a0d095da5e85656e4605218d810e66013701e0e69c8194a92440cd5953621",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/subject-before.json": "32cbeda492e27a781837373a5af632f0456b9a72f47ca5619f0ad72667e09feb",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/subject-before2.log": "6288b47b9622c36e841f49291f8064de4de6f95c37768b34e35cac078234373d",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/subject-before2.json": "22ea3dbaff4cb9e441bb69617bc683dbfb43b1284312903aaf7f9d8c2017e954",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/subject-final.log": "c9bfbf5e95fcaf26f93ed68d8987df56268bed47513ac129135fcac0d35f252d",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/subject-final.json": "a02c997a6a2c94ae4b8bbf0946d49950ab00ce8f276431090408b688431ec256",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/subject-pint.log": "1e01d02d2cb94fb59b56f79e03119ad172f19f4014e72ffc4c2de02625ba631e",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/subject-test-first-epoch.php": "c56af60bf3b3f6b8e35f1ae3178182736e2f49d398b98d2e33b470898f55e408",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/OauthController.before-subject.php": "505de798543ef64dd547f43c2b63ccad56d9472a360922636c8b79ae3bc01c95",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/subject-standalone.log": "81e7fbdee96e5b0be49710125870eca3f2517bae9df1a4c26159a02e73f8abad",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/subject-standalone.json": "8c85990cd8b141c9f60ab13c74152db863beba5a26411a2eba3ac703e89d7705",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/subject-pint-self-contained.log": "1e01d02d2cb94fb59b56f79e03119ad172f19f4014e72ffc4c2de02625ba631e",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/subject-test-reviewed-first-epoch.php": "7af225086fe4fb8352d0e73dca75b2ce44769684daf88d3add7e91a42fa99eae",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/subject-manifest-first-peer.json": "29b8ec702ffe8338cbe2ed656c3a416265b8421969fdd6bd6352059195337a43",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/subject-report-first-peer.json": "4d467e4df05c9604a3335066f5c7dccdfea8faa1fe29a760787bea366a2e91e4"
+  },
+  "helper": {
+    "path": "/private/tmp/picksports-oauth-boundary-co7731m1/work/tests/Feature/Auth/OauthPersistenceBoundaryTest.php",
+    "sha256": "d8616133a9a0a03fa0622ebe3a03974c4bb31a978ae5bea0b13539b89ada1c88"
+  },
+  "runner": {
+    "path": "/private/tmp/picksports-oauth-subject-runner-20261127.py",
+    "sha256": "56ca96affb4347afe64e72fc6544546056cea656a21ef825b20c553e2dd7579a"
+  },
+  "shared_changed": false,
+  "production_changed": false,
+  "helper_note": "New test is self-contained: exact provider fixture helper body copied from already reviewed P1 helper under unique function name. All3 test bodies unchanged except helper-call name. First peer source/manifest/report preserved; runtime controller unchanged."
+}

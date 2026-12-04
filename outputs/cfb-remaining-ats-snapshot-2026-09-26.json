@@ -1,0 +1,2085 @@
+{
+  "status": "snapshot_only_live_refresh_failed_502",
+  "forecast_source": "cfb-signal-recovery-2026-09-26/verified-forecasts.json",
+  "forecast_as_of": "2026-09-26T10:39:29-05:00",
+  "excluded": [
+    {
+      "id": 270,
+      "reason": "Quote participants Missouri/Mississippi State conflict with Oklahoma/Georgia."
+    }
+  ],
+  "games": [
+    {
+      "id": 319,
+      "away": "Incarnate Word",
+      "home": "Texas State",
+      "kickoff": "2026-09-26T17:00:00-05:00",
+      "margin": 11.7,
+      "home_line": "-30.500",
+      "edge": -18.8,
+      "quote": {
+        "id": 94482,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Texas State Bobcats",
+        "line": "-30.500",
+        "price": -118,
+        "book": "draftkings",
+        "captured_at": "2026-09-26T08:04:19-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "Texas State Bobcats",
+          "-30.500"
+        ],
+        [
+          "away",
+          "Incarnate Word Cardinals",
+          "30.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      }
+    },
+    {
+      "id": 323,
+      "away": "Mercyhurst",
+      "home": "Western Kentucky",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "margin": 22,
+      "home_line": "-40.500",
+      "edge": -18.5,
+      "quote": {
+        "id": 94612,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Western Kentucky Hilltoppers",
+        "line": "-40.500",
+        "price": -110,
+        "book": "draftkings",
+        "captured_at": "2026-09-26T08:04:22-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "Western Kentucky Hilltoppers",
+          "-40.500"
+        ],
+        [
+          "away",
+          "Mercyhurst Lakers",
+          "40.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      }
+    },
+    {
+      "id": 280,
+      "away": "Central Arkansas",
+      "home": "Florida State",
+      "kickoff": "2026-09-26T14:00:00-05:00",
+      "margin": 28.9,
+      "home_line": "-46.500",
+      "edge": -17.6,
+      "quote": {
+        "id": 94134,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Florida State Seminoles",
+        "line": "-46.500",
+        "price": -105,
+        "book": "draftkings",
+        "captured_at": "2026-09-26T08:04:12-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "Florida State Seminoles",
+          "-46.500"
+        ],
+        [
+          "away",
+          "Central Arkansas Bears",
+          "46.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      }
+    },
+    {
+      "id": 313,
+      "away": "William & Mary",
+      "home": "Duke",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "margin": 27,
+      "home_line": "-43.500",
+      "edge": -16.5,
+      "quote": {
+        "id": 94189,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Duke Blue Devils",
+        "line": "-43.500",
+        "price": -115,
+        "book": "draftkings",
+        "captured_at": "2026-09-26T08:04:14-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "William and Mary Tribe",
+          "43.500"
+        ],
+        [
+          "home",
+          "Duke Blue Devils",
+          "-43.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 13
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      }
+    },
+    {
+      "id": 318,
+      "away": "North Carolina Central",
+      "home": "East Carolina",
+      "kickoff": "2026-09-26T15:00:00-05:00",
+      "margin": 22.4,
+      "home_line": "-36.500",
+      "edge": -14.1,
+      "quote": {
+        "id": 94351,
+        "market": "spreads",
+        "side": "home",
+        "participant": "East Carolina Pirates",
+        "line": "-36.500",
+        "price": -112,
+        "book": "draftkings",
+        "captured_at": "2026-09-26T08:04:17-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "North Carolina Central Eagles",
+          "36.500"
+        ],
+        [
+          "home",
+          "East Carolina Pirates",
+          "-36.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      }
+    },
+    {
+      "id": 315,
+      "away": "Robert Morris",
+      "home": "Buffalo",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "margin": 15,
+      "home_line": "-28.500",
+      "edge": -13.5,
+      "quote": {
+        "id": 94181,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Buffalo Bulls",
+        "line": "-28.500",
+        "price": -110,
+        "book": "draftkings",
+        "captured_at": "2026-09-26T08:04:13-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "Robert Morris Colonials",
+          "28.500"
+        ],
+        [
+          "home",
+          "Buffalo Bulls",
+          "-28.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      }
+    },
+    {
+      "id": 317,
+      "away": "Gardner-Webb",
+      "home": "Marshall",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "margin": 11,
+      "home_line": "-23.500",
+      "edge": -12.5,
+      "quote": {
+        "id": 94220,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Marshall Thundering Herd",
+        "line": "-23.500",
+        "price": -110,
+        "book": "draftkings",
+        "captured_at": "2026-09-26T08:04:14-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "Marshall Thundering Herd",
+          "-23.500"
+        ],
+        [
+          "away",
+          "Gardner-Webb Runnin Bulldogs",
+          "23.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      }
+    },
+    {
+      "id": 320,
+      "away": "Long Island University",
+      "home": "Florida International",
+      "kickoff": "2026-09-26T17:00:00-05:00",
+      "margin": 24.5,
+      "home_line": "-36.500",
+      "edge": -12.0,
+      "quote": {
+        "id": 94469,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Florida International Panthers",
+        "line": "-36.500",
+        "price": -110,
+        "book": "draftkings",
+        "captured_at": "2026-09-26T08:04:19-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "LIU Sharks",
+          "36.500"
+        ],
+        [
+          "home",
+          "Florida International Panthers",
+          "-36.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      }
+    },
+    {
+      "id": 306,
+      "away": "Massachusetts",
+      "home": "Sacramento State",
+      "kickoff": "2026-09-26T20:00:00-05:00",
+      "margin": -14.4,
+      "home_line": "4.500",
+      "edge": -9.9,
+      "quote": {
+        "id": 94853,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Sacramento State Hornets",
+        "line": "4.500",
+        "price": -112,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:26-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "UMass Minutemen",
+          "-4.500"
+        ],
+        [
+          "home",
+          "Sacramento State Hornets",
+          "4.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 4
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 328,
+      "away": "Tulsa",
+      "home": "Arkansas",
+      "kickoff": "2026-09-26T19:00:00-05:00",
+      "margin": -2.5,
+      "home_line": "-7.000",
+      "edge": -9.5,
+      "quote": {
+        "id": 94781,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Arkansas Razorbacks",
+        "line": "-7.000",
+        "price": -112,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:25-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "Tulsa Golden Hurricane",
+          "7.000"
+        ],
+        [
+          "home",
+          "Arkansas Razorbacks",
+          "-7.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 316,
+      "away": "Stonehill",
+      "home": "Ohio",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "margin": 24.3,
+      "home_line": "-32.500",
+      "edge": -8.2,
+      "quote": {
+        "id": 94321,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Ohio Bobcats",
+        "line": "-32.500",
+        "price": -112,
+        "book": "draftkings",
+        "captured_at": "2026-09-26T08:04:16-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "Stonehill Skyhawks",
+          "32.500"
+        ],
+        [
+          "home",
+          "Ohio Bobcats",
+          "-32.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 12
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      }
+    },
+    {
+      "id": 281,
+      "away": "Delaware",
+      "home": "Virginia",
+      "kickoff": "2026-09-26T17:00:00-05:00",
+      "margin": 12.5,
+      "home_line": "-20.000",
+      "edge": -7.5,
+      "quote": {
+        "id": 94460,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Virginia Cavaliers",
+        "line": "-20.000",
+        "price": -110,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:18-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "Virginia Cavaliers",
+          "-20.000"
+        ],
+        [
+          "away",
+          "Delaware Blue Hens",
+          "20.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 304,
+      "away": "App State",
+      "home": "NC State",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "margin": 6,
+      "home_line": "-13.500",
+      "edge": -7.5,
+      "quote": {
+        "id": 97438,
+        "game_odds_snapshot_id": 28818,
+        "sport": "cfb",
+        "game_table": "cfb_games",
+        "game_id": 304,
+        "source": "odds_api",
+        "bookmaker_key": "betmgm",
+        "bookmaker_title": "BetMGM",
+        "market_key": "spreads",
+        "side": "home",
+        "participant": "NC State Wolfpack",
+        "line": "-13.500",
+        "price": -108,
+        "bookmaker_home_line": "-13.500",
+        "home_margin_equivalent": "13.500",
+        "implied_probability": "0.519231",
+        "no_vig_probability": "0.497805",
+        "commence_time": "2026-09-26T23:30:00.000000Z",
+        "captured_at": "2026-09-26T14:58:23.000000Z",
+        "is_pregame": true,
+        "quote_hash": "338ad9c362f0e9bd87d96e574097eade9a81014ed1d32ad1ad39e70ab41e92a9",
+        "metadata": {
+          "market_type": "run_line",
+          "raw_outcome": {
+            "name": "NC State Wolfpack",
+            "point": -13.5,
+            "price": -108
+          },
+          "raw_market_key": "spreads",
+          "spread_convention": "bookmaker_home_line_negative_favorite",
+          "provider_observed_at": "2026-09-26T14:57:43Z",
+          "provider_market_last_update": "2026-09-26T14:57:43Z",
+          "provider_bookmaker_last_update": "2026-09-26T14:57:43Z"
+        },
+        "created_at": "2026-09-26T14:58:23.000000Z",
+        "updated_at": "2026-09-26T14:58:23.000000Z"
+      },
+      "pair": [
+        [
+          "home",
+          "NC State Wolfpack",
+          "-13.500"
+        ],
+        [
+          "away",
+          "Appalachian State Mountaineers",
+          "13.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 326,
+      "away": "Troy",
+      "home": "Utah State",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "margin": -3.7,
+      "home_line": "-3.000",
+      "edge": -6.7,
+      "quote": {
+        "id": 94746,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Utah State Aggies",
+        "line": "-3.000",
+        "price": -108,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:25-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "Utah State Aggies",
+          "-3.000"
+        ],
+        [
+          "away",
+          "Troy Trojans",
+          "3.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 327,
+      "away": "Houston Christian",
+      "home": "North Texas",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "margin": 31.9,
+      "home_line": "-38.500",
+      "edge": -6.6,
+      "quote": {
+        "id": 94692,
+        "market": "spreads",
+        "side": "home",
+        "participant": "North Texas Mean Green",
+        "line": "-38.500",
+        "price": -105,
+        "book": "draftkings",
+        "captured_at": "2026-09-26T08:04:24-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "North Texas Mean Green",
+          "-38.500"
+        ],
+        [
+          "away",
+          "Houston Baptist Huskies",
+          "38.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "prior_games": {
+          "away": 12,
+          "home": 13
+        },
+        "sample_games": {
+          "away": 4,
+          "home": 3
+        },
+        "evidence_path": "independent_completed_results",
+        "probability_status": "uncalibrated_model_estimate",
+        "replaced_input_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ]
+      }
+    },
+    {
+      "id": 300,
+      "away": "South Florida",
+      "home": "Bowling Green",
+      "kickoff": "2026-09-26T16:00:00-05:00",
+      "margin": -24.5,
+      "home_line": "18.000",
+      "edge": -6.5,
+      "quote": {
+        "id": 97161,
+        "game_odds_snapshot_id": 28802,
+        "sport": "cfb",
+        "game_table": "cfb_games",
+        "game_id": 300,
+        "source": "odds_api",
+        "bookmaker_key": "betmgm",
+        "bookmaker_title": "BetMGM",
+        "market_key": "spreads",
+        "side": "home",
+        "participant": "Bowling Green Falcons",
+        "line": "18.000",
+        "price": -108,
+        "bookmaker_home_line": "18.000",
+        "home_margin_equivalent": "-18.000",
+        "implied_probability": "0.519231",
+        "no_vig_probability": "0.497805",
+        "commence_time": "2026-09-26T21:00:00.000000Z",
+        "captured_at": "2026-09-26T14:58:18.000000Z",
+        "is_pregame": true,
+        "quote_hash": "7cc0aa92603401e0814deebb791ad1cf5be9818337654a603b365bb8579f9a77",
+        "metadata": {
+          "market_type": "run_line",
+          "raw_outcome": {
+            "name": "Bowling Green Falcons",
+            "point": 18,
+            "price": -108
+          },
+          "raw_market_key": "spreads",
+          "spread_convention": "bookmaker_home_line_negative_favorite",
+          "provider_observed_at": "2026-09-26T14:57:43Z",
+          "provider_market_last_update": "2026-09-26T14:57:43Z",
+          "provider_bookmaker_last_update": "2026-09-26T14:57:43Z"
+        },
+        "created_at": "2026-09-26T14:58:18.000000Z",
+        "updated_at": "2026-09-26T14:58:18.000000Z"
+      },
+      "pair": [
+        [
+          "away",
+          "South Florida Bulls",
+          "-18.000"
+        ],
+        [
+          "home",
+          "Bowling Green Falcons",
+          "18.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 296,
+      "away": "UConn",
+      "home": "Miami (OH)",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "margin": -3.3,
+      "home_line": "-3.000",
+      "edge": -6.3,
+      "quote": {
+        "id": 94291,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Miami (OH) RedHawks",
+        "line": "-3.000",
+        "price": -118,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:15-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "UConn Huskies",
+          "3.000"
+        ],
+        [
+          "home",
+          "Miami (OH) RedHawks",
+          "-3.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 292,
+      "away": "Minnesota",
+      "home": "Washington",
+      "kickoff": "2026-09-26T22:00:00-05:00",
+      "margin": 4.4,
+      "home_line": "-10.000",
+      "edge": -5.6,
+      "quote": {
+        "id": 94926,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Washington Huskies",
+        "line": "-10.000",
+        "price": -120,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:28-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "Washington Huskies",
+          "-10.000"
+        ],
+        [
+          "away",
+          "Minnesota Golden Gophers",
+          "10.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 282,
+      "away": "Missouri State",
+      "home": "SMU",
+      "kickoff": "2026-09-26T20:00:00-05:00",
+      "margin": 27.5,
+      "home_line": "-33.000",
+      "edge": -5.5,
+      "quote": {
+        "id": 94818,
+        "market": "spreads",
+        "side": "home",
+        "participant": "SMU Mustangs",
+        "line": "-33.000",
+        "price": -108,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:26-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "SMU Mustangs",
+          "-33.000"
+        ],
+        [
+          "away",
+          "Missouri State Bears",
+          "33.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 299,
+      "away": "Southern Miss",
+      "home": "Tulane",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "margin": 12.9,
+      "home_line": "-18.000",
+      "edge": -5.1,
+      "quote": {
+        "id": 94648,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Tulane Green Wave",
+        "line": "-18.000",
+        "price": -110,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:22-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "Tulane Green Wave",
+          "-18.000"
+        ],
+        [
+          "away",
+          "Southern Mississippi Golden Eagles",
+          "18.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_quarterback_unresolved"
+        ],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 307,
+      "away": "James Madison",
+      "home": "Old Dominion",
+      "kickoff": "2026-09-26T17:00:00-05:00",
+      "margin": -11.4,
+      "home_line": "6.500",
+      "edge": -4.9,
+      "quote": {
+        "id": 94500,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Old Dominion Monarchs",
+        "line": "6.500",
+        "price": -110,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:20-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "Old Dominion Monarchs",
+          "6.500"
+        ],
+        [
+          "away",
+          "James Madison Dukes",
+          "-6.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 312,
+      "away": "Hawai'i",
+      "home": "Wyoming",
+      "kickoff": "2026-09-26T14:00:00-05:00",
+      "margin": -6.6,
+      "home_line": "2.000",
+      "edge": -4.6,
+      "quote": {
+        "id": 96884,
+        "game_odds_snapshot_id": 28786,
+        "sport": "cfb",
+        "game_table": "cfb_games",
+        "game_id": 312,
+        "source": "odds_api",
+        "bookmaker_key": "betmgm",
+        "bookmaker_title": "BetMGM",
+        "market_key": "spreads",
+        "side": "home",
+        "participant": "Wyoming Cowboys",
+        "line": "2.000",
+        "price": -110,
+        "bookmaker_home_line": "2.000",
+        "home_margin_equivalent": "-2.000",
+        "implied_probability": "0.523810",
+        "no_vig_probability": "0.500000",
+        "commence_time": "2026-09-26T19:00:00.000000Z",
+        "captured_at": "2026-09-26T14:58:13.000000Z",
+        "is_pregame": true,
+        "quote_hash": "d1f4b65e644ec9ecd8aead49b69dece5bd24d9992470beca73793300dcab2ffc",
+        "metadata": {
+          "market_type": "run_line",
+          "raw_outcome": {
+            "name": "Wyoming Cowboys",
+            "point": 2,
+            "price": -110
+          },
+          "raw_market_key": "spreads",
+          "spread_convention": "bookmaker_home_line_negative_favorite",
+          "provider_observed_at": "2026-09-26T14:57:43Z",
+          "provider_market_last_update": "2026-09-26T14:57:43Z",
+          "provider_bookmaker_last_update": "2026-09-26T14:57:43Z"
+        },
+        "created_at": "2026-09-26T14:58:13.000000Z",
+        "updated_at": "2026-09-26T14:58:13.000000Z"
+      },
+      "pair": [
+        [
+          "home",
+          "Wyoming Cowboys",
+          "2.000"
+        ],
+        [
+          "away",
+          "Hawaii Rainbow Warriors",
+          "-2.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 297,
+      "away": "Louisiana",
+      "home": "Charlotte",
+      "kickoff": "2026-09-26T17:30:00-05:00",
+      "margin": -5.5,
+      "home_line": "10.000",
+      "edge": 4.5,
+      "quote": {
+        "id": 94529,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Charlotte 49ers",
+        "line": "10.000",
+        "price": -110,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:20-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "Louisiana Ragin Cajuns",
+          "-10.000"
+        ],
+        [
+          "home",
+          "Charlotte 49ers",
+          "10.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 301,
+      "away": "Air Force",
+      "home": "Nevada",
+      "kickoff": "2026-09-26T21:30:00-05:00",
+      "margin": -1.9,
+      "home_line": "6.000",
+      "edge": 4.1,
+      "quote": {
+        "id": 94890,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Nevada Wolf Pack",
+        "line": "6.000",
+        "price": -108,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:27-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "Nevada Wolf Pack",
+          "6.000"
+        ],
+        [
+          "away",
+          "Air Force Falcons",
+          "-6.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 286,
+      "away": "Iowa",
+      "home": "Michigan",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "margin": 1.6,
+      "home_line": "-5.500",
+      "edge": -3.9,
+      "quote": {
+        "id": 94256,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Michigan Wolverines",
+        "line": "-5.500",
+        "price": -108,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:15-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "Michigan Wolverines",
+          "-5.500"
+        ],
+        [
+          "away",
+          "Iowa Hawkeyes",
+          "5.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 330,
+      "away": "Rice",
+      "home": "Fresno State",
+      "kickoff": "2026-09-26T21:00:00-05:00",
+      "margin": 16.9,
+      "home_line": "-13.000",
+      "edge": 3.9,
+      "quote": {
+        "id": 94871,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Fresno State Bulldogs",
+        "line": "-13.000",
+        "price": -108,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:27-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "Rice Owls",
+          "13.000"
+        ],
+        [
+          "home",
+          "Fresno State Bulldogs",
+          "-13.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 324,
+      "away": "Middle Tennessee",
+      "home": "Jacksonville State",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "margin": 3.7,
+      "home_line": "-7.500",
+      "edge": -3.8,
+      "quote": {
+        "id": 94601,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Jacksonville State Gamecocks",
+        "line": "-7.500",
+        "price": -108,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:21-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "Middle Tennessee Blue Raiders",
+          "7.500"
+        ],
+        [
+          "home",
+          "Jacksonville State Gamecocks",
+          "-7.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 4
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 298,
+      "away": "Florida Atlantic",
+      "home": "UL Monroe",
+      "kickoff": "2026-09-26T19:00:00-05:00",
+      "margin": -7.7,
+      "home_line": "11.500",
+      "edge": 3.8,
+      "quote": {
+        "id": 94800,
+        "market": "spreads",
+        "side": "home",
+        "participant": "UL Monroe Warhawks",
+        "line": "11.500",
+        "price": -110,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:25-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "UL Monroe Warhawks",
+          "11.500"
+        ],
+        [
+          "away",
+          "Florida Atlantic Owls",
+          "-11.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 291,
+      "away": "Oregon",
+      "home": "USC",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "margin": 0.2,
+      "home_line": "3.500",
+      "edge": 3.7,
+      "quote": {
+        "id": 94728,
+        "market": "spreads",
+        "side": "home",
+        "participant": "USC Trojans",
+        "line": "3.500",
+        "price": -112,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:24-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "USC Trojans",
+          "3.500"
+        ],
+        [
+          "away",
+          "Oregon Ducks",
+          "-3.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 4
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 329,
+      "away": "Oregon State",
+      "home": "UTEP",
+      "kickoff": "2026-09-26T20:00:00-05:00",
+      "margin": -15.2,
+      "home_line": "11.500",
+      "edge": -3.7,
+      "quote": {
+        "id": 94836,
+        "market": "spreads",
+        "side": "home",
+        "participant": "UTEP Miners",
+        "line": "11.500",
+        "price": -118,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:26-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "UTEP Miners",
+          "11.500"
+        ],
+        [
+          "away",
+          "Oregon State Beavers",
+          "-11.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 267,
+      "away": "South Carolina",
+      "home": "Alabama",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "margin": 9.4,
+      "home_line": "-13.000",
+      "edge": -3.6,
+      "quote": {
+        "id": 94547,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Alabama Crimson Tide",
+        "line": "-13.000",
+        "price": -112,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:20-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "South Carolina Gamecocks",
+          "13.000"
+        ],
+        [
+          "home",
+          "Alabama Crimson Tide",
+          "-13.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 322,
+      "away": "Kennesaw State",
+      "home": "Arkansas State",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "margin": 2.4,
+      "home_line": "-6.000",
+      "edge": -3.6,
+      "quote": {
+        "id": 94565,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Arkansas State Red Wolves",
+        "line": "-6.000",
+        "price": -110,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:21-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "Kennesaw State Owls",
+          "6.000"
+        ],
+        [
+          "home",
+          "Arkansas State Red Wolves",
+          "-6.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 277,
+      "away": "TCU",
+      "home": "UCF",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "margin": 0.4,
+      "home_line": "3.000",
+      "edge": 3.4,
+      "quote": {
+        "id": 94340,
+        "market": "spreads",
+        "side": "home",
+        "participant": "UCF Knights",
+        "line": "3.000",
+        "price": -108,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:16-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "UCF Knights",
+          "3.000"
+        ],
+        [
+          "away",
+          "TCU Horned Frogs",
+          "-3.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 331,
+      "away": "Georgia Tech",
+      "home": "Stanford",
+      "kickoff": "2026-09-26T21:30:00-05:00",
+      "margin": -6.2,
+      "home_line": "3.000",
+      "edge": -3.2,
+      "quote": {
+        "id": 97680,
+        "game_odds_snapshot_id": 28832,
+        "sport": "cfb",
+        "game_table": "cfb_games",
+        "game_id": 331,
+        "source": "odds_api",
+        "bookmaker_key": "betmgm",
+        "bookmaker_title": "BetMGM",
+        "market_key": "spreads",
+        "side": "home",
+        "participant": "Stanford Cardinal",
+        "line": "3.000",
+        "price": -108,
+        "bookmaker_home_line": "3.000",
+        "home_margin_equivalent": "-3.000",
+        "implied_probability": "0.519231",
+        "no_vig_probability": "0.497805",
+        "commence_time": "2026-09-27T02:30:00.000000Z",
+        "captured_at": "2026-09-26T14:58:27.000000Z",
+        "is_pregame": true,
+        "quote_hash": "5608d33c39d657e93635eedcd3154ef07fd09f0137c63cf400a9696f808f813b",
+        "metadata": {
+          "market_type": "run_line",
+          "raw_outcome": {
+            "name": "Stanford Cardinal",
+            "point": 3,
+            "price": -108
+          },
+          "raw_market_key": "spreads",
+          "spread_convention": "bookmaker_home_line_negative_favorite",
+          "provider_observed_at": "2026-09-26T14:57:43Z",
+          "provider_market_last_update": "2026-09-26T14:57:43Z",
+          "provider_bookmaker_last_update": "2026-09-26T14:57:43Z"
+        },
+        "created_at": "2026-09-26T14:58:28.000000Z",
+        "updated_at": "2026-09-26T14:58:28.000000Z"
+      },
+      "pair": [
+        [
+          "home",
+          "Stanford Cardinal",
+          "3.000"
+        ],
+        [
+          "away",
+          "Georgia Tech Yellow Jackets",
+          "-3.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 289,
+      "away": "Wisconsin",
+      "home": "Penn State",
+      "kickoff": "2026-09-26T16:00:00-05:00",
+      "margin": 12.9,
+      "home_line": "-10.000",
+      "edge": 2.9,
+      "quote": {
+        "id": 94441,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Penn State Nittany Lions",
+        "line": "-10.000",
+        "price": -110,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:18-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "Wisconsin Badgers",
+          "10.000"
+        ],
+        [
+          "home",
+          "Penn State Nittany Lions",
+          "-10.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 295,
+      "away": "Boise State",
+      "home": "Western Michigan",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "margin": -4.3,
+      "home_line": "7.000",
+      "edge": 2.7,
+      "quote": {
+        "id": 94170,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Western Michigan Broncos",
+        "line": "7.000",
+        "price": -105,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:13-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "Western Michigan Broncos",
+          "7.000"
+        ],
+        [
+          "away",
+          "Boise State Broncos",
+          "-7.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 314,
+      "away": "New Mexico",
+      "home": "New Mexico State",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "margin": -13.2,
+      "home_line": "11.000",
+      "edge": -2.2,
+      "quote": {
+        "id": 97056,
+        "game_odds_snapshot_id": 28796,
+        "sport": "cfb",
+        "game_table": "cfb_games",
+        "game_id": 314,
+        "source": "odds_api",
+        "bookmaker_key": "betmgm",
+        "bookmaker_title": "BetMGM",
+        "market_key": "spreads",
+        "side": "home",
+        "participant": "New Mexico State Aggies",
+        "line": "11.000",
+        "price": -108,
+        "bookmaker_home_line": "11.000",
+        "home_margin_equivalent": "-11.000",
+        "implied_probability": "0.519231",
+        "no_vig_probability": "0.497805",
+        "commence_time": "2026-09-26T19:30:00.000000Z",
+        "captured_at": "2026-09-26T14:58:16.000000Z",
+        "is_pregame": true,
+        "quote_hash": "a39488beeb2e7fefa752a567f5aca0d7e0b01e725238705c07f1dd8f61b341ab",
+        "metadata": {
+          "market_type": "run_line",
+          "raw_outcome": {
+            "name": "New Mexico State Aggies",
+            "point": 11,
+            "price": -108
+          },
+          "raw_market_key": "spreads",
+          "spread_convention": "bookmaker_home_line_negative_favorite",
+          "provider_observed_at": "2026-09-26T14:57:43Z",
+          "provider_market_last_update": "2026-09-26T14:57:43Z",
+          "provider_bookmaker_last_update": "2026-09-26T14:57:43Z"
+        },
+        "created_at": "2026-09-26T14:58:16.000000Z",
+        "updated_at": "2026-09-26T14:58:16.000000Z"
+      },
+      "pair": [
+        [
+          "home",
+          "New Mexico State Aggies",
+          "11.000"
+        ],
+        [
+          "away",
+          "New Mexico Lobos",
+          "-11.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 271,
+      "away": "Texas A&M",
+      "home": "LSU",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "margin": 5.9,
+      "home_line": "-8.000",
+      "edge": -2.1,
+      "quote": {
+        "id": 94709,
+        "market": "spreads",
+        "side": "home",
+        "participant": "LSU Tigers",
+        "line": "-8.000",
+        "price": -110,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:24-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "Texas A&M Aggies",
+          "8.000"
+        ],
+        [
+          "home",
+          "LSU Tigers",
+          "-8.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 287,
+      "away": "Nebraska",
+      "home": "Michigan State",
+      "kickoff": "2026-09-26T16:00:00-05:00",
+      "margin": -7.6,
+      "home_line": "6.000",
+      "edge": -1.6,
+      "quote": {
+        "id": 94423,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Michigan State Spartans",
+        "line": "6.000",
+        "price": -110,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:18-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "Nebraska Cornhuskers",
+          "-6.000"
+        ],
+        [
+          "home",
+          "Michigan State Spartans",
+          "6.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 325,
+      "away": "Arizona",
+      "home": "Washington State",
+      "kickoff": "2026-09-26T18:30:00-05:00",
+      "margin": -12.1,
+      "home_line": "10.500",
+      "edge": -1.6,
+      "quote": {
+        "id": 94684,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Washington State Cougars",
+        "line": "10.500",
+        "price": -110,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:23-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "Washington State Cougars",
+          "10.500"
+        ],
+        [
+          "away",
+          "Arizona Wildcats",
+          "-10.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 278,
+      "away": "Utah",
+      "home": "Iowa State",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "margin": -8.9,
+      "home_line": "7.500",
+      "edge": -1.4,
+      "quote": {
+        "id": 94273,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Iowa State Cyclones",
+        "line": "7.500",
+        "price": -108,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:15-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "Utah Utes",
+          "-7.500"
+        ],
+        [
+          "home",
+          "Iowa State Cyclones",
+          "7.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 276,
+      "away": "Kansas State",
+      "home": "Cincinnati",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "margin": -5.1,
+      "home_line": "6.000",
+      "edge": 0.9,
+      "quote": {
+        "id": 94583,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Cincinnati Bearcats",
+        "line": "6.000",
+        "price": -108,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:21-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "Kansas State Wildcats",
+          "-6.000"
+        ],
+        [
+          "home",
+          "Cincinnati Bearcats",
+          "6.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 269,
+      "away": "Ole Miss",
+      "home": "Florida",
+      "kickoff": "2026-09-26T14:30:00-05:00",
+      "margin": 2.9,
+      "home_line": "-3.500",
+      "edge": -0.6,
+      "quote": {
+        "id": 94207,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Florida Gators",
+        "line": "-3.500",
+        "price": -108,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:14-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "Ole Miss Rebels",
+          "3.500"
+        ],
+        [
+          "home",
+          "Florida Gators",
+          "-3.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 268,
+      "away": "Vanderbilt",
+      "home": "Auburn",
+      "kickoff": "2026-09-26T15:15:00-05:00",
+      "margin": 10.1,
+      "home_line": "-9.500",
+      "edge": 0.6,
+      "quote": {
+        "id": 94387,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Auburn Tigers",
+        "line": "-9.500",
+        "price": -110,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:17-05:00"
+      },
+      "pair": [
+        [
+          "away",
+          "Vanderbilt Commodores",
+          "9.500"
+        ],
+        [
+          "home",
+          "Auburn Tigers",
+          "-9.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 279,
+      "away": "Oklahoma State",
+      "home": "West Virginia",
+      "kickoff": "2026-09-26T18:00:00-05:00",
+      "margin": 1.6,
+      "home_line": "-2.000",
+      "edge": -0.4,
+      "quote": {
+        "id": 94630,
+        "market": "spreads",
+        "side": "home",
+        "participant": "West Virginia Mountaineers",
+        "line": "-2.000",
+        "price": -110,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:22-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "West Virginia Mountaineers",
+          "-2.000"
+        ],
+        [
+          "away",
+          "Oklahoma State Cowboys",
+          "2.000"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    },
+    {
+      "id": 321,
+      "away": "Central Michigan",
+      "home": "Miami",
+      "kickoff": "2026-09-26T17:30:00-05:00",
+      "margin": 41.8,
+      "home_line": "-41.500",
+      "edge": 0.3,
+      "quote": {
+        "id": 94512,
+        "market": "spreads",
+        "side": "home",
+        "participant": "Miami Hurricanes",
+        "line": "-41.500",
+        "price": -112,
+        "book": "betmgm",
+        "captured_at": "2026-09-26T08:04:20-05:00"
+      },
+      "pair": [
+        [
+          "home",
+          "Miami Hurricanes",
+          "-41.500"
+        ],
+        [
+          "away",
+          "Central Michigan Chippewas",
+          "41.500"
+        ]
+      ],
+      "input_quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      }
+    }
+  ]
+}

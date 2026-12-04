@@ -1,0 +1,697 @@
+--- a/app/Http/Middleware/AuthenticateApiV2Client.php
++++ b/app/Http/Middleware/AuthenticateApiV2Client.php
+@@ -9,6 +9,7 @@
+ use Illuminate\Http\Request;
+ use Illuminate\Support\Facades\Auth;
+ use Laravel\Passport\Token;
++use Laravel\Sanctum\PersonalAccessToken;
+ use Symfony\Component\HttpFoundation\Response;
+ use Throwable;
+ 
+@@ -49,6 +50,19 @@
+             }
+         }
+ 
++        $sanctumToken = $user->currentAccessToken();
++        if (filled($request->bearerToken()) && $sanctumToken instanceof PersonalAccessToken) {
++            $requiredAbility = $request->isMethodSafe() ? 'mobile:read' : 'mobile:write';
++            if (! $sanctumToken->can($requiredAbility)) {
++                return app(ApiV2ErrorResponse::class)->make(
++                    request: $request,
++                    status: 403,
++                    code: 'insufficient_token_scope',
++                    message: "The {$requiredAbility} token ability is required for this operation.",
++                );
++            }
++        }
++
+         $request->setUserResolver(fn (?string $guard = null): User => $user);
+         Auth::setUser($user);
+ 
+--- a/app/Services/WebPushService.php
++++ b/app/Services/WebPushService.php
+@@ -4,13 +4,19 @@
+ 
+ use App\Models\User;
+ use App\Models\WebPushSubscription;
++use App\Services\WebPush\PushEndpointPolicy;
++use App\Services\WebPush\PushHttpTransport;
++use Illuminate\Support\Facades\DB;
+ use Illuminate\Support\Facades\Log;
++use Illuminate\Validation\ValidationException;
+ use RuntimeException;
+ 
+ class WebPushService
+ {
+     public function __construct(
+         private readonly SiteAssetStorage $siteAssetStorage,
++        private readonly PushEndpointPolicy $endpoints,
++        private readonly PushHttpTransport $transport,
+     ) {}
+ 
+     public function isConfigured(): bool
+@@ -39,17 +45,32 @@
+             throw new RuntimeException('Invalid push subscription payload.');
+         }
+ 
+-        return WebPushSubscription::updateOrCreate(
+-            ['endpoint' => $endpoint],
+-            [
+-                'user_id' => $user->id,
+-                'public_key' => $publicKey,
+-                'auth_token' => $authToken,
+-                'content_encoding' => $contentEncoding,
+-                'user_agent' => $userAgent,
+-                'expired_at' => null,
+-            ]
+-        );
++        $this->endpoints->host($endpoint);
++        if (strlen($endpoint) > 255) {
++            throw ValidationException::withMessages(['endpoint' => 'This push endpoint exceeds the current 255-character storage limit.']);
++        }
++        $attributes = [
++            'user_id' => $user->id, 'public_key' => $publicKey, 'auth_token' => $authToken,
++            'content_encoding' => $contentEncoding, 'user_agent' => $userAgent, 'expired_at' => null,
++        ];
++        // The unique endpoint is reserved before locking, so concurrent initial
++        // registrations converge without overwriting another account's secrets.
++        $subscription = WebPushSubscription::query()->firstOrCreate(['endpoint' => $endpoint], $attributes);
++
++        return DB::transaction(function () use ($subscription, $user, $publicKey, $authToken, $contentEncoding, $attributes): WebPushSubscription {
++            $subscription = WebPushSubscription::query()->lockForUpdate()->findOrFail($subscription->id);
++            if ($subscription->user_id !== $user->id
++                && (! hash_equals($subscription->public_key, $publicKey)
++                    || ! hash_equals($subscription->auth_token, $authToken)
++                    || ! hash_equals($subscription->content_encoding, $contentEncoding))) {
++                abort(409, 'This subscription belongs to another account. Reset browser push permissions and create a new subscription.');
++            }
++            // Matching both subscription keys is explicit possession proof for a
++            // legitimate browser switching accounts; an endpoint alone is not.
++            $subscription->fill($attributes)->save();
++
++            return $subscription;
++        });
+     }
+ 
+     public function removeSubscription(User $user, ?string $endpoint = null): int
+@@ -94,8 +115,9 @@
+         }
+ 
+         try {
++            $this->endpoints->host($subscription->endpoint);
+             $request = $this->buildEncryptedPushRequest($subscription, $payload);
+-            $response = $this->post(
++            $response = $this->transport->post(
+                 $subscription->endpoint,
+                 $request['body'],
+                 $request['headers']
+@@ -103,7 +125,7 @@
+         } catch (\Throwable $e) {
+             Log::warning('Web push send failed during request build.', [
+                 'subscription_id' => $subscription->id,
+-                'error' => $e->getMessage(),
++                'exception_class' => $e::class,
+             ]);
+ 
+             return false;
+@@ -126,7 +148,6 @@
+         Log::warning('Web push provider returned non-success status.', [
+             'subscription_id' => $subscription->id,
+             'status' => $response['status'],
+-            'response' => $response['body'],
+         ]);
+ 
+         return false;
+@@ -146,6 +167,9 @@
+ 
+         $serverKey = openssl_pkey_new([
+             'private_key_type' => OPENSSL_KEYTYPE_EC,
++            // PHP validates the numeric default before honoring the EC curve.
++            // The explicit curve still produces a 256-bit P-256 key.
++            'private_key_bits' => 2048,
+             'curve_name' => 'prime256v1',
+         ]);
+ 
+@@ -226,36 +250,6 @@
+         ];
+     }
+ 
+-    /**
+-     * @return array{status: int, body: string}
+-     */
+-    private function post(string $endpoint, string $body, array $headers): array
+-    {
+-        $ch = curl_init($endpoint);
+-
+-        curl_setopt_array($ch, [
+-            CURLOPT_POST => true,
+-            CURLOPT_HTTPHEADER => $headers,
+-            CURLOPT_POSTFIELDS => $body,
+-            CURLOPT_RETURNTRANSFER => true,
+-            CURLOPT_TIMEOUT => 20,
+-        ]);
+-
+-        $responseBody = curl_exec($ch);
+-        $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+-        $curlError = curl_error($ch);
+-        curl_close($ch);
+-
+-        if ($responseBody === false) {
+-            throw new RuntimeException("Push provider request failed: {$curlError}");
+-        }
+-
+-        return [
+-            'status' => $status,
+-            'body' => is_string($responseBody) ? $responseBody : '',
+-        ];
+-    }
+-
+     private function audienceFromEndpoint(string $endpoint): string
+     {
+         $parts = parse_url($endpoint);
+--- a/app/Http/Requests/Settings/WebPushSubscriptionStoreRequest.php
++++ b/app/Http/Requests/Settings/WebPushSubscriptionStoreRequest.php
+@@ -2,6 +2,7 @@
+ 
+ namespace App\Http\Requests\Settings;
+ 
++use App\Services\WebPush\PushEndpointPolicy;
+ use Illuminate\Foundation\Http\FormRequest;
+ 
+ class WebPushSubscriptionStoreRequest extends FormRequest
+@@ -14,7 +15,16 @@
+     public function rules(): array
+     {
+         return [
+-            'endpoint' => ['required', 'url', 'max:2000'],
++            'endpoint' => ['required', 'url', 'max:255', function (string $attribute, mixed $value, \Closure $fail): void {
++                if (! is_string($value)) {
++                    return;
++                }
++                try {
++                    app(PushEndpointPolicy::class)->host($value);
++                } catch (\InvalidArgumentException) {
++                    $fail('Use a supported browser push provider HTTPS endpoint (maximum 255 characters).');
++                }
++            }],
+             'contentEncoding' => ['nullable', 'string', 'max:32'],
+             'keys' => ['required', 'array'],
+             'keys.p256dh' => ['required', 'string', 'max:1024'],
+--- /dev/null
++++ b/app/Services/WebPush/PushEndpointPolicy.php
+@@ -0,0 +1,67 @@
++<?php
++
++namespace App\Services\WebPush;
++
++use InvalidArgumentException;
++use Symfony\Component\HttpFoundation\IpUtils;
++
++class PushEndpointPolicy
++{
++    public function __construct(private readonly PushDnsResolver $resolver) {}
++
++    /** Syntax admission only: registration never resolves DNS or sends a request. */
++    public function host(string $endpoint): string
++    {
++        $parts = parse_url($endpoint);
++        $host = strtolower((string) ($parts['host'] ?? ''));
++        $knownProvider = in_array($host, ['fcm.googleapis.com', 'updates.push.services.mozilla.com', 'web.push.apple.com'], true)
++            || preg_match('/\A[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.notify\.windows\.com\z/D', $host) === 1
++            || ($host === 'android.googleapis.com' && str_starts_with($parts['path'] ?? '', '/gcm/send/'));
++        if (strlen($endpoint) > 2000 || preg_match('/[\x00-\x20\x7f]/', $endpoint) === 1
++            || filter_var($endpoint, FILTER_VALIDATE_URL) === false || ! is_array($parts)
++            || strtolower($parts['scheme'] ?? '') !== 'https' || ! $knownProvider
++            || isset($parts['user']) || isset($parts['pass']) || isset($parts['port']) || isset($parts['fragment'])) {
++            throw new InvalidArgumentException('Use a supported browser push provider HTTPS endpoint.');
++        }
++
++        return $host;
++    }
++
++    /** @return array{host:string,ip:string} */
++    public function resolve(string $endpoint): array
++    {
++        $host = $this->host($endpoint);
++        $addresses = $this->resolver->addresses($host);
++        if ($addresses === []) {
++            throw new InvalidArgumentException('Push provider has no approved address.');
++        }
++        foreach ($addresses as $address) {
++            if (! $this->isPublicUnicast($address)) {
++                throw new InvalidArgumentException('Push provider resolved to an unapproved address.');
++            }
++        }
++        // Prefer IPv4 when available; no automatic re-resolution or proxy fallback.
++        usort($addresses, fn (string $a, string $b): int => (int) str_contains($a, ':') <=> (int) str_contains($b, ':'));
++
++        return ['host' => $host, 'ip' => $addresses[0]];
++    }
++
++    private function isPublicUnicast(string $address): bool
++    {
++        if (filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_GLOBAL_RANGE) === false) {
++            return false;
++        }
++        if (str_contains($address, ':')) {
++            // Exclude mapped, NAT64, multicast and local addresses by admitting
++            // global-unicast only, then reject IPv4 transition tunnels too.
++            return IpUtils::checkIp($address, '2000::/3')
++                && ! IpUtils::checkIp($address, ['2001::/23', '2001:db8::/32', '2002::/16', '3ffe::/16', '3fff::/20']);
++        }
++
++        return ! IpUtils::checkIp($address, [
++            '0.0.0.0/8', '10.0.0.0/8', '100.64.0.0/10', '127.0.0.0/8', '169.254.0.0/16',
++            '172.16.0.0/12', '192.0.0.0/24', '192.0.2.0/24', '192.88.99.0/24', '192.168.0.0/16',
++            '198.18.0.0/15', '198.51.100.0/24', '203.0.113.0/24', '224.0.0.0/4', '240.0.0.0/4',
++        ]);
++    }
++}
+--- /dev/null
++++ b/app/Services/WebPush/PushDnsResolver.php
+@@ -0,0 +1,22 @@
++<?php
++
++namespace App\Services\WebPush;
++
++use RuntimeException;
++
++class PushDnsResolver
++{
++    /** @return list<string> */
++    public function addresses(string $host): array
++    {
++        $records = dns_get_record($host, DNS_A | DNS_AAAA);
++        if ($records === false) {
++            throw new RuntimeException('Push provider resolution failed.');
++        }
++
++        return array_values(array_unique(array_filter(array_map(
++            fn (array $record): ?string => $record['ip'] ?? $record['ipv6'] ?? null,
++            $records,
++        ))));
++    }
++}
+--- /dev/null
++++ b/app/Services/WebPush/PushHttpTransport.php
+@@ -0,0 +1,73 @@
++<?php
++
++namespace App\Services\WebPush;
++
++use RuntimeException;
++
++class PushHttpTransport
++{
++    public function __construct(private readonly PushEndpointPolicy $endpoints) {}
++
++    /** @param list<string> $headers @return array{status:int,body:string} */
++    public function post(string $endpoint, string $body, array $headers): array
++    {
++        $target = $this->endpoints->resolve($endpoint);
++        $ip = str_contains($target['ip'], ':') ? '['.$target['ip'].']' : $target['ip'];
++        $responseBody = '';
++        $tooLarge = false;
++        $protocols = defined('CURLOPT_PROTOCOLS_STR') && defined('CURLOPT_REDIR_PROTOCOLS_STR')
++            ? [constant('CURLOPT_PROTOCOLS_STR') => 'HTTPS', constant('CURLOPT_REDIR_PROTOCOLS_STR') => 'HTTPS']
++            : [CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS];
++        $options = $protocols + [
++            CURLOPT_POST => true,
++            CURLOPT_HTTPHEADER => $headers,
++            CURLOPT_POSTFIELDS => $body,
++            CURLOPT_CONNECTTIMEOUT => 10,
++            CURLOPT_TIMEOUT => 20,
++            CURLOPT_FOLLOWLOCATION => false,
++            CURLOPT_MAXREDIRS => 0,
++            CURLOPT_PROXY => '',
++            CURLOPT_SSL_VERIFYPEER => true,
++            CURLOPT_SSL_VERIFYHOST => 2,
++            CURLOPT_RESOLVE => [$target['host'].':443:'.$ip],
++            CURLOPT_WRITEFUNCTION => function ($handle, string $chunk) use (&$responseBody, &$tooLarge): int {
++                if (strlen($responseBody) + strlen($chunk) > 65536) {
++                    $tooLarge = true;
++
++                    return 0;
++                }
++                $responseBody .= $chunk;
++
++                return strlen($chunk);
++            },
++        ];
++        // Match cURL's URL hostname exactly to the pinned resolver entry while
++        // preserving the opaque path/query bytes used by the provider.
++        $url = preg_replace('~\Ahttps://[^/?#]+~i', 'https://'.$target['host'], $endpoint);
++        $status = $this->execute($url, $options);
++        if ($tooLarge) {
++            throw new RuntimeException('Push provider response exceeded the size limit.');
++        }
++
++        return ['status' => $status, 'body' => $responseBody];
++    }
++
++    /** Isolated wire boundary, overridable in tests without touching DNS or the network. @param array<int,mixed> $options */
++    protected function execute(string $endpoint, array $options): int
++    {
++        $handle = curl_init($endpoint);
++        if ($handle === false) {
++            throw new RuntimeException('Unable to initialize push transport.');
++        }
++        try {
++            if (! curl_setopt_array($handle, $options) || curl_exec($handle) === false) {
++                // cURL errors can contain opaque endpoint tokens; do not expose them.
++                throw new RuntimeException('Push provider request failed.');
++            }
++
++            return (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
++        } finally {
++            curl_close($handle);
++        }
++    }
++}
+--- /dev/null
++++ b/tests/Feature/Api/V2/SanctumScopeAdmissionTest.php
+@@ -0,0 +1,94 @@
++<?php
++
++use App\Jobs\Predictions\RefreshGameAnalysis;
++use App\Models\User;
++use App\Services\Auth\Native\DeviceSessionTokenService;
++use App\Services\Auth\TokenAuthService;
++use Illuminate\Support\Facades\Auth;
++use Illuminate\Support\Facades\Http;
++use Illuminate\Support\Facades\Queue;
++use Laravel\Sanctum\PersonalAccessToken;
++use Laravel\Sanctum\TransientToken;
++use Tests\Support\PredictionReviewFixtures;
++
++beforeEach(function () {
++    $this->travelTo('2026-11-20 12:00:00 America/Chicago');
++    Http::preventStrayRequests();
++    Queue::fake();
++    config(['subscriptions.enforce_tiers' => false, 'research.enabled' => true,
++        'research.sports.nba.enabled' => true, 'prediction_review.enabled' => false]);
++});
++
++afterEach(fn () => $this->travelBack());
++
++it('allows reads but denies an admin retry with a real read-only native bearer token', function () {
++    [$game] = PredictionReviewFixtures::game('nba');
++    $user = User::factory()->admin()->create();
++    $pair = app(DeviceSessionTokenService::class)->issue($user, 'scope-test', 'ios', abilities: ['mobile:read']);
++
++    $this->withToken($pair->accessToken)->getJson('/api/v2/auth/me')->assertOk();
++    // HTTP workers start with fresh authentication guards on the next request.
++    Auth::forgetGuards();
++    $this->withToken($pair->accessToken)->postJson("/api/v2/admin/nba/games/{$game->id}/analysis/retry")
++        ->assertForbidden()->assertJsonPath('error.code', 'insufficient_token_scope');
++
++    Queue::assertNotPushed(RefreshGameAnalysis::class);
++    Http::assertNothingSent();
++});
++
++it('permits native write abilities and legacy wildcard tokens through the existing admin policy', function (bool $legacy) {
++    [$game] = PredictionReviewFixtures::game('nba');
++    $user = User::factory()->admin()->create();
++    $token = $legacy
++        ? app(TokenAuthService::class)->issueAccessToken($user, 'legacy-client')
++        : app(DeviceSessionTokenService::class)->issue($user, 'scope-test', 'ios', abilities: ['mobile:read', 'mobile:write'])->accessToken;
++
++    $this->withToken($token)->postJson("/api/v2/admin/nba/games/{$game->id}/analysis/retry")->assertAccepted();
++
++    Queue::assertPushed(RefreshGameAnalysis::class, fn ($job) => $job->requestedBy === $user->id);
++    Http::assertNothingSent();
++})->with([false, true]);
++
++it('rejects a real scoped token lacking read ability', function () {
++    $pair = app(DeviceSessionTokenService::class)->issue(User::factory()->create(), 'scope-test', 'ios', abilities: ['mobile:write']);
++
++    $this->withToken($pair->accessToken)->getJson('/api/v2/auth/me')
++        ->assertForbidden()->assertJsonPath('error.code', 'insufficient_token_scope');
++});
++
++it('does not turn write ability into admin authorization', function () {
++    [$game] = PredictionReviewFixtures::game('nba');
++    $pair = app(DeviceSessionTokenService::class)->issue(User::factory()->create(), 'scope-test', 'ios', abilities: ['mobile:read', 'mobile:write']);
++
++    $this->withToken($pair->accessToken)->postJson("/api/v2/admin/nba/games/{$game->id}/analysis/retry")->assertForbidden();
++
++    Queue::assertNotPushed(RefreshGameAnalysis::class);
++    Http::assertNothingSent();
++});
++
++it('does not apply bearer abilities to a stateful application session', function (bool $transient) {
++    [$game] = PredictionReviewFixtures::game('nba');
++    $user = User::factory()->admin()->create();
++    if ($transient) {
++        $user->withAccessToken(new TransientToken);
++    }
++
++    $this->actingAs($user, 'web')->postJson("/api/v2/admin/nba/games/{$game->id}/analysis/retry")->assertAccepted();
++
++    Queue::assertPushed(RefreshGameAnalysis::class);
++    Http::assertNothingSent();
++})->with([false, true]);
++
++it('rejects revoked and expired native tokens before route execution', function (bool $expired) {
++    $pair = app(DeviceSessionTokenService::class)->issue(User::factory()->admin()->create(), 'scope-test', 'ios', abilities: ['mobile:read', 'mobile:write']);
++    $token = PersonalAccessToken::findOrFail($pair->deviceSession->access_token_id);
++    if ($expired) {
++        $token->update(['expires_at' => now()->subMinute()]);
++    } else {
++        $token->delete();
++    }
++
++    $this->withToken($pair->accessToken)->getJson('/api/v2/auth/me')->assertUnauthorized();
++    Queue::assertNothingPushed();
++    Http::assertNothingSent();
++})->with([false, true]);
+--- /dev/null
++++ b/tests/Feature/Settings/WebPushSecurityTest.php
+@@ -0,0 +1,207 @@
++<?php
++
++use App\Models\User;
++use App\Models\WebPushSubscription;
++use App\Services\WebPush\PushDnsResolver;
++use App\Services\WebPush\PushEndpointPolicy;
++use App\Services\WebPush\PushHttpTransport;
++use App\Services\WebPushService;
++use Illuminate\Support\Facades\Log;
++
++function syntheticPushPolicy(array $addresses): array
++{
++    $resolver = new class($addresses) extends PushDnsResolver
++    {
++        public int $calls = 0;
++
++        public function __construct(public array $answers) {}
++
++        public function addresses(string $host): array
++        {
++            $this->calls++;
++
++            return $this->answers;
++        }
++    };
++
++    return [new PushEndpointPolicy($resolver), $resolver];
++}
++
++function syntheticPushTransport(PushEndpointPolicy $policy): PushHttpTransport
++{
++    return new class($policy) extends PushHttpTransport
++    {
++        public array $wireCalls = [];
++
++        public int $status = 201;
++
++        public string $response = '';
++
++        protected function execute(string $endpoint, array $options): int
++        {
++            $this->wireCalls[] = ['endpoint' => $endpoint, 'options' => $options];
++            $options[CURLOPT_WRITEFUNCTION](null, $this->response);
++
++            return $this->status;
++        }
++    };
++}
++
++function pushRegistrationPayload(string $endpoint = 'https://fcm.googleapis.com/fcm/send/opaqueCaseSensitiveToken'): array
++{
++    return ['endpoint' => $endpoint, 'contentEncoding' => 'aes128gcm',
++        'keys' => ['p256dh' => 'synthetic-browser-public-key', 'auth' => 'synthetic-browser-auth-secret']];
++}
++
++it('rejects unsafe registration endpoints before storage or any DNS resolution', function (string $endpoint) {
++    [$policy, $resolver] = syntheticPushPolicy(['8.8.8.8']);
++    $this->app->instance(PushEndpointPolicy::class, $policy);
++    $this->actingAs(User::factory()->create())
++        ->postJson(route('web-push.subscriptions.store'), pushRegistrationPayload($endpoint))
++        ->assertUnprocessable()->assertJsonValidationErrors('endpoint');
++    expect(WebPushSubscription::query()->count())->toBe(0)->and($resolver->calls)->toBe(0);
++})->with([
++    'http://127.0.0.1/private', 'https://127.0.0.1/private', 'https://[::1]/private',
++    'https://169.254.169.254/private', 'ftp://fcm.googleapis.com/file',
++    'https://user:secret@fcm.googleapis.com/sub', 'https://fcm.googleapis.com:443/sub',
++    'https://fcm.googleapis.com:8443/sub', 'https://fcm.googleapis.com/sub#fragment',
++    'https://fcm.googleapis.com.attacker.invalid/sub', 'https://attacker.invalid/sub',
++    'https://android.googleapis.com/unrelated', 'https://notify.windows.com.attacker.invalid/sub',
++    'https://fcm.googleapis.com/fcm/send/'.str_repeat('x', 256),
++]);
++
++it('admits the explicit browser provider endpoints without changing opaque token bytes', function (string $endpoint) {
++    [$policy, $resolver] = syntheticPushPolicy([]);
++    $this->app->instance(PushEndpointPolicy::class, $policy);
++    $this->actingAs(User::factory()->create())
++        ->postJson(route('web-push.subscriptions.store'), pushRegistrationPayload($endpoint))->assertOk();
++    expect(WebPushSubscription::query()->sole()->endpoint)->toBe($endpoint)
++        ->and($resolver->calls)->toBe(0);
++})->with([
++    'https://fcm.googleapis.com/fcm/send/OpaqueCaseSensitiveToken',
++    'https://updates.push.services.mozilla.com/wpush/v2/OpaqueCaseSensitiveToken',
++    'https://web.push.apple.com/OpaqueCaseSensitiveToken',
++    'https://wns2-test.notify.windows.com/w/?token=OpaqueCaseSensitiveToken',
++    'https://android.googleapis.com/gcm/send/OpaqueCaseSensitiveToken',
++]);
++
++it('requires both original subscription secrets and encoding to transfer a browser to another account', function (string $changed) {
++    $first = User::factory()->create();
++    $second = User::factory()->create();
++    $payload = pushRegistrationPayload();
++    $this->actingAs($first)->postJson(route('web-push.subscriptions.store'), $payload)->assertOk();
++    $tampered = $payload;
++    if ($changed === 'encoding') {
++        $tampered['contentEncoding'] = 'other';
++    } else {
++        $tampered['keys'][$changed] = 'different-value';
++    }
++    $this->actingAs($second)->postJson(route('web-push.subscriptions.store'), $tampered)->assertConflict();
++    expect(WebPushSubscription::query()->sole()->user_id)->toBe($first->id)
++        ->and(WebPushSubscription::query()->sole()->auth_token)->toBe($payload['keys']['auth']);
++
++    $this->postJson(route('web-push.subscriptions.store'), $payload)->assertOk();
++    expect(WebPushSubscription::query()->count())->toBe(1)
++        ->and(WebPushSubscription::query()->sole()->user_id)->toBe($second->id);
++    $this->actingAs($first)->deleteJson(route('web-push.subscriptions.destroy'), ['endpoint' => $payload['endpoint']])
++        ->assertOk()->assertJsonPath('deleted', 0);
++})->with(['p256dh', 'auth', 'encoding']);
++
++it('blocks every private reserved multicast mapped and transition DNS answer before the wire boundary', function (string $address) {
++    [$policy] = syntheticPushPolicy(['8.8.8.8', $address]);
++    $transport = syntheticPushTransport($policy);
++    expect(fn () => $transport->post('https://fcm.googleapis.com/fcm/send/opaque', 'body', []))
++        ->toThrow(InvalidArgumentException::class, 'unapproved address')
++        ->and($transport->wireCalls)->toBe([]);
++})->with([
++    '127.0.0.1', '10.0.0.1', '172.16.0.1', '192.168.0.1', '169.254.169.254',
++    '100.64.0.1', '192.0.0.9', '192.88.99.2', '192.0.2.1', '224.0.0.1', '240.0.0.1', '0.0.0.0',
++    '::1', '::', '::ffff:127.0.0.1', 'fc00::1', 'fe80::1', 'ff02::1',
++    '64:ff9b::7f00:1', '2002:7f00:1::', '2001::1', '2001:db8::1', '2001:20::1', '3ffe::1', '3fff::1',
++]);
++
++it('fails closed for empty DNS answers', function () {
++    [$policy] = syntheticPushPolicy([]);
++    expect(fn () => $policy->resolve('https://fcm.googleapis.com/sub'))
++        ->toThrow(InvalidArgumentException::class, 'no approved address');
++});
++
++it('pins one validated address and enforces HTTPS TLS no proxies no redirects and bounded responses', function (string $address, string $pin) {
++    [$policy, $resolver] = syntheticPushPolicy([$address]);
++    $transport = syntheticPushTransport($policy);
++    $transport->response = 'ok';
++    $response = $transport->post('https://FCM.GOOGLEAPIS.COM/fcm/send/TokenABC?Case=X', 'encrypted', ['TTL: 60']);
++    // A later DNS change cannot influence the address already handed to cURL.
++    $resolver->answers = ['127.0.0.1'];
++    $wire = $transport->wireCalls[0];
++    expect($resolver->calls)->toBe(1)
++        ->and($wire['endpoint'])->toBe('https://fcm.googleapis.com/fcm/send/TokenABC?Case=X')
++        ->and($wire['options'][CURLOPT_RESOLVE])->toBe([$pin])
++        ->and($wire['options'][CURLOPT_FOLLOWLOCATION])->toBeFalse()
++        ->and($wire['options'][CURLOPT_MAXREDIRS])->toBe(0)
++        ->and($wire['options'][CURLOPT_PROXY])->toBe('')
++        ->and($wire['options'][CURLOPT_SSL_VERIFYPEER])->toBeTrue()
++        ->and($wire['options'][CURLOPT_SSL_VERIFYHOST])->toBe(2)
++        ->and($wire['options'][CURLOPT_CONNECTTIMEOUT])->toBe(10)
++        ->and($wire['options'][CURLOPT_TIMEOUT])->toBe(20)
++        ->and($response)->toBe(['status' => 201, 'body' => 'ok']);
++    if (defined('CURLOPT_PROTOCOLS_STR') && defined('CURLOPT_REDIR_PROTOCOLS_STR')) {
++        expect($wire['options'][constant('CURLOPT_PROTOCOLS_STR')])->toBe('HTTPS')
++            ->and($wire['options'][constant('CURLOPT_REDIR_PROTOCOLS_STR')])->toBe('HTTPS');
++    } else {
++        expect($wire['options'][CURLOPT_PROTOCOLS])->toBe(CURLPROTO_HTTPS)
++            ->and($wire['options'][CURLOPT_REDIR_PROTOCOLS])->toBe(CURLPROTO_HTTPS);
++    }
++})->with([
++    ['8.8.8.8', 'fcm.googleapis.com:443:8.8.8.8'],
++    ['2606:4700:4700::1111', 'fcm.googleapis.com:443:[2606:4700:4700::1111]'],
++]);
++
++it('does not follow a redirect and refuses an oversized response at the wire boundary', function () {
++    [$policy] = syntheticPushPolicy(['8.8.8.8']);
++    $transport = syntheticPushTransport($policy);
++    $transport->status = 302;
++    expect($transport->post('https://fcm.googleapis.com/sub', 'encrypted', [])['status'])->toBe(302)
++        ->and($transport->wireCalls)->toHaveCount(1);
++    $transport->response = str_repeat('x', 65537);
++    expect(fn () => $transport->post('https://fcm.googleapis.com/sub', 'encrypted', []))
++        ->toThrow(RuntimeException::class, 'size limit');
++});
++
++it('blocks unsafe legacy subscriptions at send time without logging their endpoint tokens', function () {
++    [$policy] = syntheticPushPolicy(['8.8.8.8']);
++    $transport = syntheticPushTransport($policy);
++    $this->app->instance(PushEndpointPolicy::class, $policy);
++    $this->app->instance(PushHttpTransport::class, $transport);
++    config(['services.web_push.public_key' => 'configured', 'services.web_push.private_key' => 'configured', 'services.web_push.subject' => 'mailto:test@example.invalid']);
++    $subscription = WebPushSubscription::query()->create([
++        'user_id' => User::factory()->create()->id, 'endpoint' => 'http://127.0.0.1/secret-endpoint-token',
++        'public_key' => 'unused', 'auth_token' => 'unused', 'content_encoding' => 'aes128gcm',
++    ]);
++    Log::shouldReceive('warning')->once()->withArgs(fn ($message, $context) => ! str_contains(json_encode([$message, $context]), 'secret-endpoint-token')
++        && isset($context['exception_class']) && ! isset($context['error']));
++    expect(app(WebPushService::class)->sendToSubscription($subscription, ['body' => 'private']))->toBeFalse()
++        ->and($transport->wireCalls)->toBe([]);
++});
++
++it('sends a locally encrypted valid subscription only through the guarded transport', function () {
++    [$policy, $resolver] = syntheticPushPolicy(['8.8.8.8']);
++    $transport = syntheticPushTransport($policy);
++    $this->app->instance(PushEndpointPolicy::class, $policy);
++    $this->app->instance(PushHttpTransport::class, $transport);
++    $key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'private_key_bits' => 2048, 'curve_name' => 'prime256v1']);
++    openssl_pkey_export($key, $private);
++    $ec = openssl_pkey_get_details($key)['ec'];
++    $encode = fn (string $bytes): string => rtrim(strtr(base64_encode($bytes), '+/', '-_'), '=');
++    $public = $encode("\x04".$ec['x'].$ec['y']);
++    config(['services.web_push.public_key' => $public, 'services.web_push.private_key' => $private, 'services.web_push.subject' => 'mailto:test@example.invalid']);
++    $subscription = WebPushSubscription::query()->create([
++        'user_id' => User::factory()->create()->id, 'endpoint' => 'https://fcm.googleapis.com/fcm/send/opaque',
++        'public_key' => $public, 'auth_token' => $encode(random_bytes(16)), 'content_encoding' => 'aes128gcm',
++    ]);
++    expect(app(WebPushService::class)->sendToSubscription($subscription, ['body' => 'private plaintext']))->toBeTrue()
++        ->and($resolver->calls)->toBe(1)
++        ->and($transport->wireCalls)->toHaveCount(1)
++        ->and($transport->wireCalls[0]['options'][CURLOPT_POSTFIELDS])->not->toContain('private plaintext')
++        ->and($subscription->fresh()->last_used_at)->not->toBeNull();
++});
+--- a/tests/Feature/Settings/WebPushSubscriptionControllerTest.php
++++ b/tests/Feature/Settings/WebPushSubscriptionControllerTest.php
+@@ -33,7 +33,7 @@
+     $user = User::factory()->create();
+ 
+     $response = $this->actingAs($user)->postJson(route('web-push.subscriptions.store'), [
+-        'endpoint' => 'https://push.example.com/subscription/xyz789',
++        'endpoint' => 'https://fcm.googleapis.com/fcm/send/xyz789',
+         'contentEncoding' => 'aes128gcm',
+         'keys' => [
+             'p256dh' => 'fake-client-public-key',
+@@ -45,7 +45,7 @@
+ 
+     $this->assertDatabaseHas('web_push_subscriptions', [
+         'user_id' => $user->id,
+-        'endpoint' => 'https://push.example.com/subscription/xyz789',
++        'endpoint' => 'https://fcm.googleapis.com/fcm/send/xyz789',
+         'content_encoding' => 'aes128gcm',
+     ]);
+ });

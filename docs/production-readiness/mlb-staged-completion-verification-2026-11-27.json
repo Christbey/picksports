@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-27",
+  "status": "scoped-functional-pass; native and remaining entrants open",
+  "current_checks": [
+    {
+      "name": "Full moved Remote API, including MLB/NFL",
+      "tests": 28,
+      "assertions": 348,
+      "seconds": 42.32,
+      "memory_limit_mib": 128,
+      "php_post_max_size": "16M",
+      "log": "/private/tmp/picksports-current-remote-upload-clock-final.log"
+    },
+    {
+      "name": "Completion9, Recovery3, actual source inventory callers6",
+      "tests": 18,
+      "assertions": 102,
+      "seconds": 19.66,
+      "memory_limit_mib": 128,
+      "log": "/private/tmp/picksports-current-protocol-after-upload-clock.log"
+    },
+    {
+      "name": "Focused registrar timestamp4 plus explicit offset parser15",
+      "tests": 19,
+      "assertions": 29,
+      "seconds": 6.04,
+      "memory_limit_mib": 128,
+      "log": "/private/tmp/picksports-mlb-registrar-generation-clock-after.log"
+    },
+    {
+      "name": "Current slot/cohort bounds and standalone fixture cleanup",
+      "tests": 19,
+      "assertions": 56,
+      "seconds": 0.25,
+      "memory_limit_mib": 128,
+      "log": "/private/tmp/picksports-mlb-state-capacity-cleanup-after.log"
+    }
+  ],
+  "before_controls": [
+    {
+      "name": "Actual typed registrar generation clock",
+      "failed": 4,
+      "assertions": 8,
+      "seconds": 6.03,
+      "log": "/private/tmp/picksports-mlb-registrar-generation-clock-before.log",
+      "observed": "UTC instant read back +18000 seconds; missing/calendar-invalid/naive inputs accepted"
+    },
+    {
+      "name": "Actual MLB upload IO and credential race",
+      "failed": 2,
+      "assertions": 9,
+      "seconds": 3.11,
+      "log": "/private/tmp/picksports-mlb-upload-io-before-attempt2.log",
+      "observed": "Storage put occurred at SQL transaction level1; credential revoked during put still published pointer"
+    }
+  ],
+  "preserved_attempts": [
+    "/private/tmp/picksports-mlb-current-protocol-checkpoint.log: shell not executable before PHP",
+    "/private/tmp/picksports-mlb-current-protocol-checkpoint-attempt2.log: combined128MiB fixture-allocation exhaustion; separate processes pass, no combined capacity claim",
+    "/private/tmp/picksports-current-remote-full-after-attempt1.log:19pass4fail305assert; actualJSON fixture migration and early refusal assertions corrected, defaultPHP1MiB POST ceiling caused transport413",
+    "/private/tmp/picksports-mlb-upload-io-before.log: assertion inside fake storage was translated intoHTTP409; corrected probe records actual level outside callback"
+  ],
+  "path_moves": [
+    {
+      "old_path": "tests/Feature/ML/RemoteTrainingApiTest.php",
+      "old_sha256": "d94d4325fb6334d784a64a7dc4fa18d0c34bd181698e5d3d74c90f7f70b7d70e",
+      "new_path": "tests/Integration/SQLite/RemoteTrainingApiTest.php",
+      "current_sha256": "451b0bef544a1d25b89234355905df04e25ce6b6ed1b2f8c2ab221692058c4b6",
+      "default_discovery": "phpunit.xml SQLiteIntegration directory; no exclusions",
+      "meaningful_fixture_scope": "Actual owned capture/export and registrar, explicit range-only single-actor collaborator; source admission stays real"
+    },
+    {
+      "old_path": "tests/Feature/ML/WeeklyTrainingRecoveryTest.php",
+      "old_sha256": "57647ca6bc4cd07446b848df5154104c0f2cfd73ad5fd5ce21667515119d8977",
+      "new_path": "tests/Integration/SQLite/WeeklyTrainingRecoveryTest.php",
+      "current_sha256": "d5f78f3c1aa35ac114886def0f682aabb0a962b04b3ddc631ebd8182defe0e5a",
+      "default_discovery": "phpunit.xml SQLiteIntegration directory; no exclusions",
+      "meaningful_fixture_scope": "Actual owned capture/export and registrar, explicit range-only single-actor collaborator; source admission stays real"
+    }
+  ],
+  "current_source_sha256": {
+    "app/Services/ML/RemoteTrainingService.php": "8b2ee930a3bc00b931c5327b5ed0fad3648b9f62566f55af944a431397467785",
+    "app/Services/ML/RemoteTrainingPreparation.php": "98b3d1bf99cacba52ca8030b4da9fae0cf732f18323698f603f67e0b184c37d4",
+    "app/Services/ML/TrainingAttemptService.php": "63417c8df87e292140f8f64fa79419d64ce23a7a411bcacd310a7bbd95332438",
+    "app/Services/ML/WeeklyChallengerTrainingService.php": "669c7e3533ff3f9929db895df16ebefa366644e2b4bd37e92e56b3010f43f3f7",
+    "app/Services/MLB/MlbTrainingCompletion.php": "15e2c30b41dfe0123ef96206a7783ac7b5de17dbde72304f3da9cd78376bbb18",
+    "app/Services/MLB/MlbTrainingCompletionState.php": "66a0258f18dff01d1c3b8512120e90d8b6d26d7537bcb56a8a1a3758415253bb",
+    "app/Services/MLB/MlbArtifactCohortState.php": "48ce4d76f0fbc1457345fca86b9cc4aad67ff0b6a427b477ce9033c98f4917db",
+    "app/Services/MLB/MlbTabularModelRunRegistrar.php": "7f535f638d12a05c4748adeab37bc002e393d3bf8a2bd21f7ac634582b8e6307",
+    "app/Support/Sports/ExplicitOffsetInstant.php": "2b2195fa62d2382d6f450c37261511d23a3b067a0a94ee8d2e2cb5dda98ab13e",
+    "tests/Integration/SQLite/RemoteTrainingApiTest.php": "451b0bef544a1d25b89234355905df04e25ce6b6ed1b2f8c2ab221692058c4b6",
+    "tests/Integration/SQLite/WeeklyTrainingRecoveryTest.php": "d5f78f3c1aa35ac114886def0f682aabb0a962b04b3ddc631ebd8182defe0e5a",
+    "tests/Integration/SQLite/MlbTrainingCompletionIntegrityTest.php": "2303f27a3198ea4710b1ae1c11f374bd85ff1322051d9b9efe49342df22cff85",
+    "tests/Integration/SQLite/MlbModelRunAdmissionGuardTest.php": "94c4d6cb9ce50a1096911a9ce252c5e9461ed34ed8b9a85590b4ad45853b557f",
+    "tests/Feature/ML/TrainingSourceInventoryAdmissionTest.php": "e82b73cf45f0b6e035aa421ce6b3ace8cdc87849643c768a875f7275cf187c27",
+    "tests/Support/ObservedMlbDatasetFixture.php": "9ace9524250d996dbdc6e9ab6b5aabed693e004a139740e0fa05d9d59d072b31",
+    "tests/Unit/ExplicitOffsetInstantTest.php": "1ac0762f7101b321ebe2f81d4e06c212b68a7aad9756c22d48cd9dd02538bc56",
+    "tests/Unit/MlbTrainingCompletionStateTest.php": "fd345cdfd0617a4d870dcc6c9fe25971a8bcebb112e3893f6ced708ee05f8b59",
+    "tests/Unit/MlbArtifactCohortStateTest.php": "7f78029ea480e92ee9ee34dc24a34add07e3ede1d30b945686b54b7956c5d750"
+  },
+  "unexecuted_native_candidate": {
+    "path": "tests/Integration/MySql/MlbTrainingCompletionConcurrencyTest.php",
+    "sha256": "8be732a5fa72d721f82b27c1b5c1017972ac11ba0a278135bf16bd1ab1149c95",
+    "scope": "Three unexecuted postcapture cases: same-process independent-PDO actual completion contention1205/range plus exact retry/two receipts/one active; desired source-owner commit/reopen refusal; actual primary-only source/cohort admission with throwing unused replica resolver"
+  },
+  "open": [
+    "Actual current24/380 native completion contention and source-owner transaction identity proof",
+    "All observable existing-artifact selection/promotion/archive mutations and final inference/evidence entrants",
+    "Same-PDO source fence commit/reopen concern: controlled proof pending, no current-caller exploit claim",
+    "Whole application current acceptance; parent immutable full default run is separate",
+    "Orphan staged upload/registration objects require explicit audited garbage collection; no automatic old customer data deletion",
+    "No fleet/separate-process/timeout/capacity/SLO or external provider attestation claim"
+  ]
+}

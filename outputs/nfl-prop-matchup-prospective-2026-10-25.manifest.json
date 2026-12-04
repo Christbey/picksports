@@ -1,0 +1,14 @@
+{
+  "captured_at": "2026-10-25T18:53:21-05:00",
+  "sha256": "37bce96f63ffa3b5e31b02d1904bedf67fa2006f3322114356d969e7d4f5d355",
+  "source": "authorized production read-only in-memory local-v5 preview",
+  "model_version": "nfl-player-prop-v5-matchup",
+  "game_id": 1811,
+  "production_promotion": false,
+  "calibration_status": "uncalibrated",
+  "file": "outputs/nfl-prop-matchup-prospective-2026-10-25.json",
+  "code_sha256": {
+    "app/Services/BettingRecommendations/PlayerPropAnalyzer.php": "5402a7f7d122384c8c5db4b65a30cb5e4b67f182c234b5023032bb62f7260b7a",
+    "app/Services/BettingRecommendations/NflPropMatchupAdjustment.php": "d82f708197562b8ddbfc7afea5bf7bc87543396c83fd265f059b3ffa0782fa58"
+  }
+}

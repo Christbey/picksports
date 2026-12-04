@@ -89,7 +89,18 @@ export const normalizePrediction = (
     const canonical =
         source.phase === 'pregame' && typeof source.revision === 'number';
 
+    const sourceTimestamp = [
+        source.source_updated_at,
+        source.published_at,
+        source.generated_at,
+        source.updated_at,
+    ].find(
+        (value): value is string =>
+            typeof value === 'string' && Number.isFinite(Date.parse(value)),
+    );
     return {
+        source_updated_at: sourceTimestamp ?? null,
+        nfl_board: source.nfl_board,
         sport: typeof source.sport === 'string' ? source.sport : undefined,
         confidence_context:
             source.confidence_context as NflPagePrediction['confidence_context'],
@@ -286,6 +297,7 @@ export function useNflGamePage(gameId: number) {
                 historical_prediction?: NflHistoricalPrediction | null;
                 team_stats: ApiV2Stat[];
             }>('nfl', gameId, requestOptions);
+            if (requestController.signal.aborted) return;
             if (!page?.data?.game) throw new Error('Game data is unavailable.');
             const gameData = { data: page.data.game };
             const predictionData = { data: page?.data?.prediction };
@@ -362,6 +374,8 @@ export function useNflGamePage(gameId: number) {
                                   init: { signal: requestController.signal },
                               })
                               .then((response) => {
+                                  if (requestController.signal.aborted) return;
+                                  if (requestController.signal.aborted) return;
                                   recentGames.value = (response?.data ?? [])
                                       .filter(
                                           (game) =>
@@ -389,11 +403,14 @@ export function useNflGamePage(gameId: number) {
 
             await Promise.allSettled(supplemental);
         } catch (e) {
+            if (requestController.signal.aborted) return;
             if (e instanceof DOMException && e.name === 'AbortError') return;
             error.value = e instanceof Error ? e.message : 'An error occurred';
         } finally {
-            loading.value = false;
-            trendsLoading.value = false;
+            if (!requestController.signal.aborted) {
+                loading.value = false;
+                trendsLoading.value = false;
+            }
         }
     };
 

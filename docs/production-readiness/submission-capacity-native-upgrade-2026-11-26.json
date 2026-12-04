@@ -1,0 +1,40 @@
+{
+  "phase": "upgrade",
+  "started_at_utc": "2026-11-26T21:42:22.588286+00:00",
+  "source_files": 4398,
+  "dependency_files": 15860,
+  "source_manifest_sha256": "9615b952cdb4f6746dd672aabc86342150c07498d8c53263c12c23dce4ea805d",
+  "synthetic_env_sha256": "83f7e14fc1dddddf6c5e532cc2c603d4793cd071327f50779c896615f86766e3",
+  "scope": "Owned disposable MySQL measured-history baseline plus24 candidate migrations; synthetic preservation/replay",
+  "memory_limit": "128M",
+  "identity": {
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "version": "8.4.6",
+    "exact_owned_directory_socket": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "exit_code": 0,
+  "seconds": 12.94,
+  "migration_rows": 380,
+  "tables": 269,
+  "shutdown_identity": {
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "version": "8.4.6",
+    "exact_owned_directory_socket": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "server_exit_code": 0,
+  "socket_absent": true,
+  "pid_absent": true,
+  "source_unchanged": true,
+  "dependencies_unchanged": true,
+  "synthetic_environment_unchanged": true,
+  "completed_at_utc": "2026-11-26T21:42:38.485253+00:00",
+  "summary": "1 passed (198 assertions)",
+  "log_sha256": "1cd08e9489dcffc0cdd4816763adf005e17f93e24b2584760c5a460d93aa9b35",
+  "measured_history_manifest_sha256": "1d7d65412551a486d37558c5bb750d96668d6a780e2632e6009b6aaf2b11419b",
+  "history_manifest_postrun_verification": "Matches frozen6120 parent original source hash and live/private files; supplemental postrun check, not an additional before-run capture",
+  "measured_history_migrations": 356
+}

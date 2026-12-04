@@ -1,0 +1,14 @@
+{
+  "status": "ACCEPTED_ROOT_SEPARATE_STREAM_READBACK",
+  "archive_sha256": "60caead05bb38e2263dc9863ccbea4e59883df0063f90d5757f015081e4d1adf",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/combined108-dependency-security-scoped-proof-20261128T062312Z-5d3e5eb578322559.tar.gz",
+  "members": 1079,
+  "payloads": 1078,
+  "original_whitelist_rows_conserved": 1075,
+  "all_payload_hashes_sizes_and_safe_regular_0600_modes_verified": true,
+  "no_filesystem_extraction": true,
+  "method": "Root-authored separate tar-stream algorithm checked completed archive against its manifest and original whitelist/control files after executing Front-authored archive script. No application/dependency execution.",
+  "scope": "Scoped combined108 adoption/source4/compiled380 plus original advisory/install/refused+successfulNode662/Composer132 evidence; not a complete app checkpoint or production/activation certificate.",
+  "no_full_checkpoint_or_success_pointer_transfer": true,
+  "at_utc": "2026-11-28T06:24:56.886920+00:00"
+}

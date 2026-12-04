@@ -1,0 +1,71 @@
+{
+  "utc": "2026-11-27T17:26:50.675674+00:00",
+  "files": [
+    {
+      "path": "app/Services/AdminQueueSnapshot.php",
+      "sha256": "f5ca228488abb2480387e9738237b979c16bed0d91175ecb958ee28bf11e34c2",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "lines": 144,
+      "scope": "Source review only; no runtime execution or production acceptance"
+    },
+    {
+      "path": "app/Services/AlertService.php",
+      "sha256": "43be604bc6f2644933b1234d063eed2a1e5660bf84b6c90b838f2f816befb4f1",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "lines": 182,
+      "scope": "Source review only; no runtime execution or production acceptance"
+    },
+    {
+      "path": "app/Services/NotificationDeliveryService.php",
+      "sha256": "0a32fd85999e888a53ad5d84b8294580a12ccdefab0add36084d8a89529246f1",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "lines": 62,
+      "scope": "Source review only; no runtime execution or production acceptance"
+    },
+    {
+      "path": "app/Services/BettingAlertEligibility.php",
+      "sha256": "feca40b2382ea2319c28c8a6f55b4f9a119019c0e65b256cc3d51cf050dd8184",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "lines": 55,
+      "scope": "Source review only; no runtime execution or production acceptance"
+    },
+    {
+      "path": "app/Models/UserAlertSent.php",
+      "sha256": "68103687295b426cecd36a4277b68f21efb46b9abe7a3b84c08c010180e90029",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "lines": 49,
+      "scope": "Source review only; no runtime execution or production acceptance"
+    },
+    {
+      "path": "tests/Feature/AdminQueueSnapshotTest.php",
+      "sha256": "46fc2baa5d54b71f6ef79efae1ace2e0c74cba847cbe0c55b6c3cd4ca5068d3a",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "lines": 92,
+      "scope": "Source review only; no runtime execution or production acceptance"
+    }
+  ],
+  "full_file_count": 6,
+  "lines": 584,
+  "findings": [
+    "AdminQueueSnapshot distinguishes unavailable from empty, half-open failure periods, samples1..1000, extracts bounded191-byte code identifiers in SQL without copying exception/body. Count and perqueue aggregate queries still require data-size/driver/production-capacity validation; configured nondatabase backlog explicitly unavailable.",
+    "AlertService eligibility and quota/dedup reservation traced through NotificationDeliveryService ambiguous-outcome policy. Reservation create acknowledgement requires independent supported observer-cancellation investigation; no confirmed defect or fix claimed in this source receipt.",
+    "Transport exceptions deliberately retain outcome_unknown to prevent duplicate auto-replay; a failed delivery is not proof of non-delivery. No messages or provider calls performed."
+  ],
+  "limitations": [
+    "Source-only; no native SQL dialect, lock contention, clock/session/fleet, transport or peak-load certificate.",
+    "Referenced notification/channel/user entitlement implementations remain separate review scope.",
+    "Root read owning AdminQueueSnapshot tests as source only; no test outcome transfer."
+  ]
+}

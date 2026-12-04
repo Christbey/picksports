@@ -1,0 +1,18 @@
+{
+  "status": "COMPLETE_FILE_SOURCE_REVIEW_ONLY",
+  "created_at_utc": "2026-11-28T01:30:19.206321+00:00",
+  "files": 40,
+  "lines": 2283,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "coverage_sha256": "d5c537af6d79e5d5c45e2ab186e0b29ceac0bc9fa44d9ff2a3f839640d4f49e4",
+  "all_current_hashes_rechecked_after_full_reads": true,
+  "selection": "Coherent Feature auth/access/entitlement/scheduling/worker/health source, T0123inventory rows; no tests/browser or app/Support overlap.",
+  "execution": "NONE; no PHP/Pest/Pint/Node/native/DB/providers/email/notifications/fits/simulations or appchanges.",
+  "interpretation": "Complete test-source reads are not newlyexecuted testpass counts, crypto/legal/provider approval or full underlying runtime workflow certification.",
+  "limits": [
+    "ConditionalFortifyfeature tests can skip; no no-skip execution claim from static source.",
+    "Test-only configdisable/bypass/syntheticapproveddata do notauthorizeproduction changes.",
+    "Fake notifications/queues/storage and configuredtestmail transport do notestablishexternal delivery/dispatchcompletion.",
+    "No indexedadoption/scope/central or appliedmigration changes."
+  ]
+}

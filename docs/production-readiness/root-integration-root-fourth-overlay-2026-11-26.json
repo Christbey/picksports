@@ -1,0 +1,10 @@
+{
+  "base_manifest_sha256": "2893a444bfe49f3f0120f981cd8ab24ceb4c6df96dc6c76a21d612a3772b2d97",
+  "updated_hashes": {
+    "tests/Feature/WCBB/GeneratePredictionTest.php": "7eedd1879e48f78bdbd81e07f2fae4c39d02d7754ba89920caa7a4f4018ce185",
+    "tests/Feature/NFL/NflFrozenSpreadReplayTest.php": "97941115fbb81720de712ef3155aa4344a3f9e77755dbc39ff40676e7ac808f9",
+    "tests/Feature/Events/CanonicalGameFinalizationTest.php": "881783da60bb7693ecae5ed88144e15630ad0ab4f8bf7affb512c12750056555",
+    "tests/Feature/Notifications/CanonicalPredictionDeliveryTest.php": "15cf7c653c0be340336807516461848a17b4a323a2aa748503d09cd1b218e231",
+    "tests/Feature/CFB/PlayerPropsPipelineTest.php": "9032867a9d1dc1baa50f5ae0652e597a7b0e7f407e5b1bb87360c4e62a134a77"
+  }
+}

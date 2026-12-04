@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-27T16:37:46.231167+00:00",
+  "verdict": "Accepted scoped final native source/evidence delta",
+  "manifest": "/private/tmp/generic-output-values-8l0w31la/native-qualified-overlay/manifest.json",
+  "manifest_sha256": "fcc961d09fe6f094e97bc218da2baf98539af9db6db48cd2dd7e16d416f00b77",
+  "report": "/private/tmp/generic-output-values-8l0w31la/native-qualified-report.json",
+  "report_sha256": "b59415845d758ff80bfd8d996770cdd23cc67c899d2ea7d2f9744a07f7533237",
+  "read_scope": "Prior portable runtime/newtests full source peer retained; new native file/diff read completely. Exactcurrent pre/postimages, unchangedportableposts and all native/report evidence hashes verified.",
+  "owner_proof": "Separate portable33/284 and supported4/65(oneoverlap), nativebefore3fail1positive53 thenafter4/60at128M; exact3Pint",
+  "evidence_verified": 12,
+  "reviewer_execution": false,
+  "limits": [
+    "No whole pipeline/caller atomicity or inherited Git/metadata IO certificate",
+    "No fleet/production/performance/science/default activation claim; raw before/after source epochs preserved",
+    "Correlation capacity uses independent superset, no filtered-capacity parity; generic finite guard preserves raw separate delta rounding at DECIMAL storage edge"
+  ]
+}

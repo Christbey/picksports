@@ -1,0 +1,179 @@
+{
+  "definition": "CA/OR/WA teams visiting Eastern or Central time zone venues; completed production games, 2026 season. Includes Sacramento State and UC Davis; excludes West Coast intraregional games.",
+  "quote_rule": "Latest stored away spread before the earliest recorded kickoff across current event, frozen pregame snapshot, and quote commence time. Not necessarily closing odds.",
+  "games": [
+    {
+      "id": 5,
+      "week": 0,
+      "home": "Eastern Michigan",
+      "away": "Sacramento State",
+      "home_score": 28,
+      "away_score": 17,
+      "kickoff": "2026-08-29T22:30:00.000000Z",
+      "venue_state": "MI",
+      "venue_city": "Ypsilanti",
+      "neutral": 0,
+      "pacific_kickoff": "3:30 PM",
+      "away_margin": -11,
+      "quote": null,
+      "ats_margin": null,
+      "external_research": {
+        "analysis_line": 9.5,
+        "reported_range": [
+          8.5,
+          10.0
+        ],
+        "source_url": "https://www.actionnetwork.com/ncaaf-game/sacramento-state-hornets-eastern-michigan-eagles/288765",
+        "corroborating_urls": [
+          "https://www.betmgm.com/en/sports/events/sacramento-state-eastern-michigan-6%3A43866",
+          "https://bluechipanalytics.com/college-football/games/2026/week0/2026-08-29-sacramento-state-eastern-michigan/"
+        ],
+        "status": "external_historical_reference_not_system_closing_line",
+        "ats_margin": -1.5
+      }
+    },
+    {
+      "id": 20,
+      "week": 1,
+      "home": "Eastern Michigan",
+      "away": "San Jos\u00e9 State",
+      "home_score": 21,
+      "away_score": 27,
+      "kickoff": "2026-09-04T22:30:00.000000Z",
+      "venue_state": "MI",
+      "venue_city": "Ypsilanti",
+      "neutral": 0,
+      "pacific_kickoff": "3:30 PM",
+      "away_margin": 6,
+      "quote": null,
+      "ats_margin": null,
+      "external_research": {
+        "analysis_line": 1.5,
+        "source_url": "https://www.sportsline.com/college-football/game-forecast/NCAAF_20260904_SJST@EMICH/",
+        "corroborating_urls": [
+          "https://www.actionnetwork.com/ncaaf-game/san-jose-state-spartans-eastern-michigan-eagles/288794"
+        ],
+        "status": "external_historical_reference_not_system_closing_line",
+        "ats_margin": 7.5
+      }
+    },
+    {
+      "id": 29,
+      "week": 1,
+      "home": "Houston",
+      "away": "Oregon State",
+      "home_score": 33,
+      "away_score": 20,
+      "kickoff": "2026-09-05T16:00:00.000000Z",
+      "venue_state": "TX",
+      "venue_city": "Houston",
+      "neutral": 0,
+      "pacific_kickoff": "9:00 AM",
+      "away_margin": -13,
+      "quote": null,
+      "ats_margin": null,
+      "external_research": {
+        "analysis_line": 20.5,
+        "reported_range": [
+          20.5,
+          21.0
+        ],
+        "source_url": "https://www.puntandrally.com/matchup.php?game=401856778",
+        "corroborating_urls": [
+          "https://www.actionnetwork.com/content/oregon-state-beavers-vs-houston-cougars-prediction-pick-odds-college-football-saturday-september-5/embed"
+        ],
+        "status": "external_historical_reference_not_system_closing_line",
+        "ats_margin": 7.5
+      }
+    },
+    {
+      "id": 110,
+      "week": 2,
+      "home": "Kansas State",
+      "away": "Washington State",
+      "home_score": 34,
+      "away_score": 7,
+      "kickoff": "2026-09-12T16:00:00.000000Z",
+      "venue_state": "KS",
+      "venue_city": "Manhattan",
+      "neutral": 0,
+      "pacific_kickoff": "9:00 AM",
+      "away_margin": -27,
+      "quote": [
+        "2026-09-11T17:00:28.000000Z",
+        17.5,
+        "draftkings"
+      ],
+      "ats_margin": -9.5
+    },
+    {
+      "id": 111,
+      "week": 2,
+      "home": "Oklahoma State",
+      "away": "Oregon",
+      "home_score": 39,
+      "away_score": 31,
+      "kickoff": "2026-09-12T17:30:00.000000Z",
+      "venue_state": "OK",
+      "venue_city": "Stillwater",
+      "neutral": 0,
+      "pacific_kickoff": "10:30 AM",
+      "away_margin": -8,
+      "quote": [
+        "2026-09-11T17:00:28.000000Z",
+        -23.5,
+        "draftkings"
+      ],
+      "ats_margin": -31.5,
+      "kickoff_discrepancy": "Current event and frozen pregame snapshot disagree; earlier cutoff used for odds."
+    },
+    {
+      "id": 130,
+      "week": 2,
+      "home": "Syracuse",
+      "away": "California",
+      "home_score": 18,
+      "away_score": 21,
+      "kickoff": "2026-09-12T19:30:00.000000Z",
+      "venue_state": "NY",
+      "venue_city": "Syracuse",
+      "neutral": 0,
+      "pacific_kickoff": "12:30 PM",
+      "away_margin": 3,
+      "quote": [
+        "2026-09-12T17:00:22.000000Z",
+        3.5,
+        "draftkings"
+      ],
+      "ats_margin": 6.5
+    },
+    {
+      "id": 143,
+      "week": 2,
+      "home": "SMU",
+      "away": "UC Davis",
+      "home_score": 56,
+      "away_score": 10,
+      "kickoff": "2026-09-12T20:00:00.000000Z",
+      "venue_state": "TX",
+      "venue_city": "Dallas",
+      "neutral": 0,
+      "pacific_kickoff": "1:00 PM",
+      "away_margin": -46,
+      "quote": [
+        "2026-09-12T17:00:26.000000Z",
+        32.5,
+        "draftkings"
+      ],
+      "ats_margin": -13.5
+    }
+  ],
+  "supplemented_analysis": {
+    "wins": 3,
+    "losses": 4,
+    "pushes": 0,
+    "morning_pacific_ats": "1-2",
+    "afternoon_pacific_ats": "2-2",
+    "basis": "Four internally stored last pregame lines plus three external historical reference lines. No production odds were inserted or changed. External source discrepancies do not change any of the three grades."
+  }
+}

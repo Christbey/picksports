@@ -1,0 +1,131 @@
+{
+  "status": "Final source-bound owning report; no adoption by owner",
+  "scope": "MLB existing archive storage-pointer relocation and immutable original training report reading; shared current-owner storage/catch safety; no scientific/status-retirement/promotion gate redesign",
+  "source_root": "/private/tmp/mlb-archive-report-F8fiSrly/work",
+  "base_root": "/private/tmp/picksports-merged-full-vh0pur1q",
+  "base_manifest_sha256": "0c173855e0ae8f2e09e23398fe8593a38aac52c1e94020f58e8c479a385943da",
+  "overlay_manifest": "/private/tmp/mlb-archive-report-F8fiSrly/overlay/manifest.json",
+  "overlay_manifest_sha256": "ca4e3a2e7a45023c7d072381ecd3ec58a0e7d5ac8c92a75e0fba48cf6059cbef",
+  "files": [
+    {
+      "path": "app/Exceptions/ExistingArtifactOwnershipRefused.php",
+      "expected_preimage_sha256": null,
+      "sha256": "02b31113155242702ba45647d578c898b4a4c0362647654cdf9c586b36dc87c2"
+    },
+    {
+      "path": "app/Services/ML/ModelArtifactRegistry.php",
+      "expected_preimage_sha256": "9691eb35e1e689901ef9a0b5f7a319b3e3d37675c24f8b182c56ff3d2c84b610",
+      "sha256": "d458057b14a767477c16d89478a641887b69e1935716979e60add5dd84268fbb"
+    },
+    {
+      "path": "app/Services/MLB/MlbExistingArtifactStorage.php",
+      "expected_preimage_sha256": null,
+      "sha256": "717999b3290d4e2f7efcd8a345fda94480ee5375d2a7e905b10cfb23e33edc4a"
+    },
+    {
+      "path": "app/Console/Commands/Sports/ArchiveModelArtifactsCommand.php",
+      "expected_preimage_sha256": "955892d5a2eb3fc28116c4040bed6400627c523667f51beeece8bfabd7943e65",
+      "sha256": "a9b45f285a524328c139e8888b3075a32ac4205ef9bc0543f81aef7abcb904a3"
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbArchiveReportOwnershipBoundaryTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "29f946c374d83691be5e9d9a1831db45e85a2f80af1231668e9f4c5cbd7dbeb0"
+    },
+    {
+      "path": "tests/Integration/MySql/MlbExistingArtifactStorageTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "9424180504603354e6c475a6da8da3c381a47836f2b9706b2d8d902c3a3d661b"
+    }
+  ],
+  "proofs": {
+    "native-attempt3": {
+      "passed": 5,
+      "assertions": 88,
+      "memory_limit": "128MiB",
+      "runner_seconds": 48.52,
+      "cleanup": "/private/tmp/mlb-archive-report-F8fiSrly/native-attempt3-cleanup.json",
+      "cleanup_sha256": "d4baeefca61bfa4bc23dd54cb7507c4a5f38256485be0ee76c666d2d8dc07a3c",
+      "log": "/private/tmp/mlb-archive-report-F8fiSrly/native-attempt3-archive.log",
+      "log_sha256": "f030be085c384be13e19a7158e3886fe67d9a7e9ec215806091399de2ffbdcf2",
+      "source_manifest": "/private/tmp/mlb-archive-report-F8fiSrly/native-attempt3-source-manifest.json",
+      "source_manifest_sha256": "92f47ecfebde302dea4e36c031c9e588688f0698f31868c4c3a0cce12bbb8ec2",
+      "exact_cleanup_verified": true
+    },
+    "native-attempt4": {
+      "passed": 1,
+      "assertions": 51,
+      "memory_limit": "128MiB",
+      "runner_seconds": 13.29,
+      "cleanup": "/private/tmp/mlb-archive-report-F8fiSrly/native-attempt4-cleanup.json",
+      "cleanup_sha256": "c7b01418924c9193ad9090be40dacde9896b0c6d34566e12055058811c7002bf",
+      "log": "/private/tmp/mlb-archive-report-F8fiSrly/native-attempt4-archive.log",
+      "log_sha256": "cbaf421fc273298f5effe87162f9b2dc9f5f31070572f266adf3ed4cdac7c41e",
+      "source_manifest": "/private/tmp/mlb-archive-report-F8fiSrly/native-attempt4-source-manifest.json",
+      "source_manifest_sha256": "8d9ff176e7130bd5c9d867a6f2141a8a8ccd5b7824e22f1d884206972838d08f",
+      "exact_cleanup_verified": true
+    },
+    "portable_current": {
+      "passed": 21,
+      "assertions": 126,
+      "pest_seconds": 17.2,
+      "memory_limit": "256MiB",
+      "log": "/private/tmp/mlb-archive-report-F8fiSrly/compat-final.log",
+      "log_sha256": "60a9dbd7bbd19fe7f2fc0d1f1d9aa5fba1238bab103ab91df065fac89a9bf4e5",
+      "current_source_verified_unchanged": true,
+      "files": [
+        "tests/Integration/SQLite/MlbArchiveReportOwnershipBoundaryTest.php",
+        "tests/Feature/ML/MlArtifactStorageTest.php",
+        "tests/Feature/Sports/ModelLifecycleTrustTest.php"
+      ]
+    }
+  },
+  "before": {
+    "original_stale_mlb_owner": {
+      "failed": 2,
+      "passed": 1,
+      "assertions": 10,
+      "log": "/private/tmp/mlb-archive-report-F8fiSrly/before.log",
+      "log_sha256": "80fd4333f21e682c849ce67b21fb8902946a2674df4ecbd28556a562c11544e5"
+    },
+    "original_shared_nfl_and_metadata_cancel_command": {
+      "failed": 6,
+      "assertions": 13,
+      "log": "/private/tmp/mlb-archive-report-F8fiSrly/shared-before.log",
+      "log_sha256": "ab2a8271a03b77a5428937789d1adfc4375c07c57b7c01c9cc9b7355cfb8c604"
+    },
+    "draft_remaining_failed_io_owner_invalidation": {
+      "failed": 1,
+      "assertions": 4,
+      "log": "/private/tmp/mlb-archive-report-F8fiSrly/invalidation-owner-before.log",
+      "log_sha256": "40020064ca24d97baf90e43dc850249591f5daae3abf09ec032f4ce8dc1bf1b3"
+    }
+  },
+  "implemented": [
+    "Public signatures preserved; bounded current persisted storage headers and DB-semantic MLB predicate route to strict literal typed admission; dirty/stale/transplanted owner refuses before IO",
+    "Typed canonical archive and original training report only materialize/hash-check exact protected bytes, then re-admit current fingerprint/source after IO. No upload or SQL cache pointer mutation. Returned fresh ModelArtifact may carry an in-memory cache path; no DB provenance renewal",
+    "Qualified legacy pointer archival stages immutable unchanged SHA/bytes outside SQL; private WeakMap prepared ownership/detached scalar descriptor, actual Connection/primary clock. SourceFence\u2192complete cohort\u2192bounded current rows\u2192predetermined target run/artifact; require artifact save true. No ModelRun metadata/path/hash/proof/status writes",
+    "Current nonMLB owner rechecked before and after storage. Fresh locked run metadata merged after IO; cancelled artifact/run saves roll back SQL. Cache-path writes and legacy failure invalidation require current ownership. No cached caller trainingRun relation grants permission",
+    "Typed refusal gives CLI FAILURE without unfenced invalidation. Current-owner nonMLB missing-file invalidation behavior remains; changed-owner IO failure refuses instead",
+    "Legacy fixture shape uses direct SQL only to clear canonical pointer fields, retaining genuine protected source/content proof. No fabricated historical availability or repair attestation",
+    "Unregistered staged object is retained when SQL refuses/cancels, with native distinct-object existence proof; no cleanup/deletion policy activated"
+  ],
+  "native_overlap_scope": "Additional one-case proof, not a combined rerun: all five source reference ID sets disjoint; exact native1205 on existing source Game FOR UPDATE, non-FK artifact_uri UPDATE, and real disjoint qualified selector cohort FORCE INDEX sport query. Each peer attempt rolls back; owner commits; source/target probes and actual selector retry succeed. Raw training run rows unchanged. No FK-block/gap-lock/nativeTXID/fleet generalization.",
+  "historical_harness_and_fixture_evidence": {
+    "initial_preflight": "/private/tmp/mlb-archive-report-F8fiSrly/native-attempt1-preflight-failure.json",
+    "old_draft": "/private/tmp/mlb-archive-report-F8fiSrly/draft-before-canonical-fastpath",
+    "path_length_refusal": "/private/tmp/mlb-archive-report-F8fiSrly/native-attempt2-fixture-erratum.json",
+    "old_native_test": "/private/tmp/mlb-archive-report-F8fiSrly/native-test-attempt2-before-short-basename.php",
+    "native_attempt2_cleanup": "/private/tmp/mlb-archive-report-F8fiSrly/native-attempt2-cleanup.json",
+    "native_attempt2_source_manifest": "/private/tmp/mlb-archive-report-F8fiSrly/native-attempt2-source-manifest.json",
+    "unchanged_prior_logs": true
+  },
+  "limits": [
+    "Generic nonMLB run metadata is still fully loaded and generic inherited transactions retain legacy semantics; typed guarantees require standalone own-source transaction and MySQL/PFS capabilities",
+    "Storage/OS/driver buffering, stat races and hard RSS/wall deadlines are not certified; archive256MiB/report2MiB logical bounds reuse existing format policy",
+    "Training report content remains immutable; differing rolling report still refuses. Rolling promotion reports/approval/evidence writes remain separate work",
+    "attachDataset, forPath/default materializeArtifact cache-path writers and final inference output fence remain separate unclosed boundaries; no whole-registry certificate",
+    "CLI initial all-artifact enumeration/eager run hydration remains outside per-mutation bounded role, with existing semantics",
+    "No provider/network/model load/deserialization/fit, deployments, production, grants outside disposable fixture or instrumentation changes; no Linux/fleet/TLS/retention certificate"
+  ]
+}

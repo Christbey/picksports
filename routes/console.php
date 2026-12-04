@@ -1,9 +1,12 @@
 <?php
 
+use App\Jobs\NBA\RefreshOvernightSources;
 use App\Models\NFL\Game;
 use App\Services\CFB\Predictions\CfbCalculationReleaseDefinition;
 use App\Services\CommandHeartbeatService;
 use App\Services\NFL\Predictions\NflPregameHorizon;
+use App\Services\Predictions\PredictionDeliverySource;
+use App\Support\BasketballSeason;
 use App\Support\CFB\CfbWeek;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -39,6 +42,7 @@ $cfbInSeason = $inSeasonMonths((array) config('healthchecks.season_months.cfb'))
 // Season year helpers
 $currentYear = (int) now()->year;
 $fallSeasonYear = now()->month <= 2 ? $currentYear - 1 : $currentYear;
+$basketballSeasonYear = BasketballSeason::forDate();
 $cfbCurrentRegularSeasonWeek = CfbWeek::productWeekForDate($fallSeasonYear, now());
 
 // Spread provider-heavy jobs across each cadence. The active leagues otherwise
@@ -396,7 +400,9 @@ $scheduleSportPipeline = function (
         $scheduleDailySeasonJob(
             "{$sportCommandPrefix}:{$stage} --season={$season}",
             $time,
-            fn (): bool => $inSeason() && ! ($sportCommandPrefix === 'cfb'
+            fn (): bool => $inSeason()
+                && ! ($stage === 'generate-predictions' && app(PredictionDeliverySource::class)->legacyWriterRetired($sportCommandPrefix))
+                && ! ($sportCommandPrefix === 'cfb'
                 && config('prediction_lifecycle.canonical_pipeline.cfb', false)
                 && in_array($stage, ['calculate-elo', 'calculate-team-metrics', 'generate-predictions'], true)),
             "{$sportLabel}: ".Str::headline($stage)
@@ -426,9 +432,22 @@ $scheduleSportPipeline = function (
 |--------------------------------------------------------------------------
 */
 
+foreach (['nba' => $nbaInSeason, 'cbb' => $cbbInSeason, 'wcbb' => $wcbbInSeason] as $sport => $inSeason) {
+    $command = "sports:ensure-basketball-predictions {$sport}";
+    $name = strtoupper($sport).': Ensure Pregame Prediction Coverage';
+    $event = Schedule::command($command)
+        ->everyFiveMinutes()
+        ->when($inSeason)
+        ->name($name)
+        ->onOneServer()
+        ->withoutOverlapping(10)
+        ->runInBackground();
+    $attachCommandHeartbeat($event, $command, $name);
+}
+
 // NBA
 $scheduleSportPipeline(
-    'espn:sync-nba-games-scoreboard --from-date='.date('Y-m-d').' --to-date='.date('Y-m-d', strtotime('+7 days')),
+    'espn:sync-nba-games-scoreboard --sync --from-date='.now('America/Chicago')->toDateString().' --to-date='.now('America/Chicago')->addDays(7)->toDateString(),
     '01:00',
     'NBA: Sync Scoreboard (Today + 7 Days)',
     'espn:sync-nba-games-scoreboard',
@@ -441,7 +460,7 @@ $scheduleSportPipeline(
     'NBA: Sync Game Details',
     'nba',
     'NBA',
-    $fallSeasonYear,
+    $basketballSeasonYear,
     $nbaInSeason,
     [
         'grade-predictions' => '03:30',
@@ -457,7 +476,7 @@ $scheduleSportPipeline(
     'NBA: Sync Player Props'
 );
 $scheduleDailySeasonJob(
-    "nba:generate-playoff-forecast --season={$fallSeasonYear}",
+    "nba:generate-playoff-forecast --season={$basketballSeasonYear}",
     '07:35',
     $nbaInSeason,
     'NBA: Generate Playoff Forecast'
@@ -475,7 +494,7 @@ $scheduleDailySeasonJob(
     'NBA: Refresh Recent Game Details'
 );
 $scheduleOddsSyncWindow(
-    "sports:sync-futures-odds --sport=nba --season={$fallSeasonYear}",
+    "sports:sync-futures-odds --sport=nba --season={$basketballSeasonYear}",
     $nbaInSeason,
     'NBA: Sync Futures Odds'
 );
@@ -487,8 +506,8 @@ $scheduleHalfHourlyWindowJob(
     'NBA: Sync Injuries',
     'injuries',
 );
-$scheduleEpaLifecycle('nba', 'NBA', fn () => $fallSeasonYear, $nbaInSeason);
-$scheduleIncrementalPlayEpa('nba', 'NBA', $fallSeasonYear, $nbaInSeason, 7);
+$scheduleEpaLifecycle('nba', 'NBA', fn () => $basketballSeasonYear, $nbaInSeason);
+$scheduleIncrementalPlayEpa('nba', 'NBA', $basketballSeasonYear, $nbaInSeason, 7);
 $scheduleDailySeasonJob(
     'sports:settle-bet-decisions --sport=nba',
     '03:45',
@@ -504,13 +523,13 @@ $scheduleDailySeasonJob(
 $nbaCanonicalPipelineEnabled = fn (): bool => $nbaInSeason()
     && (bool) config('prediction_lifecycle.canonical_pipeline.nba', false);
 $scheduleDailySeasonJob(
-    "nba:evaluate-canonical-predictions --season={$fallSeasonYear}",
+    "nba:evaluate-canonical-predictions --season={$basketballSeasonYear}",
     '03:35',
     $nbaCanonicalPipelineEnabled,
     'NBA: Evaluate Canonical Predictions'
 );
 $scheduleDailySeasonJob(
-    "nba:generate-canonical-predictions --season={$fallSeasonYear}",
+    "nba:generate-canonical-predictions --season={$basketballSeasonYear}",
     '05:05',
     $nbaCanonicalPipelineEnabled,
     'NBA: Generate Canonical Predictions'
@@ -534,7 +553,7 @@ $cbbTeamSchedulesEvent = Schedule::command('espn:sync-cbb-all-team-schedules')
 $attachCommandHeartbeat($cbbTeamSchedulesEvent, 'espn:sync-cbb-all-team-schedules', 'CBB: Sync All Team Schedules');
 
 $scheduleDailySeasonJob(
-    "cbb:sync-tournament-structure --season={$fallSeasonYear}",
+    "cbb:sync-tournament-structure --season={$basketballSeasonYear}",
     '01:00',
     $cbbInSeason,
     'CBB: Sync Tournament Structure'
@@ -547,14 +566,14 @@ $scheduleWeeklySeasonJob(
     'CBB: Sync Players'
 );
 $scheduleDailySeasonJob(
-    'espn:backfill-cbb-stale-games --dispatch=0 --limit=100',
+    'espn:backfill-cbb-stale-games --sync --limit=100',
     '03:00',
     $cbbInSeason,
     'CBB: Backfill Stale Games'
 );
 
 $scheduleSportPipeline(
-    'espn:sync-cbb-current',
+    'espn:sync-cbb-games-scoreboard --sync --from-date='.now('America/Chicago')->toDateString().' --to-date='.now('America/Chicago')->addDays(7)->toDateString(),
     '02:00',
     'CBB: Sync Current Week',
     'espn:sync-cbb-games-scoreboard',
@@ -567,7 +586,7 @@ $scheduleSportPipeline(
     'CBB: Sync Game Details',
     'cbb',
     'CBB',
-    $fallSeasonYear,
+    $basketballSeasonYear,
     $cbbInSeason,
     [
         'grade-predictions' => '05:00',
@@ -585,31 +604,31 @@ $scheduleSportPipeline(
 $cbbCanonicalPipelineEnabled = fn (): bool => $cbbInSeason()
     && (bool) config('prediction_lifecycle.canonical_pipeline.cbb', false);
 $scheduleDailySeasonJob(
-    "cbb:evaluate-canonical-predictions --season={$fallSeasonYear}",
+    "cbb:evaluate-canonical-predictions --season={$basketballSeasonYear}",
     '05:05',
     $cbbCanonicalPipelineEnabled,
     'CBB: Evaluate Canonical Predictions'
 );
 $scheduleDailySeasonJob(
-    "cbb:generate-canonical-predictions --season={$fallSeasonYear}",
+    "cbb:generate-canonical-predictions --season={$basketballSeasonYear}",
     '06:35',
     $cbbCanonicalPipelineEnabled,
     'CBB: Generate Canonical Predictions'
 );
 $scheduleDailySeasonJob(
-    "cbb:generate-tournament-forecast --season={$fallSeasonYear}",
+    "cbb:generate-tournament-forecast --season={$basketballSeasonYear}",
     '10:15',
     $cbbInSeason,
     'CBB: Generate Tournament Forecast'
 );
 $scheduleDailySeasonJob(
-    "cbb:recalculate-tournament-outlook {$fallSeasonYear} --source=scheduled",
+    "cbb:recalculate-tournament-outlook {$basketballSeasonYear} --source=scheduled",
     '10:25',
     $cbbInSeason,
     'CBB: Recalculate Tournament Outlook'
 );
 $scheduleOddsSyncWindow(
-    "sports:sync-futures-odds --sport=cbb --season={$fallSeasonYear}",
+    "sports:sync-futures-odds --sport=cbb --season={$basketballSeasonYear}",
     $cbbInSeason,
     'CBB: Sync Futures Odds'
 );
@@ -621,24 +640,24 @@ $scheduleHalfHourlyWindowJob(
     'CBB: Sync Injuries',
     'injuries',
 );
-$scheduleEpaLifecycle('cbb', 'CBB', fn () => $fallSeasonYear, $cbbInSeason);
-$scheduleIncrementalPlayEpa('cbb', 'CBB', $fallSeasonYear, $cbbInSeason, 12);
+$scheduleEpaLifecycle('cbb', 'CBB', fn () => $basketballSeasonYear, $cbbInSeason);
+$scheduleIncrementalPlayEpa('cbb', 'CBB', $basketballSeasonYear, $cbbInSeason, 12);
 
 // WCBB
-$wcbbTeamSchedulesEvent = Schedule::command("espn:sync-wcbb-schedules --season={$fallSeasonYear}")
+$wcbbTeamSchedulesEvent = Schedule::command("espn:sync-wcbb-schedules --season={$basketballSeasonYear}")
     ->weeklyOn(0, '01:45')
     ->when($wcbbInSeason)
     ->name('WCBB: Sync All Team Schedules')
     ->onOneServer()
     ->withoutOverlapping()
     ->runInBackground();
-$attachCommandHeartbeat($wcbbTeamSchedulesEvent, "espn:sync-wcbb-schedules --season={$fallSeasonYear}", 'WCBB: Sync All Team Schedules');
+$attachCommandHeartbeat($wcbbTeamSchedulesEvent, "espn:sync-wcbb-schedules --season={$basketballSeasonYear}", 'WCBB: Sync All Team Schedules');
 
 $scheduleDailySeasonJob('espn:sync-wcbb-teams', '02:45', $wcbbInSeason, 'WCBB: Sync Teams (Daily)');
 $scheduleDailySeasonJob('espn:sync-wcbb-game-details --lookback-days=7 --days-forward=1 --limit=100 --latest', '03:15', $wcbbInSeason, 'WCBB: Sync Game Details (Daily)');
 
 $scheduleSportPipeline(
-    'espn:sync-wcbb-current',
+    'espn:sync-wcbb-games-scoreboard --sync --from-date='.now('America/Chicago')->toDateString().' --to-date='.now('America/Chicago')->addDays(7)->toDateString(),
     '03:00',
     'WCBB: Sync Current Week',
     'espn:sync-wcbb-games-scoreboard',
@@ -651,7 +670,7 @@ $scheduleSportPipeline(
     'WCBB: Sync Game Details',
     'wcbb',
     'WCBB',
-    $fallSeasonYear,
+    $basketballSeasonYear,
     $wcbbInSeason,
     [
         'grade-predictions' => '03:30',
@@ -665,19 +684,19 @@ $scheduleSportPipeline(
 $wcbbCanonicalPipelineEnabled = fn (): bool => $wcbbInSeason()
     && (bool) config('prediction_lifecycle.canonical_pipeline.wcbb', false);
 $scheduleDailySeasonJob(
-    "wcbb:evaluate-canonical-predictions --season={$fallSeasonYear}",
+    "wcbb:evaluate-canonical-predictions --season={$basketballSeasonYear}",
     '03:35',
     $wcbbCanonicalPipelineEnabled,
     'WCBB: Evaluate Canonical Predictions'
 );
 $scheduleDailySeasonJob(
-    "wcbb:generate-canonical-predictions --season={$fallSeasonYear}",
+    "wcbb:generate-canonical-predictions --season={$basketballSeasonYear}",
     '05:05',
     $wcbbCanonicalPipelineEnabled,
     'WCBB: Generate Canonical Predictions'
 );
 $scheduleDailySeasonJob(
-    "wcbb:generate-tournament-forecast --season={$fallSeasonYear}",
+    "wcbb:generate-tournament-forecast --season={$basketballSeasonYear}",
     '06:35',
     $wcbbInSeason,
     'WCBB: Generate Tournament Forecast'
@@ -690,8 +709,8 @@ $scheduleHalfHourlyWindowJob(
     'WCBB: Sync Injuries',
     'injuries',
 );
-$scheduleEpaLifecycle('wcbb', 'WCBB', fn () => $fallSeasonYear, $wcbbInSeason);
-$scheduleIncrementalPlayEpa('wcbb', 'WCBB', $fallSeasonYear, $wcbbInSeason, 17);
+$scheduleEpaLifecycle('wcbb', 'WCBB', fn () => $basketballSeasonYear, $wcbbInSeason);
+$scheduleIncrementalPlayEpa('wcbb', 'WCBB', $basketballSeasonYear, $wcbbInSeason, 17);
 
 // MLB
 $scheduleSportPipeline(
@@ -737,7 +756,7 @@ $scheduleSportPipeline(
 $scheduleDailySeasonJob(
     "mlb:generate-predictions --season={$currentYear} --days-forward=2",
     '06:00',
-    $mlbInSeason,
+    fn (): bool => $mlbInSeason() && ! app(PredictionDeliverySource::class)->legacyWriterRetired('mlb'),
     'MLB: Generate Predictions',
 );
 $mlbCanonicalPipelineEnabled = fn (): bool => $mlbInSeason()
@@ -911,10 +930,10 @@ $attachCommandHeartbeat($mlbDailyPicksEvent, $mlbDailyPicksCommand, 'MLB: Genera
 $operationsSentinelSchedules = [
     ['sport' => 'wnba', 'label' => 'WNBA', 'season' => $currentYear, 'time' => '02:25', 'in_season' => $wnbaInSeason],
     ['sport' => 'cfb', 'label' => 'CFB', 'season' => $fallSeasonYear, 'time' => '04:50', 'in_season' => $cfbInSeason],
-    ['sport' => 'wcbb', 'label' => 'WCBB', 'season' => $fallSeasonYear, 'time' => '05:45', 'in_season' => $wcbbInSeason],
-    ['sport' => 'nba', 'label' => 'NBA', 'season' => $currentYear, 'time' => '06:45', 'in_season' => $nbaInSeason],
+    ['sport' => 'wcbb', 'label' => 'WCBB', 'season' => $basketballSeasonYear, 'time' => '05:45', 'in_season' => $wcbbInSeason],
+    ['sport' => 'nba', 'label' => 'NBA', 'season' => $basketballSeasonYear, 'time' => '06:45', 'in_season' => $nbaInSeason],
     ['sport' => 'mlb', 'label' => 'MLB', 'season' => $currentYear, 'time' => '07:45', 'in_season' => $mlbInSeason],
-    ['sport' => 'cbb', 'label' => 'CBB', 'season' => $fallSeasonYear, 'time' => '09:15', 'in_season' => $cbbInSeason],
+    ['sport' => 'cbb', 'label' => 'CBB', 'season' => $basketballSeasonYear, 'time' => '09:15', 'in_season' => $cbbInSeason],
     ['sport' => 'nfl', 'label' => 'NFL', 'season' => $fallSeasonYear, 'time' => '10:25', 'in_season' => $nflInSeason],
 ];
 
@@ -1093,6 +1112,24 @@ $attachCommandHeartbeat(
     $nflPregamePipelineCommand,
     'NFL: Pregame Pipeline',
 );
+$nflPropProbabilityEnabled = fn (): bool => $nflInSeason() && (bool) config('nfl.props.probability_experiment_enabled', true);
+$nflProbabilityCapture = "nfl:prop-probability-experiment capture --season={$fallSeasonYear}";
+$nflProbabilityEvent = Schedule::command($nflProbabilityCapture)
+    ->cron('25,55 8-23 * * *')->when($nflPropProbabilityEnabled)
+    ->name('NFL: Capture Prop Probabilities')->onOneServer()->withoutOverlapping(30);
+$attachCommandHeartbeat($nflProbabilityEvent, $nflProbabilityCapture, 'NFL: Capture Prop Probabilities');
+$scheduleDailySeasonJob("nfl:prop-probability-experiment grade --season={$fallSeasonYear}", '09:05', $nflPropProbabilityEnabled, 'NFL: Grade Prop Probabilities');
+$scheduleDailySeasonJob("nfl:prop-probability-experiment report --season={$fallSeasonYear}", '09:15', $nflPropProbabilityEnabled, 'NFL: Report Prop Probabilities')
+    ->appendOutputTo(storage_path('logs/nfl-prop-probabilities.log'));
+$nflPropShadowEnabled = fn (): bool => $nflInSeason() && (bool) config('nfl.props.shadow.enabled', false);
+$nflPropShadowCommand = "nfl:snapshot-prop-shadow --season={$fallSeasonYear}";
+$nflPropShadowEvent = Schedule::command($nflPropShadowCommand)
+    ->cron('15,45 8-23 * * *')->when($nflPropShadowEnabled)
+    ->name('NFL: Snapshot Prop Shadow')->onOneServer()->withoutOverlapping(30);
+$attachCommandHeartbeat($nflPropShadowEvent, $nflPropShadowCommand, 'NFL: Snapshot Prop Shadow');
+$scheduleDailySeasonJob("nfl:grade-prop-shadow --season={$fallSeasonYear}", '08:45', $nflPropShadowEnabled, 'NFL: Grade Prop Shadow');
+$scheduleDailySeasonJob("nfl:report-prop-shadow --season={$fallSeasonYear}", '08:55', $nflPropShadowEnabled, 'NFL: Report Prop Shadow')
+    ->mondays()->appendOutputTo(storage_path('logs/nfl-prop-shadow.log'));
 $nflCanonicalPipelineEnabled = fn (): bool => $nflInSeason()
     && (bool) config('prediction_lifecycle.canonical_pipeline.nfl', false);
 $scheduleDailySeasonJob("nfl:grade-player-props --season={$fallSeasonYear}", '08:40', $nflInSeason, 'NFL: Grade Player Props');
@@ -1514,3 +1551,53 @@ $attachCommandHeartbeat(
 // Keep non-FBS opponent results available without mixing their rankings into FBS metrics.
 $scheduleDailySeasonJob('cfb:sync-opponent-history --days=14', '03:05', $cfbInSeason, 'CFB: Refresh Independent Opponent History')
     ->appendOutputTo(storage_path('logs/cfb-opponent-history.log'));
+
+// Replays only transactionally admitted publication intents. This does not
+// enable research/review or create work for earlier disabled publications.
+$publicationEffectsCommand = 'sports:reconcile-publication-effects --limit=100';
+$publicationEffectsName = 'Sports: Reconcile Publication Effects';
+$publicationEffectsEvent = Schedule::command($publicationEffectsCommand)->everyMinute()
+    ->onOneServer()->withoutOverlapping(5)->runInBackground()->name($publicationEffectsName);
+$attachCommandHeartbeat($publicationEffectsEvent, $publicationEffectsCommand, $publicationEffectsName);
+
+// Shared analysis is additive and opt-in. Existing NFL schedules keep ownership
+// until the corresponding capability is explicitly activated.
+foreach ([
+    ['sports:reconcile-game-analysis', '*/15 * * * *', 'Sports: Reconcile Game Analysis'],
+    ['sports:reconcile-prediction-reviews', '2,17,32,47 * * * *', 'Sports: Reconcile Prediction Reviews'],
+    ['sports:run-prediction-reviews', '* * * * *', 'Sports: Dispatch Prediction Reviews'],
+] as [$command, $cadence, $name]) {
+    $event = Schedule::command($command)->cron($cadence)->timezone('America/Chicago')
+        ->when(fn () => (bool) config('game_analysis.schedule_enabled', false))
+        ->onOneServer()->withoutOverlapping(15)->runInBackground()->name($name);
+    $attachCommandHeartbeat($event, $command, $name);
+}
+
+// A separate source queue preserves existing NFL worker capacity. Disabled by default.
+Schedule::job(new RefreshOvernightSources)->cron('12,42 * * * *')->timezone('America/Chicago')
+    ->between('23:00', '07:59')->when($nbaInSeason)
+    ->when(fn (): bool => (bool) config('nba.source_bridge.enabled', false))
+    ->onOneServer()->withoutOverlapping(12)->name('NBA: Overnight Source Acquisition');
+
+// Optional latency recovery only; SQL customer generations/leases remain the safety boundary.
+$billingRecoveryCommand = 'billing:scan-reconciliation --limit=10 --apply';
+$billingRecoveryName = 'Billing: Recover Durable Reconciliation';
+$billingRecoveryEvent = Schedule::command($billingRecoveryCommand)->everyMinute()
+    ->when(fn (): bool => (bool) config('billing.durable.enabled', false))
+    ->onOneServer()->withoutOverlapping(5)->runInBackground()->name($billingRecoveryName);
+$attachCommandHeartbeat($billingRecoveryEvent, $billingRecoveryCommand, $billingRecoveryName);
+
+// Epoch-marked credentials use a separate bounded cleanup from Sanctum's naive-date pruning.
+$apiTokenPruneCommand = 'auth:prune-policy-tokens --hours=24 --limit=1000 --apply';
+$apiTokenPruneName = 'Auth: Prune Finite API Credentials';
+$apiTokenPruneEvent = Schedule::command($apiTokenPruneCommand)->hourly()
+    ->when(fn (): bool => config('api_tokens.finite_issuance_enabled', false) === true)
+    ->onOneServer()->withoutOverlapping(10)->runInBackground()->name($apiTokenPruneName);
+$attachCommandHeartbeat($apiTokenPruneEvent, $apiTokenPruneCommand, $apiTokenPruneName);
+
+$billingMutationCommand = 'billing:scan-mutations --limit=10 --apply';
+$billingMutationName = 'Billing: Recover Durable Mutations';
+$billingMutationEvent = Schedule::command($billingMutationCommand)->everyMinute()
+    ->when(fn (): bool => (bool) config('billing.durable.enabled', false))
+    ->onOneServer()->withoutOverlapping(5)->runInBackground()->name($billingMutationName);
+$attachCommandHeartbeat($billingMutationEvent, $billingMutationCommand, $billingMutationName);

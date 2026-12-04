@@ -1,0 +1,6 @@
+path,sha256,review_depth,scope
+app/Actions/Sports/AbstractPredictionGenerator.php,3d2ffd616982774243978082cffaa81961730a094707d38442a78c4b8e38621d,targeted_source_review,Owning delta/proofs; full-file semantic coverage not inferred for unchanged large runtime sections
+app/Services/Predictions/PredictionFeatureSnapshotRecorder.php,601416b51f9c817ae1ab0f7d8257557fbb1367a0d95424e4877b00baf3a38de3,targeted_source_review,Owning delta/proofs; full-file semantic coverage not inferred for unchanged large runtime sections
+app/Services/Predictions/ModelRunRecorder.php,bfd3a9b13aa14670cb2cb04a41abbcb7ee699645289d4055649425c09ca43893,targeted_source_review,Owning delta/proofs; full-file semantic coverage not inferred for unchanged large runtime sections
+tests/Integration/SQLite/PredictionGeneratorSnapshotBoundaryTest.php,8ae1769a28248bbd6a02f2d0d8f1d7140c8e8ae351ad1716c8da10a385e22ded,complete_file_source_review,Owning delta/proofs; full-file semantic coverage not inferred for unchanged large runtime sections
+tests/Integration/MySql/PredictionGeneratorSnapshotBoundaryTest.php,dbfa6531ecb262bde56da407ecfa2ac00c745c58c584bdffe737aca3e2c2f665,complete_file_source_review,Owning delta/proofs; full-file semantic coverage not inferred for unchanged large runtime sections

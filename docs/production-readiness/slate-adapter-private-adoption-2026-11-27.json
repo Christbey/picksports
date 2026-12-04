@@ -1,0 +1,37 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T17:03:03.485396+00:00",
+  "manifest": "/private/tmp/frontend-slate-adapter-qlcbfr6z/overlay/manifest.json",
+  "manifest_sha256": "d32a0ac47de6bce21d6eff5865381254b020a29534d4217fe384e22468b0cc91",
+  "peer": "/private/tmp/backend-slate-adapter-source-evidence-peer-2026-11-27.json",
+  "peer_sha256": "f5daac7996d91d55d842122eed9ca7bba7352c80708a68f1831ebe969f05b6e0",
+  "changes": [
+    {
+      "path": "resources/js/composables/useNflMatchupBoardData.ts",
+      "expected_preimage_sha256": "159e2d0c9fc7557863093df7748780e8130a2c30157c94aac3b1f9048752427b",
+      "sha256": "0137759b9c9e30fafae98ec2527bd75359695592071a66a97914938faf84bbd4"
+    },
+    {
+      "path": "resources/js/composables/useSportDetailedPageProps.ts",
+      "expected_preimage_sha256": "64fa3441db83f839cc79885f2aa7bfa995213e52198c0867de291f36bd787659",
+      "sha256": "f0d32f6f29b6d291bc869fc058ad0a2abf7fb8249ef3ea2526e992ff0ff114ab"
+    },
+    {
+      "path": "tests/frontend/nflMatchupBoardRequests.test.mjs",
+      "expected_preimage_sha256": "026b809960bf0c3b45eba0f27cbd59fae850b9639f5df349894beee98d842754",
+      "sha256": "316a88e572497a3fedbdc7140b79793a244fc92b15d70e3022fcca653f1f9758"
+    },
+    {
+      "path": "tests/frontend/pendingSlateAndDetailedProps.test.mjs",
+      "expected_preimage_sha256": null,
+      "sha256": "2add19d6e1fab955482ecd7ab202b97c4cde26963e0ba1b54ec1366ae62d0c7f"
+    }
+  ],
+  "proof": "Actual8fail2positive before; focused27/27, scopedformat/lint/mainTypeScript0; old abort/error/newresult assertions preserved with intended pending0state",
+  "full_seventh_excludes_these_changes": true,
+  "last_frontend623_and_assets_exclude_this_later_slice": true,
+  "combined_frontend_rebuild_pending": true,
+  "shared_application_changed": false,
+  "production_changed": false,
+  "limits": "MarkerCardstub/compiledResults+Hero andCFBcallerASTpolicy are scopedcontrols, not fullpage/browser/server acceptance"
+}

@@ -1,0 +1,3232 @@
+{
+  "schema": "current-guide-relative-link-check-v1",
+  "observed_at_utc": "2026-11-27T22:33:36.043763+00:00",
+  "scope": "README/AGENTS,top-level docs and operations Markdown inline relative/local link existence only; codefences removed, regex subset. No network links or anchors validated; missing historical targets do not authorize restoring/deleting files. Not semantic code review.",
+  "files": 120,
+  "links": 509,
+  "issues": [],
+  "records": [
+    {
+      "path": "README.md",
+      "sha256": "bfc15829fc7b2b7881838a672c3824fa2cb689e01494f8308c25cd088a809f72",
+      "relative_local_links": [
+        {
+          "destination": "docs/local-development.md",
+          "exists": true,
+          "line": 9
+        },
+        {
+          "destination": "docs/operations/production-access.md",
+          "exists": true,
+          "line": 10
+        },
+        {
+          "destination": "docs/operations/database-access.md",
+          "exists": true,
+          "line": 11
+        },
+        {
+          "destination": "docs/README.md",
+          "exists": true,
+          "line": 12
+        },
+        {
+          "destination": "docs/engineering.md",
+          "exists": true,
+          "line": 13
+        },
+        {
+          "destination": "AGENTS.md",
+          "exists": true,
+          "line": 14
+        }
+      ]
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "955336ce22576b2dadd21e87b42e037fe77e07a39bd310c6815b84a206a9f96c",
+      "relative_local_links": [
+        {
+          "destination": "docs/engineering.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "README.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "docs/README.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "docs/nfl-game-analysis-checklist.md",
+          "exists": true,
+          "line": 10
+        },
+        {
+          "destination": "docs/api-v2-reference.md",
+          "exists": true,
+          "line": 44
+        },
+        {
+          "destination": "docs/api-v2-endpoint-contracts.md",
+          "exists": true,
+          "line": 44
+        },
+        {
+          "destination": "docs/openapi-v2.json",
+          "exists": true,
+          "line": 44
+        }
+      ]
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "95b92d462c4398f5df00af8a7de60de3c0dfcffcb2eb52e4e89b8e5d48a8c1ff",
+      "relative_local_links": [
+        {
+          "destination": "local-development.md",
+          "exists": true,
+          "line": 7
+        },
+        {
+          "destination": "operations/production-access.md",
+          "exists": true,
+          "line": 8
+        },
+        {
+          "destination": "operations/database-access.md",
+          "exists": true,
+          "line": 9
+        },
+        {
+          "destination": "engineering.md",
+          "exists": true,
+          "line": 10
+        },
+        {
+          "destination": "production-readiness/full9-completed-checkpoint-reconciliation-2026-11-27.md",
+          "exists": true,
+          "line": 14
+        },
+        {
+          "destination": "production-readiness/actual-main-eighth-full-checkpoint-2026-11-27.md",
+          "exists": true,
+          "line": 16
+        },
+        {
+          "destination": "operations/betting-alert-delivery.md",
+          "exists": true,
+          "line": 18
+        },
+        {
+          "destination": "operations/ml-artifact-storage.md",
+          "exists": true,
+          "line": 20
+        },
+        {
+          "destination": "production-readiness/isolated-ci-zero-skip-lane-2026-11-27.md",
+          "exists": true,
+          "line": 21
+        },
+        {
+          "destination": "production-readiness/ci-canonical-test-identity-2026-11-27.md",
+          "exists": true,
+          "line": 22
+        },
+        {
+          "destination": "production-readiness/actual-main-period-instance-native-2026-11-27.md",
+          "exists": true,
+          "line": 23
+        },
+        {
+          "destination": "operations/nfl-boxscore-archives.md",
+          "exists": true,
+          "line": 25
+        },
+        {
+          "destination": "production-readiness/local-training-process-review-2026-11-27.md",
+          "exists": true,
+          "line": 27
+        },
+        {
+          "destination": "production-readiness/json-allocation-budget-review-2026-11-27.md",
+          "exists": true,
+          "line": 28
+        },
+        {
+          "destination": "production-readiness/connections.md#november-27-private-candidate-configuration-review",
+          "exists": true,
+          "line": 30
+        },
+        {
+          "destination": "production-readiness/small-command-release-carrier-current-review-2026-11-27.md",
+          "exists": true,
+          "line": 31
+        },
+        {
+          "destination": "production-readiness/small-adapter-carrier-current-review-2026-11-27.md",
+          "exists": true,
+          "line": 31
+        },
+        {
+          "destination": "production-readiness/production-effective-ml-runtime-2026-11-27.md",
+          "exists": true,
+          "line": 32
+        },
+        {
+          "destination": "production-readiness/mlb-final-output-commit-2026-11-27.md",
+          "exists": true,
+          "line": 33
+        },
+        {
+          "destination": "production-readiness/actual-main-fifth-full-checkpoint-2026-11-27.md",
+          "exists": true,
+          "line": 34
+        },
+        {
+          "destination": "production-readiness/actual-main-fourth-full-checkpoint-2026-11-27.md",
+          "exists": true,
+          "line": 35
+        },
+        {
+          "destination": "production-readiness/actual-main-third-full-checkpoint-2026-11-27.md",
+          "exists": true,
+          "line": 36
+        },
+        {
+          "destination": "production-readiness/actual-main-repaired-full-checkpoint-2026-11-27.md",
+          "exists": true,
+          "line": 37
+        },
+        {
+          "destination": "production-readiness/actual-main-full-checkpoint-2026-11-27.md",
+          "exists": true,
+          "line": 38
+        },
+        {
+          "destination": "production-readiness/current-full-checkpoint-2026-11-27.md",
+          "exists": true,
+          "line": 39
+        },
+        {
+          "destination": "production-readiness/numeric-model-format-implementation-2026-11-26.md",
+          "exists": true,
+          "line": 41
+        },
+        {
+          "destination": "production-readiness/scope-of-work.md",
+          "exists": true,
+          "line": 43
+        },
+        {
+          "destination": "production-readiness/fresh-full-checkpoint-2026-11-26.md",
+          "exists": true,
+          "line": 44
+        },
+        {
+          "destination": "production-readiness/integration-pass-2026-11-25.md",
+          "exists": true,
+          "line": 45
+        },
+        {
+          "destination": "production-readiness/continuation-2026-11-25.md",
+          "exists": true,
+          "line": 46
+        },
+        {
+          "destination": "production-readiness/correction-checkpoint-2026-11-25.md",
+          "exists": true,
+          "line": 47
+        },
+        {
+          "destination": "operations/player-prop-corrections.md",
+          "exists": true,
+          "line": 48
+        },
+        {
+          "destination": "operations/api-token-policy.md",
+          "exists": true,
+          "line": 49
+        },
+        {
+          "destination": "operations/native-device-sessions.md",
+          "exists": true,
+          "line": 50
+        },
+        {
+          "destination": "operations/billing-webhooks.md",
+          "exists": true,
+          "line": 51
+        },
+        {
+          "destination": "operations/account-access.md",
+          "exists": true,
+          "line": 52
+        },
+        {
+          "destination": "operations/web-push.md",
+          "exists": true,
+          "line": 53
+        },
+        {
+          "destination": "production-readiness/cloud-isolated-restore-drill-2026-11-25.md",
+          "exists": true,
+          "line": 54
+        },
+        {
+          "destination": "codebase-reference.md",
+          "exists": true,
+          "line": 55
+        },
+        {
+          "destination": "api/v2/README.md",
+          "exists": true,
+          "line": 56
+        },
+        {
+          "destination": "api-v2-reference.md",
+          "exists": true,
+          "line": 57
+        },
+        {
+          "destination": "api-v2-endpoint-contracts.md",
+          "exists": true,
+          "line": 57
+        },
+        {
+          "destination": "openapi-v2.json",
+          "exists": true,
+          "line": 57
+        },
+        {
+          "destination": "model-lifecycle.md",
+          "exists": true,
+          "line": 58
+        },
+        {
+          "destination": "calculations-reference.md",
+          "exists": true,
+          "line": 58
+        },
+        {
+          "destination": "team-metrics-architecture.md",
+          "exists": true,
+          "line": 58
+        },
+        {
+          "destination": "operations/remote-model-training.md",
+          "exists": true,
+          "line": 59
+        },
+        {
+          "destination": "../SCHEDULER_REFERENCE.md",
+          "exists": true,
+          "line": 60
+        },
+        {
+          "destination": "agents-and-operations.md",
+          "exists": true,
+          "line": 61
+        },
+        {
+          "destination": "operations/multi-sport-research.md",
+          "exists": true,
+          "line": 62
+        },
+        {
+          "destination": "operations/prediction-review.md",
+          "exists": true,
+          "line": 62
+        },
+        {
+          "destination": "multi-sport-research-review-plan.md",
+          "exists": true,
+          "line": 62
+        },
+        {
+          "destination": "operations/nba-research-rollout.md",
+          "exists": true,
+          "line": 63
+        },
+        {
+          "destination": "operations/nba-source-refresh-plan.md",
+          "exists": true,
+          "line": 64
+        },
+        {
+          "destination": "operations/nba-activation-2026-11-20.md",
+          "exists": true,
+          "line": 64
+        },
+        {
+          "destination": "operations/nba-structured-research-adapter.md",
+          "exists": true,
+          "line": 65
+        },
+        {
+          "destination": "operations/nba-injury-observation-implementation.md",
+          "exists": true,
+          "line": 66
+        },
+        {
+          "destination": "operations/nba-structured-injury-feed-audit.md",
+          "exists": true,
+          "line": 67
+        },
+        {
+          "destination": "production-performance.md",
+          "exists": true,
+          "line": 68
+        },
+        {
+          "destination": "nfl-game-analysis-checklist.md",
+          "exists": true,
+          "line": 69
+        },
+        {
+          "destination": "operations/",
+          "exists": true,
+          "line": 70
+        },
+        {
+          "destination": "archive/readiness-2026-11-26/manifest.json",
+          "exists": true,
+          "line": 86
+        },
+        {
+          "destination": "architecture/decision-continuity.md",
+          "exists": true,
+          "line": 86
+        },
+        {
+          "destination": "operations/laravel-cloud-queue-workers.md",
+          "exists": true,
+          "line": 86
+        },
+        {
+          "destination": "odds-snapshots.md",
+          "exists": true,
+          "line": 88
+        },
+        {
+          "destination": "cfb-elo.md",
+          "exists": true,
+          "line": 88
+        },
+        {
+          "destination": "operations/cfb-pregame-pipeline.md",
+          "exists": true,
+          "line": 88
+        },
+        {
+          "destination": "operations/nfl-canonical-operations.md",
+          "exists": true,
+          "line": 88
+        },
+        {
+          "destination": "operations/nfl-game-simulation.md",
+          "exists": true,
+          "line": 88
+        },
+        {
+          "destination": "operations/nba-adapter-release-candidate-2026-11-21.md",
+          "exists": true,
+          "line": 103
+        },
+        {
+          "destination": "operations/nba-adapter-deployment-2026-11-21.md",
+          "exists": true,
+          "line": 105
+        },
+        {
+          "destination": "operations/nba-limited-production-canary-2026-11-21.md",
+          "exists": true,
+          "line": 107
+        },
+        {
+          "destination": "operations/nba-expanded-context-research.md",
+          "exists": true,
+          "line": 109
+        },
+        {
+          "destination": "operations/nba-expanded-context-canary-2026-11-21.md",
+          "exists": true,
+          "line": 111
+        },
+        {
+          "destination": "operations/nba-review-provenance-reuse.md",
+          "exists": true,
+          "line": 113
+        },
+        {
+          "destination": "operations/nba-review-reuse-deployment-2026-11-21.md",
+          "exists": true,
+          "line": 115
+        },
+        {
+          "destination": "operations/nba-review-reuse-canary-2026-11-21.md",
+          "exists": true,
+          "line": 117
+        },
+        {
+          "destination": "operations/nba-context-identity-overnight-2026-11-21.md",
+          "exists": true,
+          "line": 119
+        },
+        {
+          "destination": "operations/nba-overnight-source-bridge-rc-2026-11-21.md",
+          "exists": true,
+          "line": 121
+        },
+        {
+          "destination": "operations/nba-overnight-source-bridge-deployment-2026-11-22.md",
+          "exists": true,
+          "line": 123
+        },
+        {
+          "destination": "architecture/decision-continuity.md",
+          "exists": true,
+          "line": 125
+        },
+        {
+          "destination": "operations/nfl-prediction-authority.md",
+          "exists": true,
+          "line": 129
+        },
+        {
+          "destination": "operations/nba-team-canary-scope.md",
+          "exists": true,
+          "line": 130
+        },
+        {
+          "destination": "cfb-kickoff-operations.md",
+          "exists": true,
+          "line": 134
+        },
+        {
+          "destination": "production-readiness/actual-main-sixth-discovery-seventh-plan-2026-11-27.md",
+          "exists": true,
+          "line": 136
+        },
+        {
+          "destination": "mlb-output-and-period-registration-boundaries.md",
+          "exists": true,
+          "line": 137
+        },
+        {
+          "destination": "production-readiness/actual-main-seventh-full-checkpoint-2026-11-27.md",
+          "exists": true,
+          "line": 139
+        }
+      ]
+    },
+    {
+      "path": "docs/admin-runtime-config-design.md",
+      "sha256": "85a0f8d1ffa203d1a679c4e1ebf18d3b43a4c40afa72f089dae0a8c5b9b586a4",
+      "relative_local_links": [
+        {
+          "destination": "model-lifecycle.md",
+          "exists": true,
+          "line": 1
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Services/Settings/FoundingUsersSettingsService.php",
+          "exists": true,
+          "line": 50
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Models/ApplicationSetting.php",
+          "exists": true,
+          "line": 51
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Services/TournamentForecast/CbbTournamentForecastTuningStore.php",
+          "exists": true,
+          "line": 63
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Actions/CBB/GenerateTournamentForecast.php",
+          "exists": true,
+          "line": 64
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Actions/CBB/GeneratePrediction.php",
+          "exists": true,
+          "line": 78
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Actions/NBA/GeneratePrediction.php",
+          "exists": true,
+          "line": 79
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Console/Commands/CBB/BacktestSpreadsCommand.php",
+          "exists": true,
+          "line": 86
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Console/Commands/NBA/BacktestSpreadsCommand.php",
+          "exists": true,
+          "line": 87
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/database/migrations/2026_03_22_170000_add_prediction_versioning_and_ml_prep_tables.php",
+          "exists": true,
+          "line": 94
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Services/Predictions/PredictionFeatureSnapshotRecorder.php",
+          "exists": true,
+          "line": 95
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Services/Predictions/PredictionEvaluationRecorder.php",
+          "exists": true,
+          "line": 96
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Console/Commands/MLB/BackfillHistoricalPredictionsCommand.php",
+          "exists": true,
+          "line": 109
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Console/Commands/MLB/ExportTrainingDataCommand.php",
+          "exists": true,
+          "line": 110
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Console/Commands/MLB/ReportCalibrationCommand.php",
+          "exists": true,
+          "line": 111
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Services/MLB/HistoricalPredictionContextService.php",
+          "exists": true,
+          "line": 112
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Services/MLB/SituationalPredictionContextService.php",
+          "exists": true,
+          "line": 113
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Actions/MLB/GeneratePrediction.php",
+          "exists": true,
+          "line": 114
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Models/Sports/FuturesOddsSnapshot.php",
+          "exists": true,
+          "line": 129
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Models/NFL/TeamMetricSnapshot.php",
+          "exists": true,
+          "line": 130
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Services/NFL/TeamMetricSnapshotService.php",
+          "exists": true,
+          "line": 131
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Services/NFL/TeamFuturesProjectionService.php",
+          "exists": true,
+          "line": 132
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Services/NFL/TeamFuturesBacktestService.php",
+          "exists": true,
+          "line": 133
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Services/NFL/PlayerFuturesBacktestService.php",
+          "exists": true,
+          "line": 134
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/routes/web/admin.php",
+          "exists": true,
+          "line": 146
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/resources/js/layouts/settings/Layout.vue",
+          "exists": true,
+          "line": 147
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Http/Controllers/Admin/HealthcheckController.php",
+          "exists": true,
+          "line": 148
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Http/Controllers/Admin/TierController.php",
+          "exists": true,
+          "line": 149
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Actions/Sports/AbstractPredictionGenerator.php",
+          "exists": true,
+          "line": 170
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Actions/Sports/AbstractCollegeBasketballPredictionGenerator.php",
+          "exists": true,
+          "line": 171
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Actions/NBA/GeneratePrediction.php",
+          "exists": true,
+          "line": 172
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Actions/MLB/GeneratePrediction.php",
+          "exists": true,
+          "line": 173
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Actions/CBB/GenerateTournamentForecast.php",
+          "exists": true,
+          "line": 393
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Actions/Sports/AbstractPredictionGenerator.php",
+          "exists": true,
+          "line": 403
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Actions/Sports/AbstractCollegeBasketballPredictionGenerator.php",
+          "exists": true,
+          "line": 406
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Actions/NBA/GeneratePrediction.php",
+          "exists": true,
+          "line": 409
+        },
+        {
+          "destination": "/Users/bey/Herd/github/picksports/app/Actions/MLB/GeneratePrediction.php",
+          "exists": true,
+          "line": 412
+        }
+      ]
+    },
+    {
+      "path": "docs/agents-and-operations.md",
+      "sha256": "5b3fdd2c6ada638ac80065298a3a52103322f59c9876ef00bf136f360c4b9389",
+      "relative_local_links": [
+        {
+          "destination": "../AGENTS.md",
+          "exists": true,
+          "line": 23
+        },
+        {
+          "destination": "operations/production-access.md",
+          "exists": true,
+          "line": 26
+        },
+        {
+          "destination": "operations/database-access.md",
+          "exists": true,
+          "line": 27
+        }
+      ]
+    },
+    {
+      "path": "docs/api-layer-sport-domain-review.md",
+      "sha256": "35d4fb022edde7228360da6af2e5680409e55746f51f2767b2114a3cfb101f92",
+      "relative_local_links": [
+        {
+          "destination": "api-v2-reference.md",
+          "exists": true,
+          "line": 1
+        },
+        {
+          "destination": "codebase-reference.md",
+          "exists": true,
+          "line": 1
+        },
+        {
+          "destination": "api-v2-reference.md",
+          "exists": true,
+          "line": 105
+        }
+      ]
+    },
+    {
+      "path": "docs/api-v2-endpoint-contracts.md",
+      "sha256": "8f92688b43b666db4cbd0b04108a7cdd33e8b23245ad60a65365d1d7098f67a5",
+      "relative_local_links": [
+        {
+          "destination": "api-v2-reference.md",
+          "exists": true,
+          "line": 5
+        },
+        {
+          "destination": "openapi-v2.json",
+          "exists": true,
+          "line": 5
+        },
+        {
+          "destination": "production-readiness/api-idempotency-2026-11-25.md",
+          "exists": true,
+          "line": 64
+        }
+      ]
+    },
+    {
+      "path": "docs/api-v2-modernization-plan.md",
+      "sha256": "924a5db095821f9759619d7874079ba45f87d777ea74c1c45b58d5dbadac78ee",
+      "relative_local_links": [
+        {
+          "destination": "api-v2-reference.md",
+          "exists": true,
+          "line": 1
+        },
+        {
+          "destination": "api/v2/README.md",
+          "exists": true,
+          "line": 1
+        },
+        {
+          "destination": "api-v2-reference.md",
+          "exists": true,
+          "line": 10
+        }
+      ]
+    },
+    {
+      "path": "docs/api-v2-reference.md",
+      "sha256": "7585d740351dc529b9fb835ed0d458da15cbdb50a1e346bc78a03d2f5155e37e",
+      "relative_local_links": [
+        {
+          "destination": "api/v2/README.md",
+          "exists": true,
+          "line": 10
+        },
+        {
+          "destination": "openapi-v2.json",
+          "exists": true,
+          "line": 12
+        },
+        {
+          "destination": "api-v2-endpoint-contracts.md",
+          "exists": true,
+          "line": 12
+        },
+        {
+          "destination": "operations/api-token-policy.md",
+          "exists": true,
+          "line": 92
+        },
+        {
+          "destination": "api-v2-endpoint-contracts.md",
+          "exists": true,
+          "line": 131
+        },
+        {
+          "destination": "production-readiness/injury-observation-provenance-plan-2026-11-26.md",
+          "exists": true,
+          "line": 315
+        }
+      ]
+    },
+    {
+      "path": "docs/billing-durable-recovery.md",
+      "sha256": "5d79e033cc612df7d8f1003844d2496e2598779eeda61c0b85547bb5eaa298e7",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/calculations-reference.md",
+      "sha256": "78b55ee80c404a914f8b6a5f6c02eecc119a4a5a3b57ff6ac810b63815eac5ed",
+      "relative_local_links": [
+        {
+          "destination": "operations/nfl-prediction-formulas.md",
+          "exists": true,
+          "line": 402
+        }
+      ]
+    },
+    {
+      "path": "docs/cfb-decision-policy.md",
+      "sha256": "1cd689c603a525d79849051d7e54b39c4e700678f4847a085d478fb67dc34e6d",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/cfb-elo.md",
+      "sha256": "e8b244ba9f0d89b452000abd975e30353a04bba3d6671586c082e86f20de61f3",
+      "relative_local_links": [
+        {
+          "destination": "model-lifecycle.md",
+          "exists": true,
+          "line": 27
+        },
+        {
+          "destination": "cfb-decision-policy.md",
+          "exists": true,
+          "line": 27
+        },
+        {
+          "destination": "cfb-football-signals.md",
+          "exists": true,
+          "line": 27
+        },
+        {
+          "destination": "operations/production-access.md",
+          "exists": true,
+          "line": 27
+        }
+      ]
+    },
+    {
+      "path": "docs/cfb-football-signals.md",
+      "sha256": "656e831142995e3b5d5082694a01cc26b33dc9505c2d098f4ebace9f51f7f889",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/cfb-kickoff-operations.md",
+      "sha256": "9f0db8019d0f86a4def3699b73df10650ae0abf76ddb24222969ff982d160dcf",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/cfb-signal-grading.md",
+      "sha256": "ca55505371b376eb85b0f9cbaa6e15152ebc7556e0a28685668b3b903bb2f27f",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/codebase-reference.md",
+      "sha256": "03e33c3df66df29673be2218315afa3096d76936b066a2a5383bb8d914b7e76b",
+      "relative_local_links": [
+        {
+          "destination": "../routes/api-v2.php",
+          "exists": true,
+          "line": 35
+        },
+        {
+          "destination": "production-readiness/legacy-grade-atomicity-2026-11-25.md",
+          "exists": true,
+          "line": 77
+        },
+        {
+          "destination": "production-readiness/legacy-forecast-correction-recovery-2026-11-25.md",
+          "exists": true,
+          "line": 77
+        },
+        {
+          "destination": "api/v2/deprecation-policy.md",
+          "exists": true,
+          "line": 245
+        },
+        {
+          "destination": "api-v2-reference.md",
+          "exists": true,
+          "line": 248
+        },
+        {
+          "destination": "openapi-v2.json",
+          "exists": true,
+          "line": 250
+        },
+        {
+          "destination": "../routes/api.php",
+          "exists": true,
+          "line": 253
+        },
+        {
+          "destination": "../routes/api-v2.php",
+          "exists": true,
+          "line": 254
+        },
+        {
+          "destination": "../app/Services/Api/V2/SportPredictionQuery.php",
+          "exists": true,
+          "line": 331
+        },
+        {
+          "destination": "../app/Services/Api/V2/SportTeamTrendQuery.php",
+          "exists": true,
+          "line": 338
+        },
+        {
+          "destination": "../app/Services/Api/V2/SportTeamMetricQuery.php",
+          "exists": true,
+          "line": 344
+        },
+        {
+          "destination": "../app/Http/Resources/MLB/GameResource.php",
+          "exists": true,
+          "line": 355
+        },
+        {
+          "destination": "../app/Http/Resources/NFL/GameResource.php",
+          "exists": true,
+          "line": 356
+        },
+        {
+          "destination": "../app/Http/Resources/MLB/PredictionResource.php",
+          "exists": true,
+          "line": 357
+        },
+        {
+          "destination": "../app/Http/Resources/NFL/PredictionResource.php",
+          "exists": true,
+          "line": 358
+        },
+        {
+          "destination": "../app/Http/Resources/Sports/AbstractPredictionResource.php",
+          "exists": true,
+          "line": 359
+        },
+        {
+          "destination": "../routes/api-v2.php",
+          "exists": true,
+          "line": 386
+        },
+        {
+          "destination": "../app/Http/Controllers/Api/V2/SportPredictionController.php",
+          "exists": true,
+          "line": 387
+        },
+        {
+          "destination": "../app/Services/Api/V2/SportPredictionReader.php",
+          "exists": true,
+          "line": 389
+        },
+        {
+          "destination": "../resources/js/composables/useApiV2Client.ts",
+          "exists": true,
+          "line": 399
+        },
+        {
+          "destination": "../resources/js/composables/useApiClient.ts",
+          "exists": true,
+          "line": 401
+        },
+        {
+          "destination": "../resources/js/composables/useDetailedGameData.ts",
+          "exists": true,
+          "line": 404
+        },
+        {
+          "destination": "../resources/js/composables/useMlbGamePage.ts",
+          "exists": true,
+          "line": 414
+        },
+        {
+          "destination": "../resources/js/composables/useNflGamePage.ts",
+          "exists": true,
+          "line": 417
+        },
+        {
+          "destination": "../resources/js/composables/useCfbDetailedGamePage.ts",
+          "exists": true,
+          "line": 420
+        },
+        {
+          "destination": "../resources/js/components/SportPredictions.vue",
+          "exists": true,
+          "line": 424
+        },
+        {
+          "destination": "../resources/js/config/sport-team-metrics-configs.ts",
+          "exists": true,
+          "line": 431
+        },
+        {
+          "destination": "../app/Support/SportsViewCache.php",
+          "exists": true,
+          "line": 470
+        },
+        {
+          "destination": "../resources/js/composables/useDetailedGameData.ts",
+          "exists": true,
+          "line": 509
+        },
+        {
+          "destination": "../resources/js/composables/useSportDetailedPageProps.ts",
+          "exists": true,
+          "line": 512
+        },
+        {
+          "destination": "../resources/js/composables/useSportGameLayout.ts",
+          "exists": true,
+          "line": 515
+        },
+        {
+          "destination": "../resources/js/components/game-page/SportDetailedGamePage.vue",
+          "exists": true,
+          "line": 518
+        },
+        {
+          "destination": "../resources/js/composables/useMlbDetailedGamePage.ts",
+          "exists": true,
+          "line": 522
+        },
+        {
+          "destination": "../resources/js/composables/useNflDetailedGamePage.ts",
+          "exists": true,
+          "line": 523
+        },
+        {
+          "destination": "../resources/js/composables/useBasketballDetailedGamePage.ts",
+          "exists": true,
+          "line": 524
+        },
+        {
+          "destination": "../resources/js/composables/useCfbDetailedGamePage.ts",
+          "exists": true,
+          "line": 525
+        },
+        {
+          "destination": "../app/Models/MLB/Team.php",
+          "exists": true,
+          "line": 532
+        },
+        {
+          "destination": "../app/Models/MLB/Game.php",
+          "exists": true,
+          "line": 533
+        },
+        {
+          "destination": "../app/Models/MLB/Prediction.php",
+          "exists": true,
+          "line": 534
+        },
+        {
+          "destination": "../app/Models/MLB/TeamMetric.php",
+          "exists": true,
+          "line": 535
+        },
+        {
+          "destination": "../app/Models/MLB/EloRating.php",
+          "exists": true,
+          "line": 536
+        },
+        {
+          "destination": "../app/Models/MLB/PitcherEloRating.php",
+          "exists": true,
+          "line": 537
+        },
+        {
+          "destination": "../app/Models/MLB/Player.php",
+          "exists": true,
+          "line": 538
+        },
+        {
+          "destination": "../app/Models/MLB/PlayerStat.php",
+          "exists": true,
+          "line": 539
+        },
+        {
+          "destination": "../app/Models/NFL/Team.php",
+          "exists": true,
+          "line": 553
+        },
+        {
+          "destination": "../app/Models/NFL/Game.php",
+          "exists": true,
+          "line": 554
+        },
+        {
+          "destination": "../app/Models/NFL/Prediction.php",
+          "exists": true,
+          "line": 555
+        },
+        {
+          "destination": "../app/Models/NFL/TeamMetric.php",
+          "exists": true,
+          "line": 556
+        },
+        {
+          "destination": "../app/Models/NFL/Player.php",
+          "exists": true,
+          "line": 557
+        },
+        {
+          "destination": "../app/Models/NFL/PlayerStat.php",
+          "exists": true,
+          "line": 558
+        },
+        {
+          "destination": "../app/Models/CFB/Team.php",
+          "exists": true,
+          "line": 569
+        },
+        {
+          "destination": "../app/Models/CFB/TeamSeasonAffiliation.php",
+          "exists": true,
+          "line": 570
+        },
+        {
+          "destination": "../app/Models/CFB/Game.php",
+          "exists": true,
+          "line": 571
+        },
+        {
+          "destination": "../app/Models/CFB/Prediction.php",
+          "exists": true,
+          "line": 572
+        },
+        {
+          "destination": "../app/Models/CFB/TeamMetric.php",
+          "exists": true,
+          "line": 573
+        },
+        {
+          "destination": "../app/Models/CFB/FpiRating.php",
+          "exists": true,
+          "line": 574
+        },
+        {
+          "destination": "../app/Models/NBA/Team.php",
+          "exists": true,
+          "line": 585
+        },
+        {
+          "destination": "../app/Models/NBA/Game.php",
+          "exists": true,
+          "line": 586
+        },
+        {
+          "destination": "../app/Models/NBA/Prediction.php",
+          "exists": true,
+          "line": 587
+        },
+        {
+          "destination": "../app/Models/NBA/TeamMetric.php",
+          "exists": true,
+          "line": 588
+        },
+        {
+          "destination": "../app/Models/WNBA/Team.php",
+          "exists": true,
+          "line": 589
+        },
+        {
+          "destination": "../app/Models/WNBA/Game.php",
+          "exists": true,
+          "line": 590
+        },
+        {
+          "destination": "../app/Models/CBB/Team.php",
+          "exists": true,
+          "line": 601
+        },
+        {
+          "destination": "../app/Models/CBB/Game.php",
+          "exists": true,
+          "line": 602
+        },
+        {
+          "destination": "../app/Models/CBB/Prediction.php",
+          "exists": true,
+          "line": 603
+        },
+        {
+          "destination": "../app/Models/CBB/TeamMetric.php",
+          "exists": true,
+          "line": 604
+        },
+        {
+          "destination": "../app/Models/WCBB/Team.php",
+          "exists": true,
+          "line": 605
+        },
+        {
+          "destination": "../app/Models/WCBB/Game.php",
+          "exists": true,
+          "line": 606
+        },
+        {
+          "destination": "../app/Actions/Trends/AbstractCalculateTeamTrends.php",
+          "exists": true,
+          "line": 642
+        },
+        {
+          "destination": "../app/Actions/ESPN/MLB/SyncGames.php",
+          "exists": true,
+          "line": 742
+        },
+        {
+          "destination": "../app/Actions/ESPN/MLB/SyncGameDetails.php",
+          "exists": true,
+          "line": 743
+        },
+        {
+          "destination": "../config/mlb.php",
+          "exists": true,
+          "line": 866
+        },
+        {
+          "destination": "../config/nfl.php",
+          "exists": true,
+          "line": 867
+        },
+        {
+          "destination": "../config/cfb.php",
+          "exists": true,
+          "line": 868
+        },
+        {
+          "destination": "../config/nba.php",
+          "exists": true,
+          "line": 869
+        },
+        {
+          "destination": "../config/wnba.php",
+          "exists": true,
+          "line": 870
+        },
+        {
+          "destination": "../config/cbb.php",
+          "exists": true,
+          "line": 871
+        },
+        {
+          "destination": "../config/wcbb.php",
+          "exists": true,
+          "line": 872
+        },
+        {
+          "destination": "../routes/api-v2.php",
+          "exists": true,
+          "line": 954
+        },
+        {
+          "destination": "../resources/js/composables/useApiV2Client.ts",
+          "exists": true,
+          "line": 955
+        },
+        {
+          "destination": "../app/Services/Api/V2/SportGameQuery.php",
+          "exists": true,
+          "line": 956
+        },
+        {
+          "destination": "../app/Services/Api/V2/SportPredictionQuery.php",
+          "exists": true,
+          "line": 957
+        },
+        {
+          "destination": "../app/Services/Api/V2/SportTeamTrendQuery.php",
+          "exists": true,
+          "line": 958
+        },
+        {
+          "destination": "../app/Services/Api/V2/SportTeamMetricQuery.php",
+          "exists": true,
+          "line": 959
+        },
+        {
+          "destination": "../resources/js/composables/useDetailedGameData.ts",
+          "exists": true,
+          "line": 960
+        },
+        {
+          "destination": "../resources/js/components/game-page/SportDetailedGamePage.vue",
+          "exists": true,
+          "line": 961
+        },
+        {
+          "destination": "../app/Models/MLB/Game.php",
+          "exists": true,
+          "line": 965
+        },
+        {
+          "destination": "../app/Models/MLB/Team.php",
+          "exists": true,
+          "line": 966
+        },
+        {
+          "destination": "../app/Actions/MLB/GeneratePrediction.php",
+          "exists": true,
+          "line": 967
+        },
+        {
+          "destination": "../app/Actions/MLB/CalculateTeamMetrics.php",
+          "exists": true,
+          "line": 968
+        },
+        {
+          "destination": "../app/Models/NFL/Game.php",
+          "exists": true,
+          "line": 971
+        },
+        {
+          "destination": "../app/Models/NFL/Team.php",
+          "exists": true,
+          "line": 972
+        },
+        {
+          "destination": "../app/Actions/NFL/GeneratePredictionFromHistoricalElo.php",
+          "exists": true,
+          "line": 973
+        },
+        {
+          "destination": "../app/Actions/NFL/CalculateTeamMetrics.php",
+          "exists": true,
+          "line": 974
+        },
+        {
+          "destination": "../app/Models/CFB/Game.php",
+          "exists": true,
+          "line": 977
+        },
+        {
+          "destination": "../app/Models/CFB/Team.php",
+          "exists": true,
+          "line": 978
+        },
+        {
+          "destination": "../app/Models/CFB/TeamSeasonAffiliation.php",
+          "exists": true,
+          "line": 979
+        },
+        {
+          "destination": "../app/Models/NBA/Team.php",
+          "exists": true,
+          "line": 982
+        },
+        {
+          "destination": "../app/Models/WNBA/Team.php",
+          "exists": true,
+          "line": 983
+        },
+        {
+          "destination": "../app/Models/CBB/Team.php",
+          "exists": true,
+          "line": 986
+        },
+        {
+          "destination": "../app/Models/WCBB/Team.php",
+          "exists": true,
+          "line": 987
+        }
+      ]
+    },
+    {
+      "path": "docs/engineering.md",
+      "sha256": "8560a0241c6f3e5a5f63c6aa6ce210280b92c8aed9ca5cbed1451cee17f94e18",
+      "relative_local_links": [
+        {
+          "destination": "../AGENTS.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "README.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "codebase-reference.md",
+          "exists": true,
+          "line": 15
+        },
+        {
+          "destination": "model-lifecycle.md",
+          "exists": true,
+          "line": 15
+        },
+        {
+          "destination": "api-v2-reference.md",
+          "exists": true,
+          "line": 15
+        },
+        {
+          "destination": "agents-and-operations.md",
+          "exists": true,
+          "line": 61
+        }
+      ]
+    },
+    {
+      "path": "docs/gtm-event-map.md",
+      "sha256": "cce0ace910e062980445e77b14d7f7e8f5cb0c6595c625e5a4b75869f9aca8bd",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/local-development.md",
+      "sha256": "1a72deb74da8ab501c3cd53b59f864f4115b33a9c44718deaff7033f7e6ea8d9",
+      "relative_local_links": [
+        {
+          "destination": "operations/database-access.md",
+          "exists": true,
+          "line": 20
+        }
+      ]
+    },
+    {
+      "path": "docs/mlb-correlation-research-and-data-enrichment-plan.md",
+      "sha256": "1d0f0037cfd4e099662dc2e116cc386b15f8ac2b98a91dfa37708cf307af1937",
+      "relative_local_links": [
+        {
+          "destination": "model-lifecycle.md",
+          "exists": true,
+          "line": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/mlb-output-and-period-registration-boundaries.md",
+      "sha256": "ae9a8b7447b30afbb27f820a9f702274fb14c6c5aa8eb1299f92a3d61fd6f7c4",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/mlb-signal-driver-system-plan.md",
+      "sha256": "8a736765537098f9e983a829be64ba52272279e4c7abbc169b3c401aac0f7feb",
+      "relative_local_links": [
+        {
+          "destination": "codebase-reference.md",
+          "exists": true,
+          "line": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/mlb_prediction_review_and_tuning_work_order.md",
+      "sha256": "7922c2de44be73b8d0788f146b420b35e435b7f85d7b51b32dc99f5b2354cb0b",
+      "relative_local_links": [
+        {
+          "destination": "calculations-reference.md",
+          "exists": true,
+          "line": 1
+        },
+        {
+          "destination": "model-lifecycle.md",
+          "exists": true,
+          "line": 1
+        },
+        {
+          "destination": "codebase-reference.md",
+          "exists": true,
+          "line": 1
+        },
+        {
+          "destination": "mlb-signal-driver-system-plan.md",
+          "exists": true,
+          "line": 13
+        }
+      ]
+    },
+    {
+      "path": "docs/model-lifecycle.md",
+      "sha256": "3263a3e21c5b16c33652aadd981aa09bbbdfc2c83e35545c3cbbca86fec730c6",
+      "relative_local_links": [
+        {
+          "destination": "operations/remote-model-training.md",
+          "exists": true,
+          "line": 162
+        },
+        {
+          "destination": "operations/nfl-canonical-operations.md",
+          "exists": true,
+          "line": 297
+        },
+        {
+          "destination": "production-readiness/calculation-recovery-2026-11-25.md",
+          "exists": true,
+          "line": 419
+        },
+        {
+          "destination": "production-readiness/publication-effects-2026-11-25.md",
+          "exists": true,
+          "line": 431
+        }
+      ]
+    },
+    {
+      "path": "docs/multi-sport-research-review-plan.md",
+      "sha256": "9349c68332ce0c04d5f76c80d546886d2c04e25d5c70d5a99cb577ea683a9ef5",
+      "relative_local_links": [
+        {
+          "destination": "operations/multi-sport-research.md",
+          "exists": true,
+          "line": 46
+        },
+        {
+          "destination": "operations/prediction-review.md",
+          "exists": true,
+          "line": 46
+        },
+        {
+          "destination": "../app/Services/Sports/SportsPipelineRegistry.php",
+          "exists": true,
+          "line": 77
+        },
+        {
+          "destination": "../app/Services/Predictions/PredictionLifecycleOrchestrator.php",
+          "exists": true,
+          "line": 79
+        },
+        {
+          "destination": "../app/Services/Predictions/PredictionPublisher.php",
+          "exists": true,
+          "line": 79
+        },
+        {
+          "destination": "../app/Services/Api/V2/SportPredictionReader.php",
+          "exists": true,
+          "line": 80
+        },
+        {
+          "destination": "../app/Services/Predictions/PredictionDeliverySource.php",
+          "exists": true,
+          "line": 80
+        },
+        {
+          "destination": "../app/Services/Predictions/BettingForecastSource.php",
+          "exists": true,
+          "line": 80
+        },
+        {
+          "destination": "../app/Services/NFL/Research/OfficialSourceIngestor.php",
+          "exists": true,
+          "line": 85
+        },
+        {
+          "destination": "../config/nfl_research.php",
+          "exists": true,
+          "line": 85
+        },
+        {
+          "destination": "../app/Models/SportsGameContextReport.php",
+          "exists": true,
+          "line": 86
+        },
+        {
+          "destination": "../app/Services/NFL/Research/ResearchPipeline.php",
+          "exists": true,
+          "line": 87
+        },
+        {
+          "destination": "../app/Services/NFL/NflWebContextResearchService.php",
+          "exists": true,
+          "line": 89
+        },
+        {
+          "destination": "../app/Services/NFL/Research/ResearchRefreshPolicy.php",
+          "exists": true,
+          "line": 90
+        },
+        {
+          "destination": "../app/Services/NFL/Research/ResearchSpendGuard.php",
+          "exists": true,
+          "line": 91
+        },
+        {
+          "destination": "../app/Console/Commands/NFL/ResearchPipelineCommand.php",
+          "exists": true,
+          "line": 92
+        },
+        {
+          "destination": "../app/Console/Commands/Sports/AnalyzeDailyPredictionsWithAiCommand.php",
+          "exists": true,
+          "line": 96
+        },
+        {
+          "destination": "../app/Services/Predictions/SportsAiPredictionPayloadBuilder.php",
+          "exists": true,
+          "line": 99
+        },
+        {
+          "destination": "../app/Services/AI/SportsAiContentService.php",
+          "exists": true,
+          "line": 100
+        },
+        {
+          "destination": "../app/Services/Predictions/SportsAiPublishingDecisionPolicy.php",
+          "exists": true,
+          "line": 102
+        },
+        {
+          "destination": "../app/Models/SportsAiPredictionAnalysis.php",
+          "exists": true,
+          "line": 103
+        },
+        {
+          "destination": "../routes/console.php",
+          "exists": true,
+          "line": 107
+        },
+        {
+          "destination": "../routes/api-v2.php",
+          "exists": true,
+          "line": 124
+        },
+        {
+          "destination": "../app/Http/Controllers/Api/V2/NflResearchController.php",
+          "exists": true,
+          "line": 124
+        },
+        {
+          "destination": "../app/Http/Controllers/Api/V2/Admin/NflResearchRetryController.php",
+          "exists": true,
+          "line": 125
+        },
+        {
+          "destination": "../app/Jobs/NFL/RetryGameResearch.php",
+          "exists": true,
+          "line": 125
+        },
+        {
+          "destination": "../app/Services/Predictions/PredictionResourcePreparer.php",
+          "exists": true,
+          "line": 126
+        },
+        {
+          "destination": "../app/Services/Api/V2/CanonicalPredictionPresentationService.php",
+          "exists": true,
+          "line": 127
+        },
+        {
+          "destination": "../app/Http/Resources/Api/V2/CanonicalSportPredictionResource.php",
+          "exists": true,
+          "line": 127
+        },
+        {
+          "destination": "../app/Services/NFL/NflPredictionBoardContext.php",
+          "exists": true,
+          "line": 128
+        },
+        {
+          "destination": "../app/Services/Api/V2/SportPredictionPresentationService.php",
+          "exists": true,
+          "line": 128
+        },
+        {
+          "destination": "../resources/js/components/game-page/NflResearchBrief.vue",
+          "exists": true,
+          "line": 129
+        },
+        {
+          "destination": "../resources/js/pages/NFL/Game.vue",
+          "exists": true,
+          "line": 129
+        },
+        {
+          "destination": "../resources/js/lib/predictionBoardPresentation.ts",
+          "exists": true,
+          "line": 130
+        },
+        {
+          "destination": "../resources/js/composables/usePredictionCardRecommendation.ts",
+          "exists": true,
+          "line": 130
+        },
+        {
+          "destination": "../app/Services/Predictions/PredictionNarrativeService.php",
+          "exists": true,
+          "line": 131
+        },
+        {
+          "destination": "../app/Jobs/Predictions/GeneratePredictionNarrative.php",
+          "exists": true,
+          "line": 131
+        },
+        {
+          "destination": "operations/nba-research-rollout.md",
+          "exists": true,
+          "line": 356
+        },
+        {
+          "destination": "operations/nba-rollout-preflight-2026-11-20.json",
+          "exists": true,
+          "line": 356
+        }
+      ]
+    },
+    {
+      "path": "docs/nfl-game-analysis-checklist.md",
+      "sha256": "9f0b28a6c51fe734cc1037a2b4420013184247dabd442728e86fcdbe14bfe7a4",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/nfl-ml-digitalocean.md",
+      "sha256": "f702358ca9b47763acc716b45aba654be81d89d20a3459cb171258ceaacaf62d",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/odds-snapshots.md",
+      "sha256": "6fbf52614f2d3762290da609428f67f0f388e8198d7635bd5b2130198de177e0",
+      "relative_local_links": [
+        {
+          "destination": "operations/production-access.md",
+          "exists": true,
+          "line": 25
+        },
+        {
+          "destination": "operations/database-access.md",
+          "exists": true,
+          "line": 25
+        }
+      ]
+    },
+    {
+      "path": "docs/production-performance.md",
+      "sha256": "7cd9e9611f09fbb08f3177e836f344a364d5f23ce5bced5ade1229b0e20a5993",
+      "relative_local_links": [
+        {
+          "destination": "operations/production-access.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "operations/nba-research-rollout.md",
+          "exists": true,
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "docs/team-metrics-architecture.md",
+      "sha256": "f8e2500b1adab778b0bd5d4406f77f4dda50d3a7985e8049c6e1c847719381c8",
+      "relative_local_links": [
+        {
+          "destination": "calculations-reference.md#mlb-team-metrics",
+          "exists": true,
+          "line": 152
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/account-access.md",
+      "sha256": "af34a6b2da3f6b7b37acbcdd1a62b41cbb35fc21ecf6afbb102b25f3db655ea9",
+      "relative_local_links": [
+        {
+          "destination": "production-access.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "database-access.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "../production-readiness/account-authorization-review-2026-11-25.md",
+          "exists": true,
+          "line": 37
+        },
+        {
+          "destination": "../production-readiness/account-ui-review-2026-11-25.md",
+          "exists": true,
+          "line": 37
+        },
+        {
+          "destination": "../production-readiness/oauth-persistence-private-adoption-2026-11-27.json",
+          "exists": true,
+          "line": 63
+        },
+        {
+          "destination": "../production-readiness/passkey-schema-private-adoption-2026-11-27.json",
+          "exists": true,
+          "line": 72
+        },
+        {
+          "destination": "../production-readiness/oauth-subject-review-2026-11-27.json",
+          "exists": true,
+          "line": 75
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/api-idempotent-writes.md",
+      "sha256": "4baf6ebd329f98dd7cbd9418c13651da18ba1dfcc1c4d6fc0e5ef108a32e0866",
+      "relative_local_links": [
+        {
+          "destination": "../production-readiness/idempotency-receipt-persistence-private-adoption-2026-11-27.json",
+          "exists": true,
+          "line": 7
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/api-token-policy.md",
+      "sha256": "5a8d2611589207d6c84f59c1bf237b528fc6548db20c53b5def7d6d6caa08053",
+      "relative_local_links": [
+        {
+          "destination": "../production-readiness/api-token-policy-2026-11-26.md",
+          "exists": true,
+          "line": 19
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/basketball-neutral-policy.md",
+      "sha256": "246039af8b50d12efd47bec08d83aa9086e56724b2fbba3529f60450a0ac58c4",
+      "relative_local_links": [
+        {
+          "destination": "../production-readiness/basketball-neutral-consumer-review-2026-11-25.md",
+          "exists": true,
+          "line": 13
+        },
+        {
+          "destination": "../production-readiness/basketball-neutral-producer-review-2026-11-25.md",
+          "exists": true,
+          "line": 13
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/betting-alert-delivery.md",
+      "sha256": "79e5205d14dc85eb8bf16a2f6b58aba49666e58cf0f30203cfc134f3e5540309",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/billing-entitlements.md",
+      "sha256": "20d127cec57f831da2d5d2a58a6c5d59db764cf83ebcc4c20f9612485b10dfb0",
+      "relative_local_links": [
+        {
+          "destination": "../production-readiness/current19-engine-checkpoint-2026-11-26.md",
+          "exists": true,
+          "line": 17
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/billing-webhooks.md",
+      "sha256": "c4d1c62c310d88ecf450c8b8c4bbc0bc6ffd9c15b4a61a3662923e38e38ec6a9",
+      "relative_local_links": [
+        {
+          "destination": "../production-readiness/billing-recovery-design-2026-11-25.md",
+          "exists": true,
+          "line": 11
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/cbb-play-epa-repair.md",
+      "sha256": "89f2cea1cf07a1a7f33fed046603e217cf8f70245dea3876a8df6697b510deda",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/cbb-tournament-structure.md",
+      "sha256": "791acdbcc36260440038082f9ba67799b16315702dfe76f4c6481de703a62849",
+      "relative_local_links": [
+        {
+          "destination": "../production-readiness/cbb-tournament-persistence-private-adoption-2026-11-27.json",
+          "exists": true,
+          "line": 7
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/cfb-historical-team-totals.md",
+      "sha256": "25d4e593d6e9dbcbcaff8e0843b84dc745db9c9935852cdc6e34e00f42d9759c",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/cfb-live-betting.md",
+      "sha256": "969da8981a1bbcf816dc344177c98f1b4f60d80679377c97f1751e2c5d501406",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/cfb-live-prediction-board.md",
+      "sha256": "598d21cb7b8e959faeb2a408564a770ac6e17e039fe437929d86dbb426d4952e",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/cfb-player-props.md",
+      "sha256": "3a6b95d6efb5f86e1f9db4067184ee8d08aa8126350aafb3ce1f45b5f015b57f",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/cfb-postgame-closing-evidence.md",
+      "sha256": "92dca8df0da31203e136f516cc518ebb400ff9afdd56160838d185424d81a51d",
+      "relative_local_links": [
+        {
+          "destination": "../production-readiness/cfb-postgame-closing-evidence-review-2026-11-26.md",
+          "exists": true,
+          "line": 15
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/cfb-prediction-implementation-plan.md",
+      "sha256": "472ea5db4e64db7cddd881771a4e830157cc88d407397b8dd72805b05554bc1b",
+      "relative_local_links": [
+        {
+          "destination": "cfb-pregame-pipeline.md",
+          "exists": true,
+          "line": 1
+        },
+        {
+          "destination": "../model-lifecycle.md",
+          "exists": true,
+          "line": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/cfb-pregame-pipeline.md",
+      "sha256": "e6ae256152baf791910df448a2a65289d7791809489687a8f5faaf9bb590e18d",
+      "relative_local_links": [
+        {
+          "destination": "production-access.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "../production-readiness/cfb-export-publication-review-2026-11-25.md",
+          "exists": true,
+          "line": 74
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/cfb-scoring-implementation.md",
+      "sha256": "dc80de1896fd278511e557b82aeceb4eda3e08127955477c043c76a09be39d0e",
+      "relative_local_links": [
+        {
+          "destination": "cfb-pregame-pipeline.md",
+          "exists": true,
+          "line": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/cfb-signal-training-recovery.md",
+      "sha256": "699fdd188df2a78a6d9f641ead85658f927d229274535f7908fca3ac051b7fd6",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/database-access.md",
+      "sha256": "80ae48a600b7ed061f9888b09ca1a309dc9e64382179a5667a97bcaa418f81bb",
+      "relative_local_links": [
+        {
+          "destination": "../../config/database.php",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "../../.env.example",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "../../phpunit.xml",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "../production-readiness/connections.md",
+          "exists": true,
+          "line": 5
+        },
+        {
+          "destination": "../production-readiness/database-release-prerequisite-assessment-2026-11-27.md",
+          "exists": true,
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/laravel-cloud-queue-workers.md",
+      "sha256": "b998f778544bd6ed897a4bea580df6f9fc0b034d2d8546ae67c96e3ddda3afee",
+      "relative_local_links": [
+        {
+          "destination": "production-access.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "../production-readiness/connections.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "../production-readiness/scope-of-work.md",
+          "exists": true,
+          "line": 43
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/ml-artifact-storage.md",
+      "sha256": "feeaf782ed810a093fb3ab2bc01459a5f9b1f973785a711396ec3b525eaf6ebb",
+      "relative_local_links": [
+        {
+          "destination": "../production-readiness/mlb-existing-storage-2026-11-27.json",
+          "exists": true,
+          "line": 11
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/mlb-observed-start.md",
+      "sha256": "020e597fac645cf34c0fd4cbec77018f0722ede4e778dbc955154c93585a3396",
+      "relative_local_links": [
+        {
+          "destination": "../production-readiness/mlb-observed-start-implementation-2026-11-26.md",
+          "exists": true,
+          "line": 15
+        },
+        {
+          "destination": "../production-readiness/mlb-observed-start-native-verification-2026-11-26.json",
+          "exists": true,
+          "line": 15
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/multi-sport-research.md",
+      "sha256": "fcd29ff3513f1a659f08b035e154765350e30dcb86b28af756b46aee7f246e5c",
+      "relative_local_links": [
+        {
+          "destination": "sports-asset-egress.md",
+          "exists": true,
+          "line": 87
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/native-device-sessions.md",
+      "sha256": "5b7f81d53b7b5a2ef5cd26cd42136c9e52050503f35c7d842511c53e8354562f",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nba-activation-2026-11-20.md",
+      "sha256": "1a84421bfdce4a2ce23326a83b0e1636661601a5b237b15a8c1ee63b9a8bb98f",
+      "relative_local_links": [
+        {
+          "destination": "nba-source-refresh-plan.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "nba-source-refresh-plan.md",
+          "exists": true,
+          "line": 30
+        },
+        {
+          "destination": "nba-research-rollout.md",
+          "exists": true,
+          "line": 32
+        },
+        {
+          "destination": "nba-activation-2026-11-20.json",
+          "exists": true,
+          "line": 34
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-adapter-deployment-2026-11-21.md",
+      "sha256": "96bba4aa2890ea5c90c70bd4e5039997d2125ed0bd7e3cd8001dad376b54d74c",
+      "relative_local_links": [
+        {
+          "destination": "nba-adapter-release-candidate-2026-11-21.md",
+          "exists": true,
+          "line": 5
+        },
+        {
+          "destination": "nba-limited-production-canary-2026-11-21.md",
+          "exists": true,
+          "line": 9
+        },
+        {
+          "destination": "nba-adapter-deployment-2026-11-21.json",
+          "exists": true,
+          "line": 25
+        },
+        {
+          "destination": "nba-adapter-release-candidate-2026-11-21.md#review-and-future-rollout-sequence--not-executed",
+          "exists": true,
+          "line": 29
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-adapter-release-candidate-2026-11-21.md",
+      "sha256": "f47f9f544319a6a686493e7f872838500ef462a01d95df8b2c5a691b988a65d4",
+      "relative_local_links": [
+        {
+          "destination": "../production-readiness/connections.md",
+          "exists": true,
+          "line": 1
+        },
+        {
+          "destination": "nba-adapter-deployment-2026-11-21.md",
+          "exists": true,
+          "line": 5
+        },
+        {
+          "destination": "nba-adapter-release-candidate-2026-11-21.json",
+          "exists": true,
+          "line": 15
+        },
+        {
+          "destination": "nba-adapter-e2e-canary-2026-11-21.json",
+          "exists": true,
+          "line": 21
+        },
+        {
+          "destination": "nba-structured-research-adapter.md",
+          "exists": true,
+          "line": 44
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-context-identity-overnight-2026-11-21.md",
+      "sha256": "76e89b2bcee2af5280d2f09c85839bfe38bc56469f56461dd7af8687cec5aef8",
+      "relative_local_links": [
+        {
+          "destination": "nba-context-identity-overnight-2026-11-21.json",
+          "exists": true,
+          "line": 47
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-deployment-2026-11-20.md",
+      "sha256": "db0400605beb85b9a1b3e8bb3235298699823c3d46f812a3681dec37eba8993e",
+      "relative_local_links": [
+        {
+          "destination": "nba-research-rollout.md",
+          "exists": true,
+          "line": 29
+        },
+        {
+          "destination": "nba-deployment-2026-11-20.json",
+          "exists": true,
+          "line": 41
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-expanded-context-canary-2026-11-21.md",
+      "sha256": "4e9798160873100ece9a6f6647fcd2c2df5b180904a7260f5b98d9706384d16b",
+      "relative_local_links": [
+        {
+          "destination": "nba-expanded-context-canary-2026-11-21.json",
+          "exists": true,
+          "line": 39
+        },
+        {
+          "destination": "nba-expanded-context-research.md",
+          "exists": true,
+          "line": 39
+        },
+        {
+          "destination": "nba-limited-production-canary-2026-11-21.md",
+          "exists": true,
+          "line": 39
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-expanded-context-research.md",
+      "sha256": "eba52eb3feff796277e8d599acf18854549b4bf23faad44589bae0a057eb196e",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nba-injury-observation-implementation.md",
+      "sha256": "92d5946e91b16fe5c1d2f2853a95e30e627a484665eafbfaca6c652980bf4f39",
+      "relative_local_links": [
+        {
+          "destination": "nba-source-refresh-plan.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "nba-injury-observation-verification-2026-11-21.json",
+          "exists": true,
+          "line": 44
+        },
+        {
+          "destination": "nba-structured-research-adapter.md",
+          "exists": true,
+          "line": 58
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-limited-production-canary-2026-11-21.md",
+      "sha256": "0aa693319f7fc63da6091df707de091b99fe2983a1975e63dfb8c53faf18f8bd",
+      "relative_local_links": [
+        {
+          "destination": "nba-expanded-context-canary-2026-11-21.md",
+          "exists": true,
+          "line": 7
+        },
+        {
+          "destination": "nba-team-canary-scope.md",
+          "exists": true,
+          "line": 19
+        },
+        {
+          "destination": "nba-limited-production-canary-2026-11-21.json",
+          "exists": true,
+          "line": 42
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-overnight-source-bridge-deployment-2026-11-22.md",
+      "sha256": "05d62861aece93d05383e30756d35330622e920bdc8878836a8b73be6b7e6b3e",
+      "relative_local_links": [
+        {
+          "destination": "nba-overnight-source-bridge-rc-2026-11-21.md",
+          "exists": true,
+          "line": 24
+        },
+        {
+          "destination": "nba-overnight-source-bridge-deployment-2026-11-22.json",
+          "exists": true,
+          "line": 34
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-overnight-source-bridge-rc-2026-11-21.md",
+      "sha256": "2cc0140963f7aa6e56a8663de8529491c84a95b10cd1732b2a27fd170af6b045",
+      "relative_local_links": [
+        {
+          "destination": "nba-overnight-source-bridge-rc-2026-11-21.json",
+          "exists": true,
+          "line": 48
+        },
+        {
+          "destination": "nba-context-identity-overnight-2026-11-21.md",
+          "exists": true,
+          "line": 48
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-release-candidate.md",
+      "sha256": "617f7fac94a823c0ca5b52eb4a84868a8eb9ed3b0f62a5ee1a259fff651b0184",
+      "relative_local_links": [
+        {
+          "destination": "nba-release-nfl-test-results.json",
+          "exists": true,
+          "line": 23
+        },
+        {
+          "destination": "nba-rollout-mysql-validation.json",
+          "exists": true,
+          "line": 26
+        },
+        {
+          "destination": "nba-research-rollout.md",
+          "exists": true,
+          "line": 32
+        },
+        {
+          "destination": "nba-release-readiness.md",
+          "exists": true,
+          "line": 32
+        },
+        {
+          "destination": "nba-source-packet-local-replay.json",
+          "exists": true,
+          "line": 44
+        },
+        {
+          "destination": "nba-release-production-baseline.json",
+          "exists": true,
+          "line": 46
+        },
+        {
+          "destination": "nba-exact-candidate-preflight.json",
+          "exists": true,
+          "line": 48
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-release-readiness.md",
+      "sha256": "17212c62c0c14459d78b35258b342bcf94f2cd378a0aa0e8c52b76a37fc84baa",
+      "relative_local_links": [
+        {
+          "destination": "nba-research-rollout.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "nba-rollout-mysql-validation.json",
+          "exists": true,
+          "line": 9
+        },
+        {
+          "destination": "nba-rollout-migration-manifest.json",
+          "exists": true,
+          "line": 9
+        },
+        {
+          "destination": "nba-rollout-activation-checklist.md",
+          "exists": true,
+          "line": 27
+        },
+        {
+          "destination": "nba-rollout-migration-checklist.md",
+          "exists": true,
+          "line": 27
+        },
+        {
+          "destination": "nba-source-packet-local-replay.json",
+          "exists": true,
+          "line": 55
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-research-rollout.md",
+      "sha256": "4f043045fc3032333bd6441bf5bdd2687ba0a7c65275fc75ceec08a2f81ea2c0",
+      "relative_local_links": [
+        {
+          "destination": "../production-readiness/connections.md",
+          "exists": true,
+          "line": 1
+        },
+        {
+          "destination": "nba-adapter-deployment-2026-11-21.md",
+          "exists": true,
+          "line": 5
+        },
+        {
+          "destination": "nba-activation-2026-11-20.md",
+          "exists": true,
+          "line": 5
+        },
+        {
+          "destination": "nba-source-refresh-plan.md",
+          "exists": true,
+          "line": 5
+        },
+        {
+          "destination": "nba-structured-injury-feed-audit.md",
+          "exists": true,
+          "line": 5
+        },
+        {
+          "destination": "nba-rollout-preflight-2026-11-20.json",
+          "exists": true,
+          "line": 22
+        },
+        {
+          "destination": "../../scripts/nba-rollout-preflight.php",
+          "exists": true,
+          "line": 22
+        },
+        {
+          "destination": "nba-rollout-mysql-validation.json",
+          "exists": true,
+          "line": 37
+        },
+        {
+          "destination": "nba-source-refresh-plan.md",
+          "exists": true,
+          "line": 108
+        },
+        {
+          "destination": "../multi-sport-research-review-plan.md",
+          "exists": true,
+          "line": 130
+        },
+        {
+          "destination": "nba-rollout-migration-checklist.md",
+          "exists": true,
+          "line": 136
+        },
+        {
+          "destination": "nba-rollout-source-checklist.md",
+          "exists": true,
+          "line": 136
+        },
+        {
+          "destination": "nba-rollout-activation-checklist.md",
+          "exists": true,
+          "line": 136
+        },
+        {
+          "destination": "examples/nba-research-packet.template.json",
+          "exists": true,
+          "line": 142
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-review-provenance-reuse.md",
+      "sha256": "e01c4f1fd48a4088b99f872c74dfa7c469bc846bdcf1225110ce505d0d165984",
+      "relative_local_links": [
+        {
+          "destination": "nba-review-reuse-verification-2026-11-21.md",
+          "exists": true,
+          "line": 47
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-review-reuse-canary-2026-11-21.md",
+      "sha256": "85478028cac82d2b2da5b87e1e282d01d7977437a2f49d2c78a5d9afe2436ac8",
+      "relative_local_links": [
+        {
+          "destination": "nba-source-refresh-plan.md",
+          "exists": true,
+          "line": 38
+        },
+        {
+          "destination": "nba-review-provenance-reuse.md",
+          "exists": true,
+          "line": 40
+        },
+        {
+          "destination": "nba-review-reuse-canary-2026-11-21.json",
+          "exists": true,
+          "line": 42
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-review-reuse-deployment-2026-11-21.md",
+      "sha256": "6de98f5aed8725b4cfd73bf34e21686b934afe5aa468a78d398db41ca52b020c",
+      "relative_local_links": [
+        {
+          "destination": "nba-review-provenance-reuse.md",
+          "exists": true,
+          "line": 19
+        },
+        {
+          "destination": "nba-review-reuse-deployment-2026-11-21.json",
+          "exists": true,
+          "line": 23
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-review-reuse-verification-2026-11-21.md",
+      "sha256": "8bfa5285fb8cdb95e464e14df13c6e25a1de6ed1e29131606d0e6caef0910fa6",
+      "relative_local_links": [
+        {
+          "destination": "nba-expanded-context-research.md",
+          "exists": true,
+          "line": 20
+        },
+        {
+          "destination": "nba-review-provenance-reuse.md",
+          "exists": true,
+          "line": 24
+        },
+        {
+          "destination": "nba-review-reuse-verification-2026-11-21.json",
+          "exists": true,
+          "line": 26
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-rollout-activation-checklist.md",
+      "sha256": "6da15ecfde35cdad26a3e9748d9a037104d597c86057513774c04e0b615b57b5",
+      "relative_local_links": [
+        {
+          "destination": "nba-research-rollout.md",
+          "exists": true,
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-rollout-migration-checklist.md",
+      "sha256": "42d78768405227b7d3973f711585ef5bcc75afb1102d979159b504494feb5aa5",
+      "relative_local_links": [
+        {
+          "destination": "nba-research-rollout.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "nba-rollout-migration-manifest.json",
+          "exists": true,
+          "line": 12
+        },
+        {
+          "destination": "nba-rollout-preflight-2026-11-20.json",
+          "exists": true,
+          "line": 13
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-rollout-source-checklist.md",
+      "sha256": "6e5680d7ff056a92b6f8ae675e2763aed691239da70f6de7249f7d26d9b733e6",
+      "relative_local_links": [
+        {
+          "destination": "nba-research-rollout.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "../../app/Console/Commands/Sports/IngestResearchDocumentCommand.php",
+          "exists": true,
+          "line": 22
+        },
+        {
+          "destination": "../../app/Services/Research/ResearchDocumentStore.php",
+          "exists": true,
+          "line": 22
+        },
+        {
+          "destination": "../../app/Services/Research/StoredGameEvidence.php",
+          "exists": true,
+          "line": 22
+        },
+        {
+          "destination": "../../app/Services/Research/GameResearchService.php",
+          "exists": true,
+          "line": 22
+        },
+        {
+          "destination": "../../config/research.php",
+          "exists": true,
+          "line": 22
+        },
+        {
+          "destination": "examples/nba-research-packet.template.json",
+          "exists": true,
+          "line": 32
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-source-refresh-plan.md",
+      "sha256": "06415df96b10e4d57d6ddd40b8169f915589281f23be54b272a4715390145e29",
+      "relative_local_links": [
+        {
+          "destination": "nba-structured-injury-feed-audit.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "nba-context-identity-overnight-2026-11-21.md",
+          "exists": true,
+          "line": 5
+        },
+        {
+          "destination": "nba-structured-injury-feed-audit.md",
+          "exists": true,
+          "line": 11
+        },
+        {
+          "destination": "../../app/Jobs/Predictions/RefreshGameAnalysis.php",
+          "exists": true,
+          "line": 28
+        },
+        {
+          "destination": "nba-injury-observation-implementation.md#disposable-mysql-and-real-acquisition-verification--november-21",
+          "exists": true,
+          "line": 32
+        },
+        {
+          "destination": "../../app/Console/Commands/ESPN/NBA/SyncPlayerInjuriesCommand.php",
+          "exists": true,
+          "line": 34
+        },
+        {
+          "destination": "../../app/Jobs/ESPN/NBA/FetchPlayerInjuries.php",
+          "exists": true,
+          "line": 34
+        },
+        {
+          "destination": "../../app/Actions/ESPN/NBA/SyncPlayerInjuries.php",
+          "exists": true,
+          "line": 34
+        },
+        {
+          "destination": "../../app/Actions/ESPN/AbstractSyncPlayerInjuries.php",
+          "exists": true,
+          "line": 34
+        },
+        {
+          "destination": "../../app/Services/ProviderData/ProviderSourceStorage.php",
+          "exists": true,
+          "line": 36
+        },
+        {
+          "destination": "../../app/Services/Research/ResearchDocumentStore.php",
+          "exists": true,
+          "line": 70
+        },
+        {
+          "destination": "../../app/Services/Api/V2/GameResearchPresentation.php",
+          "exists": true,
+          "line": 72
+        },
+        {
+          "destination": "../../app/Services/Research/GameResearchService.php",
+          "exists": true,
+          "line": 74
+        },
+        {
+          "destination": "nba-review-provenance-reuse.md",
+          "exists": true,
+          "line": 82
+        },
+        {
+          "destination": "nba-context-identity-overnight-2026-11-21.md",
+          "exists": true,
+          "line": 82
+        },
+        {
+          "destination": "../../app/Services/Research/StoredGameEvidence.php",
+          "exists": true,
+          "line": 84
+        },
+        {
+          "destination": "../../app/Services/Predictions/Review/ReviewFingerprint.php",
+          "exists": true,
+          "line": 84
+        },
+        {
+          "destination": "nba-review-reuse-canary-2026-11-21.md",
+          "exists": true,
+          "line": 99
+        },
+        {
+          "destination": "nba-context-identity-overnight-2026-11-21.md",
+          "exists": true,
+          "line": 101
+        },
+        {
+          "destination": "nba-overnight-source-bridge-rc-2026-11-21.md",
+          "exists": true,
+          "line": 105
+        },
+        {
+          "destination": "nba-context-identity-overnight-2026-11-21.md",
+          "exists": true,
+          "line": 107
+        },
+        {
+          "destination": "nba-rollout-source-checklist.md",
+          "exists": true,
+          "line": 119
+        },
+        {
+          "destination": "nba-activation-2026-11-20.md",
+          "exists": true,
+          "line": 137
+        },
+        {
+          "destination": "nba-research-rollout.md",
+          "exists": true,
+          "line": 139
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-structured-injury-feed-audit.md",
+      "sha256": "9d3dadfefbc36b010b1c02b6142f5c08484b851b53a7197d1bee367345d1efa0",
+      "relative_local_links": [
+        {
+          "destination": "../../app/Actions/ESPN/NBA/SyncPlayerInjuries.php",
+          "exists": true,
+          "line": 24
+        },
+        {
+          "destination": "../../app/Actions/ESPN/AbstractSyncPlayerInjuries.php",
+          "exists": true,
+          "line": 24
+        },
+        {
+          "destination": "../../app/Jobs/ESPN/NBA/FetchPlayerInjuries.php",
+          "exists": true,
+          "line": 24
+        },
+        {
+          "destination": "../../app/Console/Commands/ESPN/AbstractSyncInjuriesCommand.php",
+          "exists": true,
+          "line": 24
+        },
+        {
+          "destination": "../../app/Services/ESPN/BaseEspnService.php",
+          "exists": true,
+          "line": 24
+        },
+        {
+          "destination": "../../config/espn.php",
+          "exists": true,
+          "line": 24
+        },
+        {
+          "destination": "../../app/Services/Api/V2/SportInjuryQuery.php",
+          "exists": true,
+          "line": 24
+        },
+        {
+          "destination": "../../routes/console.php",
+          "exists": true,
+          "line": 24
+        },
+        {
+          "destination": "nba-structured-injury-feed-audit-2026-11-21.json",
+          "exists": true,
+          "line": 44
+        },
+        {
+          "destination": "nba-source-refresh-plan.md",
+          "exists": true,
+          "line": 57
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-structured-research-adapter.md",
+      "sha256": "6f174c7103e9d5206d0449bd74c5cb8ec7d53cf7542267ddafe4703b0695aa3c",
+      "relative_local_links": [
+        {
+          "destination": "../production-readiness/connections.md",
+          "exists": true,
+          "line": 1
+        },
+        {
+          "destination": "nba-limited-production-canary-2026-11-21.md",
+          "exists": true,
+          "line": 5
+        },
+        {
+          "destination": "nba-adapter-release-candidate-2026-11-21.md",
+          "exists": true,
+          "line": 45
+        },
+        {
+          "destination": "nba-production-roster-mapping-2026-11-21.json",
+          "exists": true,
+          "line": 55
+        },
+        {
+          "destination": "nba-structured-adapter-verification-2026-11-21.json",
+          "exists": true,
+          "line": 64
+        },
+        {
+          "destination": "nba-adapter-release-candidate-2026-11-21.md",
+          "exists": true,
+          "line": 64
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nba-team-canary-scope.md",
+      "sha256": "28a8e6168a03de27dcfa0d00e716a5a3aea5029597a1ac17311bd1e853c4365c",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-ai-decision-safety.md",
+      "sha256": "fcd5f9c48a9bb65ef36ba0e94e8e37e548bb41ec260f6437ecda39705e887515",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-baseline-integrity-remediation.md",
+      "sha256": "d9044909b719e97b0b2c6eb1c3ef5a3056463cc236e9c64a852f47d8f4bc8311",
+      "relative_local_links": [
+        {
+          "destination": "nfl-spread-integrity.md",
+          "exists": true,
+          "line": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nfl-boxscore-archives.md",
+      "sha256": "c772b4ae4e69802699a7e9b6d55c8ddd5253190f2a862bbdcd75e38f3cc56563",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-canonical-operations.md",
+      "sha256": "6e6fb229f4a6eb24e32ca7b1740bf3b2263bad587c8473c5066fe9792f119644",
+      "relative_local_links": [
+        {
+          "destination": "production-access.md",
+          "exists": true,
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nfl-context-trend-layers.md",
+      "sha256": "b821407cf6427d7b96d77f7d9faa021ced647c7d37fefd256df326bf322724c4",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-evidence-gap-plan.md",
+      "sha256": "844ce97f90fd40235dd82525e0267a9c3994328e35ecd38190d5086e452de38c",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-frozen-spread-replay.md",
+      "sha256": "8afdfc37f29d3b14bf0f8357db00513894340988891735a62cbc8ee0a1b34ba4",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-game-page-live-and-history.md",
+      "sha256": "d5fa66070896827b4a9cb77d36d6195d608b592972d8d20274e95a498609b7e6",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-game-page-mobile.md",
+      "sha256": "0343a3d78a2de6becec7551fd07eb9b6b7864c2d580815ce97dac65ed88fd366",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-game-simulation-plan.md",
+      "sha256": "f5162b7d7debe335ee61ac09155f6d7030f94fdc446f010ef15c87fd6fbfc926",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-game-simulation.md",
+      "sha256": "e5d630f4768761d1a3500065b9a268d7394d03e09136f4c6c7868ba0173c2a10",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-historical-game-context.md",
+      "sha256": "ff2a2beeccecb765099f65025021eaa5803762a7ee636a1907993269148253df",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-historical-market-evidence.md",
+      "sha256": "4a1c0551433da3f0e574345a5ffcf24e1f6f70cd3243a9db3c7af5a6489f913f",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-live-state-recovery.md",
+      "sha256": "71b671c85b9f364bed848a00794a8fd0e305640b232e6944723b00482f351c5b",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-matchup-signals.md",
+      "sha256": "858d02dbc4d6d6adbf18468695664a04c09d35b9a5bc874c2d8d4c2a7a075265",
+      "relative_local_links": [
+        {
+          "destination": "nfl-historical-market-evidence.md",
+          "exists": true,
+          "line": 105
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nfl-player-prop-season-display.md",
+      "sha256": "8688e3ef966b009cfc5923e0145f9d170f1841477501916b0cbcf031ad0f980c",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-prediction-authority.md",
+      "sha256": "c007e8607c8513aeba97eb46631e790292c7a0591ef9ee7236a8e048caf925ef",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-prediction-formulas.md",
+      "sha256": "bbe40c5096f89657d2d8a1980f6bc5a24a100dd31412f197f5cc7abe4ee4edda",
+      "relative_local_links": [
+        {
+          "destination": "nfl-pregame-driver-safeguards.md",
+          "exists": true,
+          "line": 7
+        },
+        {
+          "destination": "../../app/Actions/NFL/GeneratePredictionFromHistoricalElo.php",
+          "exists": true,
+          "line": 18
+        },
+        {
+          "destination": "../../config/nfl.php",
+          "exists": true,
+          "line": 19
+        },
+        {
+          "destination": "../../app/Services/NFL/NflTeamHistory.php",
+          "exists": true,
+          "line": 20
+        },
+        {
+          "destination": "../../app/Services/NFL/NflQuarterbackStatsSummary.php",
+          "exists": true,
+          "line": 21
+        },
+        {
+          "destination": "../../app/Services/NFL/TrueEpaCalculator.php",
+          "exists": true,
+          "line": 22
+        },
+        {
+          "destination": "../../app/Services/NFL/NflSpreadProbability.php",
+          "exists": true,
+          "line": 23
+        },
+        {
+          "destination": "../../app/Services/NFL/NflSpreadBacktestEvaluator.php",
+          "exists": true,
+          "line": 23
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nfl-predictions-board.md",
+      "sha256": "b4b9140b7c2be88a8c3613367f0b7aa943e6856edf7d8964f0b5cd067dcd16d0",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-pregame-driver-safeguards.md",
+      "sha256": "714488841699ba2c1e84631ae01a9db838df2f4e1c717262868275bf25219e47",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-pregame-refresh-reserve.md",
+      "sha256": "b3d2ce8c75bd00f18add818e93f16f24fabe6dc4b998537ff883d4ecd5256b7b",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-prop-availability.md",
+      "sha256": "c6bbbeba6491630d93f0831afb7af031aba393c74449f9a590cbf41dffa156c5",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-prop-calibration-experiments-2026-11-25.md",
+      "sha256": "5c3cceaba622b6ce1bcc13f475c8bf5b9467133a6464e827f37a4cc5a27831f7",
+      "relative_local_links": [
+        {
+          "destination": "nfl-prop-learned-signal-plan-2026-11-25.md",
+          "exists": true,
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nfl-prop-learned-signal-plan-2026-11-25.md",
+      "sha256": "7377c945b46c847bc567e39305844da33c632873733737dd8a8b2bbb6db0a261",
+      "relative_local_links": [
+        {
+          "destination": "nfl-prop-calibration-experiments-2026-11-25.md",
+          "exists": true,
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nfl-prop-missing-source-investigation-2026-11-25.md",
+      "sha256": "25efe19b1c395e489867494a296903c3d635f3d1f53a6f55e37b644ed5098109",
+      "relative_local_links": [
+        {
+          "destination": "nfl-prop-calibration-experiments-2026-11-25.md",
+          "exists": true,
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nfl-prop-model-v3.md",
+      "sha256": "257d7af727d00dc4f536e96fdba5bb56a3630ab9f95b7e28cf524981dd111d72",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-research-cost-controls.md",
+      "sha256": "d3809766a6d89fca6b6c885a85019f66f6873083233fdd97f4f7653d041473e7",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-research-pipeline.md",
+      "sha256": "b77ad864261f9fd7edd4309d3c3e12bbda2ba37c3f625a8698c65e7de753f5f5",
+      "relative_local_links": [
+        {
+          "destination": "nfl-research-cost-controls.md",
+          "exists": true,
+          "line": 20
+        },
+        {
+          "destination": "sports-asset-egress.md",
+          "exists": true,
+          "line": 183
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nfl-spread-integrity.md",
+      "sha256": "8019e084de9326158b165e696f4bdca2ae938d4c4f8cfa7141826a7483e3a03b",
+      "relative_local_links": [
+        {
+          "destination": "nfl-prediction-formulas.md",
+          "exists": true,
+          "line": 4
+        },
+        {
+          "destination": "nfl-frozen-spread-replay.md",
+          "exists": true,
+          "line": 117
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nfl-team-evidence-windows.md",
+      "sha256": "72a7d66b508e758ed74c10e85d50067eba47e82e4282e0e6f476ae14fdcb7b20",
+      "relative_local_links": [
+        {
+          "destination": "nfl-game-page-mobile.md",
+          "exists": true,
+          "line": 34
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/nfl-team-metrics.md",
+      "sha256": "c4531ad45e58460d9b6e207480b4e97f5ce132d9f999802c7805c6c4530c73ac",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/nfl-trend-signal-correctness.md",
+      "sha256": "bc29cecbdb2a342dcbac82fdb22b0e56c04d05b0527fcd76a3c6c8335584ae48",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/player-prop-corrections.md",
+      "sha256": "a994f74f39bd1c96b8345b1bde2cf0f018d888a279296e7a2f9916af8a06c21e",
+      "relative_local_links": [
+        {
+          "destination": "production-access.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "database-access.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "../production-readiness/player-prop-correction-2026-11-25.md",
+          "exists": true,
+          "line": 45
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/prediction-review.md",
+      "sha256": "a264872167751a3bbdb92c3ebd250a39d2a40d6d919bdb13d80d664ae6700632",
+      "relative_local_links": [
+        {
+          "destination": "nba-review-provenance-reuse.md",
+          "exists": true,
+          "line": 17
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/production-access.md",
+      "sha256": "53a3c2c94be8099b256ecb8e791b83238dfff3152176bf9e48ebe66224f3285f",
+      "relative_local_links": [
+        {
+          "destination": "nba-research-rollout.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "../production-readiness/connections.md",
+          "exists": true,
+          "line": 5
+        },
+        {
+          "destination": "../production-readiness/database-release-prerequisite-assessment-2026-11-27.md",
+          "exists": true,
+          "line": 5
+        },
+        {
+          "destination": "../production-readiness/cloud-isolated-restore-drill-2026-11-25.md",
+          "exists": true,
+          "line": 11
+        },
+        {
+          "destination": "../api-v2-reference.md",
+          "exists": true,
+          "line": 49
+        },
+        {
+          "destination": "database-access.md",
+          "exists": true,
+          "line": 49
+        },
+        {
+          "destination": "../production-performance.md",
+          "exists": true,
+          "line": 53
+        },
+        {
+          "destination": "../../config/queue.php",
+          "exists": true,
+          "line": 61
+        },
+        {
+          "destination": "nba-overnight-source-bridge-rc-2026-11-21.md",
+          "exists": true,
+          "line": 63
+        },
+        {
+          "destination": "../production-readiness/connections.md",
+          "exists": true,
+          "line": 67
+        },
+        {
+          "destination": "../production-readiness/scope-of-work.md",
+          "exists": true,
+          "line": 73
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/queue-pruning.md",
+      "sha256": "1858704e36fe813ef58c1456e09a2c509a85f57f566854e192acf71aa9f4e991",
+      "relative_local_links": [
+        {
+          "destination": "production-access.md",
+          "exists": true,
+          "line": 3
+        },
+        {
+          "destination": "../production-readiness/bounded-queue-pruning-2026-11-25.md",
+          "exists": true,
+          "line": 13
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/remote-model-training.md",
+      "sha256": "7e9106a2454188a999024223ddbc428cd5f2c9219f214cbbff99ae058998b7e7",
+      "relative_local_links": [
+        {
+          "destination": "../../ml/nfl/README.md",
+          "exists": true,
+          "line": 63
+        },
+        {
+          "destination": "../../ml/mlb/README.md",
+          "exists": true,
+          "line": 64
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/sports-asset-egress.md",
+      "sha256": "582790d2b81ffe3411e2b6297e300372cab4a9c24b223cc11b4323afea40bf41",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/storage-and-memory-remediation-plan.md",
+      "sha256": "7394212c869f64fdc4a07e2523f627313229b0534fea4c80c7501c7feed3d1a1",
+      "relative_local_links": []
+    },
+    {
+      "path": "docs/operations/web-push.md",
+      "sha256": "645e5fca67c95d1e7a24594d0d71d0a2165dec303bb956ad4fdb35138dc29e2f",
+      "relative_local_links": [
+        {
+          "destination": "../production-readiness/vapid-key-command-integrity-2026-11-26.md",
+          "exists": true,
+          "line": 9
+        }
+      ]
+    }
+  ]
+}

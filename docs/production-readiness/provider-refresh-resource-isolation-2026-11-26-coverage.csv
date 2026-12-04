@@ -1,0 +1,3 @@
+path,sha256,status,review_scope
+tests/Feature/ESPN/ProviderRefreshResourceTest.php,b46f5bb58588d2f5a8c038b9b4d2e9259b7987280432e7ceda8cd5c2b21a7099,reviewed,Full file; standalone resource assertions with explicit128MiB child and elevated parent isolation; no runtime transport change
+tests/Fixtures/provider-refresh-resource-worker.php,f072519da6e9dc9a592500045164e1172413aad0e35652f8935877f4c591c4a5,reviewed,Full file; standalone resource assertions with explicit128MiB child and elevated parent isolation; no runtime transport change

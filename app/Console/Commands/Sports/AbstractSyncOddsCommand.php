@@ -33,6 +33,10 @@ abstract class AbstractSyncOddsCommand extends Command
 
     public function handle(): int
     {
+        if (! $this->hasValidDaysOption()) {
+            return self::FAILURE;
+        }
+
         $days = $this->option('days') ?? 7;
         $oddsSport = $this->option('odds-sport');
         $oddsSport = is_string($oddsSport) && $oddsSport !== '' ? $oddsSport : null;
@@ -51,19 +55,21 @@ abstract class AbstractSyncOddsCommand extends Command
             $diagnostics = $syncAction->diagnostics($days, $oddsSport);
             $localGames = (int) ($diagnostics['local_games'] ?? 0);
             $matchedEvents = (int) ($diagnostics['matched_events'] ?? 0);
-            $coverage = $localGames > 0
-                ? min(100.0, ($matchedEvents / $localGames) * 100)
-                : 100.0;
+            $offeredEvents = (int) ($diagnostics['in_window_events'] ?? 0);
+            $coverage = $offeredEvents > 0
+                ? min(100.0, ($matchedEvents / $offeredEvents) * 100)
+                : ($localGames > 0 ? 0.0 : 100.0);
 
             $this->line(sprintf(
-                'Odds match coverage: %d/%d local actionable games (%.1f%%).',
+                'Odds match coverage: %d/%d offered events (%.1f%%); %d local actionable games.',
                 $matchedEvents,
-                $localGames,
+                $offeredEvents,
                 $coverage,
+                $localGames,
             ));
 
             $minimumCoverage = static::MIN_MATCH_COVERAGE_PERCENT;
-            if ($minimumCoverage !== null && $localGames > 0 && $coverage < $minimumCoverage) {
+            if ($minimumCoverage !== null && ($localGames > 0 || $offeredEvents > 0) && $coverage < $minimumCoverage) {
                 $this->error(sprintf(
                     'Odds sync coverage %.1f%% is below the required %.1f%%; unmatched events require attention.',
                     $coverage,
@@ -116,5 +122,17 @@ abstract class AbstractSyncOddsCommand extends Command
     protected function defaultOddsSportKey(): ?string
     {
         return null;
+    }
+
+    protected function hasValidDaysOption(): bool
+    {
+        $days = $this->option('days');
+        if ($days !== null && filter_var($days, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false) {
+            $this->error('The --days option must be a positive integer.');
+
+            return false;
+        }
+
+        return true;
     }
 }

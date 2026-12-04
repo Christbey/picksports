@@ -1,0 +1,42 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_NO_EXECUTION",
+  "files": [
+    {
+      "path": "tests/Integration/MySql/MlbCompactMetadataCurrentStateTest.php",
+      "sha256": "30ad748690d4a2491ab4b6857ea508791920e625b02b755c1ce55d5b58b97a87",
+      "lines": 187,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Actual synthetic current-MLB recorder/export with compacted metadata hash/source conservation, lazy replica refusal, aggregate budget, unsigned size failure and distinct-PDO RR/current payload lock; no production export or calibrated data certificate."
+    },
+    {
+      "path": "tests/Integration/MySql/MlbPeriodCaptureInstanceGuardTest.php",
+      "sha256": "1d0c86660b95d4e2d3d66339eb5882fe48b30db4188d1e976035c49a178eab2d",
+      "lines": 209,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Actual owned canonical period store fixture and legacy mutability; native byte/character/classification/TIME constraints,8MiB trusted negative body and distinct PDO RR/1205 instance guard. Raw SQL corruption remains explicitly outside guard."
+    },
+    {
+      "path": "tests/Integration/MySql/DatasetP2NativeBoundaryTest.php",
+      "sha256": "3c9ebc0a859f1a908bbe2b69f3a574bf484a0d95036f399cbd30ebb99ff37f17",
+      "lines": 256,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Observed synthetic dataset+bundle completion, hand-built gate metrics (not empirical learning), current dataset attach/cache postimage/owner/source drift refusal and cancellation rollback; fake disks and partial IO collaborator no remote storage proof."
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbPeriodCaptureMutationBoundaryTest.php",
+      "sha256": "a2b4568f285782f071603c3aff463a5b394b04bb71cda16beec73db059350b95",
+      "lines": 157,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Actual store canonical capture and legacy compatibility across ordinary/quiet instance writes, stale templates/key redirect and bounded scalar inspection of trusted8MiB/1MiB negative SQL rows; no raw SQL/admin immutability certificate."
+    }
+  ],
+  "csv_sha256": "45c4e76e9bf344b2df15ea55b26f3bde18470ce3188ae01cf1b97ad56b807ce7",
+  "limits": [
+    "Whole primary files read; no bodies/native/source mutation executed.",
+    "Shared synthetic fixtures not transitively credited; artificial gate metrics do not establish predictive quality or production approval."
+  ]
+}

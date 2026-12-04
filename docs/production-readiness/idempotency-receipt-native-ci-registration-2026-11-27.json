@@ -1,0 +1,13 @@
+{
+  "created_at": "2026-11-27T22:32:07.098926+00:00",
+  "path": "phpunit.mysql.xml",
+  "pre_sha256": "a1124ea7b6204d46352fb5cedfc0303762a2dba811c07b74bd216068f0276206",
+  "post_sha256": "e045325dff9589605439bf3deaf091fd3ad6eb157a5e088cf3b298f3c7a4a015",
+  "existing_files_preserved": 76,
+  "file_count_after": 77,
+  "new_entry": "tests/Feature/Api/V2/IdempotencyReceiptPersistenceBoundaryTest.php",
+  "entry_count": 1,
+  "environment_unchanged": true,
+  "proof": "Same Feature8/99native proof preceded registration; no rerun or hostedCI claim",
+  "excluded_from_frozen_full9": true
+}

@@ -1,0 +1,14 @@
+{
+  "files": 40,
+  "lines": 1186,
+  "scope": "Current T0031 inventory-only cross-sport HTTP, command and evidence-boundary tests; matching complete CSV receipts excluded.",
+  "execution": "None; source-only. No app/index changes.",
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "post_read_hashes": "All40 stable",
+  "limits": [
+    "No fresh pass, provider facts, scientific approval, native concurrency or live fleet certificate.",
+    "Some selected files may have prior author or peer reads outside standardized CSV receipts; no never-read-global claim.",
+    "Docs string checks and smoke tests are explicitly narrow; associated runtime source not credited by reading a test."
+  ],
+  "coverage_sha256": "29716073364721d811b54e9dd53dec3fc56ff640c94af70122823cc123364956"
+}

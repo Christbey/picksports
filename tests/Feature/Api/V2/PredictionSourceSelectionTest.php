@@ -6,6 +6,7 @@ use App\Models\EventInputSnapshot;
 use App\Models\PredictionMarket;
 use App\Models\SportEvent;
 use App\Models\User;
+use Tests\Support\ObservedMlbGameFixture;
 
 it('keeps every prediction endpoint on the selected source without legacy fallback', function (string $sport) {
     $namespace = strtoupper($sport);
@@ -19,6 +20,9 @@ it('keeps every prediction endpoint on the selected source without legacy fallba
         'status' => 'STATUS_SCHEDULED', 'game_date' => now()->addDay()->utc()->toDateString(),
         'game_time' => now()->addDay()->utc()->toTimeString(),
     ]);
+    if ($sport === 'mlb') {
+        $game = ObservedMlbGameFixture::observe($game, now()->addDay());
+    }
     $legacy = $sport === 'mlb'
         ? $predictionClass::query()->create(['game_id' => $game->id, 'season' => 2026])
         : $predictionClass::factory()->create(['game_id' => $game->id]);
@@ -49,7 +53,7 @@ it('keeps every prediction endpoint on the selected source without legacy fallba
         $this->getJson("{$base}/games/{$game->id}/page")->assertOk()->assertJsonPath('data.prediction', null);
     }
 
-    $snapshot = EventInputSnapshot::factory()->create(['sport' => $sport, 'sport_event_id' => $event->id]);
+    $snapshot = EventInputSnapshot::factory()->create([...($sport === 'mlb' ? ObservedMlbGameFixture::snapshotAttributes($game) : []), 'sport' => $sport, 'sport_event_id' => $event->id]);
     $run = CalculationRun::factory()->create([
         'sport_event_id' => $event->id, 'event_input_snapshot_id' => $snapshot->id, 'status' => 'succeeded',
     ]);

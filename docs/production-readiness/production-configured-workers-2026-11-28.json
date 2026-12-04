@@ -1,0 +1,85 @@
+{
+  "utc": "2026-11-28T09:28:18.129270+00:00",
+  "environment": {
+    "id": "env-a27d3483-e0d2-445f-9993-e61fffd04683",
+    "currentDeploymentId": "depl-a3520bf3-045b-49e3-8fac-8bc491150648"
+  },
+  "instances": [
+    {
+      "id": "inst-a27d3483-e8c3-4844-9b0a-fbea69139b4c",
+      "name": "App",
+      "minReplicas": 1,
+      "maxReplicas": 1,
+      "usesScheduler": true
+    },
+    {
+      "id": "inst-a2c36af5-8690-4ed4-a105-6273ddb20e51",
+      "name": "Bulk sync",
+      "minReplicas": 1,
+      "maxReplicas": 1,
+      "usesScheduler": false
+    }
+  ],
+  "workers": {
+    "inst-a27d3483-e8c3-4844-9b0a-fbea69139b4c": [],
+    "inst-a2c36af5-8690-4ed4-a105-6273ddb20e51": [
+      {
+        "id": "process-a2c36bef-e013-47c9-aac7-123d2d63202f",
+        "processes": 1,
+        "command": {
+          "sha256": "451ae5e032bed9676a5f9685b7abda76bf77f215dccd2d14db2e3127965e7b38",
+          "bytes": 133,
+          "recognized_worker": true,
+          "queue": "sync",
+          "timeout": "1800",
+          "tries": "3",
+          "backoff": "30",
+          "memory": "768",
+          "max-jobs": "100",
+          "max-time": "3600",
+          "sleep": "1"
+        }
+      },
+      {
+        "id": "process-a2fe178e-c1f6-45db-8b54-4145562d7909",
+        "processes": 1,
+        "command": {
+          "sha256": "94bf4ce5e6c669b6a9c2cb6c8f67bb0443776fb1db3f8d0143d64930e6fe158d",
+          "bytes": 135,
+          "recognized_worker": true,
+          "queue": "default",
+          "timeout": "120",
+          "tries": "3",
+          "backoff": "15",
+          "memory": "384",
+          "max-jobs": "500",
+          "max-time": "3600",
+          "sleep": "1"
+        }
+      }
+    ]
+  },
+  "calls": [
+    {
+      "operation": "environment:get",
+      "exit": 0
+    },
+    {
+      "operation": "instance:list",
+      "exit": 0
+    },
+    {
+      "operation": "background-process:list",
+      "exit": 0
+    },
+    {
+      "operation": "background-process:list",
+      "exit": 0
+    },
+    {
+      "operation": "environment:get",
+      "exit": 0
+    }
+  ],
+  "scope": "Read-only control-plane configured processes only. No liveness, heartbeat, queue delivery, authentication/TLS or fleet runtime certificate. No app commands/configuration changes."
+}

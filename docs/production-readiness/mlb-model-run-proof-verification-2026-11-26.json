@@ -1,0 +1,78 @@
+{
+  "scope": "MLB future typed ModelRun admission instance guard; not complete tabular entrant acceptance",
+  "files": [
+    {
+      "path": "app/Models/ModelRun.php",
+      "sha256": "2f9ccac9f6d1be604862e4466dc8120d38d147555fb5709c681dbb48af24515b",
+      "coverage": "targeted ModelRun/staged registrar branch"
+    },
+    {
+      "path": "app/Services/Predictions/CoreEvidenceMutationGuard.php",
+      "sha256": "331e3133e70456fe457aa60ed4260702a1546ea2b7ca22fd05bf843ca7c45828",
+      "coverage": "targeted ModelRun/staged registrar branch"
+    },
+    {
+      "path": "app/Services/MLB/MlbModelRunAdmissionGuard.php",
+      "sha256": "f01ff394d632b28addb5d22c2e3a40e0391539c8e1f444f83485304f627ee376",
+      "coverage": "targeted ModelRun/staged registrar branch"
+    },
+    {
+      "path": "app/Services/ML/ModelArtifactRegistry.php",
+      "sha256": "7ebe13f9a0cc36e1b2cac75d86edbfcf6cec4cd9a10b516e840d1956c2a63e6f",
+      "coverage": "targeted ModelRun/staged registrar branch"
+    },
+    {
+      "path": "app/Services/MLB/MlbTabularModelRunRegistrar.php",
+      "sha256": "f7be1fd3253cb3bce9e3c60ff691bf538773751736b3123585dbb30a82413c7d",
+      "coverage": "targeted ModelRun/staged registrar branch"
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbModelRunAdmissionGuardTest.php",
+      "sha256": "cfa6ccc1fd31f91a4aec197526c6f29cfb41224f9f84127c5f4f53e66ba1b85f",
+      "coverage": "targeted ModelRun/staged registrar branch"
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbTabularModelIntegrationTest.php",
+      "sha256": "0243146325de4f0913ae9d06acf27dd76f23c21316543f3d93f773b229911c3d",
+      "coverage": "targeted ModelRun/staged registrar branch"
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbTabularSourceFenceTest.php",
+      "sha256": "9d378a0e2801fc920bdd57ab1e839c3524c8355b4dbff179a921b3d28b024a18",
+      "coverage": "updated staging interface; after-proof pending"
+    }
+  ],
+  "before": [
+    {
+      "log": "/private/tmp/picksports-mlb-modelrun-proof-before.log",
+      "result": "12 failed /3 passed /34 assertions;10 accepted mutations,2 numeric boundary errors; no new authority claim from errors"
+    },
+    {
+      "log": "/private/tmp/picksports-mlb-modelrun-numeric-extra-before.log",
+      "result": "1 genuine accepted mutation failure /2 assertions after numeric fixture correction"
+    }
+  ],
+  "after": [
+    {
+      "log": "/private/tmp/picksports-mlb-modelrun-proof-after-attempt1.log",
+      "result": "17 passed /2 fixture comparison failures /148 assertions /30.11s"
+    },
+    {
+      "log": "/private/tmp/picksports-mlb-modelrun-proof-after-attempt2.log",
+      "result": "22 passed /2 new fixture started_at constraint errors /158 assertions /37.43s"
+    },
+    {
+      "log": "/private/tmp/picksports-mlb-modelrun-proof-after-budget.log",
+      "result": "2 passed /6 assertions /3.46s after explicit fixture started_at; no guard change"
+    }
+  ],
+  "format_log": "/private/tmp/picksports-mlb-modelrun-proof-pint.log",
+  "memory_limit": "128MiB",
+  "native": "pending",
+  "remaining": [
+    "artifact reader/current admission",
+    "weekly/remote promotion/cohort entrants",
+    "source/session native fence proof",
+    "data-only Python/PHP version handoff"
+  ]
+}

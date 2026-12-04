@@ -39,14 +39,31 @@ export function usePredictionCardRecommendation(
                 : null,
         ),
     );
-    const pregameCalls = computed(() =>
-        pregameBetCalls(props.prediction, homeTeamLabel(), awayTeamLabel()),
-    );
+    const pregameCalls = computed(() => {
+        const homeScore = game.homeScore();
+        const awayScore = game.awayScore();
+        const finalHomeMargin =
+            props.dashboard &&
+            isFinal() &&
+            homeScore !== null &&
+            awayScore !== null
+                ? homeScore - awayScore
+                : null;
+
+        return pregameBetCalls(
+            props.prediction,
+            homeTeamLabel(),
+            awayTeamLabel(),
+            props.dashboard,
+            finalHomeMargin,
+        );
+    });
 
     function preGameTeamLabel(): string {
-        return preGameWinProbability() >= 0.5
-            ? homeTeamLabel()
-            : awayTeamLabel();
+        const probability = preGameWinProbability();
+        if (probability === null) return 'Model winner unavailable';
+        if (probability === 0.5) return 'Even matchup';
+        return probability > 0.5 ? homeTeamLabel() : awayTeamLabel();
     }
 
     function asRecord(value: unknown): Record<string, unknown> {
@@ -331,6 +348,19 @@ export function usePredictionCardRecommendation(
         return null;
     }
 
+    const dashboardWinnerGrade = computed(() => {
+        if (!isFinal()) return null;
+
+        switch (winnerCorrect()) {
+            case true:
+                return { label: 'Correct', rowClass: 'bg-emerald-500/10' };
+            case false:
+                return { label: 'Incorrect', rowClass: 'bg-red-500/10' };
+            default:
+                return { label: 'Ungraded', rowClass: '' };
+        }
+    });
+
     function dashboardCardTone():
         | 'quiet'
         | 'positive'
@@ -408,7 +438,10 @@ export function usePredictionCardRecommendation(
     }
 
     function dashboardPrimaryPickLabel(): string {
-        return `Moneyline pick: ${preGameTeamLabel()}`;
+        const label = preGameTeamLabel();
+        return label === 'Model winner unavailable' || label === 'Even matchup'
+            ? label
+            : `Moneyline pick: ${label}`;
     }
 
     function dashboardSignalLabel(): string | null {
@@ -591,6 +624,7 @@ export function usePredictionCardRecommendation(
         valueSignal,
         finalResultBadgeClass,
         finalResultLabel,
+        dashboardWinnerGrade,
         dashboardCardClass,
         dashboardRailClass,
         dashboardChipClass,

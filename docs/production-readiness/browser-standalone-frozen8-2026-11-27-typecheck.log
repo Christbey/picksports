@@ -1,0 +1,8 @@
+
+> frontend:typecheck
+> npm run typecheck --workspace @picksports/frontend
+
+
+> typecheck
+> vue-tsc --noEmit --pretty false
+

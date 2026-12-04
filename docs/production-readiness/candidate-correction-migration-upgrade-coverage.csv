@@ -1,0 +1,2 @@
+path,sha256,status,review_scope,owner
+tests/Integration/MySql/CandidateCorrectionMigrationUpgradeTest.php,8167c9788499d20d8e4ce225318f7673dca89c6b17cc1a1277aa38408cb06c57,reviewed,complete-file semantic review; frozen8-pathactualMySQL47/194 includes12-additive upgrade/current-read contracts; exact individual scopes in candidate-twelve-migration-upgrade report,integration

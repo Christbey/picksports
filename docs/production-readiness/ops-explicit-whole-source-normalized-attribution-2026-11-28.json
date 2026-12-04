@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-11-28T05:03:16.909423+00:00",
+  "sources": [
+    {
+      "path": "ops-queue-evidence-twenty-complete-source-2026-11-28.csv",
+      "sha256": "e1dfde147dad82ee3f5afd68fd15a9e31381c680f5112333e5bb9a2a0910bf66",
+      "records": 20
+    },
+    {
+      "path": "ops-cfb-twenty-command-complete-source-2026-11-28.csv",
+      "sha256": "6f5d32b1074357bca71771c2f1c5d1ed8f3c64e33b912a1daf5d7bc095d44742",
+      "records": 20
+    },
+    {
+      "path": "ops-nfl-mlb-twenty-command-complete-source-2026-11-28.csv",
+      "sha256": "2fe449de14c547382b4b4d4f6fa77ac8cb2b6f04f02e10a9db2acfe72f11e444",
+      "records": 20
+    },
+    {
+      "path": "ops-remaining-command-two-complete-source-2026-11-28.csv",
+      "sha256": "3bf291dde1388aa77c59dd6fd86a68d4d2731890a0218083f2f8c93e3be436bb",
+      "records": 2
+    },
+    {
+      "path": "ops-architecture-contract-twenty-current-source-2026-11-28.csv",
+      "sha256": "0d3ec9e74ccd2ff81df6841530571799fe08367e151dbfe08a072faff2fdc2e7",
+      "records": 20
+    },
+    {
+      "path": "ops-remaining-service-five-complete-source-2026-11-28.csv",
+      "sha256": "28fd77320635baebe6950027bfd180060f24159b0da260154605865824f699bc",
+      "records": 5
+    },
+    {
+      "path": "ops-validation-thirteen-complete-source-2026-11-28.csv",
+      "sha256": "8238e3ac2470e965778a1d320dea3a2f19ab8466920a7954ea7bf8ede68fb3a1",
+      "records": 13
+    }
+  ],
+  "records": 100,
+  "current_matching": 100,
+  "stale": 0,
+  "unique_first_reviews": null,
+  "semantic_complete": false,
+  "csv_sha256": "209c3c9fbe6bec6eb4e7939954ec1c17db3fc5644782be6a73bc45532509f50d",
+  "scope": "Attribution normalization only. Exact complete_file_source_review enum; original primary row/hash retained. Tests, authoring, inventories, targeted dependencies confer no credit. Prior reports remain immutable; duplicate historical declarations do not establish a new first review."
+}

@@ -1,0 +1,41 @@
+{
+  "status": "TERMINAL_PORTABLE_FULL_WITH_THREE_RETAINED_FIXTURE_FAILURES_NOT_ACCEPTANCE",
+  "work": "/private/tmp/root-cfb-mutation-postimage-ghp4lqbm/work",
+  "owner": "/private/tmp/root-cfb-mutation-postimage-ghp4lqbm/portable-full-attempt1",
+  "tool_session": null,
+  "cases": 11169,
+  "assertions": 75940,
+  "unsuccessful": 3,
+  "scopes": 11,
+  "groups_actual_ESRCH": 12,
+  "source_vendor_inputs_rehashed": 21180,
+  "assets_rehashed": 206,
+  "fixture_and_python_runtime_rehashed": true,
+  "reconciliation": "/private/tmp/root-cfb-resumed157-PREP/mutation-portable-full-reconciliation.json",
+  "reconciliation_sha256": "04845db42dac5550855840b85ea0b020172fa12440cad72780fcefd8b46a838d",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-mutation-portable-terminal-lmd79eey",
+  "manifest_sha256": "15987c125157cd55a8a094a9fed1cb56900a92ad8784cd6cf9002e69259324d9",
+  "failures": [
+    {
+      "id": "P\\Tests\\Feature\\CFB\\LiveBettingTest::__pest_evaluable_uses_the_published_prekickoff_canonical_forecast_instead_of_a_frozen_legacy_baseline",
+      "kind": "failure",
+      "text": "uses the published prekickoff canonical forecast instead of a frozen legacy baselineFailed asserting that two strings are identical.\nat tests/Feature/CFB/LiveBettingTest.php:212"
+    },
+    {
+      "id": "P\\Tests\\Feature\\CFB\\LiveBettingTest::__pest_evaluable_it_requalifies_a_cached_canonical_baseline_when_its_event_link_changes_or_detaches#(false)",
+      "kind": "failure",
+      "text": "it requalifies a cached canonical baseline when its event link changes or detaches with data set \"(false)\"Expecting null not to be null .\nat tests/Feature/CFB/LiveBettingTest.php:361"
+    },
+    {
+      "id": "P\\Tests\\Feature\\CFB\\LiveBettingTest::__pest_evaluable_it_requalifies_a_cached_canonical_baseline_when_its_event_link_changes_or_detaches#(true)",
+      "kind": "failure",
+      "text": "it requalifies a cached canonical baseline when its event link changes or detaches with data set \"(true)\"Expecting null not to be null .\nat tests/Feature/CFB/LiveBettingTest.php:361"
+    }
+  ],
+  "successor_fixture_evidence": "outputs/production-readiness/resumed-authorization-foundation-state-2026-11-30.json",
+  "limits": [
+    "Retained failed frozen pre-authorization source; later scoped fixture passes do not replace this verdict.",
+    "No running full portable process remains; do not poll session86943 again.",
+    "Source157 remains last accepted whole checkpoint; no staging or production mutation/deployment."
+  ]
+}

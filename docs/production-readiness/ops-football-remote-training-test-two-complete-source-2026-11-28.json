@@ -1,0 +1,22 @@
+{
+  "scope": "Whole primary source only; no reviewer execution or transitive certification.",
+  "files": [
+    {
+      "path": "tests/Integration/SQLite/RemoteTrainingApiTest.php",
+      "sha256": "56e50ea63b53837952c94424b544462b02d7159b63d2720577c01ab0f557c52a",
+      "lines": 540,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole synthetic remote-worker HTTP contracts: dedicated scoped credentials, immutable uploads/quotas/staging leases, completion replay/frozen lineage, providerless object storage and post-IO revocation. Synthetic opaque model components and mocked exporters/evaluation are not training or empirical quality; Python subprocess only hashes source."
+    },
+    {
+      "path": "tests/Feature/Predictions/CanonicalFootballLifecycleTest.php",
+      "sha256": "573ec7434240393caf9ff17b09c7ceb2442e106d2aeaa579db8375074eb68dfc",
+      "lines": 696,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole CFB/NFL canonical generation/registration/evaluation/readiness API tests: frozen release calculations, prior/empty sample fallback, priced/confirmed/calibrated evidence holds, identity selectors and zero-query serialization, official availability fixture warning. NFL recommendation input and some QB evidence mocked; no real source coverage/scientific readiness/deployment certificate."
+    }
+  ],
+  "new_finding_claims": []
+}

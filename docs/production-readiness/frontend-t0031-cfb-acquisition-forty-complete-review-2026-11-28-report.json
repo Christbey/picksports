@@ -1,0 +1,15 @@
+{
+  "files": 40,
+  "lines": 3370,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "scope": "Current T0031 inventory-only CFB and ESPN acquisition/evidence tests, excluding matching complete CSV receipts. First three resumed from prior progress without reread credit.",
+  "execution": "No PHP, Node, tests, native, provider, training or application execution; no app/index mutations.",
+  "post_read_hashes": "All40 exact selection hashes stable.",
+  "limits": [
+    "Review does not establish fresh passing tests, historical availability of real inputs, scientific approval or current provider facts.",
+    "Mocked provider/queue/child/storage boundaries and synthetic SQL timestamps explicitly identified per file.",
+    "Source test assertions not universal current locking, false-save, IO or capacity guarantees.",
+    "No claim every selected file had never been read by another owner outside standardized matching CSV receipts."
+  ],
+  "coverage_sha256": "ead1da1545db7df31fdbb14800ddf1520bc180981077db0c222f64511c170bd8"
+}

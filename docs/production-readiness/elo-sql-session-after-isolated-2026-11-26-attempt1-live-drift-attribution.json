@@ -1,0 +1,11 @@
+{
+  "scope": "Attribution only; immutable native-copy result remains bound to its captured bytes. Live candidate equality was not asserted.",
+  "approved_live_change": "Moved test-only EloClockFixture beforeEach hook below imports after Pint shortened the fully qualified name. No runtime or schema source changed.",
+  "changed_paths": [
+    {
+      "path": "tests/Feature/Sports/EloManagedSnapshotIdentityTest.php",
+      "captured_sha256": "418e9fda8c18bdae2ec6c61d102938db50a337b2d79b376f59f5a94e34c77892",
+      "live_sha256": "bb4736302d14ce8cca877556e516f214f546b4975100451810ef9966121fe9b8"
+    }
+  ]
+}

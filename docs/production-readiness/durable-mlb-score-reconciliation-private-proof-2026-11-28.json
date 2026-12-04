@@ -1,0 +1,22 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/mlb-score-reconciliation-private-proof-20261128-final.tar.gz",
+  "archive_sha256": "25ae176b7a362c71488e22c2dfc676a58b5b0dd80a2bf5371b0c88e9be6ae88d",
+  "archive_bytes": 2435905,
+  "regular_unique_members": 101,
+  "pinned_payloads": 100,
+  "manifest_sha256": "a8658e8ca0b335cb3c6d6fcb164bc2e9c2dc2e456329c42daa69ec3c6d937e65",
+  "script_sha256": "2d226a810a770bf8979e3ded144e560ce99f6d3c5e3f7a43a1cb77f2d4000362",
+  "whitelist_sha256": "ea49d8cac90411db6913e65fab56bf76ca998cdcafa7975771df4e1d7d925d42",
+  "all_payloads_streamed_reconciled": true,
+  "archive_and_member_mode": "0600",
+  "readback_no_extraction": true,
+  "current_indexes_unchanged": true,
+  "current_index_sha256": "f05cb20560d7e54a4d71c436e911d33541dfce20266a2fcdaa9723a8b602d533",
+  "current_index_entries": 105,
+  "actual_historical103_prefix_preserved": true,
+  "adopted_private4_posts_preserved": true,
+  "shared_application4_paths_xml_preserved": true,
+  "no_runtime_bootstrap_database_provider_index_or_successpointer_execution": true,
+  "scope": "Originalfailedsetup5,actualbefore3/2+expanded10/4,portable44/236,old15859vendor native44after-only/failedstartup,exactsource4+preimages/adoption103. Newdependency132/newvendorproof NOTincluded. No currentwhole-source or Full12 release certificate.",
+  "completed_at_utc": "2026-11-28T05:53:04.668196+00:00"
+}

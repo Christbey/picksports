@@ -1,0 +1,23 @@
+{
+  "files": 6,
+  "lines": 809,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "status": "reviewed",
+  "depth": "complete_file_source_review",
+  "selection": "CurrentT0123 queue excluding matchingcompleteCSV; two known prior peer files conservativelyexcluded without newcredit.",
+  "hash_recheck": "All6 currenthashes stable",
+  "execution": "None: no PHP/Node/tests/native/provider/model/fit/simulation/app/index changes.",
+  "caller_trace": "Targeted rg: line-score service used by BackfillPeriodHistory/BackfillLineScores; inning odds by SyncInningOdds; candidatebuilders by MlbDailyPickService; historicalcontext by GeneratePrediction. References not extra whole-file credit.",
+  "qualified_questions": [
+    "Line-score summary fallback maps homeAway lines without service-local explicitevent/team/finalscore validation. Genuine supported fakeprovider CLI control queued afterFull10, no incidenceclaim.",
+    "Inning odds postIO/currentparent/save acknowledgement must be traced with owning snapshotrecorder before assertingunsafeupdate.",
+    "Missing historical priormetrics and heuristicprobabilities need owningproducer/eligibility contracts, no inventedsciencechange."
+  ],
+  "coverage_sha256": "28b1644e0edb8a4839a8df42327c064505c3b0c5d6043ab36a585447057ad3e9",
+  "exclusions_sha256": "531fd27da63fcc3da01f82867cf99362ce83f67d4e9c285c0f9f0a5b7df32a82",
+  "limits": [
+    "No calibrated/betapproval/promotion authority claim.",
+    "No resource/nativeconcurrency/providerfreshness acceptance.",
+    "Full dependencies referenced not credited by association."
+  ]
+}

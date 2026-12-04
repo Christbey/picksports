@@ -4,7 +4,9 @@ use App\Http\Controllers\PerformanceController;
 use App\Http\Controllers\PublicSportPageController;
 use App\Models\CBB\Game as CbbGame;
 use App\Services\PerformanceStatistics;
+use App\Support\CbbBracketWinProbability;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -64,18 +66,19 @@ Route::get('/sitemap-news.xml', function () {
 })->name('sitemap-news');
 
 Route::get('/', function () {
-    $performanceStats = app(PerformanceStatistics::class);
-    $overall = $performanceStats->getOverallStats();
-    $recent = $performanceStats->getRecentPerformance();
-    $roi = $performanceStats->calculateROI();
+    $performance = Cache::flexible('home:performance:v1:'.now()->toDateString(), [60, 300], function (): array {
+        $statistics = app(PerformanceStatistics::class);
+
+        return [
+            'overall' => $statistics->getOverallStats(),
+            'recent' => $statistics->getRecentPerformance(),
+            'roi' => $statistics->calculateROI(),
+        ];
+    });
 
     return Inertia::render('Welcome', [
         'canRegister' => Features::enabled(Features::registration()),
-        'performance' => [
-            'overall' => $overall,
-            'recent' => $recent,
-            'roi' => $roi,
-        ],
+        'performance' => $performance,
     ]);
 })->name('home');
 
@@ -143,10 +146,7 @@ Route::get('march-madness-bracket', function () {
                 ],
                 'name' => $game->name,
                 'prediction' => $game->prediction
-                    ? [
-                        'homeWinProbability' => (float) $game->prediction->win_probability,
-                        'awayWinProbability' => round(1 - (float) $game->prediction->win_probability, 3),
-                    ]
+                    ? CbbBracketWinProbability::from($game->prediction->win_probability)
                     : null,
             ];
         })

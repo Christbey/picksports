@@ -1,0 +1,35 @@
+{
+  "status": "fixed_private_pending_full_release",
+  "scope": "CBB tournament records require paired observed final scores; incomplete finals refuse outlook publication before new snapshot/output writes.",
+  "manifest": "/private/tmp/cbb-tournament-incomplete-result-repair-20261128/final-overlay/manifest.json",
+  "manifest_sha256": "2b2b6fdcb1aad9364b592f922056af68bb84f1bf870a2b4c701584985871dc39",
+  "report_sha256": "7add6231f54777ac5e25d7d5389a64d3d33bb29118930ccab54cde327001fbc0",
+  "peer": "/private/tmp/ops-cbb-tournament-incomplete-portable-source-peer-20261128.json",
+  "peer_sha256": "344bc21f1608142d67054a134266a895bc9b149604b4aa0295d0495d8f4cfa8d",
+  "files": [
+    {
+      "path": "app/Actions/CBB/GenerateTournamentForecast.php",
+      "source": "/private/tmp/cbb-tournament-incomplete-result-repair-20261128/final-overlay/source/app/Actions/CBB/GenerateTournamentForecast.php",
+      "pre_sha256": "936f318d9cd1b1aec24e3d85965ebfd24794a18fc23439f083f46e0dc423a3d8",
+      "post_sha256": "daa0fecf2b758b091a0e0f2464003b1cd1fa0068fc6e52ba496c83bdd642dbb2"
+    },
+    {
+      "path": "app/Actions/CBB/RecalculateTournamentOutlook.php",
+      "source": "/private/tmp/cbb-tournament-incomplete-result-repair-20261128/final-overlay/source/app/Actions/CBB/RecalculateTournamentOutlook.php",
+      "pre_sha256": "82ec3b62858ac0ce98ff1548dcfff32ba151bba09124cf3371e13a3d101ef905",
+      "post_sha256": "7f3f44b9f2fc473e8f0aa2e16d9f06466352ec99f51fbf9086a2d3ca7c2cce88"
+    },
+    {
+      "path": "tests/Feature/CBB/TournamentIncompleteResultBoundaryTest.php",
+      "source": "/private/tmp/cbb-tournament-incomplete-result-repair-20261128/final-overlay/source/tests/Feature/CBB/TournamentIncompleteResultBoundaryTest.php",
+      "pre_sha256": null,
+      "post_sha256": "46a0dce42274a88815d533a91c2824a3cf9a2e0805406e5173afd2a09ab00831"
+    }
+  ],
+  "before": "Corrected actual16:6 genuine failures/10 positives/151assertions. Original fixture setup epochs remain separately preserved.",
+  "portable_after": "Formatted same16/172 plus owning5file70/541 at256M; Pint3. Ten known-positive full arrays/generated2026 rows conserved.",
+  "limits": "PortableSQLite only; native pending. Crossseason2025 history preservation only, not same-season multiversion guarantee. No probability formulas, model/default/approval changes, no replacement probabilities or equal-score policy change. No provider/production/schema/bootstrap execution. Full12 frozen102 predates this repair; no whole-suite or release transfer.",
+  "prior_index_count": 104,
+  "new_index_count": 105,
+  "prior_index_sha256": "ac26608c8f825e7e7bd3e09d193c41d43e313ac61d992794b54c4708bf605b07"
+}

@@ -1,0 +1,12 @@
+{
+  "release_id": 23,
+  "version": "1.10.0",
+  "status": "approved",
+  "configuration_hash": "d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4",
+  "artifact_id": "01a14a24-f244-70ab-81d0-cbc2f14d23f7",
+  "normalizer_version": "5",
+  "retired_release_ids": [
+    22
+  ],
+  "effective_at": "2026-10-17T08:57:51-05:00"
+}

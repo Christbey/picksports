@@ -1,0 +1,96 @@
+{
+  "root": "/private/tmp/ops-ci-identities-78gvr2vk",
+  "scope": "CI test infrastructure only; exact canonical IDs supplement existing JUnit checks. No application/runtime/config/scientific changes.",
+  "proposed_paths": [
+    {
+      "path": ".github/workflows/tests.yml",
+      "source": "/private/tmp/ops-ci-identities-78gvr2vk/.github/workflows/tests.yml",
+      "expected_preimage_sha256": "08cbd091d0255698d4ba9307991a6a07870ce749942483c7baf291688c51a4d8",
+      "sha256": "28f2327fcf0122830c1bf5fff665df05bb42276d4cc0465669412b4f85d314cd"
+    },
+    {
+      "path": "scripts/php-ci-bootstrap.php",
+      "source": "/private/tmp/ops-ci-identities-78gvr2vk/scripts/php-ci-bootstrap.php",
+      "expected_preimage_sha256": null,
+      "sha256": "6ab7453f651521b666c2d7e4964666422724f0269f430cb0bbeebb57bf1b747a"
+    },
+    {
+      "path": "scripts/verify-php-ci-results.py",
+      "source": "/private/tmp/ops-ci-identities-78gvr2vk/scripts/verify-php-ci-results.py",
+      "expected_preimage_sha256": "200c8d067d94c7856bf25a1a070631e01afa61d877fb95b73936cbe2ffc80310",
+      "sha256": "1a3eb7508a29cd54027664d64d84c7f0d684f0c9d96a6acbb674628e62d04207"
+    },
+    {
+      "path": "scripts/test_verify_php_ci_results.py",
+      "source": "/private/tmp/ops-ci-identities-78gvr2vk/scripts/test_verify_php_ci_results.py",
+      "expected_preimage_sha256": "ffe38e44ed67003f2072fbfd1daca3f94b3beb46a78a9d2d57b1a9962b1f2b32",
+      "sha256": "ff6ce9628d4682f512b7974bb4ea48dcd52f8c9d9c2e5c4bf6cc08b5a4b2a358"
+    }
+  ],
+  "before": "Original verifier accepted same-class substitution; added control produced one genuine assertion failure/six positives.",
+  "history": [
+    "Initial after had a Python test string syntax error; retained separately.",
+    "Heuristic exact JUnit prototype passed nine synthetic Python controls and actual five Pest tests, but refused legitimate mixed plain PHPUnit because Pest publishes TestDox human names. Preserved mismatch evidence; heuristic entirely removed from proposed code."
+  ],
+  "current_design": [
+    "Optional explicit CLI --bootstrap scripts/php-ci-bootstrap.php, env PICKSPORTS_PHP_CI_EVENTS points to one fresh exclusive JSONL file per serial CI shard. Ordinary application and default phpunit bootstrap unchanged.",
+    "Pinned PHPUnit event tracer emits raw exact Test::id() for passed/finished/unsuccessful and start/end markers; JSON escaping retains multiline/quotes/Unicode datasets. No JUnit-name inversion, prefix/dataset identity normalization or heuristic collapse.",
+    "Verifier requires every selected raw identity passed and finished exactly once, no unknown/unsuccessful/duplicate/missing/out-of-order event; shard planned union still equals full discovery exactly once. Original JUnit child status, per-class count, duplicate displayed identity and assertion accounting remain.",
+    "Workflow explicitly supplies per-shard event path/bootstrap and uploads both XML and JSONL. CI uses --shard serially, not --parallel."
+  ],
+  "proof": {
+    "python": "12/12 unit tests pass; original6 controls retained +same-class substitution/missing/duplicate/outcomes/arbitraryTestDox-multiline/incomplete-log controls",
+    "actual_formatted_pest": "12/12 tests/12 assertions, mixed Pest+plain PHPUnit and explicit arbitrary TestDox, numeric/named/quoted/Unicode/multiline datasets. Exact verifier accepts captured raw IDs.",
+    "actual_negatives": "Existing file clean refusal exit2 before tests; unchanged prior JSONL retained. Separate actual known failing+skipped tests exit1, logs unsuccessful+finished canonical IDs.",
+    "format": "Exact new bootstrap Pint applied; final actual formatted-source probe retained.",
+    "capacity": "Final pure formatted probe crossed root native hold message; completed before hold delivery, no DB/application and no process remains. No timing/performance inference."
+  },
+  "evidence_sha256": {
+    "/private/tmp/ops-ci-identity-before.log": "b1f15e626e4fcb7116ee18476c87ea1dfd7717c7452e9ced3363728610786b6a",
+    "/private/tmp/ops-ci-identity-after1.log": "53452eb0bc71fced28c7adfaf4151cf267ba5fd294182d57e3eac1d89ae6388e",
+    "/private/tmp/ops-ci-identity-after2.log": "8ca6cbe01dbeceb4c0b2e9da0d05840f0866ccb3a80eb0612d765ca389172004",
+    "/private/tmp/ops-ci-identity-after3.log": "75fba743710fa8701bf5b43b3a05777218c0adb981f5677e7360b6f3b6247ae8",
+    "/private/tmp/ops-ci-identity-actual-pest-after.log": "37989305a0afa6e8649ae4b588b7c410b285f39858c908645a738e29e21c0dd5",
+    "/private/tmp/ops-ci-identity-actual-pest-final.log": "ec1d91444d87bf0f6dd8a99e56b1341b2331821ce430cd2e3188dd9ccb81d23e",
+    "/private/tmp/ops-ci-identity-machine-after1.log": "8ffa5975dbde749685ff98587bd42d81c65a4fbb8cdb7823318908026d6cecb9",
+    "/private/tmp/ops-ci-identity-machine-final.log": "c0cb98a70693b463069afba413d352f8fdc8540f469b9f3860e3385ec8c426dd",
+    "/private/tmp/ops-ci-identities-78gvr2vk/full.xml": "048d0e8dae6f789a58aedffbc712e50c4918c8919a567b187ec72d5969b6cbed",
+    "/private/tmp/ops-ci-identities-78gvr2vk/planned-1.xml": "048d0e8dae6f789a58aedffbc712e50c4918c8919a567b187ec72d5969b6cbed",
+    "/private/tmp/ops-ci-identities-78gvr2vk/junit-formatted.xml": "63fd57e98796542a119c77b8ddb8c7ea304bdc5a1c5b465b42e496f6fbe3664c",
+    "/private/tmp/ops-ci-identities-78gvr2vk/events-formatted.jsonl": "c5b42d41684fee2fc196a9e7c24d40cd38b248f1d0d9c47be6e3f6ea6d28c144",
+    "/private/tmp/ops-ci-identities-78gvr2vk/machine-formatted-execution.log": "28543edd931a51796bed1eb78ecfd4de981827014e6147dcfbb0fdc015cab172",
+    "/private/tmp/ops-ci-identities-78gvr2vk/machine-existing-log-refusal.log": "51ac8bf2f381076f52a2b01ee79d3f96188f91d28bed90093aeea6ca9e3c7bce",
+    "/private/tmp/ops-ci-identities-78gvr2vk/machine-nonpassing.log": "7ce818d44c25e87955ca8af84fbf2a49f7c0291741c542b1ee33e7ac344da627",
+    "/private/tmp/ops-ci-identities-78gvr2vk/events-nonpassing.jsonl": "95b56233b61d90cb5e958dd1a98f3e2300a5e87a2b482469f6f6fe075e64ac8e",
+    "/private/tmp/ops-ci-identities-78gvr2vk/junit-nonpassing.xml": "405181f033b3344f2906b83102f71bc2b61ff2ffbb703ebfbd0c7d5464c2bcdd",
+    "/private/tmp/ops-ci-identities-78gvr2vk/tests/Unit/PhpunitProtocolTest.php": "e1422625e80bdea8f933e62756b6fbc077df1bd38a43646fdf9d95e3d5380735",
+    "/private/tmp/ops-ci-identities-78gvr2vk/tests/Unit/ProtocolIdentityTest.php": "52250b10c450aba840527e825d27f7a045ae618f8c7aa69ceafe5d3237bba8cc",
+    "/private/tmp/ops-ci-identities-78gvr2vk/probe-nonpassing/NonpassingTest.php": "063aafaf867353165ee3570b6a54975412663c5a79ad59afde9e02da8bef83dc",
+    "/private/tmp/ops-ci-identities-78gvr2vk/phpunit.protocol.xml": "1a28b1087e2754624c10f3924f5108e2ed20e330187e31bed1590c2f4002020f"
+  },
+  "limits": [
+    "Canonical evidence is generated by trusted test infrastructure; not tamper-proof against test code deliberately forging logs or arbitrary filesystem writes.",
+    "Current serial-per-shard CI profile only. Sharing a path across --parallel worker processes is unsupported and exclusive creation refuses reuse; no parallel execution claim.",
+    "No whole GitHub workflow/cloud/toolchain rerun; actual miniature probe uses existing pinned private vendor. No network/install/app/provider/native access.",
+    "No guarantee for arbitrary future PHPUnit/Pest event format changes; pinned producer source and actual protocol proof are bound.",
+    "Existing JUnit duplicate human-name check retained; arbitrary colliding TestDox display names within a class can still be conservatively refused.",
+    "JSONL events add observational CI IO; no hardRSS/file-size/SLO claim."
+  ],
+  "preserved_before_fixture": {
+    "root": "/private/tmp/ops-ci-identity-proof/before-fixture",
+    "qualification": "Original verifier/current accepted preimage plus separately preserved same added before control, replayed Python-only after repair; genuine1failure/6positives. Initial original before log remains unchanged.",
+    "hashes": {
+      "/private/tmp/ops-ci-identity-proof/before-fixture/reproduced-before.log": "51a35afad3fac176e66c2d84d74cb9d2bf841061c5a9d3eca99544f0e5d3f24c",
+      "/private/tmp/ops-ci-identity-proof/before-fixture/scripts/verify-php-ci-results.py": "200c8d067d94c7856bf25a1a070631e01afa61d877fb95b73936cbe2ffc80310",
+      "/private/tmp/ops-ci-identity-proof/before-fixture/scripts/test_verify_php_ci_results.py": "2a3ae2e761b1e464f4189d7dfe2d0d93a8b453f1783b78fda08f76fb2b39845a"
+    }
+  },
+  "pinned_producer_source_hashes": {
+    "vendor/phpunit/phpunit/src/Event/Value/Test/TestMethod.php": "5ae1c20ea96844fc9e0cdedd5df22787da3a343e7053125fd01cc6b883921c6d",
+    "vendor/phpunit/phpunit/src/TextUI/Command/Commands/ListTestsAsXmlCommand.php": "3deb2da16c1693865d3d4f681a21b68a87a3a3dcdb9487f2b9381eff33d82501",
+    "vendor/pestphp/pest/overrides/Logging/JUnit/JunitXmlLogger.php": "805618683dd7ff931fd9602f1ce71d1bcf9d4d48e59208689c8322f33c93a3fb",
+    "vendor/pestphp/pest/src/Logging/Converter.php": "3f337956c7dc07f2becdf30377d160c5f63ec7c6488f1d877fdaa4d00b227aa4",
+    "vendor/nunomaduro/collision/src/Adapters/Laravel/Commands/TestCommand.php": "f068de9f9674924486ea6f4cea3d50e32b0507ddfb3dfbf02178c6d441019219"
+  },
+  "workflow_forwarding_source_review": "Collision TestCommand preserves --bootstrap in phpunitArguments and inherits parent env via Symfony Process; current Composer CI is serial per shard. No RunInSeparateProcess/processIsolation declaration found in current tests/config source scan."
+}

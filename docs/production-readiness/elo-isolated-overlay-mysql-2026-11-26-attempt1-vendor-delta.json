@@ -1,0 +1,17 @@
+{
+  "scope": "Supplemental vendor delta analysis; original attempt1 cleanup vendor-integrity=false remains unchanged",
+  "changed": [
+    "vendor/pestphp/pest/.temp/test-results"
+  ],
+  "added": [],
+  "removed": [],
+  "only_known_generated_cache_changed": true,
+  "dependency_php_and_other_vendor_bytes_unchanged": true,
+  "cache_before_sha256": "8f0fd4758d2808fb55f593e5424bd0307b85445dc61db4ee9c1ec71e5b410bfc",
+  "cache_after_sha256": "f5d3780d7807060fe15fa84506c75d0757da0b7c44dbd528b139cb122ac5bcf6",
+  "primary_local_sources": [
+    "vendor/pestphp/pest/src/Plugins/Cache.php",
+    "vendor/phpunit/phpunit/src/TextUI/Configuration/Merger.php:81",
+    "vendor/pestphp/pest/overrides/Runner/ResultCache/DefaultResultCache.php:176"
+  ]
+}

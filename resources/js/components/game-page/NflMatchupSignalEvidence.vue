@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import NflSituationalVisuals from './NflSituationalVisuals.vue';
 import NflMatchupCatalog from './NflMatchupCatalog.vue';
 import NflEpaMatchupContext from './NflEpaMatchupContext.vue';
 import {
@@ -133,6 +134,7 @@ const unavailable = computed(() =>
             No supported matchup conditions are confirmed for this sample.
             Missing history is not evidence of a disadvantage.
         </p>
+        <NflSituationalVisuals :data="data" />
         <NflMatchupCatalog :data="data" />
         <details v-if="adminDiagnostics">
             <summary

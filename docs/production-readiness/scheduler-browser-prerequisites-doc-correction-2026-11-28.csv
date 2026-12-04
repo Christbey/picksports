@@ -1,0 +1,3 @@
+path,sha256,status,review_depth,semantic_notes
+SCHEDULER_REFERENCE.md,5c94b89308c49fd85580486224d4fa8ccaba583d10e4cea3806e2b16402635c9,reviewed,complete_preimage_plus_reviewed_delta,Exact whole preimage/source review plus one-sentence correction. Not a deployment certificate.
+docs/operations/accessibility-fixtures.md,1e8e3cc005af63aaf579761b8ff5652d7f890f7f59299da55682bf83f83b5a96,reviewed,complete_preimage_plus_reviewed_delta,Exact whole preimage/source review plus one-sentence correction. Not a deployment certificate.

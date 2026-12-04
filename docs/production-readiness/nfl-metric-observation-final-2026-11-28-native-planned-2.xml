@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<testSuite xmlns="https://xml.phpunit.de/testSuite">
+ <tests>
+  <testClass name="P\Tests\Feature\NFL\MetricCaptureObservationClockTest" file="/private/tmp/nfl-metric-native-ygszlkwg/work/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(170) : eval()'d code">
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_altered_receipt_values_and_an_oversized_descriptor_without_inventing_lineage" name="__pest_evaluable_it_refuses_altered_receipt_values_and_an_oversized_descriptor_without_inventing_lineage"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_labels_reconstruction_separately_from_a_current_receipt_at_the_same_cutoff" name="__pest_evaluable_it_labels_reconstruction_separately_from_a_current_receipt_at_the_same_cutoff"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_does_not_move_observation_time_to_a_requested_future_cutoff" name="__pest_evaluable_it_does_not_move_observation_time_to_a_requested_future_cutoff"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_checks_every_receipt_again_after_the_final_creating_observer" name="__pest_evaluable_it_checks_every_receipt_again_after_the_final_creating_observer"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_keeps_an_empty_season_empty_without_manufacturing_a_receipt" name="__pest_evaluable_it_keeps_an_empty_season_empty_without_manufacturing_a_receipt"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_round_trips_the_declared_application_wall_carrier_including_real_local_midnight#('2026-11-28T12:00:00Z', '2026-11-28 06:00:00')" name="__pest_evaluable_it_round_trips_the_declared_application_wall_carrier_including_real_local_midnight"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_round_trips_the_declared_application_wall_carrier_including_real_local_midnight#('2026-11-28T06:00:00Z', '2026-11-28 00:00:00')" name="__pest_evaluable_it_round_trips_the_declared_application_wall_carrier_including_real_local_midnight"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_does_not_admit_an_observation_from_later_in_the_same_stored_second" name="__pest_evaluable_it_does_not_admit_an_observation_from_later_in_the_same_stored_second"/>
+  </testClass>
+ </tests>
+ <groups>
+  <group name="default">
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_altered_receipt_values_and_an_oversized_descriptor_without_inventing_lineage"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_labels_reconstruction_separately_from_a_current_receipt_at_the_same_cutoff"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_does_not_move_observation_time_to_a_requested_future_cutoff"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_checks_every_receipt_again_after_the_final_creating_observer"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_keeps_an_empty_season_empty_without_manufacturing_a_receipt"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_round_trips_the_declared_application_wall_carrier_including_real_local_midnight#('2026-11-28T12:00:00Z', '2026-11-28 06:00:00')"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_round_trips_the_declared_application_wall_carrier_including_real_local_midnight#('2026-11-28T06:00:00Z', '2026-11-28 00:00:00')"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_does_not_admit_an_observation_from_later_in_the_same_stored_second"/>
+  </group>
+ </groups>
+</testSuite>

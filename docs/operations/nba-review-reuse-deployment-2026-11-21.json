@@ -1,0 +1,181 @@
+{
+  "deployment": {
+    "id": "depl-a3484db5-60c1-4020-a293-005673bb16ec",
+    "status": "deployment.succeeded",
+    "commitHash": "4df92d6802cb8ba1356ad888d500347b4f2c6b56",
+    "startedAt": "2026-11-22T01:02:47.000000Z",
+    "finishedAt": "2026-11-22T01:04:09.000000Z",
+    "failureReason": null
+  },
+  "previous_release": "2dbf544ce016b7294c88e03b64a428671b16a0b8",
+  "summary": {
+    "verified_at": "2026-11-21T19:04:34-06:00",
+    "migration_count": 356,
+    "pending_migrations": [],
+    "nfl_schemas_unchanged": 37,
+    "nfl_samples_unchanged": 2,
+    "reuse_enabled": false,
+    "automation_enabled": false,
+    "lineage_rows": 0,
+    "staged_and_running_environment_values_unchanged": 145,
+    "scope_expires": "2026-11-22T01:55:04+00:00",
+    "public_health": {
+      "/up": {
+        "status": "200",
+        "curl_exit": 0
+      },
+      "/api/v2/sports": {
+        "status": "200",
+        "curl_exit": 0
+      },
+      "/nfl": {
+        "status": "200",
+        "curl_exit": 0
+      }
+    },
+    "lineage_foreign_keys_verified": 2,
+    "lineage_unique_identity_verified": true
+  },
+  "verification_provenance": "Authorized Laravel Cloud console with explicit read-only database transactions, plus public curl health checks. No authenticated sports API token was created or used.",
+  "command_ids": {
+    "schema_before": "comm-a3484d73-1f7c-42ec-b0fc-78ba9931e85b",
+    "nfl_before": "comm-a3484d81-16d0-455f-b439-a730321e47c9",
+    "schema_after": "comm-a3484e58-20a8-4dce-b65c-3dc43b269a9c",
+    "nfl_after": "comm-a3484e58-6b3b-4f2e-b898-a98103deb376",
+    "scope_after": "comm-a3484e58-4e37-4f9e-8e5e-226d5964d36b",
+    "running_environment": "comm-a3484e5a-a23c-49c4-96b5-d47d488e9055"
+  },
+  "local_verification": {
+    "sqlite_tests": 233,
+    "sqlite_assertions": 1336,
+    "mysql_tests": 233,
+    "mysql_assertions": 1336
+  },
+  "provider_requests_from_verification": 0,
+  "openai_requests_from_verification": 0,
+  "settings_changed": false,
+  "nfl_before": {
+    "observed_at": "2026-11-21T19:02:13-06:00",
+    "transaction": "read_only",
+    "games": [
+      {
+        "game_id": 1867,
+        "sport_event_id": 9675,
+        "status": "STATUS_SCHEDULED",
+        "prediction_source": "predictions",
+        "prediction_id": 73992,
+        "research_schema": "game_research_summary_v1",
+        "research_status": "partial",
+        "research_applicability": "outdated",
+        "research_revision_id": 18642,
+        "numeric_adjustment_policy": "existing_nfl_compatibility",
+        "active_injury_rows": 34
+      },
+      {
+        "game_id": 1857,
+        "sport_event_id": 9665,
+        "status": "STATUS_SCHEDULED",
+        "prediction_source": "predictions",
+        "prediction_id": 73982,
+        "research_schema": "game_research_summary_v1",
+        "research_status": "unavailable",
+        "research_applicability": "outdated",
+        "research_revision_id": 18624,
+        "numeric_adjustment_policy": "existing_nfl_compatibility",
+        "active_injury_rows": 27
+      }
+    ],
+    "write_queries": 0,
+    "provider_calls": 0,
+    "queued_jobs": 0
+  },
+  "nfl_after": {
+    "observed_at": "2026-11-21T19:04:34-06:00",
+    "transaction": "read_only",
+    "games": [
+      {
+        "game_id": 1867,
+        "sport_event_id": 9675,
+        "status": "STATUS_SCHEDULED",
+        "prediction_source": "predictions",
+        "prediction_id": 73992,
+        "research_schema": "game_research_summary_v1",
+        "research_status": "partial",
+        "research_applicability": "outdated",
+        "research_revision_id": 18642,
+        "numeric_adjustment_policy": "existing_nfl_compatibility",
+        "active_injury_rows": 34
+      },
+      {
+        "game_id": 1857,
+        "sport_event_id": 9665,
+        "status": "STATUS_SCHEDULED",
+        "prediction_source": "predictions",
+        "prediction_id": 73982,
+        "research_schema": "game_research_summary_v1",
+        "research_status": "unavailable",
+        "research_applicability": "outdated",
+        "research_revision_id": 18624,
+        "numeric_adjustment_policy": "existing_nfl_compatibility",
+        "active_injury_rows": 27
+      }
+    ],
+    "write_queries": 0,
+    "provider_calls": 0,
+    "queued_jobs": 0
+  },
+  "scope_after": {
+    "now": "2026-11-21T19:04:34-06:00",
+    "reuse_flag": false,
+    "nba_reuse_effective": false,
+    "nfl_reuse_effective": false,
+    "revalidation_rows": 0,
+    "selected_game_status": "STATUS_SCHEDULED",
+    "capture": true,
+    "adapter": true,
+    "scope_ids": [
+      "2",
+      "26"
+    ],
+    "expires": "2026-11-22T01:55:04+00:00",
+    "allowed_team_ids": [
+      2,
+      26
+    ],
+    "scheduler": false,
+    "publisher": false,
+    "structured_sources": [
+      {
+        "id": 3,
+        "team_id": 2,
+        "source_key": "espn-nba-injuries:2",
+        "enabled": 1
+      },
+      {
+        "id": 4,
+        "team_id": 26,
+        "source_key": "espn-nba-injuries:23",
+        "enabled": 1
+      },
+      {
+        "id": 5,
+        "team_id": null,
+        "source_key": "espn-nba-context:401910028",
+        "enabled": 1
+      }
+    ],
+    "observation_teams": [
+      2,
+      26
+    ],
+    "state_teams": [
+      2,
+      26
+    ],
+    "context_rows": 2,
+    "context_games": [
+      1710
+    ],
+    "migration_count": 356
+  }
+}

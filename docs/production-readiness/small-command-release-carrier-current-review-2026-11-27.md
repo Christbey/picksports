@@ -1,0 +1,13 @@
+# Additional small-file review — November 27, 2026
+
+All 35 exact files in [the coverage receipt](small-command-release-carrier-current-coverage-2026-11-27.csv) were read completely in the private candidate. This records source review, not a test run or acceptance of their delegated behavior. No runtime source was changed by this review.
+
+The grading, odds, provider and readiness wrappers bind the intended sport-specific classes and command names. NBA and WCBB bare legacy grading commands inherit calendar-year defaults while the existing basketball season helper uses an ending-year July rollover; CBB already overrides the default. The [subsequent private repair](basketball-grading-season-2026-11-27.json) changes only the two defaults to the existing helper, with four genuine before failures and sixteen passing routing cases afterward. Explicit seasons and retired-legacy behavior are preserved. It is not evidence that the scheduled canonical pipeline graded the wrong season.
+
+The CBB release inheritance chain makes score-margin, peer-prior, cold-start and roster configuration choices explicit per semantic version. The roster release enables evidence but keeps adjustment off; the later total-calibration definition assigns zero high-total slope. This read neither validated those scientific choices nor activated any release. The NFL full-model definition explicitly names its frozen forecast source.
+
+The snapshot metadata model hides its payload in serialization and declares digest keys and byte-count casts. These declarations alone do not establish immutability or bounded IO: the owning store/read guards remain the authority. Submission fields intentionally include status and user ID; model fillability alone is not authorization, so controller policies and validation remain separate evidence.
+
+The training-completion carrier is readonly but publicly constructible; only the preparing service's exact-object ownership may authorize a commit. PredictionDeliveryContext and TeamSummary carry typed values; readonly references do not make contained Eloquent models deeply immutable. NFL market freshness delegates to the shared stored-observation capture with a bounded-positive configuration default. No fresh provider/API call was made.
+
+Required-config helpers reject empty or sentinel strings only; they are not generalized class-name or provider-key validators. Site-asset sync and CFBD boxscore commands delegate mutations and return success only after their calls return; this small-file read does not certify storage delivery, paid-provider behavior, complete data, or recovery.

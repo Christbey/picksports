@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "seconds": 2.06,
+  "source_hashes": {
+    "app/Console/Commands/SyncUserRoles.php": "da77f1eae060fed44e1ecf9d632dc8347c98f86232641e6d5a4ffb5c620afda8",
+    "tests/Feature/Auth/SyncUserRolesProvenanceTest.php": "0f1dcdaa649709542b420549b2601945b6fe168e4a2825a085bc1196b0535e17"
+  },
+  "source_unchanged": true,
+  "scope": "Private synthetic SQLite actual CLI; no real billing/provider"
+}

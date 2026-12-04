@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-28T00:02:10.425914+00:00",
+  "accepted_postimages_checked": 561,
+  "ui_receipt_sha256": "c9c8289b41528848fc582dcb9b16e54b407929a54626006e5bb5205a0aefc75b",
+  "dashboard_receipt_sha256": "f38cc5a3d754e893a8015fb5609a31d4200f0f5cdcc8046d35e6450c9605f515",
+  "added_findings": [
+    "ACCOUNT-PASSKEY-LIST-STATE-01",
+    "CHECKOUT-ANALYTICS-AUTHORITY-01",
+    "DASHBOARD-HEALTH-OBSERVATION-01"
+  ],
+  "rows": 244,
+  "backup": "/private/tmp/root-ui-dashboard-findings-before-td7dky95",
+  "scope": "Private source and scoped checks only, frozen9 remains separate; FPI native-v4 failed and remains unadopted; no production or every-file certificate."
+}

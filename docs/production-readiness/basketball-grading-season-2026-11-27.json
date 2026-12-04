@@ -1,0 +1,27 @@
+{
+  "before": "4 genuine wrongseason failures,12 positive,49assertions2.05s256M",
+  "after": "16 passed57assertions1.88s256M, exact3Pintpass",
+  "evidence": {
+    "grading-season-before.json": "6d956624eb834d90f555edbb02186fb7afd19aab694988f59d646a159deb9fc3",
+    "grading-season-before.log": "117a852afdc5c6c2609a3e589b71e345ba8756e24d0ca583f25f9fbf6dee61b6",
+    "grading-season-after.json": "2eb157daebfda1c51bfafed14a7a2778fceba37188cf591da08bfe11b181a1f6",
+    "grading-season-after.log": "da2baf41cebc5f3586b3c626deaf5dccf5500b38f347d071c86e97dad9e763b6"
+  },
+  "proof_cases": [
+    "NBA/WCBB/CBB ChicagoJuly1 UTC04:59:59 vs05:00:00+November default actualcommand mockedaction execute scope",
+    "Explicit2021 forNBA/WCBB/CBB/WNBA/NFL preserved",
+    "WNBA/NFL currentcalendar-year defaults preserved"
+  ],
+  "source_trace": {
+    "BasketballSeason": "Existing America/Chicago month>=7 ending-year policy, no change",
+    "scheduler": "routes/console.php scheduleSportPipeline alreadypasses --season=$basketballSeasonYear forNBA/WCBB, so schedulerexplicit behavior unchanged",
+    "producer": "NBA and WCBB ESPN SyncGames retain DTO provider season; no inference from external sportsfacts",
+    "action": "AbstractGradePredictions execute filters games.season argument; all grade admission/receipt/authority code unchanged"
+  },
+  "limitations": [
+    "Mocked action routing proof, not real grading/model reactivation or empirical/math certification",
+    "No native/concurrency/provider/production execution",
+    "New threepath overlay excluded from failed third immutable whole-suite proof; no whole-green claim"
+  ],
+  "manifest_sha256": "9026279ce77323e0139da8af6c191ba410c3630846714017bf4b6abf0e519844"
+}

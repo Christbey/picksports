@@ -1,0 +1,115 @@
+{
+  "status": "ACCEPTED_SCOPED_ATTEMPT2_OUTCOME_AND_STATIC_ARTIFACT_CLOSURE",
+  "utc": "2026-11-28T06:02:52.330912+00:00",
+  "capture_manifest_sha256": "f67340ba5bd15b538b6a9d2ed434695a7fa7c809d95d30c34cc432e2300f2844",
+  "proof_sha256": "dd312fac6e648b31787b8c971f3c264fb43b0c7fc3f3b08ecf11edb3ca7e2396",
+  "stages": [
+    {
+      "label": "autoload-root-probe",
+      "exit": 0,
+      "seconds": 0.050119792000000274,
+      "log_sha256": "ab5b4efd3ee0c347e13d632b68df1be9789a90f14edb05bb70a622143e861ae5"
+    },
+    {
+      "label": "all-node",
+      "exit": 0,
+      "seconds": 37.682114125,
+      "log_sha256": "f131c515fce0c19592b340227007862f56555c8401677dab722c5da0f0e8b033"
+    },
+    {
+      "label": "global-quality",
+      "exit": 0,
+      "seconds": 18.531065041999994,
+      "log_sha256": "1e3c71ad2bb65e8a1c9c4ad3122958ff6e6642d2efe5be1b24cbd0c50e75d474"
+    },
+    {
+      "label": "standalone-typecheck",
+      "exit": 0,
+      "seconds": 1.667113833000002,
+      "log_sha256": "5d028f9c49d63a01fa3aabb9d3c361a3b6d3ad0703fa7207aecc5d5575698c59"
+    },
+    {
+      "label": "standalone-lint",
+      "exit": 0,
+      "seconds": 0.9443329590000076,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "main-ssr-build",
+      "exit": 0,
+      "seconds": 8.520292792000006,
+      "log_sha256": "ba07a5c2eb3ac4a5ba49b3d1f3228540fa1a5a686055dfe64334c210d1b5723e"
+    },
+    {
+      "label": "standalone-build",
+      "exit": 0,
+      "seconds": 1.6197905829999968,
+      "log_sha256": "6c8e52505ca7bec4f4f69a2c5176079e6d251d16be80fa81bd44b8f1e1885bb7"
+    }
+  ],
+  "tests": {
+    "exact_prior_titles": 662,
+    "test_helper_hashes": 134,
+    "fail": 0,
+    "skip": 0,
+    "todo": 0,
+    "cancelled": 0
+  },
+  "source": {
+    "base_index": 105,
+    "dependency_overlay_paths": 4,
+    "delta_only_standalone_dist": 10,
+    "generated_route_TS_delta": 0,
+    "post_generated_typecheck_required": false
+  },
+  "artifacts": {
+    "main_client_ssr": 380,
+    "client": 206,
+    "ssr": 174,
+    "standalone": 10,
+    "client_manifest_entries": 203,
+    "client_manifest_referred_files": 205,
+    "manifest_SRI_entries_verified": 203,
+    "SSR_manifest_mixed_metadata_roles": {
+      "bootstrap/ssr": 1142,
+      "public/build": 21
+    },
+    "static_local_JS_imports_checked": 4069,
+    "external_JS_specifiers": 1193,
+    "literal_JS_public_build_URLs_checked": 4,
+    "CSS_HTML_local_URLs_checked": 2,
+    "local_path_env_dump_scan_match": 0
+  },
+  "manifest_consumer_trace": {
+    "pins": {
+      "resources/views/app.blade.php": "fc5feff87ce1dabeeea4670082b4b9133aaa02a9c5ea8d0dca07c7a0b4ecab36",
+      "resources/js/ssr.ts": "dfa117b3fc567d19a7bce4e7d0996704e5642dc0fbfbdf403684f890e8eb1b19",
+      "config/inertia.php": "01f8f52bc4fc444904b6f1dc126ed53fa4f8ffd753535c8d703cc7eb629edbbc",
+      "vendor/inertiajs/inertia-laravel/src/Ssr/BundleDetector.php": "e8183380d8b4b45913d43ce901a04c7cdf13867c87c0c710dd38dbdeec2f42f5",
+      "vendor/laravel/framework/src/Illuminate/Foundation/Vite.php": "8e4e50ae35a8a62363c3d723ba4ed446e801d1261bbc5f8dac4683cdce655ad8",
+      "node_modules/laravel-vite-plugin/dist/index.js": "cdf4bd1d843563bbeb56f7f39b97603e68e6f447324c4586b185fd31a0b9a01e"
+    },
+    "client": "Blade @vite app/page -> Illuminate Foundation Vite default buildDirectory build + manifestFilename manifest.json -> public/build/manifest.json; import/dynamic key graph/files/SRI closed in public namespace.",
+    "SSR": "Inertia BundleDetector selects bootstrap/ssr/ssr.js/mjs; resources/js/ssr.ts uses import.meta.glob generated relative bundle imports. No ssr-manifest consumption found in these actual application/PHP consumers. Laravel Vite plugin emits ssr-manifest.json in SSR mode; its /build-labelled refs map to SSR chunk files plus client CSS/images. Mixed manifest checked by declared role union, not claimed publicly servable URLs.",
+    "static_bundle": "Actual relative SSR imports resolve inside bootstrap/ssr and literal public /build asset URLs resolve public/build. No runtime server/browser acceptance."
+  },
+  "limits": [
+    "Frozen105 appsource plus4dependency overlays/newvendors/privateNode24, explicitly excludes later106/107 app changes.",
+    "No fullPHP under newvendor beyond separately132focused; no SSRserver/browserflow/backend/provider/production/hostingLinux certificate.",
+    "Static manifests/literal import and URL closure only; runtime-computed URLs or arbitrary SSRmanifest thirdparty consumer unsupported.",
+    "Standalone10 retained private proof only, not appsource adoption.",
+    "Attempt1 REFUSED and initial public-only SSR metadata probe remain preserved, not relabelled successful."
+  ],
+  "node_delta": [
+    {
+      "path": ".vite/deps/_metadata.json",
+      "before_sha256": null,
+      "after_sha256": "1fba7e152e93c2782bfecc802666a4d22edd655a490c0ce47ccf3795d0368a12"
+    },
+    {
+      "path": ".vite/deps/package.json",
+      "before_sha256": null,
+      "after_sha256": "3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a"
+    }
+  ]
+}

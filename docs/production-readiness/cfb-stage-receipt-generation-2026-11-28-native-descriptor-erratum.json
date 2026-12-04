@@ -1,0 +1,33 @@
+{
+  "status": "IMMUTABLE_DESCRIPTOR_ERRATUM_ONLY; no runtime/evidence edits or rerun",
+  "created_at_utc": "2026-11-28T01:18:37.789814+00:00",
+  "defect": "Effective manifest top-level root was inherited from cloned qualified parent; misleading descriptor retained immutable.",
+  "incorrect_manifest_root": "/private/tmp/ops-generator-native-ghso17kv",
+  "actual_execution_root": "/private/tmp/cfb-stage-native-n5108sq3",
+  "actual_root_authority": "Pinned runner derives work only from state.root, asserts literal Stage COW, passes cwd=work and APP_BASE_PATH=work. Source/vendor/env hash functions resolve relative paths against work, not manifest.root.",
+  "execution_evidence": [
+    "Native discovery XML reports eval factory under Stage COW vendor.",
+    "Every native case asserts ReflectionClass Stage filename equals current application base Stage source; actual7passed59assert, strict complete canonical IDs verified.",
+    "Cleanup records snapshot_root Stage COW and same effective manifest SHA;7050 current relative source hashes recomputed under Stage COW.",
+    "Original qualified parent has no new Stage native test path, remains unmodified; manifest.root is not used by runner."
+  ],
+  "limits": [
+    "Static pinned invocation plus actual passing reflection/canonical/cleanup evidence, not OS syscall tracing or arbitrary adversarial environment certificate.",
+    "No corrected manifest overwrites prior epoch; this supplement is explanatory metadata only.",
+    "Original nativeAFTERONLY/sameprocess/inheritedtransaction/callback-sideeffect limitations unchanged."
+  ],
+  "bound_evidence": {
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-review/state.json": "aebc10d934633647621a5d839538ba70dbc83dc767bcc7c54cd97d5ab796a778",
+    "/private/tmp/cfb-stage-native-n5108sq3/verification-effective-source-manifest.json": "1e96e66ab85b009335bc6580d9d5f7fcfaec0e23cb3d4917c250da07829bb81a",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-review/run-native-stage7.prepared.py": "68989a29e6f7bb2ffb48b81ec82c7891951baaffe406fdb63d0aabbedf6f2eb1",
+    "/private/tmp/cfb-stage-native-n5108sq3/tests/Integration/MySql/CfbPipelineStageGenerationBoundaryTest.php": "f68df0cae8db84b48bbe49b508f799f5d86b11b95fa7e5d5a386057c73bb43f9",
+    "/private/tmp/cfb-stage-native-n5108sq3/app/Services/CFB/Data/CfbPipelineStage.php": "bdc5effb9656c60a60b72e36d779d432991ffa1374bd41438373d1c7f4428c7a",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-proof/full.xml": "b94924131af2bd0143cf40c2fc1e38c4d56372500e62d6f437dba2cc88962b00",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-proof/planned-1.xml": "b94924131af2bd0143cf40c2fc1e38c4d56372500e62d6f437dba2cc88962b00",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-proof/events-1.jsonl": "21ced64ce98d76726b92fd29c72f638630160727609602ff639d32d6b5a18c71",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-proof/junit-1.xml": "ca15047f8e74fb24a3c400b795fcb5fc0cdc284a657140128131dc4a675b84e8",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-stage7-attempt1-cleanup.json": "dd7e696432fcb6e46ba5f92869fb1b97331767d32ff4c83ea4adbcfaac8b0695",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-stage7-attempt1-strict-verifier.json": "ba0f59e4a47e91ad0a965405f2d3f31e2a416e70b2e4428600deb28e212e7ce7",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-stage7-attempt1-strict-verifier.log": "fa6ccab8b70d0d7e3dd5234c219e87f0267bbb35f19635d85b53519a7142fb48"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "decision": "ACCEPTED in specified metadata/current-input scope",
+  "manifest_sha256": "daa0c8fd984974411e1eb1843d6a6138ed45aa11745d907d38ad6dff78b15481",
+  "report_sha256": "0c497609bf49aeb7f8ca67d676d9ed63b0610fd20adbb748aff42d6495e74160",
+  "hash_verification_file": "/private/tmp/frontend-nfl-neutral-peer-hashcheck.json",
+  "hash_verification_sha256": "cf1bf2bda40c072ad05d4d637a35d5ea95079fdc27252c7459637aa58b9ea215",
+  "complete_read_paths": [
+    "app/Actions/ESPN/NFL/SyncGameMetadata.php",
+    "app/Console/Commands/ESPN/NFL/SyncPregameMetadataCommand.php",
+    "tests/Feature/ESPN/NflPregameMetadataOwnershipTest.php",
+    "tests/Feature/ESPN/NflMetadataNeutralPropagationTest.php",
+    "phpunit.mysql.xml"
+  ],
+  "source_assessment": [
+    "CLI null-only omitted selectors; malformed explicit values refuse before selection/provider IO; defaults/caps retained.",
+    "Execute pins clean stored Game identity/current provider references and primary Connection/PDO before IO, then current Event-to-Game coordinator plus sorted participant Team checks before metadata write. Existing GameDetails outer callback invokes apply without prior NFL dirty fields; caller-owned TX expectation remains.",
+    "Desired raw fields are captured before save; savefalse and observer replacement throw inside owning coordinator transaction. Actual primary row and owner/team references rechecked.",
+    "Present neutralSite must be boolean; absent/null retain prior flag. Current Game/Event bridge uses existing coordinator. Fresh DTO and preview observe neutral flag while prior prediction/input raw rows unchanged. No parameters/scientific approval change.",
+    "XML differs by exactly two additive unique Feature entries, preserving existing CFB readiness entry/preimage0b67."
+  ],
+  "evidence_assessment": [
+    "53 bound source/report/evidence hashes and all5current target preimages verified. Four code/test hashes exactly match native effective source manifest.",
+    "Owner portable24/115 and native after-only15/72 are distinct epochs/processes; native same two new Feature files, no concurrency certification.",
+    "Native382/269 cleanup exact owned UUID/socket/noNetworking, stopped PID/socket absent; zero temporary grants/instrument changes and source/deps/assets/env stable.",
+    "Final report top status/earlier limits retain pre-native wording; explicit native_after_only and native_followup_pending=false are authoritative final evidence. Historical before/Game-first/report bytes remain preserved."
+  ],
+  "limits": [
+    "No universal dirty/standalone apply, unknown inherited lock order, physicalTXID/PDO surgery/observer-allpaths/IO-budget/fleet/production guarantee.",
+    "Existing unbounded upcoming hydration/provider body allocation and automatic old-forecast retirement remain outside scope.",
+    "Reviewer ran no PHP/tests/database/native/network and changed no application files."
+  ]
+}

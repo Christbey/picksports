@@ -1,0 +1,11 @@
+{
+  "exit_code": 1,
+  "seconds": 1.7,
+  "source_hashes": {
+    "app/Services/AI/AiProviderRateLimitCircuitBreaker.php": "7121efa08f218d4424a19f316f3ba5dbf9d74646842c77f9cbd264b97722e615",
+    "tests/Feature/Sports/AiProviderRateLimitCircuitBreakerTest.php": "822b2dd41bbf15e1312f0a16975bd2842fea6e20984b5d87dbbb380d6b54ae7e"
+  },
+  "source_unchanged": true,
+  "scope": "Synthetic interleaved cache read; existing narrative provider is mocked; no external provider calls",
+  "memory_limit": "128M"
+}

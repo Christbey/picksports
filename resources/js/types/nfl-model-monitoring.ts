@@ -1,3 +1,4 @@
+import type { TrainingOperations } from '@/types/training-operations';
 import type { EvidenceLeaderboard } from '@/lib/nflEvidenceLeaderboard';
 export type ArtifactOption = {
     id: string;
@@ -186,6 +187,7 @@ export type SignalGradeCategory = {
 };
 
 export type NflModelMonitoringProps = {
+    training_operations?: TrainingOperations;
     artifacts: ArtifactOption[];
     artifact: Artifact | null;
     summary: MonitoringSummary;

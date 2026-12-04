@@ -1,0 +1,13 @@
+{
+  "created_at": "2026-11-27T22:48:13.911997+00:00",
+  "path": "phpunit.mysql.xml",
+  "pre_sha256": "6ea3615f967b4c20e1dfd6cb8cef3b6c484c9a43424e6d9760bdad29bed780ce",
+  "post_sha256": "4463db1c6bebe3e6c84b97762cc1e2c3823a875ec28f02b03cf02dccace70f34",
+  "existing_files_preserved": 79,
+  "file_count_after": 80,
+  "new_entry": "tests/Feature/NFL/NflSignalObservationImmutabilityBoundaryTest.php",
+  "entry_count": 1,
+  "environment_unchanged": true,
+  "proof": "Same Feature18/134native after-only proof preceded registration; no rerun/hostedCI claim",
+  "excluded_from_frozen_full9": true
+}

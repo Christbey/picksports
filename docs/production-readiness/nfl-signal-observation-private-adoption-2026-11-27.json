@@ -1,0 +1,83 @@
+{
+  "created_at": "2026-11-27T22:48:13.906645+00:00",
+  "status": "strict_private_adoption_complete",
+  "target": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "source_manifest_sha256": "38dfcd4783e45f10aafaedaf090fab04ee010bc9975407d28f43ac5d9c186263",
+  "source_report_sha256": "1aef6c03bec11edfadea28fbd7496a8f3a8038f53f1a61b0ba97255ddaa4a5bd",
+  "independent_peer": "/private/tmp/root-nfl-signal-immutable-native-final-peer-2026-11-27.json",
+  "independent_peer_sha256": "939f29025c28dbbf4c6a3820aa0c6d09a4453ad90a7cdded781762c68e2116be",
+  "changes": [
+    {
+      "path": "app/Models/NflSignalObservation.php",
+      "pre_sha256": "cdb7d9b3b1e18be146508b9595ca1a8d8187e8df2d07351ba7ffa9c1155abb96",
+      "post_sha256": "00313e764783ca0fcf16c81ecae41bd27a2a0497182eef27cc0a3a197ceb0365",
+      "source": "/private/tmp/ops-nfl-signal-immutable-5lutrmtv/native-qualified-overlay/app/Models/NflSignalObservation.php"
+    },
+    {
+      "path": "tests/Feature/NFL/NflSignalObservationImmutabilityBoundaryTest.php",
+      "pre_sha256": null,
+      "post_sha256": "69a9c6379df8f97f2f52726ae80f53d47a5a07ece5df313e01fb52e23e047e1b",
+      "source": "/private/tmp/ops-nfl-signal-immutable-5lutrmtv/native-qualified-overlay/tests/Feature/NFL/NflSignalObservationImmutabilityBoundaryTest.php"
+    }
+  ],
+  "dependencies": {
+    "app/Models/Concerns/RejectsPersistedModelMutation.php": "0ad94a03509bd57b84c711253903b084723239f91b3a95731caf4d390be2a540",
+    "app/Services/NFL/NflSignalObservationMaterializer.php": "d08103df1faf04eed1fb7f63996cee598d7ba80eabbc2500d8adc9ea318d7fa4",
+    "app/Services/NFL/NflSignalGradingService.php": "6ac506d614c6ccd59448fca018fad1405b118115c7f90c33fa940429e00f7964",
+    "app/Services/Predictions/PredictionFeatureSnapshotRecorder.php": "87ac2d891a7b73044ad5678607547202a74ad89021ac5bdfed24bf5f8ca76e59",
+    "app/Services/Predictions/SnapshotProvenanceResolver.php": "052658e381fbd274290f78a468fe1873dd4c96e8ea6b6566e9213406eec4fc72",
+    "tests/Feature/NFL/NflSignalGradingFoundationTest.php": "079d5740b4bc789595b421f8976813eedaa5682a1db745a08ea8d1b20c7ddc4c",
+    "tests/Feature/NFL/NflEvidenceLeaderboardTest.php": "9bfedd129556ed76716e450bf36ae35ccb01870d7fbb9cdaf2226af8b956b38f",
+    "tests/Feature/NFL/CanonicalEvidenceCaptureRetirementTest.php": "044dbd68b2cc3783c3b248fd6bf1c9e0879edc9961c8abf161429e5955826db9"
+  },
+  "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-signal-observation-adoption-backup",
+  "backup_hashes": {
+    "evidence/run-after.py": "a007b879cea1273dba69ab46cbe5471a6a207970ee1e0b5172750d00f573e4d9",
+    "evidence/native-observation18-cleanup.json": "bae9fe4bcec842b4574fa213959f0387979d911de7c4a906504abf463ffeea39",
+    "evidence/root-nfl-signal-immutable-portable-peer-2026-11-27.json": "f69ea7af7a625edaf4f05e84cb412fd1db2c369eafe5a2988c95f1758e0d9dba",
+    "evidence/run-corrected-before.py": "6ee5abd403ec20a3757899649fad27cdd2c13591276dcc34f438e46e0138ae1f",
+    "evidence/review.diff": "5b8b73761a007771479d9281714a96412cf496924dc24f17cab9aea75cfe4974",
+    "evidence/run-native-observation18.py": "fceac5b72383c33c60c7b97524e6e8ac782ab0ab0826c7439c523bc375a036c3",
+    "evidence/run-formatted-combined.py": "b0b9b4723d21fb0b1dee86d2fdd862e59c3cb5c38e989eba2fa7c1c26c4aa4fe",
+    "evidence/native-state.json": "5faf60f08c146ad8d14448d23ee8f95c5f68432114ddc38289378b923dd62220",
+    "evidence/root-nfl-signal-immutable-native-final-peer-2026-11-27.json": "939f29025c28dbbf4c6a3820aa0c6d09a4453ad90a7cdded781762c68e2116be",
+    "evidence/NflSignalObservation-before.php": "cdb7d9b3b1e18be146508b9595ca1a8d8187e8df2d07351ba7ffa9c1155abb96",
+    "evidence/formatted-combined-receipt.json": "51df42ed0626c35d6eb901a4557ce10d3d21c767f084df5bc9a2906b92431aa5",
+    "evidence/verification-effective-source-manifest.json": "2828d5cc61571a3488c11f9ea137a2320899a5128fc6da46d6ebc44c5167c7e4",
+    "evidence/formatted-combined.log": "ace9689820f129408d8dabd828aac9844e5e6f04f9d6c4f510de87a9de0214ca",
+    "evidence/after-receipt.json": "09325c0bf6663d6f46189b62025aa3817b90a79d2e272add383e1ffa9394be64",
+    "evidence/pint-test.log": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e",
+    "evidence/before-receipt.json": "6157bc79891f1dd0e0c6eda8bf06cef6a697db156aaabd5c9664260bbad974c4",
+    "evidence/verification-build-fixture.json": "b9c60b2937cfb988309ad0c99e82997ebaafb0c1616b0d8b82e0df81b1974b54",
+    "evidence/manifest.json": "38dfcd4783e45f10aafaedaf090fab04ee010bc9975407d28f43ac5d9c186263",
+    "evidence/corrected-before.log": "c3d16564a2a461c5e604f78302b9009718a0d691ca5d96264ebc3a6ba783080b",
+    "evidence/before.log": "c4ba45ec33acb4d0b48c0fac50c941e29df9344811fd8dab5a0d451024388556",
+    "evidence/run-before.py": "e66aa91fa4b7526b679eac4d17a7d5639587c91717a60b34547c5bd3366c2a5e",
+    "evidence/native-qualified-report.json": "1aef6c03bec11edfadea28fbd7496a8f3a8038f53f1a61b0ba97255ddaa4a5bd",
+    "evidence/test-prior-missing-teams.php": "5ae6d275623418a13d5bc37be1b96aa5f2b4145de9507b6d02a1ee1c03ef012e",
+    "evidence/native-observation18-archive.log": "2b3020024a414a9aa8117769de0b105a9a9c9a6554677be790fc0e119ab8ecec",
+    "evidence/after.log": "21b613b4a953a3a7b5d81bf077c32b4fff96a8aec4b906758c28954391391841",
+    "evidence/corrected-before-receipt.json": "134dcf9e6bead821cf5784b410fee0a52e9ae5ae1841d05b9e34ac63c3dd29d3",
+    "preimages/app/Models/NflSignalObservation.php": "cdb7d9b3b1e18be146508b9595ca1a8d8187e8df2d07351ba7ffa9c1155abb96"
+  },
+  "proof": {
+    "before": "10quiet failures /8positives /94assertions; initial18missing-team fixture errors explicitly excluded",
+    "portable": "59tests /444assertions across4files; same18boundary cases134assertions",
+    "native": "After-only SAME18Feature cases134assertions @128M;13.12sPest/13.23s wrapper;382migrations/269tables;6792source15859deps206assets/env unchanged;ZEROgrants/instruments;stopped/socketPIDabsent",
+    "pint": "Exact2Pint--test"
+  },
+  "limits": [
+    "SQLite59/444compatibility and after-only native MySQL same18/134; no PDO/global concurrency certificate",
+    "Raw SQL/query-builder operations remain explicitly separate, as stated by reused trait; no database-trigger enforcement claimed",
+    "Existing captured metadata is synthetic and not model training/approval/production evidence",
+    "Grading rows remain mutable by their existing correction policy; this patch guards only observations",
+    "Materializer/grading/recorder delegates traced through relevant methods; no new complete-file transitive coverage claim",
+    "No provider, fit, model child, notification or production execution",
+    "Trait intentionally refuses persisted no-op saves and unsaved delete as well; those two policy cases are source-qualified, not new mutation regression controls",
+    "New quiet creation delegates to parent save by source, not explicitly tested; actual normal recorder/materializer creation was tested",
+    "RawSQL/cascades/admin and privileged exists-state manipulation are separate boundaries, not blanket database immutability"
+  ],
+  "shared_application_unchanged": true,
+  "excluded_from_frozen_full9": true,
+  "tests_rerun_for_adoption": false
+}

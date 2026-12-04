@@ -1,0 +1,24 @@
+{
+  "status": "QUALIFIED_SCOPED_SOURCE127_PROPOSED_PRIVATE_INTEGRATION",
+  "path": ".github/workflows/tests.yml",
+  "pre_sha256": "1b0da3b621702e7eb18b4cb73cfc02708685d06e7980aeef850a63fbf588a4cd",
+  "post_sha256": "4b3628f574819a50dcc375c63e2c4adea57819e85591fb16df8bfdea3f559071",
+  "source_count": 5139,
+  "scope": "DisposableCIserver globalUTC prerequisite beforefreshappPDOassertion plus native maxparallel8. Apppolicy/tests/1777 IDs unchanged; valid SQLsessionUTC guard remains.",
+  "qualification": "Actual local SYSTEM before1 guard refusal then global/fresh app explicit UTC and exact graph10/44 strictPASS; separate hosted clock10/30. Original local mixed20 timeout with15partial passes and0BJUnit remains failed. No full native/hosted successor acceptance.",
+  "historical_epochs": "Full15 frozen121/current126 preserved; this is a proposed one-file private integration127, no code/test/IDs or policy change, no current source write yet.",
+  "evidence": [
+    {
+      "path": "/private/tmp/backend-native-ci-utc127-prep-20261128/qualified127-scoped-source-evidence-packet.json",
+      "sha256": "6dba099ff926d10b917ef4c2cb6651083563f4fc3ba8ca748b6e08275a621966"
+    },
+    {
+      "path": "/private/tmp/backend-native-ci-utc127-prep-20261128/qualified127-independent-full-map-supplement.json",
+      "sha256": "8ec068b01da62642937ac178fbade18f4282ff00fc191838745d4dafd4f1f915"
+    },
+    {
+      "path": "/private/tmp/frontend-sdk-ci198-20261128/native127-utc-source-independent-peer.json",
+      "sha256": "d929cad803761a576983c1f3307c6916381c2395a71d5aed4e7752527060c9df"
+    }
+  ]
+}

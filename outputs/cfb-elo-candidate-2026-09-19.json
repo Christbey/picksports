@@ -1,0 +1,977 @@
+{
+  "id": 1,
+  "input_digest": "c7adbdfd4563ab8c4ce19dbd9e9ede24552ff465f476b0e554b778eac1d73c9a",
+  "games": 4002,
+  "teams": 138,
+  "excluded_games": 978,
+  "integrity_validated": true,
+  "accuracy_validated": false,
+  "differences": [
+    {
+      "team_id": 538,
+      "team": "UL Monroe",
+      "stored": 1500,
+      "candidate": 1354,
+      "difference": -146
+    },
+    {
+      "team_id": 39,
+      "team": "Georgia",
+      "stored": 1834,
+      "candidate": 1691,
+      "difference": -143
+    },
+    {
+      "team_id": 170,
+      "team": "James Madison",
+      "stored": 1500,
+      "candidate": 1635,
+      "difference": 135
+    },
+    {
+      "team_id": 86,
+      "team": "Michigan",
+      "stored": 1762,
+      "candidate": 1639,
+      "difference": -123
+    },
+    {
+      "team_id": 91,
+      "team": "Minnesota",
+      "stored": 1612,
+      "candidate": 1505,
+      "difference": -107
+    },
+    {
+      "team_id": 447,
+      "team": "Georgia State",
+      "stored": 1500,
+      "candidate": 1399,
+      "difference": -101
+    },
+    {
+      "team_id": 74,
+      "team": "Massachusetts",
+      "stored": 1241,
+      "candidate": 1335,
+      "difference": 94
+    },
+    {
+      "team_id": 114,
+      "team": "New Mexico",
+      "stored": 1446,
+      "candidate": 1534,
+      "difference": 88
+    },
+    {
+      "team_id": 591,
+      "team": "Southern Miss",
+      "stored": 1500,
+      "candidate": 1415,
+      "difference": -85
+    },
+    {
+      "team_id": 300,
+      "team": "Air Force",
+      "stored": 1525,
+      "candidate": 1440,
+      "difference": -85
+    },
+    {
+      "team_id": 172,
+      "team": "Virginia",
+      "stored": 1458,
+      "candidate": 1540,
+      "difference": 82
+    },
+    {
+      "team_id": 187,
+      "team": "Fresno State",
+      "stored": 1603,
+      "candidate": 1524,
+      "difference": -79
+    },
+    {
+      "team_id": 490,
+      "team": "Liberty",
+      "stored": 1530,
+      "candidate": 1455,
+      "difference": -75
+    },
+    {
+      "team_id": 156,
+      "team": "Vanderbilt",
+      "stored": 1514,
+      "candidate": 1589,
+      "difference": 75
+    },
+    {
+      "team_id": 25,
+      "team": "UConn",
+      "stored": 1429,
+      "candidate": 1502,
+      "difference": 73
+    },
+    {
+      "team_id": 50,
+      "team": "Northwestern",
+      "stored": 1398,
+      "candidate": 1470,
+      "difference": 72
+    },
+    {
+      "team_id": 558,
+      "team": "Oregon",
+      "stored": 1725,
+      "candidate": 1653,
+      "difference": -72
+    },
+    {
+      "team_id": 127,
+      "team": "Ohio State",
+      "stored": 1766,
+      "candidate": 1695,
+      "difference": -71
+    },
+    {
+      "team_id": 213,
+      "team": "Utah State",
+      "stored": 1526,
+      "candidate": 1456,
+      "difference": -70
+    },
+    {
+      "team_id": 477,
+      "team": "Kent State",
+      "stored": 1305,
+      "candidate": 1374,
+      "difference": 69
+    },
+    {
+      "team_id": 23,
+      "team": "Colorado",
+      "stored": 1401,
+      "candidate": 1469,
+      "difference": 68
+    },
+    {
+      "team_id": 176,
+      "team": "Washington",
+      "stored": 1677,
+      "candidate": 1610,
+      "difference": -67
+    },
+    {
+      "team_id": 15,
+      "team": "Stanford",
+      "stored": 1359,
+      "candidate": 1424,
+      "difference": 65
+    },
+    {
+      "team_id": 225,
+      "team": "Army",
+      "stored": 1583,
+      "candidate": 1518,
+      "difference": -65
+    },
+    {
+      "team_id": 55,
+      "team": "Indiana",
+      "stored": 1595,
+      "candidate": 1660,
+      "difference": 65
+    },
+    {
+      "team_id": 514,
+      "team": "Miami",
+      "stored": 1569,
+      "candidate": 1633,
+      "difference": 64
+    },
+    {
+      "team_id": 126,
+      "team": "Miami (OH)",
+      "stored": 1559,
+      "candidate": 1497,
+      "difference": -62
+    },
+    {
+      "team_id": 157,
+      "team": "Baylor",
+      "stored": 1400,
+      "candidate": 1460,
+      "difference": 60
+    },
+    {
+      "team_id": 8,
+      "team": "Arizona",
+      "stored": 1480,
+      "candidate": 1539,
+      "difference": 59
+    },
+    {
+      "team_id": 130,
+      "team": "Oklahoma State",
+      "stored": 1452,
+      "candidate": 1393,
+      "difference": -59
+    },
+    {
+      "team_id": 14,
+      "team": "San Jos\u00e9 State",
+      "stored": 1491,
+      "candidate": 1433,
+      "difference": -58
+    },
+    {
+      "team_id": 67,
+      "team": "Boston College",
+      "stored": 1370,
+      "candidate": 1428,
+      "difference": 58
+    },
+    {
+      "team_id": 62,
+      "team": "Kentucky",
+      "stored": 1402,
+      "candidate": 1458,
+      "difference": 56
+    },
+    {
+      "team_id": 1,
+      "team": "Auburn",
+      "stored": 1445,
+      "candidate": 1501,
+      "difference": 56
+    },
+    {
+      "team_id": 136,
+      "team": "Oregon State",
+      "stored": 1433,
+      "candidate": 1378,
+      "difference": -55
+    },
+    {
+      "team_id": 13,
+      "team": "San Diego State",
+      "stored": 1428,
+      "candidate": 1483,
+      "difference": 55
+    },
+    {
+      "team_id": 104,
+      "team": "North Carolina",
+      "stored": 1407,
+      "candidate": 1461,
+      "difference": 54
+    },
+    {
+      "team_id": 165,
+      "team": "Texas",
+      "stored": 1713,
+      "candidate": 1659,
+      "difference": -54
+    },
+    {
+      "team_id": 150,
+      "team": "Clemson",
+      "stored": 1609,
+      "candidate": 1555,
+      "difference": -54
+    },
+    {
+      "team_id": 3,
+      "team": "South Alabama",
+      "stored": 1500,
+      "candidate": 1446,
+      "difference": -54
+    },
+    {
+      "team_id": 476,
+      "team": "Kansas State",
+      "stored": 1607,
+      "candidate": 1554,
+      "difference": -53
+    },
+    {
+      "team_id": 330,
+      "team": "Ball State",
+      "stored": 1332,
+      "candidate": 1385,
+      "difference": 53
+    },
+    {
+      "team_id": 101,
+      "team": "Duke",
+      "stored": 1644,
+      "candidate": 1592,
+      "difference": -52
+    },
+    {
+      "team_id": 541,
+      "team": "Nevada",
+      "stored": 1364,
+      "candidate": 1416,
+      "difference": 52
+    },
+    {
+      "team_id": 371,
+      "team": "UCF",
+      "stored": 1396,
+      "candidate": 1445,
+      "difference": 49
+    },
+    {
+      "team_id": 33,
+      "team": "Jacksonville State",
+      "stored": 1544,
+      "candidate": 1495,
+      "difference": -49
+    },
+    {
+      "team_id": 145,
+      "team": "Pittsburgh",
+      "stored": 1521,
+      "candidate": 1568,
+      "difference": 47
+    },
+    {
+      "team_id": 436,
+      "team": "Florida International",
+      "stored": 1431,
+      "candidate": 1477,
+      "difference": 46
+    },
+    {
+      "team_id": 621,
+      "team": "UTEP",
+      "stored": 1315,
+      "candidate": 1359,
+      "difference": 44
+    },
+    {
+      "team_id": 211,
+      "team": "Coastal Carolina",
+      "stored": 1500,
+      "candidate": 1456,
+      "difference": -44
+    },
+    {
+      "team_id": 494,
+      "team": "Louisiana Tech",
+      "stored": 1500,
+      "candidate": 1457,
+      "difference": -43
+    },
+    {
+      "team_id": 19,
+      "team": "USC",
+      "stored": 1672,
+      "candidate": 1629,
+      "difference": -43
+    },
+    {
+      "team_id": 163,
+      "team": "Houston",
+      "stored": 1566,
+      "candidate": 1524,
+      "difference": -42
+    },
+    {
+      "team_id": 164,
+      "team": "North Texas",
+      "stored": 1519,
+      "candidate": 1561,
+      "difference": 42
+    },
+    {
+      "team_id": 537,
+      "team": "Charlotte",
+      "stored": 1385,
+      "candidate": 1345,
+      "difference": -40
+    },
+    {
+      "team_id": 32,
+      "team": "Florida State",
+      "stored": 1418,
+      "candidate": 1458,
+      "difference": 40
+    },
+    {
+      "team_id": 317,
+      "team": "Arkansas State",
+      "stored": 1500,
+      "candidate": 1463,
+      "difference": -37
+    },
+    {
+      "team_id": 140,
+      "team": "Penn State",
+      "stored": 1645,
+      "candidate": 1609,
+      "difference": -36
+    },
+    {
+      "team_id": 94,
+      "team": "Missouri",
+      "stored": 1628,
+      "candidate": 1592,
+      "difference": -36
+    },
+    {
+      "team_id": 35,
+      "team": "Florida",
+      "stored": 1540,
+      "candidate": 1504,
+      "difference": -36
+    },
+    {
+      "team_id": 516,
+      "team": "Middle Tennessee",
+      "stored": 1430,
+      "candidate": 1394,
+      "difference": -36
+    },
+    {
+      "team_id": 37,
+      "team": "Georgia Tech",
+      "stored": 1465,
+      "candidate": 1500,
+      "difference": 35
+    },
+    {
+      "team_id": 96,
+      "team": "Ole Miss",
+      "stored": 1698,
+      "candidate": 1664,
+      "difference": -34
+    },
+    {
+      "team_id": 349,
+      "team": "Buffalo",
+      "stored": 1407,
+      "candidate": 1440,
+      "difference": 33
+    },
+    {
+      "team_id": 57,
+      "team": "Notre Dame",
+      "stored": 1714,
+      "candidate": 1682,
+      "difference": -32
+    },
+    {
+      "team_id": 6,
+      "team": "Arizona State",
+      "stored": 1506,
+      "candidate": 1538,
+      "difference": 32
+    },
+    {
+      "team_id": 186,
+      "team": "West Virginia",
+      "stored": 1450,
+      "candidate": 1481,
+      "difference": 31
+    },
+    {
+      "team_id": 386,
+      "team": "Cincinnati",
+      "stored": 1476,
+      "candidate": 1507,
+      "difference": 31
+    },
+    {
+      "team_id": 616,
+      "team": "Tennessee",
+      "stored": 1627,
+      "candidate": 1597,
+      "difference": -30
+    },
+    {
+      "team_id": 159,
+      "team": "Rice",
+      "stored": 1387,
+      "candidate": 1417,
+      "difference": 30
+    },
+    {
+      "team_id": 229,
+      "team": "Illinois",
+      "stored": 1576,
+      "candidate": 1547,
+      "difference": -29
+    },
+    {
+      "team_id": 177,
+      "team": "Washington State",
+      "stored": 1494,
+      "candidate": 1466,
+      "difference": -28
+    },
+    {
+      "team_id": 192,
+      "team": "Georgia Southern",
+      "stored": 1500,
+      "candidate": 1472,
+      "difference": -28
+    },
+    {
+      "team_id": 419,
+      "team": "Eastern Michigan",
+      "stored": 1446,
+      "candidate": 1418,
+      "difference": -28
+    },
+    {
+      "team_id": 612,
+      "team": "Missouri State",
+      "stored": 1452,
+      "candidate": 1480,
+      "difference": 28
+    },
+    {
+      "team_id": 83,
+      "team": "Michigan State",
+      "stored": 1510,
+      "candidate": 1483,
+      "difference": -27
+    },
+    {
+      "team_id": 222,
+      "team": "Mississippi State",
+      "stored": 1468,
+      "candidate": 1495,
+      "difference": 27
+    },
+    {
+      "team_id": 470,
+      "team": "Iowa",
+      "stored": 1623,
+      "candidate": 1598,
+      "difference": -25
+    },
+    {
+      "team_id": 78,
+      "team": "Maryland",
+      "stored": 1501,
+      "candidate": 1476,
+      "difference": -25
+    },
+    {
+      "team_id": 301,
+      "team": "Akron",
+      "stored": 1366,
+      "candidate": 1391,
+      "difference": 25
+    },
+    {
+      "team_id": 40,
+      "team": "Hawai'i",
+      "stored": 1443,
+      "candidate": 1467,
+      "difference": 24
+    },
+    {
+      "team_id": 105,
+      "team": "Wake Forest",
+      "stored": 1481,
+      "candidate": 1505,
+      "difference": 24
+    },
+    {
+      "team_id": 123,
+      "team": "Bowling Green",
+      "stored": 1392,
+      "candidate": 1415,
+      "difference": 23
+    },
+    {
+      "team_id": 2,
+      "team": "UAB",
+      "stored": 1389,
+      "candidate": 1412,
+      "difference": 23
+    },
+    {
+      "team_id": 22,
+      "team": "Colorado State",
+      "stored": 1397,
+      "candidate": 1420,
+      "difference": 23
+    },
+    {
+      "team_id": 113,
+      "team": "New Mexico State",
+      "stored": 1360,
+      "candidate": 1382,
+      "difference": 22
+    },
+    {
+      "team_id": 217,
+      "team": "Alabama",
+      "stored": 1670,
+      "candidate": 1648,
+      "difference": -22
+    },
+    {
+      "team_id": 619,
+      "team": "UTSA",
+      "stored": 1507,
+      "candidate": 1529,
+      "difference": 22
+    },
+    {
+      "team_id": 632,
+      "team": "Troy",
+      "stored": 1500,
+      "candidate": 1522,
+      "difference": 22
+    },
+    {
+      "team_id": 10,
+      "team": "Sacramento State",
+      "stored": 1444,
+      "candidate": 1466,
+      "difference": 22
+    },
+    {
+      "team_id": 103,
+      "team": "NC State",
+      "stored": 1516,
+      "candidate": 1495,
+      "difference": -21
+    },
+    {
+      "team_id": 566,
+      "team": "Purdue",
+      "stored": 1355,
+      "candidate": 1376,
+      "difference": 21
+    },
+    {
+      "team_id": 173,
+      "team": "Virginia Tech",
+      "stored": 1431,
+      "candidate": 1451,
+      "difference": 20
+    },
+    {
+      "team_id": 120,
+      "team": "Syracuse",
+      "stored": 1405,
+      "candidate": 1425,
+      "difference": 20
+    },
+    {
+      "team_id": 65,
+      "team": "LSU",
+      "stored": 1613,
+      "candidate": 1593,
+      "difference": -20
+    },
+    {
+      "team_id": 36,
+      "team": "South Florida",
+      "stored": 1556,
+      "candidate": 1575,
+      "difference": 19
+    },
+    {
+      "team_id": 168,
+      "team": "Utah",
+      "stored": 1615,
+      "candidate": 1596,
+      "difference": -19
+    },
+    {
+      "team_id": 540,
+      "team": "UNLV",
+      "stored": 1537,
+      "candidate": 1556,
+      "difference": 19
+    },
+    {
+      "team_id": 29,
+      "team": "Delaware",
+      "stored": 1486,
+      "candidate": 1467,
+      "difference": -19
+    },
+    {
+      "team_id": 43,
+      "team": "Iowa State",
+      "stored": 1567,
+      "candidate": 1549,
+      "difference": -18
+    },
+    {
+      "team_id": 313,
+      "team": "App State",
+      "stored": 1500,
+      "candidate": 1483,
+      "difference": -17
+    },
+    {
+      "team_id": 102,
+      "team": "East Carolina",
+      "stored": 1474,
+      "candidate": 1491,
+      "difference": 17
+    },
+    {
+      "team_id": 372,
+      "team": "Central Michigan",
+      "stored": 1431,
+      "candidate": 1448,
+      "difference": 17
+    },
+    {
+      "team_id": 134,
+      "team": "Tulsa",
+      "stored": 1412,
+      "candidate": 1429,
+      "difference": 17
+    },
+    {
+      "team_id": 691,
+      "team": "Wyoming",
+      "stored": 1422,
+      "candidate": 1405,
+      "difference": -17
+    },
+    {
+      "team_id": 670,
+      "team": "Western Michigan",
+      "stored": 1521,
+      "candidate": 1505,
+      "difference": -16
+    },
+    {
+      "team_id": 203,
+      "team": "Louisiana",
+      "stored": 1500,
+      "candidate": 1484,
+      "difference": -16
+    },
+    {
+      "team_id": 551,
+      "team": "Northern Illinois",
+      "stored": 1429,
+      "candidate": 1413,
+      "difference": -16
+    },
+    {
+      "team_id": 160,
+      "team": "Texas A&M",
+      "stored": 1616,
+      "candidate": 1631,
+      "difference": 15
+    },
+    {
+      "team_id": 614,
+      "team": "TCU",
+      "stored": 1564,
+      "candidate": 1549,
+      "difference": -15
+    },
+    {
+      "team_id": 574,
+      "team": "Sam Houston",
+      "stored": 1401,
+      "candidate": 1387,
+      "difference": -14
+    },
+    {
+      "team_id": 45,
+      "team": "Boise State",
+      "stored": 1580,
+      "candidate": 1567,
+      "difference": -13
+    },
+    {
+      "team_id": 153,
+      "team": "Memphis",
+      "stored": 1559,
+      "candidate": 1572,
+      "difference": 13
+    },
+    {
+      "team_id": 212,
+      "team": "Texas State",
+      "stored": 1487,
+      "candidate": 1475,
+      "difference": -12
+    },
+    {
+      "team_id": 435,
+      "team": "Florida Atlantic",
+      "stored": 1423,
+      "candidate": 1411,
+      "difference": -12
+    },
+    {
+      "team_id": 196,
+      "team": "Old Dominion",
+      "stored": 1500,
+      "candidate": 1511,
+      "difference": 11
+    },
+    {
+      "team_id": 16,
+      "team": "California",
+      "stored": 1470,
+      "candidate": 1481,
+      "difference": 11
+    },
+    {
+      "team_id": 17,
+      "team": "UCLA",
+      "stored": 1511,
+      "candidate": 1503,
+      "difference": -8
+    },
+    {
+      "team_id": 63,
+      "team": "Louisville",
+      "stored": 1560,
+      "candidate": 1552,
+      "difference": -8
+    },
+    {
+      "team_id": 219,
+      "team": "Kennesaw State",
+      "stored": 1493,
+      "candidate": 1485,
+      "difference": -8
+    },
+    {
+      "team_id": 634,
+      "team": "Tulane",
+      "stored": 1591,
+      "candidate": 1584,
+      "difference": -7
+    },
+    {
+      "team_id": 475,
+      "team": "Kansas",
+      "stored": 1453,
+      "candidate": 1460,
+      "difference": 7
+    },
+    {
+      "team_id": 586,
+      "team": "SMU",
+      "stored": 1585,
+      "candidate": 1592,
+      "difference": 7
+    },
+    {
+      "team_id": 107,
+      "team": "Nebraska",
+      "stored": 1534,
+      "candidate": 1540,
+      "difference": 6
+    },
+    {
+      "team_id": 5,
+      "team": "Arkansas",
+      "stored": 1429,
+      "candidate": 1435,
+      "difference": 6
+    },
+    {
+      "team_id": 535,
+      "team": "Navy",
+      "stored": 1545,
+      "candidate": 1551,
+      "difference": 6
+    },
+    {
+      "team_id": 185,
+      "team": "Marshall",
+      "stored": 1500,
+      "candidate": 1494,
+      "difference": -6
+    },
+    {
+      "team_id": 547,
+      "team": "North Dakota State",
+      "stored": 1541,
+      "candidate": 1535,
+      "difference": -6
+    },
+    {
+      "team_id": 112,
+      "team": "Rutgers",
+      "stored": 1439,
+      "candidate": 1434,
+      "difference": -5
+    },
+    {
+      "team_id": 64,
+      "team": "Western Kentucky",
+      "stored": 1489,
+      "candidate": 1486,
+      "difference": -3
+    },
+    {
+      "team_id": 628,
+      "team": "Toledo",
+      "stored": 1515,
+      "candidate": 1518,
+      "difference": 3
+    },
+    {
+      "team_id": 128,
+      "team": "Ohio",
+      "stored": 1550,
+      "candidate": 1552,
+      "difference": 2
+    },
+    {
+      "team_id": 624,
+      "team": "Texas Tech",
+      "stored": 1641,
+      "candidate": 1639,
+      "difference": -2
+    },
+    {
+      "team_id": 143,
+      "team": "Temple",
+      "stored": 1401,
+      "candidate": 1402,
+      "difference": 1
+    },
+    {
+      "team_id": 133,
+      "team": "Oklahoma",
+      "stored": 1587,
+      "candidate": 1588,
+      "difference": 1
+    },
+    {
+      "team_id": 166,
+      "team": "BYU",
+      "stored": 1625,
+      "candidate": 1624,
+      "difference": -1
+    },
+    {
+      "team_id": 592,
+      "team": "South Carolina",
+      "stored": 1508,
+      "candidate": 1507,
+      "difference": -1
+    },
+    {
+      "team_id": 184,
+      "team": "Wisconsin",
+      "stored": 1469,
+      "candidate": 1469,
+      "difference": 0
+    }
+  ]
+}

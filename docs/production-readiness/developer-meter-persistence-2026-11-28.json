@@ -1,0 +1,100 @@
+{
+  "status": "FINAL_DEBUG_FREE_THREE_PATHS_pass_pending_independent_peer_no_adoption",
+  "changes": "Runtime unchanged ed932 from first accepted portable; only two full-state STDERR diagnostics removed from each shippable portable/native test. All original before/diagnostic/native epochs preserved.",
+  "before": {
+    "original_five": "2fail3pass29assert; success0 persisted parent9/onlyitem5 or parent9/items5,999; unchanged raw source usage",
+    "original_six": "3fail3pass32assert adds later saved observer rewriting earlier item",
+    "preflight_error": "Wrong /var canonical alias/framework package expectation stopped before PHPUnit/DB; preserved separately, not runtime defect."
+  },
+  "current_portable": {
+    "result": "10 passed,62 assertions",
+    "memory": "256M",
+    "pest_seconds": 2.09,
+    "format": "Exact3 Pint--test passed; no new formatting source changes."
+  },
+  "current_native": {
+    "mode": "AFTERONLY_same6",
+    "result": "6 passed,50 assertions",
+    "memory": "128M",
+    "test_wrapper_seconds": 58.79,
+    "strict_verifier_exit": 0,
+    "schema": "383/271",
+    "engine": "8.4.6",
+    "source": "5263source/15859vendor/206assets/env unchanged",
+    "root": "state/effective/actualroot exactly /private/tmp/backend-meter-native-clean-after6; Reflection private mapped beforeboot",
+    "cleanup": "ExactownedUUID/datadir/socket/port0/noNetworking; stopped/socketPIDabsent;ZEROgrants/instruments"
+  },
+  "guide_draft": {
+    "status": "DRAFT_ONLY_no_guide_adoption_or_docs_publication",
+    "owning_guide": "docs/api/v2/README.md",
+    "append_path": "/private/tmp/backend-meter-debug-free-final/meter-guide-append.draft.md",
+    "append_sha256": "4081976b9dadb2f0415ce88d40e227bc912817c548aa6bd243e0c95ab78d858a",
+    "preimages": {
+      "shared": {
+        "path": "/Users/bey/Herd/github/picksports/docs/api/v2/README.md",
+        "preimage_path": "/private/tmp/backend-meter-debug-free-final/guide-preimages/shared/docs/api/v2/README.md",
+        "preimage_sha256": "cb3e02b81e4b91392e2ae7cb542ce331f858f56de057bb279262a8dd868c39f3"
+      },
+      "private": {
+        "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/api/v2/README.md",
+        "preimage_path": "/private/tmp/backend-meter-debug-free-final/guide-preimages/private/docs/api/v2/README.md",
+        "preimage_sha256": "cb3e02b81e4b91392e2ae7cb542ce331f858f56de057bb279262a8dd868c39f3"
+      }
+    },
+    "qualification": "Final debug-free native packet pending peer/RootGO; draft does not claim its pass."
+  },
+  "ci": "Existing phpunit.mysql.xml Integration/MySql directory discovers nativefile, no XMLedit. Native catalog6 actual opaque IDs equals planned6.",
+  "limits": [
+    "Staged provided parent/item fields, exact membership/owners/counts/units/dimensions only; not every unspecified export field.",
+    "Historical existing-batch replay remains unchanged; no retroactive repair/recertification.",
+    "No actual billing/provider/export, no production approval, no math/model settings change.",
+    "No independent concurrent-writer/PDO replacement/fleet/deadlock-free or foreignobserver sideeffect rollback guarantee.",
+    "Aggregate source capacity/snapshot insertion and preexisting QueryException fallback remain separate boundaries.",
+    "Old debug-bearing native6/50 qualifies its own epoch; current debug-free native6/50 is distinct freshchild proof."
+  ],
+  "evidence": {
+    "/private/tmp/backend-meter-debug-free-final/capture.json": "b681fac2f94c8f0063b5a6fed6072ea539e4f5b3844c0d569de00f84be97d7c9",
+    "/private/tmp/backend-meter-debug-free-final/portable-clean-receipt.json": "e25ba579cc14ed6a523c6552694041487d9020b695dc2e0c9ae9908f0f17e53c",
+    "/private/tmp/backend-meter-debug-free-final/portable-ten.log": "29c6a933706487c9a88a075e66ac70ba3a458ed8bb9f827af9c702915cca44be",
+    "/private/tmp/backend-meter-debug-free-final/pint-three.log": "d7a9f081a6d08077e54a6db2a436d50423f29b44b4a1c648761353d84f245659",
+    "/private/tmp/backend-meter-debug-free-final/native-syntax.log": "349cd29659885c9ce0ec6b2964279f5345ff468c5a2334a0f809925c79ff2864",
+    "/private/tmp/backend-meter-debug-free-final/native-meter6-attempt1-cleanup.json": "d24fecce8616dd3461cba783750e8289b858f89c4e0ab7c244d064f5a8f191d3",
+    "/private/tmp/backend-meter-debug-free-final/native-meter6-attempt1-archive.log": "c48369eeade215c780dc5a4a37a2df29e1a568e7c93812fda133de2c0c7aedb0",
+    "/private/tmp/backend-meter-debug-free-final/native-meter6-attempt1-strict-verifier.json": "396b8b2b1bb88962422dafe294e51b94a43ebafbd2b189ca349f3a9d99edb83d",
+    "/private/tmp/backend-meter-debug-free-final/native-meter6-attempt1-strict-verifier.log": "35b8d9944369a88e9b9c0c1b151940e1d20010a851903f5764494a6936c4ae72",
+    "/private/tmp/backend-meter-debug-free-final/native-review/packet.json": "1e769bd94df13e37849d1659250da61cff37b606f6648d0f7f2e7a83c8cf3e51",
+    "/private/tmp/backend-meter-debug-free-final/native-review/run-native-meter6-clean.prepared.py": "69a3645a9805673405e6a19cb0ce2ec62fcc11b1d0d1983be43b1e1af9c86757",
+    "/private/tmp/backend-meter-debug-free-final/native-review/state.json": "0bf052deb1b38cd0dd7653a475b273de6af34aab7cdfa6ee4d6f12e8cd778168",
+    "/private/tmp/backend-meter-debug-free-final/native-review/catalog.json": "d3b12f17247f3c2eb8044d28229ad2d45ebf7fe7397f0753bf3a778c959471b0",
+    "/private/tmp/backend-meter-debug-free-final/native-review/reflection.log": "02dd2995bd40677f46648e7380b49ab371ee697dbb41275ca100e3a3c853ce9f",
+    "/private/tmp/backend-meter-debug-free-final/overlay/source-manifest.json": "6ffe86876613ebc384a22d71f56fb69788e38be8bb084b5f83a2bc55660a02a7",
+    "/private/tmp/backend-meter-debug-free-final/meter-guide-append.draft.md": "4081976b9dadb2f0415ce88d40e227bc912817c548aa6bd243e0c95ab78d858a",
+    "/private/tmp/backend-meter-debug-free-final/meter-guide-append-draft.json": "8c4d2355c2ee57a79dc7678375d6e347b2a88edebc5bc85a792b1fa291886c90",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/capture.json": "2c00993413452a977a0e861eead1c3b70a65a9ea08a79f781ba3673ea873d568",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/preflight1-failure.json": "d1e82dfb4cf5efa8ccb69b40e8becbdb2a645e4382fb16eb8bc1ed76cf5bb067",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/before-original-five-test.php": "2d717783b7cb105155c6ad41c5840f318dcc9aa93d880861c9cc9616929b05aa",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/before.log": "533434d6ccb1ba4b1d047a6bbe61896ca8a04081e8d7bda59a781a3423043887",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/before-receipt.json": "f57f382da642128940b5d5a49d931c49b06edd29722bc1cbef06ffafd8e01990",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/before-raw-state.log": "032541427af81031b01d1d76658840004481bda942b9e49a0051888a5a19d78c",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/before-raw-state-receipt.json": "3b723fa519f7fbb3f29ce262129348cef8802d5960498b3101580f8195c1f55d",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/before-assessment.json": "f3b7c0fa16506b02e307b5b359287cc21505d1b1e078c3c934b8cda9a0b0081f",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/before-six.log": "e7f19016a8818f794b3320ca7653b6aa2942924870b0532ebfab975923b2f7fd",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/before-six-receipt.json": "1ce73cb3b4768d91466dcd71118aee6e3200ae82c83a8b31e5144e3d5eb2ef65",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/after-ten.log": "cdc56acddb249ba9e51af24c8e680ada78b40a4e371002c3e46a476fb0277692",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/after-ten-receipt.json": "39754e71850dab2d81d11d34e739ed1ea8100e6ae09e8aba0d4108ec4a2a0835",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/overlay/manifest.json": "d70e0c5ca58db85a2b4c488a240a4fd78f67a31e971a92cb076b298c2e313402",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/final-portable-report.json": "3dbc6f303cd062ac4d32a903b04ddf507edb88217385bf6f429d2337799f3aba",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/final-native-overlay/manifest.json": "03820068e10b82b2a31825763732a5613373dbfa6e13f42d6ebea29e4ac09413",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/final-native-report.json": "1147e1cd67f879a1fd80c93d54dbd51acd6695e153b7197fc363da38b40fde62",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/native-meter6-attempt1-cleanup.json": "14977dfdab9102ecbc5047b6cbf56b82bca96b47c7cc01e5e79b70a2f949638b",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/native-meter6-attempt1-archive.log": "0ecce65a9c946bef7dff0b6e8e3376baf6ae6a7bb100eac0f573fae641dea329",
+    "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/backend-meter-persistence-49debxiq/native-meter6-attempt1-strict-verifier.json": "396b8b2b1bb88962422dafe294e51b94a43ebafbd2b189ca349f3a9d99edb83d",
+    "/private/tmp/backend-meter-debug-free-final/native-proof/events-1.jsonl": "bc056c97466303a9598fd8840073a890c9aec569d81ab4f8a7b41eb291253dc8",
+    "/private/tmp/backend-meter-debug-free-final/native-proof/full.xml": "db8200dd18d135fbe00db7d01c9536d6478d12e3735a650fa1466a3dfb27fadd",
+    "/private/tmp/backend-meter-debug-free-final/native-proof/junit-1.xml": "72bb63ab81a4582933a87c3e66d0a043e8c1af4267049bec709592ca7fec353a",
+    "/private/tmp/backend-meter-debug-free-final/native-proof/planned-1.xml": "db8200dd18d135fbe00db7d01c9536d6478d12e3735a650fa1466a3dfb27fadd",
+    "/private/tmp/backend-meter-native-clean-after6/verification-effective-source-manifest.json": "fd7fddb9b98008a3cceba17dd596f15bae3dfb189d298c306bb4581dfd11033d",
+    "/private/tmp/backend-meter-native-clean-after6/verification-build-fixture.json": "b8c267ce6c7c86e6e01fcabfd14b313d4209d2044592e2ed34f02c0f89ac7bea",
+    "/private/tmp/ops-meter-debug-free-native6-preexecution-peer-20261128.json": "ae042d1af1e083a56a202565b9f3e98b1ec8f57e53f14bb9cb5b4339ca524f3f"
+  }
+}

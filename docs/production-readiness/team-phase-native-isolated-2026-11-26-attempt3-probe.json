@@ -1,0 +1,16 @@
+{
+  "base_path": "/private/tmp/picksports-team-phase-native-flqt6uoc-attempt3",
+  "storage_path": "/private/tmp/picksports-team-phase-native-flqt6uoc-attempt3/storage",
+  "environment": "testing",
+  "database_driver": "sqlite",
+  "configuration_cached": false,
+  "class_paths": {
+    "App\\Services\\Api\\V2\\SportGameQuery": "/private/tmp/picksports-team-phase-native-flqt6uoc-attempt3/app/Services/Api/V2/SportGameQuery.php",
+    "App\\Services\\TeamStats\\CompletedTeamStatScope": "/private/tmp/picksports-team-phase-native-flqt6uoc-attempt3/app/Services/TeamStats/CompletedTeamStatScope.php",
+    "App\\Services\\Api\\V2\\SportTeamSeasonAverageQuery": "/private/tmp/picksports-team-phase-native-flqt6uoc-attempt3/app/Services/Api/V2/SportTeamSeasonAverageQuery.php",
+    "App\\Models\\User": "/private/tmp/picksports-team-phase-native-flqt6uoc-attempt3/app/Models/User.php",
+    "Tests\\TestCase": "/private/tmp/picksports-team-phase-native-flqt6uoc-attempt3/tests/TestCase.php",
+    "Illuminate\\Foundation\\Application": "/private/tmp/picksports-team-phase-native-flqt6uoc-attempt3/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+    "PHPUnit\\Framework\\TestCase": "/private/tmp/picksports-team-phase-native-flqt6uoc-attempt3/vendor/phpunit/phpunit/src/Framework/TestCase.php"
+  }
+}

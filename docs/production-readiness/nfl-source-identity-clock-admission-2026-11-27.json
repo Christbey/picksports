@@ -1,0 +1,72 @@
+{
+  "findings": [
+    "NFLQB-01",
+    "NFLDEPTH-01"
+  ],
+  "status": "fixed_local_scoped_acceptance_current_full_integration_pending",
+  "source": [
+    {
+      "path": "app/Services/NFL/NflGameQuarterbackIdentitySync.php",
+      "sha256": "1278b532c1d5e940c8d650193936c3fb780aca162a72975528bb947beb266a6b",
+      "review_status": "full_read",
+      "purpose": "Source identity/current supplied-clock admission or regression; shared whole-score parser reused unchanged"
+    },
+    {
+      "path": "app/Services/NFL/GameDepthChartLinkRecorder.php",
+      "sha256": "166bea30046122509b58a847e04fde1fc2f32abcb271bc29f63b7c75c5d670dd",
+      "review_status": "full_read",
+      "purpose": "Source identity/current supplied-clock admission or regression; shared whole-score parser reused unchanged"
+    },
+    {
+      "path": "tests/Feature/NFL/QuarterbackRepairSourceIdentityTest.php",
+      "sha256": "267565b2dc18065e63c145b471ef2556efd68f3117c91080b96db14630a81213",
+      "review_status": "full_read",
+      "purpose": "Source identity/current supplied-clock admission or regression; shared whole-score parser reused unchanged"
+    },
+    {
+      "path": "tests/Feature/NFL/DepthChartImportedClockAdmissionTest.php",
+      "sha256": "69dc11405fb39b35e9ff88bb34efd51c1750e0abd9530fbfd9dcf68ae635d8b9",
+      "review_status": "full_read",
+      "purpose": "Source identity/current supplied-clock admission or regression; shared whole-score parser reused unchanged"
+    },
+    {
+      "path": "app/Support/ScoreObservation.php",
+      "sha256": "0a54210c1b45276b53df69e650e27418de2a8c194dda3ff705a94cef7852a99e",
+      "review_status": "full_read",
+      "purpose": "Source identity/current supplied-clock admission or regression; shared whole-score parser reused unchanged"
+    }
+  ],
+  "original_before": {
+    "failed": 5,
+    "passed": 3,
+    "assertions": 8,
+    "seconds": 1.76,
+    "log": "/private/tmp/nfl-source-identity-before-20261127.log"
+  },
+  "expanded_depth_before": {
+    "failed": 2,
+    "passed": 1,
+    "assertions": 3,
+    "seconds": 1.67,
+    "log": "/private/tmp/nfl-depth-clock-mismatch-before-20261127.log",
+    "overlap": "Repeats missing-clock negative and midnight positive; adds known-clock/canonical mismatch negative"
+  },
+  "after": {
+    "passed": 35,
+    "assertions": 75,
+    "seconds": 2.26,
+    "log": "/private/tmp/nfl-source-identity-after-20261127.log"
+  },
+  "pint": {
+    "paths": 4,
+    "exit": 0,
+    "log": "/private/tmp/nfl-source-identity-pint-20261127.log"
+  },
+  "source_copy_receipt": "/private/tmp/nfl-identity-source-copy-20261127.json",
+  "limits": [
+    "Postdates frozen full PHP checkpoint",
+    "Synthetic local tests only; no providers/production/model execution",
+    "No new Game current-database refetch/lock or global named-connection guarantee",
+    "No old links or quarterback/forecast history rewritten"
+  ]
+}

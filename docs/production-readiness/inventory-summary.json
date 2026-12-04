@@ -1,0 +1,41 @@
+{
+  "generated_at_utc": "2026-11-27T15:59:26.185524+00:00",
+  "head": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+  "scope": "Tracked and untracked nonignored repository paths, including pending deletions; no ignored dependencies, credentials, runtime caches, or database dumps.",
+  "generated_ledger_exclusions": [
+    "configuration-register.csv",
+    "file-inventory.csv",
+    "inventory-summary.json"
+  ],
+  "semantic_review_complete": false,
+  "files": 6629,
+  "by_owner": {
+    "integration-documentation": 2036,
+    "operations-quality": 1245,
+    "backend-database": 2343,
+    "frontend-api": 1005
+  },
+  "by_status": {
+    "inventoried": 3217,
+    "targeted_reviewed": 2668,
+    "deleted_requires_review": 41,
+    "artifact_inventoried": 703
+  },
+  "configuration_inventory_method": "Lexical literal env() references plus SHA-bound manually reviewed static keys at computed env() sites; no PHP execution or general data-flow analysis.",
+  "computed_configuration_sites": [
+    {
+      "configuration_file": "config/app.php",
+      "line": 113,
+      "state": "reviewed_static_keys"
+    },
+    {
+      "configuration_file": "config/infrastructure.php",
+      "line": 4,
+      "state": "reviewed_static_keys"
+    }
+  ],
+  "unresolved_computed_configuration_sites": 0,
+  "configuration_references": 1329,
+  "distinct_configuration_variables": 1300,
+  "warning": "Inventoried means identified and hashed, not reviewed, tested, secure, or production ready. Missing example keys may be optional; each needs classification."
+}

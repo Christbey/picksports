@@ -1,0 +1,142 @@
+{
+  "created_at": "2026-10-21T21:33:31.614918+00:00",
+  "source": "PickSports production database read-only fallback; existing API authentication unavailable",
+  "query_times": [
+    "2026-10-21T16:15:49-05:00",
+    "2026-10-21T16:20:09-05:00",
+    "2026-10-21T16:20:34-05:00",
+    "2026-10-21T16:20:37-05:00",
+    "2026-10-21T16:21:49-05:00",
+    "2026-10-21T16:31:57-05:00",
+    "2026-10-21T16:32:05-05:00",
+    "2026-10-21T16:32:11-05:00",
+    "2026-10-21T16:32:17-05:00",
+    "2026-10-21T16:32:22-05:00",
+    "2026-10-21T16:32:27-05:00"
+  ],
+  "latest_release_flip_drivers": [
+    {
+      "game_id": 493,
+      "matchup": "UMass at Buffalo",
+      "before": {
+        "prediction_id": "01m5537ex52pj4300bsck9nq5g",
+        "snapshot_id": 16020,
+        "captured_at": "2026-10-17T14:11:04.000000Z",
+        "home_probability": 0.545705,
+        "spread_correction": 0,
+        "spread_fit_status": "insufficient_evidence",
+        "coefficient_count": 0,
+        "spread_joint_model_sha256": "d7f8c361b8db27cbca7989ff9e5325d7067e674539c33bc7e3de2183021b6da8",
+        "evidence_status": "frozen_outcomes_evaluated"
+      },
+      "after": {
+        "prediction_id": "01m55cjv4mat6p54dsm4t9m8k5",
+        "snapshot_id": 16096,
+        "captured_at": "2026-10-17T16:54:34.000000Z",
+        "home_probability": 0.46257,
+        "spread_correction": -2,
+        "spread_fit_status": "validated_joint_residual",
+        "coefficient_count": 75,
+        "spread_joint_model_sha256": "eb2b38afe32a3e9be4c57005de9000ce383105e906296c717f3be3dfa39dfea7",
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated"
+      },
+      "winner_flip_helped": false,
+      "non_signal_diagnostics_unchanged": true
+    },
+    {
+      "game_id": 461,
+      "matchup": "Missouri at Ole Miss",
+      "before": {
+        "prediction_id": "01m55324frsca6gnes1m3jfr6r",
+        "snapshot_id": 15988,
+        "captured_at": "2026-10-17T14:08:09.000000Z",
+        "home_probability": 0.591056,
+        "spread_correction": 0,
+        "spread_fit_status": "insufficient_evidence",
+        "coefficient_count": 0,
+        "spread_joint_model_sha256": "d7f8c361b8db27cbca7989ff9e5325d7067e674539c33bc7e3de2183021b6da8",
+        "evidence_status": "frozen_outcomes_evaluated"
+      },
+      "after": {
+        "prediction_id": "01m55kcx1btvn68a400y723mak",
+        "snapshot_id": 16230,
+        "captured_at": "2026-10-17T18:53:39.000000Z",
+        "home_probability": 0.499958,
+        "spread_correction": -2,
+        "spread_fit_status": "validated_joint_residual",
+        "coefficient_count": 75,
+        "spread_joint_model_sha256": "eb2b38afe32a3e9be4c57005de9000ce383105e906296c717f3be3dfa39dfea7",
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated"
+      },
+      "winner_flip_helped": false,
+      "non_signal_diagnostics_unchanged": true
+    },
+    {
+      "game_id": 465,
+      "matchup": "Arkansas at Vanderbilt",
+      "before": {
+        "prediction_id": "01m5532r0870jhcw7b080fbgs8",
+        "snapshot_id": 15992,
+        "captured_at": "2026-10-17T14:08:29.000000Z",
+        "home_probability": 0.591459,
+        "spread_correction": 0,
+        "spread_fit_status": "insufficient_evidence",
+        "coefficient_count": 0,
+        "spread_joint_model_sha256": "d7f8c361b8db27cbca7989ff9e5325d7067e674539c33bc7e3de2183021b6da8",
+        "evidence_status": "frozen_outcomes_evaluated"
+      },
+      "after": {
+        "prediction_id": "01m5615svgbmk6z7kjmdcaj20x",
+        "snapshot_id": 16538,
+        "captured_at": "2026-10-17T22:54:27.000000Z",
+        "home_probability": 0.499958,
+        "spread_correction": -1.927187,
+        "spread_fit_status": "validated_joint_residual",
+        "coefficient_count": 75,
+        "spread_joint_model_sha256": "0a4820e78ec85ffbecfde6ff97165fde1bda9f3125f69d8d4fa6dd8de38e2c97",
+        "evidence_status": "retrospective_and_frozen_outcomes_evaluated"
+      },
+      "winner_flip_helped": true,
+      "non_signal_diagnostics_unchanged": true
+    }
+  ],
+  "interpretation": "Same release/config/code did not imply unchanged learned parameters. Initially unsupported empty spread model became a 75-coefficient supported model. This accounts for the correction appearing while core diagnostics remained unchanged. It does not show that removing all corrections improves future accuracy.",
+  "upcoming_readiness": {
+    "games": 40,
+    "team_snapshots": 80,
+    "qb_status": {
+      "last_observed": 80
+    },
+    "injury_coverage": {
+      "unknown_or_no_reported_injuries": 80
+    },
+    "record_seasons": {
+      "2026": 80
+    },
+    "unique_joint_model_identities": 1,
+    "qualified": 31,
+    "flagged": 9,
+    "qualification_source": "original trial manifest; no revised eligibility thresholds"
+  },
+  "local_changes": [
+    "Snapshot capture timestamp now bounds QB stats and injury evidence, including created/updated/source timestamps.",
+    "Historical team stats remain attached to the team recorded on the stat after player transfers; overtime final games included.",
+    "Optional checksummed immutable signal evidence artifact rejects future, altered, or incompatible evidence; explicit pins bypass refitting. Legacy release behavior remains unchanged by default.",
+    "Candidate export command copies existing safe forecast evidence without fitting, publishing, or activating it."
+  ],
+  "validation": {
+    "suite": "php artisan test --compact tests/Unit/CFB tests/Feature/CFB",
+    "passed": 517,
+    "assertions": 3475,
+    "duration_seconds": 15.55,
+    "formatter": "Pint on explicitly changed CFB files"
+  },
+  "deployment": "Local only; no deployment, active release change, production writes, or accuracy improvement claim.",
+  "limitations": [
+    "QB evidence is last-observed, not confirmed starting status. Missing injury rows do not establish health.",
+    "Current mutable source tables cannot reconstruct versions of observations overwritten after capture; strict timestamp filtering excludes such rows.",
+    "Historical correction fitting validates margin residuals, not necessarily outright winner improvement.",
+    "The 40-game cohort cannot satisfy its registered minimum of 50 completed games for promotion.",
+    "The optional immutable artifact path requires explicit future release configuration; the current production model remains dynamic."
+  ]
+}

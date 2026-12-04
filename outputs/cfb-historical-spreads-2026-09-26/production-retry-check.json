@@ -1,0 +1,34 @@
+{
+  "retry": {
+    "season": 2021,
+    "rows": 3,
+    "matched_games": 3,
+    "snapshots_created": 0,
+    "quotes_created": 0,
+    "existing": 12,
+    "eligible_lines": 12,
+    "skipped": []
+  },
+  "progress": [
+    {
+      "season": 2021,
+      "games": 886,
+      "sportsbook_lines": 3536
+    },
+    {
+      "season": 2022,
+      "games": 949,
+      "sportsbook_lines": 3444
+    },
+    {
+      "season": 2023,
+      "games": 942,
+      "sportsbook_lines": 2579
+    },
+    {
+      "season": 2024,
+      "games": 715,
+      "sportsbook_lines": 1894
+    }
+  ]
+}

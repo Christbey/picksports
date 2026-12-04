@@ -1,0 +1,89 @@
+{
+  "status": "FINAL_CURRENT126_CLEAN_SOURCE_COMMIT_AND_EXPLICIT_COVERAGE_VERSION",
+  "index_ordinal": 126,
+  "index_sha256": "cc1a2038edc0a01d4242ff11af201c5e6e97120fedb79fa335e1ceb08852277f",
+  "public_origin": "https://github.com/Christbey/picksports.git",
+  "public_base_main": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+  "candidate_branch": "codex/production-readiness-final-pass-20261128",
+  "actual_commit": "6d9aa75a7570656093d88c4016c2d3f38c722476",
+  "parent_commit": "86c9127c72f349f4b2a612749807e92f61fad950",
+  "actual_tree": "402a29c5c78b6697809239d3da8809088622b628",
+  "draft_PR": "https://github.com/Christbey/picksports/pull/198",
+  "Root_commit_push_receipt_sha256": "a07f3dc2c3d9f145d9251f2acce8e71020605c80624ef3de20323df9390961e9",
+  "Root_exact5139_Git_blob_mode_receipt_sha256": "7a51a53b015bf06b8f70a6c298cda5223a8306fbe15dd88d5b87ad66f683d6bb",
+  "source_files": 5139,
+  "raw_source_map_sha256": "417ac7675d543c08d55a873e4f363a26f5a53043c5dd231caaf5ded76535e9fb",
+  "expected_Git_blob_mode_map_sha256": "c9880ef1a8d35a7138d7860c2a2ede249dc79f90779994f9718fe71893dfc0a5",
+  "current_local_Git_index_file_sha256": "c3da7dac2b07e53e704deafb8bc0c5509ca59675897a790b224dab05db6d5520",
+  "owner_source_modes": "5135 x0600 +four0700; prospectiveGit100644/100755",
+  "executables": [
+    "artisan",
+    "deploy.sh",
+    "scripts/install-ml-packages.sh",
+    "scripts/post-deploy.sh"
+  ],
+  "CSV_LF_canonicalization": "Exactly configuration-static-lookups.csv raw21CRLF preserved; GitLFcanonicalization reviewed. Allother rawGitblobs exact.",
+  "coverage": {
+    "complete_current_or_complete_preimage_reviewed_delta": 5104,
+    "typed_dispositions_not_manual": 35,
+    "unattributed": 0,
+    "new_source_paths125": 2,
+    "prior123_124_zero_new_unique_credit_unchanged": true,
+    "semantic_JSON_sha256": "f4c4231329a8383b95c6cd3d9ebc04328bd15d0cdd55f322840c7cc988b161f5",
+    "semantic_CSV_sha256": "dc69ea140971e606eeec488bcc21f418d89898552ea059c3d7fce6b6de1cd4af"
+  },
+  "exact_qualification_epochs": [
+    "Full15 frozen source121 actual10344tests/66675assertions/Pint3921; laterCI/SDK/doccoherence changes not silently relabeled as that testedbyteepoch.",
+    "Pythonsecurity34 actual273 localtests plusfinitePyPI34audit remainseparate; archive34wheels313ELFstaticchecks vs34installedMETADATA matches aredistinct, notinstalledELFbyteidentityclaim.",
+    "Freshclean browser62 localChrome/buildprerequisite and673Node/source123 helpergeneration proofs remainlocal, nothostedCI/WCAG/production certificate.",
+    "Current124 rootNode673 sameunique title set0fail/cancel/skip; real292Wayfinderhelpers generated fromabsence, no generatedoutputs committed.",
+    "Current125 same6 fullvalidDTO/error controls2genuinefail4positive\u21926pass/fullTypeScriptcompile; core8unit/full3generation/TS+Swiftcompile retained. Subsequent exacthead hostedSDK3success is separately recorded below.",
+    "Current124 sevenPHP plans exact10344declaration and126 native13plan1777declaration aremetadata-only, notafterhostedbodypass. Firsthosted failures/timeouts preserved."
+  ],
+  "hosted_status_at_version_seal": "Candidate6d9 runassociation, actual syntheticPRmerge0b1ade checkout/tree402a identical to reviewedcandidate. Currentquality/SDK andboundedfastjobs success separately bound; wholePHP/nativeaggregate acceptance remainspending. Firstepoch failures preserved.",
+  "durable_private_evidence": {
+    "owner": "outputs/production-readiness/private-checkpoints/final123-approved518-l3hvd50_",
+    "execution_complete_sha256": "920ccd9a5c9dfcfc8702d9d1a3355413cb76a6ec2f176adf987a5fa8bd0ddebe",
+    "references": 518,
+    "objects": 437,
+    "bytes": 223762616,
+    "limits": "Exact approved518 only, excludes subsequent124-126 evidence andsix-file supplementalproductiondescriptor; notall-history archive. Privateonly, notpublicGit."
+  },
+  "distribution": "5139 publiccandidate namespace only; privateQA/proofs/dependencies/runtimeenvironment excluded. Existingfour normative readiness inputs retained; no bulk newproof forceadd.",
+  "deployed_or_merged": false,
+  "no_builder_current_or_Git_writes": true,
+  "predecessor_version_manifest_sha256": "6ce847e3409e5ca067110548b105277d5c818bf22535a8295a7b8f691824c856",
+  "hosted_current126_evidence": {
+    "quality": {
+      "run": 46160594834,
+      "job": 141026819476,
+      "status": "completed_success",
+      "metadata_sha256": "ff2fe77be41943cfaa639a7dba4541b7a66a1daa7d5e673e8536414adccb1c6f",
+      "raw_job_log_sha256": "4d71e56a57be67f5dfca55dfc5ba45c7c431131d815f6ddfdd711fa81a235c38",
+      "claim_scope": "Exacthead jobmetadata+preserved rawlog; no invented static testcount"
+    },
+    "SDK": {
+      "run": 46160594857,
+      "Root_actual_receipt_sha256": "1544a3f42b6d3689ced368848f38b6dabae5839895c13884833aa699db0899a1",
+      "all_three_languages": "success",
+      "scope": "TypeScript adapter8+runtime6/CJS_ESMcompile, Swiftcompile andKotlinbuild recorded byRoot; hosted proof separatefromoldlocalscope."
+    }
+  },
+  "hosted_tested_source_association": {
+    "receipt_sha256": "6fce3bbd2e83cacb1177a7b3351c603ca74fc92e1d20ad1f92f45e2e09e60230",
+    "workflow_run_head": "6d9aa75a7570656093d88c4016c2d3f38c722476",
+    "actual_default_PR_checkout_commit": "0b1ade3182d58e5031da1299e996a9e6e10360b3",
+    "verified_checkout_parents": [
+      "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+      "6d9aa75a7570656093d88c4016c2d3f38c722476"
+    ],
+    "verified_checkout_tree": "402a29c5c78b6697809239d3da8809088622b628",
+    "reviewed_candidate_tree": "402a29c5c78b6697809239d3da8809088622b628",
+    "association": "Run is associated with candidate6d9; actualcheckout is syntheticmerge0b1ade. GitHubGitAPIverified identicaltree establishes sourcebytes/Gitmodes identity, not commitSHA equality."
+  },
+  "hosted_current126_fast_scope": {
+    "receipt_sha256": "c9f69d0bd501c850d4442ac80c392b080a4165eb057c08a82e5b953e69a2cf49",
+    "run": 46160594899,
+    "scope": "Raw673pass0fail/cancel/skip, browseraggregate28+10+20printed+silent4ownershipcommand; ML154/99, inventory19+20 andseparateRedis9/54+9/37. Rootreceipt preserves six literal logs. Not allPHP/nativeaggregate acceptance."
+  }
+}

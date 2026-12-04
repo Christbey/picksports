@@ -1,0 +1,2456 @@
+{
+  "queried_at": "2026-10-25T19:12:50-05:00",
+  "coverage": {
+    "quotes": 7132,
+    "distinct_player_game_markets": 7132,
+    "evaluated": 3834,
+    "missing_actual": 2497,
+    "insufficient_history": 758,
+    "nonstarter_targets": 43,
+    "missing_identity_or_kickoff": 0,
+    "unusable_quotes": 28
+  },
+  "source": "production read-only retrospective reconstruction",
+  "report": {
+    "format": "nfl-prop-calibration-report-v1",
+    "validation_from": "2026-10-15T00:00:00-05:00",
+    "policy": {
+      "fit_min_rows": 100,
+      "fit_min_games": 20,
+      "test_min_rows": 50,
+      "test_min_games": 10,
+      "label_delay_hours": 24,
+      "minimum_ev": 0.05,
+      "minimum_probability_edge": 0.03,
+      "promotion_requires": "Verified immutable prospective probabilities, independent later evaluation, sufficient per-market samples and improvement in Brier/log loss without material price-performance regression."
+    },
+    "markets": {
+      "player_anytime_td": {
+        "projection_comparison": {
+          "legacy_mean": {
+            "n": 329,
+            "mae": 0.5432249502473913,
+            "bias": -0.01113554712851986
+          },
+          "recent5_mean": {
+            "n": 329,
+            "mae": 0.5519756838905775,
+            "bias": -0.011347517730496448
+          },
+          "matchup_mean": {
+            "n": 329,
+            "mae": 0.5432249502473913,
+            "bias": -0.01113554712851986
+          }
+        },
+        "quotes_eligible": 326,
+        "pushes": 0,
+        "matchup_applied": 0,
+        "training_n": 233,
+        "training_games": 76,
+        "test_n": 93,
+        "test_games": 26,
+        "fit": {
+          "method": "logistic_logit_nonnegative_slope",
+          "intercept": -0.15785713630851095,
+          "slope": 0.08101673580424522,
+          "training_n": 233,
+          "approved": false
+        },
+        "status": "retrospective_evaluated",
+        "evaluation": {
+          "baseline_probability": {
+            "n": 93,
+            "brier": 0.2594079203875051,
+            "log_loss": 1.4299395078444805,
+            "ece": 0.19411455765269142,
+            "reliability_bins": [
+              {
+                "n": 29,
+                "wins": 6,
+                "predicted": 0.003129717319480262,
+                "actual": 0.20689655172413793
+              },
+              {
+                "n": 10,
+                "wins": 5,
+                "predicted": 0.1475351148821494,
+                "actual": 0.5
+              },
+              {
+                "n": 9,
+                "wins": 4,
+                "predicted": 0.2480496465442173,
+                "actual": 0.4444444444444444
+              },
+              {
+                "n": 13,
+                "wins": 6,
+                "predicted": 0.34965271811327525,
+                "actual": 0.46153846153846156
+              },
+              {
+                "n": 8,
+                "wins": 2,
+                "predicted": 0.4393926159217785,
+                "actual": 0.25
+              },
+              {
+                "n": 5,
+                "wins": 3,
+                "predicted": 0.5333534209668709,
+                "actual": 0.6
+              },
+              {
+                "n": 13,
+                "wins": 6,
+                "predicted": 0.6510045082232755,
+                "actual": 0.46153846153846156
+              },
+              {
+                "n": 5,
+                "wins": 4,
+                "predicted": 0.7498872505596765,
+                "actual": 0.8
+              },
+              {
+                "n": 1,
+                "wins": 0,
+                "predicted": 0.8347027905131825,
+                "actual": 0
+              }
+            ]
+          },
+          "matchup_probability": {
+            "n": 93,
+            "brier": 0.2594079203875051,
+            "log_loss": 1.4299395078444805,
+            "ece": 0.19411455765269142,
+            "reliability_bins": [
+              {
+                "n": 29,
+                "wins": 6,
+                "predicted": 0.003129717319480262,
+                "actual": 0.20689655172413793
+              },
+              {
+                "n": 10,
+                "wins": 5,
+                "predicted": 0.1475351148821494,
+                "actual": 0.5
+              },
+              {
+                "n": 9,
+                "wins": 4,
+                "predicted": 0.2480496465442173,
+                "actual": 0.4444444444444444
+              },
+              {
+                "n": 13,
+                "wins": 6,
+                "predicted": 0.34965271811327525,
+                "actual": 0.46153846153846156
+              },
+              {
+                "n": 8,
+                "wins": 2,
+                "predicted": 0.4393926159217785,
+                "actual": 0.25
+              },
+              {
+                "n": 5,
+                "wins": 3,
+                "predicted": 0.5333534209668709,
+                "actual": 0.6
+              },
+              {
+                "n": 13,
+                "wins": 6,
+                "predicted": 0.6510045082232755,
+                "actual": 0.46153846153846156
+              },
+              {
+                "n": 5,
+                "wins": 4,
+                "predicted": 0.7498872505596765,
+                "actual": 0.8
+              },
+              {
+                "n": 1,
+                "wins": 0,
+                "predicted": 0.8347027905131825,
+                "actual": 0
+              }
+            ]
+          },
+          "calibrated_probability": {
+            "n": 93,
+            "brier": 0.2249294534076279,
+            "log_loss": 0.6403145683645649,
+            "ece": 0.011294051758841267,
+            "reliability_bins": [
+              {
+                "n": 27,
+                "wins": 6,
+                "predicted": 0.21803666369899416,
+                "actual": 0.2222222222222222
+              },
+              {
+                "n": 1,
+                "wins": 0,
+                "predicted": 0.38860195286656224,
+                "actual": 0
+              },
+              {
+                "n": 65,
+                "wins": 30,
+                "predicted": 0.45309638799109975,
+                "actual": 0.46153846153846156
+              }
+            ]
+          },
+          "constant_probability": {
+            "n": 93,
+            "brier": 0.2375767918291529,
+            "log_loss": 0.6681227534418909,
+            "ece": 0.01799806174719648,
+            "reliability_bins": [
+              {
+                "n": 93,
+                "wins": 36,
+                "predicted": 0.3690987124463519,
+                "actual": 0.3870967741935484
+              }
+            ]
+          },
+          "market_probability": {
+            "n": 0,
+            "brier": null,
+            "log_loss": null,
+            "ece": null,
+            "reliability_bins": []
+          }
+        },
+        "price_evaluation": {
+          "baseline_probability": {
+            "bets": 26,
+            "wins": 9,
+            "losses": 17,
+            "pushes": 0,
+            "units": 2.2136011275546164,
+            "roi": 0.08513850490594678,
+            "max_drawdown_units": 8.536398872445384,
+            "weekly_units": {
+              "2026-10-12": -7.319732205778718,
+              "2026-10-19": 9.533333333333333
+            }
+          },
+          "matchup_probability": {
+            "bets": 26,
+            "wins": 9,
+            "losses": 17,
+            "pushes": 0,
+            "units": 2.2136011275546164,
+            "roi": 0.08513850490594678,
+            "max_drawdown_units": 8.536398872445384,
+            "weekly_units": {
+              "2026-10-12": -7.319732205778718,
+              "2026-10-19": 9.533333333333333
+            }
+          },
+          "calibrated_probability": {
+            "bets": 38,
+            "wins": 12,
+            "losses": 26,
+            "pushes": 0,
+            "units": 17.8,
+            "roi": 0.46842105263157896,
+            "max_drawdown_units": 11,
+            "weekly_units": {
+              "2026-10-12": -5.85,
+              "2026-10-19": 23.65
+            }
+          }
+        }
+      },
+      "player_pass_attempts": {
+        "projection_comparison": {
+          "legacy_mean": {
+            "n": 166,
+            "mae": 7.742348869690852,
+            "bias": -0.43397557134046094
+          },
+          "recent5_mean": {
+            "n": 166,
+            "mae": 7.844578313253011,
+            "bias": -0.5
+          },
+          "matchup_mean": {
+            "n": 166,
+            "mae": 7.637513341479888,
+            "bias": -0.5688827301579247
+          }
+        },
+        "quotes_eligible": 165,
+        "pushes": 0,
+        "matchup_applied": 89,
+        "training_n": 119,
+        "training_games": 73,
+        "test_n": 46,
+        "test_games": 25,
+        "fit": {
+          "method": "logistic_logit_nonnegative_slope",
+          "intercept": -0.15895297280618356,
+          "slope": 0,
+          "training_n": 119,
+          "approved": false
+        },
+        "status": "insufficient_test_sample",
+        "evaluation": {
+          "baseline_probability": {
+            "n": 46,
+            "brier": 0.2903208027538783,
+            "log_loss": 0.7810952537983882,
+            "ece": 0.19069093554087985,
+            "reliability_bins": [
+              {
+                "n": 3,
+                "wins": 3,
+                "predicted": 0.2531704604853903,
+                "actual": 1
+              },
+              {
+                "n": 12,
+                "wins": 7,
+                "predicted": 0.36104960901906474,
+                "actual": 0.5833333333333334
+              },
+              {
+                "n": 11,
+                "wins": 4,
+                "predicted": 0.4416393025099213,
+                "actual": 0.36363636363636365
+              },
+              {
+                "n": 10,
+                "wins": 5,
+                "predicted": 0.567248990037574,
+                "actual": 0.5
+              },
+              {
+                "n": 5,
+                "wins": 3,
+                "predicted": 0.64366820753571,
+                "actual": 0.6
+              },
+              {
+                "n": 4,
+                "wins": 1,
+                "predicted": 0.7340297641105966,
+                "actual": 0.25
+              },
+              {
+                "n": 1,
+                "wins": 1,
+                "predicted": 0.8210925975403908,
+                "actual": 1
+              }
+            ]
+          },
+          "matchup_probability": {
+            "n": 46,
+            "brier": 0.275302640143768,
+            "log_loss": 0.7498958918867112,
+            "ece": 0.20985756464294197,
+            "reliability_bins": [
+              {
+                "n": 1,
+                "wins": 1,
+                "predicted": 0.1451234663553268,
+                "actual": 1
+              },
+              {
+                "n": 6,
+                "wins": 3,
+                "predicted": 0.26645872590091907,
+                "actual": 0.5
+              },
+              {
+                "n": 10,
+                "wins": 6,
+                "predicted": 0.34552558466961514,
+                "actual": 0.6
+              },
+              {
+                "n": 7,
+                "wins": 4,
+                "predicted": 0.43606890267961645,
+                "actual": 0.5714285714285714
+              },
+              {
+                "n": 12,
+                "wins": 4,
+                "predicted": 0.5539228163198989,
+                "actual": 0.3333333333333333
+              },
+              {
+                "n": 6,
+                "wins": 3,
+                "predicted": 0.6504485473778988,
+                "actual": 0.5
+              },
+              {
+                "n": 3,
+                "wins": 2,
+                "predicted": 0.7259556924180584,
+                "actual": 0.6666666666666666
+              },
+              {
+                "n": 1,
+                "wins": 1,
+                "predicted": 0.8225701965707174,
+                "actual": 1
+              }
+            ]
+          },
+          "calibrated_probability": {
+            "n": 46,
+            "brier": 0.25329662306433615,
+            "log_loss": 0.6997576166437482,
+            "ece": 0.06139391546722539,
+            "reliability_bins": [
+              {
+                "n": 46,
+                "wins": 24,
+                "predicted": 0.4603452149675572,
+                "actual": 0.5217391304347826
+              }
+            ]
+          },
+          "constant_probability": {
+            "n": 46,
+            "brier": 0.25307411967344473,
+            "log_loss": 0.6993099218182235,
+            "ece": 0.059554256485203065,
+            "reliability_bins": [
+              {
+                "n": 46,
+                "wins": 24,
+                "predicted": 0.4621848739495795,
+                "actual": 0.5217391304347826
+              }
+            ]
+          },
+          "market_probability": {
+            "n": 46,
+            "brier": 0.24807548158669923,
+            "log_loss": 0.689295661535812,
+            "ece": 0.07562274079736467,
+            "reliability_bins": [
+              {
+                "n": 21,
+                "wins": 9,
+                "predicted": 0.4888679665175857,
+                "actual": 0.42857142857142855
+              },
+              {
+                "n": 25,
+                "wins": 15,
+                "predicted": 0.511503248807621,
+                "actual": 0.6
+              }
+            ]
+          }
+        },
+        "price_evaluation": {
+          "baseline_probability": {
+            "bets": 37,
+            "wins": 18,
+            "losses": 19,
+            "pushes": 0,
+            "units": -2.9611567932003107,
+            "roi": -0.08003126468108948,
+            "max_drawdown_units": 8.261762394505757,
+            "weekly_units": {
+              "2026-10-12": -1.0206189846250215,
+              "2026-10-19": -1.9405378085752891
+            }
+          },
+          "matchup_probability": {
+            "bets": 34,
+            "wins": 15,
+            "losses": 19,
+            "pushes": 0,
+            "units": -5.767054039186384,
+            "roi": -0.16961923644665836,
+            "max_drawdown_units": 9.715658619753482,
+            "weekly_units": {
+              "2026-10-12": -4.646903845116354,
+              "2026-10-19": -1.1201501940700263
+            }
+          },
+          "calibrated_probability": {
+            "bets": 6,
+            "wins": 1,
+            "losses": 5,
+            "pushes": 0,
+            "units": -4.029126213592233,
+            "roi": -0.6715210355987056,
+            "max_drawdown_units": 5,
+            "weekly_units": {
+              "2026-10-12": -1.029126213592233,
+              "2026-10-19": -3
+            }
+          }
+        }
+      },
+      "player_pass_completions": {
+        "projection_comparison": {
+          "legacy_mean": {
+            "n": 166,
+            "mae": 5.189409687186563,
+            "bias": -0.058514324755097845
+          },
+          "recent5_mean": {
+            "n": 166,
+            "mae": 5.261646586345381,
+            "bias": -0.121285140562249
+          },
+          "matchup_mean": {
+            "n": 166,
+            "mae": 5.05930210199133,
+            "bias": -0.16647129776255115
+          }
+        },
+        "quotes_eligible": 165,
+        "pushes": 0,
+        "matchup_applied": 89,
+        "training_n": 119,
+        "training_games": 73,
+        "test_n": 46,
+        "test_games": 25,
+        "fit": {
+          "method": "logistic_logit_nonnegative_slope",
+          "intercept": 0.06499330887514353,
+          "slope": 0.18243896681812952,
+          "training_n": 119,
+          "approved": false
+        },
+        "status": "insufficient_test_sample",
+        "evaluation": {
+          "baseline_probability": {
+            "n": 46,
+            "brier": 0.27555429650135327,
+            "log_loss": 0.7481820560314227,
+            "ece": 0.19685071669195678,
+            "reliability_bins": [
+              {
+                "n": 1,
+                "wins": 1,
+                "predicted": 0.2787327866324547,
+                "actual": 1
+              },
+              {
+                "n": 10,
+                "wins": 5,
+                "predicted": 0.3469545514509611,
+                "actual": 0.5
+              },
+              {
+                "n": 15,
+                "wins": 10,
+                "predicted": 0.4440998972004081,
+                "actual": 0.6666666666666666
+              },
+              {
+                "n": 9,
+                "wins": 6,
+                "predicted": 0.5537502454899934,
+                "actual": 0.6666666666666666
+              },
+              {
+                "n": 8,
+                "wins": 4,
+                "predicted": 0.6433782498694447,
+                "actual": 0.5
+              },
+              {
+                "n": 3,
+                "wins": 1,
+                "predicted": 0.7672119791441943,
+                "actual": 0.3333333333333333
+              }
+            ]
+          },
+          "matchup_probability": {
+            "n": 46,
+            "brier": 0.25485691983130976,
+            "log_loss": 0.7048233519356273,
+            "ece": 0.1816305219569702,
+            "reliability_bins": [
+              {
+                "n": 6,
+                "wins": 1,
+                "predicted": 0.25093777607121076,
+                "actual": 0.16666666666666666
+              },
+              {
+                "n": 7,
+                "wins": 5,
+                "predicted": 0.35148808183643104,
+                "actual": 0.7142857142857143
+              },
+              {
+                "n": 11,
+                "wins": 7,
+                "predicted": 0.45050804606488504,
+                "actual": 0.6363636363636364
+              },
+              {
+                "n": 13,
+                "wins": 8,
+                "predicted": 0.5564321555321116,
+                "actual": 0.6153846153846154
+              },
+              {
+                "n": 6,
+                "wins": 5,
+                "predicted": 0.6376798634664852,
+                "actual": 0.8333333333333334
+              },
+              {
+                "n": 3,
+                "wins": 1,
+                "predicted": 0.775026545292826,
+                "actual": 0.3333333333333333
+              }
+            ]
+          },
+          "calibrated_probability": {
+            "n": 46,
+            "brier": 0.2448871382702328,
+            "log_loss": 0.6829138347166472,
+            "ece": 0.10475413581707664,
+            "reliability_bins": [
+              {
+                "n": 14,
+                "wins": 6,
+                "predicted": 0.479472026002627,
+                "actual": 0.42857142857142855
+              },
+              {
+                "n": 32,
+                "wins": 21,
+                "predicted": 0.5279349411391017,
+                "actual": 0.65625
+              }
+            ]
+          },
+          "constant_probability": {
+            "n": 46,
+            "brier": 0.247966705863931,
+            "log_loss": 0.6890797641319344,
+            "ece": 0.07435147972232325,
+            "reliability_bins": [
+              {
+                "n": 46,
+                "wins": 27,
+                "predicted": 0.5126050420168072,
+                "actual": 0.5869565217391305
+              }
+            ]
+          },
+          "market_probability": {
+            "n": 46,
+            "brier": 0.24820720540139907,
+            "log_loss": 0.6895668402697749,
+            "ece": 0.0824416140648689,
+            "reliability_bins": [
+              {
+                "n": 18,
+                "wins": 9,
+                "predicted": 0.48260466855057277,
+                "actual": 0.5
+              },
+              {
+                "n": 28,
+                "wins": 18,
+                "predicted": 0.518600061396633,
+                "actual": 0.6428571428571429
+              }
+            ]
+          }
+        },
+        "price_evaluation": {
+          "baseline_probability": {
+            "bets": 30,
+            "wins": 12,
+            "losses": 18,
+            "pushes": 0,
+            "units": -7.115071875449202,
+            "roi": -0.2371690625149734,
+            "max_drawdown_units": 9.56146358168877,
+            "weekly_units": {
+              "2026-10-12": 0.4844505057007279,
+              "2026-10-19": -7.599522381149932
+            }
+          },
+          "matchup_probability": {
+            "bets": 31,
+            "wins": 17,
+            "losses": 14,
+            "pushes": 0,
+            "units": 1.0658066782806443,
+            "roi": 0.034380860589698206,
+            "max_drawdown_units": 5.112942354974461,
+            "weekly_units": {
+              "2026-10-12": 1.4375204453434014,
+              "2026-10-19": -0.37171376706275683
+            }
+          },
+          "calibrated_probability": {
+            "bets": 5,
+            "wins": 3,
+            "losses": 2,
+            "pushes": 0,
+            "units": 1.04,
+            "roi": 0.20800000000000002,
+            "max_drawdown_units": 1,
+            "weekly_units": {
+              "2026-10-12": 2.02,
+              "2026-10-19": -0.98
+            }
+          }
+        }
+      },
+      "player_pass_interceptions": {
+        "projection_comparison": {
+          "legacy_mean": {
+            "n": 166,
+            "mae": 0.6360854746023334,
+            "bias": 0.013061988281839345
+          },
+          "recent5_mean": {
+            "n": 166,
+            "mae": 0.6403614457831327,
+            "bias": 0.013453815261044177
+          },
+          "matchup_mean": {
+            "n": 166,
+            "mae": 0.6360854746023334,
+            "bias": 0.013061988281839345
+          }
+        },
+        "quotes_eligible": 165,
+        "pushes": 0,
+        "matchup_applied": 0,
+        "training_n": 119,
+        "training_games": 73,
+        "test_n": 46,
+        "test_games": 25,
+        "fit": {
+          "method": "logistic_logit_nonnegative_slope",
+          "intercept": -0.003433713639681858,
+          "slope": 0.03871692474997668,
+          "training_n": 119,
+          "approved": false
+        },
+        "status": "insufficient_test_sample",
+        "evaluation": {
+          "baseline_probability": {
+            "n": 46,
+            "brier": 0.29961976396717954,
+            "log_loss": 1.5534254921755388,
+            "ece": 0.22516017052500734,
+            "reliability_bins": [
+              {
+                "n": 9,
+                "wins": 4,
+                "predicted": 0.03036648343493639,
+                "actual": 0.4444444444444444
+              },
+              {
+                "n": 4,
+                "wins": 2,
+                "predicted": 0.15977624481760738,
+                "actual": 0.5
+              },
+              {
+                "n": 8,
+                "wins": 2,
+                "predicted": 0.2600107131206777,
+                "actual": 0.25
+              },
+              {
+                "n": 4,
+                "wins": 2,
+                "predicted": 0.37615771638904727,
+                "actual": 0.5
+              },
+              {
+                "n": 7,
+                "wins": 6,
+                "predicted": 0.4446883271901912,
+                "actual": 0.8571428571428571
+              },
+              {
+                "n": 7,
+                "wins": 4,
+                "predicted": 0.5550210710718995,
+                "actual": 0.5714285714285714
+              },
+              {
+                "n": 5,
+                "wins": 2,
+                "predicted": 0.6416427175678873,
+                "actual": 0.4
+              },
+              {
+                "n": 2,
+                "wins": 1,
+                "predicted": 0.7420342674605804,
+                "actual": 0.5
+              }
+            ]
+          },
+          "matchup_probability": {
+            "n": 46,
+            "brier": 0.29961976396717954,
+            "log_loss": 1.5534254921755388,
+            "ece": 0.22516017052500734,
+            "reliability_bins": [
+              {
+                "n": 9,
+                "wins": 4,
+                "predicted": 0.03036648343493639,
+                "actual": 0.4444444444444444
+              },
+              {
+                "n": 4,
+                "wins": 2,
+                "predicted": 0.15977624481760738,
+                "actual": 0.5
+              },
+              {
+                "n": 8,
+                "wins": 2,
+                "predicted": 0.2600107131206777,
+                "actual": 0.25
+              },
+              {
+                "n": 4,
+                "wins": 2,
+                "predicted": 0.37615771638904727,
+                "actual": 0.5
+              },
+              {
+                "n": 7,
+                "wins": 6,
+                "predicted": 0.4446883271901912,
+                "actual": 0.8571428571428571
+              },
+              {
+                "n": 7,
+                "wins": 4,
+                "predicted": 0.5550210710718995,
+                "actual": 0.5714285714285714
+              },
+              {
+                "n": 5,
+                "wins": 2,
+                "predicted": 0.6416427175678873,
+                "actual": 0.4
+              },
+              {
+                "n": 2,
+                "wins": 1,
+                "predicted": 0.7420342674605804,
+                "actual": 0.5
+              }
+            ]
+          },
+          "calibrated_probability": {
+            "n": 46,
+            "brier": 0.25132308014887295,
+            "log_loss": 0.6959557524160835,
+            "ece": 0.04587977835734702,
+            "reliability_bins": [
+              {
+                "n": 6,
+                "wins": 3,
+                "predicted": 0.3685766741447876,
+                "actual": 0.5
+              },
+              {
+                "n": 27,
+                "wins": 14,
+                "predicted": 0.49000350714516655,
+                "actual": 0.5185185185185185
+              },
+              {
+                "n": 13,
+                "wins": 6,
+                "predicted": 0.5040018878635528,
+                "actual": 0.46153846153846156
+              }
+            ]
+          },
+          "constant_probability": {
+            "n": 46,
+            "brier": 0.25086505190311403,
+            "log_loss": 0.6948802845481888,
+            "ece": 0.029411764705882804,
+            "reliability_bins": [
+              {
+                "n": 46,
+                "wins": 23,
+                "predicted": 0.4705882352941172,
+                "actual": 0.5
+              }
+            ]
+          },
+          "market_probability": {
+            "n": 46,
+            "brier": 0.2382831276976802,
+            "log_loss": 0.6695263278780428,
+            "ece": 0.05044396891621392,
+            "reliability_bins": [
+              {
+                "n": 1,
+                "wins": 0,
+                "predicted": 0.3962145829770252,
+                "actual": 0
+              },
+              {
+                "n": 29,
+                "wins": 13,
+                "predicted": 0.4639607258772327,
+                "actual": 0.4482758620689655
+              },
+              {
+                "n": 16,
+                "wins": 10,
+                "predicted": 0.5331658164544333,
+                "actual": 0.625
+              }
+            ]
+          }
+        },
+        "price_evaluation": {
+          "baseline_probability": {
+            "bets": 39,
+            "wins": 20,
+            "losses": 19,
+            "pushes": 0,
+            "units": -3.2139619417997447,
+            "roi": -0.08240928055896782,
+            "max_drawdown_units": 7.413548085901027,
+            "weekly_units": {
+              "2026-10-12": -5.301011758301554,
+              "2026-10-19": 2.087049816501809
+            }
+          },
+          "matchup_probability": {
+            "bets": 39,
+            "wins": 20,
+            "losses": 19,
+            "pushes": 0,
+            "units": -3.2139619417997447,
+            "roi": -0.08240928055896782,
+            "max_drawdown_units": 7.413548085901027,
+            "weekly_units": {
+              "2026-10-12": -5.301011758301554,
+              "2026-10-19": 2.087049816501809
+            }
+          },
+          "calibrated_probability": {
+            "bets": 12,
+            "wins": 3,
+            "losses": 9,
+            "pushes": 0,
+            "units": -6.303804335984312,
+            "roi": -0.5253170279986926,
+            "max_drawdown_units": 7.253731343283582,
+            "weekly_units": {
+              "2026-10-12": -6.033731343283582,
+              "2026-10-19": -0.27007299270072993
+            }
+          }
+        }
+      },
+      "player_pass_tds": {
+        "projection_comparison": {
+          "legacy_mean": {
+            "n": 165,
+            "mae": 0.9947954530152924,
+            "bias": 0.04129976024768993
+          },
+          "recent5_mean": {
+            "n": 165,
+            "mae": 0.9912121212121208,
+            "bias": 0.0485858585858586
+          },
+          "matchup_mean": {
+            "n": 165,
+            "mae": 0.9947954530152924,
+            "bias": 0.04129976024768993
+          }
+        },
+        "quotes_eligible": 164,
+        "pushes": 0,
+        "matchup_applied": 0,
+        "training_n": 118,
+        "training_games": 72,
+        "test_n": 46,
+        "test_games": 25,
+        "fit": {
+          "method": "logistic_logit_nonnegative_slope",
+          "intercept": 0.028017571049752547,
+          "slope": 0,
+          "training_n": 118,
+          "approved": false
+        },
+        "status": "insufficient_test_sample",
+        "evaluation": {
+          "baseline_probability": {
+            "n": 46,
+            "brier": 0.2528904742565848,
+            "log_loss": 0.699291354666901,
+            "ece": 0.09990790233162417,
+            "reliability_bins": [
+              {
+                "n": 4,
+                "wins": 1,
+                "predicted": 0.15332495914644795,
+                "actual": 0.25
+              },
+              {
+                "n": 7,
+                "wins": 3,
+                "predicted": 0.2612032355325456,
+                "actual": 0.42857142857142855
+              },
+              {
+                "n": 8,
+                "wins": 4,
+                "predicted": 0.34585954964075283,
+                "actual": 0.5
+              },
+              {
+                "n": 9,
+                "wins": 4,
+                "predicted": 0.4456210518512086,
+                "actual": 0.4444444444444444
+              },
+              {
+                "n": 10,
+                "wins": 4,
+                "predicted": 0.5587758314208513,
+                "actual": 0.4
+              },
+              {
+                "n": 8,
+                "wins": 5,
+                "predicted": 0.6507518261031194,
+                "actual": 0.625
+              }
+            ]
+          },
+          "matchup_probability": {
+            "n": 46,
+            "brier": 0.2528904742565848,
+            "log_loss": 0.699291354666901,
+            "ece": 0.09990790233162417,
+            "reliability_bins": [
+              {
+                "n": 4,
+                "wins": 1,
+                "predicted": 0.15332495914644795,
+                "actual": 0.25
+              },
+              {
+                "n": 7,
+                "wins": 3,
+                "predicted": 0.2612032355325456,
+                "actual": 0.42857142857142855
+              },
+              {
+                "n": 8,
+                "wins": 4,
+                "predicted": 0.34585954964075283,
+                "actual": 0.5
+              },
+              {
+                "n": 9,
+                "wins": 4,
+                "predicted": 0.4456210518512086,
+                "actual": 0.4444444444444444
+              },
+              {
+                "n": 10,
+                "wins": 4,
+                "predicted": 0.5587758314208513,
+                "actual": 0.4
+              },
+              {
+                "n": 8,
+                "wins": 5,
+                "predicted": 0.6507518261031194,
+                "actual": 0.625
+              }
+            ]
+          },
+          "calibrated_probability": {
+            "n": 46,
+            "brier": 0.2506580928915435,
+            "log_loss": 0.6944634556497106,
+            "ece": 0.050482195473113445,
+            "reliability_bins": [
+              {
+                "n": 46,
+                "wins": 21,
+                "predicted": 0.5070039346035482,
+                "actual": 0.45652173913043476
+              }
+            ]
+          },
+          "constant_probability": {
+            "n": 46,
+            "brier": 0.2508087381187314,
+            "log_loss": 0.694764818589043,
+            "ece": 0.051952837140751995,
+            "reliability_bins": [
+              {
+                "n": 46,
+                "wins": 21,
+                "predicted": 0.5084745762711868,
+                "actual": 0.45652173913043476
+              }
+            ]
+          },
+          "market_probability": {
+            "n": 46,
+            "brier": 0.23429213175051958,
+            "log_loss": 0.6609509907786478,
+            "ece": 0.06995246960193123,
+            "reliability_bins": [
+              {
+                "n": 9,
+                "wins": 2,
+                "predicted": 0.3583327551252606,
+                "actual": 0.2222222222222222
+              },
+              {
+                "n": 18,
+                "wins": 8,
+                "predicted": 0.4422824224136748,
+                "actual": 0.4444444444444444
+              },
+              {
+                "n": 11,
+                "wins": 7,
+                "predicted": 0.5597618488105015,
+                "actual": 0.6363636363636364
+              },
+              {
+                "n": 8,
+                "wins": 4,
+                "predicted": 0.6389103432403944,
+                "actual": 0.5
+              }
+            ]
+          }
+        },
+        "price_evaluation": {
+          "baseline_probability": {
+            "bets": 36,
+            "wins": 16,
+            "losses": 20,
+            "pushes": 0,
+            "units": -2.8709702879691044,
+            "roi": -0.07974917466580846,
+            "max_drawdown_units": 5.672335994446373,
+            "weekly_units": {
+              "2026-10-12": 1.2906249657365279,
+              "2026-10-19": -4.161595253705633
+            }
+          },
+          "matchup_probability": {
+            "bets": 36,
+            "wins": 16,
+            "losses": 20,
+            "pushes": 0,
+            "units": -2.8709702879691044,
+            "roi": -0.07974917466580846,
+            "max_drawdown_units": 5.672335994446373,
+            "weekly_units": {
+              "2026-10-12": 1.2906249657365279,
+              "2026-10-19": -4.161595253705633
+            }
+          },
+          "calibrated_probability": {
+            "bets": 32,
+            "wins": 11,
+            "losses": 21,
+            "pushes": 0,
+            "units": -5.430000000000001,
+            "roi": -0.16968750000000002,
+            "max_drawdown_units": 9,
+            "weekly_units": {
+              "2026-10-12": 0.9899999999999998,
+              "2026-10-19": -6.42
+            }
+          }
+        }
+      },
+      "player_pass_yds": {
+        "projection_comparison": {
+          "legacy_mean": {
+            "n": 165,
+            "mae": 70.8503560165685,
+            "bias": 0.21481529167256522
+          },
+          "recent5_mean": {
+            "n": 165,
+            "mae": 71.65080808080809,
+            "bias": 0.1334343434343442
+          },
+          "matchup_mean": {
+            "n": 165,
+            "mae": 70.7730705512693,
+            "bias": -0.9168709558929381
+          }
+        },
+        "quotes_eligible": 164,
+        "pushes": 0,
+        "matchup_applied": 88,
+        "training_n": 118,
+        "training_games": 72,
+        "test_n": 46,
+        "test_games": 25,
+        "fit": {
+          "method": "logistic_logit_nonnegative_slope",
+          "intercept": 0.00980237850111613,
+          "slope": 0,
+          "training_n": 118,
+          "approved": false
+        },
+        "status": "insufficient_test_sample",
+        "evaluation": {
+          "baseline_probability": {
+            "n": 46,
+            "brier": 0.26680485981766483,
+            "log_loss": 0.7335668927480291,
+            "ece": 0.17046800792903524,
+            "reliability_bins": [
+              {
+                "n": 1,
+                "wins": 1,
+                "predicted": 0.16292072333177554,
+                "actual": 1
+              },
+              {
+                "n": 1,
+                "wins": 0,
+                "predicted": 0.2199131126274172,
+                "actual": 0
+              },
+              {
+                "n": 9,
+                "wins": 6,
+                "predicted": 0.36582961250671986,
+                "actual": 0.6666666666666666
+              },
+              {
+                "n": 8,
+                "wins": 3,
+                "predicted": 0.45103556743881695,
+                "actual": 0.375
+              },
+              {
+                "n": 15,
+                "wins": 10,
+                "predicted": 0.5438040705201459,
+                "actual": 0.6666666666666666
+              },
+              {
+                "n": 8,
+                "wins": 5,
+                "predicted": 0.661252373461375,
+                "actual": 0.625
+              },
+              {
+                "n": 2,
+                "wins": 1,
+                "predicted": 0.7201218404129607,
+                "actual": 0.5
+              },
+              {
+                "n": 1,
+                "wins": 0,
+                "predicted": 0.8316837179617849,
+                "actual": 0
+              },
+              {
+                "n": 1,
+                "wins": 1,
+                "predicted": 0.9361673801865964,
+                "actual": 1
+              }
+            ]
+          },
+          "matchup_probability": {
+            "n": 46,
+            "brier": 0.2607081467934234,
+            "log_loss": 0.720009290504479,
+            "ece": 0.15960139033085177,
+            "reliability_bins": [
+              {
+                "n": 1,
+                "wins": 1,
+                "predicted": 0.1561716396045003,
+                "actual": 1
+              },
+              {
+                "n": 4,
+                "wins": 2,
+                "predicted": 0.2449828300050768,
+                "actual": 0.5
+              },
+              {
+                "n": 8,
+                "wins": 5,
+                "predicted": 0.3644988194808636,
+                "actual": 0.625
+              },
+              {
+                "n": 12,
+                "wins": 5,
+                "predicted": 0.45389138635087,
+                "actual": 0.4166666666666667
+              },
+              {
+                "n": 8,
+                "wins": 5,
+                "predicted": 0.5468647461682821,
+                "actual": 0.625
+              },
+              {
+                "n": 5,
+                "wins": 4,
+                "predicted": 0.6607629372442198,
+                "actual": 0.8
+              },
+              {
+                "n": 6,
+                "wins": 3,
+                "predicted": 0.732091405492243,
+                "actual": 0.5
+              },
+              {
+                "n": 1,
+                "wins": 1,
+                "predicted": 0.8215560998565441,
+                "actual": 1
+              },
+              {
+                "n": 1,
+                "wins": 1,
+                "predicted": 0.9451988430491011,
+                "actual": 1
+              }
+            ]
+          },
+          "calibrated_probability": {
+            "n": 46,
+            "brier": 0.24957981836079843,
+            "log_loss": 0.6923068106006659,
+            "ece": 0.08450594673610978,
+            "reliability_bins": [
+              {
+                "n": 46,
+                "wins": 27,
+                "predicted": 0.5024505750030207,
+                "actual": 0.5869565217391305
+              }
+            ]
+          },
+          "constant_probability": {
+            "n": 46,
+            "brier": 0.25,
+            "log_loss": 0.6931471805599445,
+            "ece": 0.08695652173913049,
+            "reliability_bins": [
+              {
+                "n": 46,
+                "wins": 27,
+                "predicted": 0.5,
+                "actual": 0.5869565217391305
+              }
+            ]
+          },
+          "market_probability": {
+            "n": 46,
+            "brier": 0.24965990365026097,
+            "log_loss": 0.6924669804235208,
+            "ece": 0.17251658308633971,
+            "reliability_bins": [
+              {
+                "n": 14,
+                "wins": 5,
+                "predicted": 0.4979688128199354,
+                "actual": 0.35714285714285715
+              },
+              {
+                "n": 32,
+                "wins": 22,
+                "predicted": 0.5011187674221084,
+                "actual": 0.6875
+              }
+            ]
+          }
+        },
+        "price_evaluation": {
+          "baseline_probability": {
+            "bets": 30,
+            "wins": 15,
+            "losses": 15,
+            "pushes": 0,
+            "units": -1.6302775594810988,
+            "roi": -0.054342585316036626,
+            "max_drawdown_units": 7.2141433468867096,
+            "weekly_units": {
+              "2026-10-12": 2.9051519914351775,
+              "2026-10-19": -4.535429550916276
+            }
+          },
+          "matchup_probability": {
+            "bets": 32,
+            "wins": 18,
+            "losses": 14,
+            "pushes": 0,
+            "units": 2.0403924784455763,
+            "roi": 0.06376226495142426,
+            "max_drawdown_units": 4.559276090249541,
+            "weekly_units": {
+              "2026-10-12": 5.6987676677942165,
+              "2026-10-19": -3.6583751893486403
+            }
+          },
+          "calibrated_probability": {
+            "bets": 0,
+            "wins": 0,
+            "losses": 0,
+            "pushes": 0,
+            "units": 0,
+            "roi": null,
+            "max_drawdown_units": 0,
+            "weekly_units": []
+          }
+        }
+      },
+      "player_reception_yds": {
+        "projection_comparison": {
+          "legacy_mean": {
+            "n": 958,
+            "mae": 24.905362521270263,
+            "bias": -0.9037735627665857
+          },
+          "recent5_mean": {
+            "n": 958,
+            "mae": 25.060629784272823,
+            "bias": -0.9713117606123872
+          },
+          "matchup_mean": {
+            "n": 958,
+            "mae": 24.928652566651557,
+            "bias": -1.060044958292537
+          }
+        },
+        "quotes_eligible": 952,
+        "pushes": 0,
+        "matchup_applied": 517,
+        "training_n": 686,
+        "training_games": 77,
+        "test_n": 266,
+        "test_games": 25,
+        "fit": {
+          "method": "logistic_logit_nonnegative_slope",
+          "intercept": 0.05030707495957193,
+          "slope": 0.07135775821265138,
+          "training_n": 686,
+          "approved": false
+        },
+        "status": "retrospective_evaluated",
+        "evaluation": {
+          "baseline_probability": {
+            "n": 266,
+            "brier": 0.27418820738336686,
+            "log_loss": 0.7483902201790547,
+            "ece": 0.13217915319894422,
+            "reliability_bins": [
+              {
+                "n": 6,
+                "wins": 3,
+                "predicted": 0.27338559617819386,
+                "actual": 0.5
+              },
+              {
+                "n": 22,
+                "wins": 13,
+                "predicted": 0.3524363497104568,
+                "actual": 0.5909090909090909
+              },
+              {
+                "n": 50,
+                "wins": 24,
+                "predicted": 0.4584368420906308,
+                "actual": 0.48
+              },
+              {
+                "n": 86,
+                "wins": 40,
+                "predicted": 0.5512475247416248,
+                "actual": 0.46511627906976744
+              },
+              {
+                "n": 68,
+                "wins": 32,
+                "predicted": 0.6442702626876651,
+                "actual": 0.47058823529411764
+              },
+              {
+                "n": 22,
+                "wins": 13,
+                "predicted": 0.7410099357977168,
+                "actual": 0.5909090909090909
+              },
+              {
+                "n": 12,
+                "wins": 5,
+                "predicted": 0.8296272123382656,
+                "actual": 0.4166666666666667
+              }
+            ]
+          },
+          "matchup_probability": {
+            "n": 266,
+            "brier": 0.2772065750179532,
+            "log_loss": 0.7580810277034126,
+            "ece": 0.1252828349696015,
+            "reliability_bins": [
+              {
+                "n": 7,
+                "wins": 3,
+                "predicted": 0.2719478642231649,
+                "actual": 0.42857142857142855
+              },
+              {
+                "n": 24,
+                "wins": 13,
+                "predicted": 0.3569763293033131,
+                "actual": 0.5416666666666666
+              },
+              {
+                "n": 59,
+                "wins": 29,
+                "predicted": 0.4586683459699006,
+                "actual": 0.4915254237288136
+              },
+              {
+                "n": 77,
+                "wins": 37,
+                "predicted": 0.5532445459099267,
+                "actual": 0.4805194805194805
+              },
+              {
+                "n": 63,
+                "wins": 32,
+                "predicted": 0.6427641468378285,
+                "actual": 0.5079365079365079
+              },
+              {
+                "n": 24,
+                "wins": 11,
+                "predicted": 0.7363941853781907,
+                "actual": 0.4583333333333333
+              },
+              {
+                "n": 11,
+                "wins": 5,
+                "predicted": 0.8321782229830922,
+                "actual": 0.45454545454545453
+              },
+              {
+                "n": 1,
+                "wins": 0,
+                "predicted": 0.9363412792416648,
+                "actual": 0
+              }
+            ]
+          },
+          "calibrated_probability": {
+            "n": 266,
+            "brier": 0.2512982872365678,
+            "log_loss": 0.6957497041536845,
+            "ece": 0.0362207062093001,
+            "reliability_bins": [
+              {
+                "n": 10,
+                "wins": 6,
+                "predicted": 0.49602869028045643,
+                "actual": 0.6
+              },
+              {
+                "n": 256,
+                "wins": 124,
+                "predicted": 0.5179491982596812,
+                "actual": 0.484375
+              }
+            ]
+          },
+          "constant_probability": {
+            "n": 266,
+            "brier": 0.25061881215802007,
+            "log_loss": 0.6943853176505703,
+            "ece": 0.027313180911460788,
+            "reliability_bins": [
+              {
+                "n": 266,
+                "wins": 130,
+                "predicted": 0.516034985422739,
+                "actual": 0.48872180451127817
+              }
+            ]
+          },
+          "market_probability": {
+            "n": 266,
+            "brier": 0.24951163111990518,
+            "log_loss": 0.6921695646223598,
+            "ece": 0.01104709826251956,
+            "reliability_bins": [
+              {
+                "n": 122,
+                "wins": 58,
+                "predicted": 0.4943633289860138,
+                "actual": 0.47540983606557374
+              },
+              {
+                "n": 144,
+                "wins": 72,
+                "predicted": 0.5043486250106702,
+                "actual": 0.5
+              }
+            ]
+          }
+        },
+        "price_evaluation": {
+          "baseline_probability": {
+            "bets": 177,
+            "wins": 83,
+            "losses": 94,
+            "pushes": 0,
+            "units": -19.912776889886704,
+            "roi": -0.1125015643496424,
+            "max_drawdown_units": 29.6703116102533,
+            "weekly_units": {
+              "2026-10-12": -4.015081013232153,
+              "2026-10-19": -15.89769587665455
+            }
+          },
+          "matchup_probability": {
+            "bets": 179,
+            "wins": 84,
+            "losses": 95,
+            "pushes": 0,
+            "units": -19.897043140618194,
+            "roi": -0.11115666559004578,
+            "max_drawdown_units": 28.762171693349266,
+            "weekly_units": {
+              "2026-10-12": -3.013628049489859,
+              "2026-10-19": -16.883415091128334
+            }
+          },
+          "calibrated_probability": {
+            "bets": 2,
+            "wins": 0,
+            "losses": 2,
+            "pushes": 0,
+            "units": -2,
+            "roi": -1,
+            "max_drawdown_units": 2,
+            "weekly_units": {
+              "2026-10-12": -1,
+              "2026-10-19": -1
+            }
+          }
+        }
+      },
+      "player_receptions": {
+        "projection_comparison": {
+          "legacy_mean": {
+            "n": 957,
+            "mae": 1.7851379294394867,
+            "bias": -0.08205772216173986
+          },
+          "recent5_mean": {
+            "n": 957,
+            "mae": 1.7812957157784743,
+            "bias": -0.09623824451410655
+          },
+          "matchup_mean": {
+            "n": 957,
+            "mae": 1.7865218106761374,
+            "bias": -0.09677705731577081
+          }
+        },
+        "quotes_eligible": 951,
+        "pushes": 0,
+        "matchup_applied": 517,
+        "training_n": 685,
+        "training_games": 77,
+        "test_n": 266,
+        "test_games": 25,
+        "fit": {
+          "method": "logistic_logit_nonnegative_slope",
+          "intercept": 0.022273247454882055,
+          "slope": 0,
+          "training_n": 685,
+          "approved": false
+        },
+        "status": "retrospective_evaluated",
+        "evaluation": {
+          "baseline_probability": {
+            "n": 266,
+            "brier": 0.2688972938453785,
+            "log_loss": 0.7378815333126942,
+            "ece": 0.11336148062865506,
+            "reliability_bins": [
+              {
+                "n": 2,
+                "wins": 1,
+                "predicted": 0.07901359255519069,
+                "actual": 0.5
+              },
+              {
+                "n": 8,
+                "wins": 5,
+                "predicted": 0.16883386377775497,
+                "actual": 0.625
+              },
+              {
+                "n": 35,
+                "wins": 17,
+                "predicted": 0.2551828827268831,
+                "actual": 0.4857142857142857
+              },
+              {
+                "n": 61,
+                "wins": 26,
+                "predicted": 0.3529479618130814,
+                "actual": 0.4262295081967213
+              },
+              {
+                "n": 54,
+                "wins": 29,
+                "predicted": 0.4470744986770025,
+                "actual": 0.5370370370370371
+              },
+              {
+                "n": 64,
+                "wins": 33,
+                "predicted": 0.5472527488148934,
+                "actual": 0.515625
+              },
+              {
+                "n": 33,
+                "wins": 17,
+                "predicted": 0.6427932347372637,
+                "actual": 0.5151515151515151
+              },
+              {
+                "n": 6,
+                "wins": 3,
+                "predicted": 0.7500004579135625,
+                "actual": 0.5
+              },
+              {
+                "n": 3,
+                "wins": 2,
+                "predicted": 0.8432486730624738,
+                "actual": 0.6666666666666666
+              }
+            ]
+          },
+          "matchup_probability": {
+            "n": 266,
+            "brier": 0.26714193591309204,
+            "log_loss": 0.7371701606487613,
+            "ece": 0.11693262519732146,
+            "reliability_bins": [
+              {
+                "n": 3,
+                "wins": 1,
+                "predicted": 0.08531679624879678,
+                "actual": 0.3333333333333333
+              },
+              {
+                "n": 11,
+                "wins": 6,
+                "predicted": 0.1756376057485795,
+                "actual": 0.5454545454545454
+              },
+              {
+                "n": 40,
+                "wins": 18,
+                "predicted": 0.2596165334209948,
+                "actual": 0.45
+              },
+              {
+                "n": 50,
+                "wins": 21,
+                "predicted": 0.35300453532401105,
+                "actual": 0.42
+              },
+              {
+                "n": 68,
+                "wins": 34,
+                "predicted": 0.4466688749382793,
+                "actual": 0.5
+              },
+              {
+                "n": 50,
+                "wins": 31,
+                "predicted": 0.5449193050802226,
+                "actual": 0.62
+              },
+              {
+                "n": 34,
+                "wins": 16,
+                "predicted": 0.6416388633838547,
+                "actual": 0.47058823529411764
+              },
+              {
+                "n": 5,
+                "wins": 3,
+                "predicted": 0.7391618126040747,
+                "actual": 0.6
+              },
+              {
+                "n": 4,
+                "wins": 2,
+                "predicted": 0.8409844572467033,
+                "actual": 0.5
+              },
+              {
+                "n": 1,
+                "wins": 1,
+                "predicted": 0.9290890397355063,
+                "actual": 1
+              }
+            ]
+          },
+          "calibrated_probability": {
+            "n": 266,
+            "brier": 0.25003100353351604,
+            "log_loss": 0.6932091914721739,
+            "ece": 0.005568081672979619,
+            "reliability_bins": [
+              {
+                "n": 266,
+                "wins": 133,
+                "predicted": 0.5055680816729796,
+                "actual": 0.5
+              }
+            ]
+          },
+          "constant_probability": {
+            "n": 266,
+            "brier": 0.250064468005754,
+            "log_loss": 0.6932761331988075,
+            "ece": 0.008029197080291373,
+            "reliability_bins": [
+              {
+                "n": 266,
+                "wins": 133,
+                "predicted": 0.5080291970802914,
+                "actual": 0.5
+              }
+            ]
+          },
+          "market_probability": {
+            "n": 266,
+            "brier": 0.2468097659948906,
+            "log_loss": 0.6869154279843569,
+            "ece": 0.03484456217474471,
+            "reliability_bins": [
+              {
+                "n": 25,
+                "wins": 14,
+                "predicted": 0.37717632349828273,
+                "actual": 0.56
+              },
+              {
+                "n": 126,
+                "wins": 54,
+                "predicted": 0.44973658066177163,
+                "actual": 0.42857142857142855
+              },
+              {
+                "n": 111,
+                "wins": 62,
+                "predicted": 0.5448039464438603,
+                "actual": 0.5585585585585585
+              },
+              {
+                "n": 4,
+                "wins": 3,
+                "predicted": 0.6238773705438929,
+                "actual": 0.75
+              }
+            ]
+          }
+        },
+        "price_evaluation": {
+          "baseline_probability": {
+            "bets": 185,
+            "wins": 90,
+            "losses": 95,
+            "pushes": 0,
+            "units": -12.852921747555133,
+            "roi": -0.0694752526894872,
+            "max_drawdown_units": 22.003327949480266,
+            "weekly_units": {
+              "2026-10-12": -3.1330651999997903,
+              "2026-10-19": -9.719856547555345
+            }
+          },
+          "matchup_probability": {
+            "bets": 196,
+            "wins": 103,
+            "losses": 93,
+            "pushes": 0,
+            "units": 2.1451899326345947,
+            "roi": 0.010944846595074463,
+            "max_drawdown_units": 14.807009075290777,
+            "weekly_units": {
+              "2026-10-12": 1.7541097943887216,
+              "2026-10-19": 0.3910801382458735
+            }
+          },
+          "calibrated_probability": {
+            "bets": 118,
+            "wins": 51,
+            "losses": 67,
+            "pushes": 0,
+            "units": 0.27999999999999803,
+            "roi": 0.002372881355932187,
+            "max_drawdown_units": 13.67,
+            "weekly_units": {
+              "2026-10-12": -0.7600000000000009,
+              "2026-10-19": 1.0399999999999996
+            }
+          }
+        }
+      },
+      "player_rush_attempts": {
+        "projection_comparison": {
+          "legacy_mean": {
+            "n": 311,
+            "mae": 3.9997246690031205,
+            "bias": -0.2330023168433058
+          },
+          "recent5_mean": {
+            "n": 311,
+            "mae": 4.020900321543408,
+            "bias": -0.2378349410503752
+          },
+          "matchup_mean": {
+            "n": 311,
+            "mae": 4.003737587423863,
+            "bias": -0.23531087446543167
+          }
+        },
+        "quotes_eligible": 307,
+        "pushes": 0,
+        "matchup_applied": 154,
+        "training_n": 231,
+        "training_games": 77,
+        "test_n": 76,
+        "test_games": 25,
+        "fit": {
+          "method": "logistic_logit_nonnegative_slope",
+          "intercept": 0.05456467732013151,
+          "slope": 0.027269889532098524,
+          "training_n": 231,
+          "approved": false
+        },
+        "status": "retrospective_evaluated",
+        "evaluation": {
+          "baseline_probability": {
+            "n": 76,
+            "brier": 0.3150616976471358,
+            "log_loss": 0.8624507115582382,
+            "ece": 0.22262660298128054,
+            "reliability_bins": [
+              {
+                "n": 5,
+                "wins": 4,
+                "predicted": 0.13274223602195498,
+                "actual": 0.8
+              },
+              {
+                "n": 11,
+                "wins": 4,
+                "predicted": 0.24955320124134772,
+                "actual": 0.36363636363636365
+              },
+              {
+                "n": 16,
+                "wins": 9,
+                "predicted": 0.3403618881526108,
+                "actual": 0.5625
+              },
+              {
+                "n": 19,
+                "wins": 9,
+                "predicted": 0.45309262051221333,
+                "actual": 0.47368421052631576
+              },
+              {
+                "n": 13,
+                "wins": 8,
+                "predicted": 0.5282149767299317,
+                "actual": 0.6153846153846154
+              },
+              {
+                "n": 10,
+                "wins": 1,
+                "predicted": 0.6467965188959284,
+                "actual": 0.1
+              },
+              {
+                "n": 1,
+                "wins": 0,
+                "predicted": 0.8133191161621861,
+                "actual": 0
+              },
+              {
+                "n": 1,
+                "wins": 0,
+                "predicted": 0.9684786128833882,
+                "actual": 0
+              }
+            ]
+          },
+          "matchup_probability": {
+            "n": 76,
+            "brier": 0.31373524953144577,
+            "log_loss": 0.8639014565843903,
+            "ece": 0.21985295073227337,
+            "reliability_bins": [
+              {
+                "n": 7,
+                "wins": 5,
+                "predicted": 0.15239037023636914,
+                "actual": 0.7142857142857143
+              },
+              {
+                "n": 13,
+                "wins": 6,
+                "predicted": 0.25534315692692844,
+                "actual": 0.46153846153846156
+              },
+              {
+                "n": 14,
+                "wins": 5,
+                "predicted": 0.345642984339691,
+                "actual": 0.35714285714285715
+              },
+              {
+                "n": 18,
+                "wins": 11,
+                "predicted": 0.44937090777071936,
+                "actual": 0.6111111111111112
+              },
+              {
+                "n": 13,
+                "wins": 6,
+                "predicted": 0.546127121283314,
+                "actual": 0.46153846153846156
+              },
+              {
+                "n": 6,
+                "wins": 1,
+                "predicted": 0.6555739094078333,
+                "actual": 0.16666666666666666
+              },
+              {
+                "n": 4,
+                "wins": 1,
+                "predicted": 0.7539097202492695,
+                "actual": 0.25
+              },
+              {
+                "n": 1,
+                "wins": 0,
+                "predicted": 0.9739610938588941,
+                "actual": 0
+              }
+            ]
+          },
+          "calibrated_probability": {
+            "n": 76,
+            "brier": 0.25227946950922797,
+            "log_loss": 0.6977099630964784,
+            "ece": 0.06410269545487006,
+            "reliability_bins": [
+              {
+                "n": 1,
+                "wins": 1,
+                "predicted": 0.4992034884223759,
+                "actual": 1
+              },
+              {
+                "n": 75,
+                "wins": 34,
+                "predicted": 0.5116134445732333,
+                "actual": 0.4533333333333333
+              }
+            ]
+          },
+          "constant_probability": {
+            "n": 76,
+            "brier": 0.2509715354896489,
+            "log_loss": 0.6950905733704219,
+            "ece": 0.050296195033037616,
+            "reliability_bins": [
+              {
+                "n": 76,
+                "wins": 35,
+                "predicted": 0.5108225108225113,
+                "actual": 0.4605263157894737
+              }
+            ]
+          },
+          "market_probability": {
+            "n": 76,
+            "brier": 0.2476103316984416,
+            "log_loss": 0.6883420976961548,
+            "ece": 0.03762482419667865,
+            "reliability_bins": [
+              {
+                "n": 43,
+                "wins": 20,
+                "predicted": 0.4770495705801968,
+                "actual": 0.46511627906976744
+              },
+              {
+                "n": 33,
+                "wins": 15,
+                "predicted": 0.5256471243636095,
+                "actual": 0.45454545454545453
+              }
+            ]
+          }
+        },
+        "price_evaluation": {
+          "baseline_probability": {
+            "bets": 53,
+            "wins": 21,
+            "losses": 32,
+            "pushes": 0,
+            "units": -13.021766008909461,
+            "roi": -0.24569369828131057,
+            "max_drawdown_units": 15.01792036354772,
+            "weekly_units": {
+              "2026-10-12": -12.214801455165654,
+              "2026-10-19": -0.8069645537438053
+            }
+          },
+          "matchup_probability": {
+            "bets": 58,
+            "wins": 23,
+            "losses": 35,
+            "pushes": 0,
+            "units": -14.570445713481023,
+            "roi": -0.2512145812669142,
+            "max_drawdown_units": 15.447638695937163,
+            "weekly_units": {
+              "2026-10-12": -11.40179332508435,
+              "2026-10-19": -3.168652388396673
+            }
+          },
+          "calibrated_probability": {
+            "bets": 7,
+            "wins": 2,
+            "losses": 5,
+            "pushes": 0,
+            "units": -2.74,
+            "roi": -0.39142857142857146,
+            "max_drawdown_units": 3,
+            "weekly_units": {
+              "2026-10-12": -3,
+              "2026-10-19": 0.2599999999999998
+            }
+          }
+        }
+      },
+      "player_rush_yds": {
+        "projection_comparison": {
+          "legacy_mean": {
+            "n": 451,
+            "mae": 21.12393844020903,
+            "bias": -0.403598416177395
+          },
+          "recent5_mean": {
+            "n": 451,
+            "mae": 21.320103473762014,
+            "bias": -0.3853658536585363
+          },
+          "matchup_mean": {
+            "n": 451,
+            "mae": 21.217102428694723,
+            "bias": -0.3707709861901944
+          }
+        },
+        "quotes_eligible": 447,
+        "pushes": 0,
+        "matchup_applied": 228,
+        "training_n": 323,
+        "training_games": 77,
+        "test_n": 124,
+        "test_games": 25,
+        "fit": {
+          "method": "logistic_logit_nonnegative_slope",
+          "intercept": -0.0652775401995231,
+          "slope": 0,
+          "training_n": 323,
+          "approved": false
+        },
+        "status": "retrospective_evaluated",
+        "evaluation": {
+          "baseline_probability": {
+            "n": 124,
+            "brier": 0.27898882921550877,
+            "log_loss": 0.7669576491089111,
+            "ece": 0.1510815904809208,
+            "reliability_bins": [
+              {
+                "n": 3,
+                "wins": 1,
+                "predicted": 0.15738817232638103,
+                "actual": 0.3333333333333333
+              },
+              {
+                "n": 5,
+                "wins": 2,
+                "predicted": 0.26725752615303355,
+                "actual": 0.4
+              },
+              {
+                "n": 13,
+                "wins": 4,
+                "predicted": 0.364001512986559,
+                "actual": 0.3076923076923077
+              },
+              {
+                "n": 30,
+                "wins": 16,
+                "predicted": 0.46318049872024286,
+                "actual": 0.5333333333333333
+              },
+              {
+                "n": 44,
+                "wins": 18,
+                "predicted": 0.5517965281552883,
+                "actual": 0.4090909090909091
+              },
+              {
+                "n": 17,
+                "wins": 9,
+                "predicted": 0.6443690601878828,
+                "actual": 0.5294117647058824
+              },
+              {
+                "n": 6,
+                "wins": 1,
+                "predicted": 0.730582156349814,
+                "actual": 0.16666666666666666
+              },
+              {
+                "n": 5,
+                "wins": 2,
+                "predicted": 0.8316768100768156,
+                "actual": 0.4
+              },
+              {
+                "n": 1,
+                "wins": 0,
+                "predicted": 0.9307664096508539,
+                "actual": 0
+              }
+            ]
+          },
+          "matchup_probability": {
+            "n": 124,
+            "brier": 0.27140458871956963,
+            "log_loss": 0.7495012223601493,
+            "ece": 0.11628208958847408,
+            "reliability_bins": [
+              {
+                "n": 2,
+                "wins": 1,
+                "predicted": 0.16153163237532875,
+                "actual": 0.5
+              },
+              {
+                "n": 6,
+                "wins": 2,
+                "predicted": 0.2445963391286463,
+                "actual": 0.3333333333333333
+              },
+              {
+                "n": 11,
+                "wins": 4,
+                "predicted": 0.3605468622615417,
+                "actual": 0.36363636363636365
+              },
+              {
+                "n": 35,
+                "wins": 15,
+                "predicted": 0.45659078292578004,
+                "actual": 0.42857142857142855
+              },
+              {
+                "n": 36,
+                "wins": 17,
+                "predicted": 0.555246108901991,
+                "actual": 0.4722222222222222
+              },
+              {
+                "n": 24,
+                "wins": 9,
+                "predicted": 0.6408540170950102,
+                "actual": 0.375
+              },
+              {
+                "n": 7,
+                "wins": 4,
+                "predicted": 0.7344304204165865,
+                "actual": 0.5714285714285714
+              },
+              {
+                "n": 2,
+                "wins": 1,
+                "predicted": 0.8684212224273938,
+                "actual": 0.5
+              },
+              {
+                "n": 1,
+                "wins": 0,
+                "predicted": 0.9477467724451627,
+                "actual": 0
+              }
+            ]
+          },
+          "calibrated_probability": {
+            "n": 124,
+            "brier": 0.24789803115611067,
+            "log_loss": 0.6889418446912807,
+            "ece": 0.056267052598651224,
+            "reliability_bins": [
+              {
+                "n": 124,
+                "wins": 53,
+                "predicted": 0.4836864074373609,
+                "actual": 0.4274193548387097
+              }
+            ]
+          },
+          "constant_probability": {
+            "n": 124,
+            "brier": 0.24748376645963965,
+            "log_loss": 0.6881122124617577,
+            "ece": 0.05245680615200309,
+            "reliability_bins": [
+              {
+                "n": 124,
+                "wins": 53,
+                "predicted": 0.4798761609907128,
+                "actual": 0.4274193548387097
+              }
+            ]
+          },
+          "market_probability": {
+            "n": 124,
+            "brier": 0.24935232350292083,
+            "log_loss": 0.6918516418274298,
+            "ece": 0.07295452018632663,
+            "reliability_bins": [
+              {
+                "n": 56,
+                "wins": 22,
+                "predicted": 0.49424945477489696,
+                "actual": 0.39285714285714285
+              },
+              {
+                "n": 68,
+                "wins": 31,
+                "predicted": 0.5054175152310334,
+                "actual": 0.45588235294117646
+              }
+            ]
+          }
+        },
+        "price_evaluation": {
+          "baseline_probability": {
+            "bets": 76,
+            "wins": 37,
+            "losses": 39,
+            "pushes": 0,
+            "units": -6.016787800063197,
+            "roi": -0.07916826052714733,
+            "max_drawdown_units": 13.097378519231837,
+            "weekly_units": {
+              "2026-10-12": -4.210824672151675,
+              "2026-10-19": -1.8059631279115238
+            }
+          },
+          "matchup_probability": {
+            "bets": 83,
+            "wins": 40,
+            "losses": 43,
+            "pushes": 0,
+            "units": -7.455611049385516,
+            "roi": -0.08982663914922309,
+            "max_drawdown_units": 14.188287610140927,
+            "weekly_units": {
+              "2026-10-12": -4.341971973265176,
+              "2026-10-19": -3.113639076120344
+            }
+          },
+          "calibrated_probability": {
+            "bets": 0,
+            "wins": 0,
+            "losses": 0,
+            "pushes": 0,
+            "units": 0,
+            "roi": null,
+            "max_drawdown_units": 0,
+            "weekly_units": []
+          }
+        }
+      }
+    },
+    "production_promotion": false,
+    "limitations": [
+      "Reconstructed stats are current revisions, not verified original pregame inputs.",
+      "Historical injury and role snapshots are not reconstructed; this isolates the matchup effect on a neutral baseline.",
+      "Calibration excludes pushes and predicts conditional non-push probability; returns settle pushes at zero.",
+      "No repeated sportsbook quotes count as independent samples. Props within a game remain correlated.",
+      "All markets use the same fixed calendar cutoff; test outcomes are never used for fitting or threshold selection.",
+      "Prospective validation needs future outcomes; retrospective success is not deployment approval."
+    ]
+  }
+}

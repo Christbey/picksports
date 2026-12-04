@@ -1,0 +1,11 @@
+# NFL matchup exclusion fixture — November 25, 2026
+
+The integrated runner reported a strict equality failure in the exclusion test, then spent excessive CPU formatting hundreds of nested signal rows. The assertion now compares the same strict PHP array identity (`===`) as a boolean and reports only the first differing path with bounded scalar values/key lists. No equality normalization, tolerance or ignored field was introduced.
+
+The entire original matchup file passed92/875 in61.30s; an independent fresh-process repeat reproduced the intermittent failure on attempt9. The first changed path was `signals.0.evidence.epa_context.opponent_adjusted.offense`. A subsequent bounded12-run batch passed, demonstrating why a single focused green result was insufficient. Deterministically forcing injected factory games into week3 reproduced the exact failure (recorded Faker seed1896248002): the later sample lacked `rank_end`, `league_teams` and `league_average`. This was missing eligibility metadata, not array key order.
+
+The excluded synthetic games omitted `week`, allowing Faker to assign historical week1–3. `baseline()` deliberately inspects scheduled games separately from admitted completed-game evidence; an outstanding/uncovered week3 game triggers the last-complete-week2 baseline. That reduces the available opponent-adjustment sample and removes eligibility/rank fields. Thus the test unintentionally combined two different contracts. No production service bug was established or patched.
+
+The exclusion fixture now fixes the injected games to week4, beyond the three completed historical weeks, and records a deterministic fixture seed. Strict identity remains required. A separate regression explicitly adds an outstanding scheduled week3 game and verifies fallback to week2/32games, two offense games and an ineligible opponent-adjusted sample. Existing last-complete-week tests are preserved. Root owns final integrated runner evidence; the prior full run was terminated after its formatter stalled and must not be claimed passing.
+
+Final complete focused matchup file passed **93 tests / 884 assertions in57.88seconds** after the fixture correction and separate fallback regression. Scoped Pint and diff checks passed. Source frozen; no more repeat runners remain.

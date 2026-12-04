@@ -1,0 +1,25 @@
+# Forecast/futures full-file breadth review — November 26, 2026
+
+50 primary source paths were read completely across five pages, five composables, 26 cards, shared presentation/types, and forecast/futures controller/request/query/resource chains. Six additional dependency/new-component/test files are recorded separately in the same [56-file hash ledger](forecast-futures-breadth-coverage-2026-11-26.csv). This review does not certify forecast generation, calibration, historical reconstruction, provider ingestion or the whole application.
+
+## Verified findings and candidate repairs
+
+| Finding | Evidence and resulting behavior |
+| --- | --- |
+| FF01 — stale championship quotes produced current model differences outside NFL | NBA/MLB/CBB/WCBB shared decoration previously computed differences without freshness gates. Actual HTTP tests show old/future quotes and fresh-fetch/old-source observations reaching the response. All five forecast paths now recheck quote validity after retrieving cached rows: more than 36 real hours, future/invalid/unobserved fetch time, or invalid/old/future supplied source-update time suppress differences and set non-actionable status. Stored price/history stays visible with stale metadata; public cards show observation time and stale/unavailable-comparison text. An absent source-update timestamp does not erase a known fetch observation. Cache contract version changes prevent old decorated/fallback payloads crossing the rollout. |
+| FF02 — missing CBB forecast synthesized model zero | Confirmed-field teams with no stored forecast received fabricated zero championship/deep-run/make probabilities. API now preserves those identities with NULL model dimensions and `forecast_available=false`; it does not persist a new forecast. Ranking ignores only unavailable dimensions. Actual component/composable tests retain genuine zero, confirmed field membership, and independent available forecast dimensions. Known elimination handling remains separate from missing model estimates. |
+| FF03 — path team overridden by query team | A team futures route combined query filters with PHP array union, allowing `team_id` in the query to win over the route. Actual HTTP regression verifies route identity now wins while other filters stay intact. |
+| FF04 — championship differences labeled as betting EV/playoff edge | Actual compiled cards rendered `+EV`/`-EV` and an ambiguous edge column beside playoff/tournament-make probabilities although the supplied market is the championship. Labels now identify title model differences; filters no longer promise EV, and probability tiers no longer say Lock. Non-NFL pages state stored estimates are uncalibrated and not approved bets. No probability, coefficient or approval was changed. |
+
+## Verification and exact limits
+
+- Initial desired HTTP run: **16 semantic failures plus four fixture SQL errors**, 49 assertions, 2.04 seconds. The fixture errors attempted NULL in the real NOT NULL `fetched_at` column; they are not evidence that production admitted missing timestamps. The corrected missing-time control explicitly injects the lookup boundary; no migration was used to manufacture a nullable schema.
+- Compiled Vue before-proof: **four semantic failures** (three EV/market-label controls and CBB missing-versus-zero rendering).
+- Candidate API replay: **47 passed / 524 assertions / 2.77 seconds**, followed by final **51 passed / 551 assertions / 2.69 seconds** after the cache-contract version change, adding existing futures lookup compatibility. These cover new evidence tests and existing forecast/futures/WCBB read-only contracts. This includes cached quote threshold crossing, positive fresh differences, confirmed-field NULLs and contradictory route filters.
+- Focused compiled component/composable tests: **15 passed**, including public stale quote/time rendering and missing forecast versus observed zero ranking.
+- Full frontend: **488 passed / 5.01 seconds**. Global formatting, ESLint and Vue type checking passed. Exact four owned PHP paths passed Pint.
+- Main build **6.18 seconds**, SSR **2.87 seconds**, both passed under a coordinated coherent PHP/bootstrap source hold. Generated assets are local test artifacts; no publication occurred.
+
+No real provider calls, simulations, training, charges, notifications, production queries or approval changes were performed. Tests use synthetic fixtures/fake lookup seams and in-memory SQLite. No native-engine parity is inferred from this batch or the separate earlier play verification.
+
+The public prices remain stored observations, not guaranteed available bets. This slice does not prove calibration, upstream quote completeness, all legacy timestamp timezone provenance, or source correctness merely because local timestamps parse. Existing stored forecast model timestamps/generation provenance and historical odds lookup policy remain distinct from quote freshness. Forecast endpoint OpenAPI uses an open row schema; detailed nullable fallback behavior is recorded here rather than claimed as a new generated strict schema.

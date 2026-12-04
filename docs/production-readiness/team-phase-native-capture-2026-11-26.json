@@ -1,0 +1,17 @@
+{
+  "root": "/private/tmp/picksports-team-phase-native-flqt6uoc",
+  "base": "/private/tmp/picksports-current23-mlb-myn0yu71",
+  "overlay": {
+    "app/Services/Api/V2/Concerns/BuildsSportQueries.php": "e2ad7f349cd51a047f3b94b2aac3505482ecdad0854e91de378e87d2f8fa6ff3",
+    "app/Services/Api/V2/SportGameQuery.php": "0478111e10171fefbc173eafed2e57b4922b49210606604e92d4d865bf9f3464",
+    "app/Services/Api/V2/SportTeamSeasonAverageQuery.php": "8ede0eac753b96356f2d79094e1d08f80d931ff1e1c6c60647daa52fc164948e",
+    "app/Services/TeamStats/CompletedTeamStatScope.php": "50640cb86c863f12ac79cd3914fadee26e067ac31a1f3d18d15527ddcba1fde5",
+    "app/Services/TeamStats/BasketballTeamSeasonAveragesService.php": "fb39d49378e14b9c3f65a93c4e7ad1b1cfd769377edad63837f57d549a11c168",
+    "tests/Integration/MySql/TeamSeasonPhaseIntegrityTest.php": "08aacbbac8b6f13027e99a69ca6202cbbb73ff5c8c59e57576994d278145d409"
+  },
+  "captured_at_utc": "2026-11-26T14:31:55.543430+00:00",
+  "source_files": 5713,
+  "dependency_files": 15860,
+  "scope": "immutable verified23base plus six declared team phase/query/average overlays; no whole-current-app claim",
+  "manifest_sha256": "c10c08dab80d34550438f9f5864122d6cc0b52ea92b20c339761acb208c37c26"
+}

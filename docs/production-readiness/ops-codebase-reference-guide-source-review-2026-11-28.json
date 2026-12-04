@@ -1,0 +1,21 @@
+{
+  "status": "SOURCE_ONLY_COMPLETE_DOCUMENTATION_REVIEW",
+  "coverage_csv": "ops-codebase-reference-guide-complete-2026-11-28.csv",
+  "coverage_sha256": "5840fa50fc3178070523480442806a48302a47acaac622c623279861f4dc855d",
+  "targeted_source_questions": [
+    {
+      "guide_lines": "438-460 and943-946",
+      "question": "Legacy shared abstract API-controller description conflicts with earlier V1-retirement/shared V2 query-service explanation; actual V2 directory has no Abstract controller by bounded file inventory. Suggest replace this sentence with current controller\u2192request/query\u2192prepared resource flow, not source change."
+    },
+    {
+      "guide_lines": "560-566 and903-914",
+      "question": "No literal starting_qb field remains true, but blanket inference-only wording omits current home_qb_id/away_qb_id/quarterback_identity_evidence and append-only depth/identity source contracts. Dedicated fields do not universally certify pregame observation or form; any correction must preserve proven observed-vs-reconstructed distinctions, not promise starter certainty."
+    }
+  ],
+  "source_pointers": {
+    "app/Models/NFL/Game.php": "c8685cf894bd490e3ed89ff5b1c1cd397fff9db422261a85150d709bfa54f751",
+    "app/Services/NFL/NflGameQuarterbackIdentitySync.php": "1278b532c1d5e940c8d650193936c3fb780aca162a72975528bb947beb266a6b",
+    "routes/api-v2.php": "dbb62196fdbfef51fd003099a93b01a745892831700a7408faca7802e83a36aa"
+  },
+  "limits": "All primary documentation read, including rereading truncated initial ranges as75-line chunks before complete credit. Pointer files/excerpts targeted only this epoch. No external source/provider calls or current sports facts, app/test/fitting execution, production activation, whole-transitive code validation or unique-firstread count."
+}

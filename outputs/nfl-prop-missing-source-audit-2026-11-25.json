@@ -1,0 +1,106 @@
+{
+  "format": "nfl-prop-missing-actual-audit-v1",
+  "checked_at": "2026-11-25T21:28:15-06:00",
+  "season": 2026,
+  "unique_player_games": 103,
+  "excluded": {
+    "fingerprint_version": 106
+  },
+  "markets": {
+    "player_rush_yds": {
+      "pending": {
+        "market_actual_or_participation_missing": 20,
+        "player_stat_row_missing": 3
+      },
+      "identity": {
+        "no_alternate_identity": 23
+      },
+      "weekly_source": {
+        "weekly_stat_missing": 23
+      },
+      "boxscore_source": {
+        "boxscore_archive_missing": 23
+      }
+    },
+    "player_reception_yds": {
+      "pending": {
+        "market_actual_or_participation_missing": 24,
+        "player_stat_row_missing": 34
+      },
+      "identity": {
+        "no_alternate_identity": 58
+      },
+      "weekly_source": {
+        "weekly_stat_missing": 58
+      },
+      "boxscore_source": {
+        "boxscore_archive_missing": 58
+      }
+    },
+    "player_receptions": {
+      "pending": {
+        "market_actual_or_participation_missing": 23,
+        "player_stat_row_missing": 33
+      },
+      "identity": {
+        "no_alternate_identity": 56
+      },
+      "weekly_source": {
+        "weekly_stat_missing": 56
+      },
+      "boxscore_source": {
+        "boxscore_archive_missing": 56
+      }
+    },
+    "player_rush_attempts": {
+      "pending": {
+        "market_actual_or_participation_missing": 3,
+        "player_stat_row_missing": 2
+      },
+      "identity": {
+        "no_alternate_identity": 5
+      },
+      "weekly_source": {
+        "weekly_stat_missing": 5
+      },
+      "boxscore_source": {
+        "boxscore_archive_missing": 5
+      }
+    },
+    "player_anytime_td": {
+      "pending": {
+        "market_actual_or_participation_missing": 21,
+        "player_stat_row_missing": 12
+      },
+      "identity": {
+        "no_alternate_identity": 33
+      },
+      "weekly_source": {
+        "weekly_stat_missing": 33
+      },
+      "boxscore_source": {
+        "boxscore_archive_missing": 33
+      }
+    }
+  },
+  "production_modified": false,
+  "limitations": [
+    "Source candidates require content/identity/checksum validation before any repair.",
+    "Missing categories, player rows, depth charts and play counts do not establish zero or DNP."
+  ],
+  "production_command_id": "comm-a3508d99-ff12-4be6-9b3a-1f8d06a963f9",
+  "additional_coverage": {
+    "weekly_player_stats_rows": 0,
+    "pbp_games_with_rows": 51,
+    "pbp_inline_raw_rows": 0
+  },
+  "implementation": {
+    "archive_retention_fix": "local_tested_not_deployed",
+    "historical_values_repaired": 0,
+    "completed_game_captures_pending": 175,
+    "external_research_authorization": "requested_pending",
+    "tests_passed": 28,
+    "assertions": 123,
+    "formatting": "pass"
+  }
+}

@@ -1,0 +1,9 @@
+# MLB home-outcome alias admission
+
+The MLB prediction generator's stored spread reader accepted an empty home location or name as a substring of every nonempty outcome. With the away outcome first, the actual private `getVegasSpread` reader returned the away +1.5 instead of the identified home -1.5, or returned a line when no home identity existed. The real MLB Team migration permits both fields to be null.
+
+Corrected original controls produced **five failures and two positives** using loaded actual MLB Game/Team models and synthetic bookmaker data. An initial test used the shared alias “Club” on both teams and had invalid positive expectations; that fixture and log remain preserved as setup evidence. A first candidate passed seven cases but a separate whitespace companion produced **three failures and seven positives**. The final change trims only each alias's emptiness predicate; existing nonblank raw substring matching, case handling, full-name and explicit home metadata comparisons remain unchanged.
+
+The final formatted source passes **17 tests / 43 assertions**: ten actual-model private-reader cases plus six existing calculation-soundness cases and the existing routine CLI-window case. The existing actual generation case for absent spread with retained total separately passes **1 test / 9 assertions**. Both runs used 256 MiB and synthetic SQLite fixtures; two-file Pint passed. These are distinct from the earlier standalone ten-case result.
+
+No spread sign convention, market arithmetic, model weights, approvals, provider behavior, or default policy changes. This does not establish production wrong-line incidence or solve ambiguity among nonempty aliases. No native SQL/collation, provider, browser, full-application, or production qualification is claimed. All code is a reviewable private overlay until independently approved and strictly adopted.

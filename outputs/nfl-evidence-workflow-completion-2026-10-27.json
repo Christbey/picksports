@@ -1,0 +1,651 @@
+{
+  "completed_at": "2026-10-27T20:12:00-05:00",
+  "admin_url": "https://picksports.app/admin/nfl-model-monitoring",
+  "plan_url": "https://github.com/Christbey/picksports/blob/main/docs/operations/nfl-evidence-gap-plan.md",
+  "pull_requests": [
+    "https://github.com/Christbey/picksports/pull/26",
+    "https://github.com/Christbey/picksports/pull/27",
+    "https://github.com/Christbey/picksports/pull/28"
+  ],
+  "deployment": {
+    "id": "depl-a3160585-dc87-45bd-9e65-42bd4525fb97",
+    "status": "deployment.succeeded",
+    "commitHash": "f0ce0acd0cfc7822778d2ed04a3b81cd5c7068bd",
+    "finishedAt": "2026-10-28T01:10:51.000000Z",
+    "failureReason": null
+  },
+  "backlog_recovery": {
+    "exit_code": 0,
+    "materialization": "Materialized 126 NFL signal observation(s) from 2 snapshot(s); 0 already existed, 0 snapshot(s) skipped.\n",
+    "observations": 126,
+    "grades_created": 756,
+    "grades_updated": 0,
+    "skipped": 0,
+    "reasons_after": {
+      "winner": {
+        "missing_verified_pregame_snapshot": 93,
+        "graded": 14,
+        "awaiting_final_result": 165
+      },
+      "spread": {
+        "missing_verified_pregame_snapshot": 93,
+        "graded": 14,
+        "awaiting_final_result": 165
+      },
+      "total": {
+        "missing_verified_pregame_snapshot": 93,
+        "graded": 14,
+        "awaiting_final_result": 165
+      }
+    },
+    "checked_at": "2026-10-27T19:49:33-05:00"
+  },
+  "shadow_trial_registration": {
+    "checked_at": "2026-10-27T19:50:12-05:00",
+    "artifact_id": "56863a70-b90c-47e2-a2b3-392d33db02dd",
+    "protocol": {
+      "name": "Passing EPA mismatch: 0.25-point residual (shadow)",
+      "alpha": 0.05,
+      "market": "spread",
+      "version": "nfl-evidence-trial-v1",
+      "code_hash": "5074830018e731ce24d07607da2a781f15551d90d8c55ab53f4570fec3702c1a",
+      "candidates": {
+        "catalog_56_away": -0.25,
+        "catalog_56_home": 0.25
+      },
+      "comparison": "same_frozen_base_forecast_plus_only_the_preregistered_additive_adjustment",
+      "family_size": 100,
+      "discovery_end": "2026-11-25T06:00:00+00:00",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2-ats-v3-season-adaptive-v1-integrity-v4",
+      "registered_at": "2026-10-27T19:50:10-05:00",
+      "validation_end": "2027-01-12T06:00:00+00:00",
+      "validation_start": "2026-11-26T06:00:00+00:00",
+      "promotion_allowed": false,
+      "coefficient_policy": "explicit_preregistered_offsets_no_outcome_fitting",
+      "maximum_adjustment": 1,
+      "source_config_hash": "c6e60ecb15f45b88ead1b47fd9cd74b1ee9a825e747b1bd731796c61b90990c6",
+      "specification_hash": "a32bdc295da493ce9d3b3e487edf79fcf0e8e5cfc3ad41b44e2fe5eb8f16ff6d",
+      "minimum_games_per_period": 30,
+      "minimum_validation_weeks": 3
+    },
+    "trial_status": "awaiting_confirmation",
+    "periods": {
+      "discovery": {
+        "games": 0,
+        "weeks": 0,
+        "mean_improvement": null,
+        "simultaneous_lower_bound": null,
+        "baseline_loss": null,
+        "shadow_loss": null,
+        "baseline_log_loss": null,
+        "shadow_log_loss": null
+      },
+      "validation": {
+        "games": 0,
+        "weeks": 0,
+        "mean_improvement": null,
+        "simultaneous_lower_bound": null,
+        "baseline_loss": null,
+        "shadow_loss": null,
+        "baseline_log_loss": null,
+        "shadow_log_loss": null
+      }
+    },
+    "capture": {
+      "created": 0,
+      "existing": 0,
+      "skipped": [],
+      "observations_created": 0
+    },
+    "published_predictions_unchanged": true,
+    "schedule": [
+      {
+        "command": "'/usr/local/bin/php' 'artisan' nfl:materialize-signal-observations --capture-evidence --season=2026 --limit=16",
+        "expression": "35 6-23 * * *",
+        "timezone": "America/Chicago",
+        "on_one_server": true,
+        "without_overlapping": true
+      }
+    ]
+  },
+  "production_verification": {
+    "checked_at": "2026-10-27T20:11:33-05:00",
+    "legacy_grades": 0,
+    "leaderboard_keys": [
+      "generated_at",
+      "scope",
+      "minimum_games",
+      "selected_observations",
+      "excluded_kickoff_mismatch",
+      "total_rows",
+      "rows",
+      "overlap_search_limit",
+      "inventory",
+      "limitations",
+      "prediction_effect",
+      "operations"
+    ],
+    "audit_keys": [
+      "checked_at",
+      "season",
+      "model_version",
+      "game_count",
+      "reasons",
+      "games",
+      "freshness",
+      "scheduler_heartbeats",
+      "sample_unit",
+      "read_only"
+    ],
+    "freshness": {
+      "last_forecast": "2026-10-27T21:21:14.000000Z",
+      "last_capture": null,
+      "last_materialization": "2026-10-27 19:49:23",
+      "last_grade": "2026-10-27 19:49:25"
+    },
+    "phase_status": {
+      "reconciliation": "implemented",
+      "prospective_capture": "implemented",
+      "control_comparisons": "implemented_descriptive",
+      "later_game_validation": "preregistered_trials_require_future_results",
+      "controlled_use": "shadow_only_no_production_promotion"
+    },
+    "trials": [
+      {
+        "artifact_id": "56863a70-b90c-47e2-a2b3-392d33db02dd",
+        "checks": {
+          "protocol_code_unchanged": true,
+          "source_configuration_unchanged": true,
+          "validation_period_finished": false,
+          "discovery_sample": false,
+          "validation_sample": false,
+          "validation_weeks": false,
+          "discovery_improvement": false,
+          "corrected_validation_improvement": false,
+          "no_missing_actuals": true,
+          "family_budget": true,
+          "subgroup_coverage": false
+        },
+        "status": "awaiting_confirmation"
+      }
+    ],
+    "elapsed_seconds": 13.103,
+    "peak_memory_mib": 72.5,
+    "monitoring_hash": "f02fffbe801e6a6b87bfbddacfb6209cfaee3addff2b55428f33a04d3f9e1061"
+  },
+  "previous_verification": {
+    "checked_at": "2026-10-27T19:53:24-05:00",
+    "hashes": {
+      "app/Services/NFL/NflEvidenceCapture.php": "8bb6c2ab86a461a4d7c86688b3f5f4751edb96528bec06c76416d584dada15a3",
+      "app/Services/NFL/NflEvidenceTrialService.php": "06201bd183710639e344142760d5b43ef98585eade3cbaead4f0a0aeeec76eb0",
+      "app/Services/NFL/NflEvidenceLedgerAudit.php": "e7def994c034af3b5874f2beb43a196ccd193913087701cffddb60ce33f0c755",
+      "app/Services/NFL/NflEvidenceLeaderboard.php": "ebc8823afee60572ac107c788f6596845335a1b5f34ba0b5912a0fdfc1d4722e",
+      "app/Services/NFL/NflEvidenceOperations.php": "d6b54304b3eea98f7a6e4b9682be843d46af5465424d198154a88d1ab2dfa0d7",
+      "app/Services/NFL/NflSignalGradingService.php": "6ac506d614c6ccd59448fca018fad1405b118115c7f90c33fa940429e00f7964",
+      "app/Services/NFL/NflSignalObservationMaterializer.php": "f1c8000c9a5ae942accf7b75581daa438129046daf383c2e9655dfe310774c8d",
+      "app/Services/NFL/NflModelMonitoringService.php": "0d48733598f40e5b293bd2b8ad680d98ac57d2e63b23b402cef55f7d9baa737c",
+      "routes/console.php": "feb93d2cb2d78f83b3a38be4dd9c5705983e208966ab5d2f3e5d394c55a046c3"
+    },
+    "selected_observations": 3928,
+    "leaderboard_rows": 1686,
+    "reasons": {
+      "winner": {
+        "missing_verified_pregame_snapshot": 93,
+        "graded": 14,
+        "awaiting_final_result": 165
+      },
+      "spread": {
+        "missing_verified_pregame_snapshot": 93,
+        "graded": 14,
+        "awaiting_final_result": 165
+      },
+      "total": {
+        "missing_verified_pregame_snapshot": 93,
+        "graded": 14,
+        "awaiting_final_result": 165
+      }
+    },
+    "freshness": {
+      "last_forecast": "2026-10-27T21:21:14.000000Z",
+      "last_capture": null,
+      "last_materialization": "2026-10-27 19:49:23",
+      "last_grade": "2026-10-27 19:49:25"
+    },
+    "phase_status": {
+      "reconciliation": "implemented",
+      "prospective_capture": "implemented",
+      "control_comparisons": "implemented_descriptive",
+      "later_game_validation": "preregistered_trials_require_future_results",
+      "controlled_use": "shadow_only_no_production_promotion"
+    },
+    "trials": [
+      {
+        "artifact_id": "56863a70-b90c-47e2-a2b3-392d33db02dd",
+        "status": "awaiting_confirmation",
+        "checks": {
+          "protocol_code_unchanged": true,
+          "source_configuration_unchanged": true,
+          "validation_period_finished": false,
+          "discovery_sample": false,
+          "validation_sample": false,
+          "validation_weeks": false,
+          "discovery_improvement": false,
+          "corrected_validation_improvement": false,
+          "no_missing_actuals": true,
+          "family_budget": true,
+          "subgroup_coverage": false
+        }
+      }
+    ],
+    "admin_asset": "assets/NflModelMonitoring-B9II8nyU.js",
+    "elapsed_seconds": 70.037,
+    "peak_memory_mib": 72.5
+  },
+  "artifact_storage": {
+    "artifact_disk": "s3",
+    "artifact_object_key": "ml/nfl/runs/0eefa5f2-e69b-4c37-ab53-fb0fa0a8aed0/artifacts/56863a70-b90c-47e2-a2b3-392d33db02dd/56863a70-b90c-47e2-a2b3-392d33db02dd.json",
+    "artifact_hash": "6cf520bfd4f88192d2f173d943237725bfc582a212ad6ed3656bfc5d131dfa60"
+  },
+  "local_validation": {
+    "php_tests": 207,
+    "php_assertions": 1514,
+    "frontend_tests": 6,
+    "quality": "passed",
+    "build": "passed"
+  },
+  "ci": {
+    "conclusion": "",
+    "jobs": [
+      {
+        "completedAt": "0001-01-01T00:00:00Z",
+        "conclusion": "",
+        "databaseId": 122569791650,
+        "name": "ci (8.5)",
+        "startedAt": "2026-10-28T01:09:19Z",
+        "status": "in_progress",
+        "steps": [
+          {
+            "completedAt": "2026-10-28T01:09:21Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-10-28T01:09:20Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:23Z",
+            "conclusion": "success",
+            "name": "Checkout code",
+            "number": 2,
+            "startedAt": "2026-10-28T01:09:21Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:26Z",
+            "conclusion": "success",
+            "name": "Setup PHP",
+            "number": 3,
+            "startedAt": "2026-10-28T01:09:23Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:29Z",
+            "conclusion": "success",
+            "name": "Setup Node",
+            "number": 4,
+            "startedAt": "2026-10-28T01:09:26Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:37Z",
+            "conclusion": "success",
+            "name": "Install Node Dependencies",
+            "number": 5,
+            "startedAt": "2026-10-28T01:09:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:47Z",
+            "conclusion": "success",
+            "name": "Install Dependencies",
+            "number": 6,
+            "startedAt": "2026-10-28T01:09:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:47Z",
+            "conclusion": "success",
+            "name": "Copy Environment File",
+            "number": 7,
+            "startedAt": "2026-10-28T01:09:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:47Z",
+            "conclusion": "success",
+            "name": "Prepare Laravel Runtime Directories",
+            "number": 8,
+            "startedAt": "2026-10-28T01:09:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:47Z",
+            "conclusion": "success",
+            "name": "Generate Application Key",
+            "number": 9,
+            "startedAt": "2026-10-28T01:09:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:48Z",
+            "conclusion": "success",
+            "name": "Discover Laravel Packages",
+            "number": 10,
+            "startedAt": "2026-10-28T01:09:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:51Z",
+            "conclusion": "success",
+            "name": "Generate Wayfinder Types",
+            "number": 11,
+            "startedAt": "2026-10-28T01:09:48Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:10:06Z",
+            "conclusion": "success",
+            "name": "Build Assets",
+            "number": 12,
+            "startedAt": "2026-10-28T01:09:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "0001-01-01T00:00:00Z",
+            "conclusion": "",
+            "name": "Tests",
+            "number": 13,
+            "startedAt": "2026-10-28T01:10:06Z",
+            "status": "in_progress"
+          },
+          {
+            "completedAt": "0001-01-01T00:00:00Z",
+            "conclusion": "",
+            "name": "Verify committed API v2 OpenAPI artifact",
+            "number": 14,
+            "startedAt": "0001-01-01T00:00:00Z",
+            "status": "pending"
+          },
+          {
+            "completedAt": "0001-01-01T00:00:00Z",
+            "conclusion": "",
+            "name": "Post Setup Node",
+            "number": 27,
+            "startedAt": "0001-01-01T00:00:00Z",
+            "status": "pending"
+          },
+          {
+            "completedAt": "0001-01-01T00:00:00Z",
+            "conclusion": "",
+            "name": "Post Checkout code",
+            "number": 28,
+            "startedAt": "0001-01-01T00:00:00Z",
+            "status": "pending"
+          }
+        ],
+        "url": "https://github.com/Christbey/picksports/actions/runs/40613292870/job/122569791650"
+      },
+      {
+        "completedAt": "2026-10-28T01:10:05Z",
+        "conclusion": "success",
+        "databaseId": 122569791996,
+        "name": "mlb ML tests",
+        "startedAt": "2026-10-28T01:09:18Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-10-28T01:09:20Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-10-28T01:09:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:22Z",
+            "conclusion": "success",
+            "name": "Checkout code",
+            "number": 2,
+            "startedAt": "2026-10-28T01:09:20Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:25Z",
+            "conclusion": "success",
+            "name": "Setup Python",
+            "number": 3,
+            "startedAt": "2026-10-28T01:09:22Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:44Z",
+            "conclusion": "success",
+            "name": "Install ML dependencies",
+            "number": 4,
+            "startedAt": "2026-10-28T01:09:25Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:10:03Z",
+            "conclusion": "success",
+            "name": "Run ML tests",
+            "number": 5,
+            "startedAt": "2026-10-28T01:09:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:10:03Z",
+            "conclusion": "success",
+            "name": "Post Setup Python",
+            "number": 9,
+            "startedAt": "2026-10-28T01:10:03Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:10:03Z",
+            "conclusion": "success",
+            "name": "Post Checkout code",
+            "number": 10,
+            "startedAt": "2026-10-28T01:10:03Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:10:03Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 11,
+            "startedAt": "2026-10-28T01:10:03Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/Christbey/picksports/actions/runs/40613292870/job/122569791996"
+      },
+      {
+        "completedAt": "2026-10-28T01:09:47Z",
+        "conclusion": "success",
+        "databaseId": 122569792010,
+        "name": "standalone-frontend",
+        "startedAt": "2026-10-28T01:09:19Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-10-28T01:09:20Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-10-28T01:09:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:22Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v6",
+            "number": 2,
+            "startedAt": "2026-10-28T01:09:20Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:25Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v5",
+            "number": 3,
+            "startedAt": "2026-10-28T01:09:22Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:29Z",
+            "conclusion": "success",
+            "name": "Run npm ci",
+            "number": 4,
+            "startedAt": "2026-10-28T01:09:25Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:33Z",
+            "conclusion": "success",
+            "name": "Run npm run frontend:typecheck",
+            "number": 5,
+            "startedAt": "2026-10-28T01:09:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:36Z",
+            "conclusion": "success",
+            "name": "Run npm run frontend:build",
+            "number": 6,
+            "startedAt": "2026-10-28T01:09:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:44Z",
+            "conclusion": "success",
+            "name": "Run node --experimental-strip-types --test tests/frontend/*.test.mjs",
+            "number": 7,
+            "startedAt": "2026-10-28T01:09:36Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:44Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v5",
+            "number": 13,
+            "startedAt": "2026-10-28T01:09:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:44Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v6",
+            "number": 14,
+            "startedAt": "2026-10-28T01:09:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:44Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 15,
+            "startedAt": "2026-10-28T01:09:44Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/Christbey/picksports/actions/runs/40613292870/job/122569792010"
+      },
+      {
+        "completedAt": "2026-10-28T01:10:07Z",
+        "conclusion": "success",
+        "databaseId": 122569792076,
+        "name": "nfl ML tests",
+        "startedAt": "2026-10-28T01:09:18Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-10-28T01:09:20Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-10-28T01:09:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:22Z",
+            "conclusion": "success",
+            "name": "Checkout code",
+            "number": 2,
+            "startedAt": "2026-10-28T01:09:20Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:24Z",
+            "conclusion": "success",
+            "name": "Setup Python",
+            "number": 3,
+            "startedAt": "2026-10-28T01:09:22Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:09:51Z",
+            "conclusion": "success",
+            "name": "Install ML dependencies",
+            "number": 4,
+            "startedAt": "2026-10-28T01:09:24Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:10:05Z",
+            "conclusion": "success",
+            "name": "Run ML tests",
+            "number": 5,
+            "startedAt": "2026-10-28T01:09:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:10:05Z",
+            "conclusion": "success",
+            "name": "Post Setup Python",
+            "number": 9,
+            "startedAt": "2026-10-28T01:10:05Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:10:05Z",
+            "conclusion": "success",
+            "name": "Post Checkout code",
+            "number": 10,
+            "startedAt": "2026-10-28T01:10:05Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-28T01:10:05Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 11,
+            "startedAt": "2026-10-28T01:10:05Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/Christbey/picksports/actions/runs/40613292870/job/122569792076"
+      }
+    ],
+    "status": "in_progress"
+  },
+  "health_http": 200,
+  "anonymous_admin_http": 302,
+  "limitations": [
+    "Prospective trial confirmation requires future frozen observations and final outcomes.",
+    "93 earlier final games lack verified pregame snapshots for the current model; no retrospective reconstruction counted as prospective.",
+    "Published forecasts and production weights unchanged.",
+    "Matched controls remain observational; shadow additive ablations do not isolate existing nonlinear model components."
+  ],
+  "source_worktree": "/private/tmp/picksports-evidence-completion"
+}

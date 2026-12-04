@@ -1,0 +1,144 @@
+{
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "reviewed_at_utc": "2026-11-27T21:33:19.537592+00:00",
+  "scope": "20 complete action/prediction files after prior10; selection excludes snapshot-only inventory coverage. Some previously peer-reviewed neutral release classes are explicit rereads, not first-ever or net-new unique review claim.",
+  "records": [
+    {
+      "path": "app/Actions/ESPN/NBA/SyncPlays.php",
+      "sha256": "abda1706cdd1f8bf5e8f705f44bbaae5df87f51fa60227153e75111dc6506d7a",
+      "lines": 32,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Actions/NBA/CalculateElo.php",
+      "sha256": "45528af6312c0ca80f119300405c088ea4e9e5fb36975fda5e75a153dca56ab3",
+      "lines": 32,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Actions/OddsApi/NBA/SyncPlayerPropsForGames.php",
+      "sha256": "007de575b72586aaf4931b74ccdfbb92e25ec7e45e9aed4e695693371d1cc9f3",
+      "lines": 32,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Actions/Sports/Concerns/ManagesTimedLivePredictions.php",
+      "sha256": "11ed28a52f6ca101153e09037e41e6e15ab94c01cf1ef658558461e97fc3e029",
+      "lines": 32,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Actions/WCBB/CalculateElo.php",
+      "sha256": "6e34df91b9f84119d299c6f39b223d6dc1824fc13775c823c3cdafe57c46dfc9",
+      "lines": 32,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Actions/WCBB/GenerateCanonicalPrediction.php",
+      "sha256": "7a56ebe7517ca15da5e1bf39bc0e4115fcbec4e75eff9fe88869c3c0b10ef4b8",
+      "lines": 32,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Actions/OddsApi/MLB/SyncPlayerPropsForGames.php",
+      "sha256": "9ac333a3dcac3c87e33e8e036f51599c367148024d9ff26c92c43ab0d79fa541",
+      "lines": 36,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Actions/OddsApi/NFL/SyncOddsForGames.php",
+      "sha256": "3fae0b2f2a5c399613efca90daca7f1ac8c427a3299a1775114c78a2f5cb7f0d",
+      "lines": 36,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncPlayerInjuries.php",
+      "sha256": "6f043f37006e733763e2639d2417ac0bd6c0289d59b3670121dc3b41e9617642",
+      "lines": 37,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Actions/Sports/AbstractAmericanFootballPredictionGenerator.php",
+      "sha256": "3e20601830fbea491682568648f3cef64f2471fd38f5c6653712af962be91450",
+      "lines": 37,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Services/Predictions/Football/FootballInputSnapshotBuilder.php",
+      "sha256": "99a489b02bcd4e944bbf76371d262c690dc14bb1311d564be8c7915a36b2c95f",
+      "lines": 37,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Services/Predictions/Basketball/NeutralAwareBasketballCandidateRegistrar.php",
+      "sha256": "ce6cd7f3d434a11df8fa79e3316e626bcbdcd66de9e80f72c4ec4dadd317afab",
+      "lines": 40,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Actions/NFL/CalculateLiveWinProbability.php",
+      "sha256": "e59052a2e7988253c7153a7530de3e5fe4715076743e674dbb7f11c909c47aab",
+      "lines": 42,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Services/Predictions/CanonicalPredictionReadRepository.php",
+      "sha256": "7e11dfb0f11eda8d6b51ce6162125f3abf3dbf6b1edce242f70be6235b713c31",
+      "lines": 42,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Actions/ESPN/CBB/SyncGames.php",
+      "sha256": "ef417e3123aa2ffa29fa7bb58ac0a08870b1c5dc21f5feab73b9c07f63c4c18f",
+      "lines": 43,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Actions/NFL/CalculateElo.php",
+      "sha256": "7ee50fb599fa312e2ea0a3e0887f343813f5d349082e0ab322aadb88aa71b6f2",
+      "lines": 43,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/MarginTrendCollector.php",
+      "sha256": "72d8e8cacc70018206231541e4751f2500fcc542e90aadc974ffa998c64f4a39",
+      "lines": 43,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Services/Predictions/Basketball/NeutralAwareBasketballReleaseDefinition.php",
+      "sha256": "1cdce6d552ae261ea5e88a1659282877ab04cfd6cb551c66f49e437dbc8b4f54",
+      "lines": 43,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGames.php",
+      "sha256": "ee19328d3cd87ec1c2dec91aaab598427d42cd5f376626239a58e410979c6cee",
+      "lines": 44,
+      "depth": "complete-file source read, not execution"
+    },
+    {
+      "path": "app/Actions/OddsApi/NFL/SyncPlayerPropsForGames.php",
+      "sha256": "8d7f0539d620443a3d7d8636c57c46dd03e928077065b029529c5ded8ad1b198",
+      "lines": 44,
+      "depth": "complete-file source read, not execution"
+    }
+  ],
+  "lines": 759,
+  "notes": {
+    "ingestion": "NBAplays flags use game payload, skip empty IDs and unchanged refresh; CFBinjury resets observed/reliable before parent and protects official/correction source rows from retirement. CBBschedule merges tournament state against existingESPNidentity;CFBschedule normalizes week/postseason. Provider/parser/transaction parents only targeted, no inherited-path certificate.",
+    "odds": "NBA/MLB/NFL wrappers pin correct sport/model/market sets; NFL regular expands configured supported horizon; preseason mapping preserves existing season-type policy. No provider calls or freshness/default changes.",
+    "elo": "NBA/WCBBstandardK and configured margins;NFL recency/postseason/logmargin. Targeted parent execute dispatches managed mode before oldfallback. Rawscore/defaultconfig strictness not demonstrated; no math changes.",
+    "prediction": "WCBB generation records spread tracking only on publish; lifecycleorchestrator owns transaction. Football metric extraction still supplies explicit zero/default legacy numeric policy; no inferred fullsample authority. Neutralcandidate distinct calculator suffix/draft contradiction checks retain inactive experiment and historical false marker; no approval or activation.",
+    "reads": "Canonicalrepository published+matchingCbbIdentity current/revision selection; no assumption sportevent from arbitraryconnection is separatelyvalidated here. NFLlive wrapper delegates LiveGameState and retained baseline default0.5; no calibration claim.",
+    "trends": "Margincollector uses parentcomplete-score context;parent setContext/hasGames inspected targeted only. Emptygames avg and caller lifecycle not independently proven.",
+    "followup": "ManagesTimedLivePredictions parseGameClock casts malformed components and returns0 for null/non-colon; active football/basketball consumers found. This is SOURCE-ONLY candidate for actual invalidclock controls, not demonstrated new defect or runtime repair."
+  },
+  "established_new_defects": [],
+  "limits": [
+    "No tests/provider/native/fits/source edits for unchanged wrappers",
+    "Parent/caller targeted reads do not receive complete-file credit",
+    "No scientific,concurrency,production,allocation or wholepipeline certificate"
+  ],
+  "coverage_sha256": "04abaa0307f5dfe169858945a1c6a8a6b9aaefb2dbfb0ab22b9d7f447951e413"
+}

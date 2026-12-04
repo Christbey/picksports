@@ -1,0 +1,32 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/nfl-metric-observation-proof-20261128T024443Z-394283d0b9.tar.gz",
+  "sha256": "f64f34655b27e398dda9fb8549a8bf2a17d34db6e79cd5ca1874c6bd413cc97a",
+  "bytes": 16626142,
+  "regular_entries": 361,
+  "whitelisted_files": 360,
+  "all217_sealed_evidence_verified": true,
+  "full_readback": true,
+  "before": {
+    "native_source": 7244,
+    "native_vendor": 15859,
+    "native_client": 206,
+    "native_env_hashes": 2,
+    "current_private_postimages": 12,
+    "index95_both_sha256": "6f4213cc65995e35857dc1936842f7d455a54721cdbf0eb87df34a3eb39f79fc",
+    "all_bound_evidence_and_postimages_match": true
+  },
+  "after": {
+    "native_source": 7244,
+    "native_vendor": 15859,
+    "native_client": 206,
+    "native_env_hashes": 2,
+    "current_private_postimages": 12,
+    "index95_both_sha256": "6f4213cc65995e35857dc1936842f7d455a54721cdbf0eb87df34a3eb39f79fc",
+    "all_bound_evidence_and_postimages_match": true
+  },
+  "original_archives_not_overwritten": true,
+  "index95_pre_post_equal": true,
+  "source_or_environment_copied_as_bundle": false,
+  "application_or_schema_execution": false,
+  "credential_file_copied": false
+}

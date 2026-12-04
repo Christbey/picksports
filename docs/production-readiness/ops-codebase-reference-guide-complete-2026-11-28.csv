@@ -1,0 +1,2 @@
+path,sha256,status,review_depth,lines,notes
+docs/codebase-reference.md,03e33c3df66df29673be2218315afa3096d76936b066a2a5383bb8d914b7e76b,reviewed,complete_file_documentation_review,1187,"Whole1187-line reference all lifecycle/consumer tables and historical cutovers read. Dated production audits/provider-availability assertions are retained history, not freshly queried current facts. Two stale prose seams recorded separately; no automatic code/guide correction or source-consumer certification."

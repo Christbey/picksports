@@ -1,0 +1,154 @@
+{
+  "status": "ACTIVE_SCOPED_ATOMIC_CLOCK_APPLY_AND_REVOCATION_PASS",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/recovery-apply-primary-binding.json",
+  "binding_sha256": "21a9c12a397ca4df1b312797daa6981ffa9e9c112d2790286c3bedc5568bd63a",
+  "work": "/private/tmp/root-cfb-recovery-apply-fixture-idl55p57/work",
+  "sqlite": {
+    "tests": 33,
+    "assertions": 236,
+    "reconciliation_sha256": "1e1215435f85128cbb6a06286e3242a1b64ebefd54d765d1b51c97f00ef2bfcb"
+  },
+  "native": {
+    "tests": 33,
+    "assertions": 203,
+    "reconciliation_sha256": "4e2da732079809797908ebea6973bb58c6a70b056997c80486032cf7b784bbef",
+    "all_groups_actual_ESRCH": true,
+    "credentials_and_datadirs_removed": true
+  },
+  "preserved_failures": [
+    {
+      "scope": "Earlier SQLite32",
+      "cause": "Strict JSON audit object key ordering assertion.",
+      "unsuccessful": 1
+    },
+    {
+      "scope": "First native33 on unchanged final source",
+      "cause": "Disposable server binary logging refused three schema-scoped trigger creations; corrected harness disables binary logging.",
+      "unsuccessful": 3
+    }
+  ],
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-recovery-apply-5p1g8dtk",
+  "manifest_sha256": "04c95e16879b6197396b170cbfb097da55e8d32715fdaad22299d8dd2e8af818",
+  "whole_portable": {
+    "session_id": 86943,
+    "owner": "/private/tmp/root-cfb-mutation-postimage-ghp4lqbm/portable-full-attempt1",
+    "status_at_snapshot": "RUNNING_COMBINED_PRIVATE_PORTABLE_PLANS",
+    "current_scope_at_snapshot": 10,
+    "completed_scopes_at_snapshot": [
+      {
+        "plan": 1,
+        "expected": 2122,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "cf2098f95097298ae7896cd0a5d4881e3b756acb807de9b7db0b88992b31a6a1",
+        "limits": "1536M",
+        "executed": 2122,
+        "assertions": 20600,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 2,
+        "expected": 2219,
+        "exit_code": 1,
+        "reason": null,
+        "metadata_ids_sha256": "27ed17e4985754e71bff3321477464c0261e3fd68aad08d6ed38d597203a653c",
+        "limits": "1536M",
+        "executed": 2219,
+        "assertions": 11692,
+        "unsuccessful": 3
+      },
+      {
+        "plan": 3,
+        "expected": 2154,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "96cf1ddb080421799e0446ff97f3b5d76cbb8705b6b0181e366a07eb1fb22d1f",
+        "limits": "1536M",
+        "executed": 2154,
+        "assertions": 12350,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 4,
+        "expected": 2439,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "990a9f7a0387432e67f019ad731f6c224262d9f92e5eeacef63d53fe0df528e9",
+        "limits": "1536M",
+        "executed": 2439,
+        "assertions": 14853,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 5,
+        "expected": 529,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "e292a950a97e672f7ce66c6ea0f70e36c590e7025a3e22bea80e393705a484eb",
+        "limits": "1536M",
+        "executed": 529,
+        "assertions": 3773,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 6,
+        "expected": 286,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "92949d493ff3fc937bc6ab6f83c899f2ed376ac7b8146d538f175ab83f10f00e",
+        "limits": "1536M",
+        "executed": 286,
+        "assertions": 1999,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 7,
+        "expected": 346,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "36d6ccc156f059b269d7c14ccf7a6e72701f0f2227845feebd73ec7996b305b2",
+        "limits": "1536M",
+        "executed": 346,
+        "assertions": 2053,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 8,
+        "expected": 258,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "b237b3828ad57033d3c091ae47cc910346298188371286b02212fa5a315f414d",
+        "limits": "1536M",
+        "executed": 258,
+        "assertions": 1731,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 9,
+        "expected": 419,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "cc15ce7080f974c6b3051288579f6d1d67370f42f7a8f12dec1a6e6e6a9d2157",
+        "limits": "1536M",
+        "executed": 419,
+        "assertions": 3160,
+        "unsuccessful": 0
+      }
+    ],
+    "limits": "Frozen pre-authorization snapshot retains three live-fixture failures. Snapshot does not establish liveness."
+  },
+  "next": [
+    "Continue and reconcile existing whole portable run without source changes.",
+    "Add real native concurrent apply/revoke and source writer contention controls.",
+    "Complete operator workflow, downstream rebuild coherence, populated upgrade, final attribution, catalogs/style and whole/native/hosted acceptance.",
+    "Complete operational recovery, fleet, accessibility and rollout gates."
+  ],
+  "limits": [
+    "Internal services only; no CLI/public endpoint or production apply.",
+    "Scoped rollback controls and MySQL semantics are not actual two-session concurrency acceptance.",
+    "New migration tested on fresh synthetic schema only; populated upgrade remains open.",
+    "Game audit uses bounded source projection plus timestamps; Event audit uses bounded physical projection.",
+    "No provider acquisition, Elo rebuild, model approval or publication performed by apply.",
+    "Source157 remains last accepted whole checkpoint; no staging or production mutation/deployment."
+  ]
+}

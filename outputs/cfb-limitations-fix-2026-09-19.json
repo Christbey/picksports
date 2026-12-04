@@ -1,0 +1,1985 @@
+{
+  "independent_results_walk_forward_2025": {
+    "n": 145,
+    "mae": 18.661,
+    "baseline_mae": 27.39,
+    "low_history": {
+      "n": 145,
+      "mae": 18.661
+    },
+    "missing": 5,
+    "examples": [
+      {
+        "game": 1690,
+        "projection": 23.4,
+        "actual": 7
+      },
+      {
+        "game": 1375,
+        "projection": 12.2,
+        "actual": 19
+      },
+      {
+        "game": 1058,
+        "projection": 16.4,
+        "actual": 18
+      },
+      {
+        "game": 1724,
+        "projection": 9.3,
+        "actual": 29
+      },
+      {
+        "game": 1279,
+        "projection": 16.1,
+        "actual": 55
+      }
+    ]
+  },
+  "opponent_history_refresh": {
+    "status": "command.success",
+    "exitCode": 0,
+    "result": [
+      {
+        "team_id": 28,
+        "team": "Howard",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 28,
+        "team": "Howard",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 51,
+        "team": "Southern Illinois",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 51,
+        "team": "Southern Illinois",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 60,
+        "team": "Murray State",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 60,
+        "team": "Murray State",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 100,
+        "team": "Montana",
+        "season": 2025,
+        "synced": 13
+      },
+      {
+        "team_id": 100,
+        "team": "Montana",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 106,
+        "team": "North Dakota",
+        "season": 2025,
+        "synced": 14
+      },
+      {
+        "team_id": 106,
+        "team": "North Dakota",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 152,
+        "team": "South Dakota",
+        "season": 2025,
+        "synced": 14
+      },
+      {
+        "team_id": 152,
+        "team": "South Dakota",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 189,
+        "team": "Stonehill",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 189,
+        "team": "Stonehill",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 204,
+        "team": "Maine",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 204,
+        "team": "Maine",
+        "season": 2026,
+        "synced": 11
+      },
+      {
+        "team_id": 215,
+        "team": "Eastern Washington",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 215,
+        "team": "Eastern Washington",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 348,
+        "team": "Bucknell",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 348,
+        "team": "Bucknell",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 369,
+        "team": "Central Arkansas",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 369,
+        "team": "Central Arkansas",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 405,
+        "team": "Delaware State",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 405,
+        "team": "Delaware State",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 410,
+        "team": "Duquesne",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 410,
+        "team": "Duquesne",
+        "season": 2026,
+        "synced": 10
+      },
+      {
+        "team_id": 443,
+        "team": "Gardner-Webb",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 443,
+        "team": "Gardner-Webb",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 462,
+        "team": "Houston Christian",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 462,
+        "team": "Houston Christian",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 492,
+        "team": "Long Island University",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 492,
+        "team": "Long Island University",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 510,
+        "team": "Mercer",
+        "season": 2025,
+        "synced": 13
+      },
+      {
+        "team_id": 510,
+        "team": "Mercer",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 513,
+        "team": "Mercyhurst",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 513,
+        "team": "Mercyhurst",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 536,
+        "team": "North Carolina Central",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 536,
+        "team": "North Carolina Central",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 545,
+        "team": "Nicholls",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 545,
+        "team": "Nicholls",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 552,
+        "team": "Northern Iowa",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 552,
+        "team": "Northern Iowa",
+        "season": 2026,
+        "synced": 11
+      },
+      {
+        "team_id": 562,
+        "team": "Portland State",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 562,
+        "team": "Portland State",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 569,
+        "team": "Robert Morris",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 569,
+        "team": "Robert Morris",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 577,
+        "team": "SE Louisiana",
+        "season": 2025,
+        "synced": 13
+      },
+      {
+        "team_id": 577,
+        "team": "SE Louisiana",
+        "season": 2026,
+        "synced": 12
+      },
+      {
+        "team_id": 615,
+        "team": "UT Martin",
+        "season": 2025,
+        "synced": 12
+      },
+      {
+        "team_id": 615,
+        "team": "UT Martin",
+        "season": 2026,
+        "synced": 12
+      }
+    ]
+  },
+  "moneyline_calibration": {
+    "status": "command.success",
+    "exitCode": 0,
+    "result": {
+      "status": "insufficient_evidence",
+      "reason": "minimum_unique_games_100_50_50",
+      "counts": {
+        "train": 0,
+        "validation": 0,
+        "test": 0
+      },
+      "release_version": "1.6.3",
+      "release_configuration_hash": null,
+      "excluded": {
+        "unverified_or_unqualified_frozen_prediction": 774,
+        "current_release_output_incompatible": 802
+      },
+      "trained_at": "2026-09-19T19:00:04-05:00"
+    }
+  },
+  "spread_calibration": {
+    "status": "command.success",
+    "exitCode": 0,
+    "result": {
+      "status": "insufficient_evidence",
+      "reason": "minimum_samples_500_200_200",
+      "counts": {
+        "train": 0,
+        "validation": 0,
+        "test": 0
+      },
+      "release_version": "1.6.3",
+      "release_configuration_hash": null,
+      "excluded": {
+        "unverified_or_unqualified_frozen_prediction": 774,
+        "current_release_output_incompatible": 802,
+        "no_verified_contemporaneous_prediction": 5033
+      },
+      "trained_at": "2026-09-19T19:00:47-05:00"
+    }
+  },
+  "production_rating_preview": {
+    "status": "command.success",
+    "exitCode": 0,
+    "result": {
+      "release": "1.6.3",
+      "status": "draft",
+      "games": [
+        {
+          "game": 250,
+          "home": "Texas",
+          "away": "UTSA",
+          "margin": 18.4,
+          "total": 56.1,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 251,
+          "home": "TCU",
+          "away": "Arkansas State",
+          "margin": 19.3,
+          "total": 54,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 252,
+          "home": "Tulsa",
+          "away": "East Texas A&M",
+          "margin": 16.6,
+          "total": 53.8,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            0,
+            2
+          ]
+        },
+        {
+          "game": 253,
+          "home": "Louisiana",
+          "away": "UAB",
+          "margin": 14.7,
+          "total": 59,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 254,
+          "home": "Boise State",
+          "away": "South Dakota",
+          "margin": 24.6,
+          "total": 56.7,
+          "home_games": [
+            2,
+            14
+          ],
+          "away_games": [
+            1,
+            2
+          ]
+        },
+        {
+          "game": 255,
+          "home": "San Diego State",
+          "away": "James Madison",
+          "margin": -2.8,
+          "total": 49.5,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            13
+          ]
+        },
+        {
+          "game": 256,
+          "home": "Arizona",
+          "away": "Northern Illinois",
+          "margin": 29.9,
+          "total": 47.6,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 257,
+          "home": "Sacramento State",
+          "away": "North Dakota State",
+          "margin": -10.2,
+          "total": 54.4,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            3,
+            13
+          ]
+        },
+        {
+          "game": 258,
+          "home": "UCLA",
+          "away": "Purdue",
+          "margin": 15.3,
+          "total": 53.6,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 259,
+          "home": "Oregon State",
+          "away": "Montana",
+          "margin": 1.5,
+          "total": 53.6,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            1,
+            1
+          ]
+        },
+        {
+          "game": 260,
+          "home": "San Jos\u00e9 State",
+          "away": "Fresno State",
+          "margin": -0.3,
+          "total": 51,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 261,
+          "home": "Coastal Carolina",
+          "away": "Liberty",
+          "margin": 3.6,
+          "total": 52.6,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 262,
+          "home": "Temple",
+          "away": "Army",
+          "margin": 4.3,
+          "total": 53.4,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 263,
+          "home": "Rutgers",
+          "away": "Howard",
+          "margin": 17.5,
+          "total": 57.4,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            1,
+            1
+          ]
+        },
+        {
+          "game": 264,
+          "home": "UAB",
+          "away": "Navy",
+          "margin": -2.4,
+          "total": 59.1,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 265,
+          "home": "Indiana",
+          "away": "Northwestern",
+          "margin": 34.5,
+          "total": 49.9,
+          "home_games": [
+            3,
+            13
+          ],
+          "away_games": [
+            1,
+            12
+          ]
+        },
+        {
+          "game": 266,
+          "home": "California",
+          "away": "Clemson",
+          "margin": 3.4,
+          "total": 50.9,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 267,
+          "home": "Alabama",
+          "away": "South Carolina",
+          "margin": 19.5,
+          "total": 50.2,
+          "home_games": [
+            2,
+            13
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 268,
+          "home": "Auburn",
+          "away": "Vanderbilt",
+          "margin": 4.4,
+          "total": 52.9,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 269,
+          "home": "Florida",
+          "away": "Ole Miss",
+          "margin": 4,
+          "total": 55.2,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 270,
+          "home": "Georgia",
+          "away": "Oklahoma",
+          "margin": 14.4,
+          "total": 49,
+          "home_games": [
+            3,
+            13
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 271,
+          "home": "LSU",
+          "away": "Texas A&M",
+          "margin": 4.1,
+          "total": 51.9,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 272,
+          "home": "Mississippi State",
+          "away": "Missouri",
+          "margin": 4.3,
+          "total": 56.8,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 273,
+          "home": "Texas Tech",
+          "away": "Sam Houston",
+          "margin": 43.9,
+          "total": 52.8,
+          "home_games": [
+            3,
+            13
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 274,
+          "home": "Georgia Southern",
+          "away": "Houston",
+          "margin": -5.4,
+          "total": 54.2,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 275,
+          "home": "Baylor",
+          "away": "Colorado",
+          "margin": 14.4,
+          "total": 54.2,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 276,
+          "home": "Cincinnati",
+          "away": "Kansas State",
+          "margin": 4.1,
+          "total": 56.5,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 277,
+          "home": "UCF",
+          "away": "TCU",
+          "margin": 6.3,
+          "total": 51.5,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 278,
+          "home": "Iowa State",
+          "away": "Utah",
+          "margin": -2.7,
+          "total": 52.9,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 279,
+          "home": "West Virginia",
+          "away": "Oklahoma State",
+          "margin": 16,
+          "total": 51.7,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 280,
+          "home": "Florida State",
+          "away": "Central Arkansas",
+          "margin": 21.5,
+          "total": 58.3,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            1,
+            2
+          ]
+        },
+        {
+          "game": 281,
+          "home": "Virginia",
+          "away": "Delaware",
+          "margin": 22.2,
+          "total": 54.9,
+          "home_games": [
+            2,
+            13
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 282,
+          "home": "SMU",
+          "away": "Missouri State",
+          "margin": 24.6,
+          "total": 55.2,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 283,
+          "home": "Boston College",
+          "away": "Virginia Tech",
+          "margin": -0.3,
+          "total": 54.8,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 284,
+          "home": "Louisville",
+          "away": "Wake Forest",
+          "margin": 14.1,
+          "total": 55.3,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 285,
+          "home": "Maryland",
+          "away": "UCLA",
+          "margin": 12.2,
+          "total": 52.3,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 286,
+          "home": "Michigan",
+          "away": "Iowa",
+          "margin": 3.2,
+          "total": 45.5,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 287,
+          "home": "Michigan State",
+          "away": "Nebraska",
+          "margin": 1.3,
+          "total": 54,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 288,
+          "home": "Ohio State",
+          "away": "Illinois",
+          "margin": 25.6,
+          "total": 51.6,
+          "home_games": [
+            3,
+            13
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 289,
+          "home": "Penn State",
+          "away": "Wisconsin",
+          "margin": 22.1,
+          "total": 47.8,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 290,
+          "home": "Purdue",
+          "away": "Notre Dame",
+          "margin": -19.1,
+          "total": 55.9,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 291,
+          "home": "USC",
+          "away": "Oregon",
+          "margin": 3,
+          "total": 59.3,
+          "home_games": [
+            4,
+            12
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 292,
+          "home": "Washington",
+          "away": "Minnesota",
+          "margin": 18.3,
+          "total": 49.6,
+          "home_games": [
+            2,
+            13
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 293,
+          "home": "Toledo",
+          "away": "San Diego State",
+          "margin": 12.7,
+          "total": 48.9,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 294,
+          "home": "UTSA",
+          "away": "Colorado State",
+          "margin": 19,
+          "total": 56.9,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 295,
+          "home": "Western Michigan",
+          "away": "Boise State",
+          "margin": 4.5,
+          "total": 49.7,
+          "home_games": [
+            2,
+            13
+          ],
+          "away_games": [
+            2,
+            14
+          ]
+        },
+        {
+          "game": 296,
+          "home": "Miami (OH)",
+          "away": "UConn",
+          "margin": 5.6,
+          "total": 56.2,
+          "home_games": [
+            3,
+            13
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 297,
+          "home": "Charlotte",
+          "away": "Louisiana",
+          "margin": -4,
+          "total": 56,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 298,
+          "home": "UL Monroe",
+          "away": "Florida Atlantic",
+          "margin": 2.7,
+          "total": 58.8,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 299,
+          "home": "Tulane",
+          "away": "Southern Miss",
+          "margin": 13.7,
+          "total": 52.3,
+          "home_games": [
+            3,
+            13
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 300,
+          "home": "Bowling Green",
+          "away": "South Florida",
+          "margin": -17.1,
+          "total": 53.5,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 301,
+          "home": "Nevada",
+          "away": "Air Force",
+          "margin": 4,
+          "total": 52,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 302,
+          "home": "Georgia State",
+          "away": "Northern Illinois",
+          "margin": 12.4,
+          "total": 50.9,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 303,
+          "home": "Akron",
+          "away": "UNLV",
+          "margin": -4.5,
+          "total": 54,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            3,
+            13
+          ]
+        },
+        {
+          "game": 304,
+          "home": "NC State",
+          "away": "App State",
+          "margin": 17.3,
+          "total": 56.6,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 305,
+          "home": "Kent State",
+          "away": "Ball State",
+          "margin": 8.9,
+          "total": 53.2,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 306,
+          "home": "Sacramento State",
+          "away": "Massachusetts",
+          "margin": 19.9,
+          "total": 53.5,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 307,
+          "home": "Old Dominion",
+          "away": "James Madison",
+          "margin": -1.3,
+          "total": 53.7,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            13
+          ]
+        },
+        {
+          "game": 308,
+          "home": "Tennessee",
+          "away": "Texas",
+          "margin": 8.3,
+          "total": 58.7,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 309,
+          "home": "Pittsburgh",
+          "away": "Bucknell",
+          "margin": 28.1,
+          "total": 47.5,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            2,
+            1
+          ]
+        },
+        {
+          "game": 310,
+          "home": "Kentucky",
+          "away": "South Alabama",
+          "margin": 16.9,
+          "total": 53.9,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 311,
+          "home": "Eastern Michigan",
+          "away": "Lindenwood",
+          "margin": 9.4,
+          "total": 51.8,
+          "home_games": [
+            4,
+            12
+          ],
+          "away_games": [
+            1,
+            2
+          ]
+        },
+        {
+          "game": 312,
+          "home": "Wyoming",
+          "away": "Hawai'i",
+          "margin": 5.5,
+          "total": 45.5,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 313,
+          "home": "Duke",
+          "away": "William & Mary",
+          "margin": 23,
+          "total": 56.2,
+          "home_games": [
+            3,
+            13
+          ],
+          "away_games": [
+            0,
+            1
+          ]
+        },
+        {
+          "game": 314,
+          "home": "New Mexico State",
+          "away": "New Mexico",
+          "margin": -4.8,
+          "total": 52.3,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 315,
+          "home": "Buffalo",
+          "away": "Robert Morris",
+          "margin": 18.3,
+          "total": 51.7,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            1,
+            1
+          ]
+        },
+        {
+          "game": 316,
+          "home": "Ohio",
+          "away": "Stonehill",
+          "margin": 20.3,
+          "total": 56.4,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            0
+          ]
+        },
+        {
+          "game": 317,
+          "home": "Marshall",
+          "away": "Gardner-Webb",
+          "margin": 10.1,
+          "total": 57.8,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            1,
+            2
+          ]
+        },
+        {
+          "game": 318,
+          "home": "East Carolina",
+          "away": "North Carolina Central",
+          "margin": 25.7,
+          "total": 54,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            1,
+            1
+          ]
+        },
+        {
+          "game": 319,
+          "home": "Texas State",
+          "away": "Incarnate Word",
+          "margin": 13.4,
+          "total": 60.7,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            0,
+            1
+          ]
+        },
+        {
+          "game": 320,
+          "home": "Florida International",
+          "away": "Long Island University",
+          "margin": 26.6,
+          "total": 51.6,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            3,
+            2
+          ]
+        },
+        {
+          "game": 321,
+          "home": "Miami",
+          "away": "Central Michigan",
+          "margin": 35.2,
+          "total": 48.7,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 322,
+          "home": "Arkansas State",
+          "away": "Kennesaw State",
+          "margin": 5.1,
+          "total": 53.1,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            13
+          ]
+        },
+        {
+          "game": 323,
+          "home": "Western Kentucky",
+          "away": "Mercyhurst",
+          "margin": 21.4,
+          "total": 60.5,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            3,
+            1
+          ]
+        },
+        {
+          "game": 324,
+          "home": "Jacksonville State",
+          "away": "Middle Tennessee",
+          "margin": 16.6,
+          "total": 53.5,
+          "home_games": [
+            3,
+            13
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 325,
+          "home": "Washington State",
+          "away": "Arizona",
+          "margin": 0.1,
+          "total": 47.3,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 326,
+          "home": "Utah State",
+          "away": "Troy",
+          "margin": 13.8,
+          "total": 51,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            2,
+            13
+          ]
+        },
+        {
+          "game": 327,
+          "home": "North Texas",
+          "away": "Houston Christian",
+          "margin": 20.9,
+          "total": 62.3,
+          "home_games": [
+            3,
+            13
+          ],
+          "away_games": [
+            2,
+            1
+          ]
+        },
+        {
+          "game": 328,
+          "home": "Arkansas",
+          "away": "Tulsa",
+          "margin": 15.7,
+          "total": 55,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 329,
+          "home": "UTEP",
+          "away": "Oregon State",
+          "margin": 6.4,
+          "total": 53,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 330,
+          "home": "Fresno State",
+          "away": "Rice",
+          "margin": 20.2,
+          "total": 49.2,
+          "home_games": [
+            2,
+            12
+          ],
+          "away_games": [
+            2,
+            12
+          ]
+        },
+        {
+          "game": 331,
+          "home": "Stanford",
+          "away": "Georgia Tech",
+          "margin": -1.3,
+          "total": 52.7,
+          "home_games": [
+            3,
+            12
+          ],
+          "away_games": [
+            3,
+            12
+          ]
+        },
+        {
+          "game": 5720,
+          "home": "Murray State",
+          "away": "Southern Illinois",
+          "margin": 5.8,
+          "total": 53.7,
+          "home_games": [
+            2,
+            2
+          ],
+          "away_games": [
+            2,
+            2
+          ]
+        },
+        {
+          "game": 5761,
+          "home": "UC Davis",
+          "away": "Montana",
+          "margin": -6.5,
+          "total": 58.6,
+          "home_games": [
+            1,
+            2
+          ],
+          "away_games": [
+            1,
+            1
+          ]
+        },
+        {
+          "game": 5781,
+          "home": "Indiana State",
+          "away": "North Dakota",
+          "margin": -8.5,
+          "total": 57,
+          "home_games": [
+            1,
+            2
+          ],
+          "away_games": [
+            1,
+            2
+          ]
+        },
+        {
+          "game": 5799,
+          "home": "Youngstown State",
+          "away": "South Dakota",
+          "margin": 17.1,
+          "total": 60.8,
+          "home_games": [
+            2,
+            2
+          ],
+          "away_games": [
+            1,
+            2
+          ]
+        },
+        {
+          "game": 5837,
+          "home": "Elon",
+          "away": "Maine",
+          "margin": 20,
+          "total": 51.7,
+          "home_games": [
+            0,
+            1
+          ],
+          "away_games": [
+            3,
+            2
+          ]
+        },
+        {
+          "game": 5855,
+          "home": "Eastern Washington",
+          "away": "Cal Poly",
+          "margin": 0.6,
+          "total": 56.1,
+          "home_games": [
+            1,
+            2
+          ],
+          "away_games": [
+            1,
+            2
+          ]
+        },
+        {
+          "game": 5918,
+          "home": "Delaware State",
+          "away": "Towson",
+          "margin": 16.2,
+          "total": 50.6,
+          "home_games": [
+            1,
+            1
+          ],
+          "away_games": [
+            2,
+            1
+          ]
+        },
+        {
+          "game": 6011,
+          "home": "Abilene Christian",
+          "away": "Mercer",
+          "margin": 19.6,
+          "total": 51.4,
+          "home_games": [
+            1,
+            2
+          ],
+          "away_games": [
+            2,
+            1
+          ]
+        },
+        {
+          "game": 6061,
+          "home": "Nicholls",
+          "away": "Lamar",
+          "margin": 4.5,
+          "total": 54.2,
+          "home_games": [
+            2,
+            2
+          ],
+          "away_games": [
+            1,
+            1
+          ]
+        },
+        {
+          "game": 6074,
+          "home": "Northern Iowa",
+          "away": "Illinois State",
+          "margin": 1.9,
+          "total": 54,
+          "home_games": [
+            2,
+            2
+          ],
+          "away_games": [
+            1,
+            3
+          ]
+        },
+        {
+          "game": 6085,
+          "home": "Weber State",
+          "away": "Portland State",
+          "margin": 18.6,
+          "total": 62.8,
+          "home_games": [
+            1,
+            3
+          ],
+          "away_games": [
+            3,
+            3
+          ]
+        },
+        {
+          "game": 6113,
+          "home": "Northwestern State",
+          "away": "SE Louisiana",
+          "margin": -10.8,
+          "total": 58.7,
+          "home_games": [
+            1,
+            2
+          ],
+          "away_games": [
+            2,
+            2
+          ]
+        },
+        {
+          "game": 6128,
+          "home": "Austin Peay",
+          "away": "UT Martin",
+          "margin": 29.1,
+          "total": 49.7,
+          "home_games": [
+            1,
+            2
+          ],
+          "away_games": [
+            1,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "release_cutover": {
+    "status": "command.success",
+    "exitCode": 0,
+    "output_tail": "Recovered pre-deployment orphaned pipeline lock.\nRetired 1.6.2\nApproved 1.6.3\n"
+  },
+  "deployment": {
+    "id": "depl-a2c979a4-e45a-460f-8b35-1dbb64361870",
+    "status": "deployment.succeeded",
+    "commit": "18a226f4a781cf985b24df03ebd8e45b15b885d3"
+  },
+  "production_generation": {
+    "status": "command.success",
+    "exitCode": 0,
+    "output_tail": "Canonical CFB generation complete: 8 succeeded, 0 failed.\n"
+  },
+  "production_replay_verification": {
+    "status": "command.success",
+    "exitCode": 0,
+    "result": {
+      "release_status": "approved",
+      "overtime_column": true,
+      "rating_runs": 2,
+      "predictions": [
+        {
+          "game": 227,
+          "state": "published",
+          "source": "fpi_points",
+          "replay_matches": true,
+          "input_quality": {
+            "qualified": true,
+            "risk_flags": [],
+            "sample_games": {
+              "home": 2,
+              "away": 2
+            },
+            "probability_status": "uncalibrated_model_estimate"
+          }
+        },
+        {
+          "game": 254,
+          "state": "published",
+          "source": "independent_completed_results",
+          "replay_matches": true,
+          "input_quality": {
+            "qualified": true,
+            "risk_flags": [],
+            "replaced_input_flags": [
+              "away_unverified_elo_provenance",
+              "away_missing_team_metrics"
+            ],
+            "evidence_path": "independent_completed_results",
+            "sample_games": {
+              "home": 2,
+              "away": 1
+            },
+            "prior_games": {
+              "home": 14,
+              "away": 2
+            },
+            "probability_status": "uncalibrated_model_estimate"
+          }
+        },
+        {
+          "game": 255,
+          "state": "published",
+          "source": "fpi_points",
+          "replay_matches": true,
+          "input_quality": {
+            "qualified": true,
+            "risk_flags": [],
+            "sample_games": {
+              "home": 2,
+              "away": 2
+            },
+            "probability_status": "uncalibrated_model_estimate"
+          }
+        },
+        {
+          "game": 256,
+          "state": "published",
+          "source": "fpi_points",
+          "replay_matches": true,
+          "input_quality": {
+            "qualified": true,
+            "risk_flags": [],
+            "sample_games": {
+              "home": 2,
+              "away": 2
+            },
+            "probability_status": "uncalibrated_model_estimate"
+          }
+        },
+        {
+          "game": 257,
+          "state": "published",
+          "source": "fpi_points",
+          "replay_matches": true,
+          "input_quality": {
+            "qualified": true,
+            "risk_flags": [],
+            "sample_games": {
+              "home": 3,
+              "away": 3
+            },
+            "probability_status": "uncalibrated_model_estimate"
+          }
+        },
+        {
+          "game": 258,
+          "state": "published",
+          "source": "fpi_points",
+          "replay_matches": true,
+          "input_quality": {
+            "qualified": true,
+            "risk_flags": [],
+            "sample_games": {
+              "home": 2,
+              "away": 2
+            },
+            "probability_status": "uncalibrated_model_estimate"
+          }
+        },
+        {
+          "game": 259,
+          "state": "published",
+          "source": "independent_completed_results",
+          "replay_matches": true,
+          "input_quality": {
+            "qualified": true,
+            "risk_flags": [],
+            "replaced_input_flags": [
+              "away_unverified_elo_provenance",
+              "away_missing_team_metrics"
+            ],
+            "evidence_path": "independent_completed_results",
+            "sample_games": {
+              "home": 2,
+              "away": 1
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 1
+            },
+            "probability_status": "uncalibrated_model_estimate"
+          }
+        },
+        {
+          "game": 260,
+          "state": "published",
+          "source": "fpi_points",
+          "replay_matches": true,
+          "input_quality": {
+            "qualified": true,
+            "risk_flags": [],
+            "sample_games": {
+              "home": 3,
+              "away": 2
+            },
+            "probability_status": "uncalibrated_model_estimate"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,515 @@
+{
+  "checked_at": "2026-11-08T14:12:57-06:00",
+  "grade": {
+    "graded": 42,
+    "pending_missing_actual": 65,
+    "quarantined_unsafe": 106
+  },
+  "report": {
+    "groups": [
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_anytime_td",
+        "captured": 8,
+        "quarantined_unsafe": 8,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_pass_attempts",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_pass_completions",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_pass_interceptions",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_pass_tds",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_pass_yds",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_reception_yds",
+        "captured": 13,
+        "quarantined_unsafe": 13,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_receptions",
+        "captured": 13,
+        "quarantined_unsafe": 13,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_rush_attempts",
+        "captured": 3,
+        "quarantined_unsafe": 3,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+        "market": "player_rush_yds",
+        "captured": 6,
+        "quarantined_unsafe": 6,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_anytime_td",
+        "captured": 8,
+        "quarantined_unsafe": 8,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_pass_attempts",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_pass_completions",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_pass_interceptions",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_pass_tds",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_pass_yds",
+        "captured": 2,
+        "quarantined_unsafe": 2,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_reception_yds",
+        "captured": 13,
+        "quarantined_unsafe": 13,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_receptions",
+        "captured": 13,
+        "quarantined_unsafe": 13,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_rush_attempts",
+        "captured": 3,
+        "quarantined_unsafe": 3,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "c65f0c4bdbfa659418017fc0a1137e77451f608988d1561783db1ecdd548829a",
+        "market": "player_rush_yds",
+        "captured": 6,
+        "quarantined_unsafe": 6,
+        "graded": 0,
+        "pushes": 0,
+        "brier": null,
+        "log_loss": null,
+        "pending": 0
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_anytime_td",
+        "captured": 8,
+        "quarantined_unsafe": 0,
+        "graded": 8,
+        "pushes": 0,
+        "brier": 0.18658712500025004,
+        "log_loss": 0.5121162110122099,
+        "pending": 0
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_pass_attempts",
+        "captured": 2,
+        "quarantined_unsafe": 0,
+        "graded": 2,
+        "pushes": 0,
+        "brier": 0.20050649999999992,
+        "log_loss": 0.5102787007776188,
+        "pending": 0
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_pass_completions",
+        "captured": 2,
+        "quarantined_unsafe": 0,
+        "graded": 2,
+        "pushes": 0,
+        "brier": 0.589156,
+        "log_loss": 2.4369171263020553,
+        "pending": 0
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_pass_interceptions",
+        "captured": 2,
+        "quarantined_unsafe": 0,
+        "graded": 2,
+        "pushes": 0,
+        "brier": 0.6573595000004999,
+        "log_loss": 7.3193832119356195,
+        "pending": 0
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_pass_tds",
+        "captured": 2,
+        "quarantined_unsafe": 0,
+        "graded": 2,
+        "pushes": 0,
+        "brier": 0.13107200000049998,
+        "log_loss": 0.358720436564745,
+        "pending": 0
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_pass_yds",
+        "captured": 2,
+        "quarantined_unsafe": 0,
+        "graded": 2,
+        "pushes": 0,
+        "brier": 0.635765,
+        "log_loss": 3.8239970335379665,
+        "pending": 0
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_reception_yds",
+        "captured": 13,
+        "quarantined_unsafe": 0,
+        "graded": 13,
+        "pushes": 0,
+        "brier": 0.21780476923076922,
+        "log_loss": 0.6240781618002852,
+        "pending": 0
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_receptions",
+        "captured": 13,
+        "quarantined_unsafe": 0,
+        "graded": 13,
+        "pushes": 0,
+        "brier": 0.24835476923076924,
+        "log_loss": 0.6931410204131078,
+        "pending": 0
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_rush_attempts",
+        "captured": 3,
+        "quarantined_unsafe": 0,
+        "graded": 3,
+        "pushes": 0,
+        "brier": 0.296296,
+        "log_loss": 0.8122848621731537,
+        "pending": 0
+      },
+      {
+        "code_version": "f6a1a5837c8f9cba857c4e96495ec36b1a675d98efcde712320424696e0c6233",
+        "market": "player_rush_yds",
+        "captured": 6,
+        "quarantined_unsafe": 0,
+        "graded": 5,
+        "pushes": 0,
+        "brier": 0.3135912,
+        "log_loss": 0.883356617353553,
+        "pending": 1
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_anytime_td",
+        "captured": 199,
+        "quarantined_unsafe": 0,
+        "graded": 112,
+        "pushes": 0,
+        "brier": 0.2422444375004016,
+        "log_loss": 1.5682354201807287,
+        "pending": 87
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_pass_attempts",
+        "captured": 51,
+        "quarantined_unsafe": 0,
+        "graded": 31,
+        "pushes": 0,
+        "brier": 0.31096354838709683,
+        "log_loss": 0.849149176764911,
+        "pending": 20
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_pass_completions",
+        "captured": 51,
+        "quarantined_unsafe": 0,
+        "graded": 31,
+        "pushes": 0,
+        "brier": 0.2777114193548387,
+        "log_loss": 0.7514948215448467,
+        "pending": 20
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_pass_interceptions",
+        "captured": 51,
+        "quarantined_unsafe": 0,
+        "graded": 31,
+        "pushes": 0,
+        "brier": 0.29679058064522584,
+        "log_loss": 1.1814488234365161,
+        "pending": 20
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_pass_tds",
+        "captured": 51,
+        "quarantined_unsafe": 0,
+        "graded": 31,
+        "pushes": 0,
+        "brier": 0.29934248387096773,
+        "log_loss": 0.8147821251533203,
+        "pending": 20
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_pass_yds",
+        "captured": 51,
+        "quarantined_unsafe": 0,
+        "graded": 31,
+        "pushes": 0,
+        "brier": 0.27758251612903223,
+        "log_loss": 0.7493974519739853,
+        "pending": 20
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_reception_yds",
+        "captured": 350,
+        "quarantined_unsafe": 0,
+        "graded": 188,
+        "pushes": 0,
+        "brier": 0.2749660691489363,
+        "log_loss": 0.748598653414964,
+        "pending": 162
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_receptions",
+        "captured": 348,
+        "quarantined_unsafe": 0,
+        "graded": 188,
+        "pushes": 0,
+        "brier": 0.266393260638298,
+        "log_loss": 0.7287631476113171,
+        "pending": 160
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_rush_attempts",
+        "captured": 97,
+        "quarantined_unsafe": 0,
+        "graded": 52,
+        "pushes": 0,
+        "brier": 0.2868903653846153,
+        "log_loss": 0.7991360880257569,
+        "pending": 45
+      },
+      {
+        "code_version": "6d0c8b330a75f7df362d5835dfb7b377733e5b33706f4f1fbfb1886005b3111a",
+        "market": "player_rush_yds",
+        "captured": 163,
+        "quarantined_unsafe": 0,
+        "graded": 90,
+        "pushes": 0,
+        "brier": 0.2844831555555556,
+        "log_loss": 0.7762136022013829,
+        "pending": 73
+      }
+    ],
+    "production_promotion": false
+  },
+  "heartbeats": [
+    {
+      "command": "nfl:prop-probability-experiment capture --season=2026",
+      "status": "success",
+      "ran_at": "2026-11-08T19:59:10.000000Z"
+    },
+    {
+      "command": "nfl:prop-probability-experiment capture --season=2026",
+      "status": "success",
+      "ran_at": "2026-11-08T19:49:10.000000Z"
+    },
+    {
+      "command": "nfl:prop-probability-experiment capture --season=2026",
+      "status": "success",
+      "ran_at": "2026-11-08T19:04:21.000000Z"
+    },
+    {
+      "command": "nfl:prop-probability-experiment capture --season=2026",
+      "status": "success",
+      "ran_at": "2026-11-08T18:41:45.000000Z"
+    },
+    {
+      "command": "nfl:prop-probability-experiment capture --season=2026",
+      "status": "success",
+      "ran_at": "2026-11-08T18:07:58.000000Z"
+    },
+    {
+      "command": "nfl:prop-probability-experiment capture --season=2026",
+      "status": "success",
+      "ran_at": "2026-11-08T17:44:33.000000Z"
+    }
+  ],
+  "grading_heartbeats": [
+    {
+      "command": "nfl:prop-probability-experiment grade --season=2026",
+      "status": "success",
+      "ran_at": "2026-11-08T15:24:28.000000Z"
+    },
+    {
+      "command": "nfl:prop-probability-experiment grade --season=2026",
+      "status": "success",
+      "ran_at": "2026-11-07T15:07:29.000000Z"
+    }
+  ],
+  "report_heartbeats": [
+    {
+      "command": "nfl:prop-probability-experiment report --season=2026",
+      "status": "success",
+      "ran_at": "2026-11-08T15:38:05.000000Z"
+    },
+    {
+      "command": "nfl:prop-probability-experiment report --season=2026",
+      "status": "success",
+      "ran_at": "2026-11-07T15:17:24.000000Z"
+    }
+  ],
+  "code_hash": "7b6011b2e8a49433c120afd919f469ff2bc809c6f727bc0ac8085f0c79062065",
+  "release_ci": {
+    "tests": "success",
+    "quality": "success",
+    "commit": "ab72c6c4a5ad538b99bcad0a59d7e526126ef7d7"
+  }
+}

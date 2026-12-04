@@ -1,3 +1,4 @@
+import { isFinalGameStatus } from '@/lib/gameStatus';
 import { predictionHomeMargin } from '@/lib/predictionSpread';
 import type {
     DashboardPrediction,
@@ -52,8 +53,10 @@ export function normalizePredictionLiveState(
     if (!isPredictionListItem(prediction)) {
         return {
             isDashboard: true,
-            isLive: !!prediction.is_live,
-            isFinal: !!prediction.is_final,
+            isLive:
+                !isFinalGameStatus(prediction.status) && !!prediction.is_live,
+            isFinal:
+                isFinalGameStatus(prediction.status) || !!prediction.is_final,
             status: prediction.status ?? null,
             homeScore: prediction.home_score ?? null,
             awayScore: prediction.away_score ?? null,
@@ -91,9 +94,10 @@ export function normalizePredictionLiveState(
     return {
         isDashboard: false,
         isLive:
-            (gameLiveProbability?.is_live ?? false) ||
-            LIVE_STATUSES.has(prediction.game.status),
-        isFinal: prediction.game.status === 'STATUS_FINAL',
+            !isFinalGameStatus(prediction.game.status) &&
+            ((gameLiveProbability?.is_live ?? false) ||
+                LIVE_STATUSES.has(prediction.game.status)),
+        isFinal: isFinalGameStatus(prediction.game.status),
         status: prediction.game.status ?? null,
         homeScore: prediction.game.home_score ?? null,
         awayScore: prediction.game.away_score ?? null,

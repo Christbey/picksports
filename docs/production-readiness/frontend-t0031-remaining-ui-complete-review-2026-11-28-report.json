@@ -1,0 +1,28 @@
+{
+  "scope": "37 complete current files, 11798 lines; 23 resource source/assets plus14 test files",
+  "depth": "complete_file_source_review; static SVG source only, no visual rendering",
+  "selection": "T0031 inventory-only current hashes excluding matching complete rows; prior test hash conservation alone was not semantic review",
+  "source_stable_after_reads": true,
+  "coverage_sha256": "0b58b0b300e4c6a631f70acdd0d8578dd9ad70ae03ed7fd322b50f1427473693",
+  "execution": "none; no PHP/Node/browser/provider/native/tests executed, no runtime/app mutations",
+  "confirmed_positive_contracts": [
+    "NFL market history latest-request ownership/filter tuple validation and honest hypothetical/retrospective labels.",
+    "Directional matchup evidence avoids independent-confirmation/scientific approval claims, retains unknown samples/realzero.",
+    "Mounted async/board tests substantively assert race ownership/disposal and same-query retained data; source review does not rerun them."
+  ],
+  "pending_questions": [
+    "MLB ProbableStartersCard converts nullable confidence/probability via Number(null) to0%; actual composable/resource nullable path traced. Requires actual compiled component reproducer plus owning producer contract before repair.",
+    "NflResearchBrief only fetches on mount; actual parent page remount/reuse must be established before stale-game claim.",
+    "NBA signal optional coverage/score defaults require owning producer completeness trace before false-zero claim.",
+    "Legal age wording18/21 requires platform-versus-wagering/business clarification, no unilateral threshold change. Tracking coming-soon needs supported flow eligibility, not route existence alone.",
+    "Privacy DNT wording needs loader/container/pageview/third-party scope trace; custom event suppression alone not broad DNT compliance evidence."
+  ],
+  "limits": [
+    "No legal/statistical/external resource verification or legal-policy certification.",
+    "Static main SSR entry source/build does not certify live SSR server.",
+    "Tests with custom renderer, setup wrapper or replaced render are explicitly scoped in CSV; compiled SSR tests do not become physical browser/network qualification.",
+    "No generated Wayfinder artifacts included as manual semantic reads.",
+    "No complete delegated PHP source credit inferred from JS callers or test execution."
+  ],
+  "erratum": "Initial report category split22/15 corrected by exact path classification to23/14; total37/11798 unchanged; original report bytes retained sibling."
+}

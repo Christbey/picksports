@@ -1,0 +1,35 @@
+{
+  "scope": "Private synthetic SQLite commands; 128MiB; no OAuth provider or live credentials; exact source-bound result in receipts",
+  "receipts": [
+    {
+      "receipt": "native-oauth-identity-before-2026-11-26-verification.json",
+      "sha256": "74245949093239d3fa40c155ae940293a9079d524718be8eb46627e52b0c03cf"
+    },
+    {
+      "receipt": "native-oauth-identity-after-2026-11-26-verification.json",
+      "sha256": "5b48c1cd56cbe43c75d1c2a84deeee2e0e1a0c8f49d1ffcaf822b7779f89bf07"
+    },
+    {
+      "receipt": "native-oauth-identity-after-v2-2026-11-26-verification.json",
+      "sha256": "cb5a8611e8af0784f3692660828e188a6e627a7ee84ee8f04d499c3d99a83211"
+    },
+    {
+      "receipt": "native-oauth-identity-before-v2-2026-11-26-verification.json",
+      "sha256": "ad9943710690925873a8a1ee2af65fc3e4cf8479e8a333ff387cc9bed0541abe"
+    },
+    {
+      "receipt": "native-oauth-identity-before-v3-2026-11-26-verification.json",
+      "sha256": "230436d61fea5c562f57bf3d1bc10189d9aef6e3a5be054361f1dcd1836c0996"
+    },
+    {
+      "receipt": "native-oauth-identity-after-v3-2026-11-26-verification.json",
+      "sha256": "adf1cd1df0ee3fe4e64a844d661bcba4570bd87768bfeba5d566620125c1bcc8"
+    },
+    {
+      "receipt": "native-oauth-identity-after-v4-2026-11-26-verification.json",
+      "sha256": "a6acaaab6c268abe5ad52008a12c7b741b23f04550129a56c099a893e6f43759"
+    }
+  ],
+  "final_result": "7 tests,27 assertions passed; post-Pint source unchanged",
+  "remaining": "Concurrent CLI invocations are not serialized; no live OAuth/PKCE protocol certification"
+}

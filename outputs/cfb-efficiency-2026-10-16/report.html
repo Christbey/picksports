@@ -1,0 +1,232 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>CFB efficiency implementation and actual results</title><style>body{font:16px/1.6 system-ui;max-width:1160px;margin:40px auto;padding:0 24px;color:#162336}h1,h2{line-height:1.2}table{border-collapse:collapse;width:100%;margin:24px 0}th,td{text-align:left;border-bottom:1px solid #d5dfeb;padding:12px;vertical-align:top}th{background:#eef3f9}.note{padding:20px;background:#fff5dc;border-left:5px solid #e3a124}code{overflow-wrap:anywhere}small{color:#58697f}a{color:#185bb2}</style><h1>CFB efficiency: implementation and evidence</h1><p><small>Updated 2026-10-17T14:14:47.932841+00:00. Source: authenticated PickSports production database exports and private hash-verified archives; production API authentication was unavailable. No external sports articles or provider refreshes used.</small></p><div class="note"><strong>The possession model is a challenger, not an approved replacement.</strong> Retrospectively reconstructed data and exploratory tests do not establish live accuracy or betting profitability. Primary forecasts and betting approvals are not replaced by a challenger registration.</div><h2>Implemented behavior</h2><table><tr><th>Play efficiency</th><td>Opponent-adjusted passing/rushing EPA, success, explosiveness and sacks feed a possession scoring model. EPA is reconstructed from accepted plays using strictly prior-season state values.</td></tr><tr><th>Possessions and totals</th><td>Both teams affect pace. One score distribution produces team points, margin, total and winner probability.</td></tr><tr><th>Venue and context</th><td>Learned venue terms; supported frozen weather, returning production, talent, passer-change and fatigue observations. Empty injury feeds remain unknown. Injury/lineup severity is not invented.</td></tr><tr><th>Postgame diagnostic</th><td>Separate earlier-data fit conditioned on observed regulation drive performance. Target scores, direct turnovers and EPA excluded. Uncalibrated; indirect game-state and turnover effects remain.</td></tr><tr><th>Data integrity</th><td>Provider drive-reference changes alone no longer split possessions. Accepted play and scoring revisions must reconcile. New EPA baseline invalidates reused normalization.</td></tr><tr><th>Market influence</th><td>Market-dependent rules excluded from new possession model inputs. Existing primary coordination retains maximum 10% market weight and one margin/two total point limits. No price-based selection changes.</td></tr><tr><th>Evaluation</th><td>Chronological selection, separate calibration and final test. Regulation-only hyperparameter selection prevents missing late-overtime evidence from shrinking selection to a biased handful of games. Full-score final evaluation remains separate.</td></tr></table><h2>Actual same-game comparison</h2><p>Lower mean absolute error is better. Reference is the archived published pregame forecast, restricted to compatible FPI-family records with matching final outcomes. The samples span different releases. These are retrospective exploratory comparisons, not blind or prospective validation.</p><table><tr><th>Study</th><th>Matched games</th><th>Published margin MAE</th><th>New margin MAE</th><th>Published total MAE</th><th>New total MAE</th><th>Published winners</th><th>New winners</th></tr><tr><td>Earlier prior-season fit, no EPA</td><td>31</td><td>10.30</td><td>18.06</td><td>16.20</td><td>18.19</td><td>27/31</td><td>18/31</td></tr><tr><td>Selected blend: 100% FPI</td><td>49</td><td>11.54</td><td>11.37</td><td>12.33</td><td>12.44</td><td>33/49</td><td>30/49</td></tr><tr><td>Efficiency component: read-only preview</td><td>49</td><td>11.54</td><td>15.68</td><td>12.33</td><td>15.44</td><td>33/49</td><td>22/49</td></tr></table><p>The earlier prior-season-only model underperformed and was not promoted. A first exploratory run was rejected because only 5 of 172 selection games could be evaluated with its final-score overtime requirements; the corrected regulation selection covered 168 of 172.</p><p><strong>The selected blend uses 100% FPI and 0% of the efficiency component.</strong> Selection used 113 common validation games. The efficiency-only preview changes only the blend weight; coefficients, signal model, calibration and inputs remain fixed. It does not overwrite any stored forecast or change production settings. Neither model has been promoted. At 100% FPI the selected blend is its FPI benchmark; the efficiency component must establish incremental value before earning weight. The independent preview retains the selected model’s calibration and is not a separately tuned pipeline.</p><h2>EPA study coverage</h2><pre>{
+  &quot;games&quot;: 1249,
+  &quot;by_season&quot;: {
+    &quot;2026&quot;: 711,
+    &quot;2025&quot;: 538
+  },
+  &quot;observations&quot;: {
+    &quot;2026&quot;: 92391,
+    &quot;2025&quot;: 70480
+  },
+  &quot;non_null_epa&quot;: {
+    &quot;2026&quot;: 91605,
+    &quot;2025&quot;: 0
+  },
+  &quot;sha256&quot;: &quot;5cddfdbfd86d06771756b8fba54aa9643613dcc2b39060dc08dd56347f1977f2&quot;,
+  &quot;held_2026_game_ids&quot;: []
+}</pre><p>Fixed phases: selection starts September 14; calibration starts September 28; final test October 5–12 (exclusive), all Monday 00:00 UTC. The deployment artifact refits after the frozen test, so historical results belong to the preserved evaluation artifact, not to predictions made by the deployment refit.</p><p>The full selected-blend test evaluated 55 of 96 games; 41 lacked original FPI evidence. Only 49 could be paired to the compatible published forecasts above. Calibration used 50 separate games. The signal adjustment layer remained disabled for insufficient baseline-matched weekly residual evidence. These coverage limits are material.</p><h2>Operating status</h2><p>All 52 eligible upcoming games were published on release 1.10.1. The research shadow is ready for 46; three lack original FPI evidence and three lack complete verified play history. All 52 retain primary forecasts. No possession model or betting approvals were promoted.</p><pre>{
+  &quot;registration&quot;: {
+    &quot;artifact_id&quot;: &quot;01a14a24-f244-70ab-81d0-cbc2f14d23f7&quot;,
+    &quot;sha256&quot;: &quot;e67bf8dc1fda10c14997b3e73d4a3ec1e11df4ca17a5be10ccbf5efeafe25c90&quot;,
+    &quot;status&quot;: &quot;challenger&quot;,
+    &quot;feature_policy&quot;: &quot;cfb-efficiency-context-v2&quot;,
+    &quot;feature_coverage&quot;: {
+      &quot;drive&quot;: 31294,
+      &quot;pace&quot;: 2498,
+      &quot;pass&quot;: 79435,
+      &quot;pass_epa&quot;: 44998,
+      &quot;pass_explosive&quot;: 79435,
+      &quot;pass_success&quot;: 79435,
+      &quot;postgame_performance&quot;: 29871,
+      &quot;rush&quot;: 82749,
+      &quot;rush_epa&quot;: 46392,
+      &quot;rush_explosive&quot;: 82749,
+      &quot;rush_success&quot;: 82749,
+      &quot;sacks&quot;: 79435
+    }
+  },
+  &quot;release&quot;: {
+    &quot;release_id&quot;: 24,
+    &quot;version&quot;: &quot;1.10.1&quot;,
+    &quot;status&quot;: &quot;approved&quot;,
+    &quot;configuration_hash&quot;: &quot;d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4&quot;,
+    &quot;artifact_id&quot;: &quot;01a14a24-f244-70ab-81d0-cbc2f14d23f7&quot;,
+    &quot;normalizer_version&quot;: &quot;5&quot;,
+    &quot;retired_release_ids&quot;: [
+      23
+    ],
+    &quot;effective_at&quot;: &quot;2026-10-17T09:06:57-05:00&quot;
+  },
+  &quot;shadow_verification&quot;: {
+    &quot;queried_at&quot;: &quot;2026-10-17T09:09:58-05:00&quot;,
+    &quot;game_id&quot;: 460,
+    &quot;prediction_id&quot;: &quot;01m5531zvzr87pj91v2gbtmf2k&quot;,
+    &quot;publication_state&quot;: &quot;published&quot;,
+    &quot;published_at&quot;: &quot;2026-10-17T09:08:07-05:00&quot;,
+    &quot;release&quot;: &quot;1.10.1&quot;,
+    &quot;snapshot_id&quot;: 15987,
+    &quot;snapshot_hash&quot;: &quot;5daae13d4445ddbd3bb60e9442ee58415597bb3c416f32dfdd4d0f1fb430becb&quot;,
+    &quot;snapshot_hash_roundtrip_valid&quot;: true,
+    &quot;captured_at&quot;: &quot;2026-10-17T09:08:02-05:00&quot;,
+    &quot;kickoff&quot;: &quot;2026-10-17T11:00:00-05:00&quot;,
+    &quot;scoring_state&quot;: &quot;ready&quot;,
+    &quot;reason&quot;: null,
+    &quot;artifact_id&quot;: &quot;01a14a24-f244-70ab-81d0-cbc2f14d23f7&quot;,
+    &quot;artifact_hash&quot;: &quot;e67bf8dc1fda10c14997b3e73d4a3ec1e11df4ca17a5be10ccbf5efeafe25c90&quot;,
+    &quot;feature_policy&quot;: &quot;cfb-efficiency-context-v2&quot;,
+    &quot;feature_coverage&quot;: {
+      &quot;pace&quot;: 2498,
+      &quot;pass&quot;: 79435,
+      &quot;rush&quot;: 82749,
+      &quot;drive&quot;: 31294,
+      &quot;sacks&quot;: 79435,
+      &quot;pass_epa&quot;: 44998,
+      &quot;rush_epa&quot;: 46392,
+      &quot;pass_success&quot;: 79435,
+      &quot;rush_success&quot;: 82749,
+      &quot;pass_explosive&quot;: 79435,
+      &quot;rush_explosive&quot;: 82749,
+      &quot;postgame_performance&quot;: 29871
+    },
+    &quot;promoted&quot;: false,
+    &quot;summary&quot;: {
+      &quot;draws&quot;: 50000,
+      &quot;total&quot;: 53.94874,
+      &quot;status&quot;: &quot;uncalibrated_model_probability&quot;,
+      &quot;away_points&quot;: 20.53928,
+      &quot;home_margin&quot;: 12.87018,
+      &quot;home_points&quot;: 33.40946,
+      &quot;home_win_probability&quot;: 0.79046,
+      &quot;probability_standard_error_max&quot;: 0.002236068
+    },
+    &quot;score_mass&quot;: 1.0000000000000087,
+    &quot;api_resource_scoring_model&quot;: {
+      &quot;state&quot;: &quot;ready&quot;,
+      &quot;promoted&quot;: false,
+      &quot;home_points&quot;: 33.40946,
+      &quot;away_points&quot;: 20.53928,
+      &quot;total&quot;: 53.94874,
+      &quot;home_margin&quot;: 12.87018,
+      &quot;probability_status&quot;: &quot;uncalibrated_model_probability&quot;,
+      &quot;fpi_weight&quot;: 1,
+      &quot;generated_at&quot;: &quot;2026-10-17T09:08:02-05:00&quot;,
+      &quot;artifact_id&quot;: &quot;01a14a24-f244-70ab-81d0-cbc2f14d23f7&quot;,
+      &quot;recommendation_status&quot;: &quot;requires_market_validation&quot;
+    },
+    &quot;primary_home_line&quot;: &quot;-11.9200&quot;,
+    &quot;primary_total&quot;: &quot;62.2500&quot;
+  },
+  &quot;slate_refresh&quot;: {
+    &quot;captured_at&quot;: &quot;2026-10-17T09:09:37-05:00&quot;,
+    &quot;games&quot;: 52,
+    &quot;published&quot;: 52,
+    &quot;shadow_states&quot;: {
+      &quot;ready&quot;: 46,
+      &quot;unavailable&quot;: 6
+    },
+    &quot;shadow_reasons&quot;: {
+      &quot;Missing original FPI benchmark evidence&quot;: 3,
+      &quot;incomplete_historical_play_evidence&quot;: 3
+    },
+    &quot;promoted_count&quot;: 0
+  }
+}</pre><h2>Limits and validation</h2><p>Missing opponent history, accepted source revisions or overtime evidence remain explicit exclusions. Injury observations are sparse and do not support a verified star-quarterback or offensive-line point downgrade. The postgame diagnostic produced 39 results and excluded 1210 games; 1,147 games were excluded for training membership or chronology, and 63 for incomplete regulation evidence. This is a diagnostic coverage limitation, not a whole-season probability estimate.</p><p>Forecast promotion still requires at least 200 prospective games across four kickoff weeks plus the existing paired distribution, point-error, Brier and calibration checks. Betting activation is separately withheld.</p><pre>{
+  &quot;deployed_commit&quot;: &quot;0ed81f96b5fb6ae8f88b7cfefc6dbb7d2274cc82&quot;,
+  &quot;deployment_id&quot;: &quot;depl-a300f9e5-81f6-428e-80b0-b5acea0ded1d&quot;,
+  &quot;php_suite&quot;: {
+    &quot;passed&quot;: 491,
+    &quot;assertions&quot;: 3434
+  },
+  &quot;offline_model_suite&quot;: {
+    &quot;passed&quot;: 15
+  },
+  &quot;features&quot;: {
+    &quot;opponent_aware_possession_pace&quot;: true,
+    &quot;learned_venue_effects&quot;: true,
+    &quot;frozen_context_features_with_minimum_support&quot;: true,
+    &quot;market_dependent_rules_excluded&quot;: true,
+    &quot;postgame_efficiency_expectancy&quot;: true,
+    &quot;preserved_pretest_evaluation_artifact&quot;: true,
+    &quot;accepted_reconciled_epa_training&quot;: true,
+    &quot;possession_boundary_reference_bug_fixed&quot;: true
+  },
+  &quot;forecast_promotion&quot;: false,
+  &quot;price_selection_changes&quot;: false,
+  &quot;deployment_status&quot;: &quot;deployment.succeeded&quot;,
+  &quot;production_epa_backfill&quot;: {
+    &quot;games&quot;: 1249,
+    &quot;by_season&quot;: {
+      &quot;2026&quot;: 711,
+      &quot;2025&quot;: 538
+    },
+    &quot;observations&quot;: {
+      &quot;2026&quot;: 92391,
+      &quot;2025&quot;: 70480
+    },
+    &quot;non_null_epa&quot;: {
+      &quot;2026&quot;: 91605,
+      &quot;2025&quot;: 0
+    },
+    &quot;sha256&quot;: &quot;5cddfdbfd86d06771756b8fba54aa9643613dcc2b39060dc08dd56347f1977f2&quot;,
+    &quot;held_2026_game_ids&quot;: []
+  },
+  &quot;postgame_research_report&quot;: {
+    &quot;evaluated_games&quot;: 39,
+    &quot;excluded_games&quot;: 1210,
+    &quot;calibrated&quot;: false
+  },
+  &quot;frontend_build&quot;: &quot;passed&quot;,
+  &quot;typecheck_after_route_generation&quot;: &quot;passed&quot;,
+  &quot;artifact&quot;: {
+    &quot;artifact_id&quot;: &quot;01a14a24-f244-70ab-81d0-cbc2f14d23f7&quot;,
+    &quot;sha256&quot;: &quot;e67bf8dc1fda10c14997b3e73d4a3ec1e11df4ca17a5be10ccbf5efeafe25c90&quot;,
+    &quot;status&quot;: &quot;challenger&quot;,
+    &quot;feature_policy&quot;: &quot;cfb-efficiency-context-v2&quot;,
+    &quot;feature_coverage&quot;: {
+      &quot;drive&quot;: 31294,
+      &quot;pace&quot;: 2498,
+      &quot;pass&quot;: 79435,
+      &quot;pass_epa&quot;: 44998,
+      &quot;pass_explosive&quot;: 79435,
+      &quot;pass_success&quot;: 79435,
+      &quot;postgame_performance&quot;: 29871,
+      &quot;rush&quot;: 82749,
+      &quot;rush_epa&quot;: 46392,
+      &quot;rush_explosive&quot;: 82749,
+      &quot;rush_success&quot;: 82749,
+      &quot;sacks&quot;: 79435
+    }
+  },
+  &quot;selected_fpi_weight&quot;: 1.0,
+  &quot;selected_efficiency_weight&quot;: 0.0,
+  &quot;pure_efficiency_preview_persisted_as_forecast&quot;: false,
+  &quot;release&quot;: {
+    &quot;release_id&quot;: 24,
+    &quot;version&quot;: &quot;1.10.1&quot;,
+    &quot;status&quot;: &quot;approved&quot;,
+    &quot;configuration_hash&quot;: &quot;d3b3015f8121f556c82a5931bde8d03748c64e8667d1695fa326fc6f4ff04ed4&quot;,
+    &quot;artifact_id&quot;: &quot;01a14a24-f244-70ab-81d0-cbc2f14d23f7&quot;,
+    &quot;normalizer_version&quot;: &quot;5&quot;,
+    &quot;retired_release_ids&quot;: [
+      23
+    ],
+    &quot;effective_at&quot;: &quot;2026-10-17T09:06:57-05:00&quot;
+  },
+  &quot;pure_fpi_simulation_reuse&quot;: &quot;verified against the original seeded simulation to 1e-8; avoids unused and duplicate draws&quot;,
+  &quot;slate_refresh&quot;: {
+    &quot;captured_at&quot;: &quot;2026-10-17T09:09:37-05:00&quot;,
+    &quot;games&quot;: 52,
+    &quot;published&quot;: 52,
+    &quot;shadow_states&quot;: {
+      &quot;ready&quot;: 46,
+      &quot;unavailable&quot;: 6
+    },
+    &quot;shadow_reasons&quot;: {
+      &quot;Missing original FPI benchmark evidence&quot;: 3,
+      &quot;incomplete_historical_play_evidence&quot;: 3
+    },
+    &quot;promoted_count&quot;: 0
+  },
+  &quot;final_production_snapshot_verified&quot;: true,
+  &quot;view_cache_refresh&quot;: {
+    &quot;completed_at&quot;: &quot;2026-10-17T09:13:57-05:00&quot;,
+    &quot;segments&quot;: [
+      &quot;dashboard&quot;,
+      &quot;live_scoreboard&quot;,
+      &quot;predictions_index&quot;,
+      &quot;predictions_by_game&quot;,
+      &quot;predictions_available_dates&quot;,
+      &quot;predictions_available_seasons&quot;
+    ]
+  }
+}</pre><p><a href="epa-study-manifest.json">Study manifest</a> · <a href="published-comparison-v3.json">Earlier comparison</a> · <a href="published-comparison-v4.json">EPA comparison</a> · <a href="implementation-validation.json">Deployment and test evidence</a> · <a href="postgame-v4.json">Postgame diagnostics</a> · <a href="published-comparison-v4-independent-preview.json">Independent-component comparison</a></p></html>

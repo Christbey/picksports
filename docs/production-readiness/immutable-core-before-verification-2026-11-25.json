@@ -1,0 +1,13 @@
+{
+  "scope": "IMM01\u201304 including approved CalculationRun companion; before proof only",
+  "failed": 60,
+  "passed": 20,
+  "assertions": 100,
+  "seconds": 2.97,
+  "fixture_sql_type_failures": 0,
+  "model_source_changed": false,
+  "production_calls": false,
+  "log_sha256": "0257f24ddca40907b7c864057e12381765a0133bc33d5c00a65c0a58b0d613f6",
+  "test_sha256": "543270e473d984a80fe4c70e49bd1caeef5b23c34324edb5e4c3a7853d65537e",
+  "findings_are_internal_model_integrity_not_endpoint_exploitation": true
+}

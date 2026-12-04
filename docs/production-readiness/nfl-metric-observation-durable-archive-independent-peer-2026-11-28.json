@@ -1,0 +1,20 @@
+{
+  "status": "ACCEPTED_INDEPENDENT_STREAM_READBACK",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/nfl-metric-observation-proof-20261128T024443Z-394283d0b9.tar.gz",
+  "sha256": "f64f34655b27e398dda9fb8549a8bf2a17d34db6e79cd5ca1874c6bd413cc97a",
+  "bytes": 16626142,
+  "members": 361,
+  "payloads": 360,
+  "safe_unique_regular_0600": true,
+  "all_payload_sizes_hashes_verified": true,
+  "all217_sealed_evidence_bindings_present": true,
+  "source_manifest_sha256": "9ddafbde3cea0cc7436da25fc8ca39860517f69f4ad677445d8dbfd6f16da980",
+  "adoption_sha256": "927005cc1a93221146a714bf50155932ee79b25f904f354250bad6ef94fbc508",
+  "index95_sha256": "6f4213cc65995e35857dc1936842f7d455a54721cdbf0eb87df34a3eb39f79fc",
+  "privacy_scope": "Allowlisted proof/source excerpts/preimages/maps/raw synthetic logs only; no environment bodies, dependency/runtime bundles, private Git/SSH material. Descriptive native-state has no credential keys.",
+  "limits": [
+    "No extraction, referenced-script or test/database execution.",
+    "Archive proves preservation of scoped evidence, not new runtime/scientific/production acceptance.",
+    "Writer before/after source barriers are recorded historical evidence, not independently timed by this reader."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "path": "app/Services/Api/V2/SportForecastQuery.php",
+      "source": "/private/tmp/cbb-forecast-score-completeness-20261128/final-overlay/source/app/Services/Api/V2/SportForecastQuery.php",
+      "preimage_sha256": "0ffef7ae9e7b146939aef66e11437c39a5456fdb2fddebc7d1729b4af358f498",
+      "post_sha256": "e9f1303f6264f9a9c384fbd54ee1c295c612db331b6a33fc13b68f75507407a2"
+    },
+    {
+      "path": "tests/Feature/Api/V2/CbbForecastScoreCompletenessTest.php",
+      "source": "/private/tmp/cbb-forecast-score-completeness-20261128/final-overlay/source/tests/Feature/Api/V2/CbbForecastScoreCompletenessTest.php",
+      "preimage_sha256": null,
+      "post_sha256": "abd297619564159d9ac1e2462da2bd6fb4d6dd8811239a1e0fcd2cc80a9c3707"
+    }
+  ],
+  "preimages": {
+    "/private/tmp/cbb-forecast-score-completeness-20261128/final-overlay/preimages/app/Services/Api/V2/SportForecastQuery.php": "0ffef7ae9e7b146939aef66e11437c39a5456fdb2fddebc7d1729b4af358f498"
+  },
+  "report": "/private/tmp/cbb-forecast-score-completeness-20261128/final-overlay/report.json",
+  "report_sha256": "abab0e26d7f8219f70af151c11f34a1e0132760548c865359ee08357e1d27b98",
+  "report_md_sha256": "07e2ca31ce7ffe837f428071edfdf161967967c52ed9b126b856019ba3df9c12",
+  "coverage_sha256": "5aa0544c98db347b92b2a441b095aee38cf4bb8cbe7a3bf0c1b28f4ade970124",
+  "evidence_manifest": "/private/tmp/cbb-forecast-score-completeness-20261128/final-overlay/evidence.json",
+  "evidence_manifest_sha256": "2293e4f47a7c499963741dc0b61d46f748cc4d850dede82a36331e5a4b9c62c8",
+  "scope": "Two-path source/test review packet only; not adopted."
+}

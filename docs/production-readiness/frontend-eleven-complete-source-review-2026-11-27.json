@@ -1,0 +1,45 @@
+{
+  "utc": "2026-11-27T16:41:43.134821+00:00",
+  "source_root": "/private/tmp/cfb-generic-native-8fl0nkd3/work",
+  "current_accepted_all_hashes_match": true,
+  "new_complete_files": 11,
+  "new_complete_lines": 1130,
+  "new_complete_bytes": 40901,
+  "coverage_sha256": "2a4af024b237b7dd3d5a5d4aee4dd755faa1f9fe0950bd539e13de6738f49a58",
+  "selection": "Explicit inventoried frontend-owned files; only status=reviewed exact-hash receipts count as previous completion, not broad inventories. These are additive to4 complete metrics files.",
+  "flows": [
+    "Appearance init/settings tabs own only dark CSS/media listener/localStorage and nonsensitive appearance cookie; no server account/business state. Enum validation on stored preference, window guards for SSR init; no browser capability smoke claim.",
+    "Dialog/sheet focus helper restores only connected opener when callback does not prevent; initials/theme injection are display-only. No provider/account actions.",
+    "NFL matchup board GETs stored slate pages via API and abort controllers, manages season/date/detail lifetime; no provider refresh despite text mention of pipeline. Server auth remains API authority.",
+    "NFL admin monitoring GET/reload route requires auth+admin; refresh reloads stored report props, not promotion/training. Worst brier delta min agrees with server baselineBrier-challengerBrier sign.",
+    "Detailed game page adapter forwards nullable/ref/getter inputs; actual CFB caller deliberately sets raw linkTeams:false and score computedrefs."
+  ],
+  "findings_pending_actual_controls": [
+    {
+      "id": "BOARD-QUERY-PENDING",
+      "source": "useNflMatchupBoardData.loadBoard retains old predictions during a different-date request until success/error; Results shows newly selectedDate heading with old rows and remains selectable while refreshing. Source-backed concern; needs deferred-request/actual-render control before repair."
+    },
+    {
+      "id": "DETAIL-PROP-FALSY",
+      "source": "useSportDetailedPageProps uses truthy presence checks: raw linkTeams:false becomes true (real CFB caller passesfalse; configured teamLink points to predictions). Raw numeric0 scores/starter metadata also drop, but current score callers pass computedrefs. Need actual composable/compiled consumer before-controls; no blanket claim all current score displays fail."
+    }
+  ],
+  "qualifications": [
+    "Storage capability exceptions and non-ASCII initials are not proven defects here; unchanged utilities got no blanket newtests.",
+    "No all-route/workflow/business/science acceptance; source contexts partially reread, not counted complete.",
+    "No runtime fixes, tests, native/browser/provider execution or resolution/shared changes in this source-review batch."
+  ],
+  "context_hashes": {
+    "resources/js/app.ts": "d0c52e5f7ab85c8e7c3e54ec7ce4cfe487a8cffc1552f277d8b84bfdf05c97ea",
+    "resources/js/components/AppearanceTabs.vue": "c40f1ba12488ddaa988a0acd4684a1cb7a76add213798cc34e4967d686ee1e77",
+    "resources/js/components/ui/dialog/DialogContent.vue": "fd54aed763a3d2ac1bf3e32a7018ef162f386eb959a90c7f576e3abe979a91a5",
+    "resources/js/components/ui/sheet/SheetContent.vue": "4ba65814611867d233e6db3a470dd9e998fefdd970aa29f53fbfe22ed25e08d7",
+    "resources/js/components/UserInfo.vue": "a95a4a1239d1e3648d12cf316fb990a6114ca02b18f2e4f82ed884e5efec7cb0",
+    "resources/js/components/AppLogo.vue": "76be464ffcfa7d2655f1ed1d477c1c531e37b18a512bebc6a7fae0109d5d4ddb",
+    "resources/js/composables/useSportGameLayout.ts": "5293c6e3e931a3472dbc252e1d8bd6889a2a8510f9f9c53efa51177dfd3d7eb2",
+    "resources/js/composables/useCfbDetailedGamePage.ts": "a26f2cfcd8b4f22463ef6854059ac25f50a1e960355a03781f2dad453c85463a",
+    "resources/js/pages/Admin/NflModelMonitoring.vue": "ffa6c2dd75635e5746ab7cffeff63ab733bab445efcd4b76c0432d00ef6c807d",
+    "routes/web/admin.php": "f4a87ca6333ba96e6104f94782fa6101c458690dcd2bb44d9340e0bd365331d6",
+    "app/Services/NFL/NflModelMonitoringService.php": "6305ce91b41ed6343920b9ac4188045b1274b1b3f66dc8b90383802c1a1e4579"
+  }
+}

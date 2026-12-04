@@ -1,0 +1,5 @@
+# NFL monitoring probability-statistic cohort
+
+The monitoring Brier calculation admits compatible full-game home-win probabilities and moneyline decisions with finite unit-domain values and a non-tie settled result. Tracking-only observations remain eligible; there is no new bet-only gate or game deduplication. Existing squared-error, mean and delta formulas remain unchanged. The legacy `calibration_games` key now has an explicit observation-count contract and the UI labels it accordingly.
+
+The actual public record/settle/cache/admin chain reproduced one genuine failure; additional reader guards reproduced four failures with three positives. Final eight controls and separate23 compatibility cases passed, as did the compiled label control and fresh673 frontend/global/static builds conserving672 prior identities and136 prior test/helper hashes. Original before/setup and prior qualification epochs are retained. No scientific approval, production incidence, full-application release, browser or SSR-server runtime is certified. Standalone build outputs remain proof only.

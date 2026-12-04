@@ -1,0 +1,22 @@
+{
+  "exit_code": 0,
+  "seconds": 0.56,
+  "source_hashes": {
+    "app/Support/BoundedTrainingSourceInventory.php": "d576c1105cf05ff94f9f2a1704826494c3afb3c37ba95c7b566d81fd5b0c0205",
+    "tests/Unit/BoundedTrainingSourceInventoryTest.php": "40c8e99f9218c7e907a5767093ff47bacc573636a27808489e9baae2b548def2"
+  },
+  "source_unchanged": true,
+  "scope": "Filesystem-only PHP unit tests; no Laravel app bootstrap, database, provider, or model execution",
+  "command": [
+    "bash",
+    "scripts/php85.sh",
+    "-d",
+    "memory_limit=128M",
+    "vendor/bin/pest",
+    "tests/Unit/BoundedTrainingSourceInventoryTest.php",
+    "--compact"
+  ],
+  "environment_allowlist": true,
+  "memory_limit": "128M",
+  "log_sha256": "e30c1f6092a38d4021e4c594a40997027f665c3194e75f6800674a83ee04a3cf"
+}

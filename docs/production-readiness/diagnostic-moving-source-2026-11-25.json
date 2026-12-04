@@ -1,0 +1,27 @@
+{
+  "recorded_at_utc": "2026-11-26T03:17:08.928597+00:00",
+  "classification": "diagnostic_only_not_frozen_candidate",
+  "reason": "Concurrent user-owned ML chat edited original source and added models/migration during run; current-model inventory met an earlier migrated schema.",
+  "outcome": {
+    "passed": 5466,
+    "failed": 2,
+    "skipped": 2,
+    "assertions": 41537,
+    "duration_seconds": 396.85,
+    "exit_code": 1
+  },
+  "failures": [
+    "TierBasedAlertEnforcementTest basic tier notification notsent; pending investigation",
+    "ModelRelationshipInventoryTest ModelTrainingUpload tablemissing after moving source/newmigration"
+  ],
+  "source_freeze_path": null,
+  "log_sha256": "b238aef39a593ca9108c7c29046c91446dd3270687b0cadfca3a5221d703d3c2",
+  "local_log": "/tmp/picksports-integrity-final-full-php.log",
+  "follow_up": {
+    "alert_failure": "Deterministic evening-clock reproduction confirmed random local-date/UTC-time fixture; all6 fixtures now coherent UTC future, wholefile10/35passes, delivery guard unchanged.",
+    "model_inventory_failure": "New remote-worker models appeared after the diagnostic run migrated; fresh stable-source verification still required.",
+    "additional_change": "Calculation attempt quiet/stale immutable guards fixed; before11regressionfailures, after52/218pass.",
+    "coordination": "User explicitly authorized messaging Plan Mac mini model workloads; test/storage slot released to that chat for Step3, then stable complete PHP/MySQL window requested."
+  },
+  "source_freeze_note": "The temporary initial diagnostic hash file was superseded by the later stable freeze; diagnostic outcomes are not candidate-bound certification. The stable freeze is retained separately in source-freeze-integrity-2026-11-25.json."
+}

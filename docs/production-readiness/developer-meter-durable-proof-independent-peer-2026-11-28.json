@@ -1,0 +1,18 @@
+{
+  "verdict": "accepted_scoped_streamed_archive_readback",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/developer-meter-private-proof-20261128-final.tar.gz",
+  "archive_sha256": "f2c415540307ad4b44caedc11b361f2c73c18e65d2968a67705826d4e12a7bd5",
+  "bytes": 2642126,
+  "members": 84,
+  "payloads": 83,
+  "all_manifest_hashes_sizes_verified": true,
+  "all_safe_unique_regular0600": true,
+  "credential_state_and_env_bodies_absent": true,
+  "adoption_sha256": "d21d1817498cfdfec4cfe646421d3c908d0e0635480aa15b6f2b5090186db183",
+  "original_failed_debug_epochs_retained": true,
+  "limits": [
+    "No extraction, referenced source execution or runtime tests",
+    "Current adoptedmeterproof and originalfailures separate from frozenFull10",
+    "Payloadsourcepaths are provenance only; no restore/deploy certificate"
+  ]
+}

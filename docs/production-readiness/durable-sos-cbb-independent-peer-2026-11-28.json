@@ -1,0 +1,44 @@
+{
+  "status": "ACCEPTED_SCOPED_DURABLE_ARCHIVES",
+  "reviewed_at": "2026-11-28T06:06:42.594932+00:00",
+  "results": [
+    {
+      "owner": "/private/tmp/ops-nfl-basic-sos-plan-9hq9qg47",
+      "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/nfl-basic-sos-private-proof-20261128-final.tar.gz",
+      "sha256": "de87060f595e406ccc90ba8aa650b1ea4a82986c97ccc9a4b7a6d2a04e12ae89",
+      "members": 49,
+      "payloads": 48,
+      "whitelist_source_rows_rehashed": 44,
+      "current_postimages": {
+        "app/Actions/NFL/CalculateTeamMetrics.php": "91c2b74330b49a33911795fbb2d8e8dbfe8254a18993847259976f8c614edd95",
+        "tests/Feature/NFL/BasicStrengthOfScheduleObservationTest.php": "61255f2b36b9a4fd02f136e6f6d4c98138712064cb858f8dc3d4f3389cc433d9"
+      },
+      "historical_prefix": 104,
+      "execution_index_count": 106,
+      "script_sha256": "3a6b3d3d75f32c41fe22217f0e06fe7cc2f5b1850f4ea39f495b867aeb1d9823",
+      "scope": "SOS SQLite9before4fail5positive51\u21929/63+36/185/Pint2; exact2adoption104. No native/Full12/whole-source transfer."
+    },
+    {
+      "owner": "/private/tmp/cbb-tournament-incomplete-result-repair-20261128",
+      "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/cbb-tournament-incomplete-result-private-proof-20261128-final.tar.gz",
+      "sha256": "e662a40e19039cf98cdf429cf779f8d7d0c03870ac0c50711ddb6f9d940b2b5e",
+      "members": 72,
+      "payloads": 71,
+      "whitelist_source_rows_rehashed": 67,
+      "current_postimages": {
+        "app/Actions/CBB/GenerateTournamentForecast.php": "daa0fecf2b758b091a0e0f2464003b1cd1fa0068fc6e52ba496c83bdd642dbb2",
+        "app/Actions/CBB/RecalculateTournamentOutlook.php": "7f3f44b9f2fc473e8f0aa2e16d9f06466352ec99f51fbf9086a2d3ca7c2cce88",
+        "tests/Feature/CBB/TournamentIncompleteResultBoundaryTest.php": "46a0dce42274a88815d533a91c2824a3cf9a2e0805406e5173afd2a09ab00831"
+      },
+      "historical_prefix": 105,
+      "execution_index_count": 106,
+      "script_sha256": "d52a086d7c3bbe93b204ec11f7cdffe8ec198455e2acdc915c13f8ca5d71ef1e",
+      "scope": "CBB SQLite16before6fail10positive151\u219216/172+70/541/Pint3; exact3adoption105. Prior2025history only; no native/Full12/whole-source transfer."
+    }
+  ],
+  "unique_regular_0600_members": true,
+  "all_manifest_payloads_stream_rehashed": true,
+  "no_extraction": true,
+  "current_index_sha256_unchanged": "1ea2b2355c193251bc0920e4e5bed3b261055cae9324a4d6872e0f47e23011c2",
+  "limitations": "Scoped historical source/evidence preservation only; no runtime execution, native qualification, Full12 transfer or release certificate. Current source checks are listed postimages, not a whole-tree barrier."
+}

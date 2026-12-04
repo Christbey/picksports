@@ -1,0 +1,67 @@
+{
+  "at_utc": "2026-11-27T08:40:55.246344+00:00",
+  "status": "focused_backend_candidate_acceptance_only",
+  "actual_remote_main": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+  "reviewed_baseline": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+  "private_capture_commit": "aca4a59d7d7819a9005a3d1205dafcaba527adf7",
+  "unresolved_raw_merge_tree": "507daccc5759a47a00fb8f751e25c287ba69169f",
+  "resolution_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "focused_final": {
+    "tests": 227,
+    "assertions": 709,
+    "pest_seconds": 6.0,
+    "memory": "128M",
+    "warnings": 0,
+    "source_manifest_sha256": "41f96115059b939d5cc8376192e5c166c8e3efbd421abe0ec10df8b84f4e3416",
+    "source_changed_during_run": []
+  },
+  "attempts": {
+    "1": "fatal CBB override signature incompatibility; no acceptance",
+    "2": "223pass4fail689assert; missing WCBB retired service and fixture admission failures",
+    "3": "227pass709assert; source stable"
+  },
+  "no_shared_source_adoption": true,
+  "whole_candidate_acceptance": false,
+  "vendor": "171locked packages, private COW15859files;offline no-scripts/plugins dump;only2declared autoload files changed;8reflected classes/145includes allprivate",
+  "historical_output_policy": "8 primary historical artifacts,16immutable complete variants with SHA/ref provenance; no rerun",
+  "remaining_gates": [
+    "cross-owner application/architecture/unit smoke",
+    "full source frozen candidate suite",
+    "native/fleet/session/concurrency acceptance only scoped receipts",
+    "explicit41deleted path disposition",
+    "clean integration commit/release and production recovery/transport/runtime deployment prerequisites"
+  ],
+  "source_path_count": 131,
+  "private_final_receipt_sha256": "c3d435fc4d9504aef4740a1d7139440ba2364c2176e26b7cbebd16bb632fcc5c",
+  "private_final_receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/backend-candidate-final-receipt.json",
+  "default_discovery": {
+    "test_declarations": 9296,
+    "seconds": 2.07,
+    "memory": "512M",
+    "test_bodies_executed": false,
+    "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/backend-default-discovery-attempt1.json"
+  },
+  "original_shared_deletions": 41,
+  "private_deletion_disposition": "separate root private-runtime-deletion-disposition.json; shared deletions not applied",
+  "architecture_unit_final": {
+    "tests": 813,
+    "assertions": 5030,
+    "seconds": 9.84,
+    "memory": "512M",
+    "warnings": 0,
+    "source_unchanged": true,
+    "receipt": "backend-architecture-unit-attempt4-512M.json"
+  },
+  "combined128M": "unaccepted capacity scope; original both failures preserved",
+  "queue_contract128M": {
+    "tests": 26,
+    "assertions": 144,
+    "seconds": 0.59
+  },
+  "config_literal_AST": {
+    "files": 68,
+    "literal_duplicates": 0,
+    "dynamic_or_spread_ignored_reported": 6,
+    "config_executed": false
+  }
+}

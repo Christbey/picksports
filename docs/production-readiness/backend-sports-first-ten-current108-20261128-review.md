@@ -1,0 +1,12 @@
+Ten complete current Sports service source reads. Existing exact complete_file_source_review status=reviewed receipts scanned and excluded before publication. No test/native/provider/fit execution, runtime/index/finding edits or transitive consumer/production-science certification.
+
+- app/Services/Sports/Elo/EloAdmissionMode.php: Whole durable gate/schema existence/current write-side join and enabled-vsdisabled/refusal read; process flag false cannot undo existing durable admission; untouchedschema unmanaged is not managedhistoryapproval.
+- app/Services/Sports/Elo/EloEligibilityPolicy.php: Whole explicit included/excluded seasoncodes/unknownclassification/finalstatuses/current protocol/resource/isolationclock specification read. Bounds declared; no model/math/default changes or broader provider coverage.
+- app/Services/Sports/Elo/EloFixedScale.php: Whole exact stored decimal grammar/exponents/scales/zeros/factor0..1 read. Finite PHPfloat admission, no lossy rounding or epsilon; source-only does not repeat nativeSQLprecision tests.
+- app/Services/Sports/Elo/EloSqlClockToken.php: Whole process-local weak connection/write/readPDO witness, targetdigest and serialize/json refusal read. Readchecking flag explicit; token cannot become durable approvalreceipt.
+- app/Services/Sports/Elo/EloWriteTargetIdentity.php: Whole authoritative MySQLUUID+database+environment / SQLitecanonicalfile or process/PDO-nonce memory identity read. Credentials/aliases excluded; in-memory identity explicitly nonportable.
+- app/Services/Sports/Elo/EloWriterCapabilities.php: Whole hardcoded false capability contract read; no production adapter coordinated in this slice, config cannot override capability.
+- app/Services/Sports/Elo/MlbEloSelectedHistories.php: Whole exactshape/sport/positiveIDs/duplicates/member128/pitcher64 bounded selectedhistory normalizer read. Numeric equality alone is not retained effect/baseline admission.
+- app/Services/Sports/Exceptions/SportEventIdentityConflict.php: Whole dedicated RuntimeException subtype read; no policy/mutation implemented by carrier.
+- app/Services/Sports/PipelineCommandRunner.php: Whole synchronous Artisan call adapter preserves underlyingexitcode; no fake-success/retry/provider orchestration authored here.
+- app/Services/Sports/SeasonStage/SeasonStageContext.php: Whole readonly typed stage/window/game/team IDs and serialization/isPostseason/isChampionship read; contextcarrier does not independently verify provider/currentstatus.

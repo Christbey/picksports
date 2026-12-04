@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "game_id": 500,
+      "exit_code": 0,
+      "output": "Canonical CFB generation complete: 1 succeeded, 0 failed.",
+      "error": "",
+      "prediction_id": "01m5538d0m33z2rxz4ss4yk3e0",
+      "published_at": "2026-10-17T09:11:37-05:00",
+      "release": "1.10.1",
+      "shadow_state": "ready",
+      "shadow_reason": null,
+      "promoted": false,
+      "fpi_weight": 1
+    },
+    {
+      "game_id": 502,
+      "exit_code": 0,
+      "output": "Canonical CFB generation complete: 1 succeeded, 0 failed.",
+      "error": "",
+      "prediction_id": "01m5538gc1h25hc7xtbaq623dj",
+      "published_at": "2026-10-17T09:11:41-05:00",
+      "release": "1.10.1",
+      "shadow_state": "ready",
+      "shadow_reason": null,
+      "promoted": false,
+      "fpi_weight": 1
+    },
+    {
+      "game_id": 503,
+      "exit_code": 0,
+      "output": "Canonical CFB generation complete: 1 succeeded, 0 failed.",
+      "error": "",
+      "prediction_id": "01m5538jy4asvexdt8qp67e6zn",
+      "published_at": "2026-10-17T09:11:43-05:00",
+      "release": "1.10.1",
+      "shadow_state": "unavailable",
+      "shadow_reason": "Missing original FPI benchmark evidence",
+      "promoted": null,
+      "fpi_weight": null
+    },
+    {
+      "game_id": 504,
+      "exit_code": 0,
+      "output": "Canonical CFB generation complete: 1 succeeded, 0 failed.",
+      "error": "",
+      "prediction_id": "01m5538mqvmfbhxepynjpetpyp",
+      "published_at": "2026-10-17T09:11:45-05:00",
+      "release": "1.10.1",
+      "shadow_state": "unavailable",
+      "shadow_reason": "incomplete_historical_play_evidence",
+      "promoted": false,
+      "fpi_weight": null
+    },
+    {
+      "game_id": 505,
+      "exit_code": 0,
+      "output": "Canonical CFB generation complete: 1 succeeded, 0 failed.",
+      "error": "",
+      "prediction_id": "01m5538pmnwwd4tgnzgywndek7",
+      "published_at": "2026-10-17T09:11:47-05:00",
+      "release": "1.10.1",
+      "shadow_state": "unavailable",
+      "shadow_reason": "incomplete_historical_play_evidence",
+      "promoted": false,
+      "fpi_weight": null
+    }
+  ]
+}

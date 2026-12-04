@@ -1,0 +1,41 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_NO_RUNTIME_EXECUTION",
+  "created_at_utc": "2026-11-28T06:23:10.759560+00:00",
+  "files": 19,
+  "lines": 1321,
+  "bytes": 52076,
+  "coverage_csv_sha256": "6117305bd122681750b95d09eeedd84069f0630f230ac6e3b964117162ae0a34",
+  "selection_inventory_sha256": "e7c5680b72c4dad3cd46a53c2c1df72a4f752b526022b9bec9ad159815f47615",
+  "previous_status_counts": {
+    "reviewed_targeted": 5,
+    "inventoried_only": 5,
+    "requires_recheck_hash_mismatch": 9
+  },
+  "deduplication": "Selected only NBA/WCBB/WNBA services without current complete-file receipt in T0605. Existing complete services excluded; targeted/stale/inventory statuses explicitly retained. No first-ever unique-review claim for re-read stale bytes; no delegated file/test whole-review credit.",
+  "current_hash_recheck": "All19 current108 file hashes rechecked at sealing against exact complete owned copies; dependencies changed but these source bytes did not.",
+  "source_questions": [
+    {
+      "id": "NBA-INJURY-RECEIPT-ACK-SOURCE-QUESTION",
+      "status": "UNPROVEN_NO_RUNTIME_CONTROL",
+      "path": "app/Services/NBA/Injuries/InjurySnapshotRecorder.php",
+      "reachability": "Opt-in canary SyncPlayerInjuries calls recorder inside current team/state TX then updates latest_observation_id; recorder uses firstOrCreate/createMany/create without explicit exists/true acknowledgement.",
+      "next_control": "Only if Root prioritizes: actual default-connection injury ingest with fake transport and reached model create/saving-cancellation controls; verify rollback/current projection/history receipt before proposing narrow fix. Feature flags remain OFF/default; do not activate providers."
+    },
+    {
+      "id": "NBA-INJURY-CANARY-ABSOLUTE-EXPIRY-SOURCE-QUESTION",
+      "status": "UNPROVEN_CONFIG_ONLY",
+      "path": "app/Services/NBA/Injuries/InjuryCanaryScope.php",
+      "reachability": "Explicit configuration canary expiry suffix regex plus Carbon parse; existing supported writer/config value convention still needs strict absolute-clock negative control.",
+      "next_control": "Local helper/config-only malformed or relative timezone-suffixed vs genuine offset/expired positives before any parser change; no network/activation."
+    },
+    {
+      "id": "BASKETBALL-EPA-PARTIAL-PERIOD-SOURCE-QUESTION",
+      "status": "UNPROVEN_NO_SCIENTIFIC_DEFECT_CLAIM",
+      "path": "app/Services/NBA/TrueEpaCalculator.php",
+      "reachability": "derivePeriodContext infers halfMode when maxPeriod<=2 or maxMinutes>12; shared NBA/WNBA CLI query has no final-status predicate. Need owning partial-game sport contract before treating initial NBA quarters as a bug.",
+      "next_control": "Trace supported ingestion/command expectations and existing unit cases, then bounded nonpersisting baseline-state-key/regulation/halves/OT controls if approved; preserve formulas and scientific policy."
+    }
+  ],
+  "runtime": "No PHP/Node/native/provider/model/calibration/bodies executed, no application/index mutation or source fixes. Targeted consumer/reference searches are not full delegated-file review.",
+  "scope": "No exhaustive namespace/route/test or scientific approval certificate. Existing tests named only as source references; no new test pass claimed."
+}

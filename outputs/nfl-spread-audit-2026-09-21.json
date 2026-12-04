@@ -1,0 +1,238 @@
+{
+  "audited_at": "2026-09-21T20:33:10.000000Z",
+  "production_mutations": false,
+  "version": "nfl-spread-walk-forward-v1",
+  "accepted_games": 31,
+  "excluded": [],
+  "coverage": {
+    "market": {
+      "available": 31,
+      "missing": 0
+    },
+    "recorded_model": {
+      "available": 31,
+      "missing": 0
+    },
+    "elo_market": {
+      "available": 31,
+      "missing": 0
+    },
+    "validated_epa_market": {
+      "available": 0,
+      "missing": 31
+    }
+  },
+  "reports": {
+    "market": {
+      "all": {
+        "games": 31,
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0,
+        "no_pick": 31,
+        "probability_games": 0,
+        "mae": 11.451612903225806,
+        "win_rate": null,
+        "brier": null
+      },
+      "season_2026": {
+        "games": 31,
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0,
+        "no_pick": 31,
+        "probability_games": 0,
+        "mae": 11.451612903225806,
+        "win_rate": null,
+        "brier": null
+      },
+      "version_nfl-historical-elo-v2": {
+        "games": 15,
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0,
+        "no_pick": 15,
+        "probability_games": 0,
+        "mae": 11.033333333333333,
+        "win_rate": null,
+        "brier": null
+      },
+      "weeks_1_4": {
+        "games": 31,
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0,
+        "no_pick": 31,
+        "probability_games": 0,
+        "mae": 11.451612903225806,
+        "win_rate": null,
+        "brier": null
+      },
+      "common_market_model_elo": {
+        "games": 31,
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0,
+        "no_pick": 31,
+        "probability_games": 0,
+        "mae": 11.451612903225806,
+        "win_rate": null,
+        "brier": null
+      },
+      "version_nfl-historical-elo-v2-career-regular-v2": {
+        "games": 16,
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0,
+        "no_pick": 16,
+        "probability_games": 0,
+        "mae": 11.84375,
+        "win_rate": null,
+        "brier": null
+      }
+    },
+    "recorded_model": {
+      "all": {
+        "games": 31,
+        "wins": 11,
+        "losses": 18,
+        "pushes": 1,
+        "no_pick": 1,
+        "probability_games": 0,
+        "mae": 12.264516129032259,
+        "win_rate": 0.3793103448275862,
+        "brier": null
+      },
+      "season_2026": {
+        "games": 31,
+        "wins": 11,
+        "losses": 18,
+        "pushes": 1,
+        "no_pick": 1,
+        "probability_games": 0,
+        "mae": 12.264516129032259,
+        "win_rate": 0.3793103448275862,
+        "brier": null
+      },
+      "version_nfl-historical-elo-v2": {
+        "games": 15,
+        "wins": 6,
+        "losses": 8,
+        "pushes": 1,
+        "no_pick": 0,
+        "probability_games": 0,
+        "mae": 11.48,
+        "win_rate": 0.42857142857142855,
+        "brier": null
+      },
+      "weeks_1_4": {
+        "games": 31,
+        "wins": 11,
+        "losses": 18,
+        "pushes": 1,
+        "no_pick": 1,
+        "probability_games": 0,
+        "mae": 12.264516129032259,
+        "win_rate": 0.3793103448275862,
+        "brier": null
+      },
+      "common_market_model_elo": {
+        "games": 31,
+        "wins": 11,
+        "losses": 18,
+        "pushes": 1,
+        "no_pick": 1,
+        "probability_games": 0,
+        "mae": 12.264516129032259,
+        "win_rate": 0.3793103448275862,
+        "brier": null
+      },
+      "version_nfl-historical-elo-v2-career-regular-v2": {
+        "games": 16,
+        "wins": 5,
+        "losses": 10,
+        "pushes": 0,
+        "no_pick": 1,
+        "probability_games": 0,
+        "mae": 12.999999999999998,
+        "win_rate": 0.3333333333333333,
+        "brier": null
+      }
+    },
+    "elo_market": {
+      "all": {
+        "games": 31,
+        "wins": 10,
+        "losses": 20,
+        "pushes": 1,
+        "no_pick": 0,
+        "probability_games": 0,
+        "mae": 12.028225806451612,
+        "win_rate": 0.3333333333333333,
+        "brier": null
+      },
+      "season_2026": {
+        "games": 31,
+        "wins": 10,
+        "losses": 20,
+        "pushes": 1,
+        "no_pick": 0,
+        "probability_games": 0,
+        "mae": 12.028225806451612,
+        "win_rate": 0.3333333333333333,
+        "brier": null
+      },
+      "version_nfl-historical-elo-v2": {
+        "games": 15,
+        "wins": 6,
+        "losses": 8,
+        "pushes": 1,
+        "no_pick": 0,
+        "probability_games": 0,
+        "mae": 11.156,
+        "win_rate": 0.42857142857142855,
+        "brier": null
+      },
+      "weeks_1_4": {
+        "games": 31,
+        "wins": 10,
+        "losses": 20,
+        "pushes": 1,
+        "no_pick": 0,
+        "probability_games": 0,
+        "mae": 12.028225806451612,
+        "win_rate": 0.3333333333333333,
+        "brier": null
+      },
+      "common_market_model_elo": {
+        "games": 31,
+        "wins": 10,
+        "losses": 20,
+        "pushes": 1,
+        "no_pick": 0,
+        "probability_games": 0,
+        "mae": 12.028225806451612,
+        "win_rate": 0.3333333333333333,
+        "brier": null
+      },
+      "version_nfl-historical-elo-v2-career-regular-v2": {
+        "games": 16,
+        "wins": 4,
+        "losses": 12,
+        "pushes": 0,
+        "no_pick": 0,
+        "probability_games": 0,
+        "mae": 12.8459375,
+        "win_rate": 0.25,
+        "brier": null
+      }
+    },
+    "validated_epa_market": []
+  },
+  "promotion_allowed": false,
+  "note": "Exploratory chronological evaluation; no automatic weight tuning or promotion. Compare variants on common game IDs.",
+  "games_seen": 1390,
+  "dataset_exclusions": {
+    "missing_canonical_start_or_result": 1359
+  }
+}

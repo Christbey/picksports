@@ -1,0 +1,11 @@
+{
+  "status": "qualified_existing_completed_read_attribution_only",
+  "rows": 34,
+  "original_completed_reports": 5,
+  "new_source_reads": 0,
+  "csv_sha256": "cddc7eade37421822b2b96243481e73b7654c866ac3e246c53143175b018a26a",
+  "limits": [
+    "Exact primary rows only; no targeted dependencies, authoring, tests, broad depth aliases, unique-first-read or semantic completion credit.",
+    "Original CSVs/reports preserved; no application/index/findings mutation."
+  ]
+}

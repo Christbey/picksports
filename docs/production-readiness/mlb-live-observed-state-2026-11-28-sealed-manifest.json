@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "path": "app/Actions/MLB/UpdateLivePrediction.php",
+      "source": "/private/tmp/mlb-live-observation-repair-20261128/final-overlay/source/app/Actions/MLB/UpdateLivePrediction.php",
+      "pre_sha256": "de7c1506ec922ff7450e63e18e0ad3b91a723d0ff98dfae0c3fa7fe74cf33d81",
+      "post_sha256": "5f55a40669569c465fd87f269bd7348a89fcbd0010b2dec4d8cf1b1359724785"
+    },
+    {
+      "path": "tests/Feature/MLB/MlbLiveObservedScoreboardBoundaryTest.php",
+      "source": "/private/tmp/mlb-live-observation-repair-20261128/final-overlay/source/tests/Feature/MLB/MlbLiveObservedScoreboardBoundaryTest.php",
+      "pre_sha256": null,
+      "post_sha256": "cea34f46a850f44d53ba0d4296440a2873d63994526603f1cb251eefb17106bb"
+    }
+  ],
+  "preimages": {
+    "/private/tmp/mlb-live-observation-repair-20261128/preimages/app/Actions/MLB/UpdateLivePrediction.php": "de7c1506ec922ff7450e63e18e0ad3b91a723d0ff98dfae0c3fa7fe74cf33d81"
+  },
+  "report": "/private/tmp/mlb-live-observation-repair-20261128/final-overlay/report.json",
+  "report_sha256": "b44131825c01ab350ea1cddcfbc86560412eba4ecc87a90c0a1c26e9b2ce7e17",
+  "evidence": "/private/tmp/mlb-live-observation-repair-20261128/final-overlay/evidence.json",
+  "evidence_sha256": "745f9c1fe767510369a810191e6b63af507118e04fa3c13089c3096cdba0ffab",
+  "review_diff": "/private/tmp/mlb-live-observation-repair-20261128/final-overlay/review.diff",
+  "review_diff_sha256": "42d972bbb2eac77486147a3aac0937c8ba1e92eca8805495fadfb04d1bc2faa5",
+  "scope": "MLB2portableonly,nativecarrierblockedpendingproof"
+}

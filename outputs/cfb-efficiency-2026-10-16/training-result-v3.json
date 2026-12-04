@@ -1,0 +1,10 @@
+{
+  "artifact": "/Users/bey/Herd/github/picksports/outputs/cfb-efficiency-2026-10-16/model-v3.json",
+  "sha256": "a1d310ffba61fed2d542c2fe77ed85ff3b0ffc8cc35196138578899f8722e3f0",
+  "test_games": 319,
+  "evaluation_artifact": "/Users/bey/Herd/github/picksports/outputs/cfb-efficiency-2026-10-16/model-v3.json.evaluation.json",
+  "excluded": {
+    "Opponent has no connected observed history": 337
+  },
+  "status": "challenger"
+}

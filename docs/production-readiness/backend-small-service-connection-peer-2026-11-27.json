@@ -1,0 +1,230 @@
+{
+  "scope": "Read-only source review during independent frozen full PHP run; no concurrent tests or application edits",
+  "fresh_full_source_files": 20,
+  "independent_peer_files": 9,
+  "coverage": [
+    {
+      "path": "app/Services/Predictions/CanonicalPredictionReadRepository.php",
+      "sha256": "68a20e5357a22d638875716dd69c88093d4e24e5d7076e4ccefffa1eac2c3643",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/Predictions/Football/FootballInputSnapshotBuilder.php",
+      "sha256": "99a489b02bcd4e944bbf76371d262c690dc14bb1311d564be8c7915a36b2c95f",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/CFB/CfbTeamEvidenceService.php",
+      "sha256": "7a8a3ca68b783d0a96d9a11759a337c1abe1666e5aa62f2c5f445744dcba4c3b",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/BettingRecommendations/NflPropRoleHistory.php",
+      "sha256": "3b5cbbb287111468b38231bff7a2c1eb98c315d2bc03cd126e07c0c27b5a540d",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/CFB/Data/CfbPipelineStage.php",
+      "sha256": "8331ffb47a00e94ee59b571fba879c0a9303f62f3d8388643383e5999e979a19",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/CFB/Live/LiveScoreProjector.php",
+      "sha256": "aeeca0c651a2ebcd646e34844a2578e91e71dc865a8760edd80277a79b6db3d3",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/NFL/NflQuarterbackStatsSummary.php",
+      "sha256": "d4c8a4186389c3699da024d8b7b7792ac0d4f68beaaaaf7932e2a88dea3a9118",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbPredictionInputQuality.php",
+      "sha256": "c0cea9d6142eeac4af5ca0125e0b5f96dc1fbf33350c2166ab11d1e02a54bbd9",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/Predictions/Review/ReviewFingerprint.php",
+      "sha256": "ab41e903379adc473442e53b77c571b3ba2c83f767114bbc578320997ecfbfc2",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/NFL/Research/RecommendationEligibility.php",
+      "sha256": "202754a99ca890e853473f19bf1294fe8d4806a1de0c2a4f0a100aa4044cbea7",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/NFL/NflSpreadProbability.php",
+      "sha256": "7d8c5afbe06d8c245620aab253b0dc4af3a66a68fb069564d298f31632656f9c",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/Predictions/PredictionAccessInspector.php",
+      "sha256": "fef0f9b28edb0a86293b1940ca818bb1293aa31ec63a9c1a0a2e8358690c8a4c",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/Predictions/PredictionReviewDecisionPolicy.php",
+      "sha256": "dd94a7722762d1b08736ca78ae396e081c38dd6c3c93d1f6ad315c5c3e49ff13",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/NFL/NflPostseasonGames.php",
+      "sha256": "005949286a9bae0536d604d74a20b45b4de4fd68791981552f466cc26dd6aab0",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/Settings/OddsApiPlayerMappingIndexDataService.php",
+      "sha256": "df919a078ed92476a9d5e55d80a29ba922b3c732e777f4dd7e1b14b57a4d5c55",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/TournamentForecast/CbbTournamentForecastTuningStore.php",
+      "sha256": "b6d02668e0ae2e9ae5e2ef5d91957c705dbb5d8e0c8c02a3357e4c5687919fd2",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/NFL/NflPropMissingActualAudit.php",
+      "sha256": "1df99a9f2dcd7f2cab2602204fc321adb0d227a75c6ea7d5734e23639ffb0c98",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/NFL/Matchups/NflMatchupWorkloads.php",
+      "sha256": "30b9a57639a2efe57abc79c2cc3cbcb656eeba013acf319e7bee96d4b6a6b812",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/NFL/Matchups/NflMatchupTravelContext.php",
+      "sha256": "6be2427a1e9ef3dffafa0d557c6cba8c6ec43bcdd9ed8acda433e7146729a3ba",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/NFL/Matchups/NflMatchupAltitudeContext.php",
+      "sha256": "6cfd2dbd7fe359a98444651ca5933144f86b01106f9966c9dfe9bf148b23e56b",
+      "review_status": "full_read",
+      "purpose": "fresh small service source and targeted caller/connection trace",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/AI/AiProviderRateLimitCircuitBreaker.php",
+      "sha256": "d7b608aa5fed685e7bd79f5c1040187e501f7d4efdd6da7a8e5431a3018ee7e9",
+      "review_status": "full_read",
+      "purpose": "independent peer of root small-service/cooldown review",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "tests/Feature/Sports/AiProviderRateLimitCircuitBreakerTest.php",
+      "sha256": "91d9ef59ba8f8221f398a2ca582cb09f62b6654498df4f432e467d77ee93b49e",
+      "review_status": "full_read",
+      "purpose": "independent peer of root small-service/cooldown review",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/ML/MlStoredObject.php",
+      "sha256": "20087ace81f1e857a9183f988d0d9435fbebfec056ea849eaf226a92d9a1f3aa",
+      "review_status": "full_read",
+      "purpose": "independent peer of root small-service/cooldown review",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/Research/ResearchCapabilityRegistry.php",
+      "sha256": "4724fc952f6ed225180a5703200fa03899154efff01b62bf074afeafdd0c36d9",
+      "review_status": "full_read",
+      "purpose": "independent peer of root small-service/cooldown review",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/Api/V2/PreparedInjuryImpacts.php",
+      "sha256": "6f75877d38f7d63a921bdf8f74f1318c8d99834d3e2eb93ebc55981d85b69239",
+      "review_status": "full_read",
+      "purpose": "independent peer of root small-service/cooldown review",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/Api/V2/SportApiAccess.php",
+      "sha256": "38e07fb5aeb667fca936ccb513632448391f18ab0c0b7b9064f952e1dc169cc3",
+      "review_status": "full_read",
+      "purpose": "independent peer of root small-service/cooldown review",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/Api/V2/SportContext.php",
+      "sha256": "2eb0dc052b96ccf21f1d8e15883151795a9b65f24301b109194d46abe6f6796d",
+      "review_status": "full_read",
+      "purpose": "independent peer of root small-service/cooldown review",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Services/Api/V2/SportContextResolver.php",
+      "sha256": "5d1051fd87ba3fef9aea6876e21fe408ae8a59cb88c1de757689496bbe7735ea",
+      "review_status": "full_read",
+      "purpose": "independent peer of root small-service/cooldown review",
+      "disposition": "source review only; no new runtime acceptance"
+    },
+    {
+      "path": "app/Http/Middleware/EnsureV2SportApiAccess.php",
+      "sha256": "42b9d8bc058413460cec39e8b9ed021b603d9a63b218fe904ec456024c62cc4d",
+      "review_status": "full_read",
+      "purpose": "independent peer of root small-service/cooldown review",
+      "disposition": "source review only; no new runtime acceptance"
+    }
+  ],
+  "ai_cooldown": {
+    "verdict": "No additional established defect in scoped repair",
+    "owner_before": "ai-cooldown-before-2026-11-27-verification.json",
+    "owner_final": "ai-cooldown-final-2026-11-27-verification.json",
+    "owner_recorded_tests": 3,
+    "owner_recorded_assertions": 14,
+    "peer_ran_tests": false,
+    "exact_runtime_and_test_hash_match_owner_receipt": true
+  },
+  "private_draft": {
+    "path": "/private/tmp/ReadConsumerConnectionBoundaryTest.php",
+    "sha256": "4327e263a069fa6675256f4afbc826e8e6c9cbcf33bdc553e8e4968ee515d926",
+    "executed": false
+  },
+  "unverified_source_concerns": [
+    "Canonical event read repository starts default query despite selected event; only test caller found",
+    "Active NFL matchup workload consumer starts default table query despite source Game collection; current route builds default history",
+    "CFB team evidence starts static Game query despite target Game; current managed builder refuses mixed source connection"
+  ],
+  "changes": "Documentation only; no application/test code copied or executed"
+}

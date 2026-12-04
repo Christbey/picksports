@@ -1,0 +1,16 @@
+{"schema":1,"event":"start"}
+{"event":"passed","id":"P\\Tests\\Feature\\NFL\\SnapshotTeamMetricsCommandTest::__pest_evaluable_it_can_backfill_nfl_team_metric_snapshots_from_game_records_across_dates"}
+{"event":"finished","id":"P\\Tests\\Feature\\NFL\\SnapshotTeamMetricsCommandTest::__pest_evaluable_it_can_backfill_nfl_team_metric_snapshots_from_game_records_across_dates"}
+{"event":"passed","id":"P\\Tests\\Feature\\NFL\\TeamFuturesProjectionServiceTest::__pest_evaluable_it_prefers_historical_team_metric_snapshots_for_as_of_team_futures_projections"}
+{"event":"finished","id":"P\\Tests\\Feature\\NFL\\TeamFuturesProjectionServiceTest::__pest_evaluable_it_prefers_historical_team_metric_snapshots_for_as_of_team_futures_projections"}
+{"event":"passed","id":"P\\Tests\\Feature\\NFL\\TeamFuturesProjectionServiceTest::__pest_evaluable_it_can_require_historical_team_metric_snapshots_for_as_of_projections"}
+{"event":"finished","id":"P\\Tests\\Feature\\NFL\\TeamFuturesProjectionServiceTest::__pest_evaluable_it_can_require_historical_team_metric_snapshots_for_as_of_projections"}
+{"event":"passed","id":"P\\Tests\\Feature\\NFL\\TeamFuturesProjectionServiceTest::__pest_evaluable_it_produces_different_preseason_win_projections_for_teams_with_different_historical_strengths"}
+{"event":"finished","id":"P\\Tests\\Feature\\NFL\\TeamFuturesProjectionServiceTest::__pest_evaluable_it_produces_different_preseason_win_projections_for_teams_with_different_historical_strengths"}
+{"event":"passed","id":"P\\Tests\\Feature\\NFL\\ReportTeamFuturesBetsCommandTest::__pest_evaluable_it_writes_an_nfl_team_futures_bets_report_with_ranked_edges"}
+{"event":"finished","id":"P\\Tests\\Feature\\NFL\\ReportTeamFuturesBetsCommandTest::__pest_evaluable_it_writes_an_nfl_team_futures_bets_report_with_ranked_edges"}
+{"event":"passed","id":"P\\Tests\\Feature\\NFL\\ReportTeamFuturesBacktestCommandTest::__pest_evaluable_it_writes_an_nfl_team_futures_backtest_report"}
+{"event":"finished","id":"P\\Tests\\Feature\\NFL\\ReportTeamFuturesBacktestCommandTest::__pest_evaluable_it_writes_an_nfl_team_futures_backtest_report"}
+{"event":"passed","id":"P\\Tests\\Feature\\NFL\\ReportTeamFuturesBacktestCommandTest::__pest_evaluable_it_can_require_historical_team_metric_snapshots_in_the_backtest_command"}
+{"event":"finished","id":"P\\Tests\\Feature\\NFL\\ReportTeamFuturesBacktestCommandTest::__pest_evaluable_it_can_require_historical_team_metric_snapshots_in_the_backtest_command"}
+{"event":"end"}

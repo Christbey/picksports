@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "reviewed_head": "5dcaaac2b5b6db8877ab41095df67d662dfb18c5",
+  "files": 5381,
+  "sha256": "3603fb52a19d940ac714d51ac101ddbe90225b7eb9c5c2a1fb7712f85ea94044",
+  "migrations": 389,
+  "php": "8.5.13",
+  "framework": "12.71.0",
+  "asset_manifest": true
+}

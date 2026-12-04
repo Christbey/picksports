@@ -5,8 +5,11 @@ namespace App\Services\MLB;
 use App\Models\MarketQuote;
 use App\Models\MLB\Game;
 use App\Models\PredictionFeatureSnapshot;
+use App\Services\Api\V2\CanonicalSportPredictionQuery;
+use App\Services\Predictions\PredictionDeliverySource;
 use App\Support\MLB\MlbGameStart;
 use App\Support\MLB\MlbLineScores;
+use App\Support\MLB\MlbQuoteTime;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
@@ -33,8 +36,8 @@ class MlbPeriodFeatureBuilder
             ->whereNotNull('home_linescores')
             ->whereNotNull('away_linescores')
             ->orderBy('season')
-            ->orderBy('game_date')
-            ->orderBy('game_time')
+            ->tap(fn ($query) => MlbGameStart::known($query))
+            ->orderBy('start_epoch')
             ->orderBy('id')
             ->get();
 
@@ -47,6 +50,9 @@ class MlbPeriodFeatureBuilder
     public function liveFeatures(Game $game, ?PredictionFeatureSnapshot $snapshot = null): array
     {
         $gameStart = MlbGameStart::for($game);
+        if ($gameStart === null) {
+            return [];
+        }
         $history = Game::query()
             ->where('season', '<=', $game->season)
             ->where('season', '>=', max(2000, (int) $game->season - 6))
@@ -54,25 +60,17 @@ class MlbPeriodFeatureBuilder
             ->where('status', config('mlb.statuses.final', 'STATUS_FINAL'))
             ->whereNotNull('home_linescores')
             ->whereNotNull('away_linescores')
-            ->when($gameStart, function ($query) use ($gameStart) {
-                $query->where(function ($dateQuery) use ($gameStart) {
-                    $dateQuery
-                        ->whereDate('game_date', '<', $gameStart->toDateString())
-                        ->orWhere(function ($sameDateQuery) use ($gameStart) {
-                            $sameDateQuery
-                                ->whereDate('game_date', $gameStart->toDateString())
-                                ->whereTime('game_time', '<', $gameStart->format('H:i:s'));
-                        });
-                });
-            })
+            ->tap(fn ($query) => MlbGameStart::before($query, $gameStart))
             ->orderBy('season')
-            ->orderBy('game_date')
-            ->orderBy('game_time')
+            ->tap(fn ($query) => MlbGameStart::known($query))
+            ->orderBy('start_epoch')
             ->orderBy('id')
             ->get();
 
         $states = $this->replay($history);
-        $trustedPitchers = $this->trustedPitcherFeatures($snapshot);
+        $trustedPitchers = app(PredictionDeliverySource::class)->usesCanonical('mlb')
+            ? ($this->nativePitcherFeaturesByGame([$game->id])[$game->id] ?? [])
+            : $this->trustedPitcherFeatures($snapshot, $game);
         $features = [];
 
         foreach (self::MARKETS as $marketType => $innings) {
@@ -97,7 +95,7 @@ class MlbPeriodFeatureBuilder
     public function liveFeaturesForGames(Collection $games): array
     {
         $targets = $games
-            ->filter(fn (Game $game): bool => is_numeric($game->id) && is_numeric($game->season))
+            ->filter(fn (Game $game): bool => is_numeric($game->id) && is_numeric($game->season) && MlbGameStart::for($game) !== null)
             ->keyBy(fn (Game $game): int => (int) $game->id);
         if ($targets->isEmpty()) {
             return [];
@@ -120,17 +118,21 @@ class MlbPeriodFeatureBuilder
                 })->orWhereIn('id', $targetIds);
             })
             ->orderBy('season')
-            ->orderBy('game_date')
-            ->orderBy('game_time')
+            ->tap(fn ($query) => MlbGameStart::known($query))
+            ->orderBy('start_epoch')
             ->orderBy('id')
             ->get();
 
-        $trustedPitchers = $this->trustedPitcherFeaturesByGame($targetIds);
+        $trustedPitchers = app(PredictionDeliverySource::class)->usesCanonical('mlb')
+            ? $this->nativePitcherFeaturesByGame($targetIds) : $this->trustedPitcherFeaturesByGame($targetIds);
         $states = [];
         $featuresByGame = [];
         $season = null;
 
         foreach ($timeline as $game) {
+            if (MlbGameStart::for($game) === null) {
+                continue;
+            }
             if ($season !== (int) $game->season) {
                 $this->startSeason($states);
                 $season = (int) $game->season;
@@ -180,6 +182,9 @@ class MlbPeriodFeatureBuilder
         $season = null;
 
         foreach ($games as $game) {
+            if (MlbGameStart::for($game) === null) {
+                continue;
+            }
             if ($season !== (int) $game->season) {
                 $this->startSeason($states);
                 $season = (int) $game->season;
@@ -209,8 +214,9 @@ class MlbPeriodFeatureBuilder
                     'game_start_at' => MlbGameStart::for($game)?->toIso8601String(),
                     'home_team_id' => (int) $game->home_team_id,
                     'away_team_id' => (int) $game->away_team_id,
-                    'pregame_safe' => true,
-                    'availability_status' => 'verified_reconstruction',
+                    'pregame_safe' => false,
+                    'availability_status' => 'reconstructed_now',
+                    'scheduled_start_observed_at_utc' => $game->start_observed_at,
                     ...$features,
                     ...$this->marketQuoteColumns(
                         $marketQuotes[(int) $game->id][$marketType] ?? [],
@@ -253,6 +259,9 @@ class MlbPeriodFeatureBuilder
         $season = null;
 
         foreach ($games as $game) {
+            if (MlbGameStart::for($game) === null) {
+                continue;
+            }
             if ($season !== (int) $game->season) {
                 $this->startSeason($states);
                 $season = (int) $game->season;
@@ -450,37 +459,78 @@ class MlbPeriodFeatureBuilder
         ];
     }
 
+    /** @param list<int> $gameIds @return array<int, array<string, float>> */
+    private function nativePitcherFeaturesByGame(array $gameIds): array
+    {
+        return app(CanonicalSportPredictionQuery::class)->queryForSport('mlb')
+            ->whereIn('mlb_games.id', $gameIds)->get()->mapWithKeys(function ($prediction): array {
+                $game = $prediction->sportEvent?->mlbGame;
+                $snapshot = $prediction->calculationRun?->inputSnapshot;
+                if (! $game || ! $snapshot || ! $snapshot->captured_at || ! $snapshot->cutoff_at
+                    || $snapshot->captured_at->gt($snapshot->cutoff_at) || ! MlbGameStart::for($game)
+                    || ! MlbGameStart::observedBy($game, $snapshot->captured_at) || $snapshot->cutoff_at->getTimestamp() !== MlbGameStart::for($game)->getTimestamp()) {
+                    return [];
+                }
+                $features = [];
+                foreach (['home', 'away'] as $side) {
+                    $elo = data_get($snapshot->inputs, "pitching.{$side}.elo");
+                    if (is_numeric($elo)) {
+                        $features["feature_{$side}_pitcher_elo"] = (float) $elo;
+                    }
+                }
+
+                return [$game->id => $features];
+            })->all();
+    }
+
     /**
      * @param  list<int>  $gameIds
      * @return array<int, array<string, float>>
      */
     private function trustedPitcherFeaturesByGame(array $gameIds): array
     {
-        if ($gameIds === []) {
-            return [];
+        $features = [];
+
+        foreach (array_chunk($gameIds, 100) as $gameBatch) {
+            $games = Game::query()->whereKey($gameBatch)->get()->keyBy('id');
+            $rankedSnapshots = PredictionFeatureSnapshot::query()
+                ->where('sport', 'mlb')
+                ->whereIn('game_id', $gameBatch)
+                ->where('pregame_safe', true)
+                ->whereIn('availability_status', ['observed_pregame', 'verified_reconstruction'])
+                ->whereNotNull('features_available_at')
+                ->whereColumn('features_available_at', '<=', 'game_start_at')
+                ->select('id')
+                ->selectRaw('ROW_NUMBER() OVER (PARTITION BY game_id ORDER BY features_available_at DESC, id DESC) AS snapshot_rank');
+
+            $latestIds = PredictionFeatureSnapshot::query()->getQuery()
+                ->fromSub($rankedSnapshots, 'ranked_snapshots')
+                ->where('snapshot_rank', 1)
+                ->select('id');
+
+            $snapshots = PredictionFeatureSnapshot::query()->whereIn('id', $latestIds)->get([
+                'id', 'game_id', 'pregame_safe', 'availability_status', 'game_start_at', 'features_available_at', 'features',
+            ]);
+
+            foreach ($snapshots as $snapshot) {
+                $pitcherFeatures = $this->trustedPitcherFeatures($snapshot, $games[$snapshot->game_id] ?? null);
+                if ($pitcherFeatures !== []) {
+                    $features[$snapshot->game_id] = $pitcherFeatures;
+                }
+            }
         }
 
-        return PredictionFeatureSnapshot::query()
-            ->where('sport', 'mlb')
-            ->whereIn('game_id', $gameIds)
-            ->where('pregame_safe', true)
-            ->whereIn('availability_status', ['observed_pregame', 'verified_reconstruction'])
-            ->whereNotNull('features_available_at')
-            ->whereColumn('features_available_at', '<=', 'game_start_at')
-            ->orderBy('features_available_at')
-            ->get()
-            ->groupBy('game_id')
-            ->map(fn (Collection $rows): array => $this->trustedPitcherFeatures($rows->last()))
-            ->filter()
-            ->all();
+        return $features;
     }
 
     /**
      * @return array<string, float>
      */
-    private function trustedPitcherFeatures(?PredictionFeatureSnapshot $snapshot): array
+    private function trustedPitcherFeatures(?PredictionFeatureSnapshot $snapshot, ?Game $game = null): array
     {
-        if (! $snapshot
+        if (! $snapshot || ! $game || ! MlbGameStart::for($game) || ! $snapshot->features_available_at
+            || ! MlbGameStart::observedBy($game, $snapshot->features_available_at)
+            || ! $snapshot->game_start_at || $snapshot->game_start_at->getTimestamp() !== MlbGameStart::for($game)->getTimestamp()
             || ! $snapshot->pregame_safe
             || ! in_array($snapshot->availability_status, ['observed_pregame', 'verified_reconstruction'], true)
             || ! $snapshot->game_start_at
@@ -514,7 +564,8 @@ class MlbPeriodFeatureBuilder
         ];
         $result = [];
 
-        foreach (MarketQuote::query()
+        $games = Game::query()->whereKey($gameIds)->get()->keyBy('id');
+        foreach (MarketQuote::query()->with('gameOddsSnapshot')
             ->where('sport', 'mlb')
             ->whereIn('game_id', $gameIds)
             ->whereIn('market_key', array_keys($marketTypes))
@@ -522,7 +573,7 @@ class MlbPeriodFeatureBuilder
             ->orderBy('captured_at')
             ->orderBy('id')
             ->get() as $quote) {
-            if (! in_array($quote->side, ['home', 'away'], true)) {
+            if (! isset($games[$quote->game_id]) || ! MlbQuoteTime::quote($games[$quote->game_id], $quote) || ! in_array($quote->side, ['home', 'away'], true)) {
                 continue;
             }
             $marketType = $marketTypes[$quote->market_key] ?? null;

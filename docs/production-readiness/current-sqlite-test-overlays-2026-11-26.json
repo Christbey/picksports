@@ -1,0 +1,11 @@
+{
+  "base_manifest_sha256": "f415672424f975bf9df664ac3f433f90051318b29aedee319c6975ffddf7dcd6",
+  "scope": "Five test-only fixture/expectation corrections: legal immutable lifecycle/full retained-row assertions, deterministic CFB actual correction/no-op, WCBBstored-read/no-write contract, schedulerclock before registration. Runtime source unchanged.",
+  "updated_hashes": {
+    "tests/Feature/Predictions/EvidenceDeletionGuardTest.php": "04164ef28f376a9e067bb9bbad8a0ff58c4400c67d54092af8fca6fa714d07c1",
+    "tests/Feature/Predictions/PredictionMarketOwnershipTest.php": "6c0e5a12f2d22f671d5dc0d9255d09b95a17faa92a0550cc64ec5773f2853a83",
+    "tests/Feature/CFB/CfbSourceAssessmentRevisionTest.php": "de391318539beb3c6cac71998d3022a9634e6bf9ab6b09db9ef831359a822c3c",
+    "tests/Feature/WCBB/TournamentForecastApiTest.php": "c30fc5fd7fba84133bc2d24b873627723200a6cdaf1deda79d48e0f9b926c195",
+    "tests/Feature/Scheduling/NflDaytimeSyncTest.php": "0082cb48516543ae0eb1f7c5350c51087584108b5b8c9b157a2b5a583c1e562b"
+  }
+}

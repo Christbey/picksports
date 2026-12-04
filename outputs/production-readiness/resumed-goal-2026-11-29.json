@@ -1,0 +1,842 @@
+{
+  "status": "active",
+  "resume_boundary": "Source157 exact full hosted verification accepted; private CFB final-schedule repair under combined qualification",
+  "snapshot": {
+    "head": "a048b0662f705492cf6f1755b72fef170d48606d",
+    "base": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+    "merge": "f8e4b5eb361e48424934ae161aca9e4b9b04d4d1",
+    "runs": [
+      {
+        "name": "SDK Contracts",
+        "id": 46338343992,
+        "path": ".github/workflows/sdk-contracts.yml",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "quality",
+        "id": 46338343982,
+        "path": ".github/workflows/lint.yml",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "tests",
+        "id": 46338344008,
+        "path": ".github/workflows/tests.yml",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "test_jobs": [
+      {
+        "name": "Redis queue pruning contracts",
+        "id": 141583810621,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP 8.5 shard 1/4",
+        "id": 141583810796,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "MySQL 8.4 integrity and concurrency lane 6/13",
+        "id": 141583810809,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "mlb ML tests",
+        "id": 141583810830,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP 8.5 SQLite integration lane 9/11",
+        "id": 141583810839,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Chromium synthetic user flows",
+        "id": 141583810908,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Review inventory provenance",
+        "id": 141583810915,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP 8.5 shard 3/4",
+        "id": 141583810916,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP 8.5 SQLite integration lane 5/11",
+        "id": 141583810942,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP 8.5 SQLite integration lane 7/11",
+        "id": 141583810954,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP 8.5 SQLite integration lane 10/11",
+        "id": 141583810978,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP 8.5 shard 4/4",
+        "id": 141583810985,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP 8.5 shard 2/4",
+        "id": 141583810990,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP 8.5 SQLite integration lane 6/11",
+        "id": 141583810994,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "standalone-frontend",
+        "id": 141583810999,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP 8.5 SQLite integration lane 8/11",
+        "id": 141583811010,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "MySQL 8.4 integrity and concurrency lane 4/13",
+        "id": 141583811057,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "nfl ML tests",
+        "id": 141583811061,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "MySQL 8.4 integrity and concurrency lane 2/13",
+        "id": 141583811087,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "MySQL 8.4 integrity and concurrency lane 10/13",
+        "id": 141583811110,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "MySQL 8.4 integrity and concurrency lane 12/13",
+        "id": 141583811126,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "MySQL 8.4 integrity and concurrency lane 8/13",
+        "id": 141583811153,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "MySQL 8.4 integrity and concurrency lane 13/13",
+        "id": 141583811156,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "MySQL 8.4 integrity and concurrency lane 3/13",
+        "id": 141583811157,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "MySQL 8.4 integrity and concurrency lane 11/13",
+        "id": 141583811161,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP 8.5 isolated interoperability lane 11",
+        "id": 141583811166,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "MySQL 8.4 integrity and concurrency lane 1/13",
+        "id": 141583811216,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "MySQL 8.4 integrity and concurrency lane 5/13",
+        "id": 141583811219,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "MySQL 8.4 integrity and concurrency lane 9/13",
+        "id": 141583811307,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "MySQL 8.4 integrity and concurrency lane 7/13",
+        "id": 141583811317,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "ci (8.5)",
+        "id": 141591551387,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "collection_receipt": "/private/tmp/root-source157-ci-watch-PREP/resumed-status6/collection-receipt.json",
+  "collection_receipt_sha256": "7d98f3186926328b9853b29c55e9f902ca5d2710342332f231ce1861bc4e981d",
+  "private_producer_checkpoint": "/private/tmp/root-cfb-producers157-PREP/qualified-producers-and-existing-consumers87.json",
+  "next": [
+    "Poll current exact-source native26850/portable19120 and older review-ready portable via its owned runner; original integration portable/native are terminal reconciled failed epochs.",
+    "Reconcile accepted source157 whole-source attribution with126-path delta; refresh controlling documentation before final adoption and obtain required independent review.",
+    "Independently reconcile complete current-source body identities/outcomes, source/runtime/assets, then actual hosted verification.",
+    "Broader production-shaped upgrade and operational/runtime/recovery/fleet/manual-accessibility/rollout gates."
+  ],
+  "constraints": [
+    "No staging creation or production mutation/deployment.",
+    "Preserve dirty primary checkout and frozen candidate.",
+    "No native body credit for discovery-only tests."
+  ],
+  "terminal157": {
+    "head": "a048b0662f705492cf6f1755b72fef170d48606d",
+    "tree": "20138c3edacc8ecdb1aad23582036f58b26f8bf1",
+    "merge": "f8e4b5eb361e48424934ae161aca9e4b9b04d4d1",
+    "php_tests": 10828,
+    "php_assertions": 73468,
+    "native_tests": 2253,
+    "native_assertions": 14256,
+    "strict_receipt": "/private/tmp/root-source157-offline-strict-PREP/strict157-case-reconciliation.json",
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-source157-mo9geo0h",
+    "manifest_sha256": "57dc165e2a55a32dec97577610798918736a5ea7b4d33c134c2adf8dde83ff97"
+  },
+  "private_CFB_checkpoint": "/Users/bey/Herd/github/picksports/outputs/production-readiness/resumed-cfb-current-state-2026-11-29.json",
+  "latest_scoped_checkpoint": "outputs/production-readiness/resumed-current-native-continuation-state-2026-11-30.json",
+  "capacity_native_2026_11_30": {
+    "status": "ACTIVE_SCOPED_CHECKPOINT_NOT_RELEASE_ACCEPTANCE",
+    "work": "/private/tmp/root-cfb-native-exception-chain-3g4_iz37/work",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/native-exception-chain-binding.json",
+    "composition": {
+      "private_delta_paths": 83,
+      "new_paths": 59
+    },
+    "archive": {
+      "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-cfb-capacity-native-kaeh4pf7",
+      "manifest_sha256": "96bdb666748d0a0daebebfc5074de48f9a698e96e0561c4f317950f4323453f1",
+      "references": 594,
+      "objects": 179,
+      "bytes": 22305678,
+      "readback": true,
+      "separate_agent_review": false
+    },
+    "reconciliation": "/private/tmp/root-cfb-resumed157-PREP/capacity-native-reconciliation.json",
+    "local_native": {
+      "tests": 7,
+      "assertions": 136,
+      "failures": 0,
+      "skips": 0,
+      "suppressed_missing_env_warnings": 7,
+      "engine": "Darwin MySQL8.4.6",
+      "all_owned_groups_actual_ESRCH": true
+    },
+    "capacity": {
+      "legacy_allocated_peak_MiB_before": 195,
+      "legacy_allocated_peak_MiB_after": 151,
+      "genuine_prospective_allocated_peak_MiB_before": 241,
+      "genuine_prospective_allocated_peak_MiB_after": 221,
+      "both_before_and_after_pass": true,
+      "limit_MiB": 256,
+      "scope": "Synthetic SQLite PHP allocation only; not RSS/production/native capacity.",
+      "shape": {
+        "games": 7040,
+        "active_history": 9308,
+        "teams": 818,
+        "affiliations": 4903,
+        "genuine_initializations": 816
+      }
+    }
+  },
+  "native_metric_current_read_2026_11_30": {
+    "status": "ACTIVE_PRIVATE_NATIVE_METRIC_CHECKPOINT_NOT_WHOLE_ACCEPTANCE",
+    "work": "/private/tmp/root-cfb-native-metric-lockproof-4y347vj7/work",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/native-metric-lockproof-binding.json",
+    "composition": {
+      "private_delta_paths": 84,
+      "new_paths": 59
+    },
+    "archive": {
+      "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-cfb-native-metric-jga8gka0",
+      "manifest_sha256": "95565f7c176a6aa11c639b9f28f48b8ab1bf7fe26bb1bc628f44f941c9a7c8a5",
+      "references": 433,
+      "objects": 182,
+      "bytes": 15444677,
+      "readback": true,
+      "separate_agent_review": false
+    },
+    "native": {
+      "engine": "Darwin MySQL8.4.6",
+      "tests": 8,
+      "assertions": 173,
+      "failures": 0,
+      "skips": 0,
+      "suppressed_missing_env_warnings": 8,
+      "all_owned_groups_actual_ESRCH": true
+    },
+    "portable_disjoint_selected": {
+      "tests": 64,
+      "assertions": 441,
+      "scopes": [
+        {
+          "name": "scope-0",
+          "tests": 14,
+          "assertions": 138
+        },
+        {
+          "name": "scope-1",
+          "tests": 1,
+          "assertions": 11
+        },
+        {
+          "name": "scope-2",
+          "tests": 17,
+          "assertions": 134
+        },
+        {
+          "name": "scope-3",
+          "tests": 14,
+          "assertions": 87
+        },
+        {
+          "name": "scope-4",
+          "tests": 18,
+          "assertions": 71
+        }
+      ],
+      "source_scope": "Same application/vendor inputs as lockproof; only extended native test differs."
+    }
+  },
+  "metric_ancillary_2026_11_30": {
+    "status": "ACTIVE_PRIVATE_METRIC_ANCILLARY_CHECKPOINT_NOT_WHOLE_ACCEPTANCE",
+    "work": "/private/tmp/root-cfb-metric-ancillary-fix-b9laivvt/work",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/metric-ancillary-fix-binding.json",
+    "composition": {
+      "private_delta_paths": 85,
+      "new_paths": 60
+    },
+    "archive": {
+      "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-cfb-metric-ancillary-zmewof85",
+      "manifest_sha256": "c4c37735f6eb2cf23820f433310b3019271d14fd4fafa968534b56b146dfdec1",
+      "references": 354,
+      "objects": 176,
+      "bytes": 12026399,
+      "readback": true,
+      "separate_agent_review": false
+    },
+    "native_selected_disjoint": {
+      "tests": 27,
+      "assertions": 362,
+      "scopes": [
+        {
+          "tests": 19,
+          "assertions": 189,
+          "name": "metric writer including five ancillary callbacks"
+        },
+        {
+          "tests": 8,
+          "assertions": 173,
+          "name": "current release and native peer EPA controls"
+        }
+      ],
+      "engine": "Darwin MySQL8.4.6",
+      "failures": 0,
+      "skips": 0,
+      "suppressed_missing_env_warnings": 27,
+      "all_owned_groups_actual_ESRCH": true
+    },
+    "portable_selected_disjoint": {
+      "tests": 69,
+      "assertions": 511,
+      "failures": 0,
+      "scopes": [
+        {
+          "name": "scope-0",
+          "tests": 19,
+          "assertions": 208
+        },
+        {
+          "name": "scope-1",
+          "tests": 1,
+          "assertions": 11
+        },
+        {
+          "name": "scope-2",
+          "tests": 17,
+          "assertions": 134
+        },
+        {
+          "name": "scope-3",
+          "tests": 14,
+          "assertions": 87
+        },
+        {
+          "name": "scope-4",
+          "tests": 18,
+          "assertions": 71
+        }
+      ]
+    }
+  },
+  "availability_2026_11_30": {
+    "status": "ACTIVE_PRIVATE_AVAILABILITY_AND_FINAL_SOURCE_CHECKPOINT_NOT_WHOLE_ACCEPTANCE",
+    "work": "/private/tmp/root-cfb-availability-history-scope-6_0kys7l/work",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/availability-history-scope-binding.json",
+    "composition": {
+      "private_delta_paths": 87,
+      "new_paths": 60
+    },
+    "archive": {
+      "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-cfb-availability-dh0hk96g",
+      "manifest_sha256": "96f760873b30fb5ccac6066438faee3849d4a2dff684e704b3ba02ba300c9856",
+      "references": 621,
+      "objects": 262,
+      "bytes": 19949352,
+      "readback": true,
+      "separate_agent_review": false
+    },
+    "native_selected_disjoint": {
+      "tests": 39,
+      "assertions": 559,
+      "scopes": [
+        {
+          "tests": 28,
+          "assertions": 302,
+          "name": "writer callbacks, mapping and final ordering"
+        },
+        {
+          "tests": 11,
+          "assertions": 257,
+          "name": "authority and native EPA/availability peers"
+        }
+      ],
+      "failures": 0,
+      "skips": 0,
+      "suppressed_missing_env_warnings": 39,
+      "engine": "Darwin MySQL8.4.6",
+      "all_owned_groups_actual_ESRCH": true
+    },
+    "portable_selected_disjoint": {
+      "tests": 107,
+      "assertions": 745,
+      "failures": 0,
+      "scopes": [
+        {
+          "name": "scope-0",
+          "tests": 3,
+          "assertions": 24
+        },
+        {
+          "name": "scope-1",
+          "tests": 28,
+          "assertions": 330
+        },
+        {
+          "name": "scope-2",
+          "tests": 1,
+          "assertions": 11
+        },
+        {
+          "name": "scope-3",
+          "tests": 17,
+          "assertions": 134
+        },
+        {
+          "name": "scope-4",
+          "tests": 14,
+          "assertions": 87
+        },
+        {
+          "name": "scope-5",
+          "tests": 18,
+          "assertions": 71
+        },
+        {
+          "name": "scope-6",
+          "tests": 15,
+          "assertions": 49
+        },
+        {
+          "name": "scope-7",
+          "tests": 11,
+          "assertions": 39
+        }
+      ]
+    }
+  },
+  "integration_2026_11_30": {
+    "status": "ACTIVE_PRIVATE_CFB_COMBINED_PORTABLE_RERUN",
+    "work": "/private/tmp/root-cfb-fixture-successor-qjm3p7fn/work",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/cfb-fixture-successor-binding.json",
+    "composition": {
+      "private_delta_paths": 89,
+      "new_paths": 60
+    },
+    "archives": [
+      {
+        "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-cfb-integration-catalog-muxgy64c",
+        "manifest_sha256": "bf23f9d1bf6a3ff8d49dee92d958e3dbaa16cfff4c16c51d925765aaff2a82b0",
+        "references": 374,
+        "objects": 279,
+        "bytes": 38795885,
+        "readback": true,
+        "separate_agent_review": false
+      },
+      {
+        "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-cfb-portable-diagnostic-s7cnxgy3",
+        "manifest_sha256": "a12b2c428d01f1be36ebc5c1dce4184e15db8b0596c02204bed4dffdaa513e27",
+        "references": 134,
+        "objects": 131,
+        "bytes": 49992354,
+        "readback": true,
+        "separate_agent_review": false
+      }
+    ],
+    "metadata": {
+      "portable": 11147,
+      "portable_added_from157": 319,
+      "native": 2297,
+      "native_added_from157": 44,
+      "removed_from157": 0,
+      "all_plans_exact_once": true,
+      "native_engine_exclusions_unchanged": 4,
+      "interop_unchanged": 4,
+      "metadata_memory_limit": "384M",
+      "actual256M_metadata_OOM_preserved": true,
+      "reconciliation": "/private/tmp/root-cfb-resumed157-PREP/cfb-fixture-metadata-reconciliation.json",
+      "sha256": "dfd3b802d05a3e60a140d6a612d7332f0016d4027340e2c4cc78519598383d1d"
+    },
+    "current_full_portable": {
+      "tool_session_id": 46025,
+      "verified_live_by_tool": true,
+      "runner_pid": 20759,
+      "owner": "/private/tmp/root-cfb-fixture-successor-qjm3p7fn/portable-full-attempt1",
+      "current_plan_snapshot": 2,
+      "completed_scopes_snapshot": [
+        {
+          "plan": 1,
+          "expected": 2122,
+          "exit_code": 0,
+          "reason": null,
+          "metadata_ids_sha256": "703ec8cc5f149a0c14b3f083b878226bc9ab30a14cc034fab34e1ed07c9089c5",
+          "limits": "1536M",
+          "executed": 2122,
+          "assertions": 20600,
+          "unsuccessful": 0
+        }
+      ],
+      "progress_sha256_at_check": "5f1869e8d505c4bf13d1021875c11366d10faad1651d349198d5da316330d706",
+      "status_at_check": "RUNNING_COMBINED_PRIVATE_PORTABLE_PLANS",
+      "limits": "Snapshot only; next turn must poll the live session or authoritative terminal receipt."
+    }
+  },
+  "dashboard_order_2026_11_30": {
+    "status": "ACTIVE_ORIGINAL_FULL_RUN_WITH_SEPARATE_DASHBOARD_FIXTURE_SUCCESSOR",
+    "work": "/private/tmp/root-cfb-dashboard-source-order-dqr4821a/work",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/dashboard-source-order-binding.json",
+    "composition": {
+      "private_delta_paths": 90,
+      "new_paths": 60
+    },
+    "archives": [
+      {
+        "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-cfb-dashboard-order-02b5x242",
+        "manifest_sha256": "fd6e9d28a3078c62e04a71b01738f34833729d6bb87d734249a10c522360b3c6",
+        "references": 20,
+        "objects": 20,
+        "bytes": 10445536,
+        "readback": true,
+        "separate_agent_review": false
+      },
+      {
+        "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-cfb-dashboard-ready-berhwwtz",
+        "manifest_sha256": "360b56e237ef92f3c1eecfb6c9a310db73276c7df2c4596eca385dfc386458c0",
+        "references": 74,
+        "objects": 74,
+        "bytes": 21257235,
+        "readback": true,
+        "separate_agent_review": false
+      }
+    ],
+    "original_full_run": {
+      "tool_session_id": 46025,
+      "runner_pid": 20759,
+      "owner": "/private/tmp/root-cfb-fixture-successor-qjm3p7fn/portable-full-attempt1",
+      "work": "/private/tmp/root-cfb-fixture-successor-qjm3p7fn/work",
+      "status_at_check": "RUNNING_COMBINED_PRIVATE_PORTABLE_PLANS",
+      "current_scope_at_check": 6,
+      "completed_scope_outcomes_at_check": [
+        {
+          "plan": 1,
+          "expected": 2122,
+          "exit_code": 0,
+          "reason": null,
+          "metadata_ids_sha256": "703ec8cc5f149a0c14b3f083b878226bc9ab30a14cc034fab34e1ed07c9089c5",
+          "limits": "1536M",
+          "executed": 2122,
+          "assertions": 20600,
+          "unsuccessful": 0
+        },
+        {
+          "plan": 2,
+          "expected": 2219,
+          "exit_code": 2,
+          "reason": null,
+          "metadata_ids_sha256": "8303afbd425ad0786ca4a95d8d74d1e5635f7e32355c29557e35f6c270076666",
+          "limits": "1536M",
+          "executed": 2219,
+          "assertions": 11621,
+          "unsuccessful": 3
+        },
+        {
+          "plan": 3,
+          "expected": 2154,
+          "exit_code": 0,
+          "reason": null,
+          "metadata_ids_sha256": "c7f1b4fb3835798084c1e4f7da1c568b9691472136f5e313bd28c07723ff85ef",
+          "limits": "1536M",
+          "executed": 2154,
+          "assertions": 12350,
+          "unsuccessful": 0
+        },
+        {
+          "plan": 4,
+          "expected": 2429,
+          "exit_code": 0,
+          "reason": null,
+          "metadata_ids_sha256": "e2baa6aef7c22fd1ba69b6b60bdc1e1a8530cdcd2129c65c07f6c51f18dbfe38",
+          "limits": "1536M",
+          "executed": 2429,
+          "assertions": 14779,
+          "unsuccessful": 0
+        },
+        {
+          "plan": 5,
+          "expected": 529,
+          "exit_code": 0,
+          "reason": null,
+          "metadata_ids_sha256": "4ec0a479348989318d505af3c6c5dadd91f233d58b6dc7f3b3e206bfb5d9079c",
+          "limits": "1536M",
+          "executed": 529,
+          "assertions": 3773,
+          "unsuccessful": 0
+        }
+      ],
+      "source_drift_at_check": {},
+      "verified_live_by_tool": true,
+      "complete_cases_at_check": 9453,
+      "unsuccessful_at_check": 3,
+      "limits": "Snapshot only. Read actual live handle or terminal receipt next turn; do not infer completion from files alone."
+    }
+  },
+  "publication_release_guard_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-publication-release-guard-state-2026-11-30.json",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/publication-release-guard-binding.json",
+    "scoped_publication_tests": 20,
+    "scoped_existing_lifecycle_tests": 73,
+    "original_full_session": 46025,
+    "whole_checkpoint": "source157; later private source not accepted whole"
+  },
+  "publication_native_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-publication-native-state-2026-11-30.json",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/publication-native-controls-binding.json",
+    "native_scoped_tests": 24,
+    "native_scoped_assertions": 167,
+    "catalog_portable": 11149,
+    "catalog_native": 2301
+  },
+  "queued_effect_release_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-effect-release-state-2026-11-30.json",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/effect-contract-ready-binding.json",
+    "native_tests": 30,
+    "native_assertions": 227,
+    "original_full_session": 46025,
+    "metadata_session": null,
+    "style_session": null,
+    "portable_catalog": 11153,
+    "native_catalog": 2307,
+    "full_pint_files": 4108,
+    "path_attribution": "outputs/production-readiness/resumed-current-path-attribution-2026-11-30.json"
+  },
+  "live_release_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-live-release-state-2026-11-30.json",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/live-release-contract-binding.json",
+    "sqlite_tests": 18,
+    "native_tests": 18,
+    "metadata_session": null,
+    "style_session": null,
+    "original_full_session": 46025,
+    "portable_catalog": 11157,
+    "native_catalog": 2325,
+    "full_pint_files": 4108,
+    "path_inventory": "outputs/production-readiness/resumed-live-path-attribution-2026-11-30.json"
+  },
+  "original_full_terminal_2026_11_30": {
+    "cases": 11147,
+    "assertions": 75711,
+    "unsuccessful": 5,
+    "scopes": 11,
+    "tool_session": null,
+    "terminal": true,
+    "reconciliation": "/private/tmp/root-cfb-resumed157-PREP/original-portable-full-reconciliation.json",
+    "reconciliation_sha256": "68a2747b422acded213eba0095d7b86c920511c339bf3ab3e06bccee685f8698",
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-original-portable-terminal-h6jsch_y",
+    "manifest_sha256": "5e0811bf1eb9968e8ff54b67a24c60d88cc00cec9d027f484249ffb21c6e45a9",
+    "groups_actual_ESRCH": 12,
+    "fixture_python_source_assets_rehashed": true
+  },
+  "linked_event_review_2026_11_30": {
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/linked-review-binding.json",
+    "work": "/private/tmp/root-cfb-linked-review-btp1zfy5/work",
+    "tests": 7,
+    "assertions": 59,
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-linked-review-scope-wkqe4it3",
+    "manifest_sha256": "3d3c280d8b94aa5077b5db10bd92e1bdd39e15423d4b1cc1ee49d6670e07339a",
+    "apply_available": false,
+    "native_unexecuted": true,
+    "whole_style_metadata_pending": true
+  },
+  "linked_review_boundaries_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-linked-review-boundary-state-2026-11-30.json",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/linked-review-native-binding.json",
+    "sqlite_tests": 11,
+    "native_tests": 11,
+    "portable_catalog": 11164,
+    "native_catalog": 2336,
+    "full_pint_files": 4109
+  },
+  "mutation_preview_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-mutation-preview-state-2026-11-30.json",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/mutation-postimage-binding.json",
+    "sqlite_tests": 16,
+    "native_tests": 16,
+    "portable_catalog": 11169,
+    "native_catalog": 2341,
+    "full_pint_files": 4110,
+    "full_portable_session": 86943
+  },
+  "authorization_foundation_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-authorization-foundation-state-2026-11-30.json",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/live-fixture-lifecycle-binding.json",
+    "sqlite_tests": 85,
+    "native_tests": 19,
+    "current_full_session": 86943
+  },
+  "recovery_apply_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-recovery-apply-state-2026-11-30.json",
+    "sqlite_tests": 33,
+    "native_tests": 33,
+    "current_full_session": 86943
+  },
+  "recovery_contention_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-recovery-contention-state-2026-11-30.json",
+    "native_tests": 3,
+    "native_assertions": 69
+  },
+  "mutation_full_terminal_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-mutation-full-terminal-2026-11-30.json",
+    "cases": 11169,
+    "assertions": 75940,
+    "unsuccessful": 3,
+    "tool_session": null
+  },
+  "recovery_source_contention_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-recovery-source-contention-state-2026-11-30.json",
+    "native_tests": 9,
+    "native_assertions": 204
+  },
+  "recovery_operator_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-recovery-operator-state-2026-11-30.json",
+    "sqlite_tests": 47,
+    "native_tests": 47
+  },
+  "recovery_rebuild_flow_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-recovery-rebuild-flow-state-2026-11-30.json",
+    "sqlite_tests": 2,
+    "native_tests": 2
+  },
+  "recovery_integration_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-recovery-integration-start-state-2026-11-30.json",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/recovery-integration-ci-ready-binding.json",
+    "full_portable_session": 49281
+  },
+  "dual_full_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-dual-full-start-state-2026-11-30.json",
+    "portable_session": 49281,
+    "native_session": 28671
+  },
+  "hosted_trigger_successor_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-hosted-trigger-successor-state-2026-11-30.json",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/hosted-trigger-successor-binding.json",
+    "portable_session": 49281,
+    "native_session": 28671
+  },
+  "auth_ack_repair_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-auth-ack-repair-state-2026-11-30.json",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/auth-ack-qualified-binding.json",
+    "sqlite_tests": 52,
+    "native_tests": 51,
+    "portable_session": 49281,
+    "native_session": 28671
+  },
+  "recovery_populated_upgrade_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-recovery-populated-upgrade-state-2026-11-30.json",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/recovery-populated-upgrade-binding.json",
+    "sqlite_tests": 1,
+    "native_tests": 1
+  },
+  "idempotent_expiry_repair_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-idempotent-expiry-repair-state-2026-11-30.json",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/idempotent-expiry-fixed-binding.json",
+    "sqlite_tests": 50,
+    "native_tests": 60
+  },
+  "recovery_review_ready_2026_11_30": {
+    "state": "outputs/production-readiness/resumed-recovery-review-ready-state-2026-11-30.json",
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/recovery-review-ready-binding.json",
+    "current_portable_session": 4822,
+    "older_portable_session": 49281,
+    "older_native_session": 28671
+  }
+}

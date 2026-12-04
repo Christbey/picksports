@@ -1,0 +1,31 @@
+{
+  "status": "DATED_PRE_ADOPTION_LIGHT_SOURCE_QUALIFICATION_RECORD",
+  "path": "tests/Integration/MySql/EloCoordinatedWriterConcurrencyTest.php",
+  "pre_sha256": "09c289baa14efb489e5ebd3df7f5ebf3039720ab2f9d6a5ef8675286062849da",
+  "proposed_post_sha256": "cf82a68e766045ab041d40092ed317638201e212ccb58a1c6e17cf3d652b7a03",
+  "source_count": 5141,
+  "scope": "Only two explicit supported withSyntheticWallStart(UTC) factory opt-ins in one native Elo concurrency test. No runtime/globalfactory/default/guard/assertion/IDs/timeouts changes.",
+  "actual_source130": "PHP10352/66683 strictPASS, native1777/9780 oneERROR unknown_final_chronology before intendedrangeassertion;1776passed/zeroassertionfailures/skips, strictREFUSED. Immutable epoch retained.",
+  "source131": "Root and independent whole-source peers accepted the two explicit factory opt-ins. Actual syntax/Pint passed and seven before/after opaque IDs are exactly equal; full donor/child mode maps and all four groups plus outer are stable/absent. No test bodies or SQL were executed; fresh hosted native strict acceptance remains required.",
+  "actual_integration_state": "Separately bound adoptionreceipt/index controls actual integration state; this dated record isnot that receipt.",
+  "root_source_review": "/private/tmp/root-source131-fixture-review.json",
+  "root_source_review_sha256": "dcfb7aea4b72f01635a26e1d07c910f058d73da2ffb47c84f05dcf7f99a2bad4",
+  "proofs": [
+    {
+      "path": "/private/tmp/backend-native131-mlb-observed-fixture-proposal-20261128/light-qualified-adoption-packet.json",
+      "sha256": "b5ca3ee044adbfefba99dfc26dcde1e8e4c1a3cd5143d94665cd2aa4360b6f56"
+    },
+    {
+      "path": "/private/tmp/frontend-sdk-ci198-20261128/native131-independent-source-peer.json",
+      "sha256": "763a94de7480c0731982a2b78f706174bf48801dbac930b5191039956ca6b541"
+    },
+    {
+      "path": "/private/tmp/root-source131-light-independent-review.json",
+      "sha256": "ae3f38d8126183d2742979ce12bf2e3007e33eb8a61be59647aad4c303d1ad3b"
+    },
+    {
+      "path": "/private/tmp/backend-native131-mlb-observed-fixture-proposal-20261128/light-attempt1/receipt.json",
+      "sha256": "9fb24c0bf23bace87fbd97b308a483c015ee4db3a0d5c9c19f37230fdb61195b"
+    }
+  ]
+}

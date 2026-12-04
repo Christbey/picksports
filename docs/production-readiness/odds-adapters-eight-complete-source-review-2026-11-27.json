@@ -1,0 +1,91 @@
+{
+  "schema": "complete-source-review-v1",
+  "observed_at_utc": "2026-11-27T23:21:11.320536+00:00",
+  "files": 8,
+  "lines": 533,
+  "rows": [
+    {
+      "path": "app/Actions/OddsApi/AbstractCollegeBasketballSyncOddsForGames.php",
+      "sha256": "3d1aeb8a37e528eca1641c4b97f431c88669e8ca91fa8aafd013e8b2861535a8",
+      "lines": 57,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/OddsApi/CFB/SyncOddsForGames.php",
+      "sha256": "ebfc14ec9f12403b299be7f85636fb7a848a47f61d8699590f2c115ed5158f7c",
+      "lines": 77,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/OddsApi/MLB/SyncPlayerPropsForGames.php",
+      "sha256": "9ac333a3dcac3c87e33e8e036f51599c367148024d9ff26c92c43ab0d79fa541",
+      "lines": 36,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/OddsApi/NBA/SyncPlayerPropsForGames.php",
+      "sha256": "007de575b72586aaf4931b74ccdfbb92e25ec7e45e9aed4e695693371d1cc9f3",
+      "lines": 32,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/OddsApi/NFL/SyncHistoricalOddsForGames.php",
+      "sha256": "9709c2dd6108241135326556f5721cb0319d17c2d291ae341ce11ad3a8d6ecb7",
+      "lines": 105,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/OddsApi/NFL/SyncOddsForGames.php",
+      "sha256": "3fae0b2f2a5c399613efca90daca7f1ac8c427a3299a1775114c78a2f5cb7f0d",
+      "lines": 36,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/OddsApi/NFL/SyncPlayerPropsForGames.php",
+      "sha256": "8d7f0539d620443a3d7d8636c57c46dd03e928077065b029529c5ded8ad1b198",
+      "lines": 44,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/OddsApi/SyncHistoricalFuturesOdds.php",
+      "sha256": "7b0e197e4338cea629d4d1aba97966166c9b957690c7bfa6408199a633abbf83",
+      "lines": 146,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    }
+  ],
+  "observations": [
+    "Full8current files read, shared unseen base methods are delegated contracts rather than automatically certified source.",
+    "Collegebasketball matching combines school/mascot/abbreviation/display aliases, uses85threshold and excludes placeholder event/team rows. Null columns under SQL NOT IN/where>= behave differently than absent labels; no live coverage or provider selection claim.",
+    "CFB normalizes supported school aliases and after fuzzy matching refuses a conflicting OddsAPI event mapping. Provider mapping scope and observation/current-write concurrency require base/identity qualification.",
+    "NFL regular odds/props expand through NflPregameHorizon season types; explicit preseason retains configured filter. MLB props maps regular/preseason separately, NBA props only explicit preseason in this wrapper. Source season keys do not imply providers refreshed.",
+    "NFL historical action stages active sportkey in try/finally and filters selected games accordingly. Response data/timestamp parsing falls back only to allowed array shape; malformed clocks/outer failure semantics delegated.",
+    "Historical futures loops explicit sport/date combinations, normalizes market list, takes provider timestamp or requested date as captured_at, writes500row chunks by snapshot_key. Captured_at fallback is requested acquisition snapshot semantics, not independently observed provider history.",
+    "Historical futures builds full payload in memory before chunks; source raw fields not locally bounded here. Upsert count reports submitted payload count rather than verified newlyinserted rows; originalhistory at same rowkey+timestamp canupdate. No publication immutability/universal object budget inferred.",
+    "No paid provider request, historical sync, DB mutation or sports fact research executed."
+  ],
+  "changes": "None. No provider, forecast generation, database mutation, jobs or fits executed."
+}

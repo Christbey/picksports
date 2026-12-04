@@ -1,0 +1,61 @@
+{
+  "started_at_utc": "2026-11-26T06:35:10.904924+00:00",
+  "production_accessed": false,
+  "source_paths": 4182,
+  "private_pid": 81248,
+  "identity": {
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "private_datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "chunks": [
+    {
+      "name": "elo-upgrade",
+      "test_paths": [
+        "tests/Integration/MySql/EloBaselineAdmissionSnapshotTest.php",
+        "tests/Integration/MySql/CandidateCorrectionMigrationUpgradeTest.php",
+        "tests/Unit/EloFixedScaleTest.php",
+        "tests/Unit/EloWriteTargetIdentityTest.php",
+        "tests/Feature/Sports/EloBaselineAdmissionTest.php",
+        "tests/Feature/Sports/EloReceiptIntegrityTest.php",
+        "tests/Feature/Sports/EloCoordinatedWriterTest.php",
+        "tests/Feature/Sports/EloSeasonRolloverTest.php",
+        "tests/Integration/MySql/EloCoordinatedWriterConcurrencyTest.php"
+      ],
+      "exit_code": 124,
+      "elapsed_seconds": 602.53,
+      "log": "/tmp/coordinated-writers-cfb-epoch-mysql-2026-11-26-attempt1-elo-upgrade.log",
+      "source_unchanged": true
+    }
+  ],
+  "exit_code": 124,
+  "identity_after": {
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "private_datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "migration_rows": 98,
+  "tables": 83,
+  "shutdown_identity": {
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "private_datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "process_exit_code": 0,
+  "source_added": [],
+  "source_removed": [],
+  "source_changed": [],
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T06:45:15.427100+00:00"
+}

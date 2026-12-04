@@ -1,0 +1,159 @@
+{
+  "source_pointer_plan_sha256": "300eac033d49bece12c30c1046802e7920cf716adc6156761f9368c863777711",
+  "artifacts": [
+    {
+      "path": "docs/archive/readiness-2026-11-26/manifest.json",
+      "sha256": "323f1b3c2e79fe3e38c0278f92fad1709e110f778057274cb7dcf2419f2d3fd8",
+      "bytes": 39956,
+      "parsed_nodes": 565,
+      "type_counts": {
+        "dict": 72,
+        "NoneType": 20,
+        "str": 398,
+        "list": 36,
+        "int": 38,
+        "bool": 1
+      },
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": [],
+      "review_depth": "bounded_complete_structure_parse_and_reference_validation_not_manual_semantic_read",
+      "disposition": "Retain private historical/disposition evidence pending explicit public packaging/redaction decision. Parsed hashes/IDs and dated owning guides do not establish current production state, completed gates or scientific validation."
+    },
+    {
+      "path": "docs/openapi-v2.json",
+      "sha256": "1df3b65ea377b06a2757d9d1c44ad3bc0cff7dc966f827767262d15e0c04816f",
+      "bytes": 560736,
+      "parsed_nodes": 10549,
+      "type_counts": {
+        "dict": 3571,
+        "bool": 617,
+        "str": 4929,
+        "list": 968,
+        "NoneType": 4,
+        "int": 459,
+        "float": 1
+      },
+      "internal_refs_resolved": 536,
+      "external_refs_not_fetched": [],
+      "review_depth": "bounded_complete_structure_parse_and_reference_validation_not_manual_semantic_read",
+      "openapi": "3.1.0",
+      "path_count": 79,
+      "operation_count": 89,
+      "component_schema_count": 124,
+      "disposition": "Retain active generated normative API contract, qualify owning generator and selected/runtime contract tests in finalfullcandidate. Structural validation does not certify HTTP implementation or regeneration byte equivalence."
+    },
+    {
+      "path": "docs/operations/nba-activation-2026-11-20.json",
+      "sha256": "2472432bdfa636b46140e2cd8449a0aa5668152bb3de60bbdc35c7bd3cf0c01c",
+      "bytes": 88257,
+      "parsed_nodes": 2346,
+      "type_counts": {
+        "dict": 418,
+        "list": 43,
+        "str": 1421,
+        "bool": 91,
+        "int": 352,
+        "NoneType": 20,
+        "float": 1
+      },
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": [],
+      "review_depth": "bounded_complete_structure_parse_and_reference_validation_not_manual_semantic_read",
+      "disposition": "Retain private historical/disposition evidence pending explicit public packaging/redaction decision. Parsed hashes/IDs and dated owning guides do not establish current production state, completed gates or scientific validation."
+    },
+    {
+      "path": "docs/operations/nba-adapter-deployment-2026-11-21.json",
+      "sha256": "30d9d6cb0478b693233f6db8a723ccc0a65d306244c1daeb6cf1bb1add58675d",
+      "bytes": 24071,
+      "parsed_nodes": 354,
+      "type_counts": {
+        "dict": 52,
+        "bool": 51,
+        "int": 62,
+        "list": 11,
+        "str": 175,
+        "NoneType": 3
+      },
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": [],
+      "review_depth": "bounded_complete_structure_parse_and_reference_validation_not_manual_semantic_read",
+      "disposition": "Retain private historical/disposition evidence pending explicit public packaging/redaction decision. Parsed hashes/IDs and dated owning guides do not establish current production state, completed gates or scientific validation."
+    },
+    {
+      "path": "docs/operations/nba-deployment-2026-11-20.json",
+      "sha256": "762c428bfa89caff076c81b28b088fc8940fbc0801f3aad21e52a3a7ae253476",
+      "bytes": 122984,
+      "parsed_nodes": 3260,
+      "type_counts": {
+        "dict": 589,
+        "list": 56,
+        "str": 2012,
+        "bool": 97,
+        "int": 499,
+        "NoneType": 7
+      },
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": [],
+      "review_depth": "bounded_complete_structure_parse_and_reference_validation_not_manual_semantic_read",
+      "disposition": "Retain private historical/disposition evidence pending explicit public packaging/redaction decision. Parsed hashes/IDs and dated owning guides do not establish current production state, completed gates or scientific validation."
+    },
+    {
+      "path": "docs/operations/nba-expanded-context-canary-2026-11-21.json",
+      "sha256": "7fbd7b55f750d23c386255eef6472326c745798cd9ee54cadff767810564d1f8",
+      "bytes": 49339,
+      "parsed_nodes": 962,
+      "type_counts": {
+        "dict": 122,
+        "bool": 90,
+        "list": 48,
+        "str": 471,
+        "NoneType": 60,
+        "int": 171
+      },
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": [],
+      "review_depth": "bounded_complete_structure_parse_and_reference_validation_not_manual_semantic_read",
+      "disposition": "Retain private historical/disposition evidence pending explicit public packaging/redaction decision. Parsed hashes/IDs and dated owning guides do not establish current production state, completed gates or scientific validation."
+    },
+    {
+      "path": "docs/operations/nba-release-production-baseline.json",
+      "sha256": "8810020008cba618f4f415bc019b9270f6af2a92d38f5670e0d4fb3f855dbcf8",
+      "bytes": 16997,
+      "parsed_nodes": 471,
+      "type_counts": {
+        "dict": 73,
+        "str": 218,
+        "int": 126,
+        "bool": 17,
+        "list": 17,
+        "NoneType": 20
+      },
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": [],
+      "review_depth": "bounded_complete_structure_parse_and_reference_validation_not_manual_semantic_read",
+      "disposition": "Retain private historical/disposition evidence pending explicit public packaging/redaction decision. Parsed hashes/IDs and dated owning guides do not establish current production state, completed gates or scientific validation."
+    },
+    {
+      "path": "docs/operations/nba-review-reuse-canary-2026-11-21.json",
+      "sha256": "bdcb73fc651b8617f2ee1c86fedabf693dd8bdced464aa601b5f25c58455281c",
+      "bytes": 28853,
+      "parsed_nodes": 644,
+      "type_counts": {
+        "dict": 72,
+        "list": 19,
+        "str": 353,
+        "int": 121,
+        "bool": 31,
+        "NoneType": 47,
+        "float": 1
+      },
+      "internal_refs_resolved": 0,
+      "external_refs_not_fetched": [],
+      "review_depth": "bounded_complete_structure_parse_and_reference_validation_not_manual_semantic_read",
+      "disposition": "Retain private historical/disposition evidence pending explicit public packaging/redaction decision. Parsed hashes/IDs and dated owning guides do not establish current production state, completed gates or scientific validation."
+    }
+  ],
+  "manual_semantic_credit": false,
+  "no_execution_network_regeneration_or_deletion": true,
+  "packaging_limit": "OpenAPI and active public normative contracts linked from operating guides require explicit retention/redaction/successor mapping. Earlier classifier exclude-readiness default is a proposal only, not a valid blanket public release filter. No files deleted, packaged or upgraded to semantic complete."
+}

@@ -1,0 +1,3 @@
+path,sha256,status,review_depth,notes
+app/Console/Commands/CFB/UpdateAdaptiveCalibrationCommand.php,0f823568088abc5cab56dfc04ca78d36f1c6f08d490d0ac3812c958fbc8a7eac,reviewed,complete_file_source_review,"Complete original command source review plus final storage delta and whole final test; scoped storage atomicity portable controls, no native/approval certificate."
+tests/Integration/SQLite/CFB/AdaptiveCalibrationStorageAtomicityTest.php,b349f4bb4a49954285e7377887a0fce066d58dda2d6cdfbb5e36b38172be8331,reviewed,complete_file_source_review,"Complete original command source review plus final storage delta and whole final test; scoped storage atomicity portable controls, no native/approval certificate."

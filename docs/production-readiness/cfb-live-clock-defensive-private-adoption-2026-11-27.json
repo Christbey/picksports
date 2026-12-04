@@ -1,0 +1,32 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T14:17:25.818944+00:00",
+  "manifest": "/private/tmp/frontend-followups-2026-11-27/cfb-clock-overlay/manifest.json",
+  "manifest_sha256": "627b204540e8cb865eb84ee2a546d6e21a0fd7d02747291c31b27eab099f4700",
+  "peer": "/private/tmp/ops-cfb-clock-source-evidence-peer-2026-11-27.json",
+  "peer_sha256": "d1c49252380d17282277267cd6743321f5354f950d2ee70e9daec2af88df241e",
+  "changes": [
+    {
+      "path": "app/Http/Controllers/Api/V2/CfbLiveBettingController.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-clock-overlay/app/Http/Controllers/Api/V2/CfbLiveBettingController.php",
+      "sha256": "320384c16d8244b98995bafee6cb198c20f7f0115c62547dd116ead707aa785d",
+      "expected_preimage_sha256": "ed34496e135b4c23d0bf78c87d3f41e7f7e56db61efa4767612cd4a3710e3d2c",
+      "preimage_source": "/private/tmp/frontend-followups-2026-11-27/cfb-clock-overlay/preimages/app/Http/Controllers/Api/V2/CfbLiveBettingController.php"
+    },
+    {
+      "path": "tests/Feature/Api/V2/CfbLiveBettingKickoffBoundaryTest.php",
+      "source": "/private/tmp/frontend-followups-2026-11-27/cfb-clock-overlay/tests/Feature/Api/V2/CfbLiveBettingKickoffBoundaryTest.php",
+      "sha256": "2b3f758c8e60d8791439a0dc5b3a3d0661af22e10c70907bbd1bb83d4e2e627a",
+      "expected_preimage_sha256": null,
+      "preimage_source": null
+    }
+  ],
+  "full_four_excludes_these_changes": true,
+  "shared_application_changed": false,
+  "production_changed": false,
+  "limits": [
+    "SQLite empty TIME is a permissive invalid-legacy defensive fixture; native TIME NOT NULL unknown-clock representation is not qualified.",
+    "Known UTC midnight remains valid. Current comparisons withheld only when strict current kickoff is unavailable; stored capture/history/zero values preserved.",
+    "Owner evidence qualified before 1 semantic failure/1 positive; after 24 tests/120 assertions. Separate producer TBD/provenance design remains open and unreviewed here."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "status": "ACCEPTED_SCOPED_NATIVE_AFTER55",
+  "cleanup_sha256": "654d4533f02836765746f806c18161f99ee33323875769c0dadda188bd6c00c0",
+  "packet_sha256": "69446383d2ccdecc284d08d7d4e609cdaf2415b626bb457808d70f1263e35754",
+  "actual_opaque_cases": 55,
+  "actual_assertions": 531,
+  "events": 112,
+  "strict_verifier_exit": 0,
+  "full_plan_passed_finished_exact_once": true,
+  "junit_no_failure_error_skip": true,
+  "raw_schema50_cases": 2,
+  "current_source_vendor_assets": [
+    7413,
+    15836,
+    380
+  ],
+  "all_current_maps_staticpins_match": true,
+  "owned_384_271_cleanup_verified": true,
+  "zero_grants_instrument_changes": true,
+  "total_seconds": 16.178214417,
+  "php_wrapper_seconds": 11.615283084,
+  "pest_footer": [
+    "  Duration: 11.56s",
+    "",
+    "",
+    "",
+    "Time: 00:11.527, Memory: 109.00 MB",
+    "",
+    "OK (55 tests, 531 assertions)"
+  ],
+  "limits": [
+    "Initial107 two cases failed setup assumption10 vs actual50; no business/capacity failure or pass inferred",
+    "No newDDL/capacity defect; current schema50 both labels stored",
+    "Synthetic53owning+2private cases only; no production/current wholecandidate certification",
+    "Reviewer read-only, no rerun/extraction/reference execution"
+  ],
+  "created_at": "2026-11-28T06:29:37.294587+00:00"
+}

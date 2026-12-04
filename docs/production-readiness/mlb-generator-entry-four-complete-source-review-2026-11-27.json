@@ -1,0 +1,55 @@
+{
+  "schema": "complete-source-review-v1",
+  "observed_at_utc": "2026-11-27T23:20:48.318356+00:00",
+  "files": 4,
+  "lines": 1820,
+  "rows": [
+    {
+      "path": "app/Actions/MLB/GeneratePrediction.php",
+      "sha256": "d83b5376fe5afe2f1ff814612f13208fea78700a169dbdf072279ea545b0aba6",
+      "lines": 1299,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Console/Commands/MLB/BackfillHistoricalPredictionsCommand.php",
+      "sha256": "b3de151b6c8ea06a8be912518e76ad2c3bf0109b14529967edc86f06ab924a9c",
+      "lines": 258,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Console/Commands/MLB/RefreshProbablePitchersCommand.php",
+      "sha256": "fe66e89496e355bf2ab4b3c1166c8db3d85461239e6e9cbdd5d09074eef1950d",
+      "lines": 220,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Console/Commands/MLB/GeneratePredictionsCommand.php",
+      "sha256": "ec2b1785909cb4150f1ef138385c99c2446b2ec6fc91b660a45562ab300b8ce4",
+      "lines": 43,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    }
+  ],
+  "observations": [
+    "Full1299line legacyMLB generator and3entry commands read; inherited AbstractPredictionGenerator first250lines targeted only, not whole-file credit.",
+    "Generator combines dated/carryover team/pitcher Elo, explicit fallback confidence, current versus historical team metrics, prior and situational/injury/park/weather context; keeps home-margin versus bookmaker-line conversion distinct. Managed Elo mode refuses legacy untyped admission. No coefficients, weight/defaults or approvals changed.",
+    "Historical reconstruction uses mutable team metrics with date-only or NULL calculation_date admitting current-season row and metadata pregame_safe=true locally, while outer historical snapshot explicitly declares pregame_safe=false. Current injury/weather/depth data and same-day unknown clocks remain source limitations; this read does not certify retrospective pregame availability.",
+    "Market extraction selects first matching line/Over total and stored quote source; isHomeTeamOutcome uses contains against possiblyempty team location/name, potentially any nonempty outcome if eithercomponentempty. Actual supported row/provider/control not reproduced here; no market defect count or fix claimed.",
+    "Explicit scheduled batch hydrates all selected games; historical backfill materializes all selected rows and optionalprofile IDs, raw numeric/date options cast/parse in command. Privileged CLI safety/resource/strict selector qualification remains separate; no backfill or sync executed.",
+    "Probable-pitcher refresh dry-run intentionally syncs scoreboards and pitcher projections but skips prediction regeneration, as signature says; no read-only claim. Sync/projection/regeneration failures aggregate failure exit. Source entry has no outer transaction; generation delegates canonical writer when retired.",
+    "No supported new Game-to-Event inversion established by these inspected entries. Existing publication transaction-entry finding remains open for other callers; no blind lock reorder performed.",
+    "Outer legacy parent execute writes prediction and snapshot separately then optional narrative; no atomic receipt/concurrency guarantee follows from this review. Model math is descriptive source, not calibrated or independently validated."
+  ],
+  "changes": "None. No provider, forecast generation, database mutation, jobs or fits executed."
+}

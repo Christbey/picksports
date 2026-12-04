@@ -1,0 +1,28 @@
+{
+  "started_at_utc": "2026-11-26T20:46:55.337235+00:00",
+  "scope": "Private complete MLB numeric tabular and period prototypes plus bounded inventory; synthetic parity and negative controls only",
+  "source_files": 33,
+  "manifest_sha256": "d38891b3d7fe0b55ad20474d60c243895483e486b2c8f6eaf67cca59aae0f1e6",
+  "environment_allowlist_names": [
+    "HOME",
+    "LANG",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONNOUSERSITE",
+    "PYTHONPATH",
+    "PYTHONUTF8",
+    "TMPDIR",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "production_accessed": false,
+  "exit_code": 1,
+  "seconds": 1.65,
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T20:46:56.989954+00:00",
+  "log_sha256": "d2662b0f3d249712408e6a051b4e46434e912ce3e2d7ab37ee7c2d5aefb3a361",
+  "terminal_summary": "F                                                                        [100%]\n=================================== FAILURES ===================================\n______ test_probability_blend_grid_never_rounds_above_declared_anchor_cap ______\n\n    def test_probability_blend_grid_never_rounds_above_declared_anchor_cap():\n        from picksports_mlb_ml.blending import select_probability_blend\n        labels = np.tile([0, 1], 20)\n        anchors = np.where(labels == 1, .99, .01)\n        models = {'logistic_regression': np.full(40, .5), 'xgboost': np.full(40, .5)}\n        blend = select_probability_blend(models, anchors, labels, maximum_anchor_weight=.66)\n>       assert blend['weights']['anchor'] <= .66\nE       assert 0.7 <= 0.66\n\ntests/test_numeric_role_admission.py:164: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_numeric_role_admission.py::test_probability_blend_grid_never_rounds_above_declared_anchor_cap\n1 failed, 17 deselected in 0.99s\n"
+}

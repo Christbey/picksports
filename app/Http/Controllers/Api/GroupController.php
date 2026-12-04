@@ -10,6 +10,7 @@ use App\Models\Group;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\DB;
 
 class GroupController extends Controller
 {
@@ -32,18 +33,22 @@ class GroupController extends Controller
     {
         $validated = $request->validated();
 
-        $group = Group::query()->create([
-            'owner_id' => $request->user()->id,
-            'name' => $validated['name'],
-            'type' => $validated['type'] ?? 'bracket_pool',
-            'sport' => $validated['sport'] ?? null,
-            'season' => $validated['season'] ?? null,
-        ]);
+        $group = DB::transaction(function () use ($request, $validated): Group {
+            $group = Group::query()->create([
+                'owner_id' => $request->user()->id,
+                'name' => $validated['name'],
+                'type' => $validated['type'] ?? 'bracket_pool',
+                'sport' => $validated['sport'] ?? null,
+                'season' => $validated['season'] ?? null,
+            ]);
 
-        $group->users()->attach($request->user()->id, [
-            'role' => 'owner',
-            'joined_at' => now(),
-        ]);
+            $group->users()->attach($request->user()->id, [
+                'role' => 'owner',
+                'joined_at' => now(),
+            ]);
+
+            return $group;
+        });
 
         return (new GroupResource($group->fresh()))
             ->response()

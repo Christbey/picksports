@@ -1,0 +1,35 @@
+# Nonbasketball parser independent review
+
+November 25, 2026. Complete-file read-only review of fifteen runtime files and five test files listed in `nonbasketball-parser-independent-coverage.csv`. This is a targeted review of observed-value parsing, batch preservation, identity and locked-game admission. No application/database tests or provider requests were run by this reviewer. Three PHP/local-or-autoload-only probes confirmed local arithmetic/parser behavior without booting the application, database or network.
+
+## Findings sent to backend owner before final freeze
+
+1. **NB-I01 — CFB defensive aggregate bypasses numeric admission.** `CFB/SyncTeamStats` checks defensive sack totals with `is_numeric`, nonnegative comparison and `floor(value) === value`, then casts to integer. `1e309` passes as infinity and casts to zero. The nonextended player parser does not validate these defensive aggregate values, so a malformed observation can become observed `sacks_allowed=0`. Require finite/range-valid integer admission before any mutations, with prior-batch preservation regression.
+2. **NB-I02 — duplicate player/category observations can overwrite facts or identity.** CFB validation reconciles only the first passing/rushing category, while its writer stages every category with last-write-wins fields. A later conflicting passing category can therefore write yards different from those used to certify completeness. Abstract NFL and MLB player writers likewise overwrite repeated keyed observations; MLB additionally lacks the NFL/CFB cross-team repeated-athlete guard. Reject conflicting duplicate canonical observations and ambiguous cross-team attribution before replacement. Preserve legitimate multi-category merging for the same athlete.
+3. **NB-I03 — distinct aliases can conflict without refusal.** Football team parsing overwrites canonical `redZoneScores`/`redZoneAttempts` between scalar and pair observations according to source order. A pure probe produced scores two versus one by reversing `redZoneScores=1` and `redZoneEfficiency=2-3`. MLB player `mappedStat` selects the first synonym (H versus hits, K versus SO), and direct H/AB can disagree with H-AB. MLB team alias selectors have the same precedence boundary. Require canonical-value agreement when multiple supported aliases are supplied.
+
+4. **NB-I04 — CFB child mutations continue after rejected team replacement.** `CFB/SyncTeamStats` invokes its parent's guarded replacement, then unconditionally applies defensive-sacks fallback and `team_attributed_stats` updates even when the parent returned zero because a previously observed field was omitted. A rejected sparse batch can therefore still change prior projections while reporting zero synchronized rows. Stop child mutations on rejected replacement and assert complete prior attributes remain unchanged.
+
+These are source-verified findings, not evidence of compromised providers or a claim that current production data contains the malformed observations. Backend owns corrections and tests; no runtime file was edited by this reviewer. The CSV initially records the reviewed pre-follow-up snapshot; final owner changes require a separate reread/hash update before this report can state resolution.
+
+## Controls verified and test integrity
+
+Strict integer/finite-decimal/pair/label helpers reject blank, truncated, malformed and duplicate-label observations rather than defaulting them to zero. Missing supported fields remain null; previously observed fields cannot be discarded by a sparse replacement. NFL/MLB stage observations before destructive replacement inside the game connection transaction and reload the current game with a lock. CFB revalidates against its locked game and keeps negative/team-attributed identities separate from individual players. Team membership and prior-batch identity coverage reject unrelated or missing replacement teams.
+
+The complete atomic ingestion test retains the one-identity-read and model-created event assertions and injected second-write rollback checks. Sparse MLB/NFL fixture changes describe only their actual previously observed fields; they do not lower those query/event budgets. Grammar-aware query matching supports both SQLite and MySQL quoting. CFB scoring tests now create separate archive revision fixtures instead of rewriting an immutable prior source hash/path, while retaining contradiction, source-change, raw-play and historical-season assertions.
+
+Remaining boundaries include local semantic current-state ordering rather than an invented upstream revision order; conditional acceptance of sparse first imports does not establish a complete boxscore. No blanket sports-ingestion, historical data or whole-application certification is claimed. Final integrated MySQL/SQLite replay belongs to the parent after owner fixes freeze.
+
+
+## Owner remediation and independent reread
+
+The backend owner implemented candidate repairs for NB-I01–04. This reviewer reread the changed runtime paths and new regressions without editing runtime or running application/provider tests:
+
+- Defensive CFB aggregate sacks now pass strict finite/range integer admission while team attributes are staged, before prior-observation preservation. Invalid aggregates remain unknown on a first import and cannot become invented zero or erase an observed prior value. Direct valid team observations remain preferred.
+- Football/MLB merged observations reject contradictory canonical values, MLB rejects cross-team athlete attribution, and CFB validation rejects repeated normalized category names and repeated athlete identity inside a category. The last guard closes the additional identical-duplicate case where yard totals were counted twice but a merged player row was stored once. Distinct legitimate categories for one athlete remain supported.
+- Football scalar/pair assignments and MLB supported synonyms/combined H-AB observations must agree. Conflicting values no longer select an answer by field order.
+- CFB team metadata updates stop when the staged parent replacement declines the batch. Defensive fallback is part of the guarded staged attributes, and a regression preserves every prior team attribute on refusal.
+
+Owner-reported verification: five new desired assertions first failed before the core repairs; two residual duplicate-coverage cases also failed before their final guard. The latest focused owner run reports **53 passed / 142 assertions** across nonbasketball integrity, ledger and CFB team suites. This is owner evidence, not an independent rerun or final whole-application replay. Complete final integration remains the parent's release gate. No additional actionable core regression was established in the final reread. Exact hash receipts identify the reviewed candidate revision; formatting-only follow-up may require receipt refresh.
+
+Backend confirmed exact-owned final Pint completed without further semantic core changes. Coverage hashes refreshed to that formatted revision before the parent integrated freeze; no reviewer runtime/test changes.

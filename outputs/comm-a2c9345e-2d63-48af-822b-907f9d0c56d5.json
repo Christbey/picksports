@@ -1,0 +1,5 @@
+{
+  "status": "command.success",
+  "output": "Syncing odds for upcoming games (next 2 days)...\nOdds match coverage: 57/58 local actionable games (98.3%).\nSuccessfully updated odds for 57 games.\n",
+  "exitCode": 0
+}

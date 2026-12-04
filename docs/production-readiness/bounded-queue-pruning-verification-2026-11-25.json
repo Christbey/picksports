@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-25",
+  "finding": "OPDB05",
+  "mock": {
+    "passed": 9,
+    "assertions": 54,
+    "seconds": 1.81
+  },
+  "native_redis": {
+    "passed": 9,
+    "assertions": 37,
+    "seconds": 0.07
+  },
+  "budgets": {
+    "entries": 1000,
+    "per_payload_bytes": 262144,
+    "total_bytes": 4194304
+  },
+  "fixture": {
+    "private_directory_mode": "0700",
+    "tcp_disabled": true,
+    "memory_cap_mib": 32,
+    "persistence_disabled": true,
+    "identity_verified": true,
+    "shutdown_verified": true,
+    "owned_directory_removed": true
+  },
+  "unique_lock_release": false,
+  "production_calls": false,
+  "hosted_ci_verified": false,
+  "whole_run_repeated": false,
+  "files": {
+    "app/Console/Commands/Queue/PruneStaleFootballGameDetailsJobsCommand.php": "fcc51c189fee91403fc0e6075348116cdde68db4103fbffa75dfc4c13b40f0bb",
+    "app/Support/Queue/BoundedReadyQueueScripts.php": "a0c98e211c844912d515666e629b110e543dd348474536b465186873ae2f8f27",
+    "tests/Feature/Queue/PruneStaleFootballGameDetailsJobsCommandTest.php": "7165ab0a0dabe9f2cc0d42135eebf40291fec3cd01f04e027592a188d8c27590",
+    "tests/Integration/Redis/BoundedReadyQueuePruningTest.php": "ebb66b78ea25042c492d8883f9f422242bff5cf026884126e89bd88211d58678"
+  }
+}

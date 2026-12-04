@@ -1,0 +1,27 @@
+{
+  "before_source_sha256": {
+    "app/Console/Commands/NFL/BackfillHistoricalPredictionsCommand.php": "9a42d51366bfa6e24a08c8bbb91573d7b3ae056c8a27933f8eb9fcfe66f21a06",
+    "app/Console/Commands/WNBA/BackfillHistoricalPredictionsCommand.php": "d01b296f4883273b7f1ff8698ba6c817cc5f50b3158b21cefbd8be3ced7f9aa2"
+  },
+  "after_source_sha256": {
+    "app/Console/Commands/NFL/BackfillHistoricalPredictionsCommand.php": "dcc69457c6ed6f657a44ce5ba9e08218c4a6115a3ec433a3c6a3c8bd6530c77a",
+    "app/Console/Commands/WNBA/BackfillHistoricalPredictionsCommand.php": "c05496f17589bdf50ae0f4eb1460404d6b3e174e918e71d1eac2c810985639e5",
+    "tests/Feature/Predictions/HistoricalRegradeAdmissionTest.php": "61c6e1993d43ecc1d49e57cd790097f5de33a07809113ef9f66a3601e842d4d3"
+  },
+  "before": {
+    "failed": 2,
+    "assertions": 2,
+    "seconds": 1.61,
+    "log_sha256": "25746b7c9fd9c91bea6b8852073a289d57eadc4dcd1ed25d6cce1a4b8da1b2de"
+  },
+  "after": {
+    "passed": 63,
+    "assertions": 264,
+    "seconds": 2.93,
+    "log_sha256": "86326a9f487b1ad30538f356708d84ea72c8199fd904d58a57f54704d0fc06d5"
+  },
+  "pint": "passed exact paths",
+  "scope": "NFL/WNBA historical --regrade refusal and existing legacy grade atomicity; no ordinary historical generation certification",
+  "production_mutated": false,
+  "provider_calls": false
+}

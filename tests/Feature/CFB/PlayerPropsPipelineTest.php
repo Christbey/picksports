@@ -18,6 +18,7 @@ use App\Services\CFB\CfbPlayerEvidenceService;
 use App\Services\ESPN\CFB\EspnService;
 use App\Services\OddsApi\OddsApiService;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Artisan;
 use Laravel\Sanctum\Sanctum;
 
 require_once __DIR__.'/../../Fixtures/cfb_complete_box.php';
@@ -158,6 +159,8 @@ test('preparation imports roster before box scores and links previously unknown 
     $prop->update(['player_id' => null]);
     $this->player->delete();
     $espn = Mockery::mock(EspnService::class);
+    $espn->shouldReceive('swapRefreshBudget')->with(null)->times(4)->andReturn(null);
+    $espn->shouldReceive('assertRefreshRows')->with(0)->andReturnNull();
     $roster = ['athletes' => [['items' => [['id' => '123456', 'firstName' => 'Dante', 'lastName' => 'Moore', 'fullName' => 'Dante Moore', 'displayName' => 'Dante Moore']]]]];
     $espn->shouldReceive('getRoster')->with((string) $this->team->espn_id)->andReturn($roster);
     $other = ['athletes' => [['items' => [['id' => '654321', 'displayName' => 'Other Player', 'fullName' => 'Other Player']]]]];
@@ -180,7 +183,8 @@ test('preparation imports roster before box scores and links previously unknown 
         $espn->shouldReceive('getGame')->with((string) $history->espn_event_id)->once()->andReturn($payload);
     }
     app()->instance(EspnService::class, $espn);
-    $this->artisan('cfb:prepare-player-props', ['--date' => '2026-09-12'])->assertSuccessful();
+    $exit = Artisan::call('cfb:prepare-player-props', ['--date' => '2026-09-12']);
+    expect($exit)->toBe(0, Artisan::output());
     expect(PlayerStat::count())->toBe(6)->and($prop->fresh()->player_id)->not->toBeNull();
     expect((float) data_get($prop->fresh()->confidence_decomposition, 'stat_summary.season_avg'))->toBe(300.0);
 });

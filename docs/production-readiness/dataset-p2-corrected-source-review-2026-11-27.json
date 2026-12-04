@@ -1,0 +1,41 @@
+{
+  "reviewed_at_utc": "2026-11-27T15:45:04.878930+00:00",
+  "status": "ACCEPTED scoped independent source/evidence peer; no reviewer execution or adoption",
+  "manifest": {
+    "path": "/private/tmp/ops-dataset-allocation-6sfekv8j/final-overlay-manifest.json",
+    "sha256": "7a6c50fe52b48e6d3d7feabc17ac1808f125b9c7fe5e1f52b7917d203e4ec3a4"
+  },
+  "report": {
+    "path": "/private/tmp/ops-dataset-allocation-6sfekv8j/final-corrected-report.json",
+    "sha256": "8d3a0c9a487a64f01e1ca640b2cf4b3d5fd2edd8c3d5297f3aaff6758bbafebd"
+  },
+  "source_hashes": {
+    "app/Services/ML/ModelArtifactRegistry.php": "fb578ce9bbef43923c4b4aa24ab151c957437fd13ea3be5b8b57fa4e71563dd5",
+    "app/Services/MLB/MlbExistingArtifactStorage.php": "ff4ea556fa2dc753f458e24f26d60c715fdcc32e572a795f046e71b88c0d07e9",
+    "tests/Integration/SQLite/RegistryDatasetBoundaryTest.php": "15523f0da0ab9a6bbf4aeff9b1612f7cc240831e279b08648b878b416406d2d6",
+    "tests/Integration/SQLite/RegistryDatasetAllocationTest.php": "e09ec9f71540e8e685c1e524165583fa031dc2fdbebe2e9abface69fdb042c73",
+    "tests/Integration/MySql/DatasetP2NativeBoundaryTest.php": "3c9ebc0a859f1a908bbe2b69f3a574bf484a0d95036f399cbd30ebb99ff37f17"
+  },
+  "evidence_count": 24,
+  "reads": [
+    "Full Registry1006 lines and MlbExistingArtifactStorage354 lines; full SQLite boundary/allocation and native5 tests; complete declared diff, report/evidence logs and native runner; targeted existing bounded stream helper/admission fingerprint cache-path exclusion"
+  ],
+  "assessment": [
+    "Whole metadata CASE<=2MiB before hydration, lexical20k/depth32 before decode and staged merge; retained unrelated metadata checked by expected canonical hash after fresh primary reread",
+    "Run scalar then target artifact lock order, same Connection/PDO ownership, staged exact requested dataset fields checked after observers and savefalse rollback",
+    "Qualified typed source/cohort/current-owner path changes cache hint only, rechecks requested path; readonly attach returns clean stored full header, natural readonly chain qualified",
+    "P1 partial artifact projection unchanged; dataset readonly intentionally full header; no new source/science/promotion approval"
+  ],
+  "proof_scope": {
+    "portable": "Owner executed37/196 at128M, before actual24MiB consumerOOM and separate2observer regressions retained",
+    "native": "Corrected draft before2fail25assert19.51s vs current after5/82PASS48.09s128M; exact5 source hashes match effective manifest;381/269; owned fixture stopped/PIDsocket absent, two journaled PFS SELECT grants restored, instruments unchanged",
+    "old_native": "Oldc0 native3 not relabeled current; no reviewer tests"
+  },
+  "limits": [
+    "2GiB-1 stream ceiling is explicit technical API compatibility policy; typed MLB exporter64MiB unchanged; no all-producer capacity audit",
+    "Metadata128MiB proof limited tested shapes, not hardRSS/fleet/sandbox proof",
+    "Generic inherited transactions/filesystem race/trusted SQL and arbitrary observer mutation outside requested descriptor/metadata remain outside universal guarantee; no production/TLS/grants certification",
+    "Source report before.qualified_dirtychain still says pending, superseded by later native_plan/attribution and exact sealed native before/after receipts; historical wording only, no evidence mismatch"
+  ],
+  "findings": []
+}

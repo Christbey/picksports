@@ -4,13 +4,19 @@ namespace App\Services;
 
 use App\Models\User;
 use App\Models\WebPushSubscription;
+use App\Services\WebPush\PushEndpointPolicy;
+use App\Services\WebPush\PushHttpTransport;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 use RuntimeException;
 
 class WebPushService
 {
     public function __construct(
         private readonly SiteAssetStorage $siteAssetStorage,
+        private readonly PushEndpointPolicy $endpoints,
+        private readonly PushHttpTransport $transport,
     ) {}
 
     public function isConfigured(): bool
@@ -39,17 +45,32 @@ class WebPushService
             throw new RuntimeException('Invalid push subscription payload.');
         }
 
-        return WebPushSubscription::updateOrCreate(
-            ['endpoint' => $endpoint],
-            [
-                'user_id' => $user->id,
-                'public_key' => $publicKey,
-                'auth_token' => $authToken,
-                'content_encoding' => $contentEncoding,
-                'user_agent' => $userAgent,
-                'expired_at' => null,
-            ]
-        );
+        $this->endpoints->host($endpoint);
+        if (strlen($endpoint) > 255) {
+            throw ValidationException::withMessages(['endpoint' => 'This push endpoint exceeds the current 255-character storage limit.']);
+        }
+        $attributes = [
+            'user_id' => $user->id, 'public_key' => $publicKey, 'auth_token' => $authToken,
+            'content_encoding' => $contentEncoding, 'user_agent' => $userAgent, 'expired_at' => null,
+        ];
+        // The unique endpoint is reserved before locking, so concurrent initial
+        // registrations converge without overwriting another account's secrets.
+        $subscription = WebPushSubscription::query()->firstOrCreate(['endpoint' => $endpoint], $attributes);
+
+        return DB::transaction(function () use ($subscription, $user, $publicKey, $authToken, $contentEncoding, $attributes): WebPushSubscription {
+            $subscription = WebPushSubscription::query()->lockForUpdate()->findOrFail($subscription->id);
+            if ($subscription->user_id !== $user->id
+                && (! hash_equals($subscription->public_key, $publicKey)
+                    || ! hash_equals($subscription->auth_token, $authToken)
+                    || ! hash_equals($subscription->content_encoding, $contentEncoding))) {
+                abort(409, 'This subscription belongs to another account. Reset browser push permissions and create a new subscription.');
+            }
+            // Matching both subscription keys is explicit possession proof for a
+            // legitimate browser switching accounts; an endpoint alone is not.
+            $subscription->fill($attributes)->save();
+
+            return $subscription;
+        });
     }
 
     public function removeSubscription(User $user, ?string $endpoint = null): int
@@ -94,8 +115,9 @@ class WebPushService
         }
 
         try {
+            $this->endpoints->host($subscription->endpoint);
             $request = $this->buildEncryptedPushRequest($subscription, $payload);
-            $response = $this->post(
+            $response = $this->transport->post(
                 $subscription->endpoint,
                 $request['body'],
                 $request['headers']
@@ -103,7 +125,7 @@ class WebPushService
         } catch (\Throwable $e) {
             Log::warning('Web push send failed during request build.', [
                 'subscription_id' => $subscription->id,
-                'error' => $e->getMessage(),
+                'exception_class' => $e::class,
             ]);
 
             return false;
@@ -126,7 +148,6 @@ class WebPushService
         Log::warning('Web push provider returned non-success status.', [
             'subscription_id' => $subscription->id,
             'status' => $response['status'],
-            'response' => $response['body'],
         ]);
 
         return false;
@@ -146,6 +167,9 @@ class WebPushService
 
         $serverKey = openssl_pkey_new([
             'private_key_type' => OPENSSL_KEYTYPE_EC,
+            // PHP validates the numeric default before honoring the EC curve.
+            // The explicit curve still produces a 256-bit P-256 key.
+            'private_key_bits' => 2048,
             'curve_name' => 'prime256v1',
         ]);
 
@@ -223,36 +247,6 @@ class WebPushService
             'url' => $payload['url'] ?? '/',
             'tag' => $payload['tag'] ?? null,
             'data' => $payload['data'] ?? [],
-        ];
-    }
-
-    /**
-     * @return array{status: int, body: string}
-     */
-    private function post(string $endpoint, string $body, array $headers): array
-    {
-        $ch = curl_init($endpoint);
-
-        curl_setopt_array($ch, [
-            CURLOPT_POST => true,
-            CURLOPT_HTTPHEADER => $headers,
-            CURLOPT_POSTFIELDS => $body,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT => 20,
-        ]);
-
-        $responseBody = curl_exec($ch);
-        $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-        $curlError = curl_error($ch);
-        curl_close($ch);
-
-        if ($responseBody === false) {
-            throw new RuntimeException("Push provider request failed: {$curlError}");
-        }
-
-        return [
-            'status' => $status,
-            'body' => is_string($responseBody) ? $responseBody : '',
         ];
     }
 

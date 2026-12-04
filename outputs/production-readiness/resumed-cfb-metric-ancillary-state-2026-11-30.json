@@ -1,0 +1,515 @@
+{
+  "status": "ACTIVE_PRIVATE_METRIC_ANCILLARY_CHECKPOINT_NOT_WHOLE_ACCEPTANCE",
+  "work": "/private/tmp/root-cfb-metric-ancillary-fix-b9laivvt/work",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/metric-ancillary-fix-binding.json",
+  "input_count": 21178,
+  "composition": {
+    "private_delta_paths": 85,
+    "new_paths": 60
+  },
+  "delta": [
+    {
+      "path": "app/Actions/CFB/CalculateElo.php",
+      "sha256": "da6d1d4dfe7ceda7764d8d6597a2cbfc50e45a04b33ee87a23d1726536f9e242",
+      "base_sha256": "4032ec96a758d4e96e37425dbc87ce5671ddfcf5140ba670a6639be19a8abe99"
+    },
+    {
+      "path": "app/Actions/CFB/CalculateTeamMetrics.php",
+      "sha256": "437073129c09403ee8d13e5096cea8cacba5263cf094aaddba5e0d26c7aa6417",
+      "base_sha256": "726d106916670dbb2753cb7a48e606a87e109a4ae4c3997fd2a55817e1f9873d"
+    },
+    {
+      "path": "app/Actions/CFB/GeneratePrediction.php",
+      "sha256": "3b825945eaf38652a92971554990ba709e31cf73561c1e3105a9b003d76033ac",
+      "base_sha256": "fe03a2f5dcd710aab02e86a93c99d7c3233de14eb9b751b8c66a4570686dae08"
+    },
+    {
+      "path": "app/Actions/ESPN/AbstractSyncGames.php",
+      "sha256": "1a699fc5f0ee3c00fbd333efc87f9d8ff879f1991fbe969716f78b41ca038228",
+      "base_sha256": "750746f0667a6a56c4f69d0e0379723cb472fd55e2459f90fd343e790c1c1802"
+    },
+    {
+      "path": "app/Actions/ESPN/AbstractSyncGamesFromSchedule.php",
+      "sha256": "f18fbe990316bbf3431a9c4d037c5bef7ee5027bc94eeca212ace25af470e0e5",
+      "base_sha256": "cb95711cc4d487882eeb78d4424cd37ea6d202b4f56736d945172547c27bb257"
+    },
+    {
+      "path": "app/Actions/ESPN/AbstractSyncGamesFromScoreboard.php",
+      "sha256": "c2a305049af668429490e1613317127625150181bd6158170f182e58949207f8",
+      "base_sha256": "7ccfc5fc77b57e3a0927c779a026341a109038e9e68a55ba53ca602ee21249b3"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/Concerns/CoordinatesCfbGameWrites.php",
+      "sha256": "3e4ece1d1151a4d3b92cf342ad503e80fa0ebcce5ccefb3c12f13c494f433b2f",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGameDetails.php",
+      "sha256": "75ca69d300c87ba491b8b6e43135f6e007399fccdf558e25cbacb649460fe104",
+      "base_sha256": "a6762afac5f48ffebc5653efb8bfb915d25efa8aa775f9c9eccb8a90338410df"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGameMetadata.php",
+      "sha256": "1ca80ce90e62ddcaaaf7887e8fc0f1d83e08143ed4fca1232abffbd1166697ce",
+      "base_sha256": "baef26a91c15156a684991f04f1cd5dcc9e586f3d988233cbe4251619bf0c7cb"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGames.php",
+      "sha256": "783e3aa0c762f2286b360b7da2080d65a60c50a7e45808d45fc31bc1732d972f",
+      "base_sha256": "ee19328d3cd87ec1c2dec91aaab598427d42cd5f376626239a58e410979c6cee"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGamesFromSchedule.php",
+      "sha256": "6e844992d9315e11ec1fa73c238f3a9fffe1dd1fd0e849303bfc32cda288c8a5",
+      "base_sha256": "0e1fa7ade929aa525f1b79feebdb12be09fb34867906e6fef58010f38cec3041"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncGamesFromScoreboard.php",
+      "sha256": "9165f75cbeae84a8aa698093a627f6ac21e3c5a5a677c3f773277b9dcbd9ad7a",
+      "base_sha256": "302e2cbc632c3db547fa4ddde7552ea1a4a0f0c05599bc8c4fcdaafbacde6e3e"
+    },
+    {
+      "path": "app/Actions/ESPN/Concerns/CoordinatesProviderGameWrites.php",
+      "sha256": "24d50ef07c0420eed5353a45f57a2a51c5388a60ee84f98682528674b4eaa492",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Actions/Sports/Concerns/CalculatesTeamTrueEpaFromPlays.php",
+      "sha256": "b01a30d709769a2b723dc54d583a2ddc11756c02dff831d017b58dca992e1fe3",
+      "base_sha256": "96b773f763f2eea4cea5b2aab321d00417640860953f2b70362923026a561e40"
+    },
+    {
+      "path": "app/Console/Commands/CFB/InspectFinalStartRecoveryCommand.php",
+      "sha256": "bf5f025da8c20dfb55a533456979e079c375bfdc1f77952ccf6fa179d3858ce0",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Console/Commands/CFB/RegisterCalculationReleaseCommand.php",
+      "sha256": "794881ab868580d1492d678d578e697bf57a0d38310de6b859f4d18cffdaa644",
+      "base_sha256": "165c50287f3ddffff2f4d311459329fb94af8641ea4c0de8f7678789ed3057a1"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbCurrentReleaseAuthority.php",
+      "sha256": "5cf5b4654ed5d9104eaed327e38199d29876ceb1b3559fa24b2fa0bd77dbf959",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbCurrentReleaseExpectation.php",
+      "sha256": "5158bb2de3f567f76922c5b4ff0e409aef2c92e3044ee073342ff6d160ff8e91",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloActiveContext.php",
+      "sha256": "538a61f22946d6497c9b369ed939bc41ad59dad6944d91a69f0a18051bb73b25",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloContextResolver.php",
+      "sha256": "a4a7b724763853d77ae93d08b70468017238266491545005871752b599bde455",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloExecutionProfile.php",
+      "sha256": "75d07ac953fd838dacba971c651959d497df64efb084ee50e8ddaf63bda2eb12",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloProfileRouter.php",
+      "sha256": "5aae09390e3c56cf84cdce8132ea5ef68dd844d6b213fb8c4ca06810645864da",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloReceipt.php",
+      "sha256": "f455622daf58e5a118ae42b706665c5de2105b803585be24e410e44f1bf8bf3f",
+      "base_sha256": "491cb683eceb88481a7955fa774fcbc2aa6242d8700e6280856423ff4a1a2c2e"
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloReleaseClock.php",
+      "sha256": "507625da329f8425971563bec87c31f8bbcb540d8f351c219951e631be7b6e6b",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloReleaseReadStore.php",
+      "sha256": "c48871e0b8ca5ab1ba5a80f690922d31e793d3a62722f174f9862fb647b333e2",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloReleaseSelection.php",
+      "sha256": "62b01cef3437be08aa1b1492188d9544f5f0d4e82af8f05ee4bcfb2d9b596791",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbEloStartEvidence.php",
+      "sha256": "edc9ee623b6106aff0931b62914017c1ad8b29b43990d08a99e3e88463ca09a7",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartObservation.php",
+      "sha256": "b92d4f89615533f61f766dfb11ee7dab1fbdf52cf31f898d4d0302219a73caa3",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartPlanAdmission.php",
+      "sha256": "985c5b3ba8240304ef13755492a9ebe63470dae7854c885ed0739b3d31240ffb",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartRecoveryPlanFile.php",
+      "sha256": "5e277453d2047f6977927e284d06a85148eafd8cee02f71b7c8006aa95927f00",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartRecoveryPlanReader.php",
+      "sha256": "37df3c74cd4d1e69bd0d158134cca213d3141b60fd6cd961e2ad9395077a6339",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbFinalStartRecoveryPlanner.php",
+      "sha256": "379ce042080c164ba39dd02e7ffda32f492df1d22e00c0ae9896c913eae54625",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbGameProducerCoordinator.php",
+      "sha256": "da018989c7638c981b9a1317de624320a1225df7b90875b804f5c6d7c45a8c8d",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbMetricSourceReads.php",
+      "sha256": "99f6cb2182be762f0491f3194b2e688cbaa9b5047f9c70379e722893dcf9e250",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/CfbProducerClockReconciliation.php",
+      "sha256": "e3cd06bcdc791dafa5d37cf9c9ac78e0142bb82bed55b90a43a1aef7733e6b88",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Elo/EloRebuildService.php",
+      "sha256": "5cc9f3a557b8da73291e5ed85c05681b859854e687cd27625ff3abda8cd4f478",
+      "base_sha256": "a33c321c001655996a03331afadd2b40ba381533eb4259daf03177e2f65b8614"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbCalculationReleaseRegistrar.php",
+      "sha256": "0f48bd85b9caa5495ffdcd5210b8d97e5db196f4c62ff212acb1783523002b95",
+      "base_sha256": "a79f186ef6ac69f764be2cdd0fb07b0ef821e54b0a33c107ce960577e1cf7fae"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbEloInputCapture.php",
+      "sha256": "981e2175924dc70a92fd813fb165d088acd340badbdfd89624eda3047f6c7f10",
+      "base_sha256": "cf4810533a3915fd58d38031d5ff6e0c07a36657e388d0b40efe24202cdf7f14"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbFrozenBaselineComparison.php",
+      "sha256": "7e7fc52f7ea09e929e6284bab17f068007b78a90634c140404535bfaa69b1b08",
+      "base_sha256": "19753a3a5fa37ca3ddad03fc9ed83753459d68ed1721a11f315aab8c3f57f1d2"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbInputSnapshotBuilder.php",
+      "sha256": "d4d54842f77c2ef7f49707cc8be7f97f297b8aca01b54ba506aee545c5361940",
+      "base_sha256": "ea012b5a169868ce64a70bd4fd0bf75f66828071fadb6c55e2bd7e27dd670521"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbPointInTimeElo.php",
+      "sha256": "d1eb11dace05e03a1b583638c2c8ff224faafef42f498f0e8b340d7555706a21",
+      "base_sha256": "87b11ed1d1777c194a45cdd52fb928c686ecd4a6a3ea7db71b549ba89ee95d5f"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbProspectiveCalculationReleaseDefinition.php",
+      "sha256": "81b2ca25d7cc1536a6ccd772fcc94d7635776e6f5e76d7b21d91372429db63de",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbReleaseApprovalPolicy.php",
+      "sha256": "422ba05ffef822f9a22207fbc917d77fbb9a48e6fb1c53c3baf3ed69ff52c3fc",
+      "base_sha256": null
+    },
+    {
+      "path": "app/Services/Predictions/CalculationReleaseManager.php",
+      "sha256": "306797b7770b9d7d167b4748962fd4da6299c57160772e7b9300e6ba7d0672a4",
+      "base_sha256": "20c58ee1b12c8e4e12a88d0542cdb86e681836e2f079978911971ac03753d22c"
+    },
+    {
+      "path": "app/Services/Predictions/CanonicalRulesReleaseRegistrar.php",
+      "sha256": "5ce714db621625d9027d0edf3de947d7c5a903f419de0d37fec546b5eab05465",
+      "base_sha256": "8fae473b008eccbc068ee0348f71dfeb04e1db68d8bb022d296c4a50103fd784"
+    },
+    {
+      "path": "app/Services/Sports/Elo/EloWriteTargetIdentity.php",
+      "sha256": "7d049d92b1428ca78a5d9670fa6cde6ff0c107ee04c891a00e6336a6bdec4bb6",
+      "base_sha256": "324b824f66a66d780bd48423df3518300dcd51f6d4e61b90ac2e7227ccb4d25b"
+    },
+    {
+      "path": "docs/operations/cfb-pregame-pipeline.md",
+      "sha256": "5a2331048685ae993286cc3c5e4104c41efc11405050c9fa1be4c64b677f56f1",
+      "base_sha256": "5226296eac717f8206dacd9f2bd7bdaa8b46d32babd85d1373f418e226429a82"
+    },
+    {
+      "path": "tests/Fixtures/cfb_prospective_producer.php",
+      "sha256": "3c65318bb0d5388109108852efb413a43bae5bb5c0154c2ffed916bd3fcbc815",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/MySql/CfbCurrentReleaseNativeBoundaryTest.php",
+      "sha256": "d87358a94795224f54e1dd925be67c8c0de736ab23a7c96f68676df1743b754a",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CanonicalReleaseBindingRegistrationTest.php",
+      "sha256": "cf9ffa99d66ebc26ff44af4a1a045f05704290c00f77edd071a622d1dd7cb49e",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbAuthorizedProfileWritersTest.php",
+      "sha256": "f4c4b9f4a456c4ab8b48cdbe4f95807c539bb09a8b65bd895bc2759a8fa490fa",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbCurrentReleaseAuthorityTest.php",
+      "sha256": "b35e16eabd98141a8e0054ea1eda75ddc937b19100cb973f25e4763ea209d656",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbCurrentReleaseUtcBoundaryTest.php",
+      "sha256": "aa000bcdf614f555eda1427c5d2dedb0a0fb74bd77fd0f420e6ff5327f977585",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbDefaultReleaseWritersTest.php",
+      "sha256": "0c3a4c3f2e522e2b5cabfbafc56d1a4e379f69b284066ef71629eb8dbbd14112",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbDetailsReceiptProducerTest.php",
+      "sha256": "f7d450021e78ee869017b8b1ef8fb5a41d1c2addde99d1913bcb675759d8acab",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbEloContextResolverTest.php",
+      "sha256": "4e2d9647140b860597cc0de0edad91543fd36aafc0f5041fa9b9a66ab0cd5642",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbFinalStartRecoveryPlannerTest.php",
+      "sha256": "8800c25d82d05ff6b08ac7d7536341a73a21eaaeb5ba103b3d8484517b7f7ca2",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbLegacyReleaseBarrierTest.php",
+      "sha256": "74b286551890941f66750335cafd3dde80b2f825f52f103104e7115d90346ea1",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbMetricProspectiveCapacityTest.php",
+      "sha256": "7d4a9976a9a7061fa44351b148ae909f1d5b01ac67cb1ada0368dd746fd82b8f",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbMetricSourceCapacityTest.php",
+      "sha256": "d4e2853bd88bce3d56e99e2fbd256a2f6a9ec4f90b7556f3379d00f69e493cee",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbMetricWriterAuthorityTest.php",
+      "sha256": "19e26f1578cc87012b3f8636ef14badbc8c048e61cefd66c4fc4840f390ab643",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProducerExistingFinalGuardsTest.php",
+      "sha256": "1d73b8293b17bd60e1890a016683503bf40d1351af7c7a90e493cca1b65e31ea",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProfileCaptureRoutingTest.php",
+      "sha256": "54f46c8eaf13aff44b07ce0b9395939c24218fb188794ba3455ee0696eb7058f",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProfileDefaultConservationTest.php",
+      "sha256": "569fd27a3f60a6726d426765c2adfd9b0a5d0b09146c45b7243f61e008c61c7d",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProfileLegacyPreviewTest.php",
+      "sha256": "28ecdb9b1ab04d97b8bd7c6aa76bf2805d0b1296dd3d159a4341078dc74e5445",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProfilePointInTimeEloTest.php",
+      "sha256": "4a39b1151e9268fee0e36a609687f6bfc956b1b37bce365334b87c7a5a455f9a",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProfileSnapshotRoutingTest.php",
+      "sha256": "6a78bd09c8553791c9039acefe94a6f6cacd8b04f0cc8291524991803faef019",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProspectiveConsumerRoutingTest.php",
+      "sha256": "87f0de77f11a8a8e9a246f9edfc3144d0bbd000482bf99d05b30b5fc779ac73b",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProspectiveMetricsVersionTest.php",
+      "sha256": "d2e85a4eaae5f27d353380003364606c0194985e891d569f2453214b7a5a259d",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProspectiveRegistrationTest.php",
+      "sha256": "cbd41ca38b8b103142d56af4ba4ea443315706a4d6cdbeb1e4cf35eebe0c881b",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProspectiveReleaseApprovalTest.php",
+      "sha256": "3d5384f30e46db0c11d94c623a6fe90596a62d18de31338302cf3f363e10ebad",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbProviderWriteCoordinationTest.php",
+      "sha256": "bfa1abba0d1fe03e8822fcb52a7615d53645d37c9f16d15fbd71ac3ebde4e9b2",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbRecoveryReleaseAuthorityTest.php",
+      "sha256": "30719cd454496ce04a85f0f4187cc1f0408ee0d15cbe40ed732127481f6ff89f",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbRecoverySnapshotCompatibilityTest.php",
+      "sha256": "7d364971165e83e138888c2a02ecd8c6b9f9a10e643c024a9030e7ace06c07f1",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/CfbReleaseReadStoreTest.php",
+      "sha256": "3b7392c6b4713ffa7707ed070b866b8277cd9bba318099c8c7c60ee05c7688bf",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Integration/SQLite/EloOwnedTargetIdentityTest.php",
+      "sha256": "9b3389485882ab7c46315be50955c373d60c2370760bff47086438769b90d690",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Pest.php",
+      "sha256": "bb3f6488d4c4b4968eedd332d474f8245d591daebeaf4b38398b716572feb0b6",
+      "base_sha256": "94ddc83129bb80efa3db5027178230ee4b54a4f2bca8125f271d62042c32e71d"
+    },
+    {
+      "path": "tests/Unit/CFB/CfbCurrentReleaseExpectationTest.php",
+      "sha256": "a5476f5c0a9d7645fda63fba998535f6caa3b6cd8a07529806e7fe3d09d30774",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Unit/CFB/CfbEloExecutionProfileTest.php",
+      "sha256": "1513877a16a2477a6bec9acf3c95b6077544dc5cec93cbd10adb627982198b08",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Unit/CFB/CfbFinalStartObservationTest.php",
+      "sha256": "dd034a2c80e853ec0f4fdcf8966c9d30b9d57a8ae15c66b57169f7602cdba321",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Unit/CFB/CfbFinalStartRecoveryPlanFileTest.php",
+      "sha256": "c267691e4d00e5be35566b5d03dbf5baf9453831f532058cf2575ee8149b5753",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Unit/CFB/CfbProducerClockReconciliationTest.php",
+      "sha256": "31346d771d76a6b310c4177981460ad6874ea307e7e4bc1bcc5d4d5fc8d3d08f",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Unit/CFB/CfbProfileFrozenComparisonTest.php",
+      "sha256": "d76c2a505269a64a5d8ae9feaaeb5f2824b5ec6b7c76f956453a194fd5a5c59b",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Unit/CFB/CfbRecoveryReleaseVersionTest.php",
+      "sha256": "6c4f4c2d13e838ea33d25c81f57357ff3e66495b5aa13b111b256ec6dba10620",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/Unit/CFB/CfbStartEvidenceAndPlanAdmissionTest.php",
+      "sha256": "295f9b1327282dd5399b264e696066b03b990ce37a9a0fdfde9fda7c95796a44",
+      "base_sha256": null
+    }
+  ],
+  "archive": {
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-cfb-metric-ancillary-zmewof85",
+    "manifest_sha256": "c4c37735f6eb2cf23820f433310b3019271d14fd4fafa968534b56b146dfdec1",
+    "references": 354,
+    "objects": 176,
+    "bytes": 12026399,
+    "readback": true,
+    "separate_agent_review": false
+  },
+  "reconciliation": "/private/tmp/root-cfb-resumed157-PREP/metric-ancillary-reconciliation.json",
+  "reconciliation_sha256": "1b6331bf40fff7ae4a00f53861f492929587782a444c0115984366d82d99869b",
+  "native_selected_disjoint": {
+    "tests": 27,
+    "assertions": 362,
+    "scopes": [
+      {
+        "tests": 19,
+        "assertions": 189,
+        "name": "metric writer including five ancillary callbacks"
+      },
+      {
+        "tests": 8,
+        "assertions": 173,
+        "name": "current release and native peer EPA controls"
+      }
+    ],
+    "engine": "Darwin MySQL8.4.6",
+    "failures": 0,
+    "skips": 0,
+    "suppressed_missing_env_warnings": 27,
+    "all_owned_groups_actual_ESRCH": true
+  },
+  "portable_selected_disjoint": {
+    "tests": 69,
+    "assertions": 511,
+    "failures": 0,
+    "scopes": [
+      {
+        "name": "scope-0",
+        "tests": 19,
+        "assertions": 208
+      },
+      {
+        "name": "scope-1",
+        "tests": 1,
+        "assertions": 11
+      },
+      {
+        "name": "scope-2",
+        "tests": 17,
+        "assertions": 134
+      },
+      {
+        "name": "scope-3",
+        "tests": 14,
+        "assertions": 87
+      },
+      {
+        "name": "scope-4",
+        "tests": 18,
+        "assertions": 71
+      }
+    ]
+  },
+  "preserved_failures": "Five callbacks commit without refusal under original app on SQLite (19cases/188assertions,5failures) and exact formatted native replay (19/169,5failures). Tests unchanged in the exact native causal pair; only two application files differ. New guard class is present but unused in that original-app control.",
+  "implementation": "Record actual ordered/current ancillary query predicates and raw row digest; requery without model callbacks after the metric save and refuse changes. Covers consumed Play/TeamStat/FPI/mapping queries; no blanket ancillary closure claim. Guard retains hashes and bounded queries rather than complete model cohorts.",
+  "next": [
+    "Review and qualify current reads and final source validation for injury/player-availability and fallback injury calculations; these still issue ordinary queries beneath a possible recovery-origin RR snapshot.",
+    "Add dedicated mapping native current-read and callback mutation coverage; mapping current locking/final-check code is present but not independently qualified by a targeted mapping fixture.",
+    "Review final ancillary verification placement relative to later source-world/model callbacks; do not infer universal callback coherence from TeamMetric save tests.",
+    "Finish source-bound artifact/publication coherence and explicit owned recovery apply.",
+    "Complete successor per-path attribution, exact catalogs and whole hosted verification before candidate adoption; continue operational gates without staging creation or production mutation/deployment."
+  ],
+  "limits": [
+    "Source157 remains last whole accepted engineering checkpoint; frozen clean candidate unchanged.",
+    "Private selected results are not hosted successor or production acceptance.",
+    "No staging or production mutation/deployment."
+  ]
+}

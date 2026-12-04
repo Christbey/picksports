@@ -1,0 +1,17 @@
+{
+  "autoload_within_snapshot": true,
+  "autoload_classes": {
+    "App\\Models\\User": "app/Models/User.php",
+    "App\\Services\\Auth\\TokenAuthService": "app/Services/Auth/TokenAuthService.php",
+    "App\\Providers\\AppServiceProvider": "app/Providers/AppServiceProvider.php",
+    "Tests\\TestCase": "tests/TestCase.php",
+    "Illuminate\\Foundation\\Application": "vendor/laravel/framework/src/Illuminate/Foundation/Application.php"
+  },
+  "base_path": "/private/tmp/picksports-current-sqlite-714uy_48",
+  "storage_path": "/private/tmp/picksports-current-sqlite-714uy_48/storage",
+  "real_environment_present": false,
+  "configuration_cached": false,
+  "app_environment": "testing",
+  "database": "sqlite::memory:",
+  "sql_activity_measured": false
+}

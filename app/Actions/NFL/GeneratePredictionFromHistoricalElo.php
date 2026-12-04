@@ -4318,8 +4318,6 @@ class GeneratePredictionFromHistoricalElo
             $betClassification = 'model_rule_watchlist';
         } elseif (($betRuleEvaluation['action'] ?? 'none') === 'lean') {
             $betClassification = 'lean';
-        } elseif ($validatedSignals !== [] && $betClassification === 'no_bet_no_edge') {
-            $betClassification = 'validated_winner_watchlist';
         } elseif ($modelSignalClassification === 'strong_model_side' && $this->hasAnalysisEdge($spreadEdge, $totalEdge)) {
             $betClassification = 'model_rule_watchlist';
         }

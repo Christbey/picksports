@@ -1,0 +1,17 @@
+{
+  "status": "PRIVATE_TEST_ONLY_ADOPTED",
+  "manifest_sha256": "4bc53e3f1d8d73ca1526581dd987950c4e11b429a2c7f1b10c41e34a25a2672b",
+  "report_sha256": "bb26fe28d3b970c1da03439aa4e6b6000c30ba68d1d917f8b79fed2e13831c9b",
+  "source_epoch_qualified": 114,
+  "index_pre_sha256": "54f56a5c75544f88e3910dc929bb17b6dce86400d3a077801309cc71cb101859",
+  "ordinal": 116,
+  "source": {
+    "path": "tests/Integration/SQLite/MlbTabularModelIntegrationTest.php",
+    "pre_sha256": "0e0a3847fca53268c77c9f3ebef818c902045c07c5acdb3ac9151d5fa4d602ba",
+    "post_sha256": "bd638ad57ce1a2e79c6591d1dc45ad61c80c65476ebae89cfb2edaac742a0007"
+  },
+  "proof": "Actual3/30 SQLite, strict0, Pint1, exact27 owning opaque IDs conserved; no runtime defect/native/Python fitting claim.",
+  "historical_caveat": "Prior two last-output labels routed to spread-identity mutation; no retrospective intended-fault coverage.",
+  "source_attribution": "Whole 779-line original plus exact one-line composite delta; no new whole manual read count.",
+  "journal": "/private/tmp/ops-mlb-routing-adoption-55fmpu5l/journal-before-all-writes.json"
+}

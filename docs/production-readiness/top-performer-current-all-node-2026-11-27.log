@@ -1,0 +1,3939 @@
+TAP version 13
+# Subtest: actual plan template renders valid null and partial tier features without inventing unlimited access
+ok 1 - actual plan template renders valid null and partial tier features without inventing unlimited access
+  ---
+  duration_ms: 283.932791
+  type: 'test'
+  ...
+# Subtest: actual subscription templates omit billing actions for nonbillable access and keep paid actions
+ok 2 - actual subscription templates omit billing actions for nonbillable access and keep paid actions
+  ---
+  duration_ms: 36.174792
+  type: 'test'
+  ...
+# Subtest: profile preserved-instance bindings follow replaced account props and signal the new email after save
+ok 3 - profile preserved-instance bindings follow replaced account props and signal the new email after save
+  ---
+  duration_ms: 33.227083
+  type: 'test'
+  ...
+# Subtest: editing a selected group user disables the actual Add control until a new selection resolves
+ok 4 - editing a selected group user disables the actual Add control until a new selection resolves
+  ---
+  duration_ms: 115.454625
+  type: 'test'
+  ...
+# Subtest: actual recovery panel hides secrets from markup and assistive technology until explicitly revealed
+ok 5 - actual recovery panel hides secrets from markup and assistive technology until explicitly revealed
+  ---
+  duration_ms: 48.012833
+  type: 'test'
+  ...
+# Subtest: actual authentication and setup templates name the recovery input and secret copy control
+ok 6 - actual authentication and setup templates name the recovery input and secret copy control
+  ---
+  duration_ms: 37.650416
+  type: 'test'
+  ...
+# Subtest: actual billing templates display actionable provider admission errors and distinguish scheduled access end from renewal
+ok 7 - actual billing templates display actionable provider admission errors and distinguish scheduled access end from renewal
+  ---
+  duration_ms: 12.610417
+  type: 'test'
+  ...
+# Subtest: actual checkout template reports a refused charge admission instead of silently resetting loading
+ok 8 - actual checkout template reports a refused charge admission instead of silently resetting loading
+  ---
+  duration_ms: 0.587709
+  type: 'test'
+  ...
+# Subtest: actual billing operation polling fences replaced requests and aborts on unmount
+ok 9 - actual billing operation polling fences replaced requests and aborts on unmount
+  ---
+  duration_ms: 7.920334
+  type: 'test'
+  ...
+# Subtest: actual billing operation template suppresses an unapproved continuation scheme or host
+ok 10 - actual billing operation template suppresses an unapproved continuation scheme or host
+  ---
+  duration_ms: 0.870958
+  type: 'test'
+  ...
+# Subtest: actual billing views separate paid billing from manual access and do not offer impossible cancel or resume actions
+ok 11 - actual billing views separate paid billing from manual access and do not offer impossible cancel or resume actions
+  ---
+  duration_ms: 0.543542
+  type: 'test'
+  ...
+# Subtest: actual admin batch toolbar renders its labeled cursor and submits one bounded batch
+ok 12 - actual admin batch toolbar renders its labeled cursor and submits one bounded batch
+  ---
+  duration_ms: 15.839291
+  type: 'test'
+  ...
+# Subtest: actual admin feedback component never emits a clickable executable or credential-bearing submitted URL
+ok 13 - actual admin feedback component never emits a clickable executable or credential-bearing submitted URL
+  ---
+  duration_ms: 121.189958
+  type: 'test'
+  ...
+# Subtest: actual admin feedback component preserves supported safe links
+ok 14 - actual admin feedback component preserves supported safe links
+  ---
+  duration_ms: 0.532875
+  type: 'test'
+  ...
+# Subtest: submission navigation anchor identifies the form-submission panel
+ok 15 - submission navigation anchor identifies the form-submission panel
+  ---
+  duration_ms: 0.234
+  type: 'test'
+  ...
+# Subtest: export filtering preserves tab-specific query fields and resets incompatible selections
+ok 16 - export filtering preserves tab-specific query fields and resets incompatible selections
+  ---
+  duration_ms: 85.831708
+  type: 'test'
+  ...
+# Subtest: export row formatting keeps zero values and Under hit counts without changing signal scoring
+ok 17 - export row formatting keeps zero values and Under hit counts without changing signal scoring
+  ---
+  duration_ms: 0.256667
+  type: 'test'
+  ...
+# Subtest: relative signal maps update with incoming rows and the selected preset retains its dimensions
+ok 18 - relative signal maps update with incoming rows and the selected preset retains its dimensions
+  ---
+  duration_ms: 0.54625
+  type: 'test'
+  ...
+# Subtest: bulk export always releases its busy state when the canvas is unavailable or drawing fails
+ok 19 - bulk export always releases its busy state when the canvas is unavailable or drawing fails
+  ---
+  duration_ms: 0.652666
+  type: 'test'
+  ...
+# Subtest: every export tab retains its empty state and disables bulk export when no rows are loaded
+ok 20 - every export tab retains its empty state and disables bulk export when no rows are loaded
+  ---
+  duration_ms: 403.865042
+  type: 'test'
+  ...
+# Subtest: unknown export confidence stays outside relative ranking while genuine zero remains observed
+ok 21 - unknown export confidence stays outside relative ranking while genuine zero remains observed
+  ---
+  duration_ms: 0.193291
+  type: 'test'
+  ...
+# Subtest: rendered exports label the stored home probability explicitly
+ok 22 - rendered exports label the stored home probability explicitly
+  ---
+  duration_ms: 3.7225
+  type: 'test'
+  ...
+# Subtest: actual card drawing never turns missing confidence into a zero percent badge
+ok 23 - actual card drawing never turns missing confidence into a zero percent badge
+  ---
+  duration_ms: 0.696792
+  type: 'test'
+  ...
+# Subtest: rendered exports refuse an unverified split wall clock
+ok 24 - rendered exports refuse an unverified split wall clock
+  ---
+  duration_ms: 1.208083
+  type: 'test'
+  ...
+# Subtest: known relative ranking remains unchanged and missing rows cannot distort it
+ok 25 - known relative ranking remains unchanged and missing rows cannot distort it
+  ---
+  duration_ms: 0.323834
+  type: 'test'
+  ...
+# Subtest: actual exports remain bound to received data while a different sport filter is selected
+ok 26 - actual exports remain bound to received data while a different sport filter is selected
+  ---
+  duration_ms: 0.43475
+  type: 'test'
+  ...
+# Subtest: stored push outcomes are never counted as Under wins
+ok 27 - stored push outcomes are never counted as Under wins
+  ---
+  duration_ms: 0.041542
+  type: 'test'
+  ...
+# Subtest: actual export rows prefer the rich observed cover record over a sparse legacy complement
+ok 28 - actual export rows prefer the rich observed cover record over a sparse legacy complement
+  ---
+  duration_ms: 0.044125
+  type: 'test'
+  ...
+# Subtest: legacy decimal wire values stay visible without accepting malformed or nonfinite numbers
+ok 29 - legacy decimal wire values stay visible without accepting malformed or nonfinite numbers
+  ---
+  duration_ms: 0.073042
+  type: 'test'
+  ...
+# Subtest: actual bulk drawing preserves unknown stats and a known low relative score without rescaling it
+ok 30 - actual bulk drawing preserves unknown stats and a known low relative score without rescaling it
+  ---
+  duration_ms: 0.428167
+  type: 'test'
+  ...
+# Subtest: sport replacement cannot submit the previous sports game and market selectors
+ok 31 - sport replacement cannot submit the previous sports game and market selectors
+  ---
+  duration_ms: 0.081792
+  type: 'test'
+  ...
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# Subtest: no observed checks cannot render a green passing operational status
+ok 32 - no observed checks cannot render a green passing operational status
+  ---
+  duration_ms: 501.369917
+  type: 'test'
+  ...
+# Subtest: actual passing warning and failing observations retain severity ordering
+ok 33 - actual passing warning and failing observations retain severity ordering
+  ---
+  duration_ms: 0.721792
+  type: 'test'
+  ...
+# Subtest: zero review samples cannot present a measured zero change rate
+ok 34 - zero review samples cannot present a measured zero change rate
+  ---
+  duration_ms: 0.57825
+  type: 'test'
+  ...
+# Subtest: alert channel controls submit one authoritative list instead of mixed named checkbox keys
+ok 35 - alert channel controls submit one authoritative list instead of mixed named checkbox keys
+  ---
+  duration_ms: 5.924291
+  type: 'test'
+  ...
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# Subtest: unsupported recommendations remain escaped information while reviewed actions expose their effects
+ok 36 - unsupported recommendations remain escaped information while reviewed actions expose their effects
+  ---
+  duration_ms: 14.089583
+  type: 'test'
+  ...
+# Subtest: health timestamp presentation distinguishes offset instants from unknown or future observations
+ok 37 - health timestamp presentation distinguishes offset instants from unknown or future observations
+  ---
+  duration_ms: 0.252667
+  type: 'test'
+  ...
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# Subtest: parallel repair callbacks cannot reopen a still-pending action for duplicate dispatch
+ok 38 - parallel repair callbacks cannot reopen a still-pending action for duplicate dispatch
+  ---
+  duration_ms: 60.402209
+  type: 'test'
+  ...
+# Subtest: forms keep endpoint, payload, preserveScroll, and success reset behavior
+ok 39 - forms keep endpoint, payload, preserveScroll, and success reset behavior
+  ---
+  duration_ms: 52.065625
+  type: 'test'
+  ...
+# Subtest: group selection keeps its group identity and resets only the completed search
+ok 40 - group selection keeps its group identity and resets only the completed search
+  ---
+  duration_ms: 0.522208
+  type: 'test'
+  ...
+# Subtest: destructive actions retain confirmation and correct IDs; join link rotation retains route
+ok 41 - destructive actions retain confirmation and correct IDs; join link rotation retains route
+  ---
+  duration_ms: 0.416541
+  type: 'test'
+  ...
+# Subtest: server prop updates remain reactive without resetting local form edits
+ok 42 - server prop updates remain reactive without resetting local form edits
+  ---
+  duration_ms: 0.444792
+  type: 'test'
+  ...
+# Subtest: debounces and trims queries, ignores short input, and preserves lookup headers
+ok 43 - debounces and trims queries, ignores short input, and preserves lookup headers
+  ---
+  duration_ms: 30.023417
+  type: 'test'
+  ...
+# Subtest: clearing input immediately aborts and rejects late responses even if transport ignores abort
+ok 44 - clearing input immediately aborts and rejects late responses even if transport ignores abort
+  ---
+  duration_ms: 0.643334
+  type: 'test'
+  ...
+# Subtest: new input invalidates the active request before debounce and old completion cannot clear newer loading
+ok 45 - new input invalidates the active request before debounce and old completion cannot clear newer loading
+  ---
+  duration_ms: 0.433708
+  type: 'test'
+  ...
+# Subtest: invalidation also guards delayed JSON parsing and stale errors
+ok 46 - invalidation also guards delayed JSON parsing and stale errors
+  ---
+  duration_ms: 0.971084
+  type: 'test'
+  ...
+# Subtest: groups debounce and complete independently; clearing one does not cancel another
+ok 47 - groups debounce and complete independently; clearing one does not cancel another
+  ---
+  duration_ms: 0.705084
+  type: 'test'
+  ...
+# Subtest: selection cancels pending work; scope disposal cancels timers and in-flight requests
+ok 48 - selection cancels pending work; scope disposal cancels timers and in-flight requests
+  ---
+  duration_ms: 0.270375
+  type: 'test'
+  ...
+# Subtest: failed HTTP, malformed payload, and network errors clear results and loading
+ok 49 - failed HTTP, malformed payload, and network errors clear results and loading
+  ---
+  duration_ms: 0.353625
+  type: 'test'
+  ...
+# Subtest: successful malformed responses fail explicitly for reads and writes without retrying
+ok 50 - successful malformed responses fail explicitly for reads and writes without retrying
+  ---
+  duration_ms: 10.57425
+  type: 'test'
+  ...
+# Subtest: JSON media types with parameters and structured suffixes remain supported and 204 stays empty
+ok 51 - JSON media types with parameters and structured suffixes remain supported and 204 stays empty
+  ---
+  duration_ms: 0.732541
+  type: 'test'
+  ...
+# Subtest: browser writes send decoded XSRF cookie, cookies, JSON headers and a retry key
+ok 52 - browser writes send decoded XSRF cookie, cookies, JSON headers and a retry key
+  ---
+  duration_ms: 0.373917
+  type: 'test'
+  ...
+# Subtest: browser writes support meta token fallback and preserve supplied headers
+ok 53 - browser writes support meta token fallback and preserve supplied headers
+  ---
+  duration_ms: 0.120625
+  type: 'test'
+  ...
+# Subtest: missing CSRF state is initialized before a browser write
+ok 54 - missing CSRF state is initialized before a browser write
+  ---
+  duration_ms: 0.516875
+  type: 'test'
+  ...
+# Subtest: ambiguous network failures retry with the same key and body; separate writes use new keys
+ok 55 - ambiguous network failures retry with the same key and body; separate writes use new keys
+  ---
+  duration_ms: 0.425625
+  type: 'test'
+  ...
+# Subtest: HTTP errors retain server details for reads and writes and are not retried
+ok 56 - HTTP errors retain server details for reads and writes and are not retried
+  ---
+  duration_ms: 0.904625
+  type: 'test'
+  ...
+# Subtest: non-JSON failures preserve status and cancelled mutations do not retry
+ok 57 - non-JSON failures preserve status and cancelled mutations do not retry
+  ---
+  duration_ms: 0.184542
+  type: 'test'
+  ...
+# Subtest: a separately hosted frontend sends reads writes and CSRF initialization to its configured API origin
+ok 58 - a separately hosted frontend sends reads writes and CSRF initialization to its configured API origin
+  ---
+  duration_ms: 0.323375
+  type: 'test'
+  ...
+# Subtest: portable API paths encode identifiers and preserve typed filters
+ok 59 - portable API paths encode identifiers and preserve typed filters
+  ---
+  duration_ms: 0.553292
+  type: 'test'
+  ...
+# Subtest: latest request owns data and loading even when an aborted fetch still completes
+ok 60 - latest request owns data and loading even when an aborted fetch still completes
+  ---
+  duration_ms: 70.944833
+  type: 'test'
+  ...
+# Subtest: late failures cannot clear a successful newer result or publish an error
+ok 61 - late failures cannot clear a successful newer result or publish an error
+  ---
+  duration_ms: 0.180292
+  type: 'test'
+  ...
+# Subtest: disposing cancels pending work and prevents later state writes or reloads
+ok 62 - disposing cancels pending work and prevents later state writes or reloads
+  ---
+  duration_ms: 0.134542
+  type: 'test'
+  ...
+# Subtest: API envelope metadata follows data atomically and errors clear both
+ok 63 - API envelope metadata follows data atomically and errors clear both
+  ---
+  duration_ms: 0.531208
+  type: 'test'
+  ...
+# Subtest: depth-chart reloads preserve last good data on failure and forward cancellation
+ok 64 - depth-chart reloads preserve last good data on failure and forward cancellation
+  ---
+  duration_ms: 1.739834
+  type: 'test'
+  ...
+# Subtest: system-theme changes update computed state and initialization keeps one listener
+ok 65 - system-theme changes update computed state and initialization keeps one listener
+  ---
+  duration_ms: 1.676
+  type: 'test'
+  ...
+# Subtest: props card derives only the latest sport response and reloads when its limit changes
+ok 66 - props card derives only the latest sport response and reloads when its limit changes
+  ---
+  duration_ms: 406.344209
+  type: 'test'
+  ...
+# Subtest: actual player results render independent unknown cells and observed zero without fabricated estimates
+ok 67 - actual player results render independent unknown cells and observed zero without fabricated estimates
+  ---
+  duration_ms: 555.6095
+  type: 'test'
+  ...
+# Subtest: CFB passes its forecast to the betting plan fallback
+ok 68 - CFB passes its forecast to the betting plan fallback
+  ---
+  duration_ms: 2.347708
+  type: 'test'
+  ...
+# Subtest: betting plans render public decisions without a narrative and disclose missing recommendations
+ok 69 - betting plans render public decisions without a narrative and disclose missing recommendations
+  ---
+  duration_ms: 191.436083
+  type: 'test'
+  ...
+# Subtest: signed-in board queues consent and page events until the board has settled
+ok 70 - signed-in board queues consent and page events until the board has settled
+  ---
+  duration_ms: 2.084166
+  type: 'test'
+  ...
+# Subtest: the deadline and first interaction release the container when the board is slow
+ok 71 - the deadline and first interaction release the container when the board is slow
+  ---
+  duration_ms: 1.185625
+  type: 'test'
+  ...
+# Subtest: early interaction and other routes retain the post-load scheduling boundary
+ok 72 - early interaction and other routes retain the post-load scheduling boundary
+  ---
+  duration_ms: 0.400792
+  type: 'test'
+  ...
+# Subtest: bracket identity replacement clears account data and refuses delayed old-account responses
+ok 73 - bracket identity replacement clears account data and refuses delayed old-account responses
+  ---
+  duration_ms: 89.673459
+  type: 'test'
+  ...
+# Subtest: late metadata save updates only its source bracket and cannot switch the active bracket back
+ok 74 - late metadata save updates only its source bracket and cannot switch the active bracket back
+  ---
+  duration_ms: 2.371291
+  type: 'test'
+  ...
+# Subtest: out-of-order leaderboard responses remain bound to the currently selected group
+ok 75 - out-of-order leaderboard responses remain bound to the currently selected group
+  ---
+  duration_ms: 1.699583
+  type: 'test'
+  ...
+# Subtest: autosave keeps its captured bracket when the active selection changes during HTTP
+ok 76 - autosave keeps its captured bracket when the active selection changes during HTTP
+  ---
+  duration_ms: 1.928
+  type: 'test'
+  ...
+# Subtest: same-account picks returning to the loaded value still correct an in-flight different save
+ok 77 - same-account picks returning to the loaded value still correct an in-flight different save
+  ---
+  duration_ms: 1.7595
+  type: 'test'
+  ...
+# Subtest: actual participant component hides unknown probabilities while preserving a genuine zero
+ok 78 - actual participant component hides unknown probabilities while preserving a genuine zero
+  ---
+  duration_ms: 137.887375
+  type: 'test'
+  ...
+# Subtest: a failed account bracket read cannot automatically create a new bracket from a local draft
+ok 79 - a failed account bracket read cannot automatically create a new bracket from a local draft
+  ---
+  duration_ms: 240.7265
+  type: 'test'
+  ...
+# Subtest: experimental comparisons retain home-line signs and disclose market influence and approval
+ok 80 - experimental comparisons retain home-line signs and disclose market influence and approval
+  ---
+  duration_ms: 188.727083
+  type: 'test'
+  ...
+# Subtest: compiled CFB card preserves actual zero and unavailable pregame line
+ok 81 - compiled CFB card preserves actual zero and unavailable pregame line
+  ---
+  duration_ms: 269.144375
+  type: 'test'
+  ...
+# Subtest: compiled CFB card preserves actual zero and real zero pregame line
+ok 82 - compiled CFB card preserves actual zero and real zero pregame line
+  ---
+  duration_ms: 1.051125
+  type: 'test'
+  ...
+# Subtest: board mapping preserves live values including zero without substituting pregame
+ok 83 - board mapping preserves live values including zero without substituting pregame
+  ---
+  duration_ms: 0.85975
+  type: 'test'
+  ...
+# Subtest: missing baseline stale and waiting states have distinct customer-facing labels
+ok 84 - missing baseline stale and waiting states have distinct customer-facing labels
+  ---
+  duration_ms: 0.09025
+  type: 'test'
+  ...
+# Subtest: background refresh preserves cards and current page, avoids overlapping requests and handles failure
+ok 85 - background refresh preserves cards and current page, avoids overlapping requests and handles failure
+  ---
+  duration_ms: 0.691125
+  type: 'test'
+  ...
+# Subtest: a late background response cannot overwrite a newly selected filter page
+ok 86 - a late background response cannot overwrite a newly selected filter page
+  ---
+  duration_ms: 0.203666
+  type: 'test'
+  ...
+# Subtest: mounted CFB date board defaults to the current slate, polls and cleans up
+ok 87 - mounted CFB date board defaults to the current slate, polls and cleans up
+  ---
+  duration_ms: 748.010542
+  type: 'test'
+  ...
+# Subtest: mounted CFB seasonWeek board defaults to the current slate, polls and cleans up
+ok 88 - mounted CFB seasonWeek board defaults to the current slate, polls and cleans up
+  ---
+  duration_ms: 210.576833
+  type: 'test'
+  ...
+# Subtest: compact board JSON renders the same summary and expanded forecast evidence
+ok 89 - compact board JSON renders the same summary and expanded forecast evidence
+  ---
+  duration_ms: 423.887167
+  type: 'test'
+  ...
+# [31mWebSocket server error:
+# Error: listen EPERM: operation not permitted 0.0.0.0:24678
+#     at Server.setupListenHandle [as _listen2] (node:net:1918:21)
+#     at listenInCluster (node:net:1997:12)
+#     at Server.listen (node:net:2102:7)
+#     at Object.listen (file:///private/tmp/frontend-top-performer-accepted-z160rkme/work/node_modules/vite/dist/node/chunks/config.js:20511:18)
+#     at Object.listen (file:///private/tmp/frontend-top-performer-accepted-z160rkme/work/node_modules/vite/dist/node/chunks/config.js:25911:27)
+#     at DevEnvironment.listen (file:///private/tmp/frontend-top-performer-accepted-z160rkme/work/node_modules/vite/dist/node/chunks/config.js:34821:12)
+#     at file:///private/tmp/frontend-top-performer-accepted-z160rkme/work/node_modules/vite/dist/node/chunks/config.js:25634:101
+#     at Array.map (<anonymous>)
+#     at file:///private/tmp/frontend-top-performer-accepted-z160rkme/work/node_modules/vite/dist/node/chunks/config.js:25634:84
+#     at async _createServer (file:///private/tmp/frontend-top-performer-accepted-z160rkme/work/node_modules/vite/dist/node/chunks/config.js:25651:9)[39m
+# [2m4:45:33 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because vite config has changed
+# Subtest: live cards show scores and outlook without kickoff or duplicate pregame content
+ok 90 - live cards show scores and outlook without kickoff or duplicate pregame content
+  ---
+  duration_ms: 790.120125
+  type: 'test'
+  ...
+# Subtest: pregame cards retain kickoff and selection information
+ok 91 - pregame cards retain kickoff and selection information
+  ---
+  duration_ms: 1.501375
+  type: 'test'
+  ...
+# Subtest: game center uses blue for live status
+ok 92 - game center uses blue for live status
+  ---
+  duration_ms: 0.784958
+  type: 'test'
+  ...
+# Subtest: dashboard hides internal holds, trust scores, and diagnostic footer content
+ok 93 - dashboard hides internal holds, trust scores, and diagnostic footer content
+  ---
+  duration_ms: 0.619667
+  type: 'test'
+  ...
+# Subtest: moneyline selection remains visible when stored recommendation is no play
+ok 94 - moneyline selection remains visible when stored recommendation is no play
+  ---
+  duration_ms: 1.047708
+  type: 'test'
+  ...
+# Subtest: football cards and game center show quarters and halftime
+ok 95 - football cards and game center show quarters and halftime
+  ---
+  duration_ms: 6.580625
+  type: 'test'
+  ...
+# Subtest: live indicators show the leader probability and total direction
+ok 96 - live indicators show the leader probability and total direction
+  ---
+  duration_ms: 1.522625
+  type: 'test'
+  ...
+# Subtest: period formatting preserves other sports and handles football overtime
+ok 97 - period formatting preserves other sports and handles football overtime
+  ---
+  duration_ms: 3.97375
+  type: 'test'
+  ...
+# Subtest: win outlook bar follows the live leader team color with a safe fallback
+ok 98 - win outlook bar follows the live leader team color with a safe fallback
+  ---
+  duration_ms: 2.814708
+  type: 'test'
+  ...
+# [31mWebSocket server error:
+# Error: listen EPERM: operation not permitted 0.0.0.0:24678
+#     at Server.setupListenHandle [as _listen2] (node:net:1918:21)
+#     at listenInCluster (node:net:1997:12)
+#     at Server.listen (node:net:2102:7)
+#     at Object.listen (file:///private/tmp/frontend-top-performer-accepted-z160rkme/work/node_modules/vite/dist/node/chunks/config.js:20511:18)
+#     at Object.listen (file:///private/tmp/frontend-top-performer-accepted-z160rkme/work/node_modules/vite/dist/node/chunks/config.js:25911:27)
+#     at DevEnvironment.listen (file:///private/tmp/frontend-top-performer-accepted-z160rkme/work/node_modules/vite/dist/node/chunks/config.js:34821:12)
+#     at file:///private/tmp/frontend-top-performer-accepted-z160rkme/work/node_modules/vite/dist/node/chunks/config.js:25634:101
+#     at Array.map (<anonymous>)
+#     at file:///private/tmp/frontend-top-performer-accepted-z160rkme/work/node_modules/vite/dist/node/chunks/config.js:25634:84
+#     at async _createServer (file:///private/tmp/frontend-top-performer-accepted-z160rkme/work/node_modules/vite/dist/node/chunks/config.js:25651:9)[39m
+# [2m4:45:34 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because vite config has changed
+# Subtest: overview retains server counts and passing health status
+ok 99 - overview retains server counts and passing health status
+  ---
+  duration_ms: 825.418459
+  type: 'test'
+  ...
+# Subtest: overview retains server counts and degraded health status
+ok 100 - overview retains server counts and degraded health status
+  ---
+  duration_ms: 1.073083
+  type: 'test'
+  ...
+# Subtest: overview retains server counts and unknown health status
+ok 101 - overview retains server counts and unknown health status
+  ---
+  duration_ms: 0.759375
+  type: 'test'
+  ...
+# Subtest: league sections preserve payload order, game counts, and spring-training context
+ok 102 - league sections preserve payload order, game counts, and spring-training context
+  ---
+  duration_ms: 4.345875
+  type: 'test'
+  ...
+# Subtest: empty state retains recovery and performance navigation
+ok 103 - empty state retains recovery and performance navigation
+  ---
+  duration_ms: 0.613166
+  type: 'test'
+  ...
+# Subtest: manual refresh overlapping a live poll keeps polling after completion
+ok 104 - manual refresh overlapping a live poll keeps polling after completion
+  ---
+  duration_ms: 41.722917
+  type: 'test'
+  ...
+# Subtest: hidden tabs skip requests and visibility resumes with the current cadence
+ok 105 - hidden tabs skip requests and visibility resumes with the current cadence
+  ---
+  duration_ms: 0.550375
+  type: 'test'
+  ...
+# Subtest: unmount clears listeners and prevents an in-flight request from restarting polling
+ok 106 - unmount clears listeners and prevents an in-flight request from restarting polling
+  ---
+  duration_ms: 0.424958
+  type: 'test'
+  ...
+# Subtest: missing, partial and unknown depth-chart contexts degrade safely
+ok 107 - missing, partial and unknown depth-chart contexts degrade safely
+  ---
+  duration_ms: 0.382416
+  type: 'test'
+  ...
+# Subtest: injury adjustments and pitcher fallbacks retain their numeric and optional fields
+ok 108 - injury adjustments and pitcher fallbacks retain their numeric and optional fields
+  ---
+  duration_ms: 0.278958
+  type: 'test'
+  ...
+# Subtest: normalization delegates numeric coercion so sport-specific rules stay intact
+ok 109 - normalization delegates numeric coercion so sport-specific rules stay intact
+  ---
+  duration_ms: 0.070084
+  type: 'test'
+  ...
+# Subtest: actual depth chart renders a partial unresolved side without discarding the known side
+ok 110 - actual depth chart renders a partial unresolved side without discarding the known side
+  ---
+  duration_ms: 168.9085
+  type: 'test'
+  ...
+# Subtest: actual team trends render withheld categories instead of claiming too few games when every category is restricted
+ok 111 - actual team trends render withheld categories instead of claiming too few games when every category is restricted
+  ---
+  duration_ms: 74.158333
+  type: 'test'
+  ...
+# Subtest: RenderErrorBoundary renders a fallback for empty Error.message
+ok 112 - RenderErrorBoundary renders a fallback for empty Error.message
+  ---
+  duration_ms: 48.81925
+  type: 'test'
+  ...
+# Subtest: RenderErrorBoundary renders a fallback for ordinary Error.message
+ok 113 - RenderErrorBoundary renders a fallback for ordinary Error.message
+  ---
+  duration_ms: 1.014125
+  type: 'test'
+  ...
+# Subtest: game-page/GamePageErrorBoundary renders a fallback for empty Error.message
+ok 114 - game-page/GamePageErrorBoundary renders a fallback for empty Error.message
+  ---
+  duration_ms: 6.926541
+  type: 'test'
+  ...
+# Subtest: game-page/GamePageErrorBoundary renders a fallback for ordinary Error.message
+ok 115 - game-page/GamePageErrorBoundary renders a fallback for ordinary Error.message
+  ---
+  duration_ms: 0.403667
+  type: 'test'
+  ...
+# Subtest: nba: championship comparisons are identified and never claim betting EV
+ok 116 - nba: championship comparisons are identified and never claim betting EV
+  ---
+  duration_ms: 301.605625
+  type: 'test'
+  ...
+# Subtest: mlb: championship comparisons are identified and never claim betting EV
+ok 117 - mlb: championship comparisons are identified and never claim betting EV
+  ---
+  duration_ms: 1.215375
+  type: 'test'
+  ...
+# Subtest: wcbb: championship comparisons are identified and never claim betting EV
+ok 118 - wcbb: championship comparisons are identified and never claim betting EV
+  ---
+  duration_ms: 0.765334
+  type: 'test'
+  ...
+# Subtest: confirmed CBB field keeps unknown title probabilities distinct from observed zero
+ok 119 - confirmed CBB field keeps unknown title probabilities distinct from observed zero
+  ---
+  duration_ms: 1.7205
+  type: 'test'
+  ...
+# Subtest: stored quote rendering exposes stale state and observation time to every viewer
+ok 120 - stored quote rendering exposes stale state and observation time to every viewer
+  ---
+  duration_ms: 5.8205
+  type: 'test'
+  ...
+# Subtest: nfl: season changes cancel prior reads; unmount rejects late rows and metadata
+ok 121 - nfl: season changes cancel prior reads; unmount rejects late rows and metadata
+  ---
+  duration_ms: 51.484666
+  type: 'test'
+  ...
+# Subtest: nfl: failed season retries retain filters, distinguish empty success, and ignore obsolete failures
+ok 122 - nfl: failed season retries retain filters, distinguish empty success, and ignore obsolete failures
+  ---
+  duration_ms: 1.178834
+  type: 'test'
+  ...
+# Subtest: cbb: season changes cancel prior reads; unmount rejects late rows and metadata
+ok 123 - cbb: season changes cancel prior reads; unmount rejects late rows and metadata
+  ---
+  duration_ms: 1.029
+  type: 'test'
+  ...
+# Subtest: cbb: failed season retries retain filters, distinguish empty success, and ignore obsolete failures
+ok 124 - cbb: failed season retries retain filters, distinguish empty success, and ignore obsolete failures
+  ---
+  duration_ms: 0.829958
+  type: 'test'
+  ...
+# Subtest: wcbb: season changes cancel prior reads; unmount rejects late rows and metadata
+ok 125 - wcbb: season changes cancel prior reads; unmount rejects late rows and metadata
+  ---
+  duration_ms: 0.963041
+  type: 'test'
+  ...
+# Subtest: wcbb: failed season retries retain filters, distinguish empty success, and ignore obsolete failures
+ok 126 - wcbb: failed season retries retain filters, distinguish empty success, and ignore obsolete failures
+  ---
+  duration_ms: 0.51875
+  type: 'test'
+  ...
+# Subtest: CBB actual field, eliminated teams and live snapshot metadata retain their meaning
+ok 127 - CBB actual field, eliminated teams and live snapshot metadata retain their meaning
+  ---
+  duration_ms: 0.572791
+  type: 'test'
+  ...
+# Subtest: cbb: unavailable seasons request the fallback once and local controls never refetch
+ok 128 - cbb: unavailable seasons request the fallback once and local controls never refetch
+  ---
+  duration_ms: 0.431584
+  type: 'test'
+  ...
+# Subtest: wcbb: unavailable seasons request the fallback once and local controls never refetch
+ok 129 - wcbb: unavailable seasons request the fallback once and local controls never refetch
+  ---
+  duration_ms: 0.918291
+  type: 'test'
+  ...
+# Subtest: health normal: released text, links, classes, and structure are preserved
+ok 130 - health normal: released text, links, classes, and structure are preserved
+  ---
+  duration_ms: 280.663041
+  type: 'test'
+  ...
+# Subtest: health validation: released text, links, classes, and structure are preserved
+ok 131 - health validation: released text, links, classes, and structure are preserved
+  ---
+  duration_ms: 2.634625
+  type: 'test'
+  ...
+# Subtest: health empty: released text, links, classes, and structure are preserved
+ok 132 - health empty: released text, links, classes, and structure are preserved
+  ---
+  duration_ms: 1.12825
+  type: 'test'
+  ...
+# Subtest: monitor normal: released text, links, classes, and structure are preserved
+ok 133 - monitor normal: released text, links, classes, and structure are preserved
+  ---
+  duration_ms: 236.068583
+  type: 'test'
+  ...
+# Subtest: monitor empty: released text, links, classes, and structure are preserved
+ok 134 - monitor empty: released text, links, classes, and structure are preserved
+  ---
+  duration_ms: 2.984916
+  type: 'test'
+  ...
+# Subtest: public normal: released text, links, classes, and structure are preserved
+ok 135 - public normal: released text, links, classes, and structure are preserved
+  ---
+  duration_ms: 129.813917
+  type: 'test'
+  ...
+# Subtest: public empty: released text, links, classes, and structure are preserved
+ok 136 - public empty: released text, links, classes, and structure are preserved
+  ---
+  duration_ms: 2.20625
+  type: 'test'
+  ...
+# Subtest: trends normal: released text, links, classes, and structure are preserved
+ok 137 - trends normal: released text, links, classes, and structure are preserved
+  ---
+  duration_ms: 54.769708
+  type: 'test'
+  ...
+# Subtest: trends empty: released text, links, classes, and structure are preserved
+ok 138 - trends empty: released text, links, classes, and structure are preserved
+  ---
+  duration_ms: 0.608
+  type: 'test'
+  ...
+# Subtest: box grid: released text, links, classes, and structure are preserved
+ok 139 - box grid: released text, links, classes, and structure are preserved
+  ---
+  duration_ms: 12.164417
+  type: 'test'
+  ...
+# Subtest: box table: released text, links, classes, and structure are preserved
+ok 140 - box table: released text, links, classes, and structure are preserved
+  ---
+  duration_ms: 0.568542
+  type: 'test'
+  ...
+# Subtest: box gridzero: released text, links, classes, and structure are preserved
+ok 141 - box gridzero: released text, links, classes, and structure are preserved
+  ---
+  duration_ms: 0.344833
+  type: 'test'
+  ...
+# Subtest: box tablezero: released text, links, classes, and structure are preserved
+ok 142 - box tablezero: released text, links, classes, and structure are preserved
+  ---
+  duration_ms: 0.270041
+  type: 'test'
+  ...
+# Subtest: healthcheck controls preserve filter, selection, run, and sync request semantics
+ok 143 - healthcheck controls preserve filter, selection, run, and sync request semantics
+  ---
+  duration_ms: 0.750416
+  type: 'test'
+  ...
+# Subtest: MLB artifact selection retains empty/default query and navigation options
+ok 144 - MLB artifact selection retains empty/default query and navigation options
+  ---
+  duration_ms: 0.209958
+  type: 'test'
+  ...
+# Subtest: box-score rows preserve zero, missing, shooting, and lower-is-better rules
+ok 145 - box-score rows preserve zero, missing, shooting, and lower-is-better rules
+  ---
+  duration_ms: 0.064917
+  type: 'test'
+  ...
+# Subtest: healthcheck metadata retains zero/false facts, safe empty values, headline trimming, and outlier groups
+ok 146 - healthcheck metadata retains zero/false facts, safe empty values, headline trimming, and outlier groups
+  ---
+  duration_ms: 0.102791
+  type: 'test'
+  ...
+# Subtest: public display retains spread sign, pick-em, zero metrics, and season coverage precedence
+ok 147 - public display retains spread sign, pick-em, zero metrics, and season coverage precedence
+  ---
+  duration_ms: 0.065417
+  type: 'test'
+  ...
+# Subtest: bracket layout retains round tracks, safe fallback rows, participant identity, and play-in labeling
+ok 148 - bracket layout retains round tracks, safe fallback rows, participant identity, and play-in labeling
+  ---
+  duration_ms: 2.469625
+  type: 'test'
+  ...
+# Subtest: empty current-season data never falls back to prior-season games or rankings
+ok 149 - empty current-season data never falls back to prior-season games or rankings
+  ---
+  duration_ms: 70.529625
+  type: 'test'
+  ...
+# Subtest: team records distinguish ties, shutouts, missing scores and other seasons
+ok 150 - team records distinguish ties, shutouts, missing scores and other seasons
+  ---
+  duration_ms: 176.721708
+  type: 'test'
+  ...
+# Subtest: polling never overlaps slow requests, skips disabled ticks and stops on disposal
+ok 151 - polling never overlaps slow requests, skips disabled ticks and stops on disposal
+  ---
+  duration_ms: 0.239166
+  type: 'test'
+  ...
+# Subtest: disposing during a poll never schedules another request
+ok 152 - disposing during a poll never schedules another request
+  ---
+  duration_ms: 0.101958
+  type: 'test'
+  ...
+# Subtest: bracket selections advance through virtual rounds and locked brackets reject changes
+ok 153 - bracket selections advance through virtual rounds and locked brackets reject changes
+  ---
+  duration_ms: 13.327875
+  type: 'test'
+  ...
+# Subtest: bracket grading and all five button layouts retain labels and locked state
+ok 154 - bracket grading and all five button layouts retain labels and locked state
+  ---
+  duration_ms: 11.622292
+  type: 'test'
+  ...
+# (node:53346) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: prediction-card state follows replacement props and ignores obsolete tracking responses
+ok 155 - prediction-card state follows replacement props and ignores obsolete tracking responses
+  ---
+  duration_ms: 12.787041
+  type: 'test'
+  ...
+# Subtest: guest brackets restore, save and reset local picks through the extracted state owner
+ok 156 - guest brackets restore, save and reset local picks through the extracted state owner
+  ---
+  duration_ms: 10.765042
+  type: 'test'
+  ...
+# Subtest: the bracket page renders every extracted section with shared scoped state
+ok 157 - the bracket page renders every extracted section with shared scoped state
+  ---
+  duration_ms: 268.351709
+  type: 'test'
+  ...
+# Subtest: account brackets keep switching, metadata saves and pick autosave behavior
+ok 158 - account brackets keep switching, metadata saves and pick autosave behavior
+  ---
+  duration_ms: 3.75975
+  type: 'test'
+  ...
+# Subtest: collapsed cards cancel obsolete tracking and fetch the new game only on expansion
+ok 159 - collapsed cards cancel obsolete tracking and fetch the new game only on expansion
+  ---
+  duration_ms: 0.493042
+  type: 'test'
+  ...
+# Subtest: compact team logos fall back once and preserve custom and dashboard sources
+ok 160 - compact team logos fall back once and preserve custom and dashboard sources
+  ---
+  duration_ms: 0.352875
+  type: 'test'
+  ...
+# Subtest: compiled team schedule explicitly labels unverified kickoff rows without showing a guessed clock
+ok 161 - compiled team schedule explicitly labels unverified kickoff rows without showing a guessed clock
+  ---
+  duration_ms: 13.094791
+  type: 'test'
+  ...
+# Subtest: compiled team averages label their resolved season and observed field denominator
+ok 162 - compiled team averages label their resolved season and observed field denominator
+  ---
+  duration_ms: 7.361333
+  type: 'test'
+  ...
+# Subtest: compiled metric ranks disclose the measured population rather than treating missing observations as ranked teams
+ok 163 - compiled metric ranks disclose the measured population rather than treating missing observations as ranked teams
+  ---
+  duration_ms: 5.996708
+  type: 'test'
+  ...
+# Subtest: nba: latest season owns rows, loading, and errors; superseded reads abort
+ok 164 - nba: latest season owns rows, loading, and errors; superseded reads abort
+  ---
+  duration_ms: 52.374625
+  type: 'test'
+  ...
+# Subtest: nba: unmount cancels and ignores late completions, errors, and fallback metadata
+ok 165 - nba: unmount cancels and ignores late completions, errors, and fallback metadata
+  ---
+  duration_ms: 0.822167
+  type: 'test'
+  ...
+# Subtest: nba: unavailable season starts one fallback request and local sorting never refetches
+ok 166 - nba: unavailable season starts one fallback request and local sorting never refetches
+  ---
+  duration_ms: 0.882333
+  type: 'test'
+  ...
+# Subtest: mlb: latest season owns rows, loading, and errors; superseded reads abort
+ok 167 - mlb: latest season owns rows, loading, and errors; superseded reads abort
+  ---
+  duration_ms: 1.145875
+  type: 'test'
+  ...
+# Subtest: mlb: unmount cancels and ignores late completions, errors, and fallback metadata
+ok 168 - mlb: unmount cancels and ignores late completions, errors, and fallback metadata
+  ---
+  duration_ms: 0.792
+  type: 'test'
+  ...
+# Subtest: mlb: unavailable season starts one fallback request and local sorting never refetches
+ok 169 - mlb: unavailable season starts one fallback request and local sorting never refetches
+  ---
+  duration_ms: 0.600416
+  type: 'test'
+  ...
+# Subtest: NBA fallback warning and MLB missing metadata retain distinct behavior
+ok 170 - NBA fallback warning and MLB missing metadata retain distinct behavior
+  ---
+  duration_ms: 0.608083
+  type: 'test'
+  ...
+# Subtest: nba: failed reads recover with the selected season; empty success is not an error
+ok 171 - nba: failed reads recover with the selected season; empty success is not an error
+  ---
+  duration_ms: 0.941417
+  type: 'test'
+  ...
+# Subtest: mlb: failed reads recover with the selected season; empty success is not an error
+ok 172 - mlb: failed reads recover with the selected season; empty success is not an error
+  ---
+  duration_ms: 0.406834
+  type: 'test'
+  ...
+# Subtest: CBB field identity survives missing forecasts without ranking invented zero title odds
+ok 173 - CBB field identity survives missing forecasts without ranking invented zero title odds
+  ---
+  duration_ms: 5.189333
+  type: 'test'
+  ...
+# Subtest: clinical return dates retain their supplied calendar day in a western browser timezone
+ok 174 - clinical return dates retain their supplied calendar day in a western browser timezone
+  ---
+  duration_ms: 209.69725
+  type: 'test'
+  ...
+# Subtest: clinical listing dates retain their supplied calendar day when return is unavailable
+ok 175 - clinical listing dates retain their supplied calendar day when return is unavailable
+  ---
+  duration_ms: 0.74525
+  type: 'test'
+  ...
+# Subtest: unqualified source clocks are not converted into an oldest observation instant
+ok 176 - unqualified source clocks are not converted into an oldest observation instant
+  ---
+  duration_ms: 0.096375
+  type: 'test'
+  ...
+# Subtest: an empty injury list continues to distinguish missing report coverage
+ok 177 - an empty injury list continues to distinguish missing report coverage
+  ---
+  duration_ms: 0.091333
+  type: 'test'
+  ...
+# Subtest: raw legacy clock text retains coverage without becoming a verified instant
+ok 178 - raw legacy clock text retains coverage without becoming a verified instant
+  ---
+  duration_ms: 0.067458
+  type: 'test'
+  ...
+# Subtest: game tracking emits immediately, keeps label precedence and stops after scope disposal
+ok 179 - game tracking emits immediately, keeps label precedence and stops after scope disposal
+  ---
+  duration_ms: 34.664917
+  type: 'test'
+  ...
+# Subtest: recent form and record share strict score handling while retaining ties and zero scores
+ok 180 - recent form and record share strict score handling while retaining ties and zero scores
+  ---
+  duration_ms: 0.202083
+  type: 'test'
+  ...
+# Subtest: basketball and MLB preserve missing markets without inventing a zero line or zero probability
+ok 181 - basketball and MLB preserve missing markets without inventing a zero line or zero probability
+  ---
+  duration_ms: 279.0025
+  type: 'test'
+  ...
+# Subtest: CFB canonical home handicap is converted exactly once before the actual football forecast card
+ok 182 - CFB canonical home handicap is converted exactly once before the actual football forecast card
+  ---
+  duration_ms: 67.307917
+  type: 'test'
+  ...
+# Subtest: an obsolete detailed-game reload cannot replace the latest game even if transport ignores abort
+ok 183 - an obsolete detailed-game reload cannot replace the latest game even if transport ignores abort
+  ---
+  duration_ms: 1.013167
+  type: 'test'
+  ...
+# Subtest: CFB form uses observed zero scores and rejects post-kickoff games from the displayed pregame record
+ok 184 - CFB form uses observed zero scores and rejects post-kickoff games from the displayed pregame record
+  ---
+  duration_ms: 0.889708
+  type: 'test'
+  ...
+# Subtest: partial linescores keep each observed period under its own heading rather than shifting values
+ok 185 - partial linescores keep each observed period under its own heading rather than shifting values
+  ---
+  duration_ms: 12.160833
+  type: 'test'
+  ...
+# Subtest: a final result takes precedence over retained live projections and accepts full-time finals
+ok 186 - a final result takes precedence over retained live projections and accepts full-time finals
+  ---
+  duration_ms: 4.106
+  type: 'test'
+  ...
+# Subtest: prop quote percentage-point units are not reinterpreted as fractions and freshness stays visible
+ok 187 - prop quote percentage-point units are not reinterpreted as fractions and freshness stays visible
+  ---
+  duration_ms: 205.745541
+  type: 'test'
+  ...
+# Subtest: an initial prop fetch error remains visible rather than disappearing as an empty section
+ok 188 - an initial prop fetch error remains visible rather than disappearing as an empty section
+  ---
+  duration_ms: 0.768834
+  type: 'test'
+  ...
+# Subtest: basketball box scores preserve absent observations and a genuine observed zero
+ok 189 - basketball box scores preserve absent observations and a genuine observed zero
+  ---
+  duration_ms: 14.4165
+  type: 'test'
+  ...
+# Subtest: a prediction card cannot invent an away moneyline pick from a missing win estimate
+ok 190 - a prediction card cannot invent an away moneyline pick from a missing win estimate
+  ---
+  duration_ms: 159.073542
+  type: 'test'
+  ...
+# Subtest: stored external context shows its expired evidence timing and does not turn non-HTTPS sources into links
+ok 191 - stored external context shows its expired evidence timing and does not turn non-HTTPS sources into links
+  ---
+  duration_ms: 0.556667
+  type: 'test'
+  ...
+# Subtest: late supplemental statistics and unmounted main responses cannot alter a newer detailed page
+ok 192 - late supplemental statistics and unmounted main responses cannot alter a newer detailed page
+  ---
+  duration_ms: 0.81525
+  type: 'test'
+  ...
+# Subtest: a partial prediction keeps its available total when win-probability fields are withheld
+ok 193 - a partial prediction keeps its available total when win-probability fields are withheld
+  ---
+  duration_ms: 0.185292
+  type: 'test'
+  ...
+# Subtest: canonical board mapping preserves spread convention through actual tracked-pick home and away defaults
+ok 194 - canonical board mapping preserves spread convention through actual tracked-pick home and away defaults
+  ---
+  duration_ms: 2.828167
+  type: 'test'
+  ...
+# Subtest: legacy unverified calendar clocks never become a browser-local kickoff instant
+ok 195 - legacy unverified calendar clocks never become a browser-local kickoff instant
+  ---
+  duration_ms: 0.152875
+  type: 'test'
+  ...
+# Subtest: detailed historical pages request metrics for the selected season and phase
+ok 196 - detailed historical pages request metrics for the selected season and phase
+  ---
+  duration_ms: 0.390209
+  type: 'test'
+  ...
+# Subtest: the compiled summary converts observed home margin to sportsbook handicap and preserves unknowns
+ok 197 - the compiled summary converts observed home margin to sportsbook handicap and preserves unknowns
+  ---
+  duration_ms: 0.7735
+  type: 'test'
+  ...
+# Subtest: subscriber cannot mount shared research even if disclosure state is opened
+ok 198 - subscriber cannot mount shared research even if disclosure state is opened
+  ---
+  duration_ms: 77.2565
+  type: 'test'
+  ...
+# Subtest: admin disclosure is lazy and does not mount research during ordinary navigation
+ok 199 - admin disclosure is lazy and does not mount research during ordinary navigation
+  ---
+  duration_ms: 0.237916
+  type: 'test'
+  ...
+# Subtest: admin opened disclosure mounts one shared panel
+ok 200 - admin opened disclosure mounts one shared panel
+  ---
+  duration_ms: 0.38075
+  type: 'test'
+  ...
+# Subtest: current research separates authoritative summary from AI interpretation
+ok 201 - current research separates authoritative summary from AI interpretation
+  ---
+  duration_ms: 90.163042
+  type: 'test'
+  ...
+# Subtest: outdated review prose is withheld and stale research is explicitly labeled
+ok 202 - outdated review prose is withheld and stale research is explicitly labeled
+  ---
+  duration_ms: 0.293208
+  type: 'test'
+  ...
+# Subtest: refresh action is offered only when the API permits it
+ok 203 - refresh action is offered only when the API permits it
+  ---
+  duration_ms: 0.445
+  type: 'test'
+  ...
+# Subtest: repository global declarations resolve without relying on skipLibCheck
+ok 204 - repository global declarations resolve without relying on skipLibCheck
+  ---
+  duration_ms: 72.314083
+  type: 'test'
+  ...
+# Subtest: Vue globals preserve official router, head manager and shared-page types
+ok 205 - Vue globals preserve official router, head manager and shared-page types
+  ---
+  duration_ms: 15.554792
+  type: 'test'
+  ...
+# Subtest: labels completed checks separately from failed or interrupted execution
+ok 206 - labels completed checks separately from failed or interrupted execution
+  ---
+  duration_ms: 53.937208
+  type: 'test'
+  ...
+# Subtest: renders failing findings alongside completed execution without calling them healthy
+ok 207 - renders failing findings alongside completed execution without calling them healthy
+  ---
+  duration_ms: 39.141208
+  type: 'test'
+  ...
+# Subtest: renders validation impacts as advisory and omits legacy trust scores
+ok 208 - renders validation impacts as advisory and omits legacy trust scores
+  ---
+  duration_ms: 10.261083
+  type: 'test'
+  ...
+# Subtest: homepage preserves measured performance values, samples and methodology links
+ok 209 - homepage preserves measured performance values, samples and methodology links
+  ---
+  duration_ms: 529.133417
+  type: 'test'
+  ...
+# Subtest: homepage keeps missing and unpriced samples pending instead of claiming zero performance
+ok 210 - homepage keeps missing and unpriced samples pending instead of claiming zero performance
+  ---
+  duration_ms: 5.5835
+  type: 'test'
+  ...
+# Subtest: homepage preserves zero, negative returns and the legacy priced-bet fallback
+ok 211 - homepage preserves zero, negative returns and the legacy priced-bet fallback
+  ---
+  duration_ms: 5.403875
+  type: 'test'
+  ...
+# Subtest: homepage preserves guest registration, login-only and authenticated dashboard destinations
+ok 212 - homepage preserves guest registration, login-only and authenticated dashboard destinations
+  ---
+  duration_ms: 6.905375
+  type: 'test'
+  ...
+# Subtest: homepage keeps all seven public sport destinations and existing legal information
+ok 213 - homepage keeps all seven public sport destinations and existing legal information
+  ---
+  duration_ms: 1.760291
+  type: 'test'
+  ...
+# Subtest: homepage retains SEO metadata and uses navigable landmarks and non-nested button links
+ok 214 - homepage retains SEO metadata and uses navigable landmarks and non-nested button links
+  ---
+  duration_ms: 1.615167
+  type: 'test'
+  ...
+# Subtest: injuries distinguish null responses, preserve filters and stored rows, and retry without refreshing providers
+ok 215 - injuries distinguish null responses, preserve filters and stored rows, and retry without refreshing providers
+  ---
+  duration_ms: 623.939208
+  type: 'test'
+  ...
+# Subtest: injuries cancel superseded reads and discard late errors, rows, warnings, and post-unmount retries
+ok 216 - injuries cancel superseded reads and discard late errors, rows, warnings, and post-unmount retries
+  ---
+  duration_ms: 0.78225
+  type: 'test'
+  ...
+# Subtest: metrics recover metadata failure before selecting a season and preserve the season-type query
+ok 217 - metrics recover metadata failure before selecting a season and preserve the season-type query
+  ---
+  duration_ms: 4.686375
+  type: 'test'
+  ...
+# Subtest: metrics retain stale rows for the same query, clear them for different filters, and ignore obsolete failures
+ok 218 - metrics retain stale rows for the same query, clear them for different filters, and ignore obsolete failures
+  ---
+  duration_ms: 1.249375
+  type: 'test'
+  ...
+# Subtest: closing during seasons bootstrap prevents later metrics reads and mutations
+ok 219 - closing during seasons bootstrap prevents later metrics reads and mutations
+  ---
+  duration_ms: 0.787416
+  type: 'test'
+  ...
+# Subtest: closing during a metrics read ignores late success and failure
+ok 220 - closing during a metrics read ignores late success and failure
+  ---
+  duration_ms: 0.853292
+  type: 'test'
+  ...
+# Subtest: injuries: successful empty responses are not request failures
+ok 221 - injuries: successful empty responses are not request failures
+  ---
+  duration_ms: 0.612709
+  type: 'test'
+  ...
+# Subtest: metrics: successful empty responses are not request failures
+ok 222 - metrics: successful empty responses are not request failures
+  ---
+  duration_ms: 0.605667
+  type: 'test'
+  ...
+# Subtest: score rail retries after an initial network failure
+ok 223 - score rail retries after an initial network failure
+  ---
+  duration_ms: 120.673834
+  type: 'test'
+  ...
+# Subtest: closing scores during an in-flight request cannot restart polling
+ok 224 - closing scores during an in-flight request cannot restart polling
+  ---
+  duration_ms: 0.266875
+  type: 'test'
+  ...
+# Subtest: successful empty scoreboard keeps the ordinary idle polling interval
+ok 225 - successful empty scoreboard keeps the ordinary idle polling interval
+  ---
+  duration_ms: 0.354875
+  type: 'test'
+  ...
+# (node:53423) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: MLB initializes metadata and board exactly once with preserved filters, sort and period models
+ok 226 - MLB initializes metadata and board exactly once with preserved filters, sort and period models
+  ---
+  duration_ms: 77.868958
+  type: 'test'
+  ...
+# Subtest: MLB season changes cancel metadata and reject out-of-order dates without duplicate board requests
+ok 227 - MLB season changes cancel metadata and reject out-of-order dates without duplicate board requests
+  ---
+  duration_ms: 1.176792
+  type: 'test'
+  ...
+# Subtest: MLB date changes abort old boards; stale failures cannot clear newer loading or populate the new date
+ok 228 - MLB date changes abort old boards; stale failures cannot clear newer loading or populate the new date
+  ---
+  duration_ms: 1.446209
+  type: 'test'
+  ...
+# Subtest: MLB optional candidate failure preserves fresh predictions and same-query read failure retains prior rows
+ok 229 - MLB optional candidate failure preserves fresh predictions and same-query read failure retains prior rows
+  ---
+  duration_ms: 1.020625
+  type: 'test'
+  ...
+# Subtest: MLB failed metadata can retry, while successful empty dates do not loop metadata
+ok 230 - MLB failed metadata can retry, while successful empty dates do not loop metadata
+  ---
+  duration_ms: 1.138875
+  type: 'test'
+  ...
+# Subtest: MLB detail identity handles same-game reopen, closed drawers, and late errors
+ok 231 - MLB detail identity handles same-game reopen, closed drawers, and late errors
+  ---
+  duration_ms: 1.761334
+  type: 'test'
+  ...
+# Subtest: MLB aborts board and drawer reads on unmount and ignores late success
+ok 232 - MLB aborts board and drawer reads on unmount and ignores late success
+  ---
+  duration_ms: 0.856542
+  type: 'test'
+  ...
+# Subtest: Daily MLB preserves top-per-game ranking and market filtering, including zero scores
+ok 233 - Daily MLB preserves top-per-game ranking and market filtering, including zero scores
+  ---
+  duration_ms: 37.4205
+  type: 'test'
+  ...
+# Subtest: Daily MLB keeps explicit date refresh, protects season changes from stale responses, and retains same-query failures
+ok 234 - Daily MLB keeps explicit date refresh, protects season changes from stale responses, and retains same-query failures
+  ---
+  duration_ms: 1.588667
+  type: 'test'
+  ...
+# Subtest: Daily MLB null reads show recovery and unmount aborts without late writes
+ok 235 - Daily MLB null reads show recovery and unmount aborts without late writes
+  ---
+  duration_ms: 0.746417
+  type: 'test'
+  ...
+# Subtest: Daily MLB preserves tie ordering, input candidates and the twelve-game display limit
+ok 236 - Daily MLB preserves tie ordering, input candidates and the twelve-game display limit
+  ---
+  duration_ms: 0.532792
+  type: 'test'
+  ...
+# Subtest: MLB board selects the Central daily slate after UTC midnight
+ok 237 - MLB board selects the Central daily slate after UTC midnight
+  ---
+  duration_ms: 0.691125
+  type: 'test'
+  ...
+# Subtest: MLB keeps today available and selected without a stored slate: []
+ok 238 - MLB keeps today available and selected without a stored slate: []
+  ---
+  duration_ms: 0.72875
+  type: 'test'
+  ...
+# Subtest: MLB keeps today available and selected without a stored slate: ["2026-11-05"]
+ok 239 - MLB keeps today available and selected without a stored slate: ["2026-11-05"]
+  ---
+  duration_ms: 0.643834
+  type: 'test'
+  ...
+# Subtest: MLB keeps today available and selected without a stored slate: ["2026-11-07"]
+ok 240 - MLB keeps today available and selected without a stored slate: ["2026-11-07"]
+  ---
+  duration_ms: 0.573917
+  type: 'test'
+  ...
+# Subtest: MLB archived forecasts disclose timing and never display as an active approved pick
+ok 241 - MLB archived forecasts disclose timing and never display as an active approved pick
+  ---
+  duration_ms: 178.645375
+  type: 'test'
+  ...
+# Subtest: MLB page keeps the established winner and home run line for native and legacy forecasts
+ok 242 - MLB page keeps the established winner and home run line for native and legacy forecasts
+  ---
+  duration_ms: 114.753958
+  type: 'test'
+  ...
+# Subtest: MLB tracking distinguishes an observed zero hit rate from an undecided record
+ok 243 - MLB tracking distinguishes an observed zero hit rate from an undecided record
+  ---
+  duration_ms: 104.898583
+  type: 'test'
+  ...
+# Subtest: MLB card never turns unverified mixed wall fields into a kickoff instant
+ok 244 - MLB card never turns unverified mixed wall fields into a kickoff instant
+  ---
+  duration_ms: 271.354917
+  type: 'test'
+  ...
+# Subtest: matchup formatting retains zero values, missing data and final-result distinctions
+ok 245 - matchup formatting retains zero values, missing data and final-result distinctions
+  ---
+  duration_ms: 65.168667
+  type: 'test'
+  ...
+# Subtest: watchouts stay separate from supporting signals and repeated reasons are deduplicated
+ok 246 - watchouts stay separate from supporting signals and repeated reasons are deduplicated
+  ---
+  duration_ms: 0.452291
+  type: 'test'
+  ...
+# Subtest: model-versus-market section retains candidate precedence and absent-value placeholders
+ok 247 - model-versus-market section retains candidate precedence and absent-value placeholders
+  ---
+  duration_ms: 134.038958
+  type: 'test'
+  ...
+# Subtest: period sections safely omit absent evidence and distinguish partial innings from a completed period
+ok 248 - period sections safely omit absent evidence and distinguish partial innings from a completed period
+  ---
+  duration_ms: 20.819333
+  type: 'test'
+  ...
+# Subtest: final results distinguish wins, losses and ungraded forecasts while retaining a zero score
+ok 249 - final results distinguish wins, losses and ungraded forecasts while retaining a zero score
+  ---
+  duration_ms: 6.961333
+  type: 'test'
+  ...
+# Subtest: signal board keeps public picks and protected research distinct
+ok 250 - signal board keeps public picks and protected research distinct
+  ---
+  duration_ms: 340.011
+  type: 'test'
+  ...
+# Subtest: live signals retain zero scores, stale warnings, row limits and collapsed diagnostics
+ok 251 - live signals retain zero scores, stale warnings, row limits and collapsed diagnostics
+  ---
+  duration_ms: 0.936834
+  type: 'test'
+  ...
+# Subtest: signals load on mount, refresh silently every 30 seconds, recover from errors and clear the timer
+ok 252 - signals load on mount, refresh silently every 30 seconds, recover from errors and clear the timer
+  ---
+  duration_ms: 2.245083
+  type: 'test'
+  ...
+# Subtest: season replacement and unmount fence delayed signals, including ignored cancellation
+ok 253 - season replacement and unmount fence delayed signals, including ignored cancellation
+  ---
+  duration_ms: 1.208708
+  type: 'test'
+  ...
+# Subtest: actual daily board health labels stored unknown assessments and preserves a zero hit rate
+ok 254 - actual daily board health labels stored unknown assessments and preserves a zero hit rate
+  ---
+  duration_ms: 16.857459
+  type: 'test'
+  ...
+# Subtest: My Bets rejects stale reads and retains server statistics after refresh failure
+ok 255 - My Bets rejects stale reads and retains server statistics after refresh failure
+  ---
+  duration_ms: 44.25225
+  type: 'test'
+  ...
+# Subtest: My Bets distinguishes unavailable reads from an empty history and aborts on unmount
+ok 256 - My Bets distinguishes unavailable reads from an empty history and aborts on unmount
+  ---
+  duration_ms: 0.948833
+  type: 'test'
+  ...
+# Subtest: My Bets submits the same manual payload once and keeps invalid form values
+ok 257 - My Bets submits the same manual payload once and keeps invalid form values
+  ---
+  duration_ms: 1.412958
+  type: 'test'
+  ...
+# Subtest: My Bets preserves linked payloads and reports a post-save read failure as recovery
+ok 258 - My Bets preserves linked payloads and reports a post-save read failure as recovery
+  ---
+  duration_ms: 0.940333
+  type: 'test'
+  ...
+# Subtest: My Bets serializes actions on one row, keeps result payloads, and leaves rows unchanged on failure
+ok 259 - My Bets serializes actions on one row, keeps result payloads, and leaves rows unchanged on failure
+  ---
+  duration_ms: 1.209666
+  type: 'test'
+  ...
+# Subtest: My Bets never refreshes or resets forms after a late write completes on an unmounted page
+ok 260 - My Bets never refreshes or resets forms after a late write completes on an unmounted page
+  ---
+  duration_ms: 0.564625
+  type: 'test'
+  ...
+# Subtest: My Bets keeps existing selection and currency presentation including zero and negative values
+ok 261 - My Bets keeps existing selection and currency presentation including zero and negative values
+  ---
+  duration_ms: 8.41725
+  type: 'test'
+  ...
+# Subtest: My Bets keeps export routing and total-side transitions unchanged
+ok 262 - My Bets keeps export routing and total-side transitions unchanged
+  ---
+  duration_ms: 0.8895
+  type: 'test'
+  ...
+# Subtest: My Bets prevents a duplicate delete while preserving server rows and amounts on failure
+ok 263 - My Bets prevents a duplicate delete while preserving server rows and amounts on failure
+  ---
+  duration_ms: 0.536417
+  type: 'test'
+  ...
+# Subtest: deleting the last bet on the last page returns to the remaining numeric page
+ok 264 - deleting the last bet on the last page returns to the remaining numeric page
+  ---
+  duration_ms: 1.323834
+  type: 'test'
+  ...
+# Subtest: persisted navigation observes replacement account identity and logout
+ok 265 - persisted navigation observes replacement account identity and logout
+  ---
+  duration_ms: 645.433125
+  type: 'test'
+  ...
+# Subtest: native home handicaps become margins while dashboards and legacy records retain their convention
+ok 266 - native home handicaps become margins while dashboards and legacy records retain their convention
+  ---
+  duration_ms: 29.203042
+  type: 'test'
+  ...
+# Subtest: NBA CBB WNBA and WCBB card and game-page adapters preserve the same native margin
+ok 267 - NBA CBB WNBA and WCBB card and game-page adapters preserve the same native margin
+  ---
+  duration_ms: 61.375583
+  type: 'test'
+  ...
+# Subtest: NBA historical review labels distinguish observed pregame archives from unverified stored values
+ok 268 - NBA historical review labels distinguish observed pregame archives from unverified stored values
+  ---
+  duration_ms: 232.951625
+  type: 'test'
+  ...
+# Subtest: missing native forecasts retain historical game loading while authentication and permissions still fail
+ok 269 - missing native forecasts retain historical game loading while authentication and permissions still fail
+  ---
+  duration_ms: 2.915708
+  type: 'test'
+  ...
+# Subtest: all props preserve unscored and one-sided quotes, show server totals, and paginate beyond the board cap
+ok 270 - all props preserve unscored and one-sided quotes, show server totals, and paginate beyond the board cap
+  ---
+  duration_ms: 798.516875
+  type: 'test'
+  ...
+# Subtest: failed all-props requests expose retry without claiming no quotes exist
+ok 271 - failed all-props requests expose retry without claiming no quotes exist
+  ---
+  duration_ms: 4.7595
+  type: 'test'
+  ...
+# [2m4:45:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because vite config has changed
+# Subtest: board clears prior-date cards while loading and ignores superseded date responses
+ok 272 - board clears prior-date cards while loading and ignores superseded date responses
+  ---
+  duration_ms: 827.495167
+  type: 'test'
+  ...
+# Subtest: shows gaps and empty state without claiming evidence is validated
+ok 273 - shows gaps and empty state without claiming evidence is validated
+  ---
+  duration_ms: 197.951375
+  type: 'test'
+  ...
+# Subtest: renders records, uncertainty and overlap warnings while keeping missing comparisons unavailable
+ok 274 - renders records, uncertainty and overlap warnings while keeping missing comparisons unavailable
+  ---
+  duration_ms: 0.472125
+  type: 'test'
+  ...
+# Subtest: filters by market, exclusive matchup cohort and evidence text
+ok 275 - filters by market, exclusive matchup cohort and evidence text
+  ---
+  duration_ms: 0.153791
+  type: 'test'
+  ...
+# Subtest: ranks meaningful samples ahead of a perfect one-game record
+ok 276 - ranks meaningful samples ahead of a perfect one-game record
+  ---
+  duration_ms: 0.137958
+  type: 'test'
+  ...
+# Subtest: keeps unmatched and unavailable states out of the default positive-evidence ranking
+ok 277 - keeps unmatched and unavailable states out of the default positive-evidence ranking
+  ---
+  duration_ms: 4.479125
+  type: 'test'
+  ...
+# Subtest: renders ledger freshness, pending reasons and trial validation gates
+ok 278 - renders ledger freshness, pending reasons and trial validation gates
+  ---
+  duration_ms: 0.444166
+  type: 'test'
+  ...
+# Subtest: calendar dates do not move backward in US timezones
+ok 279 - calendar dates do not move backward in US timezones
+  ---
+  duration_ms: 51.0845
+  type: 'test'
+  ...
+# Subtest: missing statistics never become NaN, zero percent, or an advantage
+ok 280 - missing statistics never become NaN, zero percent, or an advantage
+  ---
+  duration_ms: 0.55675
+  type: 'test'
+  ...
+# Subtest: available stats preserve zero and compare numeric values and possession durations correctly
+ok 281 - available stats preserve zero and compare numeric values and possession durations correctly
+  ---
+  duration_ms: 0.120667
+  type: 'test'
+  ...
+# Subtest: forecast leads with model spread and total, preserves sign and marks even matchups
+ok 282 - forecast leads with model spread and total, preserves sign and marks even matchups
+  ---
+  duration_ms: 266.9905
+  type: 'test'
+  ...
+# Subtest: missing or invalid forecast values never become zero, a favorite or a fake probability
+ok 283 - missing or invalid forecast values never become zero, a favorite or a fake probability
+  ---
+  duration_ms: 2.967208
+  type: 'test'
+  ...
+# Subtest: injury panel does not show an empty report alongside one to three injuries
+ok 284 - injury panel does not show an empty report alongside one to three injuries
+  ---
+  duration_ms: 24.224458
+  type: 'test'
+  ...
+# Subtest: box score renders missing source values explicitly
+ok 285 - box score renders missing source values explicitly
+  ---
+  duration_ms: 12.247625
+  type: 'test'
+  ...
+# Subtest: pregame forecast stays explicitly labeled during live play
+ok 286 - pregame forecast stays explicitly labeled during live play
+  ---
+  duration_ms: 0.470542
+  type: 'test'
+  ...
+# Subtest: CFB page converts canonical home lines once and preserves legacy margins and forecast fields
+ok 287 - CFB page converts canonical home lines once and preserves legacy margins and forecast fields
+  ---
+  duration_ms: 35.927459
+  type: 'test'
+  ...
+# Subtest: forecast does not label calibrated or unspecified estimates as uncalibrated
+ok 288 - forecast does not label calibrated or unspecified estimates as uncalibrated
+  ---
+  duration_ms: 0.53025
+  type: 'test'
+  ...
+# Subtest: stored roster codes become plain status names without claiming current availability
+ok 289 - stored roster codes become plain status names without claiming current availability
+  ---
+  duration_ms: 0.516834
+  type: 'test'
+  ...
+# Subtest: NFL comparison renders both teams, truthful seasons and missing metric samples together
+ok 290 - NFL comparison renders both teams, truthful seasons and missing metric samples together
+  ---
+  duration_ms: 179.601208
+  type: 'test'
+  ...
+# Subtest: team ratings explain Elo and compare available ratings without inventing missing edges
+ok 291 - team ratings explain Elo and compare available ratings without inventing missing edges
+  ---
+  duration_ms: 1.957083
+  type: 'test'
+  ...
+# Subtest: NFL game details render stored kickoff weather and its source timing
+ok 292 - NFL game details render stored kickoff weather and its source timing
+  ---
+  duration_ms: 12.487
+  type: 'test'
+  ...
+# Subtest: a fresh local record cannot certify provider observation freshness
+ok 293 - a fresh local record cannot certify provider observation freshness
+  ---
+  duration_ms: 0.4325
+  type: 'test'
+  ...
+# Subtest: unqualified stored record text never gains an inferred instant or age
+ok 294 - unqualified stored record text never gains an inferred instant or age
+  ---
+  duration_ms: 0.055167
+  type: 'test'
+  ...
+# Subtest: contradictory count pair 5/1 cannot display a percentage or win a comparison
+ok 295 - contradictory count pair 5/1 cannot display a percentage or win a comparison
+  ---
+  duration_ms: 0.277042
+  type: 'test'
+  ...
+# Subtest: contradictory count pair -1/4 cannot display a percentage or win a comparison
+ok 296 - contradictory count pair -1/4 cannot display a percentage or win a comparison
+  ---
+  duration_ms: 0.062417
+  type: 'test'
+  ...
+# Subtest: contradictory count pair 1.5/4 cannot display a percentage or win a comparison
+ok 297 - contradictory count pair 1.5/4 cannot display a percentage or win a comparison
+  ---
+  duration_ms: 0.101709
+  type: 'test'
+  ...
+# Subtest: count pairs preserve unknown, observed zero, legitimate rates and penalty counts without invented normalization
+ok 298 - count pairs preserve unknown, observed zero, legitimate rates and penalty counts without invented normalization
+  ---
+  duration_ms: 0.163666
+  type: 'test'
+  ...
+# Subtest: no unqualified provider or record clock is parsed by the freshness helper
+ok 299 - no unqualified provider or record clock is parsed by the freshness helper
+  ---
+  duration_ms: 0.046334
+  type: 'test'
+  ...
+# Subtest: invalid passing counts cannot win the composite row while observed yardage stays visible
+ok 300 - invalid passing counts cannot win the composite row while observed yardage stays visible
+  ---
+  duration_ms: 0.10725
+  type: 'test'
+  ...
+# Subtest: actual box score component preserves invalid source counts without publishing a percentage winner
+ok 301 - actual box score component preserves invalid source counts without publishing a percentage winner
+  ---
+  duration_ms: 263.115959
+  type: 'test'
+  ...
+# Subtest: actual live analysis component labels the local record clock and unknown provider freshness separately
+ok 302 - actual live analysis component labels the local record clock and unknown provider freshness separately
+  ---
+  duration_ms: 22.422084
+  type: 'test'
+  ...
+# Subtest: invalid passing counts do not gain a green row highlight from known yardage
+ok 303 - invalid passing counts do not gain a green row highlight from known yardage
+  ---
+  duration_ms: 0.930792
+  type: 'test'
+  ...
+# Subtest: initial requests use explicit regular-season phase and UTC kickoff, not the display date
+ok 304 - initial requests use explicit regular-season phase and UTC kickoff, not the display date
+  ---
+  duration_ms: 67.485458
+  type: 'test'
+  ...
+# Subtest: recent record counts shutouts and ties without inventing losses for missing scores
+ok 305 - recent record counts shutouts and ties without inventing losses for missing scores
+  ---
+  duration_ms: 0.696625
+  type: 'test'
+  ...
+# Subtest: normalization preserves unavailable model values instead of inventing zero forecasts
+ok 306 - normalization preserves unavailable model values instead of inventing zero forecasts
+  ---
+  duration_ms: 0.828792
+  type: 'test'
+  ...
+# Subtest: missing kickoff cannot trigger an unbounded recent-game query
+ok 307 - missing kickoff cannot trigger an unbounded recent-game query
+  ---
+  duration_ms: 0.412166
+  type: 'test'
+  ...
+# Subtest: polling assigns a coherent score/projection snapshot without reloading expensive context
+ok 308 - polling assigns a coherent score/projection snapshot without reloading expensive context
+  ---
+  duration_ms: 1.101958
+  type: 'test'
+  ...
+# Subtest: a failed refresh preserves the last snapshot and exposes a stale-data warning, then recovers
+ok 309 - a failed refresh preserves the last snapshot and exposes a stale-data warning, then recovers
+  ---
+  duration_ms: 0.677416
+  type: 'test'
+  ...
+# Subtest: final snapshots stop polling, hide the live estimate and fetch final statistics
+ok 310 - final snapshots stop polling, hide the live estimate and fetch final statistics
+  ---
+  duration_ms: 0.461916
+  type: 'test'
+  ...
+# Subtest: hidden pages skip polling and visibility resume refreshes without overlapping requests
+ok 311 - hidden pages skip polling and visibility resume refreshes without overlapping requests
+  ---
+  duration_ms: 0.737
+  type: 'test'
+  ...
+# Subtest: unmount aborts all requests and removes refresh timers and visibility listener
+ok 312 - unmount aborts all requests and removes refresh timers and visibility listener
+  ---
+  duration_ms: 1.178542
+  type: 'test'
+  ...
+# Subtest: a pending snapshot resolving after unmount cannot mutate the page or create more requests
+ok 313 - a pending snapshot resolving after unmount cannot mutate the page or create more requests
+  ---
+  duration_ms: 0.494875
+  type: 'test'
+  ...
+# Subtest: unmount during the first live refresh cannot install a late timer or visibility listener
+ok 314 - unmount during the first live refresh cannot install a late timer or visibility listener
+  ---
+  duration_ms: 0.221958
+  type: 'test'
+  ...
+# Subtest: unchanged stored snapshots preserve rendered game state across background checks
+ok 315 - unchanged stored snapshots preserve rendered game state across background checks
+  ---
+  duration_ms: 0.252958
+  type: 'test'
+  ...
+# Subtest: diagnostic-only snapshot updates preserve the displayed game and prediction
+ok 316 - diagnostic-only snapshot updates preserve the displayed game and prediction
+  ---
+  duration_ms: 1.021292
+  type: 'test'
+  ...
+# Subtest: clock ticks preserve diagnostic props when the freshness warning has not changed
+ok 317 - clock ticks preserve diagnostic props when the freshness warning has not changed
+  ---
+  duration_ms: 0.243458
+  type: 'test'
+  ...
+# Subtest: live freshness distinguishes unavailable provider observation from stored record age
+ok 318 - live freshness distinguishes unavailable provider observation from stored record age
+  ---
+  duration_ms: 3.597
+  type: 'test'
+  ...
+# Subtest: incomplete live state is unavailable rather than a fabricated projection
+ok 319 - incomplete live state is unavailable rather than a fabricated projection
+  ---
+  duration_ms: 0.102833
+  type: 'test'
+  ...
+# (node:53457) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: NFL board initializes once and preserves query contracts, time sorting and local filters
+ok 320 - NFL board initializes once and preserves query contracts, time sorting and local filters
+  ---
+  duration_ms: 65.921792
+  type: 'test'
+  ...
+# Subtest: NFL metadata failures retry metadata rather than silently becoming empty boards
+ok 321 - NFL metadata failures retry metadata rather than silently becoming empty boards
+  ---
+  duration_ms: 1.305584
+  type: 'test'
+  ...
+# Subtest: NFL rapid A-B-A season changes reject late metadata even when the old season matches again
+ok 322 - NFL rapid A-B-A season changes reject late metadata even when the old season matches again
+  ---
+  duration_ms: 1.330042
+  type: 'test'
+  ...
+# Subtest: NFL superseded board failures cannot clear newer loading or replace its results
+ok 323 - NFL superseded board failures cannot clear newer loading or replace its results
+  ---
+  duration_ms: 1.039958
+  type: 'test'
+  ...
+# Subtest: NFL failed refresh retains same-date cards but never presents another date as current after failure
+ok 324 - NFL failed refresh retains same-date cards but never presents another date as current after failure
+  ---
+  duration_ms: 1.410375
+  type: 'test'
+  ...
+# Subtest: NFL same-query refresh updates the open drawer and closes it when the prediction disappears
+ok 325 - NFL same-query refresh updates the open drawer and closes it when the prediction disappears
+  ---
+  duration_ms: 0.826583
+  type: 'test'
+  ...
+# Subtest: NFL season changes close the old drawer and metadata loading cannot start a wrong-date board read
+ok 326 - NFL season changes close the old drawer and metadata loading cannot start a wrong-date board read
+  ---
+  duration_ms: 0.8175
+  type: 'test'
+  ...
+# Subtest: NFL metadata aborts on unmount and cannot start follow-up requests
+ok 327 - NFL metadata aborts on unmount and cannot start follow-up requests
+  ---
+  duration_ms: 0.470208
+  type: 'test'
+  ...
+# Subtest: NFL board aborts on unmount and ignores late results and errors
+ok 328 - NFL board aborts on unmount and ignores late results and errors
+  ---
+  duration_ms: 1.389584
+  type: 'test'
+  ...
+# Subtest: NFL filter semantics preserve reviewed candidates, thresholds, finals and search evidence
+ok 329 - NFL filter semantics preserve reviewed candidates, thresholds, finals and search evidence
+  ---
+  duration_ms: 0.537291
+  type: 'test'
+  ...
+# Subtest: NFL defaults to the ongoing football season at 2027-01-15T18:00:00Z
+ok 330 - NFL defaults to the ongoing football season at 2027-01-15T18:00:00Z
+  ---
+  duration_ms: 0.791041
+  type: 'test'
+  ...
+# Subtest: NFL defaults to the ongoing football season at 2027-02-07T18:00:00Z
+ok 331 - NFL defaults to the ongoing football season at 2027-02-07T18:00:00Z
+  ---
+  duration_ms: 0.524916
+  type: 'test'
+  ...
+# Subtest: NFL defaults to the ongoing football season at 2027-01-01T00:30:00Z
+ok 332 - NFL defaults to the ongoing football season at 2027-01-01T00:30:00Z
+  ---
+  duration_ms: 0.550667
+  type: 'test'
+  ...
+# Subtest: NFL board selects the Central daily slate after UTC midnight
+ok 333 - NFL board selects the Central daily slate after UTC midnight
+  ---
+  duration_ms: 0.739167
+  type: 'test'
+  ...
+# Subtest: NFL keeps today available and selected without a stored slate: []
+ok 334 - NFL keeps today available and selected without a stored slate: []
+  ---
+  duration_ms: 0.558375
+  type: 'test'
+  ...
+# Subtest: NFL keeps today available and selected without a stored slate: ["2026-11-05"]
+ok 335 - NFL keeps today available and selected without a stored slate: ["2026-11-05"]
+  ---
+  duration_ms: 0.583375
+  type: 'test'
+  ...
+# Subtest: NFL keeps today available and selected without a stored slate: ["2026-11-07"]
+ok 336 - NFL keeps today available and selected without a stored slate: ["2026-11-07"]
+  ---
+  duration_ms: 0.659959
+  type: 'test'
+  ...
+# Subtest: correlated top-5/top-10 matches are one highlight per metric and direction
+ok 337 - correlated top-5/top-10 matches are one highlight per metric and direction
+  ---
+  duration_ms: 29.237334
+  type: 'test'
+  ...
+# Subtest: evidence displays zero EPA, ties, sample limits and no approval claim
+ok 338 - evidence displays zero EPA, ties, sample limits and no approval claim
+  ---
+  duration_ms: 206.690708
+  type: 'test'
+  ...
+# Subtest: empty or incomplete evidence never becomes a negative matchup
+ok 339 - empty or incomplete evidence never becomes a negative matchup
+  ---
+  duration_ms: 1.199708
+  type: 'test'
+  ...
+# Subtest: full checklist retains every item without altering its source or inferring missing results
+ok 340 - full checklist retains every item without altering its source or inferring missing results
+  ---
+  duration_ms: 0.348125
+  type: 'test'
+  ...
+# Subtest: catalog is searchable and paginated and previous season stays explicitly historical
+ok 341 - catalog is searchable and paginated and previous season stays explicitly historical
+  ---
+  duration_ms: 1.0325
+  type: 'test'
+  ...
+# Subtest: lazy wrapper fetches once when opened and exposes retry on failure
+ok 342 - lazy wrapper fetches once when opened and exposes retry on failure
+  ---
+  duration_ms: 133.391709
+  type: 'test'
+  ...
+# Subtest: customer evidence excludes internal checklist and implementation diagnostics
+ok 343 - customer evidence excludes internal checklist and implementation diagnostics
+  ---
+  duration_ms: 0.502625
+  type: 'test'
+  ...
+# Subtest: projected lineup evidence is displayed as personnel rather than a fictional defensive metric
+ok 344 - projected lineup evidence is displayed as personnel rather than a fictional defensive metric
+  ---
+  duration_ms: 0.418
+  type: 'test'
+  ...
+# Subtest: defensive personnel evidence displays absences without a fictitious rank
+ok 345 - defensive personnel evidence displays absences without a fictitious rank
+  ---
+  duration_ms: 0.22425
+  type: 'test'
+  ...
+# Subtest: road false-start evidence does not display a fabricated defense comparison
+ok 346 - road false-start evidence does not display a fabricated defense comparison
+  ---
+  duration_ms: 0.498125
+  type: 'test'
+  ...
+# Subtest: shows the dated performance baseline to public viewers
+ok 347 - shows the dated performance baseline to public viewers
+  ---
+  duration_ms: 0.288583
+  type: 'test'
+  ...
+# Subtest: EPA interpretation distinguishes strength clashes from offensive disadvantages and incomplete evidence
+ok 348 - EPA interpretation distinguishes strength clashes from offensive disadvantages and incomplete evidence
+  ---
+  duration_ms: 0.113583
+  type: 'test'
+  ...
+# Subtest: EPA context displays missing adjusted evidence without inventing an advantage or precision
+ok 349 - EPA context displays missing adjusted evidence without inventing an advantage or precision
+  ---
+  duration_ms: 0.372875
+  type: 'test'
+  ...
+# Subtest: highlights retain both EPA directions even when one misses the catalog condition
+ok 350 - highlights retain both EPA directions even when one misses the catalog condition
+  ---
+  duration_ms: 0.240541
+  type: 'test'
+  ...
+# Subtest: monitor signal grades load lazily with duplicate requests suppressed until completion
+ok 351 - monitor signal grades load lazily with duplicate requests suppressed until completion
+  ---
+  duration_ms: 58.349959
+  type: 'test'
+  ...
+# Subtest: signal selection survives compatible reloads and falls back when the selected signal disappears
+ok 352 - signal selection survives compatible reloads and falls back when the selected signal disappears
+  ---
+  duration_ms: 0.709042
+  type: 'test'
+  ...
+# Subtest: artifact navigation and refresh preserve their existing routes and optional grade reload
+ok 353 - artifact navigation and refresh preserve their existing routes and optional grade reload
+  ---
+  duration_ms: 0.133958
+  type: 'test'
+  ...
+# Subtest: monitor formatting distinguishes missing and zero values and settled versus pending decisions
+ok 354 - monitor formatting distinguishes missing and zero values and settled versus pending decisions
+  ---
+  duration_ms: 0.178666
+  type: 'test'
+  ...
+# Subtest: monitor retains pending and absent-artifact explanations without mounting report sections
+ok 355 - monitor retains pending and absent-artifact explanations without mounting report sections
+  ---
+  duration_ms: 518.170667
+  type: 'test'
+  ...
+# Subtest: pick, price and four hit-rate summaries are visible while research stays collapsed
+ok 356 - pick, price and four hit-rate summaries are visible while research stays collapsed
+  ---
+  duration_ms: 325.86425
+  type: 'test'
+  ...
+# Subtest: missing history shows four empty summaries and five unavailable research rows
+ok 357 - missing history shows four empty summaries and five unavailable research rows
+  ---
+  duration_ms: 0.707375
+  type: 'test'
+  ...
+# Subtest: public cards disclose uncalibrated estimates while model diagnostics remain admin-only
+ok 358 - public cards disclose uncalibrated estimates while model diagnostics remain admin-only
+  ---
+  duration_ms: 1.69525
+  type: 'test'
+  ...
+# Subtest: zero wins and pushes are explicit; win rate excludes pushes
+ok 359 - zero wins and pushes are explicit; win rate excludes pushes
+  ---
+  duration_ms: 0.369125
+  type: 'test'
+  ...
+# Subtest: quote freshness respects its recorded window and missing timestamps stay explicit
+ok 360 - quote freshness respects its recorded window and missing timestamps stay explicit
+  ---
+  duration_ms: 0.99575
+  type: 'test'
+  ...
+# Subtest: settled results remain visible and side aware, with zero actual values retained
+ok 361 - settled results remain visible and side aware, with zero actual values retained
+  ---
+  duration_ms: 1.143791
+  type: 'test'
+  ...
+# Subtest: matchup evidence separates positional allowance from the player projection
+ok 362 - matchup evidence separates positional allowance from the player projection
+  ---
+  duration_ms: 0.369834
+  type: 'test'
+  ...
+# Subtest: missing matchup data shows a neutral explanation instead of an invented rank
+ok 363 - missing matchup data shows a neutral explanation instead of an invented rank
+  ---
+  duration_ms: 0.384708
+  type: 'test'
+  ...
+# Subtest: legacy and unknown evidence versions leave the card unchanged
+ok 364 - legacy and unknown evidence versions leave the card unchanged
+  ---
+  duration_ms: 0.597
+  type: 'test'
+  ...
+# Subtest: neutral matchup evidence retains zero allowances and omits a missing projection
+ok 365 - neutral matchup evidence retains zero allowances and omits a missing projection
+  ---
+  duration_ms: 0.392375
+  type: 'test'
+  ...
+# Subtest: shows position EPA and prior defenses without inventing league ranks or individual grades
+ok 366 - shows position EPA and prior defenses without inventing league ranks or individual grades
+  ---
+  duration_ms: 174.413583
+  type: 'test'
+  ...
+# Subtest: incomplete position evidence is withheld while mapping coverage remains visible
+ok 367 - incomplete position evidence is withheld while mapping coverage remains visible
+  ---
+  duration_ms: 0.393
+  type: 'test'
+  ...
+# Subtest: provider failures explain the recovery action
+ok 368 - provider failures explain the recovery action
+  ---
+  duration_ms: 26.556875
+  type: 'test'
+  ...
+# Subtest: research labels separate expiry changes and blocked refresh without hiding simultaneous reasons
+ok 369 - research labels separate expiry changes and blocked refresh without hiding simultaneous reasons
+  ---
+  duration_ms: 0.259333
+  type: 'test'
+  ...
+# Subtest: winner uses home probability, never the value pick side
+ok 370 - winner uses home probability, never the value pick side
+  ---
+  duration_ms: 0.128958
+  type: 'test'
+  ...
+# Subtest: away favorites display their own complementary win probability
+ok 371 - away favorites display their own complementary win probability
+  ---
+  duration_ms: 0.103375
+  type: 'test'
+  ...
+# Subtest: home underdog, home favorite, push, missing line and missing probabilities
+ok 372 - home underdog, home favorite, push, missing line and missing probabilities
+  ---
+  duration_ms: 0.264041
+  type: 'test'
+  ...
+# Subtest: explicit research forecast wins over older stored projection without clearing holds
+ok 373 - explicit research forecast wins over older stored projection without clearing holds
+  ---
+  duration_ms: 0.05375
+  type: 'test'
+  ...
+# Subtest: tiny edges pass on either side without hiding the winner or projection
+ok 374 - tiny edges pass on either side without hiding the winner or projection
+  ---
+  duration_ms: 0.102542
+  type: 'test'
+  ...
+# Subtest: kickoff uses an absolute instant with explicit timezone, missing time is not invented
+ok 375 - kickoff uses an absolute instant with explicit timezone, missing time is not invented
+  ---
+  duration_ms: 7.4915
+  type: 'test'
+  ...
+# Subtest: game page preserves and renders the ATS assessment independently of win probability
+ok 376 - game page preserves and renders the ATS assessment independently of win probability
+  ---
+  duration_ms: 286.981375
+  type: 'test'
+  ...
+# Subtest: compact card renders winner and spread as separate concepts without diagnostic clutter
+ok 377 - compact card renders winner and spread as separate concepts without diagnostic clutter
+  ---
+  duration_ms: 11.856166
+  type: 'test'
+  ...
+# Subtest: final cards preserve grading and never label predictions as live
+ok 378 - final cards preserve grading and never label predictions as live
+  ---
+  duration_ms: 0.418667
+  type: 'test'
+  ...
+# [Vue warn]: Invalid vnode type when creating vnode: undefined. 
+#   at <NflMatchupDetailDrawer prediction= {
+#   id: 1,
+#   sport: 'nfl',
+#   game_id: 1,
+#   win_probability: 0.73,
+#   predicted_spread: 10,
+#   game: {
+#     home_team: { abbreviation: 'HOME' },
+#     away_team: { abbreviation: 'AWAY' },
+#     kickoff_at: '2026-09-20T17:00:00Z'
+#   },
+#   pro_signal_layer: { market_context: { pick_side: 'away' } },
+#   nfl_board: {
+#     market: { home_spread: -7 },
+#     research: { status: 'reviewed', decision: 'pass' },
+#     can_retry_research: true
+#   }
+# } open=false onResearchUpdated=fn<onResearchUpdated> >
+# [Vue warn]: Component <Anonymous> is missing template or render function. 
+#   at <Anonymous open=undefined onUpdate:open=fn<onUpdate:open> > 
+#   at <NflMatchupDetailDrawer prediction= {
+#   id: 1,
+#   sport: 'nfl',
+#   game_id: 1,
+#   win_probability: 0.73,
+#   predicted_spread: 10,
+#   game: {
+#     home_team: { abbreviation: 'HOME' },
+#     away_team: { abbreviation: 'AWAY' },
+#     kickoff_at: '2026-09-20T17:00:00Z'
+#   },
+#   pro_signal_layer: { market_context: { pick_side: 'away' } },
+#   nfl_board: {
+#     market: { home_spread: -7 },
+#     research: { status: 'reviewed', decision: 'pass' },
+#     can_retry_research: true
+#   }
+# } open=false onResearchUpdated=fn<onResearchUpdated> >
+# Subtest: board leads with games, collapses season insights, and labels filter controls
+ok 379 - board leads with games, collapses season insights, and labels filter controls
+  ---
+  duration_ms: 390.824792
+  type: 'test'
+  ...
+# Subtest: public lines show update times while stale diagnostics remain admin-only
+ok 380 - public lines show update times while stale diagnostics remain admin-only
+  ---
+  duration_ms: 0.464666
+  type: 'test'
+  ...
+# Subtest: admin drawer retries research and refreshes the board after completion
+ok 381 - admin drawer retries research and refreshes the board after completion
+  ---
+  duration_ms: 2.144708
+  type: 'test'
+  ...
+# Subtest: game page preserves canonical public prediction IDs
+ok 382 - game page preserves canonical public prediction IDs
+  ---
+  duration_ms: 0.120125
+  type: 'test'
+  ...
+# Subtest: canonical board preserves published home handicaps while legacy retains margins
+ok 383 - canonical board preserves published home handicaps while legacy retains margins
+  ---
+  duration_ms: 0.053167
+  type: 'test'
+  ...
+# Subtest: canonical cards preserve published numbers even when cached research has a different forecast
+ok 384 - canonical cards preserve published numbers even when cached research has a different forecast
+  ---
+  duration_ms: 0.041333
+  type: 'test'
+  ...
+# Subtest: non-admins cannot see or mount Research even if the section is selected
+ok 385 - non-admins cannot see or mount Research even if the section is selected
+  ---
+  duration_ms: 443.676833
+  type: 'test'
+  ...
+# Subtest: admins retain the Research tab and mounted panel
+ok 386 - admins retain the Research tab and mounted panel
+  ---
+  duration_ms: 1.17225
+  type: 'test'
+  ...
+# Subtest: archived research shows its save time without a pick verdict or model diagnostics
+ok 387 - archived research shows its save time without a pick verdict or model diagnostics
+  ---
+  duration_ms: 115.174875
+  type: 'test'
+  ...
+# Subtest: record outcomes preserve ties, shutouts and unavailable scores
+ok 388 - record outcomes preserve ties, shutouts and unavailable scores
+  ---
+  duration_ms: 0.181958
+  type: 'test'
+  ...
+# Subtest: decision labels deduplicate equivalent technical reasons and retain safe unknown explanations
+ok 389 - decision labels deduplicate equivalent technical reasons and retain safe unknown explanations
+  ---
+  duration_ms: 0.174666
+  type: 'test'
+  ...
+# Subtest: availability timestamps and stat timestamps are preserved without certifying freshness
+ok 390 - availability timestamps and stat timestamps are preserved without certifying freshness
+  ---
+  duration_ms: 0.129167
+  type: 'test'
+  ...
+# Subtest: conditional observations cannot be treated as standalone pregame evidence
+ok 391 - conditional observations cannot be treated as standalone pregame evidence
+  ---
+  duration_ms: 0.121084
+  type: 'test'
+  ...
+# Subtest: final summary compares home-minus-away margin and total without grading mutable odds
+ok 392 - final summary compares home-minus-away margin and total without grading mutable odds
+  ---
+  duration_ms: 109.59575
+  type: 'test'
+  ...
+# Subtest: research shows the write-up and citations without internal review flags
+ok 393 - research shows the write-up and citations without internal review flags
+  ---
+  duration_ms: 1.0465
+  type: 'test'
+  ...
+# Subtest: NFL page normalizes canonical home handicaps without changing historical margins
+ok 394 - NFL page normalizes canonical home handicaps without changing historical margins
+  ---
+  duration_ms: 22.01575
+  type: 'test'
+  ...
+# Subtest: final result displays archived pregame projections separately without native or betting claims
+ok 395 - final result displays archived pregame projections separately without native or betting claims
+  ---
+  duration_ms: 0.577959
+  type: 'test'
+  ...
+# Subtest: NFL forecast source time is retained from stored timestamps without inventing query time
+ok 396 - NFL forecast source time is retained from stored timestamps without inventing query time
+  ---
+  duration_ms: 0.18325
+  type: 'test'
+  ...
+# Subtest: legacy static combo fields never render unsupported validation rates or an upgraded signal
+ok 397 - legacy static combo fields never render unsupported validation rates or an upgraded signal
+  ---
+  duration_ms: 194.822375
+  type: 'test'
+  ...
+# Subtest: defensive metrics start best-first and nulls sort last in both directions
+ok 398 - defensive metrics start best-first and nulls sort last in both directions
+  ---
+  duration_ms: 209.0015
+  type: 'test'
+  ...
+# Subtest: NFL starts with regular season and preserves fractional turnover rates
+ok 399 - NFL starts with regular season and preserves fractional turnover rates
+  ---
+  duration_ms: 0.11
+  type: 'test'
+  ...
+# Subtest: core stats remain visible while advanced metrics are collapsed with samples
+ok 400 - core stats remain visible while advanced metrics are collapsed with samples
+  ---
+  duration_ms: 11.877875
+  type: 'test'
+  ...
+# Subtest: legacy samples remain unknown and empty results are explained
+ok 401 - legacy samples remain unknown and empty results are explained
+  ---
+  duration_ms: 0.575459
+  type: 'test'
+  ...
+# Subtest: each disclosure has a team-specific name and a stable labelled panel even while collapsed
+ok 402 - each disclosure has a team-specific name and a stable labelled panel even while collapsed
+  ---
+  duration_ms: 1.198916
+  type: 'test'
+  ...
+# Subtest: two board instances never reuse disclosure or panel identifiers
+ok 403 - two board instances never reuse disclosure or panel identifiers
+  ---
+  duration_ms: 0.745375
+  type: 'test'
+  ...
+# Subtest: wnba dashboard actual adapter preserves unknown priors
+ok 404 - wnba dashboard actual adapter preserves unknown priors
+  ---
+  duration_ms: 50.955625
+  type: 'test'
+  ...
+# Subtest: wnba dashboard compiled card keeps missing total and prior markets unavailable
+ok 405 - wnba dashboard compiled card keeps missing total and prior markets unavailable
+  ---
+  duration_ms: 151.266083
+  type: 'test'
+  ...
+# Subtest: wnba list actual adapter preserves unknown priors
+ok 406 - wnba list actual adapter preserves unknown priors
+  ---
+  duration_ms: 0.138833
+  type: 'test'
+  ...
+# Subtest: wnba list compiled card keeps missing total and prior markets unavailable
+ok 407 - wnba list compiled card keeps missing total and prior markets unavailable
+  ---
+  duration_ms: 0.485625
+  type: 'test'
+  ...
+# Subtest: wcbb dashboard actual adapter preserves unknown priors
+ok 408 - wcbb dashboard actual adapter preserves unknown priors
+  ---
+  duration_ms: 0.128208
+  type: 'test'
+  ...
+# Subtest: wcbb dashboard compiled card keeps missing total and prior markets unavailable
+ok 409 - wcbb dashboard compiled card keeps missing total and prior markets unavailable
+  ---
+  duration_ms: 0.372
+  type: 'test'
+  ...
+# Subtest: wcbb list actual adapter preserves unknown priors
+ok 410 - wcbb list actual adapter preserves unknown priors
+  ---
+  duration_ms: 0.116208
+  type: 'test'
+  ...
+# Subtest: wcbb list compiled card keeps missing total and prior markets unavailable
+ok 411 - wcbb list compiled card keeps missing total and prior markets unavailable
+  ---
+  duration_ms: 0.375083
+  type: 'test'
+  ...
+# Subtest: known zero prior and live totals remain zero in actual adapter and compiled card
+ok 412 - known zero prior and live totals remain zero in actual adapter and compiled card
+  ---
+  duration_ms: 0.606334
+  type: 'test'
+  ...
+# Subtest: known pregame fallback is explicitly labelled and not represented as a live total
+ok 413 - known pregame fallback is explicitly labelled and not represented as a live total
+  ---
+  duration_ms: 0.406375
+  type: 'test'
+  ...
+# Subtest: existing live gates remain explicit for inactive games and unavailable live probability
+ok 414 - existing live gates remain explicit for inactive games and unavailable live probability
+  ---
+  duration_ms: 0.223959
+  type: 'test'
+  ...
+# Subtest: known live markets remain visible while missing historical priors stay unavailable in compact mode
+ok 415 - known live markets remain visible while missing historical priors stay unavailable in compact mode
+  ---
+  duration_ms: 0.385709
+  type: 'test'
+  ...
+# Subtest: different-date pending request removes old selectable results before rendering new heading
+ok 416 - different-date pending request removes old selectable results before rendering new heading
+  ---
+  duration_ms: 354.843458
+  type: 'test'
+  ...
+# Subtest: same-query pending refresh retains selectable stored cards and marks failed refresh stale
+ok 417 - same-query pending refresh retains selectable stored cards and marks failed refresh stale
+  ---
+  duration_ms: 2.149167
+  type: 'test'
+  ...
+# Subtest: actual CFB caller false team-link policy survives adapter into compiled hero
+ok 418 - actual CFB caller false team-link policy survives adapter into compiled hero
+  ---
+  duration_ms: 13.787833
+  type: 'test'
+  ...
+# Subtest: default and explicit true team links remain navigable
+ok 419 - default and explicit true team links remain navigable
+  ---
+  duration_ms: 1.383125
+  type: 'test'
+  ...
+# Subtest: adapter preserves raw known zero awayScore and unknown null
+ok 420 - adapter preserves raw known zero awayScore and unknown null
+  ---
+  duration_ms: 0.152583
+  type: 'test'
+  ...
+# Subtest: adapter preserves raw known zero homeScore and unknown null
+ok 421 - adapter preserves raw known zero homeScore and unknown null
+  ---
+  duration_ms: 0.288417
+  type: 'test'
+  ...
+# Subtest: adapter preserves raw known zero awayStarterRating and unknown null
+ok 422 - adapter preserves raw known zero awayStarterRating and unknown null
+  ---
+  duration_ms: 0.153584
+  type: 'test'
+  ...
+# Subtest: adapter preserves raw known zero homeStarterRating and unknown null
+ok 423 - adapter preserves raw known zero homeStarterRating and unknown null
+  ---
+  duration_ms: 0.078666
+  type: 'test'
+  ...
+# Subtest: adapter preserves raw known zero awayStarterConfidence and unknown null
+ok 424 - adapter preserves raw known zero awayStarterConfidence and unknown null
+  ---
+  duration_ms: 0.057542
+  type: 'test'
+  ...
+# Subtest: adapter preserves raw known zero homeStarterConfidence and unknown null
+ok 425 - adapter preserves raw known zero homeStarterConfidence and unknown null
+  ---
+  duration_ms: 0.128292
+  type: 'test'
+  ...
+# Subtest: PickSports account buttons preserve access destinations and accessible link semantics
+ok 426 - PickSports account buttons preserve access destinations and accessible link semantics
+  ---
+  duration_ms: 397.651084
+  type: 'test'
+  ...
+# Subtest: PickSports brand keeps its home destination and accessible name in compact navigation
+ok 427 - PickSports brand keeps its home destination and accessible name in compact navigation
+  ---
+  duration_ms: 0.331083
+  type: 'test'
+  ...
+# Subtest: PickSports performance formatting retains the existing percentage and sample rules
+ok 428 - PickSports performance formatting retains the existing percentage and sample rules
+  ---
+  duration_ms: 0.07925
+  type: 'test'
+  ...
+# Subtest: default summary and log columns keep existing zero, missing and weighted-percentage displays
+ok 429 - default summary and log columns keep existing zero, missing and weighted-percentage displays
+  ---
+  duration_ms: 29.596083
+  type: 'test'
+  ...
+# Subtest: closing during primary requests aborts both and prevents late state writes and idle scheduling
+ok 430 - closing during primary requests aborts both and prevents late state writes and idle scheduling
+  ---
+  duration_ms: 41.517041
+  type: 'test'
+  ...
+# Subtest: closing with idle work queued cancels it and ignored cancellation still cannot start requests
+ok 431 - closing with idle work queued cancels it and ignored cancellation still cannot start requests
+  ---
+  duration_ms: 0.793958
+  type: 'test'
+  ...
+# Subtest: closing with supplemental work in flight aborts it and discards late props and ranks
+ok 432 - closing with supplemental work in flight aborts it and discards late props and ranks
+  ---
+  duration_ms: 0.804083
+  type: 'test'
+  ...
+# Subtest: active pages retain primary normalization, deferred props and focus-rank metadata
+ok 433 - active pages retain primary normalization, deferred props and focus-rank metadata
+  ---
+  duration_ms: 0.674792
+  type: 'test'
+  ...
+# Subtest: the timeout fallback is cancelled on close and cannot start late supplemental work
+ok 434 - the timeout fallback is cancelled on close and cannot start late supplemental work
+  ---
+  duration_ms: 0.74425
+  type: 'test'
+  ...
+# Subtest: null primary responses are recoverable failures; duplicate retries wait for both reads
+ok 435 - null primary responses are recoverable failures; duplicate retries wait for both reads
+  ---
+  duration_ms: 0.490583
+  type: 'test'
+  ...
+# Subtest: supplemental failures have independent recovery without reloading player or game log
+ok 436 - supplemental failures have independent recovery without reloading player or game log
+  ---
+  duration_ms: 0.42475
+  type: 'test'
+  ...
+# Subtest: a rejected primary read waits for its sibling and retry does not accept late writes after close
+ok 437 - a rejected primary read waits for its sibling and retry does not accept late writes after close
+  ---
+  duration_ms: 0.555
+  type: 'test'
+  ...
+# Subtest: missing stored player quotes remain unavailable rather than zero-priced upcoming bets
+ok 438 - missing stored player quotes remain unavailable rather than zero-priced upcoming bets
+  ---
+  duration_ms: 226.916708
+  type: 'test'
+  ...
+# Subtest: non-push grades without hit direction stay pending in actual generic prop cards
+ok 439 - non-push grades without hit direction stay pending in actual generic prop cards
+  ---
+  duration_ms: 247.728583
+  type: 'test'
+  ...
+# Subtest: player history uses the recorded game team rather than a traded players current team
+ok 440 - player history uses the recorded game team rather than a traded players current team
+  ---
+  duration_ms: 0.366625
+  type: 'test'
+  ...
+# Subtest: partial loaded player samples do not claim complete season averages
+ok 441 - partial loaded player samples do not claim complete season averages
+  ---
+  duration_ms: 4.854417
+  type: 'test'
+  ...
+# Subtest: player game log preserves observed zeros and missing leaderboard values stay unavailable
+ok 442 - player game log preserves observed zeros and missing leaderboard values stay unavailable
+  ---
+  duration_ms: 1.895084
+  type: 'test'
+  ...
+# Subtest: reused player page props cancel old-account-independent player requests and cannot retain wrong identity
+ok 443 - reused player page props cancel old-account-independent player requests and cannot retain wrong identity
+  ---
+  duration_ms: 5.599375
+  type: 'test'
+  ...
+# Subtest: loaded averages exclude unavailable observations instead of inventing scoreless appearances
+ok 444 - loaded averages exclude unavailable observations instead of inventing scoreless appearances
+  ---
+  duration_ms: 12.297333
+  type: 'test'
+  ...
+# Subtest: a partial cross-season player sample does not inherit an unrelated leaderboard rank
+ok 445 - a partial cross-season player sample does not inherit an unrelated leaderboard rank
+  ---
+  duration_ms: 2.089292
+  type: 'test'
+  ...
+# Subtest: ordinary viewers see stale stored quote warnings without admin access
+ok 446 - ordinary viewers see stale stored quote warnings without admin access
+  ---
+  duration_ms: 3.19925
+  type: 'test'
+  ...
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# Subtest: a season lookup failure never silently fetches an unscoped all-history leaderboard
+ok 447 - a season lookup failure never silently fetches an unscoped all-history leaderboard
+  ---
+  duration_ms: 7.074458
+  type: 'test'
+  ...
+# Subtest: a failed new-season request cannot relabel previous season rows as the selected season
+ok 448 - a failed new-season request cannot relabel previous season rows as the selected season
+  ---
+  duration_ms: 0.835833
+  type: 'test'
+  ...
+# Subtest: stored game calendar dates do not shift a day in a west-of-UTC viewer timezone
+ok 449 - stored game calendar dates do not shift a day in a west-of-UTC viewer timezone
+  ---
+  duration_ms: 0.815958
+  type: 'test'
+  ...
+# Subtest: cover counts show recommended-side wins sample and pushes without inventing missing history
+ok 450 - cover counts show recommended-side wins sample and pushes without inventing missing history
+  ---
+  duration_ms: 0.327625
+  type: 'test'
+  ...
+# Subtest: Under cards show recommended-side probabilities and percentage-point edge
+ok 451 - Under cards show recommended-side probabilities and percentage-point edge
+  ---
+  duration_ms: 0.060166
+  type: 'test'
+  ...
+# Subtest: missing and invalid numbers never become fabricated zeros or prices
+ok 452 - missing and invalid numbers never become fabricated zeros or prices
+  ---
+  duration_ms: 0.092
+  type: 'test'
+  ...
+# Subtest: freshness uses original timestamp and expires strictly after 24 hours
+ok 453 - freshness uses original timestamp and expires strictly after 24 hours
+  ---
+  duration_ms: 0.059708
+  type: 'test'
+  ...
+# Subtest: quote times include Central daylight or standard timezone
+ok 454 - quote times include Central daylight or standard timezone
+  ---
+  duration_ms: 8.020209
+  type: 'test'
+  ...
+# Subtest: direct All props loads filter metadata without recommendation rows and resolves defaults once
+ok 455 - direct All props loads filter metadata without recommendation rows and resolves defaults once
+  ---
+  duration_ms: 37.709417
+  type: 'test'
+  ...
+# Subtest: switching views cancels hidden requests and cached filter choices avoid duplicate board reads
+ok 456 - switching views cancels hidden requests and cached filter choices avoid duplicate board reads
+  ---
+  duration_ms: 0.989709
+  type: 'test'
+  ...
+# Subtest: All props filter edits request only metadata, clear games when the date changes, and keep URL in sync
+ok 457 - All props filter edits request only metadata, clear games when the date changes, and keep URL in sync
+  ---
+  duration_ms: 0.997875
+  type: 'test'
+  ...
+# Subtest: browser restoration and incoming page props select the correct view and cancel on unmount
+ok 458 - browser restoration and incoming page props select the correct view and cancel on unmount
+  ---
+  duration_ms: 0.763792
+  type: 'test'
+  ...
+# Subtest: failed recommendation refresh retains previous data and ignores superseded errors
+ok 459 - failed recommendation refresh retains previous data and ignores superseded errors
+  ---
+  duration_ms: 0.700958
+  type: 'test'
+  ...
+# Subtest: other sports keep recommendation requests and cannot switch into the NFL-only view
+ok 460 - other sports keep recommendation requests and cannot switch into the NFL-only view
+  ---
+  duration_ms: 0.368542
+  type: 'test'
+  ...
+# Subtest: cached filter choices do not retain a failed recommendation refresh warning
+ok 461 - cached filter choices do not retain a failed recommendation refresh warning
+  ---
+  duration_ms: 0.632834
+  type: 'test'
+  ...
+# Subtest: extracted shell preserves filter controls, NFL identity, prices and collapsed research
+ok 462 - extracted shell preserves filter controls, NFL identity, prices and collapsed research
+  ---
+  duration_ms: 538.37025
+  type: 'test'
+  ...
+# Subtest: non-NFL cards retain their layout, zero-valued results and collapsible statistics
+ok 463 - non-NFL cards retain their layout, zero-valued results and collapsible statistics
+  ---
+  duration_ms: 10.189959
+  type: 'test'
+  ...
+# Subtest: loading, failure, stale-data and empty-search states remain distinct
+ok 464 - loading, failure, stale-data and empty-search states remain distinct
+  ---
+  duration_ms: 4.109708
+  type: 'test'
+  ...
+# Subtest: expanded generic research retains public statistics and public quote freshness
+ok 465 - expanded generic research retains public statistics and public quote freshness
+  ---
+  duration_ms: 1.6905
+  type: 'test'
+  ...
+# Subtest: all-quotes browser waits for filter defaults and starts exactly once when enabled
+ok 466 - all-quotes browser waits for filter defaults and starts exactly once when enabled
+  ---
+  duration_ms: 3.94775
+  type: 'test'
+  ...
+# Subtest: leaderboard custom formatters retain raw entry access and rank colors retain small-sample behavior
+ok 467 - leaderboard custom formatters retain raw entry access and rank colors retain small-sample behavior
+  ---
+  duration_ms: 24.452
+  type: 'test'
+  ...
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# Subtest: closing while seasons load prevents leaderboard requests and late season mutations
+ok 468 - closing while seasons load prevents leaderboard requests and late season mutations
+  ---
+  duration_ms: 44.746542
+  type: 'test'
+  ...
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# Subtest: latest season request owns rows and loading even if an aborted request resolves later
+ok 469 - latest season request owns rows and loading even if an aborted request resolves later
+  ---
+  duration_ms: 9.227708
+  type: 'test'
+  ...
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# Subtest: category filtering keeps its minimum-games query, zero-value sorting, and local-only changes
+ok 470 - category filtering keeps its minimum-games query, zero-value sorting, and local-only changes
+  ---
+  duration_ms: 1.106583
+  type: 'test'
+  ...
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# Subtest: search and sorting reset show-more limits while retaining the complete loaded dataset
+ok 471 - search and sorting reset show-more limits while retaining the complete loaded dataset
+  ---
+  duration_ms: 1.3025
+  type: 'test'
+  ...
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# (node:53511) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ranking retries preserve selected season and local filters while retaining stale rows
+ok 472 - ranking retries preserve selected season and local filters while retaining stale rows
+  ---
+  duration_ms: 0.93125
+  type: 'test'
+  ...
+# [Vue warn] toRefs() expects a reactive object but received a plain one.
+# Subtest: CBB defaults to its current sport season and team filtering combines with player search
+ok 473 - CBB defaults to its current sport season and team filtering combines with player search
+  ---
+  duration_ms: 1.201125
+  type: 'test'
+  ...
+# Subtest: unknown leaderboard values sort after observed zero and negative values in either direction
+ok 474 - unknown leaderboard values sort after observed zero and negative values in either direction
+  ---
+  duration_ms: 0.571125
+  type: 'test'
+  ...
+# Subtest: live patches preserve forecasts, evidence, team labels, nulls and zero values
+ok 475 - live patches preserve forecasts, evidence, team labels, nulls and zero values
+  ---
+  duration_ms: 0.459459
+  type: 'test'
+  ...
+# Subtest: invalid membership or ordering never produces a partial board update
+ok 476 - invalid membership or ordering never produces a partial board update
+  ---
+  duration_ms: 0.1805
+  type: 'test'
+  ...
+# Subtest: board delivery metadata accepts only supported modes and opaque versions
+ok 477 - board delivery metadata accepts only supported modes and opaque versions
+  ---
+  duration_ms: 0.227334
+  type: 'test'
+  ...
+# Subtest: unchanged context polls live while static changes replace the whole baseline
+ok 478 - unchanged context polls live while static changes replace the whole baseline
+  ---
+  duration_ms: 0.232125
+  type: 'test'
+  ...
+# Subtest: late filter responses cannot overwrite the current page baseline
+ok 479 - late filter responses cannot overwrite the current page baseline
+  ---
+  duration_ms: 0.11525
+  type: 'test'
+  ...
+# Subtest: invalid live updates are rejected and the next retry requests a replacement
+ok 480 - invalid live updates are rejected and the next retry requests a replacement
+  ---
+  duration_ms: 0.179542
+  type: 'test'
+  ...
+# Subtest: other sports and older servers retain their full-response behavior
+ok 481 - other sports and older servers retain their full-response behavior
+  ---
+  duration_ms: 0.0725
+  type: 'test'
+  ...
+# Subtest: empty search results do not deny the recommended candidate already present on this page
+ok 482 - empty search results do not deny the recommended candidate already present on this page
+  ---
+  duration_ms: 574.473
+  type: 'test'
+  ...
+# Subtest: a page without recommendations does not assert a whole-slate model conclusion
+ok 483 - a page without recommendations does not assert a whole-slate model conclusion
+  ---
+  duration_ms: 0.861833
+  type: 'test'
+  ...
+# Subtest: the existing stored candidate remains visible when the search filter is cleared
+ok 484 - the existing stored candidate remains visible when the search filter is cleared
+  ---
+  duration_ms: 1.720625
+  type: 'test'
+  ...
+# Subtest: failed initial board load keeps an unknown count distinct from zero games
+ok 485 - failed initial board load keeps an unknown count distinct from zero games
+  ---
+  duration_ms: 0.186584
+  type: 'test'
+  ...
+# Subtest: failed scope change does not present the previous scope total as the current count
+ok 486 - failed scope change does not present the previous scope total as the current count
+  ---
+  duration_ms: 0.16625
+  type: 'test'
+  ...
+# Subtest: a successful empty scope retains a genuine zero game count
+ok 487 - a successful empty scope retains a genuine zero game count
+  ---
+  duration_ms: 0.086125
+  type: 'test'
+  ...
+# Subtest: a successful known scope retains its observed game count
+ok 488 - a successful known scope retains its observed game count
+  ---
+  duration_ms: 0.110792
+  type: 'test'
+  ...
+# Subtest: a full weather-populated slate is a native list with one navigable matchup per item
+ok 489 - a full weather-populated slate is a native list with one navigable matchup per item
+  ---
+  duration_ms: 758.55925
+  type: 'test'
+  ...
+# Subtest: loading and empty results preserve recovery states without an empty matchup list
+ok 490 - loading and empty results preserve recovery states without an empty matchup list
+  ---
+  duration_ms: 4.542875
+  type: 'test'
+  ...
+# Subtest: compact matchups reserve logo space and defer images after the first rows
+ok 491 - compact matchups reserve logo space and defer images after the first rows
+  ---
+  duration_ms: 2.818958
+  type: 'test'
+  ...
+# (node:53520) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: board date bootstrap retains request order and exact query fields
+ok 492 - board date bootstrap retains request order and exact query fields
+  ---
+  duration_ms: 72.072125
+  type: 'test'
+  ...
+# Subtest: board none bootstrap retains request order and exact query fields
+ok 493 - board none bootstrap retains request order and exact query fields
+  ---
+  duration_ms: 1.322375
+  type: 'test'
+  ...
+# Subtest: board seasonWeek bootstrap retains request order and exact query fields
+ok 494 - board seasonWeek bootstrap retains request order and exact query fields
+  ---
+  duration_ms: 0.697792
+  type: 'test'
+  ...
+# Subtest: CFB retries a failed startup as one request and seeds the first live poll
+ok 495 - CFB retries a failed startup as one request and seeds the first live poll
+  ---
+  duration_ms: 0.852625
+  type: 'test'
+  ...
+# Subtest: foreground requests supersede old responses while background requests retain cards and cannot overlap
+ok 496 - foreground requests supersede old responses while background requests retain cards and cannot overlap
+  ---
+  duration_ms: 0.960584
+  type: 'test'
+  ...
+# Subtest: season-type changes clear the week synchronously and search/recommended views stay local
+ok 497 - season-type changes clear the week synchronously and search/recommended views stay local
+  ---
+  duration_ms: 0.649709
+  type: 'test'
+  ...
+# Subtest: API mapping keeps zero/live/graded values and team fallbacks without substituting pregame fields
+ok 498 - API mapping keeps zero/live/graded values and team fallbacks without substituting pregame fields
+  ---
+  duration_ms: 0.116625
+  type: 'test'
+  ...
+# Subtest: recommended filters preserve sport-specific gates and model-context precedence
+ok 499 - recommended filters preserve sport-specific gates and model-context precedence
+  ---
+  duration_ms: 0.15525
+  type: 'test'
+  ...
+# Subtest: retry repeats a failed page with current filters and ignores duplicate clicks
+ok 500 - retry repeats a failed page with current filters and ignores duplicate clicks
+  ---
+  duration_ms: 0.811416
+  type: 'test'
+  ...
+# Subtest: retry restarts failed metadata bootstrap before requesting predictions
+ok 501 - retry restarts failed metadata bootstrap before requesting predictions
+  ---
+  duration_ms: 0.581917
+  type: 'test'
+  ...
+# Subtest: nba season lookups ignore late dates and invalidate old prediction reads
+ok 502 - nba season lookups ignore late dates and invalidate old prediction reads
+  ---
+  duration_ms: 1.157917
+  type: 'test'
+  ...
+# Subtest: wnba season lookups ignore late dates and invalidate old prediction reads
+ok 503 - wnba season lookups ignore late dates and invalidate old prediction reads
+  ---
+  duration_ms: 0.60675
+  type: 'test'
+  ...
+# Subtest: cbb season lookups ignore late dates and invalidate old prediction reads
+ok 504 - cbb season lookups ignore late dates and invalidate old prediction reads
+  ---
+  duration_ms: 0.5445
+  type: 'test'
+  ...
+# Subtest: wcbb season lookups ignore late dates and invalidate old prediction reads
+ok 505 - wcbb season lookups ignore late dates and invalidate old prediction reads
+  ---
+  duration_ms: 0.450625
+  type: 'test'
+  ...
+# Subtest: season date reject clears prior slate and retries metadata for the selected season
+ok 506 - season date reject clears prior slate and retries metadata for the selected season
+  ---
+  duration_ms: 0.572208
+  type: 'test'
+  ...
+# Subtest: season date null clears prior slate and retries metadata for the selected season
+ok 507 - season date null clears prior slate and retries metadata for the selected season
+  ---
+  duration_ms: 0.482875
+  type: 'test'
+  ...
+# Subtest: CFB superseded week lookup cannot overwrite newer season filters
+ok 508 - CFB superseded week lookup cannot overwrite newer season filters
+  ---
+  duration_ms: 0.535167
+  type: 'test'
+  ...
+# Subtest: nba production board selects the Central daily slate after UTC midnight
+ok 509 - nba production board selects the Central daily slate after UTC midnight
+  ---
+  duration_ms: 2.504
+  type: 'test'
+  ...
+# Subtest: cbb production board selects the Central daily slate after UTC midnight
+ok 510 - cbb production board selects the Central daily slate after UTC midnight
+  ---
+  duration_ms: 0.46425
+  type: 'test'
+  ...
+# Subtest: wcbb production board selects the Central daily slate after UTC midnight
+ok 511 - wcbb production board selects the Central daily slate after UTC midnight
+  ---
+  duration_ms: 0.5055
+  type: 'test'
+  ...
+# Subtest: wnba production board selects the Central daily slate after UTC midnight
+ok 512 - wnba production board selects the Central daily slate after UTC midnight
+  ---
+  duration_ms: 0.4035
+  type: 'test'
+  ...
+# Subtest: cfb production board selects the Central daily slate after UTC midnight
+ok 513 - cfb production board selects the Central daily slate after UTC midnight
+  ---
+  duration_ms: 0.39775
+  type: 'test'
+  ...
+# Subtest: nba opens on today when stored dates are []
+ok 514 - nba opens on today when stored dates are []
+  ---
+  duration_ms: 0.78375
+  type: 'test'
+  ...
+# Subtest: nba opens on today when stored dates are ["2026-09-25"]
+ok 515 - nba opens on today when stored dates are ["2026-09-25"]
+  ---
+  duration_ms: 0.504542
+  type: 'test'
+  ...
+# Subtest: nba opens on today when stored dates are ["2026-09-27"]
+ok 516 - nba opens on today when stored dates are ["2026-09-27"]
+  ---
+  duration_ms: 0.431542
+  type: 'test'
+  ...
+# Subtest: cbb opens on today when stored dates are []
+ok 517 - cbb opens on today when stored dates are []
+  ---
+  duration_ms: 0.460209
+  type: 'test'
+  ...
+# Subtest: cbb opens on today when stored dates are ["2026-09-25"]
+ok 518 - cbb opens on today when stored dates are ["2026-09-25"]
+  ---
+  duration_ms: 0.382416
+  type: 'test'
+  ...
+# Subtest: cbb opens on today when stored dates are ["2026-09-27"]
+ok 519 - cbb opens on today when stored dates are ["2026-09-27"]
+  ---
+  duration_ms: 0.455875
+  type: 'test'
+  ...
+# Subtest: wcbb opens on today when stored dates are []
+ok 520 - wcbb opens on today when stored dates are []
+  ---
+  duration_ms: 0.539666
+  type: 'test'
+  ...
+# Subtest: wcbb opens on today when stored dates are ["2026-09-25"]
+ok 521 - wcbb opens on today when stored dates are ["2026-09-25"]
+  ---
+  duration_ms: 0.377084
+  type: 'test'
+  ...
+# Subtest: wcbb opens on today when stored dates are ["2026-09-27"]
+ok 522 - wcbb opens on today when stored dates are ["2026-09-27"]
+  ---
+  duration_ms: 0.396791
+  type: 'test'
+  ...
+# Subtest: wnba opens on today when stored dates are []
+ok 523 - wnba opens on today when stored dates are []
+  ---
+  duration_ms: 0.373667
+  type: 'test'
+  ...
+# Subtest: wnba opens on today when stored dates are ["2026-09-25"]
+ok 524 - wnba opens on today when stored dates are ["2026-09-25"]
+  ---
+  duration_ms: 0.430625
+  type: 'test'
+  ...
+# Subtest: wnba opens on today when stored dates are ["2026-09-27"]
+ok 525 - wnba opens on today when stored dates are ["2026-09-27"]
+  ---
+  duration_ms: 0.5835
+  type: 'test'
+  ...
+# Subtest: cfb opens on today when stored dates are []
+ok 526 - cfb opens on today when stored dates are []
+  ---
+  duration_ms: 0.452834
+  type: 'test'
+  ...
+# Subtest: cfb opens on today when stored dates are ["2026-09-25"]
+ok 527 - cfb opens on today when stored dates are ["2026-09-25"]
+  ---
+  duration_ms: 0.404916
+  type: 'test'
+  ...
+# Subtest: cfb opens on today when stored dates are ["2026-09-27"]
+ok 528 - cfb opens on today when stored dates are ["2026-09-27"]
+  ---
+  duration_ms: 0.313708
+  type: 'test'
+  ...
+# Subtest: reset returns to today after explicitly browsing a historical date
+ok 529 - reset returns to today after explicitly browsing a historical date
+  ---
+  duration_ms: 0.506083
+  type: 'test'
+  ...
+# Subtest: prediction numeric coercions retain zero and legacy inputs without changing NFL optional values
+ok 530 - prediction numeric coercions retain zero and legacy inputs without changing NFL optional values
+  ---
+  duration_ms: 112.206667
+  type: 'test'
+  ...
+# Subtest: confidence levels retain explicit labels, thresholds, legacy model levels and mixed reason codes
+ok 531 - confidence levels retain explicit labels, thresholds, legacy model levels and mixed reason codes
+  ---
+  duration_ms: 0.477084
+  type: 'test'
+  ...
+# Subtest: modern betting plans keep all evidence lists and missing narrative content stays explicit
+ok 532 - modern betting plans keep all evidence lists and missing narrative content stays explicit
+  ---
+  duration_ms: 0.230667
+  type: 'test'
+  ...
+# Subtest: basketball legacy plans and context layers remain distinct from MLB and NFL plans
+ok 533 - basketball legacy plans and context layers remain distinct from MLB and NFL plans
+  ---
+  duration_ms: 0.153875
+  type: 'test'
+  ...
+# Subtest: sport-specific payload forms and canonical spread signs stay unchanged
+ok 534 - sport-specific payload forms and canonical spread signs stay unchanged
+  ---
+  duration_ms: 0.088375
+  type: 'test'
+  ...
+# Subtest: uses today in the middle of the season instead of the opening week
+ok 535 - uses today in the middle of the season instead of the opening week
+  ---
+  duration_ms: 0.66125
+  type: 'test'
+  ...
+# Subtest: keeps the current slate after Saturday games, then rolls forward on Monday
+ok 536 - keeps the current slate after Saturday games, then rolls forward on Monday
+  ---
+  duration_ms: 0.654542
+  type: 'test'
+  ...
+# Subtest: handles preseason, offseason, empty schedules, and January postseason
+ok 537 - handles preseason, offseason, empty schedules, and January postseason
+  ---
+  duration_ms: 0.078291
+  type: 'test'
+  ...
+# Subtest: complete slates include every page in API order
+ok 538 - complete slates include every page in API order
+  ---
+  duration_ms: 0.551458
+  type: 'test'
+  ...
+# Subtest: an empty slate is successful and does not request more pages
+ok 539 - an empty slate is successful and does not request more pages
+  ---
+  duration_ms: 0.071375
+  type: 'test'
+  ...
+# Subtest: a superseded slate stops pagination without publishing partial rows
+ok 540 - a superseded slate stops pagination without publishing partial rows
+  ---
+  duration_ms: 0.057625
+  type: 'test'
+  ...
+# Subtest: a failed later page cannot be mistaken for a complete slate
+ok 541 - a failed later page cannot be mistaken for a complete slate
+  ---
+  duration_ms: 0.2165
+  type: 'test'
+  ...
+# Subtest: board and dashboard render the six screenshot matchups using the same home-handicap convention
+ok 542 - board and dashboard render the six screenshot matchups using the same home-handicap convention
+  ---
+  duration_ms: 680.874459
+  type: 'test'
+  ...
+# Subtest: explicit home handicap survives missing metadata and does not turn null or blank values into zero
+ok 543 - explicit home handicap survives missing metadata and does not turn null or blank values into zero
+  ---
+  duration_ms: 0.1585
+  type: 'test'
+  ...
+# Subtest: missing weather is explicit and zero values remain visible
+ok 544 - missing weather is explicit and zero values remain visible
+  ---
+  duration_ms: 0.850833
+  type: 'test'
+  ...
+# Subtest: latest forecast is distinguished from immutable model weather
+ok 545 - latest forecast is distinguished from immutable model weather
+  ---
+  duration_ms: 7.9295
+  type: 'test'
+  ...
+# Subtest: production-shaped forecasts show all three directions despite null recommendations and blocked approvals
+ok 546 - production-shaped forecasts show all three directions despite null recommendations and blocked approvals
+  ---
+  duration_ms: 30.860875
+  type: 'test'
+  ...
+# Subtest: numeric strings, away winners, favorites and unders retain their signs
+ok 547 - numeric strings, away winners, favorites and unders retain their signs
+  ---
+  duration_ms: 0.090125
+  type: 'test'
+  ...
+# Subtest: missing lines and exact ties are reported honestly rather than replaced with No bet
+ok 548 - missing lines and exact ties are reported honestly rather than replaced with No bet
+  ---
+  duration_ms: 0.059084
+  type: 'test'
+  ...
+# Subtest: dashboard labels model projections when offers are missing or a game is postponed
+ok 549 - dashboard labels model projections when offers are missing or a game is postponed
+  ---
+  duration_ms: 0.139708
+  type: 'test'
+  ...
+# Subtest: dashboard grades the displayed spread and reports projection error without a market
+ok 550 - dashboard grades the displayed spread and reports projection error without a market
+  ---
+  duration_ms: 0.156209
+  type: 'test'
+  ...
+# Subtest: dashboard grades the displayed total and distinguishes a model-only projection
+ok 551 - dashboard grades the displayed total and distinguishes a model-only projection
+  ---
+  duration_ms: 0.048583
+  type: 'test'
+  ...
+# Subtest: assessment fallback keeps home margins while public spread labels invert them once
+ok 552 - assessment fallback keeps home margins while public spread labels invert them once
+  ---
+  duration_ms: 0.101458
+  type: 'test'
+  ...
+# Subtest: actual current-URL composable renders SSR navigation from the request path without a browser origin
+ok 553 - actual current-URL composable renders SSR navigation from the request path without a browser origin
+  ---
+  duration_ms: 50.663
+  type: 'test'
+  ...
+# Subtest: actual personal-bet history exposes next page and requests the numeric resource page instead of ignoring older bets
+ok 554 - actual personal-bet history exposes next page and requests the numeric resource page instead of ignoring older bets
+  ---
+  duration_ms: 396.14325
+  type: 'test'
+  ...
+# Subtest: actual page-view telemetry does not retain reset tokens email query or fragments
+ok 555 - actual page-view telemetry does not retain reset tokens email query or fragments
+  ---
+  duration_ms: 8.176
+  type: 'test'
+  ...
+# Subtest: credential transitions require a same-origin document boundary and ordinary telemetry drops query and fragments
+ok 556 - credential transitions require a same-origin document boundary and ordinary telemetry drops query and fragments
+  ---
+  duration_ms: 0.856167
+  type: 'test'
+  ...
+# Subtest: personal tracked picks are cleared immediately when a persistent card changes authenticated account
+ok 557 - personal tracked picks are cleared immediately when a persistent card changes authenticated account
+  ---
+  duration_ms: 14.615333
+  type: 'test'
+  ...
+# Subtest: a delayed former-account tracking response cannot repopulate a logged-out persistent card or its next account cache
+ok 558 - a delayed former-account tracking response cannot repopulate a logged-out persistent card or its next account cache
+  ---
+  duration_ms: 0.67
+  type: 'test'
+  ...
+# Subtest: actual public performance page distinguishes no winner sample from a measured zero-percent record
+ok 559 - actual public performance page distinguishes no winner sample from a measured zero-percent record
+  ---
+  duration_ms: 55.1165
+  type: 'test'
+  ...
+# Subtest: public probability bars preserve observed zero and expose unknown
+ok 560 - public probability bars preserve observed zero and expose unknown
+  ---
+  duration_ms: 49.358958
+  type: 'test'
+  ...
+# Subtest: public calendar-only and malformed dates never fabricate kickoff clocks or crash
+ok 561 - public calendar-only and malformed dates never fabricate kickoff clocks or crash
+  ---
+  duration_ms: 9.397292
+  type: 'test'
+  ...
+# Subtest: public numeric displays reject nonfinite state while preserving real zero
+ok 562 - public numeric displays reject nonfinite state while preserving real zero
+  ---
+  duration_ms: 0.092833
+  type: 'test'
+  ...
+# Subtest: actual public prediction component renders zero without a fabricated minimum bar
+ok 563 - actual public prediction component renders zero without a fabricated minimum bar
+  ---
+  duration_ms: 356.109875
+  type: 'test'
+  ...
+# Subtest: public coverage uses the selected side and preserves pushes as a third outcome
+ok 564 - public coverage uses the selected side and preserves pushes as a third outcome
+  ---
+  duration_ms: 0.153417
+  type: 'test'
+  ...
+# Subtest: actual public prop card separates selected-side wins losses and pushes
+ok 565 - actual public prop card separates selected-side wins losses and pushes
+  ---
+  duration_ms: 15.365375
+  type: 'test'
+  ...
+# Subtest: actual public injury card labels local storage and unverified source text without claiming freshness
+ok 566 - actual public injury card labels local storage and unverified source text without claiming freshness
+  ---
+  duration_ms: 7.768
+  type: 'test'
+  ...
+# Subtest: mapping navigation preserves provider overrides, query values and page/filter state
+ok 567 - mapping navigation preserves provider overrides, query values and page/filter state
+  ---
+  duration_ms: 44.46675
+  type: 'test'
+  ...
+# Subtest: team mapping edits, suggestions and removal retain their exact payloads
+ok 568 - team mapping edits, suggestions and removal retain their exact payloads
+  ---
+  duration_ms: 0.779083
+  type: 'test'
+  ...
+# Subtest: player mapping edits, suggestions and removal retain their exact payloads
+ok 569 - player mapping edits, suggestions and removal retain their exact payloads
+  ---
+  duration_ms: 0.348834
+  type: 'test'
+  ...
+# Subtest: mapping search stays local, props stay reactive, and sync ends only on completion
+ok 570 - mapping search stays local, props stay reactive, and sync ends only on completion
+  ---
+  duration_ms: 0.524125
+  type: 'test'
+  ...
+# Subtest: alert defaults, channel normalization and digest/phone dependencies retain their behavior
+ok 571 - alert defaults, channel normalization and digest/phone dependencies retain their behavior
+  ---
+  duration_ms: 0.874917
+  type: 'test'
+  ...
+# Subtest: web push enable, test and disable preserve browser sequence, routes and CSRF headers
+ok 572 - web push enable, test and disable preserve browser sequence, routes and CSRF headers
+  ---
+  duration_ms: 1.923958
+  type: 'test'
+  ...
+# Subtest: web push denied permission retains an error without claiming an active subscription
+ok 573 - web push denied permission retains an error without claiming an active subscription
+  ---
+  duration_ms: 0.379
+  type: 'test'
+  ...
+# Subtest: failed push saves retain the existing error and do not add a push channel
+ok 574 - failed push saves retain the existing error and do not add a push channel
+  ---
+  duration_ms: 0.224917
+  type: 'test'
+  ...
+# Subtest: notification labels normalize stored channel names and existing subscriptions are reused
+ok 575 - notification labels normalize stored channel names and existing subscriptions are reused
+  ---
+  duration_ms: 0.92475
+  type: 'test'
+  ...
+# Subtest: push registration displays ownership reset and endpoint validation guidance without claiming success
+ok 576 - push registration displays ownership reset and endpoint validation guidance without claiming success
+  ---
+  duration_ms: 0.389208
+  type: 'test'
+  ...
+# Subtest: shared tabs render tab semantics, disabled state, and the controlled panel only
+ok 577 - shared tabs render tab semantics, disabled state, and the controlled panel only
+  ---
+  duration_ms: 375.054833
+  type: 'test'
+  ...
+# Subtest: search fields expose labels, listbox options, unique IDs, and a live status without changing text
+ok 578 - search fields expose labels, listbox options, unique IDs, and a live status without changing text
+  ---
+  duration_ms: 0.528209
+  type: 'test'
+  ...
+# Subtest: empty search fields remain collapsed without a phantom active descendant
+ok 579 - empty search fields remain collapsed without a phantom active descendant
+  ---
+  duration_ms: 0.142166
+  type: 'test'
+  ...
+# Subtest: controlled drawers return focus to an external opener once and forward events once
+ok 580 - controlled drawers return focus to an external opener once and forward events once
+  ---
+  duration_ms: 0.518417
+  type: 'test'
+  ...
+# Subtest: explicit close focus handlers and removed openers are respected
+ok 581 - explicit close focus handlers and removed openers are respected
+  ---
+  duration_ms: 0.154167
+  type: 'test'
+  ...
+# Subtest: basketball uses the ending year and rolls over in July Central time
+ok 582 - basketball uses the ending year and rolls over in July Central time
+  ---
+  duration_ms: 8.644542
+  type: 'test'
+  ...
+# Subtest: football retains the prior season through February; MLB and WNBA use calendar year
+ok 583 - football retains the prior season through February; MLB and WNBA use calendar year
+  ---
+  duration_ms: 0.209042
+  type: 'test'
+  ...
+# Subtest: defaults prefer the sport season over calendar year and future or stale data
+ok 584 - defaults prefer the sport season over calendar year and future or stale data
+  ---
+  duration_ms: 0.170458
+  type: 'test'
+  ...
+# Subtest: actual compiled injuries board labels unknown observation and stored clocks without claiming a successful sync
+ok 585 - actual compiled injuries board labels unknown observation and stored clocks without claiming a successful sync
+  ---
+  duration_ms: 506.57975
+  type: 'test'
+  ...
+# Subtest: nba: nullable API record is unavailable rather than null-null
+ok 586 - nba: nullable API record is unavailable rather than null-null
+  ---
+  duration_ms: 498.88325
+  type: 'test'
+  ...
+# Subtest: wnba: nullable API record is unavailable rather than null-null
+ok 587 - wnba: nullable API record is unavailable rather than null-null
+  ---
+  duration_ms: 0.07025
+  type: 'test'
+  ...
+# Subtest: mlb: nullable API record is unavailable rather than null-null
+ok 588 - mlb: nullable API record is unavailable rather than null-null
+  ---
+  duration_ms: 0.0475
+  type: 'test'
+  ...
+# Subtest: nba: genuine zero wins retain their known loss count
+ok 589 - nba: genuine zero wins retain their known loss count
+  ---
+  duration_ms: 0.082625
+  type: 'test'
+  ...
+# Subtest: wnba: genuine zero wins retain their known loss count
+ok 590 - wnba: genuine zero wins retain their known loss count
+  ---
+  duration_ms: 0.036375
+  type: 'test'
+  ...
+# Subtest: mlb: genuine zero wins retain their known loss count
+ok 591 - mlb: genuine zero wins retain their known loss count
+  ---
+  duration_ms: 0.023
+  type: 'test'
+  ...
+# Subtest: cbb: genuine zero wins retain their known loss count
+ok 592 - cbb: genuine zero wins retain their known loss count
+  ---
+  duration_ms: 0.075792
+  type: 'test'
+  ...
+# Subtest: wcbb: genuine zero wins retain their known loss count
+ok 593 - wcbb: genuine zero wins retain their known loss count
+  ---
+  duration_ms: 0.130917
+  type: 'test'
+  ...
+# Subtest: cbb Home: zero efficiency remains observed while missing efficiency stays unavailable
+ok 594 - cbb Home: zero efficiency remains observed while missing efficiency stays unavailable
+  ---
+  duration_ms: 0.233167
+  type: 'test'
+  ...
+# Subtest: cbb Away: zero efficiency remains observed while missing efficiency stays unavailable
+ok 595 - cbb Away: zero efficiency remains observed while missing efficiency stays unavailable
+  ---
+  duration_ms: 0.153208
+  type: 'test'
+  ...
+# Subtest: wcbb Home: zero efficiency remains observed while missing efficiency stays unavailable
+ok 596 - wcbb Home: zero efficiency remains observed while missing efficiency stays unavailable
+  ---
+  duration_ms: 0.033167
+  type: 'test'
+  ...
+# Subtest: wcbb Away: zero efficiency remains observed while missing efficiency stays unavailable
+ok 597 - wcbb Away: zero efficiency remains observed while missing efficiency stays unavailable
+  ---
+  duration_ms: 0.027167
+  type: 'test'
+  ...
+# Subtest: actual compiled NBA metrics table does not expose a null-null record
+ok 598 - actual compiled NBA metrics table does not expose a null-null record
+  ---
+  duration_ms: 9.834833
+  type: 'test'
+  ...
+# Subtest: actual compiled cbb metrics table displays known zero-based split net
+ok 599 - actual compiled cbb metrics table displays known zero-based split net
+  ---
+  duration_ms: 0.96725
+  type: 'test'
+  ...
+# Subtest: actual compiled wcbb metrics table displays known zero-based split net
+ok 600 - actual compiled wcbb metrics table displays known zero-based split net
+  ---
+  duration_ms: 1.156625
+  type: 'test'
+  ...
+# Subtest: team core failure is recoverable, null is not an empty team, and a retry uses the same scoped contract
+ok 601 - team core failure is recoverable, null is not an empty team, and a retry uses the same scoped contract
+  ---
+  duration_ms: 54.443875
+  type: 'test'
+  ...
+# Subtest: team metrics failure preserves the team and successful details while exposing its own recovery
+ok 602 - team metrics failure preserves the team and successful details while exposing its own recovery
+  ---
+  duration_ms: 0.735708
+  type: 'test'
+  ...
+# Subtest: team supplemental failure retries just that section, rejects null, and guards duplicate retry clicks
+ok 603 - team supplemental failure retries just that section, rejects null, and guards duplicate retry clicks
+  ---
+  duration_ms: 0.920125
+  type: 'test'
+  ...
+# Subtest: team identity changes abort core reads and ignore late successes even when transport ignores cancellation
+ok 604 - team identity changes abort core reads and ignore late successes even when transport ignores cancellation
+  ---
+  duration_ms: 1.0325
+  type: 'test'
+  ...
+# Subtest: team switching clears old details and protects new loading/errors from late supplemental completion
+ok 605 - team switching clears old details and protects new loading/errors from late supplemental completion
+  ---
+  duration_ms: 0.948666
+  type: 'test'
+  ...
+# Subtest: team disposal aborts pending supplemental reads and suppresses late state writes and further retries
+ok 606 - team disposal aborts pending supplemental reads and suppresses late state writes and further retries
+  ---
+  duration_ms: 0.593375
+  type: 'test'
+  ...
+# Subtest: team disposal during core loading does not start supplemental requests
+ok 607 - team disposal during core loading does not start supplemental requests
+  ---
+  duration_ms: 0.515292
+  type: 'test'
+  ...
+# Subtest: team refresh failure retains existing team data and valid empty metrics do not become a request error
+ok 608 - team refresh failure retains existing team data and valid empty metrics do not become a request error
+  ---
+  duration_ms: 0.672208
+  type: 'test'
+  ...
+# Subtest: team schedule, record and rankings preserve metric-season scoping, zero scores, ties and numeric strings
+ok 609 - team schedule, record and rankings preserve metric-season scoping, zero scores, ties and numeric strings
+  ---
+  duration_ms: 1.616
+  type: 'test'
+  ...
+# Subtest: team configuration changes reload the correct sport and optional sections remain opt-in
+ok 610 - team configuration changes reload the correct sport and optional sections remain opt-in
+  ---
+  duration_ms: 0.602166
+  type: 'test'
+  ...
+# Subtest: team invalid identity ends loading with recovery and makes no requests
+ok 611 - team invalid identity ends loading with recovery and makes no requests
+  ---
+  duration_ms: 0.601333
+  type: 'test'
+  ...
+# Subtest: team metrics retry refreshes dependent season context without mixing prior-season games
+ok 612 - team metrics retry refreshes dependent season context without mixing prior-season games
+  ---
+  duration_ms: 1.534583
+  type: 'test'
+  ...
+# Subtest: team invalid season values keep the original unscoped query semantics
+ok 613 - team invalid season values keep the original unscoped query semantics
+  ---
+  duration_ms: 0.660708
+  type: 'test'
+  ...
+# Subtest: team core failure does not wait for a stalled optional metrics read and cancels it
+ok 614 - team core failure does not wait for a stalled optional metrics read and cancels it
+  ---
+  duration_ms: 0.267958
+  type: 'test'
+  ...
+# Subtest: team power ranking remains unavailable when the actual metric has no observed net rating
+ok 615 - team power ranking remains unavailable when the actual metric has no observed net rating
+  ---
+  duration_ms: 0.349667
+  type: 'test'
+  ...
+# Subtest: team stat rankings exclude unknown values while preserving a genuine observed zero
+ok 616 - team stat rankings exclude unknown values while preserving a genuine observed zero
+  ---
+  duration_ms: 0.307
+  type: 'test'
+  ...
+# (node:53547) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: team calendar labels preserve an actual date without a browser timezone shift
+ok 617 - team calendar labels preserve an actual date without a browser timezone shift
+  ---
+  duration_ms: 7.864792
+  type: 'test'
+  ...
+# Subtest: CBB upcoming schedule keeps a later-today observed kickoff and excludes elapsed or terminal games
+ok 618 - CBB upcoming schedule keeps a later-today observed kickoff and excludes elapsed or terminal games
+  ---
+  duration_ms: 0.844875
+  type: 'test'
+  ...
+# Subtest: team averages and league comparison requests retain the selected metric season and phase
+ok 619 - team averages and league comparison requests retain the selected metric season and phase
+  ---
+  duration_ms: 0.355541
+  type: 'test'
+  ...
+# Subtest: team completed-game records admit the shared full-time status rather than silently dropping its observed result
+ok 620 - team completed-game records admit the shared full-time status rather than silently dropping its observed result
+  ---
+  duration_ms: 0.350209
+  type: 'test'
+  ...
+# Subtest: team metric ranks use the same latest calculation-date and ID policy as the displayed team metric
+ok 621 - team metric ranks use the same latest calculation-date and ID policy as the displayed team metric
+  ---
+  duration_ms: 0.354292
+  type: 'test'
+  ...
+# Subtest: actual final basketball table preserves missing top-performer observations
+ok 622 - actual final basketball table preserves missing top-performer observations
+  ---
+  duration_ms: 275.890083
+  type: 'test'
+  ...
+# Subtest: actual final basketball table preserves partial counts and real zero
+ok 623 - actual final basketball table preserves partial counts and real zero
+  ---
+  duration_ms: 0.409292
+  type: 'test'
+  ...
+# Subtest: actual final basketball list preserves missing top-performer observations
+ok 624 - actual final basketball list preserves missing top-performer observations
+  ---
+  duration_ms: 0.439625
+  type: 'test'
+  ...
+# Subtest: actual final basketball list preserves partial counts and real zero
+ok 625 - actual final basketball list preserves partial counts and real zero
+  ---
+  duration_ms: 0.19925
+  type: 'test'
+  ...
+# Subtest: actual parent keeps known-zero shooting and hides pending-game impact players
+ok 626 - actual parent keeps known-zero shooting and hides pending-game impact players
+  ---
+  duration_ms: 0.566416
+  type: 'test'
+  ...
+# Subtest: actual V2 display name reaches final performer card while legacy name and ID fallback stay available
+ok 627 - actual V2 display name reaches final performer card while legacy name and ID fallback stay available
+  ---
+  duration_ms: 0.840875
+  type: 'test'
+  ...
+# Subtest: conditional patterns remain in details but cannot become pregame highlights
+ok 628 - conditional patterns remain in details but cannot become pregame highlights
+  ---
+  duration_ms: 476.115375
+  type: 'test'
+  ...
+# Subtest: renders the actual last meeting date, season and score, without a betting edge claim
+ok 629 - renders the actual last meeting date, season and score, without a betting edge claim
+  ---
+  duration_ms: 3.357042
+  type: 'test'
+  ...
+# Subtest: shows both sample sizes and does not rank a missing history sample against a real one
+ok 630 - shows both sample sizes and does not rank a missing history sample against a real one
+  ---
+  duration_ms: 0.607167
+  type: 'test'
+  ...
+# Subtest: shows transparent windows and missing metric coverage without invented efficiency
+ok 631 - shows transparent windows and missing metric coverage without invented efficiency
+  ---
+  duration_ms: 3.013208
+  type: 'test'
+  ...
+# Subtest: does not mix legacy samples into an evidence-window comparison
+ok 632 - does not mix legacy samples into an evidence-window comparison
+  ---
+  duration_ms: 1.086375
+  type: 'test'
+  ...
+# Subtest: empty evidence shows an explicit no-history state rather than a zero record
+ok 633 - empty evidence shows an explicit no-history state rather than a zero record
+  ---
+  duration_ms: 0.839
+  type: 'test'
+  ...
+# Subtest: changing the window updates the reactive patterns while head-to-head stays separate
+ok 634 - changing the window updates the reactive patterns while head-to-head stays separate
+  ---
+  duration_ms: 1.003375
+  type: 'test'
+  ...
+# Subtest: team trends group categories in a list and preserve locked insights
+ok 635 - team trends group categories in a list and preserve locked insights
+  ---
+  duration_ms: 0.8065
+  type: 'test'
+  ...
+# Subtest: clearing account secrets aborts all pending reads and fences ignored abort responses
+ok 636 - clearing account secrets aborts all pending reads and fences ignored abort responses
+  ---
+  duration_ms: 42.238291
+  type: 'test'
+  ...
+# Subtest: scope disposal revokes pending secret reads and old requests cannot populate a new consumer
+ok 637 - scope disposal revokes pending secret reads and old requests cannot populate a new consumer
+  ---
+  duration_ms: 0.434917
+  type: 'test'
+  ...
+# Subtest: a superseded recovery read cannot replace regenerated codes or publish its delayed error
+ok 638 - a superseded recovery read cannot replace regenerated codes or publish its delayed error
+  ---
+  duration_ms: 0.160458
+  type: 'test'
+  ...
+# Subtest: clearing during JSON parsing rejects stale setup data while fresh concurrent setup still works
+ok 639 - clearing during JSON parsing rejects stale setup data while fresh concurrent setup still works
+  ---
+  duration_ms: 1.040959
+  type: 'test'
+  ...
+1..639
+# tests 639
+# suites 0
+# pass 639
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44368.183875

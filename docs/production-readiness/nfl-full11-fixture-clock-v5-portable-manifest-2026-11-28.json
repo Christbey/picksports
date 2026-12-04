@@ -1,0 +1,71 @@
+{
+  "target": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "changes": [
+    {
+      "path": "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+      "preimage_sha256": "d0fea33994d71255308aafdb5b87b1439b1c9baff6e157147a9610418d9734a4",
+      "sha256": "cc72fc3b381fe5cb08a9528305d91347592df184c057af2b458a7549961dbb7f"
+    },
+    {
+      "path": "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+      "preimage_sha256": "99efb140ff958b1c38687aa655f42fe530a9ce234e0d388b7bdc50a1770cea5c",
+      "sha256": "ba9993c6cb566fb7162c90d5ee48e739dbea9727b89669642db6f1b60f7cd3a5"
+    },
+    {
+      "path": "tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+      "preimage_sha256": "444172d036fc29dcc52a3f47344bcd2cd517ccba1050587be4d848779ae25373",
+      "sha256": "e5530ba50302f6bceb5af4639223dcc487a88d0ed2fa284ff3321b4745a593c6"
+    },
+    {
+      "path": "tests/Feature/NFL/PlayoffForecastApiTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/PlayoffForecastApiTest.php",
+      "preimage_sha256": "b2066d279ceeae54f4872b0025297b6048f9394e60f254532e57cea4d47f38d9",
+      "sha256": "c50d4b009b7cbabbede55593831e34ae04dc231ce49df494e131a67b98494486"
+    },
+    {
+      "path": "tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+      "preimage_sha256": "7f75328b6f7d0fe2c7427524aa5dfa5c616f367726239763aa17a4946a1a1895",
+      "sha256": "991e1b5c2e9feecb2040129625af5eaf34316a23b62ed0e67032001ce79e38c0"
+    },
+    {
+      "path": "tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+      "preimage_sha256": "1320d3395ebc59f6d437b3ccda2cbf657d821fbab7e286e1c3d6ddd55e12572b",
+      "sha256": "3e870c9ce59c2a69352399da82c7c421c7c2eacbd433fa06c0360999d47c04ab"
+    },
+    {
+      "path": "tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+      "preimage_sha256": "bc71f9e3feb1a96efe39e5d717b9e30757bb83332b77cbf0852f9e4c69967156",
+      "sha256": "f06905fcb71bc3b72bf69637aa9313a723f10ba58cd5d72ae6529829bda8a39f"
+    },
+    {
+      "path": "tests/Support/NflFutures.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Support/NflFutures.php",
+      "preimage_sha256": "53d32f114fdf12b977a4b216857c73cd85a8d80a6f22fa774cd636323b6a5071",
+      "sha256": "83d845815fa55f570b749f1c16cb159cfdabeeb5894a105e70a4ac9f5a71c78d"
+    },
+    {
+      "path": "tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php",
+      "preimage_sha256": null,
+      "sha256": "23341111c1c4236b67d9e33efb5963823dcb7b3de3d060612b3eef6b7d3044d2"
+    },
+    {
+      "path": "tests/Feature/NFL/FuturesCalculationIntegrityTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/FuturesCalculationIntegrityTest.php",
+      "preimage_sha256": "992e7ab1dea7637536ce9bd4d92f18dc24353f29f5db56b1b2948482df93f24e",
+      "sha256": "13d0de9c5637f7827a74ac400fb040d78bfa9ae6173590738e367ac4467e5b95"
+    }
+  ],
+  "report": {
+    "path": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/portable-final-report.json",
+    "sha256": "3b62a6f1f3e077f39eceb803a78ae5efcd7a12a90549408a94cee49df06afc64"
+  },
+  "runtime_changes": false,
+  "not_adopted": true
+}

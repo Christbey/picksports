@@ -1,0 +1,11 @@
+{
+  "exit_code": 1,
+  "seconds": 2.29,
+  "source_hashes": {
+    "app/Services/ML/WeeklyChallengerTrainingService.php": "c0be48ac56bb2953f318e1ff8438ec94d3e38f0a5c41b47dbd3c2337d1d34539",
+    "app/Services/ML/RemoteTrainingPreparation.php": "25fcf657278c6325b72d5d7ab29e28e749d00740ccf8dd997485d395bed0cc58",
+    "tests/Feature/ML/TrainingSourceInventoryAdmissionTest.php": "59103d751c3bb6364938379cdff0c7c11048a4637f9fb3431855648079c8db51"
+  },
+  "source_unchanged": true,
+  "scope": "Private synthetic SQLite actual CLI; no real billing/provider"
+}

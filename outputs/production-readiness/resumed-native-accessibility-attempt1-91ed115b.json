@@ -1,0 +1,27 @@
+{
+  "status": "FAILED_NATIVE_CONTROL_ATTEMPT_NO_ACCESSIBILITY_TEST_CREDIT",
+  "observed_utc": "2026-12-01T15:49:14.825523+00:00",
+  "candidate": "91ed115bb2eec8426edfbf028f3088620c24d6e0",
+  "binding_sha256": "69880ff4537582ddc42f864adf5f4a85a89ba5e4c7312e7c472d11a9d0d559fd",
+  "owner": "/private/tmp/psa-mmppsdgl",
+  "native_inventory": "Mac initially unlocked and native Safari available.",
+  "native_control_error": "cua.getApp(com.apple.Safari) failed: unknown or expired node_repl continuation; tool reported1377.1123seconds. No UI state or successful interaction observed.",
+  "server_terminal": {
+    "exit_code": 143,
+    "reason": "phase_deadline",
+    "seconds": 900.036764417,
+    "pgid": 62605,
+    "group_absent": true,
+    "signal_permission_errors": [],
+    "absence_requires_actual_ESRCH": true
+  },
+  "fresh_owned_group_actual_ESRCH": true,
+  "source_inputs_rehashed": 5366,
+  "source_drift": [],
+  "test_outcomes": [],
+  "limits": [
+    "No keyboard/date/screen-reader result claimed.",
+    "Server loopback-only with synthetic data/transport and restrictive CSP; no production/backend/provider/auth delivery.",
+    "Existing candidate and hosted proofs preserved; separate-agent authorization and owner targets remain pending."
+  ]
+}

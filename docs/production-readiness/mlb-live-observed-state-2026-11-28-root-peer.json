@@ -1,0 +1,19 @@
+{
+  "status": "ACCEPTED_FOR_STRICT_PRIVATE_ADOPTION",
+  "manifest_sha256": "b6d1f5c57068989b955d674976c8ce5fe2bc34a8b060fcbd795dc12cbe6edd18",
+  "report_sha256": "b44131825c01ab350ea1cddcfbc86560412eba4ecc87a90c0a1c26e9b2ce7e17",
+  "portable_evidence_rehashed": 54,
+  "runtime_review": "Root wholeoriginal225-line live action and completefinaldiff/localrawinteger+half guards; final139-line regression whole-read. Existing progression/outs/formula suffix byte-identical, 9normalized referencearrays and6warmbaseline/history invariants scoped by author evidence.",
+  "native_peer_sha256": "57b404f1132dfa60070352e76184f91580e6ad71805c4bda05440709d76ff9d5",
+  "native": "Current108newvendor actual55/531/strict0/384271, includes53owning+2private existingVARCHAR50diagnostics, stoppedfixture/allmapsstable. No newDDL. Original107wrongcapacity10 setup failures preserved, not producer failures.",
+  "ship_set": "Only app/Actions/MLB/UpdateLivePrediction.php + tests/Feature/MLB/MlbLiveObservedScoreboardBoundaryTest.php. No privateMySQL-onlydiagnostic/migration.",
+  "limits": [
+    "Legacybaseline negative/currentobservation guard andsupportedTop/Bottom/Bot only; no canonicalnegative/mid-end/crossinninglabel mismatch certificate.",
+    "No complete currentPHP/browser/production/approval or Full12 pass transfer."
+  ],
+  "accepted_private_only": true,
+  "script_sha256": "4ceb73c6989ffe5a46868a0607e9751e6869dda3527f23a2b945f3c238ae4826",
+  "expected_index_count": 108,
+  "expected_index_sha256": "0350aedc09419a4c1d8bd84f7b12a639eac0332abaebcca6f677b699ac83b3b6",
+  "adoption_script_review": "Rootwhole109v2script+planread; source2only/all20targetjournalpreimages beforefirstwrite/reverserollback/sharedapp-env-XML-dependencyinputsbarriers, native55genuineoutcome bound."
+}

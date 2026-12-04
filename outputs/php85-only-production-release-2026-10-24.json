@@ -1,0 +1,31 @@
+{
+  "pull_request": "https://github.com/Christbey/picksports/pull/17",
+  "ci": "all five checks passed; PHP suite runs only 8.5",
+  "deployment": {
+    "id": "depl-a30f8116-61a8-4143-9e59-34437d45ece3",
+    "status": "deployment.succeeded",
+    "commitHash": "0e75082c62b4986e742b3e3d6853464cca7a8994",
+    "finishedAt": "2026-10-24T19:25:24.000000Z",
+    "failureReason": null
+  },
+  "verification": {
+    "checked_at": "2026-10-24T14:25:53-05:00",
+    "runtime": "8.5.12",
+    "runtime_is_85": true,
+    "composer_php": "~8.5.0",
+    "lock_php": "~8.5.0",
+    "mysql_ssl_attribute": 1008,
+    "database_healthy": true,
+    "files": {
+      "composer.json": "99def5b0ee6a6d29d3ee8490f73ee8cac67209d39b793971e3a4a9ea02096557",
+      "composer.lock": "f1599beee8adb291541c7d37f153c03fb87d9d16dd74dcc034a006072f5c9440",
+      "config/database.php": "f5a5350139cc51a63448ce721d69d500aac63cf38d5cad1f582ba7104f54b1fb",
+      "scripts/php85.sh": "eef70076e14220d8097e37f9649f5acf448b2f231f9f6326edfc51c9c250dcc0",
+      "scripts/post-deploy.sh": "9b648a840ce7cdf2965f7f11954e70a880f733fca3bb9cb109960e925f6503ef",
+      "vite.config.ts": "4daa5b3be445baa89a9dcdd0fb1e95956c63b86fb5f0deab964797cfe390040d",
+      ".php-version": "fcad23b33ff09a15b2bb9173b83240b61ae1a0ce944b00839373a049e3470880"
+    }
+  },
+  "health_http_status": 200,
+  "homepage_http_status": 200
+}

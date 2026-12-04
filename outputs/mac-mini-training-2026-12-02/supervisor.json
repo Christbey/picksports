@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-02T07:39:35.819581+00:00",
+  "head": "5dcaaac2b5b6db8877ab41095df67d662dfb18c5",
+  "loaded": true,
+  "selected_launchctl_state": [
+    "state = not running",
+    "runs = 2",
+    "last exit code = 0",
+    "state = active",
+    "state = active"
+  ],
+  "post_completion_idle_polls": 1,
+  "pending_cycle": false,
+  "credential_mode": "0600",
+  "poll_interval_seconds": 60,
+  "plist_sha256": "25efa56c561159995790ebcbd0028c94b43c774fcc13dcf0cd665a90fa4484ab",
+  "stderr_bytes": 390
+}

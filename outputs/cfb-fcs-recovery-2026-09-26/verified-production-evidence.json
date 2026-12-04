@@ -1,0 +1,1769 @@
+{
+  "as_of": "2026-09-26T08:46:37-05:00",
+  "unique_history_games": 179,
+  "accepted_boxscores": 177,
+  "unaccepted_game_ids": [
+    5985,
+    6668
+  ],
+  "games": [
+    {
+      "game_id": 280,
+      "away": "Central Arkansas",
+      "home": "Florida State",
+      "cfbd_team_id": 2110,
+      "history": {
+        "2025": {
+          "total": 12,
+          "final": 12,
+          "final_with_scores": 12
+        },
+        "2026": {
+          "total": 4,
+          "final": 4,
+          "final_with_scores": 4
+        }
+      },
+      "prediction": {
+        "id": 8481,
+        "revision": 11,
+        "model_version": "1.6.3",
+        "generated_at": "2026-09-26T13:42:33.000000Z"
+      },
+      "markets": [
+        {
+          "market_type": "moneyline",
+          "selection": "away",
+          "projected_line": null,
+          "probability": "0.008029"
+        },
+        {
+          "market_type": "moneyline",
+          "selection": "home",
+          "projected_line": null,
+          "probability": "0.991971"
+        },
+        {
+          "market_type": "spread",
+          "selection": "home",
+          "projected_line": "-28.9000",
+          "probability": null
+        },
+        {
+          "market_type": "total",
+          "selection": "combined",
+          "projected_line": "57.4000",
+          "probability": null
+        }
+      ],
+      "rating": {
+        "away": {
+          "rating": -8.422643,
+          "component": 1,
+          "points_for": 26.527599,
+          "prior_games": 12,
+          "current_games": 4,
+          "points_against": 31.444265,
+          "effective_games": 10,
+          "source_game_ids": [
+            950,
+            1279,
+            5884,
+            5885,
+            5886,
+            5887,
+            5888,
+            5889,
+            5890,
+            5891,
+            5892,
+            5893,
+            5894,
+            5895,
+            5896,
+            5897
+          ]
+        },
+        "home": {
+          "rating": 12.704133,
+          "component": 1,
+          "points_for": 31.393744,
+          "prior_games": 12,
+          "current_games": 3,
+          "points_against": 25.393744,
+          "effective_games": 9,
+          "source_game_ids": [
+            7,
+            99,
+            208,
+            987,
+            1068,
+            1069,
+            1070,
+            1071,
+            1072,
+            1073,
+            1074,
+            1075,
+            1076,
+            1077,
+            1078
+          ]
+        },
+        "total": 57.4,
+        "run_id": 5,
+        "source": "independent_completed_results",
+        "status": "observed_result_rating",
+        "version": "cfb-result-rating-v1",
+        "input_hash": "1818cf127314457925dfa870898c1ef728ee2f8e99394351727261ebd25b2c31",
+        "home_margin": 28.9,
+        "limitations": [
+          "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+          "This independent result model has not been calibrated to betting probabilities."
+        ],
+        "home_advantage": 7.778681,
+        "training_games": 1370,
+        "minimum_team_games": 15,
+        "probability_status": "not_calibrated",
+        "source_available_at": "2026-09-26T08:19:55-05:00"
+      },
+      "quarterback": {
+        "status": "last_observed",
+        "source_game_id": 5897,
+        "injury_coverage": "unknown_or_no_reported_injuries",
+        "quarterback_hold": false,
+        "confirmed_starter": false,
+        "replacement_player_id": null,
+        "last_observed_player_id": 15542
+      },
+      "risk_flags": [
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "extreme_model_market_disagreement"
+      ],
+      "decision_status": "provisional_candidate"
+    },
+    {
+      "game_id": 309,
+      "away": "Bucknell",
+      "home": "Pittsburgh",
+      "cfbd_team_id": 2083,
+      "history": {
+        "2025": {
+          "total": 12,
+          "final": 12,
+          "final_with_scores": 12
+        },
+        "2026": {
+          "total": 4,
+          "final": 4,
+          "final_with_scores": 4
+        }
+      },
+      "prediction": {
+        "id": 8482,
+        "revision": 11,
+        "model_version": "1.6.3",
+        "generated_at": "2026-09-26T13:43:46.000000Z"
+      },
+      "markets": [
+        {
+          "market_type": "moneyline",
+          "selection": "away",
+          "projected_line": null,
+          "probability": "0.003447"
+        },
+        {
+          "market_type": "moneyline",
+          "selection": "home",
+          "projected_line": null,
+          "probability": "0.996553"
+        },
+        {
+          "market_type": "spread",
+          "selection": "home",
+          "projected_line": "-34.0000",
+          "probability": null
+        },
+        {
+          "market_type": "total",
+          "selection": "combined",
+          "projected_line": "51.9000",
+          "probability": null
+        }
+      ],
+      "rating": {
+        "away": {
+          "rating": -12.493088,
+          "component": 1,
+          "points_for": 21.735932,
+          "prior_games": 12,
+          "current_games": 4,
+          "points_against": 27.735932,
+          "effective_games": 10,
+          "source_game_ids": [
+            1611,
+            5862,
+            5863,
+            5864,
+            5865,
+            5866,
+            5867,
+            5868,
+            5869,
+            5870,
+            5871,
+            5872,
+            5873,
+            5874,
+            5875,
+            5876
+          ]
+        },
+        "home": {
+          "rating": 13.735232,
+          "component": 1,
+          "points_for": 32.893744,
+          "prior_games": 12,
+          "current_games": 3,
+          "points_against": 21.530108,
+          "effective_games": 9,
+          "source_game_ids": [
+            38,
+            128,
+            186,
+            989,
+            1073,
+            1121,
+            1187,
+            1201,
+            1229,
+            1321,
+            1373,
+            1458,
+            1459,
+            1460,
+            1461
+          ]
+        },
+        "total": 51.9,
+        "run_id": 5,
+        "source": "independent_completed_results",
+        "status": "observed_result_rating",
+        "version": "cfb-result-rating-v1",
+        "input_hash": "1818cf127314457925dfa870898c1ef728ee2f8e99394351727261ebd25b2c31",
+        "home_margin": 34,
+        "limitations": [
+          "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+          "This independent result model has not been calibrated to betting probabilities."
+        ],
+        "home_advantage": 7.778681,
+        "training_games": 1370,
+        "minimum_team_games": 15,
+        "probability_status": "not_calibrated",
+        "source_available_at": "2026-09-26T08:19:55-05:00"
+      },
+      "quarterback": {
+        "status": "last_observed",
+        "source_game_id": 5876,
+        "injury_coverage": "unknown_or_no_reported_injuries",
+        "quarterback_hold": false,
+        "confirmed_starter": false,
+        "replacement_player_id": null,
+        "last_observed_player_id": 19479
+      },
+      "risk_flags": [
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "extreme_model_market_disagreement"
+      ],
+      "decision_status": "provisional_candidate"
+    },
+    {
+      "game_id": 311,
+      "away": "Lindenwood",
+      "home": "Eastern Michigan",
+      "cfbd_team_id": 2815,
+      "history": {
+        "2026": {
+          "total": 3,
+          "final": 3,
+          "final_with_scores": 3
+        },
+        "2025": {
+          "total": 12,
+          "final": 12,
+          "final_with_scores": 12
+        }
+      },
+      "prediction": {
+        "id": 8483,
+        "revision": 11,
+        "model_version": "1.6.3",
+        "generated_at": "2026-09-26T13:43:51.000000Z"
+      },
+      "markets": [
+        {
+          "market_type": "moneyline",
+          "selection": "away",
+          "projected_line": null,
+          "probability": "0.231475"
+        },
+        {
+          "market_type": "moneyline",
+          "selection": "home",
+          "projected_line": null,
+          "probability": "0.768525"
+        },
+        {
+          "market_type": "spread",
+          "selection": "home",
+          "projected_line": "-7.2000",
+          "probability": null
+        },
+        {
+          "market_type": "total",
+          "selection": "combined",
+          "projected_line": "52.7000",
+          "probability": null
+        }
+      ],
+      "rating": {
+        "away": {
+          "rating": -7.692299,
+          "component": 1,
+          "points_for": 24.348289,
+          "prior_games": 12,
+          "current_games": 3,
+          "points_against": 28.75738,
+          "effective_games": 9,
+          "source_game_ids": [
+            165,
+            1387,
+            1732,
+            5946,
+            6121,
+            6267,
+            6275,
+            6644,
+            6657,
+            6658,
+            6659,
+            6660,
+            6661,
+            6662,
+            6663
+          ]
+        },
+        "home": {
+          "rating": -8.260791,
+          "component": 1,
+          "points_for": 21.985932,
+          "prior_games": 12,
+          "current_games": 4,
+          "points_against": 30.402599,
+          "effective_games": 10,
+          "source_game_ids": [
+            5,
+            20,
+            132,
+            201,
+            1191,
+            1383,
+            1390,
+            1409,
+            1569,
+            1627,
+            1632,
+            1640,
+            1647,
+            1648,
+            1649,
+            1650
+          ]
+        },
+        "total": 52.7,
+        "run_id": 5,
+        "source": "independent_completed_results",
+        "status": "observed_result_rating",
+        "version": "cfb-result-rating-v1",
+        "input_hash": "1818cf127314457925dfa870898c1ef728ee2f8e99394351727261ebd25b2c31",
+        "home_margin": 7.2,
+        "limitations": [
+          "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+          "This independent result model has not been calibrated to betting probabilities."
+        ],
+        "home_advantage": 7.778681,
+        "training_games": 1370,
+        "minimum_team_games": 15,
+        "probability_status": "not_calibrated",
+        "source_available_at": "2026-09-26T08:19:55-05:00"
+      },
+      "quarterback": {
+        "status": "last_observed",
+        "source_game_id": 165,
+        "injury_coverage": "unknown_or_no_reported_injuries",
+        "quarterback_hold": false,
+        "confirmed_starter": false,
+        "replacement_player_id": null,
+        "last_observed_player_id": 18974
+      },
+      "risk_flags": [
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "extreme_model_market_disagreement"
+      ],
+      "decision_status": "provisional_candidate"
+    },
+    {
+      "game_id": 313,
+      "away": "William & Mary",
+      "home": "Duke",
+      "cfbd_team_id": 2729,
+      "history": {
+        "2025": {
+          "total": 12,
+          "final": 12,
+          "final_with_scores": 12
+        },
+        "2026": {
+          "total": 4,
+          "final": 4,
+          "final_with_scores": 4
+        }
+      },
+      "prediction": {
+        "id": 8484,
+        "revision": 11,
+        "model_version": "1.6.3",
+        "generated_at": "2026-09-26T13:43:56.000000Z"
+      },
+      "markets": [
+        {
+          "market_type": "moneyline",
+          "selection": "away",
+          "projected_line": null,
+          "probability": "0.010987"
+        },
+        {
+          "market_type": "moneyline",
+          "selection": "home",
+          "projected_line": null,
+          "probability": "0.989013"
+        },
+        {
+          "market_type": "spread",
+          "selection": "home",
+          "projected_line": "-27.0000",
+          "probability": null
+        },
+        {
+          "market_type": "total",
+          "selection": "combined",
+          "projected_line": "56.1000",
+          "probability": null
+        }
+      ],
+      "rating": {
+        "away": {
+          "rating": -7.167535,
+          "component": 1,
+          "points_for": 27.860932,
+          "prior_games": 12,
+          "current_games": 4,
+          "points_against": 29.194265,
+          "effective_games": 10,
+          "source_game_ids": [
+            1536,
+            5826,
+            5916,
+            6204,
+            6257,
+            6268,
+            6288,
+            6305,
+            6399,
+            6537,
+            6560,
+            6618,
+            6650,
+            6651,
+            6652,
+            6653
+          ]
+        },
+        "home": {
+          "rating": 12.082899,
+          "component": 1,
+          "points_for": 31.072277,
+          "prior_games": 13,
+          "current_games": 3,
+          "points_against": 24.072277,
+          "effective_games": 9.5,
+          "source_game_ids": [
+            50,
+            131,
+            218,
+            997,
+            1055,
+            1117,
+            1295,
+            1296,
+            1297,
+            1298,
+            1299,
+            1300,
+            1301,
+            1302,
+            1303,
+            1304
+          ]
+        },
+        "total": 56.1,
+        "run_id": 5,
+        "source": "independent_completed_results",
+        "status": "observed_result_rating",
+        "version": "cfb-result-rating-v1",
+        "input_hash": "1818cf127314457925dfa870898c1ef728ee2f8e99394351727261ebd25b2c31",
+        "home_margin": 27,
+        "limitations": [
+          "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+          "This independent result model has not been calibrated to betting probabilities."
+        ],
+        "home_advantage": 7.778681,
+        "training_games": 1370,
+        "minimum_team_games": 16,
+        "probability_status": "not_calibrated",
+        "source_available_at": "2026-09-26T08:19:55-05:00"
+      },
+      "quarterback": {
+        "status": "last_observed",
+        "source_game_id": 6560,
+        "injury_coverage": "unknown_or_no_reported_injuries",
+        "quarterback_hold": false,
+        "confirmed_starter": false,
+        "replacement_player_id": null,
+        "last_observed_player_id": 21023
+      },
+      "risk_flags": [
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "extreme_model_market_disagreement"
+      ],
+      "decision_status": "provisional_candidate"
+    },
+    {
+      "game_id": 315,
+      "away": "Robert Morris",
+      "home": "Buffalo",
+      "cfbd_team_id": 2523,
+      "history": {
+        "2026": {
+          "total": 3,
+          "final": 3,
+          "final_with_scores": 3
+        },
+        "2025": {
+          "total": 12,
+          "final": 12,
+          "final_with_scores": 12
+        }
+      },
+      "prediction": {
+        "id": 8485,
+        "revision": 11,
+        "model_version": "1.6.3",
+        "generated_at": "2026-09-26T13:44:01.000000Z"
+      },
+      "markets": [
+        {
+          "market_type": "moneyline",
+          "selection": "away",
+          "projected_line": null,
+          "probability": "0.075858"
+        },
+        {
+          "market_type": "moneyline",
+          "selection": "home",
+          "projected_line": null,
+          "probability": "0.924142"
+        },
+        {
+          "market_type": "spread",
+          "selection": "home",
+          "projected_line": "-15.0000",
+          "probability": null
+        },
+        {
+          "market_type": "total",
+          "selection": "combined",
+          "projected_line": "46.6000",
+          "probability": null
+        }
+      ],
+      "rating": {
+        "away": {
+          "rating": -11.345004,
+          "component": 1,
+          "points_for": 19.211926,
+          "prior_games": 12,
+          "current_games": 3,
+          "points_against": 23.984653,
+          "effective_games": 9,
+          "source_game_ids": [
+            138,
+            1558,
+            5812,
+            5933,
+            5985,
+            6025,
+            6091,
+            6092,
+            6093,
+            6094,
+            6095,
+            6096,
+            6097,
+            6098,
+            6099
+          ]
+        },
+        "home": {
+          "rating": -4.142887,
+          "component": 1,
+          "points_for": 22.848289,
+          "prior_games": 12,
+          "current_games": 3,
+          "points_against": 27.211926,
+          "effective_games": 9,
+          "source_game_ids": [
+            14,
+            149,
+            199,
+            1051,
+            1239,
+            1270,
+            1382,
+            1394,
+            1411,
+            1620,
+            1629,
+            1630,
+            1631,
+            1632,
+            1633
+          ]
+        },
+        "total": 46.6,
+        "run_id": 5,
+        "source": "independent_completed_results",
+        "status": "observed_result_rating",
+        "version": "cfb-result-rating-v1",
+        "input_hash": "1818cf127314457925dfa870898c1ef728ee2f8e99394351727261ebd25b2c31",
+        "home_margin": 15,
+        "limitations": [
+          "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+          "This independent result model has not been calibrated to betting probabilities."
+        ],
+        "home_advantage": 7.778681,
+        "training_games": 1370,
+        "minimum_team_games": 15,
+        "probability_status": "not_calibrated",
+        "source_available_at": "2026-09-26T08:19:55-05:00"
+      },
+      "quarterback": {
+        "status": "last_observed",
+        "source_game_id": 138,
+        "injury_coverage": "unknown_or_no_reported_injuries",
+        "quarterback_hold": false,
+        "confirmed_starter": false,
+        "replacement_player_id": null,
+        "last_observed_player_id": 18406
+      },
+      "risk_flags": [
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified"
+      ],
+      "decision_status": "provisional_candidate"
+    },
+    {
+      "game_id": 316,
+      "away": "Stonehill",
+      "home": "Ohio",
+      "cfbd_team_id": 284,
+      "history": {
+        "2026": {
+          "total": 4,
+          "final": 4,
+          "final_with_scores": 4
+        },
+        "2025": {
+          "total": 12,
+          "final": 12,
+          "final_with_scores": 12
+        }
+      },
+      "prediction": {
+        "id": 8486,
+        "revision": 11,
+        "model_version": "1.6.3",
+        "generated_at": "2026-09-26T13:44:09.000000Z"
+      },
+      "markets": [
+        {
+          "market_type": "moneyline",
+          "selection": "away",
+          "projected_line": null,
+          "probability": "0.017124"
+        },
+        {
+          "market_type": "moneyline",
+          "selection": "home",
+          "projected_line": null,
+          "probability": "0.982876"
+        },
+        {
+          "market_type": "spread",
+          "selection": "home",
+          "projected_line": "-24.3000",
+          "probability": null
+        },
+        {
+          "market_type": "total",
+          "selection": "combined",
+          "projected_line": "49.7000",
+          "probability": null
+        }
+      ],
+      "rating": {
+        "away": {
+          "rating": -13.744845,
+          "component": 1,
+          "points_for": 18.319265,
+          "prior_games": 12,
+          "current_games": 4,
+          "points_against": 24.735932,
+          "effective_games": 10,
+          "source_game_ids": [
+            217,
+            5804,
+            5805,
+            5806,
+            5807,
+            5808,
+            5809,
+            5810,
+            5811,
+            5812,
+            5813,
+            5814,
+            5815,
+            5816,
+            5817,
+            5818
+          ]
+        },
+        "home": {
+          "rating": 2.818659,
+          "component": 1,
+          "points_for": 28.302835,
+          "prior_games": 12,
+          "current_games": 3,
+          "points_against": 27.984653,
+          "effective_games": 9,
+          "source_game_ids": [
+            33,
+            150,
+            237,
+            1243,
+            1343,
+            1378,
+            1392,
+            1399,
+            1405,
+            1406,
+            1407,
+            1408,
+            1409,
+            1410,
+            1411
+          ]
+        },
+        "total": 49.7,
+        "run_id": 5,
+        "source": "independent_completed_results",
+        "status": "observed_result_rating",
+        "version": "cfb-result-rating-v1",
+        "input_hash": "1818cf127314457925dfa870898c1ef728ee2f8e99394351727261ebd25b2c31",
+        "home_margin": 24.3,
+        "limitations": [
+          "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+          "This independent result model has not been calibrated to betting probabilities."
+        ],
+        "home_advantage": 7.778681,
+        "training_games": 1370,
+        "minimum_team_games": 15,
+        "probability_status": "not_calibrated",
+        "source_available_at": "2026-09-26T08:19:55-05:00"
+      },
+      "quarterback": {
+        "status": "last_observed",
+        "source_game_id": 217,
+        "injury_coverage": "unknown_or_no_reported_injuries",
+        "quarterback_hold": false,
+        "confirmed_starter": false,
+        "replacement_player_id": null,
+        "last_observed_player_id": 9331
+      },
+      "risk_flags": [
+        "point_scale_rating_baseline_required",
+        "home_personnel_head_coach_unverified",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified"
+      ],
+      "decision_status": "provisional_candidate"
+    },
+    {
+      "game_id": 317,
+      "away": "Gardner-Webb",
+      "home": "Marshall",
+      "cfbd_team_id": 2241,
+      "history": {
+        "2026": {
+          "total": 4,
+          "final": 4,
+          "final_with_scores": 4
+        },
+        "2025": {
+          "total": 12,
+          "final": 12,
+          "final_with_scores": 12
+        }
+      },
+      "prediction": {
+        "id": 8487,
+        "revision": 4,
+        "model_version": "1.6.3",
+        "generated_at": "2026-09-26T13:44:15.000000Z"
+      },
+      "markets": [
+        {
+          "market_type": "moneyline",
+          "selection": "away",
+          "projected_line": null,
+          "probability": "0.137842"
+        },
+        {
+          "market_type": "moneyline",
+          "selection": "home",
+          "projected_line": null,
+          "probability": "0.862158"
+        },
+        {
+          "market_type": "spread",
+          "selection": "home",
+          "projected_line": "-11.0000",
+          "probability": null
+        },
+        {
+          "market_type": "total",
+          "selection": "combined",
+          "projected_line": "55.2000",
+          "probability": null
+        }
+      ],
+      "rating": {
+        "away": {
+          "rating": -2.289604,
+          "component": 1,
+          "points_for": 26.277599,
+          "prior_games": 12,
+          "current_games": 4,
+          "points_against": 27.319265,
+          "effective_games": 10,
+          "source_game_ids": [
+            151,
+            1112,
+            1406,
+            5941,
+            5942,
+            5943,
+            5944,
+            5945,
+            5946,
+            5947,
+            5948,
+            5949,
+            5950,
+            5951,
+            5952,
+            5953
+          ]
+        },
+        "home": {
+          "rating": 0.939739,
+          "component": 1,
+          "points_for": 26.893744,
+          "prior_games": 12,
+          "current_games": 3,
+          "points_against": 29.984653,
+          "effective_games": 9,
+          "source_game_ids": [
+            52,
+            164,
+            228,
+            1123,
+            1574,
+            1682,
+            1707,
+            1738,
+            1747,
+            1755,
+            1771,
+            1777,
+            1782,
+            1789,
+            1793
+          ]
+        },
+        "total": 55.2,
+        "run_id": 5,
+        "source": "independent_completed_results",
+        "status": "observed_result_rating",
+        "version": "cfb-result-rating-v1",
+        "input_hash": "1818cf127314457925dfa870898c1ef728ee2f8e99394351727261ebd25b2c31",
+        "home_margin": 11,
+        "limitations": [
+          "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+          "This independent result model has not been calibrated to betting probabilities."
+        ],
+        "home_advantage": 7.778681,
+        "training_games": 1370,
+        "minimum_team_games": 15,
+        "probability_status": "not_calibrated",
+        "source_available_at": "2026-09-26T08:19:55-05:00"
+      },
+      "quarterback": {
+        "status": "last_observed",
+        "source_game_id": 5953,
+        "injury_coverage": "unknown_or_no_reported_injuries",
+        "quarterback_hold": false,
+        "confirmed_starter": false,
+        "replacement_player_id": null,
+        "last_observed_player_id": 18703
+      },
+      "risk_flags": [
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified"
+      ],
+      "decision_status": "provisional_candidate"
+    },
+    {
+      "game_id": 318,
+      "away": "North Carolina Central",
+      "home": "East Carolina",
+      "cfbd_team_id": 2428,
+      "history": {
+        "2025": {
+          "total": 12,
+          "final": 12,
+          "final_with_scores": 12
+        },
+        "2026": {
+          "total": 4,
+          "final": 4,
+          "final_with_scores": 4
+        }
+      },
+      "prediction": {
+        "id": 8488,
+        "revision": 11,
+        "model_version": "1.6.3",
+        "generated_at": "2026-09-26T13:44:20.000000Z"
+      },
+      "markets": [
+        {
+          "market_type": "moneyline",
+          "selection": "away",
+          "projected_line": null,
+          "probability": "0.023355"
+        },
+        {
+          "market_type": "moneyline",
+          "selection": "home",
+          "projected_line": null,
+          "probability": "0.976645"
+        },
+        {
+          "market_type": "spread",
+          "selection": "home",
+          "projected_line": "-22.4000",
+          "probability": null
+        },
+        {
+          "market_type": "total",
+          "selection": "combined",
+          "projected_line": "54.7000",
+          "probability": null
+        }
+      ],
+      "rating": {
+        "away": {
+          "rating": -4.97321,
+          "component": 1,
+          "points_for": 30.235932,
+          "prior_games": 12,
+          "current_games": 4,
+          "points_against": 26.777599,
+          "effective_games": 10,
+          "source_game_ids": [
+            1734,
+            5693,
+            5911,
+            5953,
+            6033,
+            6034,
+            6035,
+            6036,
+            6037,
+            6038,
+            6039,
+            6040,
+            6041,
+            6042,
+            6043,
+            6044
+          ]
+        },
+        "home": {
+          "rating": 9.643472,
+          "component": 1,
+          "points_for": 28.030108,
+          "prior_games": 12,
+          "current_games": 3,
+          "points_against": 24.302835,
+          "effective_games": 9,
+          "source_game_ids": [
+            28,
+            118,
+            225,
+            1305,
+            1306,
+            1307,
+            1308,
+            1309,
+            1310,
+            1311,
+            1312,
+            1313,
+            1314,
+            1315,
+            1316
+          ]
+        },
+        "total": 54.7,
+        "run_id": 5,
+        "source": "independent_completed_results",
+        "status": "observed_result_rating",
+        "version": "cfb-result-rating-v1",
+        "input_hash": "1818cf127314457925dfa870898c1ef728ee2f8e99394351727261ebd25b2c31",
+        "home_margin": 22.4,
+        "limitations": [
+          "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+          "This independent result model has not been calibrated to betting probabilities."
+        ],
+        "home_advantage": 7.778681,
+        "training_games": 1370,
+        "minimum_team_games": 15,
+        "probability_status": "not_calibrated",
+        "source_available_at": "2026-09-26T08:19:55-05:00"
+      },
+      "quarterback": {
+        "status": "last_observed",
+        "source_game_id": 5953,
+        "injury_coverage": "unknown_or_no_reported_injuries",
+        "quarterback_hold": false,
+        "confirmed_starter": false,
+        "replacement_player_id": null,
+        "last_observed_player_id": 19581
+      },
+      "risk_flags": [
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "extreme_model_market_disagreement"
+      ],
+      "decision_status": "provisional_candidate"
+    },
+    {
+      "game_id": 319,
+      "away": "Incarnate Word",
+      "home": "Texas State",
+      "cfbd_team_id": 2916,
+      "history": {
+        "2025": {
+          "total": 12,
+          "final": 12,
+          "final_with_scores": 12
+        },
+        "2026": {
+          "total": 3,
+          "final": 3,
+          "final_with_scores": 3
+        }
+      },
+      "prediction": {
+        "id": 8489,
+        "revision": 11,
+        "model_version": "1.6.3",
+        "generated_at": "2026-09-26T13:44:25.000000Z"
+      },
+      "markets": [
+        {
+          "market_type": "moneyline",
+          "selection": "away",
+          "projected_line": null,
+          "probability": "0.124553"
+        },
+        {
+          "market_type": "moneyline",
+          "selection": "home",
+          "projected_line": null,
+          "probability": "0.875447"
+        },
+        {
+          "market_type": "spread",
+          "selection": "home",
+          "projected_line": "-11.7000",
+          "probability": null
+        },
+        {
+          "market_type": "total",
+          "selection": "combined",
+          "projected_line": "60.7000",
+          "probability": null
+        }
+      ],
+      "rating": {
+        "away": {
+          "rating": -0.987569,
+          "component": 1,
+          "points_for": 31.030108,
+          "prior_games": 12,
+          "current_games": 3,
+          "points_against": 25.575562,
+          "effective_games": 9,
+          "source_game_ids": [
+            1713,
+            5844,
+            5971,
+            5974,
+            6050,
+            6110,
+            6217,
+            6328,
+            6376,
+            6667,
+            6668,
+            6669,
+            6670,
+            6671,
+            6672
+          ]
+        },
+        "home": {
+          "rating": 2.913478,
+          "component": 1,
+          "points_for": 31.984653,
+          "prior_games": 12,
+          "current_games": 3,
+          "points_against": 32.893744,
+          "effective_games": 9,
+          "source_game_ids": [
+            48,
+            136,
+            200,
+            926,
+            1569,
+            1570,
+            1571,
+            1572,
+            1573,
+            1574,
+            1575,
+            1576,
+            1577,
+            1578,
+            1579
+          ]
+        },
+        "total": 60.7,
+        "run_id": 5,
+        "source": "independent_completed_results",
+        "status": "observed_result_rating",
+        "version": "cfb-result-rating-v1",
+        "input_hash": "1818cf127314457925dfa870898c1ef728ee2f8e99394351727261ebd25b2c31",
+        "home_margin": 11.7,
+        "limitations": [
+          "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+          "This independent result model has not been calibrated to betting probabilities."
+        ],
+        "home_advantage": 7.778681,
+        "training_games": 1370,
+        "minimum_team_games": 15,
+        "probability_status": "not_calibrated",
+        "source_available_at": "2026-09-26T08:19:55-05:00"
+      },
+      "quarterback": {
+        "status": "last_observed",
+        "source_game_id": 5974,
+        "injury_coverage": "unknown_or_no_reported_injuries",
+        "quarterback_hold": false,
+        "confirmed_starter": false,
+        "replacement_player_id": null,
+        "last_observed_player_id": 19668
+      },
+      "risk_flags": [
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "extreme_model_market_disagreement"
+      ],
+      "decision_status": "provisional_candidate"
+    },
+    {
+      "game_id": 320,
+      "away": "Long Island University",
+      "home": "Florida International",
+      "cfbd_team_id": 2341,
+      "history": {
+        "2026": {
+          "total": 4,
+          "final": 4,
+          "final_with_scores": 4
+        },
+        "2025": {
+          "total": 12,
+          "final": 12,
+          "final_with_scores": 12
+        }
+      },
+      "prediction": {
+        "id": 8490,
+        "revision": 11,
+        "model_version": "1.6.3",
+        "generated_at": "2026-09-26T13:44:30.000000Z"
+      },
+      "markets": [
+        {
+          "market_type": "moneyline",
+          "selection": "away",
+          "projected_line": null,
+          "probability": "0.016572"
+        },
+        {
+          "market_type": "moneyline",
+          "selection": "home",
+          "projected_line": null,
+          "probability": "0.983428"
+        },
+        {
+          "market_type": "spread",
+          "selection": "home",
+          "projected_line": "-24.5000",
+          "probability": null
+        },
+        {
+          "market_type": "total",
+          "selection": "combined",
+          "projected_line": "47.0000",
+          "probability": null
+        }
+      ],
+      "rating": {
+        "away": {
+          "rating": -13.674802,
+          "component": 1,
+          "points_for": 17.319265,
+          "prior_games": 12,
+          "current_games": 4,
+          "points_against": 26.194265,
+          "effective_games": 10,
+          "source_game_ids": [
+            24,
+            1091,
+            1647,
+            5778,
+            5808,
+            5931,
+            5982,
+            5983,
+            5984,
+            5985,
+            5986,
+            5987,
+            5988,
+            5989,
+            5990,
+            5991
+          ]
+        },
+        "home": {
+          "rating": 3.068605,
+          "component": 1,
+          "points_for": 25.530108,
+          "prior_games": 12,
+          "current_games": 3,
+          "points_against": 24.984653,
+          "effective_games": 9,
+          "source_game_ids": [
+            71,
+            149,
+            226,
+            1052,
+            1059,
+            1088,
+            1213,
+            1447,
+            1593,
+            1652,
+            1655,
+            1656,
+            1657,
+            1658,
+            1659
+          ]
+        },
+        "total": 47,
+        "run_id": 5,
+        "source": "independent_completed_results",
+        "status": "observed_result_rating",
+        "version": "cfb-result-rating-v1",
+        "input_hash": "1818cf127314457925dfa870898c1ef728ee2f8e99394351727261ebd25b2c31",
+        "home_margin": 24.5,
+        "limitations": [
+          "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+          "This independent result model has not been calibrated to betting probabilities."
+        ],
+        "home_advantage": 7.778681,
+        "training_games": 1370,
+        "minimum_team_games": 15,
+        "probability_status": "not_calibrated",
+        "source_available_at": "2026-09-26T08:19:55-05:00"
+      },
+      "quarterback": {
+        "status": "last_observed",
+        "source_game_id": 5991,
+        "injury_coverage": "unknown_or_no_reported_injuries",
+        "quarterback_hold": false,
+        "confirmed_starter": false,
+        "replacement_player_id": null,
+        "last_observed_player_id": 19708
+      },
+      "risk_flags": [
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_transfers_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified"
+      ],
+      "decision_status": "provisional_candidate"
+    },
+    {
+      "game_id": 323,
+      "away": "Mercyhurst",
+      "home": "Western Kentucky",
+      "cfbd_team_id": 2385,
+      "history": {
+        "2026": {
+          "total": 4,
+          "final": 4,
+          "final_with_scores": 4
+        },
+        "2025": {
+          "total": 12,
+          "final": 12,
+          "final_with_scores": 12
+        }
+      },
+      "prediction": {
+        "id": 8491,
+        "revision": 10,
+        "model_version": "1.6.3",
+        "generated_at": "2026-09-26T13:44:35.000000Z"
+      },
+      "markets": [
+        {
+          "market_type": "moneyline",
+          "selection": "away",
+          "projected_line": null,
+          "probability": "0.024924"
+        },
+        {
+          "market_type": "moneyline",
+          "selection": "home",
+          "projected_line": null,
+          "probability": "0.975076"
+        },
+        {
+          "market_type": "spread",
+          "selection": "home",
+          "projected_line": "-22.0000",
+          "probability": null
+        },
+        {
+          "market_type": "total",
+          "selection": "combined",
+          "projected_line": "54.3000",
+          "probability": null
+        }
+      ],
+      "rating": {
+        "away": {
+          "rating": -13.832772,
+          "component": 1,
+          "points_for": 20.485932,
+          "prior_games": 12,
+          "current_games": 4,
+          "points_against": 32.152599,
+          "effective_games": 10,
+          "source_game_ids": [
+            88,
+            107,
+            949,
+            5811,
+            5929,
+            5984,
+            6019,
+            6020,
+            6021,
+            6022,
+            6023,
+            6024,
+            6025,
+            6026,
+            6027,
+            6028
+          ]
+        },
+        "home": {
+          "rating": 0.410378,
+          "component": 1,
+          "points_for": 24.166471,
+          "prior_games": 12,
+          "current_games": 3,
+          "points_against": 31.893744,
+          "effective_games": 9,
+          "source_game_ids": [
+            95,
+            120,
+            219,
+            1060,
+            1089,
+            1208,
+            1209,
+            1210,
+            1211,
+            1212,
+            1213,
+            1214,
+            1215,
+            1216,
+            1217
+          ]
+        },
+        "total": 54.3,
+        "run_id": 5,
+        "source": "independent_completed_results",
+        "status": "observed_result_rating",
+        "version": "cfb-result-rating-v1",
+        "input_hash": "1818cf127314457925dfa870898c1ef728ee2f8e99394351727261ebd25b2c31",
+        "home_margin": 22,
+        "limitations": [
+          "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+          "This independent result model has not been calibrated to betting probabilities."
+        ],
+        "home_advantage": 7.778681,
+        "training_games": 1370,
+        "minimum_team_games": 15,
+        "probability_status": "not_calibrated",
+        "source_available_at": "2026-09-26T08:19:55-05:00"
+      },
+      "quarterback": {
+        "status": "last_observed",
+        "source_game_id": 6028,
+        "injury_coverage": "unknown_or_no_reported_injuries",
+        "quarterback_hold": false,
+        "confirmed_starter": false,
+        "replacement_player_id": null,
+        "last_observed_player_id": 17796
+      },
+      "risk_flags": [
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "extreme_model_market_disagreement"
+      ],
+      "decision_status": "provisional_candidate"
+    },
+    {
+      "game_id": 327,
+      "away": "Houston Christian",
+      "home": "North Texas",
+      "cfbd_team_id": 2277,
+      "history": {
+        "2026": {
+          "total": 4,
+          "final": 4,
+          "final_with_scores": 4
+        },
+        "2025": {
+          "total": 12,
+          "final": 12,
+          "final_with_scores": 12
+        }
+      },
+      "prediction": {
+        "id": 8492,
+        "revision": 11,
+        "model_version": "1.6.3",
+        "generated_at": "2026-09-26T13:46:08.000000Z"
+      },
+      "markets": [
+        {
+          "market_type": "moneyline",
+          "selection": "away",
+          "projected_line": null,
+          "probability": "0.004885"
+        },
+        {
+          "market_type": "moneyline",
+          "selection": "home",
+          "projected_line": null,
+          "probability": "0.995115"
+        },
+        {
+          "market_type": "spread",
+          "selection": "home",
+          "projected_line": "-31.9000",
+          "probability": null
+        },
+        {
+          "market_type": "total",
+          "selection": "combined",
+          "projected_line": "59.2000",
+          "probability": null
+        }
+      ],
+      "rating": {
+        "away": {
+          "rating": -8.17857,
+          "component": 1,
+          "points_for": 25.194265,
+          "prior_games": 12,
+          "current_games": 4,
+          "points_against": 26.985932,
+          "effective_games": 10,
+          "source_game_ids": [
+            70,
+            1340,
+            5961,
+            5962,
+            5963,
+            5964,
+            5965,
+            5966,
+            5967,
+            5968,
+            5969,
+            5970,
+            5971,
+            5972,
+            5973,
+            5974
+          ]
+        },
+        "home": {
+          "rating": 15.976912,
+          "component": 1,
+          "points_for": 38.202712,
+          "prior_games": 13,
+          "current_games": 3,
+          "points_against": 28.028799,
+          "effective_games": 9.5,
+          "source_game_ids": [
+            32,
+            142,
+            200,
+            910,
+            1106,
+            1457,
+            1496,
+            1508,
+            1509,
+            1510,
+            1511,
+            1512,
+            1513,
+            1514,
+            1515,
+            1516
+          ]
+        },
+        "total": 59.2,
+        "run_id": 5,
+        "source": "independent_completed_results",
+        "status": "observed_result_rating",
+        "version": "cfb-result-rating-v1",
+        "input_hash": "1818cf127314457925dfa870898c1ef728ee2f8e99394351727261ebd25b2c31",
+        "home_margin": 31.9,
+        "limitations": [
+          "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+          "This independent result model has not been calibrated to betting probabilities."
+        ],
+        "home_advantage": 7.778681,
+        "training_games": 1370,
+        "minimum_team_games": 16,
+        "probability_status": "not_calibrated",
+        "source_available_at": "2026-09-26T08:19:55-05:00"
+      },
+      "quarterback": {
+        "status": "last_observed",
+        "source_game_id": 5974,
+        "injury_coverage": "unknown_or_no_reported_injuries",
+        "quarterback_hold": false,
+        "confirmed_starter": false,
+        "replacement_player_id": null,
+        "last_observed_player_id": 17359
+      },
+      "risk_flags": [
+        "point_scale_rating_baseline_required",
+        "home_personnel_head_coach_unverified",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified"
+      ],
+      "decision_status": "provisional_candidate"
+    }
+  ]
+}

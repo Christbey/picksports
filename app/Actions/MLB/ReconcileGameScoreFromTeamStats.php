@@ -110,13 +110,6 @@ class ReconcileGameScoreFromTeamStats
             ->where('team_type', $teamType)
             ->value('runs');
 
-        if ($runs === null) {
-            $runs = TeamStat::query()
-                ->where('game_id', $game->id)
-                ->where('team_type', $teamType)
-                ->value('runs');
-        }
-
         return is_numeric($runs) ? (int) $runs : null;
     }
 

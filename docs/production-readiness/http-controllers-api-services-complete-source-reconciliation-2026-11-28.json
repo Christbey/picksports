@@ -1,0 +1,1058 @@
+{
+  "recorded_at_utc": "2026-11-28T03:48:07.364156+00:00",
+  "scope": "Current private source whole-read attribution for HTTP controllers and API services; each file matched to an explicit source review. This consolidation does not invent new reads or replace the per-file notes.",
+  "prior_ledger_sha256": "3b1aae739b879a395d9c7a0cdea7f9017ee5fec4c033d50ea6a986a7a997dbe6",
+  "areas": {
+    "app/Http/Controllers/": {
+      "files": 98,
+      "entries": {
+        "app/Http/Controllers/Admin/HealthcheckController.php": {
+          "sha256": "77cd1e4414247acc9d3373f774fb0c89d2848de5aa25d2a0a2384b3843eacf88",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Admin/ImpersonationController.php": {
+          "sha256": "4697b06c0f5474f8464137da842c26b5838148a148aec758cebb531753f7fc78",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Admin/MlbModelMonitoringController.php": {
+          "sha256": "d2421560c0a2138986c813e1a9896997ac03c1213997e9b6ab0634c5f186a806",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Admin/NflExperimentalRatingController.php": {
+          "sha256": "e27b8ea01784a8e716e7409fc96480665a1f24c9f6e59ddf3d79b49dbf874dc2",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-ten-admin-api-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "590db22ee2db308f203e3f7126a27c4431b957a7f4dbdc7cc4773a80cc003909",
+              "sha256": "e27b8ea01784a8e716e7409fc96480665a1f24c9f6e59ddf3d79b49dbf874dc2"
+            }
+          ]
+        },
+        "app/Http/Controllers/Admin/NflModelMonitoringController.php": {
+          "sha256": "3d7f08a20c901f91a331736426b5dd2f07f38ea6a8ca630ab4a068be5188ce5d",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-ten-admin-api-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "590db22ee2db308f203e3f7126a27c4431b957a7f4dbdc7cc4773a80cc003909",
+              "sha256": "3d7f08a20c901f91a331736426b5dd2f07f38ea6a8ca630ab4a068be5188ce5d"
+            }
+          ]
+        },
+        "app/Http/Controllers/Admin/PermissionController.php": {
+          "sha256": "037ab1774330dd585e0a585fcd03ec68d545e644276fada2ddfca91fab9df781",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Admin/PlayerPropCardExportController.php": {
+          "sha256": "80247b9b914384abff75676e029cc7e022b1826820af8299282aa2362fab4ad2",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-player-prop-card-export-complete-source-2026-11-28.csv",
+              "csv_sha256": "91e422577d066ac4e395844e34225db971bebbb76cb16b16033b3b994f239f3f",
+              "sha256": "80247b9b914384abff75676e029cc7e022b1826820af8299282aa2362fab4ad2"
+            }
+          ]
+        },
+        "app/Http/Controllers/Admin/SubscriptionController.php": {
+          "sha256": "43701cf4875f89cb984b957c85ba05f7ea205a3329f547e388caac1d9df65331",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-billing-webhook-admin-two-complete-source-2026-11-28.csv",
+              "csv_sha256": "407638995653105db41089d52b6063bbf09784e0ce5f0a24ad6cde52d4ad828c",
+              "sha256": "43701cf4875f89cb984b957c85ba05f7ea205a3329f547e388caac1d9df65331"
+            }
+          ]
+        },
+        "app/Http/Controllers/Admin/TierController.php": {
+          "sha256": "a1feddc1f255b208b7168fe0214031f8218df371f892e2df45484f7c6cd2536b",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Admin/TrainingOperationsController.php": {
+          "sha256": "7fc85c0a21724d2e7fcab2252406dc62fa728b6f93beb0585fd972579c7c0deb",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Admin/UserOverviewController.php": {
+          "sha256": "1a68810727ad7904f7affbe1e963643fb9a3a64c411819dc1164d15c27a9076b",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/AlertPreferenceController.php": {
+          "sha256": "0e301ec936512b661a74f31b2a7a8385cb38eb5acfe4124ee95e80a71f49010e",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/Auth/PasskeyTokenAuthController.php": {
+          "sha256": "c75aa9ee0332e5aea48fbb52f94ffac3b5ec01ce45dd14c6115159698386f00f",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/Auth/TokenAuthController.php": {
+          "sha256": "cbcbc714e6bdc6acf181a3a18d5378a47e1eff6cf4d46b17b5e1c23e4c06c59d",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/CBB/BracketController.php": {
+          "sha256": "16ef6b0efd7d5e574366c596c0ee9a3b2272b71f785e98e2cfef8bff4d23ccb1",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/GroupController.php": {
+          "sha256": "178316120e5facadf0e6e45ba04c7296e6b25e703f580e9f2b44e52ee236a1cb",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-native-session-group-two-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "cd6d1134a6bbe11ca31ed679fbc149ce14eaccc49c2b35b5806f3577e0336023",
+              "sha256": "178316120e5facadf0e6e45ba04c7296e6b25e703f580e9f2b44e52ee236a1cb"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/SecurityReportController.php": {
+          "sha256": "b52c2d1762476086b3e4a91bc4ce1b31020fd2708feb4eab21cfb437459b8881",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-ten-admin-api-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "590db22ee2db308f203e3f7126a27c4431b957a7f4dbdc7cc4773a80cc003909",
+              "sha256": "b52c2d1762476086b3e4a91bc4ce1b31020fd2708feb4eab21cfb437459b8881"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/Admin/GameAnalysisRetryController.php": {
+          "sha256": "da5cf7726747a652a9197d16ce5fa937c543936502907295de7d4d133e353030",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-ten-admin-api-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "590db22ee2db308f203e3f7126a27c4431b957a7f4dbdc7cc4773a80cc003909",
+              "sha256": "da5cf7726747a652a9197d16ce5fa937c543936502907295de7d4d133e353030"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/Admin/NflResearchRetryController.php": {
+          "sha256": "f28397f5955986e539f419789d78a7e3e30203fdfa75cbf1791a2237995a41ea",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-ten-admin-api-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "590db22ee2db308f203e3f7126a27c4431b957a7f4dbdc7cc4773a80cc003909",
+              "sha256": "f28397f5955986e539f419789d78a7e3e30203fdfa75cbf1791a2237995a41ea"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/Admin/PayloadInspectorController.php": {
+          "sha256": "92984555ed9ede9f974892bb0e8e016115246837c56a72c6999fb81d772efe04",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-ten-admin-api-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "590db22ee2db308f203e3f7126a27c4431b957a7f4dbdc7cc4773a80cc003909",
+              "sha256": "92984555ed9ede9f974892bb0e8e016115246837c56a72c6999fb81d772efe04"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/CfbLiveBettingController.php": {
+          "sha256": "320384c16d8244b98995bafee6cb198c20f7f0115c62547dd116ead707aa785d",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-webpush-mapping-cfb-three-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "62b85747b2a6967522879177ee3691ff36148cfdfae92d21f4a22f286433a913",
+              "sha256": "320384c16d8244b98995bafee6cb198c20f7f0115c62547dd116ead707aa785d"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/DeveloperSandboxController.php": {
+          "sha256": "92b51924f6b9d31e13a17a5937f4d45e2a44d4df4eac05ba5fd41de02c59c7e3",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-ten-admin-api-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "590db22ee2db308f203e3f7126a27c4431b957a7f4dbdc7cc4773a80cc003909",
+              "sha256": "92b51924f6b9d31e13a17a5937f4d45e2a44d4df4eac05ba5fd41de02c59c7e3"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/FrontendContextController.php": {
+          "sha256": "80b8726ec329844cea712cc9158471f1d74b190fa348a280cea9ff64655644b7",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-ten-admin-api-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "590db22ee2db308f203e3f7126a27c4431b957a7f4dbdc7cc4773a80cc003909",
+              "sha256": "80b8726ec329844cea712cc9158471f1d74b190fa348a280cea9ff64655644b7"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/GameResearchController.php": {
+          "sha256": "2f0e0b15e2c72cfb0e0fc2bcb4642390d4e9c80e83e63ea4b1fe658efc86d52e",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-ten-admin-api-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "590db22ee2db308f203e3f7126a27c4431b957a7f4dbdc7cc4773a80cc003909",
+              "sha256": "2f0e0b15e2c72cfb0e0fc2bcb4642390d4e9c80e83e63ea4b1fe658efc86d52e"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/LiveScoreboardController.php": {
+          "sha256": "84fb2d4900d4bd26ac033060bb4d4e94d4768a9c32a9227caafa50558b50db9d",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/V2/MlbDailyPickController.php": {
+          "sha256": "45f657b1d1dc1e84220a8cfcf3bf249d9b4ce9885f1a62714f9da5b5831ea837",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/V2/NativeDeviceSessionController.php": {
+          "sha256": "915757e907d55fab4232ebc7a9867106970fcc3eba33d4f1963d6514dd192f43",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-native-session-group-two-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "cd6d1134a6bbe11ca31ed679fbc149ce14eaccc49c2b35b5806f3577e0336023",
+              "sha256": "915757e907d55fab4232ebc7a9867106970fcc3eba33d4f1963d6514dd192f43"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/NflLiveSnapshotController.php": {
+          "sha256": "65df52cffd4deaaa11afad9aab820bafbd3958b05be9bdd679cacf465f52a3ad",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/V2/NflMarketHistoryController.php": {
+          "sha256": "11aba32d7d7ccda2104ed6b035b4f43fff74c9e04993fdeda7091c8e34331526",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/V2/NflMatchupSignalController.php": {
+          "sha256": "dc54b89efbf6850fb97814b47fc3a95d28c9d4d950f650814ab7c2e4675442a3",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-three-prediction-matchup-prop-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "bc8a583d14a84832796b4b15c459a82a9fa3edb808f497ae98447f56c5baba32",
+              "sha256": "dc54b89efbf6850fb97814b47fc3a95d28c9d4d950f650814ab7c2e4675442a3"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/NflResearchController.php": {
+          "sha256": "de6fa26c109e9828da3e53c012e11eafaf27e478c14390f993e56f05896ad2fa",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-ten-admin-api-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "590db22ee2db308f203e3f7126a27c4431b957a7f4dbdc7cc4773a80cc003909",
+              "sha256": "de6fa26c109e9828da3e53c012e11eafaf27e478c14390f993e56f05896ad2fa"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/SportController.php": {
+          "sha256": "b3720c3b662f91d5e38021f47c72f83d7e9a341160eac72f5091aec64521fa30",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/V2/SportDepthChartController.php": {
+          "sha256": "18f5375babe1cfba9141f9a9ba973ed76b557d2948cea5c9e75dbc7949ce83c8",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/V2/SportForecastController.php": {
+          "sha256": "a03d2e75b1faf6d1454ddb2aa5b4aa9514bf6b0c3f29eb3ad347918949eb3975",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/V2/SportFuturesOddController.php": {
+          "sha256": "0729b53fc900e2a8c43027f4c56854d0bae1399f2477c67fc2a35ce8c7329772",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-five-sport-api-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "fd0f936cc2a97e00ebb9ca698432d0204ac5ae2acd7f9ea74be4fc678cf7c688",
+              "sha256": "0729b53fc900e2a8c43027f4c56854d0bae1399f2477c67fc2a35ce8c7329772"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/SportGameController.php": {
+          "sha256": "21448776b8a9fbb6918dbe5f4c49ddc6a90b034c4811897d1b93812a47e7ec6c",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-five-sport-api-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "fd0f936cc2a97e00ebb9ca698432d0204ac5ae2acd7f9ea74be4fc678cf7c688",
+              "sha256": "21448776b8a9fbb6918dbe5f4c49ddc6a90b034c4811897d1b93812a47e7ec6c"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/SportGamePageController.php": {
+          "sha256": "2e4270df8e543c625bc9390e422899ee48b09ad8b0faa75a855b706e48e4a426",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-five-sport-api-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "fd0f936cc2a97e00ebb9ca698432d0204ac5ae2acd7f9ea74be4fc678cf7c688",
+              "sha256": "2e4270df8e543c625bc9390e422899ee48b09ad8b0faa75a855b706e48e4a426"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/SportGameTrendController.php": {
+          "sha256": "375ffdb42f989dc8abc47f9c91b012fcabee89f1c6cbb0cf599511eb9d2d81b9",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/V2/SportInjuryController.php": {
+          "sha256": "cd6a53bdcb87cb4e2277962bf00387a9cba812086d0d41bf01e0c4dc97db434d",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/V2/SportPlayerController.php": {
+          "sha256": "4b34ca7c90e092403576effb8c0372f68b39a42315239bea43436e284f6774c6",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-five-sport-api-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "fd0f936cc2a97e00ebb9ca698432d0204ac5ae2acd7f9ea74be4fc678cf7c688",
+              "sha256": "4b34ca7c90e092403576effb8c0372f68b39a42315239bea43436e284f6774c6"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/SportPlayerLeaderboardController.php": {
+          "sha256": "8e499501814d25ed8d3f35cdae5158c9837f5ca6238d2944567a5344396964de",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-five-sport-api-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "fd0f936cc2a97e00ebb9ca698432d0204ac5ae2acd7f9ea74be4fc678cf7c688",
+              "sha256": "8e499501814d25ed8d3f35cdae5158c9837f5ca6238d2944567a5344396964de"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/SportPlayerPropController.php": {
+          "sha256": "023e0446138dd4c599a859e64900e10f9bf0783629107684973c5efb6f500d1e",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-three-prediction-matchup-prop-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "bc8a583d14a84832796b4b15c459a82a9fa3edb808f497ae98447f56c5baba32",
+              "sha256": "023e0446138dd4c599a859e64900e10f9bf0783629107684973c5efb6f500d1e"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/SportPredictionController.php": {
+          "sha256": "4e5790f2e38cdc51632d15f56ee36b7f7e889c29458e5028137ff895e8e173e4",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-three-prediction-matchup-prop-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "bc8a583d14a84832796b4b15c459a82a9fa3edb808f497ae98447f56c5baba32",
+              "sha256": "4e5790f2e38cdc51632d15f56ee36b7f7e889c29458e5028137ff895e8e173e4"
+            }
+          ]
+        },
+        "app/Http/Controllers/Api/V2/SportSignalController.php": {
+          "sha256": "665b0c03a3fb5842c1d8aa355c69075e8936f1386e88cb04b8d0cebd72ff8dbc",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/V2/SportStatController.php": {
+          "sha256": "3c26ac4f1a9885ca6493dc60e6da633891d192bb02acce5cecc7443724e61345",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/V2/SportTeamController.php": {
+          "sha256": "227762efaf9b0812173f5e40666316456edfff768273f181c65555c5359bb6c7",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/V2/SportTeamMetricController.php": {
+          "sha256": "2990335a34ff64c02105a9ce454d6a237d47cf4c0e68b885333035f2d4293fd1",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/V2/SportTeamStatAverageController.php": {
+          "sha256": "f8ebcf05268dd7adaa0bd9e31394679d18d509ecaccb6d1ba69ee02c75402e3a",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Api/V2/SportTeamTrendController.php": {
+          "sha256": "62a90c1c5722cffdc51d75021ba2761defcaf98d7a4f58f2e82cd54e60332b94",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Auth/GroupInvitationController.php": {
+          "sha256": "4adca86ca6834b29bef92e2b14751d5d87a065931e2216ade8d7a6e8f9e41992",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Auth/GroupJoinLinkController.php": {
+          "sha256": "1edc8dbf03f0765c3ad31864fae1a6821f570148c1fbb6018d1facad848934db",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Auth/OauthController.php": {
+          "sha256": "1628f9eec401c950661bf01df741b583bafdef14572f2d92fcd6f53db8214284",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-oauth-passkey-two-controllers-two-routes-complete-source-2026-11-28.csv",
+              "csv_sha256": "04e3b0b69efc565947d1c235020f21158c32363ecb2fee7c1908613c87bf6f62",
+              "sha256": "1628f9eec401c950661bf01df741b583bafdef14572f2d92fcd6f53db8214284"
+            }
+          ]
+        },
+        "app/Http/Controllers/Auth/OauthOnboardingController.php": {
+          "sha256": "50bd684a83ab266acaa81c05048eff7868f162622ba7a16942477ed3cda28845",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Auth/PasskeyController.php": {
+          "sha256": "beebdbc0be6de1834bcbf4943dc219f5b5b684fb56797009bf1ab636cb51b95c",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-oauth-passkey-two-controllers-two-routes-complete-source-2026-11-28.csv",
+              "csv_sha256": "04e3b0b69efc565947d1c235020f21158c32363ecb2fee7c1908613c87bf6f62",
+              "sha256": "beebdbc0be6de1834bcbf4943dc219f5b5b684fb56797009bf1ab636cb51b95c"
+            }
+          ]
+        },
+        "app/Http/Controllers/Auth/UserHeartbeatController.php": {
+          "sha256": "44a7df620657f947fbdd52e12d79ab3218ad975a4810cff494ebecb860764841",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/BetTrackerController.php": {
+          "sha256": "748a726baa7371e02618698637eb2575f9f544bbb1a1d5749e09481712b46529",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-bet-tracker-complete-source-2026-11-28.csv",
+              "csv_sha256": "5bd45559cdbcbed78663930496c749a5cc75c9d2275231abf8f17650bcca028b",
+              "sha256": "748a726baa7371e02618698637eb2575f9f544bbb1a1d5749e09481712b46529"
+            }
+          ]
+        },
+        "app/Http/Controllers/BettingRecommendationsController.php": {
+          "sha256": "f8179e7488b4c23a154a21c504e449dc4badd64312d6f62c610a3125b08cf9ee",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/CBB/GameController.php": {
+          "sha256": "74cc18f58916e7419a7300bc41d340b5da8a69d18da4f46518d54c263837dce7",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/CBB/PlayerController.php": {
+          "sha256": "4d94d04da2c9e8449e06bcdc8cd7ae8fb1d32d082fbd1d445346a053f9dbba60",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/CBB/TeamController.php": {
+          "sha256": "1aa897185242f3f354f71136ab08bf6634c2e4498b975241b3a4893501c7b26f",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/CFB/GameController.php": {
+          "sha256": "34a0f045b4bdaf459732dfda7b2f3ca58a3a3c079cff29d643fe4204eaf924c7",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/CFB/PlayerController.php": {
+          "sha256": "fc6e4e538dd017c78d5fbdbb6f61d0e9481482fa8e0b4af66646e74e12247f65",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Controller.php": {
+          "sha256": "5f76e5caaae85359568896a10dc47954d3de002de8d3effb83e782070bbbc557",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/DashboardController.php": {
+          "sha256": "2cd592f2ff648ab8e8433fb9af7df8403ba86006b8808abfa859145e77a41181",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Debug/PredictionAccessController.php": {
+          "sha256": "4b578d8b7c14daf51e56c33881e152a5f57c5803b761ecdc798ac087c06407e3",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/LiveScoreboardController.php": {
+          "sha256": "30c56e89bdd35b65e24611c33c2a5f3e8e4a3f16ebcda71901765cb0c17a3985",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/ML/TrainingWorkerController.php": {
+          "sha256": "bd78a84c77e7331c53702408a793385513706147893f6123313e19f143cfa439",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/MLB/GameController.php": {
+          "sha256": "27e5db7b595f973cb6ee27c3e14bc7fd77d63f683884c69e5c27bfa179aab682",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/MLB/PlayerController.php": {
+          "sha256": "6b7a0126bed34e03218c822e3e760b905313f9f880ee1ba71cbac6bb74909be4",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/MLB/TeamController.php": {
+          "sha256": "938637548fc5ae423bf9b6426f38d174b4e2dab75928c9a93b7d1bb729345ca5",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/NBA/GameController.php": {
+          "sha256": "f827a51a0131989c98d3acde0dd5f35a70931f67ca35e769110347a348d02b27",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/NBA/PlayerController.php": {
+          "sha256": "06de8cdcb35c5f3c06e97456ae6f492af815b83ba5eebc4d5729d773d50f1c15",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/NBA/TeamController.php": {
+          "sha256": "481df82bdef8dc2d80aad823c60a8e5dc4ad3bb22ee10d8e5d9623c920d7dc59",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/NFL/GameController.php": {
+          "sha256": "8babece086e289f8b069532c165bceef38709afb62f3b38cd48b335383b1e839",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/NFL/PlayerController.php": {
+          "sha256": "a35be5fc51d4fcf4b73835c6bf301b865f15ca5f642520ab2e3f26afd8f682f9",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/NFL/TeamController.php": {
+          "sha256": "6baf4925b58d6e8135f92b33f469c2f43fa0189444dee1c61e019ea41b9463a9",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/PerformanceController.php": {
+          "sha256": "4f0672d6bd50f26a248ddbb752d36f72765286f53df85c83ef11c6de1962798e",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/PublicSportPageController.php": {
+          "sha256": "75fa761c7e6ad06abd98f3f40f818077fe9fec2b18fea874579da582469fe699",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Settings/AdminSettingsController.php": {
+          "sha256": "75d456c793b26125665cfa3e09679f7c2dc1fa301b51e78b6308db6e8bdf2ad7",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-admin-settings-complete-source-2026-11-28.csv",
+              "csv_sha256": "bd22e9131eea5eb738c8406def2c155335eb1070b5128ee38c5857c21296b6fa",
+              "sha256": "75d456c793b26125665cfa3e09679f7c2dc1fa301b51e78b6308db6e8bdf2ad7"
+            }
+          ]
+        },
+        "app/Http/Controllers/Settings/AlertPreferenceController.php": {
+          "sha256": "3acf629a96f4438441ad9e91f5c68cd7abfd2fc3d03204cc6c6961643c2d2dd1",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Settings/CfbdTeamMappingController.php": {
+          "sha256": "b5d485fe22436aae7d92fafed6bd3f8c8cc0d74747d57716c10e4be95fce21ed",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Settings/OddsApiPlayerMappingController.php": {
+          "sha256": "587ce6e3234bdfd2e41c4937eaa280539e50cfb2e35905aa40cc51ed045c9055",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-webpush-mapping-cfb-three-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "62b85747b2a6967522879177ee3691ff36148cfdfae92d21f4a22f286433a913",
+              "sha256": "587ce6e3234bdfd2e41c4937eaa280539e50cfb2e35905aa40cc51ed045c9055"
+            }
+          ]
+        },
+        "app/Http/Controllers/Settings/OddsApiTeamMappingController.php": {
+          "sha256": "aaf9266069b826039ed0c5d261b74b05011cbc34c28cb3d582815252459c9702",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Settings/PasswordController.php": {
+          "sha256": "f0fbe2f9d49a2ddc593089cf4fe8e937acc6c84354c6c1a7f2ba7913515a2a09",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Settings/ProfileController.php": {
+          "sha256": "df9ea4d7a1fe2d1778727b7b9ad07fec960a2c923bbc37d2f6a89924fa6e43a6",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Settings/TwoFactorAuthenticationController.php": {
+          "sha256": "fef58b07eee5ef87bf811bf1ee519a31d2500374528fe2dfbfb2dd6eb2cb9610",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Settings/WebPushSubscriptionController.php": {
+          "sha256": "5933f584c7f01750f5019fe67715d985f12ae202766bbed5b4261de8904a34c1",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-webpush-mapping-cfb-three-controllers-complete-source-2026-11-28.csv",
+              "csv_sha256": "62b85747b2a6967522879177ee3691ff36148cfdfae92d21f4a22f286433a913",
+              "sha256": "5933f584c7f01750f5019fe67715d985f12ae202766bbed5b4261de8904a34c1"
+            }
+          ]
+        },
+        "app/Http/Controllers/SubmissionController.php": {
+          "sha256": "fabc2e4e6025afbd19f8191148c7781e977eff4b2626ad8ad9b87c84df3cdf2a",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/Subscription/BillingOperationController.php": {
+          "sha256": "216f8ec766fdfbbb69699c261afe4eb7014092644b2b14f94dfed355687c1296",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-subscription-five-controllers-route-complete-source-2026-11-28.csv",
+              "csv_sha256": "ddac62af1b5ce3be2222f3da2875d6e8ecd2477a156523139ed26365ef9c5625",
+              "sha256": "216f8ec766fdfbbb69699c261afe4eb7014092644b2b14f94dfed355687c1296"
+            }
+          ]
+        },
+        "app/Http/Controllers/Subscription/BillingPortalController.php": {
+          "sha256": "0c5e4be4358c6d3be7f8b8385e4c3c0599ac709f5c953cee72a093dda521ae66",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-subscription-five-controllers-route-complete-source-2026-11-28.csv",
+              "csv_sha256": "ddac62af1b5ce3be2222f3da2875d6e8ecd2477a156523139ed26365ef9c5625",
+              "sha256": "0c5e4be4358c6d3be7f8b8385e4c3c0599ac709f5c953cee72a093dda521ae66"
+            }
+          ]
+        },
+        "app/Http/Controllers/Subscription/CheckoutController.php": {
+          "sha256": "e0971e89e9f0cb96403d4215da29248ddf1c727043ec6de84c2785ce4e51050b",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-subscription-five-controllers-route-complete-source-2026-11-28.csv",
+              "csv_sha256": "ddac62af1b5ce3be2222f3da2875d6e8ecd2477a156523139ed26365ef9c5625",
+              "sha256": "e0971e89e9f0cb96403d4215da29248ddf1c727043ec6de84c2785ce4e51050b"
+            }
+          ]
+        },
+        "app/Http/Controllers/Subscription/OwnedLegacyPaymentController.php": {
+          "sha256": "d097240bd29596d6b6e7a35641cfbf19afca5d9049bc525e5dbe15a1fe5c7ef1",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-subscription-five-controllers-route-complete-source-2026-11-28.csv",
+              "csv_sha256": "ddac62af1b5ce3be2222f3da2875d6e8ecd2477a156523139ed26365ef9c5625",
+              "sha256": "d097240bd29596d6b6e7a35641cfbf19afca5d9049bc525e5dbe15a1fe5c7ef1"
+            }
+          ]
+        },
+        "app/Http/Controllers/Subscription/SubscriptionController.php": {
+          "sha256": "48673f4ec62f4b260dbe88cd3614d891a2307c2211be468660acf821617c0013",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-subscription-five-controllers-route-complete-source-2026-11-28.csv",
+              "csv_sha256": "ddac62af1b5ce3be2222f3da2875d6e8ecd2477a156523139ed26365ef9c5625",
+              "sha256": "48673f4ec62f4b260dbe88cd3614d891a2307c2211be468660acf821617c0013"
+            }
+          ]
+        },
+        "app/Http/Controllers/WCBB/GameController.php": {
+          "sha256": "e1b78b35bb24519107cd26bd290894ea8cd016ea496233bf732e246f401b9c3f",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/WCBB/TeamController.php": {
+          "sha256": "f8a43926743f3ff732e1ec178d8a508031574b5eafc43a7fef7aaa61354cc7b7",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/WNBA/GameController.php": {
+          "sha256": "059fd9fdf594b7eecdc4f977780b2f351ce94c1c2f97fddc0ec74d0b9ab3b720",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/WNBA/TeamController.php": {
+          "sha256": "4c6be31693d44ab15040eeec36616bee94c24c1639180b05efcf01535be46a4f",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Http/Controllers/WebhookController.php": {
+          "sha256": "ddf7597e230405e0f8a8ff6a0ddd347127c479e701e25f6c60dd524f07d0ff06",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-billing-webhook-admin-two-complete-source-2026-11-28.csv",
+              "csv_sha256": "407638995653105db41089d52b6063bbf09784e0ce5f0a24ad6cde52d4ad828c",
+              "sha256": "ddf7597e230405e0f8a8ff6a0ddd347127c479e701e25f6c60dd524f07d0ff06"
+            }
+          ]
+        }
+      }
+    },
+    "app/Services/Api/": {
+      "files": 45,
+      "entries": {
+        "app/Services/Api/V2/Admin/DashboardPayloadInspector.php": {
+          "sha256": "5dc65b9be0c46e5a3feb8a951b69c3e7064e9bd76eecfd984f914322021c20ea",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-dashboard-payload-inspector-complete-source-2026-11-28.csv",
+              "csv_sha256": "5499ada7cf1902c4628e8055f3126882732fec5d5caaa3f49b72ad1c3f597e52",
+              "sha256": "5dc65b9be0c46e5a3feb8a951b69c3e7064e9bd76eecfd984f914322021c20ea"
+            }
+          ]
+        },
+        "app/Services/Api/V2/AtomicIdempotentRoutes.php": {
+          "sha256": "57472e1535ee8fca6a5a22876afdcc861e581491616e58befbdaa3cc0eca72c3",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-seven-api-read-delivery-services-complete-source-2026-11-28.csv",
+              "csv_sha256": "c2c0accc8eec76f949f747bfe46fd41311c9e1a78a12a674f9b99876b235ccb6",
+              "sha256": "57472e1535ee8fca6a5a22876afdcc861e581491616e58befbdaa3cc0eca72c3"
+            }
+          ]
+        },
+        "app/Services/Api/V2/CanonicalPredictionPresentationData.php": {
+          "sha256": "58fa3419810b7d2847be955b027c43bfd91a85bba83ebdc7469902e8e2192fef",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/CanonicalPredictionPresentationService.php": {
+          "sha256": "d1ee4382c57df245d0749f57e4ff5a5ad6967d68cfcd019b332910dc286e5d08",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-two-prediction-presentation-services-complete-source-2026-11-28.csv",
+              "csv_sha256": "6ff6a3066e6c7867768762fe350a4c438a5588c49559af5ccf003d6ebf40e5e2",
+              "sha256": "d1ee4382c57df245d0749f57e4ff5a5ad6967d68cfcd019b332910dc286e5d08"
+            }
+          ]
+        },
+        "app/Services/Api/V2/CanonicalSportPredictionQuery.php": {
+          "sha256": "39dfd1315f936352de990c0ff1c9b7bb8e40e72c8dfe43a768afb4db95de9fe7",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/CfbClosingMarketEvidenceQuery.php": {
+          "sha256": "2c0f7f7cb64f10f677eae219a279e3b72c81a08bbb79a3384fb929a81c7fafb3",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/CfbPredictionBoardPayload.php": {
+          "sha256": "9f9b35cc01dffdefa3870717867a7d656c313944888bb17c26a14ba7b8935a45",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-seven-api-read-delivery-services-complete-source-2026-11-28.csv",
+              "csv_sha256": "c2c0accc8eec76f949f747bfe46fd41311c9e1a78a12a674f9b99876b235ccb6",
+              "sha256": "9f9b35cc01dffdefa3870717867a7d656c313944888bb17c26a14ba7b8935a45"
+            }
+          ]
+        },
+        "app/Services/Api/V2/CfbPredictionBoardPeriod.php": {
+          "sha256": "f6f0ab3c1c6dc629db3a4b28516fcc797b403376e32b2c832763ad3a08d61cc6",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-seven-api-read-delivery-services-complete-source-2026-11-28.csv",
+              "csv_sha256": "c2c0accc8eec76f949f747bfe46fd41311c9e1a78a12a674f9b99876b235ccb6",
+              "sha256": "f6f0ab3c1c6dc629db3a4b28516fcc797b403376e32b2c832763ad3a08d61cc6"
+            }
+          ]
+        },
+        "app/Services/Api/V2/Concerns/BuildsSportQueries.php": {
+          "sha256": "e2ad7f349cd51a047f3b94b2aac3505482ecdad0854e91de378e87d2f8fa6ff3",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/DashboardSportConfig.php": {
+          "sha256": "8702ee72037473de639235aaec8f10804dc60363878e16a2fb48162be3fc3f12",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/GameAnalysisAccess.php": {
+          "sha256": "ca230a38c80804ba3c8d8247c1cfee64ba4311a240c323cfbd855db1a496e8a6",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-seven-api-read-delivery-services-complete-source-2026-11-28.csv",
+              "csv_sha256": "c2c0accc8eec76f949f747bfe46fd41311c9e1a78a12a674f9b99876b235ccb6",
+              "sha256": "ca230a38c80804ba3c8d8247c1cfee64ba4311a240c323cfbd855db1a496e8a6"
+            }
+          ]
+        },
+        "app/Services/Api/V2/GameResearchPresentation.php": {
+          "sha256": "2232f9c09139b94d51c8404aeaa037a48a979b09eb92e425b4f57db0b341b66e",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/LiveScoreboardPayloadService.php": {
+          "sha256": "35b1f39cd5f81e1ecb09eba34e8ca779eba01297ac863550978f7d149824ccf4",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-game-live-trend-four-services-complete-source-2026-11-28.csv",
+              "csv_sha256": "0d245853a230a530994dec1cfc86958c5be82fafa855a28ecb140e1af2713a97",
+              "sha256": "35b1f39cd5f81e1ecb09eba34e8ca779eba01297ac863550978f7d149824ccf4"
+            }
+          ]
+        },
+        "app/Services/Api/V2/MlbDailyPickPageData.php": {
+          "sha256": "dd2dd8679b51e81c3eaf6bd250d2fbebf45080f1c7c8467f1a2aec664b50ea51",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/MlbGamePageData.php": {
+          "sha256": "c47b19728409462c8c8b27cb4430990c289c67a2b2b3c4756c3b8cc50b48bfce",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/NflGamePageQuery.php": {
+          "sha256": "97d22f40374715bf60ee6be66c80d0e178919ec15573bbaccc2b16511a2f795b",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-seven-api-read-delivery-services-complete-source-2026-11-28.csv",
+              "csv_sha256": "c2c0accc8eec76f949f747bfe46fd41311c9e1a78a12a674f9b99876b235ccb6",
+              "sha256": "97d22f40374715bf60ee6be66c80d0e178919ec15573bbaccc2b16511a2f795b"
+            }
+          ]
+        },
+        "app/Services/Api/V2/NflSnapshotTeamRatings.php": {
+          "sha256": "a66290d3f11f069135b87a17bb8e9fc573cbeed35bef50703e82b38f5745ca74",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/PredictionModelBetContext.php": {
+          "sha256": "506c8f0c33ac56ee3576698b30b90519df038012fd6d86d2e9f239d7c47ed532",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-two-prediction-presentation-services-complete-source-2026-11-28.csv",
+              "csv_sha256": "6ff6a3066e6c7867768762fe350a4c438a5588c49559af5ccf003d6ebf40e5e2",
+              "sha256": "506c8f0c33ac56ee3576698b30b90519df038012fd6d86d2e9f239d7c47ed532"
+            }
+          ]
+        },
+        "app/Services/Api/V2/PredictionWeatherContext.php": {
+          "sha256": "cdb37e80abd6ca1cf30ed88f5fc279402eb8c535cab79fa16833fdfe1f785e32",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-seven-api-read-delivery-services-complete-source-2026-11-28.csv",
+              "csv_sha256": "c2c0accc8eec76f949f747bfe46fd41311c9e1a78a12a674f9b99876b235ccb6",
+              "sha256": "cdb37e80abd6ca1cf30ed88f5fc279402eb8c535cab79fa16833fdfe1f785e32"
+            }
+          ]
+        },
+        "app/Services/Api/V2/PreparedInjuryImpacts.php": {
+          "sha256": "6f75877d38f7d63a921bdf8f74f1318c8d99834d3e2eb93ebc55981d85b69239",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/PublicSportPageData.php": {
+          "sha256": "27c40aaa9fca00402f6712e82e4160e163ad9bb9e74bf2ffa5f0712c66c6f684",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SelectedGameForecasts.php": {
+          "sha256": "98f1fdf5f1cfaf4cb814f7d27fa189abe43679b4012ac8fc8a5baf0b186960ce",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SportApiAccess.php": {
+          "sha256": "38e07fb5aeb667fca936ccb513632448391f18ab0c0b7b9064f952e1dc169cc3",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SportContext.php": {
+          "sha256": "2eb0dc052b96ccf21f1d8e15883151795a9b65f24301b109194d46abe6f6796d",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SportContextResolver.php": {
+          "sha256": "5d1051fd87ba3fef9aea6876e21fe408ae8a59cb88c1de757689496bbe7735ea",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SportForecastQuery.php": {
+          "sha256": "0ffef7ae9e7b146939aef66e11437c39a5456fdb2fddebc7d1729b4af358f498",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-sport-forecast-query-complete-source-2026-11-28.csv",
+              "csv_sha256": "f1425a36f47a89166e3a7df5a68ba2fe7cbcbb734254acb56f2c9ada35e5881d",
+              "sha256": "0ffef7ae9e7b146939aef66e11437c39a5456fdb2fddebc7d1729b4af358f498"
+            }
+          ]
+        },
+        "app/Services/Api/V2/SportFuturesOddQuery.php": {
+          "sha256": "237f9b1c857e64623e1dc6662a9e276d814f802abdaadd10d4b0b213f0c62b68",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-seven-api-read-delivery-services-complete-source-2026-11-28.csv",
+              "csv_sha256": "c2c0accc8eec76f949f747bfe46fd41311c9e1a78a12a674f9b99876b235ccb6",
+              "sha256": "237f9b1c857e64623e1dc6662a9e276d814f802abdaadd10d4b0b213f0c62b68"
+            }
+          ]
+        },
+        "app/Services/Api/V2/SportGameQuery.php": {
+          "sha256": "9f142152a1b731a662e46f04140bc40f65e57e35558727449efaabbe002a8624",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-game-live-trend-four-services-complete-source-2026-11-28.csv",
+              "csv_sha256": "0d245853a230a530994dec1cfc86958c5be82fafa855a28ecb140e1af2713a97",
+              "sha256": "9f142152a1b731a662e46f04140bc40f65e57e35558727449efaabbe002a8624"
+            }
+          ]
+        },
+        "app/Services/Api/V2/SportInjuryQuery.php": {
+          "sha256": "7fde0b4fb82de23d5d3d4d60447a5a4216b5ae73f991124447c8128611f59060",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SportPlayerLeaderboardQuery.php": {
+          "sha256": "37d9dee5b4d257a790fd87c8693d3e30013f58704e24b5461af3d82853edd016",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-three-player-api-query-services-complete-source-2026-11-28.csv",
+              "csv_sha256": "dfb587616d597132a6e97273eac7d9a0d217fb02b46e5911f99b6932ed8bfb3a",
+              "sha256": "37d9dee5b4d257a790fd87c8693d3e30013f58704e24b5461af3d82853edd016"
+            }
+          ]
+        },
+        "app/Services/Api/V2/SportPlayerPropQuery.php": {
+          "sha256": "c74a77b416657426139620615c3f71d24b16a21c3131fd9df538741f80f47cdb",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-three-player-api-query-services-complete-source-2026-11-28.csv",
+              "csv_sha256": "dfb587616d597132a6e97273eac7d9a0d217fb02b46e5911f99b6932ed8bfb3a",
+              "sha256": "c74a77b416657426139620615c3f71d24b16a21c3131fd9df538741f80f47cdb"
+            }
+          ]
+        },
+        "app/Services/Api/V2/SportPlayerQuery.php": {
+          "sha256": "a28fc5ad23b8f67913b6b0a6f09dd5b497cf4613a36246dcc6cc972da22f31c4",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-three-player-api-query-services-complete-source-2026-11-28.csv",
+              "csv_sha256": "dfb587616d597132a6e97273eac7d9a0d217fb02b46e5911f99b6932ed8bfb3a",
+              "sha256": "a28fc5ad23b8f67913b6b0a6f09dd5b497cf4613a36246dcc6cc972da22f31c4"
+            }
+          ]
+        },
+        "app/Services/Api/V2/SportPredictionFeatureSnapshotQuery.php": {
+          "sha256": "3edc2566ca3d23003c4e274b9c46a0263fa7e8db5c641327cbb391a785e68b43",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SportPredictionPresentationData.php": {
+          "sha256": "5ccdba24eb00561adf96d89300049718bc8aa71e871fb88aa01110a1a14e60e4",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SportPredictionPresentationService.php": {
+          "sha256": "0ba9253fc6fce5c1ae0ca741cc7d11e5d42c1c9435e8f27ef98526abe48b4f3e",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SportPredictionQuery.php": {
+          "sha256": "3f7fb41a73e704dfdce825d043d1b0d24d5a6b86182f069644050db41662e6d6",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-legacy-prediction-query-complete-source-2026-11-28.csv",
+              "csv_sha256": "dd3d227a0b5f9e34ec1600ff2d80d795cd8dfec21fb4a28bad9ad3793acba33c",
+              "sha256": "3f7fb41a73e704dfdce825d043d1b0d24d5a6b86182f069644050db41662e6d6"
+            }
+          ]
+        },
+        "app/Services/Api/V2/SportPredictionReader.php": {
+          "sha256": "dd14ea05dccdfcfdc28f3658402f8db5cceda23b33cb916dd87db5f4adabaf2d",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SportPublicFields.php": {
+          "sha256": "b1c53a6f8f946aacf35545bf67dae6dae1c5b3c00f2d3e3a6cfd2b4a58a87c51",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SportQuerySchema.php": {
+          "sha256": "088cd68b13c6907d37dca96cabb3e1afb3beaae265a4772e0f5e21bcb79528d3",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SportSignalQuery.php": {
+          "sha256": "8cccdae469f527e72024a0765a0ef4d3a43c5709047679327420cea87f46da44",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SportStatQuery.php": {
+          "sha256": "98c4e315e1bf2126122d93afd92ffba135832b73c0b0318fd8624f553a31b5a5",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SportTeamMetricQuery.php": {
+          "sha256": "0bc256fedd6a02338d5cc3f12de50e360e138cd17167a6d9c7f395a91704713c",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SportTeamQuery.php": {
+          "sha256": "e01c5938eb43365d4df8caac8675c59975b8bfe12ce7f8ae11820ed9d9f5df94",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SportTeamSeasonAverageQuery.php": {
+          "sha256": "8ede0eac753b96356f2d79094e1d08f80d931ff1e1c6c60647daa52fc164948e",
+          "prior_ledger_current_complete": true,
+          "supplemental_complete_receipts": []
+        },
+        "app/Services/Api/V2/SportTeamTrendQuery.php": {
+          "sha256": "586819354454c68228416d95f014a50690fe22dbd1d381d1235233826acce243",
+          "prior_ledger_current_complete": false,
+          "supplemental_complete_receipts": [
+            {
+              "csv": "docs/production-readiness/root-game-live-trend-four-services-complete-source-2026-11-28.csv",
+              "csv_sha256": "0d245853a230a530994dec1cfc86958c5be82fafa855a28ecb140e1af2713a97",
+              "sha256": "586819354454c68228416d95f014a50690fe22dbd1d381d1235233826acce243"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "every_file_current_hash_has_complete_source_receipt": true,
+  "universal_semantic_or_production_certification": false,
+  "limits": [
+    "Queries/resources/requests/traits/providers and other application files retain their own coverage and workflow evidence.",
+    "Source questions recorded in owning receipts require controls; aggregate source depth does not dismiss them.",
+    "Full11 has recorded shard3 failures and remains unaccepted; frontend662 is a separate scope.",
+    "UI and other prototypes remain unadopted. No tests, runtime writes, external connections, provider calls or release executed by this reconciliation."
+  ]
+}

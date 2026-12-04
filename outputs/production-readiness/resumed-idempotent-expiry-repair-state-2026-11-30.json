@@ -1,0 +1,137 @@
+{
+  "status": "ACTIVE_IDEMPOTENT_APPLY_FINAL_EXPIRY_REPAIR_SCOPED_PASS",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/idempotent-expiry-fixed-binding.json",
+  "binding_sha256": "29f50fde923af90cf566d9ca4464e5374fdc911445f6106489f4721aec8c886f",
+  "work": "/private/tmp/root-cfb-idempotent-expiry-fixed-mpqg3r09/work",
+  "composition": {
+    "private_delta_paths": 124,
+    "new_paths": 81
+  },
+  "before": {
+    "sqlite_tests": 1,
+    "assertions": 5,
+    "unsuccessful": 1,
+    "defect": "Already-applied receipt acknowledged after preview expired during the physical payload read; no source data rewrite occurred."
+  },
+  "fixed_sqlite": {
+    "tests": 50,
+    "assertions": 368,
+    "scopes": [
+      1,
+      47,
+      2
+    ],
+    "reconciliation_sha256": "378b3f76644dce88e5332d1b5ce8024ca1cb468fd6b7a6eefce5e324de2b7e66"
+  },
+  "fixed_native": {
+    "tests": 60,
+    "assertions": 525,
+    "binary_logging_enabled": true,
+    "scope": "Acknowledgment2 + existing recovery/operator47 + rebuild/metrics/publication2 + actual actor/source races9.",
+    "reconciliation_sha256": "b8e0523cff617c07c92f7f1fb4680f7ca2615e3c61237a1eb8a55d9aca03bb48",
+    "workers": [
+      {
+        "first": "apply",
+        "second": "revoke",
+        "parent_session": 61,
+        "worker_session": 62,
+        "worker_pid": 40426,
+        "worker_exit": 0
+      },
+      {
+        "first": "revoke",
+        "second": "apply",
+        "parent_session": 63,
+        "worker_session": 64,
+        "worker_pid": 40427,
+        "worker_exit": 0
+      },
+      {
+        "first": "apply",
+        "second": "apply",
+        "parent_session": 65,
+        "worker_session": 66,
+        "worker_pid": 40429,
+        "worker_exit": 0
+      },
+      {
+        "order": "apply-first",
+        "source": "event",
+        "parent_session": 67,
+        "worker_session": 68,
+        "worker_pid": 40433,
+        "worker_exit": 0
+      },
+      {
+        "order": "apply-first",
+        "source": "game",
+        "parent_session": 69,
+        "worker_session": 70,
+        "worker_pid": 40436,
+        "worker_exit": 0
+      },
+      {
+        "order": "apply-first",
+        "source": "team",
+        "parent_session": 71,
+        "worker_session": 72,
+        "worker_pid": 40437,
+        "worker_exit": 0
+      },
+      {
+        "order": "source-first",
+        "source": "event",
+        "parent_session": 73,
+        "worker_session": 74,
+        "worker_pid": 40438,
+        "worker_exit": 0
+      },
+      {
+        "order": "source-first",
+        "source": "game",
+        "parent_session": 75,
+        "worker_session": 76,
+        "worker_pid": 40439,
+        "worker_exit": 0
+      },
+      {
+        "order": "source-first",
+        "source": "team",
+        "parent_session": 77,
+        "worker_session": 78,
+        "worker_pid": 40440,
+        "worker_exit": 0
+      }
+    ],
+    "all_worker_pids_and_owned_groups_actual_ESRCH": true,
+    "credentials_and_datadir_removed": true
+  },
+  "source_review": {
+    "receipt": "/private/tmp/root-cfb-resumed157-PREP/recovery-write-cluster-final-source-review.json",
+    "sha256": "166f08a8eea8cb972d5997c22352fd8c138046220c72db683e371a857fe294e3",
+    "reviewed_paths": 9,
+    "scope": "Primary-agent review only; not independent human or exhaustive per-path acceptance.",
+    "descriptive_cleanup_pending": [
+      "CfbEloStartEvidence header still says unwired although the approved prospective context uses it.",
+      "CfbFinalStartPreviewAdmission header predates its pure stored-preview apply validator."
+    ]
+  },
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-idempotent-expiry-repair-pxslmdw2",
+  "manifest_sha256": "7acf8fdf3c458f9533be39be9f173f3f65425d4060d7e7b46b9baf111cf3d44b",
+  "full_runs": {
+    "portable_session": 49281,
+    "native_session": 28671,
+    "limits": "Earlier frozen application source; full runs do not qualify this or the authorization acknowledgment repair."
+  },
+  "next": [
+    "Continue original live portable49281/native28671 without source changes or observation-timeout restarts.",
+    "Finish final changed-path review and clear stale source annotations; preserve qualified code and receipts.",
+    "Integrate final source, refresh catalogs/style, and run exact-source whole/native/hosted acceptance.",
+    "Broader production-shaped upgrade and operational/runtime/recovery/fleet/manual-accessibility/rollout gates."
+  ],
+  "limits": [
+    "Expiry while fetching the historical receipt is controlled directly on SQLite; native proves valid-retry compatibility and existing races, not an equivalent clock callback.",
+    "The returned receipt remains historical; retries still do not certify current source state or rewrite newer corrections.",
+    "Source157 remains last accepted whole checkpoint; no staging or production mutation/deployment."
+  ]
+}

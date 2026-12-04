@@ -1,0 +1,42 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_NO_EXECUTION",
+  "files": [
+    {
+      "path": "tests/Integration/MySql/CalculationRecoveryConcurrencyTest.php",
+      "sha256": "908b7ef2c32b58e097b5a0d99a8615d7100e39885705b2173fa36c23e2d546aa",
+      "lines": 168,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Fresh disposable MySQL test with independent bounded PHP workers/barriers for claim reclaim/publication; synthetic builder/calculator and worker fixture are scoped. migrate:fresh return is not asserted locally, later test assertions still required; no new execution evidence."
+    },
+    {
+      "path": "tests/Integration/MySql/PublicationSnapshotConcurrencyTest.php",
+      "sha256": "bc4434238f9f79b5af3b7536e1d10ebfe80ececf5096e2d0cffbc56530a12452",
+      "lines": 146,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Independent PHP writer/reader barrier tests prior snapshot cannot hide publication/reschedule, worker kill/temp cleanup; this file alone does not prove worker isolation setup (Root owns separate fixture review)."
+    },
+    {
+      "path": "tests/Integration/MySql/GroupMembershipAdmissionConcurrencyTest.php",
+      "sha256": "c90f19f8cc428da5cf9eecfc0bb20cc8abacd7a9cb5a5a59676b44028d3acb82",
+      "lines": 186,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Two distinct PDO/CONNECTION_ID RR sessions, actual1205 competing acceptance/revoke/rotate and stale view; synthetic token/member/event cancellation rollback. No global arbitrary concurrent topology or production auth certificate."
+    },
+    {
+      "path": "tests/Integration/MySql/EloSqlSessionClockAdmissionTest.php",
+      "sha256": "329a88318dabb8f12626216fe1b99eafbc94881476880e17436616447d1c8aed",
+      "lines": 217,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Owned MySQL sessions deliberately vary time_zone/read PDO/database and token identity, guarded restoration; synthetic Elo gate capability/baseline admission, no production activation or numeric model validation."
+    }
+  ],
+  "csv_sha256": "adab17cad98ccd8ddacb1818a71b2b1044d2e078b3827446f6b33cf63ee86f74",
+  "limits": [
+    "Whole primary files read only; no MySQL, workers or PHP bodies executed by reviewer.",
+    "Native safety and source intent do not replace actual test receipts or full transitive dependency read."
+  ]
+}

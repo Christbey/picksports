@@ -1,0 +1,90 @@
+{
+  "scope": {
+    "fresh_full_source_files": 13,
+    "supplemental_complete_rereads": 2,
+    "test_fixture_depth": "See coverage CSV"
+  },
+  "php": {
+    "passed": 26,
+    "assertions": 534,
+    "duration_seconds": 3.31,
+    "log": "/private/tmp/picksports-admin-export-final-php-corrected.log",
+    "components": "8 new HTTP cases +1 existing admin case +17 existing CanonicalVue source consumers"
+  },
+  "frontend": {
+    "focused_passed": 16,
+    "full_passed": 531,
+    "full_duration_seconds": 6.626,
+    "log": "/private/tmp/picksports-admin-export-final-full-frontend.log"
+  },
+  "quality": {
+    "passed": true,
+    "command": "npm run quality:check",
+    "log": "/private/tmp/picksports-admin-export-final-quality.log"
+  },
+  "format": "Exact owned PHP Pint; scoped frontend Prettier",
+  "before": [
+    {
+      "log": "/private/tmp/picksports-admin-export-null-before.log",
+      "semantic_failures": 2,
+      "positive": 1,
+      "assertions": 37
+    },
+    {
+      "log": "/private/tmp/picksports-admin-clock-before.log",
+      "semantic_failures": 2,
+      "assertions": 22
+    },
+    {
+      "log": "/private/tmp/picksports-admin-export-node-before.log",
+      "semantic_failures": 3,
+      "positive": 5
+    },
+    {
+      "log": "/private/tmp/picksports-admin-clock-node-before.log",
+      "semantic_failures": 4,
+      "positive": 5,
+      "note": "Includes prior3 failures, not4 additional findings"
+    },
+    {
+      "log": "/private/tmp/picksports-admin-export-scope-before.log",
+      "semantic_failures": 1,
+      "positive": 10
+    },
+    {
+      "log": "/private/tmp/picksports-admin-export-push-before.log",
+      "semantic_failures": 2,
+      "positive": 11
+    },
+    {
+      "log": "/private/tmp/picksports-admin-filter-scope-before.log",
+      "semantic_failures": 1,
+      "positive": 15
+    }
+  ],
+  "diagnostics": [
+    {
+      "log": "/private/tmp/picksports-admin-export-final-php.log",
+      "reason": "Incorrect existing test subdirectory; exited before tests/0 assertions; corrected path passes"
+    },
+    {
+      "log": "/private/tmp/picksports-admin-export-current-eslint.log",
+      "reason": "Two unused destructured formatters after nullable conversion; removed, final quality passes"
+    }
+  ],
+  "limits": [
+    "No actual provider/model/training/customer export/download/message",
+    "Admin flow is PNG-only; existing CSV formula protections unchanged, no new CSV acceptance claim",
+    "No native/full-app/capacity/freshness/activation certification",
+    "Known ranking formula preserved, not scientifically revalidated"
+  ],
+  "build": {
+    "command": "npm run build:ssr",
+    "client_success": true,
+    "ssr_success": true,
+    "client_seconds": 8.18,
+    "ssr_seconds": 3.46,
+    "log": "/private/tmp/picksports-admin-nfl-final-build.log",
+    "environment_note": "Normal workspace build command; no separate disposable DB environment prefix. Build completion does not certify runtime/provider isolation."
+  }
+}

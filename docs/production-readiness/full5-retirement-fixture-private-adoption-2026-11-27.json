@@ -1,0 +1,28 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T15:36:59.160528+00:00",
+  "manifest": "/private/tmp/retire-fix-ekg74cp2/overlay/manifest.json",
+  "manifest_sha256": "85dae66e4696e81333aaf49f6fab5a9707f12b8f0f7f75c3742946c6c3a595ab",
+  "peer": "/private/tmp/ops-full5-retirement-test-migration-source-peer-2026-11-27.json",
+  "peer_sha256": "d3749c3b8d3f268cfe71c54367d9d8a80fbaf1fdefa98b807c3c49baf0ac193d",
+  "changes": [
+    {
+      "path": "tests/Feature/Sports/LegacyPregameRetirementTest.php",
+      "source": "/private/tmp/retire-fix-ekg74cp2/overlay/tests/Feature/Sports/LegacyPregameRetirementTest.php",
+      "expected_preimage_sha256": "f0a0172ade2cab2fb6f8867e9d3284445f5c5499f4c42eb5bba3988c2ea20e67",
+      "sha256": "92ed7fb0b469555f2f423273b0b3d3e94a9ca6d675c846ed848b61641aad854c"
+    },
+    {
+      "path": "tests/Integration/SQLite/LegacyPregameRetirementMlbShadowTest.php",
+      "source": "/private/tmp/retire-fix-ekg74cp2/overlay/tests/Integration/SQLite/LegacyPregameRetirementMlbShadowTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "aae8c9014f133fb0e2944351b10ff294ea70dffe1fb34a1c19411e5ad9d7bc4c"
+    }
+  ],
+  "proof": "Separatefrozen5runtime standalone1/32at128M; originalassertiontail retained, realqualifiedregistration/publicrerun",
+  "test_identity_migration": "One exacttitle moved Feature\u2192IntegrationSQLite, not deleted; full6 must reconcile class/method catalog change",
+  "runtime_files_unchanged_against_frozen5": 2808,
+  "full_five_remains_failed": true,
+  "shared_application_changed": false,
+  "production_changed": false
+}

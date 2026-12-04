@@ -52,7 +52,7 @@ it('imports verified school totals while preserving primary quarantine, provenan
     $result = app(CfbOfficialBoxscoreRepair::class)->execute($game);
     expect($result['state'])->toBe('complete')
         ->and(TeamStat::where('game_id', $game->id)->where('team_id', $game->away_team_id)->value('total_yards'))->toBe(513)
-        ->and(PlayerStat::where('game_id', $game->id)->sum('passing_yards'))->toBe(600)
+        ->and((string) PlayerStat::where('game_id', $game->id)->sum('passing_yards'))->toBe('600')
         ->and(Storage::disk('local')->get($primary->source_path))->toBe($original)
         ->and($primary->fresh()->accepted_at)->toBeNull()
         ->and(app(CfbDataReadiness::class)->forGame($game)['ready'])->toBeTrue()

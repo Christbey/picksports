@@ -1,0 +1,371 @@
+{
+  "status": "COMPLETE_FILE_SOURCE_REVIEW_ONLY",
+  "files": 31,
+  "lines": 1474,
+  "coverage_sha256": "52968dba9a83f3a09f55a30e9eb9541ab22a0f0c6fc82d7049d3339cbe9b3095",
+  "selection_ledger": "private-candidate-current-file-inventory-2026-11-28T0655Z.csv",
+  "prior_statuses": {
+    "reviewed_depth_unspecified": 11,
+    "inventoried_only": 15,
+    "reviewed_targeted": 4,
+    "requires_recheck_hash_mismatch": 1
+  },
+  "all_current_hashes_rechecked": true,
+  "source_notes": [
+    {
+      "path": "resources/js/components/AppContent.vue",
+      "sha256": "49e1cf13afe4c39620919ecdb15fe82bbb16b1eabfff3c1c56124443b4cb13ff",
+      "lines": 25,
+      "prior_status": "reviewed_depth_unspecified",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Selects SidebarInset only for sidebar variant; otherwise semantic main wrapper. Prop class is computed; slots carry content, no request or authorization behavior.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/AppLogo.vue",
+      "sha256": "76be464ffcfa7d2655f1ed1d477c1c531e37b18a512bebc6a7fae0109d5d4ddb",
+      "lines": 23,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Theme injection selects brand heading/span/color presentation. No API, state persistence or entitlement decision.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/AppLogoIcon.vue",
+      "sha256": "1d653eee3ff36df3c291014da291075f42d0e90aae8827025d048b381c7bae68",
+      "lines": 55,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Explicit SVG/logo attributes with forwarded attrs and fixed gradient ID. Visual identity only; no untrusted HTML/network generation.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/AppShell.vue",
+      "sha256": "4f380c24a58e3c3294194006a0f48fa01f24aaa615540ed9e5999e494c55e820",
+      "lines": 22,
+      "prior_status": "reviewed_depth_unspecified",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Header wrapper or SidebarProvider initialized from server sidebarOpen prop. Sidebar default is presentation state, not access control.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/AppSidebar.vue",
+      "sha256": "0f89abb21a83e549dfcd6a12c61341a61c1ae1fb4779954d0bce0aa18e41f95f",
+      "lines": 70,
+      "prior_status": "reviewed_depth_unspecified",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Composes configured platform/sport navigation and user menu. Feedback button dispatches a local custom event after window guard, no direct submission.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/AppearanceTabs.vue",
+      "sha256": "c40f1ba12488ddaa988a0acd4684a1cb7a76add213798cc34e4967d686ee1e77",
+      "lines": 33,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Three literal light/dark/system buttons delegate appearance update. Actual owning Appearance page imports it; buttons are not evidence of server settings persistence.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/Breadcrumbs.vue",
+      "sha256": "87540618de75035c12b69cb172eecd7eb4dfe4fe63bda818d4664fd2fba82b7b",
+      "lines": 40,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Last crumb becomes non-link page; earlier crumbs use supplied href or # through Inertia. Titles interpolate as text; no route authorization responsibility.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/Heading.vue",
+      "sha256": "c310347035bf44d5de184a47dce047bd89a973d407a1bd7c0c7cca61edec34c3",
+      "lines": 28,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Renders typed title/optional description and default/small heading presentation. No business mutation or request.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/InputError.vue",
+      "sha256": "fc320547bd8d7a9e82e42862bd0765b63f4352437427efecb7256f19677ba7af",
+      "lines": 13,
+      "prior_status": "reviewed_targeted",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Optional validation message remains in DOM with v-show visibility and escaped text interpolation. Error producer/validation authority is delegated.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/NavCollapsible.vue",
+      "sha256": "4267ae02344659ca19ddfe88b4133eb3386e9fee17d6a2ae1f7f7d19069ec679",
+      "lines": 194,
+      "prior_status": "reviewed_depth_unspecified",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Config-driven groups compute active route/root segment, one expanded title, watch currentUrl and close mobile sidebar on navigation. Collapsed desktop uses submenu dropdown; URL parsing assumes configured valid targets.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/NavFooter.vue",
+      "sha256": "19a1ad2d4edd950bb117205a47de081ba49013d41e9752bc4a14729dd1a5a4f8",
+      "lines": 44,
+      "prior_status": "reviewed_depth_unspecified",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Footer anchor normalizes typed string/route href and opens new tab with noopener noreferrer. Config-supplied URL policy delegated; no actual external visit performed.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/NavMain.vue",
+      "sha256": "d594c4189a3756dc10dc8ebdf948dcff836ca36fb1a289352166b26d40c091b5",
+      "lines": 52,
+      "prior_status": "reviewed_depth_unspecified",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Configured platform links mark current URL and close mobile sidebar. Item icon/props are presentation; links do not imply backend admission.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/NavUser.vue",
+      "sha256": "dff1cd02c9bedb394371193465221f3a627d7117b41710ef0e577ba8fa50f5fa",
+      "lines": 55,
+      "prior_status": "reviewed_targeted",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "User menu rendered only for current auth user; desktop/collapsed/mobile alignment derived from sidebar state. Relies on shared auth-prop contract, no credential/session persistence.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/PlaceholderPattern.vue",
+      "sha256": "e3a9d5f175e50b2fb861b0056b76036bf8ed6e676b7618e72ea83c35ecce9d87",
+      "lines": 33,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Computed random SVG pattern ID decorates placeholder only. No direct consuming import found in current targeted reference search; hydration behavior not executed or certified.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/RenderErrorBoundary.vue",
+      "sha256": "1416b4ce4f5104c4894a42342daf3a673d5f1d304b070b260725953fd96e955f",
+      "lines": 36,
+      "prior_status": "requires_recheck_hash_mismatch",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Captures descendant Vue errors, stores message and suppresses propagation; escaped destructive alert or fallback replaces slot. Sticky error until remount is source behavior, not demonstrated recovery defect.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/TextLink.vue",
+      "sha256": "304301c8164d098675418d4b2e256e61890dd61f2432de631035a3dd06d2ceec",
+      "lines": 25,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Typed Inertia Link passes href/method/as/tabindex and slot. Actual HTTP method and server ownership remain delegated to caller/router.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/UserInfo.vue",
+      "sha256": "a95a4a1239d1e3648d12cf316fb990a6114ca02b18f2e4f82ed884e5efec7cb0",
+      "lines": 46,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Nullable user suppresses identity view; optional avatar and initials fallback with optional escaped email. No account lookup or identity assertion.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/components/UserMenuContent.vue",
+      "sha256": "f96c917b42e10809681bb28e28a902853329fd60a868785179142781439507e7",
+      "lines": 74,
+      "prior_status": "reviewed_depth_unspecified",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Settings link uses generated route; logout link flushes Inertia cache on click, stop-impersonation POST is explicit. Impersonation.active relies on required shared-prop type; server authorization not claimed.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/layouts/AppLayout.vue",
+      "sha256": "fdfab61c6efffc768cf40bbcf393dda326cd7e8ee14d18ff6baa1ae226ec1f06",
+      "lines": 53,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "App layout resolves explicit breadcrumbs or builds path-derived text/links from current page URL. Delegates content/sidebar layout, no API freshness or writes.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/layouts/AuthLayout.vue",
+      "sha256": "9d3a955c5954cda18e1ed12672dd4349629701ab73626c6a82a982b5a0f76327",
+      "lines": 14,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Authentication layout delegates title/description/slot to simple layout. No authentication exchange or access decision.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/layouts/auth/AuthCardLayout.vue",
+      "sha256": "d21b51d2e654628b59b25fbc85a2536d4f6aee6dbfcc77b95b4d24efbc18a9c1",
+      "lines": 50,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Card auth shell renders home link/logo/title/description and content slot. Static presentation only; submitted forms belong to consuming auth pages.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/layouts/auth/AuthSimpleLayout.vue",
+      "sha256": "c975afcdb69b36e4872e095467fbc4a142f21d377d790e701e871a28d0283744",
+      "lines": 43,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Simple auth shell renders escaped optional title/description and home link. No server session/credential handling.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/layouts/auth/AuthSplitLayout.vue",
+      "sha256": "2e90e9a5de7c07bd4e9ab89760f04a8566556dde9287647652e87de749854062",
+      "lines": 47,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Split auth shell uses shared app name and home route, conditional title/description. Shared props ownership delegated; no API or writes.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/layouts/settings/Layout.vue",
+      "sha256": "6180a70cd0f5cfd5d04cf4d0c5cf2f514248be83186e32eb9f64e71d128c5f74",
+      "lines": 207,
+      "prior_status": "reviewed_targeted",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Account navigation generated routes plus relative subscription path; admin links appear only for is_admin. Active subpath matching is presentation; current configured URLs are relative, so absolute branch window usage alone does not establish SSR defect.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/composables/useAppearance.ts",
+      "sha256": "1fc287f899b6b2ca4db300a72cd4dcdeebf2db7dc7db3c38706809e9bb85722f",
+      "lines": 110,
+      "prior_status": "reviewed_depth_unspecified",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Module appearance defaults system, validates stored values, toggles root dark class and persists chosen value to localStorage/cookie. App initializeTheme owns media-query listener replacement; denied browser storage behavior remains unexecuted question.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/composables/useDialogFocusReturn.ts",
+      "sha256": "cab182eb98114bda463831534f398146fd8b987c30fe51cda2d2e4d25efa6aeb",
+      "lines": 29,
+      "prior_status": "reviewed_depth_unspecified",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Dialog/sheet helper captures actual non-body opener, delegates open/close handlers and restores connected opener unless close already prevented default. Browser document guarded at capture; no data request.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/composables/useInitials.ts",
+      "sha256": "61fa0fe87275a585f1d57cd3d8e71720117353231840e92e9021f5e1f01d2f4a",
+      "lines": 18,
+      "prior_status": "reviewed_depth_unspecified",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Initials handle missing/empty string and first/last space-separated words, uppercased. Whitespace produces empty initials; no identity matching/security purpose.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/composables/usePickSportsTheme.ts",
+      "sha256": "126f785fcb0bd6c3641cae955218919819377cdc95fb4a0d07abb8260341c369",
+      "lines": 8,
+      "prior_status": "reviewed_depth_unspecified",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Injection-key theme helper returns provided readonly boolean ref or fresh false fallback. No global permission or persistence behavior.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/composables/useViewerAccess.ts",
+      "sha256": "48da4eac3181c5dd1a61efc13f71f9eccb6e1468b96e478cbc904aebd5d84515",
+      "lines": 9,
+      "prior_status": "reviewed_targeted",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Computed optional admin presentation flag from platform page props, explicitly not authorization. API ownership remains required.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/lib/teamColor.ts",
+      "sha256": "b4bcb0821b16a0577463ff572b8e691a4ef3d57b39a7e89e74eec974644d21d3",
+      "lines": 7,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Team color admits only trimmed 3/6-character hexadecimal and returns # form; null/empty/malformed become undefined. No palette/provider mutation.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    },
+    {
+      "path": "resources/js/lib/utils.ts",
+      "sha256": "262440900fd63c1926eb7515992ad830249290c717c34c178b396b79d41effb7",
+      "lines": 11,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Class helper composes clsx/tailwind merge; toUrl returns typed string or route-object url. Does not sanitize arbitrary untrusted URLs; callers own typed configuration.",
+      "execution": "none_source_only",
+      "attribution": "Current complete source read; no unique-first-read/transitive/testexecution credit"
+    }
+  ],
+  "consumer_trace_scope": "Targeted imports/calls only: app.ts initializeTheme, Appearance.vue AppearanceTabs, dialog/sheet focus helper, Dashboard/injuries/teammetrics/alerts boundaries. No delegated-file complete credit.",
+  "qualified_questions": [
+    "useAppearance accesses localStorage without exception recovery during actual app initializeTheme and updates. Browser storage-denial supported-path control needed before declaring startup/recovery defect; normal values already validated.",
+    "Placeholder random SVG ID could require hydration-specific control if an actual current consumer is established; no direct importing consumer found in targeted search, no SSR bug claimed.",
+    "NavCollapsible/Settings absolute-URL parsing branches assume valid configured route props; current settings targets relative. No invented route/auth/SSR defect."
+  ],
+  "no_established_new_runtime_defect": true,
+  "limits": [
+    "No tests/Node/PHP/browser/provider/network/production executed.",
+    "No server authorization, privacy compliance, SSR/hydration, visual or wholefrontend certificate.",
+    "Generated helpers/sidebar primitives/delegated layouts/controllers not transitively reviewed.",
+    "Prior depth-unspecified/targeted/stale rows are now current complete reads, not fabricated unique-first-read counts."
+  ],
+  "utc": "2026-11-28T07:14:41.347507+00:00"
+}

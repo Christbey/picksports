@@ -1,0 +1,16 @@
+{
+  "checked_utc": "2026-11-27T14:18:50.389133+00:00",
+  "source": "https://pypi.org/pypi/xgboost-cpu/2.1.3/json",
+  "purpose": "One public release platform wheel availability check; no repository inventory/advisory request",
+  "filename": "xgboost_cpu-2.1.3-py3-none-manylinux2014_aarch64.whl",
+  "sha256": "5e90c250f4fbfe823b905ff54404705a7109905e14168c2ed4f0f68e728886ac",
+  "size": 4441207,
+  "requires_python": ">=3.8",
+  "yanked": false,
+  "limitations": [
+    "Metadata lists a target wheel; artifact not downloaded or independently hashed",
+    "Package prose contradicts release file listing; actual listed filename controls this narrow availability observation",
+    "No install/import/ABI compatibility, full transitive lock or production qualification established",
+    "Public dependency vulnerability inventory authorization remains pending"
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "published_at": "2026-11-27T23:18:44.264781+00:00",
+  "scope": "Independently reviewed isolated Linux PHP8.5\u2192Python NFL registered no-fit interoperability, not production or registered MLB",
+  "owning_report": {
+    "schema": "isolated-linux-php-nfl-no-fit-interop-v1",
+    "completed_at": "2026-11-27T23:16:20.902528+00:00",
+    "status": "Actual isolated target NFL PHP/Python service/process qualification passed; production and registered MLB remain open",
+    "source": {
+      "php": "8.5.13",
+      "php_distribution_sha256": "607602acaf0c3061818e9916ec44a058e8b3d43959a83862b9cd3ec7bf5b785f",
+      "php_binary_sha256": "1525a33c541e8c5f0df02138984650b9a34263eeee25f7a8942ff648177bce40",
+      "os": "Ubuntu24.04 Linuxaarch64",
+      "libc": "glibc2.39 guest",
+      "python": "Preserved qualifiedCPython3.12.3 versioned venv",
+      "capsule_manifest_sha256": "770dd34ea4e5a2cc698a499d5de3f2c306c2e169daf49ef079b18d021610d989",
+      "payload_files": 18802,
+      "vendor_code_files": 15858,
+      "retained_fixture_files": 22,
+      "bootstrap_supplement_sha256": "e77384a7462ac605b02788f6594515b00409b24604f3a252cb7db24651f05c4b"
+    },
+    "dependency_epoch": {
+      "verified_packages": 59,
+      "download_bytes": 81860242,
+      "only_existing_package_change": {
+        "zlib1g:arm64": [
+          "1:1.3.dfsg-3.1ubuntu2.2",
+          "1:1.3.dfsg-3.1ubuntu2.3"
+        ]
+      },
+      "protected_runtime_original_files_unchanged": true,
+      "python_full_inventory_files_unchanged": 16269,
+      "post_zlib_python_imports_pipcheck_MLB_NFL_numeric_canaries_passed": true,
+      "old_linux_runtime_proof_preserved_not_relabelled": true
+    },
+    "actual_proof": {
+      "php_source_build_seconds": 106.203538667,
+      "platform_required_extensions": [
+        "bcmath",
+        "ctype",
+        "curl",
+        "date",
+        "dom",
+        "fileinfo",
+        "filter",
+        "hash",
+        "iconv",
+        "json",
+        "libxml",
+        "mbstring",
+        "openssl",
+        "pcre",
+        "pdo",
+        "pdo_sqlite",
+        "phar",
+        "reflection",
+        "session",
+        "simplexml",
+        "sodium",
+        "sqlite3",
+        "tokenizer",
+        "xml",
+        "xmlwriter",
+        "zip",
+        "zlib"
+      ],
+      "sqlite_pdo_and_proc_open_ziparchive": true,
+      "tests": 2,
+      "assertions": 27,
+      "pest_seconds": 3.0,
+      "memory": "128M",
+      "execution_exit": 0,
+      "strict_existing_verifier_exit": 0,
+      "no_skips_or_failures_or_missing_or_duplicate_ids": true,
+      "test_source": "Exact existing NflNumericBundleTest ci-isolated-interop cases, no assertion/expected value changes",
+      "network_namespace": true,
+      "real_PHP_bundle_extract_and_Symfony_Process": true,
+      "real_registered_NFL_inference_service": true,
+      "undeclared_numeric_file_refusal": true,
+      "retained_synthetic_no_fit": true,
+      "no_model_fit": true
+    },
+    "stability": {
+      "completed_at": "2026-11-27T23:13:14.216412+00:00",
+      "capsule_payload_unchanged": true,
+      "payload_count": 18802,
+      "fixture22_unchanged": true,
+      "bootstrap_supplement_sha256": "e77384a7462ac605b02788f6594515b00409b24604f3a252cb7db24651f05c4b",
+      "unknown_added_files": [],
+      "posthoc_exact_pest_cache_qualification": {
+        "path": "application/--cache-result/test-results",
+        "bytes": 361,
+        "sha256": "0708448f03042b3f56faeab34f28489a6d4e68c91facb780b62ce533cf82875f",
+        "times_match_exact2planned_ids": true,
+        "prior_gate_failure_preserved": true
+      },
+      "declared_generated_files": [
+        "application/--cache-result/test-results",
+        "application/bootstrap/cache/packages.php",
+        "application/bootstrap/cache/services.php",
+        "application/scripts/php-ci-bootstrap.php",
+        "application/storage/framework/testing/disks/nfl-numeric-artifacts/ml/nfl/runs/caf8b4ad-1cca-445c-93ef-f071d99d6a82/artifacts/aa0ace08-a5b6-4ae0-a01d-723ca03b2417/nfl-tabular-aa0ace08-a5b6-4ae0-a01d-723ca03b2417.zip",
+        "application/storage/framework/testing/disks/nfl-numeric-artifacts/ml/nfl/runs/caf8b4ad-1cca-445c-93ef-f071d99d6a82/datasets/aa0ace08-a5b6-4ae0-a01d-723ca03b2417/training-data.csv",
+        "application/storage/framework/testing/disks/nfl-numeric-artifacts/ml/nfl/runs/caf8b4ad-1cca-445c-93ef-f071d99d6a82/reports/aa0ace08-a5b6-4ae0-a01d-723ca03b2417/evaluation.json",
+        "application/storage/framework/testing/disks/nfl-numeric-cache/ml/nfl/runs/caf8b4ad-1cca-445c-93ef-f071d99d6a82/artifacts/aa0ace08-a5b6-4ae0-a01d-723ca03b2417/nfl-tabular-aa0ace08-a5b6-4ae0-a01d-723ca03b2417.zip",
+        "application/storage/framework/testing/disks/nfl-numeric-cache/ml/nfl/runs/caf8b4ad-1cca-445c-93ef-f071d99d6a82/datasets/aa0ace08-a5b6-4ae0-a01d-723ca03b2417/training-data.csv",
+        "application/storage/framework/testing/disks/nfl-numeric-cache/ml/nfl/runs/caf8b4ad-1cca-445c-93ef-f071d99d6a82/reports/aa0ace08-a5b6-4ae0-a01d-723ca03b2417/evaluation.json",
+        "capsule-manifest.json"
+      ],
+      "protected_runtime_original_files_unchanged": true,
+      "python_venv_original_files_unchanged": true,
+      "existing_package_changes": {
+        "zlib1g:arm64": [
+          "1:1.3.dfsg-3.1ubuntu2.2",
+          "1:1.3.dfsg-3.1ubuntu2.3"
+        ]
+      },
+      "php_binary_sha256": "1525a33c541e8c5f0df02138984650b9a34263eeee25f7a8942ff648177bce40",
+      "php_runtime_shared_libraries": [
+        {
+          "path": "/lib/aarch64-linux-gnu/libm.so.6",
+          "sha256": "5e0391562de36de323fb9cb0f2c1b6bd6d034c840b1dac018499f5fe4ded1b4a"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libxml2.so.2",
+          "sha256": "7740d5c135a38eb40877605dffbb0099c667ec7fdbf1f63346957fb7336712dd"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libssl.so.3",
+          "sha256": "cd89f6e6eea72583e1f1f98f8ea6b0f5e9281d7a0e4262a2e36f648be789d565"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libcrypto.so.3",
+          "sha256": "b27a2396652ee28629c94d59d667c417dbffdf2dee84e5bf140bd17d3eedb7d9"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libsqlite3.so.0",
+          "sha256": "ffab9364e26ea7bec92cedde903dd04eabae8b5eae86ec2bd7e3e9201725069e"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libz.so.1",
+          "sha256": "52a1d5c0cbffb3596c7f0636cb1af8e131e00eb77ff92d1353057d5161d420d3"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libcurl.so.4",
+          "sha256": "de8d6331f6afe49c077a526ec5e60ff37e13219477d02cf19dc7caffbfe183a2"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libonig.so.5",
+          "sha256": "f30e3f30287be9fa0ecd115787c37a2f766c4352eab51b5db805f3d4b1cba0b4"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libsodium.so.23",
+          "sha256": "3b72f199720e9382acdc372a944fdee980dac2f7fe2e8f6b1eed38843bc6544f"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libzip.so.4",
+          "sha256": "da6991b42aff4f85eeac10203e4dbbc04206a325fe5eef50107ceb41dc22fb89"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libc.so.6",
+          "sha256": "0f1905dc27dbc6715875c70527bc8da846a10084c9c483e9d8ff76dce8d69d0e"
+        },
+        {
+          "path": "/lib/ld-linux-aarch64.so.1",
+          "sha256": "390027e5f45f236bd1838bc54bf464c5ff01d260ab9f8b415ea8276641bce505"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libicuuc.so.74",
+          "sha256": "9d58137df08c36a03417445cc39576b0a95b538bdf0733f5455d2255deb9b799"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/liblzma.so.5",
+          "sha256": "47ea0f43683ef829cda43bfe1862c1b06f085fbd813bb58d2d142477f5380139"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libnghttp2.so.14",
+          "sha256": "e856f9cf7add5eda678ed08d493dd5738484a6c96ad561790be64779a2db9a6f"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libidn2.so.0",
+          "sha256": "34a2427db57d47458b460ab15a24e7de73b56fbc7b458af837556445f60ffb4e"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/librtmp.so.1",
+          "sha256": "0e449c6660fb3dc7e06c56034f41106e9cf48a3baf5d30c1e0b53a48276d0c51"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libssh.so.4",
+          "sha256": "4128783c7842fa6076f2ab9dd5000772280a09dc0e061634b0261e35e00dc006"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libpsl.so.5",
+          "sha256": "95bd0ee93925255421d4f2adc621ac26e451fae04f613c8edd368c288be43488"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libgssapi_krb5.so.2",
+          "sha256": "bc7d5e3ea14504c76dc71d9f7466dd3ac2589910d472412689de1d296722b086"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libldap.so.2",
+          "sha256": "6d3332e01734a21c0b1b18e993d6117a31f8227d3859556397704f266e18e262"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/liblber.so.2",
+          "sha256": "92e756c779c3fa77c4e8ad1ef0d97ebc2eaeccb2f9829da521691c52df4129d5"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libzstd.so.1",
+          "sha256": "fe726238b170b83aa83bf1f8a79109b8b61b9eb45234304511d093bbe5f5fb20"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libbrotlidec.so.1",
+          "sha256": "b7895f0fd4ad47408cb01fcb959ae6792804c15512526166f9bf48358714d0b5"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libbz2.so.1.0",
+          "sha256": "ac19913f44443f68f2e3ca29d79caaa785cd257bb424b028234bb4a2e8745c07"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libicudata.so.74",
+          "sha256": "96b1154b9ab94cfc908c0fe745edc128ee3f67e444c66e2d7a9cf06664df9255"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libstdc++.so.6",
+          "sha256": "6e3112d35cfc86db7ee85b27e1746f67408e2837ff8628b46386c3eabd5682a4"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libgcc_s.so.1",
+          "sha256": "f2d3ad2bf0b61f6bc944cc37d7b6ab7f88d2582b41ff989ca164803f56cc5f20"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libunistring.so.5",
+          "sha256": "639c4c15f94e960450b69475d7282e4760fd5895a6a4f4e85f44bb15b74e512c"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libgnutls.so.30",
+          "sha256": "17ffd34fd0bc239903ca37e95bb14eab6ee986c8d1260a5a08f16e0bfc669739"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libhogweed.so.6",
+          "sha256": "0495ad11a2266d7300436d57859fc8ebceac79e5235a393c42ae91d6fc23ce84"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libnettle.so.8",
+          "sha256": "8fd8ed433f1b993fe8b8aa8d3fa5342955ab581dc5ce418381872cd3df3dbb11"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libgmp.so.10",
+          "sha256": "39b6701812ed7135f28df49352b3f6664c7a9f56880a3fe50c1b87cd7681db9b"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libkrb5.so.3",
+          "sha256": "af6c2e7313dbea842a1912a22f14daab2ea24877dd30e576a525b6becc5c029e"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libk5crypto.so.3",
+          "sha256": "c6a2380d979bb168328b6dc35ec0d96f50338a7be23fb14f8444497dd8148e05"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libcom_err.so.2",
+          "sha256": "6a9d07af8817ed06466027a77fc7f2e8972a4a0e68895738d9acdc35470f416e"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libkrb5support.so.0",
+          "sha256": "6f4ce70567c2c953510bfa5c839f0ce7136330b127cb1746f7ce0ff6f4d4d4f5"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libsasl2.so.2",
+          "sha256": "f936a889bcc2d8b5ac8b89e2b37e4359bbd87cbbe87bd2b2002358dfffe04cce"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libbrotlicommon.so.1",
+          "sha256": "016600f673a5d1a565cf98f608d8425033593ab78827eccc3384596f70386c8c"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libp11-kit.so.0",
+          "sha256": "d59c4e2e0135960aee4264dcfe21a677c15b8dc3561ace2f0b2297f79a890aec"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libtasn1.so.6",
+          "sha256": "039d653f8fdfa01240882b0033aca6887e1e9e6dc39acbea51d658fa75437955"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libkeyutils.so.1",
+          "sha256": "a58e06275e8e2010be20f367b7f2263e56130c04cb83523f29ae94555705ea59"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libresolv.so.2",
+          "sha256": "92890287859788043628489a25fa39a623119328f6c0ac8e91f9ca60ab90650e"
+        },
+        {
+          "path": "/lib/aarch64-linux-gnu/libffi.so.8",
+          "sha256": "9dd873a938c4d7df76912d01f6a28aa4aa73d583bd20485a0dbfe5aa9673a191"
+        }
+      ],
+      "cpu_count": 2,
+      "no_activation_or_production": true,
+      "python_venv_full_inventory_unchanged": true,
+      "python_venv_file_count": 16269,
+      "final_sealed_at": "2026-11-27T23:14:14.735418+00:00"
+    },
+    "setup_and_posthoc_limits": [
+      {
+        "epoch": "First pre-execution wrapper",
+        "outcome": "Platform and discovery succeeded, wrapper used wrong XML tag and stopped before any tests. Preserved, then wrapper-only testMethod correction resumed saved discovery; no app/test/fixture edit."
+      },
+      {
+        "epoch": "First final inventory gate",
+        "outcome": "Withheld on sole new application/--cache-result/test-results. Exact361-byte Pest4.4.3 JSONcache0708448f... independently verified with no defects and exactly two planned IDs; posthoc explicit generated-cache qualification, not retroactive original-gate pass. Original payload and vendor source hashes never changed."
+      },
+      {
+        "epoch": "Capsule bootstrap",
+        "outcome": "Root-declared Pest test-only HTTP/Notification/Mail guards and separate existing canonical tracer supplement explicitly hashed; no model/provenance/expected data alteration."
+      }
+    ],
+    "VM": {
+      "started_at_utc": "2026-11-27T22:58:27.990670+00:00",
+      "stopped_at_utc": "2026-11-27T23:14:47.441197+00:00",
+      "stop_exit": 0,
+      "resource_release_notified_to_parent": true,
+      "watchdog_deadline_utc": "2026-11-27T23:22:00Z",
+      "unactivated_prefix": true
+    },
+    "open_gates": [
+      "Registered MLB original numeric model plus owned current SQL source/dataset authority remains missing; no fakeproof",
+      "Production Python modules/deployed commands/libc/credentials/activation and rollout remain unqualified",
+      "No hostedCI/allmatrix/fullcurrentcandidate/production performance or empirical scientific/model-quality claim",
+      "Compiler peak memory and workload capacity not measured;2CPU2GiB window compatibility is not isolation/SLO certificate",
+      "Full PHP source build/package dependency closure is recorded, not an advisory audit or reproducible-bitwise-build claim"
+    ],
+    "evidence_hashes": {
+      "guest-php-build.log": "b7602a5896bdf3b8a23831e9345a511643531e8afc93d6e3c0d87c40528ab70f",
+      "handoff.json": "0a6850364add4c826e9c1ac32e4a68a453c026ecc25f11d43fa26ed23445eb42",
+      "php-release-8.5.13.json": "053c192f5c15cfdb4de87840ecc00a2e75d6461839c983a4b3f95e5adc411cf9",
+      "linux-arm64-manifest.json": "7a5d0e53adf5bc67099436f76f2348d7285bf184adc0fe62e225c1cc02ab5916",
+      "official-images-php.txt": "f41a77855e5e2bedc9cdca2e3c754785bdf5c4f5718451bc61457e620c5a4674",
+      "guest-nfl-interop.log": "4475887e8a3314f9dac526f64001abca8b7a31475a948ab0026e10dff1c6414c",
+      "run-guest-install-build-deps.py": "d48fbfe90b4bba03a65fe77a41f945faae88094e75d29a6453ead0a4e55a198d",
+      "run-guest-nfl-interop-resume.py": "91f202af847caa66c2a77668f3d1e6e1edf6c45184292c20f61a21bb0d73bcb5",
+      "run-guest-apt-plan-refine.py": "8c8d7d191ee67e20aedaff99fd1ee52f10e8c540304dae6d4e0effd54389b6b5",
+      "generated-cache-probe.json": "6c087ecd36c87c9267085f4e0520f99e51086a52557642fcb4c8c7e45d6bfaa7",
+      "run-guest-apt-plan.py": "db35a5652c757c377e3a6791001664995a59e955f1e92b4b162542caa7335de9",
+      "guest-apt-plan.py": "890977dc69331207e765406e66ca2dd721435bc5cee1c1c85becf94e92d559ea",
+      "retrieve-apt-plan.py": "cc92870a3eb019c8f49c08dcc4b025aed53167af7f80dc86070c45b8f5288d7d",
+      "run-guest-php-build.py": "e064cd5719c0a80d3f7f692312e995fa2c68a3b35dd76c9fe2f85bdfe1d02917",
+      "php85-source-head.json": "bc387e3089355ba7799a43392b626f649072f8338a376da61f6ac5e048547f9f",
+      "target-recipe.json": "f009b65ae201f80feb146ec1f80850cf88191639a34c215f0ff4a1f121ba1178",
+      "guest-seal-proof.py": "8304800b210b0858a4323478ebbcf55e696c6bc934ee745cf7682355280d373b",
+      "guest-nfl-interop-resume.log": "6caa7c8be099532c11d804d498f78810c805d5773ccdc39ff66b2e0343c1cc9c",
+      "guest-install-build-deps.log": "d75115adb87829900c13db9de0d21cfc6d6fd4e76dd08e82d079b9c542752db3",
+      "strict-canonical-verification.json": "5d1bca48294161969e1d7f5d67d876f7a013967594eebbbc6caaa06ca9bb4685",
+      "retrieve-apt-install-proof.py": "ace3da6714afb61820863addad46cba3bfe97b5e768b4513f75ae69f563be896",
+      "run-guest-final-stability.py": "45aad3e7626f2647eb35561660ee3beab5238488c207775794d92c039e58a23d",
+      "guest-apt-plan.log": "54a9161aa37698d1856a9757b1e15430c8cddb2fbe10008d9563175627437f4b",
+      "guest-php-build-receipt.json": "b9a8ef4c38d533b5f8a2005826896c4c185912db57ec359b16c27aa5281bc32f",
+      "guest-final-stability-qualified.py": "9a22d42d1d54fa997e5f9a5cdb83c7d60254c1497e524ffb3a8607168c224d56",
+      "guest-final-stability.log": "6ba07412e678213962c1452ff88b08ae1d0e954d64796d204d2dfa9b509dea41",
+      "run-guest-final-stability-qualified.py": "705693036158f8725faab961da368764544cd9b00123b7c6e5f93f2ced80a661",
+      "guest-seal-proof.log": "dc915cec801188240a29640d397cd044328e9d98487e86667f5072a960b3e4fd",
+      "probe-generated-cache.py": "486fe2d8bd9ee4db353dafaf569dafd6d5f090ad900212d9d2417b5d82b9fc39",
+      "guest-final-stability.py": "17f2e0e406bd4b4fc9be76c4f2b84bbcf2c8fa473c64329fc07bffd3770ab063",
+      "target-platform-preflight.php.plan": "1d6aa5e398f7d5ee7fc6805ed35c0cd6b75e577594a5ddf92c50974b2cee9a40",
+      "linux-arm64-config.json": "bcf39747cf51776df52aa09392b7e90490b1d4c6abf38054e1806a84795bd6a6",
+      "strict-canonical-verification.log": "d69222674660012a44280ae6d73df661cbe4ee039b8fd092d6abac70429ee1de",
+      "probe-build-progress.py": "07979afa56fc7a026c9cbf5e95f2c675381a0503f02191c195cbe8b227b1d282",
+      "run-guest-seal-proof.py": "a2b98288adce93eeb03eeca4768148fc5591b606f5f40aa80980c5b6522f0d79",
+      "guest-final-stability-qualified.log": "2b443fac6065e1cd87f87e85d72181f841a06f5b60998f1b34af2562472bb651",
+      "guest-apt-plan-refine.log": "1336ccbdf2c055c714d70335c20e305a5d8e11dba85269bc0f4a5bde1a04a07f",
+      "guest-install-build-deps.py": "641f48018c92244f1165bccace50ee0b90d15a695f02ca5a69e0f673ac180bed",
+      "target-recipe.md": "4d6c18a42f32acee6730da0ee7a510551dbb2d59e0d7d2081988fed840550cd1",
+      "official-source-fetch-receipt.json": "88fad464cf1063cce393af30cb0792aed4f5df7c7da77872bdcd89bbfa4da4d8",
+      "guest-nfl-interop-resume.py": "ebacb75f0b95187bf51331c9297dacafd0aad2b598ec8a467d50d1132952eff6",
+      "guest-nfl-interop.py": "1fe425380c11c17cb5212efcd00830110ceabd22322ab19db5aa2a8eb5226269",
+      "retrieve-php-interop-proof.py": "abc0e6f132c4ab9a811e36ace8ac4885953e369567efaa2f6a367dc5eee68118",
+      "build-php85-in-owned-guest.plan.sh": "a4ae6de032757b8199b0eeaf7b9c33a1f8d08c93dc9b26255ac8426c57f19b5f",
+      "index.json": "7594f2ba7a3bfef73dbf26d92b26d7247165a46040dc1950f015a9beb1242ccf",
+      "php85-bookworm-Dockerfile": "083632483e480d031b63cfa07a8b5f4753ccddfb559e47545812e87d454519de",
+      "guest-apt-plan-refine.py": "44c77d768b0c7cfeb94703915809687d7a440a89ac80d5263e5842419520b3bd",
+      "run-guest-nfl-interop.py": "ef76b9eaf00c262aceccb3575cda902b884ee1dd9e30aeeb1e843a1fefd3f048",
+      "receipt.json": "7784bf3f5d93091494d6bf27d7c8f142242d4597e62021f1d6e9fb7c1cf7c210",
+      "guest-final-evidence/php-build-deps-verified.json": "1a1f8ace28b9659b1349da7c8e870051819063e6e4870c28eaa8510395a78790",
+      "guest-final-evidence/php-build-8.5.13/php-version.log": "c00c2885dc0fc6d9e7dd28b464575b84fdbc8efdb9eb5e166c245c2e39914dc7",
+      "guest-final-evidence/php-build-8.5.13/php-modules.log": "6d1759f6c1009469eafaa3a1767ddbb1a0e434679ee6ae0eda0255f102640924",
+      "guest-final-evidence/php-build-8.5.13/configure.log": "2cd1b8a2e183f3e365e9683078bc32a1e8865c44a924fa90b0988005b55d40f5",
+      "guest-final-evidence/php-build-8.5.13/install.log": "17d71503b87c287d858e1166861c7ac049f2b7f7c9ab8c6a684b4591ddb548d8",
+      "guest-final-evidence/php-build-8.5.13/make.log": "12cf3ba5b303a09cc8207d2946fc44190499aaae723675971a34078d785c6cfc",
+      "guest-final-evidence/php-interop-proof/final-stability-qualified.json": "3b1d1b015cdcde38e1f28be65f7da25051d9ca282c1015c7cd2260a839cb900d",
+      "guest-final-evidence/php-interop-proof/target-platform-preflight.php": "1d6aa5e398f7d5ee7fc6805ed35c0cd6b75e577594a5ddf92c50974b2cee9a40",
+      "guest-final-evidence/php-interop-proof/php-ldd.log": "e06f672c5aed362c057da05c6759d4e253bbf17683aafd122d4094683cc37e06",
+      "guest-final-evidence/php-interop-proof/nfl-interop/discovery-receipt.json": "43752d1bf5543932bc48993887d93813bc0d95dcab281ee943d2cd0be373290f",
+      "guest-final-evidence/php-interop-proof/nfl-interop/junit-1.xml": "850427e314e058d1626a631f71f3c326cee5fc07acef58fa6951de5eda873020",
+      "guest-final-evidence/php-interop-proof/nfl-interop/pest-result-cache.json": "0708448f03042b3f56faeab34f28489a6d4e68c91facb780b62ce533cf82875f",
+      "guest-final-evidence/php-interop-proof/nfl-interop/result.json": "81336e5de96729dfe64138998f4293085cc70ef7a1643c2a3e8fd68761b1c997",
+      "guest-final-evidence/php-interop-proof/nfl-interop/discovery.log": "8b5f4c26d17ac72cf6d2e326bddee9b0b8a19f24202173fa29e3d0748a6cde75",
+      "guest-final-evidence/php-interop-proof/nfl-interop/execution-receipt.json": "6745fb8d5f4d5902ec1227a99bc79f72d8c566817f02d1f623f9ddcf690ce48c",
+      "guest-final-evidence/php-interop-proof/nfl-interop/events-1.jsonl": "5c9cef49cfd045c981542f8b85f11eff767dbff46650d7f09c19e65a8fe6e965",
+      "guest-final-evidence/php-interop-proof/nfl-interop/platform-receipt.json": "e010191b37b27c84fbd7b4c69ec6887237a5311727f01b3e8d08755b1d0d19de",
+      "guest-final-evidence/php-interop-proof/nfl-interop/planned-1.xml": "e08e2d92d09035b96350f5b9363e7dc8cf6a47467aea21f48a268ac1098fd734",
+      "guest-final-evidence/php-interop-proof/nfl-interop/execution.log": "7642913c705d65be254f85b6b47459d2d81b3302695a5fed9d08336abf952bf4",
+      "guest-final-evidence/php-interop-proof/nfl-interop/platform.log": "898f439f75f339799ec18078d6360b85f65f7953581099e4cba4af4a9229eaae",
+      "guest-final-evidence/php-interop-proof/nfl-interop/full.xml": "e08e2d92d09035b96350f5b9363e7dc8cf6a47467aea21f48a268ac1098fd734",
+      "guest-final-evidence/php-interop-capsule/capsule-manifest.json": "770dd34ea4e5a2cc698a499d5de3f2c306c2e169daf49ef079b18d021610d989",
+      "coordinator-evidence/start-phpinterop-vm-receipt.json": "9767a74c4f288ef3857a25b6688621580e3ff63e3581f9bc6e5bbf8fd3a2f1ee",
+      "coordinator-evidence/picksports-linux-php-capsule-state-20261127.json": "0748abb889cff8c5bc95841bf08f698249fff278ccc7bd9d787415b1af7a676b",
+      "coordinator-evidence/php-ci-bootstrap-transfer-receipt.json": "a3b2558f30bdc8d89b096bcb68eff6e950cf3b92adebdd2b29c392992948b978",
+      "coordinator-evidence/stop-phpinterop-vm-receipt.json": "2aa0f3be6738c49b34bafc7a8419600a209a5a0fa36b9cf1f174f3e0447f0042",
+      "coordinator-evidence/php-interop-window.json": "2043e863b76cae9005f89c9cf13594c8da3f047c349615b468b6e3871b8d8a86",
+      "coordinator-evidence/stop-phpinterop-vm.log": "9d9c597c1cd844cefe7ed1a39595767a4566ae3e5b2f45707b4b3301e6e88241",
+      "guest-install-evidence/php-build-deps-verified.json": "1a1f8ace28b9659b1349da7c8e870051819063e6e4870c28eaa8510395a78790",
+      "guest-install-evidence/php-interop-proof/apt-install.log": "aa4ab99f2e72c0e30e4e93034c292c47116cd0bbd1a37739092e3837ed0e9d8c",
+      "guest-install-evidence/php-interop-proof/apt-plan-refined.json": "342cc78ba0d6738f0e09ff52148a9c31d114b06aaa91fc8102016b673c5a9b44",
+      "guest-install-evidence/php-interop-proof/protected-runtime-before.json": "8afcc3ae81017c1b9b320cf8b555f4e0f5f3074556a4b65aaf38c71ba498de20",
+      "guest-install-evidence/php-interop-proof/apt-simulation-refined.log": "be2236c2d8be4ddf9357d151ceddeab99a84d72dd7b914a5a0ba6513e57e77aa",
+      "guest-install-evidence/php-interop-proof/numeric-canary-post-zlib.log": "80b90faf3ee27961d1612d4e2b3549b07bb193ff001e94d0782ce706b9b72ca4",
+      "guest-install-evidence/php-interop-proof/dpkg-before.tsv": "6185cdee5d4d338958fccbeae2a5ca51620388ea98c1c4c479f6f340017f1702",
+      "guest-install-evidence/php-interop-proof/pip-check-post-zlib.log": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "guest-install-evidence/php-interop-proof/dpkg-after.tsv": "e54e4c6eaa245d86e28e35f3ec9649dde6475dc77f78c31e8661c090fc32b5c7",
+      "guest-install-evidence/php-interop-proof/apt-exact-simulation.log": "dce68c799a0964f38dc90a5944806182085f620fed4c3047af6ee40a9582fd3f",
+      "guest-install-evidence/php-interop-proof/apt-download.log": "d0aa170aefc2f96ec6f6d0192956b49389034ef2303daa4242a0339b802a032a",
+      "guest-install-evidence/numeric-canary-post-zlib/result.json": "80b90faf3ee27961d1612d4e2b3549b07bb193ff001e94d0782ce706b9b72ca4",
+      "guest-install-evidence/numeric-canary-post-zlib/nfl-batch_input.json": "61634a12d18ca8be8cdf253983a4a48354b552c13e9b7e83d7254ccfec621e99",
+      "guest-install-evidence/numeric-canary-post-zlib/imports.log": "930f5b5836b3ebd7a7d2f1b118d061f888f35399399d7cd712409d24355c92b4",
+      "guest-install-evidence/numeric-canary-post-zlib/mlb-input.json": "ec24c658fefaa2bbf37ce6b155eded542a467e2e6db9886e805b4c40022ea2ee",
+      "guest-install-evidence/numeric-canary-post-zlib/mlb-help.log": "81ecdfca4e59d5e3a1fea42ca7ca91066d2e96b6bf6b812e15dd87030535cc3a",
+      "guest-install-evidence/numeric-canary-post-zlib/mlb-batch_input.json": "30b2b2fe928e9cc276422e2897b54e5ee8c7b71772c32572dd7de3e90b295a5a",
+      "guest-install-evidence/numeric-canary-post-zlib/nfl-input.json": "cca35a741ec1985a591b993207421199f7c5f21fad00e10ac90aa121fb3301a6",
+      "guest-install-evidence/numeric-canary-post-zlib/nfl-help.log": "cb04e834b25abe89cf0891efc29006836fc6acf113efb4e3d2f92b59a9c48473",
+      "guest-apt-plan-evidence/apt-update.log": "471b2d73171e48db2dd59b20d39bf4974122e4bc042db48248b0ae7696eb986f",
+      "guest-apt-plan-evidence/protected-runtime-before.json": "8afcc3ae81017c1b9b320cf8b555f4e0f5f3074556a4b65aaf38c71ba498de20",
+      "guest-apt-plan-evidence/dpkg-before.tsv": "6185cdee5d4d338958fccbeae2a5ca51620388ea98c1c4c479f6f340017f1702",
+      "guest-apt-plan-evidence/apt-plan.json": "544653023626ec991f9f68a500714840c9ea78936cb8eb73cea03b5760c9e7f4",
+      "guest-apt-plan-evidence/apt-simulation.log": "bf5389dcb9ffb2c1e8d75dba579911c0f7c6c1108e2c7e7cb55fcd02ba917a46"
+    },
+    "production_or_host_install_or_deploy": false
+  },
+  "owning_report_sha256": "e17b20ba7fdef3e23838f3ef67b0ce819df6f5a2c5627ed4300892a6ad371f96",
+  "source_manifest_sha256": "ce2a67eaf537c68eab266d7e05ebf05f4058b02484b0768c2ea8c68ad832019e",
+  "independent_peer": {
+    "schema": "independent-isolated-linux-php-nfl-proof-peer-v1",
+    "observed_at_utc": "2026-11-27T23:17:38.597189+00:00",
+    "status": "accepted scoped isolated target NFL interoperability evidence",
+    "report_sha256": "e17b20ba7fdef3e23838f3ef67b0ce819df6f5a2c5627ed4300892a6ad371f96",
+    "proof_manifest_sha256": "ce2a67eaf537c68eab266d7e05ebf05f4058b02484b0768c2ea8c68ad832019e",
+    "evidence_files_hash_verified": 101,
+    "capsule_archive_full_readback_payload": 18802,
+    "retained_fixture_files": 22,
+    "planned_passed_finished_ids_exact": [
+      "P\\Tests\\Feature\\NFL\\NflNumericBundleTest::__pest_evaluable_it_extracts_an_exact_numeric_inner_run_and_executes_the_real_NFL_Python_CLI",
+      "P\\Tests\\Feature\\NFL\\NflNumericBundleTest::__pest_evaluable_it_registers_a_numeric_archive_with_bounded_storage_and_runs_the_real_registered_inference_entry"
+    ],
+    "tests": 2,
+    "assertions": 27,
+    "source_review": "Full existing selected NFL numeric test and canonical tracer previously read by Root; full revised interop wrapper, final stability/cache qualification and runtime seal script read in this peer. Source-build recipe/preflight read before execution. Not a full101-file semantic review.",
+    "verification": "Independently parsed planned XML, canonical events, JUnit, generated cache and source/retained-fixture bindings; all101 sealed file hashes and full capsule archive readback match. Existing strict verifier receipt exit0 corroborated.",
+    "preserved_failures": [
+      "Preexec wrong XML tag stopped before tests; wrapper-only parser corrected.",
+      "Original final inventory refused generated Pest cache; precise361-byte posthoc cache qualification remains separate."
+    ],
+    "limits": [
+      "Isolated Ubuntu24.04/aarch64/glibc2.39 PHP8.5.13/CPython3.12.3 only; not production or hosted CI.",
+      "Registered MLB authority/rollout/whole current PHP suite remain open.",
+      "No fit, production activation, advisory audit, empirical predictive-quality, peak-memory or throughput certificate."
+    ],
+    "VM_stopped": "2026-11-27T23:14:47.441197+00:00"
+  },
+  "independent_peer_sha256": "977c05dd759dff2815259baedbc29d5682c97bef97f50648962f401d2e64f051",
+  "durable_proof": {
+    "created_at": "2026-11-27T23:18:18.691333+00:00",
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/linux-php85-nfl-no-fit-peer-sealed-qualification-20261127.tar.gz",
+    "sha256": "8686db2dc13d09aa735b311417dc988e6d07ba0a26819e021286a8df1dd681c4",
+    "bytes": 3420327,
+    "payload_files": 104,
+    "entries": 105,
+    "full_readback_verified": true,
+    "proof_unchanged_during_archive": true,
+    "directory_mode": "0700",
+    "file_mode": "0600",
+    "source_report_sha256": "e17b20ba7fdef3e23838f3ef67b0ce819df6f5a2c5627ed4300892a6ad371f96",
+    "source_manifest_sha256": "ce2a67eaf537c68eab266d7e05ebf05f4058b02484b0768c2ea8c68ad832019e",
+    "peer_sha256": "977c05dd759dff2815259baedbc29d5682c97bef97f50648962f401d2e64f051",
+    "prior_archive_preserved": {
+      "created_at": "2026-11-27T23:17:22.909650+00:00",
+      "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/linux-php85-nfl-no-fit-qualification-20261127.tar.gz",
+      "sha256": "f30c37fff64226022a3ae8f291a4e9e54899ac95528a789762e0a3fdb41e8b21",
+      "bytes": 3419396,
+      "payload_files": 103,
+      "entries": 104,
+      "full_readback_verified": true,
+      "proof_unchanged_during_archive": true,
+      "directory_mode": "0700",
+      "file_mode": "0600",
+      "scope": "Allowlisted101sealed evidence plus owningreport/proofmanifest; excludes SSHconfig/keys,VMdisks,realenv/privateGit/customerdata,package bodies and compiled binaries"
+    },
+    "scope": "Original101sealed evidence plus unchanged owningreport/manifest and independentRootpeer; raw preexec/cache withheld gates preserved. No SSHconfig/keys/LIMA_HOME contents/packages/binaries/privateGit/customerdata."
+  }
+}

@@ -7,6 +7,7 @@ use App\Models\ModelRun;
 use App\Services\ML\ModelArtifactRegistry;
 use App\Services\ML\ShadowArtifactSelector;
 use App\Services\Predictions\ModelRunRecorder;
+use App\Support\MLB\MlbGameStart;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -25,7 +26,13 @@ class MlbPeriodModelRunRegistrar
         string $datasetPath,
     ): ModelArtifact {
         $manifest = $this->json($manifestPath);
+        if (($manifest['execution_format'] ?? null) !== MlbPeriodModelInferenceService::EXECUTION_FORMAT) {
+            throw new RuntimeException('MLB period registration requires the current numeric execution format.');
+        }
         $evaluation = $this->json($evaluationPath);
+        if (($manifest['timing_policy'] ?? null) !== MlbGameStart::TIMING_POLICY || ($manifest['source_availability_verified'] ?? null) !== true) {
+            throw new RuntimeException('MLB period registration requires explicit observed-start and source-availability policy evidence.');
+        }
         $artifactId = (string) data_get($manifest, 'artifact_id');
         $pythonRunId = (string) data_get($manifest, 'model_run_id');
         if (! Str::isUuid($artifactId) || ! Str::isUuid($pythonRunId)) {

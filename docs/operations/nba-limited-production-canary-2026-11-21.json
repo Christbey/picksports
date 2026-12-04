@@ -1,0 +1,393 @@
+{
+  "schema_version": "nba_limited_production_canary_verification_v1",
+  "verified_at_utc": "2026-11-21T23:59:56.879953+00:00",
+  "deployment": {
+    "id": "depl-a348358c-d81e-4138-9113-f8d2ef1a1f0a",
+    "status": "deployment.succeeded",
+    "commitHash": "41d2ab41faff6ae7692ebbe9bb07a2a6235d4a4b",
+    "finishedAt": "2026-11-21T23:56:35.000000Z"
+  },
+  "activation": {
+    "scope": {
+      "NBA_INJURY_CANARY_TEAM_IDS": "2,26",
+      "NBA_INJURY_CANARY_EXPIRES_AT": "2026-11-22T01:55:04+00:00",
+      "NBA_INJURY_OBSERVATIONS_ENABLED": "true",
+      "NBA_RESEARCH_SOURCE_REFRESH_ENABLED": "true"
+    },
+    "previous_deployment": {
+      "id": "depl-a348347d-0fa7-425e-aecd-7f5d722e9cce",
+      "status": "deployment.succeeded",
+      "commitHash": "41d2ab41faff6ae7692ebbe9bb07a2a6235d4a4b"
+    },
+    "activated_settings_at_utc": "2026-11-21T23:55:04.816929+00:00",
+    "deployment": {
+      "deployment_id": "depl-a348358c-d81e-4138-9113-f8d2ef1a1f0a",
+      "status": "initiated",
+      "timestamp": 1795305314
+    },
+    "unrelated_variables_unchanged": 141
+  },
+  "canary": {
+    "command_id": "comm-a3483641-3982-466e-ae4b-d2314b23da24",
+    "result": {
+      "schema_version": "nba_limited_production_canary_v1",
+      "observed_at": "2026-11-21T17:57:16-06:00",
+      "game": {
+        "id": 1710,
+        "espn_event_id": "401910028",
+        "sport_event_id": 13368,
+        "starts_at": "2026-11-21T21:00:00-06:00"
+      },
+      "selected_team_ids": [
+        2,
+        26
+      ],
+      "expires_at": "2026-11-22T01:55:04+00:00",
+      "captures": [
+        {
+          "team_id": 2,
+          "abbreviation": "BOS",
+          "espn_team_id": "2",
+          "source_key": "espn-nba-injuries:2",
+          "receipt_id": 1,
+          "snapshot_id": 1,
+          "outcome": "complete",
+          "entry_count": 3,
+          "projected_rows": 3,
+          "observed_at": "2026-11-21T17:57:14-06:00",
+          "fetch_metadata": [
+            {
+              "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/teams/2/injuries?limit=100",
+              "required": true,
+              "cache_hit": false,
+              "checked_at": "2026-11-21T17:57:13-06:00",
+              "error_code": null,
+              "fetched_at": "2026-11-21T17:57:14-06:00",
+              "http_status": 200
+            },
+            {
+              "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/4351852/injuries/540370?lang=en&region=us",
+              "required": true,
+              "cache_hit": false,
+              "checked_at": "2026-11-21T17:57:14-06:00",
+              "error_code": null,
+              "fetched_at": "2026-11-21T17:57:14-06:00",
+              "http_status": 200
+            },
+            {
+              "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/3078576/injuries/540369?lang=en&region=us",
+              "required": true,
+              "cache_hit": false,
+              "checked_at": "2026-11-21T17:57:14-06:00",
+              "error_code": null,
+              "fetched_at": "2026-11-21T17:57:14-06:00",
+              "http_status": 200
+            },
+            {
+              "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/4065648/injuries/540368?lang=en&region=us",
+              "required": true,
+              "cache_hit": false,
+              "checked_at": "2026-11-21T17:57:14-06:00",
+              "error_code": null,
+              "fetched_at": "2026-11-21T17:57:14-06:00",
+              "http_status": 200
+            }
+          ]
+        },
+        {
+          "team_id": 26,
+          "abbreviation": "SAC",
+          "espn_team_id": "23",
+          "source_key": "espn-nba-injuries:23",
+          "receipt_id": 2,
+          "snapshot_id": 2,
+          "outcome": "complete",
+          "entry_count": 3,
+          "projected_rows": 3,
+          "observed_at": "2026-11-21T17:57:14-06:00",
+          "fetch_metadata": [
+            {
+              "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/teams/23/injuries?limit=100",
+              "required": true,
+              "cache_hit": false,
+              "checked_at": "2026-11-21T17:57:14-06:00",
+              "error_code": null,
+              "fetched_at": "2026-11-21T17:57:14-06:00",
+              "http_status": 200
+            },
+            {
+              "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/4431679/injuries/540372?lang=en&region=us",
+              "required": true,
+              "cache_hit": false,
+              "checked_at": "2026-11-21T17:57:14-06:00",
+              "error_code": null,
+              "fetched_at": "2026-11-21T17:57:14-06:00",
+              "http_status": 200
+            },
+            {
+              "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/4898371/injuries/539684?lang=en&region=us",
+              "required": true,
+              "cache_hit": false,
+              "checked_at": "2026-11-21T17:57:14-06:00",
+              "error_code": null,
+              "fetched_at": "2026-11-21T17:57:14-06:00",
+              "http_status": 200
+            },
+            {
+              "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/3907387/injuries/535308?lang=en&region=us",
+              "required": true,
+              "cache_hit": false,
+              "checked_at": "2026-11-21T17:57:14-06:00",
+              "error_code": null,
+              "fetched_at": "2026-11-21T17:57:15-06:00",
+              "http_status": 200
+            }
+          ]
+        }
+      ],
+      "repeat_captures": [
+        {
+          "team_id": 2,
+          "receipt_id": 3,
+          "snapshot_id": 1,
+          "observed_at": "2026-11-21T17:57:14-06:00",
+          "cache_hit": true
+        },
+        {
+          "team_id": 26,
+          "receipt_id": 4,
+          "snapshot_id": 2,
+          "observed_at": "2026-11-21T17:57:14-06:00",
+          "cache_hit": true
+        }
+      ],
+      "research": {
+        "report_id": 2605,
+        "status": "partial",
+        "applicability": "current",
+        "expires_at": "2026-11-21T19:57:14-06:00",
+        "source_coverage": {
+          "lineup": {
+            "away": false,
+            "home": false
+          },
+          "rotation": {
+            "away": false,
+            "home": false
+          },
+          "rest_travel": {
+            "away": false,
+            "home": false
+          },
+          "availability": {
+            "away": true,
+            "home": true
+          }
+        },
+        "sources": [
+          {
+            "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/teams/23/injuries?limit=100",
+            "title": "ESPN-reported NBA availability",
+            "provider": "espn",
+            "publisher": "ESPN",
+            "source_id": 4,
+            "observed_at": "2026-11-21T17:57:14-06:00",
+            "snapshot_id": 2,
+            "content_hash": "9aab1f69250e6064df47546ac6abb64736faf2b5277006d9ef9e4783e05ebabc",
+            "payload_hash": "9aab1f69250e6064df47546ac6abb64736faf2b5277006d9ef9e4783e05ebabc",
+            "published_at": null,
+            "source_label": "ESPN-reported NBA availability",
+            "source_scope": "team_collection",
+            "material_hash": "77ce3fb532b6dcb32e2afd7e23b24154e358d5aa64a4de231c8e1feb38352499",
+            "observation_id": 4,
+            "parser_version": "espn-nba-availability-v1"
+          },
+          {
+            "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/teams/2/injuries?limit=100",
+            "title": "ESPN-reported NBA availability",
+            "provider": "espn",
+            "publisher": "ESPN",
+            "source_id": 3,
+            "observed_at": "2026-11-21T17:57:14-06:00",
+            "snapshot_id": 1,
+            "content_hash": "52932bb92f6d06aaecd13c514c0ad3b63e9fe8beb9bba8021d3877bccef38e95",
+            "payload_hash": "52932bb92f6d06aaecd13c514c0ad3b63e9fe8beb9bba8021d3877bccef38e95",
+            "published_at": null,
+            "source_label": "ESPN-reported NBA availability",
+            "source_scope": "team_collection",
+            "material_hash": "b1aa6c2aed3e9f1353b73fdb1ad49dc894bb51aa42a733f4734ae7f9dde5c8ab",
+            "observation_id": 3,
+            "parser_version": "espn-nba-availability-v1"
+          }
+        ],
+        "fact_count": 6,
+        "reason_codes": [
+          "source_coverage_incomplete",
+          "two_sided_evidence_incomplete"
+        ]
+      },
+      "requests": 8,
+      "request_urls": [
+        "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/teams/2/injuries?limit=100",
+        "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/4351852/injuries/540370?lang=en&region=us",
+        "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/3078576/injuries/540369?lang=en&region=us",
+        "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/4065648/injuries/540368?lang=en&region=us",
+        "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/teams/23/injuries?limit=100",
+        "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/4431679/injuries/540372?lang=en&region=us",
+        "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/4898371/injuries/539684?lang=en&region=us",
+        "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/3907387/injuries/535308?lang=en&region=us"
+      ],
+      "checks": {
+        "unselected_game_refused": true,
+        "unselected_capture_rows": 0,
+        "forecasts_and_approvals_unchanged": true,
+        "new_ai_work": 0,
+        "queued_jobs": 0,
+        "new_automation_enabled": false,
+        "pdf_calls": 0,
+        "existing_provider_schedule_unchanged": true
+      }
+    }
+  },
+  "final_scope": {
+    "command_id": "comm-a348367d-21d6-44c6-ad7c-01d5206164d3",
+    "result": {
+      "capture": true,
+      "adapter": true,
+      "scope_ids": [
+        "2",
+        "26"
+      ],
+      "expires": "2026-11-22T01:55:04+00:00",
+      "allowed_team_ids": [
+        2,
+        26
+      ],
+      "scheduler": false,
+      "publisher": false,
+      "structured_sources": [
+        {
+          "id": 3,
+          "team_id": 2,
+          "source_key": "espn-nba-injuries:2",
+          "enabled": 1
+        },
+        {
+          "id": 4,
+          "team_id": 26,
+          "source_key": "espn-nba-injuries:23",
+          "enabled": 1
+        }
+      ],
+      "observation_teams": [
+        2,
+        26
+      ],
+      "state_teams": [
+        2,
+        26
+      ],
+      "migration_count": 354
+    }
+  },
+  "nfl_before": {
+    "command_id": "comm-a348350e-cf4b-41e4-b8f9-7ff76f658864",
+    "result": {
+      "observed_at": "2026-11-21T17:53:52-06:00",
+      "transaction": "read_only",
+      "games": [
+        {
+          "game_id": 1867,
+          "sport_event_id": 9675,
+          "status": "STATUS_SCHEDULED",
+          "prediction_source": "predictions",
+          "prediction_id": 73859,
+          "research_schema": "game_research_summary_v1",
+          "research_status": "partial",
+          "research_applicability": "outdated",
+          "research_revision_id": 18642,
+          "numeric_adjustment_policy": "existing_nfl_compatibility",
+          "active_injury_rows": 34
+        },
+        {
+          "game_id": 1857,
+          "sport_event_id": 9665,
+          "status": "STATUS_SCHEDULED",
+          "prediction_source": "predictions",
+          "prediction_id": 73609,
+          "research_schema": "game_research_summary_v1",
+          "research_status": "unavailable",
+          "research_applicability": "outdated",
+          "research_revision_id": 18624,
+          "numeric_adjustment_policy": "existing_nfl_compatibility",
+          "active_injury_rows": 27
+        }
+      ],
+      "write_queries": 0,
+      "provider_calls": 0,
+      "queued_jobs": 0
+    }
+  },
+  "nfl_after": {
+    "command_id": "comm-a3483646-d42e-4cb1-8385-a7c78bdbc770",
+    "result": {
+      "observed_at": "2026-11-21T17:57:16-06:00",
+      "transaction": "read_only",
+      "games": [
+        {
+          "game_id": 1867,
+          "sport_event_id": 9675,
+          "status": "STATUS_SCHEDULED",
+          "prediction_source": "predictions",
+          "prediction_id": 73859,
+          "research_schema": "game_research_summary_v1",
+          "research_status": "partial",
+          "research_applicability": "outdated",
+          "research_revision_id": 18642,
+          "numeric_adjustment_policy": "existing_nfl_compatibility",
+          "active_injury_rows": 34
+        },
+        {
+          "game_id": 1857,
+          "sport_event_id": 9665,
+          "status": "STATUS_SCHEDULED",
+          "prediction_source": "predictions",
+          "prediction_id": 73609,
+          "research_schema": "game_research_summary_v1",
+          "research_status": "unavailable",
+          "research_applicability": "outdated",
+          "research_revision_id": 18624,
+          "numeric_adjustment_policy": "existing_nfl_compatibility",
+          "active_injury_rows": 27
+        }
+      ],
+      "write_queries": 0,
+      "provider_calls": 0,
+      "queued_jobs": 0
+    }
+  },
+  "unrelated_variables_unchanged": 141,
+  "total_cloud_variables": 145,
+  "tests": {
+    "passed": 117,
+    "assertions": 587,
+    "asset_build": "pass",
+    "pint": "pass"
+  },
+  "checks": {
+    "nfl_sampled_reads_identical": true,
+    "new_migrations": 0,
+    "nonselected_teams_preserved": true,
+    "source_only_manual_assessment": true,
+    "paid_review_dispatched": false,
+    "new_automation_enabled": false,
+    "health_http_status": 200
+  },
+  "runtime_unrelated_setting_comparison": {
+    "command_id": "comm-a34836c3-2e00-430f-afd3-5441a2edfda1",
+    "result": {
+      "matched": 141,
+      "mismatched": []
+    }
+  }
+}

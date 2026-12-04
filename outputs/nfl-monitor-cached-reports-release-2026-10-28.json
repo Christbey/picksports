@@ -1,0 +1,385 @@
+{
+  "pull_request": "https://github.com/Christbey/picksports/pull/29",
+  "commit": "fef1e89025818adc0a3148a17bb1f0f96b2d0258",
+  "deployment": {
+    "id": "depl-a317a459-4f7b-4683-b29b-4ace27ac5bd6",
+    "status": "deployment.succeeded",
+    "commitHash": "fef1e89025818adc0a3148a17bb1f0f96b2d0258",
+    "finishedAt": "2026-10-28T20:30:53.000000Z",
+    "failureReason": null
+  },
+  "production_verification": {
+    "checked_at": "2026-10-28T15:32:18-05:00",
+    "read_ms": 129.562,
+    "status": {
+      "state": "ready",
+      "generated_at": "2026-10-28T15:31:20-05:00",
+      "scope": {
+        "artifact": null,
+        "filters": []
+      },
+      "message": "Showing the last successful background report. Refresh checks for a newer saved result."
+    },
+    "artifact_id": "c12502b8-c9da-48b5-9fb8-e1099a250c46",
+    "leaderboard_rows": 1692,
+    "signal_categories": 5,
+    "signal_generated_at": "2026-10-28T15:31:55-05:00",
+    "sql_queries": 0,
+    "sports_query_count": 0,
+    "heartbeat": {
+      "command": "nfl:refresh-model-monitor --limit=3",
+      "status": "success",
+      "ran_at": "2026-10-28T20:32:08.000000Z"
+    },
+    "source_hashes": {
+      "cache": "a59e910e15fa3826a7236d3e8375c58e8fa68947a5057c4ff10e2bdefb882973",
+      "report": "63c92d44ede88686715b51fcda49ab9ab34864fba6c0c015cfb4d929dd8bc093"
+    }
+  },
+  "prime": {
+    "exit_code": 0,
+    "output": "{\"built\":0,\"failures\":[],\"status\":\"already_running\"}\n",
+    "build_seconds": 0.05
+  },
+  "shared_cache": {
+    "cache_store": "redis",
+    "cache_driver": "redis"
+  },
+  "query_plan": {
+    "elapsed_seconds": 0.02166581153869629,
+    "plan": {
+      "query_block": {
+        "select_id": 1,
+        "cost_info": {
+          "query_cost": "310418.16"
+        },
+        "grouping_operation": {
+          "using_filesort": false,
+          "nested_loop": [
+            {
+              "table": {
+                "table_name": "nfl_signal_observations",
+                "access_type": "ref",
+                "possible_keys": [
+                  "PRIMARY",
+                  "nfl_signal_observations_snapshot_signal_unique",
+                  "nfl_signal_observations_report_lookup",
+                  "nfl_signal_observations_safety_lookup",
+                  "nfl_signal_game_sample_lookup"
+                ],
+                "key": "nfl_signal_observations_report_lookup",
+                "used_key_parts": [
+                  "signal_type"
+                ],
+                "key_length": "130",
+                "ref": [
+                  "const"
+                ],
+                "rows_examined_per_scan": 189333,
+                "rows_produced_per_join": 94666,
+                "filtered": "50.00",
+                "cost_info": {
+                  "read_cost": "9466.65",
+                  "eval_cost": "9466.65",
+                  "prefix_cost": "28399.95",
+                  "data_read_per_join": "426M"
+                },
+                "used_columns": [
+                  "id",
+                  "game_id",
+                  "signal_type",
+                  "signal_key",
+                  "pregame_safe",
+                  "observed_at"
+                ],
+                "attached_condition": "(`production`.`nfl_signal_observations`.`pregame_safe` = 1)"
+              }
+            },
+            {
+              "table": {
+                "table_name": "nfl_signal_grades",
+                "access_type": "ref",
+                "possible_keys": [
+                  "nfl_signal_grades_observation_evaluation_unique"
+                ],
+                "key": "nfl_signal_grades_observation_evaluation_unique",
+                "used_key_parts": [
+                  "nfl_signal_observation_id"
+                ],
+                "key_length": "8",
+                "ref": [
+                  "production.nfl_signal_observations.id"
+                ],
+                "rows_examined_per_scan": 2,
+                "rows_produced_per_join": 201441,
+                "filtered": "100.00",
+                "cost_info": {
+                  "read_cost": "50360.39",
+                  "eval_cost": "20144.16",
+                  "prefix_cost": "98904.50",
+                  "data_read_per_join": "172M"
+                },
+                "used_columns": [
+                  "id",
+                  "nfl_signal_observation_id",
+                  "bet_decision_id",
+                  "evaluation_source"
+                ]
+              }
+            },
+            {
+              "table": {
+                "table_name": "bet_decisions",
+                "access_type": "eq_ref",
+                "possible_keys": [
+                  "PRIMARY"
+                ],
+                "key": "PRIMARY",
+                "used_key_parts": [
+                  "id"
+                ],
+                "key_length": "8",
+                "ref": [
+                  "production.nfl_signal_grades.bet_decision_id"
+                ],
+                "rows_examined_per_scan": 1,
+                "rows_produced_per_join": 201441,
+                "filtered": "100.00",
+                "using_index": true,
+                "cost_info": {
+                  "read_cost": "50360.39",
+                  "eval_cost": "20144.16",
+                  "prefix_cost": "169409.06",
+                  "data_read_per_join": "605M"
+                },
+                "used_columns": [
+                  "id"
+                ]
+              }
+            },
+            {
+              "table": {
+                "table_name": "latest_graded",
+                "access_type": "ref",
+                "possible_keys": [
+                  "<auto_key0>"
+                ],
+                "key": "<auto_key0>",
+                "used_key_parts": [
+                  "game_id",
+                  "signal_type",
+                  "signal_key"
+                ],
+                "key_length": "780",
+                "ref": [
+                  "production.nfl_signal_observations.game_id",
+                  "production.nfl_signal_observations.signal_type",
+                  "production.nfl_signal_observations.signal_key"
+                ],
+                "rows_examined_per_scan": 2,
+                "rows_produced_per_join": 402883,
+                "filtered": "100.00",
+                "using_index": true,
+                "cost_info": {
+                  "read_cost": "100720.79",
+                  "eval_cost": "40288.31",
+                  "prefix_cost": "310418.16",
+                  "data_read_per_join": "307M"
+                },
+                "used_columns": [
+                  "game_id",
+                  "signal_type",
+                  "signal_key",
+                  "id",
+                  "observed_at"
+                ],
+                "attached_condition": "<if>(found_match(latest_graded), ((`production`.`nfl_signal_grades`.`evaluation_source` = 'settlement') or (`latest_graded`.`id` is null) or (`production`.`nfl_signal_observations`.`observed_at` > `latest_graded`.`observed_at`) or ((`latest_graded`.`observed_at` = `production`.`nfl_signal_observations`.`observed_at`) and (`production`.`nfl_signal_observations`.`id` >= `latest_graded`.`id`))), true)",
+                "materialized_from_subquery": {
+                  "using_temporary_table": true,
+                  "dependent": false,
+                  "cacheable": true,
+                  "query_block": {
+                    "select_id": 2,
+                    "cost_info": {
+                      "query_cost": "3.50"
+                    },
+                    "grouping_operation": {
+                      "using_temporary_table": true,
+                      "using_filesort": false,
+                      "table": {
+                        "table_name": "ranked",
+                        "access_type": "ref",
+                        "possible_keys": [
+                          "<auto_key0>"
+                        ],
+                        "key": "<auto_key0>",
+                        "used_key_parts": [
+                          "sample_rank"
+                        ],
+                        "key_length": "8",
+                        "ref": [
+                          "const"
+                        ],
+                        "rows_examined_per_scan": 10,
+                        "rows_produced_per_join": 10,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "2.50",
+                          "eval_cost": "1.00",
+                          "prefix_cost": "3.50",
+                          "data_read_per_join": "7K"
+                        },
+                        "used_columns": [
+                          "id",
+                          "game_id",
+                          "signal_type",
+                          "signal_key",
+                          "observed_at",
+                          "sample_rank"
+                        ],
+                        "materialized_from_subquery": {
+                          "using_temporary_table": true,
+                          "dependent": false,
+                          "cacheable": true,
+                          "query_block": {
+                            "select_id": 3,
+                            "cost_info": {
+                              "query_cost": "164708.50"
+                            },
+                            "windowing": {
+                              "windows": [
+                                {
+                                  "name": "<unnamed window>",
+                                  "using_filesort": true,
+                                  "filesort_key": [
+                                    "`game_id`",
+                                    "`signal_type`",
+                                    "`signal_key`",
+                                    "`observed_at` desc",
+                                    "`id` desc"
+                                  ],
+                                  "functions": [
+                                    "row_number"
+                                  ]
+                                }
+                              ],
+                              "cost_info": {
+                                "sort_cost": "53340.00"
+                              },
+                              "buffer_result": {
+                                "using_temporary_table": true,
+                                "duplicates_removal": {
+                                  "using_temporary_table": true,
+                                  "nested_loop": [
+                                    {
+                                      "table": {
+                                        "table_name": "candidate_grade",
+                                        "access_type": "ref",
+                                        "possible_keys": [
+                                          "nfl_signal_grades_observation_evaluation_unique",
+                                          "nfl_signal_grades_market_report_lookup"
+                                        ],
+                                        "key": "nfl_signal_grades_market_report_lookup",
+                                        "used_key_parts": [
+                                          "evaluation_source"
+                                        ],
+                                        "key_length": "98",
+                                        "ref": [
+                                          "const"
+                                        ],
+                                        "rows_examined_per_scan": 213360,
+                                        "rows_produced_per_join": 213360,
+                                        "filtered": "100.00",
+                                        "cost_info": {
+                                          "read_cost": "4687.50",
+                                          "eval_cost": "21336.00",
+                                          "prefix_cost": "26023.50",
+                                          "data_read_per_join": "182M"
+                                        },
+                                        "used_columns": [
+                                          "id",
+                                          "nfl_signal_observation_id",
+                                          "evaluation_source"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "table": {
+                                        "table_name": "candidates",
+                                        "access_type": "eq_ref",
+                                        "possible_keys": [
+                                          "PRIMARY",
+                                          "nfl_signal_observations_report_lookup",
+                                          "nfl_signal_observations_safety_lookup"
+                                        ],
+                                        "key": "PRIMARY",
+                                        "used_key_parts": [
+                                          "id"
+                                        ],
+                                        "key_length": "8",
+                                        "ref": [
+                                          "production.candidate_grade.nfl_signal_observation_id"
+                                        ],
+                                        "rows_examined_per_scan": 1,
+                                        "rows_produced_per_join": 53340,
+                                        "filtered": "25.00",
+                                        "cost_info": {
+                                          "read_cost": "53340.00",
+                                          "eval_cost": "5334.00",
+                                          "prefix_cost": "111368.50",
+                                          "data_read_per_join": "240M"
+                                        },
+                                        "used_columns": [
+                                          "id",
+                                          "game_id",
+                                          "signal_type",
+                                          "signal_key",
+                                          "pregame_safe",
+                                          "observed_at"
+                                        ],
+                                        "attached_condition": "((`production`.`candidates`.`pregame_safe` = 1) and (`production`.`candidates`.`signal_type` = 'reason_code'))"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "tests": {
+    "backend": 169,
+    "assertions": 1224,
+    "frontend": 6,
+    "quality": "passed",
+    "build": "passed",
+    "release_quality_ci": "success",
+    "full_php_ci": "in_progress",
+    "full_run_id": 40763664802
+  },
+  "health_http": 200,
+  "anonymous_admin_http": 302,
+  "changes": [
+    "HTTP reads saved reports only; cold cache never calculates analytics.",
+    "Minute scheduler checks pending scopes; rebuilds each report at most every fifteen minutes.",
+    "Failures retain last-good snapshots and back off retries.",
+    "Bounded scope registry, work limits and overlap locks.",
+    "Latest graded observations use an indexed materialized ranking; settlement/unsafe/ungraded semantics preserved."
+  ],
+  "scope_exclusions": [
+    "No CI configuration change.",
+    "No published prediction or calibration change.",
+    "Shared-sports feature commit 0cb7a4ce remains unshipped."
+  ],
+  "worktree": "/private/tmp/picksports-evidence-completion"
+}

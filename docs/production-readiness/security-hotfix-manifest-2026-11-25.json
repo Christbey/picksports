@@ -1,0 +1,80 @@
+{
+  "base_commit": "611581146f240c5e038d47a8faa76bd08b0c0c22",
+  "remote_main_observed": "88e12ff4fee3127fb4c9e649d6a54f6d840a7187",
+  "runtime_files": 6,
+  "test_files": 3,
+  "schema_dependency_environment_changes": false,
+  "patch_sha256": "4750807008cdf315008cf44af8501274ec768a591ffcf988661cdd1a72ebc8c7",
+  "paths": [
+    {
+      "path": "app/Http/Middleware/AuthenticateApiV2Client.php",
+      "base_exists": true,
+      "base_sha256": "18eab5b4dc3361ac85eb1e2dfda1fe67390dd2b0e788e12efee2d87846a6f70a",
+      "candidate_sha256": "00e0c9b71bf21726d706d80fbd7717a8b3fd3fce074a9318da40db89e5589ec1"
+    },
+    {
+      "path": "app/Services/WebPushService.php",
+      "base_exists": true,
+      "base_sha256": "f8ef9ab4940bae331dac0f29f2de2261cf836c6a1ac88022c54524432c0c5314",
+      "candidate_sha256": "db507cc0371bf3bbc1e886f963be8abd5ec60890d2f4ceebb41136fbfe3ae501"
+    },
+    {
+      "path": "app/Http/Requests/Settings/WebPushSubscriptionStoreRequest.php",
+      "base_exists": true,
+      "base_sha256": "46719a622bf8bfb47deaa5bd631c5d92540e4932286cb462c18de5f00e234d59",
+      "candidate_sha256": "f4bcb2aa6b49e0c265e45ec248134e277a1f0be6d4d40883ad2ebec94b784662"
+    },
+    {
+      "path": "app/Services/WebPush/PushEndpointPolicy.php",
+      "base_exists": false,
+      "base_sha256": null,
+      "candidate_sha256": "9e3f7d15ce4b688296625e1e0e831eae92b065816ef258b02c46da72a996c22f"
+    },
+    {
+      "path": "app/Services/WebPush/PushDnsResolver.php",
+      "base_exists": false,
+      "base_sha256": null,
+      "candidate_sha256": "962f5466f29963c9fea85595753274797b29a07dce03b15a6d2d31d8eb82ee6a"
+    },
+    {
+      "path": "app/Services/WebPush/PushHttpTransport.php",
+      "base_exists": false,
+      "base_sha256": null,
+      "candidate_sha256": "db62e1a0fe927441a1fa1b8d083ce84680fb767a818e6bbeb57a4109e5337fef"
+    },
+    {
+      "path": "tests/Feature/Api/V2/SanctumScopeAdmissionTest.php",
+      "base_exists": false,
+      "base_sha256": null,
+      "candidate_sha256": "e70b557b14d80b2614429a385304d986ca5f48d2f42d2f34b7f6d561153282e9"
+    },
+    {
+      "path": "tests/Feature/Settings/WebPushSecurityTest.php",
+      "base_exists": false,
+      "base_sha256": null,
+      "candidate_sha256": "9bd74069e931c48c322a26125cc7262f0da526dedbc35bdf604f207804bca98b"
+    },
+    {
+      "path": "tests/Feature/Settings/WebPushSubscriptionControllerTest.php",
+      "base_exists": true,
+      "base_sha256": "75759dd6900d19d61a67b02809c4393788ac45ea4c0236c7413cb5def3873913",
+      "candidate_sha256": "874156859688cd6e0a00f0672e43f509607a9c4521db9ed633d8f591e7920658"
+    }
+  ],
+  "deployment_status": "not_deployed; isolated candidate validated; controlled configured-branch reachability, exact commit pin and configured-vs-running settings checks remain required",
+  "candidate_validation": {
+    "base_commit": "611581146f240c5e038d47a8faa76bd08b0c0c22",
+    "test_exit": 0,
+    "tests_passed": 79,
+    "assertions": 371,
+    "schema_migration_count": 356,
+    "test_files": [
+      "tests/Feature/Api/V2/SanctumScopeAdmissionTest.php",
+      "tests/Feature/Settings/WebPushSecurityTest.php",
+      "tests/Feature/Settings/WebPushSubscriptionControllerTest.php",
+      "tests/Feature/Auth/NativeDeviceSessionApiTest.php",
+      "tests/Feature/Auth/NativeDeviceSessionTokenServiceTest.php",
+      "tests/Feature/Auth/NativeOAuthConfigurationTest.php"
+    ]
+  }
+}

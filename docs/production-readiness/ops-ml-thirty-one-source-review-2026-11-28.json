@@ -1,0 +1,21 @@
+{
+  "files": 31,
+  "lines": 6143,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "coverage_sha256": "23b3535f28380db75b40c573b738276a8e8bcc48f62c8a53482e5c5d63df60da",
+  "selection": "T0655 remaining46 minus Root8helpers and Root6 priorreads, with generated315KBJSON reserved for separate artifact disposition. No unique-first-read claim.",
+  "execution": "None: no Python module imports, training/fits, test bodies, PHP/native/provider/activation.",
+  "post_read_hashes": "All31 match exact T0655 selected hashes.",
+  "qualified_source_questions": [
+    "Period trainer reads CSV before dataset hash and has no before/after immutable-loader check; compare actual producer mutation contract before any defect claim.",
+    "Period target admission int(value) can admit fractional labels into membership check before fitting; quote evaluation accepts nonmissing price without finite/nonzero admission. Need genuine supported malformed-data controls before any repair/science-policy change.",
+    "CFB train() direct function writes deployment output; CLI alone refuses preexisting output. Source/direct-call contract needs trace before overwrite finding.",
+    "MLB deployment calibrators use pre-refit out-of-sample probabilities with later refit estimators, explicitly described as historical holdout not refit validation; no new calibration validity claim."
+  ],
+  "preserved_limits": [
+    "CFB promotion remains false/prospective gates; MLB period promoted_markets stays empty; source schemas/format markers/hashes do not authenticate provider observations or scientific approval.",
+    "Existing tests include actual model fits if executed; reading them is not execution or fresh passing proof.",
+    "NFL README Python3.11 setup and deployment claims are source text, not current production runtime verification; scoped Linux3.12 proof remains separate.",
+    "Generated config JSON is not counted as manual whole-source review."
+  ]
+}

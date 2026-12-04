@@ -1,0 +1,2763 @@
+{
+  "application_commit": "0083108560356392b42164cdf1afe4f29e109d3d",
+  "test_fixture_commit": "88e12ff4fee3127fb4c9e649d6a54f6d840a7187",
+  "deployment": "depl-a3503c8f-1d84-42c2-ae5a-19d12c93e2c8",
+  "activation": {
+    "activation": {
+      "retired_release_id": 40,
+      "release_id": 42,
+      "version": "1.7.0",
+      "configuration": {
+        "pace_floor": 64,
+        "base_adjustment": 0,
+        "high_total_slope": 0,
+        "pace_floor_blend": 0.7,
+        "high_total_threshold": 136,
+        "max_recent_pace_drop": 8,
+        "factor_adjustment_cap": 6,
+        "round_of_32_base_adjustment": 2,
+        "round_of_32_seed_gap_points": 0.55,
+        "round_of_64_base_adjustment": 3.5,
+        "round_of_64_seed_gap_points": 0.8,
+        "round_of_64_seed_gap_threshold": 6,
+        "tournament_max_recent_pace_drop": 4
+      },
+      "factor_enabled": false
+    },
+    "as_of": "2026-11-25T17:43:00-06:00"
+  },
+  "generation": {
+    "done": [
+      {
+        "game": 7680,
+        "prediction": 87464,
+        "revision": 11
+      },
+      {
+        "game": 7681,
+        "prediction": 87465,
+        "revision": 11
+      },
+      {
+        "game": 7683,
+        "prediction": 87466,
+        "revision": 11
+      },
+      {
+        "game": 7685,
+        "prediction": 87467,
+        "revision": 11
+      },
+      {
+        "game": 7686,
+        "prediction": 87468,
+        "revision": 11
+      },
+      {
+        "game": 7689,
+        "prediction": 87469,
+        "revision": 11
+      },
+      {
+        "game": 7730,
+        "prediction": 87470,
+        "revision": 10
+      },
+      {
+        "game": 7731,
+        "prediction": 87471,
+        "revision": 10
+      },
+      {
+        "game": 7732,
+        "prediction": 87472,
+        "revision": 10
+      },
+      {
+        "game": 7733,
+        "prediction": 87473,
+        "revision": 10
+      },
+      {
+        "game": 7734,
+        "prediction": 87474,
+        "revision": 10
+      },
+      {
+        "game": 7735,
+        "prediction": 87475,
+        "revision": 10
+      },
+      {
+        "game": 7736,
+        "prediction": 87476,
+        "revision": 10
+      },
+      {
+        "game": 7737,
+        "prediction": 87477,
+        "revision": 10
+      },
+      {
+        "game": 7738,
+        "prediction": 87478,
+        "revision": 3
+      },
+      {
+        "game": 7739,
+        "prediction": 87479,
+        "revision": 10
+      },
+      {
+        "game": 7740,
+        "prediction": 87480,
+        "revision": 10
+      },
+      {
+        "game": 7741,
+        "prediction": 87481,
+        "revision": 10
+      },
+      {
+        "game": 7742,
+        "prediction": 87482,
+        "revision": 2
+      },
+      {
+        "game": 7743,
+        "prediction": 87483,
+        "revision": 3
+      },
+      {
+        "game": 7744,
+        "prediction": 87484,
+        "revision": 10
+      },
+      {
+        "game": 7745,
+        "prediction": 87485,
+        "revision": 2
+      },
+      {
+        "game": 7746,
+        "prediction": 87486,
+        "revision": 3
+      },
+      {
+        "game": 7747,
+        "prediction": 87487,
+        "revision": 10
+      },
+      {
+        "game": 7748,
+        "prediction": 87488,
+        "revision": 9
+      },
+      {
+        "game": 7749,
+        "prediction": 87489,
+        "revision": 9
+      },
+      {
+        "game": 7750,
+        "prediction": 87490,
+        "revision": 9
+      },
+      {
+        "game": 7751,
+        "prediction": 87491,
+        "revision": 3
+      },
+      {
+        "game": 7752,
+        "prediction": 87492,
+        "revision": 9
+      },
+      {
+        "game": 7753,
+        "prediction": 87493,
+        "revision": 9
+      },
+      {
+        "game": 7754,
+        "prediction": 87494,
+        "revision": 3
+      },
+      {
+        "game": 7755,
+        "prediction": 87495,
+        "revision": 3
+      },
+      {
+        "game": 7756,
+        "prediction": 87496,
+        "revision": 9
+      },
+      {
+        "game": 7757,
+        "prediction": 87497,
+        "revision": 9
+      },
+      {
+        "game": 7758,
+        "prediction": 87498,
+        "revision": 9
+      },
+      {
+        "game": 7759,
+        "prediction": 87499,
+        "revision": 3
+      },
+      {
+        "game": 7760,
+        "prediction": 87500,
+        "revision": 9
+      },
+      {
+        "game": 7761,
+        "prediction": 87501,
+        "revision": 9
+      },
+      {
+        "game": 7762,
+        "prediction": 87502,
+        "revision": 9
+      },
+      {
+        "game": 7763,
+        "prediction": 87503,
+        "revision": 3
+      },
+      {
+        "game": 7764,
+        "prediction": 87504,
+        "revision": 3
+      },
+      {
+        "game": 7765,
+        "prediction": 87505,
+        "revision": 9
+      },
+      {
+        "game": 7766,
+        "prediction": 87506,
+        "revision": 3
+      },
+      {
+        "game": 7767,
+        "prediction": 87507,
+        "revision": 3
+      },
+      {
+        "game": 7768,
+        "prediction": 87508,
+        "revision": 9
+      },
+      {
+        "game": 7769,
+        "prediction": 87509,
+        "revision": 9
+      },
+      {
+        "game": 7770,
+        "prediction": 87510,
+        "revision": 9
+      },
+      {
+        "game": 7771,
+        "prediction": 87511,
+        "revision": 9
+      },
+      {
+        "game": 7772,
+        "prediction": 87512,
+        "revision": 9
+      },
+      {
+        "game": 7775,
+        "prediction": 87513,
+        "revision": 9
+      },
+      {
+        "game": 7776,
+        "prediction": 87514,
+        "revision": 8
+      },
+      {
+        "game": 7777,
+        "prediction": 87515,
+        "revision": 8
+      },
+      {
+        "game": 7778,
+        "prediction": 87516,
+        "revision": 8
+      },
+      {
+        "game": 7779,
+        "prediction": 87517,
+        "revision": 8
+      },
+      {
+        "game": 7780,
+        "prediction": 87518,
+        "revision": 8
+      },
+      {
+        "game": 7783,
+        "prediction": 87519,
+        "revision": 8
+      },
+      {
+        "game": 7784,
+        "prediction": 87520,
+        "revision": 8
+      },
+      {
+        "game": 7785,
+        "prediction": 87521,
+        "revision": 8
+      },
+      {
+        "game": 7786,
+        "prediction": 87522,
+        "revision": 8
+      },
+      {
+        "game": 7787,
+        "prediction": 87523,
+        "revision": 8
+      },
+      {
+        "game": 7789,
+        "prediction": 87524,
+        "revision": 8
+      },
+      {
+        "game": 7791,
+        "prediction": 87525,
+        "revision": 8
+      },
+      {
+        "game": 7792,
+        "prediction": 87526,
+        "revision": 8
+      },
+      {
+        "game": 7793,
+        "prediction": 87527,
+        "revision": 8
+      },
+      {
+        "game": 7795,
+        "prediction": 87528,
+        "revision": 8
+      },
+      {
+        "game": 7796,
+        "prediction": 87529,
+        "revision": 8
+      },
+      {
+        "game": 7797,
+        "prediction": 87530,
+        "revision": 8
+      },
+      {
+        "game": 7798,
+        "prediction": 87531,
+        "revision": 8
+      },
+      {
+        "game": 7800,
+        "prediction": 87532,
+        "revision": 8
+      },
+      {
+        "game": 7802,
+        "prediction": 87533,
+        "revision": 8
+      },
+      {
+        "game": 7803,
+        "prediction": 87534,
+        "revision": 8
+      },
+      {
+        "game": 7804,
+        "prediction": 87535,
+        "revision": 8
+      },
+      {
+        "game": 12426,
+        "prediction": 87536,
+        "revision": 8
+      },
+      {
+        "game": 7773,
+        "prediction": 87537,
+        "revision": 9
+      },
+      {
+        "game": 7774,
+        "prediction": 87538,
+        "revision": 9
+      },
+      {
+        "game": 7805,
+        "prediction": 87539,
+        "revision": 8
+      },
+      {
+        "game": 7806,
+        "prediction": 87540,
+        "revision": 8
+      },
+      {
+        "game": 7807,
+        "prediction": 87541,
+        "revision": 8
+      },
+      {
+        "game": 7808,
+        "prediction": 87542,
+        "revision": 8
+      },
+      {
+        "game": 7810,
+        "prediction": 87543,
+        "revision": 8
+      },
+      {
+        "game": 7811,
+        "prediction": 87544,
+        "revision": 8
+      },
+      {
+        "game": 7812,
+        "prediction": 87545,
+        "revision": 8
+      },
+      {
+        "game": 7813,
+        "prediction": 87546,
+        "revision": 8
+      },
+      {
+        "game": 7814,
+        "prediction": 87547,
+        "revision": 8
+      },
+      {
+        "game": 7816,
+        "prediction": 87548,
+        "revision": 8
+      },
+      {
+        "game": 7818,
+        "prediction": 87549,
+        "revision": 8
+      },
+      {
+        "game": 7819,
+        "prediction": 87550,
+        "revision": 8
+      },
+      {
+        "game": 7822,
+        "prediction": 87551,
+        "revision": 8
+      },
+      {
+        "game": 7824,
+        "prediction": 87552,
+        "revision": 8
+      },
+      {
+        "game": 7825,
+        "prediction": 87553,
+        "revision": 8
+      },
+      {
+        "game": 7826,
+        "prediction": 87554,
+        "revision": 8
+      },
+      {
+        "game": 7828,
+        "prediction": 87555,
+        "revision": 8
+      },
+      {
+        "game": 7829,
+        "prediction": 87556,
+        "revision": 8
+      },
+      {
+        "game": 7830,
+        "prediction": 87557,
+        "revision": 8
+      },
+      {
+        "game": 7831,
+        "prediction": 87558,
+        "revision": 8
+      },
+      {
+        "game": 7834,
+        "prediction": 87559,
+        "revision": 8
+      },
+      {
+        "game": 7835,
+        "prediction": 87560,
+        "revision": 8
+      },
+      {
+        "game": 7838,
+        "prediction": 87561,
+        "revision": 7
+      },
+      {
+        "game": 7839,
+        "prediction": 87562,
+        "revision": 7
+      },
+      {
+        "game": 7840,
+        "prediction": 87563,
+        "revision": 7
+      },
+      {
+        "game": 7841,
+        "prediction": 87564,
+        "revision": 7
+      },
+      {
+        "game": 7842,
+        "prediction": 87565,
+        "revision": 7
+      },
+      {
+        "game": 7843,
+        "prediction": 87566,
+        "revision": 7
+      },
+      {
+        "game": 7844,
+        "prediction": 87567,
+        "revision": 7
+      },
+      {
+        "game": 7845,
+        "prediction": 87568,
+        "revision": 7
+      },
+      {
+        "game": 7847,
+        "prediction": 87569,
+        "revision": 7
+      },
+      {
+        "game": 7848,
+        "prediction": 87570,
+        "revision": 7
+      },
+      {
+        "game": 7849,
+        "prediction": 87571,
+        "revision": 7
+      },
+      {
+        "game": 7850,
+        "prediction": 87572,
+        "revision": 7
+      },
+      {
+        "game": 7851,
+        "prediction": 87573,
+        "revision": 7
+      },
+      {
+        "game": 7852,
+        "prediction": 87574,
+        "revision": 7
+      },
+      {
+        "game": 7853,
+        "prediction": 87575,
+        "revision": 7
+      },
+      {
+        "game": 7854,
+        "prediction": 87576,
+        "revision": 7
+      },
+      {
+        "game": 7855,
+        "prediction": 87577,
+        "revision": 7
+      },
+      {
+        "game": 7856,
+        "prediction": 87578,
+        "revision": 7
+      },
+      {
+        "game": 7857,
+        "prediction": 87579,
+        "revision": 7
+      },
+      {
+        "game": 7858,
+        "prediction": 87580,
+        "revision": 7
+      },
+      {
+        "game": 7859,
+        "prediction": 87581,
+        "revision": 7
+      },
+      {
+        "game": 7860,
+        "prediction": 87582,
+        "revision": 7
+      },
+      {
+        "game": 7861,
+        "prediction": 87583,
+        "revision": 7
+      },
+      {
+        "game": 7862,
+        "prediction": 87584,
+        "revision": 7
+      },
+      {
+        "game": 7863,
+        "prediction": 87585,
+        "revision": 7
+      },
+      {
+        "game": 7864,
+        "prediction": 87586,
+        "revision": 7
+      },
+      {
+        "game": 7865,
+        "prediction": 87587,
+        "revision": 7
+      },
+      {
+        "game": 7866,
+        "prediction": 87588,
+        "revision": 7
+      },
+      {
+        "game": 7867,
+        "prediction": 87589,
+        "revision": 7
+      },
+      {
+        "game": 7868,
+        "prediction": 87590,
+        "revision": 7
+      },
+      {
+        "game": 7869,
+        "prediction": 87591,
+        "revision": 7
+      },
+      {
+        "game": 7870,
+        "prediction": 87592,
+        "revision": 7
+      },
+      {
+        "game": 7871,
+        "prediction": 87593,
+        "revision": 7
+      },
+      {
+        "game": 7872,
+        "prediction": 87594,
+        "revision": 7
+      },
+      {
+        "game": 7873,
+        "prediction": 87595,
+        "revision": 7
+      },
+      {
+        "game": 7874,
+        "prediction": 87596,
+        "revision": 7
+      },
+      {
+        "game": 7875,
+        "prediction": 87597,
+        "revision": 7
+      },
+      {
+        "game": 7876,
+        "prediction": 87598,
+        "revision": 7
+      },
+      {
+        "game": 7877,
+        "prediction": 87599,
+        "revision": 7
+      },
+      {
+        "game": 7878,
+        "prediction": 87600,
+        "revision": 7
+      },
+      {
+        "game": 7879,
+        "prediction": 87601,
+        "revision": 7
+      },
+      {
+        "game": 7880,
+        "prediction": 87602,
+        "revision": 7
+      },
+      {
+        "game": 7881,
+        "prediction": 87603,
+        "revision": 7
+      },
+      {
+        "game": 7882,
+        "prediction": 87604,
+        "revision": 7
+      },
+      {
+        "game": 7883,
+        "prediction": 87605,
+        "revision": 7
+      },
+      {
+        "game": 7884,
+        "prediction": 87606,
+        "revision": 7
+      },
+      {
+        "game": 7885,
+        "prediction": 87607,
+        "revision": 7
+      },
+      {
+        "game": 7886,
+        "prediction": 87608,
+        "revision": 7
+      },
+      {
+        "game": 7887,
+        "prediction": 87609,
+        "revision": 7
+      },
+      {
+        "game": 7888,
+        "prediction": 87610,
+        "revision": 7
+      },
+      {
+        "game": 7889,
+        "prediction": 87611,
+        "revision": 7
+      },
+      {
+        "game": 7890,
+        "prediction": 87612,
+        "revision": 7
+      },
+      {
+        "game": 7891,
+        "prediction": 87613,
+        "revision": 7
+      },
+      {
+        "game": 7823,
+        "prediction": 87614,
+        "revision": 7
+      },
+      {
+        "game": 7827,
+        "prediction": 87615,
+        "revision": 8
+      },
+      {
+        "game": 7832,
+        "prediction": 87616,
+        "revision": 8
+      },
+      {
+        "game": 7833,
+        "prediction": 87617,
+        "revision": 8
+      },
+      {
+        "game": 7836,
+        "prediction": 87618,
+        "revision": 8
+      },
+      {
+        "game": 7837,
+        "prediction": 87619,
+        "revision": 8
+      },
+      {
+        "game": 7846,
+        "prediction": 87620,
+        "revision": 7
+      },
+      {
+        "game": 7892,
+        "prediction": 87621,
+        "revision": 7
+      },
+      {
+        "game": 7893,
+        "prediction": 87622,
+        "revision": 7
+      },
+      {
+        "game": 7894,
+        "prediction": 87623,
+        "revision": 7
+      },
+      {
+        "game": 7895,
+        "prediction": 87624,
+        "revision": 7
+      },
+      {
+        "game": 7896,
+        "prediction": 87625,
+        "revision": 7
+      },
+      {
+        "game": 7897,
+        "prediction": 87626,
+        "revision": 7
+      },
+      {
+        "game": 7899,
+        "prediction": 87627,
+        "revision": 7
+      },
+      {
+        "game": 7900,
+        "prediction": 87628,
+        "revision": 7
+      },
+      {
+        "game": 7901,
+        "prediction": 87629,
+        "revision": 7
+      },
+      {
+        "game": 7902,
+        "prediction": 87630,
+        "revision": 7
+      },
+      {
+        "game": 7903,
+        "prediction": 87631,
+        "revision": 7
+      },
+      {
+        "game": 7904,
+        "prediction": 87632,
+        "revision": 7
+      },
+      {
+        "game": 7905,
+        "prediction": 87633,
+        "revision": 7
+      },
+      {
+        "game": 7906,
+        "prediction": 87634,
+        "revision": 7
+      },
+      {
+        "game": 7907,
+        "prediction": 87635,
+        "revision": 7
+      },
+      {
+        "game": 7908,
+        "prediction": 87636,
+        "revision": 7
+      },
+      {
+        "game": 7909,
+        "prediction": 87637,
+        "revision": 7
+      },
+      {
+        "game": 7910,
+        "prediction": 87638,
+        "revision": 7
+      },
+      {
+        "game": 7911,
+        "prediction": 87639,
+        "revision": 7
+      },
+      {
+        "game": 7912,
+        "prediction": 87640,
+        "revision": 6
+      },
+      {
+        "game": 7913,
+        "prediction": 87641,
+        "revision": 6
+      },
+      {
+        "game": 7914,
+        "prediction": 87642,
+        "revision": 6
+      },
+      {
+        "game": 7915,
+        "prediction": 87643,
+        "revision": 6
+      },
+      {
+        "game": 7916,
+        "prediction": 87644,
+        "revision": 6
+      },
+      {
+        "game": 7917,
+        "prediction": 87645,
+        "revision": 6
+      },
+      {
+        "game": 7918,
+        "prediction": 87646,
+        "revision": 6
+      },
+      {
+        "game": 7919,
+        "prediction": 87647,
+        "revision": 6
+      },
+      {
+        "game": 7920,
+        "prediction": 87648,
+        "revision": 6
+      },
+      {
+        "game": 7921,
+        "prediction": 87649,
+        "revision": 6
+      },
+      {
+        "game": 7922,
+        "prediction": 87650,
+        "revision": 6
+      },
+      {
+        "game": 7923,
+        "prediction": 87651,
+        "revision": 6
+      },
+      {
+        "game": 7924,
+        "prediction": 87652,
+        "revision": 6
+      },
+      {
+        "game": 7925,
+        "prediction": 87653,
+        "revision": 6
+      },
+      {
+        "game": 7926,
+        "prediction": 87654,
+        "revision": 6
+      },
+      {
+        "game": 7927,
+        "prediction": 87655,
+        "revision": 6
+      },
+      {
+        "game": 7928,
+        "prediction": 87656,
+        "revision": 6
+      },
+      {
+        "game": 7929,
+        "prediction": 87657,
+        "revision": 6
+      },
+      {
+        "game": 7930,
+        "prediction": 87658,
+        "revision": 6
+      },
+      {
+        "game": 7931,
+        "prediction": 87659,
+        "revision": 6
+      },
+      {
+        "game": 7932,
+        "prediction": 87660,
+        "revision": 6
+      },
+      {
+        "game": 7933,
+        "prediction": 87661,
+        "revision": 6
+      },
+      {
+        "game": 7934,
+        "prediction": 87662,
+        "revision": 6
+      },
+      {
+        "game": 7935,
+        "prediction": 87663,
+        "revision": 6
+      },
+      {
+        "game": 7936,
+        "prediction": 87664,
+        "revision": 6
+      },
+      {
+        "game": 7937,
+        "prediction": 87665,
+        "revision": 6
+      },
+      {
+        "game": 7938,
+        "prediction": 87666,
+        "revision": 6
+      },
+      {
+        "game": 7939,
+        "prediction": 87667,
+        "revision": 6
+      },
+      {
+        "game": 7940,
+        "prediction": 87668,
+        "revision": 6
+      },
+      {
+        "game": 7941,
+        "prediction": 87669,
+        "revision": 6
+      },
+      {
+        "game": 7942,
+        "prediction": 87670,
+        "revision": 6
+      },
+      {
+        "game": 7943,
+        "prediction": 87671,
+        "revision": 6
+      },
+      {
+        "game": 7944,
+        "prediction": 87672,
+        "revision": 6
+      },
+      {
+        "game": 7945,
+        "prediction": 87673,
+        "revision": 6
+      },
+      {
+        "game": 7946,
+        "prediction": 87674,
+        "revision": 6
+      },
+      {
+        "game": 7947,
+        "prediction": 87675,
+        "revision": 6
+      },
+      {
+        "game": 7953,
+        "prediction": 87676,
+        "revision": 5
+      },
+      {
+        "game": 7954,
+        "prediction": 87677,
+        "revision": 5
+      },
+      {
+        "game": 7948,
+        "prediction": 87678,
+        "revision": 6
+      },
+      {
+        "game": 7949,
+        "prediction": 87679,
+        "revision": 6
+      },
+      {
+        "game": 7950,
+        "prediction": 87680,
+        "revision": 6
+      },
+      {
+        "game": 7951,
+        "prediction": 87681,
+        "revision": 6
+      },
+      {
+        "game": 7952,
+        "prediction": 87682,
+        "revision": 6
+      },
+      {
+        "game": 7955,
+        "prediction": 87683,
+        "revision": 5
+      },
+      {
+        "game": 7956,
+        "prediction": 87684,
+        "revision": 5
+      },
+      {
+        "game": 7957,
+        "prediction": 87685,
+        "revision": 5
+      },
+      {
+        "game": 7958,
+        "prediction": 87686,
+        "revision": 5
+      },
+      {
+        "game": 7959,
+        "prediction": 87687,
+        "revision": 5
+      },
+      {
+        "game": 7960,
+        "prediction": 87688,
+        "revision": 5
+      },
+      {
+        "game": 7961,
+        "prediction": 87689,
+        "revision": 5
+      },
+      {
+        "game": 7962,
+        "prediction": 87690,
+        "revision": 5
+      },
+      {
+        "game": 7971,
+        "prediction": 87691,
+        "revision": 5
+      },
+      {
+        "game": 7972,
+        "prediction": 87692,
+        "revision": 5
+      },
+      {
+        "game": 7977,
+        "prediction": 87693,
+        "revision": 4
+      },
+      {
+        "game": 7978,
+        "prediction": 87694,
+        "revision": 4
+      },
+      {
+        "game": 7979,
+        "prediction": 87695,
+        "revision": 4
+      },
+      {
+        "game": 7980,
+        "prediction": 87696,
+        "revision": 4
+      },
+      {
+        "game": 7981,
+        "prediction": 87697,
+        "revision": 4
+      },
+      {
+        "game": 7982,
+        "prediction": 87698,
+        "revision": 4
+      },
+      {
+        "game": 7983,
+        "prediction": 87699,
+        "revision": 4
+      },
+      {
+        "game": 7990,
+        "prediction": 87700,
+        "revision": 4
+      },
+      {
+        "game": 8004,
+        "prediction": 87701,
+        "revision": 4
+      },
+      {
+        "game": 7963,
+        "prediction": 87702,
+        "revision": 5
+      },
+      {
+        "game": 7964,
+        "prediction": 87703,
+        "revision": 5
+      },
+      {
+        "game": 7965,
+        "prediction": 87704,
+        "revision": 5
+      },
+      {
+        "game": 7966,
+        "prediction": 87705,
+        "revision": 5
+      },
+      {
+        "game": 7967,
+        "prediction": 87706,
+        "revision": 5
+      },
+      {
+        "game": 7968,
+        "prediction": 87707,
+        "revision": 5
+      },
+      {
+        "game": 7969,
+        "prediction": 87708,
+        "revision": 5
+      },
+      {
+        "game": 7970,
+        "prediction": 87709,
+        "revision": 5
+      },
+      {
+        "game": 7973,
+        "prediction": 87710,
+        "revision": 5
+      },
+      {
+        "game": 7974,
+        "prediction": 87711,
+        "revision": 5
+      },
+      {
+        "game": 7975,
+        "prediction": 87712,
+        "revision": 5
+      },
+      {
+        "game": 7976,
+        "prediction": 87713,
+        "revision": 5
+      },
+      {
+        "game": 7984,
+        "prediction": 87714,
+        "revision": 4
+      },
+      {
+        "game": 7985,
+        "prediction": 87715,
+        "revision": 4
+      },
+      {
+        "game": 7986,
+        "prediction": 87716,
+        "revision": 4
+      },
+      {
+        "game": 7987,
+        "prediction": 87717,
+        "revision": 4
+      },
+      {
+        "game": 7988,
+        "prediction": 87718,
+        "revision": 4
+      },
+      {
+        "game": 7989,
+        "prediction": 87719,
+        "revision": 4
+      },
+      {
+        "game": 7991,
+        "prediction": 87720,
+        "revision": 4
+      },
+      {
+        "game": 7992,
+        "prediction": 87721,
+        "revision": 4
+      },
+      {
+        "game": 7993,
+        "prediction": 87722,
+        "revision": 4
+      },
+      {
+        "game": 7994,
+        "prediction": 87723,
+        "revision": 4
+      },
+      {
+        "game": 7995,
+        "prediction": 87724,
+        "revision": 4
+      },
+      {
+        "game": 7996,
+        "prediction": 87725,
+        "revision": 4
+      },
+      {
+        "game": 7997,
+        "prediction": 87726,
+        "revision": 4
+      },
+      {
+        "game": 7998,
+        "prediction": 87727,
+        "revision": 4
+      },
+      {
+        "game": 7999,
+        "prediction": 87728,
+        "revision": 4
+      },
+      {
+        "game": 8000,
+        "prediction": 87729,
+        "revision": 4
+      },
+      {
+        "game": 8001,
+        "prediction": 87730,
+        "revision": 4
+      },
+      {
+        "game": 8002,
+        "prediction": 87731,
+        "revision": 4
+      },
+      {
+        "game": 8003,
+        "prediction": 87732,
+        "revision": 4
+      },
+      {
+        "game": 8005,
+        "prediction": 87733,
+        "revision": 4
+      },
+      {
+        "game": 8006,
+        "prediction": 87734,
+        "revision": 4
+      },
+      {
+        "game": 8007,
+        "prediction": 87735,
+        "revision": 4
+      },
+      {
+        "game": 8008,
+        "prediction": 87736,
+        "revision": 4
+      },
+      {
+        "game": 8009,
+        "prediction": 87737,
+        "revision": 4
+      },
+      {
+        "game": 8010,
+        "prediction": 87738,
+        "revision": 4
+      },
+      {
+        "game": 8011,
+        "prediction": 87739,
+        "revision": 4
+      },
+      {
+        "game": 8012,
+        "prediction": 87740,
+        "revision": 4
+      },
+      {
+        "game": 8013,
+        "prediction": 87741,
+        "revision": 4
+      },
+      {
+        "game": 8014,
+        "prediction": 87742,
+        "revision": 4
+      },
+      {
+        "game": 8015,
+        "prediction": 87743,
+        "revision": 4
+      },
+      {
+        "game": 8016,
+        "prediction": 87744,
+        "revision": 4
+      },
+      {
+        "game": 8017,
+        "prediction": 87745,
+        "revision": 4
+      },
+      {
+        "game": 8018,
+        "prediction": 87746,
+        "revision": 4
+      },
+      {
+        "game": 8019,
+        "prediction": 87747,
+        "revision": 4
+      },
+      {
+        "game": 8020,
+        "prediction": 87748,
+        "revision": 4
+      },
+      {
+        "game": 8021,
+        "prediction": 87749,
+        "revision": 4
+      },
+      {
+        "game": 8022,
+        "prediction": 87750,
+        "revision": 4
+      },
+      {
+        "game": 8023,
+        "prediction": 87751,
+        "revision": 4
+      },
+      {
+        "game": 8024,
+        "prediction": 87752,
+        "revision": 4
+      },
+      {
+        "game": 8025,
+        "prediction": 87753,
+        "revision": 4
+      },
+      {
+        "game": 8026,
+        "prediction": 87754,
+        "revision": 4
+      },
+      {
+        "game": 8027,
+        "prediction": 87755,
+        "revision": 4
+      },
+      {
+        "game": 8028,
+        "prediction": 87756,
+        "revision": 4
+      },
+      {
+        "game": 8032,
+        "prediction": 87757,
+        "revision": 4
+      },
+      {
+        "game": 8035,
+        "prediction": 87758,
+        "revision": 4
+      },
+      {
+        "game": 8044,
+        "prediction": 87759,
+        "revision": 3
+      },
+      {
+        "game": 8045,
+        "prediction": 87760,
+        "revision": 3
+      },
+      {
+        "game": 8046,
+        "prediction": 87761,
+        "revision": 3
+      },
+      {
+        "game": 8047,
+        "prediction": 87762,
+        "revision": 3
+      },
+      {
+        "game": 8048,
+        "prediction": 87763,
+        "revision": 3
+      },
+      {
+        "game": 8049,
+        "prediction": 87764,
+        "revision": 3
+      },
+      {
+        "game": 8050,
+        "prediction": 87765,
+        "revision": 3
+      },
+      {
+        "game": 8051,
+        "prediction": 87766,
+        "revision": 3
+      },
+      {
+        "game": 8052,
+        "prediction": 87767,
+        "revision": 3
+      },
+      {
+        "game": 8029,
+        "prediction": 87768,
+        "revision": 4
+      },
+      {
+        "game": 8030,
+        "prediction": 87769,
+        "revision": 4
+      },
+      {
+        "game": 8031,
+        "prediction": 87770,
+        "revision": 4
+      },
+      {
+        "game": 8033,
+        "prediction": 87771,
+        "revision": 4
+      },
+      {
+        "game": 8034,
+        "prediction": 87772,
+        "revision": 4
+      },
+      {
+        "game": 8036,
+        "prediction": 87773,
+        "revision": 4
+      },
+      {
+        "game": 8037,
+        "prediction": 87774,
+        "revision": 4
+      },
+      {
+        "game": 8038,
+        "prediction": 87775,
+        "revision": 4
+      },
+      {
+        "game": 8039,
+        "prediction": 87776,
+        "revision": 4
+      },
+      {
+        "game": 8040,
+        "prediction": 87777,
+        "revision": 4
+      },
+      {
+        "game": 8041,
+        "prediction": 87778,
+        "revision": 4
+      },
+      {
+        "game": 8042,
+        "prediction": 87779,
+        "revision": 4
+      },
+      {
+        "game": 8043,
+        "prediction": 87780,
+        "revision": 4
+      },
+      {
+        "game": 8053,
+        "prediction": 87781,
+        "revision": 3
+      },
+      {
+        "game": 8054,
+        "prediction": 87782,
+        "revision": 3
+      },
+      {
+        "game": 8055,
+        "prediction": 87783,
+        "revision": 3
+      },
+      {
+        "game": 8056,
+        "prediction": 87784,
+        "revision": 3
+      },
+      {
+        "game": 8057,
+        "prediction": 87785,
+        "revision": 3
+      },
+      {
+        "game": 8058,
+        "prediction": 87786,
+        "revision": 3
+      },
+      {
+        "game": 8059,
+        "prediction": 87787,
+        "revision": 3
+      },
+      {
+        "game": 8060,
+        "prediction": 87788,
+        "revision": 3
+      },
+      {
+        "game": 8061,
+        "prediction": 87789,
+        "revision": 3
+      },
+      {
+        "game": 8062,
+        "prediction": 87790,
+        "revision": 3
+      },
+      {
+        "game": 8063,
+        "prediction": 87791,
+        "revision": 3
+      },
+      {
+        "game": 8064,
+        "prediction": 87792,
+        "revision": 3
+      },
+      {
+        "game": 8065,
+        "prediction": 87793,
+        "revision": 3
+      },
+      {
+        "game": 8066,
+        "prediction": 87794,
+        "revision": 3
+      },
+      {
+        "game": 8067,
+        "prediction": 87795,
+        "revision": 3
+      },
+      {
+        "game": 8068,
+        "prediction": 87796,
+        "revision": 3
+      },
+      {
+        "game": 8069,
+        "prediction": 87797,
+        "revision": 3
+      },
+      {
+        "game": 8070,
+        "prediction": 87798,
+        "revision": 3
+      },
+      {
+        "game": 8071,
+        "prediction": 87799,
+        "revision": 3
+      },
+      {
+        "game": 8072,
+        "prediction": 87800,
+        "revision": 3
+      },
+      {
+        "game": 8073,
+        "prediction": 87801,
+        "revision": 3
+      },
+      {
+        "game": 8074,
+        "prediction": 87802,
+        "revision": 3
+      },
+      {
+        "game": 8075,
+        "prediction": 87803,
+        "revision": 3
+      },
+      {
+        "game": 8076,
+        "prediction": 87804,
+        "revision": 3
+      },
+      {
+        "game": 8077,
+        "prediction": 87805,
+        "revision": 3
+      },
+      {
+        "game": 8078,
+        "prediction": 87806,
+        "revision": 3
+      },
+      {
+        "game": 8079,
+        "prediction": 87807,
+        "revision": 3
+      },
+      {
+        "game": 8080,
+        "prediction": 87808,
+        "revision": 3
+      },
+      {
+        "game": 8081,
+        "prediction": 87809,
+        "revision": 3
+      },
+      {
+        "game": 8082,
+        "prediction": 87810,
+        "revision": 3
+      },
+      {
+        "game": 8083,
+        "prediction": 87811,
+        "revision": 3
+      },
+      {
+        "game": 8084,
+        "prediction": 87812,
+        "revision": 3
+      },
+      {
+        "game": 8085,
+        "prediction": 87813,
+        "revision": 3
+      },
+      {
+        "game": 8086,
+        "prediction": 87814,
+        "revision": 3
+      },
+      {
+        "game": 8087,
+        "prediction": 87815,
+        "revision": 3
+      },
+      {
+        "game": 8088,
+        "prediction": 87816,
+        "revision": 3
+      },
+      {
+        "game": 8089,
+        "prediction": 87817,
+        "revision": 3
+      },
+      {
+        "game": 8090,
+        "prediction": 87818,
+        "revision": 3
+      },
+      {
+        "game": 8091,
+        "prediction": 87819,
+        "revision": 3
+      },
+      {
+        "game": 8092,
+        "prediction": 87820,
+        "revision": 3
+      },
+      {
+        "game": 8093,
+        "prediction": 87821,
+        "revision": 3
+      },
+      {
+        "game": 8094,
+        "prediction": 87822,
+        "revision": 3
+      },
+      {
+        "game": 8095,
+        "prediction": 87823,
+        "revision": 3
+      },
+      {
+        "game": 8096,
+        "prediction": 87824,
+        "revision": 3
+      },
+      {
+        "game": 8097,
+        "prediction": 87825,
+        "revision": 3
+      },
+      {
+        "game": 8098,
+        "prediction": 87826,
+        "revision": 3
+      },
+      {
+        "game": 8099,
+        "prediction": 87827,
+        "revision": 3
+      },
+      {
+        "game": 8100,
+        "prediction": 87828,
+        "revision": 3
+      },
+      {
+        "game": 8101,
+        "prediction": 87829,
+        "revision": 3
+      },
+      {
+        "game": 8102,
+        "prediction": 87830,
+        "revision": 3
+      },
+      {
+        "game": 8103,
+        "prediction": 87831,
+        "revision": 3
+      },
+      {
+        "game": 8104,
+        "prediction": 87832,
+        "revision": 3
+      },
+      {
+        "game": 8105,
+        "prediction": 87833,
+        "revision": 3
+      },
+      {
+        "game": 8106,
+        "prediction": 87834,
+        "revision": 3
+      },
+      {
+        "game": 8107,
+        "prediction": 87835,
+        "revision": 3
+      },
+      {
+        "game": 8108,
+        "prediction": 87836,
+        "revision": 3
+      },
+      {
+        "game": 8109,
+        "prediction": 87837,
+        "revision": 2
+      },
+      {
+        "game": 8110,
+        "prediction": 87838,
+        "revision": 2
+      },
+      {
+        "game": 8111,
+        "prediction": 87839,
+        "revision": 2
+      },
+      {
+        "game": 8112,
+        "prediction": 87840,
+        "revision": 2
+      },
+      {
+        "game": 8113,
+        "prediction": 87841,
+        "revision": 2
+      },
+      {
+        "game": 8114,
+        "prediction": 87842,
+        "revision": 2
+      },
+      {
+        "game": 8115,
+        "prediction": 87843,
+        "revision": 2
+      },
+      {
+        "game": 8116,
+        "prediction": 87844,
+        "revision": 2
+      },
+      {
+        "game": 8117,
+        "prediction": 87845,
+        "revision": 2
+      },
+      {
+        "game": 8118,
+        "prediction": 87846,
+        "revision": 2
+      },
+      {
+        "game": 8119,
+        "prediction": 87847,
+        "revision": 2
+      },
+      {
+        "game": 8120,
+        "prediction": 87848,
+        "revision": 2
+      },
+      {
+        "game": 8121,
+        "prediction": 87849,
+        "revision": 2
+      },
+      {
+        "game": 8122,
+        "prediction": 87850,
+        "revision": 2
+      },
+      {
+        "game": 8123,
+        "prediction": 87851,
+        "revision": 2
+      },
+      {
+        "game": 8124,
+        "prediction": 87852,
+        "revision": 2
+      },
+      {
+        "game": 8125,
+        "prediction": 87853,
+        "revision": 2
+      },
+      {
+        "game": 8126,
+        "prediction": 87854,
+        "revision": 2
+      },
+      {
+        "game": 8127,
+        "prediction": 87855,
+        "revision": 2
+      },
+      {
+        "game": 8128,
+        "prediction": 87856,
+        "revision": 2
+      },
+      {
+        "game": 8129,
+        "prediction": 87857,
+        "revision": 2
+      },
+      {
+        "game": 8130,
+        "prediction": 87858,
+        "revision": 2
+      },
+      {
+        "game": 8131,
+        "prediction": 87859,
+        "revision": 2
+      },
+      {
+        "game": 7125,
+        "prediction": 87860,
+        "revision": 10
+      }
+    ],
+    "skipped": [],
+    "failed": [],
+    "completed_batches": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "corrected_historical_grades": {
+    "corrected": [
+      {
+        "game": 6932,
+        "prediction": 47436,
+        "evaluation": 20003,
+        "winner_correct": false,
+        "actuals": {
+          "home_team_id": 273,
+          "away_team_id": 253,
+          "home_score": 80,
+          "away_score": 83,
+          "home_margin": -3,
+          "total_points": 163,
+          "winner": "away"
+        }
+      },
+      {
+        "game": 7088,
+        "prediction": 55258,
+        "evaluation": 20004,
+        "winner_correct": false,
+        "actuals": {
+          "home_team_id": 95,
+          "away_team_id": 29,
+          "home_score": 61,
+          "away_score": 62,
+          "home_margin": -1,
+          "total_points": 123,
+          "winner": "away"
+        }
+      },
+      {
+        "game": 7164,
+        "prediction": 58088,
+        "evaluation": 20005,
+        "winner_correct": true,
+        "actuals": {
+          "home_team_id": 157,
+          "away_team_id": 177,
+          "home_score": 64,
+          "away_score": 69,
+          "home_margin": -5,
+          "total_points": 133,
+          "winner": "away"
+        }
+      },
+      {
+        "game": 7360,
+        "prediction": 67484,
+        "evaluation": 20006,
+        "winner_correct": true,
+        "actuals": {
+          "home_team_id": 184,
+          "away_team_id": 185,
+          "home_score": 83,
+          "away_score": 93,
+          "home_margin": -10,
+          "total_points": 176,
+          "winner": "away"
+        }
+      },
+      {
+        "game": 7405,
+        "prediction": 69464,
+        "evaluation": 20007,
+        "winner_correct": true,
+        "actuals": {
+          "home_team_id": 307,
+          "away_team_id": 350,
+          "home_score": 65,
+          "away_score": 60,
+          "home_margin": 5,
+          "total_points": 125,
+          "winner": "home"
+        }
+      },
+      {
+        "game": 7418,
+        "prediction": 69486,
+        "evaluation": 20008,
+        "winner_correct": false,
+        "actuals": {
+          "home_team_id": 351,
+          "away_team_id": 243,
+          "home_score": 82,
+          "away_score": 68,
+          "home_margin": 14,
+          "total_points": 150,
+          "winner": "home"
+        }
+      },
+      {
+        "game": 12417,
+        "prediction": 69553,
+        "evaluation": 20009,
+        "winner_correct": true,
+        "actuals": {
+          "home_team_id": 74,
+          "away_team_id": 333,
+          "home_score": 79,
+          "away_score": 90,
+          "home_margin": -11,
+          "total_points": 169,
+          "winner": "away"
+        }
+      },
+      {
+        "game": 7483,
+        "prediction": 72052,
+        "evaluation": 20010,
+        "winner_correct": false,
+        "actuals": {
+          "home_team_id": 260,
+          "away_team_id": 309,
+          "home_score": 67,
+          "away_score": 64,
+          "home_margin": 3,
+          "total_points": 131,
+          "winner": "home"
+        }
+      },
+      {
+        "game": 7496,
+        "prediction": 72068,
+        "evaluation": 20011,
+        "winner_correct": true,
+        "actuals": {
+          "home_team_id": 153,
+          "away_team_id": 39,
+          "home_score": 80,
+          "away_score": 73,
+          "home_margin": 7,
+          "total_points": 153,
+          "winner": "home"
+        }
+      },
+      {
+        "game": 7500,
+        "prediction": 72072,
+        "evaluation": 20012,
+        "winner_correct": true,
+        "actuals": {
+          "home_team_id": 336,
+          "away_team_id": 303,
+          "home_score": 77,
+          "away_score": 72,
+          "home_margin": 5,
+          "total_points": 149,
+          "winner": "home"
+        }
+      },
+      {
+        "game": 7519,
+        "prediction": 75929,
+        "evaluation": 20013,
+        "winner_correct": false,
+        "actuals": {
+          "home_team_id": 91,
+          "away_team_id": 260,
+          "home_score": 58,
+          "away_score": 80,
+          "home_margin": -22,
+          "total_points": 138,
+          "winner": "away"
+        }
+      },
+      {
+        "game": 7529,
+        "prediction": 75939,
+        "evaluation": 20014,
+        "winner_correct": false,
+        "actuals": {
+          "home_team_id": 153,
+          "away_team_id": 309,
+          "home_score": 72,
+          "away_score": 68,
+          "home_margin": 4,
+          "total_points": 140,
+          "winner": "home"
+        }
+      },
+      {
+        "game": 7540,
+        "prediction": 75950,
+        "evaluation": 20015,
+        "winner_correct": false,
+        "actuals": {
+          "home_team_id": 231,
+          "away_team_id": 39,
+          "home_score": 71,
+          "away_score": 79,
+          "home_margin": -8,
+          "total_points": 150,
+          "winner": "away"
+        }
+      },
+      {
+        "game": 7544,
+        "prediction": 75954,
+        "evaluation": 20016,
+        "winner_correct": true,
+        "actuals": {
+          "home_team_id": 311,
+          "away_team_id": 264,
+          "home_score": 64,
+          "away_score": 90,
+          "home_margin": -26,
+          "total_points": 154,
+          "winner": "away"
+        }
+      },
+      {
+        "game": 7545,
+        "prediction": 75955,
+        "evaluation": 20017,
+        "winner_correct": true,
+        "actuals": {
+          "home_team_id": 151,
+          "away_team_id": 262,
+          "home_score": 72,
+          "away_score": 63,
+          "home_margin": 9,
+          "total_points": 135,
+          "winner": "home"
+        }
+      },
+      {
+        "game": 7546,
+        "prediction": 79363,
+        "evaluation": 20018,
+        "winner_correct": true,
+        "actuals": {
+          "home_team_id": 278,
+          "away_team_id": 13,
+          "home_score": 102,
+          "away_score": 104,
+          "home_margin": -2,
+          "total_points": 206,
+          "winner": "away"
+        }
+      },
+      {
+        "game": 7565,
+        "prediction": 79378,
+        "evaluation": 20019,
+        "winner_correct": true,
+        "actuals": {
+          "home_team_id": 261,
+          "away_team_id": 189,
+          "home_score": 62,
+          "away_score": 71,
+          "home_margin": -9,
+          "total_points": 133,
+          "winner": "away"
+        }
+      },
+      {
+        "game": 7577,
+        "prediction": 79394,
+        "evaluation": 20020,
+        "winner_correct": true,
+        "actuals": {
+          "home_team_id": 263,
+          "away_team_id": 119,
+          "home_score": 102,
+          "away_score": 99,
+          "home_margin": 3,
+          "total_points": 201,
+          "winner": "home"
+        }
+      },
+      {
+        "game": 7608,
+        "prediction": 82653,
+        "evaluation": 20021,
+        "winner_correct": false,
+        "actuals": {
+          "home_team_id": 191,
+          "away_team_id": 373,
+          "home_score": 63,
+          "away_score": 60,
+          "home_margin": 3,
+          "total_points": 123,
+          "winner": "home"
+        }
+      },
+      {
+        "game": 7610,
+        "prediction": 82655,
+        "evaluation": 20022,
+        "winner_correct": false,
+        "actuals": {
+          "home_team_id": 316,
+          "away_team_id": 242,
+          "home_score": 67,
+          "away_score": 68,
+          "home_margin": -1,
+          "total_points": 135,
+          "winner": "away"
+        }
+      },
+      {
+        "game": 7612,
+        "prediction": 82657,
+        "evaluation": 20023,
+        "winner_correct": true,
+        "actuals": {
+          "home_team_id": 261,
+          "away_team_id": 225,
+          "home_score": 73,
+          "away_score": 87,
+          "home_margin": -14,
+          "total_points": 160,
+          "winner": "away"
+        }
+      },
+      {
+        "game": 7618,
+        "prediction": 82663,
+        "evaluation": 20024,
+        "winner_correct": true,
+        "actuals": {
+          "home_team_id": 13,
+          "away_team_id": 145,
+          "home_score": 106,
+          "away_score": 81,
+          "home_margin": 25,
+          "total_points": 187,
+          "winner": "home"
+        }
+      },
+      {
+        "game": 7619,
+        "prediction": 82664,
+        "evaluation": 20025,
+        "winner_correct": true,
+        "actuals": {
+          "home_team_id": 119,
+          "away_team_id": 305,
+          "home_score": 79,
+          "away_score": 67,
+          "home_margin": 12,
+          "total_points": 146,
+          "winner": "home"
+        }
+      },
+      {
+        "game": 7626,
+        "prediction": 82671,
+        "evaluation": 20026,
+        "winner_correct": false,
+        "actuals": {
+          "home_team_id": 134,
+          "away_team_id": 359,
+          "home_score": 78,
+          "away_score": 75,
+          "home_margin": 3,
+          "total_points": 153,
+          "winner": "home"
+        }
+      },
+      {
+        "game": 7596,
+        "prediction": 82683,
+        "evaluation": 20027,
+        "winner_correct": false,
+        "actuals": {
+          "home_team_id": 99,
+          "away_team_id": 21,
+          "home_score": 67,
+          "away_score": 82,
+          "home_margin": -15,
+          "total_points": 149,
+          "winner": "away"
+        }
+      },
+      {
+        "game": 7648,
+        "prediction": 82704,
+        "evaluation": 20028,
+        "winner_correct": false,
+        "actuals": {
+          "home_team_id": 263,
+          "away_team_id": 189,
+          "home_score": 66,
+          "away_score": 85,
+          "home_margin": -19,
+          "total_points": 151,
+          "winner": "away"
+        }
+      },
+      {
+        "game": 7655,
+        "prediction": 82711,
+        "evaluation": 20029,
+        "winner_correct": true,
+        "actuals": {
+          "home_team_id": 73,
+          "away_team_id": 109,
+          "home_score": 70,
+          "away_score": 75,
+          "home_margin": -5,
+          "total_points": 145,
+          "winner": "away"
+        }
+      },
+      {
+        "game": 7668,
+        "prediction": 82724,
+        "evaluation": 20030,
+        "winner_correct": false,
+        "actuals": {
+          "home_team_id": 328,
+          "away_team_id": 46,
+          "home_score": 80,
+          "away_score": 69,
+          "home_margin": 11,
+          "total_points": 149,
+          "winner": "home"
+        }
+      },
+      {
+        "game": 7672,
+        "prediction": 82728,
+        "evaluation": 20031,
+        "winner_correct": false,
+        "actuals": {
+          "home_team_id": 254,
+          "away_team_id": 104,
+          "home_score": 88,
+          "away_score": 91,
+          "home_margin": -3,
+          "total_points": 179,
+          "winner": "away"
+        }
+      },
+      {
+        "game": 7676,
+        "prediction": 82732,
+        "evaluation": 20032,
+        "winner_correct": false,
+        "actuals": {
+          "home_team_id": 56,
+          "away_team_id": 282,
+          "home_score": 70,
+          "away_score": 65,
+          "home_margin": 5,
+          "total_points": 135,
+          "winner": "home"
+        }
+      },
+      {
+        "game": 7706,
+        "prediction": 85857,
+        "evaluation": 20033,
+        "winner_correct": true,
+        "actuals": {
+          "home_team_id": 136,
+          "away_team_id": 10,
+          "home_score": 94,
+          "away_score": 92,
+          "home_margin": 2,
+          "total_points": 186,
+          "winner": "home"
+        }
+      }
+    ],
+    "held": [],
+    "as_of": "2026-11-25T17:43:29-06:00"
+  },
+  "verification": {
+    "as_of": "2026-11-25T17:49:44-06:00",
+    "active": [
+      {
+        "id": 42,
+        "semantic_version": "1.7.0"
+      }
+    ],
+    "rebuild": {
+      "reviewed_ids": 397,
+      "current_publications": 397,
+      "release_17": 397,
+      "unsafe_total_components": [],
+      "remaining_old_upcoming": [],
+      "short_rest_applied": 8,
+      "new_identity_mismatches": []
+    },
+    "grade_revisions": [
+      {
+        "prediction": 47436,
+        "evaluation": 20003,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": false
+      },
+      {
+        "prediction": 55258,
+        "evaluation": 20004,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": false
+      },
+      {
+        "prediction": 58088,
+        "evaluation": 20005,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": true
+      },
+      {
+        "prediction": 67484,
+        "evaluation": 20006,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": true
+      },
+      {
+        "prediction": 69464,
+        "evaluation": 20007,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": true
+      },
+      {
+        "prediction": 69486,
+        "evaluation": 20008,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": false
+      },
+      {
+        "prediction": 69553,
+        "evaluation": 20009,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": true
+      },
+      {
+        "prediction": 72052,
+        "evaluation": 20010,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": false
+      },
+      {
+        "prediction": 72068,
+        "evaluation": 20011,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": true
+      },
+      {
+        "prediction": 72072,
+        "evaluation": 20012,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": true
+      },
+      {
+        "prediction": 75929,
+        "evaluation": 20013,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": false
+      },
+      {
+        "prediction": 75939,
+        "evaluation": 20014,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": false
+      },
+      {
+        "prediction": 75950,
+        "evaluation": 20015,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": false
+      },
+      {
+        "prediction": 75954,
+        "evaluation": 20016,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": true
+      },
+      {
+        "prediction": 75955,
+        "evaluation": 20017,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": true
+      },
+      {
+        "prediction": 79363,
+        "evaluation": 20018,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": true
+      },
+      {
+        "prediction": 79378,
+        "evaluation": 20019,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": true
+      },
+      {
+        "prediction": 79394,
+        "evaluation": 20020,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": true
+      },
+      {
+        "prediction": 82653,
+        "evaluation": 20021,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": false
+      },
+      {
+        "prediction": 82655,
+        "evaluation": 20022,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": false
+      },
+      {
+        "prediction": 82657,
+        "evaluation": 20023,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": true
+      },
+      {
+        "prediction": 82663,
+        "evaluation": 20024,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": true
+      },
+      {
+        "prediction": 82664,
+        "evaluation": 20025,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": true
+      },
+      {
+        "prediction": 82671,
+        "evaluation": 20026,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": false
+      },
+      {
+        "prediction": 82683,
+        "evaluation": 20027,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": false
+      },
+      {
+        "prediction": 82704,
+        "evaluation": 20028,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": false
+      },
+      {
+        "prediction": 82711,
+        "evaluation": 20029,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": true
+      },
+      {
+        "prediction": 82724,
+        "evaluation": 20030,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": false
+      },
+      {
+        "prediction": 82728,
+        "evaluation": 20031,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": false
+      },
+      {
+        "prediction": 82732,
+        "evaluation": 20032,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": false
+      },
+      {
+        "prediction": 85857,
+        "evaluation": 20033,
+        "scoring": "canonical-cbb-market-v2",
+        "winner_correct": true
+      }
+    ],
+    "public_new_read_count": 397
+  },
+  "validation": {
+    "focused_feature_tests": 595,
+    "architecture_contract_tests": 44,
+    "expanded_snapshot_contract_tests": 1304,
+    "formatting": "passed"
+  },
+  "behavior": {
+    "total_factor_adjustments": "disabled for corrected CBB release",
+    "automatic_total_offset": 0,
+    "short_rest": "calculated independently of spread model",
+    "identity_reads": "hold forecasts whose frozen team slots differ from current game slots",
+    "identity_grading": "align result scores to frozen participants; hold changed participants",
+    "historical_outputs": "preserved; corrections create new evaluation/result revisions"
+  },
+  "scope": "397 exact IDs from the preflight snapshot, plus game7724 individually identified after its tipoff moved from17:35 to18:00 Central;31 audited historical swap evaluations. No provider refreshes or unrelated research dispatch.",
+  "final_deployment": {
+    "id": "depl-a3503ff5-e96c-4196-9d2b-10bdf99999ae",
+    "status": "deployment.succeeded",
+    "commit": "88e12ff4fee3127fb4c9e649d6a54f6d840a7187"
+  },
+  "final_health": {
+    "active": [
+      {
+        "id": 42,
+        "semantic_version": "1.7.0"
+      }
+    ],
+    "old_release_upcoming_count": 0,
+    "as_of": "2026-11-25T17:54:16-06:00"
+  },
+  "remaining_holds": {
+    "historical_changed_participant_ids": 2,
+    "reason": "Frozen participant IDs differ from current matchup, rather than a verified position swap."
+  },
+  "additional_rescheduled_game": {
+    "done": [
+      {
+        "game": 7724,
+        "prediction": 87862,
+        "revision": 10
+      }
+    ],
+    "skipped": [],
+    "failed": [],
+    "as_of": "2026-11-25T17:53:54-06:00"
+  },
+  "total_upcoming_forecasts_rebuilt": 398
+}

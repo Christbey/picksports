@@ -1,0 +1,30 @@
+{
+  "status": "fixed_private_pending_full_release",
+  "scope": "CBB live projection requires observed current raw scores/period and a valid bounded colon clock; unavailable current state clears stale projection while historical snapshots remain unchanged.",
+  "manifest": "/private/tmp/cbb-live-observation-boundary-20261128/final-overlay/manifest.json",
+  "manifest_sha256": "96fb4be2e805985f1a6a90948a940083575c03b44c303509ea20b77eb77c6151",
+  "portable_peer": "/private/tmp/ops-cbb-live-observation-final-source-evidence-peer-20261128.json",
+  "portable_peer_sha256": "9d2b36e98e546b76d167879304e5f89a40f68a50025bf38594a294e4a9e28628",
+  "independent_final_peer": "/private/tmp/ops-cbb-live-observation-final-source-evidence-peer-20261128.json",
+  "independent_final_peer_sha256": "9d2b36e98e546b76d167879304e5f89a40f68a50025bf38594a294e4a9e28628",
+  "before": "Corrected real scoreboard/action/store before10genuine failures3positives; expanded raw-current/fractional before16fail5positive; initial7setup failures preserved separately.",
+  "portable_after": "Same21/143PASS; formatted whole existing action/live-retirement compatibility56/298PASS128M. Five valid arrays/formula suffix unchanged; no native proof.",
+  "limits": "No probability formulas, model/default/approval/shared-parser/baseline-policy changes. Missing-state live projections are withheld; no canonical missing-input negative/native/full-suite/release qualification. Full11 frozen96 excludes this later repair.",
+  "files": [
+    {
+      "path": "app/Actions/CBB/UpdateLivePrediction.php",
+      "source": "/private/tmp/cbb-live-observation-boundary-20261128/final-overlay/source/app/Actions/CBB/UpdateLivePrediction.php",
+      "preimage_sha256": "19fb3d50e7ca20a51a4fa400227a47f7886713adfd4e7149f12f98c175346a7c",
+      "post_sha256": "b131a763c9e12ec470f61e2f010a188ac962595f50931dc37d8faafa8fb6c4fb"
+    },
+    {
+      "path": "tests/Feature/CBB/CbbLiveObservationBoundaryTest.php",
+      "source": "/private/tmp/cbb-live-observation-boundary-20261128/final-overlay/source/tests/Feature/CBB/CbbLiveObservationBoundaryTest.php",
+      "preimage_sha256": null,
+      "post_sha256": "f7636d4ce72bb86a13e9876070efb20abf1b696f5352856aac92a1dd49cca853"
+    }
+  ],
+  "prior_index_count": 100,
+  "new_index_count": 101,
+  "prior_index_sha256": "89c91d1ce05da02e3696bf507f47cc5b72d83be2e68e5007248e983dd6bd736d"
+}

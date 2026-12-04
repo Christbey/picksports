@@ -1,0 +1,421 @@
+{
+  "reviewed_at_utc": "2026-11-27T17:19:02.343044+00:00",
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "scope": "25 full migration up/down reads; initial tooloutput truncated middle then exact files9..17 reread untruncated before coverage. No PHP/native/DDL/fits/source edits.",
+  "dedup_basis": "Same current exactreviewedCSV path/hash union; prior13+25+25+20/root10 excluded, not exhaustiveJSON accounting.",
+  "before_unmatched": 74,
+  "new_complete_reads": 25,
+  "remaining_same_basis": 49,
+  "records": [
+    {
+      "path": "database/migrations/2026_05_25_120000_create_mlb_game_weather_table.php",
+      "sha256": "daf38affc040eb64dc339b87be0d5a01380c2f66b1162150428c6da9d4f1be9d",
+      "lines": 43,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "mlb_game_weather"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::create('mlb_game_weather', function (Blueprint $table) {\n            $table->id();\n            $table->foreignId('game_id')->unique()->constrained('mlb_games')->cascadeOnDelete();\n            $table->decimal('latitude', 9, 6)->nullable();\n            $table->decimal('longitude', 9, 6)->nullable();\n            $table->string('location_source', 64)->nullable();\n            $table->string('provider', 64)->default('open_meteo');\n            $table->timestamp('observed_at')->nullable();\n            $table->decimal('temperature_f', 6, 2)->nullable();\n            $table->decimal('feels_like_f', 6, 2)->nullable();\n            $table->decimal('wind_speed_mph', 6, 2)->nullable();\n            $table->decimal('wind_gust_mph', 6, 2)->nullable();\n            $table->unsignedSmallInteger('wind_direction_degrees')->nullable();\n            $table->decimal('precipitation_probability', 5, 2)->nullable();\n            $table->decimal('precipitation_inches', 7, 3)->nullable();\n            $table->decimal('humidity_percent', 5, 2)->nullable();\n            $table->string('condition_code', 64)->nullable();\n            $table->boolean('is_indoor')->default(false);\n            $table->string('roof_status', 32)->nullable();\n            $table->json('raw_payload')->nullable();\n            $table->timestamps();\n\n            $table->index(['provider', 'observed_at']);\n            $table->index(['is_indoor', 'wind_speed_mph']);\n            $table->index('roof_status');\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::dropIfExists('mlb_game_weather');\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_03_22_220000_add_ai_summary_fields_to_validation_runs_table.php",
+      "sha256": "df9eb193fa136353c55dc07c120bcab8265a5954937b44f9d8d9d2a14ba23110",
+      "lines": 45,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "validation_runs"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::table('validation_runs', function (Blueprint $table) {\n            if (! Schema::hasColumn('validation_runs', 'ai_summary')) {\n                $table->json('ai_summary')->nullable()->after('summary');\n            }\n\n            if (! Schema::hasColumn('validation_runs', 'ai_provider')) {\n                $table->string('ai_provider', 32)->nullable()->after('ai_summary');\n            }\n\n            if (! Schema::hasColumn('validation_runs', 'ai_model')) {\n                $table->string('ai_model', 64)->nullable()->after('ai_provider');\n            }\n\n            if (! Schema::hasColumn('validation_runs', 'ai_generated_at')) {\n                $table->timestamp('ai_generated_at')->nullable()->after('ai_model');\n            }\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::table('validation_runs', function (Blueprint $table) {\n            $columns = array_values(array_filter([\n                Schema::hasColumn('validation_runs', 'ai_summary') ? 'ai_summary' : null,\n                Schema::hasColumn('validation_runs', 'ai_provider') ? 'ai_provider' : null,\n                Schema::hasColumn('validation_runs', 'ai_model') ? 'ai_model' : null,\n                Schema::hasColumn('validation_runs', 'ai_generated_at') ? 'ai_generated_at' : null,\n            ]));\n\n            if ($columns !== []) {\n                $table->dropColumn($columns);\n            }\n        });\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_06_20_130000_add_total_pick_result_fields_to_mlb_predictions_table.php",
+      "sha256": "a20873fa32779a08219d6f1175e2314a006b93515a6e871f0ee3db790411acc6",
+      "lines": 45,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "mlb_predictions"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::table('mlb_predictions', function (Blueprint $table): void {\n            if (! Schema::hasColumn('mlb_predictions', 'total_pick_side')) {\n                $table->string('total_pick_side', 10)->nullable()->after('winner_correct');\n            }\n\n            if (! Schema::hasColumn('mlb_predictions', 'total_pick_line')) {\n                $table->decimal('total_pick_line', 6, 2)->nullable()->after('total_pick_side');\n            }\n\n            if (! Schema::hasColumn('mlb_predictions', 'total_pick_result')) {\n                $table->string('total_pick_result', 10)->nullable()->after('total_pick_line');\n            }\n\n            if (! Schema::hasColumn('mlb_predictions', 'total_pick_edge')) {\n                $table->decimal('total_pick_edge', 6, 2)->nullable()->after('total_pick_result');\n            }\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::table('mlb_predictions', function (Blueprint $table): void {\n            foreach ([\n                'total_pick_side',\n                'total_pick_line',\n                'total_pick_result',\n                'total_pick_edge',\n            ] as $column) {\n                if (Schema::hasColumn('mlb_predictions', $column)) {\n                    $table->dropColumn($column);\n                }\n            }\n        });\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_08_13_010000_create_sports_game_context_reports_table.php",
+      "sha256": "59cba744deda997b1f978620abf7bef5bffcbdb0ae6e8e2058b034c8a839ccaa",
+      "lines": 45,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "sports_game_context_reports"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::create('sports_game_context_reports', function (Blueprint $table) {\n            $table->id();\n            $table->string('sport', 16);\n            $table->unsignedBigInteger('game_id');\n            $table->date('game_date')->nullable();\n            $table->string('status', 24)->default('ready');\n            $table->string('provider', 32)->nullable();\n            $table->string('model', 64)->nullable();\n            $table->string('prompt_version', 64);\n            $table->string('input_hash', 64);\n            $table->unsignedTinyInteger('confidence')->default(0);\n            $table->text('summary')->nullable();\n            $table->json('team_context')->nullable();\n            $table->json('situational_context')->nullable();\n            $table->json('market_snapshot')->nullable();\n            $table->json('facts')->nullable();\n            $table->json('sources')->nullable();\n            $table->json('risk_flags')->nullable();\n            $table->json('raw_payload')->nullable();\n            $table->timestamp('researched_at');\n            $table->timestamp('expires_at')->nullable();\n            $table->unsignedInteger('latency_ms')->nullable();\n            $table->timestamps();\n\n            $table->index(['sport', 'game_id', 'researched_at'], 'game_context_latest_lookup');\n            $table->index(['sport', 'game_date', 'status'], 'game_context_slate_lookup');\n            $table->index('input_hash');\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::dropIfExists('sports_game_context_reports');\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_07_20_000000_create_nfl_coach_tables.php",
+      "sha256": "42f506ae9cd46347f4e89b20dd865e448a746ef73f6011b72106ffc2ffc8872e",
+      "lines": 47,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "nfl_coaches",
+        "nfl_team_coach_seasons"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::create('nfl_coaches', function (Blueprint $table) {\n            $table->id();\n            $table->string('espn_id', 50)->unique();\n            $table->string('uid', 100)->nullable();\n            $table->string('first_name', 100)->nullable();\n            $table->string('last_name', 100)->nullable();\n            $table->string('display_name', 150)->nullable();\n            $table->string('short_name', 100)->nullable();\n            $table->unsignedSmallInteger('experience')->nullable();\n            $table->json('career_records')->nullable();\n            $table->json('raw_payload')->nullable();\n            $table->timestamps();\n        });\n\n        Schema::create('nfl_team_coach_seasons', function (Blueprint $table) {\n            $table->id();\n            $table->foreignId('coach_id')->constrained('nfl_coaches')->cascadeOnDelete();\n            $table->foreignId('team_id')->constrained('nfl_teams')->cascadeOnDelete();\n            $table->unsignedSmallInteger('season');\n            $table->string('role', 80)->default('head_coach');\n            $table->unsignedSmallInteger('experience')->nullable();\n            $table->json('regular_season_record')->nullable();\n            $table->string('source_ref')->nullable();\n            $table->json('raw_payload')->nullable();\n            $table->timestamps();\n\n            $table->unique(['season', 'team_id', 'role']);\n            $table->index(['coach_id', 'season']);\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::dropIfExists('nfl_team_coach_seasons');\n        Schema::dropIfExists('nfl_coaches');\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_05_24_120000_create_sports_ai_prediction_analyses_table.php",
+      "sha256": "820f216a608e7efa6aaa00917803e4786fb53e9499f296a7bebeeca374fea446",
+      "lines": 48,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "sports_ai_prediction_analyses"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::create('sports_ai_prediction_analyses', function (Blueprint $table) {\n            $table->id();\n            $table->string('sport', 16);\n            $table->unsignedBigInteger('game_id');\n            $table->unsignedBigInteger('prediction_id');\n            $table->date('game_date')->nullable();\n            $table->date('as_of_date');\n            $table->string('market', 24)->default('game');\n            $table->string('provider', 32)->nullable();\n            $table->string('model', 64)->nullable();\n            $table->string('input_hash', 64);\n            $table->json('raw_payload');\n            $table->string('recommendation', 32);\n            $table->unsignedTinyInteger('ai_confidence');\n            $table->unsignedTinyInteger('analysis_confidence');\n            $table->string('bet_classification', 24);\n            $table->text('summary');\n            $table->json('key_factors')->nullable();\n            $table->json('risk_flags')->nullable();\n            $table->json('reason_codes')->nullable();\n            $table->json('market_notes')->nullable();\n            $table->json('calculated_edge')->nullable();\n            $table->json('metadata')->nullable();\n            $table->unsignedInteger('latency_ms')->nullable();\n            $table->timestamps();\n\n            $table->unique(['sport', 'prediction_id', 'market', 'as_of_date'], 'sports_ai_prediction_unique_daily');\n            $table->index(['sport', 'game_date', 'bet_classification'], 'sports_ai_prediction_slate_lookup');\n            $table->index(['sport', 'as_of_date'], 'sports_ai_prediction_as_of_lookup');\n            $table->index('input_hash');\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::dropIfExists('sports_ai_prediction_analyses');\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_03_19_220000_create_cbb_team_possession_metrics_table.php",
+      "sha256": "bd7d84359b80ec5385403bada42a652ae9debf8dec8ba561394feab173031410",
+      "lines": 49,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "cbb_team_possession_metrics"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::create('cbb_team_possession_metrics', function (Blueprint $table) {\n            $table->id();\n            $table->foreignId('team_id')->constrained('cbb_teams')->cascadeOnDelete();\n            $table->unsignedInteger('season');\n            $table->date('as_of_date');\n            $table->unsignedInteger('games_sampled')->default(0);\n            $table->unsignedInteger('offensive_possessions')->default(0);\n            $table->unsignedInteger('defensive_possessions')->default(0);\n            $table->unsignedInteger('rolling_games_sampled')->default(0);\n            $table->unsignedInteger('rolling_offensive_possessions')->default(0);\n            $table->unsignedInteger('rolling_defensive_possessions')->default(0);\n            $table->unsignedInteger('late_game_offensive_possessions')->default(0);\n            $table->unsignedInteger('late_game_defensive_possessions')->default(0);\n            $table->decimal('offensive_points_per_possession', 8, 3)->default(0);\n            $table->decimal('defensive_points_per_possession_allowed', 8, 3)->default(0);\n            $table->decimal('net_points_per_possession', 8, 3)->default(0);\n            $table->decimal('rolling_offensive_points_per_possession', 8, 3)->default(0);\n            $table->decimal('rolling_defensive_points_per_possession_allowed', 8, 3)->default(0);\n            $table->decimal('rolling_net_points_per_possession', 8, 3)->default(0);\n            $table->decimal('late_game_offensive_points_per_possession', 8, 3)->default(0);\n            $table->decimal('late_game_defensive_points_per_possession_allowed', 8, 3)->default(0);\n            $table->decimal('turnover_rate', 8, 3)->default(0);\n            $table->decimal('forced_turnover_rate', 8, 3)->default(0);\n            $table->decimal('free_throw_trip_rate', 8, 3)->default(0);\n            $table->decimal('free_throw_rate_allowed', 8, 3)->default(0);\n            $table->decimal('possessions_per_game', 8, 3)->default(0);\n            $table->json('metadata')->nullable();\n            $table->timestamps();\n\n            $table->unique(['team_id', 'season', 'as_of_date'], 'cbb_team_possession_metrics_team_season_date_unique');\n            $table->index(['season', 'as_of_date']);\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::dropIfExists('cbb_team_possession_metrics');\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_08_12_210000_create_dataset_export_manifests_table.php",
+      "sha256": "d6e403571274a7f56dd86d233b9f27544600fc1cacf51c0cff542e1cfd835beb",
+      "lines": 49,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "dataset_export_manifests"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::create('dataset_export_manifests', function (Blueprint $table): void {\n            $table->id();\n            $table->ulid('public_id')->unique();\n            $table->string('dataset', 64);\n            $table->string('sport', 16);\n            $table->unsignedSmallInteger('season');\n            $table->string('format', 16);\n            $table->string('content_type', 120);\n            $table->string('disk', 64);\n            $table->text('object_key');\n            $table->text('manifest_key');\n            $table->text('uri');\n            $table->char('sha256', 64);\n            $table->char('manifest_sha256', 64);\n            $table->char('schema_hash', 64);\n            $table->unsignedBigInteger('row_count');\n            $table->unsignedBigInteger('size_bytes');\n            $table->string('source_table', 64);\n            $table->unsignedBigInteger('source_max_id');\n            $table->timestamp('exported_at');\n            $table->json('metadata')->nullable();\n            $table->timestamps();\n\n            $table->unique(\n                ['dataset', 'sport', 'season', 'format', 'sha256'],\n                'dataset_exports_partition_content_unique',\n            );\n            $table->index(\n                ['dataset', 'sport', 'season', 'exported_at'],\n                'dataset_exports_partition_exported_idx',\n            );\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::dropIfExists('dataset_export_manifests');\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_03_14_220000_add_true_epa_columns_to_cfb_plays_table.php",
+      "sha256": "eab5e40aee1af13462fb29770422597bde0c7873cbae576b646cecdd7fc4a849",
+      "lines": 50,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "cfb_plays"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        if (! Schema::hasTable('cfb_plays')) {\n            return;\n        }\n\n        Schema::table('cfb_plays', function (Blueprint $table) {\n            if (! Schema::hasColumn('cfb_plays', 'is_epa_eligible')) {\n                $table->boolean('is_epa_eligible')->default(false)->after('is_penalty');\n                $table->index('is_epa_eligible');\n            }\n\n            if (! Schema::hasColumn('cfb_plays', 'expected_points_before')) {\n                $table->decimal('expected_points_before', 8, 3)->nullable()->after('is_epa_eligible');\n            }\n\n            if (! Schema::hasColumn('cfb_plays', 'expected_points_after')) {\n                $table->decimal('expected_points_after', 8, 3)->nullable()->after('expected_points_before');\n            }\n\n            if (! Schema::hasColumn('cfb_plays', 'true_epa')) {\n                $table->decimal('true_epa', 8, 3)->nullable()->after('expected_points_after');\n                $table->index('true_epa');\n            }\n        });\n    }\n\n    public function down(): void\n    {\n        if (! Schema::hasTable('cfb_plays')) {\n            return;\n        }\n\n        Schema::table('cfb_plays', function (Blueprint $table) {\n            foreach (['is_epa_eligible', 'expected_points_before', 'expected_points_after', 'true_epa'] as $column) {\n                if (Schema::hasColumn('cfb_plays', $column)) {\n                    $table->dropColumn($column);\n                }\n            }\n        });\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_06_12_220000_add_stage_probabilities_to_mlb_playoff_forecasts_table.php",
+      "sha256": "329915cbf6573c838976f70e5dfd5c025a481e45125215f43c30503f8279cb23",
+      "lines": 51,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "mlb_playoff_forecasts"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::table('mlb_playoff_forecasts', function (Blueprint $table): void {\n            if (! Schema::hasColumn('mlb_playoff_forecasts', 'division_win_probability')) {\n                $table->decimal('division_win_probability', 6, 5)->default(0)->after('playoff_make_probability');\n            }\n\n            if (! Schema::hasColumn('mlb_playoff_forecasts', 'division_series_probability')) {\n                $table->decimal('division_series_probability', 6, 5)->default(0)->after('division_win_probability');\n            }\n\n            if (! Schema::hasColumn('mlb_playoff_forecasts', 'league_championship_series_probability')) {\n                $table->decimal('league_championship_series_probability', 6, 5)->default(0)->after('division_series_probability');\n            }\n\n            if (! Schema::hasColumn('mlb_playoff_forecasts', 'pennant_probability')) {\n                $table->decimal('pennant_probability', 6, 5)->default(0)->after('league_championship_probability');\n            }\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::table('mlb_playoff_forecasts', function (Blueprint $table): void {\n            $columns = [];\n\n            foreach ([\n                'division_win_probability',\n                'division_series_probability',\n                'league_championship_series_probability',\n                'pennant_probability',\n            ] as $column) {\n                if (Schema::hasColumn('mlb_playoff_forecasts', $column)) {\n                    $columns[] = $column;\n                }\n            }\n\n            if ($columns !== []) {\n                $table->dropColumn($columns);\n            }\n        });\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_08_12_131000_add_sport_event_links_to_sport_games.php",
+      "sha256": "cd01d8a7d63a598b9362cf52cf762d53c06f043bf4408d7c585e114774417483",
+      "lines": 51,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    /**\n     * @var list<string>\n     */\n    private const GAME_TABLES = [\n        'nfl_games',\n        'mlb_games',\n        'nba_games',\n        'wnba_games',\n        'cbb_games',\n        'wcbb_games',\n        'cfb_games',\n    ];\n\n    /**\n     * Run the migrations.\n     */\n    public function up(): void\n    {\n        foreach (self::GAME_TABLES as $tableName) {\n            Schema::table($tableName, function (Blueprint $table) use ($tableName) {\n                $table->foreignId('sport_event_id')\n                    ->nullable()\n                    ->after('id')\n                    ->constrained('sport_events')\n                    ->nullOnDelete();\n                $table->unique('sport_event_id', \"{$tableName}_sport_event_unique\");\n            });\n        }\n    }\n\n    /**\n     * Reverse the migrations.\n     */\n    public function down(): void\n    {\n        foreach (array_reverse(self::GAME_TABLES) as $tableName) {\n            Schema::table($tableName, function (Blueprint $table) use ($tableName) {\n                $table->dropUnique(\"{$tableName}_sport_event_unique\");\n                $table->dropConstrainedForeignId('sport_event_id');\n            });\n        }\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_03_30_120000_create_sports_futures_odds_snapshots_table.php",
+      "sha256": "d0975591a9951ba8a869f0f2ffbf18fb594b44ac17df032b796df59d0f655a28",
+      "lines": 52,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "sports_futures_odds_snapshots"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        if (Schema::hasTable('sports_futures_odds_snapshots')) {\n            return;\n        }\n\n        Schema::create('sports_futures_odds_snapshots', function (Blueprint $table) {\n            $table->id();\n            $table->string('snapshot_key', 40)->unique();\n            $table->string('row_key', 40)->index();\n            $table->string('sport', 32)->index();\n            $table->unsignedSmallInteger('season')->nullable()->index();\n            $table->string('odds_api_sport_key', 80)->index();\n            $table->string('event_id')->nullable()->index();\n            $table->string('event_name')->nullable();\n            $table->timestamp('commence_time')->nullable()->index();\n            $table->foreignId('nba_team_id')->nullable()->constrained('nba_teams')->nullOnDelete();\n            $table->foreignId('mlb_team_id')->nullable()->constrained('mlb_teams')->nullOnDelete();\n            $table->foreignId('nfl_team_id')->nullable()->constrained('nfl_teams')->nullOnDelete();\n            $table->foreignId('nfl_player_id')->nullable()->constrained('nfl_players')->nullOnDelete();\n            $table->foreignId('cbb_team_id')->nullable()->constrained('cbb_teams')->nullOnDelete();\n            $table->foreignId('wcbb_team_id')->nullable()->constrained('wcbb_teams')->nullOnDelete();\n            $table->string('bookmaker', 40)->index();\n            $table->string('market_key', 80)->index();\n            $table->timestamp('market_last_update')->nullable();\n            $table->string('outcome_name');\n            $table->string('outcome_description')->nullable();\n            $table->decimal('outcome_point', 8, 3)->nullable();\n            $table->integer('price')->nullable();\n            $table->decimal('implied_probability', 8, 6)->nullable();\n            $table->json('raw_data')->nullable();\n            $table->timestamp('captured_at')->index();\n            $table->timestamps();\n\n            $table->index(['sport', 'season', 'captured_at'], 'sfos_sport_season_captured_idx');\n            $table->index(['sport', 'season', 'market_key', 'captured_at'], 'sfos_market_captured_idx');\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::dropIfExists('sports_futures_odds_snapshots');\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_08_01_230000_create_mlb_starting_pitcher_forecasts_table.php",
+      "sha256": "97213a9a83241b010cec58a722e58d8d408ed0494d5b9a863e68a8ddfaba272a",
+      "lines": 52,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "mlb_starting_pitcher_forecasts"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::create('mlb_starting_pitcher_forecasts', function (Blueprint $table) {\n            $table->id();\n            $table->foreignId('game_id')->constrained('mlb_games')->cascadeOnDelete();\n            $table->foreignId('team_id')->constrained('mlb_teams')->cascadeOnDelete();\n            $table->unsignedSmallInteger('season')->index();\n            $table->enum('side', ['home', 'away']);\n            $table->string('forecast_hash', 64)->unique();\n            $table->string('model_version', 50);\n            $table->string('prediction_source', 50)->default('rotation_projection');\n            $table->string('predicted_pitcher_espn_id', 50);\n            $table->decimal('confidence', 6, 5)->nullable();\n            $table->decimal('predicted_pitcher_rating', 7, 2)->nullable();\n            $table->string('predicted_rating_source', 50)->nullable();\n            $table->json('evidence');\n            $table->timestamp('forecasted_at');\n            $table->timestamp('game_start_at')->nullable();\n            $table->boolean('known_before_game_start')->default(false);\n            $table->string('actual_pitcher_espn_id', 50)->nullable();\n            $table->decimal('actual_pitcher_rating', 7, 2)->nullable();\n            $table->string('actual_rating_source', 50)->nullable();\n            $table->string('confirmation_source', 50)->nullable();\n            $table->timestamp('confirmed_at')->nullable();\n            $table->boolean('is_correct')->nullable();\n            $table->boolean('starter_changed')->nullable();\n            $table->decimal('confidence_error', 8, 6)->nullable();\n            $table->decimal('brier_score', 8, 6)->nullable();\n            $table->decimal('log_loss', 10, 6)->nullable();\n            $table->decimal('rating_difference', 8, 2)->nullable();\n            $table->string('grade', 20)->nullable();\n            $table->timestamp('graded_at')->nullable();\n            $table->timestamps();\n\n            $table->index(['game_id', 'side', 'forecasted_at'], 'mlb_starter_forecast_game_side_idx');\n            $table->index(['season', 'known_before_game_start', 'graded_at'], 'mlb_starter_forecast_grade_idx');\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::dropIfExists('mlb_starting_pitcher_forecasts');\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_08_12_163000_create_developer_meter_batches.php",
+      "sha256": "da5a07adcb66eab31e28f3046c5d0193b49ed39083072485e8c5d7e841c70d15",
+      "lines": 52,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "developer_meter_batches",
+        "developer_meter_batch_items"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::create('developer_meter_batches', function (Blueprint $table): void {\n            $table->id();\n            $table->ulid('public_id')->unique();\n            $table->string('meter_code', 64);\n            $table->timestamp('period_start');\n            $table->timestamp('period_end');\n            $table->string('status', 20)->default('pending');\n            $table->char('idempotency_key', 64)->unique();\n            $table->unsignedBigInteger('usage_record_count')->default(0);\n            $table->unsignedBigInteger('total_units')->default(0);\n            $table->timestamp('generated_at');\n            $table->timestamp('exported_at')->nullable();\n            $table->string('provider_reference')->nullable();\n            $table->text('last_error')->nullable();\n            $table->timestamps();\n            $table->index(['meter_code', 'period_start', 'period_end'], 'developer_meter_period_idx');\n            $table->index(['status', 'generated_at'], 'developer_meter_status_generated_idx');\n        });\n\n        Schema::create('developer_meter_batch_items', function (Blueprint $table): void {\n            $table->id();\n            $table->foreignId('developer_meter_batch_id')->constrained()->cascadeOnDelete();\n            $table->foreignId('developer_organization_id')->constrained()->restrictOnDelete();\n            $table->foreignId('developer_product_id')->nullable()->constrained()->nullOnDelete();\n            $table->char('idempotency_key', 64)->unique();\n            $table->unsignedBigInteger('usage_record_count');\n            $table->unsignedBigInteger('units');\n            $table->json('dimensions')->nullable();\n            $table->timestamps();\n            $table->unique(\n                ['developer_meter_batch_id', 'developer_organization_id', 'developer_product_id'],\n                'developer_meter_item_group_unique',\n            );\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::dropIfExists('developer_meter_batch_items');\n        Schema::dropIfExists('developer_meter_batches');\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_05_24_123000_add_metadata_to_wnba_players_table.php",
+      "sha256": "c2f6d81578767790e076bd6cb8269385c47a4114693e2c45b5aed36b7bffb278",
+      "lines": 54,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "wnba_players"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        if (! Schema::hasTable('wnba_players')) {\n            return;\n        }\n\n        Schema::table('wnba_players', function (Blueprint $table): void {\n            if (! Schema::hasColumn('wnba_players', 'age')) {\n                $table->unsignedSmallInteger('age')->nullable()->after('weight');\n            }\n\n            if (! Schema::hasColumn('wnba_players', 'experience')) {\n                $table->unsignedSmallInteger('experience')->nullable()->after('age');\n            }\n\n            if (! Schema::hasColumn('wnba_players', 'college')) {\n                $table->string('college')->nullable()->after('experience');\n            }\n\n            if (! Schema::hasColumn('wnba_players', 'status')) {\n                $table->string('status', 50)->nullable()->after('college');\n            }\n        });\n    }\n\n    public function down(): void\n    {\n        if (! Schema::hasTable('wnba_players')) {\n            return;\n        }\n\n        Schema::table('wnba_players', function (Blueprint $table): void {\n            $drops = [];\n\n            foreach (['age', 'experience', 'college', 'status'] as $column) {\n                if (Schema::hasColumn('wnba_players', $column)) {\n                    $drops[] = $column;\n                }\n            }\n\n            if ($drops !== []) {\n                $table->dropColumn($drops);\n            }\n        });\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_07_20_010000_add_nflverse_fields_to_nfl_games_table.php",
+      "sha256": "a40d933a98f0d4b58dccf8e714b26867972de4104f17189954a6f39c8ae52704",
+      "lines": 54,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "nfl_games"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::table('nfl_games', function (Blueprint $table) {\n            $table->string('nflverse_game_id', 32)->nullable()->unique()->after('espn_uid');\n            $table->string('home_qb_id', 64)->nullable()->after('away_score');\n            $table->string('home_qb_name', 128)->nullable()->after('home_qb_id');\n            $table->string('away_qb_id', 64)->nullable()->after('home_qb_name');\n            $table->string('away_qb_name', 128)->nullable()->after('away_qb_id');\n            $table->string('home_coach', 128)->nullable()->after('away_qb_name');\n            $table->string('away_coach', 128)->nullable()->after('home_coach');\n            $table->string('stadium_id', 64)->nullable()->after('venue_name');\n            $table->string('roof', 64)->nullable()->after('stadium_id');\n            $table->string('surface', 64)->nullable()->after('roof');\n            $table->unsignedTinyInteger('home_rest')->nullable()->after('surface');\n            $table->unsignedTinyInteger('away_rest')->nullable()->after('home_rest');\n            $table->boolean('division_game')->nullable()->after('away_rest');\n\n            $table->index(['season', 'season_type', 'week'], 'nfl_games_season_type_week_index');\n            $table->index(['home_qb_id', 'away_qb_id'], 'nfl_games_qb_ids_index');\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::table('nfl_games', function (Blueprint $table) {\n            $table->dropIndex('nfl_games_qb_ids_index');\n            $table->dropIndex('nfl_games_season_type_week_index');\n            $table->dropUnique(['nflverse_game_id']);\n            $table->dropColumn([\n                'nflverse_game_id',\n                'home_qb_id',\n                'home_qb_name',\n                'away_qb_id',\n                'away_qb_name',\n                'home_coach',\n                'away_coach',\n                'stadium_id',\n                'roof',\n                'surface',\n                'home_rest',\n                'away_rest',\n                'division_game',\n            ]);\n        });\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_09_13_210000_add_epa_calculated_at_to_play_tables.php",
+      "sha256": "866af6bd62f2360c174254c103cd8c71426363d36bdf045d9a47473e3292e4b6",
+      "lines": 54,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\DB;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    /**\n     * @var list<string>\n     */\n    private array $tables = [\n        'nba_plays',\n        'nfl_plays',\n        'cbb_plays',\n        'cfb_plays',\n        'wcbb_plays',\n    ];\n\n    public function up(): void\n    {\n        foreach ($this->tables as $tableName) {\n            if (! Schema::hasTable($tableName) || Schema::hasColumn($tableName, 'epa_calculated_at')) {\n                continue;\n            }\n\n            Schema::table($tableName, function (Blueprint $table): void {\n                $table->timestamp('epa_calculated_at')->nullable()->after('true_epa')->index();\n            });\n\n            DB::table($tableName)\n                ->where(function ($query): void {\n                    $query->whereNotNull('true_epa')\n                        ->orWhereNotNull('expected_points_before')\n                        ->orWhereNotNull('expected_points_after');\n                })\n                ->update(['epa_calculated_at' => DB::raw('updated_at')]);\n        }\n    }\n\n    public function down(): void\n    {\n        foreach ($this->tables as $tableName) {\n            if (! Schema::hasTable($tableName) || ! Schema::hasColumn($tableName, 'epa_calculated_at')) {\n                continue;\n            }\n\n            Schema::table($tableName, function (Blueprint $table): void {\n                $table->dropColumn('epa_calculated_at');\n            });\n        }\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_09_30_020000_create_nfl_game_depth_chart_links_table.php",
+      "sha256": "8f390d90d88ea4bfa5210c4c3fe23fcad4606d5c155dbe718a4c46dd336b82a8",
+      "lines": 54,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "nfl_game_depth_chart_links"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        // MySQL keeps completed DDL when a later constraint fails. Resume the\n        // initial deployment without dropping any recorded evidence.\n        if (Schema::hasTable('nfl_game_depth_chart_links')) {\n            $foreignKeys = array_column(Schema::getForeignKeys('nfl_game_depth_chart_links'), 'columns');\n            $indexes = array_column(Schema::getIndexes('nfl_game_depth_chart_links'), 'name');\n            Schema::table('nfl_game_depth_chart_links', function (Blueprint $table) use ($foreignKeys, $indexes): void {\n                if (! in_array(['prediction_feature_snapshot_id'], $foreignKeys, true)) {\n                    $table->foreign('prediction_feature_snapshot_id', 'nfl_depth_link_revision_fk')->references('id')->on('prediction_feature_snapshots')->restrictOnDelete();\n                }\n                if (! in_array('nfl_depth_link_revision_side_unique', $indexes, true)) {\n                    $table->unique(['prediction_feature_snapshot_id', 'side'], 'nfl_depth_link_revision_side_unique');\n                }\n                if (! in_array('nfl_depth_link_game_history_index', $indexes, true)) {\n                    $table->index(['game_id', 'side', 'id'], 'nfl_depth_link_game_history_index');\n                }\n            });\n\n            return;\n        }\n\n        Schema::create('nfl_game_depth_chart_links', function (Blueprint $table): void {\n            $table->id();\n            $table->foreignId('game_id')->constrained('nfl_games')->restrictOnDelete();\n            $table->foreignId('team_id')->constrained('nfl_teams')->restrictOnDelete();\n            $table->string('side', 4);\n            $table->foreignId('snapshot_id')->constrained('nfl_depth_chart_snapshots')->restrictOnDelete();\n            $table->foreignId('prediction_feature_snapshot_id')->constrained('prediction_feature_snapshots', indexName: 'nfl_depth_link_revision_fk')->restrictOnDelete();\n            $table->timestamp('observed_at');\n            $table->timestamp('as_of');\n            $table->timestamp('selected_at');\n            $table->string('source');\n            $table->string('identity_status');\n            $table->string('selection_mode');\n            $table->json('evidence')->nullable();\n            $table->unique(['prediction_feature_snapshot_id', 'side'], 'nfl_depth_link_revision_side_unique');\n            $table->index(['game_id', 'side', 'id'], 'nfl_depth_link_game_history_index');\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::dropIfExists('nfl_game_depth_chart_links');\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_03_22_190000_add_narrative_fields_to_remaining_predictions_tables.php",
+      "sha256": "33b1cc9f10b88f27b4c8e3c1d20188ae5cea53dea2ee957e1184593ba8eb1b88",
+      "lines": 55,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    /**\n     * @var array<int, string>\n     */\n    private array $tables = [\n        'nfl_predictions',\n        'cbb_predictions',\n        'mlb_predictions',\n        'cfb_predictions',\n        'wnba_predictions',\n        'wcbb_predictions',\n    ];\n\n    public function up(): void\n    {\n        foreach ($this->tables as $tableName) {\n            Schema::table($tableName, function (Blueprint $table) {\n                $table->json('narrative_json')->nullable()->after('live_updated_at');\n                $table->string('narrative_provider', 32)->nullable()->after('narrative_json');\n                $table->string('narrative_model', 64)->nullable()->after('narrative_provider');\n                $table->string('narrative_input_hash', 64)->nullable()->after('narrative_model');\n                $table->unsignedInteger('narrative_latency_ms')->nullable()->after('narrative_input_hash');\n                $table->timestamp('narrative_generated_at')->nullable()->after('narrative_latency_ms');\n\n                $table->index('narrative_input_hash');\n                $table->index('narrative_generated_at');\n            });\n        }\n    }\n\n    public function down(): void\n    {\n        foreach ($this->tables as $tableName) {\n            Schema::table($tableName, function (Blueprint $table) {\n                $table->dropIndex(['narrative_input_hash']);\n                $table->dropIndex(['narrative_generated_at']);\n                $table->dropColumn([\n                    'narrative_json',\n                    'narrative_provider',\n                    'narrative_model',\n                    'narrative_input_hash',\n                    'narrative_latency_ms',\n                    'narrative_generated_at',\n                ]);\n            });\n        }\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_03_25_150000_create_supported_sport_depth_chart_tables.php",
+      "sha256": "508ebde4cf7969e01e47955fc0563061ded7cd37f44f44126f890a6bb25bc296",
+      "lines": 55,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        $this->createDepthChartTable('nfl');\n        $this->createDepthChartTable('nba');\n        $this->createDepthChartTable('mlb');\n    }\n\n    public function down(): void\n    {\n        Schema::dropIfExists('mlb_depth_chart_entries');\n        Schema::dropIfExists('nba_depth_chart_entries');\n        Schema::dropIfExists('nfl_depth_chart_entries');\n    }\n\n    private function createDepthChartTable(string $sport): void\n    {\n        Schema::create(\"{$sport}_depth_chart_entries\", function (Blueprint $table) use ($sport) {\n            $table->id();\n            $table->foreignId('team_id')->constrained(\"{$sport}_teams\")->onDelete('cascade');\n            $table->foreignId('player_id')->nullable()->constrained(\"{$sport}_players\")->nullOnDelete();\n            $table->unsignedSmallInteger('season');\n            $table->string('espn_depth_chart_id', 100)->nullable();\n            $table->string('depth_chart_name', 150)->nullable();\n            $table->string('position_slot_key', 50);\n            $table->string('position_espn_id', 50)->nullable();\n            $table->string('position_code', 50)->nullable();\n            $table->string('position_name', 150)->nullable();\n            $table->string('position_display_name', 150)->nullable();\n            $table->string('espn_athlete_id', 50)->nullable();\n            $table->unsignedInteger('slot_order')->nullable();\n            $table->unsignedInteger('depth_rank')->default(1);\n            $table->boolean('is_starter')->default(false);\n            $table->timestamp('source_updated_at')->nullable();\n            $table->json('raw_payload')->nullable();\n            $table->timestamps();\n\n            $table->unique(\n                ['team_id', 'season', 'espn_depth_chart_id', 'position_slot_key', 'depth_rank', 'espn_athlete_id'],\n                \"{$sport}_depth_chart_entries_unique\"\n            );\n            $table->index(['team_id', 'season'], \"{$sport}_depth_chart_team_season_index\");\n            $table->index(['team_id', 'season', 'position_slot_key'], \"{$sport}_depth_chart_position_index\");\n            $table->index(['team_id', 'season', 'is_starter'], \"{$sport}_depth_chart_starter_index\");\n            $table->index('espn_athlete_id', \"{$sport}_depth_chart_athlete_index\");\n        });\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_04_02_120000_add_season_fields_to_mlb_predictions_table.php",
+      "sha256": "d09a3c2a907b9879cbee8129ad6be6729ddee6a270111d917a27c01a7c253e0a",
+      "lines": 56,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\DB;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    private const TABLE = 'mlb_predictions';\n\n    public function up(): void\n    {\n        Schema::table(self::TABLE, function (Blueprint $table): void {\n            if (! Schema::hasColumn(self::TABLE, 'season')) {\n                $table->unsignedSmallInteger('season')->nullable()->after('game_id');\n                $table->index('season');\n            }\n\n            if (! Schema::hasColumn(self::TABLE, 'season_type')) {\n                $table->string('season_type', 20)->nullable()->after('season');\n                $table->index(['season', 'season_type'], 'mlb_predictions_season_season_type_index');\n            }\n        });\n\n        DB::table(self::TABLE)\n            ->join('mlb_games', 'mlb_predictions.game_id', '=', 'mlb_games.id')\n            ->select('mlb_predictions.id', 'mlb_games.season', 'mlb_games.season_type')\n            ->orderBy('mlb_predictions.id')\n            ->chunkById(500, function ($rows): void {\n                foreach ($rows as $row) {\n                    DB::table(self::TABLE)\n                        ->where('id', $row->id)\n                        ->update([\n                            'season' => $row->season,\n                            'season_type' => $row->season_type,\n                        ]);\n                }\n            }, 'mlb_predictions.id', 'id');\n    }\n\n    public function down(): void\n    {\n        Schema::table(self::TABLE, function (Blueprint $table): void {\n            if (Schema::hasColumn(self::TABLE, 'season_type')) {\n                $table->dropIndex('mlb_predictions_season_season_type_index');\n                $table->dropColumn('season_type');\n            }\n\n            if (Schema::hasColumn(self::TABLE, 'season')) {\n                $table->dropIndex(['season']);\n                $table->dropColumn('season');\n            }\n        });\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_05_23_120000_create_mlb_bet_filter_results_table.php",
+      "sha256": "132fb0d3663a393068677c668d71ed4d126dc0ee36f989d4d34684e78b6c1bea",
+      "lines": 56,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "mlb_bet_filter_results"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::create('mlb_bet_filter_results', function (Blueprint $table) {\n            $table->id();\n            $table->foreignId('game_id')->constrained('mlb_games')->cascadeOnDelete();\n            $table->foreignId('prediction_id')->constrained('mlb_predictions')->cascadeOnDelete();\n            $table->unsignedSmallInteger('season');\n            $table->string('season_type', 8)->nullable();\n            $table->date('game_date')->nullable();\n            $table->date('as_of_date');\n            $table->string('filter_version', 64)->default('selective_mlb_bet_filter_v1');\n            $table->string('market', 24);\n            $table->string('pick_side', 16);\n            $table->foreignId('team_id')->nullable()->constrained('mlb_teams')->nullOnDelete();\n            $table->string('team_name')->nullable();\n            $table->unsignedTinyInteger('score');\n            $table->string('classification', 16);\n            $table->decimal('model_probability', 7, 4)->nullable();\n            $table->integer('market_price')->nullable();\n            $table->decimal('market_implied_probability', 7, 4)->nullable();\n            $table->decimal('probability_edge', 7, 4)->nullable();\n            $table->decimal('edge_runs', 6, 2)->nullable();\n            $table->decimal('model_line', 6, 2)->nullable();\n            $table->decimal('market_line', 6, 2)->nullable();\n            $table->decimal('closing_line', 6, 2)->nullable();\n            $table->integer('closing_price')->nullable();\n            $table->decimal('clv', 7, 3)->nullable();\n            $table->json('reason_codes')->nullable();\n            $table->json('risk_flags')->nullable();\n            $table->json('metadata')->nullable();\n            $table->boolean('result_hit')->nullable();\n            $table->decimal('actual_margin', 6, 1)->nullable();\n            $table->decimal('actual_total', 6, 1)->nullable();\n            $table->timestamp('graded_at')->nullable();\n            $table->timestamps();\n\n            $table->unique(['prediction_id', 'market', 'pick_side', 'as_of_date'], 'mlb_bet_filter_unique_snapshot');\n            $table->index(['season', 'market', 'classification'], 'mlb_bet_filter_market_class_lookup');\n            $table->index(['season', 'graded_at'], 'mlb_bet_filter_graded_lookup');\n            $table->index(['game_date', 'classification'], 'mlb_bet_filter_slate_lookup');\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::dropIfExists('mlb_bet_filter_results');\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_07_26_120000_add_storage_provenance_to_model_artifacts.php",
+      "sha256": "1aece22e13d8fd2ee7c31267573f9057449205f9152b920f4f5415c1a20a73ea",
+      "lines": 56,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "model_artifacts"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::table('model_artifacts', function (Blueprint $table): void {\n            $table->string('artifact_disk', 64)->nullable()->after('artifact_path');\n            $table->text('artifact_object_key')->nullable()->after('artifact_disk');\n            $table->text('artifact_uri')->nullable()->after('artifact_object_key');\n            $table->unsignedBigInteger('artifact_size')->nullable()->after('artifact_hash');\n            $table->string('artifact_content_type', 128)->nullable()->after('artifact_size');\n\n            $table->string('dataset_path')->nullable()->after('dataset_hash');\n            $table->string('dataset_disk', 64)->nullable()->after('dataset_path');\n            $table->text('dataset_object_key')->nullable()->after('dataset_disk');\n            $table->text('dataset_uri')->nullable()->after('dataset_object_key');\n            $table->unsignedBigInteger('dataset_size')->nullable()->after('dataset_uri');\n            $table->string('dataset_content_type', 128)->nullable()->after('dataset_size');\n\n            $table->string('evaluation_report_disk', 64)->nullable()->after('evaluation_report_path');\n            $table->text('evaluation_report_object_key')->nullable()->after('evaluation_report_disk');\n            $table->text('evaluation_report_uri')->nullable()->after('evaluation_report_object_key');\n            $table->unsignedBigInteger('evaluation_report_size')->nullable()->after('evaluation_report_hash');\n            $table->string('evaluation_report_content_type', 128)->nullable()->after('evaluation_report_size');\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::table('model_artifacts', function (Blueprint $table): void {\n            $table->dropColumn([\n                'artifact_disk',\n                'artifact_object_key',\n                'artifact_uri',\n                'artifact_size',\n                'artifact_content_type',\n                'dataset_path',\n                'dataset_disk',\n                'dataset_object_key',\n                'dataset_uri',\n                'dataset_size',\n                'dataset_content_type',\n                'evaluation_report_disk',\n                'evaluation_report_object_key',\n                'evaluation_report_uri',\n                'evaluation_report_size',\n                'evaluation_report_content_type',\n            ]);\n        });\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_03_12_140000_add_cfbd_fields_to_cfb_teams_and_metrics.php",
+      "sha256": "cbc3ebd0386d89c71f430709bd3cf4c9a0152fc04fbe3a68f0d3559d77c19663",
+      "lines": 58,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "cfb_teams",
+        "cfb_team_metrics"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::table('cfb_teams', function (Blueprint $table) {\n            if (! Schema::hasColumn('cfb_teams', 'cfbd_team_id')) {\n                $table->unsignedInteger('cfbd_team_id')->nullable()->after('espn_id')->index();\n            }\n        });\n\n        Schema::table('cfb_team_metrics', function (Blueprint $table) {\n            if (! Schema::hasColumn('cfb_team_metrics', 'fpi')) {\n                $table->decimal('fpi', 8, 2)->nullable()->after('losses');\n            }\n            if (! Schema::hasColumn('cfb_team_metrics', 'cfbd_wepa_offense')) {\n                $table->decimal('cfbd_wepa_offense', 10, 4)->nullable()->after('rest_travel_fatigue');\n            }\n            if (! Schema::hasColumn('cfb_team_metrics', 'cfbd_wepa_defense')) {\n                $table->decimal('cfbd_wepa_defense', 10, 4)->nullable()->after('cfbd_wepa_offense');\n            }\n            if (! Schema::hasColumn('cfb_team_metrics', 'cfbd_wepa_net')) {\n                $table->decimal('cfbd_wepa_net', 10, 4)->nullable()->after('cfbd_wepa_defense');\n            }\n            if (! Schema::hasColumn('cfb_team_metrics', 'cfbd_wepa_payload')) {\n                $table->json('cfbd_wepa_payload')->nullable()->after('cfbd_wepa_net');\n            }\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::table('cfb_team_metrics', function (Blueprint $table) {\n            $drops = [];\n\n            foreach (['fpi', 'cfbd_wepa_offense', 'cfbd_wepa_defense', 'cfbd_wepa_net', 'cfbd_wepa_payload'] as $column) {\n                if (Schema::hasColumn('cfb_team_metrics', $column)) {\n                    $drops[] = $column;\n                }\n            }\n\n            if ($drops !== []) {\n                $table->dropColumn($drops);\n            }\n        });\n\n        Schema::table('cfb_teams', function (Blueprint $table) {\n            if (Schema::hasColumn('cfb_teams', 'cfbd_team_id')) {\n                $table->dropColumn('cfbd_team_id');\n            }\n        });\n    }\n};\n"
+    },
+    {
+      "path": "database/migrations/2026_09_19_180000_version_cfb_elo_integrity.php",
+      "sha256": "2fc2c1c7bc27bca8211c11afc33e248e0d6bfaebf21128bbdc17464113e13af1",
+      "lines": 59,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "tables": [
+        "cfb_elo_ratings",
+        "cfb_elo_season_initializations",
+        "cfb_elo_rebuilds"
+      ],
+      "full_schema_and_rollback_source": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        // The original game/date migration was MySQL-only. Give every driver the same schema.\n        if (! Schema::hasColumn('cfb_elo_ratings', 'game_id')) {\n            Schema::table('cfb_elo_ratings', function (Blueprint $table) {\n                $table->unsignedBigInteger('game_id')->nullable();\n                $table->date('date')->nullable();\n            });\n        }\n        Schema::table('cfb_elo_ratings', function (Blueprint $table) {\n            // Preserve an index supporting MySQL's team foreign key when replacing its unique index.\n            $table->index('team_id', 'cfb_elo_team_integrity_index');\n            $table->unsignedTinyInteger('active_slot')->nullable()->default(1);\n            $table->decimal('elo_before', 10, 2)->nullable();\n            $table->string('model_version', 40)->nullable();\n            $table->string('result_fingerprint', 64)->nullable();\n            $table->unsignedBigInteger('season_initialization_id')->nullable();\n            $table->timestamp('rebuilt_at')->nullable();\n        });\n        // Legacy uniqueness is retired by a later, explicitly reviewed contract migration.\n        Schema::table('cfb_elo_ratings', fn (Blueprint $table) => $table->unique(['team_id', 'game_id', 'active_slot'], 'cfb_elo_active_pair_unique'));\n        Schema::create('cfb_elo_season_initializations', function (Blueprint $table) {\n            $table->id();\n            $table->unsignedBigInteger('team_id');\n            $table->integer('season');\n            $table->string('model_version', 40);\n            $table->decimal('prior_rating', 10, 2);\n            $table->decimal('initial_rating', 10, 2);\n            $table->decimal('regression_factor', 5, 4);\n            $table->unsignedBigInteger('source_rating_id')->nullable();\n            $table->unsignedTinyInteger('active_slot')->nullable()->default(1);\n            $table->timestamps();\n            $table->unique(['team_id', 'season', 'active_slot'], 'cfb_elo_active_initialization_unique');\n        });\n        Schema::create('cfb_elo_rebuilds', function (Blueprint $table) {\n            $table->id();\n            $table->string('model_version', 40);\n            $table->string('status', 30);\n            $table->string('input_digest', 64);\n            $table->json('payload');\n            $table->json('comparison');\n            $table->timestamps();\n        });\n    }\n\n    public function down(): void\n    {\n        // A rollback must not silently discard preserved historical versions.\n        throw new RuntimeException('CFB Elo integrity migration is forward-only; retained rating versions must be preserved.');\n    }\n};\n"
+    }
+  ],
+  "owning_references": [
+    {
+      "path": "app/Services/MLB/GameWeatherService.php",
+      "sha256": "34367a3458e36b4383199937467e14d8c528a915f4061544187da1d49995bd2d",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Console/Commands/HealthcheckValidateData.php",
+      "sha256": "a7ab3c97f030ee527e30fcbc9d4f4aa760ef4187866696b055eecf5d3e087131",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Actions/MLB/GradePredictions.php",
+      "sha256": "0865b8a2ab7ce6f0bceebbc0e533569b262974d28c0ab5efc5b8412bcad6ceeb",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Services/Research/GameResearchService.php",
+      "sha256": "46f094265e1e713c49473955061bb59b6efd641fc83d4534f006169e6c0c64cb",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Actions/ESPN/NFL/SyncCoaches.php",
+      "sha256": "faf73daa29edc583fa4d5ff9496c0a89b42ca3ddebb3b2a89b5cead4c34530d9",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Console/Commands/Sports/AnalyzeDailyPredictionsWithAiCommand.php",
+      "sha256": "a90e0420f993dc449d2222a563334783bd8e29b2f28faea5c7337dc90e042b50",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Actions/CBB/CalculatePossessionMetrics.php",
+      "sha256": "5a4d8cd76d52c031850a40dec65c55449ee2cadc54056c41038b65be1ff3882e",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Console/Commands/CFB/ExportScoringTrainingCommand.php",
+      "sha256": "cd9926528fa5c263bdb8545c6ffe1fe9414588eeb6443c80f829b44d1978858c",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Actions/MLB/GeneratePlayoffForecast.php",
+      "sha256": "46d194c15d8f701baf754f0f52a90db05dd526e2415119153aa0201d65cd307f",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Services/Sports/SportEventIdentitySynchronizer.php",
+      "sha256": "c84861299d288348324a3590648d72e76449d91012c3b6477c3be210b3c54fb4",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Actions/OddsApi/SyncFuturesOdds.php",
+      "sha256": "c71de786e060f00a4faefc59f89cbae9451623307ce23827093c68f5956986ed",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Services/MLB/MlbStartingPitcherForecastService.php",
+      "sha256": "7a00a0f0fe561b58231553feb4ea59b8b1ad6f3ed0ebeb5bfcafa175a13f4acc",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Services/DeveloperPlatform/DeveloperMeterBatchBuilder.php",
+      "sha256": "23f46628d86951f6330d5b3df6b76818c1461f41085106a5d293e7cad095fccb",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Models/WNBA/Player.php",
+      "sha256": "96c7370ef4cccb64ba9be011eb44f72c2631e73454f860c6bb1e21f1eb1b4990",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Console/Commands/NFL/ImportNflverseLayerCommand.php",
+      "sha256": "6a76d498d8c42f86d2a1bb6f3fb086c275858f9d147ebde7e70b2d531008be82",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Actions/CBB/CalculateGamePlayEpa.php",
+      "sha256": "afead6797b1bce0056359200be7ab8d129e6c9759039ad52ad0c6f895cbfa9d2",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Services/NFL/GameDepthChartLinkRecorder.php",
+      "sha256": "166bea30046122509b58a847e04fde1fc2f32abcb271bc29f63b7c75c5d670dd",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Jobs/Predictions/GeneratePredictionNarrative.php",
+      "sha256": "c400e2f6347b107b95c01a6ccad47f2ef01d0d648f659dbbe5059952a7d1f9f1",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Models/MLB/Prediction.php",
+      "sha256": "fd4b3ac20e4e4c9cd4bc35d340a479b4b6db0162a96b9dde741fc58eb55a4e3f",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Services/MLB/MlbBettingSignalService.php",
+      "sha256": "a7b8237037d18e1195345c10940ac06308953cc1698e32b46186b0e6b403fa56",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Services/ML/ModelArtifactRegistry.php",
+      "sha256": "fb578ce9bbef43923c4b4aa24ab151c957437fd13ea3be5b8b57fa4e71563dd5",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Console/Commands/CFB/SyncPreseasonTeamSignalsCommand.php",
+      "sha256": "9958ecf1b5418f3c672271c7c910da490fc69725d341fa60936320c4eb2aa0ad",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    },
+    {
+      "path": "app/Actions/CFB/CalculateElo.php",
+      "sha256": "41776563688f3e0fe3fe7ed9f1270d7558974c1e2c2633f50bb49ebebdf73329",
+      "depth": "targeted owning writes/modelconstraints only; not newfullruntime coverage"
+    }
+  ],
+  "notes": {
+    "report_and_weather": "MLB weather gameUNIQUEFKcascade; roof32 indexed+nullableweather/observed/provider; defaultindoorfalse not observedproof. Validation AI nullableJSON/provider32/model64/time presence-guarded, down drops preexistingfields too. Context reports sport16/GameID withoutFK,statusready/confidence0, JSON and researched/expiryindexes: no DB currentGame source proof.",
+    "MLB_total_and_playoffs": "Nullable total side/result10+line/edge6,2. Stage probabilities6,5default0 presenceguarded, mathematically not rangeCHECK; preserved historical defaultnot recalculated evidence. Down erases stored grades/probabilities and may remove priorcolumns not owned.",
+    "coaches": "Coach providerID50UNIQUE, career/rawJSON; coachseason coach+teamcascadeFK, unique(season,team,role) with head_coach default; no duplicate seasonrole, multi-coach historical record notguaranteed. Down dependentseason tablefirst.",
+    "AI_and_possessions": "AI daily unique(sport,legacyPrediction,market,date), source hash/index/JSON/confidencesuint8 without[0,100]CHECK; later canonicalnullable path separate. CBB possession unique(team,season,date), counters+rates default0, teamcascadeFK; actual aggregator derives ratios andupserts, defaultzero is legacy storage convention not processing completeness.",
+    "exports": "Dataset manifest publicULIDunique, immutablepartition content unique(dataset,sport,season,format,sha), schema/content/manifesthashes64, disk64/keyTEXT/URI/countsuint64/time. Actual CFB export checks persisted registry exactbefore success; schema alone neither object integrity nor trainingauthority.",
+    "EPA": "TrueEPA column addition booleaneligiblefalse +nullable8,3before/after/epa. Later calculated_at backfills from updated_at ifANYpoint/epa nonnull; historical marker does not prove fullcalculation/source observation, current completeness policy remains owning runtime. Down drops fields/indices implicitly asdriver supports; no rollback semantics preservation.",
+    "identity_and_futures": "Seven sportGame tables nullableEventFKnullOnDelete with explicit tableuniqueEventID; multipleNULL permitted, oneEventpergameTABLE only, crosssport collision appowned. Futures snapshots contentkey40unique/raw/provider/game/time +nullable multiple sports team/playerFKs nullOnDelete, no exactly-one-sport CHECK; observation auditnot approval.",
+    "pitcher_forecast": "Game/teamcascadeFK, side ENUMhome/away, hash64unique, ESPNNamespace IDs50 notlocalplayerFK, confidence6,5+ratings/evidence/forecasttime/startnullable/knownfalse and lateroutcome fields. Currentservice hashes model/game/side/pitcher/evidence. Stored uniquenessnot current/sourcevalidity.",
+    "meter": "Batch/idempotency64unique +ULIDunique, period/statuspending/countunitsuint64; itemsbatchcascade/orgRESTRICT/productnullOnDelete, itemidempotencyunique +nullableproduct groupedunique. SQLmultipleNULLproduct means groupeduniquealone insufficient; independent idempotencykey protects intendedidentity. Builder hashes batch/org/product-or-none. Downdropsitemsbeforebatches but erasesbillingreceipts.",
+    "NFL_and_WNBA": "WNBA player nullable age/experienceushort/college/status50 presenceguarded; no inferredhistoricdefaults. NFLverse gameID32nullableunique +QB64/name128/coaches/stadium/roof/restuint8/divisionnullable +seasonweek/QB indexes. Provider namespacesnot interchangeable, producer matching/source clocks separately gated.",
+    "depth_links": "NFL depth linkGame/team/snapshot/revision RESTRICTFKs, unique(revision,side), game-side-id historyindex/times/source/identity/evidence. Existingtable recovery inspects FKcolumns/indexNAMES only; not complete semantic shape equivalence (wrong referencedtable/same namedincorrectindex driftnot certified). Downdropshistory.",
+    "depth_entries": "NFL/NBA/MLB teamcascade/playernullable nullOnDelete, season/providerchart/positions/providerathlete/depth rank/defaultstarterfalse and raw/time. Compositeunique contains nullable chart/athlete => SQLNULLs permit multiple logicalmissing rows; exact produceridentity/upsert contract required, not a DBtotaldedup guarantee.",
+    "narrative_and_seasons": "6sport legacy narrative nullableJSON/provider/model/hash/time +hash/timeindexes, downerasesnarratives. MLB prediction season/type nullable then joinedGame chunkById500 backfill overwrites currentjoinedseason/type; unmatchedrows remainNULL, irreversiblehistoricbefore not retained.",
+    "artifact_and_CFBD": "Artifact adds nullable storage disk64/pathVARCHAR255/keysURI TEXT/sizeuint64/type128 for3 roles. No SQLcontent/source authority; acceptedRegistry currentrole/ownedproof handlesit. CFBDteamIDuintnullable indexednotunique; nullableFPI/WEPA decimals+payload, namespace resolution appowned. Down may drop preexistingcolumns.",
+    "CFB_Elo": "Expand compatible game/date ifabsent; supportingteamindex, active_slotuint8nullable default1 +elo_before/version40/fingerprint/sourceinit/rebuilttime, unique(team,game,active_slot). NULL permits inactivehistory; seasoninitialization unique(team,season,active_slot), rebuildJSONaudit. Forward-onlydownthrows; Nov19contract separate, nohistoricalversions discarded."
+  },
+  "limits": [
+    "Source only, no actualdeployed columns/index equivalence/manualdrift or production SQL/PDO/TLS/grants/PITR proof.",
+    "Fresh schema, populated upgrades, destructive/asymmetric down, MDL/online capacity separate; no unchangedmigration tests.",
+    "Historical defaults/normalization/rollback loss documented, neverbackstamped orrewritten."
+  ],
+  "coverage_sha256": "e835d65d8225f99166d4aa0460a12cb00679e99a24f2fd02adc8b59cc94d2c3d"
+}

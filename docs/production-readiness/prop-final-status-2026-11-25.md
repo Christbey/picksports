@@ -1,0 +1,7 @@
+# Prop final-status admission — November 25, 2026
+
+A final scoped check confirmed `GradePlayerProps` still selected only STATUS_FINAL after its separate identity/statistical admission fixes. Four actual linked-player regression cases (NBA points and NFL receptions, each under FINAL and FULL_TIME) reproduced **2 failures / 2 passes / 8 assertions** before the correction. The two FULL_TIME rows were not graded despite complete scores and sufficient supported statistics.
+
+The sole runtime change imports the shared ESPN GameData final-status list and uses it in the existing query. Both nonnull score checks remain; no participation, exact identity, required-stat, push, calibration, unsupported-market, correction or backfill policy changed. This does not claim MLB-specific prop mappings or WCBB prop support, nor does it add WNBA forecast-grading age rules to the distinct prop path.
+
+After the correction, all five prop-related files passed **53 tests / 202 assertions**, including the previous49 cases plus the four new final-state cases. The first narrower NBA/NFL/new-status invocation passed25/81. Scoped Pint and diff checks passed. These are targeted SQLite-memory results **after** the source change; a concurrently running full PHP run started against earlier source and must not be represented as final candidate coverage for this patch. Parent owns final candidate integration evidence. No provider/network/production access occurred.

@@ -6,7 +6,6 @@ use App\DataTransferObjects\ESPN\GameData;
 use App\Models\CFB\Game;
 use App\Services\ESPN\CFB\EspnService;
 use App\Services\Sports\SportEventIdentitySynchronizer;
-use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 class SyncGameMetadata
@@ -41,8 +40,7 @@ class SyncGameMetadata
             $updates['neutral_site'] = (bool) $competition['neutralSite'];
         }
 
-        return DB::transaction(function () use ($game, $updates, $payload, $competition): bool {
-            $locked = Game::query()->lockForUpdate()->findOrFail($game->id);
+        app(SportEventIdentitySynchronizer::class)->mutateAndSync('cfb', $game, function (Game $locked) use ($updates, $payload, $competition): void {
             if ((string) $locked->espn_event_id !== (string) data_get($payload, 'header.id')
                 || (int) $locked->season !== (int) data_get($payload, 'header.season.year')
                 || ! in_array($locked->status, ['STATUS_SCHEDULED', 'STATUS_PRE_GAME', 'STATUS_DELAYED'], true)) {
@@ -62,9 +60,8 @@ class SyncGameMetadata
             $locked->fill($updates)->saveQuietly();
             // A successful provider verification must refresh source age even when values are unchanged.
             $locked->touchQuietly();
-            app(SportEventIdentitySynchronizer::class)->sync('cfb', $locked);
-
-            return true;
         });
+
+        return true;
     }
 }

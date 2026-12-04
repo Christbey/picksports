@@ -1,0 +1,32 @@
+{
+  "files": 3,
+  "lines": 660,
+  "coverage_sha256": "35f7a403e28b10297a55d174ff318539c40479ee8aa21fe2d5279ab1915cf453",
+  "rows": [
+    {
+      "path": "resources/js/components/game-page/TrendsComparisonCard.vue",
+      "sha256": "98df96cf2041e66a0067de0e843de06e98bb37825177273cd2f7622b38f4141a",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 272,
+      "semantic_notes": "Provides reviewed comparison context; observed sample-window/record/margin rows require source samples, explicit loading/evidence/history/pattern mobile views, workspace separately gates team evidence; historical patterns explicitly not probabilities/validated advantage."
+    },
+    {
+      "path": "resources/js/components/game-page/TrendCategoryDetails.vue",
+      "sha256": "e2769f55432a3c00530b354a57585bf85e208dd8d2c31aa5ba273245a38f2ef1",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 177,
+      "semantic_notes": "All recorded patterns retain conditional labels while highlight filtering remains delegated; locked category hides body and reports required tier; category and per-team counts displayed without creating samples. Server payload authorization remains separate."
+    },
+    {
+      "path": "resources/js/components/game-page/ContextLayerCard.vue",
+      "sha256": "df9dc0a5f35410d73edb58696fffe4196df989df42c070eba96b5c91cd0ab0b2",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 211,
+      "semantic_notes": "Loose context data display with initial derived records and null numeric fallback, default risk labels/counts when partial. Existing qualified NBA partial-context/default and refresh reactivity questions require full producer/parent reachable controls; no new defect inferred or repair performed."
+    }
+  ],
+  "scope": "Private current complete source; old context question retained qualified, no duplicated new finding/controls/changes."
+}

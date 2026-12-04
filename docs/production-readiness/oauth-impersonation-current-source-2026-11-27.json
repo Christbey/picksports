@@ -1,0 +1,62 @@
+{
+  "scope": "Six complete current private source reads, OAuth persistence repair independently reviewed separately",
+  "coverage": [
+    {
+      "path": "app/Http/Controllers/Auth/OauthController.php",
+      "sha256": "505de798543ef64dd547f43c2b63ccad56d9472a360922636c8b79ae3bc01c95",
+      "status": "reviewed",
+      "review_depth": "complete_source_file",
+      "reviewer": "root; OAuth persistence delta independently backend reviewed",
+      "limits": "Provider transport/native concurrency/encryption/entire account lifecycle not certified"
+    },
+    {
+      "path": "app/Http/Controllers/Auth/OauthOnboardingController.php",
+      "sha256": "50bd684a83ab266acaa81c05048eff7868f162622ba7a16942477ed3cda28845",
+      "status": "reviewed",
+      "review_depth": "complete_source_file",
+      "reviewer": "root; OAuth persistence delta independently backend reviewed",
+      "limits": "Provider transport/native concurrency/encryption/entire account lifecycle not certified"
+    },
+    {
+      "path": "app/Http/Controllers/Admin/ImpersonationController.php",
+      "sha256": "4697b06c0f5474f8464137da842c26b5838148a148aec758cebb531753f7fc78",
+      "status": "reviewed",
+      "review_depth": "complete_source_file",
+      "reviewer": "root; OAuth persistence delta independently backend reviewed",
+      "limits": "Provider transport/native concurrency/encryption/entire account lifecycle not certified"
+    },
+    {
+      "path": "app/Http/Controllers/Controller.php",
+      "sha256": "5f76e5caaae85359568896a10dc47954d3de002de8d3effb83e782070bbbc557",
+      "status": "reviewed",
+      "review_depth": "complete_source_file",
+      "reviewer": "root; OAuth persistence delta independently backend reviewed",
+      "limits": "Provider transport/native concurrency/encryption/entire account lifecycle not certified"
+    },
+    {
+      "path": "app/Models/OauthAccount.php",
+      "sha256": "061727ed76f2677b813867864e48c868e40ddbddc7bc20664eea156495ba1203",
+      "status": "reviewed",
+      "review_depth": "complete_source_file",
+      "reviewer": "root; OAuth persistence delta independently backend reviewed",
+      "limits": "Provider transport/native concurrency/encryption/entire account lifecycle not certified"
+    },
+    {
+      "path": "app/Http/Requests/Auth/OauthOnboardingStoreRequest.php",
+      "sha256": "d71bd64a5337a591aceaa0e7b24f1f4d7b8c43f66f043598c19dcc7280f2b715",
+      "status": "reviewed",
+      "review_depth": "complete_source_file",
+      "reviewer": "root; OAuth persistence delta independently backend reviewed",
+      "limits": "Provider transport/native concurrency/encryption/entire account lifecycle not certified"
+    }
+  ],
+  "findings": [
+    "Provider enabled check precedes redirect/callback; actual Socialite user() validates transport/state in library, not exercised by mocked local identity tests. Verified email required by existing policy.",
+    "Existing provider identity owner takes priority over email fallback. Local identity/account creation now atomic with save cancellation refusal, source receipt separately bound.",
+    "OAuth tokens/provider claims are hidden from model serialization; casts are not encrypted, so this source does not establish encryption at rest or retention/rotation policy.",
+    "Age onboarding uses accepted validation; persisted age flag save cancellation/current owner/connection requires separate boundary review.",
+    "Impersonation start authorizes admin and refuses nested/self impersonation; stop restores only current existing admin, otherwise logs out and invalidates session. Session original ID is retained server-side; controller Auth.loginUsingId false/concurrent target disappearance remains untested.",
+    "Shared base controller supplies backError/backFlash used by impersonation; no undefined-method issue."
+  ],
+  "changes": "OAuth accepted privately; other five inspected without runtime edits"
+}

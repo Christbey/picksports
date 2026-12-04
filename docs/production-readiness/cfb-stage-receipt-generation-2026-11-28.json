@@ -1,0 +1,111 @@
+{
+  "status": "SEALED PORTABLE + NATIVE_AFTER_ONLY; pending finalpeer/privateadoption",
+  "finding": "CFB-STAGE-RECEIPT-GENERATION-01",
+  "created_at_utc": "2026-11-28T01:10:33.439713+00:00",
+  "before": {
+    "failed": 3,
+    "passed": 1,
+    "assertions": 22,
+    "pest_seconds": 6.0,
+    "wrapper_seconds": 6.119348875
+  },
+  "current_after": {
+    "passed": 7,
+    "assertions": 52,
+    "pest_seconds": 10.39,
+    "wrapper_seconds": 10.474294875,
+    "memory_limit": "128M"
+  },
+  "existing_compatibility": {
+    "passed": 4,
+    "assertions": 14,
+    "pest_seconds": 1.81,
+    "wrapper_seconds": 1.894552292,
+    "source_epoch": "Same runtime bytes, prior unformatted newtest only; existing tests unchanged. Intentional work exceptions are reported in stderr; PHPUnit exit0."
+  },
+  "pint": "Final exact3 --test pass withunchangedposthashes; no rerun solelysourceformatting",
+  "contract": "Current-row reservation pins literal store ID/full unsignedINT attempt generation; terminal key/ID/generation/running CAS refuses superseded worker as busy. Only latest reserved generation can author terminalreceipt.",
+  "preserved": [
+    "Existing input hash/version1/cache600/resume/cooldown/state vocabulary",
+    "Full uint generation4294967295, exhaustedno-work refusal",
+    "Existing caller-owned transaction retained and never committed; rollback still removes receipt",
+    "No old test movements/deletions;7new expanded controls"
+  ],
+  "limits": [
+    "Expiration alone without a newer SQL reservation does not refuse completion; supersededgeneration is fenced.",
+    "Work callback sideeffects, forecasts, externalIO and outputs are not transactionally rolled back by this receipt fence.",
+    "Nested reservation under inherited caller transaction is not durable beforework; no new inherited-order/authority guarantee.",
+    "First simultaneous empty-row reservations may unique-fail/deadlock beforework under nativeSQL; no deadlock-free/cache+SQL atomicownership promise.",
+    "Private COW dependency epoch from FPIv5, not latestcombinedwholecandidate certification.",
+    "SQLite and MySQL sameprocess reentrant leaseexpiry controls; no independentPDO/nativeconcurrent gaplock or fleet certificate.",
+    "Nativeafteronly; initial3fail1positive before is SQLite, not nativebefore."
+  ],
+  "evidence": {
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-generation-before.log": "6177d5dd4544517abd88b3d397107d7f379345ce8378636b9c64decb2f9f72dc",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-generation-before-receipt.json": "d1520fdda2a1c1633257ac845bada364a80da1e879be1b3be6ee1ecfa9ad6032",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-generation-after.log": "ad5042e2bf0535fda16f2caba6140f6b022a0998677ce51eac5dbc49d243c951",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-generation-after-receipt.json": "49898972ff869983d7d60187944e3a8173f9f5818dc3de72797ec38c22bf6ae2",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-generation-existing-compat.log": "8c2940d61f749aa664e5a4549a3b4a004f72ba5192b7a7b396c769a206baf292",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-generation-existing-compat-receipt.json": "4e29235d43c01bf926e6d37fe50f40ec9274627d206647ac163e997384ce7f26",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-generation-formatted-final.log": "de66c928d15e6204e070852d1529b6e08cf2a079e33efb1cd3c1eae52cb058c9",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-generation-formatted-final-receipt.json": "00ff2a1a9ba76095042926f5da12e96344b9ac5f8ebeed44a731b715e38f7687",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-pint-final.log": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-pint-final-receipt.json": "e7ecea16ac4dfdd951d73c93e7ce2579ef32589d08ac5f3e28788cb399d724ae",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/CfbPipelineStage.before.php": "8331ffb47a00e94ee59b571fba879c0a9303f62f3d8388643383e5999e979a19",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/CfbPipelineStageGenerationBoundaryTest.before.php": "750c0a322bddef96a35dec7eff01e3f772b08a3696ca89ce335df10001dde21c",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/source-plan.json": "f8b43e00641a707fe4c8a3d5d48cb3eaafac18923991af719b17b2ea01bcae90",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-generation-draft-source.json": "5855bc9170cd13de1f1a589cfecc0685237414101e5feb9eeb8a0a441481ccd5",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-capture.json": "27bf9585bea3dba307f068d08493adb3c0c55800aa1f391d331e0fc34b5511b0",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-review/packet.json": "6cf413a731a069def4c4f8afdf7186d8fe30f2bcf1d7ddd47157b9485967f00e",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-review/run-native-stage7.prepared.py": "68989a29e6f7bb2ffb48b81ec82c7891951baaffe406fdb63d0aabbedf6f2eb1",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-review/catalog.json": "c638c7357741e5c4df86c05ddcfec4923cb45044e75fdc3fd1c950d59fd11c14",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-review/discovery.log": "9e59a1848c64afcadb6a8201e1697b37ecd5f2e257195270bbb7ec89895d251f",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-proof/full.xml": "b94924131af2bd0143cf40c2fc1e38c4d56372500e62d6f437dba2cc88962b00",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-proof/planned-1.xml": "b94924131af2bd0143cf40c2fc1e38c4d56372500e62d6f437dba2cc88962b00",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-proof/events-1.jsonl": "21ced64ce98d76726b92fd29c72f638630160727609602ff639d32d6b5a18c71",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-proof/junit-1.xml": "ca15047f8e74fb24a3c400b795fcb5fc0cdc284a657140128131dc4a675b84e8",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-stage7-attempt1-cleanup.json": "dd7e696432fcb6e46ba5f92869fb1b97331767d32ff4c83ea4adbcfaac8b0695",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-stage7-attempt1-archive.log": "04d61060663cd86589a71c2db48b2a8cbac9d217e4943327008b6f8a4690ef74",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-stage7-attempt1-strict-verifier.log": "fa6ccab8b70d0d7e3dd5234c219e87f0267bbb35f19635d85b53519a7142fb48",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-stage7-attempt1-strict-verifier.json": "ba0f59e4a47e91ad0a965405f2d3f31e2a416e70b2e4428600deb28e212e7ce7",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-stage-pint.log": "e85d7dca87af74d7e564c5bf35390980e76b4c0e51bd5be35ff8704e914db2c7",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/native-stage-syntax.log": "c3761641d04c15ebf1cff1b67919a5728fed8cf01d38199d89882e12e8f5e58e",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-final-three-pint.log": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-final-three-pint-receipt.json": "9146bdd3453297710d816ccd60724c53e80448e91118517439493c6ede7250f2",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-guide-append.md": "23e99de6e8c895daa74b1502af413db3931242b4e57423d35afaefe05f0697e2",
+    "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-guide-preconditions.json": "8e65a2862be6a382b76c8d2ba4b670cee89fa2ca24ede45c08e77d20d647a53a",
+    "/private/tmp/ops-cfb-stage-native7-preexecution-source-peer-2026-11-28.json": "9128eae414fc094909bd2243b864760f138942b3ce031a0fcf2b15ddadbb2332",
+    "/private/tmp/cfb-stage-native-n5108sq3/verification-effective-source-manifest.json": "1e96e66ab85b009335bc6580d9d5f7fcfaec0e23cb3d4917c250da07829bb81a"
+  },
+  "native_after_only": {
+    "passed": 7,
+    "assertions": 59,
+    "pest_seconds": 73.05,
+    "wrapper_seconds": 73.18,
+    "memory_limit": "128M",
+    "strict_verifier_exit": 0,
+    "schema": "383/271",
+    "source": 7050,
+    "vendor": 15859,
+    "assets": 206,
+    "cleanup": "ExactownedUUID/socket/datadir/PID/port0/noNetworking then stopped/socketPIDabsent;zero grants/instruments;source/deps/assets/env unchanged",
+    "epoch": "Fresh immutable qualifiedatomic-generator7048parent clone +strictStage2/native test; not latestwholecandidate certificate"
+  },
+  "native_ci_membership": "Unchanged phpunit.mysql.xml existing tests/Integration/MySql directory includes new nativefile; no XMLedit/duplicate explicitentry",
+  "guide_append": {
+    "source": "/private/tmp/cfb-stage-receipt-vie_x8f4/final-native-overlay/guide-append.md",
+    "sha256": "23e99de6e8c895daa74b1502af413db3931242b4e57423d35afaefe05f0697e2",
+    "current_preconditions": [
+      {
+        "path": "/Users/bey/Herd/github/picksports/docs/operations/cfb-pregame-pipeline.md",
+        "before_sha256": "650f745a41b0bc1b8b8b3332429b1017877bc436832f33904d7553ed1f0d92d3",
+        "depth": "Existing owning guide preserved; reviewed appended stage-generation contract only"
+      },
+      {
+        "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/operations/cfb-pregame-pipeline.md",
+        "before_sha256": "e6ae256152baf791910df448a2a65289d7791809489687a8f5faaf9bb590e18d",
+        "depth": "Existing owning guide preserved; reviewed appended stage-generation contract only"
+      }
+    ]
+  }
+}

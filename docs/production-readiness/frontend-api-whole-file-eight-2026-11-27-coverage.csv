@@ -1,0 +1,8 @@
+path,sha256,status,depth,scope,lines
+app/Http/Controllers/Api/SecurityReportController.php,b52c2d1762476086b3e4a91bc4ce1b31020fd2708feb4eab21cfb437459b8881,reviewed,complete,"Owning source/route/validation/output review, not full feature acceptance",69
+app/Http/Controllers/Admin/NflExperimentalRatingController.php,e27b8ea01784a8e716e7409fc96480665a1f24c9f6e59ddf3d79b49dbf874dc2,reviewed,complete,"Owning source/route/validation/output review, not full feature acceptance",43
+app/Http/Controllers/Admin/NflModelMonitoringController.php,3d7f08a20c901f91a331736426b5dd2f07f38ea6a8ca630ab4a068be5188ce5d,reviewed,complete,"Owning source/route/validation/output review, not full feature acceptance",34
+app/Http/Controllers/Api/V2/SportPlayerPropController.php,023e0446138dd4c599a859e64900e10f9bf0783629107684973c5efb6f500d1e,reviewed,complete,"Owning source/route/validation/output review, not full feature acceptance",258
+app/Http/Requests/Admin/NflExperimentalRatingRequest.php,16bcbf2caad34b416dc301ee6dc393ae1d09edc1bce55dbfe1c6d470fbf346ed,reviewed,complete,"Owning source/route/validation/output review, not full feature acceptance",18
+app/Http/Requests/Admin/NflModelMonitoringRequest.php,42e668f46c98fb3c70ebfcc8b92ff89a39ba7f2e7671049677a0dc7ff2a8207d,reviewed,complete,"Owning source/route/validation/output review, not full feature acceptance",26
+app/Http/Resources/Api/V2/SportPlayerPropResource.php,a597a2cde39b200c714e06ec357676b0bcd3686506d5df797a392f41963a1c7b,reviewed,complete,"Owning source/route/validation/output review, not full feature acceptance",181

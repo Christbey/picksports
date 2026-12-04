@@ -1,0 +1,67 @@
+{
+  "scope": "Targeted source traces; no new whole-file credit beyond existing receipts",
+  "execution": false,
+  "cases": [
+    {
+      "priority": 1,
+      "question": "Can explicit old --date capture current TeamMetric values as point-in-time eligible history?",
+      "caller": "nfl:snapshot-team-metrics --season=... --date=<past> without --backfill-records",
+      "source": [
+        "app/Console/Commands/NFL/SnapshotTeamMetricsCommand.php",
+        "app/Services/NFL/TeamMetricSnapshotService.php",
+        "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php"
+      ],
+      "contract": "CLI description promises point-in-time capture; capture reads current metric columns and assigns supplied timestamp to captured/created/updated. Dedicated backfill is a distinct reconstructive policy. Existing capture test uses supplied date but does not establish source time <= cutoff.",
+      "control": "Own SQLite COW: freeze now, create current metric after old cutoff, invoke actual command with old --date, inspect source time/values and historical selector eligibility; positive default-now capture and actual backfill using older completed inputs. Do not overwrite history or change accepted policy before evidence.",
+      "limits": "No production incidence claim; no native/current-lock certificate; only source trace until actual test slot."
+    },
+    {
+      "priority": 2,
+      "question": "Does supported nullable MLB starter confidence/probability render unknown as 0%?",
+      "caller": "resources/js/pages/MLB/Game.vue -> useMlbDetailedGamePage -> ProbableStartersCard",
+      "source": [
+        "resources/js/pages/MLB/Game.vue",
+        "resources/js/composables/useMlbDetailedGamePage.ts",
+        "resources/js/components/game-page/ProbableStartersCard.vue",
+        "resources/js/types/sports.ts",
+        "app/Http/Resources/Api/V2/SportGameResource.php",
+        "tests/Feature/Api/V2/SportGameEndpointContractTest.php",
+        "tests/Feature/MLB/MlbStartingPitcherForecastIntegrityTest.php"
+      ],
+      "contract": "Actual resource/types/composable preserve nullable confidence. Card Number(null) becomes0 in rotation status/forecast/candidate labels; displayed confidence should distinguish unavailable from genuine0 without changing projection/ratings.",
+      "control": "Compile actual component and render via owning parent/real composable fixture: rotation-projection null confidence, forecast null confidence and candidates null probability vs known0, knownnonzero, noforecast/loading. Prove actual DOM before narrow null-presence format fix. Preserve status/grade and rating0.",
+      "limits": "No provider calls or probabilities retuned; component rendering not real backend/SSRserver/browser acceptance."
+    },
+    {
+      "priority": 3,
+      "question": "Can query team_id override route team only in CBB roster provenance metadata?",
+      "caller": "GET /api/v2/sports/cbb/teams/{team}/players?team_id=<other>",
+      "source": [
+        "routes/api-v2.php",
+        "app/Http/Controllers/Api/V2/SportPlayerController.php",
+        "app/Services/Api/V2/SportPlayerQuery.php",
+        "tests/Feature/Api/V2/SportPlayerEndpointContractTest.php"
+      ],
+      "contract": "paginateForTeam overwrites filters team_id with route. Controller rosterEvidence builds route team then spreads query filters, so query may own snapshot status/id while actual player data is route-scoped. No claim unauthorized player data leaks.",
+      "control": "Actual authenticated HTTP with two synthetic current observed CBB rosters, distinct snapshot ids/statuses; routeA/queryB expects A data and A provenance. Positives omitted/null/same query, search/pagination preservation and unsupported sport behavior.",
+      "limits": "No execution yet; request validation and reachability must be proved; do not broaden input validation policy."
+    }
+  ],
+  "source_hashes": {
+    "app/Console/Commands/NFL/SnapshotTeamMetricsCommand.php": "d6216d2a99ba785f855257fa920d5262067bc673ed8532b4c5998a816e3fbe2a",
+    "app/Http/Controllers/Api/V2/SportPlayerController.php": "4b34ca7c90e092403576effb8c0372f68b39a42315239bea43436e284f6774c6",
+    "app/Http/Resources/Api/V2/SportGameResource.php": "78a92fb46550f6ac4908a6fbaf417afb876bfb95274e4512a0bd180ccc9e4982",
+    "app/Services/Api/V2/SportPlayerQuery.php": "a28fc5ad23b8f67913b6b0a6f09dd5b497cf4613a36246dcc6cc972da22f31c4",
+    "app/Services/NFL/TeamMetricSnapshotService.php": "68b0712f923cf60c55b20642b6d5fbfbf1c0ea739f20df8889329ba59d44969a",
+    "resources/js/components/game-page/ProbableStartersCard.vue": "98f1f817673bd8fc53fb9cf439c5fec598b82d443b2a113fe7303acf4665658e",
+    "resources/js/composables/useMlbDetailedGamePage.ts": "2d6884b367ee3c0e314ada50ee298c144824527aa03eab14b06affdab290cc0b",
+    "resources/js/pages/MLB/Game.vue": "6b60704d479a5c5bcd1ab4e1b2fc59dc5221d259388718880d415d706eb03247",
+    "resources/js/types/sports.ts": "015db4a626421a445a3e6b28727890794baeb6b39f443617df05f2a4e982297f",
+    "routes/api-v2.php": "dbb62196fdbfef51fd003099a93b01a745892831700a7408faca7802e83a36aa",
+    "tests/Feature/Api/V2/SportGameEndpointContractTest.php": "a04354204698bac1af7fc61977c3f2d4032004d09664712a82f004f36b7432c7",
+    "tests/Feature/Api/V2/SportPlayerEndpointContractTest.php": "5edd75c976c5145e346b0e677a4a9979837fa0ef6043bc9148f3cb507af924e6",
+    "tests/Feature/MLB/MlbStartingPitcherForecastIntegrityTest.php": "34f0b6490b84e6f27cbf112a521d1e22cc92e3712bc47979635c87105c7a9f3f",
+    "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php": "99efb140ff958b1c38687aa655f42fe530a9ce234e0d388b7bdc50a1770cea5c"
+  },
+  "refuted_or_deferred": "Actual CFB metadata ingestion clears Event start on explicit unknown. No stale-Event ingestion defect claimed; direct research fallback remains separate qualified question."
+}

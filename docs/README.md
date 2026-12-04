@@ -11,12 +11,80 @@
 
 ## Application references
 
+**Production-readiness review is active; acceptance remains open.** See the [continuing remediation report](production-readiness/continuing-remediation-2026-11-29.md) for current verification results, remaining code gaps and operational release requirements. No staging has been created or production deployment performed.
+
+- **Earlier hosted126 terminal checkpoint:** [Seven PHP lanes passed 10,344 tests / 66,675 assertions; native MySQL completeness refused](production-readiness/hosted126-terminal-scoped-checkpoint-2026-11-28.md). SDK/quality/fast-lane successes remain scoped. Follow-up127 is a separate workflow repair, not a hosted native rerun or deployment.
+- [Earlier complete local PHP checkpoint: Full15](production-readiness/completed-full15-checkpoint-2026-11-28.md): frozen private 121 passed **10,344 tests / 66,675 assertions**, with exact five-plan accounting, zero unsuccessful tests and unchanged inputs. Hosted CI and production remain separate.
+- [Clean-source build and unchanged62 browser checkpoint](production-readiness/clean121-build-browser62-scoped-checkpoint-2026-11-28.md): actual `npm run build` then unmodified `npm run test:browser:ci` passed 28 slate, 10 settings, 20 selected accessibility and four ownership controls on the tested private121 clean source, without diagnostic source overlays. Later private122 documentation changes and the separately conserved private123 one-byte EOF trim do not relabel that tested epoch. The separate hosted Chromium-flow job also succeeded; no new raw hosted-catalog accounting is inferred. Corrected-head CI and manual accessibility acceptance remain separate.
+- [Private UI121 scoped checkpoint](production-readiness/ui121-scoped-checkpoint.md) and [selected accessibility fixtures](operations/accessibility-fixtures.md): the separate673 Node/global-quality result and earlier24/diagnostic38 runs retain their original scopes. The later actual62 run closes the local committed-command gap; native date keyboard selection and manual assistive-technology assessment remain unverified. Full15 PHP acceptance is recorded separately.
+- [Production connection and metadata observations](production-readiness/production-connection-metadata-actual-scopes-2026-11-28.md) and [production-shaped synthetic upgrade](production-readiness/production-shaped-upgrade-scoped-checkpoint-2026-11-28.md): dated scoped results and remaining live release/recovery gates.
+
+- [Security-patched Python runtime checkpoint](production-readiness/security34-python273-scoped-checkpoint-2026-11-28.md): private 119 accepted 34 hashed packages, 273 exact tests, builds/imports/numerical and Parquet checks on Ubuntu CPython 3.12.3; hosted upstream 3.12.16, later whole-application, production, native and accessibility gates remain separate.
+- [Earlier 33-package causal Python checkpoint](production-readiness/current118-python273-scoped-checkpoint-2026-11-28.md): immutable original/prototype memory-measurement comparison; not the later security34 environment.
+- [Current-source browser fixture checkpoint](production-readiness/current118-browser38-scoped-checkpoint-2026-11-28.md): 38 local fixture controls passed; accessibility acceptance, real backend/delivery and production remain separate. The native warning/refusal description is historical; the later [production-shaped synthetic checkpoint](production-readiness/production-shaped-upgrade-scoped-checkpoint-2026-11-28.md) records the completed matrix and separate offline schema gate with its remaining live-release limits.
+
+- [Earlier complete PHP checkpoint: Full14](production-readiness/completed-full14-checkpoint-2026-11-28.md): frozen private 118 passed10,332 tests/66,593 assertions with exact five-plan accounting and no unsuccessful tests; hosted CI, later changes and production remain separately qualified.
+- [Approved dependency audit and remediation](production-readiness/dependency-security-remediation-2026-11-28.md): original advisory matches, patched private dependencies and scoped validation; production adoption remains separate.
+- [Current production connection and migration snapshot](production-readiness/production-connection-migration-addendum-2026-11-28.md): dated read-only356-applied/28-pending evidence and populated upgrade limits.
+- [Historical NFL quarterback provenance](operations/nfl-historical-qb-provenance.md) and [basic strength of schedule](operations/nfl-basic-sos.md): private corrections, retained calculations and current-season evidence limits.
+- [NBA postseason forecast admission](production-readiness/nba-postseason-forecast-evidence-2026-11-28.md), [CBB tournament results](production-readiness/cbb-tournament-incomplete-result-adoption-2026-11-28.md), [MLB score reconciliation](production-readiness/mlb-score-reconciliation-persistence-2026-11-28.md), and [MLB live observation](production-readiness/mlb-live-observed-state-2026-11-28.md): scoped privately adopted repairs; no production certification.
+
+- [Tenth complete checkpoint](production-readiness/completed-full10-checkpoint-2026-11-28.md): accepted frozen local10,101tests/64,610assertions, zero failures or skips; exhaustive review, production and release gates remain open.
+
+- [Ninth complete checkpoint](production-readiness/full9-completed-checkpoint-reconciliation-2026-11-27.md): accepted frozen local9,741tests/62,794assertions/zero failures or skips; later changes and release gates remain separate.
+
+- [Eighth complete checkpoint](production-readiness/actual-main-eighth-full-checkpoint-2026-11-27.md): earlier failed frozen run,9,706passes/two unsuccessful/zero skips; later repairs require a separate verdict.
+
+- [Betting alert delivery](operations/betting-alert-delivery.md): quota reservations, dispatch semantics, ambiguous outcomes and private repair limits.
+
+- [Existing ML archive storage](operations/ml-artifact-storage.md): current-owner pointer relocation, immutable original training reports, refusal/orphan policy and scoped native evidence.
+- [Isolated zero-skip CI lane](production-readiness/isolated-ci-zero-skip-lane-2026-11-27.md): real numeric interoperability, exact five-plan accounting and preserved execution-log ownership; hosted whole-suite acceptance remains separate.
+- [Canonical CI test identities](production-readiness/ci-canonical-test-identity-2026-11-27.md): exact execution/discovery accounting with real mixed PHPUnit/Pest protocol evidence.
+- [Native period capture protection](production-readiness/actual-main-period-instance-native-2026-11-27.md): owned MySQL mutation, bounded-read and contention checks, with explicit source limits.
+
+- [NFL boxscore archives](operations/nfl-boxscore-archives.md): retained final-game evidence, private-candidate allocation bounds, refusal handling and rollout limits.
+
+- [Local training process boundary](production-readiness/local-training-process-review-2026-11-27.md): restricted child environment and bounded manifest admission, with scoped before/after evidence.
+- [Shared JSON allocation budget](production-readiness/json-allocation-budget-review-2026-11-27.md): lexical admission extraction and preserved MLB behavior.
+
+- [Current connection configuration review](production-readiness/connections.md#november-27-private-candidate-configuration-review): source defaults and remaining live verification requirements.
+- [Small command and release review](production-readiness/small-command-release-carrier-current-review-2026-11-27.md) and [additional adapter review](production-readiness/small-adapter-carrier-current-review-2026-11-27.md): sixty exact source reads with delegated limits and open season-routing investigation.
+- [Production configured ML runtime](production-readiness/production-effective-ml-runtime-2026-11-27.md): sanitized cached-command/source verification and scientific dependency discovery gap on the checked Linuxaarch64 interpreter.
+- [Qualified MLB final-output commit](production-readiness/mlb-final-output-commit-2026-11-27.md): privately accepted source/target/role transaction, actual persisted receipts, native decimal precision and rollback checks; broader writers remain open.
+- [Fifth actual-main PHP checkpoint](production-readiness/actual-main-fifth-full-checkpoint-2026-11-27.md): earlier complete frozen run, 9,555 passes / one legacy MLB fixture-contract failure / zero skips; strict acceptance failed and raw evidence is preserved.
+- [Fourth actual-main PHP checkpoint](production-readiness/actual-main-fourth-full-checkpoint-2026-11-27.md): earlier successful frozen local five-lane run, 9,467 passes / 61,203 assertions, zero failures/skips; known inference and release gates remain open.
+- [Third actual-main PHP checkpoint](production-readiness/actual-main-third-full-checkpoint-2026-11-27.md): earlier complete run, 9,428 passes, two old GET-contract failures and four separately replayed skips; canonical evidence retained.
+- [Repaired actual-main PHP checkpoint](production-readiness/actual-main-repaired-full-checkpoint-2026-11-27.md): 9,370 passes, zero failures and four separately replayed skips on a frozen snapshot; later changes remain separate.
+- [Earlier actual-main integration failure](production-readiness/actual-main-full-checkpoint-2026-11-27.md): historical 9,046-pass, 246-failure, 4-skip snapshot.
+- [Earlier pre-integration PHP checkpoint](production-readiness/current-full-checkpoint-2026-11-27.md): historical 7,699-pass, 3-failure, 4-skip snapshot.
+
+- [MLB numeric model format](production-readiness/numeric-model-format-implementation-2026-11-26.md): versioned estimator JSON, independent review repairs, synthetic parity and remaining trust/integration gates.
+
+- [Production readiness scope](production-readiness/scope-of-work.md): full application review work packages, file/route/configuration coverage, findings, acceptance gates and current verification limits.
+- [November 26 full-suite checkpoint](production-readiness/fresh-full-checkpoint-2026-11-26.md): failed full-run evidence, subsequent scoped repairs and remaining current-source integration gates.
+- [Integrated readiness checkpoint](production-readiness/integration-pass-2026-11-25.md): current correction/input/auth/database work, frozen combined-source verification, explicit scoped replay and remaining release gates.
+- [November 25 readiness continuation](production-readiness/continuation-2026-11-25.md): attempt recovery, atomic API writes, token scope enforcement, database tooling, recovered production migrations and actual MySQL/browser evidence.
+- [Correction integrity checkpoint](production-readiness/correction-checkpoint-2026-11-25.md): audited forecast/prop/MLB corrections, basketball observations, database guardrails and exact test limits.
+- [Player prop corrections](operations/player-prop-corrections.md): current-stat correction receipts, explicit bounded repair, frozen entry retention and pending/push semantics.
+- [Finite API token policy](operations/api-token-policy.md): default-OFF password/passkey profiles, exact epoch expiry, bounded cleanup, fleet/rollback and existing credential migration gates.
+- [Native device sessions](operations/native-device-sessions.md): token rotation/revocation, same-connection admission and native push ownership boundaries.
+- [Billing webhook admission](operations/billing-webhooks.md): mandatory signatures, exact CSRF exception, retired-tier checkout controls and test-mode release gates.
+- [Account access and tier lifecycle](operations/account-access.md): email verification rollout/recovery, mail readiness, stable tier identifiers, deletion safeguards and 2FA secret handling.
+- [Web push operations](operations/web-push.md): endpoint admission, ownership, transport limits and rollout checks.
+- [Isolated Cloud restore evidence](production-readiness/cloud-isolated-restore-drill-2026-11-25.md): measured recovery, migration rehearsal, cleanup and remaining recovery gates.
 - [Codebase reference](codebase-reference.md): domain layers and data semantics.
 - [API v2 operating policies](api/v2/README.md): changelog, versioning/deprecation, sandbox, and service objectives.
 - [API v2 reference](api-v2-reference.md), [endpoint contracts](api-v2-endpoint-contracts.md), and [OpenAPI](openapi-v2.json): routes, authentication, and payloads. Route and request implementations resolve disagreements.
 - [Model lifecycle](model-lifecycle.md), [calculations](calculations-reference.md), and [team metrics](team-metrics-architecture.md): prediction and metric ownership.
+- [Remote model training](operations/remote-model-training.md): disabled-by-default worker credentials, dataset/artifact transfer, bounded staging and retry-safe completion.
 - [Scheduler reference](../SCHEDULER_REFERENCE.md): scheduled work; confirm against `routes/console.php`.
 - [Agents and operations](agents-and-operations.md): application AI workflows and operational commands, some of which write data or call paid providers.
+- [Multi-sport research](operations/multi-sport-research.md) and [prediction reviews](operations/prediction-review.md): opt-in shared evidence, review execution, source admission, and rollout procedures; [implementation audit](multi-sport-research-review-plan.md).
+- [NBA rollout](operations/nba-research-rollout.md): verified Cloud target, additive migration gates, official source readiness, staged activation and rollback.
+- [NBA source refresh plan](operations/nba-source-refresh-plan.md): structured ESPN acquisition/observations first, optional PDFs, freshness and review deduplication before automation; [manual pilot activation](operations/nba-activation-2026-11-20.md).
+- [NBA structured research adapter](operations/nba-structured-research-adapter.md): acquisition ordering, structured provenance, disabled source-only assessment and read-only production roster verification.
+- [NBA timestamp/snapshot implementation](operations/nba-injury-observation-implementation.md): disabled-by-default capture, local regression evidence and remaining verification gates.
+- [Structured injury feed audit](operations/nba-structured-injury-feed-audit.md): deployed ESPN feed coverage, provenance limits, timestamp/completion gaps and the official-source replacement decision.
 - [Production performance](production-performance.md): Forge deployment helper, worker recycling, assets, and observability.
 - [NFL analysis checklist](nfl-game-analysis-checklist.md): scope and evidence for full game breakdowns.
 - [Operation-specific runbooks](operations/): use the relevant sport or subsystem guide; check commands against source before running them.
@@ -35,15 +103,9 @@ A successful source review confirms what a command is defined to do. It does not
 
 ## Retired documentation
 
-Superseded hosting migrations, API migration plans, completed audits, incident
-reports, and duplicate assistant guidance have been removed from the active
-documentation tree. Useful implemented behavior is retained in the current
-references and runbooks above. Current consolidated references include
-[odds snapshots](odds-snapshots.md), [CFB Elo](cfb-elo.md),
-[CFB pregame pipeline](operations/cfb-pregame-pipeline.md),
-[NFL canonical operations](operations/nfl-canonical-operations.md), and
-[NFL game simulation](operations/nfl-game-simulation.md).
+Documentation disposition is explicit rather than blanket retirement. The [35-document disposition manifest](archive/readiness-2026-11-26/manifest.json) names 20 retired paths and their current successors/carried obligations. Ten historical proposals remain with dated non-operational headers; their commands, commercial/scientific ideas and completion assertions are not current instructions. Four [accepted ADRs](architecture/decision-continuity.md) retain their original normative bodies pending explicit supersession. The [queue worker guide](operations/laravel-cloud-queue-workers.md) is current source-reconciled guidance with unverified fleet/capacity limits.
 
+Current consolidated references include [odds snapshots](odds-snapshots.md), [CFB Elo](cfb-elo.md), [CFB pregame pipeline](operations/cfb-pregame-pipeline.md), [NFL canonical operations](operations/nfl-canonical-operations.md) and [NFL game simulation](operations/nfl-game-simulation.md). Retirement does not close unimplemented research, product, architecture or evidence-retention obligations.
 Tracked historical documents remain recoverable through Git history. Dated local
 analysis and execution artifacts under `outputs/` are separate from application
 documentation and are not operating instructions.
@@ -57,3 +119,48 @@ When changing a route, command, environment key, or deployment behavior, update 
 ## Review baseline — November 17, 2026
 
 This documentation pass checked repository scripts, dependency manifests, database configuration, API authentication documentation, and test configuration. It added the missing onboarding/access guides and removed the dependency on Claude for shared engineering conventions. It did not verify live production connectivity or audit every sport formula. Superseded Cloud migration notes and other obsolete plans/reports were removed; the production guide states what remains unverified about the active environment.
+
+- [NBA adapter release candidate](operations/nba-adapter-release-candidate-2026-11-21.md): live nonproduction end-to-end canary, isolated baseline, review evidence and unexecuted activation/rollback sequence.
+
+- [NBA adapter production deployment](operations/nba-adapter-deployment-2026-11-21.md): verified additive migrations, disabled capture/adapter/automation gates and preserved NFL behavior.
+
+- [Limited NBA production canary](operations/nba-limited-production-canary-2026-11-21.md): BOS/SAC-only capture and structured research, automatic scope expiry, preserved NFL behavior and automation off.
+
+- [Expanded NBA context research](operations/nba-expanded-context-research.md): scoped lineup evidence, historical rotation and schedule-based rest/travel.
+
+- [Expanded NBA canary results](operations/nba-expanded-context-canary-2026-11-21.md): projected lineups, raw historical rotations and schedule context, with NFL preserved and automation off.
+
+- [NBA identical-content review reuse candidate](operations/nba-review-provenance-reuse.md): default-off append-only provenance revalidation with original paid validity and NFL compatibility preserved.
+
+- [NBA review reuse deployment](operations/nba-review-reuse-deployment-2026-11-21.md): verified additive production migration, disabled reuse/automation, unchanged NFL behavior and environment.
+
+- [Limited NBA review reuse canary](operations/nba-review-reuse-canary-2026-11-21.md): one paid interpretation, fresh identical injury observations, unchanged paid history, preserved NFL behavior and automation off.
+
+- [NBA context identity fix and overnight audit](operations/nba-context-identity-overnight-2026-11-21.md): cross-packet reuse verification, failed overnight coverage gate and source-only trial requirements; automation remains off.
+
+- [NBA overnight source bridge release candidate](operations/nba-overnight-source-bridge-rc-2026-11-21.md): disabled NBA acquisition/assessment, isolated worker, context identity fix, tested overnight/DST behavior and deployment gates.
+
+- [NBA overnight source bridge deployment](operations/nba-overnight-source-bridge-deployment-2026-11-22.md): verified release 61158114, disabled source/analysis automation, unchanged settings/NFL and recovery steps.
+
+- [Architecture decision continuity](architecture/decision-continuity.md): retained accepted ADR originals and their continuity, with implementation goals distinguished from verified behavior.
+
+## Retained incoming guide references
+
+- [NFL prediction authority](operations/nfl-prediction-authority.md): numerical model, AI research, canonical publication, scenarios and grading; November 25 audit.
+- [NBA team canary scope](operations/nba-team-canary-scope.md): two-team, expiring capture/research admission with unchanged nonselected NBA and NFL behavior.
+
+Historical rollout and audit documents above describe their dated inspected release. They do not certify the present deployment or this private integration tree. The 35-document disposition manifest records the reviewed decisions; other pending deletions remain separate. Historical reports and restored references do not certify current implementation or deployment.
+
+- [CFB kickoff evidence and operations](cfb-kickoff-operations.md): current observation contract, unknown-clock behavior and pending activation gates.
+
+- [Sixth discovery stop and seventh plan](production-readiness/actual-main-sixth-discovery-seventh-plan-2026-11-27.md): separate verification epochs; no passing status or readiness certificate.
+- [MLB output and period registration boundaries](mlb-output-and-period-registration-boundaries.md): supported tabular output authority and explicitly unavailable new period registration.
+
+- [Seventh complete checkpoint](production-readiness/actual-main-seventh-full-checkpoint-2026-11-27.md): earlier complete failed epoch; canonical accounting and exact limits.
+
+- [Descriptive offensive team trends](operations/descriptive-team-trends.md): observed metric samples, real zeros and missing-data limits.
+- [NBA live input admission](operations/nba-live-prediction-inputs.md): invalid clock/score handling and preserved valid-state formulas.
+- [CBB live input admission](production-readiness/cbb-live-observation-input-contract-2026-11-28.md): current raw score/clock refusal, retained valid states and scoped private evidence.
+- [CBB possession maintenance](operations/cbb-possession-metrics.md): strict selectors, chronological batching and season-wide rebuild side effects.
+
+- [NFL total-rule direction support](operations/nfl-total-rule-support.md): rule-local direction filtering and neutral-rule eligibility.

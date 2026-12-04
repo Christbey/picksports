@@ -1,0 +1,10 @@
+{
+  "paths": {
+    "app/Support/Json/JsonAllocationBudget.php": "d5235888dcb5682e9d1edfe45b5ce1b8adb4b11d95071ff01ec8ea593ca1ce5c",
+    "app/Services/MLB/MlbTabularJsonBudget.php": "8126873e0cf1becca85b6dc63a92e63d0be99fb4cdffb0a579d06e6fd8100346",
+    "tests/Unit/JsonAllocationBudgetTest.php": "0c6340e20f6bc8d5f3f307d77e02ace37be27f2745919eedbd58321ee3044d45"
+  },
+  "before_wrapper_sha256": "3207697b45f52bd092ed2a949105cf29f8309fd3d2f4e84ec571080dadd8d17a",
+  "encode_measure_tail_byte_identical": true,
+  "scope": "Neutral lexical inspector only; no LocalTrainingExecutor change yet"
+}

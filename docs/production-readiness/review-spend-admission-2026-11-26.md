@@ -1,0 +1,37 @@
+# Review usage ledger admission — November 26, 2026
+
+ReviewSpendAdmission trusted nonnull historical cost and hydrated the entire prior-day generation ledger. A negative stored cost reduced current usage; oversized metadata and unbounded row count were read without admission limits. Binary floating-point also rejected the valid exact boundary0.100000 +0.200000 =0.300000. These are local reproduced defects, not evidence that a provider actually billed incorrectly.
+
+## Local correction and resource policy
+
+Admission now uses decimal arithmetic at six places for costs, reservations and thresholds. Invalid/negative/overprecision/out-of-capacity historical telemetry or policy amounts defer with a nonsecret reason. Unknown costs retain the existing conservative reservation policy; genuine measured zero remains zero. Reservations are estimates, not measured invoice amounts. No price, model, scientific parameter or stored ledger row was changed.
+
+A scalar preflight admits at most10,000 rows,32KiB metadata per row,4MiB metadata total and64-byte cost scalars. It does not select metadata bodies or an oversized cost string. Bodies transfer in at most100-row batches with current SQL byte predicates; growth/removal refuses instead of silently omitting a record. Current bytes are rechecked cumulatively. Before decoding, a streaming lexical counter bounds metadata to2,000 tokens per row/15,000 total; JSON depth is32, invalid JSON/object shape refuses. Quoted braces/commas/escapes are not counted as structure. This is a hard refusal policy, never truncation or a claim the full allowed scope has been benchmarked economically.
+
+## Evidence
+
+The [initial before proof](review-spend-before-2026-11-26.json) reproduced3 failures/3 assertions at128MiB: negative cost, metadata size and10,001 rows. [Extended before](review-spend-before-v2-2026-11-26.json) had9 failures/1 passing quoted-character control,9 assertions; the growth control targets the new preflight seam rather than claiming an older seam existed. [Initial after](review-spend-after-2026-11-26.json) passed10/28. The [final replay](review-spend-after-v2-2026-11-26.json) passed **50 tests /198 assertions in2.86 seconds at128MiB**, including the recorder, fake AI producers and actual fake-agent review execution. Controls cover cumulative bytes/tokens, dense JSON, malformed historical JSON, current growth, oversized invalid SQLite cost, exact decimal boundary and real zero. Invalid native JSON/DECIMAL storage fixtures and auxiliary SQLite connections have explicit native skips; those are not hidden engine successes. Two-file Pint and scoped whitespace checks passed.
+
+Runs used the earlier private source with [declared overlays](review-spend-overlays-2026-11-26.json), unchanged cloned dependencies and synthetic environment. No provider request, training, approval or production mutation occurred. Native MySQL OCTET_LENGTH/CASE/JSON/decimal verification is in progress and will receive a separately bound receipt. The older full default PHP green result does not include this slice. [Coverage](review-spend-admission-2026-11-26-coverage.csv) records exact sources.
+
+## Remaining acceptance boundary
+
+This closes the demonstrated reader/resource/decimal defects, not distributed financial-budget certification. The existing15-second cache lease, cooperating writer participation, actual cache/connection identity, native concurrent reservations, current temporal-window semantics and effective maximum-scope processing time require separate acceptance before activation. Other paid AI paths are not all routed through this reviewer gate. Historical data was not repaired or repriced. A passing local reader cannot certify actual invoices, availability timestamps, provider quota or safe feature activation.
+
+## Native MySQL checkpoint completed
+
+[Attempt two](ai-ledger-mysql-2026-11-26-attempt2-cleanup.json) passed **46 tests /185 assertions**, with four explicitly SQLite-only skips, in11.79 seconds at128MiB on socket-only MySQL8.4.6. This exercises real OCTET_LENGTH/CASE/JSON byte admission, decimal storage and the same fake review producers. Skips are two SQLite auxiliary-connection cases and two invalid-JSON/invalid-DECIMAL storage cases that native column types reject. Their SQLite proof remains separate.
+
+The [5,511-file source/dependency manifest](ai-ledger-native-source-manifest-2026-11-26.json), [autoload/base/storage isolation](ai-ledger-native-isolation-2026-11-26.json) and [202-file asset fixture](ai-ledger-native-build-fixture-2026-11-26.json) bind the actual private variant. Vendor was cloned, not symlinked;15,860 dependency hashes remained unchanged except the one declared generated Pest result cache. Source/assets/synthetic environment also remained unchanged. The exact owned server identity was verified before/after/shutdown; server exit, absent socket and absent PID file were verified. No server remains owned by this check.
+
+This variant is the older5503-source base plus declared root overlays, with **375 migrations /267 tables (historical356 +19 candidate migrations)**. It excludes130/140/150/170 and is not current23-migration upgrade proof or a whole native suite. [Attempt one](ai-ledger-mysql-2026-11-26-attempt1-cleanup.json) stopped before spawning any tests because the runner used an undefined path variable; its empty chunk list/cleanup are retained. Correcting argument expansion changed only the runner, not application source. All distributed-budget/activation gates above remain open.
+
+## Independent review: lexical decimal resource bypass closed
+
+The [independent source review](root-correctness-independent-review-2026-11-26.md) found that a short metadata/policy string such as exponent notation could make Brick Math expand a very large number before our range check. The [harmless1e2 before case](review-spend-exponent-before-2026-11-26.json) failed1 assertion, showing exponent strings reached decimal math; dangerous exponents were deliberately not run against the old code. This is a newly found candidate-code gap, not a production incident.
+
+The helper now admits only plain unsigned decimal strings of at most64 characters/six fractional places **before** calling Brick. Finite native int/float values retain bounded machine-representation compatibility, and range is checked before rescaling. The independent reviewer reread the exact corrected source/test hashes; they did not claim to execute owner tests.
+
+The [owner's final SQLite run](review-spend-exponent-after-2026-11-26.json) passed **54 tests /207 assertions2.91s at128MiB**, including after-only`1e100000000`/`1e-100000000` controls and the finite native1e-6 observation returned by SQLite. [Native attempt three](ai-ledger-mysql-2026-11-26-attempt3-cleanup.json) passed **50 tests /194 assertions**, four explicit SQLite-only skips,12.29s at128MiB. It uses the original5511-file/375-migration native manifest plus a [two-file lexical overlay](ai-ledger-native-lexical-overlay-2026-11-26.json); the [SQLite overlay](review-spend-exponent-overlays-2026-11-26.json) is separately bound to its original5503-file base. All source/dependency/asset/environment checks passed, exact server identity/exit/socket/PID cleanup was verified, and privateMySQL was released. No production/provider work occurred.
+
+These results supersede50/198 and46/185 for the current helper/test hashes only; earlier receipts remain preserved. The distributed lease/writer/native-concurrency/activation gates above remain open.

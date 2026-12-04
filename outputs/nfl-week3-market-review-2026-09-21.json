@@ -1,0 +1,3234 @@
+[
+  {
+    "id": 1738,
+    "home": "GB",
+    "away": "ATL",
+    "kickoff": "2026-09-25T00:15:00.000000Z",
+    "prediction": {
+      "id": 71,
+      "predicted_spread": "6.2",
+      "win_probability": "0.700",
+      "predicted_total": "40.7",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2",
+      "updated_at": "2026-09-21T23:20:21.000000Z"
+    },
+    "model_home_qb": "Jordan Love",
+    "model_away_qb": "Michael Penix Jr.",
+    "true_epa": true,
+    "market": {
+      "home_line": -6.5,
+      "source": "observed_pregame",
+      "bookmaker": "DraftKings",
+      "snapshot_id": 23502,
+      "observed_at": "2026-09-21T19:40:15-05:00"
+    },
+    "markets": [
+      {
+        "key": "h2h",
+        "outcomes": [
+          {
+            "name": "Atlanta Falcons",
+            "price": 235
+          },
+          {
+            "name": "Green Bay Packers",
+            "price": -290
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      },
+      {
+        "key": "spreads",
+        "outcomes": [
+          {
+            "name": "Atlanta Falcons",
+            "point": 6.5,
+            "price": -112
+          },
+          {
+            "name": "Green Bay Packers",
+            "point": -6.5,
+            "price": -108
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      }
+    ],
+    "ats_model_side": "away",
+    "model_cushion": 0.3,
+    "evidence": {
+      "home": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 64,
+            "losses": 68,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 99,
+            "losses": 33,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 4,
+            "L": 7,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 7,
+            "L": 4,
+            "T": 0
+          },
+          "week3_n": 11
+        },
+        "team": {
+          "all_ats": {
+            "wins": 7,
+            "losses": 2,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 8,
+            "losses": 1,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 1,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 1,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 5,
+            "losses": 1,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 6,
+            "losses": 0,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      },
+      "away": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 68,
+            "losses": 64,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 33,
+            "losses": 99,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 7,
+            "L": 4,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 4,
+            "L": 7,
+            "T": 0
+          },
+          "week3_n": 11
+        },
+        "team": {
+          "all_ats": {
+            "wins": 1,
+            "losses": 2,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 0,
+            "losses": 2,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 0,
+            "losses": 2,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      }
+    }
+  },
+  {
+    "id": 1739,
+    "home": "BUF",
+    "away": "LAC",
+    "kickoff": "2026-09-27T17:00:00.000000Z",
+    "prediction": {
+      "id": 72,
+      "predicted_spread": "9.8",
+      "win_probability": "0.730",
+      "predicted_total": "43.4",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2",
+      "updated_at": "2026-09-21T23:20:23.000000Z"
+    },
+    "model_home_qb": "Josh Allen",
+    "model_away_qb": "Justin Herbert",
+    "true_epa": true,
+    "market": {
+      "home_line": -7,
+      "source": "observed_pregame",
+      "bookmaker": "DraftKings",
+      "snapshot_id": 23503,
+      "observed_at": "2026-09-21T19:40:15-05:00"
+    },
+    "markets": [
+      {
+        "key": "h2h",
+        "outcomes": [
+          {
+            "name": "Buffalo Bills",
+            "price": -325
+          },
+          {
+            "name": "Los Angeles Chargers",
+            "price": 260
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      },
+      {
+        "key": "spreads",
+        "outcomes": [
+          {
+            "name": "Buffalo Bills",
+            "point": -7,
+            "price": -112
+          },
+          {
+            "name": "Los Angeles Chargers",
+            "point": 7,
+            "price": -108
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      }
+    ],
+    "ats_model_side": "home",
+    "model_cushion": 2.8,
+    "evidence": {
+      "home": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 85,
+            "losses": 83,
+            "pushes": 13
+          },
+          "all_su": {
+            "wins": 138,
+            "losses": 42,
+            "ties": 1
+          },
+          "week3_ats": {
+            "W": 4,
+            "L": 5,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 8,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 9
+        },
+        "team": {
+          "all_ats": {
+            "wins": 5,
+            "losses": 3,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 7,
+            "losses": 1,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 1,
+            "losses": 2,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      },
+      "away": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 83,
+            "losses": 85,
+            "pushes": 13
+          },
+          "all_su": {
+            "wins": 42,
+            "losses": 138,
+            "ties": 1
+          },
+          "week3_ats": {
+            "W": 5,
+            "L": 4,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 1,
+            "L": 8,
+            "T": 0
+          },
+          "week3_n": 9
+        },
+        "team": {
+          "all_ats": {
+            "wins": 2,
+            "losses": 1,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 1,
+            "losses": 2,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 2,
+            "losses": 0,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 1,
+            "losses": 1,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      }
+    }
+  },
+  {
+    "id": 1740,
+    "home": "CLE",
+    "away": "CAR",
+    "kickoff": "2026-09-27T17:00:00.000000Z",
+    "prediction": {
+      "id": 73,
+      "predicted_spread": "-0.1",
+      "win_probability": "0.500",
+      "predicted_total": "39.5",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2",
+      "updated_at": "2026-09-21T23:20:25.000000Z"
+    },
+    "model_home_qb": "Deshaun Watson",
+    "model_away_qb": "Bryce Young",
+    "true_epa": true,
+    "market": {
+      "home_line": 2.5,
+      "source": "observed_pregame",
+      "bookmaker": "DraftKings",
+      "snapshot_id": 23504,
+      "observed_at": "2026-09-21T19:40:15-05:00"
+    },
+    "markets": [
+      {
+        "key": "h2h",
+        "outcomes": [
+          {
+            "name": "Carolina Panthers",
+            "price": -155
+          },
+          {
+            "name": "Cleveland Browns",
+            "price": 130
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      },
+      {
+        "key": "spreads",
+        "outcomes": [
+          {
+            "name": "Carolina Panthers",
+            "point": -2.5,
+            "price": -120
+          },
+          {
+            "name": "Cleveland Browns",
+            "point": 2.5,
+            "price": 100
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      }
+    ],
+    "ats_model_side": "home",
+    "model_cushion": 2.4,
+    "evidence": {
+      "home": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 76,
+            "losses": 84,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 65,
+            "losses": 93,
+            "ties": 2
+          },
+          "week3_ats": {
+            "W": 2,
+            "L": 5,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 2,
+            "L": 5,
+            "T": 0
+          },
+          "week3_n": 7
+        },
+        "team": {
+          "all_ats": {
+            "wins": 3,
+            "losses": 10,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 3,
+            "losses": 10,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 1,
+            "losses": 3,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 1,
+            "losses": 3,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        }
+      },
+      "away": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 84,
+            "losses": 76,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 93,
+            "losses": 65,
+            "ties": 2
+          },
+          "week3_ats": {
+            "W": 5,
+            "L": 2,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 5,
+            "L": 2,
+            "T": 0
+          },
+          "week3_n": 7
+        },
+        "team": {
+          "all_ats": {
+            "wins": 4,
+            "losses": 11,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 4,
+            "losses": 11,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 1,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 1,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 2
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 0,
+            "losses": 4,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 0,
+            "losses": 4,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      }
+    }
+  },
+  {
+    "id": 1741,
+    "home": "DET",
+    "away": "NYJ",
+    "kickoff": "2026-09-27T17:00:00.000000Z",
+    "prediction": {
+      "id": 74,
+      "predicted_spread": "9.3",
+      "win_probability": "0.710",
+      "predicted_total": "40.8",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2",
+      "updated_at": "2026-09-21T23:20:27.000000Z"
+    },
+    "model_home_qb": "Jared Goff",
+    "model_away_qb": "Geno Smith",
+    "true_epa": true,
+    "market": {
+      "home_line": -6.5,
+      "source": "observed_pregame",
+      "bookmaker": "DraftKings",
+      "snapshot_id": 23506,
+      "observed_at": "2026-09-21T19:40:16-05:00"
+    },
+    "markets": [
+      {
+        "key": "h2h",
+        "outcomes": [
+          {
+            "name": "Detroit Lions",
+            "price": -298
+          },
+          {
+            "name": "New York Jets",
+            "price": 240
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      },
+      {
+        "key": "spreads",
+        "outcomes": [
+          {
+            "name": "Detroit Lions",
+            "point": -6.5,
+            "price": -110
+          },
+          {
+            "name": "New York Jets",
+            "point": 6.5,
+            "price": -110
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      }
+    ],
+    "ats_model_side": "home",
+    "model_cushion": 2.8,
+    "evidence": {
+      "home": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 64,
+            "losses": 68,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 99,
+            "losses": 33,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 4,
+            "L": 7,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 7,
+            "L": 4,
+            "T": 0
+          },
+          "week3_n": 11
+        },
+        "team": {
+          "all_ats": {
+            "wins": 2,
+            "losses": 2,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 3,
+            "losses": 1,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 2,
+            "losses": 1,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      },
+      "away": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 68,
+            "losses": 64,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 33,
+            "losses": 99,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 7,
+            "L": 4,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 4,
+            "L": 7,
+            "T": 0
+          },
+          "week3_n": 11
+        },
+        "team": {
+          "all_ats": {
+            "wins": 7,
+            "losses": 6,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 3,
+            "losses": 10,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 1,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 2,
+            "T": 0
+          },
+          "week3_n": 2
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 3,
+            "losses": 3,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 1,
+            "losses": 5,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 1,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        }
+      }
+    }
+  },
+  {
+    "id": 1742,
+    "home": "IND",
+    "away": "HOU",
+    "kickoff": "2026-09-27T17:00:00.000000Z",
+    "prediction": {
+      "id": 75,
+      "predicted_spread": "-0.7",
+      "win_probability": "0.490",
+      "predicted_total": "40.4",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2",
+      "updated_at": "2026-09-21T23:20:29.000000Z"
+    },
+    "model_home_qb": "Daniel Jones",
+    "model_away_qb": "C.J. Stroud",
+    "true_epa": true,
+    "market": {
+      "home_line": 2.5,
+      "source": "observed_pregame",
+      "bookmaker": "DraftKings",
+      "snapshot_id": 23507,
+      "observed_at": "2026-09-21T19:40:16-05:00"
+    },
+    "markets": [
+      {
+        "key": "h2h",
+        "outcomes": [
+          {
+            "name": "Houston Texans",
+            "price": -142
+          },
+          {
+            "name": "Indianapolis Colts",
+            "price": 120
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      },
+      {
+        "key": "spreads",
+        "outcomes": [
+          {
+            "name": "Houston Texans",
+            "point": -2.5,
+            "price": -115
+          },
+          {
+            "name": "Indianapolis Colts",
+            "point": 2.5,
+            "price": -105
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      }
+    ],
+    "ats_model_side": "home",
+    "model_cushion": 1.8,
+    "evidence": {
+      "home": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 76,
+            "losses": 84,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 65,
+            "losses": 93,
+            "ties": 2
+          },
+          "week3_ats": {
+            "W": 2,
+            "L": 5,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 2,
+            "L": 5,
+            "T": 0
+          },
+          "week3_n": 7
+        },
+        "team": {
+          "all_ats": {
+            "wins": 8,
+            "losses": 2,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 4,
+            "losses": 0,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 4,
+            "losses": 0,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      },
+      "away": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 84,
+            "losses": 76,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 93,
+            "losses": 65,
+            "ties": 2
+          },
+          "week3_ats": {
+            "W": 5,
+            "L": 2,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 5,
+            "L": 2,
+            "T": 0
+          },
+          "week3_n": 7
+        },
+        "team": {
+          "all_ats": {
+            "wins": 5,
+            "losses": 2,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 6,
+            "losses": 1,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 2,
+            "losses": 0,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      }
+    }
+  },
+  {
+    "id": 1743,
+    "home": "MIA",
+    "away": "KC",
+    "kickoff": "2026-09-27T17:00:00.000000Z",
+    "prediction": {
+      "id": 76,
+      "predicted_spread": "-11.2",
+      "win_probability": "0.260",
+      "predicted_total": "44.0",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2",
+      "updated_at": "2026-09-21T23:20:31.000000Z"
+    },
+    "model_home_qb": "Malik Willis",
+    "model_away_qb": "Patrick Mahomes",
+    "true_epa": true,
+    "market": {
+      "home_line": 11.5,
+      "source": "observed_pregame",
+      "bookmaker": "DraftKings",
+      "snapshot_id": 23509,
+      "observed_at": "2026-09-21T19:40:16-05:00"
+    },
+    "markets": [
+      {
+        "key": "h2h",
+        "outcomes": [
+          {
+            "name": "Kansas City Chiefs",
+            "price": -850
+          },
+          {
+            "name": "Miami Dolphins",
+            "price": 575
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      },
+      {
+        "key": "spreads",
+        "outcomes": [
+          {
+            "name": "Kansas City Chiefs",
+            "point": -11.5,
+            "price": -108
+          },
+          {
+            "name": "Miami Dolphins",
+            "point": 11.5,
+            "price": -112
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      }
+    ],
+    "ats_model_side": "home",
+    "model_cushion": 0.3,
+    "evidence": {
+      "home": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 4,
+            "losses": 3,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 2,
+            "losses": 5,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 1,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 1,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team": {
+          "all_ats": {
+            "wins": 0,
+            "losses": 1,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 0,
+            "losses": 0,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      },
+      "away": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 3,
+            "losses": 4,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 5,
+            "losses": 2,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team": {
+          "all_ats": {
+            "wins": 1,
+            "losses": 3,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 4,
+            "losses": 0,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 0,
+            "losses": 1,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      }
+    }
+  },
+  {
+    "id": 1744,
+    "home": "NYG",
+    "away": "TEN",
+    "kickoff": "2026-09-27T17:00:00.000000Z",
+    "prediction": {
+      "id": 77,
+      "predicted_spread": "8.7",
+      "win_probability": "0.700",
+      "predicted_total": "41.1",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2",
+      "updated_at": "2026-09-21T23:20:33.000000Z"
+    },
+    "model_home_qb": "Jaxson Dart",
+    "model_away_qb": "Cam Ward",
+    "true_epa": true,
+    "market": {
+      "home_line": -6,
+      "source": "observed_pregame",
+      "bookmaker": "DraftKings",
+      "snapshot_id": 23493,
+      "observed_at": "2026-09-21T19:10:14-05:00"
+    },
+    "markets": [
+      {
+        "key": "h2h",
+        "outcomes": [
+          {
+            "name": "New York Giants",
+            "price": -265
+          },
+          {
+            "name": "Tennessee Titans",
+            "price": 215
+          }
+        ],
+        "last_update": "2026-09-22T00:09:53Z"
+      },
+      {
+        "key": "spreads",
+        "outcomes": [
+          {
+            "name": "New York Giants",
+            "point": -6,
+            "price": -110
+          },
+          {
+            "name": "Tennessee Titans",
+            "point": 6,
+            "price": -110
+          }
+        ],
+        "last_update": "2026-09-22T00:09:53Z"
+      }
+    ],
+    "ats_model_side": "home",
+    "model_cushion": 2.7,
+    "evidence": {
+      "home": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 52,
+            "losses": 69,
+            "pushes": 7
+          },
+          "all_su": {
+            "wins": 81,
+            "losses": 46,
+            "ties": 1
+          },
+          "week3_ats": {
+            "W": 4,
+            "L": 5,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 5,
+            "L": 4,
+            "T": 0
+          },
+          "week3_n": 9
+        },
+        "team": {
+          "all_ats": {
+            "wins": 1,
+            "losses": 1,
+            "pushes": 1
+          },
+          "all_su": {
+            "wins": 2,
+            "losses": 1,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 1,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 1,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 0,
+            "losses": 1,
+            "pushes": 1
+          },
+          "all_su": {
+            "wins": 1,
+            "losses": 1,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      },
+      "away": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 69,
+            "losses": 52,
+            "pushes": 7
+          },
+          "all_su": {
+            "wins": 46,
+            "losses": 81,
+            "ties": 1
+          },
+          "week3_ats": {
+            "W": 5,
+            "L": 4,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 4,
+            "L": 5,
+            "T": 0
+          },
+          "week3_n": 9
+        },
+        "team": {
+          "all_ats": {
+            "wins": 8,
+            "losses": 8,
+            "pushes": 1
+          },
+          "all_su": {
+            "wins": 6,
+            "losses": 11,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 6,
+            "losses": 4,
+            "pushes": 1
+          },
+          "all_su": {
+            "wins": 4,
+            "losses": 7,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      }
+    }
+  },
+  {
+    "id": 1745,
+    "home": "PIT",
+    "away": "CIN",
+    "kickoff": "2026-09-27T17:00:00.000000Z",
+    "prediction": {
+      "id": 78,
+      "predicted_spread": "-3.3",
+      "win_probability": "0.410",
+      "predicted_total": "41.6",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2",
+      "updated_at": "2026-09-21T23:20:35.000000Z"
+    },
+    "model_home_qb": "Aaron Rodgers",
+    "model_away_qb": "Joe Burrow",
+    "true_epa": true,
+    "market": {
+      "home_line": 3.5,
+      "source": "observed_pregame",
+      "bookmaker": "DraftKings",
+      "snapshot_id": 23505,
+      "observed_at": "2026-09-21T19:40:15-05:00"
+    },
+    "markets": [
+      {
+        "key": "h2h",
+        "outcomes": [
+          {
+            "name": "Cincinnati Bengals",
+            "price": -185
+          },
+          {
+            "name": "Pittsburgh Steelers",
+            "price": 154
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      },
+      {
+        "key": "spreads",
+        "outcomes": [
+          {
+            "name": "Cincinnati Bengals",
+            "point": -3.5,
+            "price": -115
+          },
+          {
+            "name": "Pittsburgh Steelers",
+            "point": 3.5,
+            "price": -105
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      }
+    ],
+    "ats_model_side": "home",
+    "model_cushion": 0.2,
+    "evidence": {
+      "home": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 79,
+            "losses": 98,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 65,
+            "losses": 111,
+            "ties": 1
+          },
+          "week3_ats": {
+            "W": 7,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 7,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 8
+        },
+        "team": {
+          "all_ats": {
+            "wins": 5,
+            "losses": 3,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 4,
+            "losses": 4,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 2,
+            "losses": 1,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 1,
+            "losses": 2,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      },
+      "away": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 98,
+            "losses": 79,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 111,
+            "losses": 65,
+            "ties": 1
+          },
+          "week3_ats": {
+            "W": 1,
+            "L": 7,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 1,
+            "L": 7,
+            "T": 0
+          },
+          "week3_n": 8
+        },
+        "team": {
+          "all_ats": {
+            "wins": 10,
+            "losses": 5,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 11,
+            "losses": 4,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 4,
+            "losses": 1,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 4,
+            "losses": 1,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      }
+    }
+  },
+  {
+    "id": 1746,
+    "home": "WSH",
+    "away": "SEA",
+    "kickoff": "2026-09-27T17:00:00.000000Z",
+    "prediction": {
+      "id": 79,
+      "predicted_spread": "-6.9",
+      "win_probability": "0.290",
+      "predicted_total": "38.8",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2",
+      "updated_at": "2026-09-21T23:20:37.000000Z"
+    },
+    "model_home_qb": "Jayden Daniels",
+    "model_away_qb": "Drew Lock",
+    "true_epa": true,
+    "market": {
+      "home_line": 6.5,
+      "source": "observed_pregame",
+      "bookmaker": "DraftKings",
+      "snapshot_id": 23510,
+      "observed_at": "2026-09-21T19:40:16-05:00"
+    },
+    "markets": [
+      {
+        "key": "h2h",
+        "outcomes": [
+          {
+            "name": "Seattle Seahawks",
+            "price": -278
+          },
+          {
+            "name": "Washington Commanders",
+            "price": 225
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      },
+      {
+        "key": "spreads",
+        "outcomes": [
+          {
+            "name": "Seattle Seahawks",
+            "point": -6.5,
+            "price": -115
+          },
+          {
+            "name": "Washington Commanders",
+            "point": 6.5,
+            "price": -105
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      }
+    ],
+    "ats_model_side": "away",
+    "model_cushion": 0.4,
+    "evidence": {
+      "home": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 32,
+            "losses": 32,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 15,
+            "losses": 49,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 2,
+            "L": 2,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 2,
+            "L": 2,
+            "T": 0
+          },
+          "week3_n": 4
+        },
+        "team": {
+          "all_ats": {
+            "wins": 3,
+            "losses": 5,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 0,
+            "losses": 8,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 2,
+            "losses": 1,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      },
+      "away": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 32,
+            "losses": 32,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 49,
+            "losses": 15,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 2,
+            "L": 2,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 2,
+            "L": 2,
+            "T": 0
+          },
+          "week3_n": 4
+        },
+        "team": {
+          "all_ats": {
+            "wins": 5,
+            "losses": 5,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 2,
+            "losses": 1,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 3,
+            "losses": 0,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      }
+    }
+  },
+  {
+    "id": 1747,
+    "home": "JAX",
+    "away": "NE",
+    "kickoff": "2026-09-27T17:00:00.000000Z",
+    "prediction": {
+      "id": 80,
+      "predicted_spread": "3.7",
+      "win_probability": "0.600",
+      "predicted_total": "40.8",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2",
+      "updated_at": "2026-09-21T23:20:38.000000Z"
+    },
+    "model_home_qb": "Trevor Lawrence",
+    "model_away_qb": "Drake Maye",
+    "true_epa": true,
+    "market": {
+      "home_line": -3,
+      "source": "observed_pregame",
+      "bookmaker": "DraftKings",
+      "snapshot_id": 23508,
+      "observed_at": "2026-09-21T19:40:16-05:00"
+    },
+    "markets": [
+      {
+        "key": "h2h",
+        "outcomes": [
+          {
+            "name": "Jacksonville Jaguars",
+            "price": -162
+          },
+          {
+            "name": "New England Patriots",
+            "price": 136
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      },
+      {
+        "key": "spreads",
+        "outcomes": [
+          {
+            "name": "Jacksonville Jaguars",
+            "point": -3,
+            "price": -108
+          },
+          {
+            "name": "New England Patriots",
+            "point": 3,
+            "price": -112
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      }
+    ],
+    "ats_model_side": "home",
+    "model_cushion": 0.7,
+    "evidence": {
+      "home": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 139,
+            "losses": 174,
+            "pushes": 36
+          },
+          "all_su": {
+            "wins": 200,
+            "losses": 149,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 8,
+            "L": 15,
+            "P": 3
+          },
+          "week3_su": {
+            "W": 11,
+            "L": 15,
+            "T": 0
+          },
+          "week3_n": 26
+        },
+        "team": {
+          "all_ats": {
+            "wins": 6,
+            "losses": 7,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 6,
+            "losses": 7,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 4,
+            "losses": 5,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 4,
+            "losses": 5,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        }
+      },
+      "away": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 174,
+            "losses": 139,
+            "pushes": 36
+          },
+          "all_su": {
+            "wins": 149,
+            "losses": 200,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 15,
+            "L": 8,
+            "P": 3
+          },
+          "week3_su": {
+            "W": 15,
+            "L": 11,
+            "T": 0
+          },
+          "week3_n": 26
+        },
+        "team": {
+          "all_ats": {
+            "wins": 5,
+            "losses": 5,
+            "pushes": 1
+          },
+          "all_su": {
+            "wins": 5,
+            "losses": 6,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 3,
+            "losses": 4,
+            "pushes": 1
+          },
+          "all_su": {
+            "wins": 3,
+            "losses": 5,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      }
+    }
+  },
+  {
+    "id": 1748,
+    "home": "SF",
+    "away": "ARI",
+    "kickoff": "2026-09-27T20:05:00.000000Z",
+    "prediction": {
+      "id": 81,
+      "predicted_spread": "8.1",
+      "win_probability": "0.700",
+      "predicted_total": "39.8",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2",
+      "updated_at": "2026-09-21T23:20:41.000000Z"
+    },
+    "model_home_qb": "Brock Purdy",
+    "model_away_qb": "Jacoby Brissett",
+    "true_epa": true,
+    "market": {
+      "home_line": -8.5,
+      "source": "observed_pregame",
+      "bookmaker": "DraftKings",
+      "snapshot_id": 23511,
+      "observed_at": "2026-09-21T19:40:16-05:00"
+    },
+    "markets": [
+      {
+        "key": "h2h",
+        "outcomes": [
+          {
+            "name": "Arizona Cardinals",
+            "price": 350
+          },
+          {
+            "name": "San Francisco 49ers",
+            "price": -455
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      },
+      {
+        "key": "spreads",
+        "outcomes": [
+          {
+            "name": "Arizona Cardinals",
+            "point": 8.5,
+            "price": -115
+          },
+          {
+            "name": "San Francisco 49ers",
+            "point": -8.5,
+            "price": -105
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      }
+    ],
+    "ats_model_side": "away",
+    "model_cushion": 0.4,
+    "evidence": {
+      "home": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 20,
+            "losses": 17,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 29,
+            "losses": 8,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 1,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 1,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team": {
+          "all_ats": {
+            "wins": 1,
+            "losses": 3,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 2,
+            "losses": 2,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 1,
+            "losses": 3,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 2,
+            "losses": 2,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      },
+      "away": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 17,
+            "losses": 20,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 8,
+            "losses": 29,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team": {
+          "all_ats": {
+            "wins": 1,
+            "losses": 0,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 1,
+            "losses": 0,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      }
+    }
+  },
+  {
+    "id": 1749,
+    "home": "TB",
+    "away": "MIN",
+    "kickoff": "2026-09-27T20:05:00.000000Z",
+    "prediction": {
+      "id": 82,
+      "predicted_spread": "-3.7",
+      "win_probability": "0.400",
+      "predicted_total": "42.0",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2",
+      "updated_at": "2026-09-21T23:20:42.000000Z"
+    },
+    "model_home_qb": "Baker Mayfield",
+    "model_away_qb": "Kyler Murray",
+    "true_epa": true,
+    "market": {
+      "home_line": 1.5,
+      "source": "observed_pregame",
+      "bookmaker": "DraftKings",
+      "snapshot_id": 23512,
+      "observed_at": "2026-09-21T19:40:17-05:00"
+    },
+    "markets": [
+      {
+        "key": "h2h",
+        "outcomes": [
+          {
+            "name": "Minnesota Vikings",
+            "price": -122
+          },
+          {
+            "name": "Tampa Bay Buccaneers",
+            "price": 102
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      },
+      {
+        "key": "spreads",
+        "outcomes": [
+          {
+            "name": "Minnesota Vikings",
+            "point": -1.5,
+            "price": -110
+          },
+          {
+            "name": "Tampa Bay Buccaneers",
+            "point": 1.5,
+            "price": -110
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      }
+    ],
+    "ats_model_side": "away",
+    "model_cushion": 2.2,
+    "evidence": {
+      "home": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 23,
+            "losses": 32,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 22,
+            "losses": 33,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 4,
+            "L": 4,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 4,
+            "L": 4,
+            "T": 0
+          },
+          "week3_n": 8
+        },
+        "team": {
+          "all_ats": {
+            "wins": 1,
+            "losses": 3,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 1,
+            "losses": 3,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 0,
+            "losses": 2,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 0,
+            "losses": 2,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      },
+      "away": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 32,
+            "losses": 23,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 33,
+            "losses": 22,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 4,
+            "L": 4,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 4,
+            "L": 4,
+            "T": 0
+          },
+          "week3_n": 8
+        },
+        "team": {
+          "all_ats": {
+            "wins": 1,
+            "losses": 2,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 1,
+            "losses": 2,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 1,
+            "losses": 1,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 1,
+            "losses": 1,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      }
+    }
+  },
+  {
+    "id": 1750,
+    "home": "DAL",
+    "away": "BAL",
+    "kickoff": "2026-09-27T20:25:00.000000Z",
+    "prediction": {
+      "id": 83,
+      "predicted_spread": "-4.3",
+      "win_probability": "0.360",
+      "predicted_total": "44.6",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2",
+      "updated_at": "2026-09-21T23:20:44.000000Z"
+    },
+    "model_home_qb": "Dak Prescott",
+    "model_away_qb": "Lamar Jackson",
+    "true_epa": true,
+    "market": {
+      "home_line": 3,
+      "source": "observed_pregame",
+      "bookmaker": "DraftKings",
+      "snapshot_id": 23513,
+      "observed_at": "2026-09-21T19:40:17-05:00"
+    },
+    "markets": [
+      {
+        "key": "h2h",
+        "outcomes": [
+          {
+            "name": "Baltimore Ravens",
+            "price": -155
+          },
+          {
+            "name": "Dallas Cowboys",
+            "price": 130
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      },
+      {
+        "key": "spreads",
+        "outcomes": [
+          {
+            "name": "Baltimore Ravens",
+            "point": -3,
+            "price": -108
+          },
+          {
+            "name": "Dallas Cowboys",
+            "point": 3,
+            "price": -112
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      }
+    ],
+    "ats_model_side": "away",
+    "model_cushion": 1.3,
+    "evidence": {
+      "home": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 5,
+            "losses": 6,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 4,
+            "losses": 6,
+            "ties": 1
+          },
+          "week3_ats": {
+            "W": 1,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 1,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team": {
+          "all_ats": {
+            "wins": 12,
+            "losses": 8,
+            "pushes": 1
+          },
+          "all_su": {
+            "wins": 9,
+            "losses": 12,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 0,
+            "losses": 0,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      },
+      "away": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 6,
+            "losses": 5,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 6,
+            "losses": 4,
+            "ties": 1
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team": {
+          "all_ats": {
+            "wins": 11,
+            "losses": 12,
+            "pushes": 3
+          },
+          "all_su": {
+            "wins": 17,
+            "losses": 9,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 0,
+            "losses": 1,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        }
+      }
+    }
+  },
+  {
+    "id": 1751,
+    "home": "NO",
+    "away": "LV",
+    "kickoff": "2026-09-27T20:25:00.000000Z",
+    "prediction": {
+      "id": 84,
+      "predicted_spread": "1.1",
+      "win_probability": "0.520",
+      "predicted_total": "39.8",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2",
+      "updated_at": "2026-09-21T23:20:46.000000Z"
+    },
+    "model_home_qb": "Tyler Shough",
+    "model_away_qb": "Kirk Cousins",
+    "true_epa": true,
+    "market": {
+      "home_line": -3,
+      "source": "observed_pregame",
+      "bookmaker": "DraftKings",
+      "snapshot_id": 23514,
+      "observed_at": "2026-09-21T19:40:17-05:00"
+    },
+    "markets": [
+      {
+        "key": "h2h",
+        "outcomes": [
+          {
+            "name": "Las Vegas Raiders",
+            "price": 145
+          },
+          {
+            "name": "New Orleans Saints",
+            "price": -175
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      },
+      {
+        "key": "spreads",
+        "outcomes": [
+          {
+            "name": "Las Vegas Raiders",
+            "point": 3,
+            "price": 100
+          },
+          {
+            "name": "New Orleans Saints",
+            "point": -3,
+            "price": -120
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      }
+    ],
+    "ats_model_side": "away",
+    "model_cushion": 1.9,
+    "evidence": {
+      "home": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 139,
+            "losses": 174,
+            "pushes": 36
+          },
+          "all_su": {
+            "wins": 200,
+            "losses": 149,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 8,
+            "L": 15,
+            "P": 3
+          },
+          "week3_su": {
+            "W": 11,
+            "L": 15,
+            "T": 0
+          },
+          "week3_n": 26
+        },
+        "team": {
+          "all_ats": {
+            "wins": 7,
+            "losses": 9,
+            "pushes": 2
+          },
+          "all_su": {
+            "wins": 11,
+            "losses": 7,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 4,
+            "losses": 3,
+            "pushes": 1
+          },
+          "all_su": {
+            "wins": 6,
+            "losses": 2,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        }
+      },
+      "away": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 174,
+            "losses": 139,
+            "pushes": 36
+          },
+          "all_su": {
+            "wins": 149,
+            "losses": 200,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 15,
+            "L": 8,
+            "P": 3
+          },
+          "week3_su": {
+            "W": 15,
+            "L": 11,
+            "T": 0
+          },
+          "week3_n": 26
+        },
+        "team": {
+          "all_ats": {
+            "wins": 7,
+            "losses": 14,
+            "pushes": 2
+          },
+          "all_su": {
+            "wins": 7,
+            "losses": 16,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 3,
+            "losses": 7,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 3,
+            "losses": 7,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        }
+      }
+    }
+  },
+  {
+    "id": 1752,
+    "home": "DEN",
+    "away": "LAR",
+    "kickoff": "2026-09-28T00:20:00.000000Z",
+    "prediction": {
+      "id": 85,
+      "predicted_spread": "0.3",
+      "win_probability": "0.510",
+      "predicted_total": "42.3",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2",
+      "updated_at": "2026-09-21T23:20:48.000000Z"
+    },
+    "model_home_qb": "Bo Nix",
+    "model_away_qb": "Matthew Stafford",
+    "true_epa": true,
+    "market": {
+      "home_line": 1.5,
+      "source": "observed_pregame",
+      "bookmaker": "DraftKings",
+      "snapshot_id": 23499,
+      "observed_at": "2026-09-21T19:10:16-05:00"
+    },
+    "markets": [
+      {
+        "key": "h2h",
+        "outcomes": [
+          {
+            "name": "Denver Broncos",
+            "price": 105
+          },
+          {
+            "name": "Los Angeles Rams",
+            "price": -125
+          }
+        ],
+        "last_update": "2026-09-22T00:09:53Z"
+      },
+      {
+        "key": "spreads",
+        "outcomes": [
+          {
+            "name": "Denver Broncos",
+            "point": 1.5,
+            "price": -105
+          },
+          {
+            "name": "Los Angeles Rams",
+            "point": -1.5,
+            "price": -115
+          }
+        ],
+        "last_update": "2026-09-22T00:09:53Z"
+      }
+    ],
+    "ats_model_side": "home",
+    "model_cushion": 1.8,
+    "evidence": {
+      "home": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 23,
+            "losses": 32,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 22,
+            "losses": 33,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 4,
+            "L": 4,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 4,
+            "L": 4,
+            "T": 0
+          },
+          "week3_n": 8
+        },
+        "team": {
+          "all_ats": {
+            "wins": 2,
+            "losses": 0,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 1,
+            "losses": 0,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 1,
+            "losses": 0,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      },
+      "away": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 32,
+            "losses": 23,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 33,
+            "losses": 22,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 4,
+            "L": 4,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 4,
+            "L": 4,
+            "T": 0
+          },
+          "week3_n": 8
+        },
+        "team": {
+          "all_ats": {
+            "wins": 2,
+            "losses": 1,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 2,
+            "losses": 1,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 2,
+            "losses": 0,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 2,
+            "losses": 0,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      }
+    }
+  },
+  {
+    "id": 1753,
+    "home": "CHI",
+    "away": "PHI",
+    "kickoff": "2026-09-29T00:15:00.000000Z",
+    "prediction": {
+      "id": 86,
+      "predicted_spread": "-4.2",
+      "win_probability": "0.390",
+      "predicted_total": "44.9",
+      "model_version": "nfl-historical-elo-v2-career-regular-v2",
+      "updated_at": "2026-09-21T23:20:50.000000Z"
+    },
+    "model_home_qb": "Caleb Williams",
+    "model_away_qb": "Jalen Hurts",
+    "true_epa": true,
+    "market": {
+      "home_line": 3.5,
+      "source": "observed_pregame",
+      "bookmaker": "DraftKings",
+      "snapshot_id": 23515,
+      "observed_at": "2026-09-21T19:40:17-05:00"
+    },
+    "markets": [
+      {
+        "key": "h2h",
+        "outcomes": [
+          {
+            "name": "Chicago Bears",
+            "price": 150
+          },
+          {
+            "name": "Philadelphia Eagles",
+            "price": -180
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      },
+      {
+        "key": "spreads",
+        "outcomes": [
+          {
+            "name": "Chicago Bears",
+            "point": 3.5,
+            "price": -120
+          },
+          {
+            "name": "Philadelphia Eagles",
+            "point": -3.5,
+            "price": 100
+          }
+        ],
+        "last_update": "2026-09-22T00:40:00Z"
+      }
+    ],
+    "ats_model_side": "away",
+    "model_cushion": 0.7,
+    "evidence": {
+      "home": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 79,
+            "losses": 98,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 65,
+            "losses": 111,
+            "ties": 1
+          },
+          "week3_ats": {
+            "W": 7,
+            "L": 1,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 7,
+            "L": 1,
+            "T": 0
+          },
+          "week3_n": 8
+        },
+        "team": {
+          "all_ats": {
+            "wins": 7,
+            "losses": 9,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 3,
+            "losses": 13,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 3,
+            "losses": 4,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 1,
+            "losses": 6,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      },
+      "away": {
+        "league_venue": {
+          "all_ats": {
+            "wins": 98,
+            "losses": 79,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 111,
+            "losses": 65,
+            "ties": 1
+          },
+          "week3_ats": {
+            "W": 1,
+            "L": 7,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 1,
+            "L": 7,
+            "T": 0
+          },
+          "week3_n": 8
+        },
+        "team": {
+          "all_ats": {
+            "wins": 12,
+            "losses": 10,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 14,
+            "losses": 8,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 1,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 1,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 1
+        },
+        "team_venue": {
+          "all_ats": {
+            "wins": 6,
+            "losses": 3,
+            "pushes": 0
+          },
+          "all_su": {
+            "wins": 6,
+            "losses": 3,
+            "ties": 0
+          },
+          "week3_ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "week3_su": {
+            "W": 0,
+            "L": 0,
+            "T": 0
+          },
+          "week3_n": 0
+        }
+      }
+    }
+  }
+]

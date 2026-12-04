@@ -1,0 +1,29 @@
+{
+  "files": 40,
+  "lines": 2284,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "selection": "Current T0031 inventoried-only command/services minus current matching complete CSV receipts; four known prior full-peer files additionally excluded before read and replacements taken from queue.",
+  "known_prior_excluded": [
+    "FpiAcquisition",
+    "BoundedFpiSink",
+    "ActivateFpiSeasonRefreshCommand",
+    "CFB GenerateCanonicalPredictionsCommand"
+  ],
+  "execution": "None; no PHP/Node/native/test/provider/model execution, no application/index mutation.",
+  "post_read_hashes": "All40 stable exact selectedcurrenthash.",
+  "qualified_questions": [
+    "CFB scoring-report ready frozen challenger with current downgraded null Event kickoff may dereference starts_at; needs actual supported ingestion/command before.",
+    "CBB legacy result identity casts missing current scores toint while matching recorded zero; needs actual admissible legacy-result control.",
+    "CBB calculate-possessions zero-fills missing raw components before write; needs actual supported partial-box control, no formula changes.",
+    "Operator seed/report/default values, persistence acknowledgement and local timestamp provenance require owning producers/controls; no source-pattern fixes."
+  ],
+  "remaining_queue_count": 411,
+  "remaining_queue_sha256": "7bb1824ad887930ae4ec3d9a07a511792024f27b5b53776cee727d68e7d35a25",
+  "limits": [
+    "No assumption files were never read by another owner outside standardized complete CSV receipts.",
+    "Static international schedule literals were read as code, not externally corroborated sports facts.",
+    "Read-only reports may persist derived cache/evidence runs where explicitly noted; no external mutation executed by reviewer.",
+    "No empirical science approval/current freshness/native concurrency/resource closure from source review."
+  ],
+  "coverage_sha256": "d9ef96b5fd9703a69a9411737745e10c4207a365afebd70bf7fe3ecd16e54678"
+}

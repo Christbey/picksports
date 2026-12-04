@@ -1,0 +1,28 @@
+{
+  "started_at_utc": "2026-11-26T19:16:25.755525+00:00",
+  "scope": "Numeric component parity and malformed input budget tests; synthetic fits only, native loader trap for malformed trees, no malicious payload/app/DB/provider workflow",
+  "source_files": 32,
+  "manifest_sha256": "af182f3927628d6c16cd49c7a904894912073bdadc897732da15a4420ce3b0b6",
+  "environment_allowlist_names": [
+    "HOME",
+    "LANG",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONNOUSERSITE",
+    "PYTHONPATH",
+    "PYTHONUTF8",
+    "TMPDIR",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "production_accessed": false,
+  "exit_code": 0,
+  "seconds": 1.31,
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T19:16:27.066080+00:00",
+  "log_sha256": "dbd3c4f237437de2bd7dcf2786a477897bf434f58a714ee50819be9a2516de24",
+  "terminal_summary": "............................                                             [100%]\n28 passed in 0.69s\n"
+}

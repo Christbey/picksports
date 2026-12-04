@@ -1,0 +1,50 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_NO_EXECUTION",
+  "files": [
+    {
+      "path": "tests/Integration/MySql/AiDailyCommandAcknowledgementNativeTest.php",
+      "sha256": "f11ff48fcc5b5cffd174a2aad7dba613051ac0422b3586cf20a2956b9b115d77",
+      "lines": 140,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Opt-in MySQL fresh schema plus safety guard, mocked AI service/Http stray prevention; checks JSON/date idempotence and canceled/rewritten persistence acknowledgment. No actual AI or runtime result inferred by source review."
+    },
+    {
+      "path": "tests/Integration/MySql/ApiIdempotencyConcurrencyTest.php",
+      "sha256": "59c614b55d0b55d2b67cb23f406be601c56f2514b4005dafffa5a49b53c83cfa",
+      "lines": 125,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Opt-in MySQL fresh schema, independent PHP worker processes with bounded barriers/timeouts/kill cleanup, same-key wait/replay and crash rollback. Worker fixture source separately allocated Root; this file alone not transitive worker or deployed concurrency certificate."
+    },
+    {
+      "path": "tests/Integration/MySql/CfbPipelineStageGenerationBoundaryTest.php",
+      "sha256": "f68df0cae8db84b48bbe49b508f799f5d86b11b95fa7e5d5a386057c73bb43f9",
+      "lines": 158,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Opt-in MySQL source Reflection/safety, generation expiry/reentrant older-newer schedules, unsigned max, cooldown and inherited TX rollback. Reentrant single-process schedule is not independent concurrent workers."
+    },
+    {
+      "path": "tests/Integration/MySql/CfbGenericWindowRecoveryTest.php",
+      "sha256": "639eb3f363f1f4d0d8f4fc16accd41a5df6729bc92aeef9bef2cc79ec5d104f5",
+      "lines": 133,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "MySQL TIME schema and authenticated HTTP raw-date/known-midnight/before-game windows; mocked metadata recovery re-applies horizon and correlated prediction predicates; no real provider or broad date-driver certificate."
+    },
+    {
+      "path": "tests/Integration/MySql/FuturesSnapshotIndexRepairTest.php",
+      "sha256": "7da6ec60ffc300ee770f863c226811c4c2b159152bb3edf3ccafe4c8573dcac6",
+      "lines": 143,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Opt-in MySQL deliberate owned test-schema index changes inspect duplicate/name/timeout refusal and single atomic DDL preservation. Concurrent duplicate simulated same-connection beforeExecuting callback, not real second writer; never authorized on production by reading file."
+    }
+  ],
+  "csv_sha256": "c0b4b710fe4d601489a1e9f18a5808717229502c3833727b83e4560d21a895b3",
+  "limits": [
+    "No MySQL/native server/tests executed; native naming and assertions are not pass evidence.",
+    "Primary whole files only; destructive test migrations require separately qualified owned database safety if ever executed."
+  ]
+}

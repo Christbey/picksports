@@ -1,0 +1,34 @@
+{
+  "scope": "private integrated candidate only; not adopted into shared app",
+  "candidate": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "source": {
+    "app/Services/CFB/Scoring/CfbScoringArtifact.php": "65c3fd3b8a50c7bdd8c9ed2fce67e3cdfedacb1f32c146eb889e049347f93352",
+    "tests/Feature/CFB/CfbScoringArtifactClockBoundaryTest.php": "b1c74c4e8ee4944f0d55b85332f0cd5b208df9012ee0e86d18e7a56762ba25d8",
+    "app/Support/Sports/ExplicitOffsetInstant.php": "2b2195fa62d2382d6f450c37261511d23a3b067a0a94ee8d2e2cb5dda98ab13e"
+  },
+  "before": {
+    "log": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/root-cfb-artifact-clock-before.log",
+    "failed": 4,
+    "assertions": 4
+  },
+  "after": {
+    "log": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/root-cfb-artifact-clock-after.log",
+    "passed": 11,
+    "assertions": 50,
+    "php_memory_limit": "128M",
+    "runner_seconds": 2.805,
+    "source_changed_during_run": false
+  },
+  "preimage_sha256": "ee6003dea6327dcb2bbf09bc1751837941967d42c8a50b5010068cd4df172468",
+  "limitations": [
+    "No production activation, promotion or persisted forecast repair",
+    "Allocation bounds on CFB artifact and trainer manifests remain open",
+    "Existing recorded/research distinction and future-source refusal preserved"
+  ],
+  "independent_peer_review": {
+    "reviewer": "backend_database_audit",
+    "result": "No newly established defect in strict source-clock delta",
+    "scope": "full32line service +54line test source; recorded/research mode and offset/fraction behavior; no independent runtime rerun",
+    "remaining": "created_at SQL carrier/session semantics and full-object allocation remain open"
+  }
+}

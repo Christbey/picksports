@@ -1,0 +1,55 @@
+{
+  "schema": "billing_source_review_v1",
+  "created_at": "2026-11-28T06:16:18.536476+00:00",
+  "status": "SOURCE_REVIEW_COMPLETE_RUNTIME_QUESTIONS_UNREPRODUCED",
+  "primary_file_count": 29,
+  "primary_lines": 3357,
+  "primary_csv": "billing-services-twenty-nine-complete-source-2026-11-28.csv",
+  "primary_csv_sha256": "41dafb8dcac8cdd312a7426aa5438d4a66db7e5ca7b74b87ac14d9fdaa1a5f3d",
+  "inventory_sha256": "e7c5680b72c4dad3cd46a53c2c1df72a4f752b526022b9bec9ad159815f47615",
+  "unique_new_review_count_claimed": false,
+  "semantic_complete": false,
+  "consumer_trace": {
+    "depth": "targeted_dependency_trace_only_no_extra_whole_coverage_credit",
+    "paths": [
+      "app/Http/Controllers/WebhookController.php",
+      "app/Jobs/Billing/ExecuteBillingMutation.php",
+      "app/Jobs/Billing/ReconcileBillingCustomer.php",
+      "app/Console/Commands/Billing/ScanBillingMutationsCommand.php",
+      "app/Console/Commands/Billing/ScanBillingReconciliationCommand.php",
+      "app/Console/Commands/Billing/ReconcileBillingCommand.php",
+      "app/Models/BillingMutationRecord.php"
+    ],
+    "notes": "Durable webhook path selected by billing.durable.enabled; jobs delegate to executor/reconciler; scanner/explicit operator commands bound IDs and apply flags. No provider or body execution by reviewer."
+  },
+  "questions_not_findings": [
+    {
+      "id": "billing-journal-persistence-ack",
+      "source": "BillingMutationJournal::record and BillingFinancialExecutor claim/possible/ack",
+      "question": "create/update/save return values and actual primary postimages are not independently acknowledged here; test supported creation/save cancellation with qualified synthetic gateway before concluding possible_send journal/state can be falsely acknowledged. Preserve uncertain-send no-auto-replay and provider idempotency semantics."
+    },
+    {
+      "id": "billing-observation-fetch-fence-ack",
+      "source": "BillingReconciliationCoordinator::begin",
+      "question": "fetch_started_at update result is unchecked; actual synthetic cancelled-save control needed before asserting repeated provider fetch or lease loss."
+    },
+    {
+      "id": "billing-projection-postimage",
+      "source": "BillingProjectionWriter and BillingWebhookAdmission",
+      "question": "Transactions and identity guards exist, but ordinary ORM persistence calls lack per-field desired postimage comparisons in these methods. Trace model contexts and reproduce cancellation/rewrite with positive current projection before any repair."
+    }
+  ],
+  "preserved_contracts": [
+    "Provider work outside claim transactions, bounded child process and pinned provider HTTP transport",
+    "Possible-send uncertainty is retained rather than blindly resent",
+    "Per-customer atomicity, bounded explicit operator scope and durable handoff leases",
+    "Canonical epoch presentation distinct from legacy cancellation dates; ambiguous repeated-hour Cashier times refused",
+    "Typed entitlement origin and current canonical tier gating; no approval or billing policy changes"
+  ],
+  "limitations": [
+    "No Stripe/network/provider/queue dispatch or production operation executed",
+    "No PHP tests/native engine/body execution for this review",
+    "Existing billing tests were searched for observer controls, not counted as complete test-file reads",
+    "Source review does not certify all observer/PDO/concurrency resistance or deployed billing flags"
+  ]
+}

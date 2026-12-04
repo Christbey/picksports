@@ -1,0 +1,70 @@
+{
+  "created_at": "2026-11-27T17:24:00.789666+00:00",
+  "status": "strict_private_adoption_complete",
+  "target": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "source_manifest": "/private/tmp/prop-route-scope-2waffysc/overlay/manifest.json",
+  "source_manifest_sha256": "d92f56d67466bb1cdba79d56581f3310575b3a7375a43a2945eb570df2727ceb",
+  "source_report_sha256": "a05c2ba0c64cee143967932e57c67027990c9b3d167bc1a42a935a1a0c631e96",
+  "independent_peer": "/private/tmp/ops-prop-route-selector-source-peer-2026-11-27.json",
+  "independent_peer_sha256": "28638b50d26bc8eebc11fbd35999d71973909a0b0289c990e7a442588d8d15b3",
+  "files": [
+    {
+      "path": "app/Http/Requests/Api/V2/SportPlayerPropIndexRequest.php",
+      "before": "e32c7cbfca5f9805dbf93b7da044c5cd309b324ffd54778dbb18cec454f63dfb",
+      "after": "51866ceff800b6e9876f44a2e460427b4a793e6670df77e2f58ad46653c12248"
+    },
+    {
+      "path": "app/Services/Api/V2/SportPlayerPropQuery.php",
+      "before": "ed15a07d119c4e18861adabbc0eed25fc96c61d35eea2188d91c9e6a7ef378e1",
+      "after": "c74a77b416657426139620615c3f71d24b16a21c3131fd9df538741f80f47cdb"
+    },
+    {
+      "path": "tests/Feature/Api/V2/SportPlayerPropEndpointContractTest.php",
+      "before": "fb6812a41664495246197dedbbb1fb96e3cd48e718c1f75a784a2cb6c8144644",
+      "after": "337a89efd209e0eb2f398d4e321858ba2cd777d667fb6e18f9015138c8164960"
+    }
+  ],
+  "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/prop-route-selector-adoption-backup",
+  "backup_hashes": {
+    "code-adoption-receipt-before-index.json": "61b9a37d205f93ea87766810034f5ed5ee188e1903fd86511fb3bfb4f433056a",
+    "docs-preimages/private/api-v2-endpoint-contracts.md": "3e07ec10537fe9e9011f8b49850505cfd0d1c8bd5830614ac32a04fb0e2a78ee",
+    "docs-preimages/shared/api-v2-endpoint-contracts.md": "3072472b5bef3ac84eb5d0464e58c574043e7a365c0921abcb3114aa0dbeec20",
+    "evidence/after-receipt.json": "e4b3b2e3bd8b8c094591e7d473c12a6d13c5ed8daecef188dd7c53640df6563c",
+    "evidence/after.log": "f2e207fc03ba62f50553e428cd90f616568a5bb37e6f7209451ac5954b388db2",
+    "evidence/before-receipt.json": "13a96a352ab52742802cd541392ceccb490191855a74aea01f5661cb949a46e7",
+    "evidence/before.log": "34e68b85c2ba74a28ed941b424927483c55ee224d656242179f1cb1088a1d0d0",
+    "evidence/final-after-receipt.json": "ffaec56e96a48bd3782d4fbb41e1f542e3b279de7e128ff6a47e1045519d8fe2",
+    "evidence/final-after.log": "1306a5ef5d6f3c1932ad49f359dfd45d58b9896d448ea0d73608c83c999bb66e",
+    "evidence/manifest.json": "d92f56d67466bb1cdba79d56581f3310575b3a7375a43a2945eb570df2727ceb",
+    "evidence/ops-prop-route-selector-source-peer-2026-11-27.json": "28638b50d26bc8eebc11fbd35999d71973909a0b0289c990e7a442588d8d15b3",
+    "evidence/pint-final.log": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e",
+    "evidence/pint.log": "f1e3b63b01d68552d6710bb0449317d067d4b0405947af099702bed8db9c87ee",
+    "evidence/report.json": "a05c2ba0c64cee143967932e57c67027990c9b3d167bc1a42a935a1a0c631e96",
+    "evidence/review.diff": "52480e8c8d7c31fcf261e7d1ec927b5baef53aff9d6de0d5c6ca4da58b279e6e",
+    "preimages/app/Http/Requests/Api/V2/SportPlayerPropIndexRequest.php": "e32c7cbfca5f9805dbf93b7da044c5cd309b324ffd54778dbb18cec454f63dfb",
+    "preimages/app/Services/Api/V2/SportPlayerPropQuery.php": "ed15a07d119c4e18861adabbc0eed25fc96c61d35eea2188d91c9e6a7ef378e1",
+    "preimages/tests/Feature/Api/V2/SportPlayerPropEndpointContractTest.php": "fb6812a41664495246197dedbbb1fb96e3cd48e718c1f75a784a2cb6c8144644"
+  },
+  "proof": "Owner HTTP10fails2positive before, final36/649 at256M; exact3Pint. No adoption rerun.",
+  "contract": "Route game/player IDs override conflicting query IDs before integer/min1 validation. Malformed422; unknown valid positive200empty; direct null/omitted queries unscoped, explicit0 restrictive. HTTP null policy unchanged.",
+  "shared_application_unchanged": true,
+  "tests_rerun": false,
+  "production_changes": false,
+  "whole_application_acceptance": false,
+  "documentation": {
+    "private": {
+      "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/api-v2-endpoint-contracts.md",
+      "before_sha256": "3e07ec10537fe9e9011f8b49850505cfd0d1c8bd5830614ac32a04fb0e2a78ee",
+      "after_sha256": "32bd0afa625728d6e235810d80b0393ea3bc1e61c69b89f6bda4758b3393767e",
+      "append_only_original_preserved": true
+    },
+    "shared": {
+      "path": "/Users/bey/Herd/github/picksports/docs/api-v2-endpoint-contracts.md",
+      "before_sha256": "3072472b5bef3ac84eb5d0464e58c574043e7a365c0921abcb3114aa0dbeec20",
+      "after_sha256": "65bc82968786ac86ddc8aada2ba3c8c1a1f8d63c3dc6392fb0d56a1547313a8c",
+      "append_only_original_preserved": true
+    }
+  },
+  "code_adoption_prior_receipt_sha256": "61b9a37d205f93ea87766810034f5ed5ee188e1903fd86511fb3bfb4f433056a",
+  "index_publication": "Exact receipt hash indexed in both documentation trees; current index entries preserved by read/compare/write."
+}

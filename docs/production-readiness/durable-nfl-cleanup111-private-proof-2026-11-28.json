@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/nfl-bundle-cleanup111-scoped-proof-20261128T071559Z-17f0275d1152.tar.gz",
+  "archive_sha256": "b321fce7d38f1836e7585e3752149cc6bb96bdc65ccf84701680a36617fe6f2d",
+  "archive_bytes": 5111954,
+  "members": 99,
+  "whitelist_payloads": 96,
+  "control_payloads": 3,
+  "full_streamed_readback_verified": true,
+  "no_extract": true,
+  "source_evidence_current_state_prepost_equal": true,
+  "current_index": 111,
+  "scope": "NFL cleanup111 scoped proof only. Original before wrapper refusal/raw reconciliation, unformattedafter/Pintstylefailure,formatdiff/final4/49+Pint2,source2/preimage/adoption backups+peer. No native/fullrelease/wholecandidate-success pointer.",
+  "script_sha256": "d0fd6cc2f2395b654537b09f48ea3c40750f3d777125904b99d96111b8cfc344",
+  "whitelist_plan_sha256": "01e88691b50dbac2d49aee6a198ef66ff420fcce9cdf6e5d9b7c41065a46cd6e",
+  "utc": "2026-11-28T07:15:59.525661+00:00"
+}

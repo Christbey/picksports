@@ -1,0 +1,28 @@
+{
+  "status": "adopted_private_scoped_not_release",
+  "ordinal": 113,
+  "utc": "2026-11-28T07:56:39.199180+00:00",
+  "manifest_sha256": "8bf3a54de19a411df11ebfeeb51ea64896d9996faa58f6f54a79d0752d73bce3",
+  "paths": [
+    {
+      "path": "app/Services/DailyDigestService.php",
+      "preimage_sha256": "4e6ea73533e99da160c39ce214f7297bdaba593e8df59c7b29e4279e35899bd6",
+      "postimage_sha256": "aac76a1111ec2cbc49326c2a1e3adc82f67139166beb0b078392423bdc4e9b78",
+      "source": "/private/tmp/backend-daily-digest-probability-before-prep-20261128/final-overlay/source/app/Services/DailyDigestService.php"
+    },
+    {
+      "path": "tests/Feature/DailyDigestMissingProbabilityBoundaryTest.php",
+      "preimage_sha256": null,
+      "postimage_sha256": "7640772120c3c4c5c4b5429341380ea84b65327b6a81f00591fe593a87fce12e",
+      "source": "/private/tmp/backend-daily-digest-probability-before-prep-20261128/final-overlay/source/tests/Feature/DailyDigestMissingProbabilityBoundaryTest.php"
+    }
+  ],
+  "proof": "BEFORE original2:1fail1positive10assert; expanded4:1fail3positive27; finalformattedAFTER4/33 subsetofcompat19/97, strict0 andPint2; threewholepositivepayloadsexact. Missing-onlypublicbuilderreturnsnull.",
+  "limits": "SQLite synthetic only; existing qualifyingrecommendationboundary mocked. No provider/mail/notification/production/native/fullcurrent certificate; math/default/approval unchanged.",
+  "shared_application_before": {
+    "/Users/bey/Herd/github/picksports/app/Services/DailyDigestService.php": "4e6ea73533e99da160c39ce214f7297bdaba593e8df59c7b29e4279e35899bd6",
+    "/Users/bey/Herd/github/picksports/tests/Feature/DailyDigestMissingProbabilityBoundaryTest.php": null
+  },
+  "report_sha256": "c553e0644c63bc73978c3d80b1d00b0fb954becbe35699ea61f6319c0b661c3a",
+  "independent_peer_sha256": "25f97d9c19cd05b6dfc5aeab9553b7130ecf5606b69045c6f8b36dc4d9738acc"
+}

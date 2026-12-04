@@ -1,0 +1,237 @@
+{
+  "utc": "2026-11-27T21:32:21.742704+00:00",
+  "files": [
+    {
+      "path": "app/Console/Commands/Sports/CaptureNbaResearchContextCommand.php",
+      "sha256": "2068e3e734950581d29d3bff580f8ef0d9bfa28cbc5e9ee9fa228eb9180cade0",
+      "lines": 22,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/CFB/RegisterCalculationReleaseCommand.php",
+      "sha256": "7e828f49994d1a2c03cecceee1cd75eade0e0d605690545c4de8d21a49bec3bc",
+      "lines": 23,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/MLB/RegisterCalculationReleaseCommand.php",
+      "sha256": "9b6ecc97b712a55c2990338e8b1b4dd0e4ceccc7128b435010ced193adafad0c",
+      "lines": 23,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/NBA/CalculateTeamMetricsCommand.php",
+      "sha256": "f950d60bd64131106cc5fa07edd73fa2be95fe893ad1ae5e0ab364550be0fed9",
+      "lines": 23,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/WCBB/CalculateTeamMetricsCommand.php",
+      "sha256": "b7fe5421ef3082dd6570851620dc272dd1e1591579a785b5ef22d8ba82d32450",
+      "lines": 23,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/WNBA/CalculateTeamMetricsCommand.php",
+      "sha256": "d36d09426a7d8102c8c20c499838c4731ad76d61b47777d56b6119e82386e35a",
+      "lines": 23,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/CBB/RepairTournamentStructureCommand.php",
+      "sha256": "db1e9d41db666d0d9cfe7911f93e837d699429e0f77db30f183c32c61a6f89e2",
+      "lines": 25,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/NFL/GradePropShadowCommand.php",
+      "sha256": "2d53165054d61cec2d8408846e931b687060ba431d440d7e778cf08d3908883d",
+      "lines": 27,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/NFL/SnapshotPropShadowCommand.php",
+      "sha256": "9586a70dfc95035744baae9a222cb1eac2c86f8757aec4981f9ed03a6b6306c9",
+      "lines": 27,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/Sports/ReportGameAnalysisCommand.php",
+      "sha256": "5f5165e9ca7a9e8f3dcbab6609e1bea600d46ceb11c7d01951b6d7e1060ee713",
+      "lines": 27,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/NFL/PlanNflverseArchiveRepairCommand.php",
+      "sha256": "0b857ad760e9f1e9d95bb14c198862e7d4bf17b49cb8c45da5f46638544b97af",
+      "lines": 28,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/CBB/CalculateTeamMetricsCommand.php",
+      "sha256": "0e5852251f62519bcce5d5ad9d5f30ea76f0731ae60a3e9e33b15966960ffefa",
+      "lines": 29,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/CFB/RebuildEloCommand.php",
+      "sha256": "1bc8e27d0c05ab996b00ed22e9c57cf5c85bc722dfbafb1ccc3611a6c19c1daa",
+      "lines": 29,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/ESPN/CFB/SyncGamesFromScoreboardCommand.php",
+      "sha256": "2aaddd3a10caafc816b4dec017ebe8ce6544ab7c5bc430af2284f9ae652fdefc",
+      "lines": 29,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/NBA/Concerns/ResolvesNbaOddsSportKey.php",
+      "sha256": "197549fdccc7219db8435bc31ee99e09f5b42a525ab5c2570ecf682dc60f3884",
+      "lines": 29,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/NFL/Concerns/ResolvesNflOddsSportKey.php",
+      "sha256": "9c344fc08e7f96da2c19dd1aeb3821d1751efba928faa8e102494c26f3c2bea5",
+      "lines": 29,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/Sports/Canonical/AbstractGenerateCollegeBasketballCanonicalPredictionsCommand.php",
+      "sha256": "0917419671e716b565b12f2e2585d3c9ddb43fbd378d8be9be12424458b92331",
+      "lines": 29,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/Sports/Canonical/AbstractRegisterCalculationReleaseCommand.php",
+      "sha256": "03be554c52444cec7f1c8002883c8943fd2de1913d904e7db1d18da51e93698c",
+      "lines": 29,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/CFB/BuildDrivesCommand.php",
+      "sha256": "70cc11c96bef9c00eecb5fc3912008728d94b149fa40853baf571d0b03c12459",
+      "lines": 30,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/CBB/EvaluateCanonicalPredictionsCommand.php",
+      "sha256": "d499723be98c0d7f16cd48e1b8f4fe9698697b2195e545ec6fd4f779f5e4a4a1",
+      "lines": 31,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/ESPN/NFL/SyncGameDetailsCommand.php",
+      "sha256": "9ceeeeda421f6b3e37fe76f24971df60600dddb33bd9481669c1255137e47945",
+      "lines": 31,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/NBA/EvaluateCanonicalPredictionsCommand.php",
+      "sha256": "ad453f9f6e35df718913b846ddf5c589797a6623404306b2c75ed6a927c240fa",
+      "lines": 31,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/NBA/GeneratePredictionsCommand.php",
+      "sha256": "e2f26d9b2b953d18ebfff5cf9044a77b6c198e8c29c108a2e5994eec98db57e0",
+      "lines": 31,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    },
+    {
+      "path": "app/Console/Commands/NFL/AuditMissingPropActualsCommand.php",
+      "sha256": "eb1389f179e71020a89079fde6c2d14e39e5ec45b7422d56eac1e50f98072639",
+      "lines": 31,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Full leaf command/trait source read only; delegated action/service implementation and runtime behavior separately reviewed"
+    }
+  ],
+  "full_files": 24,
+  "lines": 659,
+  "selection": "Small24 selected from currentinventory inventoried-only commandpaths; priorunstructured/sourceJSON evidence mayoverlap. No unique-first-review claim.",
+  "findings": [
+    "Sport-specific class/model/action declarations preserved; NBA/WNBA versus CBB/WCBB seasonal metrics parent policies remain delegated.",
+    "CFBseasonDateRange explicitly crosses calendar year AugustthroughJanuary; runtime date/provider coverage not executed.",
+    "NFLarchiveplanner requires explicitordered2000..2100 bounds andrefusesblocked statuses; readonlyservice behavior delegated.",
+    "CFBelo --activate usestruthiness/intcast; CBBtournamentseason usesfalseydefault/intcast; CFBdrivesoptionalgame canbeignoredwhenzero alongsidevalidseason. These are source-backed selector risks assigned for actualmocked-command reproduction, not established runtimefindings inthis receipt.",
+    "NFLprop season validation exists; optionalgame ctype_digit lackspositiveint overflow guard. NativePDO numericcoercion/largeIDeffects not executed.",
+    "Registration defaults approve when --draft absent; no execution, approvalstatus, scientificweights ordefault changes authorized by reading.",
+    "AuditMissingPropActuals output writes delegatedrawpath; failure semantics/falseypathzero not established bysourcealone."
+  ],
+  "limits": [
+    "No CLI/service/actions/provider/SQL/fit/native execution inthis batch.",
+    "24completeleaf sources doesnot certifytransitiveservices, science, allocator, connection, concurrency or productiondefaults."
+  ]
+}

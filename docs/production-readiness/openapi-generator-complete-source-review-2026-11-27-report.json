@@ -1,0 +1,81 @@
+{
+  "source_root": "/private/tmp/frontend-full8-browser-xb7_s9ox/work",
+  "path": "app/Console/Commands/Api/V2OpenApiGenerateCommand.php",
+  "sha256": "082ebdade63d9d45477976c5c3f1670579aaa83c7afda8d55e2c393a26ac24dc",
+  "current_accepted_hash_matches": true,
+  "read_chunks": [
+    "1-350",
+    "351-700",
+    "701-1050",
+    "1051-1400",
+    "1401-1750",
+    "1751-2115"
+  ],
+  "registered_artifact_paths": 79,
+  "artifact_schemas": 124,
+  "coverage_sha256": "5b007b2f17c9eb7ad5214ddcfb43b6ddb51d1a5390b52d110e71775a35a2a163",
+  "execution": "NONE by reviewer; stdlib JSON/hash checks only. Parent generator stdout exit0/rawexactbytefailure belongs to separate frozen8 receipt; parsed JSON independently matches stored. Three indentation lines are not semantic fixes.",
+  "assessment": "Route/method enumeration and failclosed response/request-name maps reduce silent omission, but manually maintained family tables, overrides and closed-object helpers do not prove endpoint contracts. No edits made.",
+  "findings": [
+    {
+      "id": "RETRY-CLOSED-SCHEMA",
+      "source": "NflResearchRetryResponse uses fixedObjectSchema data/status field lists; helper emits only listedfields, silently ignores extra overridekeys. Generated schema excludes run_id/message/requested_by/updated_at and rootmessage with additionalProperties=false. Actual retry controller state returns these fields, including alreadyqueuedrootmessage202.",
+      "status": "Established source/artifact mismatch; no reviewerHTTP yet"
+    },
+    {
+      "id": "RETRY-MISSING422",
+      "source": "responsesFor adds422 only forquery/body; research-retry POST has neither, but controller explicitly aborts422 when disabled ornotfuture. StoredPOSTresponses202/401/403/404/429 omit422.",
+      "status": "Established source/artifact mismatch"
+    },
+    {
+      "id": "CFB-PROP-CURRENT",
+      "source": "SportPlayerPropResource appendsis_current forcfb; closedSportPlayerProp schema doesnotlist it. Original broadendpointdataset excludesCFB, so those testsdo not certifythis responsevariant.",
+      "status": "Established source/artifact mismatch"
+    },
+    {
+      "id": "ROUTE-IDS-LOOSE",
+      "source": "Generic game/player/team schemas oneOf integer/arbitrarystring allowzero/junk and omitpositive bounds, whereas currentprops requestmergesrouteid intointeger/min1 and teamguard supportspositive IDs. Props422 alreadydocumented throughqueryfamily, but inputschema remainsloose.",
+      "status": "Established documented-admission gap"
+    },
+    {
+      "id": "FILTER-TYPES-OMISSIONS",
+      "source": "Predictions season_type falls throughglobalinteger, actualSportPredictionIndexRequest stringmax50. Family omits supportedhas_value, CFBview/startup/board/live and board_version constraints; propfamily omitsonly_ungraded. QueryID minimum1/maxlength/crossdate constraints incompletelydescribed.",
+      "status": "Established selected request/schema differences; not everyquery reviewed"
+    },
+    {
+      "id": "NUMERIC-THROTTLE429",
+      "source": "usesNamedThrottle recognizesonlythrottle:api-v2-. Security telemetry explicitproductionthrottle:1000,1 can429 butgeneratedoperationsomit429.",
+      "status": "Source-backed error-matrix gap"
+    }
+  ],
+  "positive_trace": [
+    "SharedApiErrorResponse agrees with normalized required error/request_id/message and optionalfield arrays; requestIdregex/headers sourcechecked.",
+    "Authenticated/developer security derivesactual middleware alias; idempotencyheaders/body/status mappings sourcechecked onselectedwrites; no allpermissionscertificate.",
+    "Explicitcurrent starts_at nullable/provenance, injuryraw/unverified status andNFLsourceclock null contracts retained, no blanketOpenAPI weakening."
+  ],
+  "limitations": [
+    "No PHP/app/database/browser/provider execution and no all79route/124schema runtime acceptance.",
+    "GET HEAD enumeration intentionally excludesHEAD; this is artifact design notclaimHEADunregistered.",
+    "Some schemas are deliberately open provider aggregates; fixing selected closed-schema mismatches must preserve specificprivacy/clock/null contracts and not replacewithunbounded genericobjects."
+  ],
+  "context_hashes": {
+    "app/Http/Requests/Api/V2/SportPlayerPropIndexRequest.php": "51866ceff800b6e9876f44a2e460427b4a793e6670df77e2f58ad46653c12248",
+    "app/Http/Requests/Api/V2/SportPredictionIndexRequest.php": "ab3df64b69cfe81b11874561931b3a173e6464f8749d8f82d980c37c8c4e2baa",
+    "app/Http/Requests/Api/V2/SportGameIndexRequest.php": "93f05f9d7a72780010a3d636c480cbc1d76e7ceecbbfeb2a15710bc7293500f4",
+    "app/Http/Resources/Api/V2/SportPlayerPropResource.php": "a597a2cde39b200c714e06ec357676b0bcd3686506d5df797a392f41963a1c7b",
+    "app/Http/Controllers/Api/V2/Admin/NflResearchRetryController.php": "f28397f5955986e539f419789d78a7e3e30203fdfa75cbf1791a2237995a41ea",
+    "app/Services/Api/V2/GameResearchPresentation.php": "2232f9c09139b94d51c8404aeaa037a48a979b09eb92e425b4f57db0b341b66e",
+    "app/Support/Api/ApiV2ErrorResponse.php": "031a4a1f3c8512354cd5f11ba19767d0e402d94181940aed3814c8b948fe102d",
+    "routes/api-v2.php": "dbb62196fdbfef51fd003099a93b01a745892831700a7408faca7802e83a36aa"
+  },
+  "parent_generation_receipt": {
+    "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/openapi-frozen8-proof/receipt.json",
+    "sha256": "ec769a59b491d356aa8fcd108a4cab4ec62075b715681da20142d9e9899dc6db"
+  },
+  "erratum": {
+    "prior_report_sha256": "e2fcaaf82a53ef4a67838c22f4129e8b46c9c3addd1e294162fc1809a4b4a10d",
+    "withdrawn_finding": "RESEARCH-EVENT-ULID",
+    "reason": "SportEvent.id is BIGINT internalPK and Game.sport_event_id foreignId; public_id is separateULID viauniqueIds. Researchpayload passesinternalFK, sointeger|null correct. Initialreview incorrectly inferredpublicID domain. No API/schema/code change warranted.",
+    "remaining_gap_groups": 6
+  }
+}

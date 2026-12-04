@@ -1,0 +1,32 @@
+{
+  "recorded_at_utc": "2026-11-28T02:23:01.898250+00:00",
+  "owner": "/private/tmp/root-nfl-market-cohort-1f5intuj",
+  "scope": "Actual schema and immutable CSV admission, chronological folds, saved-model evaluation, baseline evaluation and promotion-summary boundary; synthetic model inference outputs/identity calibrators/transforms and Elo fitting substituted. Not full training CLI, real model performance or independent chronological-window evidence. No fitting/provider/production/model approval changes.",
+  "reproduction": "With16 admitted test games but only2 with market spreads, actual model full Brier0.1225125 was compared to market2-gameBrier0.1849 and labeled3/3wins; model Brier on those same2games is0.9801, so actual matched comparison should lose. All3classifier champions reproduce; complete-market and absent-market controls pass. Six additional missing/mismatched paired-metadata guards fail before as expected.",
+  "canonical_outcomes": {
+    "formatted-fifteen-before": {
+      "tests": 15,
+      "failures": 9,
+      "errors": 0,
+      "skipped": 0
+    },
+    "formatted-fifteen-after": {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "original_pipeline_sha256": "0df13b692b4e9c2fe891264e0784e6afdb1ab7e56526a6525eb861a64eacdb0c",
+  "proposed_pipeline_sha256": "b3b5b49f961f1feaa08b26f94ca0b5d0d8236264d5e1f21cfbc1306f4ad5b611",
+  "adopted": false,
+  "evidence": {
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/formatted-fifteen-before.log": "36d89e25a18661254eff3777e1ea0b887f9530b38912d6b23c9b8ebec701698f",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/formatted-fifteen-before.xml": "44e2eeb180b4092458c2ae811b3c971a4a26ee329f14b89b33f4677c9598f16c",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/formatted-fifteen-before-receipt.json": "3f9af6fea18f28cb9ce2bf808c664f9c197dbcf43ce65758bc97708c149f9243",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/formatted-fifteen-after.log": "ff36ad551477bd6b7ef7a8ea7cfce36a86eb47ef5e87acfa38596881da3d8d2b",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/formatted-fifteen-after.xml": "33b9e7feeb10f11ee953ad58f5d11b656d2c8c6ec82ddd707a3d4c4edb44bea4",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/formatted-fifteen-after-receipt.json": "74dab83ebe034ae7f063ac297abec6952599161f6abbda9002117d03f745b7f1",
+    "/private/tmp/root-nfl-market-cohort-1f5intuj/run-formatted-fifteen.py": "a7ebfde6768f254aaac83eeb77f9a40f0bc73bf1110045d7ff8dfe8681748fb4"
+  }
+}

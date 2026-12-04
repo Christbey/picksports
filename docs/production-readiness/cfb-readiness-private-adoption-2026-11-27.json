@@ -1,0 +1,34 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T16:43:09.831846+00:00",
+  "manifest": "/private/tmp/cfb-readiness-native-5fw1_d1l/final-overlay/manifest.json",
+  "manifest_sha256": "99eadc0e8d073f7364fa1005eb6e22bb9909664ef5f88e3dc79c3c463489fcbc",
+  "peer": "/private/tmp/root-cfb-readiness-native-ci-delta-peer-20261127.json",
+  "peer_sha256": "a3ed460ded3f2e68b0947bbbc1185f304caa6d766447fcb2a550d0a9bc5b41d2",
+  "independent_portable_peer": "/private/tmp/backend-cfb-cutover-corrected-source-peer-2026-11-27.json",
+  "independent_portable_peer_sha256": "e5faad5a612b04016ed8255822876bb0e0e0e835c954dccc2ac24abde9f36903",
+  "changes": [
+    {
+      "path": "app/Services/CFB/Predictions/CfbCanonicalCutoverReadinessService.php",
+      "source": "/private/tmp/cfb-readiness-native-5fw1_d1l/final-overlay/source/app/Services/CFB/Predictions/CfbCanonicalCutoverReadinessService.php",
+      "sha256": "1c3d3588f51b629c099ad427ca80b8abbdb442eb459514f6587705496f2937a6",
+      "expected_preimage_sha256": "3dcef3f244b6f05b1c0b977b7e9851b1c95df4d6f670baa803254eee270bec8d"
+    },
+    {
+      "path": "tests/Feature/CFB/CfbCutoverCurrentIdentityTest.php",
+      "source": "/private/tmp/cfb-readiness-native-5fw1_d1l/final-overlay/source/tests/Feature/CFB/CfbCutoverCurrentIdentityTest.php",
+      "sha256": "16d44b19c912e76cbc336424947ac3d5ed6f206424aae393ca5010a1c9422022",
+      "expected_preimage_sha256": null
+    },
+    {
+      "path": "phpunit.mysql.xml",
+      "source": "/private/tmp/cfb-readiness-native-5fw1_d1l/final-overlay/source/phpunit.mysql.xml",
+      "sha256": "0b67a0fcd76c2bb7833042245e240b65777ccb0124d473ef7245d2c09b8bac6c",
+      "expected_preimage_sha256": "ce8a3953fea446550db0270889d4eec091c7cdb6bf11f9e465b4fd0122d616e3"
+    }
+  ],
+  "proof": "Separate portable8/19 and native8/19 at128M; actualold2false-ready controls plus corrected actual-sync timezonepositive; recurringnativeCI entry",
+  "full_seventh_excludes_these_changes": true,
+  "shared_application_changed": false,
+  "production_changed": false
+}

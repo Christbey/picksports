@@ -1,0 +1,10 @@
+{
+  "artifact": "/Users/bey/Herd/github/picksports/outputs/cfb-efficiency-2026-10-16/model-v4.json",
+  "sha256": "e67bf8dc1fda10c14997b3e73d4a3ec1e11df4ca17a5be10ccbf5efeafe25c90",
+  "test_games": 55,
+  "evaluation_artifact": "/Users/bey/Herd/github/picksports/outputs/cfb-efficiency-2026-10-16/model-v4.json.evaluation.json",
+  "excluded": {
+    "Missing original FPI evidence": 41
+  },
+  "status": "challenger"
+}

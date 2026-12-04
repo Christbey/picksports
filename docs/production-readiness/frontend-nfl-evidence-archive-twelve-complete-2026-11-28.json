@@ -1,0 +1,18 @@
+{
+  "scope": "Exactcurrent twelve NFL evidence/archive/backtest services;allcomplete bytes read,notruntimeexecution.",
+  "files": 12,
+  "lines": 860,
+  "coverage_sha256": "a03ff427fdd88aeb1cdd603e8580e4e8ca8cb6c791064cb8f3b23bb717eabd73",
+  "dedup": "T0433 plus current matching complete-file CSVscan; excluded prior research12,moduleRootmetric/trend files notselected. Selectionreceipt retained.",
+  "caller_trace_targeted": [
+    "BacktestSpreads/Totals/Moneylines,AnalyzePredictions,ValidateSpreadModels,AuditHistoricalSpreads,ReportProSignals ownCLI reads.",
+    "NflGamePageQuery consumes historicalarchive; LivePredictionStore/CanonicalSportPredictionQuery/CanonicalTeamGameEvaluator sharepregameevidence boundary.",
+    "GeneratePredictionsCommand ownsTrueEPAprepare sideeffect; purehelpers do notauthorize refresh."
+  ],
+  "qualifications": [
+    "Forecast/odds repositories relyon specificimmutable/appendonly evidence contracts; no race/bytebudget certificate fromwholefile read.",
+    "Shadowresidual/descriptive diagnostic outputs remain explicitlyunvalidated/notapproval.",
+    "No newactualdefect demonstrated; upstreaminput-domain questions require supportedcallerbeforecontrols,not sourcepatternfixes."
+  ],
+  "limits": "No PHP/Node/native/provider/model bodies,app/index changes orwhole-release/PIT certification. Delegatedcaller files received targeted searchonly,no additional wholecredit."
+}

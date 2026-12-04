@@ -2,12 +2,14 @@
 
 namespace App\Actions\Sports;
 
-use App\Jobs\NBA\GeneratePredictionNarrative as GenerateNbaPredictionNarrativeJob;
 use App\Jobs\Predictions\GeneratePredictionNarrative as GenerateGenericPredictionNarrativeJob;
 use App\Services\OddsApi\OddsApiService;
 use App\Services\PlayerStats\NbaPlayerEpaCalculator;
+use App\Services\Predictions\PredictionDeliverySource;
 use App\Services\Predictions\PredictionFeatureSnapshotRecorder;
 use App\Services\Sports\DepthChartImpactService;
+use App\Services\Sports\Elo\EloInputAdmission;
+use App\Support\Sports\SeasonTypeCandidates;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -88,6 +90,7 @@ abstract class AbstractPredictionGenerator
      */
     public function execute(Model $game, bool $dispatchNarratives = true): ?Model
     {
+        app(PredictionDeliverySource::class)->assertLegacyWriterAvailable($this->getSport());
         $predictionData = $this->makePredictionData($game);
         if ($predictionData === null) {
             return null;
@@ -124,6 +127,9 @@ abstract class AbstractPredictionGenerator
      */
     public function executeHistorical(Model $game, bool $dispatchNarratives = false, array $snapshotOverrides = []): ?Model
     {
+        if ($game->status !== 'STATUS_FINAL') {
+            app(PredictionDeliverySource::class)->assertLegacyWriterAvailable($this->getSport());
+        }
         $predictionData = $this->makePredictionData($game, allowCompleted: true);
         if ($predictionData === null) {
             return null;
@@ -188,7 +194,10 @@ abstract class AbstractPredictionGenerator
         // Get Elo ratings for this game's prediction context.
         $sport = $this->getSport();
         $defaultElo = config("{$sport}.elo.default") ?? config("{$sport}.elo.default_rating");
-        [$homeElo, $awayElo] = $this->eloRatingsForGame($game, $homeTeam, $awayTeam, (int) $defaultElo);
+        $eloAdmission = app(EloInputAdmission::class)->teams($sport, $game);
+        [$homeElo, $awayElo] = $eloAdmission === null
+            ? $this->eloRatingsForGame($game, $homeTeam, $awayTeam, (int) $defaultElo)
+            : [(int) round((float) $eloAdmission['values'][$homeTeam->id]), (int) round((float) $eloAdmission['values'][$awayTeam->id])];
 
         // Get team metrics for the season
         [$homeMetrics, $awayMetrics] = $this->teamMetricsForGame($game, $homeTeam->id, $awayTeam->id);
@@ -245,7 +254,7 @@ abstract class AbstractPredictionGenerator
         $confidenceScore = $this->calculateConfidence($winProbability);
 
         // Build prediction data
-        return $this->buildPredictionData(
+        $data = $this->buildPredictionData(
             $homeElo,
             $awayElo,
             $homeMetrics,
@@ -255,6 +264,11 @@ abstract class AbstractPredictionGenerator
             $winProbability,
             $confidenceScore
         );
+        if ($eloAdmission !== null) {
+            $data['_snapshot']['model_metadata'] = [...(array) ($data['model_metadata'] ?? []), 'elo_input_admission' => $eloAdmission['evidence']];
+        }
+
+        return $data;
     }
 
     /**
@@ -309,12 +323,6 @@ abstract class AbstractPredictionGenerator
     protected function dispatchNarrativeGeneration(Model $prediction): void
     {
         if (! $this->predictionSupportsNarratives()) {
-            return;
-        }
-
-        if ($this->getSport() === 'nba') {
-            GenerateNbaPredictionNarrativeJob::dispatch((int) $prediction->getKey());
-
             return;
         }
 
@@ -520,40 +528,7 @@ abstract class AbstractPredictionGenerator
      */
     protected function resolveSeasonTypeCandidates(mixed $seasonType): array
     {
-        if ($seasonType === null || $seasonType === '') {
-            return [];
-        }
-
-        $sportSlug = $this->getSport();
-        $typeNames = config("{$sportSlug}.season.type_names", []);
-        $typesByKey = config("{$sportSlug}.season.types", []);
-        $candidates = [$seasonType, (string) $seasonType];
-
-        if (is_string($seasonType) && isset($typeNames[$seasonType])) {
-            $candidates[] = $typeNames[$seasonType];
-        }
-
-        if (is_string($seasonType) && isset($typesByKey[$seasonType])) {
-            $resolved = $typesByKey[$seasonType];
-            $candidates[] = $resolved;
-            $candidates[] = (string) $resolved;
-        }
-
-        if (is_numeric($seasonType)) {
-            $code = (int) $seasonType;
-            $matchedKey = array_search($code, $typesByKey, true);
-            if ($matchedKey !== false) {
-                $candidates[] = (string) $matchedKey;
-                if (isset($typeNames[$matchedKey])) {
-                    $candidates[] = $typeNames[$matchedKey];
-                }
-            }
-        }
-
-        return array_values(array_unique(array_filter(
-            $candidates,
-            fn ($value) => $value !== null && $value !== ''
-        )));
+        return SeasonTypeCandidates::resolve($this->getSport(), $seasonType);
     }
 
     /**

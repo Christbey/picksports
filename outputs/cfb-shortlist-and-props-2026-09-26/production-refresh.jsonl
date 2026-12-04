@@ -1,0 +1,4 @@
+{"command_id":"comm-a2d6cfa5-ca90-43af-9ccd-56e507c8b69f","status":"command.created","message":"Created"}
+{"command_id":"comm-a2d6cfa5-ca90-43af-9ccd-56e507c8b69f","status":"command.running","message":"Running"}
+{"command_id":"comm-a2d6cfa5-ca90-43af-9ccd-56e507c8b69f","status":"command.success","message":"Success"}
+{"id":"comm-a2d6cfa5-ca90-43af-9ccd-56e507c8b69f","status":"command.success","output":"{\"games\":63,\"stored\":351,\"empty\":31,\"failed\":0,\"recommendations\":0}\n{\"teams\":64,\"roster_players\":0,\"history_games\":0,\"stat_rows\":0,\"linked\":333,\"recommendations\":5,\"failed\":0}\n","exitCode":0}

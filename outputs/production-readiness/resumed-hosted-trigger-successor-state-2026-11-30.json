@@ -1,0 +1,169 @@
+{
+  "status": "ACTIVE_YAML_ONLY_TRIGGER_SUCCESSOR_CAUSALLY_QUALIFIED_LOCAL_BINARY_LOG_ON",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/hosted-trigger-successor-binding.json",
+  "binding_sha256": "2974be120b355117d0b3f4d1134b374a53adee2b5e2c2e91436e6e8be81ec40b",
+  "work": "/private/tmp/root-cfb-hosted-trigger-8vqf2ayp/work",
+  "only_origin_difference": ".github/workflows/tests.yml",
+  "unchanged_source_vendor_paths": 21194,
+  "native_scope": {
+    "tests": 9,
+    "assertions": 204,
+    "binary_logging_enabled": true,
+    "initial_trust": 0,
+    "before_native_pair": [
+      "HY000",
+      1419
+    ],
+    "after_trust": 1,
+    "same_schema_scoped_user": true,
+    "application_global_privileges_granted": false,
+    "trigger_fired": true,
+    "actors": [
+      {
+        "first": "apply",
+        "second": "revoke",
+        "parent_session": 9,
+        "worker_session": 10,
+        "worker_pid": 39187,
+        "worker_exit": 0
+      },
+      {
+        "first": "revoke",
+        "second": "apply",
+        "parent_session": 11,
+        "worker_session": 12,
+        "worker_pid": 39190,
+        "worker_exit": 0
+      },
+      {
+        "first": "apply",
+        "second": "apply",
+        "parent_session": 13,
+        "worker_session": 14,
+        "worker_pid": 39191,
+        "worker_exit": 0
+      },
+      {
+        "order": "apply-first",
+        "source": "event",
+        "parent_session": 15,
+        "worker_session": 16,
+        "worker_pid": 39192,
+        "worker_exit": 0
+      },
+      {
+        "order": "apply-first",
+        "source": "game",
+        "parent_session": 17,
+        "worker_session": 18,
+        "worker_pid": 39193,
+        "worker_exit": 0
+      },
+      {
+        "order": "apply-first",
+        "source": "team",
+        "parent_session": 19,
+        "worker_session": 20,
+        "worker_pid": 39197,
+        "worker_exit": 0
+      },
+      {
+        "order": "source-first",
+        "source": "event",
+        "parent_session": 21,
+        "worker_session": 22,
+        "worker_pid": 39198,
+        "worker_exit": 0
+      },
+      {
+        "order": "source-first",
+        "source": "game",
+        "parent_session": 23,
+        "worker_session": 24,
+        "worker_pid": 39199,
+        "worker_exit": 0
+      },
+      {
+        "order": "source-first",
+        "source": "team",
+        "parent_session": 25,
+        "worker_session": 26,
+        "worker_pid": 39207,
+        "worker_exit": 0
+      }
+    ],
+    "all_worker_pids_and_owned_groups_actual_ESRCH": true,
+    "credentials_and_binary_log_datadir_removed": true,
+    "reconciliation_sha256": "aac3f776d115a286f19ce5c96c8ba43eefe0b99a876f2725152c10033bc7f750"
+  },
+  "causal_proof_sha256": "7de68811ca59c43e8a06f10ea04daf51b075cabb7ee5b2a27a89152fcf8403af",
+  "yaml_parsed_and_disposable_fixture_step_checked": true,
+  "portable": {
+    "session_id": 49281,
+    "current_scope_at_snapshot": 3,
+    "completed_scopes_at_snapshot": [
+      {
+        "plan": 1,
+        "expected": 2122,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "84bd4edc3e01ee33a4c64624d3a1f9ba566cab1daa7b9cbfab12182d88314088",
+        "limits": "1536M",
+        "executed": 2122,
+        "assertions": 20600,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 2,
+        "expected": 2219,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "9ad64b34833b539da278fc46f35bf104970a12421a1a9feb50ab973a92402cdd",
+        "limits": "1536M",
+        "executed": 2219,
+        "assertions": 11702,
+        "unsuccessful": 0
+      }
+    ]
+  },
+  "native_full": {
+    "session_id": 28671,
+    "current_plan_at_snapshot": 2,
+    "completed_scopes_at_snapshot": [
+      {
+        "plan": 14,
+        "expected": 1,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_sha256": "6b3145e06568f3f0fd284871c6194e1a112224db19f90727b73cd0a7503742d1",
+        "executed": 1,
+        "assertions": 4,
+        "unsuccessful": 0
+      },
+      {
+        "plan": 1,
+        "expected": 15,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_sha256": "5fdf0ac7d0a7bde1853b9d55f990db9616228a3348db059d63c3e7245158686f",
+        "executed": 15,
+        "assertions": 858,
+        "unsuccessful": 0
+      }
+    ]
+  },
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-hosted-trigger-successor-2sevvoub",
+  "manifest_sha256": "be0c459beba8225c6e4dc72c91bd9a6ca68a60549dac21a6cbf352e0b540eb87",
+  "next": [
+    "Continue original live portable49281 and native28671 without source changes or restart.",
+    "Reconcile exact terminal outcomes, preserving all failures and source-equivalence bounds.",
+    "Carry this YAML-only fixture repair into final hosted candidate and verify Linux/Docker CI.",
+    "Complete final per-path attribution, populated upgrade and outstanding operational/runtime/recovery/fleet/manual-accessibility/rollout gates."
+  ],
+  "limits": [
+    "This successor is separate from both running frozen sources; only its hosted fixture YAML differs.",
+    "Local binary-log-enabled causal probe and nine cases do not establish full native or hosted parity.",
+    "Nine cases overlap previous native race controls and are not additive.",
+    "Source157 remains last accepted whole checkpoint; no staging or production mutation/deployment."
+  ]
+}

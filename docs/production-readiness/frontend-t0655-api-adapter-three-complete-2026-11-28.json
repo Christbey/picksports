@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE_FILE_SOURCE_REVIEW_ONLY",
+  "files": 3,
+  "lines": 1378,
+  "coverage_sha256": "0551e17fe312831754ee5c82a7bf50edd090fe3249bdca5916d6bff503f6325b",
+  "source": [
+    {
+      "path": "resources/js/composables/useApiClient.ts",
+      "sha256": "ecd4cb50239548357b9b8668b46e8af5a9e78e67ee49feaef3966c68a456c9b8",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 200,
+      "prior_status": "reviewed_targeted",
+      "semantic_notes": "Whole low-level transport: configuredorigin validatesprotocol/noembeddedcredentials/path/query/fragment and rejects originescape onceconfigured. Readerrors preserve HTTPstatus/structuredcode/requestID/retryafter evennonJSON; success204null/contenttype+JSONprotocolerrors andAbortError preserved. Mutations attach explicit/reusedidempotencykey+CSRFcookie/meta, bootstrapCSRFGEtifneeded and retry onlyambiguous nonaborted networkfailure once withsamebody/key. No serverauth/data-shapevalidation guarantee.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/composables/useApiV2Client.ts",
+      "sha256": "47de01ccaaf40559826353800d23b39686e4e331f6108df3fb6b0b1c51b2f386",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 923,
+      "prior_status": "reviewed_targeted",
+      "semantic_notes": "Whole923line API facade: explicit namedroute verbs/IDs/query positions for userbets/brackets/groups/preferences, stored sports/game/team/player/prediction/forecast/injury/signal/stat/metric/market data and explicitadminretryPOST. Item/collection/genericwrappers preserve init/cancellation and mutation idempotency options. Directdaily-picks URL serializes supportedquery values. Queryforwarding is endpoint-specific, notproofeveryRequestOptionsquery acceptedserver-side; typedJSON is not runtimevalidation.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/composables/useSportDetailedPageProps.ts",
+      "sha256": "f0d32f6f29b6d291bc869fc058ad0a2abf7fb8249ef3ea2526e992ff0ff114ab",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 255,
+      "prior_status": "reviewed_targeted",
+      "semantic_notes": "Whole detailed-page adapter resolves reactive value/getter options through toValue, callbacks by unrefwithoutcallingthem, passes configteamlink and displayoptions into computedprops. Explicitfalse linkTeams/usePeriodNumbers and real0scores/starterratings/confidence preserved via undefinedpresence checks; nullablemissing remainsnull and arrays defaultempty. Does not compute probabilities or mutate forecasts; delegated renderer/API semantics remainoutside.",
+      "execution": "none_source_only"
+    }
+  ],
+  "no_established_new_runtime_defect": true,
+  "scope": "Actual transport/error/CSRF/idempotent-retry ownership, explicit facade read/write URL/verb/query dispatch and current detailed-page nullable/reactive adapter. No new operations invoked.",
+  "limits": [
+    "No Node/PHP/API/provider/browser/model/fit/tests or app/index mutation.",
+    "DirectrequestURL/callerheader/options are trusted application inputs; no unsupported external-user-control/securityfinding inferred.",
+    "Every facade method being read is not everyendpoint/schema/auth/query/pagination runtimecertificate. Serveradmission and realresponse shapes require owning request/controller evidence.",
+    "Callback unref intentionally avoids invoking actualformatfunctions; no blanket getter-of-function capability/runtimevalidation guarantee claimed.",
+    "GeneratedapiRoute helpers/importedtypes/renderers not transitively awarded complete-sourcecredit."
+  ],
+  "utc": "2026-11-28T07:32:40.136579+00:00"
+}

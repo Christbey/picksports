@@ -1,0 +1,281 @@
+{
+  "utc": "2026-11-28T01:29:50.198364+00:00",
+  "semantic_complete": false,
+  "files_fully_read": 15,
+  "total_lines": 1773,
+  "selection_inventory": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/production-readiness/private-candidate-current-file-inventory-2026-11-28T0123Z.csv",
+  "selection_inventory_sha256": "aaa0d5042bf5178333039bd373319aba30d5543e1509e9efede88720c95106ce",
+  "selection_sha256": "cceed8bc86e14c443bf6d6e2ce894fbb94831463efb0bc5a2aec9ead7d52da63",
+  "coverage_csv": "remaining-operations-guides-fifteen-complete-source-2026-11-28.csv",
+  "coverage_csv_sha256": "811f31277b682aff23099bc944fb1a042cb09b00b44bb7b53e617f15abe08df9",
+  "files": [
+    {
+      "path": "docs/operations/dashboard-health-status.md",
+      "sha256": "a5b73f4f4abcb46e01211b96f80029f684a3e44b611cbbfa644e6cd3d2602402",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 9,
+      "scope": "Whole guide/dated plan read; source-only, no execution/production/scientific validation"
+    },
+    {
+      "path": "docs/operations/descriptive-team-trends.md",
+      "sha256": "398018ca68457fb4a6a51595d74f087bb3bb7a02fb73a67fa5e09679aa39b186",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 9,
+      "scope": "Whole guide/dated plan read; source-only, no execution/production/scientific validation"
+    },
+    {
+      "path": "docs/operations/legacy-prediction-snapshot-atomicity.md",
+      "sha256": "7eeef4334804f699a4a9f1cce0dd9e57001dccd7828704b9eb99ae831d0aab91",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 26,
+      "scope": "Whole guide/dated plan read; source-only, no execution/production/scientific validation"
+    },
+    {
+      "path": "docs/operations/nba-live-prediction-inputs.md",
+      "sha256": "98c31398e839b6727246b430cadccd693b729aaa8496fb709b37c8ac458c221d",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 11,
+      "scope": "Whole guide/dated plan read; source-only, no execution/production/scientific validation"
+    },
+    {
+      "path": "docs/operations/nba-rollout-source-checklist.md",
+      "sha256": "6e5680d7ff056a92b6f8ae675e2763aed691239da70f6de7249f7d26d9b733e6",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 98,
+      "scope": "Whole guide/dated plan read; source-only, no execution/production/scientific validation"
+    },
+    {
+      "path": "docs/operations/nba-source-refresh-plan.md",
+      "sha256": "06415df96b10e4d57d6ddd40b8169f915589281f23be54b272a4715390145e29",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 139,
+      "scope": "Whole guide/dated plan read; source-only, no execution/production/scientific validation"
+    },
+    {
+      "path": "docs/operations/nba-structured-injury-feed-audit.md",
+      "sha256": "9d3dadfefbc36b010b1c02b6142f5c08484b851b53a7197d1bee367345d1efa0",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 57,
+      "scope": "Whole guide/dated plan read; source-only, no execution/production/scientific validation"
+    },
+    {
+      "path": "docs/operations/nfl-evidence-gap-plan.md",
+      "sha256": "844ce97f90fd40235dd82525e0267a9c3994328e35ecd38190d5086e452de38c",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 117,
+      "scope": "Whole guide/dated plan read; source-only, no execution/production/scientific validation"
+    },
+    {
+      "path": "docs/operations/nfl-game-simulation-plan.md",
+      "sha256": "f5162b7d7debe335ee61ac09155f6d7030f94fdc446f010ef15c87fd6fbfc926",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 47,
+      "scope": "Whole guide/dated plan read; source-only, no execution/production/scientific validation"
+    },
+    {
+      "path": "docs/operations/nfl-prediction-formulas.md",
+      "sha256": "bbe40c5096f89657d2d8a1980f6bc5a24a100dd31412f197f5cc7abe4ee4edda",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 694,
+      "scope": "Whole guide/dated plan read; source-only, no execution/production/scientific validation"
+    },
+    {
+      "path": "docs/operations/nfl-prop-calibration-experiments-2026-11-25.md",
+      "sha256": "5c3cceaba622b6ce1bcc13f475c8bf5b9467133a6464e827f37a4cc5a27831f7",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 68,
+      "scope": "Whole guide/dated plan read; source-only, no execution/production/scientific validation"
+    },
+    {
+      "path": "docs/operations/nfl-prop-learned-signal-plan-2026-11-25.md",
+      "sha256": "7377c945b46c847bc567e39305844da33c632873733737dd8a8b2bbb6db0a261",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 131,
+      "scope": "Whole guide/dated plan read; source-only, no execution/production/scientific validation"
+    },
+    {
+      "path": "docs/operations/nfl-prop-missing-source-investigation-2026-11-25.md",
+      "sha256": "25efe19b1c395e489867494a296903c3d635f3d1f53a6f55e37b644ed5098109",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 59,
+      "scope": "Whole guide/dated plan read; source-only, no execution/production/scientific validation"
+    },
+    {
+      "path": "docs/operations/nfl-total-rule-support.md",
+      "sha256": "2385a19f73b9134f795f56105c14ba5362da3c0666cd5a70270fb78d65203963",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 9,
+      "scope": "Whole guide/dated plan read; source-only, no execution/production/scientific validation"
+    },
+    {
+      "path": "docs/operations/storage-and-memory-remediation-plan.md",
+      "sha256": "7394212c869f64fdc4a07e2523f627313229b0534fea4c80c7501c7feed3d1a1",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 299,
+      "scope": "Whole guide/dated plan read; source-only, no execution/production/scientific validation"
+    }
+  ],
+  "targeted_command_definitions": [
+    {
+      "command": "espn:sync-nba-injuries",
+      "definition_paths": [
+        "app/Console/Commands/ESPN/NBA/SyncPlayerInjuriesCommand.php"
+      ],
+      "definition_sha256": {
+        "app/Console/Commands/ESPN/NBA/SyncPlayerInjuriesCommand.php": "700aab67b4cbeab302e723eb4e4ea21497ad494d45e9cc838032aea578ed4320"
+      }
+    },
+    {
+      "command": "nba:refresh-injury-research",
+      "definition_paths": [
+        "app/Console/Commands/Sports/RefreshNbaInjuryResearchCommand.php"
+      ],
+      "definition_sha256": {
+        "app/Console/Commands/Sports/RefreshNbaInjuryResearchCommand.php": "a94e78af3de787a33d26dbf88102dbaba69ca4558f1c5e6f29efc0d6067aad4f"
+      }
+    },
+    {
+      "command": "nfl:archive-injury-snapshot-payloads",
+      "definition_paths": [
+        "app/Console/Commands/NFL/ArchiveInjurySnapshotPayloadsCommand.php"
+      ],
+      "definition_sha256": {
+        "app/Console/Commands/NFL/ArchiveInjurySnapshotPayloadsCommand.php": "2ecb2825a7aaa7ebe499504a9114f58af4bc0e31f354e1b24cb835acf431c672"
+      }
+    },
+    {
+      "command": "nfl:audit-missing-prop-actuals",
+      "definition_paths": [
+        "app/Console/Commands/NFL/AuditMissingPropActualsCommand.php"
+      ],
+      "definition_sha256": {
+        "app/Console/Commands/NFL/AuditMissingPropActualsCommand.php": "eb1389f179e71020a89079fde6c2d14e39e5ec45b7422d56eac1e50f98072639"
+      }
+    },
+    {
+      "command": "nfl:audit-prospective-props",
+      "definition_paths": [
+        "app/Console/Commands/NFL/AuditProspectivePropsCommand.php"
+      ],
+      "definition_sha256": {
+        "app/Console/Commands/NFL/AuditProspectivePropsCommand.php": "39e53c37d62178ddd66c3f6d7f6ab921f5fefdc05cab5a12f8acd320873d7cd7"
+      }
+    },
+    {
+      "command": "nfl:calibrate-prospective-props",
+      "definition_paths": [
+        "app/Console/Commands/NFL/CalibrateProspectivePropsCommand.php"
+      ],
+      "definition_sha256": {
+        "app/Console/Commands/NFL/CalibrateProspectivePropsCommand.php": "ba91f1e370d15de68e7bbba92a33e52e682d3e1df089e7982608d7366507b5e9"
+      }
+    },
+    {
+      "command": "nfl:evidence-trial",
+      "definition_paths": [
+        "app/Console/Commands/NFL/EvidenceTrialCommand.php"
+      ],
+      "definition_sha256": {
+        "app/Console/Commands/NFL/EvidenceTrialCommand.php": "33a09bc7d63b6074ee3c39f0187f0072c6d5ab8e3a71523d257d33ab4640141e"
+      }
+    },
+    {
+      "command": "nfl:grade-signal-observations",
+      "definition_paths": [
+        "app/Console/Commands/NFL/GradeSignalObservationsCommand.php"
+      ],
+      "definition_sha256": {
+        "app/Console/Commands/NFL/GradeSignalObservationsCommand.php": "b10158352efe71721f58798a53a215bb61f490bb4eb5a4e73654241a261dd3f6"
+      }
+    },
+    {
+      "command": "nfl:manage-injury-snapshot-inline-payloads",
+      "definition_paths": [
+        "app/Console/Commands/NFL/ManageInjurySnapshotInlinePayloadsCommand.php"
+      ],
+      "definition_sha256": {
+        "app/Console/Commands/NFL/ManageInjurySnapshotInlinePayloadsCommand.php": "ee3c176b22e74e39cd18bb7bbe2f7b27b5131a652a3b205f33d9a5f26d900d45"
+      }
+    },
+    {
+      "command": "nfl:materialize-signal-observations",
+      "definition_paths": [
+        "app/Console/Commands/NFL/MaterializeSignalObservationsCommand.php"
+      ],
+      "definition_sha256": {
+        "app/Console/Commands/NFL/MaterializeSignalObservationsCommand.php": "fed228555363a7758e11cdeded9ef4c2fc27e030e9d3908fdeba2121a417b1f6"
+      }
+    },
+    {
+      "command": "nfl:report-signal-grades",
+      "definition_paths": [
+        "app/Console/Commands/NFL/ReportSignalGradesCommand.php"
+      ],
+      "definition_sha256": {
+        "app/Console/Commands/NFL/ReportSignalGradesCommand.php": "a2d404106fec6af550af9591bd4abe2a8784a5d811d93a40be59b20b06902813"
+      }
+    },
+    {
+      "command": "nfl:simulate-game",
+      "definition_paths": [
+        "app/Console/Commands/NFL/SimulateGameCommand.php"
+      ],
+      "definition_sha256": {
+        "app/Console/Commands/NFL/SimulateGameCommand.php": "c2d75632b1bad580081efdec307754b61106d405540f5b08b1a51de2d5549b79"
+      }
+    }
+  ],
+  "additional_targeted_source_checks": {
+    "app/Console/Commands/ESPN/AbstractSyncInjuriesCommand.php": "2b0ba01e7781cde7bd3261a3218a892d14273cde1051c74fc6fe54fc4a50b909",
+    "app/Actions/NFL/GeneratePredictionFromHistoricalElo.php": "57f05a4a04a42590b393b9930a4746d8a87cac006825e176d17d2a634ae2dd90",
+    "config/nfl.php": "52ab53c23300ef63a8110af76cc586cc9cf0fc7dbceb58224fad8f3d235dd302"
+  },
+  "reviewed_effects": [
+    "NBA injury sync dispatches existing job; command success is dispatch acknowledgement, not completed acquisition.",
+    "NBA refresh injury research checks existing adapter/canary gates and assesses stored evidence under sorted team locks, without paid job dispatch.",
+    "NFL simulation flags distinguish read-only preview/replay/report from explicitcapture/grading writes; no command was run.",
+    "NFL audit commands read source services and can write optionallocalreports/private dataset; offline calibration command computes a candidate report, not published scoring.",
+    "Evidence-trial register/deactivate and materialize/grade commands can write; report/reconcile paths are distinct, no blanketread-only command claim.",
+    "Archive command defaults preview, apply retainsinline; inline management requires mode/ID/byte bounds and explicitapply, no operation invoked."
+  ],
+  "findings": [
+    {
+      "kind": "dated documentation drift, source verified; no runtime defect claim",
+      "path": "docs/operations/nfl-prediction-formulas.md",
+      "detail": "Section15 says ties are not separately removed; current GeneratePredictionFromHistoricalElo adaptive win probability history explicitly filters home_score != away_score at line2313. Reference is datedSeptember25 and disclaims active production release; no formulas or policies changed.",
+      "source": "app/Actions/NFL/GeneratePredictionFromHistoricalElo.php:2313"
+    },
+    {
+      "kind": "untested source concern only; no fix/test during Full10",
+      "path": "app/Console/Commands/NFL/EvidenceTrialCommand.php",
+      "detail": "deactivate ignores ModelArtifact::update boolean then prints retired. Ordinary Eloquent save cancellation may falselyack; actual current model/service guards/validpositive and realpublicCLI control still required before claiming defect."
+    },
+    {
+      "kind": "untested local-file acknowledgement/allocation concern only",
+      "path": "app/Console/Commands/NFL/AuditProspectivePropsCommand.php",
+      "detail": "Exclusive private dataset file uses unchecked fwrite/fclose; aggregate audit/calibration commands likewise do not check outputfilewrite result. Calibration command loads local dataset JSON whole. Need actual consumer/IO controls and existing dataset contract trace before any repair or allocation claim."
+    }
+  ],
+  "limits": [
+    "All15 whole-guide contents read, with two earlier truncated source outputs recovered in bounded rereads. Implementation references only targeted signature/effect excerpts, no transitive wholefile certification.",
+    "Dated production observations, deployment claims, providerURLs and scientific experiment counts were not refreshed or externally verified. Plans/history remain distinct from currenteffective production policy.",
+    "No tests/app/native/model/provider/fits/notifications/deployments or runtimefixes; no permissions or modeldefaults changed.",
+    "No new projectwide unique completefile count derived by summing thisbatch with otherreceipts; current matchinghash required.",
+    "No numerical calibration/promotion/approval authority established by document review. Source-only concerns are not proven regressions."
+  ]
+}

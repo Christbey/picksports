@@ -1,0 +1,308 @@
+{
+  "status": "fixed_local_scoped_acceptance_current_full_integration_pending",
+  "finding_id": "NFLEXEC-01",
+  "scope": "NFL tabular executable-artifact replacement; separate from MLB/period/prop-shadow formats, activation and production acceptance",
+  "date": "2026-11-26",
+  "baseline": {
+    "tests": 58,
+    "source_files": 38,
+    "receipt": "/private/tmp/picksports-nfl-numeric-1u07og6e/baseline-verification.json"
+  },
+  "current_python": {
+    "tests": 131,
+    "seconds": 7.13,
+    "source_unchanged": true,
+    "receipt": "/private/tmp/picksports-nfl-numeric-1u07og6e/numeric-python-131-attempt1.json",
+    "receipt_sha256": "3640a5ab3444ab3acfbff95bdb6eea3b8eda648af184bd04feaa07d784496ff9",
+    "source_hashes": {
+      "ml/nfl/Dockerfile": "2ce5142b45302fe71ddb5aad1ffaf57c5a8ff6e7e0073554bed6bbbc38179d14",
+      "ml/nfl/pyproject.toml": "632cf2efd42ed1321db68d0ff393492d3f346984b025665ae42e9f563195f7b6",
+      "ml/nfl/README.md": "4c9f06739d4436aa693fce24bfc8eedaa23b3f319f6557a1251828fb4aa4ac30",
+      "ml/nfl/requirements.lock.txt": "27c946769d1fd752809251ca4f5ed93cb565da635fc9398425efbbe5d833a8c5",
+      "ml/nfl/config/feature_schema_v3.yaml": "88494b8dd750db03ccbf150c652b2e326f320344b8a28930e917f3c31d4ce2c0",
+      "ml/nfl/config/feature_schema.yaml": "44a9070fdbb2d4d14e4363df5fcb277a395b2359bc592f9f1505ceb20aab3ab9",
+      "ml/nfl/tests/test_artifact_inventory.py": "590444605f5f90c8ccb63313bb81df262ea96329be341936f05f166d6b9c3eff",
+      "ml/nfl/tests/conftest.py": "d309e571a1feb8230a4daca47be9e8d1199c5c730d60ccb86e217647b2075dbf",
+      "ml/nfl/tests/test_splits.py": "ebad79a125676c20ffaf4faa660ce1dafdd3da9f8c10bf82587de59291f03947",
+      "ml/nfl/tests/test_schema_and_data.py": "5f68e7f2665f67c4a096a0d555e9e664fa1108cd9703241c51277282cf37f221",
+      "ml/nfl/tests/test_numeric_execution_boundary.py": "e8abc6b72c83df55ef5784a03403a811dccdbfae227fdac658fc7b91fec2f5a7",
+      "ml/nfl/tests/test_numeric_artifacts.py": "bacbf96a4672b65d963fd87529ff5b9f492cccdd48bad28b729b807ac779bc68",
+      "ml/nfl/tests/test_props.py": "cf859ed158fb01e8d9c4629cca91fb1d39a5e4c9c8eb2cd2ebde792bc05971d8",
+      "ml/nfl/tests/test_totals.py": "6410732a9614ac8136a47dc37fe89b68aea1b3e27f58da3448191e56ff6e48f4",
+      "ml/nfl/tests/test_blending.py": "7cf0d29ba0c1db34604ffe883859d69e134b30d472e94ed0cbeed8ed4c5df86d",
+      "ml/nfl/tests/test_prop_shadow.py": "348de10cb2b5d0aed011c6bbbb8eb7e6a6a3472686b93d50367cf4aae3a75d18",
+      "ml/nfl/tests/test_calibration.py": "c24845a9209db4fdae9f506c1e8715dbe8115356dad518440a17a55bc286b152",
+      "ml/nfl/tests/test_experiments.py": "becdd805eea4622d70f780c2f67f809ba5ed31cce24332dcc0f3304587d6e180",
+      "ml/nfl/tests/test_training_pipeline.py": "4361321b2801f76cc6f769890ec2c3d5e5810cf52ca4d7f284b2e7832ec955fb",
+      "ml/nfl/tests/test_cli.py": "e75cf53a6e26b7fb92e2c213d685c10cf42e3f839c4e8b3b3e0eebaf0162f699",
+      "ml/nfl/src/picksports_nfl_ml/metrics.py": "7f14a8cebefcaea4f237fce466181be2ea8e2451add9f5daaafc33be6c4f6f9e",
+      "ml/nfl/src/picksports_nfl_ml/models.py": "c34b6c249c9c600b8175c73c932ecdf5c17dac6318b3de5ee3a104f688c5391e",
+      "ml/nfl/src/picksports_nfl_ml/explanations.py": "df1b0af0dffeab4a48721b525eb91ae0b64c71d6da5cb34123b6f7056e612c14",
+      "ml/nfl/src/picksports_nfl_ml/__init__.py": "3d114e9e0b21c5ff8c1499b3f81a794b52dae862d28c57a16a408fdf5b507acb",
+      "ml/nfl/src/picksports_nfl_ml/experiments.py": "348f1d74ceb21cf63f24a5d90b296fe68bbe3da874ab36d7c55ea3b5af5d9aee",
+      "ml/nfl/src/picksports_nfl_ml/cli.py": "98e81326dd421c5743077fd5961e176d9a87ee8b6a178329e7496a06c95598d2",
+      "ml/nfl/src/picksports_nfl_ml/pipeline.py": "0df13b692b4e9c2fe891264e0784e6afdb1ab7e56526a6525eb861a64eacdb0c",
+      "ml/nfl/src/picksports_nfl_ml/inference.py": "d884a52833b8cb749b9243cc7aa2f50ad7dfcd0c30826ce2f2f6aaee041886c2",
+      "ml/nfl/src/picksports_nfl_ml/tuning.py": "49a99cdbc284f8438c39c03091c34b92fa34519e61f8752162e1406ed4f411c4",
+      "ml/nfl/src/picksports_nfl_ml/splits.py": "4e931f6ed4106a934d032825cd7077fcd3f5044d44ef63e28c0b6597421d64a0",
+      "ml/nfl/src/picksports_nfl_ml/blending.py": "2256a9a8014d09759ae8e9ab327fbc50c3efec138147ac1ae6eba20d10325456",
+      "ml/nfl/src/picksports_nfl_ml/props.py": "0132f2599f71607e7598ba2d3f559e91e9d340be5000129f3e8bd84f28e6198b",
+      "ml/nfl/src/picksports_nfl_ml/artifacts.py": "e963a24d70e0d6bf59a0eacbc07ef1f4f06a4f646458c08b88b25ff2f9eb385f",
+      "ml/nfl/src/picksports_nfl_ml/totals.py": "6781e8fc3e6dcadb24375a3303595f12da45c1aa09fd8136782f6b1efc471822",
+      "ml/nfl/src/picksports_nfl_ml/numeric_artifacts.py": "75c36b86eabbf23006e92f4912c32c6624f59532f8c6db7385f302976cf2f544",
+      "ml/nfl/src/picksports_nfl_ml/prop_shadow.py": "bdfd8de0b6f775985984eff515e601f44a6b74673e51d448730c5c1b2d0d0fd7",
+      "ml/nfl/src/picksports_nfl_ml/hashing.py": "3fa65ac1a776e14db67e938056421e720854d47090702b8c3855bb903092f6dc",
+      "ml/nfl/src/picksports_nfl_ml/__main__.py": "7e16b585d178492a1ce923971c2738fe64fadc95585af50e32bcaef104f86591",
+      "ml/nfl/src/picksports_nfl_ml/data.py": "0bb2672ff7b806eadf1e6c7c53f76090739e183238d8502676ca0e80445569b4",
+      "ml/nfl/src/picksports_nfl_ml/calibration.py": "a5a07dd9c77e15515bed6e104d0dc2c94ccb3c0837c189d093635cad142d9403",
+      "ml/nfl/src/picksports_nfl_ml/schema.py": "ee95c4a77dfcb917b45d7b4b11f6b5c0a9b56b4e73f24afa2c167fea716a1988"
+    }
+  },
+  "parity": {
+    "scope": "Synthetic original fitted deployment-refit artifacts versus final private numeric candidate; no production conversion",
+    "children": [
+      {
+        "variant": "baseline",
+        "exit_code": 0,
+        "seconds": 1.15,
+        "manifest_sha256": "a7edba2f36dc333434947c0e90319837a59425e025ed5e53dce74a88e87cd797"
+      },
+      {
+        "variant": "work",
+        "exit_code": 0,
+        "seconds": 0.76,
+        "manifest_sha256": "98415d6698e16ae8dc16b7867b1bf6f859c997e066800d22eb2c81038296c0c0"
+      }
+    ],
+    "exact_rounded_output_and_feature_hash_parity": true,
+    "rows_compared": {
+      "all_fitted_rows": 116,
+      "omitted_nullable": 4,
+      "saturation_zero_positive": 3
+    },
+    "candidate_checkpoint_sha256": "3640a5ab3444ab3acfbff95bdb6eea3b8eda648af184bd04feaa07d784496ff9"
+  },
+  "php": {
+    "tests": 66,
+    "assertions": 410,
+    "memory_limit": "128M",
+    "chunks": [
+      {
+        "name": "pint",
+        "exit_code": 0,
+        "seconds": 0.34,
+        "source_unchanged": true
+      },
+      {
+        "name": "nfl-php",
+        "exit_code": 0,
+        "seconds": 5.92,
+        "source_unchanged": true
+      },
+      {
+        "name": "compatibility",
+        "exit_code": 0,
+        "seconds": 2.97,
+        "source_unchanged": true
+      },
+      {
+        "name": "nfl-remote",
+        "exit_code": 0,
+        "seconds": 2.37,
+        "source_unchanged": true
+      }
+    ],
+    "receipt": "/private/tmp/picksports-nfl-numeric-1u07og6e/php-accepted131-checkpoint.json",
+    "receipt_sha256": "142a0b411cef2cc31b292cbe89a9addbd0f68588102f8167e8a40abf78a80c45",
+    "isolated_base_source_files": 6120,
+    "base_manifest_sha256": "9f535798b9e4317a5a1bbd7d7b336be249df626039bfe8922162eecf097eb828",
+    "actual_cloned_dependency_files_verified": 15860
+  },
+  "dependencies": {
+    "python": "3.12.14",
+    "distributions": 33,
+    "non_pyc_files": 9683,
+    "before_sha256": "4a1ff3f1b841e1a32d1d484e8a30e568c5dc7ce70e88fcca367195772d87664f",
+    "after_sha256": "4a1ff3f1b841e1a32d1d484e8a30e568c5dc7ce70e88fcca367195772d87664f",
+    "identical": true,
+    "limit": "Installed byte receipt, not a pre-install supply-chain lock"
+  },
+  "packaging": {
+    "scope": "Offline wheel build + target install + installed module/producer version and CLI help; no fit, model load, provider, app or production work",
+    "wheel": "/private/tmp/picksports-nfl-numeric-1u07og6e/wheels/picksports_nfl_ml-0.3.0-py3-none-any.whl",
+    "wheel_sha256": "be8d6b3002744fb1fb4b4a8c7274daef9b16dbf5082f2019b834e834354b8651",
+    "proof": {
+      "installed": "0.3.0",
+      "source": "0.3.0",
+      "producer": "0.3.0",
+      "numeric_format": "picksports-nfl-numeric-state-v1",
+      "module": "/private/tmp/picksports-nfl-numeric-1u07og6e/installed-target/picksports_nfl_ml/__init__.py"
+    },
+    "steps": [
+      {
+        "name": "wheel",
+        "exit_code": 0,
+        "seconds": 0.5
+      },
+      {
+        "name": "install",
+        "exit_code": 0,
+        "seconds": 0.18
+      },
+      {
+        "name": "import",
+        "exit_code": 0,
+        "seconds": 2.85
+      },
+      {
+        "name": "help",
+        "exit_code": 0,
+        "seconds": 0.72
+      }
+    ],
+    "source_checkpoint_sha256": "3640a5ab3444ab3acfbff95bdb6eea3b8eda648af184bd04feaa07d784496ff9",
+    "source_unchanged": true
+  },
+  "adoption": {
+    "scope": "Authorized local source adoption only; no provider, production, training, migration, activation or approval operations",
+    "paths": 29,
+    "seconds": 0.019,
+    "preimages": {
+      "app/Services/ML/ModelArtifactRegistry.php": "a37ce838e0ee3dd4108b8ced345148221124dd3d4bfd76d797fe56eacdfc177e",
+      "app/Services/ML/RemoteTrainingService.php": "a89b2ccd05a9c9c92146c68da2f3e51036463f83abe660768d779ec79d899801",
+      "app/Services/NFL/NflTabularModelBundle.php": "3e6418f599cc7568a094398e3673b5b1b4ba7a50632de31a386e289d68dbf2ab",
+      "app/Services/NFL/NflTabularModelInferenceService.php": "24e909cef3836b8fb8cb7abe015b040cd878b140f7968cd1ddc6e68bce3dbe98",
+      "app/Services/NFL/NflTabularModelRunRegistrar.php": "fc214f881d91630e5359f256a8cab48edd79eccbc181f9f4564e291e6a0a706c",
+      "ml/nfl/README.md": "7a6a02f42e10afafd20d146aac42888c4caaa01597130fdea0d8fed47056ff6b",
+      "ml/nfl/pyproject.toml": "49d4e593f093f140ca31a685b792213e4b1cd5dafdbc1ed315bb6ee0d3d4af41",
+      "ml/nfl/src/picksports_nfl_ml/__init__.py": "89ad9bc4fc9151d4d713c6306d6bc9e321c08540d2abcf9cafd374e8321b2f7f",
+      "ml/nfl/src/picksports_nfl_ml/artifacts.py": "b64ed620dc6c44ebfb358f1ff445decb1d0d50c20e6c15c17c95ed447e3add25",
+      "ml/nfl/src/picksports_nfl_ml/blending.py": "8e749d665e1c4c0e3c581455326faf5c1b3522a0450df3e09028aad422f6c904",
+      "ml/nfl/src/picksports_nfl_ml/cli.py": "96585c3400447517674b8a419333180b22fbcd48a4c05c4cb8e0496f93fb88b4",
+      "ml/nfl/src/picksports_nfl_ml/inference.py": "c10bb7727ab1724573517b3dc69ac48f55036df2407344a14813b764a68705fe",
+      "ml/nfl/src/picksports_nfl_ml/pipeline.py": "83f85b79973aba0cf53737fa7d716e5d7276d16fceb3d167cadbefce7f848ef1",
+      "ml/nfl/src/picksports_nfl_ml/schema.py": "76477a97c4e3a6a8fe6113f6471e0c56739cf7d45d94a4712823a5ed2ce97e6d",
+      "ml/nfl/tests/test_artifact_inventory.py": "bc7860903b7f60b5df96b7554b5343ed0fad19cd843af26cd8fe9e40a586f453",
+      "ml/nfl/tests/test_blending.py": "4c197f6d088b7df77368e9069e6931835f787de83c27adf454468f02f25f46b3",
+      "ml/nfl/tests/test_training_pipeline.py": "9f82177e44380d5b7ac43f80faefb18e2e9f52bb49cb775c8d938a3d9ec0908f",
+      "tests/Feature/ML/RemoteTrainingApiTest.php": "b70ae2cf972e8a30dd5080224daf9aa783ea7cde2ed7202da92517e55af9f310",
+      "tests/Feature/NFL/NflTabularModelIntegrationTest.php": "6392ab70c94818c1bfa67eb9942a4c6d8b33b4c914e6e14e1801b78940dbc154",
+      "app/Services/NFL/NflTabularZipSafety.php": null,
+      "app/Services/NFL/NflTabularFeatureSchema.php": null,
+      "app/Services/NFL/NflTabularFiles.php": null,
+      "app/Services/NFL/NflTabularJsonBudget.php": null,
+      "tests/Fixtures/nfl-numeric-schema-cases.json": null,
+      "tests/Feature/NFL/NflNumericBundleTest.php": null,
+      "tests/Feature/NFL/NflNumericFeatureSchemaTest.php": null,
+      "ml/nfl/tests/test_numeric_execution_boundary.py": null,
+      "ml/nfl/tests/test_numeric_artifacts.py": null,
+      "ml/nfl/src/picksports_nfl_ml/numeric_artifacts.py": null
+    },
+    "postimages": {
+      "app/Services/NFL/NflTabularFeatureSchema.php": "a7b70edc4cdb5db04bba5e6d20ddedace0a5c2ece37a421ed5b9718661914380",
+      "app/Services/NFL/NflTabularFiles.php": "07b572f0a5766c0fbca4929039240589ee176caecda0e85afe16ab0f010d1a38",
+      "app/Services/NFL/NflTabularJsonBudget.php": "624410c9a44baeec85644ab2c9c285d1a050afeffb07e906834181354f37f088",
+      "app/Services/NFL/NflTabularZipSafety.php": "b3c2fd8331174d36c802302f2629a84083dda1cc536cafda23c465466eb78d27",
+      "ml/nfl/src/picksports_nfl_ml/numeric_artifacts.py": "75c36b86eabbf23006e92f4912c32c6624f59532f8c6db7385f302976cf2f544",
+      "ml/nfl/tests/test_numeric_artifacts.py": "bacbf96a4672b65d963fd87529ff5b9f492cccdd48bad28b729b807ac779bc68",
+      "ml/nfl/tests/test_numeric_execution_boundary.py": "e8abc6b72c83df55ef5784a03403a811dccdbfae227fdac658fc7b91fec2f5a7",
+      "tests/Feature/NFL/NflNumericBundleTest.php": "f2bb34fd2025e8e768ec046aa2651d6a9c5411f05bf50d7928dae15c74ef5364",
+      "tests/Feature/NFL/NflNumericFeatureSchemaTest.php": "ae438bba453cde57864802629bbfdcdf5b1dc41ca45d4b56bc0e0c123d92c9b7",
+      "tests/Fixtures/nfl-numeric-schema-cases.json": "0492b545993939a43377d6b38de2f0bacc2dbe9152ac8b1ec9d3bd57ea15cc26",
+      "app/Services/ML/ModelArtifactRegistry.php": "17422256c75174b9ec7802284ee3e996e2696525687381ed4f42a7a48e2e4535",
+      "app/Services/ML/RemoteTrainingService.php": "c44b0b8875a25a7cf17491dc99d198bec64898303bdafa789fa11c37063037e7",
+      "app/Services/NFL/NflTabularModelBundle.php": "f7ad8b8291c92ce106e5886c0e868d0a62b0f7bd14930a56dc948846cad7882f",
+      "app/Services/NFL/NflTabularModelInferenceService.php": "aa03705c072ff8f1592db9f582f2d29ac19398b405f5de3ae1254e8d66d0001c",
+      "app/Services/NFL/NflTabularModelRunRegistrar.php": "00ee7c5289f6b23cf77d1bee080d672674d4206675e4aa786140dda37580f500",
+      "ml/nfl/README.md": "4c9f06739d4436aa693fce24bfc8eedaa23b3f319f6557a1251828fb4aa4ac30",
+      "ml/nfl/pyproject.toml": "632cf2efd42ed1321db68d0ff393492d3f346984b025665ae42e9f563195f7b6",
+      "ml/nfl/src/picksports_nfl_ml/__init__.py": "3d114e9e0b21c5ff8c1499b3f81a794b52dae862d28c57a16a408fdf5b507acb",
+      "ml/nfl/src/picksports_nfl_ml/artifacts.py": "e963a24d70e0d6bf59a0eacbc07ef1f4f06a4f646458c08b88b25ff2f9eb385f",
+      "ml/nfl/src/picksports_nfl_ml/blending.py": "2256a9a8014d09759ae8e9ab327fbc50c3efec138147ac1ae6eba20d10325456",
+      "ml/nfl/src/picksports_nfl_ml/cli.py": "98e81326dd421c5743077fd5961e176d9a87ee8b6a178329e7496a06c95598d2",
+      "ml/nfl/src/picksports_nfl_ml/inference.py": "d884a52833b8cb749b9243cc7aa2f50ad7dfcd0c30826ce2f2f6aaee041886c2",
+      "ml/nfl/src/picksports_nfl_ml/pipeline.py": "0df13b692b4e9c2fe891264e0784e6afdb1ab7e56526a6525eb861a64eacdb0c",
+      "ml/nfl/src/picksports_nfl_ml/schema.py": "ee95c4a77dfcb917b45d7b4b11f6b5c0a9b56b4e73f24afa2c167fea716a1988",
+      "ml/nfl/tests/test_artifact_inventory.py": "590444605f5f90c8ccb63313bb81df262ea96329be341936f05f166d6b9c3eff",
+      "ml/nfl/tests/test_blending.py": "7cf0d29ba0c1db34604ffe883859d69e134b30d472e94ed0cbeed8ed4c5df86d",
+      "ml/nfl/tests/test_training_pipeline.py": "4361321b2801f76cc6f769890ec2c3d5e5810cf52ca4d7f284b2e7832ec955fb",
+      "tests/Feature/ML/RemoteTrainingApiTest.php": "d94d4325fb6334d784a64a7dc4fa18d0c34bd181698e5d3d74c90f7f70b7d70e",
+      "tests/Feature/NFL/NflTabularModelIntegrationTest.php": "6a6217b712a40eaf3ec295adaf8a02937eff30c8c902f99b42a1466e895bf3a6"
+    },
+    "all_postimages_match_accepted_candidate": true,
+    "backup": "/private/tmp/picksports-nfl-numeric-1u07og6e/live-preimages",
+    "python_checkpoint_sha256": "3640a5ab3444ab3acfbff95bdb6eea3b8eda648af184bd04feaa07d784496ff9",
+    "php_checkpoint_sha256": "142a0b411cef2cc31b292cbe89a9addbd0f68588102f8167e8a40abf78a80c45",
+    "candidate_manifest_sha256": "637d4beb3e07db3e7ada134824c36de9996385ebf4639fd097c53585809fed7f"
+  },
+  "caps": {
+    "required_run_members": 16,
+    "python_run_files_including_manifest": 17,
+    "numeric_component_bytes": 8388608,
+    "metadata_bytes": 2097152,
+    "shap_evidence_bytes": 67108864,
+    "run_inventory_bytes": 134217728,
+    "dataset_bytes": 67108864,
+    "php_bundle_archive_bytes": 205598720,
+    "json_input_rows": 1000,
+    "php_input_features": 512,
+    "feature_name_characters": 128,
+    "remote_requested_schema_bytes": 65536,
+    "remote_semantic_nodes": 10000,
+    "remote_semantic_depth": 16,
+    "remote_exact_numeric_magnitude": 9007199254740992
+  },
+  "before_receipts": [
+    {
+      "path": "/private/tmp/picksports-nfl-numeric-1u07og6e/numeric-boundary-before.json",
+      "sha256": "52cdfa39d5cc57a017d5d690bf69905bf873c79ce7662c178d1be85320bf1910"
+    },
+    {
+      "path": "/private/tmp/picksports-nfl-numeric-1u07og6e/numeric-domain-before.json",
+      "sha256": "26af90de94c5151910a2bb9f8493772d7452540b30380de93bc9bc542ab782f3"
+    },
+    {
+      "path": "/private/tmp/picksports-nfl-numeric-1u07og6e/peer-before.json",
+      "sha256": "93c625b4d165fd8bea6a276950b49ad379f3cef0e9c86b5ea3c984c7f960d693"
+    },
+    {
+      "path": "/private/tmp/picksports-nfl-numeric-1u07og6e/baseline-role-before.json",
+      "sha256": "b58c6977dc3a1990f8ef59f59db67bdff3633c9ce561cac18ad600b794cc016f"
+    },
+    {
+      "path": "/private/tmp/picksports-nfl-numeric-1u07og6e/optimizer-before-valid-inputs.json",
+      "sha256": "0d08800a3b87eae8d813636e1f4593dbbe8718683094d069a828ae2d492e04f3"
+    },
+    {
+      "path": "/private/tmp/picksports-nfl-numeric-1u07og6e/source-version-before.json",
+      "sha256": "e3b160b455ee53da163c928d3a84154d4bdb2f445c05da6f22a12cf3bc8f6dda"
+    },
+    {
+      "path": "/private/tmp/picksports-nfl-numeric-1u07og6e/php-boundary-initial.json",
+      "sha256": "08c0ace699c6ef5a260fb665d0e9bc0f680e7a7042086b03130a054fdca66a8f"
+    },
+    {
+      "path": "/private/tmp/picksports-nfl-numeric-1u07og6e/php-input-map-before.json",
+      "sha256": "b47cf3ba54eee4475488c9ec61ee422690452d14b54f0be663e7172319b6f4a2"
+    },
+    {
+      "path": "/private/tmp/picksports-nfl-numeric-1u07og6e/php-component-transfer-before.json",
+      "sha256": "611a6ae74aae49f151760bc5a5d0634b8da7235266b53d6f102629c3fa337802"
+    },
+    {
+      "path": "/private/tmp/picksports-nfl-numeric-1u07og6e/php-empty-map-before.json",
+      "sha256": "c9eb9d08b69935cf9768176e29b7d38fb9177c71f9b531430e048550e94ce4cd"
+    }
+  ],
+  "limits": [
+    "No production/provider/model-promotion or registry activation operations",
+    "NFL-specific remote acceptance only; MLB staged completion/cohort acceptance remains separate",
+    "No automatic legacy artifact conversion or old-format fallback",
+    "No cryptographic producer attestation inferred from hashes",
+    "Fresh decoder resource control is not maximum full inference/training memory, timing or SLO acceptance",
+    "CLI CSV/Parquet operator input capacity and cross-platform fleet acceptance remain separate",
+    "Existing NFL registrar transaction still encloses external object-storage work; orphan retention/failure and lock-duration acceptance are not closed by bounded copies",
+    "Real Python PHP interoperability is an explicit synthetic fixture-root opt-in; default PHP suite skips only the two scientific-runtime cases",
+    "Subsequent shared-file edits are not certified by the adoption-time hashes"
+  ]
+}

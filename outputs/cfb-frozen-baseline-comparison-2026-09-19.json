@@ -1,0 +1,2157 @@
+{
+  "season": 2026,
+  "completed_events": 189,
+  "policy": "Latest safe frozen pregame snapshot per event; fixed coefficients; no outcome tuning; no mutable historical reconstruction.",
+  "comparison_status": "insufficient_paired_contemporaneous_evidence",
+  "coefficients": {
+    "elo_points_per_score_point": 25,
+    "home_field_points": 2.2,
+    "blend_elo_weight": 0.5
+  },
+  "limitations": [
+    "Not the contextual production calculator; coefficients are not newly calibrated.",
+    "Retrospective Elo rebuilt after kickoff cannot enter frozen snapshots.",
+    "ATS, CLV and probability calibration are not evaluated; this command does not read market quote history.",
+    "Available cohorts may differ; compare models only on the paired cohort."
+  ],
+  "excluded": {
+    "no_safe_frozen_snapshot": 25,
+    "fpi_missing_contemporaneous_provenance": 164,
+    "corrected_elo_missing_contemporaneous_provenance": 164
+  },
+  "summary": [],
+  "rows": [
+    {
+      "game_id": 26,
+      "snapshot_id": 1,
+      "starts_at": "2026-09-05T01:00:00.000000Z",
+      "captured_at": "2026-09-05T00:57:55.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 27,
+      "snapshot_id": 2,
+      "starts_at": "2026-09-05T01:00:00.000000Z",
+      "captured_at": "2026-09-05T00:57:56.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 28,
+      "snapshot_id": 147,
+      "starts_at": "2026-09-05T16:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:05.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 29,
+      "snapshot_id": 148,
+      "starts_at": "2026-09-05T16:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:05.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 30,
+      "snapshot_id": 149,
+      "starts_at": "2026-09-05T16:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:05.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 31,
+      "snapshot_id": 150,
+      "starts_at": "2026-09-05T16:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:05.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 32,
+      "snapshot_id": 151,
+      "starts_at": "2026-09-05T16:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:05.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 33,
+      "snapshot_id": 152,
+      "starts_at": "2026-09-05T16:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:05.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 34,
+      "snapshot_id": 153,
+      "starts_at": "2026-09-05T16:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:05.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 35,
+      "snapshot_id": 154,
+      "starts_at": "2026-09-05T16:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 36,
+      "snapshot_id": 155,
+      "starts_at": "2026-09-05T16:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 37,
+      "snapshot_id": 156,
+      "starts_at": "2026-09-05T16:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 38,
+      "snapshot_id": 157,
+      "starts_at": "2026-09-05T16:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 39,
+      "snapshot_id": 158,
+      "starts_at": "2026-09-05T16:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 40,
+      "snapshot_id": 159,
+      "starts_at": "2026-09-05T16:45:00.000000Z",
+      "captured_at": "2026-09-05T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 41,
+      "snapshot_id": 160,
+      "starts_at": "2026-09-05T17:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 42,
+      "snapshot_id": 161,
+      "starts_at": "2026-09-05T17:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 43,
+      "snapshot_id": 162,
+      "starts_at": "2026-09-05T17:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 44,
+      "snapshot_id": 163,
+      "starts_at": "2026-09-05T18:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:07.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 45,
+      "snapshot_id": 164,
+      "starts_at": "2026-09-05T19:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:07.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 46,
+      "snapshot_id": 165,
+      "starts_at": "2026-09-05T19:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:07.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 47,
+      "snapshot_id": 166,
+      "starts_at": "2026-09-05T19:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:07.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 48,
+      "snapshot_id": 167,
+      "starts_at": "2026-09-05T19:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:07.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 49,
+      "snapshot_id": 168,
+      "starts_at": "2026-09-05T19:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:07.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 50,
+      "snapshot_id": 169,
+      "starts_at": "2026-09-05T19:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:07.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 51,
+      "snapshot_id": 170,
+      "starts_at": "2026-09-05T19:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:07.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 52,
+      "snapshot_id": 171,
+      "starts_at": "2026-09-05T19:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:08.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 53,
+      "snapshot_id": 172,
+      "starts_at": "2026-09-05T19:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:08.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 54,
+      "snapshot_id": 173,
+      "starts_at": "2026-09-05T19:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:08.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 55,
+      "snapshot_id": 174,
+      "starts_at": "2026-09-05T19:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:08.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 56,
+      "snapshot_id": 175,
+      "starts_at": "2026-09-05T19:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:08.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 57,
+      "snapshot_id": 176,
+      "starts_at": "2026-09-05T19:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:08.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 58,
+      "snapshot_id": 177,
+      "starts_at": "2026-09-05T19:45:00.000000Z",
+      "captured_at": "2026-09-05T09:35:08.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 59,
+      "snapshot_id": 178,
+      "starts_at": "2026-09-05T20:15:00.000000Z",
+      "captured_at": "2026-09-05T09:35:08.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 60,
+      "snapshot_id": 179,
+      "starts_at": "2026-09-05T20:15:00.000000Z",
+      "captured_at": "2026-09-05T09:35:08.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 61,
+      "snapshot_id": 180,
+      "starts_at": "2026-09-05T21:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:09.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 62,
+      "snapshot_id": 181,
+      "starts_at": "2026-09-05T22:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:09.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 63,
+      "snapshot_id": 182,
+      "starts_at": "2026-09-05T22:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:09.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 64,
+      "snapshot_id": 183,
+      "starts_at": "2026-09-05T23:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:09.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 65,
+      "snapshot_id": 184,
+      "starts_at": "2026-09-05T23:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:09.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 66,
+      "snapshot_id": 185,
+      "starts_at": "2026-09-05T23:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:09.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 67,
+      "snapshot_id": 186,
+      "starts_at": "2026-09-05T23:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:09.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 68,
+      "snapshot_id": 187,
+      "starts_at": "2026-09-05T23:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:09.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 69,
+      "snapshot_id": 188,
+      "starts_at": "2026-09-05T23:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:09.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 70,
+      "snapshot_id": 189,
+      "starts_at": "2026-09-05T23:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 71,
+      "snapshot_id": 190,
+      "starts_at": "2026-09-05T23:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 73,
+      "snapshot_id": 192,
+      "starts_at": "2026-09-05T23:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 74,
+      "snapshot_id": 193,
+      "starts_at": "2026-09-05T23:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 75,
+      "snapshot_id": 194,
+      "starts_at": "2026-09-05T23:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 76,
+      "snapshot_id": 195,
+      "starts_at": "2026-09-05T23:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 78,
+      "snapshot_id": 197,
+      "starts_at": "2026-09-05T23:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 79,
+      "snapshot_id": 198,
+      "starts_at": "2026-09-05T23:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 80,
+      "snapshot_id": 199,
+      "starts_at": "2026-09-05T23:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 81,
+      "snapshot_id": 200,
+      "starts_at": "2026-09-05T23:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 72,
+      "snapshot_id": 191,
+      "starts_at": "2026-09-05T23:45:00.000000Z",
+      "captured_at": "2026-09-05T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 82,
+      "snapshot_id": 201,
+      "starts_at": "2026-09-05T23:45:00.000000Z",
+      "captured_at": "2026-09-05T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 83,
+      "snapshot_id": 202,
+      "starts_at": "2026-09-06T00:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 84,
+      "snapshot_id": 203,
+      "starts_at": "2026-09-06T00:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 85,
+      "snapshot_id": 204,
+      "starts_at": "2026-09-06T00:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 86,
+      "snapshot_id": 205,
+      "starts_at": "2026-09-06T00:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 88,
+      "snapshot_id": 207,
+      "starts_at": "2026-09-06T01:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:12.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 89,
+      "snapshot_id": 208,
+      "starts_at": "2026-09-06T01:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:12.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 90,
+      "snapshot_id": 209,
+      "starts_at": "2026-09-06T01:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:12.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 77,
+      "snapshot_id": 196,
+      "starts_at": "2026-09-06T01:40:00.000000Z",
+      "captured_at": "2026-09-05T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 87,
+      "snapshot_id": 206,
+      "starts_at": "2026-09-06T02:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 91,
+      "snapshot_id": 210,
+      "starts_at": "2026-09-06T02:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:12.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 92,
+      "snapshot_id": 211,
+      "starts_at": "2026-09-06T02:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:12.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 93,
+      "snapshot_id": 212,
+      "starts_at": "2026-09-06T02:00:00.000000Z",
+      "captured_at": "2026-09-05T09:35:12.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 94,
+      "snapshot_id": 213,
+      "starts_at": "2026-09-06T02:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:12.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 95,
+      "snapshot_id": 214,
+      "starts_at": "2026-09-06T02:30:00.000000Z",
+      "captured_at": "2026-09-05T09:35:12.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 96,
+      "snapshot_id": 1006,
+      "starts_at": "2026-09-06T20:00:00.000000Z",
+      "captured_at": "2026-09-06T09:35:04.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 97,
+      "snapshot_id": 1007,
+      "starts_at": "2026-09-06T23:30:00.000000Z",
+      "captured_at": "2026-09-06T09:35:04.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 98,
+      "snapshot_id": 1008,
+      "starts_at": "2026-09-06T23:30:00.000000Z",
+      "captured_at": "2026-09-06T09:35:04.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 99,
+      "snapshot_id": 1719,
+      "starts_at": "2026-09-07T23:30:00.000000Z",
+      "captured_at": "2026-09-07T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 100,
+      "snapshot_id": 3901,
+      "starts_at": "2026-09-11T00:00:00.000000Z",
+      "captured_at": "2026-09-10T09:35:05.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 101,
+      "snapshot_id": 4632,
+      "starts_at": "2026-09-11T23:00:00.000000Z",
+      "captured_at": "2026-09-11T09:35:05.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 102,
+      "snapshot_id": 4633,
+      "starts_at": "2026-09-11T23:00:00.000000Z",
+      "captured_at": "2026-09-11T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 103,
+      "snapshot_id": 4634,
+      "starts_at": "2026-09-11T23:00:00.000000Z",
+      "captured_at": "2026-09-11T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 104,
+      "snapshot_id": 4635,
+      "starts_at": "2026-09-11T23:30:00.000000Z",
+      "captured_at": "2026-09-11T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 105,
+      "snapshot_id": 4636,
+      "starts_at": "2026-09-12T00:00:00.000000Z",
+      "captured_at": "2026-09-11T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 108,
+      "snapshot_id": 5363,
+      "starts_at": "2026-09-12T16:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 109,
+      "snapshot_id": 5364,
+      "starts_at": "2026-09-12T16:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 110,
+      "snapshot_id": 5365,
+      "starts_at": "2026-09-12T16:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 112,
+      "snapshot_id": 5367,
+      "starts_at": "2026-09-12T16:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 113,
+      "snapshot_id": 5368,
+      "starts_at": "2026-09-12T16:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 114,
+      "snapshot_id": 5369,
+      "starts_at": "2026-09-12T16:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:07.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 115,
+      "snapshot_id": 5370,
+      "starts_at": "2026-09-12T16:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:07.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 116,
+      "snapshot_id": 5371,
+      "starts_at": "2026-09-12T16:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:07.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 117,
+      "snapshot_id": 5372,
+      "starts_at": "2026-09-12T16:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:07.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 118,
+      "snapshot_id": 5373,
+      "starts_at": "2026-09-12T16:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:07.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 119,
+      "snapshot_id": 5374,
+      "starts_at": "2026-09-12T16:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:07.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 141,
+      "snapshot_id": 5396,
+      "starts_at": "2026-09-12T16:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 151,
+      "snapshot_id": 5406,
+      "starts_at": "2026-09-12T16:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 120,
+      "snapshot_id": 5375,
+      "starts_at": "2026-09-12T16:45:00.000000Z",
+      "captured_at": "2026-09-12T09:35:07.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 121,
+      "snapshot_id": 5376,
+      "starts_at": "2026-09-12T17:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:07.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 122,
+      "snapshot_id": 5377,
+      "starts_at": "2026-09-12T17:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:08.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 123,
+      "snapshot_id": 5378,
+      "starts_at": "2026-09-12T17:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:08.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 111,
+      "snapshot_id": 5366,
+      "starts_at": "2026-09-12T17:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 124,
+      "snapshot_id": 5379,
+      "starts_at": "2026-09-12T18:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:08.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 125,
+      "snapshot_id": 5380,
+      "starts_at": "2026-09-12T19:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:08.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 126,
+      "snapshot_id": 5381,
+      "starts_at": "2026-09-12T19:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:08.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 127,
+      "snapshot_id": 5382,
+      "starts_at": "2026-09-12T19:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:08.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 128,
+      "snapshot_id": 5383,
+      "starts_at": "2026-09-12T19:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:08.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 129,
+      "snapshot_id": 5384,
+      "starts_at": "2026-09-12T19:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:09.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 130,
+      "snapshot_id": 5385,
+      "starts_at": "2026-09-12T19:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:09.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 131,
+      "snapshot_id": 5386,
+      "starts_at": "2026-09-12T19:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:09.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 132,
+      "snapshot_id": 5387,
+      "starts_at": "2026-09-12T19:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:09.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 133,
+      "snapshot_id": 5388,
+      "starts_at": "2026-09-12T19:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:09.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 134,
+      "snapshot_id": 5389,
+      "starts_at": "2026-09-12T19:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:09.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 135,
+      "snapshot_id": 5390,
+      "starts_at": "2026-09-12T19:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:09.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 136,
+      "snapshot_id": 5391,
+      "starts_at": "2026-09-12T19:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 137,
+      "snapshot_id": 5392,
+      "starts_at": "2026-09-12T19:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 138,
+      "snapshot_id": 5393,
+      "starts_at": "2026-09-12T19:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 139,
+      "snapshot_id": 5394,
+      "starts_at": "2026-09-12T19:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 140,
+      "snapshot_id": 5395,
+      "starts_at": "2026-09-12T19:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 142,
+      "snapshot_id": 5397,
+      "starts_at": "2026-09-12T19:45:00.000000Z",
+      "captured_at": "2026-09-12T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 107,
+      "snapshot_id": 5362,
+      "starts_at": "2026-09-12T20:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:06.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 143,
+      "snapshot_id": 5398,
+      "starts_at": "2026-09-12T20:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:10.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 144,
+      "snapshot_id": 5399,
+      "starts_at": "2026-09-12T20:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 145,
+      "snapshot_id": 5400,
+      "starts_at": "2026-09-12T20:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 146,
+      "snapshot_id": 5401,
+      "starts_at": "2026-09-12T20:15:00.000000Z",
+      "captured_at": "2026-09-12T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 147,
+      "snapshot_id": 5402,
+      "starts_at": "2026-09-12T21:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 148,
+      "snapshot_id": 5403,
+      "starts_at": "2026-09-12T22:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 149,
+      "snapshot_id": 5404,
+      "starts_at": "2026-09-12T22:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 150,
+      "snapshot_id": 5405,
+      "starts_at": "2026-09-12T22:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:11.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 152,
+      "snapshot_id": 5407,
+      "starts_at": "2026-09-12T22:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:12.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 153,
+      "snapshot_id": 5408,
+      "starts_at": "2026-09-12T23:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:12.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 154,
+      "snapshot_id": 5409,
+      "starts_at": "2026-09-12T23:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:12.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 155,
+      "snapshot_id": 5410,
+      "starts_at": "2026-09-12T23:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:12.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 156,
+      "snapshot_id": 5411,
+      "starts_at": "2026-09-12T23:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:12.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 157,
+      "snapshot_id": 5412,
+      "starts_at": "2026-09-12T23:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:12.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 158,
+      "snapshot_id": 5413,
+      "starts_at": "2026-09-12T23:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:12.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 159,
+      "snapshot_id": 5414,
+      "starts_at": "2026-09-12T23:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:12.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 160,
+      "snapshot_id": 5415,
+      "starts_at": "2026-09-12T23:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:13.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 161,
+      "snapshot_id": 5416,
+      "starts_at": "2026-09-12T23:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:13.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 162,
+      "snapshot_id": 5417,
+      "starts_at": "2026-09-12T23:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:13.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 163,
+      "snapshot_id": 5418,
+      "starts_at": "2026-09-12T23:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:13.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 164,
+      "snapshot_id": 5419,
+      "starts_at": "2026-09-12T23:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:13.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 165,
+      "snapshot_id": 5420,
+      "starts_at": "2026-09-12T23:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:13.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 166,
+      "snapshot_id": 5421,
+      "starts_at": "2026-09-12T23:15:00.000000Z",
+      "captured_at": "2026-09-12T09:35:13.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 167,
+      "snapshot_id": 5422,
+      "starts_at": "2026-09-12T23:15:00.000000Z",
+      "captured_at": "2026-09-12T09:35:13.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 169,
+      "snapshot_id": 5424,
+      "starts_at": "2026-09-12T23:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:14.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 170,
+      "snapshot_id": 5425,
+      "starts_at": "2026-09-12T23:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:14.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 171,
+      "snapshot_id": 5426,
+      "starts_at": "2026-09-12T23:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:14.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 173,
+      "snapshot_id": 5428,
+      "starts_at": "2026-09-12T23:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:14.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 174,
+      "snapshot_id": 5429,
+      "starts_at": "2026-09-12T23:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:14.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 175,
+      "snapshot_id": 5430,
+      "starts_at": "2026-09-12T23:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:14.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 176,
+      "snapshot_id": 5431,
+      "starts_at": "2026-09-12T23:45:00.000000Z",
+      "captured_at": "2026-09-12T09:35:15.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 178,
+      "snapshot_id": 5434,
+      "starts_at": "2026-09-13T00:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:15.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 177,
+      "snapshot_id": 5433,
+      "starts_at": "2026-09-13T00:08:00.000000Z",
+      "captured_at": "2026-09-12T09:35:15.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 168,
+      "snapshot_id": 5423,
+      "starts_at": "2026-09-13T00:50:00.000000Z",
+      "captured_at": "2026-09-12T09:35:14.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 106,
+      "snapshot_id": 5432,
+      "starts_at": "2026-09-13T01:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:15.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 179,
+      "snapshot_id": 5435,
+      "starts_at": "2026-09-13T01:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:15.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 172,
+      "snapshot_id": 5427,
+      "starts_at": "2026-09-13T01:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:14.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 180,
+      "snapshot_id": 5436,
+      "starts_at": "2026-09-13T02:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:15.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 181,
+      "snapshot_id": 5437,
+      "starts_at": "2026-09-13T02:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:15.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 182,
+      "snapshot_id": 5438,
+      "starts_at": "2026-09-13T02:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:15.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 183,
+      "snapshot_id": 5439,
+      "starts_at": "2026-09-13T02:30:00.000000Z",
+      "captured_at": "2026-09-12T09:35:16.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 184,
+      "snapshot_id": 5440,
+      "starts_at": "2026-09-13T03:00:00.000000Z",
+      "captured_at": "2026-09-12T09:35:16.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 185,
+      "snapshot_id": 5441,
+      "starts_at": "2026-09-13T03:59:00.000000Z",
+      "captured_at": "2026-09-12T09:35:16.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 186,
+      "snapshot_id": 6243,
+      "starts_at": "2026-09-17T23:30:00.000000Z",
+      "captured_at": "2026-09-17T09:35:14.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 187,
+      "snapshot_id": 6555,
+      "starts_at": "2026-09-18T23:30:00.000000Z",
+      "captured_at": "2026-09-18T09:35:15.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 188,
+      "snapshot_id": 6556,
+      "starts_at": "2026-09-19T00:00:00.000000Z",
+      "captured_at": "2026-09-18T09:35:15.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    },
+    {
+      "game_id": 189,
+      "snapshot_id": 6765,
+      "starts_at": "2026-09-19T02:30:00.000000Z",
+      "captured_at": "2026-09-19T02:06:17.000000Z",
+      "margins": [],
+      "errors": [],
+      "paired": false,
+      "unavailable": [
+        "fpi_missing_contemporaneous_provenance",
+        "corrected_elo_missing_contemporaneous_provenance"
+      ]
+    }
+  ]
+}

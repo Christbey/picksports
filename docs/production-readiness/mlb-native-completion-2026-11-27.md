@@ -1,0 +1,17 @@
+# MLB native completion controls — November 27, 2026
+
+Scoped native controls pass on the owned MySQL 8.4.6 fixture at schema ledger **380 / 269 tables**, with 128 MiB PHP processes. This is not whole-application, all-writer, fleet or separate-process certification. Exact frozen inputs, declared overlays, logs and every stopped-server receipt are in [the verification record](mlb-native-completion-verification-2026-11-27.json).
+
+- Actual completion contention and exact semantic retry: **1 test / 43 assertions**, 11.28 seconds. Two actual PDOs use disjoint source games, predictions, snapshots, evaluations and capture runs. Deterministic claimed target UUIDs and an unchanged NFL sentinel separate the primary-key ranges. The peer's artifact insert times out, its target run/artifact roll back, and an exact retry produces the second receipt while only one MLB challenger remains active.
+- Current schema/index/isolation and transaction-owner prerequisites: **4 / 9**, 41.33 seconds.
+- Actual source ownership and unused-replica refusal: **2 / 26**, 19.32 seconds. A same-PDO commit/reopen cannot retain source authority; primary-only admission does not resolve an unused read PDO.
+- Current cohort inventory and same-size metrics after an old repeatable-read view: **2 / 8**, 19.76 seconds. Both controls genuinely failed before the inventory and body queries became locking/current reads.
+- Genuinely disabled current-transaction instrumentation: **1 / 4**. Admission refuses before invoking the mutation callback.
+
+An empty InnoDB range does not supply exclusive SELECT admission: gap locks may coexist. The observed contention refusal occurs at the artifact INSERT. The test preserves this distinction and verifies rollback, retry and committed selection rather than claiming an exclusive reader mutex. See the [MySQL 8.4 locking manual](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html).
+
+All intermediate failures remain recorded. A limited export was correctly refused as incomplete; a shared cached capture run was caught by the disjoint-source assertion; an overlong private fake-cache path hit the existing VARCHAR limit; and Laravel wrapped the native timeout in `DeadlockException`. The final fixture uses complete season exports, separate actual capture jobs and a short owned cache root. No history was deleted, schema widened, admission guard relaxed, scientific setting changed or model trained to make these checks pass. Receipt comparison preserves exact values and types while treating top-level JSON object key order as immaterial.
+
+The fixture temporarily received SELECT on exactly two Performance Schema tables. Its grants, transaction instrument and consumer settings were restored exactly, server identity was verified before and after, the exact server stopped, socket/PID files disappeared, and source/vendor/build/environment hashes remained unchanged. Application code never enables instrumentation or repairs sessions. Production capability and operator rollout remain separate gates.
+
+Remaining work includes all existing-artifact activation/promotion/archive entrances and final inference/evidence fences, now to be reconciled in the private actual-main integration candidate. Earlier frozen full-suite results remain historical; these native controls do not turn them into a current release approval. Hashes prove consistency of the inspected local evidence, not external provider observation or protection against an actor able to rewrite every field.

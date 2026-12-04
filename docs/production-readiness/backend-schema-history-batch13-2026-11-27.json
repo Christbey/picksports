@@ -1,0 +1,173 @@
+{
+  "reviewed_at_utc": "2026-11-27T17:06:26.748236+00:00",
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "scope": "13 exact previously unmatched migrations complete-file reads. No execution/DDL/source mutations. Targeted producer references do not expand runtime full-read coverage.",
+  "dedup_basis": "All docs CSV rows status=reviewed with exact path+SHA in current tree; this is exact CSV union only, not exhaustive historical JSON union. Root prior10 hashes excluded.",
+  "before_unmatched": 157,
+  "new_complete_reads": 13,
+  "remaining_same_basis": 144,
+  "records": [
+    {
+      "path": "database/migrations/2026_09_20_120000_add_nfl_team_metric_sample_evidence.php",
+      "sha256": "20c11c18fb088664e244adca97894d9e1395da93a975d0a3404073bf6c0d609f",
+      "lines": 23,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "schema": "nfl_team_metrics nullable ties/games_played unsignedINT and sample_sizes JSON; no invented old-row zero.",
+      "producer": "app/Actions/NFL/CalculateTeamMetrics.php",
+      "producer_sha256": "afaf0a9b428167546c262024bd56db6767a828dd18e8192e0face1bf90133c2a",
+      "producer_review_depth": "targeted owning writes/callsite, not full-file coverage except separately noted",
+      "risks": "Current calculator explicitly persists ties, actual game count and sampleSizes. Down drops evidence columns; no historical data reconstruction."
+    },
+    {
+      "path": "database/migrations/2026_11_05_221108_create_cbb_roster_entries_table.php",
+      "sha256": "5fc9f285daff7ec9790164e3d2b630dc70d1aacd7dd272bf5fdccfcc266a4ade",
+      "lines": 24,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "schema": "cbb_roster_entries FK snapshot+player, nonnull attributesJSON, unique(snapshot,player).",
+      "producer": "app/Actions/ESPN/CBB/SyncPlayers.php",
+      "producer_sha256": "b5d3ce0280176b8b0cd42a5fb08a49a50f0a7ce3b2824141f6cb4b590f2de5e6",
+      "producer_review_depth": "targeted owning writes/callsite, not full-file coverage except separately noted",
+      "risks": "Producer creates membership via snapshot relation; restrict FK default protects referenced identity, no cascade. Down drop erases observations; reverse order drops entries before snapshots."
+    },
+    {
+      "path": "database/migrations/2026_09_30_181706_add_drive_evidence_to_nflverse_pbp_plays.php",
+      "sha256": "07730077431da31e3bac09fb69ca1aa600c58857e7ec4f1f8adb9d09b2f487b7",
+      "lines": 25,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "schema": "nflverse_pbp nullable fixed_drive unsignedSMALLINT, resultVARCHAR255, before/after possession scores unsignedSMALLINT.",
+      "producer": "app/Console/Commands/NFL/ImportNflverseLayerCommand.php",
+      "producer_sha256": "6a76d498d8c42f86d2a1bb6f3fb086c275858f9d147ebde7e70b2d531008be82",
+      "producer_review_depth": "targeted owning writes/callsite, not full-file coverage except separately noted",
+      "risks": "Producer maps explicit fixed_drive/result/posteam_score/_post; NflMatchupSignalService completeness aggregation uses counts. Down erases source evidence; no range CHECK beyond storage type."
+    },
+    {
+      "path": "database/migrations/2026_11_02_193003_add_detail_sync_tracking_to_cbb_games.php",
+      "sha256": "b58cd9c6ef12b90b03de8ca9919c42742c969c33abf0720f6334b27a3e7cd00c",
+      "lines": 25,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "schema": "cbb_games nullable attempted timestamp indexed/completed timestamp/statusVARCHAR32.",
+      "producer": "app/Actions/ESPN/CBB/SyncGameDetails.php",
+      "producer_sha256": "67f9243edc4cc724c83164d835732d6171d15769899f25ecc93429679ee80f0e",
+      "producer_review_depth": "targeted owning writes/callsite, not full-file coverage except separately noted",
+      "risks": "Producer writes running before sync, complete after current final-stat quality checks, failed on exception; no database enum/check. Down explicitly removes index then columns."
+    },
+    {
+      "path": "database/migrations/2026_10_20_214645_add_neutral_site_to_basketball_games.php",
+      "sha256": "8890ca0a344384a98c132c67cf3cec78472adb687cdf680205ce5064e3c8e238",
+      "lines": 26,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "schema": "Nullable neutral_site BOOLEAN on NBA/CBB/WCBB only.",
+      "producer": "app/Support/EspnBasketballNeutralSite.php",
+      "producer_sha256": "7c7281e0f0ceac147c8483d71bdbe771c974a515ea6b8afb4b4d1247f32ea4e2",
+      "producer_review_depth": "targeted owning writes/callsite, not full-file coverage except separately noted",
+      "risks": "Current adapter preserves absent/null unknown, rejects nonboolean explicit fields, writes only observed boolean. WNBA separately has schema history, not changed by this file. Down discards venue evidence."
+    },
+    {
+      "path": "database/migrations/2026_09_19_210000_add_cfb_qb_season_usage_payload.php",
+      "sha256": "049af7eef9cf93d9414f0508ad0e678f44208fa1e7d5981fc3d3256701d050df",
+      "lines": 27,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "schema": "Nullable qb usageJSON; 8 transferDECIMAL8,3 fields change nullable/defaultNULL at unchanged precision.",
+      "producer": "app/Console/Commands/CFB/SyncPreseasonTeamSignalsCommand.php",
+      "producer_sha256": "9958ecf1b5418f3c672271c7c910da490fc69725d341fa60936320c4eb2aa0ad",
+      "producer_review_depth": "targeted owning writes/callsite, not full-file coverage except separately noted",
+      "risks": "Producer uses CFBD namespace, team/season-bound current+prior ATT payload. Original create migration DECIMAL8,3 default0 confirmed by targeted read. Down intentionally only drops usageJSON, DOES NOT reverse nullable transfer values or invent zeros."
+    },
+    {
+      "path": "database/migrations/2026_09_20_010100_create_cfb_result_rating_runs.php",
+      "sha256": "24134c144a7b721c258c08c425c1aaa5b55b172c2ba0af648b948adf4d212a6b",
+      "lines": 27,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "schema": "Result runs seasonunsignedSMALLINT/versionVARCHAR, input_hash64 UNIQUE, source_rows/modelJSON, nonnull available/createdtimestamps; no updated_at.",
+      "producer": "app/Services/CFB/Predictions/CfbCandidateEvidence.php",
+      "producer_sha256": "566bf779530474b78610d70b3b5da1712fb88d0d0740318f8d1e83af9f17827a",
+      "producer_review_depth": "targeted owning writes/callsite, not full-file coverage except separately noted",
+      "risks": "Producer hashes version/season/source rows and firstOrCreate; model timestamps=false, JSON/time casts and persisted-instance mutation trait. Unique input hash is not cryptographic attestation/DB append-only. Down destroys runs."
+    },
+    {
+      "path": "database/migrations/2026_09_30_191701_add_matchup_splits_to_nflverse_pbp_plays.php",
+      "sha256": "e943191effcd1de79ae0e535865740b25e4278c6b417d6478aeb52574f4ceacb",
+      "lines": 27,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "schema": "Nullable 6 boolean indicators and air_yards/cpoe/pass_oe DECIMAL10,4.",
+      "producer": "app/Console/Commands/NFL/ImportNflverseLayerCommand.php",
+      "producer_sha256": "6a76d498d8c42f86d2a1bb6f3fb086c275858f9d147ebde7e70b2d531008be82",
+      "producer_review_depth": "targeted owning writes/callsite, not full-file coverage except separately noted",
+      "risks": "Producer maps bool/float source values; null remains unknown. No probability constraint implied for arbitrary decimal features. Down drops all9 columns."
+    },
+    {
+      "path": "database/migrations/2026_10_01_205021_add_ftn_read_thrown_to_nflverse_pbp_plays_table.php",
+      "sha256": "2bf05696f57c90e779f083bce4d08c9bf6ddd02e49adbd1b96017c76baef158b",
+      "lines": 28,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "schema": "Nullable FTN readVARCHAR3, no enum/check.",
+      "producer": "app/Console/Commands/NFL/SyncMatchupChartingCommand.php",
+      "producer_sha256": "39f957f75eaebc8e8a79103a1af25bb72836eca839cbe18c6dee36512dd15aa0",
+      "producer_review_depth": "targeted owning writes/callsite, not full-file coverage except separately noted",
+      "risks": "Actual current producer restricts read to0/1/2/CHK/DES/SD ornull, matching max3 capacity; QB consumer uses same codes. Down discards classification."
+    },
+    {
+      "path": "database/migrations/2026_09_30_192727_add_ftn_charting_to_nflverse_pbp_plays.php",
+      "sha256": "c9b3afd0ed1f32dc9bbdd3696e50e19c7b6994845306a10b594230947f2d2c85",
+      "lines": 29,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "schema": "Nullable4 FTN booleans/3 unsignedTINYINT counts/observed timestamp.",
+      "producer": "app/Console/Commands/NFL/SyncMatchupChartingCommand.php",
+      "producer_sha256": "39f957f75eaebc8e8a79103a1af25bb72836eca839cbe18c6dee36512dd15aa0",
+      "producer_review_depth": "targeted owning writes/callsite, not full-file coverage except separately noted",
+      "risks": "Producer validates exact flags and counts0..11, verified play identity, sets observation only charted rows; type capacity255 broader than app11 contract, no CHECK. Down discards8 fields."
+    },
+    {
+      "path": "database/migrations/2026_10_01_211313_add_fumble_player_ids_to_nflverse_pbp_plays_table.php",
+      "sha256": "29223cfa19188568fc6d3626b562fab20c15cbc5aac463578f3b2e13a42c2631",
+      "lines": 29,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "schema": "Nullable two VARCHAR32 fumbled player IDs, no player FK because provider namespace.",
+      "producer": "app/Console/Commands/NFL/ImportNflverseLayerCommand.php",
+      "producer_sha256": "6a76d498d8c42f86d2a1bb6f3fb086c275858f9d147ebde7e70b2d531008be82",
+      "producer_review_depth": "targeted owning writes/callsite, not full-file coverage except separately noted",
+      "risks": "Current importer preserves missing second-key ambiguity by nulling first ID; QB consumer requires complete fumble identity. No crossnamespace FK inference. Down drops both."
+    },
+    {
+      "path": "database/migrations/2026_10_30_175657_add_forecast_lineage_to_mlb_period_feature_snapshots.php",
+      "sha256": "21e8ac7fe4bbff8e25a5ac739b9c1e1a87ee3089a373a0ac666642595d9ed316",
+      "lines": 29,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "schema": "forecast_sourceVARCHAR16 defaultlegacy plus nullable predictionsFK canonical_prediction_id RESTRICT delete.",
+      "producer": "app/Services/MLB/MlbPeriodFeatureStore.php",
+      "producer_sha256": "5f0a9d8e14de09344d77b5dba484d902f55ce8ecd363d29e13cd30fe0656fdf2",
+      "producer_review_depth": "targeted owning writes/callsite, not full-file coverage except separately noted",
+      "risks": "Producer separates canonical/legacy prior query and stores predictionID with observation/hash snapshot. Migration default classifies historical rows legacy without fabricating canonical references. Down refuses any nonlegacy source or nonnull reference BEFORE schema drops; concurrent privileged writers/locking race not certified."
+    },
+    {
+      "path": "database/migrations/2026_11_05_221107_create_cbb_roster_snapshots_table.php",
+      "sha256": "c0c5328921d8867f0b4527ac88fbcd3b7950f1ba8f19870a724e3a0ef480a5a9",
+      "lines": 29,
+      "status": "reviewed",
+      "review_depth": "complete_file_up_down_source",
+      "schema": "cbb_roster_snapshots FK team, seasonunsignedINT, sourceVARCHAR30 default espn_season_roster, observed_at6, hash64, nonnull providerJSON; team/season/time lookup and team/season/time/hash uniqueness.",
+      "producer": "app/Actions/ESPN/CBB/SyncPlayers.php",
+      "producer_sha256": "b5d3ce0280176b8b0cd42a5fb08a49a50f0a7ce3b2824141f6cb4b590f2de5e6",
+      "producer_review_depth": "targeted owning writes/callsite, not full-file coverage except separately noted",
+      "risks": "Producer validates response team+season/member completeness, locks Team, stores observed hash+provider metadata; model knownAt filters both observed_at+created_at. Ordinary model mutation callbacks are not universal DB immutability."
+    }
+  ],
+  "limits": [
+    "Current source review establishes declared schema/rollback behavior, not actual deployed attributes/manual drift/PDO/TLS/grants/online DDL/PITR.",
+    "Existing accepted fresh MySQL fixtures382/269 are separate source epochs; this batch ran no upgrade/down tests.",
+    "Historical destructive down methods are documented, not rewritten retroactively. Nullable JSON/text growth/producer resource bounds remain owning runtime contracts."
+  ],
+  "coverage_sha256": "e8973f09a002e917f2bd4fffcb53149bc70993da3f67e94a286f3719f8872e18"
+}

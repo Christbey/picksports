@@ -1,0 +1,64 @@
+{
+  "scope": "Two team-scoped API path boundaries only; no list-query/global identifier policy changes",
+  "before": "Actual20:16 malformed status failures,4valid/cross-sport positives40assert2.13s256M",
+  "after": "Initial20/56 then final24new+existing endpoint/recent-filter90/1298PASS3.26s256M",
+  "contract": "404 before casting partial/non-digit/zero/overflow path IDs; positive zero padded IDs preserved; unscoped lists preserved. Unknown valid numeric team remains existing empty-list policy.",
+  "runtime": "Local two-controller checks only; no route auth/sport/filter/query/math changes.",
+  "limitations": [
+    "NBA/NFL actual HTTP cases; shared controllers apply other configured sports but not new whole-feature certification",
+    "No native integer-engine proof required for refusal before SQL; no provider access",
+    "Own COW contains separately reported passkey repair; no resolution adoption"
+  ],
+  "original_test": {
+    "path": "/private/tmp/frontend-followups-2026-11-27/team-route-original20-test.php",
+    "sha256": "157c0301bee9f59656b6320e7e9f35d8f952e031d1becf9c218a170991697491"
+  },
+  "evidence": {
+    "team-route-before.json": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/team-route-before.json",
+      "sha256": "30b12788c4bf107aa362eae5585bf437895062c3de249a5c27634c5a3d18caca"
+    },
+    "team-route-before.log": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/team-route-before.log",
+      "sha256": "d60b7e14ab167b67a723f1935d19208e939a89ec4856d7483d62051735e30480"
+    },
+    "team-route-after.json": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/team-route-after.json",
+      "sha256": "279dbbee805058bf6ae0dd4111d22aa7507c8ca9937789d84e64f36d3e8fefe2"
+    },
+    "team-route-after.log": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/team-route-after.log",
+      "sha256": "5314204fe3b8f20a0993143b5cccaf3e8005a93f564f90abee186c7b8f7c9f5c"
+    },
+    "team-route-compat.json": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/team-route-compat.json",
+      "sha256": "e2a0ffe2640d891d4ee5838b3e2ab3cc188729db248492b66d3320583600f6eb"
+    },
+    "team-route-compat.log": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/team-route-compat.log",
+      "sha256": "a2b2c522b896a508c2222f6a43f2a0abaa13ca8d514f6e862da02af6df75269f"
+    },
+    "team-helper-zero-before.json": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/team-helper-zero-before.json",
+      "sha256": "ed8fd58416f618e3ee6eea35115b245afeb3afa9efd770be3a37b0306405fe4f"
+    },
+    "team-helper-zero-before.log": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/team-helper-zero-before.log",
+      "sha256": "1f33f37ac545a034f9a144137ed464cf32b84395cc893ae9006d36afd389ccd9"
+    },
+    "team-route-final.json": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/team-route-final.json",
+      "sha256": "240de5882e68f254b4c220e432936e1ad18efe66b8d8dba1fe54ae7ad1d2c060"
+    },
+    "team-route-final.log": {
+      "path": "/private/tmp/frontend-followups-2026-11-27/team-route-final.log",
+      "sha256": "1da4a0310996013eca5050b0a0d48ffd643b6f8363594715a580f2bb8428cb3c"
+    }
+  },
+  "helper_followup": {
+    "actual_callers": "SportPlayerController::teamIndex sole production paginateForTeam caller; full169line query read. SportGameQuery has no named paginateForTeam method, its unscoped filter semantics not changed.",
+    "before": "Direct NBA/NFL paginateForTeam(0) each wronglyreturned2players;2fail2assert1.59s",
+    "fix": "isset team_id instead of truthiness in query filter; omitted/null unscoped unchanged; zero becomes exact predicate; valid/unknownpositive unchanged. CBB separate roster path unchanged.",
+    "after": "Final92/1306PASS; current source proof receipt authoritative"
+  }
+}

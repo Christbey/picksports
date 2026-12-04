@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-11-27T21:39:10.162744+00:00",
+  "scope": "Three CURRENTprivate unchanged delegate sourcefiles; commandpostimage4draft separatelypeerpending, notcounted as current by this publication",
+  "reviewed_files": [
+    {
+      "path": "app/Services/CFB/Elo/EloRebuildService.php",
+      "sha256": "a93e637851dc3ec2e1a2cb39d8bf6a044d1b193f0413290ea05b6166a456174e",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 247,
+      "scope": "Complete source/callee entry contracts, not transitive models/helpers/science/concurrency or allocation certification. No real service execution."
+    },
+    {
+      "path": "app/Services/CFB/Data/CfbDriveBuilder.php",
+      "sha256": "f3d1da37cd0a54acf738e66179fec498f9d3388816d26ee8036f3edea1a0f234",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 188,
+      "scope": "Complete source/callee entry contracts, not transitive models/helpers/science/concurrency or allocation certification. No real service execution."
+    },
+    {
+      "path": "app/Actions/CBB/RepairTournamentStructure.php",
+      "sha256": "c66b0898b244fadcc71ec903157d006b9ead2356c14dc5cd0ee037b6bda4eeac",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 266,
+      "scope": "Complete source/callee entry contracts, not transitive models/helpers/science/concurrency or allocation certification. No real service execution."
+    }
+  ],
+  "source_lines": 701,
+  "coverage_sha256": "229de43faf6476d48b105339b7728e9ac6a8d2bb122ae8f3fa8cdf5625d980d7",
+  "depth": "Complete source read, direct command-to-service entry trace; no alltransitives claim",
+  "findings": [
+    {
+      "file": "app/Actions/CBB/RepairTournamentStructure.php",
+      "kind": "source_only_unexecuted_observer_ack_concern",
+      "detail": "execute increments createdOrUpdated after unchecked updateOrCreate and deletes old placeholders without checking cancellation. No actual structure repair invoked; usertask explicitly restricted delegates to mocks, so no confirmedbug/exploit or repair claim."
+    }
+  ],
+  "limits": [
+    "Elo replay/config/math/accuracy/promotion approval and activationsource/current/lock atomicity need their own proofs; unchanged",
+    "CFBdrive assessment/ledger/typed source/transaction/revision logic source read only; no actual drives or allocation/concurrency certification",
+    "CBBplaceholder existence/count/mapping policy untouched; no realstructure writes",
+    "Mockedcommandbefore/after proves selectors only and is separate post9draft",
+    "No native/provider/model/production/sharedapp/Git/dependency/advisory operation"
+  ],
+  "semantic_complete": false
+}

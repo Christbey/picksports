@@ -1,0 +1,215 @@
+{
+  "published_at": "2026-11-27T22:23:41.094927+00:00",
+  "scope": "Saved isolated Linux guest scientific runtime and no-fit numeric qualification",
+  "independent_peer": {
+    "reviewed_at": "2026-11-27T22:22:49.359864+00:00",
+    "verdict": "ACCEPT narrow saved guest runtime import and no-fit numeric evidence",
+    "reviewer_executed_guest_or_app_commands": false,
+    "reviewer_read_credentials": false,
+    "offline_v2_manifest_sha256": "ed3f6a1115d1398372d5e6b0b4f69f64bec1ce3edee025743d1c34fe667f06b1",
+    "offline_v2_canary_sha256": "5c8d55c034f4c7aeed9cac2090221d2b16d756a20b67adfba08f36d65181170e",
+    "source_bindings_verified": 52,
+    "canary_files_verified": 39,
+    "platform": {
+      "implementation": "CPython",
+      "python": "3.12.3",
+      "executable": "/usr/bin/python3.12",
+      "system": "Linux",
+      "machine": "aarch64",
+      "libc": [
+        "glibc",
+        "2.39"
+      ],
+      "modules": {
+        "numpy": {
+          "distribution_version": null,
+          "module_spec_present": false
+        },
+        "scipy": {
+          "distribution_version": null,
+          "module_spec_present": false
+        },
+        "pandas": {
+          "distribution_version": null,
+          "module_spec_present": false
+        },
+        "sklearn": {
+          "distribution_version": null,
+          "module_spec_present": false
+        },
+        "xgboost": {
+          "distribution_version": null,
+          "module_spec_present": false
+        },
+        "pyarrow": {
+          "distribution_version": null,
+          "module_spec_present": false
+        }
+      },
+      "tools": {
+        "php": null,
+        "docker": null,
+        "podman": null,
+        "tar": "/usr/bin/tar",
+        "python3.12": "/usr/bin/python3.12"
+      },
+      "observed_at_utc": "2026-11-27T22:13:43.876368+00:00",
+      "scope": "Actual isolatedguest stdlibmetadata only; no scientificimport/install/modelexecution/sourceupload/production"
+    },
+    "stage_exits": [
+      {
+        "stage": 0,
+        "exit": 0,
+        "observed_at": "2026-11-27T22:20:44.908883+00:00"
+      },
+      {
+        "stage": 1,
+        "exit": 0,
+        "observed_at": "2026-11-27T22:20:56.826501+00:00"
+      },
+      {
+        "stage": 2,
+        "exit": 0,
+        "observed_at": "2026-11-27T22:20:59.334862+00:00"
+      }
+    ],
+    "numeric_exact_checks": [
+      {
+        "sport": "nfl",
+        "mode": "input",
+        "rows": 1,
+        "fields_exact": 10,
+        "sha256": "cca35a741ec1985a591b993207421199f7c5f21fad00e10ac90aa121fb3301a6"
+      },
+      {
+        "sport": "nfl",
+        "mode": "batch_input",
+        "rows": 3,
+        "fields_exact": 10,
+        "sha256": "61634a12d18ca8be8cdf253983a4a48354b552c13e9b7e83d7254ccfec621e99"
+      },
+      {
+        "sport": "mlb",
+        "mode": "input",
+        "rows": 1,
+        "fields_exact": 10,
+        "sha256": "ec24c658fefaa2bbf37ce6b155eded542a467e2e6db9886e805b4c40022ea2ee"
+      },
+      {
+        "sport": "mlb",
+        "mode": "batch_input",
+        "rows": 3,
+        "fields_exact": 10,
+        "sha256": "30b2b2fe928e9cc276422e2897b54e5ee8c7b71772c32572dd7de3e90b295a5a"
+      }
+    ],
+    "scope": [
+      "Saved actual Linux aarch64 CPython3.12.3 glibc2.39 guest; isolated nonroot unactivated versioned venv",
+      "33 pinned wheels offline require-hashes/no-deps install; existing local package installer built both version0.3.0 packages and pipcheck passed",
+      "Scientific and both application modules imported from qualified venv; CPU XGBoost build asserted",
+      "MLB/NFL current numeric CLI single1 and batch3 each match all10 retained expected fields exactly; no new epsilon or rounding",
+      "Transferred archive hash pinned to original V2 5c91838c...;52 source bindings and39 canary files independently rehashed locally"
+    ],
+    "limits": [
+      "Review of saved proof, not independently rerun guest execution or guest filesystem attestation",
+      "No PHP executable in guest probe; actual Laravel/PHP-to-Python interoperability not tested",
+      "Linux glibc2.39 qualifies this guest only; production libc/OS dependencies and deployed command alignment remain separate",
+      "Retained synthetic portability references are not independent accuracy/scientific validation or production provenance",
+      "No model fitting, pickle loading, deployment/activation, live service capacity/SLO, security advisory or full wheel API closure certification",
+      "Provision result numeric_canary_and_php_interop_qualified remains false by design; separate stage2 proves numeric canaries only"
+    ],
+    "evidence_hashes": {
+      "guest-runtime-proof/numeric-canary-results/result.json": "80b90faf3ee27961d1612d4e2b3549b07bb193ff001e94d0782ce706b9b72ca4",
+      "guest-runtime-proof/numeric-canary-results/nfl-batch_input.json": "61634a12d18ca8be8cdf253983a4a48354b552c13e9b7e83d7254ccfec621e99",
+      "guest-runtime-proof/numeric-canary-results/imports.log": "930f5b5836b3ebd7a7d2f1b118d061f888f35399399d7cd712409d24355c92b4",
+      "guest-runtime-proof/numeric-canary-results/mlb-input.json": "ec24c658fefaa2bbf37ce6b155eded542a467e2e6db9886e805b4c40022ea2ee",
+      "guest-runtime-proof/numeric-canary-results/mlb-help.log": "81ecdfca4e59d5e3a1fea42ca7ca91066d2e96b6bf6b812e15dd87030535cc3a",
+      "guest-runtime-proof/numeric-canary-results/mlb-batch_input.json": "30b2b2fe928e9cc276422e2897b54e5ee8c7b71772c32572dd7de3e90b295a5a",
+      "guest-runtime-proof/numeric-canary-results/nfl-input.json": "cca35a741ec1985a591b993207421199f7c5f21fad00e10ac90aa121fb3301a6",
+      "guest-runtime-proof/numeric-canary-results/nfl-help.log": "cb04e834b25abe89cf0891efc29006836fc6acf113efb4e3d2f92b59a9c48473",
+      "guest-runtime-proof/qualified-runtime-v2/plan.json": "cb6e128984cf78ce6fb88cb43e6d7ed7791414ac3dab7c76754b164191b045e8",
+      "guest-runtime-proof/qualified-runtime-v2/result.json": "fa57be00dc30062ec0896696b225efacdfa14eae24683be033116af6aa08fcb3",
+      "guest-runtime-proof/qualified-runtime-v2/logs/03-scientific-imports.log": "e3fcf22a921ae024645f359565752e308fcab15e7dea1573a1e05e5239db47df",
+      "guest-runtime-proof/qualified-runtime-v2/logs/00.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guest-runtime-proof/qualified-runtime-v2/logs/01.log": "d66ea2ba840fe63bc3b7ee58106d283f8797a4dcb91f0daa9db539b22d942b87",
+      "guest-runtime-proof/qualified-runtime-v2/logs/02.log": "f589297f0b940a7435739517fef30777473c570b5d0e5435de4d0cf5b42212d5",
+      "guest-probe.json": "a69a3c25667b2b548c95d6859e616fac6382d802655037a68d91259917a1fe94",
+      "guest-probe.stdout": "3db979a2f5eb758cb977eefc3c237dcdb76014e742635028371bfc3a49f05b1a",
+      "runtime-stages.json": "05c8976757db220f5278fbc8243a7ca04e2728a2cd18e3f6ea9176779d33b59f",
+      "runtime-stage-0.log": "e7a6d7642877d1e250ac5505153735a4a13b611ce7ba0fa29f31ca7e81943f25",
+      "runtime-stage-1.log": "fa57be00dc30062ec0896696b225efacdfa14eae24683be033116af6aa08fcb3",
+      "runtime-stage-2.log": "80b90faf3ee27961d1612d4e2b3549b07bb193ff001e94d0782ce706b9b72ca4",
+      "transfer-runtime.py": "40bf870a04f9889a1c1564478561b9670ef51912d7f7ff640800614812fdb801",
+      "transfer-runtime.stdout": "f5f35f623dde92f1a0f0d46f74b49ce2ac06966d02dca7555450887d8567dd5b",
+      "run-runtime.py": "6fbfa7c20338681d8897f1fddee2cfe1f28aeaac84779ff4dd3396f9e1b1dd92",
+      "guest-base-packages-receipt.json": "a15e78cdd587061bdaaa89b3fefc0408c4620b0a56a01f26331081ea604d968d"
+    }
+  },
+  "independent_peer_sha256": "92998ad56ff107c795fe825f72748405ea290f1e4a7e19cd8f14bd0403618c56",
+  "durable_proof": {
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/linux-arm64-runtime-qualification-20261127.tar.gz",
+    "sha256": "d39be76b1e5c7e6eda4140ba5d84bcc8c59df8ded9deca36e28e9bd7914fde12",
+    "bytes": 12777,
+    "files": 37,
+    "full_readback_verified": true,
+    "source_evidence_unchanged": true,
+    "manifest": {
+      "schema": "isolated-linux-runtime-proof-v1",
+      "observed_at_utc": "2026-11-27T22:22:40.585740+00:00",
+      "archive_input_sha256": "5c91838c9a0f56e7b9ea0ffe208d84331ae42bfc51c0375be1c43038513d9d06",
+      "files": {
+        "guest-probe.json": "a69a3c25667b2b548c95d6859e616fac6382d802655037a68d91259917a1fe94",
+        "guest-probe.stdout": "3db979a2f5eb758cb977eefc3c237dcdb76014e742635028371bfc3a49f05b1a",
+        "guest-probe.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tool-receipt.json": "b52257bc975bea2539f85c2087cebdac522a6c68ed69a7fd0d7939f14a027d25",
+        "vm.yaml": "b297f4eec4281ae05845c8a330d1216e3b50079edbdcc59c6a694b4f59516db3",
+        "cache-location-qualification.json": "ececa7af9611dabeb1e79daded655cb476135808ef4ec626ad6f1974f036b22d",
+        "create-short-name-vm-receipt.json": "5b3ec8c50136dd8236f06a14fdc590fa7ac019c24ba88aec8b719fbb26e75366",
+        "start-vm-receipt.json": "a904366acccb1be30dc9fd509d21d2cfb19a554f540d991cb3ed27c84568442d",
+        "stop-vm-receipt.json": "405d7f9e08ed5406d93f01deee4426be768c95279a30ca385c628abb015df12c",
+        "stop-vm.log": "3afbea3a1e6b4c755c3d6f1480738b5549450cc72c581c91131d90fd461452b7",
+        "guest-base-packages.log": "ac4536e8633eb2405607a538f1ea6c9ec4eefe17395bc31aecbfec59660a5a39",
+        "guest-base-packages-receipt.json": "a15e78cdd587061bdaaa89b3fefc0408c4620b0a56a01f26331081ea604d968d",
+        "transfer-runtime.stdout": "f5f35f623dde92f1a0f0d46f74b49ce2ac06966d02dca7555450887d8567dd5b",
+        "transfer-runtime.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime-stages.json": "05c8976757db220f5278fbc8243a7ca04e2728a2cd18e3f6ea9176779d33b59f",
+        "runtime-stage-0.log": "e7a6d7642877d1e250ac5505153735a4a13b611ce7ba0fa29f31ca7e81943f25",
+        "runtime-stage-1.log": "fa57be00dc30062ec0896696b225efacdfa14eae24683be033116af6aa08fcb3",
+        "runtime-stage-2.log": "80b90faf3ee27961d1612d4e2b3549b07bb193ff001e94d0782ce706b9b72ca4",
+        "probe-guest.py": "cb9910363edc7418305a2fc65bb38343c15f2d6d33bb97930e63a9a92787b94d",
+        "transfer-runtime.py": "40bf870a04f9889a1c1564478561b9670ef51912d7f7ff640800614812fdb801",
+        "guest-base-packages.py": "599456c980f5c90765cffaea099c372f36e2e08b4b9361b0eb7f774568a37f01",
+        "run-runtime.py": "6fbfa7c20338681d8897f1fddee2cfe1f28aeaac84779ff4dd3396f9e1b1dd92",
+        "retrieve-runtime-proof.py": "666ff017ba8dbe2aa0cae20ae2af4eb135547cf7a4b28cf6c62b5e65d6f27481",
+        "guest-runtime-proof/numeric-canary-results/imports.log": "930f5b5836b3ebd7a7d2f1b118d061f888f35399399d7cd712409d24355c92b4",
+        "guest-runtime-proof/numeric-canary-results/mlb-batch_input.json": "30b2b2fe928e9cc276422e2897b54e5ee8c7b71772c32572dd7de3e90b295a5a",
+        "guest-runtime-proof/numeric-canary-results/mlb-help.log": "81ecdfca4e59d5e3a1fea42ca7ca91066d2e96b6bf6b812e15dd87030535cc3a",
+        "guest-runtime-proof/numeric-canary-results/mlb-input.json": "ec24c658fefaa2bbf37ce6b155eded542a467e2e6db9886e805b4c40022ea2ee",
+        "guest-runtime-proof/numeric-canary-results/nfl-batch_input.json": "61634a12d18ca8be8cdf253983a4a48354b552c13e9b7e83d7254ccfec621e99",
+        "guest-runtime-proof/numeric-canary-results/nfl-help.log": "cb04e834b25abe89cf0891efc29006836fc6acf113efb4e3d2f92b59a9c48473",
+        "guest-runtime-proof/numeric-canary-results/nfl-input.json": "cca35a741ec1985a591b993207421199f7c5f21fad00e10ac90aa121fb3301a6",
+        "guest-runtime-proof/numeric-canary-results/result.json": "80b90faf3ee27961d1612d4e2b3549b07bb193ff001e94d0782ce706b9b72ca4",
+        "guest-runtime-proof/qualified-runtime-v2/logs/00.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "guest-runtime-proof/qualified-runtime-v2/logs/01.log": "d66ea2ba840fe63bc3b7ee58106d283f8797a4dcb91f0daa9db539b22d942b87",
+        "guest-runtime-proof/qualified-runtime-v2/logs/02.log": "f589297f0b940a7435739517fef30777473c570b5d0e5435de4d0cf5b42212d5",
+        "guest-runtime-proof/qualified-runtime-v2/logs/03-scientific-imports.log": "e3fcf22a921ae024645f359565752e308fcab15e7dea1573a1e05e5239db47df",
+        "guest-runtime-proof/qualified-runtime-v2/plan.json": "cb6e128984cf78ce6fb88cb43e6d7ed7791414ac3dab7c76754b164191b045e8",
+        "guest-runtime-proof/qualified-runtime-v2/result.json": "fa57be00dc30062ec0896696b225efacdfa14eae24683be033116af6aa08fcb3"
+      },
+      "scope": "Actual isolated Linux aarch64 CPython3.12.3 glibc2.39 offline V2 installation, scientific imports, CPU-only XGBoost, NFL/MLB CLI help and retained exact single-row/three-row numeric predictions passed. No fit, pickle, activation, production or PHP interoperability qualification. Owned VM stopped. Standard Lima user cache remains; no global cache deletion.",
+      "known_open": [
+        "PHP8.5-to-Python real application interoperability",
+        "Production base provenance/fleet/glibc/library observation and approved runtime activation",
+        "Current MLB owned training/export/registration authority distinct from retained synthetic portability reference"
+      ]
+    }
+  },
+  "durable_receipt_sha256": "6bb883853302e5449faae8f23890558db7616e878b6fb225c7ad518e872e2f37",
+  "independent_archive_readback": "All37 payload hashes matched the embedded manifest; 38th file is manifest. Archive SHA,size,0700parent/0600file verified.",
+  "limits": [
+    "No VM commands or credential reads by independent reviewer",
+    "Guest Linuxaarch64 CPython3.12.3/glibc2.39, not production ABI certification",
+    "PHP absent in initial guest probe: actual PHP/Laravel-to-Python interoperability remains open",
+    "No activation/deploy/prod calls/model fit/independent scientific accuracy certification"
+  ]
+}

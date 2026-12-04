@@ -1,0 +1,49 @@
+{
+  "utc": "2026-11-27T21:28:35.092361+00:00",
+  "status": "FAILED_COMPLETE",
+  "root": "/private/tmp/picksports-merged-full-2yfek2ni",
+  "manifest_sha256": "7684da5e3f733508fa32f750e823fcc4c09cb72af7f18863a6eaca9d034dedbd",
+  "planned": 9708,
+  "passed": 9706,
+  "unsuccessful": 2,
+  "junit_failures": 1,
+  "junit_errors": 1,
+  "skipped": 0,
+  "assertions": 62655,
+  "planned_counts": [
+    2127,
+    2445,
+    2248,
+    2884,
+    4
+  ],
+  "raw_exits": [
+    0,
+    0,
+    2,
+    1,
+    0
+  ],
+  "strict_exit": 1,
+  "receipt_sha256": "fda068e6c467e5994360eec0d7eeb294b9d3abec09c42047ee1f3bc2d3044534",
+  "gate_sha256": "e0a7bcd887898a3dd9c21e2d700ca2ee6a9f943a448682b84b068796b1e45f53",
+  "identity_reconciliation_sha256": "a555358821e2067af26dfe979f4a9ea17b17d520e1294bde19dfe54b943002c1",
+  "stability": {
+    "source_unchanged": true,
+    "dependencies_unchanged_except_declared_pest_cache": true,
+    "assets_unchanged": true,
+    "synthetic_environment_unchanged": true,
+    "fixture_unchanged": true,
+    "python_runtime_files_unchanged": true,
+    "python_executable_unchanged": true
+  },
+  "started_at_utc": "2026-11-27T17:25:33.216099+00:00",
+  "completed_at_utc": "2026-11-27T21:22:04.107953+00:00",
+  "failures": [
+    "MLB canonical publication capture metadata/DTO clock mismatch; realpreview1second deterministicbefore preserved, laterClock2native14/66private repair excluded",
+    "Generic MLB retained historical bookkeeping blocked by newwrite numericrange validation; later39/330private read-only repair excluded"
+  ],
+  "scope": "Frozen localPHP/SQLite exact5plans plusretainednumeric isolated4, no hosted/fleet/exhaustivereview/productionrelease acceptance. Completefourth remainslastsuccessful fullrun.",
+  "timing": "Observed multi-hourUTCgap between rawsecond/thirdshards; cause notestablished. No continuousquiet/performance/capacitycertificate.",
+  "later_changes": "Private runtime9, OpenAPIformatting, MLBclock2, historicalread2, alertreservation2, futures4, CIregistration2 andlaterdocs are not inthisfrozenmanifest."
+}

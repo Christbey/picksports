@@ -1,0 +1,3 @@
+path,sha256,status,review_depth,lines,scope
+app/Services/AI/SportsAiContentService.php,91450172a4a884dda356043b352defb2388245303e3c4b4ded6bf08f449cabdc,reviewed,complete_file_source_review,1495,Whole file read; source-level call/generation/normalization/publishing orchestration traced. Identified operational acknowledgement concerns delegated for actual before controls; not closed by reading.
+app/Console/Commands/Sports/AnalyzeDailyPredictionsWithAiCommand.php,f31adf67b94e1758e6c5c45d3dab8978c0b492c6f9024e1113fd7b98d9f6928e,reviewed,complete_file_source_review,387,Whole file read; source-level call/generation/normalization/publishing orchestration traced. Identified operational acknowledgement concerns delegated for actual before controls; not closed by reading.

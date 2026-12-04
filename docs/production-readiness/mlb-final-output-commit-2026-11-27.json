@@ -1,0 +1,112 @@
+{
+  "scope": "Qualified MLB tabular shadow inference output commit only; private proposed overlay, not adopted or whole release acceptance",
+  "root": "/private/tmp/ops-inference-boundary-t5kR5J",
+  "base": "/private/tmp/picksports-merged-full-vh0pur1q",
+  "changes": [
+    {
+      "path": "app/Services/MLB/MlbInferenceOutputCommit.php",
+      "source": "/private/tmp/ops-inference-boundary-t5kR5J/app/Services/MLB/MlbInferenceOutputCommit.php",
+      "expected_preimage_sha256": null,
+      "sha256": "3b0d06ae1258e43099c214ae525607c6d0b4b4a07c23d81e692ce6b489c0926a"
+    },
+    {
+      "path": "app/Services/MLB/MlbTabularSourceFence.php",
+      "source": "/private/tmp/ops-inference-boundary-t5kR5J/app/Services/MLB/MlbTabularSourceFence.php",
+      "expected_preimage_sha256": "d212b81997f6ea545a3de02da915a919840585dec6bfb29e0b4603e7e1124c21",
+      "sha256": "c03339a92290b86bac7dae0db54137e1ae6eb67e3f8e04fbfb67e5680eae9926"
+    },
+    {
+      "path": "app/Services/MLB/MlbChallengerShadowService.php",
+      "source": "/private/tmp/ops-inference-boundary-t5kR5J/app/Services/MLB/MlbChallengerShadowService.php",
+      "expected_preimage_sha256": "99b368a78b705aa7caf9d03883a9779068a4a9f17d171760c62580b6e027810e",
+      "sha256": "e5b9075070838f24e8f442f764088d7c9ae1699bb42e38b62454affa5e4266be"
+    },
+    {
+      "path": "app/Services/MLB/MlbTabularSnapshotReader.php",
+      "source": "/private/tmp/ops-inference-boundary-t5kR5J/app/Services/MLB/MlbTabularSnapshotReader.php",
+      "expected_preimage_sha256": "e5934adb94adca93adcc53d7fb7caad6f8de612c635c43a7a028acef5c307600",
+      "sha256": "26f524f8684d586899be0025d20b53b7e12ad7b5d83b83d8595644707d7d2ad1"
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbTabularModelIntegrationTest.php",
+      "source": "/private/tmp/ops-inference-boundary-t5kR5J/tests/Integration/SQLite/MlbTabularModelIntegrationTest.php",
+      "expected_preimage_sha256": "aa85636813d55d0f2e82eebe3eb3ee74b184d00be8de607b464895d83ad342ed",
+      "sha256": "0e0a3847fca53268c77c9f3ebef818c902045c07c5acdb3ac9151d5fa4d602ba"
+    },
+    {
+      "path": "app/Support/Sports/CanonicalEventStart.php",
+      "source": "/private/tmp/ops-inference-boundary-t5kR5J/app/Support/Sports/CanonicalEventStart.php",
+      "expected_preimage_sha256": "7afcce4443e19963618df9b41164227a4f288470aa8cae4140e2a809f4230892",
+      "sha256": "d21f8c8ad32b47db3681ab202c792502c4ea682a6d5a672fe3a5c78f9035b976"
+    },
+    {
+      "path": "app/Services/Predictions/CanonicalShadowInputs.php",
+      "source": "/private/tmp/ops-inference-boundary-t5kR5J/app/Services/Predictions/CanonicalShadowInputs.php",
+      "expected_preimage_sha256": "38ec3d666e2752cd2ff1fcb70c043316034b0f300ae189943a336febf4d9462d",
+      "sha256": "4869e37a1638fc43fb89c55ca40071c380403f167dd7e9006bc998265e2a2684"
+    },
+    {
+      "path": "tests/Integration/MySql/MlbInferenceOutputCommitTest.php",
+      "source": "/private/tmp/ops-inference-native-test-overlay/MlbInferenceOutputCommitTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "1d3da0d1e53db67cc3b68e1fa3a9444adc93988111aaec1c0ac0a17ead25881f"
+    }
+  ],
+  "scientific_defaults_reports_approvals_changed": false,
+  "source_authority": "Actual observed dataset/export receipts and real tabular registrar/admission; fake only expensive inference child; synthetic canonical baseline publication fixture. No fabricated period training authority.",
+  "protocol": [
+    "Prepare exact-instance WeakMap token before child, bound artifact owner/fingerprint, detached current target and role, staged run UUID/config/code version",
+    "Own standalone primary transaction: predetermined Event first, bounded <=2 ID membership discovery as first fresh consistent read, numeric-sorted training-source+target Game union, unchanged real source checks/witness",
+    "Current full MLB cohort, predetermined training owner/artifact, bounded current target/canonical leaves; role binds status/promoted_at/promotion_decision/metrics",
+    "SQL-only compact metadata resolver; explicit bounded Game+inline input pure conversion, no fresh full-Game helper reload or CFB payload accessor in final transaction",
+    "New intended run/output inserts verified by bounded current primary headers; engine CAST matches DECIMAL(12,6) vs SQLite NUMERIC storage without model/explanation rounding; final all-new-output and run headers checked after observers",
+    "Atomic rollback on target/owner/role drift or canceled/deleted/changed intended rows; idempotent existing rows create no extra run"
+  ],
+  "proofs": {
+    "frozen3_before": "6 genuine failures +2 positives,59assert12.12s128M",
+    "prior0819_cancel_before": "2 genuine failures +1 positive,24assert4.95s128M, attributed only to intermediate prototype",
+    "prior0819_created_observer_before": "5 genuine failures +1 positive,51assert9.23s128M, attributed only to intermediate prototype",
+    "first_after": "16pass1 missing ModelRun::factory fixture API error141assert25.38s128M; preserved",
+    "fixture_only_recheck": "1/8PASS1.67s128M using real ModelRunRecorder to construct explicitly unqualified negative owner",
+    "unformatted_after": "23/201PASS34.39s128M, source unchanged",
+    "formatted_compatibility": "98/1411PASS86.76s128M: full integration, original source-only fence, canonical period retirement and all-sport canonical Vue default readers",
+    "native_before": "1 genuine no-output failure10assert10.17s128M with strict-unrounded writer; private warning current persisted header mismatch",
+    "native_after": "4/67PASS39.23s128M: real qualified target, >6decimal firstinsert/storage CAST/delta/explanation precision/rerun IDs, target drift, middle cancellation, independent-PDO oldRR stale-view plus inherited transaction refusal",
+    "native_fixture": "380 migration rows/269 tables; exact owned UUID/socket/noNetworking; both attempts stopped/PID+socket absent; only2 temporary PFSSELECT grants restored to empty, instrumentation unchanged;6548source15859vendor206assets/env hashes unchanged",
+    "formatting": "Exact8-path Pint--test PASS. Native proof binds pre-format hashes. Pure PHP lexical tokens (trivia/simple import spelling normalized) identical across all8pre/post files; no universal PHP semantic or postformatted native rerun claim"
+  },
+  "evidence_hashes": {
+    "/private/tmp/ops-inference-before-proof/attempt1.json": "886061c6f537727c08b13bf09193d5360aeaa0dd51d4504dee1bde24a6ae9fde",
+    "/private/tmp/ops-inference-before-proof/attempt1.log": "0dd60d88493fa9747700b0d5fe1553a35fa59e631ac22f7a025b351f9836f308",
+    "/private/tmp/ops-inference-before-proof/cancellation-before-attempt1.json": "2479c8070fa7873a0d4159395c6e653acfdbb74749489737e448850dcaf28adb",
+    "/private/tmp/ops-inference-before-proof/cancellation-before-attempt1.log": "cd2415616b8c17112bb5e0c1aa95f721fe251ca280ac49c9cba075baae6d9dd1",
+    "/private/tmp/ops-inference-before-proof/observer-before-attempt1.json": "55cef276801a72701b01d8f483cec2399eb68d20281e78f525ec4779b70db27c",
+    "/private/tmp/ops-inference-before-proof/observer-before-attempt1.log": "65fef96dbac23df3c87eda83b94e448218ac2e5907742622f367468f6611664c",
+    "/private/tmp/ops-inference-before-proof/after-attempt1.json": "eff8cba4636a1f4402a0e5fda2d2270f6ba456aa5ab67c7c4f3e41e4155ea404",
+    "/private/tmp/ops-inference-before-proof/after-attempt1.log": "4ef03b2a8170a3f6dd5b056f2783d5caad2d4d8f8b1df165d68b3b94eba64749",
+    "/private/tmp/ops-inference-before-proof/owner-fixture-after-attempt1.json": "b428d2a66af484ed1ff121937d5e4983e525c03a10650db622a9913bd5712e19",
+    "/private/tmp/ops-inference-before-proof/owner-fixture-after-attempt1.log": "521d990f6379b82bb4bc2435d6fabe1f6a03a358edaaacd022073cedc6b81813",
+    "/private/tmp/ops-inference-before-proof/after-final-attempt1.json": "2bc0722d3e4d366ed399dfe1e17ce97284a65251c3b98f2fef3dbee204a41119",
+    "/private/tmp/ops-inference-before-proof/after-final-attempt1.log": "e68c038b1b45480fb5846c049445d98d87e277db6fff1c54d3e43491bc2de82b",
+    "/private/tmp/ops-inference-before-proof/compat-final-attempt1.json": "833ea6e68070553219bf93741b7aef81e0ac53269833e7cacbca7a278d35001b",
+    "/private/tmp/ops-inference-before-proof/compat-final-attempt1.log": "d67da12a11ba339e757573f531874a40c4949382c64ab5d660fb39dc1633a968",
+    "/private/tmp/ops-inference-before-proof/format-equivalence.json": "6eab09e941d771936bd5ab974fd2c44a0d1ca8102b13861e8cbbdb6f954949ac",
+    "/private/tmp/ops-inference-native-before-attempt1.log": "ce8d9c0eba43e9ec0d39bcef8618a7bc62b532dad4333219824ae09713f3a2e6",
+    "/private/tmp/ops-inference-native-before-attempt1-cleanup.json": "58a1fb9df8ed9f3b5c289c1b89f79620f4a40f81c1c252c7e91b8287bfd37659",
+    "/private/tmp/ops-inference-native-after-attempt1.log": "08907922770bfba073f26a4fad629fbcc8f10854404081f8c46be80722c2e6a0",
+    "/private/tmp/ops-inference-native-after-attempt1-cleanup.json": "112071b1381cb80db46266153a92e465677a34dbd9d299d398551ae70810a4d3",
+    "/private/tmp/ops-inference-native-test-overlay/capture-final-overlay-receipt.json": "f970122a48396383d513969653efdc417f6cb34b83e30955055ddf331a5458da",
+    "/private/tmp/run-ops-inference-native.py": "95b057cbc1d86690aee7e4ec6401576b72825d11c29eb67f045e74393781e718",
+    "/private/tmp/capture-ops-inference-native.py": "cd0f2ed7f26e92fb21abd343d9152fb085fa69059cbc323a14e797de5ee8a0c3"
+  },
+  "limits": [
+    "Qualified tabular MlbChallengerShadowService path only; generic serialized shadow contexts and period inference writers remain separate open work",
+    "File-backed feature archive targets explicitly unsupported pending pre-staged bounded descriptor protocol; canonical CFB-style shared input references refused in this MLB-only conversion",
+    "Initial selectors/general readers, process stdout/stderr total capture, OS/same-UID trust and all transitive allocations are not certified",
+    "feature_hash retains existing finalized-contract SHA-256 shape/lineage check; PHP does not claim to reproduce Python consumed-feature digest",
+    "Native same-process independent-PDO stale-view/refusal proof is not fleet/process concurrency or universal lock/liveness/SLO certification",
+    "Original source-only callers retain their API/checks; no automatic provenance/backfill, scientific fitting, model promotion or production deployment",
+    "Full4 accepted baseline excludes this proposed overlay; no fresh whole-suite acceptance on these changes"
+  ],
+  "not_adopted": true
+}

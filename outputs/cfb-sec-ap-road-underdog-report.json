@@ -1,0 +1,713 @@
+{
+  "definition": "Away SEC team with better weekly pregame AP rank; ranked beats unranked; true road games; any positive handicap; one Bovada historical provider line per game; regular season; completed matched database games only.",
+  "rows": [
+    {
+      "season": 2021,
+      "week": 5,
+      "date": "2021-10-03T01:00:00.000Z",
+      "event_id": "401282092",
+      "away": "Auburn",
+      "away_rank": 22,
+      "home": "LSU",
+      "home_rank": "NR",
+      "home_conference": "SEC",
+      "away_score": 24,
+      "home_score": 19,
+      "books": {
+        "teamrankings": {
+          "spread": 2.5,
+          "ats": "W"
+        },
+        "consensus": {
+          "spread": 3,
+          "ats": "W"
+        },
+        "William Hill (New Jersey)": {
+          "spread": 3,
+          "ats": "W"
+        },
+        "Bovada": {
+          "spread": 3,
+          "ats": "W"
+        }
+      }
+    },
+    {
+      "season": 2021,
+      "week": 6,
+      "date": "2021-10-09T16:00:00.000Z",
+      "event_id": "401282100",
+      "away": "Arkansas",
+      "away_rank": 13,
+      "home": "Ole Miss",
+      "home_rank": 17,
+      "home_conference": "SEC",
+      "away_score": 51,
+      "home_score": 52,
+      "books": {
+        "teamrankings": {
+          "spread": 5,
+          "ats": "W"
+        },
+        "consensus": {
+          "spread": 5,
+          "ats": "W"
+        },
+        "William Hill (New Jersey)": {
+          "spread": 5,
+          "ats": "W"
+        },
+        "Bovada": {
+          "spread": 5,
+          "ats": "W"
+        }
+      }
+    },
+    {
+      "season": 2021,
+      "week": 9,
+      "date": "2021-10-30T23:00:00.000Z",
+      "event_id": "401282118",
+      "away": "Kentucky",
+      "away_rank": 12,
+      "home": "Mississippi State",
+      "home_rank": "NR",
+      "home_conference": "SEC",
+      "away_score": 17,
+      "home_score": 31,
+      "books": {
+        "Bovada": {
+          "spread": 1.5,
+          "ats": "L"
+        },
+        "teamrankings": {
+          "spread": 1,
+          "ats": "L"
+        },
+        "consensus": {
+          "spread": 1,
+          "ats": "L"
+        },
+        "William Hill (New Jersey)": {
+          "spread": 1,
+          "ats": "L"
+        }
+      }
+    },
+    {
+      "season": 2021,
+      "week": 9,
+      "date": "2021-10-30T23:00:00.000Z",
+      "event_id": "401282116",
+      "away": "Ole Miss",
+      "away_rank": 10,
+      "home": "Auburn",
+      "home_rank": 18,
+      "home_conference": "SEC",
+      "away_score": 20,
+      "home_score": 31,
+      "books": {
+        "Bovada": {
+          "spread": 3,
+          "ats": "L"
+        },
+        "teamrankings": {
+          "spread": 3,
+          "ats": "L"
+        },
+        "consensus": {
+          "spread": 3,
+          "ats": "L"
+        },
+        "William Hill (New Jersey)": {
+          "spread": 3,
+          "ats": "L"
+        }
+      }
+    },
+    {
+      "season": 2021,
+      "week": 10,
+      "date": "2021-11-06T19:30:00.000Z",
+      "event_id": "401282126",
+      "away": "Auburn",
+      "away_rank": 12,
+      "home": "Texas A&M",
+      "home_rank": 13,
+      "home_conference": "SEC",
+      "away_score": 3,
+      "home_score": 20,
+      "books": {
+        "Bovada": {
+          "spread": 4.5,
+          "ats": "L"
+        },
+        "teamrankings": {
+          "spread": 4.5,
+          "ats": "L"
+        },
+        "consensus": {
+          "spread": 4.5,
+          "ats": "L"
+        },
+        "William Hill (New Jersey)": {
+          "spread": 4.5,
+          "ats": "L"
+        }
+      }
+    },
+    {
+      "season": 2021,
+      "week": 13,
+      "date": "2021-11-26T00:30:00.000Z",
+      "event_id": "401282151",
+      "away": "Ole Miss",
+      "away_rank": 8,
+      "home": "Mississippi State",
+      "home_rank": "NR",
+      "home_conference": "SEC",
+      "away_score": 31,
+      "home_score": 21,
+      "books": {
+        "teamrankings": {
+          "spread": 2.5,
+          "ats": "W"
+        },
+        "consensus": {
+          "spread": 2,
+          "ats": "W"
+        },
+        "William Hill (New Jersey)": {
+          "spread": 2,
+          "ats": "W"
+        },
+        "Bovada": {
+          "spread": 2,
+          "ats": "W"
+        }
+      }
+    },
+    {
+      "season": 2022,
+      "week": 5,
+      "date": "2022-10-01T16:00:00.000Z",
+      "event_id": "401403905",
+      "away": "Kentucky",
+      "away_rank": 7,
+      "home": "Ole Miss",
+      "home_rank": 14,
+      "home_conference": "SEC",
+      "away_score": 19,
+      "home_score": 22,
+      "books": {
+        "Bovada": {
+          "spread": 6,
+          "ats": "W"
+        },
+        "teamrankings": {
+          "spread": 6.5,
+          "ats": "W"
+        },
+        "consensus": {
+          "spread": 6.5,
+          "ats": "W"
+        },
+        "William Hill (New Jersey)": {
+          "spread": 6.5,
+          "ats": "W"
+        }
+      }
+    },
+    {
+      "season": 2022,
+      "week": 5,
+      "date": "2022-10-01T20:00:00.000Z",
+      "event_id": "401403906",
+      "away": "Texas A&M",
+      "away_rank": 17,
+      "home": "Mississippi State",
+      "home_rank": "NR",
+      "home_conference": "SEC",
+      "away_score": 24,
+      "home_score": 42,
+      "books": {
+        "Bovada": {
+          "spread": 4,
+          "ats": "L"
+        },
+        "teamrankings": {
+          "spread": 4,
+          "ats": "L"
+        },
+        "consensus": {
+          "spread": 4,
+          "ats": "L"
+        },
+        "William Hill (New Jersey)": {
+          "spread": 4,
+          "ats": "L"
+        }
+      }
+    },
+    {
+      "season": 2023,
+      "week": 5,
+      "date": "2023-09-30T16:00:00.000Z",
+      "event_id": "401520282",
+      "away": "Florida",
+      "away_rank": 22,
+      "home": "Kentucky",
+      "home_rank": "NR",
+      "home_conference": "SEC",
+      "away_score": 14,
+      "home_score": 33,
+      "books": {
+        "DraftKings": {
+          "spread": 1.5,
+          "ats": "L"
+        },
+        "Bovada": {
+          "spread": 2.5,
+          "ats": "L"
+        },
+        "William Hill (New Jersey)": {
+          "spread": 1,
+          "ats": "L"
+        }
+      }
+    },
+    {
+      "season": 2024,
+      "week": 5,
+      "date": "2024-09-28T19:30:00.000Z",
+      "event_id": "401628375",
+      "away": "Oklahoma",
+      "away_rank": 21,
+      "home": "Auburn",
+      "home_rank": "NR",
+      "home_conference": "SEC",
+      "away_score": 27,
+      "home_score": 21,
+      "books": {
+        "DraftKings": {
+          "spread": 2,
+          "ats": "W"
+        },
+        "Bovada": {
+          "spread": 2,
+          "ats": "W"
+        },
+        "ESPN Bet": {
+          "spread": 1.5,
+          "ats": "W"
+        }
+      }
+    },
+    {
+      "season": 2024,
+      "week": 5,
+      "date": "2024-09-28T23:30:00.000Z",
+      "event_id": "401628374",
+      "away": "Georgia",
+      "away_rank": 2,
+      "home": "Alabama",
+      "home_rank": 4,
+      "home_conference": "SEC",
+      "away_score": 34,
+      "home_score": 41,
+      "books": {
+        "DraftKings": {
+          "spread": -2,
+          "ats": "L"
+        },
+        "Bovada": {
+          "spread": -2,
+          "ats": "L"
+        },
+        "ESPN Bet": {
+          "spread": 7.5,
+          "ats": "W"
+        }
+      }
+    },
+    {
+      "season": 2024,
+      "week": 6,
+      "date": "2024-10-05T16:00:00.000Z",
+      "event_id": "401628383",
+      "away": "Missouri",
+      "away_rank": 9,
+      "home": "Texas A&M",
+      "home_rank": 25,
+      "home_conference": "SEC",
+      "away_score": 10,
+      "home_score": 41,
+      "books": {
+        "DraftKings": {
+          "spread": 3,
+          "ats": "L"
+        },
+        "Bovada": {
+          "spread": 2.5,
+          "ats": "L"
+        },
+        "ESPN Bet": {
+          "spread": 2.5,
+          "ats": "L"
+        }
+      }
+    },
+    {
+      "season": 2024,
+      "week": 9,
+      "date": "2024-10-26T23:30:00.000Z",
+      "event_id": "401628404",
+      "away": "LSU",
+      "away_rank": 8,
+      "home": "Texas A&M",
+      "home_rank": 14,
+      "home_conference": "SEC",
+      "away_score": 23,
+      "home_score": 38,
+      "books": {
+        "DraftKings": {
+          "spread": 2,
+          "ats": "L"
+        },
+        "Bovada": {
+          "spread": 2,
+          "ats": "L"
+        },
+        "ESPN Bet": {
+          "spread": 1.5,
+          "ats": "L"
+        }
+      }
+    },
+    {
+      "season": 2024,
+      "week": 12,
+      "date": "2024-11-17T00:30:00.000Z",
+      "event_id": "401628421",
+      "away": "Tennessee",
+      "away_rank": 6,
+      "home": "Georgia",
+      "home_rank": 11,
+      "home_conference": "SEC",
+      "away_score": 17,
+      "home_score": 31,
+      "books": {
+        "DraftKings": {
+          "spread": 8.5,
+          "ats": "L"
+        },
+        "Bovada": {
+          "spread": 9.5,
+          "ats": "L"
+        },
+        "ESPN Bet": {
+          "spread": 7.5,
+          "ats": "L"
+        }
+      }
+    },
+    {
+      "season": 2025,
+      "week": 1,
+      "date": "2025-08-30T16:00:00.000Z",
+      "event_id": "401752677",
+      "away": "Texas",
+      "away_rank": 1,
+      "home": "Ohio State",
+      "home_rank": 3,
+      "home_conference": "Big Ten",
+      "away_score": 7,
+      "home_score": 14,
+      "books": {
+        "ESPN Bet": {
+          "spread": 1.5,
+          "ats": "L"
+        },
+        "DraftKings": {
+          "spread": 3,
+          "ats": "L"
+        },
+        "Bovada": {
+          "spread": 2,
+          "ats": "L"
+        }
+      }
+    },
+    {
+      "season": 2025,
+      "week": 5,
+      "date": "2025-09-27T19:30:00.000Z",
+      "event_id": "401752719",
+      "away": "LSU",
+      "away_rank": 4,
+      "home": "Ole Miss",
+      "home_rank": 13,
+      "home_conference": "SEC",
+      "away_score": 19,
+      "home_score": 24,
+      "books": {
+        "DraftKings": {
+          "spread": 2.5,
+          "ats": "L"
+        },
+        "ESPN Bet": {
+          "spread": 3.5,
+          "ats": "L"
+        },
+        "Bovada": {
+          "spread": 2.5,
+          "ats": "L"
+        }
+      }
+    },
+    {
+      "season": 2025,
+      "week": 8,
+      "date": "2025-10-18T16:00:00.000Z",
+      "event_id": "401752745",
+      "away": "LSU",
+      "away_rank": 10,
+      "home": "Vanderbilt",
+      "home_rank": 17,
+      "home_conference": "SEC",
+      "away_score": 24,
+      "home_score": 31,
+      "books": {
+        "DraftKings": {
+          "spread": 1.5,
+          "ats": "L"
+        },
+        "Bovada": {
+          "spread": 1.5,
+          "ats": "L"
+        },
+        "ESPN Bet": {
+          "spread": 1.5,
+          "ats": "L"
+        }
+      }
+    },
+    {
+      "season": 2025,
+      "week": 8,
+      "date": "2025-10-18T19:30:00.000Z",
+      "event_id": "401752742",
+      "away": "Ole Miss",
+      "away_rank": 5,
+      "home": "Georgia",
+      "home_rank": 9,
+      "home_conference": "SEC",
+      "away_score": 35,
+      "home_score": 43,
+      "books": {
+        "DraftKings": {
+          "spread": 7.5,
+          "ats": "L"
+        },
+        "ESPN Bet": {
+          "spread": 7.5,
+          "ats": "L"
+        },
+        "Bovada": {
+          "spread": 7.5,
+          "ats": "L"
+        }
+      }
+    },
+    {
+      "season": 2025,
+      "week": 9,
+      "date": "2025-10-25T16:00:00.000Z",
+      "event_id": "401752750",
+      "away": "Ole Miss",
+      "away_rank": 8,
+      "home": "Oklahoma",
+      "home_rank": 13,
+      "home_conference": "SEC",
+      "away_score": 34,
+      "home_score": 26,
+      "books": {
+        "DraftKings": {
+          "spread": 5.5,
+          "ats": "W"
+        },
+        "ESPN Bet": {
+          "spread": 5.5,
+          "ats": "W"
+        },
+        "Bovada": {
+          "spread": 5.5,
+          "ats": "W"
+        }
+      }
+    },
+    {
+      "season": 2025,
+      "week": 10,
+      "date": "2025-11-01T16:00:00.000Z",
+      "event_id": "401752758",
+      "away": "Vanderbilt",
+      "away_rank": 9,
+      "home": "Texas",
+      "home_rank": 20,
+      "home_conference": "SEC",
+      "away_score": 31,
+      "home_score": 34,
+      "books": {
+        "DraftKings": {
+          "spread": 3.5,
+          "ats": "W"
+        },
+        "ESPN Bet": {
+          "spread": 3.5,
+          "ats": "W"
+        },
+        "Bovada": {
+          "spread": 3.5,
+          "ats": "W"
+        }
+      }
+    },
+    {
+      "season": 2025,
+      "week": 14,
+      "date": "2025-11-29T20:30:00.000Z",
+      "event_id": "401752791",
+      "away": "Vanderbilt",
+      "away_rank": 12,
+      "home": "Tennessee",
+      "home_rank": 18,
+      "home_conference": "SEC",
+      "away_score": 45,
+      "home_score": 24,
+      "books": {
+        "DraftKings": {
+          "spread": 2.5,
+          "ats": "W"
+        },
+        "Bovada": {
+          "spread": 2,
+          "ats": "W"
+        },
+        "ESPN Bet": {
+          "spread": 2.5,
+          "ats": "W"
+        }
+      }
+    }
+  ],
+  "missing_bovada_rank_qualified": [],
+  "by_book": {
+    "Bovada": {
+      "sec_vs_sec": {
+        "W": 8,
+        "L": 11
+      },
+      "all_opponents": {
+        "W": 8,
+        "L": 12
+      }
+    },
+    "DraftKings": {
+      "sec_vs_sec": {
+        "L": 7,
+        "W": 4
+      },
+      "all_opponents": {
+        "L": 8,
+        "W": 4
+      }
+    },
+    "ESPN Bet": {
+      "sec_vs_sec": {
+        "W": 5,
+        "L": 6
+      },
+      "all_opponents": {
+        "W": 5,
+        "L": 7
+      }
+    },
+    "William Hill (New Jersey)": {
+      "sec_vs_sec": {
+        "W": 4,
+        "L": 5
+      },
+      "all_opponents": {
+        "W": 4,
+        "L": 5
+      }
+    },
+    "consensus": {
+      "sec_vs_sec": {
+        "W": 4,
+        "L": 4
+      },
+      "all_opponents": {
+        "W": 4,
+        "L": 4
+      }
+    },
+    "teamrankings": {
+      "sec_vs_sec": {
+        "W": 4,
+        "L": 4
+      },
+      "all_opponents": {
+        "W": 4,
+        "L": 4
+      }
+    }
+  },
+  "primary_record": {
+    "W": 8,
+    "L": 11
+  },
+  "by_season": {
+    "2021": {
+      "W": 3,
+      "L": 3
+    },
+    "2022": {
+      "W": 1,
+      "L": 1
+    },
+    "2023": {
+      "L": 1
+    },
+    "2024": {
+      "W": 1,
+      "L": 3
+    },
+    "2025": {
+      "L": 3,
+      "W": 3
+    },
+    "2026": {}
+  },
+  "both_ranked_record": {
+    "W": 5,
+    "L": 8
+  },
+  "exact_plus_four_record": {
+    "L": 1
+  },
+  "limitations": [
+    "Provider historical lines; independently verified closing timestamps unavailable.",
+    "Only completed games matched to production database and complete weekly AP polls.",
+    "2026 partial through September 26; no qualifying completed games."
+  ],
+  "ap_source_ids": {
+    "2021": 1977,
+    "2022": 1979,
+    "2023": 1980,
+    "2024": 1982,
+    "2025": 1984,
+    "2026": 1985
+  }
+}

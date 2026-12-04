@@ -1,0 +1,102 @@
+# Production readiness continuation — November 25, 2026
+
+This record covers the next implementation batch in the authorized scope. Existing unrelated work was preserved. Production inspection was limited to schema/connection metadata in explicit read-only transactions; no production schema, settings, forecast, approval or customer records were changed. Candidate code and CI changes are local until a reviewed release is deployed.
+
+## Additional review after the earlier frozen checkpoint
+
+The next coordinated batch extended review into complete account/admin ownership files, twelve evidence models and both ML artifact loaders. It found and repaired further concrete integrity defects; earlier full-suite counts do not automatically verify these later changes.
+
+- [Result correction and grade integrity](result-correction-integrity-2026-11-25.md): stale result evaluations, cached publication admission, explicitly older score observations and obsolete public/performance grades. Seven-sport tests and actual MySQL consistent-snapshot checks exercise these paths.
+- [Account and tier authorization](account-authorization-review-2026-11-25.md): intended email-verification admission, dynamic tier downgrade permissions, checkout return binding, membership role preservation, admin write atomicity and safe tier identifier/lifecycle boundaries. Existing unverified-account mail/support readiness and historical orphan-role reconciliation remain release work.
+- [Evidence model review](model-evidence-integrity-2026-11-25.md): original released owners now prevent market reparenting and deletion; deletion guards inspect persisted original identity/status. This does not claim database-level immutability against query-builder or parent-cascade operations.
+- [Durable publication effects](publication-effects-2026-11-25.md): transactional cache/analysis/narrative intents, bounded reconciliation, expiring ownership and terminal exhausted receipts. Original admission is retained; disabled or superseded work is not revived. Independent [source review](publication-effects-independent-review-2026-11-25.md) documents queue/external-effect limits.
+- [Legacy grade atomicity](legacy-grade-atomicity-2026-11-25.md), [prop evidence/identity and pushes](grading-settlement-review-2026-11-25.md), and [prop final-state admission](prop-final-status-2026-11-25.md): paired local writes now roll back together, missing/ambiguous statistics remain pending, pushes are excluded from decided/calibration samples and FULL_TIME is accepted without changing WNBA safety.
+- [Settlement current-score integrity](settlement-current-scores-2026-11-25.md): actual MySQL stale snapshots no longer supply the outcome or overwrite a newer NFL receipt. A separate MySQL fractional JSON roundtrip bug in CFB correction identity is normalized at the existing return precision, preserving raw historical audit values.
+- [Account UI integrity](account-ui-review-2026-11-25.md): delayed 2FA secrets are fenced/aborted, hidden recovery codes are absent from hidden markup, controls are labeled, profile bindings are reactive, partial plans remain usable, nonbillable controls are suppressed and editing a member search invalidates the selected account. See [account operations](../operations/account-access.md) for rollout and remaining staging gates.
+- [ML artifact path admission](ml-integrity-review-2026-11-25.md): direct symlink and invalid inventory path/descriptor rejection before deserialization. NFL58 and MLB40 offline tests passed. Producer authenticity, immutable storage, platform locks and future shadow validation remain open.
+- [Actual configured worker inventory](connections.md#november-25-background-process-inventory): current Cloud API lists matching Redis default/sync workers but no dedicated nba-sources worker. This is control-plane configuration evidence, not proof of worker or scheduler completion.
+
+The publication-effects table is a **fourth new candidate migration**, bringing the local migration set to360. The earlier Cloud clone proof covered only the first three candidate migrations (359 total); the fourth requires its own disposable MySQL upgrade evidence and controlled release. No historical publication intents are manufactured by the additive migration. Production remains at the observed356-migration baseline until an independently reviewed deployment changes it.
+
+## Integrity and security repairs
+
+- [Calculation recovery](calculation-recovery-2026-11-25.md): immutable attempt identity/history, bounded retries and leases, stale-worker fencing, kickoff admission and successful-run reuse. Recovery of unaudited legacy running work defaults off until old processes are demonstrably drained.
+- [Atomic API idempotency](api-idempotency-2026-11-25.md): the 14 classified local database operations commit their business changes and replay receipt together. Killed or failed work can resume safely; legacy ambiguous receipts refuse execution. External effects and unclassified operations are outside this guarantee.
+- Publication now serializes on the event and uses current locking reads. Independent review found that an ordinary MySQL REPEATABLE READ snapshot could otherwise miss a newer publication after waiting on a lock. Deterministic independent-process tests cover that schedule and a concurrently changed kickoff.
+- [Database tooling and test safety](database-tooling-safety-2026-11-25.md): URL/socket handling, authenticated TCP TLS, restricted credential delivery, unsupported-option refusal, and a test-target guard before providers or database reset traits. Both unsafe legacy import entry points are retired explicitly.
+- [Sanctum scope admission](auth-scope-admission-2026-11-25.md): real read-only native bearer tokens previously reached a write endpoint. Scope enforcement now applies to actual Sanctum bearer tokens while preserving sessions, wildcard tokens and Passport behavior.
+- [Outbound URL and provenance review](outbound-url-review-2026-11-25.md): browser-push delivery now admits explicit HTTPS providers, rejects nonpublic DNS answers, pins the validated address and disables redirects/proxies. Account transfer requires both original subscription keys and matching encoding. Registration returns explicit 422 for the existing 255-character storage limit; longer-endpoint support remains open. NFL redirects stay on the originating team host, and explicit shared/NFL fetches retain the actual final response URL.
+
+Both new provenance migrations refuse destructive down operations. Rollback retains evidence and requires a compatible code/process cutover, not deletion of attempt history or idempotency classification.
+
+## Recovered deployment history
+
+A fresh read-only production probe (`comm-a3503bf2-57e9-4410-87f2-ad14ab6966d0`) observed MySQL **8.4.7-7**, schema `production`, **356 migration ledger rows** and **241 tables**. The checkout initially had 345 migration files: 13 applied historical files were absent and two candidate migrations were new.
+
+All 13 historical files were recovered **byte-for-byte** from deployed commit `611581146f240c5e038d47a8faa76bd08b0c0c22`. The [manifest](restored-production-migrations-2026-11-25.json) records original paths, hashes, bytes and the observed production ledger. No historical up method was rewritten. The migration guard was extended narrowly for signed, nullable, same-scale decimal precision widening, with positive/negative regressions preserving its restrictions on narrowing, defaults, scale and nullability changes.
+
+The separate MySQL upgrade rehearsal reconstructs the incomplete historical baseline, retains representative prediction/AI evidence, applies the exact recovered migrations, and verifies values, foreign keys and widened decimal capacity. It then retains failed/running/successful calculation rows and pending/completed API receipts while applying the two new provenance migrations. Legacy API markers remain null and no attempt history is invented.
+
+## Production versus fresh schema
+
+Read-only fingerprint command `comm-a3503d85-ffb5-4e89-8d9f-97d850d39563` compared table definitions, columns, indexes and foreign keys with a restored disposable MySQL installation. **234 shared tables matched exactly**. The only additional local table was the new `calculation_run_attempts`; `api_idempotency_keys` had the expected candidate column difference.
+
+Detailed metadata command `comm-a3503ec8-a91b-4d8f-a275-33d64a051906` classified the six other differences:
+
+| Table | Observation / disposition |
+| --- | --- |
+| `cbb_elo_ratings` | Production retains two additional nonunique performance indexes (`elo_rating`, `season/week`). No differing columns or key integrity were found. Retain them; query-plan/performance review remains separate. |
+| `cbb_plays` | Equivalent foreign-key columns, parent tables and actions; historical constraint names differ. No destructive renaming is needed for semantic parity. |
+| `mlb_plays` | Equivalent foreign-key definitions with retained historical names. |
+| `nfl_player_injury_snapshot_entries` | Equivalent foreign-key definitions with retained staging-era names. |
+| `group_join_links` | Production retains an additional redundant nonunique `group_id` index alongside the required unique key. No integrity difference was found. |
+| `sports_futures_odds_snapshots` | Production lacks the declared unique `snapshot_key` and several source query indexes. The writers use MySQL upsert with that identity, so this is a real integrity precondition. The [additive repair](futures-snapshot-index-reconciliation-2026-11-25.md) passed the six MySQL duplicate/timeout/concurrent-insert/alias safety cases; no production index or row was changed. |
+
+Schema equivalence does not prove clean data, adequate performance or all production grants. No duplicate cleanup or unbounded production data scan was performed. Metadata-only receipts and normalized comparison evidence are retained separately from customer data.
+
+## Verification layers
+
+- Added `phpunit.mysql.xml` and a MySQL 8.4 CI service job. The dedicated schema/user opt-in is enforced before application providers; normal tests remain SQLite in memory.
+- Added a pinned Playwright dependency and Chromium CI job. Synthetic browser tests use production pages/components while blocking non-local browser requests. The local run passed **28 populated seven-sport dashboard/board comparisons**, covering legacy/canonical payloads, desktop/mobile and three API pages, plus **10 settings interaction scenarios**. This is not complete auth/payment/accessibility or visual golden-image certification.
+- Source builds, frontend quality and generated OpenAPI comparison passed. Complete-suite and final migration results are recorded in the updated [verification record](verification.md).
+- The focused outbound/security batch passed **143 PHP tests / 632 assertions** and **10 settings frontend tests**, including local encryption/signing, fake DNS/wire boundaries, ownership conflicts and safe user guidance. No actual DNS, provider, cURL delivery or customer notification was performed. [Browser-push operations](../operations/web-push.md) document admission, account switching and release limits.
+- Actual native export/import scripts were rehearsed on synthetic data through the private socket-only server. The final rehearsal restored **243 tables / 359 migration rows** (including one synthetic canary table), preserved Unicode, signed decimals and nulls, and created a `0600` dump. See the [redacted result](synthetic-native-restore-2026-11-25.json). This is tooling evidence, not proof that a production backup can meet recovery objectives.
+
+## Actual Cloud restore and clone-only upgrade
+
+The [Cloud restore drill](cloud-isolated-restore-drill-2026-11-25.md) is now **completed and cleaned up**, beyond the earlier synthetic tooling rehearsal. One existing daily production snapshot was restored into a separate cluster; authenticated `VERIFY_IDENTITY` TLS and exact physical-schema identity were verified. The restored primary schema had **241 tables / 356 matching migration names**, with bounded canonical/event aggregate and relationship checks. Precisely the three reviewed additive migrations then passed on the copy: **242 tables / 359 migration names**, unchanged checked row counts, empty attempt history, legacy API provenance left null, and all required futures index contracts present. No app, worker or scheduler was attached; the copy was deleted and source IDs/configuration/production attachment remained unchanged.
+
+This is partial real recovery evidence, not a closed recovery certification. The selected snapshot was approximately **19 hours 26 minutes old**; first observed availability took **5 minutes 55 seconds**, and creation through cleanup took **15 minutes 50 seconds**. Those timings do not establish an accepted RPO, PITR coverage or full application RTO. Restored futures/idempotency tables were empty, so populated safety cases rely on separate synthetic MySQL tests. Full row integrity, external objects/archives, encryption/auth key recovery, application attachability, reconnecting workers/providers and end-user recovery were not exercised. Duplicate control-plane schema aliases and the installed CLI's fallback-to-source behavior remain explicit operational constraints; future target-sensitive mutations require strict literal-ID API/SDK requests with response identity checks, not smart resolvers.
+
+The isolated [security hotfix](security-hotfix-feasibility-2026-11-25.md) is also prepared and candidate-tested separately from the broad worktree. It preserves the deployed 356 migration files and has no schema/environment/dependency change. It remains **not deployed**: remote `main` differs from deployed `61158114`, and a controlled ref plus configured-versus-running settings must be verified before any rollout. Official exact-SHA deploy hooks require the commit to belong to the configured branch and do not bypass staged settings.
+
+The browser CI follows the installation flow in [Playwright's official CI guide](https://playwright.dev/docs/ci). Neither new GitHub job has been executed remotely by this local pass; local execution verifies the commands, not the hosted runner environment.
+
+## Live connection limits and remaining release gates
+
+The measured production PDO session used TCP, reported an empty `Ssl_cipher`, and had no configured CA option. A separate credential-free endpoint check (`comm-a3504152-0f0f-431c-9d10-dd5d31427b8d`) established that the application's hostname differs from the advertised external endpoint and resolves only nonpublic addresses. [Cloud's documented TLS model](https://laravel.com/cloud/docs/resources/databases/laravel-mysql.md#laravel-mysql-ssl-connections) distinguishes public-client-to-proxy TLS from the separate private proxy/backend leg. Thus an empty backend cipher is not proof of public plaintext exposure. The complete app/client trust path is not certified by that observation alone. Native tooling requires authenticated TCP TLS and an explicit trusted CA for public Cloud access; it refuses an unverified client connection rather than silently downgrading. No production connection setting was changed.
+
+Remaining recovery work is now specific: accept measurable RPO/RTO targets, verify retention/PITR and a sufficiently fresh recovery point, restore external objects/archive references and required stable keys, and rehearse full application attachment/startup and critical user workflows without activating real deliveries/providers. The completed Cloud copy-and-upgrade drill must be retained as partial proof rather than repeated as an unperformed task or promoted to full recovery acceptance.
+
+Other open gates remain bounded production duplicate/index preflight and controlled rollout; actual worker/scheduler and enabled connection certification; durable after-commit reconciliation; broader route/UI/accessibility and scientific artifact validation; completion of the file-level semantic-review ledger; and final independent review/deployment of an exact clean candidate. Production still runs the earlier release; neither local fixes nor the clone migration changed it.
+
+## Prioritized next execution sequence
+
+1. **Reduce the known live security exposure through a controlled code-only release.** Resolve the unreviewed remote-main divergence without overwriting it; verify exact environment/ref/hook identity, private staged-versus-running configuration equivalence and rollback. Use the already isolated hotfix manifest and candidate-bound evidence, refresh changed hashes, and deploy only after those prerequisites hold. No broader migrations or readiness settings belong in that hotfix.
+2. **Finish operational and data admission before the schema-coordinated release.** Certify actual queues/workers/schedules, connection grants/trust paths and source completion/freshness by supported sport. Plan the bounded production futures duplicate preflight and index-build budget. Keep legacy-running recovery disabled until old workers are verified drained; preserve legacy ambiguous API receipts for reconciliation. Do not reset provenance or delete duplicates to obtain a green gate.
+3. **Close the recovery acceptance gaps.** Set and test accepted RPO/RTO, backup retention/PITR, external-object/archive and key recovery, full application attachment and critical synthetic user flows. Address control-plane alias ambiguity and use exact-ID infrastructure operations. The completed clone restore/three-migration evidence supports this stage; it does not replace it.
+4. **Complete the remaining source and workflow sweep.** Give every inventoried file/route a final hash-bound disposition; finish durable post-commit delivery/cache reconciliation and unresolved findings. Exercise every supported sport's ingestion-to-grading path and account/auth/billing/consent flow, plus browser accessibility/origin behavior and ML artifact/cutoff evidence. Use test-mode providers and bounded synthetic fixtures.
+5. **Freeze and certify the full release.** Integrate a clean candidate, regenerate ledgers/contracts, run candidate-bound PHP/MySQL/ML/frontend/build/browser/load/failure checks and the actual hosted CI jobs, then obtain independent review. Resolve all mandatory findings and unexplained failures/skips before deploying the exact SHA/schema/configuration with documented rollback and post-release freshness/grade monitoring.
+
+This sequence implements the [controlling scope](scope-of-work.md); it does not waive unfinished work or certify every file because aggregate tests passed.
+
+The outbound pass also leaves explicit follow-ups: DNS pinning and streaming limits across the other research/provider/reference/asset clients; actual staged browser/provider delivery compatibility; resolver timing and whole-user delivery budgets; subscription/test-send caps; and a safe long-endpoint storage migration. Developer webhook signing/outbox/state helpers exist, but no actual sender was found; outbound delivery must not be enabled without a separate egress, organization-binding and recovery review. The targeted fixes and review receipts do not certify the entire application.
+
+
+## Local artifact dependency disposition
+
+The untracked `outputs/gmail-mailmerge-template/node_modules` entry is an existing local dependency symlink outside the repository, not an application workspace. The root package workspaces include only `frontend`, and a targeted runtime/build-source search found no reference to this artifact dependency. A nested `node_modules` ignore rule now excludes such local dependency directories/symlinks from accidental candidate inclusion, while preserving the existing symlink and its target on disk. This is an explicit exclusion of third-party local tooling, not a claim to have reviewed those external dependency files. Historical output artifacts and remaining tracked deletions still need their individual release dispositions.
+
+## Subsequent correction checkpoint
+
+The [correction integrity checkpoint](correction-checkpoint-2026-11-25.md) records the later forecast/prop/MLB and basketball fixes, six-migration local candidate, exact full PHP/MySQL outcomes, scoped SQL-listener replay and remaining compatibility gates. Its source freeze supersedes earlier test evidence only for its stated scope; subsequent changes need fresh verification. The full application review remains active.

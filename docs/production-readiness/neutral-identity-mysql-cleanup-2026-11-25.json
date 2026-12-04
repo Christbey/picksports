@@ -1,0 +1,12 @@
+{
+  "recorded_at_utc": "2026-11-26T05:08:24.497288+00:00",
+  "private_server_identity_verified": true,
+  "version": "8.4.6",
+  "networking_disabled": true,
+  "test_exit_code": 2,
+  "elapsed_seconds": 37.61,
+  "socket_absent": true,
+  "pid_files_absent": true,
+  "production_calls": false,
+  "log_sha256": "d6a0f9eda71016c8fca1186b892eabd0bbd354819fac2125c37ab36a1db3b228"
+}

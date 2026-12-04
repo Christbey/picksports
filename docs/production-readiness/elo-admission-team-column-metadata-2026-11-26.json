@@ -1,0 +1,619 @@
+{
+  "observed_at_utc": "2026-11-26T11:35:05.900657+00:00",
+  "scope": "Only7teamtablecolumnmetadata fromowneddisposable21additiveschema; no rowdata orproductionquery",
+  "identity": {
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "exact_owned_directory_socket_verified": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "source_manifest_sha256": "04663cfd22c4f23a152ce1fe48430d978e7da4269e2b8aba1b9b185f64c9d548",
+  "query": "SELECT JSON_OBJECT('table',TABLE_NAME,'column',COLUMN_NAME,'column_type',COLUMN_TYPE,'is_nullable',IS_NULLABLE,'column_default',COLUMN_DEFAULT) FROM information_schema.COLUMNS WHERE table_schema='picksports_test_readiness' AND table_name IN ('nfl_teams','nba_teams','mlb_teams','cfb_teams','cbb_teams','wcbb_teams','wnba_teams') ORDER BY TABLE_NAME,ORDINAL_POSITION LIMIT 1001;",
+  "query_sha256": "be318b64c75578331419f425c17a808b6f357ea0d24a44de3f59aadfad369a5a",
+  "column_count": 86,
+  "columns": [
+    {
+      "table": "cbb_teams",
+      "column": "id",
+      "column_type": "bigint unsigned",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "cbb_teams",
+      "column": "espn_id",
+      "column_type": "varchar(50)",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "cbb_teams",
+      "column": "abbreviation",
+      "column_type": "varchar(10)",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "cbb_teams",
+      "column": "school",
+      "column_type": "varchar(100)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "cbb_teams",
+      "column": "mascot",
+      "column_type": "varchar(100)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "cbb_teams",
+      "column": "conference",
+      "column_type": "varchar(50)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "cbb_teams",
+      "column": "division",
+      "column_type": "varchar(50)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "cbb_teams",
+      "column": "color",
+      "column_type": "varchar(7)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "cbb_teams",
+      "column": "logo_url",
+      "column_type": "varchar(255)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "cbb_teams",
+      "column": "created_at",
+      "column_type": "timestamp",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "cbb_teams",
+      "column": "updated_at",
+      "column_type": "timestamp",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "cbb_teams",
+      "column": "elo_rating",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": "1500"
+    },
+    {
+      "table": "cfb_teams",
+      "column": "id",
+      "column_type": "bigint unsigned",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "cfb_teams",
+      "column": "espn_id",
+      "column_type": "varchar(50)",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "cfb_teams",
+      "column": "cfbd_team_id",
+      "column_type": "int unsigned",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "cfb_teams",
+      "column": "abbreviation",
+      "column_type": "varchar(10)",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "cfb_teams",
+      "column": "school",
+      "column_type": "varchar(100)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "cfb_teams",
+      "column": "mascot",
+      "column_type": "varchar(100)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "cfb_teams",
+      "column": "conference",
+      "column_type": "varchar(50)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "cfb_teams",
+      "column": "division",
+      "column_type": "varchar(50)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "cfb_teams",
+      "column": "color",
+      "column_type": "varchar(7)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "cfb_teams",
+      "column": "logo_url",
+      "column_type": "varchar(255)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "cfb_teams",
+      "column": "elo_rating",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": "1500"
+    },
+    {
+      "table": "cfb_teams",
+      "column": "created_at",
+      "column_type": "timestamp",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "cfb_teams",
+      "column": "updated_at",
+      "column_type": "timestamp",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "mlb_teams",
+      "column": "id",
+      "column_type": "bigint unsigned",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "mlb_teams",
+      "column": "espn_id",
+      "column_type": "varchar(50)",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "mlb_teams",
+      "column": "abbreviation",
+      "column_type": "varchar(10)",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "mlb_teams",
+      "column": "location",
+      "column_type": "varchar(100)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "mlb_teams",
+      "column": "name",
+      "column_type": "varchar(100)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "mlb_teams",
+      "column": "nickname",
+      "column_type": "varchar(100)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "mlb_teams",
+      "column": "league",
+      "column_type": "varchar(50)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "mlb_teams",
+      "column": "division",
+      "column_type": "varchar(50)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "mlb_teams",
+      "column": "color",
+      "column_type": "varchar(7)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "mlb_teams",
+      "column": "logo_url",
+      "column_type": "varchar(255)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "mlb_teams",
+      "column": "elo_rating",
+      "column_type": "int",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "mlb_teams",
+      "column": "created_at",
+      "column_type": "timestamp",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "mlb_teams",
+      "column": "updated_at",
+      "column_type": "timestamp",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "nba_teams",
+      "column": "id",
+      "column_type": "bigint unsigned",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "nba_teams",
+      "column": "espn_id",
+      "column_type": "varchar(50)",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "nba_teams",
+      "column": "abbreviation",
+      "column_type": "varchar(10)",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "nba_teams",
+      "column": "location",
+      "column_type": "varchar(100)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "nba_teams",
+      "column": "name",
+      "column_type": "varchar(100)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "nba_teams",
+      "column": "conference",
+      "column_type": "varchar(50)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "nba_teams",
+      "column": "division",
+      "column_type": "varchar(50)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "nba_teams",
+      "column": "color",
+      "column_type": "varchar(7)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "nba_teams",
+      "column": "logo_url",
+      "column_type": "varchar(255)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "nba_teams",
+      "column": "elo_rating",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": "1500"
+    },
+    {
+      "table": "nba_teams",
+      "column": "created_at",
+      "column_type": "timestamp",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "nba_teams",
+      "column": "updated_at",
+      "column_type": "timestamp",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "nfl_teams",
+      "column": "id",
+      "column_type": "bigint unsigned",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "nfl_teams",
+      "column": "espn_id",
+      "column_type": "varchar(50)",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "nfl_teams",
+      "column": "abbreviation",
+      "column_type": "varchar(10)",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "nfl_teams",
+      "column": "location",
+      "column_type": "varchar(100)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "nfl_teams",
+      "column": "name",
+      "column_type": "varchar(100)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "nfl_teams",
+      "column": "conference",
+      "column_type": "varchar(50)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "nfl_teams",
+      "column": "division",
+      "column_type": "varchar(50)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "nfl_teams",
+      "column": "elo_rating",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": "1500"
+    },
+    {
+      "table": "nfl_teams",
+      "column": "color",
+      "column_type": "varchar(7)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "nfl_teams",
+      "column": "logo_url",
+      "column_type": "varchar(255)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "nfl_teams",
+      "column": "created_at",
+      "column_type": "timestamp",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "nfl_teams",
+      "column": "updated_at",
+      "column_type": "timestamp",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wcbb_teams",
+      "column": "id",
+      "column_type": "bigint unsigned",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "wcbb_teams",
+      "column": "espn_id",
+      "column_type": "varchar(50)",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "wcbb_teams",
+      "column": "abbreviation",
+      "column_type": "varchar(10)",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "wcbb_teams",
+      "column": "school",
+      "column_type": "varchar(100)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wcbb_teams",
+      "column": "mascot",
+      "column_type": "varchar(100)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wcbb_teams",
+      "column": "conference",
+      "column_type": "varchar(50)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wcbb_teams",
+      "column": "division",
+      "column_type": "varchar(50)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wcbb_teams",
+      "column": "color",
+      "column_type": "varchar(7)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wcbb_teams",
+      "column": "logo_url",
+      "column_type": "varchar(255)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wcbb_teams",
+      "column": "created_at",
+      "column_type": "timestamp",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wcbb_teams",
+      "column": "updated_at",
+      "column_type": "timestamp",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wcbb_teams",
+      "column": "elo_rating",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": "1500"
+    },
+    {
+      "table": "wnba_teams",
+      "column": "id",
+      "column_type": "bigint unsigned",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "wnba_teams",
+      "column": "espn_id",
+      "column_type": "varchar(50)",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "wnba_teams",
+      "column": "abbreviation",
+      "column_type": "varchar(10)",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table": "wnba_teams",
+      "column": "location",
+      "column_type": "varchar(100)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wnba_teams",
+      "column": "name",
+      "column_type": "varchar(100)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wnba_teams",
+      "column": "conference",
+      "column_type": "varchar(50)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wnba_teams",
+      "column": "division",
+      "column_type": "varchar(50)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wnba_teams",
+      "column": "color",
+      "column_type": "varchar(7)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wnba_teams",
+      "column": "logo_url",
+      "column_type": "varchar(255)",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wnba_teams",
+      "column": "created_at",
+      "column_type": "timestamp",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wnba_teams",
+      "column": "updated_at",
+      "column_type": "timestamp",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table": "wnba_teams",
+      "column": "elo_rating",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": "1500"
+    }
+  ]
+}

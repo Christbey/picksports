@@ -1,0 +1,5 @@
+{
+  "status": "command.success",
+  "output": "{\"now\":\"2026-09-19T19:00:57-05:00\",\"ttl\":2652,\"heartbeats\":[{\"command\":\"cfb:run-pregame-pipeline --season=2026 --days-forward=2\",\"status\":\"failure\",\"started_at\":null,\"finished_at\":null,\"exit_code\":null}]}\n",
+  "exitCode": 0
+}

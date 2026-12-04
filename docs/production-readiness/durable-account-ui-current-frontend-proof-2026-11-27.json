@@ -1,0 +1,14 @@
+{
+  "schema": "durable-adopted-account-ui-proof-v1",
+  "at_utc": "2026-11-28T00:02:35.827859+00:00",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/account-ui-current-frontend-proof-2026-11-27.tar",
+  "sha256": "dfd3c4fc21b0a401fffd38c2574352bd1bfc2172375afcf62b8ff6d29d1a23d0",
+  "bytes": 41891840,
+  "members": 842,
+  "mode": "0600",
+  "directory_mode": "0700",
+  "full_member_readback": true,
+  "all_source_evidence_prepost_hashes_equal": true,
+  "scope": "Accepted UI6/current static380outputs+preimages+owner/peer/proof/priorfailed epochs; not whole-current-PHP/production/browser/SSR runtime.",
+  "excluded": "No env contents, dependencies, private Git, credentials, model/runtime directories; uncompressed archive, no source execution."
+}

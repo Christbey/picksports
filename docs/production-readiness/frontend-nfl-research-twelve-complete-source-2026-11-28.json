@@ -1,0 +1,28 @@
+{
+  "scope": "Complete twelve-file NFL research/matchup cohort; owning callers/test names located by source search only, delegated files not credited complete. No application execution, providers, new defect or app change.",
+  "files": 12,
+  "lines": 1066,
+  "coverage_sha256": "d514f50a1eefb0b08c27e7a1c87b9e2b331fa8e4b826636ae6b500297b18cc27",
+  "review_basis": "Previously queued twelve selected against matching whole-review receipts; current bytes independently read fully. No credit for unrelated existing whole-source reads.",
+  "qualified_questions": [
+    "Spend reservation lock is lease-based and callback persistence is not independently proven by this source cohort; no confirmed bug or execution requested.",
+    "Historical market schedule-evidence override is retrospective; existing writer/admission contracts must be traced before any malformed-row concern is called a defect.",
+    "Reference_verified means allowed reference/excerpt matching, not independent real-world factual validation."
+  ],
+  "caller_trace": [
+    "ResearchPipelineCommand and RetryGameResearch own explicit ingestion; ordinary read paths do not authorize sync.",
+    "NflWebContextResearchService applies spend,context,grounding,uncertainty and refresh policies.",
+    "NflMatchupSignalController consumes historical markets; SyncMatchupScheduleCommand records international registry evidence."
+  ],
+  "existing_tests_located": [
+    "ResearchPipelineTest",
+    "NflSuppliedSourceAnalysisTest",
+    "ResearchAnalysisQualityTest",
+    "ResearchUncertaintyPolicyTest",
+    "NflHistoricalMatchupMarketsTest",
+    "NflInternationalGameEvidenceTest",
+    "ResearchTransportSecurityTest",
+    "ResearchRedirectProvenanceTest"
+  ],
+  "limitations": "These tests were not executed or fully reviewed by this cohort; no route-wide, provider, production, PIT or release certification."
+}

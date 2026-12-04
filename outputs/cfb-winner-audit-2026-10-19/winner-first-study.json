@@ -1,0 +1,3736 @@
+{
+  "artifact": {
+    "version": "cfb-coordination-study-v3-winner-first",
+    "coordinator_version": "cfb-forecast-coordination-v2",
+    "policy": {
+      "margin_alternative_weight": 0.25,
+      "total_alternative_weight": 0,
+      "margin_market_weight": 0.1,
+      "total_market_weight": 0.1
+    },
+    "training_games": 68,
+    "training_excluded_missing_alternatives": 37,
+    "training_game_ids": [
+      227,
+      255,
+      256,
+      257,
+      258,
+      260,
+      261,
+      262,
+      264,
+      265,
+      266,
+      273,
+      275,
+      283,
+      284,
+      288,
+      293,
+      294,
+      303,
+      305,
+      308,
+      310,
+      285,
+      290,
+      302,
+      312,
+      269,
+      270,
+      277,
+      278,
+      286,
+      295,
+      296,
+      314,
+      274,
+      268,
+      287,
+      289,
+      300,
+      281,
+      307,
+      297,
+      321,
+      276,
+      279,
+      299,
+      322,
+      324,
+      267,
+      271,
+      291,
+      304,
+      325,
+      326,
+      272,
+      298,
+      328,
+      282,
+      306,
+      329,
+      330,
+      301,
+      331,
+      292,
+      399,
+      400,
+      401,
+      402
+    ],
+    "trained_through": "2026-10-09T21:30:00-05:00",
+    "formula_hash": "8ccaa5a21f8921d03897a746459d2c272a68dadf382dd9d120ce7cca99def9a5",
+    "training_hash": "e6c41fb3112a4241fd27f003c4b885b57ef98fc87b7f19322ed3f1528e5b1f61",
+    "policy_hash": "696aa686a6f4aca6c078069fdc7de40e08f88abff86c7500791aee7a209e5f23",
+    "selection_search": {
+      "margin": [
+        {
+          "alternative_weight": 0,
+          "market_weight": 0,
+          "winner_mistakes": 16,
+          "mae": 11.510294117647064
+        },
+        {
+          "alternative_weight": 0.25,
+          "market_weight": 0,
+          "winner_mistakes": 14,
+          "mae": 11.55845588235294
+        },
+        {
+          "alternative_weight": 0.5,
+          "market_weight": 0,
+          "winner_mistakes": 19,
+          "mae": 11.94044117647059
+        },
+        {
+          "alternative_weight": 0.75,
+          "market_weight": 0,
+          "winner_mistakes": 18,
+          "mae": 12.579779411764704
+        },
+        {
+          "alternative_weight": 1,
+          "market_weight": 0,
+          "winner_mistakes": 21,
+          "mae": 13.591176470588227
+        },
+        {
+          "alternative_weight": 0,
+          "market_weight": 0.05,
+          "winner_mistakes": 16,
+          "mae": 11.456176470588233
+        },
+        {
+          "alternative_weight": 0.25,
+          "market_weight": 0.05,
+          "winner_mistakes": 14,
+          "mae": 11.506411764705883
+        },
+        {
+          "alternative_weight": 0.5,
+          "market_weight": 0.05,
+          "winner_mistakes": 19,
+          "mae": 11.87705882352941
+        },
+        {
+          "alternative_weight": 0.75,
+          "market_weight": 0.05,
+          "winner_mistakes": 18,
+          "mae": 12.476558823529412
+        },
+        {
+          "alternative_weight": 1,
+          "market_weight": 0.05,
+          "winner_mistakes": 21,
+          "mae": 13.44670588235294
+        },
+        {
+          "alternative_weight": 0,
+          "market_weight": 0.1,
+          "winner_mistakes": 16,
+          "mae": 11.412808823529412
+        },
+        {
+          "alternative_weight": 0.25,
+          "market_weight": 0.1,
+          "winner_mistakes": 14,
+          "mae": 11.458749999999998
+        },
+        {
+          "alternative_weight": 0.5,
+          "market_weight": 0.1,
+          "winner_mistakes": 19,
+          "mae": 11.826279411764704
+        },
+        {
+          "alternative_weight": 0.75,
+          "market_weight": 0.1,
+          "winner_mistakes": 18,
+          "mae": 12.378426470588234
+        },
+        {
+          "alternative_weight": 1,
+          "market_weight": 0.1,
+          "winner_mistakes": 21,
+          "mae": 13.340014705882352
+        }
+      ],
+      "total": [
+        {
+          "alternative_weight": 0,
+          "market_weight": 0,
+          "winner_mistakes": null,
+          "mae": 12.016176470588235
+        },
+        {
+          "alternative_weight": 0.25,
+          "market_weight": 0,
+          "winner_mistakes": null,
+          "mae": 12.038588235294116
+        },
+        {
+          "alternative_weight": 0.5,
+          "market_weight": 0,
+          "winner_mistakes": null,
+          "mae": 12.107352941176474
+        },
+        {
+          "alternative_weight": 0.75,
+          "market_weight": 0,
+          "winner_mistakes": null,
+          "mae": 12.202147058823531
+        },
+        {
+          "alternative_weight": 1,
+          "market_weight": 0,
+          "winner_mistakes": null,
+          "mae": 12.298529411764704
+        },
+        {
+          "alternative_weight": 0,
+          "market_weight": 0.05,
+          "winner_mistakes": null,
+          "mae": 11.931249999999997
+        },
+        {
+          "alternative_weight": 0.25,
+          "market_weight": 0.05,
+          "winner_mistakes": null,
+          "mae": 11.960220588235293
+        },
+        {
+          "alternative_weight": 0.5,
+          "market_weight": 0.05,
+          "winner_mistakes": null,
+          "mae": 12.02973529411765
+        },
+        {
+          "alternative_weight": 0.75,
+          "market_weight": 0.05,
+          "winner_mistakes": null,
+          "mae": 12.118749999999999
+        },
+        {
+          "alternative_weight": 1,
+          "market_weight": 0.05,
+          "winner_mistakes": null,
+          "mae": 12.210000000000003
+        },
+        {
+          "alternative_weight": 0,
+          "market_weight": 0.1,
+          "winner_mistakes": null,
+          "mae": 11.846323529411768
+        },
+        {
+          "alternative_weight": 0.25,
+          "market_weight": 0.1,
+          "winner_mistakes": null,
+          "mae": 11.886573529411766
+        },
+        {
+          "alternative_weight": 0.5,
+          "market_weight": 0.1,
+          "winner_mistakes": null,
+          "mae": 11.952132352941177
+        },
+        {
+          "alternative_weight": 0.75,
+          "market_weight": 0.1,
+          "winner_mistakes": null,
+          "mae": 12.035279411764703
+        },
+        {
+          "alternative_weight": 1,
+          "market_weight": 0.1,
+          "winner_mistakes": null,
+          "mae": 12.121397058823527
+        }
+      ]
+    },
+    "selection_objective": {
+      "margin": "fewest_outright_winner_mistakes_then_margin_mae",
+      "total": "total_mae"
+    },
+    "automatic_release_activation": false,
+    "probability_status": "not_calibrated",
+    "frozen_at": "2026-10-19T20:32:13-05:00"
+  },
+  "historical_validation": {
+    "version": "cfb-coordination-study-v3-winner-first",
+    "policy_hash": "696aa686a6f4aca6c078069fdc7de40e08f88abff86c7500791aee7a209e5f23",
+    "games": 49,
+    "complete_alternative_games": 49,
+    "mean_absolute_errors": {
+      "published_margin": 11.495918367346935,
+      "coordinated_margin": 11.321816326530605,
+      "published_total": 11.822448979591838,
+      "coordinated_total": 11.64938775510204
+    },
+    "mean_predicted_minus_actual_bias": {
+      "published_margin": -0.49591836734693884,
+      "coordinated_margin": 0.5158571428571431,
+      "published_total": 3.6142857142857134,
+      "coordinated_total": 3.272244897959185
+    },
+    "winner_records": {
+      "published": {
+        "win": 32,
+        "loss": 17,
+        "undecided": 0
+      },
+      "coordinated": {
+        "win": 30,
+        "loss": 19,
+        "undecided": 0
+      }
+    },
+    "gates": {
+      "validation_sample": true,
+      "winner_accuracy_not_worse": false,
+      "winner_gain_or_secondary_improvement_without_regression": false
+    },
+    "secondary_score_diagnostics": {
+      "margin_not_worse": true,
+      "total_not_worse": true,
+      "some_error_improvement": true,
+      "margin_bias_not_worse": false,
+      "total_bias_not_worse": true
+    },
+    "temporal_validation_passed": false,
+    "automatic_release_activation": false,
+    "prospectively_validated": false,
+    "limited_forecast_release_eligible": false,
+    "reason": "The candidate fails forecast accuracy checks; retain the published primary forecast.",
+    "rows": [
+      {
+        "game_id": 407,
+        "prediction_id": "01m4k87w075j395mmspbpsmm57",
+        "kickoff": "2026-10-10T11:00:00-05:00",
+        "published_margin": 2.5,
+        "published_total": 55.8,
+        "actual_margin": 21,
+        "actual_total": 33,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 3.398,
+          "home_line": -3.398,
+          "total": 55.27,
+          "home_points": 29.334000000000003,
+          "away_points": 25.936,
+          "independent_home_margin": 3.275,
+          "independent_total": 55.8,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.123,
+            "total": -0.53
+          },
+          "alternative_margin_disagreement": 3.0999999999999996,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 410,
+        "prediction_id": "01m4k880shpjgstj2qr6jvwm3f",
+        "kickoff": "2026-10-10T11:00:00-05:00",
+        "published_margin": -3.1,
+        "published_total": 57.5,
+        "actual_margin": -21,
+        "actual_total": 83,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -3.883,
+          "home_line": 3.883,
+          "total": 57.9,
+          "home_points": 27.008499999999998,
+          "away_points": 30.8915,
+          "independent_home_margin": -3.925,
+          "independent_total": 57.5,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.042,
+            "total": 0.4
+          },
+          "alternative_margin_disagreement": 3.3000000000000003,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 411,
+        "prediction_id": "01m4k8826dbyyqvmthakaqaa7w",
+        "kickoff": "2026-10-10T11:00:00-05:00",
+        "published_margin": 4.2,
+        "published_total": 53.8,
+        "actual_margin": 14,
+        "actual_total": 70,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 3.435,
+          "home_line": -3.435,
+          "total": 53.77,
+          "home_points": 28.602500000000003,
+          "away_points": 25.1675,
+          "independent_home_margin": 2.65,
+          "independent_total": 53.8,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.785,
+            "total": -0.03
+          },
+          "alternative_margin_disagreement": 6.2,
+          "winner_disagreement": true,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 415,
+        "prediction_id": "01m4k8887ngmeq8d4g8qexty08",
+        "kickoff": "2026-10-10T11:00:00-05:00",
+        "published_margin": 11.7,
+        "published_total": 51.2,
+        "actual_margin": -4,
+        "actual_total": 38,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 12.433,
+          "home_line": -12.433,
+          "total": 50.83,
+          "home_points": 31.6315,
+          "away_points": 19.1985,
+          "independent_home_margin": 13.425,
+          "independent_total": 51.2,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.992,
+            "total": -0.37
+          },
+          "alternative_margin_disagreement": 6.900000000000002,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 418,
+        "prediction_id": "01m4k88dh7pdh2q7yq3d8wxd4w",
+        "kickoff": "2026-10-10T11:00:00-05:00",
+        "published_margin": -7.3,
+        "published_total": 60.3,
+        "actual_margin": -24,
+        "actual_total": 52,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -3.815,
+          "home_line": 3.815,
+          "total": 59.92,
+          "home_points": 28.052500000000002,
+          "away_points": 31.8675,
+          "independent_home_margin": -3.85,
+          "independent_total": 60.3,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.035,
+            "total": -0.38
+          },
+          "alternative_margin_disagreement": 13.8,
+          "winner_disagreement": true,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 420,
+        "prediction_id": "01m4k88h4jats1ddk5ssbtbmm3",
+        "kickoff": "2026-10-10T11:00:00-05:00",
+        "published_margin": -4.2,
+        "published_total": 59,
+        "actual_margin": -3,
+        "actual_total": 37,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -5.552,
+          "home_line": 5.552,
+          "total": 57.95,
+          "home_points": 26.199,
+          "away_points": 31.751,
+          "independent_home_margin": -5.225,
+          "independent_total": 59,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.327,
+            "total": -1.05
+          },
+          "alternative_margin_disagreement": 4.1000000000000005,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 431,
+        "prediction_id": "01m4k8986tpf8exqv5y1phc7gg",
+        "kickoff": "2026-10-10T11:00:00-05:00",
+        "published_margin": 6.9,
+        "published_total": 46,
+        "actual_margin": 28,
+        "actual_total": 48,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 7.07,
+          "home_line": -7.07,
+          "total": 45.75,
+          "home_points": 26.41,
+          "away_points": 19.34,
+          "independent_home_margin": 6.8,
+          "independent_total": 46,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.27,
+            "total": -0.25
+          },
+          "alternative_margin_disagreement": 0.40000000000000036,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 440,
+        "prediction_id": "01m4k89qvqz4b2mqgn67yfg8xt",
+        "kickoff": "2026-10-10T11:00:00-05:00",
+        "published_margin": 4.5,
+        "published_total": 49.5,
+        "actual_margin": 3,
+        "actual_total": 37,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 5.343,
+          "home_line": -5.343,
+          "total": 49.4,
+          "home_points": 27.371499999999997,
+          "away_points": 22.0285,
+          "independent_home_margin": 5.325,
+          "independent_total": 49.5,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.018,
+            "total": -0.1
+          },
+          "alternative_margin_disagreement": 3.3,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 421,
+        "prediction_id": "01m4k88jwdprhkd59yjxendr3p",
+        "kickoff": "2026-10-10T11:30:00-05:00",
+        "published_margin": 39.4,
+        "published_total": 51.8,
+        "actual_margin": 31,
+        "actual_total": 59,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 36.773,
+          "home_line": -36.773,
+          "total": 51.97,
+          "home_points": 44.3715,
+          "away_points": 7.598499999999998,
+          "independent_home_margin": 37.025,
+          "independent_total": 51.8,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.252,
+            "total": 0.17
+          },
+          "alternative_margin_disagreement": 9.5,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 405,
+        "prediction_id": "01m4k87rjv23fka6kmz89drcnw",
+        "kickoff": "2026-10-10T11:45:00-05:00",
+        "published_margin": 9.4,
+        "published_total": 63.8,
+        "actual_margin": -19,
+        "actual_total": 57,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 10.073,
+          "home_line": -10.073,
+          "total": 63.27,
+          "home_points": 36.6715,
+          "away_points": 26.5985,
+          "independent_home_margin": 10.025,
+          "independent_total": 63.8,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.048,
+            "total": -0.53
+          },
+          "alternative_margin_disagreement": 2.5,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 428,
+        "prediction_id": "01m4kbmh2c72d6pfcbfkz0sf8e",
+        "kickoff": "2026-10-10T12:00:00-05:00",
+        "published_margin": 8.6,
+        "published_total": 49.5,
+        "actual_margin": 16,
+        "actual_total": 40,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 11.643,
+          "home_line": -11.643,
+          "total": 49.1,
+          "home_points": 30.3715,
+          "away_points": 18.7285,
+          "independent_home_margin": 11.825,
+          "independent_total": 49.5,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.182,
+            "total": -0.4
+          },
+          "alternative_margin_disagreement": 12.9,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 436,
+        "prediction_id": "01m4kbmx4e7ad1rr9m4gzxsq9f",
+        "kickoff": "2026-10-10T12:00:00-05:00",
+        "published_margin": 12.2,
+        "published_total": 53.9,
+        "actual_margin": -7,
+        "actual_total": 13,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 10.175,
+          "home_line": -10.175,
+          "total": 53.06,
+          "home_points": 31.6175,
+          "away_points": 21.442500000000003,
+          "independent_home_margin": 10.175,
+          "independent_total": 53.9,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0,
+            "total": -0.84
+          },
+          "alternative_margin_disagreement": 8.1,
+          "winner_disagreement": false,
+          "fallbacks": [
+            "missing_frozen_market_margin"
+          ],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 435,
+        "prediction_id": "01m4kf0qk0nxr6n45czvcjqvb3",
+        "kickoff": "2026-10-10T13:00:00-05:00",
+        "published_margin": 2.6,
+        "published_total": 53.2,
+        "actual_margin": -1,
+        "actual_total": 39,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 0.65,
+          "home_line": -0.65,
+          "total": 52.33,
+          "home_points": 26.49,
+          "away_points": 25.84,
+          "independent_home_margin": 0.65,
+          "independent_total": 53.2,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0,
+            "total": -0.87
+          },
+          "alternative_margin_disagreement": 7.800000000000001,
+          "winner_disagreement": true,
+          "fallbacks": [
+            "missing_frozen_market_margin"
+          ],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 408,
+        "prediction_id": "01m4kjcgse1n4jy7gf6bq6nyn8",
+        "kickoff": "2026-10-10T14:30:00-05:00",
+        "published_margin": -6.3,
+        "published_total": 57.2,
+        "actual_margin": -35,
+        "actual_total": 69,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -3.56,
+          "home_line": 3.56,
+          "total": 56.93,
+          "home_points": 26.685,
+          "away_points": 30.245,
+          "independent_home_margin": -2.9,
+          "independent_total": 57.2,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.66,
+            "total": -0.27
+          },
+          "alternative_margin_disagreement": 13.6,
+          "winner_disagreement": true,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 412,
+        "prediction_id": "01m4kjcmbxyc7p8zq8xzgwcwaz",
+        "kickoff": "2026-10-10T14:30:00-05:00",
+        "published_margin": 0.6,
+        "published_total": 59,
+        "actual_margin": -19,
+        "actual_total": 51,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 1.87,
+          "home_line": -1.87,
+          "total": 58.65,
+          "home_points": 30.259999999999998,
+          "away_points": 28.39,
+          "independent_home_margin": 1.8,
+          "independent_total": 59,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.07,
+            "total": -0.35
+          },
+          "alternative_margin_disagreement": 4.800000000000001,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 414,
+        "prediction_id": "01m4kjcrc3p7mf5d77jp77ygv0",
+        "kickoff": "2026-10-10T14:30:00-05:00",
+        "published_margin": -10.8,
+        "published_total": 55.3,
+        "actual_margin": 3,
+        "actual_total": 53,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -7.403,
+          "home_line": 7.403,
+          "total": 54.32,
+          "home_points": 23.4585,
+          "away_points": 30.8615,
+          "independent_home_margin": -7.725,
+          "independent_total": 55.3,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.322,
+            "total": -0.98
+          },
+          "alternative_margin_disagreement": 12.3,
+          "winner_disagreement": true,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 417,
+        "prediction_id": "01m4kjcvh59wqcag6j7trtrnya",
+        "kickoff": "2026-10-10T14:30:00-05:00",
+        "published_margin": -11.6,
+        "published_total": 56.9,
+        "actual_margin": 5,
+        "actual_total": 45,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -8.605,
+          "home_line": 8.605,
+          "total": 56.56,
+          "home_points": 23.9775,
+          "away_points": 32.5825,
+          "independent_home_margin": -8.45,
+          "independent_total": 56.9,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.155,
+            "total": -0.34
+          },
+          "alternative_margin_disagreement": 12.6,
+          "winner_disagreement": true,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 419,
+        "prediction_id": "01m4kjcx38nvvd1nkw9h60qw5a",
+        "kickoff": "2026-10-10T14:30:00-05:00",
+        "published_margin": -1.1,
+        "published_total": 50.3,
+        "actual_margin": -1,
+        "actual_total": 75,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -0.768,
+          "home_line": 0.768,
+          "total": 50.12,
+          "home_points": 24.676,
+          "away_points": 25.444,
+          "independent_home_margin": -0.575,
+          "independent_total": 50.3,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.193,
+            "total": -0.18
+          },
+          "alternative_margin_disagreement": 2.1,
+          "winner_disagreement": true,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 423,
+        "prediction_id": "01m4kjd0be3qpg9h9042rk3ejw",
+        "kickoff": "2026-10-10T14:30:00-05:00",
+        "published_margin": 9.9,
+        "published_total": 63.1,
+        "actual_margin": -2,
+        "actual_total": 32,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 12.93,
+          "home_line": -12.93,
+          "total": 62.64,
+          "home_points": 37.785,
+          "away_points": 24.855,
+          "independent_home_margin": 13.2,
+          "independent_total": 63.1,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.27,
+            "total": -0.46
+          },
+          "alternative_margin_disagreement": 13.200000000000001,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 427,
+        "prediction_id": "01m4kjdcjd18mennbw1xpdzqya",
+        "kickoff": "2026-10-10T14:30:00-05:00",
+        "published_margin": 28.2,
+        "published_total": 61.8,
+        "actual_margin": 40,
+        "actual_total": 60,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 30.29,
+          "home_line": -30.29,
+          "total": 61.37,
+          "home_points": 45.83,
+          "away_points": 15.54,
+          "independent_home_margin": 30.6,
+          "independent_total": 61.8,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.31,
+            "total": -0.43
+          },
+          "alternative_margin_disagreement": 9.599999999999998,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 432,
+        "prediction_id": "01m4kjdkfeqh1c51rqtpa64488",
+        "kickoff": "2026-10-10T14:30:00-05:00",
+        "published_margin": 21.6,
+        "published_total": 57.2,
+        "actual_margin": -15,
+        "actual_total": 31,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 22.28,
+          "home_line": -22.28,
+          "total": 56.93,
+          "home_points": 39.605000000000004,
+          "away_points": 17.325,
+          "independent_home_margin": 22.7,
+          "independent_total": 57.2,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.42,
+            "total": -0.27
+          },
+          "alternative_margin_disagreement": 4.399999999999999,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 433,
+        "prediction_id": "01m4kjdnas6hvtmz2qsm76j2h1",
+        "kickoff": "2026-10-10T14:30:00-05:00",
+        "published_margin": 6.2,
+        "published_total": 49.5,
+        "actual_margin": 17,
+        "actual_total": 45,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 6.708,
+          "home_line": -6.708,
+          "total": 49.1,
+          "home_points": 27.904,
+          "away_points": 21.196,
+          "independent_home_margin": 7.175,
+          "independent_total": 49.5,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.467,
+            "total": -0.4
+          },
+          "alternative_margin_disagreement": 3.8999999999999995,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 434,
+        "prediction_id": "01m4kjdq517rfywdeg3fv26m5v",
+        "kickoff": "2026-10-10T14:30:00-05:00",
+        "published_margin": 17,
+        "published_total": 46.4,
+        "actual_margin": 31,
+        "actual_total": 45,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 17.798,
+          "home_line": -17.798,
+          "total": 46.11,
+          "home_points": 31.954,
+          "away_points": 14.156,
+          "independent_home_margin": 18.275,
+          "independent_total": 46.4,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.477,
+            "total": -0.29
+          },
+          "alternative_margin_disagreement": 5.100000000000001,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 441,
+        "prediction_id": "01m4kjdy5kwgfrthyhbhzcbk48",
+        "kickoff": "2026-10-10T14:30:00-05:00",
+        "published_margin": -13.1,
+        "published_total": 46.4,
+        "actual_margin": 3,
+        "actual_total": 51,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -10.313,
+          "home_line": 10.313,
+          "total": 45.81,
+          "home_points": 17.7485,
+          "away_points": 28.061500000000002,
+          "independent_home_margin": -10.625,
+          "independent_total": 46.4,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.312,
+            "total": -0.59
+          },
+          "alternative_margin_disagreement": 9.899999999999999,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 442,
+        "prediction_id": "01m4kjdzx05f1ph3vgpnf14dv0",
+        "kickoff": "2026-10-10T14:30:00-05:00",
+        "published_margin": 42.6,
+        "published_total": 54.6,
+        "actual_margin": 51,
+        "actual_total": 65,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 41.265,
+          "home_line": -41.265,
+          "total": 54.69,
+          "home_points": 47.9775,
+          "away_points": 6.712499999999999,
+          "independent_home_margin": 41.35,
+          "independent_total": 54.6,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.085,
+            "total": 0.09
+          },
+          "alternative_margin_disagreement": 5,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 443,
+        "prediction_id": "01m4kje1jbqhmb9mj40mfwb0g7",
+        "kickoff": "2026-10-10T14:30:00-05:00",
+        "published_margin": 0.6,
+        "published_total": 51.3,
+        "actual_margin": 8,
+        "actual_total": 60,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 3.068,
+          "home_line": -3.068,
+          "total": 50.92,
+          "home_points": 26.994,
+          "away_points": 23.926000000000002,
+          "independent_home_margin": 3.075,
+          "independent_total": 51.3,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.007,
+            "total": -0.38
+          },
+          "alternative_margin_disagreement": 9.9,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 444,
+        "prediction_id": "01m4kje39ed0chrr05gntc4399",
+        "kickoff": "2026-10-10T14:30:00-05:00",
+        "published_margin": -7.2,
+        "published_total": 49.5,
+        "actual_margin": -2,
+        "actual_total": 48,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -4.51,
+          "home_line": 4.51,
+          "total": 49.7,
+          "home_points": 22.595000000000002,
+          "away_points": 27.105,
+          "independent_home_margin": -4.4,
+          "independent_total": 49.5,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.11,
+            "total": 0.2
+          },
+          "alternative_margin_disagreement": 11.2,
+          "winner_disagreement": true,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 426,
+        "prediction_id": "01m4kjd8tx2yam092wzbff2bfz",
+        "kickoff": "2026-10-10T14:45:00-05:00",
+        "published_margin": 4.6,
+        "published_total": 57,
+        "actual_margin": -14,
+        "actual_total": 54,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 4.4,
+          "home_line": -4.4,
+          "total": 56.85,
+          "home_points": 30.625,
+          "away_points": 26.225,
+          "independent_home_margin": 4.5,
+          "independent_total": 57,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.1,
+            "total": -0.15
+          },
+          "alternative_margin_disagreement": 0.39999999999999947,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 404,
+        "prediction_id": "01m4kjcddymfa2545rwy1zax8a",
+        "kickoff": "2026-10-10T15:15:00-05:00",
+        "published_margin": -18.3,
+        "published_total": 54,
+        "actual_margin": -7,
+        "actual_total": 41,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -15.165,
+          "home_line": 15.165,
+          "total": 53.75,
+          "home_points": 19.2925,
+          "away_points": 34.457499999999996,
+          "independent_home_margin": -15.35,
+          "independent_total": 54,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.185,
+            "total": -0.25
+          },
+          "alternative_margin_disagreement": 11.8,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 422,
+        "prediction_id": "01m4kjcytaq4sc0jvmjskd7j5n",
+        "kickoff": "2026-10-10T15:15:00-05:00",
+        "published_margin": 34.9,
+        "published_total": 56.7,
+        "actual_margin": 29,
+        "actual_total": 61,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 34.335,
+          "home_line": -34.335,
+          "total": 56.68,
+          "home_points": 45.5075,
+          "away_points": 11.1725,
+          "independent_home_margin": 34.65,
+          "independent_total": 56.7,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.315,
+            "total": -0.02
+          },
+          "alternative_margin_disagreement": 1,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 445,
+        "prediction_id": "01m4kwwexcztjez5jzs8wnwanc",
+        "kickoff": "2026-10-10T17:00:00-05:00",
+        "published_margin": 13,
+        "published_total": 55.1,
+        "actual_margin": 52,
+        "actual_total": 80,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 11.598,
+          "home_line": -11.598,
+          "total": 54.84,
+          "home_points": 33.219,
+          "away_points": 21.621000000000002,
+          "independent_home_margin": 11.275,
+          "independent_total": 55.1,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.323,
+            "total": -0.26
+          },
+          "alternative_margin_disagreement": 6.9,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 406,
+        "prediction_id": "01m4m0abgqksd0c8t44dha3vsv",
+        "kickoff": "2026-10-10T18:00:00-05:00",
+        "published_margin": -8.1,
+        "published_total": 59.1,
+        "actual_margin": 1,
+        "actual_total": 69,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -6.598,
+          "home_line": 6.598,
+          "total": 58.24,
+          "home_points": 25.821,
+          "away_points": 32.419000000000004,
+          "independent_home_margin": -6.275,
+          "independent_total": 59.1,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.323,
+            "total": -0.86
+          },
+          "alternative_margin_disagreement": 7.3,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 429,
+        "prediction_id": "01m4m0ankmw4c6vd4ndte4qepy",
+        "kickoff": "2026-10-10T18:00:00-05:00",
+        "published_margin": 20.9,
+        "published_total": 56.4,
+        "actual_margin": 25,
+        "actual_total": 51,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 20.968,
+          "home_line": -20.968,
+          "total": 56.31,
+          "home_points": 38.639,
+          "away_points": 17.671,
+          "independent_home_margin": 21.575,
+          "independent_total": 56.4,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.607,
+            "total": -0.09
+          },
+          "alternative_margin_disagreement": 2.700000000000003,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 430,
+        "prediction_id": "01m4m0aqas5wrnnpxteznp99ad",
+        "kickoff": "2026-10-10T18:00:00-05:00",
+        "published_margin": -13.1,
+        "published_total": 52.1,
+        "actual_margin": -17,
+        "actual_total": 43,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -10.023,
+          "home_line": 10.023,
+          "total": 51.74,
+          "home_points": 20.8585,
+          "away_points": 30.881500000000003,
+          "independent_home_margin": -10.025,
+          "independent_total": 52.1,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.002,
+            "total": -0.36
+          },
+          "alternative_margin_disagreement": 12.299999999999999,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 437,
+        "prediction_id": "01m4m0as21qppwpr5gr4gxhb2r",
+        "kickoff": "2026-10-10T18:00:00-05:00",
+        "published_margin": 1.3,
+        "published_total": 53.7,
+        "actual_margin": -6,
+        "actual_total": 48,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 3.645,
+          "home_line": -3.645,
+          "total": 54.18,
+          "home_points": 28.9125,
+          "away_points": 25.2675,
+          "independent_home_margin": 3.55,
+          "independent_total": 53.7,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.095,
+            "total": 0.48
+          },
+          "alternative_margin_disagreement": 9,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 446,
+        "prediction_id": "01m4m0ay4qx3ngdngcg828jve5",
+        "kickoff": "2026-10-10T18:00:00-05:00",
+        "published_margin": 0.1,
+        "published_total": 51,
+        "actual_margin": 6,
+        "actual_total": 20,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -1.42,
+          "home_line": 1.42,
+          "total": 50.65,
+          "home_points": 24.615,
+          "away_points": 26.035,
+          "independent_home_margin": -1.3,
+          "independent_total": 51,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.12,
+            "total": -0.35
+          },
+          "alternative_margin_disagreement": 5.6,
+          "winner_disagreement": true,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 403,
+        "prediction_id": "01m4m0a9qtx5ya9egeghkwsw83",
+        "kickoff": "2026-10-10T18:30:00-05:00",
+        "published_margin": -0.2,
+        "published_total": 66,
+        "actual_margin": -3,
+        "actual_total": 37,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 1.488,
+          "home_line": -1.488,
+          "total": 64.55,
+          "home_points": 33.019,
+          "away_points": 31.531,
+          "independent_home_margin": 1.375,
+          "independent_total": 66,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.113,
+            "total": -1.45
+          },
+          "alternative_margin_disagreement": 6.3,
+          "winner_disagreement": true,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 416,
+        "prediction_id": "01m4m0agbmxemnzb04gfadg3q6",
+        "kickoff": "2026-10-10T18:30:00-05:00",
+        "published_margin": 6.8,
+        "published_total": 55.5,
+        "actual_margin": 3,
+        "actual_total": 53,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 9.81,
+          "home_line": -9.81,
+          "total": 54.9,
+          "home_points": 32.355,
+          "away_points": 22.544999999999998,
+          "independent_home_margin": 9.4,
+          "independent_total": 55.5,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.41,
+            "total": -0.6
+          },
+          "alternative_margin_disagreement": 10.399999999999999,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 424,
+        "prediction_id": "01m4m0aj287cdhg3kvjakahm7y",
+        "kickoff": "2026-10-10T18:30:00-05:00",
+        "published_margin": -0.1,
+        "published_total": 56.8,
+        "actual_margin": -8,
+        "actual_total": 54,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 1.2,
+          "home_line": -1.2,
+          "total": 56.57,
+          "home_points": 28.885,
+          "away_points": 27.685,
+          "independent_home_margin": 1.5,
+          "independent_total": 56.8,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.3,
+            "total": -0.23
+          },
+          "alternative_margin_disagreement": 6.3999999999999995,
+          "winner_disagreement": true,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 439,
+        "prediction_id": "01m4m0awdx5m92bsmna7h1mndh",
+        "kickoff": "2026-10-10T18:30:00-05:00",
+        "published_margin": -1.5,
+        "published_total": 55.4,
+        "actual_margin": 1,
+        "actual_total": 63,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 1.525,
+          "home_line": -1.525,
+          "total": 54.71,
+          "home_points": 28.1175,
+          "away_points": 26.5925,
+          "independent_home_margin": 1.525,
+          "independent_total": 55.4,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0,
+            "total": -0.69
+          },
+          "alternative_margin_disagreement": 12.1,
+          "winner_disagreement": true,
+          "fallbacks": [
+            "missing_frozen_market_margin"
+          ],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 447,
+        "prediction_id": "01m4m0azthtwrkvjj51rzt5n5k",
+        "kickoff": "2026-10-10T18:30:00-05:00",
+        "published_margin": -9.9,
+        "published_total": 50.3,
+        "actual_margin": -21,
+        "actual_total": 35,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -8.26,
+          "home_line": 8.26,
+          "total": 50.12,
+          "home_points": 20.93,
+          "away_points": 29.189999999999998,
+          "independent_home_margin": -8.4,
+          "independent_total": 50.3,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.14,
+            "total": -0.18
+          },
+          "alternative_margin_disagreement": 6,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 413,
+        "prediction_id": "01m4m0aesnb90jyqywt6njh31m",
+        "kickoff": "2026-10-10T19:00:00-05:00",
+        "published_margin": 16.5,
+        "published_total": 57.1,
+        "actual_margin": 17,
+        "actual_total": 65,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 17.772,
+          "home_line": -17.772,
+          "total": 56.34,
+          "home_points": 37.056,
+          "away_points": 19.284000000000002,
+          "independent_home_margin": 18.025,
+          "independent_total": 57.1,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.253,
+            "total": -0.76
+          },
+          "alternative_margin_disagreement": 6.100000000000001,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 425,
+        "prediction_id": "01m4m3qff59a2zax2ax6q022et",
+        "kickoff": "2026-10-10T19:00:00-05:00",
+        "published_margin": -1.8,
+        "published_total": 56.3,
+        "actual_margin": 28,
+        "actual_total": 54,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -1.6,
+          "home_line": 1.6,
+          "total": 55.52,
+          "home_points": 26.96,
+          "away_points": 28.560000000000002,
+          "independent_home_margin": -1.5,
+          "independent_total": 56.3,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.1,
+            "total": -0.78
+          },
+          "alternative_margin_disagreement": 1.2000000000000002,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 438,
+        "prediction_id": "01m4m3qh95xh66p7c3r81g0f7z",
+        "kickoff": "2026-10-10T19:10:00-05:00",
+        "published_margin": -10.3,
+        "published_total": 55.7,
+        "actual_margin": -3,
+        "actual_total": 51,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -10.983,
+          "home_line": 10.983,
+          "total": 55.28,
+          "home_points": 22.1485,
+          "away_points": 33.1315,
+          "independent_home_margin": -11.425,
+          "independent_total": 55.7,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.442,
+            "total": -0.42
+          },
+          "alternative_margin_disagreement": 4.5,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 409,
+        "prediction_id": "01m4mafhnxvqvbegzg2fqmaj9q",
+        "kickoff": "2026-10-10T21:30:00-05:00",
+        "published_margin": 13,
+        "published_total": 51.8,
+        "actual_margin": 18,
+        "actual_total": 42,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 14,
+          "home_line": -14,
+          "total": 51.77,
+          "home_points": 32.885000000000005,
+          "away_points": 18.885,
+          "independent_home_margin": 14,
+          "independent_total": 51.8,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0,
+            "total": -0.03
+          },
+          "alternative_margin_disagreement": 4,
+          "winner_disagreement": false,
+          "fallbacks": [
+            "missing_frozen_market_margin"
+          ],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 448,
+        "prediction_id": "01m4mafkj64a60rf6bkbtnhcse",
+        "kickoff": "2026-10-10T21:30:00-05:00",
+        "published_margin": -9.3,
+        "published_total": 52.3,
+        "actual_margin": -7,
+        "actual_total": 69,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -7.06,
+          "home_line": 7.06,
+          "total": 51.92,
+          "home_points": 22.43,
+          "away_points": 29.490000000000002,
+          "independent_home_margin": -6.9,
+          "independent_total": 52.3,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.16,
+            "total": -0.38
+          },
+          "alternative_margin_disagreement": 9.600000000000001,
+          "winner_disagreement": true,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 449,
+        "prediction_id": "01m4vqcpmgtn3e15w945mfytbr",
+        "kickoff": "2026-10-13T18:00:00-05:00",
+        "published_margin": -2.4,
+        "published_total": 49.3,
+        "actual_margin": 3,
+        "actual_total": 63,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -1.473,
+          "home_line": 1.473,
+          "total": 49.32,
+          "home_points": 23.9235,
+          "away_points": 25.3965,
+          "independent_home_margin": -1.525,
+          "independent_total": 49.3,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.052,
+            "total": 0.02
+          },
+          "alternative_margin_disagreement": 3.5,
+          "winner_disagreement": true,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 450,
+        "prediction_id": "01m4vtvcyn2vty5z8c9fhsmcm5",
+        "kickoff": "2026-10-13T19:00:00-05:00",
+        "published_margin": 2.6,
+        "published_total": 46,
+        "actual_margin": 3,
+        "actual_total": 51,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 3.63,
+          "home_line": -3.63,
+          "total": 45.85,
+          "home_points": 24.740000000000002,
+          "away_points": 21.11,
+          "independent_home_margin": 3.7,
+          "independent_total": 46,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.07,
+            "total": -0.15
+          },
+          "alternative_margin_disagreement": 4.4,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 451,
+        "prediction_id": "01m4w5500tztrdv8zxg3yb1qre",
+        "kickoff": "2026-10-14T18:30:00-05:00",
+        "published_margin": -6,
+        "published_total": 50.7,
+        "actual_margin": 3,
+        "actual_total": 45,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -4.305,
+          "home_line": 4.305,
+          "total": 50.88,
+          "home_points": 23.2875,
+          "away_points": 27.5925,
+          "independent_home_margin": -4.45,
+          "independent_total": 50.7,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.145,
+            "total": 0.18
+          },
+          "alternative_margin_disagreement": 6.2,
+          "winner_disagreement": true,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      }
+    ]
+  },
+  "later_check": {
+    "version": "cfb-coordination-study-v3-winner-first",
+    "policy_hash": "696aa686a6f4aca6c078069fdc7de40e08f88abff86c7500791aee7a209e5f23",
+    "games": 49,
+    "complete_alternative_games": 49,
+    "mean_absolute_errors": {
+      "published_margin": 11.376734693877552,
+      "coordinated_margin": 11.189755102040818,
+      "published_total": 13.664693877551018,
+      "coordinated_total": 13.664693877551018
+    },
+    "mean_predicted_minus_actual_bias": {
+      "published_margin": -1.251020408163265,
+      "coordinated_margin": 0.13314285714285715,
+      "published_total": 3.267959183673469,
+      "coordinated_total": 3.267959183673469
+    },
+    "winner_records": {
+      "published": {
+        "win": 34,
+        "loss": 15,
+        "undecided": 0
+      },
+      "coordinated": {
+        "win": 34,
+        "loss": 15,
+        "undecided": 0
+      }
+    },
+    "gates": {
+      "validation_sample": true,
+      "winner_accuracy_not_worse": true,
+      "winner_gain_or_secondary_improvement_without_regression": true
+    },
+    "secondary_score_diagnostics": {
+      "margin_not_worse": true,
+      "total_not_worse": true,
+      "some_error_improvement": true,
+      "margin_bias_not_worse": true,
+      "total_bias_not_worse": true
+    },
+    "temporal_validation_passed": true,
+    "automatic_release_activation": false,
+    "prospectively_validated": false,
+    "limited_forecast_release_eligible": true,
+    "reason": "Retrospective chronological evaluation; prospective confirmation remains separate.",
+    "rows": [
+      {
+        "game_id": 460,
+        "prediction_id": "01m5531zvzr87pj91v2gbtmf2k",
+        "kickoff": "2026-10-17T11:00:00-05:00",
+        "published_margin": 11.92,
+        "published_total": 62.25,
+        "actual_margin": 31,
+        "actual_total": 31,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 12.303,
+          "home_line": -12.303,
+          "total": 62.25,
+          "home_points": 37.2765,
+          "away_points": 24.9735,
+          "independent_home_margin": 11.725,
+          "independent_total": 63,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.578,
+            "total": -0.75
+          },
+          "alternative_margin_disagreement": 1.6999999999999993,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 464,
+        "prediction_id": "01m5532mfrqp2jzp987x8hdpya",
+        "kickoff": "2026-10-17T11:00:00-05:00",
+        "published_margin": 14.79,
+        "published_total": 58.06,
+        "actual_margin": -3,
+        "actual_total": 51,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 14.273,
+          "home_line": -14.273,
+          "total": 58.06,
+          "home_points": 36.1665,
+          "away_points": 21.893500000000003,
+          "independent_home_margin": 14.525,
+          "independent_total": 58.9,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.252,
+            "total": -0.84
+          },
+          "alternative_margin_disagreement": 2.299999999999999,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 468,
+        "prediction_id": "01m553329z15s7jrpfz33nn965",
+        "kickoff": "2026-10-17T11:00:00-05:00",
+        "published_margin": -2.01,
+        "published_total": 61.79,
+        "actual_margin": 3,
+        "actual_total": 87,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -1.628,
+          "home_line": 1.628,
+          "total": 61.79,
+          "home_points": 30.081,
+          "away_points": 31.709,
+          "independent_home_margin": -1.975,
+          "independent_total": 61.6,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.347,
+            "total": 0.19
+          },
+          "alternative_margin_disagreement": 1.7,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 469,
+        "prediction_id": "01m5534yfg0sbm1g16tjasdtgt",
+        "kickoff": "2026-10-17T11:00:00-05:00",
+        "published_margin": 3.68,
+        "published_total": 56.22,
+        "actual_margin": 11,
+        "actual_total": 59,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 4.85,
+          "home_line": -4.85,
+          "total": 56.22,
+          "home_points": 30.535,
+          "away_points": 25.685,
+          "independent_home_margin": 5,
+          "independent_total": 56.3,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.15,
+            "total": -0.08
+          },
+          "alternative_margin_disagreement": 5.2,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 478,
+        "prediction_id": "01m5535yfkb433vgpnpbrbakrb",
+        "kickoff": "2026-10-17T11:00:00-05:00",
+        "published_margin": -13.87,
+        "published_total": 48.89,
+        "actual_margin": 6,
+        "actual_total": 48,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -12.7,
+          "home_line": 12.7,
+          "total": 48.89,
+          "home_points": 18.095,
+          "away_points": 30.795,
+          "independent_home_margin": -13.5,
+          "independent_total": 49.6,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.8,
+            "total": -0.71
+          },
+          "alternative_margin_disagreement": 5.200000000000001,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 479,
+        "prediction_id": "01m55361ycz95bq1g8cpa6fbwz",
+        "kickoff": "2026-10-17T11:00:00-05:00",
+        "published_margin": 4.23,
+        "published_total": 55.28,
+        "actual_margin": 10,
+        "actual_total": 36,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 4.973,
+          "home_line": -4.973,
+          "total": 55.28,
+          "home_points": 30.1265,
+          "away_points": 25.1535,
+          "independent_home_margin": 4.525,
+          "independent_total": 55.7,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.448,
+            "total": -0.42
+          },
+          "alternative_margin_disagreement": 3.3,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 481,
+        "prediction_id": "01m5536a7pe4d3tffe4tse201j",
+        "kickoff": "2026-10-17T11:00:00-05:00",
+        "published_margin": -0.75,
+        "published_total": 56.62,
+        "actual_margin": -4,
+        "actual_total": 34,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 1.23,
+          "home_line": -1.23,
+          "total": 56.62,
+          "home_points": 28.924999999999997,
+          "away_points": 27.695,
+          "independent_home_margin": 1.7,
+          "independent_total": 57.3,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.47,
+            "total": -0.68
+          },
+          "alternative_margin_disagreement": 8.8,
+          "winner_disagreement": true,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 484,
+        "prediction_id": "01m5536m3rt1hftjeq2e4tq2hw",
+        "kickoff": "2026-10-17T11:00:00-05:00",
+        "published_margin": -11.59,
+        "published_total": 50.31,
+        "actual_margin": -3,
+        "actual_total": 45,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -9.385,
+          "home_line": 9.385,
+          "total": 50.31,
+          "home_points": 20.462500000000002,
+          "away_points": 29.8475,
+          "independent_home_margin": -9.65,
+          "independent_total": 50.4,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.265,
+            "total": -0.09
+          },
+          "alternative_margin_disagreement": 9.8,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 492,
+        "prediction_id": "01m553793qdmprjzj6sppvsnev",
+        "kickoff": "2026-10-17T11:00:00-05:00",
+        "published_margin": 7.13,
+        "published_total": 49.65,
+        "actual_margin": -1,
+        "actual_total": 63,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 8.368,
+          "home_line": -8.368,
+          "total": 49.65,
+          "home_points": 29.009,
+          "away_points": 20.641,
+          "independent_home_margin": 8.575,
+          "independent_total": 50,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.207,
+            "total": -0.35
+          },
+          "alternative_margin_disagreement": 5.499999999999999,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 499,
+        "prediction_id": "01m55385n7jpzhfamdsaxqkg9k",
+        "kickoff": "2026-10-17T11:00:00-05:00",
+        "published_margin": 10.57,
+        "published_total": 59.48,
+        "actual_margin": 27,
+        "actual_total": 71,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 14.238,
+          "home_line": -14.238,
+          "total": 59.48,
+          "home_points": 36.858999999999995,
+          "away_points": 22.621,
+          "independent_home_margin": 14.875,
+          "independent_total": 59.7,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.637,
+            "total": -0.22
+          },
+          "alternative_margin_disagreement": 16.3,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 502,
+        "prediction_id": "01m5538gc1h25hc7xtbaq623dj",
+        "kickoff": "2026-10-17T11:00:00-05:00",
+        "published_margin": 4.79,
+        "published_total": 57.49,
+        "actual_margin": 32,
+        "actual_total": 80,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 6.703,
+          "home_line": -6.703,
+          "total": 57.49,
+          "home_points": 32.0965,
+          "away_points": 25.3935,
+          "independent_home_margin": 7.225,
+          "independent_total": 57.6,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.522,
+            "total": -0.11
+          },
+          "alternative_margin_disagreement": 8.5,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 482,
+        "prediction_id": "01m5536dh3sbx7m3tsge5nmfy1",
+        "kickoff": "2026-10-17T11:30:00-05:00",
+        "published_margin": 2.85,
+        "published_total": 58.29,
+        "actual_margin": -7,
+        "actual_total": 67,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 3.863,
+          "home_line": -3.863,
+          "total": 58.29,
+          "home_points": 31.0765,
+          "away_points": 27.2135,
+          "independent_home_margin": 3.625,
+          "independent_total": 58.6,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.238,
+            "total": -0.31
+          },
+          "alternative_margin_disagreement": 4.5,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 487,
+        "prediction_id": "01m5536yqq4qk8q8q3ayhrcwpg",
+        "kickoff": "2026-10-17T12:00:00-05:00",
+        "published_margin": 20.72,
+        "published_total": 51.54,
+        "actual_margin": -7,
+        "actual_total": 69,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 21.53,
+          "home_line": -21.53,
+          "total": 51.54,
+          "home_points": 36.535,
+          "away_points": 15.004999999999999,
+          "independent_home_margin": 21.7,
+          "independent_total": 52.1,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.17,
+            "total": -0.56
+          },
+          "alternative_margin_disagreement": 3.599999999999998,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 493,
+        "prediction_id": "01m5537ex52pj4300bsck9nq5g",
+        "kickoff": "2026-10-17T12:00:00-05:00",
+        "published_margin": 1.1,
+        "published_total": 48.62,
+        "actual_margin": 7,
+        "actual_total": 43,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 4.075,
+          "home_line": -4.075,
+          "total": 48.62,
+          "home_points": 26.3475,
+          "away_points": 22.272499999999997,
+          "independent_home_margin": 4.075,
+          "independent_total": 49.3,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0,
+            "total": -0.68
+          },
+          "alternative_margin_disagreement": 11.9,
+          "winner_disagreement": false,
+          "fallbacks": [
+            "missing_frozen_market_margin"
+          ],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 494,
+        "prediction_id": "01m5537qrrwwvcx2tv0mreejpt",
+        "kickoff": "2026-10-17T12:30:00-05:00",
+        "published_margin": -10.33,
+        "published_total": 45.29,
+        "actual_margin": -7,
+        "actual_total": 35,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -8.35,
+          "home_line": 8.35,
+          "total": 45.29,
+          "home_points": 18.47,
+          "away_points": 26.82,
+          "independent_home_margin": -8.5,
+          "independent_total": 45.6,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.15,
+            "total": -0.31
+          },
+          "alternative_margin_disagreement": 8.799999999999999,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 459,
+        "prediction_id": "01m5531rvbt5trvb97rx00av08",
+        "kickoff": "2026-10-17T14:30:00-05:00",
+        "published_margin": 19.45,
+        "published_total": 55.54,
+        "actual_margin": -3,
+        "actual_total": 51,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 19.608,
+          "home_line": -19.608,
+          "total": 55.54,
+          "home_points": 37.574,
+          "away_points": 17.966,
+          "independent_home_margin": 19.675,
+          "independent_total": 56.1,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.067,
+            "total": -0.56
+          },
+          "alternative_margin_disagreement": 0.6999999999999993,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 461,
+        "prediction_id": "01m55324frsca6gnes1m3jfr6r",
+        "kickoff": "2026-10-17T14:30:00-05:00",
+        "published_margin": 2.21,
+        "published_total": 59.85,
+        "actual_margin": 28,
+        "actual_total": 34,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 3.335,
+          "home_line": -3.335,
+          "total": 59.85,
+          "home_points": 31.5925,
+          "away_points": 28.2575,
+          "independent_home_margin": 3.15,
+          "independent_total": 60,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.185,
+            "total": -0.15
+          },
+          "alternative_margin_disagreement": 5,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 463,
+        "prediction_id": "01m5532bg4acwwqy3013sj05sf",
+        "kickoff": "2026-10-17T14:30:00-05:00",
+        "published_margin": -7.23,
+        "published_total": 58.15,
+        "actual_margin": 16,
+        "actual_total": 36,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -5.7,
+          "home_line": 5.7,
+          "total": 58.15,
+          "home_points": 26.224999999999998,
+          "away_points": 31.925,
+          "independent_home_margin": -5.5,
+          "independent_total": 59,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.2,
+            "total": -0.85
+          },
+          "alternative_margin_disagreement": 6.8,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 467,
+        "prediction_id": "01m5532ywsr8cjkgvcr3tnstx7",
+        "kickoff": "2026-10-17T14:30:00-05:00",
+        "published_margin": 19.91,
+        "published_total": 55.35,
+        "actual_margin": 28,
+        "actual_total": 78,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 20.743,
+          "home_line": -20.743,
+          "total": 55.35,
+          "home_points": 38.0465,
+          "away_points": 17.3035,
+          "independent_home_margin": 21.325,
+          "independent_total": 56,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.582,
+            "total": -0.65
+          },
+          "alternative_margin_disagreement": 3.700000000000003,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 475,
+        "prediction_id": "01m5535kak94vcbd5d279qkyjh",
+        "kickoff": "2026-10-17T14:30:00-05:00",
+        "published_margin": 7.51,
+        "published_total": 56.32,
+        "actual_margin": 10,
+        "actual_total": 58,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 6.79,
+          "home_line": -6.79,
+          "total": 56.32,
+          "home_points": 31.555,
+          "away_points": 24.765,
+          "independent_home_margin": 6.6,
+          "independent_total": 56.3,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.19,
+            "total": 0.02
+          },
+          "alternative_margin_disagreement": 3.2,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 477,
+        "prediction_id": "01m5535v1320z5z4396rgr7htg",
+        "kickoff": "2026-10-17T14:30:00-05:00",
+        "published_margin": 2.82,
+        "published_total": 49.2,
+        "actual_margin": -4,
+        "actual_total": 44,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 5.385,
+          "home_line": -5.385,
+          "total": 49.2,
+          "home_points": 27.2925,
+          "away_points": 21.907500000000002,
+          "independent_home_margin": 5.65,
+          "independent_total": 49.5,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.265,
+            "total": -0.3
+          },
+          "alternative_margin_disagreement": 11.399999999999999,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 483,
+        "prediction_id": "01m5536gtx6ws9j1dwgs2bmrnp",
+        "kickoff": "2026-10-17T14:30:00-05:00",
+        "published_margin": 1.28,
+        "published_total": 46.74,
+        "actual_margin": 3,
+        "actual_total": 39,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 1.978,
+          "home_line": -1.978,
+          "total": 46.74,
+          "home_points": 24.359,
+          "away_points": 22.381,
+          "independent_home_margin": 1.475,
+          "independent_total": 47.1,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.503,
+            "total": -0.36
+          },
+          "alternative_margin_disagreement": 3.0999999999999996,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 495,
+        "prediction_id": "01m5537v7g5kdntv59wg0a4p8f",
+        "kickoff": "2026-10-17T14:30:00-05:00",
+        "published_margin": -8.98,
+        "published_total": 55.02,
+        "actual_margin": -20,
+        "actual_total": 48,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -9.003,
+          "home_line": 9.003,
+          "total": 55.02,
+          "home_points": 23.0085,
+          "away_points": 32.0115,
+          "independent_home_margin": -9.225,
+          "independent_total": 55.3,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.222,
+            "total": -0.28
+          },
+          "alternative_margin_disagreement": 0.10000000000000142,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 497,
+        "prediction_id": "01m5537yntyca3p8p1kr7zahkm",
+        "kickoff": "2026-10-17T14:30:00-05:00",
+        "published_margin": 13.15,
+        "published_total": 51.81,
+        "actual_margin": 20,
+        "actual_total": 48,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 13.645,
+          "home_line": -13.645,
+          "total": 51.81,
+          "home_points": 32.7275,
+          "away_points": 19.082500000000003,
+          "independent_home_margin": 14.05,
+          "independent_total": 52.4,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.405,
+            "total": -0.59
+          },
+          "alternative_margin_disagreement": 2.1999999999999993,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 504,
+        "prediction_id": "01m5538mqvmfbhxepynjpetpyp",
+        "kickoff": "2026-10-17T14:30:00-05:00",
+        "published_margin": 4.76,
+        "published_total": 41.77,
+        "actual_margin": 18,
+        "actual_total": 64,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 6.358,
+          "home_line": -6.358,
+          "total": 41.77,
+          "home_points": 24.064,
+          "away_points": 17.706000000000003,
+          "independent_home_margin": 6.175,
+          "independent_total": 41.8,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.183,
+            "total": -0.03
+          },
+          "alternative_margin_disagreement": 7.1,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 505,
+        "prediction_id": "01m5538pmnwwd4tgnzgywndek7",
+        "kickoff": "2026-10-17T14:30:00-05:00",
+        "published_margin": -0.17,
+        "published_total": 48.58,
+        "actual_margin": 10,
+        "actual_total": 72,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 0.483,
+          "home_line": -0.483,
+          "total": 48.58,
+          "home_points": 24.531499999999998,
+          "away_points": 24.0485,
+          "independent_home_margin": 0.425,
+          "independent_total": 48.7,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.058,
+            "total": -0.12
+          },
+          "alternative_margin_disagreement": 2.9,
+          "winner_disagreement": true,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 489,
+        "prediction_id": "01m553725ex017eptabtmr2bbm",
+        "kickoff": "2026-10-17T15:30:00-05:00",
+        "published_margin": -7.11,
+        "published_total": 47.67,
+        "actual_margin": -21,
+        "actual_total": 55,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -5.513,
+          "home_line": 5.513,
+          "total": 47.67,
+          "home_points": 21.078500000000002,
+          "away_points": 26.5915,
+          "independent_home_margin": -5.625,
+          "independent_total": 47.8,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.112,
+            "total": -0.13
+          },
+          "alternative_margin_disagreement": 7.1000000000000005,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 500,
+        "prediction_id": "01m5538d0m33z2rxz4ss4yk3e0",
+        "kickoff": "2026-10-17T16:00:00-05:00",
+        "published_margin": 3.2,
+        "published_total": 51.92,
+        "actual_margin": 27,
+        "actual_total": 39,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 4,
+          "home_line": -4,
+          "total": 51.92,
+          "home_points": 27.96,
+          "away_points": 23.96,
+          "independent_home_margin": 4,
+          "independent_total": 52.3,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0,
+            "total": -0.38
+          },
+          "alternative_margin_disagreement": 3.2,
+          "winner_disagreement": false,
+          "fallbacks": [
+            "missing_frozen_market_margin"
+          ],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 506,
+        "prediction_id": "01m5538z7gw2w8x7hhfxyqdz74",
+        "kickoff": "2026-10-17T17:00:00-05:00",
+        "published_margin": 18.95,
+        "published_total": 54.75,
+        "actual_margin": 18,
+        "actual_total": 78,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 16.993,
+          "home_line": -16.993,
+          "total": 54.75,
+          "home_points": 35.8715,
+          "away_points": 18.878500000000003,
+          "independent_home_margin": 16.825,
+          "independent_total": 55,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.168,
+            "total": -0.25
+          },
+          "alternative_margin_disagreement": 8.7,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 465,
+        "prediction_id": "01m5532r0870jhcw7b080fbgs8",
+        "kickoff": "2026-10-17T18:00:00-05:00",
+        "published_margin": 2.22,
+        "published_total": 49.5,
+        "actual_margin": -10,
+        "actual_total": 52,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 4.875,
+          "home_line": -4.875,
+          "total": 49.5,
+          "home_points": 27.1875,
+          "away_points": 22.3125,
+          "independent_home_margin": 4.75,
+          "independent_total": 49.5,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.125,
+            "total": 0
+          },
+          "alternative_margin_disagreement": 11.799999999999999,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 471,
+        "prediction_id": "01m55354vkdjd20astkxqftbmm",
+        "kickoff": "2026-10-17T18:00:00-05:00",
+        "published_margin": 6.94,
+        "published_total": 49.95,
+        "actual_margin": -11,
+        "actual_total": 23,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 6.828,
+          "home_line": -6.828,
+          "total": 49.95,
+          "home_points": 28.389000000000003,
+          "away_points": 21.561,
+          "independent_home_margin": 6.975,
+          "independent_total": 50,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.147,
+            "total": -0.05
+          },
+          "alternative_margin_disagreement": 0.5,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 474,
+        "prediction_id": "01m5535a1cn2w1cgqkbecpqkqz",
+        "kickoff": "2026-10-17T18:00:00-05:00",
+        "published_margin": 21.98,
+        "published_total": 58.57,
+        "actual_margin": 8,
+        "actual_total": 78,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 21.71,
+          "home_line": -21.71,
+          "total": 58.57,
+          "home_points": 40.14,
+          "away_points": 18.43,
+          "independent_home_margin": 21.9,
+          "independent_total": 58.8,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.19,
+            "total": -0.23
+          },
+          "alternative_margin_disagreement": 1.1999999999999993,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 490,
+        "prediction_id": "01m55375mws4kx46djsgfxvp6s",
+        "kickoff": "2026-10-17T18:00:00-05:00",
+        "published_margin": 20.77,
+        "published_total": 46.22,
+        "actual_margin": 27,
+        "actual_total": 31,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 23.335,
+          "home_line": -23.335,
+          "total": 46.22,
+          "home_points": 34.7775,
+          "away_points": 11.442499999999999,
+          "independent_home_margin": 23.65,
+          "independent_total": 46.3,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.315,
+            "total": -0.08
+          },
+          "alternative_margin_disagreement": 11.400000000000002,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 498,
+        "prediction_id": "01m553825aha8mcegkmd9121g1",
+        "kickoff": "2026-10-17T18:00:00-05:00",
+        "published_margin": -2.3,
+        "published_total": 57.63,
+        "actual_margin": -10,
+        "actual_total": 36,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -0.25,
+          "home_line": 0.25,
+          "total": 57.63,
+          "home_points": 28.69,
+          "away_points": 28.94,
+          "independent_home_margin": -0.25,
+          "independent_total": 57.2,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0,
+            "total": 0.43
+          },
+          "alternative_margin_disagreement": 8.2,
+          "winner_disagreement": true,
+          "fallbacks": [
+            "missing_frozen_market_margin"
+          ],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 507,
+        "prediction_id": "01m55392neynjec3v3ktt6e1ws",
+        "kickoff": "2026-10-17T18:00:00-05:00",
+        "published_margin": 11.3,
+        "published_total": 47.09,
+        "actual_margin": 14,
+        "actual_total": 48,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 14.765,
+          "home_line": -14.765,
+          "total": 47.09,
+          "home_points": 30.927500000000002,
+          "away_points": 16.1625,
+          "independent_home_margin": 14.85,
+          "independent_total": 47.6,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.085,
+            "total": -0.51
+          },
+          "alternative_margin_disagreement": 15.399999999999999,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 462,
+        "prediction_id": "01m55327zbtfpwnk900phs81xf",
+        "kickoff": "2026-10-17T18:30:00-05:00",
+        "published_margin": 4.79,
+        "published_total": 51.6,
+        "actual_margin": -8,
+        "actual_total": 34,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 6.613,
+          "home_line": -6.613,
+          "total": 51.6,
+          "home_points": 29.1065,
+          "away_points": 22.4935,
+          "independent_home_margin": 6.625,
+          "independent_total": 52.5,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.012,
+            "total": -0.9
+          },
+          "alternative_margin_disagreement": 8.1,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 466,
+        "prediction_id": "01m5532vfahseg3c8c9zkdvahn",
+        "kickoff": "2026-10-17T18:30:00-05:00",
+        "published_margin": -12.26,
+        "published_total": 54.7,
+        "actual_margin": 4,
+        "actual_total": 52,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -10.01,
+          "home_line": 10.01,
+          "total": 54.7,
+          "home_points": 22.345000000000002,
+          "away_points": 32.355000000000004,
+          "independent_home_margin": -9.9,
+          "independent_total": 55.5,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.11,
+            "total": -0.8
+          },
+          "alternative_margin_disagreement": 10,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 470,
+        "prediction_id": "01m55351k5ywrstv6gr94fe40w",
+        "kickoff": "2026-10-17T18:30:00-05:00",
+        "published_margin": 8.01,
+        "published_total": 60.25,
+        "actual_margin": 3,
+        "actual_total": 67,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 10.778,
+          "home_line": -10.778,
+          "total": 60.25,
+          "home_points": 35.514,
+          "away_points": 24.736,
+          "independent_home_margin": 11.475,
+          "independent_total": 60,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.697,
+            "total": 0.25
+          },
+          "alternative_margin_disagreement": 12.299999999999999,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 476,
+        "prediction_id": "01m5535qq6wewmd9v2c0z5n930",
+        "kickoff": "2026-10-17T18:30:00-05:00",
+        "published_margin": -10.09,
+        "published_total": 60.99,
+        "actual_margin": -8,
+        "actual_total": 60,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -8.898,
+          "home_line": 8.898,
+          "total": 60.99,
+          "home_points": 26.046,
+          "away_points": 34.944,
+          "independent_home_margin": -8.275,
+          "independent_total": 61.6,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.623,
+            "total": -0.61
+          },
+          "alternative_margin_disagreement": 5.3,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 486,
+        "prediction_id": "01m5536q455brgys2dtdxn9kyz",
+        "kickoff": "2026-10-17T18:30:00-05:00",
+        "published_margin": 2.59,
+        "published_total": 52.86,
+        "actual_margin": 10,
+        "actual_total": 24,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 4.03,
+          "home_line": -4.03,
+          "total": 52.86,
+          "home_points": 28.445,
+          "away_points": 24.415,
+          "independent_home_margin": 4.2,
+          "independent_total": 53.9,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.17,
+            "total": -1.04
+          },
+          "alternative_margin_disagreement": 6.4,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 488,
+        "prediction_id": "01m5539q1qm77khkw0szm1165f",
+        "kickoff": "2026-10-17T19:00:00-05:00",
+        "published_margin": 6.73,
+        "published_total": 54.5,
+        "actual_margin": 4,
+        "actual_total": 72,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 7.338,
+          "home_line": -7.338,
+          "total": 54.5,
+          "home_points": 30.919,
+          "away_points": 23.581,
+          "independent_home_margin": 7.375,
+          "independent_total": 54.5,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": -0.037,
+            "total": 0
+          },
+          "alternative_margin_disagreement": 2.7,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 501,
+        "prediction_id": "01m5539yqz8y3mzgt4nma1vfhv",
+        "kickoff": "2026-10-17T19:00:00-05:00",
+        "published_margin": -17.48,
+        "published_total": 60.36,
+        "actual_margin": -24,
+        "actual_total": 24,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -16.175,
+          "home_line": 16.175,
+          "total": 60.36,
+          "home_points": 22.0925,
+          "away_points": 38.2675,
+          "independent_home_margin": -16.25,
+          "independent_total": 60.9,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.075,
+            "total": -0.54
+          },
+          "alternative_margin_disagreement": 5.799999999999999,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 509,
+        "prediction_id": "01m553a6bxf6dpq4fdb9mm74d1",
+        "kickoff": "2026-10-17T20:00:00-05:00",
+        "published_margin": -10,
+        "published_total": 48.92,
+        "actual_margin": -13,
+        "actual_total": 35,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -7.625,
+          "home_line": 7.625,
+          "total": 48.92,
+          "home_points": 20.6475,
+          "away_points": 28.2725,
+          "independent_home_margin": -7.625,
+          "independent_total": 49.3,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0,
+            "total": -0.38
+          },
+          "alternative_margin_disagreement": 9.5,
+          "winner_disagreement": false,
+          "fallbacks": [
+            "missing_frozen_market_margin"
+          ],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 496,
+        "prediction_id": "01m5539vv10pgksrdx5nr22wak",
+        "kickoff": "2026-10-17T21:00:00-05:00",
+        "published_margin": -18.51,
+        "published_total": 49.47,
+        "actual_margin": -41,
+        "actual_total": 55,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -15.067,
+          "home_line": 15.067,
+          "total": 49.47,
+          "home_points": 17.2015,
+          "away_points": 32.2685,
+          "independent_home_margin": -15.075,
+          "independent_total": 49.8,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.008,
+            "total": -0.33
+          },
+          "alternative_margin_disagreement": 15.299999999999999,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 472,
+        "prediction_id": "01m5539aj2hy04d2739saqvv06",
+        "kickoff": "2026-10-17T21:15:00-05:00",
+        "published_margin": -18.1,
+        "published_total": 52.29,
+        "actual_margin": -3,
+        "actual_total": 51,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -18.123,
+          "home_line": 18.123,
+          "total": 52.29,
+          "home_points": 17.0835,
+          "away_points": 35.2065,
+          "independent_home_margin": -18.525,
+          "independent_total": 52.6,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.402,
+            "total": -0.31
+          },
+          "alternative_margin_disagreement": 0.10000000000000142,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 480,
+        "prediction_id": "01m5539dj9p0vezqh87bjpxhc7",
+        "kickoff": "2026-10-17T21:30:00-05:00",
+        "published_margin": -12.7,
+        "published_total": 56.2,
+        "actual_margin": -34,
+        "actual_total": 48,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -11.125,
+          "home_line": 11.125,
+          "total": 56.2,
+          "home_points": 22.5375,
+          "away_points": 33.6625,
+          "independent_home_margin": -11.25,
+          "independent_total": 56.5,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.125,
+            "total": -0.3
+          },
+          "alternative_margin_disagreement": 7,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 491,
+        "prediction_id": "01m5539rmq7hywa62rs8q279aj",
+        "kickoff": "2026-10-17T21:30:00-05:00",
+        "published_margin": -21.7,
+        "published_total": 49.81,
+        "actual_margin": -11,
+        "actual_total": 31,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -19.075,
+          "home_line": 19.075,
+          "total": 49.81,
+          "home_points": 15.367500000000001,
+          "away_points": 34.4425,
+          "independent_home_margin": -19.075,
+          "independent_total": 50.4,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0,
+            "total": -0.59
+          },
+          "alternative_margin_disagreement": 10.5,
+          "winner_disagreement": false,
+          "fallbacks": [
+            "missing_frozen_market_margin"
+          ],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 510,
+        "prediction_id": "01m553a9q2zqp0pjymd1gsjyrz",
+        "kickoff": "2026-10-17T21:30:00-05:00",
+        "published_margin": -12,
+        "published_total": 51.98,
+        "actual_margin": 3,
+        "actual_total": 49,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": -8.85,
+          "home_line": 8.85,
+          "total": 51.98,
+          "home_points": 21.564999999999998,
+          "away_points": 30.415,
+          "independent_home_margin": -9,
+          "independent_total": 52.7,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.15,
+            "total": -0.72
+          },
+          "alternative_margin_disagreement": 14,
+          "winner_disagreement": true,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      },
+      {
+        "game_id": 485,
+        "prediction_id": "01m5539ksp41kzxeht1gbxb3p9",
+        "kickoff": "2026-10-17T22:00:00-05:00",
+        "published_margin": 3.53,
+        "published_total": 58.79,
+        "actual_margin": 3,
+        "actual_total": 31,
+        "forecast": {
+          "version": "cfb-forecast-coordination-v2",
+          "home_margin": 6.005,
+          "home_line": -6.005,
+          "total": 58.79,
+          "home_points": 32.3975,
+          "away_points": 26.3925,
+          "independent_home_margin": 5.95,
+          "independent_total": 59.6,
+          "effective_weights": {
+            "margin_alternative": 0.25,
+            "total_alternative": 0,
+            "margin_market": 0.1,
+            "total_market": 0.1
+          },
+          "market_effect_points": {
+            "margin": 0.055,
+            "total": -0.81
+          },
+          "alternative_margin_disagreement": 11,
+          "winner_disagreement": false,
+          "fallbacks": [],
+          "probability_status": "not_estimated_by_coordinator",
+          "physical_total_adjustment": 0
+        }
+      }
+    ]
+  },
+  "decision": {
+    "action": "retain_published_primary",
+    "forecast_changed": false,
+    "reason": "The candidate fails forecast accuracy checks; retain the published primary forecast.",
+    "market_policy": "Experimental coordinator: at most 10 percent, one margin point, two total points; indirect market signals removed.",
+    "scope": "Forecast accuracy only; no prices, profitability, approvals, generation, provider refresh, or production configuration changes."
+  }
+}

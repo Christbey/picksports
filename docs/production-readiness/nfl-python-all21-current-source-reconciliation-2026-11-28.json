@@ -1,0 +1,42 @@
+{
+  "scope": "All21current NFL Python package source modules read entirely inRootcontinuation; exactSHA attribution only, no newexecutions or scientificvalidation",
+  "files": 21,
+  "lines": 4686,
+  "cohort_csv_hashes": {
+    "nfl-python-diagnostics-two-complete-source-2026-11-28.csv": "743604b7dfc696107df2049ab0919fac6f70d91632613285b92e464045efa0c3",
+    "nfl-python-cli-tuning-two-complete-source-2026-11-28.csv": "6f1fdabfa59e1f49c1df92892a75c234fe8181d555bc4cd79bd445b41b54ee07",
+    "nfl-python-primitives-eight-complete-source-2026-11-28.csv": "203e3abd518b587ee9898e9a3b4eb7fbf0febf470a7b59381cd86cae190a3350",
+    "nfl-python-admission-six-complete-source-2026-11-28.csv": "344b851fc1aff32e1f1753edaaf7621393ce841a138109d2914a099367c962c1",
+    "nfl-python-model-props-three-complete-source-2026-11-28.csv": "ffa863deba360c95f3574df84b5b86a2a35a2d18dbdce8890798beed2f04588d",
+    "nfl-python-training-pipeline-complete-source-2026-11-28.csv": "0578398f186247d0a5d1c7a78446680ed68d6564e4e1229e3e3e8bbb3fbbc917"
+  },
+  "source_hashes": {
+    "ml/nfl/src/picksports_nfl_ml/metrics.py": "7f14a8cebefcaea4f237fce466181be2ea8e2451add9f5daaafc33be6c4f6f9e",
+    "ml/nfl/src/picksports_nfl_ml/models.py": "c34b6c249c9c600b8175c73c932ecdf5c17dac6318b3de5ee3a104f688c5391e",
+    "ml/nfl/src/picksports_nfl_ml/explanations.py": "df1b0af0dffeab4a48721b525eb91ae0b64c71d6da5cb34123b6f7056e612c14",
+    "ml/nfl/src/picksports_nfl_ml/__init__.py": "3d114e9e0b21c5ff8c1499b3f81a794b52dae862d28c57a16a408fdf5b507acb",
+    "ml/nfl/src/picksports_nfl_ml/experiments.py": "348f1d74ceb21cf63f24a5d90b296fe68bbe3da874ab36d7c55ea3b5af5d9aee",
+    "ml/nfl/src/picksports_nfl_ml/cli.py": "98e81326dd421c5743077fd5961e176d9a87ee8b6a178329e7496a06c95598d2",
+    "ml/nfl/src/picksports_nfl_ml/pipeline.py": "0df13b692b4e9c2fe891264e0784e6afdb1ab7e56526a6525eb861a64eacdb0c",
+    "ml/nfl/src/picksports_nfl_ml/inference.py": "d884a52833b8cb749b9243cc7aa2f50ad7dfcd0c30826ce2f2f6aaee041886c2",
+    "ml/nfl/src/picksports_nfl_ml/tuning.py": "49a99cdbc284f8438c39c03091c34b92fa34519e61f8752162e1406ed4f411c4",
+    "ml/nfl/src/picksports_nfl_ml/splits.py": "4e931f6ed4106a934d032825cd7077fcd3f5044d44ef63e28c0b6597421d64a0",
+    "ml/nfl/src/picksports_nfl_ml/blending.py": "2256a9a8014d09759ae8e9ab327fbc50c3efec138147ac1ae6eba20d10325456",
+    "ml/nfl/src/picksports_nfl_ml/props.py": "0132f2599f71607e7598ba2d3f559e91e9d340be5000129f3e8bd84f28e6198b",
+    "ml/nfl/src/picksports_nfl_ml/artifacts.py": "e963a24d70e0d6bf59a0eacbc07ef1f4f06a4f646458c08b88b25ff2f9eb385f",
+    "ml/nfl/src/picksports_nfl_ml/totals.py": "6781e8fc3e6dcadb24375a3303595f12da45c1aa09fd8136782f6b1efc471822",
+    "ml/nfl/src/picksports_nfl_ml/numeric_artifacts.py": "75c36b86eabbf23006e92f4912c32c6624f59532f8c6db7385f302976cf2f544",
+    "ml/nfl/src/picksports_nfl_ml/prop_shadow.py": "bdfd8de0b6f775985984eff515e601f44a6b74673e51d448730c5c1b2d0d0fd7",
+    "ml/nfl/src/picksports_nfl_ml/hashing.py": "3fa65ac1a776e14db67e938056421e720854d47090702b8c3855bb903092f6dc",
+    "ml/nfl/src/picksports_nfl_ml/__main__.py": "7e16b585d178492a1ce923971c2738fe64fadc95585af50e32bcaef104f86591",
+    "ml/nfl/src/picksports_nfl_ml/data.py": "0bb2672ff7b806eadf1e6c7c53f76090739e183238d8502676ca0e80445569b4",
+    "ml/nfl/src/picksports_nfl_ml/calibration.py": "a5a07dd9c77e15515bed6e104d0dc2c94ccb3c0837c189d093635cad142d9403",
+    "ml/nfl/src/picksports_nfl_ml/schema.py": "ee95c4a77dfcb917b45d7b4b11f6b5c0a9b56b4e73f24afa2c167fea716a1988"
+  },
+  "runtime_execution": false,
+  "limitations": [
+    "Package modules only; config/data/tests/Docker/dependencies separately inventoried/reviewed",
+    "No newcalibration/fit/activation/approval/promotion",
+    "Followups pending diagnostic immutable-output aliases, nullablebaseline/metriccohort/selection-policy controls; sourcequestions do not prove productionincidence"
+  ]
+}

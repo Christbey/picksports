@@ -139,6 +139,8 @@ export interface PredictionAnalysisSummary {
         market: string;
         tier: string;
         sample_size: number;
+        validation_status?: 'historical_unverified';
+        evidence_source?: 'historical_configuration';
         winner_hit_rate?: number | null;
         spread_mae?: number | null;
         codes: string[];
@@ -150,6 +152,8 @@ export interface PredictionAnalysisSummary {
         market: string;
         tier: string;
         sample_size: number;
+        validation_status?: 'historical_unverified';
+        evidence_source?: 'historical_configuration';
         winner_hit_rate?: number | null;
         spread_mae?: number | null;
         codes: string[];
@@ -280,6 +284,7 @@ export interface PredictionListGameTeam {
 }
 
 export interface PredictionListGame {
+    starts_at?: string | null;
     id: number;
     game_date: string;
     game_time?: string;
@@ -308,6 +313,7 @@ export interface PredictionListGame {
 }
 
 export interface PredictionListItem {
+    spread_convention?: string | null;
     comparison_forecasts?: CfbComparisonForecasts | null;
     forecast_coordination?: Record<string, unknown> | null;
     id: number | string;
@@ -440,11 +446,12 @@ export interface GamePageGame {
 }
 
 export interface PredictionSummary {
+    spread_convention?: 'home_margin' | 'home_handicap';
     sport?: string;
-    away_win_probability: number;
-    home_win_probability: number;
-    predicted_spread: number;
-    predicted_total: number;
+    away_win_probability: number | null;
+    home_win_probability: number | null;
+    predicted_spread: number | null;
+    predicted_total: number | null;
     confidence_level: string;
     confidence_context?: {
         label?: string | null;
@@ -704,6 +711,8 @@ export interface NflHistoricalPrediction {
 }
 
 export interface NflPagePrediction {
+    nfl_board?: unknown;
+    source_updated_at?: string | null;
     comparison_forecasts?: CfbComparisonForecasts | null;
     forecast_coordination?: Record<string, unknown> | null;
     spread_assessment?: {

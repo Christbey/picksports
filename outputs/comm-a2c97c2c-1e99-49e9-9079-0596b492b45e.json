@@ -1,0 +1,5 @@
+{
+  "status": "command.success",
+  "output": "Recovered pre-deployment orphaned pipeline lock.\nRetired 1.6.2\nApproved 1.6.3\n",
+  "exitCode": 0
+}

@@ -1,0 +1,7 @@
+# NFL observation-clock fixture compatibility - private adoption
+
+Ten test/support paths align fixture application and PHP clocks, use authentic synthetic TeamMetric service capture at explicit observation instants, and preserve historical6-versus-current12 and original forecast/ranking expectations. The old local-format assertion compares the same UTC instant and verifies declared wall-carrier metadata. No runtime, model math, defaults or point-in-time admission gate changed.
+
+Pristine seven-file replay reproduced11failures/23positives101assertions. Final nine-file cohort passed53/670 with strict canonical accounting; all45existing IDs remain plus8matrix cases. Only SAME8matrix/68assertions gained after-only MySQL qualification within combined22/364; the other nine fixture files were not included in that native child. Descriptive injury comparison explicitly has32current-capture rows before and32legacy-unverified rows after, preserving original total equality without fabricating a new receipt.
+
+Frozen Full11 remains failed and immutable. Earlier source drafts, style refusal and ordered-XML setup refusal remain preserved. No test bodies ran before the corrected firstV5execution; observed discovery order changed, cache causation was not established. No provider/fits/production/concurrency/native-fleet or whole-suite release certificate is implied. Adoption executes Python filesystem operations only and preserves both XML files, environments, shared application and private runtime.

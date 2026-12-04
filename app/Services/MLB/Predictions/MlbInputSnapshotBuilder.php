@@ -10,6 +10,7 @@ use App\Models\MLB\PlayerInjury;
 use App\Models\MLB\TeamMetric;
 use App\Models\SportEvent;
 use App\Services\Predictions\CanonicalTeamInputSnapshotBuilder;
+use App\Support\MLB\MlbWeatherTime;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 
@@ -72,8 +73,8 @@ class MlbInputSnapshotBuilder extends CanonicalTeamInputSnapshotBuilder
     protected function additionalInputs(SportEvent $event, Model $game, CarbonImmutable $capturedAt, CarbonImmutable $cutoffAt, CalculationReleaseData $release): array
     {
         $this->capturedWeather = GameWeather::query()->where('game_id', $game->getKey())
-            ->where('updated_at', '<=', $capturedAt)->where('observed_at', '<=', $capturedAt)
-            ->orderByDesc('observed_at')->orderByDesc('id')->first();
+            ->where('updated_at', '<=', $capturedAt)->orderByDesc('id')->limit(10)->get()
+            ->first(fn (GameWeather $weather): bool => $game instanceof Game && MlbWeatherTime::available($game, $weather, $capturedAt));
         $pitching = [];
         foreach (['home', 'away'] as $side) {
             $espnId = $game instanceof Game ? $game->resolvedStartingPitcherEspnId($side) : null;
@@ -91,7 +92,8 @@ class MlbInputSnapshotBuilder extends CanonicalTeamInputSnapshotBuilder
             'venue' => ['name' => $game->getAttribute('venue_name'), 'city' => $game->getAttribute('venue_city'), 'state' => $game->getAttribute('venue_state')],
             'pitching' => $pitching,
             'weather' => $this->capturedWeather === null ? null : [
-                'observed_at' => $this->capturedWeather->observed_at?->toIso8601String(),
+                'observed_at' => data_get($this->capturedWeather->raw_payload, '_mlb_weather_time.received_at_utc'),
+                'forecast_hour_epoch' => data_get($this->capturedWeather->raw_payload, '_mlb_weather_time.forecast_hour_epoch'),
                 'temperature_f' => $this->nullableFloat($this->capturedWeather->temperature_f),
                 'wind_speed_mph' => $this->nullableFloat($this->capturedWeather->wind_speed_mph),
                 'is_indoor' => (bool) $this->capturedWeather->is_indoor, 'roof_status' => $this->capturedWeather->roof_status,

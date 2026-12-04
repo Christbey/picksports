@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/local-fixture-browser38-frozen105-newdeps-proof-20261128T071750Z-5b2fb325f66f.tar.gz",
+  "archive_sha256": "547dd699e8d8d0d577ad2ccd4a5e8a409125983e397651399c19e1549b47a318",
+  "archive_bytes": 4960433,
+  "members": 1201,
+  "whitelist_payloads": 1198,
+  "control_payloads": 3,
+  "full_streamed_readback_verified": true,
+  "no_extract": true,
+  "source_evidence_current_state_prepost_equal": true,
+  "no_current_index_state_or_pointer_mutation": true,
+  "scope": "Actual28slate+10settings localfixture browser comparisons,0visualbaseline comparisons. Frozen105+reviewed4dependencies+380asset hashes; finalsource1148 archived+3originalharnesspreimages. Earlier refusedepochs retained. No productionAPI/backend/auth/provider/SSRserver/Linux/fullcurrentapplication certificate.",
+  "script_sha256": "fe4f8c14a5ec10f054d8702e6f5385fe68da74267dc26ed2b825be87e197f950",
+  "whitelist_plan_sha256": "52cf310d248625bea9a0b5971eec34909d9faff549d51e5be4c09cfed7bec41a",
+  "utc": "2026-11-28T07:17:52.636886+00:00"
+}

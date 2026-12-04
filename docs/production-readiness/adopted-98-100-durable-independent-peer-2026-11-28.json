@@ -1,0 +1,12 @@
+{
+  "status": "ACCEPTED_SCOPED_STREAM_READBACK",
+  "archive_sha256": "8bad623ed250d4bf77d4fc9194ec508747f0d5fe12c38934ca256a7d747b9cd1",
+  "author_receipt_sha256": "12d8e7feea8cf83af744ca4ad03944825494ba5d35b2a19e328087727234d3de",
+  "regular_members": 250,
+  "payloads_verified": 249,
+  "current_source_hashes_verified": 249,
+  "current_private_posts": 15,
+  "historical100_preserved_as_current102_prefix": true,
+  "excluded_environment_dependencies_git_bodies_by_whitelist_path_check": true,
+  "scope": "Independent streaming readback only; no extraction, application execution, native rerun, success pointer or release certification."
+}

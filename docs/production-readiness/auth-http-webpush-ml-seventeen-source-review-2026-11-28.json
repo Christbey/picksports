@@ -1,0 +1,51 @@
+{
+  "schema": "operations_source_review_v1",
+  "created_at": "2026-11-28T06:23:17.972293+00:00",
+  "status": "SOURCE_REVIEW_COMPLETE_QUESTIONS_UNREPRODUCED",
+  "primary_files": 17,
+  "primary_lines": 4038,
+  "csv": "auth-http-webpush-ml-seventeen-complete-source-2026-11-28.csv",
+  "csv_sha256": "50d12d79bdea0f18ed9a8d8b6547f0d66fd3b80b830853caed657ea377fc8690",
+  "inventory_sha256": "e7c5680b72c4dad3cd46a53c2c1df72a4f752b526022b9bec9ad159815f47615",
+  "semantic_complete": false,
+  "unique_first_review_count_claimed": false,
+  "scope": "Auth2 HTTP2 WebPush3 generic ML10. No NBA/WCBB/WNBA/MLB owning service coverage claimed. Generic interfaces delegating to those owners are recorded only at their actual bodies.",
+  "preserved_source_contracts": [
+    "Passkey challenge/origin/RP hash/user-presence+verification/signature checks precede user return",
+    "Push HTTPS provider allowlist, public DNS all-address admission, fixed resolved address, no redirects/proxy and bounded response transport",
+    "Remote training latest worker/cycle/attempt/owner/lease and upload hash/size bindings; MLB staging/source-first completion is distinct from generic path",
+    "Existing artifact storage uses current bounded ownership headers; dataset finish verifies immutable intended descriptors and metadata hash",
+    "Shadow recorder leaf snapshot/artifact locking and numeric DECIMAL admission; new MLB executions excluded from generic mutable contexts",
+    "Weekly service may backfill, export, execute training, evaluate promotion and activate challenger under configured policy; none executed for source review"
+  ],
+  "questions_not_findings": [
+    {
+      "source": "PasskeyAuthenticationService::pullStatePayload / verifyAuthentication",
+      "question": "API cache challenge is read then forgotten in separate operations; concurrent consumption requires actual authenticated synthetic replay control before claiming reusable challenge. Counter save result is unchecked; positive signature and persisted counter cancellation control needed. No exploit asserted."
+    },
+    {
+      "source": "ModelArtifactRegistry::register / finishArtifactCache / persistExistingStorage",
+      "question": "Generic new registration and some existing cache/report pointer methods do not independently compare actual stored intended fields after supported observer mutation; dataset finish has stronger explicit comparison. Prior accepted P1/P2 scopes must remain exact, not universalized. Need actual current supported controls before broader change."
+    },
+    {
+      "source": "TrainingAttemptService::claim/completeUsing and RemoteTrainingPreparation::prepare",
+      "question": "Several ordinary save/update/create acknowledgements unchecked; actual qualified no-fit synthetic completion cancellation controls needed before asserting false-completed receipts. Do not weaken source-first MLB admission or training lease policy."
+    },
+    {
+      "source": "TrustedSnapshotDataset::rows / RemoteTrainingService generic reserve",
+      "question": "Dataset limit and season filters occur after full snapshot hydration; generic reservation loads all slots, unlike bounded MLB branch. Source allocation question only; no capacity workload executed."
+    }
+  ],
+  "targeted_consumer_trace": [
+    "PasskeyController registration/authentication and API PasskeyTokenAuthController consume shared service",
+    "ApprovedHostGet uses BoundedResponseStream as response sink",
+    "Push registration tests substitute PushHttpTransport, not real network",
+    "Weekly/remote completion delegates to sport-specific registrars; no transitive whole-reader claim"
+  ],
+  "limitations": [
+    "No PHP/Pint/test bodies/native/fit/provider/DNS/network/queue execution",
+    "No auth, billing, model, promotion or runtime configuration changes",
+    "No candidate app/index/central finding mutations",
+    "Existing peer-read ModelArtifactRegistry/Shadow recorder epochs are corroborative reads, not invented unique coverage"
+  ]
+}

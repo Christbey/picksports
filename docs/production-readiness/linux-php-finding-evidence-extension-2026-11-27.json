@@ -1,0 +1,37 @@
+{
+  "schema": "finding-evidence-extension-v1",
+  "at_utc": "2026-11-27T23:21:39.939732+00:00",
+  "finding": "PROD-PYTHON-RUNTIME-01",
+  "status_unchanged": "distribution_metadata_absent_effective_configuration_unknown",
+  "reason": "Isolated target interoperability closes scoped local runtime proof, not live effectiveproduction runtime gate.",
+  "independent_peer_sha256": "977c05dd759dff2815259baedbc29d5682c97bef97f50648962f401d2e64f051",
+  "backup": "/private/tmp/picksports-linux-php-findings-before-f52ni_mc",
+  "records": [
+    {
+      "tree": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+      "before_file_sha256": "f397f46e7be041df15fb377e5c8558791d93016df7572d057ccdde304fcba24a",
+      "before_row": {
+        "id": "PROD-PYTHON-RUNTIME-01",
+        "priority": "P1 release gate",
+        "status": "distribution_metadata_absent_effective_configuration_unknown",
+        "evidence": "Existing production CPython3.12.3/aarch64 scientific metadata absent; isolatedLinux proof2ae0f6aa...imports+NFL/MLBnumeric pass",
+        "finding": "No metadata for MLB/NFL/scientific packages in checked /usr/bin/python3. Configured overrides/venvs and effective worker runtime remain unknown; no ML outage or candidate Linux compatibility inferred. Isolated Ubuntu Linux3.12.3/aarch64/glibc2.39 offline33wheel imports and exact NFL/MLB numeric canaries now pass; no production install/activation or PHP interoperability follows.",
+        "report": "isolated-linux-runtime-qualification-2026-11-27.json"
+      },
+      "after_file_sha256": "9f5d982f73795afe4db7db924844b79e542af90fa89ee48c5dee1e29957c3484"
+    },
+    {
+      "tree": "/Users/bey/Herd/github/picksports",
+      "before_file_sha256": "f397f46e7be041df15fb377e5c8558791d93016df7572d057ccdde304fcba24a",
+      "before_row": {
+        "id": "PROD-PYTHON-RUNTIME-01",
+        "priority": "P1 release gate",
+        "status": "distribution_metadata_absent_effective_configuration_unknown",
+        "evidence": "Existing production CPython3.12.3/aarch64 scientific metadata absent; isolatedLinux proof2ae0f6aa...imports+NFL/MLBnumeric pass",
+        "finding": "No metadata for MLB/NFL/scientific packages in checked /usr/bin/python3. Configured overrides/venvs and effective worker runtime remain unknown; no ML outage or candidate Linux compatibility inferred. Isolated Ubuntu Linux3.12.3/aarch64/glibc2.39 offline33wheel imports and exact NFL/MLB numeric canaries now pass; no production install/activation or PHP interoperability follows.",
+        "report": "isolated-linux-runtime-qualification-2026-11-27.json"
+      },
+      "after_file_sha256": "9f5d982f73795afe4db7db924844b79e542af90fa89ee48c5dee1e29957c3484"
+    }
+  ]
+}

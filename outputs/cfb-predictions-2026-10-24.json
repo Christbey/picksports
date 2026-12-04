@@ -1,0 +1,2831 @@
+{
+  "source": "PickSports production database read-only fallback",
+  "queried_at": "2026-10-23T21:59:11-05:00",
+  "target_business_date": "2026-10-24",
+  "timezone": "America/Chicago",
+  "scope": "Winner leans; not calibrated confidence or approved betting status. September forecasts excluded.",
+  "ranked_selections": [
+    {
+      "game": {
+        "game_id": 538,
+        "public_id": null,
+        "event_id": 538,
+        "kickoff": "2026-10-24T16:00:00.000000Z",
+        "home": {
+          "id": 514,
+          "school": "Miami",
+          "mascot": "Hurricanes",
+          "abbreviation": "MIA"
+        },
+        "away": {
+          "id": 145,
+          "school": "Pittsburgh",
+          "mascot": "Panthers",
+          "abbreviation": "PITT"
+        },
+        "status": "STATUS_SCHEDULED",
+        "score": [
+          null,
+          null
+        ],
+        "odds_updated_at": "2026-10-23T23:52:19.000000Z",
+        "venue_city": "Miami Gardens",
+        "venue_state": "FL",
+        "neutral_site": 0
+      },
+      "forecast": {
+        "prediction_id": "01m56jd49d31nmws9mf4j8pqeb",
+        "event_id": 538,
+        "snapshot_id": 16729,
+        "captured_at": "2026-10-18T03:55:33.000000Z",
+        "generated_at": "2026-10-18T03:55:33.000000Z",
+        "release": "1.10.1",
+        "safe": true,
+        "markets": [
+          {
+            "market_type": "moneyline",
+            "selection": "away",
+            "probability": "0.030276",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "moneyline",
+            "selection": "home",
+            "probability": "0.969724",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "spread",
+            "selection": "home",
+            "probability": null,
+            "projected_line": "-20.8000",
+            "projected_score": null
+          },
+          {
+            "market_type": "total",
+            "selection": "combined",
+            "probability": null,
+            "projected_line": "57.8200",
+            "projected_score": null
+          }
+        ],
+        "inputs": {
+          "away": {
+            "metrics": {
+              "fpi": 11.4,
+              "wins": 5,
+              "losses": 2,
+              "net_rating": 16.4,
+              "power_rating": 9.431,
+              "cfbd_wepa_net": 0.0456,
+              "record_season": 2026,
+              "net_havoc_rate": 0.058,
+              "yards_per_game": 450.1,
+              "points_per_game": 32.9,
+              "defensive_rating": 16.4,
+              "net_success_rate": 0.0898,
+              "offensive_rating": 32.9,
+              "cfbd_wepa_defense": 0.028,
+              "cfbd_wepa_offense": 0.0736,
+              "net_explosiveness": -0.2906,
+              "predictive_rating": null,
+              "recent_form_rating": 9.596,
+              "offensive_sack_rate": 0.0313,
+              "rest_travel_fatigue": 0.4,
+              "defensive_havoc_rate": 0.177,
+              "offensive_havoc_rate": 0.119,
+              "offensive_line_yards": 3.214,
+              "offensive_stuff_rate": 0.1542,
+              "strength_of_schedule": 1462,
+              "net_true_epa_per_play": 0.231,
+              "offensive_line_rating": 0.3733,
+              "qb_environment_rating": 0.0523,
+              "turnover_differential": 0.6,
+              "defensive_front_rating": 0.1895,
+              "defensive_success_rate": 0.341,
+              "offensive_success_rate": 0.4308,
+              "passing_yards_per_game": 284.6,
+              "rushing_yards_per_game": 165.6,
+              "yards_allowed_per_game": 306.3,
+              "defensive_explosiveness": 1.4738,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.1832,
+              "points_allowed_per_game": 16.4,
+              "defensive_true_epa_per_play": -0.109,
+              "injury_adjusted_team_rating": 1537,
+              "offensive_true_epa_per_play": 0.122
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 478,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 3010
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 7,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "home": {
+            "metrics": {
+              "fpi": 27.7,
+              "wins": 6,
+              "losses": 0,
+              "net_rating": 34.5,
+              "power_rating": 17.542,
+              "cfbd_wepa_net": 0.2237,
+              "record_season": 2026,
+              "net_havoc_rate": 0.066,
+              "yards_per_game": 559.5,
+              "points_per_game": 48.5,
+              "defensive_rating": 14,
+              "net_success_rate": 0.1753,
+              "offensive_rating": 48.5,
+              "cfbd_wepa_defense": 0.0239,
+              "cfbd_wepa_offense": 0.2476,
+              "net_explosiveness": 0.0438,
+              "predictive_rating": null,
+              "recent_form_rating": 30.126,
+              "offensive_sack_rate": 0.0302,
+              "rest_travel_fatigue": 0.65,
+              "defensive_havoc_rate": 0.144,
+              "offensive_havoc_rate": 0.078,
+              "offensive_line_yards": 3.765,
+              "offensive_stuff_rate": 0.0955,
+              "strength_of_schedule": 1493.5,
+              "net_true_epa_per_play": 0.391,
+              "offensive_line_rating": 0.7247,
+              "qb_environment_rating": 0.4364,
+              "turnover_differential": 0.8,
+              "defensive_front_rating": -0.0723,
+              "defensive_success_rate": 0.3665,
+              "offensive_success_rate": 0.5418,
+              "passing_yards_per_game": 333,
+              "rushing_yards_per_game": 226.5,
+              "yards_allowed_per_game": 281.8,
+              "defensive_explosiveness": 1.2474,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.2912,
+              "points_allowed_per_game": 14,
+              "defensive_true_epa_per_play": -0.107,
+              "injury_adjusted_team_rating": 1665,
+              "offensive_true_epa_per_play": 0.285
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 474,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 5630
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 6,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "signal_context": {
+            "total": 53.5,
+            "is_indoor": false,
+            "conference": true,
+            "home_spread": -23.5,
+            "temperature_f": 80.8,
+            "wind_gust_mph": 23.5,
+            "away_rest_days": 14,
+            "home_rest_days": 20,
+            "total_quote_id": 275755,
+            "wind_speed_mph": 19.3,
+            "weather_evidence": {
+              "provider": "open_meteo",
+              "weather_id": 295,
+              "available_at": "2026-10-17T21:05:09-05:00",
+              "time_semantics": "received_before_capture_forecast_valid_at_kickoff",
+              "location_source": "geocoded_venue_city_qualified",
+              "forecast_valid_at": "2026-10-24T11:00:00-05:00"
+            },
+            "home_spread_quote_id": 275753,
+            "precipitation_inches": 0.028
+          },
+          "independent_result_rating": null
+        },
+        "diagnostics": {
+          "fpi_home_margin": 18.5,
+          "football_signals": {
+            "total_adjustment": 0,
+            "spread_adjustment": 2
+          }
+        },
+        "metadata": {
+          "forecast_coordination": {
+            "total": 57.82,
+            "status": "historically_evaluated_limited_sample",
+            "version": "cfb-forecast-coordination-v2",
+            "fallbacks": [],
+            "home_line": -20.8,
+            "quote_ids": {
+              "total": 275755,
+              "spread": 275753
+            },
+            "away_points": 18.51,
+            "home_margin": 20.8,
+            "home_points": 39.31,
+            "policy_hash": "680d44769f33190f0b479b24bd3578cdd970beb2f6d861f581fdcc71a94839b1",
+            "original_primary": {
+              "total": 58.3,
+              "home_margin": 20.5
+            },
+            "effective_weights": {
+              "total_market": 0.1,
+              "margin_market": 0.1,
+              "total_alternative": 0,
+              "margin_alternative": 0
+            },
+            "independent_total": 58.3,
+            "probability_status": "uncalibrated_model_estimate",
+            "winner_disagreement": false,
+            "market_effect_points": {
+              "total": -0.48,
+              "margin": 0.3
+            },
+            "independent_home_margin": 20.5,
+            "prospectively_validated": false,
+            "removed_market_rule_ids": [],
+            "physical_total_adjustment": 0,
+            "retained_indirect_effects": [
+              "External FPI assumptions and pre-snapshot Elo history are retained."
+            ],
+            "alternative_margin_disagreement": 0.7
+          }
+        }
+      },
+      "selected_side": "home",
+      "quote": {
+        "id": 376773,
+        "game_id": 538,
+        "bookmaker_key": "draftkings",
+        "market_key": "h2h",
+        "side": "home",
+        "line": null,
+        "price": -1650,
+        "captured_at": "2026-10-23T23:52:18.000000Z",
+        "observed_at": "2026-10-23T23:51:59Z"
+      }
+    },
+    {
+      "game": {
+        "game_id": 562,
+        "public_id": null,
+        "event_id": 562,
+        "kickoff": "2026-10-24T22:00:00.000000Z",
+        "home": {
+          "id": 177,
+          "school": "Washington State",
+          "mascot": "Cougars",
+          "abbreviation": "WSU"
+        },
+        "away": {
+          "id": 45,
+          "school": "Boise State",
+          "mascot": "Broncos",
+          "abbreviation": "BOIS"
+        },
+        "status": "STATUS_SCHEDULED",
+        "score": [
+          null,
+          null
+        ],
+        "odds_updated_at": "2026-10-23T23:52:27.000000Z",
+        "venue_city": "Pullman",
+        "venue_state": "WA",
+        "neutral_site": 0
+      },
+      "forecast": {
+        "prediction_id": "01m56jf0s3c48rwapepn90wy1k",
+        "event_id": 562,
+        "snapshot_id": 16748,
+        "captured_at": "2026-10-18T03:56:34.000000Z",
+        "generated_at": "2026-10-18T03:56:34.000000Z",
+        "release": "1.10.1",
+        "safe": true,
+        "markets": [
+          {
+            "market_type": "moneyline",
+            "selection": "away",
+            "probability": "0.971621",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "moneyline",
+            "selection": "home",
+            "probability": "0.028379",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "spread",
+            "selection": "home",
+            "probability": null,
+            "projected_line": "21.2000",
+            "projected_score": null
+          },
+          {
+            "market_type": "total",
+            "selection": "combined",
+            "probability": null,
+            "projected_line": "53.4000",
+            "projected_score": null
+          }
+        ],
+        "inputs": {
+          "away": {
+            "metrics": {
+              "fpi": 11.9,
+              "wins": 5,
+              "losses": 1,
+              "net_rating": 12.7,
+              "power_rating": 11.568,
+              "cfbd_wepa_net": 0.1981,
+              "record_season": 2026,
+              "net_havoc_rate": 0.092,
+              "yards_per_game": 450.5,
+              "points_per_game": 35,
+              "defensive_rating": 22.3,
+              "net_success_rate": 0.1159,
+              "offensive_rating": 35,
+              "cfbd_wepa_defense": 0.0776,
+              "cfbd_wepa_offense": 0.2757,
+              "net_explosiveness": -0.398,
+              "predictive_rating": null,
+              "recent_form_rating": 15.964,
+              "offensive_sack_rate": 0.0292,
+              "rest_travel_fatigue": 1.3,
+              "defensive_havoc_rate": 0.182,
+              "offensive_havoc_rate": 0.09,
+              "offensive_line_yards": 3.5293,
+              "offensive_stuff_rate": 0.1116,
+              "strength_of_schedule": 1552.5,
+              "net_true_epa_per_play": 0.114,
+              "offensive_line_rating": 0.6059,
+              "qb_environment_rating": 0.2595,
+              "turnover_differential": 0.5,
+              "defensive_front_rating": 0.1385,
+              "defensive_success_rate": 0.3734,
+              "offensive_success_rate": 0.4893,
+              "passing_yards_per_game": 216,
+              "rushing_yards_per_game": 234.5,
+              "yards_allowed_per_game": 368.2,
+              "defensive_explosiveness": 1.6387,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.2407,
+              "points_allowed_per_game": 22.3,
+              "defensive_true_epa_per_play": 0.042,
+              "injury_adjusted_team_rating": 1613,
+              "offensive_true_epa_per_play": 0.157
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 448,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 1331
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 6,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "home": {
+            "metrics": {
+              "fpi": -9.2,
+              "wins": 1,
+              "losses": 6,
+              "net_rating": -7,
+              "power_rating": -5.264,
+              "cfbd_wepa_net": -0.1379,
+              "record_season": 2026,
+              "net_havoc_rate": -0.065,
+              "yards_per_game": 307.6,
+              "points_per_game": 20.1,
+              "defensive_rating": 27.1,
+              "net_success_rate": -0.0697,
+              "offensive_rating": 20.1,
+              "cfbd_wepa_defense": 0.0694,
+              "cfbd_wepa_offense": -0.0685,
+              "net_explosiveness": -0.0578,
+              "predictive_rating": null,
+              "recent_form_rating": -4.864,
+              "offensive_sack_rate": 0.088,
+              "rest_travel_fatigue": 1.55,
+              "defensive_havoc_rate": 0.128,
+              "offensive_havoc_rate": 0.193,
+              "offensive_line_yards": 2.9187,
+              "offensive_stuff_rate": 0.2198,
+              "strength_of_schedule": 1517.143,
+              "net_true_epa_per_play": -0.094,
+              "offensive_line_rating": -0.1151,
+              "qb_environment_rating": -0.3144,
+              "turnover_differential": -1,
+              "defensive_front_rating": -0.287,
+              "defensive_success_rate": 0.414,
+              "offensive_success_rate": 0.3443,
+              "passing_yards_per_game": 177.6,
+              "rushing_yards_per_game": 130,
+              "yards_allowed_per_game": 383.9,
+              "defensive_explosiveness": 1.3015,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.2437,
+              "points_allowed_per_game": 27.1,
+              "defensive_true_epa_per_play": 0.04,
+              "injury_adjusted_team_rating": 1409,
+              "offensive_true_epa_per_play": -0.054
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 506,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 3814
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 7,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "signal_context": {
+            "total": null,
+            "is_indoor": false,
+            "conference": true,
+            "home_spread": null,
+            "temperature_f": 61.2,
+            "wind_gust_mph": 8.1,
+            "away_rest_days": 13,
+            "home_rest_days": 14,
+            "total_quote_id": null,
+            "wind_speed_mph": 7.8,
+            "weather_evidence": {
+              "provider": "open_meteo",
+              "weather_id": 354,
+              "available_at": "2026-10-17T21:05:42-05:00",
+              "time_semantics": "received_before_capture_forecast_valid_at_kickoff",
+              "location_source": "geocoded_venue_city_qualified",
+              "forecast_valid_at": "2026-10-24T17:00:00-05:00"
+            },
+            "home_spread_quote_id": null,
+            "precipitation_inches": 0
+          },
+          "independent_result_rating": null
+        },
+        "diagnostics": {
+          "fpi_home_margin": -18.9,
+          "football_signals": {
+            "total_adjustment": 0,
+            "spread_adjustment": -2
+          }
+        },
+        "metadata": {
+          "forecast_coordination": {
+            "total": 53.4,
+            "status": "historically_evaluated_limited_sample",
+            "version": "cfb-forecast-coordination-v2",
+            "fallbacks": [
+              "missing_frozen_market_margin",
+              "missing_frozen_market_total"
+            ],
+            "home_line": 21.2,
+            "quote_ids": {
+              "total": null,
+              "spread": null
+            },
+            "away_points": 37.3,
+            "home_margin": -21.2,
+            "home_points": 16.1,
+            "policy_hash": "680d44769f33190f0b479b24bd3578cdd970beb2f6d861f581fdcc71a94839b1",
+            "original_primary": {
+              "total": 53.4,
+              "home_margin": -21.2
+            },
+            "effective_weights": {
+              "total_market": 0,
+              "margin_market": 0,
+              "total_alternative": 0,
+              "margin_alternative": 0
+            },
+            "independent_total": 53.4,
+            "probability_status": "uncalibrated_model_estimate",
+            "winner_disagreement": false,
+            "market_effect_points": {
+              "total": 0,
+              "margin": 0
+            },
+            "independent_home_margin": -21.2,
+            "prospectively_validated": false,
+            "removed_market_rule_ids": [],
+            "physical_total_adjustment": 0,
+            "retained_indirect_effects": [
+              "External FPI assumptions and pre-snapshot Elo history are retained."
+            ],
+            "alternative_margin_disagreement": 16.3
+          }
+        }
+      },
+      "selected_side": "away",
+      "quote": {
+        "id": 377235,
+        "game_id": 562,
+        "bookmaker_key": "draftkings",
+        "market_key": "h2h",
+        "side": "away",
+        "line": null,
+        "price": -625,
+        "captured_at": "2026-10-23T23:52:27.000000Z",
+        "observed_at": "2026-10-23T23:51:59Z"
+      }
+    },
+    {
+      "game": {
+        "game_id": 523,
+        "public_id": null,
+        "event_id": 523,
+        "kickoff": "2026-10-24T19:30:00.000000Z",
+        "home": {
+          "id": 217,
+          "school": "Alabama",
+          "mascot": "Crimson Tide",
+          "abbreviation": "ALA"
+        },
+        "away": {
+          "id": 160,
+          "school": "Texas A&M",
+          "mascot": "Aggies",
+          "abbreviation": "TA&M"
+        },
+        "status": "STATUS_SCHEDULED",
+        "score": [
+          null,
+          null
+        ],
+        "odds_updated_at": "2026-10-23T23:52:21.000000Z",
+        "venue_city": "Tuscaloosa",
+        "venue_state": "AL",
+        "neutral_site": 0
+      },
+      "forecast": {
+        "prediction_id": "01m56jc6mxn9fhw3ab48je5aba",
+        "event_id": 523,
+        "snapshot_id": 16721,
+        "captured_at": "2026-10-18T03:55:01.000000Z",
+        "generated_at": "2026-10-18T03:55:01.000000Z",
+        "release": "1.10.1",
+        "safe": true,
+        "markets": [
+          {
+            "market_type": "moneyline",
+            "selection": "away",
+            "probability": "0.065375",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "moneyline",
+            "selection": "home",
+            "probability": "0.934625",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "spread",
+            "selection": "home",
+            "probability": null,
+            "projected_line": "-15.9600",
+            "projected_score": null
+          },
+          {
+            "market_type": "total",
+            "selection": "combined",
+            "probability": null,
+            "projected_line": "54.3800",
+            "projected_score": null
+          }
+        ],
+        "inputs": {
+          "away": {
+            "metrics": {
+              "fpi": 13.7,
+              "wins": 4,
+              "losses": 3,
+              "net_rating": 12.3,
+              "power_rating": 8.311,
+              "cfbd_wepa_net": 0.0123,
+              "record_season": 2026,
+              "net_havoc_rate": 0.02,
+              "yards_per_game": 356.9,
+              "points_per_game": 29.4,
+              "defensive_rating": 17.1,
+              "net_success_rate": 0.0467,
+              "offensive_rating": 29.4,
+              "cfbd_wepa_defense": 0.0419,
+              "cfbd_wepa_offense": 0.0542,
+              "net_explosiveness": -0.1789,
+              "predictive_rating": null,
+              "recent_form_rating": 5.292,
+              "offensive_sack_rate": 0.0513,
+              "rest_travel_fatigue": 0.75,
+              "defensive_havoc_rate": 0.157,
+              "offensive_havoc_rate": 0.137,
+              "offensive_line_yards": 3.125,
+              "offensive_stuff_rate": 0.155,
+              "strength_of_schedule": 1517,
+              "net_true_epa_per_play": 0.187,
+              "offensive_line_rating": 0.271,
+              "qb_environment_rating": -0.0412,
+              "turnover_differential": 0.1,
+              "defensive_front_rating": -0.0455,
+              "defensive_success_rate": 0.387,
+              "offensive_success_rate": 0.4337,
+              "passing_yards_per_game": 195.7,
+              "rushing_yards_per_game": 161.1,
+              "yards_allowed_per_game": 305.9,
+              "defensive_explosiveness": 1.2921,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.1132,
+              "points_allowed_per_game": 17.1,
+              "defensive_true_epa_per_play": -0.118,
+              "injury_adjusted_team_rating": 1574,
+              "offensive_true_epa_per_play": 0.069
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 503,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 3239
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 7,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "home": {
+            "metrics": {
+              "fpi": 26.6,
+              "wins": 5,
+              "losses": 2,
+              "net_rating": 17.9,
+              "power_rating": 14.773,
+              "cfbd_wepa_net": 0.304,
+              "record_season": 2026,
+              "net_havoc_rate": 0.003,
+              "yards_per_game": 416.6,
+              "points_per_game": 39.3,
+              "defensive_rating": 21.4,
+              "net_success_rate": 0.098,
+              "offensive_rating": 39.3,
+              "cfbd_wepa_defense": -0.0462,
+              "cfbd_wepa_offense": 0.2578,
+              "net_explosiveness": -0.009,
+              "predictive_rating": null,
+              "recent_form_rating": 8.531,
+              "offensive_sack_rate": 0.0968,
+              "rest_travel_fatigue": 1.65,
+              "defensive_havoc_rate": 0.182,
+              "offensive_havoc_rate": 0.179,
+              "offensive_line_yards": 3.1979,
+              "offensive_stuff_rate": 0.171,
+              "strength_of_schedule": 1544.429,
+              "net_true_epa_per_play": 0.193,
+              "offensive_line_rating": 0.0852,
+              "qb_environment_rating": 0.0813,
+              "turnover_differential": 0.7,
+              "defensive_front_rating": 0.1262,
+              "defensive_success_rate": 0.3783,
+              "offensive_success_rate": 0.4763,
+              "passing_yards_per_game": 252.7,
+              "rushing_yards_per_game": 163.9,
+              "yards_allowed_per_game": 337.9,
+              "defensive_explosiveness": 1.3307,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.3217,
+              "points_allowed_per_game": 21.4,
+              "defensive_true_epa_per_play": -0.067,
+              "injury_adjusted_team_rating": 1649,
+              "offensive_true_epa_per_play": 0.126
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 463,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 4250
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 7,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "signal_context": {
+            "total": 51.5,
+            "is_indoor": false,
+            "conference": true,
+            "home_spread": -16.5,
+            "temperature_f": 77.2,
+            "wind_gust_mph": 8.5,
+            "away_rest_days": 14,
+            "home_rest_days": 13,
+            "total_quote_id": 278969,
+            "wind_speed_mph": 6.7,
+            "weather_evidence": {
+              "provider": "open_meteo",
+              "weather_id": 333,
+              "available_at": "2026-10-17T21:05:30-05:00",
+              "time_semantics": "received_before_capture_forecast_valid_at_kickoff",
+              "location_source": "geocoded_venue_city_qualified",
+              "forecast_valid_at": "2026-10-24T14:00:00-05:00"
+            },
+            "home_spread_quote_id": 278967,
+            "precipitation_inches": 0
+          },
+          "independent_result_rating": null
+        },
+        "diagnostics": {
+          "fpi_home_margin": 15.1,
+          "football_signals": {
+            "total_adjustment": 0,
+            "spread_adjustment": 2
+          }
+        },
+        "metadata": {
+          "forecast_coordination": {
+            "total": 54.38,
+            "status": "historically_evaluated_limited_sample",
+            "version": "cfb-forecast-coordination-v2",
+            "fallbacks": [],
+            "home_line": -15.96,
+            "quote_ids": {
+              "total": 278969,
+              "spread": 278967
+            },
+            "away_points": 19.21,
+            "home_margin": 15.96,
+            "home_points": 35.17,
+            "policy_hash": "680d44769f33190f0b479b24bd3578cdd970beb2f6d861f581fdcc71a94839b1",
+            "original_primary": {
+              "total": 54.7,
+              "home_margin": 15.9
+            },
+            "effective_weights": {
+              "total_market": 0.1,
+              "margin_market": 0.1,
+              "total_alternative": 0,
+              "margin_alternative": 0
+            },
+            "independent_total": 54.7,
+            "probability_status": "uncalibrated_model_estimate",
+            "winner_disagreement": false,
+            "market_effect_points": {
+              "total": -0.32,
+              "margin": 0.06
+            },
+            "independent_home_margin": 15.9,
+            "prospectively_validated": false,
+            "removed_market_rule_ids": [],
+            "physical_total_adjustment": 0,
+            "retained_indirect_effects": [
+              "External FPI assumptions and pre-snapshot Elo history are retained."
+            ],
+            "alternative_margin_disagreement": 3
+          }
+        }
+      },
+      "selected_side": "home",
+      "quote": {
+        "id": 376917,
+        "game_id": 523,
+        "bookmaker_key": "draftkings",
+        "market_key": "h2h",
+        "side": "home",
+        "line": null,
+        "price": -575,
+        "captured_at": "2026-10-23T23:52:21.000000Z",
+        "observed_at": "2026-10-23T23:51:59Z"
+      }
+    },
+    {
+      "game": {
+        "game_id": 524,
+        "public_id": null,
+        "event_id": 524,
+        "kickoff": "2026-10-24T23:30:00.000000Z",
+        "home": {
+          "id": 62,
+          "school": "Kentucky",
+          "mascot": "Wildcats",
+          "abbreviation": "UK"
+        },
+        "away": {
+          "id": 156,
+          "school": "Vanderbilt",
+          "mascot": "Commodores",
+          "abbreviation": "VAN"
+        },
+        "status": "STATUS_SCHEDULED",
+        "score": [
+          null,
+          null
+        ],
+        "odds_updated_at": "2026-10-23T23:52:29.000000Z",
+        "venue_city": "Lexington",
+        "venue_state": "KY",
+        "neutral_site": 0
+      },
+      "forecast": {
+        "prediction_id": "01m56jcae3yezxj70bty04mjxw",
+        "event_id": 524,
+        "snapshot_id": 16722,
+        "captured_at": "2026-10-18T03:55:06.000000Z",
+        "generated_at": "2026-10-18T03:55:06.000000Z",
+        "release": "1.10.1",
+        "safe": true,
+        "markets": [
+          {
+            "market_type": "moneyline",
+            "selection": "away",
+            "probability": "0.074929",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "moneyline",
+            "selection": "home",
+            "probability": "0.925071",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "spread",
+            "selection": "home",
+            "probability": null,
+            "projected_line": "-15.0800",
+            "projected_score": null
+          },
+          {
+            "market_type": "total",
+            "selection": "combined",
+            "probability": null,
+            "projected_line": "54.9300",
+            "projected_score": null
+          }
+        ],
+        "inputs": {
+          "away": {
+            "metrics": {
+              "fpi": 1.3,
+              "wins": 3,
+              "losses": 4,
+              "net_rating": -6.1,
+              "power_rating": -4.764,
+              "cfbd_wepa_net": -0.0798,
+              "record_season": 2026,
+              "net_havoc_rate": -0.012,
+              "yards_per_game": 354.3,
+              "points_per_game": 23.6,
+              "defensive_rating": 29.7,
+              "net_success_rate": -0.031,
+              "offensive_rating": 23.6,
+              "cfbd_wepa_defense": 0.1175,
+              "cfbd_wepa_offense": 0.0377,
+              "net_explosiveness": 0.0728,
+              "predictive_rating": null,
+              "recent_form_rating": -15.824,
+              "offensive_sack_rate": 0.0565,
+              "rest_travel_fatigue": 0.4,
+              "defensive_havoc_rate": 0.145,
+              "offensive_havoc_rate": 0.157,
+              "offensive_line_yards": 2.9964,
+              "offensive_stuff_rate": 0.1649,
+              "strength_of_schedule": 1533.286,
+              "net_true_epa_per_play": -0.036,
+              "offensive_line_rating": 0.1824,
+              "qb_environment_rating": -0.0301,
+              "turnover_differential": -0.7,
+              "defensive_front_rating": -0.2323,
+              "defensive_success_rate": 0.4329,
+              "offensive_success_rate": 0.4019,
+              "passing_yards_per_game": 235.1,
+              "rushing_yards_per_game": 119.1,
+              "yards_allowed_per_game": 365.6,
+              "defensive_explosiveness": 1.2218,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.2946,
+              "points_allowed_per_game": 29.7,
+              "defensive_true_epa_per_play": 0.059,
+              "injury_adjusted_team_rating": 1526,
+              "offensive_true_epa_per_play": 0.023
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 465,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 7516
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 7,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "home": {
+            "metrics": {
+              "fpi": 11.7,
+              "wins": 6,
+              "losses": 1,
+              "net_rating": 6.9,
+              "power_rating": 7.574,
+              "cfbd_wepa_net": 0.1236,
+              "record_season": 2026,
+              "net_havoc_rate": 0.055,
+              "yards_per_game": 387.9,
+              "points_per_game": 32.7,
+              "defensive_rating": 25.9,
+              "net_success_rate": 0.0331,
+              "offensive_rating": 32.7,
+              "cfbd_wepa_defense": 0.025,
+              "cfbd_wepa_offense": 0.1486,
+              "net_explosiveness": -0.0176,
+              "predictive_rating": null,
+              "recent_form_rating": 7.963,
+              "offensive_sack_rate": 0.0673,
+              "rest_travel_fatigue": 1.65,
+              "defensive_havoc_rate": 0.184,
+              "offensive_havoc_rate": 0.129,
+              "offensive_line_yards": 3.1822,
+              "offensive_stuff_rate": 0.1731,
+              "strength_of_schedule": 1557.429,
+              "net_true_epa_per_play": 0.087,
+              "offensive_line_rating": 0.1794,
+              "qb_environment_rating": 0.0668,
+              "turnover_differential": 1.6,
+              "defensive_front_rating": -0.0317,
+              "defensive_success_rate": 0.4463,
+              "offensive_success_rate": 0.4794,
+              "passing_yards_per_game": 221.7,
+              "rushing_yards_per_game": 166.1,
+              "yards_allowed_per_game": 377,
+              "defensive_explosiveness": 1.1703,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.1527,
+              "points_allowed_per_game": 25.9,
+              "defensive_true_epa_per_play": -0.015,
+              "injury_adjusted_team_rating": 1552,
+              "offensive_true_epa_per_play": 0.073
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 462,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 1541
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 7,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "signal_context": {
+            "total": 52.5,
+            "is_indoor": false,
+            "conference": true,
+            "home_spread": -9.5,
+            "temperature_f": 64,
+            "wind_gust_mph": 6,
+            "away_rest_days": 14,
+            "home_rest_days": 14,
+            "total_quote_id": 275773,
+            "wind_speed_mph": 5.2,
+            "weather_evidence": {
+              "provider": "open_meteo",
+              "weather_id": 362,
+              "available_at": "2026-10-17T21:05:46-05:00",
+              "time_semantics": "received_before_capture_forecast_valid_at_kickoff",
+              "location_source": "geocoded_venue_city_qualified",
+              "forecast_valid_at": "2026-10-24T18:00:00-05:00"
+            },
+            "home_spread_quote_id": 275771,
+            "precipitation_inches": 0
+          },
+          "independent_result_rating": null
+        },
+        "diagnostics": {
+          "fpi_home_margin": 12.6,
+          "football_signals": {
+            "total_adjustment": 0,
+            "spread_adjustment": 2
+          }
+        },
+        "metadata": {
+          "forecast_coordination": {
+            "total": 54.93,
+            "status": "historically_evaluated_limited_sample",
+            "version": "cfb-forecast-coordination-v2",
+            "fallbacks": [],
+            "home_line": -15.08,
+            "quote_ids": {
+              "total": 275773,
+              "spread": 275771
+            },
+            "away_points": 19.925,
+            "home_margin": 15.08,
+            "home_points": 35.005,
+            "policy_hash": "680d44769f33190f0b479b24bd3578cdd970beb2f6d861f581fdcc71a94839b1",
+            "original_primary": {
+              "total": 55.2,
+              "home_margin": 15.7
+            },
+            "effective_weights": {
+              "total_market": 0.1,
+              "margin_market": 0.1,
+              "total_alternative": 0,
+              "margin_alternative": 0
+            },
+            "independent_total": 55.2,
+            "probability_status": "uncalibrated_model_estimate",
+            "winner_disagreement": false,
+            "market_effect_points": {
+              "total": -0.27,
+              "margin": -0.62
+            },
+            "independent_home_margin": 15.7,
+            "prospectively_validated": false,
+            "removed_market_rule_ids": [],
+            "physical_total_adjustment": 0,
+            "retained_indirect_effects": [
+              "External FPI assumptions and pre-snapshot Elo history are retained."
+            ],
+            "alternative_margin_disagreement": 9.2
+          }
+        }
+      },
+      "selected_side": "home",
+      "quote": {
+        "id": 377331,
+        "game_id": 524,
+        "bookmaker_key": "draftkings",
+        "market_key": "h2h",
+        "side": "home",
+        "line": null,
+        "price": -440,
+        "captured_at": "2026-10-23T23:52:28.000000Z",
+        "observed_at": "2026-10-23T23:51:59Z"
+      }
+    },
+    {
+      "game": {
+        "game_id": 542,
+        "public_id": null,
+        "event_id": 542,
+        "kickoff": "2026-10-24T16:00:00.000000Z",
+        "home": {
+          "id": 86,
+          "school": "Michigan",
+          "mascot": "Wolverines",
+          "abbreviation": "MICH"
+        },
+        "away": {
+          "id": 55,
+          "school": "Indiana",
+          "mascot": "Hoosiers",
+          "abbreviation": "IU"
+        },
+        "status": "STATUS_SCHEDULED",
+        "score": [
+          null,
+          null
+        ],
+        "odds_updated_at": "2026-10-23T23:52:18.000000Z",
+        "venue_city": "Ann Arbor",
+        "venue_state": "MI",
+        "neutral_site": 0
+      },
+      "forecast": {
+        "prediction_id": "01m56jdbqxmjdd3zer21mt54q2",
+        "event_id": 542,
+        "snapshot_id": 16731,
+        "captured_at": "2026-10-18T03:55:40.000000Z",
+        "generated_at": "2026-10-18T03:55:40.000000Z",
+        "release": "1.10.1",
+        "safe": true,
+        "markets": [
+          {
+            "market_type": "moneyline",
+            "selection": "away",
+            "probability": "0.849838",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "moneyline",
+            "selection": "home",
+            "probability": "0.150162",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "spread",
+            "selection": "home",
+            "probability": null,
+            "projected_line": "10.4000",
+            "projected_score": null
+          },
+          {
+            "market_type": "total",
+            "selection": "combined",
+            "probability": null,
+            "projected_line": "47.1800",
+            "projected_score": null
+          }
+        ],
+        "inputs": {
+          "away": {
+            "metrics": {
+              "fpi": 25.5,
+              "wins": 6,
+              "losses": 1,
+              "net_rating": 23.7,
+              "power_rating": 14.888,
+              "cfbd_wepa_net": 0.2417,
+              "record_season": 2026,
+              "net_havoc_rate": 0.076,
+              "yards_per_game": 449.3,
+              "points_per_game": 36.6,
+              "defensive_rating": 12.9,
+              "net_success_rate": 0.1108,
+              "offensive_rating": 36.6,
+              "cfbd_wepa_defense": 0.0107,
+              "cfbd_wepa_offense": 0.2524,
+              "net_explosiveness": 0.0308,
+              "predictive_rating": null,
+              "recent_form_rating": 12.185,
+              "offensive_sack_rate": 0.0535,
+              "rest_travel_fatigue": 0.4,
+              "defensive_havoc_rate": 0.194,
+              "offensive_havoc_rate": 0.118,
+              "offensive_line_yards": 3.1843,
+              "offensive_stuff_rate": 0.1571,
+              "strength_of_schedule": 1535.143,
+              "net_true_epa_per_play": 0.254,
+              "offensive_line_rating": 0.276,
+              "qb_environment_rating": 0.248,
+              "turnover_differential": 0.4,
+              "defensive_front_rating": 0.2558,
+              "defensive_success_rate": 0.3553,
+              "offensive_success_rate": 0.4661,
+              "passing_yards_per_game": 249.1,
+              "rushing_yards_per_game": 200.1,
+              "yards_allowed_per_game": 270.4,
+              "defensive_explosiveness": 1.4036,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.4344,
+              "points_allowed_per_game": 12.9,
+              "defensive_true_epa_per_play": -0.045,
+              "injury_adjusted_team_rating": 1681,
+              "offensive_true_epa_per_play": 0.209
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 481,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 1416
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 7,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "home": {
+            "metrics": {
+              "fpi": 10.9,
+              "wins": 4,
+              "losses": 2,
+              "net_rating": 6.5,
+              "power_rating": 6.113,
+              "cfbd_wepa_net": 0.0645,
+              "record_season": 2026,
+              "net_havoc_rate": -0.002,
+              "yards_per_game": 313.3,
+              "points_per_game": 22.7,
+              "defensive_rating": 16.2,
+              "net_success_rate": 0.072,
+              "offensive_rating": 22.7,
+              "cfbd_wepa_defense": 0.0238,
+              "cfbd_wepa_offense": 0.0883,
+              "net_explosiveness": 0.0746,
+              "predictive_rating": null,
+              "recent_form_rating": 6.02,
+              "offensive_sack_rate": 0.0625,
+              "rest_travel_fatigue": 0,
+              "defensive_havoc_rate": 0.164,
+              "offensive_havoc_rate": 0.166,
+              "offensive_line_yards": 3.1214,
+              "offensive_stuff_rate": 0.1458,
+              "strength_of_schedule": 1526.833,
+              "net_true_epa_per_play": 0.185,
+              "offensive_line_rating": 0.2567,
+              "qb_environment_rating": -0.0678,
+              "turnover_differential": -0.5,
+              "defensive_front_rating": 0.0968,
+              "defensive_success_rate": 0.3469,
+              "offensive_success_rate": 0.4189,
+              "passing_yards_per_game": 165.7,
+              "rushing_yards_per_game": 147.7,
+              "yards_allowed_per_game": 256.5,
+              "defensive_explosiveness": 1.1125,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.1871,
+              "points_allowed_per_game": 16.2,
+              "defensive_true_epa_per_play": -0.135,
+              "injury_adjusted_team_rating": 1619,
+              "offensive_true_epa_per_play": 0.05
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 483,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 17574
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 6,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "signal_context": {
+            "total": 42.5,
+            "is_indoor": false,
+            "conference": true,
+            "home_spread": 9.5,
+            "temperature_f": 62.3,
+            "wind_gust_mph": 14.3,
+            "away_rest_days": 14,
+            "home_rest_days": 21,
+            "total_quote_id": 278963,
+            "wind_speed_mph": 9.9,
+            "weather_evidence": {
+              "provider": "open_meteo",
+              "weather_id": 296,
+              "available_at": "2026-10-17T21:05:10-05:00",
+              "time_semantics": "received_before_capture_forecast_valid_at_kickoff",
+              "location_source": "geocoded_venue_city_qualified",
+              "forecast_valid_at": "2026-10-24T11:00:00-05:00"
+            },
+            "home_spread_quote_id": 278962,
+            "precipitation_inches": 0
+          },
+          "independent_result_rating": null
+        },
+        "diagnostics": {
+          "fpi_home_margin": -12.4,
+          "football_signals": {
+            "total_adjustment": 0,
+            "spread_adjustment": 1.250728
+          }
+        },
+        "metadata": {
+          "forecast_coordination": {
+            "total": 47.18,
+            "status": "historically_evaluated_limited_sample",
+            "version": "cfb-forecast-coordination-v2",
+            "fallbacks": [],
+            "home_line": 10.4,
+            "quote_ids": {
+              "total": 278963,
+              "spread": 278962
+            },
+            "away_points": 28.79,
+            "home_margin": -10.4,
+            "home_points": 18.39,
+            "policy_hash": "680d44769f33190f0b479b24bd3578cdd970beb2f6d861f581fdcc71a94839b1",
+            "original_primary": {
+              "total": 47.7,
+              "home_margin": -10.5
+            },
+            "effective_weights": {
+              "total_market": 0.1,
+              "margin_market": 0.1,
+              "total_alternative": 0,
+              "margin_alternative": 0
+            },
+            "independent_total": 47.7,
+            "probability_status": "uncalibrated_model_estimate",
+            "winner_disagreement": false,
+            "market_effect_points": {
+              "total": -0.52,
+              "margin": 0.1
+            },
+            "independent_home_margin": -10.5,
+            "prospectively_validated": false,
+            "removed_market_rule_ids": [],
+            "physical_total_adjustment": 0,
+            "retained_indirect_effects": [
+              "External FPI assumptions and pre-snapshot Elo history are retained."
+            ],
+            "alternative_margin_disagreement": 0.5
+          }
+        }
+      },
+      "selected_side": "away",
+      "quote": {
+        "id": 376755,
+        "game_id": 542,
+        "bookmaker_key": "draftkings",
+        "market_key": "h2h",
+        "side": "away",
+        "line": null,
+        "price": -298,
+        "captured_at": "2026-10-23T23:52:18.000000Z",
+        "observed_at": "2026-10-23T23:51:59Z"
+      }
+    },
+    {
+      "game": {
+        "game_id": 536,
+        "public_id": null,
+        "event_id": 536,
+        "kickoff": "2026-10-24T16:00:00.000000Z",
+        "home": {
+          "id": 586,
+          "school": "SMU",
+          "mascot": "Mustangs",
+          "abbreviation": "SMU"
+        },
+        "away": {
+          "id": 16,
+          "school": "California",
+          "mascot": "Golden Bears",
+          "abbreviation": "CAL"
+        },
+        "status": "STATUS_SCHEDULED",
+        "score": [
+          null,
+          null
+        ],
+        "odds_updated_at": "2026-10-23T23:52:18.000000Z",
+        "venue_city": "Dallas",
+        "venue_state": "TX",
+        "neutral_site": 0
+      },
+      "forecast": {
+        "prediction_id": "01m56jcxccg40z0k6g3tz3a9rv",
+        "event_id": 536,
+        "snapshot_id": 16727,
+        "captured_at": "2026-10-18T03:55:26.000000Z",
+        "generated_at": "2026-10-18T03:55:26.000000Z",
+        "release": "1.10.1",
+        "safe": true,
+        "markets": [
+          {
+            "market_type": "moneyline",
+            "selection": "away",
+            "probability": "0.120964",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "moneyline",
+            "selection": "home",
+            "probability": "0.879036",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "spread",
+            "selection": "home",
+            "probability": null,
+            "projected_line": "-11.9000",
+            "projected_score": null
+          },
+          {
+            "market_type": "total",
+            "selection": "combined",
+            "probability": null,
+            "projected_line": "54.5000",
+            "projected_score": null
+          }
+        ],
+        "inputs": {
+          "away": {
+            "metrics": {
+              "fpi": -1.8,
+              "wins": 3,
+              "losses": 3,
+              "net_rating": 1.2,
+              "power_rating": 0.629,
+              "cfbd_wepa_net": -0.0969,
+              "record_season": 2026,
+              "net_havoc_rate": -0.03,
+              "yards_per_game": 397.2,
+              "points_per_game": 26.7,
+              "defensive_rating": 25.5,
+              "net_success_rate": 0.0133,
+              "offensive_rating": 26.7,
+              "cfbd_wepa_defense": 0.11,
+              "cfbd_wepa_offense": 0.0131,
+              "net_explosiveness": -0.1017,
+              "predictive_rating": null,
+              "recent_form_rating": 4.164,
+              "offensive_sack_rate": 0.0412,
+              "rest_travel_fatigue": 1.05,
+              "defensive_havoc_rate": 0.142,
+              "offensive_havoc_rate": 0.172,
+              "offensive_line_yards": 2.3967,
+              "offensive_stuff_rate": 0.24,
+              "strength_of_schedule": 1503.5,
+              "net_true_epa_per_play": -0.058,
+              "offensive_line_rating": -0.1739,
+              "qb_environment_rating": -0.0235,
+              "turnover_differential": 0.2,
+              "defensive_front_rating": -0.0963,
+              "defensive_success_rate": 0.3713,
+              "offensive_success_rate": 0.3846,
+              "passing_yards_per_game": 304.3,
+              "rushing_yards_per_game": 92.8,
+              "yards_allowed_per_game": 368.3,
+              "defensive_explosiveness": 1.4144,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.3127,
+              "points_allowed_per_game": 25.5,
+              "defensive_true_epa_per_play": -0.036,
+              "injury_adjusted_team_rating": 1466,
+              "offensive_true_epa_per_play": -0.094
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 417,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 505
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 6,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "home": {
+            "metrics": {
+              "fpi": 8.4,
+              "wins": 5,
+              "losses": 1,
+              "net_rating": 11.3,
+              "power_rating": 7.512,
+              "cfbd_wepa_net": -0.0148,
+              "record_season": 2026,
+              "net_havoc_rate": 0.067,
+              "yards_per_game": 470.8,
+              "points_per_game": 32.7,
+              "defensive_rating": 21.3,
+              "net_success_rate": 0.1111,
+              "offensive_rating": 32.7,
+              "cfbd_wepa_defense": 0.1231,
+              "cfbd_wepa_offense": 0.1083,
+              "net_explosiveness": -0.0804,
+              "predictive_rating": null,
+              "recent_form_rating": 11.526,
+              "offensive_sack_rate": 0.0326,
+              "rest_travel_fatigue": 0.4,
+              "defensive_havoc_rate": 0.201,
+              "offensive_havoc_rate": 0.134,
+              "offensive_line_yards": 2.8204,
+              "offensive_stuff_rate": 0.2043,
+              "strength_of_schedule": 1485.167,
+              "net_true_epa_per_play": 0.097,
+              "offensive_line_rating": 0.0965,
+              "qb_environment_rating": 0.2635,
+              "turnover_differential": -0.5,
+              "defensive_front_rating": 0.2395,
+              "defensive_success_rate": 0.3786,
+              "offensive_success_rate": 0.4897,
+              "passing_yards_per_game": 329.3,
+              "rushing_yards_per_game": 141.5,
+              "yards_allowed_per_game": 303,
+              "defensive_explosiveness": 1.341,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.2606,
+              "points_allowed_per_game": 21.3,
+              "defensive_true_epa_per_play": -0.004,
+              "injury_adjusted_team_rating": 1602,
+              "offensive_true_epa_per_play": 0.094
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 479,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 8719
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 6,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "signal_context": {
+            "total": null,
+            "is_indoor": false,
+            "conference": true,
+            "home_spread": null,
+            "temperature_f": 73.4,
+            "wind_gust_mph": 10.7,
+            "away_rest_days": 13,
+            "home_rest_days": 21,
+            "total_quote_id": null,
+            "wind_speed_mph": 7.1,
+            "weather_evidence": {
+              "provider": "open_meteo",
+              "weather_id": 294,
+              "available_at": "2026-10-17T21:05:09-05:00",
+              "time_semantics": "received_before_capture_forecast_valid_at_kickoff",
+              "location_source": "geocoded_venue_city_qualified",
+              "forecast_valid_at": "2026-10-24T11:00:00-05:00"
+            },
+            "home_spread_quote_id": null,
+            "precipitation_inches": 0
+          },
+          "independent_result_rating": null
+        },
+        "diagnostics": {
+          "fpi_home_margin": 12.4,
+          "football_signals": {
+            "total_adjustment": 0,
+            "spread_adjustment": 0.146512
+          }
+        },
+        "metadata": {
+          "forecast_coordination": {
+            "total": 54.5,
+            "status": "historically_evaluated_limited_sample",
+            "version": "cfb-forecast-coordination-v2",
+            "fallbacks": [
+              "missing_frozen_market_margin",
+              "missing_frozen_market_total"
+            ],
+            "home_line": -11.9,
+            "quote_ids": {
+              "total": null,
+              "spread": null
+            },
+            "away_points": 21.3,
+            "home_margin": 11.9,
+            "home_points": 33.2,
+            "policy_hash": "680d44769f33190f0b479b24bd3578cdd970beb2f6d861f581fdcc71a94839b1",
+            "original_primary": {
+              "total": 54.5,
+              "home_margin": 11.9
+            },
+            "effective_weights": {
+              "total_market": 0,
+              "margin_market": 0,
+              "total_alternative": 0,
+              "margin_alternative": 0
+            },
+            "independent_total": 54.5,
+            "probability_status": "uncalibrated_model_estimate",
+            "winner_disagreement": false,
+            "market_effect_points": {
+              "total": 0,
+              "margin": 0
+            },
+            "independent_home_margin": 11.9,
+            "prospectively_validated": false,
+            "removed_market_rule_ids": [],
+            "physical_total_adjustment": 0,
+            "retained_indirect_effects": [
+              "External FPI assumptions and pre-snapshot Elo history are retained."
+            ],
+            "alternative_margin_disagreement": 6
+          }
+        }
+      },
+      "selected_side": "home",
+      "quote": {
+        "id": 376708,
+        "game_id": 536,
+        "bookmaker_key": "draftkings",
+        "market_key": "h2h",
+        "side": "home",
+        "line": null,
+        "price": -1100,
+        "captured_at": "2026-10-23T23:52:17.000000Z",
+        "observed_at": "2026-10-23T23:51:59Z"
+      }
+    },
+    {
+      "game": {
+        "game_id": 544,
+        "public_id": null,
+        "event_id": 544,
+        "kickoff": "2026-10-24T16:00:00.000000Z",
+        "home": {
+          "id": 50,
+          "school": "Northwestern",
+          "mascot": "Wildcats",
+          "abbreviation": "NU"
+        },
+        "away": {
+          "id": 112,
+          "school": "Rutgers",
+          "mascot": "Scarlet Knights",
+          "abbreviation": "RUTG"
+        },
+        "status": "STATUS_SCHEDULED",
+        "score": [
+          null,
+          null
+        ],
+        "odds_updated_at": "2026-10-23T23:52:19.000000Z",
+        "venue_city": "Evanston",
+        "venue_state": "IL",
+        "neutral_site": 0
+      },
+      "forecast": {
+        "prediction_id": "01m56jdefawmp9xxg3waqt3x2k",
+        "event_id": 544,
+        "snapshot_id": 16732,
+        "captured_at": "2026-10-18T03:55:44.000000Z",
+        "generated_at": "2026-10-18T03:55:44.000000Z",
+        "release": "1.10.1",
+        "safe": true,
+        "markets": [
+          {
+            "market_type": "moneyline",
+            "selection": "away",
+            "probability": "0.022241",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "moneyline",
+            "selection": "home",
+            "probability": "0.977759",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "spread",
+            "selection": "home",
+            "probability": null,
+            "projected_line": "-22.7000",
+            "projected_score": null
+          },
+          {
+            "market_type": "total",
+            "selection": "combined",
+            "probability": null,
+            "projected_line": "57.6000",
+            "projected_score": null
+          }
+        ],
+        "inputs": {
+          "away": {
+            "metrics": {
+              "fpi": -5,
+              "wins": 2,
+              "losses": 4,
+              "net_rating": -0.7,
+              "power_rating": -1.405,
+              "cfbd_wepa_net": -0.1434,
+              "record_season": 2026,
+              "net_havoc_rate": -0.019,
+              "yards_per_game": 403.3,
+              "points_per_game": 31.2,
+              "defensive_rating": 31.8,
+              "net_success_rate": -0.0076,
+              "offensive_rating": 31.2,
+              "cfbd_wepa_defense": 0.196,
+              "cfbd_wepa_offense": 0.0526,
+              "net_explosiveness": 0.0628,
+              "predictive_rating": null,
+              "recent_form_rating": 2.344,
+              "offensive_sack_rate": 0.0714,
+              "rest_travel_fatigue": 0.7,
+              "defensive_havoc_rate": 0.13,
+              "offensive_havoc_rate": 0.149,
+              "offensive_line_yards": 2.9839,
+              "offensive_stuff_rate": 0.1548,
+              "strength_of_schedule": 1488.167,
+              "net_true_epa_per_play": null,
+              "offensive_line_rating": 0.1547,
+              "qb_environment_rating": 0.1524,
+              "turnover_differential": -0.8,
+              "defensive_front_rating": -0.4343,
+              "defensive_success_rate": 0.4777,
+              "offensive_success_rate": 0.4701,
+              "passing_yards_per_game": 265.8,
+              "rushing_yards_per_game": 137.5,
+              "yards_allowed_per_game": 402.5,
+              "defensive_explosiveness": 1.284,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.3468,
+              "points_allowed_per_game": 31.8,
+              "defensive_true_epa_per_play": null,
+              "injury_adjusted_team_rating": 1430,
+              "offensive_true_epa_per_play": null
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 482,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 9037
+            },
+            "historical_play_quality": {
+              "state": "incomplete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 6,
+              "held_game_ids": [
+                482
+              ],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "home": {
+            "metrics": {
+              "fpi": 14,
+              "wins": 5,
+              "losses": 1,
+              "net_rating": 16.5,
+              "power_rating": 12.07,
+              "cfbd_wepa_net": 0.1325,
+              "record_season": 2026,
+              "net_havoc_rate": 0.003,
+              "yards_per_game": 424.5,
+              "points_per_game": 33.5,
+              "defensive_rating": 17,
+              "net_success_rate": 0.0627,
+              "offensive_rating": 33.5,
+              "cfbd_wepa_defense": 0.0822,
+              "cfbd_wepa_offense": 0.2147,
+              "net_explosiveness": 0.2074,
+              "predictive_rating": null,
+              "recent_form_rating": 15.797,
+              "offensive_sack_rate": 0.0892,
+              "rest_travel_fatigue": 0.7,
+              "defensive_havoc_rate": 0.16,
+              "offensive_havoc_rate": 0.157,
+              "offensive_line_yards": 3.0908,
+              "offensive_stuff_rate": 0.1949,
+              "strength_of_schedule": 1499.833,
+              "net_true_epa_per_play": 0.197,
+              "offensive_line_rating": 0.0083,
+              "qb_environment_rating": 0.1783,
+              "turnover_differential": 1.2,
+              "defensive_front_rating": -0.1533,
+              "defensive_success_rate": 0.4373,
+              "offensive_success_rate": 0.5,
+              "passing_yards_per_game": 233,
+              "rushing_yards_per_game": 191.5,
+              "yards_allowed_per_game": 368,
+              "defensive_explosiveness": 1.1278,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.3352,
+              "points_allowed_per_game": 17,
+              "defensive_true_epa_per_play": -0.069,
+              "injury_adjusted_team_rating": 1528,
+              "offensive_true_epa_per_play": 0.128
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 484,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 13012
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 6,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "signal_context": {
+            "total": null,
+            "is_indoor": false,
+            "conference": true,
+            "home_spread": null,
+            "temperature_f": 64,
+            "wind_gust_mph": 25.7,
+            "away_rest_days": 20,
+            "home_rest_days": 13,
+            "total_quote_id": null,
+            "wind_speed_mph": 12.1,
+            "weather_evidence": {
+              "provider": "open_meteo",
+              "weather_id": 297,
+              "available_at": "2026-10-17T21:05:11-05:00",
+              "time_semantics": "received_before_capture_forecast_valid_at_kickoff",
+              "location_source": "geocoded_venue_city_qualified",
+              "forecast_valid_at": "2026-10-24T11:00:00-05:00"
+            },
+            "home_spread_quote_id": null,
+            "precipitation_inches": 0
+          },
+          "independent_result_rating": null
+        },
+        "diagnostics": {
+          "fpi_home_margin": 21.2,
+          "football_signals": {
+            "total_adjustment": 0,
+            "spread_adjustment": 2
+          }
+        },
+        "metadata": {
+          "forecast_coordination": {
+            "total": 57.6,
+            "status": "historically_evaluated_limited_sample",
+            "version": "cfb-forecast-coordination-v2",
+            "fallbacks": [
+              "missing_frozen_market_margin",
+              "missing_frozen_market_total"
+            ],
+            "home_line": -22.7,
+            "quote_ids": {
+              "total": null,
+              "spread": null
+            },
+            "away_points": 17.45,
+            "home_margin": 22.7,
+            "home_points": 40.15,
+            "policy_hash": "680d44769f33190f0b479b24bd3578cdd970beb2f6d861f581fdcc71a94839b1",
+            "original_primary": {
+              "total": 57.6,
+              "home_margin": 22.7
+            },
+            "effective_weights": {
+              "total_market": 0,
+              "margin_market": 0,
+              "total_alternative": 0,
+              "margin_alternative": 0
+            },
+            "independent_total": 57.6,
+            "probability_status": "uncalibrated_model_estimate",
+            "winner_disagreement": false,
+            "market_effect_points": {
+              "total": 0,
+              "margin": 0
+            },
+            "independent_home_margin": 22.7,
+            "prospectively_validated": false,
+            "removed_market_rule_ids": [],
+            "physical_total_adjustment": 0,
+            "retained_indirect_effects": [
+              "External FPI assumptions and pre-snapshot Elo history are retained."
+            ],
+            "alternative_margin_disagreement": 6.2
+          }
+        }
+      },
+      "selected_side": "home",
+      "quote": {
+        "id": 376791,
+        "game_id": 544,
+        "bookmaker_key": "draftkings",
+        "market_key": "h2h",
+        "side": "home",
+        "line": null,
+        "price": -750,
+        "captured_at": "2026-10-23T23:52:19.000000Z",
+        "observed_at": "2026-10-23T23:51:59Z"
+      }
+    },
+    {
+      "game": {
+        "game_id": 558,
+        "public_id": null,
+        "event_id": 558,
+        "kickoff": "2026-10-24T20:00:00.000000Z",
+        "home": {
+          "id": 632,
+          "school": "Troy",
+          "mascot": "Trojans",
+          "abbreviation": "TROY"
+        },
+        "away": {
+          "id": 538,
+          "school": "UL Monroe",
+          "mascot": "Warhawks",
+          "abbreviation": "ULM"
+        },
+        "status": "STATUS_SCHEDULED",
+        "score": [
+          null,
+          null
+        ],
+        "odds_updated_at": "2026-10-23T23:52:25.000000Z",
+        "venue_city": "Troy",
+        "venue_state": "AL",
+        "neutral_site": 0
+      },
+      "forecast": {
+        "prediction_id": "01m56jen7qxg4a0b3w2b05xn41",
+        "event_id": 558,
+        "snapshot_id": 16744,
+        "captured_at": "2026-10-18T03:56:24.000000Z",
+        "generated_at": "2026-10-18T03:56:24.000000Z",
+        "release": "1.10.1",
+        "safe": true,
+        "markets": [
+          {
+            "market_type": "moneyline",
+            "selection": "away",
+            "probability": "0.041753",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "moneyline",
+            "selection": "home",
+            "probability": "0.958247",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "spread",
+            "selection": "home",
+            "probability": null,
+            "projected_line": "-18.8000",
+            "projected_score": null
+          },
+          {
+            "market_type": "total",
+            "selection": "combined",
+            "probability": null,
+            "projected_line": "53.9000",
+            "projected_score": null
+          }
+        ],
+        "inputs": {
+          "away": {
+            "metrics": {
+              "fpi": -24.9,
+              "wins": 0,
+              "losses": 6,
+              "net_rating": -21.2,
+              "power_rating": -17.053,
+              "cfbd_wepa_net": -0.1814,
+              "record_season": 2026,
+              "net_havoc_rate": -0.065,
+              "yards_per_game": 341,
+              "points_per_game": 20,
+              "defensive_rating": 41.2,
+              "net_success_rate": -0.0686,
+              "offensive_rating": 20,
+              "cfbd_wepa_defense": 0.2347,
+              "cfbd_wepa_offense": 0.0533,
+              "net_explosiveness": -0.0817,
+              "predictive_rating": null,
+              "recent_form_rating": -17.164,
+              "offensive_sack_rate": 0.0539,
+              "rest_travel_fatigue": 1.3,
+              "defensive_havoc_rate": 0.113,
+              "offensive_havoc_rate": 0.178,
+              "offensive_line_yards": 2.7702,
+              "offensive_stuff_rate": 0.2119,
+              "strength_of_schedule": 1448.167,
+              "net_true_epa_per_play": null,
+              "offensive_line_rating": -0.0178,
+              "qb_environment_rating": -0.0609,
+              "turnover_differential": -0.8,
+              "defensive_front_rating": -0.5785,
+              "defensive_success_rate": 0.4946,
+              "offensive_success_rate": 0.426,
+              "passing_yards_per_game": 220.8,
+              "rushing_yards_per_game": 120.2,
+              "yards_allowed_per_game": 481.8,
+              "defensive_explosiveness": 1.2097,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.128,
+              "points_allowed_per_game": 41.2,
+              "defensive_true_epa_per_play": null,
+              "injury_adjusted_team_rating": 1309,
+              "offensive_true_epa_per_play": null
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 501,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 10004
+            },
+            "historical_play_quality": {
+              "state": "incomplete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 6,
+              "held_game_ids": [
+                501
+              ],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "home": {
+            "metrics": {
+              "fpi": -6.2,
+              "wins": 3,
+              "losses": 3,
+              "net_rating": -1.2,
+              "power_rating": -2.827,
+              "cfbd_wepa_net": -0.0559,
+              "record_season": 2026,
+              "net_havoc_rate": -0.028,
+              "yards_per_game": 402.7,
+              "points_per_game": 24.3,
+              "defensive_rating": 25.5,
+              "net_success_rate": 0.0059,
+              "offensive_rating": 24.3,
+              "cfbd_wepa_defense": 0.1554,
+              "cfbd_wepa_offense": 0.0995,
+              "net_explosiveness": -0.0299,
+              "predictive_rating": null,
+              "recent_form_rating": -3.873,
+              "offensive_sack_rate": 0.0573,
+              "rest_travel_fatigue": 1.6,
+              "defensive_havoc_rate": 0.146,
+              "offensive_havoc_rate": 0.174,
+              "offensive_line_yards": 3.0132,
+              "offensive_stuff_rate": 0.1806,
+              "strength_of_schedule": 1474.5,
+              "net_true_epa_per_play": 0.008,
+              "offensive_line_rating": 0.1391,
+              "qb_environment_rating": -0.0219,
+              "turnover_differential": 0,
+              "defensive_front_rating": -0.175,
+              "defensive_success_rate": 0.4124,
+              "offensive_success_rate": 0.4183,
+              "passing_yards_per_game": 198,
+              "rushing_yards_per_game": 204.7,
+              "yards_allowed_per_game": 350,
+              "defensive_explosiveness": 1.2684,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.2385,
+              "points_allowed_per_game": 25.5,
+              "defensive_true_epa_per_play": 0.03,
+              "injury_adjusted_team_rating": 1483,
+              "offensive_true_epa_per_play": 0.038
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 500,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 7412
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 6,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "signal_context": {
+            "total": null,
+            "is_indoor": false,
+            "conference": true,
+            "home_spread": null,
+            "temperature_f": 72.8,
+            "wind_gust_mph": 13.4,
+            "away_rest_days": 20,
+            "home_rest_days": 17,
+            "total_quote_id": null,
+            "wind_speed_mph": 9.3,
+            "weather_evidence": {
+              "provider": "open_meteo",
+              "weather_id": 344,
+              "available_at": "2026-10-17T21:05:37-05:00",
+              "time_semantics": "received_before_capture_forecast_valid_at_kickoff",
+              "location_source": "geocoded_venue_city_qualified",
+              "forecast_valid_at": "2026-10-24T15:00:00-05:00"
+            },
+            "home_spread_quote_id": null,
+            "precipitation_inches": 0
+          },
+          "independent_result_rating": null
+        },
+        "diagnostics": {
+          "fpi_home_margin": 20.9,
+          "football_signals": {
+            "total_adjustment": 0,
+            "spread_adjustment": -1.574785
+          }
+        },
+        "metadata": {
+          "forecast_coordination": {
+            "total": 53.9,
+            "status": "historically_evaluated_limited_sample",
+            "version": "cfb-forecast-coordination-v2",
+            "fallbacks": [
+              "missing_frozen_market_margin",
+              "missing_frozen_market_total"
+            ],
+            "home_line": -18.8,
+            "quote_ids": {
+              "total": null,
+              "spread": null
+            },
+            "away_points": 17.55,
+            "home_margin": 18.8,
+            "home_points": 36.35,
+            "policy_hash": "680d44769f33190f0b479b24bd3578cdd970beb2f6d861f581fdcc71a94839b1",
+            "original_primary": {
+              "total": 53.9,
+              "home_margin": 18.8
+            },
+            "effective_weights": {
+              "total_market": 0,
+              "margin_market": 0,
+              "total_alternative": 0,
+              "margin_alternative": 0
+            },
+            "independent_total": 53.9,
+            "probability_status": "uncalibrated_model_estimate",
+            "winner_disagreement": false,
+            "market_effect_points": {
+              "total": 0,
+              "margin": 0
+            },
+            "independent_home_margin": 18.8,
+            "prospectively_validated": false,
+            "removed_market_rule_ids": [],
+            "physical_total_adjustment": 0,
+            "retained_indirect_effects": [
+              "External FPI assumptions and pre-snapshot Elo history are retained."
+            ],
+            "alternative_margin_disagreement": 2.1
+          }
+        }
+      },
+      "selected_side": "home",
+      "quote": {
+        "id": 377151,
+        "game_id": 558,
+        "bookmaker_key": "draftkings",
+        "market_key": "h2h",
+        "side": "home",
+        "line": null,
+        "price": -600,
+        "captured_at": "2026-10-23T23:52:25.000000Z",
+        "observed_at": "2026-10-23T23:51:59Z"
+      }
+    },
+    {
+      "game": {
+        "game_id": 565,
+        "public_id": null,
+        "event_id": 565,
+        "kickoff": "2026-10-24T23:30:00.000000Z",
+        "home": {
+          "id": 212,
+          "school": "Texas State",
+          "mascot": "Bobcats",
+          "abbreviation": "TXST"
+        },
+        "away": {
+          "id": 213,
+          "school": "Utah State",
+          "mascot": "Aggies",
+          "abbreviation": "USU"
+        },
+        "status": "STATUS_SCHEDULED",
+        "score": [
+          null,
+          null
+        ],
+        "odds_updated_at": "2026-10-23T23:52:29.000000Z",
+        "venue_city": "San Marcos",
+        "venue_state": "TX",
+        "neutral_site": 0
+      },
+      "forecast": {
+        "prediction_id": "01m56jfa7sy24w1bwscvwy2fg5",
+        "event_id": 565,
+        "snapshot_id": 16751,
+        "captured_at": "2026-10-18T03:56:45.000000Z",
+        "generated_at": "2026-10-18T03:56:45.000000Z",
+        "release": "1.10.1",
+        "safe": true,
+        "markets": [
+          {
+            "market_type": "moneyline",
+            "selection": "away",
+            "probability": "0.145957",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "moneyline",
+            "selection": "home",
+            "probability": "0.854043",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "spread",
+            "selection": "home",
+            "probability": null,
+            "projected_line": "-10.6000",
+            "projected_score": null
+          },
+          {
+            "market_type": "total",
+            "selection": "combined",
+            "probability": null,
+            "projected_line": "55.9000",
+            "projected_score": null
+          }
+        ],
+        "inputs": {
+          "away": {
+            "metrics": {
+              "fpi": -7.2,
+              "wins": 2,
+              "losses": 4,
+              "net_rating": -9,
+              "power_rating": -5.542,
+              "cfbd_wepa_net": -0.0554,
+              "record_season": 2026,
+              "net_havoc_rate": -0.05,
+              "yards_per_game": 310,
+              "points_per_game": 14.5,
+              "defensive_rating": 23.5,
+              "net_success_rate": -0.041,
+              "offensive_rating": 14.5,
+              "cfbd_wepa_defense": 0.0582,
+              "cfbd_wepa_offense": 0.0028,
+              "net_explosiveness": 0.2041,
+              "predictive_rating": null,
+              "recent_form_rating": -7.688,
+              "offensive_sack_rate": 0.095,
+              "rest_travel_fatigue": 1.95,
+              "defensive_havoc_rate": 0.141,
+              "offensive_havoc_rate": 0.191,
+              "offensive_line_yards": 2.9946,
+              "offensive_stuff_rate": 0.2169,
+              "strength_of_schedule": 1537.167,
+              "net_true_epa_per_play": -0.105,
+              "offensive_line_rating": -0.1073,
+              "qb_environment_rating": -0.2182,
+              "turnover_differential": -0.8,
+              "defensive_front_rating": -0.1605,
+              "defensive_success_rate": 0.3946,
+              "offensive_success_rate": 0.3536,
+              "passing_yards_per_game": 189.8,
+              "rushing_yards_per_game": 120.2,
+              "yards_allowed_per_game": 359.7,
+              "defensive_explosiveness": 1.1811,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.3852,
+              "points_allowed_per_game": 23.5,
+              "defensive_true_epa_per_play": 0.012,
+              "injury_adjusted_team_rating": 1465,
+              "offensive_true_epa_per_play": -0.092
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 400,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 4105
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 6,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "home": {
+            "metrics": {
+              "fpi": -3.1,
+              "wins": 3,
+              "losses": 3,
+              "net_rating": 7.8,
+              "power_rating": 6.683,
+              "cfbd_wepa_net": -0.0087,
+              "record_season": 2026,
+              "net_havoc_rate": 0.025,
+              "yards_per_game": 562.3,
+              "points_per_game": 40,
+              "defensive_rating": 32.2,
+              "net_success_rate": 0.0689,
+              "offensive_rating": 40,
+              "cfbd_wepa_defense": 0.1623,
+              "cfbd_wepa_offense": 0.1536,
+              "net_explosiveness": 0.0485,
+              "predictive_rating": null,
+              "recent_form_rating": 21.997,
+              "offensive_sack_rate": 0.0347,
+              "rest_travel_fatigue": 0.4,
+              "defensive_havoc_rate": 0.146,
+              "offensive_havoc_rate": 0.121,
+              "offensive_line_yards": 3.4109,
+              "offensive_stuff_rate": 0.1266,
+              "strength_of_schedule": 1504.5,
+              "net_true_epa_per_play": 0.061,
+              "offensive_line_rating": 0.5046,
+              "qb_environment_rating": 0.3941,
+              "turnover_differential": -0.8,
+              "defensive_front_rating": -0.2728,
+              "defensive_success_rate": 0.4515,
+              "offensive_success_rate": 0.5204,
+              "passing_yards_per_game": 258.8,
+              "rushing_yards_per_game": 303.5,
+              "yards_allowed_per_game": 425.5,
+              "defensive_explosiveness": 1.291,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.3395,
+              "points_allowed_per_game": 32.2,
+              "defensive_true_epa_per_play": 0.053,
+              "injury_adjusted_team_rating": 1494,
+              "offensive_true_epa_per_play": 0.114
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 455,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 6921
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 6,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "signal_context": {
+            "total": null,
+            "is_indoor": false,
+            "conference": true,
+            "home_spread": null,
+            "temperature_f": 80.3,
+            "wind_gust_mph": 21.3,
+            "away_rest_days": 14,
+            "home_rest_days": 8,
+            "total_quote_id": null,
+            "wind_speed_mph": 13.8,
+            "weather_evidence": {
+              "provider": "open_meteo",
+              "weather_id": 366,
+              "available_at": "2026-10-17T21:05:48-05:00",
+              "time_semantics": "received_before_capture_forecast_valid_at_kickoff",
+              "location_source": "geocoded_venue_city_qualified",
+              "forecast_valid_at": "2026-10-24T18:00:00-05:00"
+            },
+            "home_spread_quote_id": null,
+            "precipitation_inches": 0
+          },
+          "independent_result_rating": null
+        },
+        "diagnostics": {
+          "fpi_home_margin": 6.3,
+          "football_signals": {
+            "total_adjustment": 0,
+            "spread_adjustment": 2
+          }
+        },
+        "metadata": {
+          "forecast_coordination": {
+            "total": 55.9,
+            "status": "historically_evaluated_limited_sample",
+            "version": "cfb-forecast-coordination-v2",
+            "fallbacks": [
+              "missing_frozen_market_margin",
+              "missing_frozen_market_total"
+            ],
+            "home_line": -10.6,
+            "quote_ids": {
+              "total": null,
+              "spread": null
+            },
+            "away_points": 22.65,
+            "home_margin": 10.6,
+            "home_points": 33.25,
+            "policy_hash": "680d44769f33190f0b479b24bd3578cdd970beb2f6d861f581fdcc71a94839b1",
+            "original_primary": {
+              "total": 55.9,
+              "home_margin": 10.6
+            },
+            "effective_weights": {
+              "total_market": 0,
+              "margin_market": 0,
+              "total_alternative": 0,
+              "margin_alternative": 0
+            },
+            "independent_total": 55.9,
+            "probability_status": "uncalibrated_model_estimate",
+            "winner_disagreement": false,
+            "market_effect_points": {
+              "total": 0,
+              "margin": 0
+            },
+            "independent_home_margin": 10.6,
+            "prospectively_validated": false,
+            "removed_market_rule_ids": [],
+            "physical_total_adjustment": 0,
+            "retained_indirect_effects": [
+              "External FPI assumptions and pre-snapshot Elo history are retained."
+            ],
+            "alternative_margin_disagreement": 0.9
+          }
+        }
+      },
+      "selected_side": "home",
+      "quote": {
+        "id": 377397,
+        "game_id": 565,
+        "bookmaker_key": "draftkings",
+        "market_key": "h2h",
+        "side": "home",
+        "line": null,
+        "price": -535,
+        "captured_at": "2026-10-23T23:52:29.000000Z",
+        "observed_at": "2026-10-23T23:51:59Z"
+      }
+    },
+    {
+      "game": {
+        "game_id": 547,
+        "public_id": null,
+        "event_id": 547,
+        "kickoff": "2026-10-24T16:00:00.000000Z",
+        "home": {
+          "id": 435,
+          "school": "Florida Atlantic",
+          "mascot": "Owls",
+          "abbreviation": "FAU2226"
+        },
+        "away": {
+          "id": 159,
+          "school": "Rice",
+          "mascot": "Owls",
+          "abbreviation": "RICE"
+        },
+        "status": "STATUS_SCHEDULED",
+        "score": [
+          null,
+          null
+        ],
+        "odds_updated_at": "2026-10-23T23:52:18.000000Z",
+        "venue_city": "Boca Raton",
+        "venue_state": "FL",
+        "neutral_site": 0
+      },
+      "forecast": {
+        "prediction_id": "01m56jdnp52tb47ehmrbdk2fzm",
+        "event_id": 547,
+        "snapshot_id": 16734,
+        "captured_at": "2026-10-18T03:55:51.000000Z",
+        "generated_at": "2026-10-18T03:55:51.000000Z",
+        "release": "1.10.1",
+        "safe": true,
+        "markets": [
+          {
+            "market_type": "moneyline",
+            "selection": "away",
+            "probability": "0.124553",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "moneyline",
+            "selection": "home",
+            "probability": "0.875447",
+            "projected_line": null,
+            "projected_score": null
+          },
+          {
+            "market_type": "spread",
+            "selection": "home",
+            "probability": null,
+            "projected_line": "-11.7000",
+            "projected_score": null
+          },
+          {
+            "market_type": "total",
+            "selection": "combined",
+            "probability": null,
+            "projected_line": "55.7000",
+            "projected_score": null
+          }
+        ],
+        "inputs": {
+          "away": {
+            "metrics": {
+              "fpi": -13.4,
+              "wins": 1,
+              "losses": 6,
+              "net_rating": -12,
+              "power_rating": -9.109,
+              "cfbd_wepa_net": -0.093,
+              "record_season": 2026,
+              "net_havoc_rate": 0,
+              "yards_per_game": 318.6,
+              "points_per_game": 17,
+              "defensive_rating": 29,
+              "net_success_rate": -0.0149,
+              "offensive_rating": 17,
+              "cfbd_wepa_defense": 0.1111,
+              "cfbd_wepa_offense": 0.0181,
+              "net_explosiveness": -0.2313,
+              "predictive_rating": null,
+              "recent_form_rating": -13.023,
+              "offensive_sack_rate": 0.1215,
+              "rest_travel_fatigue": 2,
+              "defensive_havoc_rate": 0.161,
+              "offensive_havoc_rate": 0.161,
+              "offensive_line_yards": 2.9884,
+              "offensive_stuff_rate": 0.1839,
+              "strength_of_schedule": 1520.857,
+              "net_true_epa_per_play": -0.075,
+              "offensive_line_rating": -0.1077,
+              "qb_environment_rating": -0.3487,
+              "turnover_differential": -0.9,
+              "defensive_front_rating": -0.0768,
+              "defensive_success_rate": 0.4091,
+              "offensive_success_rate": 0.3942,
+              "passing_yards_per_game": 79.7,
+              "rushing_yards_per_game": 238.9,
+              "yards_allowed_per_game": 372.4,
+              "defensive_explosiveness": 1.351,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.1197,
+              "points_allowed_per_game": 29,
+              "defensive_true_epa_per_play": 0.065,
+              "injury_adjusted_team_rating": 1351,
+              "offensive_true_epa_per_play": -0.01
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 489,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 108
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 7,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "home": {
+            "metrics": {
+              "fpi": -7.6,
+              "wins": 4,
+              "losses": 2,
+              "net_rating": 3.5,
+              "power_rating": 1.919,
+              "cfbd_wepa_net": -0.0521,
+              "record_season": 2026,
+              "net_havoc_rate": -0.004,
+              "yards_per_game": 414,
+              "points_per_game": 35,
+              "defensive_rating": 31.5,
+              "net_success_rate": 0.0431,
+              "offensive_rating": 35,
+              "cfbd_wepa_defense": 0.1673,
+              "cfbd_wepa_offense": 0.1152,
+              "net_explosiveness": -0.2447,
+              "predictive_rating": null,
+              "recent_form_rating": 11.781,
+              "offensive_sack_rate": 0.0433,
+              "rest_travel_fatigue": 1.3,
+              "defensive_havoc_rate": 0.137,
+              "offensive_havoc_rate": 0.141,
+              "offensive_line_yards": 3.1814,
+              "offensive_stuff_rate": 0.1286,
+              "strength_of_schedule": 1487.333,
+              "net_true_epa_per_play": 0.04,
+              "offensive_line_rating": 0.3946,
+              "qb_environment_rating": 0.1745,
+              "turnover_differential": 0.3,
+              "defensive_front_rating": -0.2598,
+              "defensive_success_rate": 0.4247,
+              "offensive_success_rate": 0.4678,
+              "passing_yards_per_game": 307.3,
+              "rushing_yards_per_game": 106.7,
+              "yards_allowed_per_game": 416.5,
+              "defensive_explosiveness": 1.5103,
+              "injury_total_adjustment": 0,
+              "offensive_explosiveness": 1.2656,
+              "points_allowed_per_game": 31.5,
+              "defensive_true_epa_per_play": 0.052,
+              "injury_adjusted_team_rating": 1437,
+              "offensive_true_epa_per_play": 0.093
+            },
+            "availability": {
+              "status": "last_observed",
+              "source_game_id": 502,
+              "injury_coverage": "unknown_or_no_reported_injuries",
+              "quarterback_hold": false,
+              "confirmed_starter": false,
+              "replacement_player_id": null,
+              "last_observed_player_id": 17621
+            },
+            "historical_play_quality": {
+              "state": "complete",
+              "policy": "incomplete_play_history_excluded_from_epa_and_possession_challenger",
+              "games_checked": 6,
+              "held_game_ids": [],
+              "normalizer_version": "5",
+              "core_boxscore_sources": []
+            }
+          },
+          "signal_context": {
+            "total": null,
+            "is_indoor": false,
+            "conference": true,
+            "home_spread": null,
+            "temperature_f": 79.1,
+            "wind_gust_mph": 26.2,
+            "away_rest_days": 13,
+            "home_rest_days": 20,
+            "total_quote_id": null,
+            "wind_speed_mph": 21.3,
+            "weather_evidence": {
+              "provider": "open_meteo",
+              "weather_id": 298,
+              "available_at": "2026-10-17T21:05:11-05:00",
+              "time_semantics": "received_before_capture_forecast_valid_at_kickoff",
+              "location_source": "geocoded_venue_city_qualified",
+              "forecast_valid_at": "2026-10-24T11:00:00-05:00"
+            },
+            "home_spread_quote_id": null,
+            "precipitation_inches": 0.039
+          },
+          "independent_result_rating": null
+        },
+        "diagnostics": {
+          "fpi_home_margin": 8,
+          "football_signals": {
+            "total_adjustment": 0,
+            "spread_adjustment": 2
+          }
+        },
+        "metadata": {
+          "forecast_coordination": {
+            "total": 55.7,
+            "status": "historically_evaluated_limited_sample",
+            "version": "cfb-forecast-coordination-v2",
+            "fallbacks": [
+              "missing_frozen_market_margin",
+              "missing_frozen_market_total"
+            ],
+            "home_line": -11.7,
+            "quote_ids": {
+              "total": null,
+              "spread": null
+            },
+            "away_points": 22,
+            "home_margin": 11.7,
+            "home_points": 33.7,
+            "policy_hash": "680d44769f33190f0b479b24bd3578cdd970beb2f6d861f581fdcc71a94839b1",
+            "original_primary": {
+              "total": 55.7,
+              "home_margin": 11.7
+            },
+            "effective_weights": {
+              "total_market": 0,
+              "margin_market": 0,
+              "total_alternative": 0,
+              "margin_alternative": 0
+            },
+            "independent_total": 55.7,
+            "probability_status": "uncalibrated_model_estimate",
+            "winner_disagreement": false,
+            "market_effect_points": {
+              "total": 0,
+              "margin": 0
+            },
+            "independent_home_margin": 11.7,
+            "prospectively_validated": false,
+            "removed_market_rule_ids": [],
+            "physical_total_adjustment": 0,
+            "retained_indirect_effects": [
+              "External FPI assumptions and pre-snapshot Elo history are retained."
+            ],
+            "alternative_margin_disagreement": 0.2
+          }
+        }
+      },
+      "selected_side": "home",
+      "quote": {
+        "id": 376737,
+        "game_id": 547,
+        "bookmaker_key": "draftkings",
+        "market_key": "h2h",
+        "side": "home",
+        "line": null,
+        "price": -340,
+        "captured_at": "2026-10-23T23:52:18.000000Z",
+        "observed_at": "2026-10-23T23:51:59Z"
+      }
+    }
+  ]
+}

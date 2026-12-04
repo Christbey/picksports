@@ -1,0 +1,16 @@
+{
+  "scope": "Independent source-only candidate command vs live and Passport owner/repository boundary; no test execution by reviewer",
+  "candidate_path": "/private/tmp/picksports-final-repair-4w5klbqm/app/Console/Commands/Auth/ConfigureNativeOAuthClientCommand.php",
+  "candidate_sha256": "93ea73e441d5ee8671f9b62e2d79f35d1b2151f75bd788529ff9ffe9bf39fff3",
+  "live_sha256": "a5ec2ff571b391147081019e14674c77e4e64bc81c2566e0fa2ffbe74526772d",
+  "disposition": "Source finding addressed in candidate: confidential, non-firstParty, rawowner_type and duplicate candidate refusals beforewrites",
+  "finding": "Single owned public authorization-code client matches by name and would be rewritten; use explicit owner refusal consistent with newly created unowned client",
+  "limits": [
+    "Privileged operator CLI selection issue, no remote authorization bypass established",
+    "No concurrency/name uniqueness guarantee introduced",
+    "Root owns implementation/proofs; independent reviewer executed none"
+  ],
+  "owned_guard_followup_sha256": "0a0c32f09728ef1995ed914d3671ea12a043787ebe9344aa5b5b478498544293",
+  "followup_test_sha256": "33f7b18afc5cce8f42cba7289726fec0906bf56b4c9cd1b94bffe9e5514224c3",
+  "followup_scope": "Full new3test read; owner reports7/27 passing, not independently executed"
+}

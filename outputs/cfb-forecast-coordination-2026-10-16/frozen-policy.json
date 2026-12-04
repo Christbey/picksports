@@ -1,0 +1,248 @@
+{
+    "version": "cfb-coordination-study-v1",
+    "coordinator_version": "cfb-forecast-coordination-v1",
+    "policy": {
+        "margin_alternative_weight": 0,
+        "total_alternative_weight": 0,
+        "margin_market_weight": 0.1,
+        "total_market_weight": 0.1
+    },
+    "training_games": 68,
+    "training_excluded_missing_alternatives": 37,
+    "training_game_ids": [
+        227,
+        255,
+        256,
+        257,
+        258,
+        260,
+        261,
+        262,
+        264,
+        265,
+        266,
+        273,
+        275,
+        283,
+        284,
+        288,
+        293,
+        294,
+        303,
+        305,
+        308,
+        310,
+        285,
+        290,
+        302,
+        312,
+        269,
+        270,
+        277,
+        278,
+        286,
+        295,
+        296,
+        314,
+        274,
+        268,
+        287,
+        289,
+        300,
+        281,
+        307,
+        297,
+        321,
+        276,
+        279,
+        299,
+        322,
+        324,
+        267,
+        271,
+        291,
+        304,
+        325,
+        326,
+        272,
+        298,
+        328,
+        282,
+        306,
+        329,
+        330,
+        301,
+        331,
+        292,
+        399,
+        400,
+        401,
+        402
+    ],
+    "trained_through": "2026-10-09T21:30:00-05:00",
+    "formula_hash": "8ccaa5a21f8921d03897a746459d2c272a68dadf382dd9d120ce7cca99def9a5",
+    "training_hash": "e6c41fb3112a4241fd27f003c4b885b57ef98fc87b7f19322ed3f1528e5b1f61",
+    "policy_hash": "79c056f0c33465f404bd1ddd65de4beaed2736ff7bb9cb9f939943a3f5f9c4d4",
+    "selection_search": {
+        "margin": [
+            {
+                "alternative_weight": 0,
+                "market_weight": 0,
+                "mae": 11.510294117647064
+            },
+            {
+                "alternative_weight": 0.25,
+                "market_weight": 0,
+                "mae": 11.55845588235294
+            },
+            {
+                "alternative_weight": 0.5,
+                "market_weight": 0,
+                "mae": 11.94044117647059
+            },
+            {
+                "alternative_weight": 0.75,
+                "market_weight": 0,
+                "mae": 12.579779411764704
+            },
+            {
+                "alternative_weight": 1,
+                "market_weight": 0,
+                "mae": 13.591176470588227
+            },
+            {
+                "alternative_weight": 0,
+                "market_weight": 0.05,
+                "mae": 11.456176470588233
+            },
+            {
+                "alternative_weight": 0.25,
+                "market_weight": 0.05,
+                "mae": 11.506411764705883
+            },
+            {
+                "alternative_weight": 0.5,
+                "market_weight": 0.05,
+                "mae": 11.875147058823528
+            },
+            {
+                "alternative_weight": 0.75,
+                "market_weight": 0.05,
+                "mae": 12.476558823529412
+            },
+            {
+                "alternative_weight": 1,
+                "market_weight": 0.05,
+                "mae": 13.441029411764706
+            },
+            {
+                "alternative_weight": 0,
+                "market_weight": 0.1,
+                "mae": 11.41029411764706
+            },
+            {
+                "alternative_weight": 0.25,
+                "market_weight": 0.1,
+                "mae": 11.458749999999998
+            },
+            {
+                "alternative_weight": 0.5,
+                "market_weight": 0.1,
+                "mae": 11.814411764705882
+            },
+            {
+                "alternative_weight": 0.75,
+                "market_weight": 0.1,
+                "mae": 12.378426470588234
+            },
+            {
+                "alternative_weight": 1,
+                "market_weight": 0.1,
+                "mae": 13.328235294117647
+            }
+        ],
+        "total": [
+            {
+                "alternative_weight": 0,
+                "market_weight": 0,
+                "mae": 12.016176470588235
+            },
+            {
+                "alternative_weight": 0.25,
+                "market_weight": 0,
+                "mae": 12.038588235294116
+            },
+            {
+                "alternative_weight": 0.5,
+                "market_weight": 0,
+                "mae": 12.107352941176474
+            },
+            {
+                "alternative_weight": 0.75,
+                "market_weight": 0,
+                "mae": 12.202147058823531
+            },
+            {
+                "alternative_weight": 1,
+                "market_weight": 0,
+                "mae": 12.298529411764704
+            },
+            {
+                "alternative_weight": 0,
+                "market_weight": 0.05,
+                "mae": 11.931249999999997
+            },
+            {
+                "alternative_weight": 0.25,
+                "market_weight": 0.05,
+                "mae": 11.960220588235293
+            },
+            {
+                "alternative_weight": 0.5,
+                "market_weight": 0.05,
+                "mae": 12.02973529411765
+            },
+            {
+                "alternative_weight": 0.75,
+                "market_weight": 0.05,
+                "mae": 12.118749999999999
+            },
+            {
+                "alternative_weight": 1,
+                "market_weight": 0.05,
+                "mae": 12.210000000000003
+            },
+            {
+                "alternative_weight": 0,
+                "market_weight": 0.1,
+                "mae": 11.846323529411768
+            },
+            {
+                "alternative_weight": 0.25,
+                "market_weight": 0.1,
+                "mae": 11.886573529411766
+            },
+            {
+                "alternative_weight": 0.5,
+                "market_weight": 0.1,
+                "mae": 11.952132352941177
+            },
+            {
+                "alternative_weight": 0.75,
+                "market_weight": 0.1,
+                "mae": 12.035279411764703
+            },
+            {
+                "alternative_weight": 1,
+                "market_weight": 0.1,
+                "mae": 12.121397058823527
+            }
+        ]
+    },
+    "selection_objective": "mean_absolute_error_no_price_or_profit_objective",
+    "forecast_allowed": false,
+    "probability_status": "not_calibrated",
+    "frozen_at": "2026-10-16T21:27:28-05:00",
+    "evaluation_plan_hash": "1ccadfaa60806e21af5465cd8a59a08e1b2938c1b8060476dbd034be0089e129",
+    "implementation_hash": "ae9435ccc5a097327a285f0ec7b7370624398f2b4764f332566981fc7a1c9c6b"
+}

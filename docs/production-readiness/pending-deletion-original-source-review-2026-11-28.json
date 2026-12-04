@@ -1,0 +1,996 @@
+{
+  "scope": "All41 shared pending deletion originalsource files fullyread; currentprivate/mainidentity and specific recommendation, not authorization to mutate",
+  "original_commit": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+  "actual_main_local_mirror_commit": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+  "count": 41,
+  "whole_original_files": 41,
+  "shared_ledger_unchanged": true,
+  "no_git_app_or_index_mutations": true,
+  "artifacts": [
+    {
+      "path": "/private/tmp/ops-deletion-disposition-cohort10-20261128.json",
+      "sha256": "f5a9ecbb3fac7f99af82e2c32da08231ad373a1e44a12137eef816ae8e950e8c"
+    },
+    {
+      "path": "/private/tmp/ops-deletion-disposition-cohort20-20261128.json",
+      "sha256": "194003e1b1bcdab6bd3eca2346a87d14f0b0065f8a6227112164adf1e33819da"
+    },
+    {
+      "path": "/private/tmp/ops-deletion-disposition-cohort25-20261128.json",
+      "sha256": "6f58d1090661c68ef52d8a76e88a09fcdfa79c9549e162d185059df1b318691f"
+    },
+    {
+      "path": "/private/tmp/ops-deletion-disposition-cohort26-20261128.json",
+      "sha256": "457a0daa46f042ce4c8bad70edfc6c9be9937c7d8f14a7a3df3b72b039a3a573"
+    },
+    {
+      "path": "/private/tmp/ops-deletion-disposition-cohort28-20261128.json",
+      "sha256": "9fa41c1b73ad8281059b78af382fe764fd071cee3c4064130846da113ca4c081"
+    },
+    {
+      "path": "/private/tmp/ops-deletion-disposition-cohort30-20261128.json",
+      "sha256": "58608b4fa237c0aaf08f7cf6c743376b1c42e91ee74e62fbae93ccac875a4c27"
+    },
+    {
+      "path": "/private/tmp/ops-deletion-disposition-cohort32-20261128.json",
+      "sha256": "f61cfc868f5d7893a06df2342387d8aa4398cfedfefe2419d492831f113c28af"
+    },
+    {
+      "path": "/private/tmp/ops-deletion-disposition-cohort34-20261128.json",
+      "sha256": "a9669534c814967d0ce4cea249998bbe46610459a7e2f11684ebc6ee62be2bdc"
+    },
+    {
+      "path": "/private/tmp/ops-deletion-disposition-cohort36-20261128.json",
+      "sha256": "05edfab87bfebdbfb1fdd76f011f1b0a83ae1196c20f9dbbbd1461bfbc822b86"
+    },
+    {
+      "path": "/private/tmp/ops-deletion-disposition-cohort37-20261128.json",
+      "sha256": "d77794df5220d49f75e112d167ef0488dde28de966eca1774bc158f30baa169c"
+    },
+    {
+      "path": "/private/tmp/ops-deletion-disposition-cohort38-20261128.json",
+      "sha256": "ee89e2d52d6b877d3290b10d6d739372527f07131eec5fd8ed2b26b1a185daff"
+    },
+    {
+      "path": "/private/tmp/ops-deletion-disposition-cohort39-20261128.json",
+      "sha256": "b20203b7109eaa95bfad34b372ed6e818eff9161244ceadc4f8bc7d818b46b11"
+    },
+    {
+      "path": "/private/tmp/ops-deletion-disposition-cohort40-20261128.json",
+      "sha256": "951da597882fc8039195934a5a58fcec3bbf2147b89e514b2230d6fc4ea10351"
+    },
+    {
+      "path": "/private/tmp/ops-deletion-disposition-cohort41-20261128.json",
+      "sha256": "0326b0af795435e56d541efadd4aa4aa65aa5de2023a1952d04ba7c7ac78b02f"
+    }
+  ],
+  "records": [
+    {
+      "path": "app/Actions/CBB/TunePossessionCoefficient.php",
+      "original_commit": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+      "original_sha256": "bfec0ff89ea1fb582c714ef558dc7ab06618c651bb69cf2393fb2eb33ee88208",
+      "original_bytes": 7643,
+      "original_full_read": true,
+      "actual_main_ref": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+      "actual_main_present": true,
+      "actual_main_sha256": "bfec0ff89ea1fb582c714ef558dc7ab06618c651bb69cf2393fb2eb33ee88208",
+      "private_present": false,
+      "private_sha256": null,
+      "shared_deleted_ledger_unchanged": true,
+      "disposition": null,
+      "recommendation": "Keep absent pending explicit feature-retirement disposition: no current direct caller or equivalent coefficient-grid-search successor; actual main retains identical class. Do not restore or claim calibrated replacement.",
+      "current_app_routes_tests_literal_consumer_search": "No matches for exact removed class name; dynamic/external use not certified"
+    },
+    {
+      "path": "app/Services/NotificationTemplatePreviewService.php",
+      "original_commit": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+      "original_sha256": "2f17061a1ec0c779619bb1cbf7917c13c5c461b7951f5f7463ee32d10f588c61",
+      "original_bytes": 9728,
+      "original_full_read": true,
+      "actual_main_ref": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+      "actual_main_present": false,
+      "actual_main_sha256": null,
+      "private_present": false,
+      "private_sha256": null,
+      "shared_deleted_ledger_unchanged": true,
+      "disposition": null,
+      "recommendation": "Keep absent provisionally consistent with actual-main removal; no direct current consumer/equivalent preview successor; product preview disposition and dynamic clients remain unverified.",
+      "current_app_routes_tests_literal_consumer_search": "No matches for exact removed class name; dynamic/external use not certified"
+    },
+    {
+      "path": "app/Services/TeamLogoStorage.php",
+      "original_commit": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+      "original_sha256": "098968d939589ccabfdebda93352040bc961a659657df37b2bae5bf85f8dc92a",
+      "original_bytes": 84,
+      "original_full_read": true,
+      "actual_main_ref": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+      "actual_main_present": true,
+      "actual_main_sha256": "098968d939589ccabfdebda93352040bc961a659657df37b2bae5bf85f8dc92a",
+      "private_present": false,
+      "private_sha256": null,
+      "shared_deleted_ledger_unchanged": true,
+      "disposition": null,
+      "recommendation": "Recommend confirm removal of unused compatibility alias, not restoring it blindly; SportsAssetStorage is actual behavior successor, but actual main retains alias and external/dynamic callers not certified.",
+      "current_app_routes_tests_literal_consumer_search": "No matches for exact removed class name; dynamic/external use not certified"
+    },
+    {
+      "path": "app/Services/TeamMetrics/TeamRecordService.php",
+      "original_commit": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+      "original_sha256": "307c9e5eb0f68f7a7e0a3d93d141aeceeda982224c948e863d18441cfbdfe223",
+      "original_bytes": 8794,
+      "original_full_read": true,
+      "actual_main_ref": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+      "actual_main_present": true,
+      "actual_main_sha256": "307c9e5eb0f68f7a7e0a3d93d141aeceeda982224c948e863d18441cfbdfe223",
+      "private_present": false,
+      "private_sha256": null,
+      "shared_deleted_ledger_unchanged": true,
+      "disposition": null,
+      "recommendation": "Keep absent pending explicit generic-record API retirement decision; no direct current caller, narrower metric read fallback is not a full replacement; actual main retains original.",
+      "current_app_routes_tests_literal_consumer_search": "No matches for exact removed class name; dynamic/external use not certified"
+    },
+    {
+      "path": "docs/architecture/0001-module-boundaries.md",
+      "original_commit": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+      "original_sha256": "8469e3af14420d936d53a5fc816662d849f45576fdbf40bffa0115c7cd6a58c1",
+      "original_bytes": 2371,
+      "original_full_read": true,
+      "actual_main_ref": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+      "actual_main_present": true,
+      "actual_main_sha256": "8469e3af14420d936d53a5fc816662d849f45576fdbf40bffa0115c7cd6a58c1",
+      "private_present": true,
+      "private_sha256": "8469e3af14420d936d53a5fc816662d849f45576fdbf40bffa0115c7cd6a58c1",
+      "shared_deleted_ledger_unchanged": true,
+      "disposition": {
+        "decision": "retain_accepted_ADR",
+        "successors": [
+          "docs/architecture/decision-continuity.md",
+          "docs/engineering.md"
+        ],
+        "carried_obligations": "Preserve eight modules, shared services/typed DTO intent, explicit module boundaries and expand/backfill/compare/contract. Universal compliance is not certified.",
+        "reviewed_preimage_sha256": "8469e3af14420d936d53a5fc816662d849f45576fdbf40bffa0115c7cd6a58c1",
+        "incoming_current_sha256": "8469e3af14420d936d53a5fc816662d849f45576fdbf40bffa0115c7cd6a58c1",
+        "post_disposition_sha256": "8469e3af14420d936d53a5fc816662d849f45576fdbf40bffa0115c7cd6a58c1"
+      },
+      "recommendation": "Retain current accepted ADR original body; current private and main equal original. Shared deletion status is separate from private preserved decision; keep continuity links, do not retire constraints."
+    },
+    {
+      "path": "docs/architecture/0002-mysql-84-and-cloud-data-services.md",
+      "original_commit": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+      "original_sha256": "9f48b6d4c08b2a1f9d5b0e4763d6eba6138dd2221ffcf2836bfc83191958aa79",
+      "original_bytes": 1979,
+      "original_full_read": true,
+      "actual_main_ref": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+      "actual_main_present": true,
+      "actual_main_sha256": "9f48b6d4c08b2a1f9d5b0e4763d6eba6138dd2221ffcf2836bfc83191958aa79",
+      "private_present": true,
+      "private_sha256": "9f48b6d4c08b2a1f9d5b0e4763d6eba6138dd2221ffcf2836bfc83191958aa79",
+      "shared_deleted_ledger_unchanged": true,
+      "disposition": {
+        "decision": "retain_accepted_ADR",
+        "successors": [
+          "docs/architecture/decision-continuity.md",
+          "docs/operations/database-access.md",
+          "docs/operations/production-access.md"
+        ],
+        "carried_obligations": "Preserve MySQL8.4 transition, approved fingerprints, measured counts/headroom and recoverable immutable storage. Intended Valkey/storage architecture is not live configuration proof.",
+        "reviewed_preimage_sha256": "9f48b6d4c08b2a1f9d5b0e4763d6eba6138dd2221ffcf2836bfc83191958aa79",
+        "incoming_current_sha256": "9f48b6d4c08b2a1f9d5b0e4763d6eba6138dd2221ffcf2836bfc83191958aa79",
+        "post_disposition_sha256": "9f48b6d4c08b2a1f9d5b0e4763d6eba6138dd2221ffcf2836bfc83191958aa79"
+      },
+      "recommendation": "Retain current accepted ADR original body; current private and main equal original. Shared deletion status is separate from private preserved decision; keep continuity links, do not retire constraints."
+    },
+    {
+      "path": "docs/architecture/0003-authentication-boundaries.md",
+      "original_commit": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+      "original_sha256": "f2822330aac293ada2e8910c401be7c229508184a725c6fc549e784784cf63a7",
+      "original_bytes": 2295,
+      "original_full_read": true,
+      "actual_main_ref": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+      "actual_main_present": true,
+      "actual_main_sha256": "f2822330aac293ada2e8910c401be7c229508184a725c6fc549e784784cf63a7",
+      "private_present": true,
+      "private_sha256": "f2822330aac293ada2e8910c401be7c229508184a725c6fc549e784784cf63a7",
+      "shared_deleted_ledger_unchanged": true,
+      "disposition": {
+        "decision": "retain_accepted_ADR",
+        "successors": [
+          "docs/architecture/decision-continuity.md",
+          "docs/operations/native-device-sessions.md",
+          "docs/api-v2-reference.md"
+        ],
+        "carried_obligations": "Preserve CSRF browser boundary, public native exact redirects/S256 PKCE, OAuthUser separation, token/device revocation and entitlement/audit constraints; local tests are not deployed-client certification.",
+        "reviewed_preimage_sha256": "f2822330aac293ada2e8910c401be7c229508184a725c6fc549e784784cf63a7",
+        "incoming_current_sha256": "f2822330aac293ada2e8910c401be7c229508184a725c6fc549e784784cf63a7",
+        "post_disposition_sha256": "f2822330aac293ada2e8910c401be7c229508184a725c6fc549e784784cf63a7"
+      },
+      "recommendation": "Retain current accepted ADR original body; current private and main equal original. Shared deletion status is separate from private preserved decision; keep continuity links, do not retire constraints."
+    },
+    {
+      "path": "docs/architecture/0004-api-v2-versioning-and-contracts.md",
+      "original_commit": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+      "original_sha256": "2f8dafd447b6ef560d9637f063fe1822a792b479428571c01384422c8a5a284d",
+      "original_bytes": 2184,
+      "original_full_read": true,
+      "actual_main_ref": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+      "actual_main_present": true,
+      "actual_main_sha256": "2f8dafd447b6ef560d9637f063fe1822a792b479428571c01384422c8a5a284d",
+      "private_present": true,
+      "private_sha256": "2f8dafd447b6ef560d9637f063fe1822a792b479428571c01384422c8a5a284d",
+      "shared_deleted_ledger_unchanged": true,
+      "disposition": {
+        "decision": "retain_accepted_ADR",
+        "successors": [
+          "docs/architecture/decision-continuity.md",
+          "docs/api/v2/README.md",
+          "docs/openapi-v2.json"
+        ],
+        "carried_obligations": "Preserve exact OpenAPI/client/DTO/public-ID goals and breaking-change retirement evidence; later enum/deprecation refinements must remain explicit and supported-client behavior demonstrated.",
+        "reviewed_preimage_sha256": "2f8dafd447b6ef560d9637f063fe1822a792b479428571c01384422c8a5a284d",
+        "incoming_current_sha256": "2f8dafd447b6ef560d9637f063fe1822a792b479428571c01384422c8a5a284d",
+        "post_disposition_sha256": "2f8dafd447b6ef560d9637f063fe1822a792b479428571c01384422c8a5a284d"
+      },
+      "recommendation": "Retain current accepted ADR original body; current private and main equal original. Shared deletion status is separate from private preserved decision; keep continuity links, do not retire constraints."
+    },
+    {
+      "path": "docs/api-v2-auth-migration-plan.md",
+      "original_commit": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+      "original_sha256": "43143d20740016cd1bfb86526458074e21006c7c9462d3b4a0256fc3217e58aa",
+      "original_bytes": 682,
+      "original_full_read": true,
+      "actual_main_ref": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+      "actual_main_present": true,
+      "actual_main_sha256": "43143d20740016cd1bfb86526458074e21006c7c9462d3b4a0256fc3217e58aa",
+      "private_present": false,
+      "private_sha256": null,
+      "shared_deleted_ledger_unchanged": true,
+      "disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/api-v2-reference.md",
+          "docs/api/v2/CHANGELOG.md"
+        ],
+        "carried_obligations": "Historical V1 retirement authorization remains a dated assertion; current deployed compatibility requires separate evidence.",
+        "reviewed_preimage_sha256": "43143d20740016cd1bfb86526458074e21006c7c9462d3b4a0256fc3217e58aa",
+        "incoming_current_sha256": "43143d20740016cd1bfb86526458074e21006c7c9462d3b4a0256fc3217e58aa",
+        "post_disposition_sha256": null
+      },
+      "recommendation": "Keep private retirement with explicit current API reference/changelog successors and historical archive; actual main retains original, so do not describe this as upstream deletion or deployed V1 retirement proof."
+    },
+    {
+      "path": "docs/operations/laravel-cloud-queue-workers.md",
+      "original_commit": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+      "original_sha256": "b3da977335cb31687dcad89c903fc63cf50ce56ad39c977a23ae5b03e83017be",
+      "original_bytes": 2985,
+      "original_full_read": true,
+      "actual_main_ref": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+      "actual_main_present": true,
+      "actual_main_sha256": "ef1b3492407afae350dba685fb3fe1057f5c514f36c393fc3d70f436fde54249",
+      "private_present": true,
+      "private_sha256": "b998f778544bd6ed897a4bea580df6f9fc0b034d2d8546ae67c96e3ddda3afee",
+      "shared_deleted_ledger_unchanged": true,
+      "disposition": {
+        "decision": "retain_updated_operational_runbook_pending_reconciliation",
+        "successors": [
+          "docs/operations/production-access.md",
+          "config/queue.php",
+          "routes/console.php"
+        ],
+        "carried_obligations": "Do not delete incoming updated serialized-scheduler operational contract based on old review. Resolve keep-both-workers-one/no-increase-replicas versus final scale-horizontally advice. Revalidate dispatch uniqueness, timeout, worker recycling and memory claims against current source before consolidation; no measured/enabled alarm claim.",
+        "reviewed_preimage_sha256": "b3da977335cb31687dcad89c903fc63cf50ce56ad39c977a23ae5b03e83017be",
+        "incoming_current_sha256": "ef1b3492407afae350dba685fb3fe1057f5c514f36c393fc3d70f436fde54249",
+        "post_disposition_sha256": "b998f778544bd6ed897a4bea580df6f9fc0b034d2d8546ae67c96e3ddda3afee"
+      },
+      "recommendation": "Retain reconciled private operating guide and original historical archive; do not restore old worker scaling/process assumptions. Current scoped execution-group retry policy needs separately dated guide qualification: blanket one-attempt sentence is no longer universal."
+    },
+    {
+      "path": "docs/ai-workflows.md",
+      "original_sha256": "d3a449e6e8f166b668a1455f76c82bd27696cc77abe8a21814c4bdc50f5e51af",
+      "original_bytes": 5900,
+      "original_full_read": true,
+      "actual_main_present": true,
+      "actual_main_sha256": "d3a449e6e8f166b668a1455f76c82bd27696cc77abe8a21814c4bdc50f5e51af",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/engineering.md",
+          "docs/agents-and-operations.md"
+        ],
+        "carried_obligations": "Preserve development/runtime AI distinction; obsolete route examples are not current guidance.",
+        "reviewed_preimage_sha256": "d3a449e6e8f166b668a1455f76c82bd27696cc77abe8a21814c4bdc50f5e51af",
+        "incoming_current_sha256": "d3a449e6e8f166b668a1455f76c82bd27696cc77abe8a21814c4bdc50f5e51af",
+        "post_disposition_sha256": null
+      },
+      "successor_paths_present": true,
+      "recommendation": "Retain explicit private retire_with_current_successor disposition with exact historical archive/current successor links and carried obligations; no restoration of obsolete commands, historical metrics, approval or deployment claims. Original historical evidence remains retrievable, not current acceptance."
+    },
+    {
+      "path": "docs/cfb-weather-review-2026-09-26.md",
+      "original_sha256": "0e196e29d81e4a9b495b35c71be5bff5b038d297d7de9ed1671e631ecbeb25c9",
+      "original_bytes": 1962,
+      "original_full_read": true,
+      "actual_main_present": true,
+      "actual_main_sha256": "0e196e29d81e4a9b495b35c71be5bff5b038d297d7de9ed1671e631ecbeb25c9",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/operations/cfb-pregame-pipeline.md"
+        ],
+        "carried_obligations": "Dated VirginiaTech/BC evidence is historical, not current weather attribution.",
+        "reviewed_preimage_sha256": "0e196e29d81e4a9b495b35c71be5bff5b038d297d7de9ed1671e631ecbeb25c9",
+        "incoming_current_sha256": "0e196e29d81e4a9b495b35c71be5bff5b038d297d7de9ed1671e631ecbeb25c9",
+        "post_disposition_sha256": null
+      },
+      "successor_paths_present": true,
+      "recommendation": "Retain explicit private retire_with_current_successor disposition with exact historical archive/current successor links and carried obligations; no restoration of obsolete commands, historical metrics, approval or deployment claims. Original historical evidence remains retrievable, not current acceptance."
+    },
+    {
+      "path": "docs/deployment-rehearsal-2026-08-13.md",
+      "original_sha256": "0ee85da989913b7fdda4adb6588d1545ff3171c6fc9c01935e7ec49b2263688f",
+      "original_bytes": 4481,
+      "original_full_read": true,
+      "actual_main_present": true,
+      "actual_main_sha256": "0ee85da989913b7fdda4adb6588d1545ff3171c6fc9c01935e7ec49b2263688f",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/production-readiness/cloud-isolated-restore-drill-2026-11-25.md"
+        ],
+        "carried_obligations": "Preserve August receipt/count identity separately; later restore does not certify original raw archive retention.",
+        "reviewed_preimage_sha256": "0ee85da989913b7fdda4adb6588d1545ff3171c6fc9c01935e7ec49b2263688f",
+        "incoming_current_sha256": "0ee85da989913b7fdda4adb6588d1545ff3171c6fc9c01935e7ec49b2263688f",
+        "post_disposition_sha256": null
+      },
+      "successor_paths_present": true,
+      "recommendation": "Retain explicit private retire_with_current_successor disposition with exact historical archive/current successor links and carried obligations; no restoration of obsolete commands, historical metrics, approval or deployment claims. Original historical evidence remains retrievable, not current acceptance."
+    },
+    {
+      "path": "docs/odds-snapshots-design.md",
+      "original_sha256": "38ec68511f5eabe5ce164d3687f67751f18009c48a8397a6c8eeca9222510256",
+      "original_bytes": 3336,
+      "original_full_read": true,
+      "actual_main_present": true,
+      "actual_main_sha256": "38ec68511f5eabe5ce164d3687f67751f18009c48a8397a6c8eeca9222510256",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/odds-snapshots.md"
+        ],
+        "carried_obligations": "Preserve source-observation versus local capture distinctions; never promise reconstruction of never-stored historical prices.",
+        "reviewed_preimage_sha256": "38ec68511f5eabe5ce164d3687f67751f18009c48a8397a6c8eeca9222510256",
+        "incoming_current_sha256": "38ec68511f5eabe5ce164d3687f67751f18009c48a8397a6c8eeca9222510256",
+        "post_disposition_sha256": null
+      },
+      "successor_paths_present": true,
+      "recommendation": "Retain explicit private retire_with_current_successor disposition with exact historical archive/current successor links and carried obligations; no restoration of obsolete commands, historical metrics, approval or deployment claims. Original historical evidence remains retrievable, not current acceptance."
+    },
+    {
+      "path": "docs/operations/cfb-spread-performance-audit.md",
+      "original_sha256": "2c5cbff23b27caac8cfc95ee5ad0f3ed232ca3cbdac3721b6dd8e7554a9f5d58",
+      "original_bytes": 3540,
+      "original_full_read": true,
+      "actual_main_present": true,
+      "actual_main_sha256": "2c5cbff23b27caac8cfc95ee5ad0f3ed232ca3cbdac3721b6dd8e7554a9f5d58",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/cfb-decision-policy.md"
+        ],
+        "carried_obligations": "Dated157-decision evidence stays historical; no present performance or activation claim.",
+        "reviewed_preimage_sha256": "2c5cbff23b27caac8cfc95ee5ad0f3ed232ca3cbdac3721b6dd8e7554a9f5d58",
+        "incoming_current_sha256": "2c5cbff23b27caac8cfc95ee5ad0f3ed232ca3cbdac3721b6dd8e7554a9f5d58",
+        "post_disposition_sha256": null
+      },
+      "successor_paths_present": true,
+      "recommendation": "Retain explicit private retire_with_current_successor disposition with exact historical archive/current successor links and carried obligations; no restoration of obsolete commands, historical metrics, approval or deployment claims. Original historical evidence remains retrievable, not current acceptance."
+    },
+    {
+      "path": "docs/operations/nfl-baseline-integrity-remediation.md",
+      "original_sha256": "41f774f619e4ef0cd6f02e876358019bf8fc5f95dfe6d75c652b811466bde86d",
+      "original_bytes": 4739,
+      "original_full_read": true,
+      "actual_main_present": true,
+      "actual_main_sha256": "41f774f619e4ef0cd6f02e876358019bf8fc5f95dfe6d75c652b811466bde86d",
+      "private_present": true,
+      "private_sha256": "d9044909b719e97b0b2c6eb1c3ef5a3056463cc236e9c64a852f47d8f4bc8311",
+      "recorded_disposition": {
+        "decision": "retain_historical_proposal",
+        "successors": [
+          "docs/operations/nfl-spread-integrity.md"
+        ],
+        "carried_obligations": "Preserve exact4630-row correction/source/ID manifest obligations; current repair boundary does not certify source correction complete.",
+        "reviewed_preimage_sha256": "41f774f619e4ef0cd6f02e876358019bf8fc5f95dfe6d75c652b811466bde86d",
+        "incoming_current_sha256": "41f774f619e4ef0cd6f02e876358019bf8fc5f95dfe6d75c652b811466bde86d",
+        "post_disposition_sha256": "c7f733449f6a191183cd93c30a2fdef54b04a7072ea44f2da8676c568940c8a4"
+      },
+      "successor_paths_present": true,
+      "recommendation": "Retain explicit private retain_historical_proposal disposition with exact historical archive/current successor links and carried obligations; no restoration of obsolete commands, historical metrics, approval or deployment claims. Original historical evidence remains retrievable, not current acceptance."
+    },
+    {
+      "path": "docs/operations/nfl-integrity-change-impact.md",
+      "original_sha256": "4d82660335d6434e7366b9fa65b043ad211a7eb02fd698bc34e645e5563bc988",
+      "original_bytes": 5265,
+      "original_full_read": true,
+      "actual_main_present": true,
+      "actual_main_sha256": "4d82660335d6434e7366b9fa65b043ad211a7eb02fd698bc34e645e5563bc988",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/operations/nfl-spread-integrity.md"
+        ],
+        "carried_obligations": "Fixed-sample diagnostic impact remains historical; no automatic promotion or history rewrite.",
+        "reviewed_preimage_sha256": "4d82660335d6434e7366b9fa65b043ad211a7eb02fd698bc34e645e5563bc988",
+        "incoming_current_sha256": "4d82660335d6434e7366b9fa65b043ad211a7eb02fd698bc34e645e5563bc988",
+        "post_disposition_sha256": null
+      },
+      "successor_paths_present": true,
+      "recommendation": "Retain explicit private retire_with_current_successor disposition with exact historical archive/current successor links and carried obligations; no restoration of obsolete commands, historical metrics, approval or deployment claims. Original historical evidence remains retrievable, not current acceptance."
+    },
+    {
+      "path": "docs/operations/nfl-refactoring.md",
+      "original_sha256": "63d84218fb68bbe4c5ae359f9626b18eb2ffcaf0b14320f8fcde202ddcf84a09",
+      "original_bytes": 5954,
+      "original_full_read": true,
+      "actual_main_present": true,
+      "actual_main_sha256": "63d84218fb68bbe4c5ae359f9626b18eb2ffcaf0b14320f8fcde202ddcf84a09",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/codebase-reference.md"
+        ],
+        "carried_obligations": "Future extraction/performance targets remain scoped work; existing classes and stale size/query counts do not prove completion.",
+        "reviewed_preimage_sha256": "63d84218fb68bbe4c5ae359f9626b18eb2ffcaf0b14320f8fcde202ddcf84a09",
+        "incoming_current_sha256": "63d84218fb68bbe4c5ae359f9626b18eb2ffcaf0b14320f8fcde202ddcf84a09",
+        "post_disposition_sha256": null
+      },
+      "successor_paths_present": true,
+      "recommendation": "Retain explicit private retire_with_current_successor disposition with exact historical archive/current successor links and carried obligations; no restoration of obsolete commands, historical metrics, approval or deployment claims. Original historical evidence remains retrievable, not current acceptance."
+    },
+    {
+      "path": "docs/api-v2-contracts-and-retirement.md",
+      "original_sha256": "7c922e2fff7151ccae8d8bf56e454cc79045d3fb1a23971dfe991f2deae7fd6a",
+      "original_bytes": 8000,
+      "original_full_read": true,
+      "actual_main_present": true,
+      "actual_main_sha256": "7c922e2fff7151ccae8d8bf56e454cc79045d3fb1a23971dfe991f2deae7fd6a",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/api-v2-reference.md",
+          "docs/api-v2-endpoint-contracts.md",
+          "docs/openapi-v2.json"
+        ],
+        "carried_obligations": "Keep precise payload/error/idempotency contracts; historical route counts are not current totals.",
+        "reviewed_preimage_sha256": "7c922e2fff7151ccae8d8bf56e454cc79045d3fb1a23971dfe991f2deae7fd6a",
+        "incoming_current_sha256": "7c922e2fff7151ccae8d8bf56e454cc79045d3fb1a23971dfe991f2deae7fd6a",
+        "post_disposition_sha256": null
+      },
+      "successor_paths_present": true,
+      "recommendation": "Retain explicit private retire_with_current_successor disposition with exact historical archive/current successor links and carried obligations; no restoration of obsolete commands, historical metrics, approval or deployment claims. Original historical evidence remains retrievable, not current acceptance."
+    },
+    {
+      "path": "docs/cfb-elo-integrity.md",
+      "original_sha256": "3aa2e4a0a4dd8c20afde997f011818ad763fe79063e3e0fa1cbd830e1ea7eea5",
+      "original_bytes": 8601,
+      "original_full_read": true,
+      "actual_main_present": true,
+      "actual_main_sha256": "3aa2e4a0a4dd8c20afde997f011818ad763fe79063e3e0fa1cbd830e1ea7eea5",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/cfb-elo.md",
+          "docs/cfb-decision-policy.md"
+        ],
+        "carried_obligations": "Preserve chronological rebuild/activation boundaries; release1.5 samples are historical.",
+        "reviewed_preimage_sha256": "3aa2e4a0a4dd8c20afde997f011818ad763fe79063e3e0fa1cbd830e1ea7eea5",
+        "incoming_current_sha256": "3aa2e4a0a4dd8c20afde997f011818ad763fe79063e3e0fa1cbd830e1ea7eea5",
+        "post_disposition_sha256": null
+      },
+      "successor_paths_present": true,
+      "recommendation": "Retain explicit private retire_with_current_successor disposition with exact historical archive/current successor links and carried obligations; no restoration of obsolete commands, historical metrics, approval or deployment claims. Original historical evidence remains retrievable, not current acceptance."
+    },
+    {
+      "path": "tests/Feature/Settings/ProfileUpdateTest.php",
+      "original_full_read": true,
+      "original_sha256": "2618f8802b1dcbfeb95c580d0d6ccf747ff1b4735ff1de7cb031ff796f73aa30",
+      "original_bytes": 2135,
+      "actual_main_present": true,
+      "actual_main_sha256": "2618f8802b1dcbfeb95c580d0d6ccf747ff1b4735ff1de7cb031ff796f73aa30",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": null,
+      "successor": "tests/Integration/SQLite/ProfileUpdateTest.php",
+      "successor_sha256": "ce3653a6fd6088ced663c40bbe2b0e4653a5d625b1d30eaf62b85aae5a804651",
+      "five_original_test_bodies_byte_exact": true,
+      "recommendation": "Confirm path movement rather than lost coverage: all five original test bodies byte-exact in standalone SQLite successor, with explicit real commit-boundary migration fixture. Keep old Feature path absent to avoid duplicate discovery; no outcome transfer or new execution claim."
+    },
+    {
+      "path": "docs/laravel-cloud-environment.md",
+      "original_full_read": true,
+      "original_sha256": "a26e81206494753a2fc8f7743446db87bf3d39b53549fdfa67f42005e81f1950",
+      "original_bytes": 9593,
+      "actual_main_present": true,
+      "actual_main_sha256": "a26e81206494753a2fc8f7743446db87bf3d39b53549fdfa67f42005e81f1950",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/operations/production-access.md",
+          "docs/production-readiness/connections.md"
+        ],
+        "carried_obligations": "Verify actual platform/secrets/feature values before use; old staged settings are not current observations.",
+        "reviewed_preimage_sha256": "a26e81206494753a2fc8f7743446db87bf3d39b53549fdfa67f42005e81f1950",
+        "incoming_current_sha256": "a26e81206494753a2fc8f7743446db87bf3d39b53549fdfa67f42005e81f1950",
+        "post_disposition_sha256": null
+      },
+      "recommendation": "Preserve explicit retire_with_current_successor with named current successors and carried obligations. Old environment values, deployment/sports outcomes and command invocations remain historical, not current authorization/evidence."
+    },
+    {
+      "path": "docs/operations/nfl-prediction-review-ledger.md",
+      "original_full_read": true,
+      "original_sha256": "b2e99a1274abfad7eee68a9efc7552c5d2ffe278ca9f14296251e6184a7aef9c",
+      "original_bytes": 9279,
+      "actual_main_present": true,
+      "actual_main_sha256": "b2e99a1274abfad7eee68a9efc7552c5d2ffe278ca9f14296251e6184a7aef9c",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/operations/nfl-spread-integrity.md",
+          "docs/operations/nfl-prediction-formulas.md"
+        ],
+        "carried_obligations": "Preserve dated diagnosis and open experiments as unclosed/historical; current formulas do not establish completion of every recommendation.",
+        "reviewed_preimage_sha256": "b2e99a1274abfad7eee68a9efc7552c5d2ffe278ca9f14296251e6184a7aef9c",
+        "incoming_current_sha256": "b2e99a1274abfad7eee68a9efc7552c5d2ffe278ca9f14296251e6184a7aef9c",
+        "post_disposition_sha256": null
+      },
+      "recommendation": "Preserve explicit retire_with_current_successor with named current successors and carried obligations. Old environment values, deployment/sports outcomes and command invocations remain historical, not current authorization/evidence."
+    },
+    {
+      "path": "docs/operations/nfl-production-incident-runbook.md",
+      "original_full_read": true,
+      "original_sha256": "36cc5bd6f6e5723c893cd03ad9e14964380e091bfb7048addc2862eee6254f49",
+      "original_bytes": 11931,
+      "actual_main_present": true,
+      "actual_main_sha256": "36cc5bd6f6e5723c893cd03ad9e14964380e091bfb7048addc2862eee6254f49",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/operations/nfl-canonical-operations.md",
+          "docs/model-lifecycle.md"
+        ],
+        "carried_obligations": "Use current recovery/rollback; old Week1/2 mutation commands are not operating authority; no fabricated absent forecasts/backdating.",
+        "reviewed_preimage_sha256": "36cc5bd6f6e5723c893cd03ad9e14964380e091bfb7048addc2862eee6254f49",
+        "incoming_current_sha256": "36cc5bd6f6e5723c893cd03ad9e14964380e091bfb7048addc2862eee6254f49",
+        "post_disposition_sha256": null
+      },
+      "recommendation": "Preserve explicit retire_with_current_successor with named current successors and carried obligations. Old environment values, deployment/sports outcomes and command invocations remain historical, not current authorization/evidence."
+    },
+    {
+      "path": "docs/operations/nfl-all-history-baseline-audit.md",
+      "original_full_read": true,
+      "original_sha256": "3056d8a5329668824d2846b22ef22ae4e639e169b19b446114ee1ccd17ee9a48",
+      "original_bytes": 11254,
+      "actual_main_present": true,
+      "actual_main_sha256": "3056d8a5329668824d2846b22ef22ae4e639e169b19b446114ee1ccd17ee9a48",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/operations/nfl-spread-integrity.md"
+        ],
+        "carried_obligations": "Historical simulations/samples are not prospective accuracy or live promotion evidence.",
+        "reviewed_preimage_sha256": "3056d8a5329668824d2846b22ef22ae4e639e169b19b446114ee1ccd17ee9a48",
+        "incoming_current_sha256": "3056d8a5329668824d2846b22ef22ae4e639e169b19b446114ee1ccd17ee9a48",
+        "post_disposition_sha256": null
+      },
+      "recommendation": "Preserve explicit retire_with_current_successor with named current successors and carried obligations. Old environment values, deployment/sports outcomes and command invocations remain historical, not current authorization/evidence."
+    },
+    {
+      "path": "tests/Feature/MLB/MlbTabularModelIntegrationTest.php",
+      "original_full_read": true,
+      "original_sha256": "56adc948f60eee598ea55f5e94db365cd573a739693fbdb7f7e7f2b4d4b6bd7a",
+      "original_bytes": 25347,
+      "original_four_titles": [
+        "registers and invokes a verified Python MLB bundle with the finalized contract",
+        "records canonical MLB shadow outputs and tracking-only no-bet decisions",
+        "returns stable readiness and inference failure reasons without publishing",
+        "runs the active MLB challenger and latest promoted champion together when unpinned"
+      ],
+      "actual_main_present": true,
+      "actual_main_sha256": "56adc948f60eee598ea55f5e94db365cd573a739693fbdb7f7e7f2b4d4b6bd7a",
+      "private_old_path_present": false,
+      "successor": "tests/Integration/SQLite/MlbTabularModelIntegrationTest.php",
+      "successor_sha256": "0e0a3847fca53268c77c9f3ebef818c902045c07c5acdb3ac9151d5fa4d602ba",
+      "all_four_original_titles_present_once": true,
+      "successor_review_depth": "Targeted imports/setup, originaltitle presence and owned source fixture helper only; no full successor-file reread credited",
+      "recommendation": "Keep original Feature path absent as explicit standalone SQLite migration. Original fake legacy bundle/handwritten snapshot flags do not satisfy current observed-source admission; current helper uses actual ObservedMlbDatasetFixture+sidecar and numeric SyntheticMlbTabularBundleFixture. Preserve four behavioral cases without claiming their bodies byte-equivalent or transferring original results. Existing scoped artifact-cohort SQLite collaborator explicitly not native concurrency authority.",
+      "limits": [
+        "No test execution/new training/unsafe bundle load",
+        "Current scientific/production authority not inferred from test markers",
+        "Actual main object lookup only; no Git/app/ledger mutations"
+      ]
+    },
+    {
+      "path": "docs/api-layer-sport-domain-review.md",
+      "original_full_read": true,
+      "original_sha256": "3ea1d376dae2179f4b905f396d42614a629435390d0a4f8bb16808ff00007b50",
+      "actual_main_present": true,
+      "actual_main_sha256": "3ea1d376dae2179f4b905f396d42614a629435390d0a4f8bb16808ff00007b50",
+      "private_present": true,
+      "private_sha256": "35d4fb022edde7228360da6af2e5680409e55746f51f2767b2114a3cfb101f92",
+      "recorded_disposition": {
+        "decision": "retain_historical_proposal",
+        "successors": [
+          "docs/api-v2-reference.md",
+          "docs/codebase-reference.md"
+        ],
+        "carried_obligations": "Carry remaining switchboard, capability/normalization and serializer architecture findings; extracted queries alone do not close them.",
+        "reviewed_preimage_sha256": "3ea1d376dae2179f4b905f396d42614a629435390d0a4f8bb16808ff00007b50",
+        "incoming_current_sha256": "3ea1d376dae2179f4b905f396d42614a629435390d0a4f8bb16808ff00007b50",
+        "post_disposition_sha256": "1b30771577f1fbe1709c77a1d8d88da2022ee8ce9e0e2fd06c3904bbbfd4bc9d"
+      },
+      "recommendation": "Preserve explicit archived proposal/current successor disposition; original route counts, legacyjoblib claims and absolute V3-only versioning rule are dated historical text, not current implemented/production contract. Retain shared service/resource/access boundaries as carried obligations, not universal completion.",
+      "limits": "Original wholefile read; successor paths checked only, no execution/deployed API verification"
+    },
+    {
+      "path": "docs/api-v2-modernization-plan.md",
+      "original_full_read": true,
+      "original_sha256": "cf3e5cbb1669c89fe59297ddd0ba581357745d61eeec547729e70bb77a20de14",
+      "actual_main_present": true,
+      "actual_main_sha256": "cf3e5cbb1669c89fe59297ddd0ba581357745d61eeec547729e70bb77a20de14",
+      "private_present": true,
+      "private_sha256": "924a5db095821f9759619d7874079ba45f87d777ea74c1c45b58d5dbadac78ee",
+      "recorded_disposition": {
+        "decision": "retain_historical_proposal",
+        "successors": [
+          "docs/api-v2-reference.md",
+          "docs/api/v2/README.md"
+        ],
+        "carried_obligations": "Retire obsolete coexistence instructions only; preserve unfulfilled exact schema/client generation/architecture targets as explicit acceptance work.",
+        "reviewed_preimage_sha256": "cf3e5cbb1669c89fe59297ddd0ba581357745d61eeec547729e70bb77a20de14",
+        "incoming_current_sha256": "cf3e5cbb1669c89fe59297ddd0ba581357745d61eeec547729e70bb77a20de14",
+        "post_disposition_sha256": "e111608a0f32bc0e3d8eff5ed8504da1a7d8a1746084fddfc9dbb620d7563216"
+      },
+      "recommendation": "Preserve explicit archived proposal/current successor disposition; original route counts, legacyjoblib claims and absolute V3-only versioning rule are dated historical text, not current implemented/production contract. Retain shared service/resource/access boundaries as carried obligations, not universal completion.",
+      "limits": "Original wholefile read; successor paths checked only, no execution/deployed API verification"
+    },
+    {
+      "path": "docs/laravel-cloud-rollout.md",
+      "original_full_read": true,
+      "original_sha256": "d05cdcbdf136f39a52791be18373efff5f71431d862e24aa0d9dba9a433d5189",
+      "actual_main_present": true,
+      "actual_main_sha256": "d05cdcbdf136f39a52791be18373efff5f71431d862e24aa0d9dba9a433d5189",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/operations/production-access.md",
+          "docs/production-readiness/scope-of-work.md"
+        ],
+        "carried_obligations": "Carry unresolved release, restore and worker gates; do not revive old queue topology or activation steps.",
+        "reviewed_preimage_sha256": "d05cdcbdf136f39a52791be18373efff5f71431d862e24aa0d9dba9a433d5189",
+        "incoming_current_sha256": "d05cdcbdf136f39a52791be18373efff5f71431d862e24aa0d9dba9a433d5189",
+        "post_disposition_sha256": null
+      },
+      "recommendation": "Preserve explicit retire_with_current_successor and carried obligations; do not restore historical worker fleet/Cloud activation instructions or authorize OPS/FIP formula substitutions from an old design. Historical claimed improvements are unvalidated proposals, not measured model gains.",
+      "limits": "Whole original source read; successor path presence only; no external standards/provider/currentdeployment/modelvalidation"
+    },
+    {
+      "path": "docs/mlb-formula-validation.md",
+      "original_full_read": true,
+      "original_sha256": "1b7fd27c92f49f6c542e4271bd05e2251665c1e565379cfe7dceebaf53fd7fca",
+      "actual_main_present": true,
+      "actual_main_sha256": "1b7fd27c92f49f6c542e4271bd05e2251665c1e565379cfe7dceebaf53fd7fca",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/calculations-reference.md",
+          "docs/team-metrics-architecture.md"
+        ],
+        "carried_obligations": "Retain actual100-centered component formulas, approximation/clamp/innings limitations; no unapproved OPS/FIP redesign.",
+        "reviewed_preimage_sha256": "1b7fd27c92f49f6c542e4271bd05e2251665c1e565379cfe7dceebaf53fd7fca",
+        "incoming_current_sha256": "1b7fd27c92f49f6c542e4271bd05e2251665c1e565379cfe7dceebaf53fd7fca",
+        "post_disposition_sha256": null
+      },
+      "recommendation": "Preserve explicit retire_with_current_successor and carried obligations; do not restore historical worker fleet/Cloud activation instructions or authorize OPS/FIP formula substitutions from an old design. Historical claimed improvements are unvalidated proposals, not measured model gains.",
+      "limits": "Whole original source read; successor path presence only; no external standards/provider/currentdeployment/modelvalidation"
+    },
+    {
+      "path": "docs/admin-runtime-config-design.md",
+      "original_full_read": true,
+      "original_sha256": "fc09cd3ed6e1b67b71696c6f58a03b180d98d40b067c653d65403c24741cf288",
+      "original_bytes": 24832,
+      "actual_main_present": true,
+      "actual_main_sha256": "fc09cd3ed6e1b67b71696c6f58a03b180d98d40b067c653d65403c24741cf288",
+      "private_present": true,
+      "private_sha256": "85a0f8d1ffa203d1a679c4e1ebf18d3b43a4c40afa72f089dae0a8c5b9b586a4",
+      "recorded_disposition": {
+        "decision": "retain_historical_proposal",
+        "successors": [
+          "docs/model-lifecycle.md"
+        ],
+        "carried_obligations": "Generic runtime configuration repository/registry, draft promotion, preview and admin workflow remain an unclosed proposal; release manifests do not establish delivery.",
+        "reviewed_preimage_sha256": "fc09cd3ed6e1b67b71696c6f58a03b180d98d40b067c653d65403c24741cf288",
+        "incoming_current_sha256": "fc09cd3ed6e1b67b71696c6f58a03b180d98d40b067c653d65403c24741cf288",
+        "post_disposition_sha256": "85a0f8d1ffa203d1a679c4e1ebf18d3b43a4c40afa72f089dae0a8c5b9b586a4"
+      },
+      "recommendation": "Preserve explicitly quarantined historical proposal/current successor disposition. Adminconfig suggestion is not authority to enable arbitrary live tuning; revenue/pricing/ROI/ATS targets and completion checkmarks in oldsubscription roadmap are unverified aspirations, not current results or commercial policy. No restoration as active operations instructions.",
+      "limits": "Whole original read; current successor presence only; no billing/customer/performance/scientific verification"
+    },
+    {
+      "path": "SUBSCRIPTION_STRATEGY.md",
+      "original_full_read": true,
+      "original_sha256": "13615edacb2679e56777d66fd29fdee6f6f0b65dd6cfcde4bdac055b608b44e9",
+      "original_bytes": 17197,
+      "actual_main_present": true,
+      "actual_main_sha256": "13615edacb2679e56777d66fd29fdee6f6f0b65dd6cfcde4bdac055b608b44e9",
+      "private_present": true,
+      "private_sha256": "5c1de07715fed038db2b77965ab51cc58b52be6a116988af28b29347b75bc66f",
+      "recorded_disposition": {
+        "decision": "retain_historical_proposal",
+        "successors": [
+          "docs/operations/account-access.md",
+          "docs/operations/billing-entitlements.md"
+        ],
+        "carried_obligations": "Revenue, price, tier and go-to-market proposals require explicit product disposition; do not replace current18+ signup with historical21+ proposal.",
+        "reviewed_preimage_sha256": "13615edacb2679e56777d66fd29fdee6f6f0b65dd6cfcde4bdac055b608b44e9",
+        "incoming_current_sha256": "13615edacb2679e56777d66fd29fdee6f6f0b65dd6cfcde4bdac055b608b44e9",
+        "post_disposition_sha256": "5c1de07715fed038db2b77965ab51cc58b52be6a116988af28b29347b75bc66f"
+      },
+      "recommendation": "Preserve explicitly quarantined historical proposal/current successor disposition. Adminconfig suggestion is not authority to enable arbitrary live tuning; revenue/pricing/ROI/ATS targets and completion checkmarks in oldsubscription roadmap are unverified aspirations, not current results or commercial policy. No restoration as active operations instructions.",
+      "limits": "Whole original read; current successor presence only; no billing/customer/performance/scientific verification"
+    },
+    {
+      "path": "CONCERNS_EXAMPLE.md",
+      "original_full_read": true,
+      "original_sha256": "680f075c0edec3589ab018472085155aed8fa78e9b05fd4bcc62bbf29ef9ae10",
+      "original_bytes": 22204,
+      "actual_main_present": true,
+      "actual_main_sha256": "680f075c0edec3589ab018472085155aed8fa78e9b05fd4bcc62bbf29ef9ae10",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/engineering.md",
+          "docs/team-metrics-architecture.md"
+        ],
+        "carried_obligations": "Tutorial refactor examples and claimed line savings are historical, not implementation evidence.",
+        "reviewed_preimage_sha256": "680f075c0edec3589ab018472085155aed8fa78e9b05fd4bcc62bbf29ef9ae10",
+        "incoming_current_sha256": "680f075c0edec3589ab018472085155aed8fa78e9b05fd4bcc62bbf29ef9ae10",
+        "post_disposition_sha256": null
+      },
+      "recommendation": "Preserve specific historical proposal/retirement disposition and current successors. Tutorial snippets with undefined variables/protected test method calls are illustrative, not executable engineering policy; signal driver score deltas/promotion and data enrichment remain proposed validation work, not automatic bettor support or approved scientific changes.",
+      "limits": "Whole original read; successor path presence only; no code execution/provider/modelcalibration/featureactivation"
+    },
+    {
+      "path": "docs/mlb-signal-driver-system-plan.md",
+      "original_full_read": true,
+      "original_sha256": "64918a583a39f61bd9d038497e6fd101236beb99e6e8bc61d2c7af951ec0441c",
+      "original_bytes": 17970,
+      "actual_main_present": true,
+      "actual_main_sha256": "64918a583a39f61bd9d038497e6fd101236beb99e6e8bc61d2c7af951ec0441c",
+      "private_present": true,
+      "private_sha256": "8a736765537098f9e983a829be64ba52272279e4c7abbc169b3c401aac0f7feb",
+      "recorded_disposition": {
+        "decision": "retain_historical_proposal",
+        "successors": [
+          "docs/codebase-reference.md"
+        ],
+        "carried_obligations": "Driver data, UX and scoring/enrichment phases need explicit acceptance mapping; implemented driver class is insufficient completion proof.",
+        "reviewed_preimage_sha256": "64918a583a39f61bd9d038497e6fd101236beb99e6e8bc61d2c7af951ec0441c",
+        "incoming_current_sha256": "64918a583a39f61bd9d038497e6fd101236beb99e6e8bc61d2c7af951ec0441c",
+        "post_disposition_sha256": "8a736765537098f9e983a829be64ba52272279e4c7abbc169b3c401aac0f7feb"
+      },
+      "recommendation": "Preserve specific historical proposal/retirement disposition and current successors. Tutorial snippets with undefined variables/protected test method calls are illustrative, not executable engineering policy; signal driver score deltas/promotion and data enrichment remain proposed validation work, not automatic bettor support or approved scientific changes.",
+      "limits": "Whole original read; successor path presence only; no code execution/provider/modelcalibration/featureactivation"
+    },
+    {
+      "path": "docs/operations/cfb-scoring-implementation.md",
+      "original_full_read": true,
+      "original_sha256": "dd5d543c8cf59e4ea2e45097cffa1a62bce1c078b64e09abb604884e83edd533",
+      "original_bytes": 15676,
+      "actual_main_present": true,
+      "actual_main_sha256": "dd5d543c8cf59e4ea2e45097cffa1a62bce1c078b64e09abb604884e83edd533",
+      "private_present": true,
+      "private_sha256": "dc80de1896fd278511e557b82aeceb4eda3e08127955477c043c76a09be39d0e",
+      "recorded_disposition": {
+        "decision": "retain_historical_proposal",
+        "successors": [
+          "docs/operations/cfb-pregame-pipeline.md"
+        ],
+        "carried_obligations": "Preserve recovery flow and historical package/scientific acceptance separately; do not imply complete historical data/model validation.",
+        "reviewed_preimage_sha256": "dd5d543c8cf59e4ea2e45097cffa1a62bce1c078b64e09abb604884e83edd533",
+        "incoming_current_sha256": "dd5d543c8cf59e4ea2e45097cffa1a62bce1c078b64e09abb604884e83edd533",
+        "post_disposition_sha256": "dc80de1896fd278511e557b82aeceb4eda3e08127955477c043c76a09be39d0e"
+      },
+      "recommendation": "Preserve explicit specific historical/current-successor disposition; do not restore dated production activation, provider refresh, training or retrospective source-repair commands as live authority. Retain immutable lineage, no-backdating, separate reconstruction/forecast/bet approval requirements. Original instruction to refresh production and browse for routine analysis is superseded by current user read-only/explicit-research contract.",
+      "limits": "Whole original read; successor path presence only; historicalscience/production/testcounts not reverified"
+    },
+    {
+      "path": "docs/operations/cfb-week-1-provenance-runbook.md",
+      "original_full_read": true,
+      "original_sha256": "7ad473904718d2c71e1c59dea80e87c7816ad2d9f6a730e5f617e626c13d0828",
+      "original_bytes": 15421,
+      "actual_main_present": true,
+      "actual_main_sha256": "7ad473904718d2c71e1c59dea80e87c7816ad2d9f6a730e5f617e626c13d0828",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/operations/cfb-pregame-pipeline.md",
+          "docs/cfb-elo.md",
+          "docs/cfb-decision-policy.md"
+        ],
+        "carried_obligations": "Retain immutable source/forecast provenance and bounded recovery; old Week1 activation/review commands are not current permission.",
+        "reviewed_preimage_sha256": "7ad473904718d2c71e1c59dea80e87c7816ad2d9f6a730e5f617e626c13d0828",
+        "incoming_current_sha256": "7ad473904718d2c71e1c59dea80e87c7816ad2d9f6a730e5f617e626c13d0828",
+        "post_disposition_sha256": null
+      },
+      "recommendation": "Preserve explicit specific historical/current-successor disposition; do not restore dated production activation, provider refresh, training or retrospective source-repair commands as live authority. Retain immutable lineage, no-backdating, separate reconstruction/forecast/bet approval requirements. Original instruction to refresh production and browse for routine analysis is superseded by current user read-only/explicit-research contract.",
+      "limits": "Whole original read; successor path presence only; historicalscience/production/testcounts not reverified"
+    },
+    {
+      "path": "docs/mlb-correlation-research-and-data-enrichment-plan.md",
+      "original_full_read": true,
+      "original_sha256": "3f8973a55a222ec4564563e1c620a476a62e183a484face38b73a0cdc228bfbe",
+      "actual_main_present": true,
+      "actual_main_sha256": "3f8973a55a222ec4564563e1c620a476a62e183a484face38b73a0cdc228bfbe",
+      "private_present": true,
+      "private_sha256": "1d0f0037cfd4e099662dc2e116cc386b15f8ac2b98a91dfa37708cf307af1937",
+      "recorded_disposition": {
+        "decision": "retain_historical_proposal",
+        "successors": [
+          "docs/model-lifecycle.md"
+        ],
+        "carried_obligations": "Correlation/enrichment acceptance criteria require per-item delivered/deferred/retired mapping; scientific improvement is not established by service existence.",
+        "reviewed_preimage_sha256": "3f8973a55a222ec4564563e1c620a476a62e183a484face38b73a0cdc228bfbe",
+        "incoming_current_sha256": "3f8973a55a222ec4564563e1c620a476a62e183a484face38b73a0cdc228bfbe",
+        "post_disposition_sha256": "1d0f0037cfd4e099662dc2e116cc386b15f8ac2b98a91dfa37708cf307af1937"
+      },
+      "recommendation": "Preserve explicit historicalresearch proposal and carried no-publicpromotion obligations. Mere oldcalculationdate/captured_at checks are not current owned-source/PIT proof; no lineage backstamp, provider expansion or claimed lift from inventory. No blanket restoration as active instructions.",
+      "remaining_unreviewed": 4,
+      "limits": "Wholeoriginal read; successor paths present only; no runtime/provider/science execution or Git/app/ledger mutations"
+    },
+    {
+      "path": "docs/operations/nfl-architecture-review-2026-09-23.md",
+      "original_full_read": true,
+      "original_sha256": "e05f37e803591645a4ffb5a0ac82735e53fdae47bf50ff793df7247f78bb72e1",
+      "actual_main_present": true,
+      "actual_main_sha256": "e05f37e803591645a4ffb5a0ac82735e53fdae47bf50ff793df7247f78bb72e1",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/codebase-reference.md",
+          "docs/model-lifecycle.md"
+        ],
+        "carried_obligations": "September authority/drift findings are historical; retain unresolved ownership acceptance, not dated file/query totals.",
+        "reviewed_preimage_sha256": "e05f37e803591645a4ffb5a0ac82735e53fdae47bf50ff793df7247f78bb72e1",
+        "incoming_current_sha256": "e05f37e803591645a4ffb5a0ac82735e53fdae47bf50ff793df7247f78bb72e1",
+        "post_disposition_sha256": null
+      },
+      "recommendation": "Retain specific dated architecture diagnostic/current successor and carried producer-identity/calibration/immutability obligations. Sept23 runtime hashes, artifact counts, forecasts, heartbeats and43test result remain historical assertions; not current production architecture or performance. No switch of canonical readers/scientific model from documentation retirement.",
+      "remaining_unreviewed": 3,
+      "limits": "Wholeoriginal read; successor path presence only; no production/sports facts corroboration or tests/Git/app/ledger mutation"
+    },
+    {
+      "path": "docs/operations/cfb-prediction-implementation-plan.md",
+      "original_full_read": true,
+      "original_sha256": "5e619390365f94047c3511b299c0042ffd6baaae1de0c8b32b8573da517ccdbb",
+      "original_bytes": 36837,
+      "actual_main_present": true,
+      "actual_main_sha256": "5e619390365f94047c3511b299c0042ffd6baaae1de0c8b32b8573da517ccdbb",
+      "private_present": true,
+      "private_sha256": "472ea5db4e64db7cddd881771a4e830157cc88d407397b8dd72805b05554bc1b",
+      "recorded_disposition": {
+        "decision": "retain_historical_proposal",
+        "successors": [
+          "docs/operations/cfb-pregame-pipeline.md",
+          "docs/model-lifecycle.md"
+        ],
+        "carried_obligations": "Operating flow has successor; modeling, historical package, coverage and SLO acceptance remain explicit work, not delivered by deletion.",
+        "reviewed_preimage_sha256": "5e619390365f94047c3511b299c0042ffd6baaae1de0c8b32b8573da517ccdbb",
+        "incoming_current_sha256": "5e619390365f94047c3511b299c0042ffd6baaae1de0c8b32b8573da517ccdbb",
+        "post_disposition_sha256": "472ea5db4e64db7cddd881771a4e830157cc88d407397b8dd72805b05554bc1b"
+      },
+      "recommendation": "Preserve historicalproposal classification and specific carried operational/scientific gates, not restoration as implemented instructions. Proposed99percent/Tminus60/tenminute objectives, bootstrap95percent/200game gates and estimates are preregistration targets, not measured SLOs or evidence of current acceptance. Retain explicit separate forecast/pricedbet approval and no retrospective observation fabrication.",
+      "remaining_unreviewed": 2,
+      "limits": "Wholeoriginal read; successor paths checked only; no providers/web/research/fit/deploy/tests or Git/app/ledger mutation"
+    },
+    {
+      "path": "docs/prediction-lifecycle-codebase-audit.md",
+      "original_full_read": true,
+      "truncated_output_recovered": "Middle255-430 independently reread to recover omitted section1-3 content",
+      "original_sha256": "40b9e9b764b0e282f515687626b98e8de0f06bb5f5c92722f19a59e56f975cbd",
+      "original_bytes": 43424,
+      "actual_main_present": true,
+      "actual_main_sha256": "40b9e9b764b0e282f515687626b98e8de0f06bb5f5c92722f19a59e56f975cbd",
+      "private_present": false,
+      "private_sha256": null,
+      "recorded_disposition": {
+        "decision": "retire_with_current_successor",
+        "successors": [
+          "docs/codebase-reference.md",
+          "docs/model-lifecycle.md"
+        ],
+        "carried_obligations": "Preserve lifecycle/compatibility retirement gates and immutable evidence; historical inventory counts are not current metrics or removal approval.",
+        "reviewed_preimage_sha256": "40b9e9b764b0e282f515687626b98e8de0f06bb5f5c92722f19a59e56f975cbd",
+        "incoming_current_sha256": "40b9e9b764b0e282f515687626b98e8de0f06bb5f5c92722f19a59e56f975cbd",
+        "post_disposition_sha256": null
+      },
+      "recommendation": "Preserve explicit current-successor retirement while retaining exact historicaldiagnosis. Contradictory completed-code opening versus oldpreimplementation findings and obsolete V1counts are historical chronology, not current whole-codebase acceptance. Retain immutable revision/lineage/no fabricated rules-trainingproof/expandcomparecontract obligations; no blanketlegacy deletion or readeractivation from old D01-D17 register.",
+      "remaining_unreviewed": 1,
+      "limits": "Wholeoriginal read; current successor presence only; no executed code/deploy/tests/Git/app/sharedledger mutation"
+    },
+    {
+      "path": "docs/mlb_prediction_review_and_tuning_work_order.md",
+      "original_full_read": true,
+      "read_ranges": [
+        "1-300",
+        "301-600",
+        "601-900",
+        "901-1200",
+        "1201-1500",
+        "1501-1800",
+        "1801-2177"
+      ],
+      "original_sha256": "e7635238d139261a7e0e58c48f9f365ecfd77df8c4924bdab275877918bb81ef",
+      "original_bytes": 110796,
+      "actual_main_present": true,
+      "actual_main_sha256": "c342d618f44c4c28a02bae3c47ab4bc0b1ad206936cc757baceaa5b99e6e26bc",
+      "private_present": true,
+      "private_sha256": "7922c2de44be73b8d0788f146b420b35e435b7f85d7b51b32dc99f5b2354cb0b",
+      "recorded_disposition": {
+        "decision": "retain_historical_proposal",
+        "successors": [
+          "docs/calculations-reference.md",
+          "docs/model-lifecycle.md",
+          "docs/codebase-reference.md"
+        ],
+        "carried_obligations": "Full2177-line dated worklog mixes superseded findings, implementation claims and remaining research. Preserve PIT/snapshot/price/pitcher/weather requirements and protected public promotion; no formula/threshold activation or current production/performance claim from historic tables.",
+        "reviewed_preimage_sha256": "e7635238d139261a7e0e58c48f9f365ecfd77df8c4924bdab275877918bb81ef",
+        "incoming_current_sha256": "c342d618f44c4c28a02bae3c47ab4bc0b1ad206936cc757baceaa5b99e6e26bc",
+        "post_disposition_sha256": "7922c2de44be73b8d0788f146b420b35e435b7f85d7b51b32dc99f5b2354cb0b"
+      },
+      "recommendation": "Preserve exact historicalworkorder with scoped successor/carried obligations; do not resurrect its evolvingcontradictory pre/postimplementation assertions as current source truth. Datedscoregaps, betcounts, model/marketaccuracy, historicaltestpasses and hardcodedformula/thresholds are not current verifiedfacts. Retain no-publicpromotion, timestamp provenance, distinct candidate/public/market-live labels and no scientificretune from diagnostic sample. Production apply/regrade/research commands require separate currenttarget scope; deletion review runs none.",
+      "remaining_unreviewed": 0,
+      "limits": "Whole2177line originalread; successor paths checked only; no currentmodelmath/production/calibration rerun, no Git/app/ledger/index changes"
+    }
+  ],
+  "limitations": [
+    "No originalhistorical performance/configuration/production counts reverified",
+    "Current successors are mostly targeted path/contract traces, not41new wholecurrentfile reviews",
+    "Private specific reviewed dispositions and oldshared absence are separate; no blanketrestore or blanketretirement",
+    "Four privateappcode absences need explicitcompat/product disposition; only preview alsoabsentactualmain; no originaldirectconsumersearchmatch establishesexternal/dynamic absence"
+  ]
+}

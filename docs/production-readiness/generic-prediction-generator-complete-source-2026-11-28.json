@@ -1,0 +1,17 @@
+{
+  "schema": "complete-source-review-v1",
+  "utc": "2026-11-28T00:11:13.039304+00:00",
+  "files": 1,
+  "lines": 945,
+  "sha256": "aaf899e2ad91cde3e85550a5eb57783f595ad1aa628cea60d7a2948e039f1720",
+  "method": "Entire945 lines read in three nontruncated330/330/285line ranges; prior250line partial receipt not relabeled. Snapshotrecorder snippets and findings searches targeted only.",
+  "changes": [],
+  "execution": "None; source-only. Proposed atomicity concern pending actualcontrols.",
+  "qualifications": [
+    "Full execute/historical prediction update\u2192snapshot\u2192narrative flow read; no outer same-connection transaction explicit here. Snapshot refusal partial-write concern sent to Ops for genuine before; no defect verdict or fix claimed yet.",
+    "Generic latest season metrics/priorseasonfallback and current team Elo/injury/depth inputs are not historical point-in-time proof. executeHistorical defaults uncertified but snapshotOverrides may supersede defaults; recorder enforces sport-specific markers separately.",
+    "Status scheduled/delayed; default arithmetic/logistic coefficient andcontextfinite admission delegated/modelguards; no changes to scientific formulas or calibration.",
+    "Injury player stats lookback orders by game_id without explicit targetkickoff/season cutoff in this method; supported EPA sports/config applies. Query/wholehealth/workflow limits distinct from source read.",
+    "Narrative dispatch after recording with supported-column check; default method does not explicitly defer to outer transactioncommit. Injury status substring ir broad and current active/dateonly evidence intentionally not retrospective certification."
+  ]
+}

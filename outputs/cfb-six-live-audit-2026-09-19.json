@@ -1,0 +1,5476 @@
+{
+  "as_of": "2026-09-19T13:34:15-05:00",
+  "approved_releases": [
+    "1.5.1"
+  ],
+  "games": [
+    {
+      "id": 202,
+      "away": "Troy",
+      "home": "Missouri",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:26-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch TROY +27.5 to cover",
+        "side": "away",
+        "edge": 6.1,
+        "market_line": 27.5,
+        "price": -115,
+        "bookmaker": "draftkings",
+        "market_quote_id": 32716,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": 21.4,
+        "market_home_line": -27.5,
+        "model_home_line": -21.4,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": false,
+        "reason": "Model: MIZ -21.4; market: MIZ -27.5. TROY has a 6.1-point ATS edge. The numerical edge is visible, but the stored statistical sample does not clear the promotion gates.",
+        "risk_flags": [
+          "insufficient_team_metric_sample",
+          "insufficient_metric_reliability",
+          "spread_calibration_unavailable",
+          "home_quarterback_evidence_missing"
+        ],
+        "statistical_support": {
+          "supported": false,
+          "model_inputs_qualified": true,
+          "support_path": "insufficient_evidence",
+          "early_season_support": {
+            "eligible": false,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 13
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": [
+              "home_quarterback_evidence_unresolved"
+            ]
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": [
+            "insufficient_team_metric_sample",
+            "insufficient_metric_reliability"
+          ]
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:49-05:00",
+          "observed_at": "2026-09-19T18:32:29+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32716,
+            "snapshot_id": 20398,
+            "bookmaker": "draftkings",
+            "side": "away",
+            "line": 27.5,
+            "price": -115,
+            "edge_points": 6.1,
+            "captured_at": "2026-09-19T13:32:49-05:00",
+            "provider_observed_at": "2026-09-19T18:32:29+00:00",
+            "implied_probability": 0.534884,
+            "no_vig_probability": 0.510834
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 27,
+            "line_range": 1,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32716,
+              "snapshot_id": 20398,
+              "bookmaker": "draftkings",
+              "side": "away",
+              "line": 27.5,
+              "price": -115,
+              "edge_points": 6.1,
+              "captured_at": "2026-09-19T13:32:49-05:00",
+              "provider_observed_at": "2026-09-19T18:32:29+00:00",
+              "implied_probability": 0.534884,
+              "no_vig_probability": 0.510834
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32716,
+                "snapshot_id": 20398,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 27.5,
+                "price": -115,
+                "edge_points": 6.1,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              },
+              {
+                "quote_id": 32722,
+                "snapshot_id": 20398,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 27,
+                "price": -108,
+                "edge_points": 5.6,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.497805
+              },
+              {
+                "quote_id": 32728,
+                "snapshot_id": 20398,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 26.5,
+                "price": -105,
+                "edge_points": 5.1,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.489166
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32728,
+                "snapshot_id": 20398,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 26.5,
+                "price": -105,
+                "edge_points": 5.1,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.489166
+              },
+              {
+                "quote_id": 32722,
+                "snapshot_id": 20398,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 27,
+                "price": -108,
+                "edge_points": 5.6,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.497805
+              },
+              {
+                "quote_id": 32716,
+                "snapshot_id": 20398,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 27.5,
+                "price": -115,
+                "edge_points": 6.1,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 1
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 207,
+      "away": "Temple",
+      "home": "Toledo",
+      "kickoff": "2026-09-19T14:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:27-05:00",
+      "fresh_books": 3,
+      "confirming_books": 0,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 208,
+      "away": "Florida State",
+      "home": "Alabama",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:27-05:00",
+      "fresh_books": 3,
+      "confirming_books": 1,
+      "best": {
+        "type": "spread",
+        "label": "Watch FSU +19.5 to cover",
+        "side": "away",
+        "edge": 3,
+        "market_line": 19.5,
+        "price": -114,
+        "bookmaker": "fanduel",
+        "market_quote_id": 32280,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": 16.5,
+        "market_home_line": -19.5,
+        "model_home_line": -16.5,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": true,
+        "reason": "Model: ALA -16.5; market: ALA -19.5. FSU has a 3.0-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+        "risk_flags": [
+          "insufficient_same_side_book_confirmation",
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": true,
+          "model_inputs_qualified": true,
+          "support_path": "early_season_prior_and_fpi",
+          "early_season_support": {
+            "eligible": true,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 13,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": []
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": []
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:47-05:00",
+          "observed_at": "2026-09-19T18:32:04+00:00",
+          "book_count": 1,
+          "executable_quote": {
+            "quote_id": 32280,
+            "snapshot_id": 20371,
+            "bookmaker": "fanduel",
+            "side": "away",
+            "line": 19.5,
+            "price": -114,
+            "edge_points": 3,
+            "captured_at": "2026-09-19T13:32:47-05:00",
+            "provider_observed_at": "2026-09-19T18:32:04+00:00",
+            "implied_probability": 0.53271,
+            "no_vig_probability": 0.508664
+          },
+          "confirmation": {
+            "supported": false,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 1,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 19,
+            "line_range": 1,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32280,
+              "snapshot_id": 20371,
+              "bookmaker": "fanduel",
+              "side": "away",
+              "line": 19.5,
+              "price": -114,
+              "edge_points": 3,
+              "captured_at": "2026-09-19T13:32:47-05:00",
+              "provider_observed_at": "2026-09-19T18:32:04+00:00",
+              "implied_probability": 0.53271,
+              "no_vig_probability": 0.508664
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32280,
+                "snapshot_id": 20371,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 19.5,
+                "price": -114,
+                "edge_points": 3,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.53271,
+                "no_vig_probability": 0.508664
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32280,
+                "snapshot_id": 20371,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 19.5,
+                "price": -114,
+                "edge_points": 3,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.53271,
+                "no_vig_probability": 0.508664
+              },
+              {
+                "quote_id": 32274,
+                "snapshot_id": 20371,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 19,
+                "price": -118,
+                "edge_points": 2.5,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.541284,
+                "no_vig_probability": 0.506069
+              },
+              {
+                "quote_id": 32268,
+                "snapshot_id": 20371,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 18.5,
+                "price": -108,
+                "edge_points": 2,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:28+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": [
+              "insufficient_same_side_book_confirmation"
+            ]
+          },
+          "bookmaker_home_line_range": 1
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 209,
+      "away": "Kentucky",
+      "home": "Texas A&M",
+      "kickoff": "2026-09-19T14:40:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:28-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch TA&M -16.5 to cover",
+        "side": "home",
+        "edge": 3.8,
+        "market_line": -16.5,
+        "price": -110,
+        "bookmaker": "fanduel",
+        "market_quote_id": 32328,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": -20.3,
+        "market_home_line": -16.5,
+        "model_home_line": -20.3,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": true,
+        "reason": "Model: TA&M -20.3; market: TA&M -16.5. TA&M has a 3.8-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+        "risk_flags": [
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": true,
+          "model_inputs_qualified": true,
+          "support_path": "early_season_prior_and_fpi",
+          "early_season_support": {
+            "eligible": true,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": []
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": []
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:47-05:00",
+          "observed_at": "2026-09-19T18:32:04+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32328,
+            "snapshot_id": 20375,
+            "bookmaker": "fanduel",
+            "side": "home",
+            "line": -16.5,
+            "price": -110,
+            "edge_points": 3.8,
+            "captured_at": "2026-09-19T13:32:47-05:00",
+            "provider_observed_at": "2026-09-19T18:32:04+00:00",
+            "implied_probability": 0.52381,
+            "no_vig_probability": 0.5
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "home",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": -16.5,
+            "line_range": 0,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32328,
+              "snapshot_id": 20375,
+              "bookmaker": "fanduel",
+              "side": "home",
+              "line": -16.5,
+              "price": -110,
+              "edge_points": 3.8,
+              "captured_at": "2026-09-19T13:32:47-05:00",
+              "provider_observed_at": "2026-09-19T18:32:04+00:00",
+              "implied_probability": 0.52381,
+              "no_vig_probability": 0.5
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32328,
+                "snapshot_id": 20375,
+                "bookmaker": "fanduel",
+                "side": "home",
+                "line": -16.5,
+                "price": -110,
+                "edge_points": 3.8,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              },
+              {
+                "quote_id": 32340,
+                "snapshot_id": 20375,
+                "bookmaker": "betmgm",
+                "side": "home",
+                "line": -16.5,
+                "price": -112,
+                "edge_points": 3.8,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              },
+              {
+                "quote_id": 32334,
+                "snapshot_id": 20375,
+                "bookmaker": "draftkings",
+                "side": "home",
+                "line": -16.5,
+                "price": -118,
+                "edge_points": 3.8,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.541284,
+                "no_vig_probability": 0.517364
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32340,
+                "snapshot_id": 20375,
+                "bookmaker": "betmgm",
+                "side": "home",
+                "line": -16.5,
+                "price": -112,
+                "edge_points": 3.8,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              },
+              {
+                "quote_id": 32334,
+                "snapshot_id": 20375,
+                "bookmaker": "draftkings",
+                "side": "home",
+                "line": -16.5,
+                "price": -118,
+                "edge_points": 3.8,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.541284,
+                "no_vig_probability": 0.517364
+              },
+              {
+                "quote_id": 32328,
+                "snapshot_id": 20375,
+                "bookmaker": "fanduel",
+                "side": "home",
+                "line": -16.5,
+                "price": -110,
+                "edge_points": 3.8,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 210,
+      "away": "Miami (OH)",
+      "home": "Cincinnati",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:28-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch CIN -14.5 to cover",
+        "side": "home",
+        "edge": 6.1,
+        "market_line": -14.5,
+        "price": -108,
+        "bookmaker": "betmgm",
+        "market_quote_id": 32309,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": -20.6,
+        "market_home_line": -14.5,
+        "model_home_line": -20.6,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": false,
+        "reason": "Model: CIN -20.6; market: CIN -14.5. CIN has a 6.1-point ATS edge. The numerical edge is visible, but the stored statistical sample does not clear the promotion gates.",
+        "risk_flags": [
+          "insufficient_team_metric_sample",
+          "insufficient_metric_reliability",
+          "spread_calibration_unavailable",
+          "home_quarterback_evidence_missing"
+        ],
+        "statistical_support": {
+          "supported": false,
+          "model_inputs_qualified": true,
+          "support_path": "insufficient_evidence",
+          "early_season_support": {
+            "eligible": false,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 13
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": [
+              "home_quarterback_evidence_unresolved"
+            ]
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": [
+            "insufficient_team_metric_sample",
+            "insufficient_metric_reliability"
+          ]
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:47-05:00",
+          "observed_at": "2026-09-19T18:30:23+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32309,
+            "snapshot_id": 20373,
+            "bookmaker": "betmgm",
+            "side": "home",
+            "line": -14.5,
+            "price": -108,
+            "edge_points": 6.1,
+            "captured_at": "2026-09-19T13:32:47-05:00",
+            "provider_observed_at": "2026-09-19T18:30:23+00:00",
+            "implied_probability": 0.519231,
+            "no_vig_probability": 0.497805
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "home",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": -14.5,
+            "line_range": 0,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32309,
+              "snapshot_id": 20373,
+              "bookmaker": "betmgm",
+              "side": "home",
+              "line": -14.5,
+              "price": -108,
+              "edge_points": 6.1,
+              "captured_at": "2026-09-19T13:32:47-05:00",
+              "provider_observed_at": "2026-09-19T18:30:23+00:00",
+              "implied_probability": 0.519231,
+              "no_vig_probability": 0.497805
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32309,
+                "snapshot_id": 20373,
+                "bookmaker": "betmgm",
+                "side": "home",
+                "line": -14.5,
+                "price": -108,
+                "edge_points": 6.1,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.497805
+              },
+              {
+                "quote_id": 32303,
+                "snapshot_id": 20373,
+                "bookmaker": "draftkings",
+                "side": "home",
+                "line": -14.5,
+                "price": -108,
+                "edge_points": 6.1,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              },
+              {
+                "quote_id": 32297,
+                "snapshot_id": 20373,
+                "bookmaker": "fanduel",
+                "side": "home",
+                "line": -14.5,
+                "price": -110,
+                "edge_points": 6.1,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32309,
+                "snapshot_id": 20373,
+                "bookmaker": "betmgm",
+                "side": "home",
+                "line": -14.5,
+                "price": -108,
+                "edge_points": 6.1,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.497805
+              },
+              {
+                "quote_id": 32303,
+                "snapshot_id": 20373,
+                "bookmaker": "draftkings",
+                "side": "home",
+                "line": -14.5,
+                "price": -108,
+                "edge_points": 6.1,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              },
+              {
+                "quote_id": 32297,
+                "snapshot_id": 20373,
+                "bookmaker": "fanduel",
+                "side": "home",
+                "line": -14.5,
+                "price": -110,
+                "edge_points": 6.1,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 211,
+      "away": "Utah State",
+      "home": "Utah",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:29-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch USU +27.5 to cover",
+        "side": "away",
+        "edge": 4,
+        "market_line": 27.5,
+        "price": -115,
+        "bookmaker": "fanduel",
+        "market_quote_id": 32411,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": 23.5,
+        "market_home_line": -27.5,
+        "model_home_line": -23.5,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": false,
+        "reason": "Model: UTAH -23.5; market: UTAH -27.5. USU has a 4.0-point ATS edge. The numerical edge is visible, but the stored statistical sample does not clear the promotion gates.",
+        "risk_flags": [
+          "insufficient_team_metric_sample",
+          "insufficient_metric_reliability",
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": false,
+          "model_inputs_qualified": true,
+          "support_path": "insufficient_evidence",
+          "early_season_support": {
+            "eligible": false,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": [
+              "home_early_season_personnel_evidence_incomplete"
+            ]
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": [
+            "insufficient_team_metric_sample",
+            "insufficient_metric_reliability"
+          ]
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:47-05:00",
+          "observed_at": "2026-09-19T18:32:04+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32411,
+            "snapshot_id": 20380,
+            "bookmaker": "fanduel",
+            "side": "away",
+            "line": 27.5,
+            "price": -115,
+            "edge_points": 4,
+            "captured_at": "2026-09-19T13:32:47-05:00",
+            "provider_observed_at": "2026-09-19T18:32:04+00:00",
+            "implied_probability": 0.534884,
+            "no_vig_probability": 0.510834
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 26.5,
+            "line_range": 1,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32411,
+              "snapshot_id": 20380,
+              "bookmaker": "fanduel",
+              "side": "away",
+              "line": 27.5,
+              "price": -115,
+              "edge_points": 4,
+              "captured_at": "2026-09-19T13:32:47-05:00",
+              "provider_observed_at": "2026-09-19T18:32:04+00:00",
+              "implied_probability": 0.534884,
+              "no_vig_probability": 0.510834
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32411,
+                "snapshot_id": 20380,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 27.5,
+                "price": -115,
+                "edge_points": 4,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              },
+              {
+                "quote_id": 32423,
+                "snapshot_id": 20380,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 26.5,
+                "price": -110,
+                "edge_points": 3,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.502195
+              },
+              {
+                "quote_id": 32417,
+                "snapshot_id": 20380,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 26.5,
+                "price": -112,
+                "edge_points": 3,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32423,
+                "snapshot_id": 20380,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 26.5,
+                "price": -110,
+                "edge_points": 3,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.502195
+              },
+              {
+                "quote_id": 32417,
+                "snapshot_id": 20380,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 26.5,
+                "price": -112,
+                "edge_points": 3,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              },
+              {
+                "quote_id": 32411,
+                "snapshot_id": 20380,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 27.5,
+                "price": -115,
+                "edge_points": 4,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 1
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 212,
+      "away": "SMU",
+      "home": "Louisville",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:29-05:00",
+      "fresh_books": 3,
+      "confirming_books": 0,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 213,
+      "away": "Wagner",
+      "home": "California",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:30-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 214,
+      "away": "UTEP",
+      "home": "Michigan",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:30-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch UTEP +34.5 to cover",
+        "side": "away",
+        "edge": 3.9,
+        "market_line": 34.5,
+        "price": -104,
+        "bookmaker": "fanduel",
+        "market_quote_id": 32362,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": 30.6,
+        "market_home_line": -34.5,
+        "model_home_line": -30.6,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": false,
+        "reason": "Model: MICH -30.6; market: MICH -34.5. UTEP has a 3.9-point ATS edge. The numerical edge is visible, but the stored statistical sample does not clear the promotion gates.",
+        "risk_flags": [
+          "insufficient_team_metric_sample",
+          "insufficient_metric_reliability",
+          "spread_calibration_unavailable",
+          "home_quarterback_evidence_missing"
+        ],
+        "statistical_support": {
+          "supported": false,
+          "model_inputs_qualified": true,
+          "support_path": "insufficient_evidence",
+          "early_season_support": {
+            "eligible": false,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": [
+              "home_early_season_personnel_evidence_incomplete",
+              "home_quarterback_evidence_unresolved"
+            ]
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": [
+            "insufficient_team_metric_sample",
+            "insufficient_metric_reliability"
+          ]
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:47-05:00",
+          "observed_at": "2026-09-19T18:32:04+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32362,
+            "snapshot_id": 20377,
+            "bookmaker": "fanduel",
+            "side": "away",
+            "line": 34.5,
+            "price": -104,
+            "edge_points": 3.9,
+            "captured_at": "2026-09-19T13:32:47-05:00",
+            "provider_observed_at": "2026-09-19T18:32:04+00:00",
+            "implied_probability": 0.509804,
+            "no_vig_probability": 0.485025
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 34.5,
+            "line_range": 0,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32362,
+              "snapshot_id": 20377,
+              "bookmaker": "fanduel",
+              "side": "away",
+              "line": 34.5,
+              "price": -104,
+              "edge_points": 3.9,
+              "captured_at": "2026-09-19T13:32:47-05:00",
+              "provider_observed_at": "2026-09-19T18:32:04+00:00",
+              "implied_probability": 0.509804,
+              "no_vig_probability": 0.485025
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32362,
+                "snapshot_id": 20377,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 34.5,
+                "price": -104,
+                "edge_points": 3.9,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.509804,
+                "no_vig_probability": 0.485025
+              },
+              {
+                "quote_id": 32372,
+                "snapshot_id": 20377,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 34.5,
+                "price": -108,
+                "edge_points": 3.9,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.497805
+              },
+              {
+                "quote_id": 32366,
+                "snapshot_id": 20377,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 34.5,
+                "price": -108,
+                "edge_points": 3.9,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32372,
+                "snapshot_id": 20377,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 34.5,
+                "price": -108,
+                "edge_points": 3.9,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.497805
+              },
+              {
+                "quote_id": 32366,
+                "snapshot_id": 20377,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 34.5,
+                "price": -108,
+                "edge_points": 3.9,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              },
+              {
+                "quote_id": 32362,
+                "snapshot_id": 20377,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 34.5,
+                "price": -104,
+                "edge_points": 3.9,
+                "captured_at": "2026-09-19T13:32:47-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.509804,
+                "no_vig_probability": 0.485025
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 215,
+      "away": "USC",
+      "home": "Rutgers",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:31-05:00",
+      "fresh_books": 3,
+      "confirming_books": 0,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 216,
+      "away": "Duquesne",
+      "home": "Washington State",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:31-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 217,
+      "away": "Stonehill",
+      "home": "Massachusetts",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:32-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 218,
+      "away": "Stanford",
+      "home": "Duke",
+      "kickoff": "2026-09-19T15:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:32-05:00",
+      "fresh_books": 3,
+      "confirming_books": 1,
+      "best": {
+        "type": "spread",
+        "label": "Watch DUKE -9.5 to cover",
+        "side": "home",
+        "edge": 3.4,
+        "market_line": -9.5,
+        "price": -124,
+        "bookmaker": "fanduel",
+        "market_quote_id": 32465,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": -12.9,
+        "market_home_line": -9.5,
+        "model_home_line": -12.9,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": true,
+        "reason": "Model: DUKE -12.9; market: DUKE -9.5. DUKE has a 3.4-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+        "risk_flags": [
+          "insufficient_same_side_book_confirmation",
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": true,
+          "model_inputs_qualified": true,
+          "support_path": "early_season_prior_and_fpi",
+          "early_season_support": {
+            "eligible": true,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 13,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": []
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": []
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:48-05:00",
+          "observed_at": "2026-09-19T18:32:04+00:00",
+          "book_count": 1,
+          "executable_quote": {
+            "quote_id": 32465,
+            "snapshot_id": 20383,
+            "bookmaker": "fanduel",
+            "side": "home",
+            "line": -9.5,
+            "price": -124,
+            "edge_points": 3.4,
+            "captured_at": "2026-09-19T13:32:48-05:00",
+            "provider_observed_at": "2026-09-19T18:32:04+00:00",
+            "implied_probability": 0.553571,
+            "no_vig_probability": 0.527904
+          },
+          "confirmation": {
+            "supported": false,
+            "side": "home",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 1,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": -10,
+            "line_range": 0.5,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32465,
+              "snapshot_id": 20383,
+              "bookmaker": "fanduel",
+              "side": "home",
+              "line": -9.5,
+              "price": -124,
+              "edge_points": 3.4,
+              "captured_at": "2026-09-19T13:32:48-05:00",
+              "provider_observed_at": "2026-09-19T18:32:04+00:00",
+              "implied_probability": 0.553571,
+              "no_vig_probability": 0.527904
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32465,
+                "snapshot_id": 20383,
+                "bookmaker": "fanduel",
+                "side": "home",
+                "line": -9.5,
+                "price": -124,
+                "edge_points": 3.4,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.553571,
+                "no_vig_probability": 0.527904
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32477,
+                "snapshot_id": 20383,
+                "bookmaker": "betmgm",
+                "side": "home",
+                "line": -10,
+                "price": -108,
+                "edge_points": 2.9,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.497805
+              },
+              {
+                "quote_id": 32471,
+                "snapshot_id": 20383,
+                "bookmaker": "draftkings",
+                "side": "home",
+                "line": -10,
+                "price": -105,
+                "edge_points": 2.9,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.489166
+              },
+              {
+                "quote_id": 32465,
+                "snapshot_id": 20383,
+                "bookmaker": "fanduel",
+                "side": "home",
+                "line": -9.5,
+                "price": -124,
+                "edge_points": 3.4,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.553571,
+                "no_vig_probability": 0.527904
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": [
+              "insufficient_same_side_book_confirmation"
+            ]
+          },
+          "bookmaker_home_line_range": 0.5
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 219,
+      "away": "Western Kentucky",
+      "home": "Indiana",
+      "kickoff": "2026-09-19T15:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:32-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch WKU +44.5 to cover",
+        "side": "away",
+        "edge": 4.3,
+        "market_line": 44.5,
+        "price": -105,
+        "bookmaker": "fanduel",
+        "market_quote_id": 32486,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": 40.2,
+        "market_home_line": -44.5,
+        "model_home_line": -40.2,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": true,
+        "reason": "Model: IU -40.2; market: IU -44.5. WKU has a 4.3-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+        "risk_flags": [
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": true,
+          "model_inputs_qualified": true,
+          "support_path": "early_season_prior_and_fpi",
+          "early_season_support": {
+            "eligible": true,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 13,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": []
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": []
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:48-05:00",
+          "observed_at": "2026-09-19T18:32:04+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32486,
+            "snapshot_id": 20384,
+            "bookmaker": "fanduel",
+            "side": "away",
+            "line": 44.5,
+            "price": -105,
+            "edge_points": 4.3,
+            "captured_at": "2026-09-19T13:32:48-05:00",
+            "provider_observed_at": "2026-09-19T18:32:04+00:00",
+            "implied_probability": 0.512195,
+            "no_vig_probability": 0.489166
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 44.5,
+            "line_range": 0,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32486,
+              "snapshot_id": 20384,
+              "bookmaker": "fanduel",
+              "side": "away",
+              "line": 44.5,
+              "price": -105,
+              "edge_points": 4.3,
+              "captured_at": "2026-09-19T13:32:48-05:00",
+              "provider_observed_at": "2026-09-19T18:32:04+00:00",
+              "implied_probability": 0.512195,
+              "no_vig_probability": 0.489166
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32486,
+                "snapshot_id": 20384,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 44.5,
+                "price": -105,
+                "edge_points": 4.3,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.489166
+              },
+              {
+                "quote_id": 32490,
+                "snapshot_id": 20384,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 44.5,
+                "price": -108,
+                "edge_points": 4.3,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              },
+              {
+                "quote_id": 32482,
+                "snapshot_id": 20384,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 44.5,
+                "price": -108,
+                "edge_points": 4.3,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32490,
+                "snapshot_id": 20384,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 44.5,
+                "price": -108,
+                "edge_points": 4.3,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              },
+              {
+                "quote_id": 32486,
+                "snapshot_id": 20384,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 44.5,
+                "price": -105,
+                "edge_points": 4.3,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.489166
+              },
+              {
+                "quote_id": 32482,
+                "snapshot_id": 20384,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 44.5,
+                "price": -108,
+                "edge_points": 4.3,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 220,
+      "away": "Northern Iowa",
+      "home": "Iowa",
+      "kickoff": "2026-09-19T15:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:33-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 221,
+      "away": "Ball State",
+      "home": "Liberty",
+      "kickoff": "2026-09-19T15:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:33-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch BALL +14.5 to cover",
+        "side": "away",
+        "edge": 4.6,
+        "market_line": 14.5,
+        "price": -118,
+        "bookmaker": "fanduel",
+        "market_quote_id": 32429,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": 9.9,
+        "market_home_line": -14.5,
+        "model_home_line": -9.9,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": false,
+        "reason": "Model: LIB -9.9; market: LIB -14.5. BALL has a 4.6-point ATS edge. The numerical edge is visible, but the stored statistical sample does not clear the promotion gates.",
+        "risk_flags": [
+          "insufficient_team_metric_sample",
+          "insufficient_metric_reliability",
+          "spread_calibration_unavailable",
+          "away_quarterback_evidence_missing"
+        ],
+        "statistical_support": {
+          "supported": false,
+          "model_inputs_qualified": true,
+          "support_path": "insufficient_evidence",
+          "early_season_support": {
+            "eligible": false,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": [
+              "away_quarterback_evidence_unresolved"
+            ]
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": [
+            "insufficient_team_metric_sample",
+            "insufficient_metric_reliability"
+          ]
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:48-05:00",
+          "observed_at": "2026-09-19T18:32:04+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32429,
+            "snapshot_id": 20381,
+            "bookmaker": "fanduel",
+            "side": "away",
+            "line": 14.5,
+            "price": -118,
+            "edge_points": 4.6,
+            "captured_at": "2026-09-19T13:32:48-05:00",
+            "provider_observed_at": "2026-09-19T18:32:04+00:00",
+            "implied_probability": 0.541284,
+            "no_vig_probability": 0.514975
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 14,
+            "line_range": 0.5,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32429,
+              "snapshot_id": 20381,
+              "bookmaker": "fanduel",
+              "side": "away",
+              "line": 14.5,
+              "price": -118,
+              "edge_points": 4.6,
+              "captured_at": "2026-09-19T13:32:48-05:00",
+              "provider_observed_at": "2026-09-19T18:32:04+00:00",
+              "implied_probability": 0.541284,
+              "no_vig_probability": 0.514975
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32429,
+                "snapshot_id": 20381,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 14.5,
+                "price": -118,
+                "edge_points": 4.6,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.541284,
+                "no_vig_probability": 0.514975
+              },
+              {
+                "quote_id": 32435,
+                "snapshot_id": 20381,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 14,
+                "price": -105,
+                "edge_points": 4.1,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.489166
+              },
+              {
+                "quote_id": 32441,
+                "snapshot_id": 20381,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 14,
+                "price": -108,
+                "edge_points": 4.1,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32441,
+                "snapshot_id": 20381,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 14,
+                "price": -108,
+                "edge_points": 4.1,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              },
+              {
+                "quote_id": 32435,
+                "snapshot_id": 20381,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 14,
+                "price": -105,
+                "edge_points": 4.1,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.489166
+              },
+              {
+                "quote_id": 32429,
+                "snapshot_id": 20381,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 14.5,
+                "price": -118,
+                "edge_points": 4.6,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.541284,
+                "no_vig_probability": 0.514975
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0.5
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 222,
+      "away": "Louisiana Tech",
+      "home": "Baylor",
+      "kickoff": "2026-09-19T15:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:34-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch LT +20.5 to cover",
+        "side": "away",
+        "edge": 5.1,
+        "market_line": 20.5,
+        "price": -115,
+        "bookmaker": "fanduel",
+        "market_quote_id": 32448,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": 15.4,
+        "market_home_line": -20.5,
+        "model_home_line": -15.4,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": true,
+        "reason": "Model: BAY -15.4; market: BAY -20.5. LT has a 5.1-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+        "risk_flags": [
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": true,
+          "model_inputs_qualified": true,
+          "support_path": "early_season_prior_and_fpi",
+          "early_season_support": {
+            "eligible": true,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": []
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": []
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:48-05:00",
+          "observed_at": "2026-09-19T18:32:04+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32448,
+            "snapshot_id": 20382,
+            "bookmaker": "fanduel",
+            "side": "away",
+            "line": 20.5,
+            "price": -115,
+            "edge_points": 5.1,
+            "captured_at": "2026-09-19T13:32:48-05:00",
+            "provider_observed_at": "2026-09-19T18:32:04+00:00",
+            "implied_probability": 0.534884,
+            "no_vig_probability": 0.510834
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 20,
+            "line_range": 1,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32448,
+              "snapshot_id": 20382,
+              "bookmaker": "fanduel",
+              "side": "away",
+              "line": 20.5,
+              "price": -115,
+              "edge_points": 5.1,
+              "captured_at": "2026-09-19T13:32:48-05:00",
+              "provider_observed_at": "2026-09-19T18:32:04+00:00",
+              "implied_probability": 0.534884,
+              "no_vig_probability": 0.510834
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32448,
+                "snapshot_id": 20382,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 20.5,
+                "price": -115,
+                "edge_points": 5.1,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              },
+              {
+                "quote_id": 32460,
+                "snapshot_id": 20382,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 20,
+                "price": -110,
+                "edge_points": 4.6,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.502195
+              },
+              {
+                "quote_id": 32454,
+                "snapshot_id": 20382,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 19.5,
+                "price": -105,
+                "edge_points": 4.1,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.489166
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32460,
+                "snapshot_id": 20382,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 20,
+                "price": -110,
+                "edge_points": 4.6,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.502195
+              },
+              {
+                "quote_id": 32454,
+                "snapshot_id": 20382,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 19.5,
+                "price": -105,
+                "edge_points": 4.1,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.489166
+              },
+              {
+                "quote_id": 32448,
+                "snapshot_id": 20382,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 20.5,
+                "price": -115,
+                "edge_points": 5.1,
+                "captured_at": "2026-09-19T13:32:48-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 1
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 223,
+      "away": "Mississippi State",
+      "home": "South Carolina",
+      "kickoff": "2026-09-19T15:15:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:34-05:00",
+      "fresh_books": 3,
+      "confirming_books": 0,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 224,
+      "away": "SE Louisiana",
+      "home": "UL Monroe",
+      "kickoff": "2026-09-19T15:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:35-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 225,
+      "away": "East Carolina",
+      "home": "Old Dominion",
+      "kickoff": "2026-09-19T17:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:35-05:00",
+      "fresh_books": 3,
+      "confirming_books": 1,
+      "best": {
+        "type": "spread",
+        "label": "Watch ECU +3 to cover",
+        "side": "away",
+        "edge": 3,
+        "market_line": 3,
+        "price": -115,
+        "bookmaker": "betmgm",
+        "market_quote_id": 32565,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": 0,
+        "market_home_line": -3,
+        "model_home_line": 0,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": false,
+        "reason": "Model: ODU +0; market: ODU -3. ECU has a 3.0-point ATS edge. The numerical edge is visible, but the stored statistical sample does not clear the promotion gates.",
+        "risk_flags": [
+          "insufficient_team_metric_sample",
+          "insufficient_metric_reliability",
+          "insufficient_same_side_book_confirmation",
+          "spread_calibration_unavailable",
+          "away_quarterback_evidence_missing"
+        ],
+        "statistical_support": {
+          "supported": false,
+          "model_inputs_qualified": true,
+          "support_path": "insufficient_evidence",
+          "early_season_support": {
+            "eligible": false,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": [
+              "away_quarterback_evidence_unresolved"
+            ]
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": [
+            "insufficient_team_metric_sample",
+            "insufficient_metric_reliability"
+          ]
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:49-05:00",
+          "observed_at": "2026-09-19T18:30:23+00:00",
+          "book_count": 1,
+          "executable_quote": {
+            "quote_id": 32565,
+            "snapshot_id": 20389,
+            "bookmaker": "betmgm",
+            "side": "away",
+            "line": 3,
+            "price": -115,
+            "edge_points": 3,
+            "captured_at": "2026-09-19T13:32:49-05:00",
+            "provider_observed_at": "2026-09-19T18:30:23+00:00",
+            "implied_probability": 0.534884,
+            "no_vig_probability": 0.510834
+          },
+          "confirmation": {
+            "supported": false,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 1,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 2.5,
+            "line_range": 0.5,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32565,
+              "snapshot_id": 20389,
+              "bookmaker": "betmgm",
+              "side": "away",
+              "line": 3,
+              "price": -115,
+              "edge_points": 3,
+              "captured_at": "2026-09-19T13:32:49-05:00",
+              "provider_observed_at": "2026-09-19T18:30:23+00:00",
+              "implied_probability": 0.534884,
+              "no_vig_probability": 0.510834
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32565,
+                "snapshot_id": 20389,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 3,
+                "price": -115,
+                "edge_points": 3,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32571,
+                "snapshot_id": 20389,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 2.5,
+                "price": 100,
+                "edge_points": 2.5,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.5,
+                "no_vig_probability": 0.476395
+              },
+              {
+                "quote_id": 32565,
+                "snapshot_id": 20389,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 3,
+                "price": -115,
+                "edge_points": 3,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              },
+              {
+                "quote_id": 32559,
+                "snapshot_id": 20389,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 2.5,
+                "price": -102,
+                "edge_points": 2.5,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.50495,
+                "no_vig_probability": 0.482636
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": [
+              "insufficient_same_side_book_confirmation"
+            ]
+          },
+          "bookmaker_home_line_range": 0.5
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 226,
+      "away": "Florida International",
+      "home": "Florida Atlantic",
+      "kickoff": "2026-09-19T17:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:36-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch FIU +6.5 to cover",
+        "side": "away",
+        "edge": 6.4,
+        "market_line": 6.5,
+        "price": -108,
+        "bookmaker": "draftkings",
+        "market_quote_id": 32584,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": 0.1,
+        "market_home_line": -6.5,
+        "model_home_line": -0.1,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": true,
+        "reason": "Model: FAU2226 -0.1; market: FAU2226 -6.5. FIU has a 6.4-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+        "risk_flags": [
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": true,
+          "model_inputs_qualified": true,
+          "support_path": "early_season_prior_and_fpi",
+          "early_season_support": {
+            "eligible": true,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": []
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": []
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:49-05:00",
+          "observed_at": "2026-09-19T18:32:29+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32584,
+            "snapshot_id": 20390,
+            "bookmaker": "draftkings",
+            "side": "away",
+            "line": 6.5,
+            "price": -108,
+            "edge_points": 6.4,
+            "captured_at": "2026-09-19T13:32:49-05:00",
+            "provider_observed_at": "2026-09-19T18:32:29+00:00",
+            "implied_probability": 0.519231,
+            "no_vig_probability": 0.49567
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 6.5,
+            "line_range": 0,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32584,
+              "snapshot_id": 20390,
+              "bookmaker": "draftkings",
+              "side": "away",
+              "line": 6.5,
+              "price": -108,
+              "edge_points": 6.4,
+              "captured_at": "2026-09-19T13:32:49-05:00",
+              "provider_observed_at": "2026-09-19T18:32:29+00:00",
+              "implied_probability": 0.519231,
+              "no_vig_probability": 0.49567
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32584,
+                "snapshot_id": 20390,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 6.5,
+                "price": -108,
+                "edge_points": 6.4,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              },
+              {
+                "quote_id": 32578,
+                "snapshot_id": 20390,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 6.5,
+                "price": -108,
+                "edge_points": 6.4,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              },
+              {
+                "quote_id": 32590,
+                "snapshot_id": 20390,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 6.5,
+                "price": -110,
+                "edge_points": 6.4,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.502195
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32590,
+                "snapshot_id": 20390,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 6.5,
+                "price": -110,
+                "edge_points": 6.4,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.502195
+              },
+              {
+                "quote_id": 32584,
+                "snapshot_id": 20390,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 6.5,
+                "price": -108,
+                "edge_points": 6.4,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              },
+              {
+                "quote_id": 32578,
+                "snapshot_id": 20390,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 6.5,
+                "price": -108,
+                "edge_points": 6.4,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 227,
+      "away": "Charlotte",
+      "home": "App State",
+      "kickoff": "2026-09-19T17:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:36-05:00",
+      "fresh_books": 3,
+      "confirming_books": 0,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 228,
+      "away": "Marshall",
+      "home": "Missouri State",
+      "kickoff": "2026-09-19T17:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:37-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch MOST +4.5 to cover",
+        "side": "home",
+        "edge": 8.8,
+        "market_line": 4.5,
+        "price": -106,
+        "bookmaker": "fanduel",
+        "market_quote_id": 32602,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": -4.3,
+        "market_home_line": 4.5,
+        "model_home_line": -4.3,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": false,
+        "reason": "Model: MOST -4.3; market: MOST +4.5. MOST has a 8.8-point ATS edge. The numerical edge is visible, but the stored statistical sample does not clear the promotion gates.",
+        "risk_flags": [
+          "insufficient_team_metric_sample",
+          "insufficient_metric_reliability",
+          "spread_calibration_unavailable",
+          "away_quarterback_evidence_missing"
+        ],
+        "statistical_support": {
+          "supported": false,
+          "model_inputs_qualified": true,
+          "support_path": "insufficient_evidence",
+          "early_season_support": {
+            "eligible": false,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": [
+              "home_early_season_personnel_evidence_incomplete",
+              "away_quarterback_evidence_unresolved"
+            ]
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": [
+            "insufficient_team_metric_sample",
+            "insufficient_metric_reliability"
+          ]
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:49-05:00",
+          "observed_at": "2026-09-19T18:32:05+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32602,
+            "snapshot_id": 20391,
+            "bookmaker": "fanduel",
+            "side": "home",
+            "line": 4.5,
+            "price": -106,
+            "edge_points": 8.8,
+            "captured_at": "2026-09-19T13:32:49-05:00",
+            "provider_observed_at": "2026-09-19T18:32:05+00:00",
+            "implied_probability": 0.514563,
+            "no_vig_probability": 0.491336
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "home",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 4,
+            "line_range": 0.5,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32602,
+              "snapshot_id": 20391,
+              "bookmaker": "fanduel",
+              "side": "home",
+              "line": 4.5,
+              "price": -106,
+              "edge_points": 8.8,
+              "captured_at": "2026-09-19T13:32:49-05:00",
+              "provider_observed_at": "2026-09-19T18:32:05+00:00",
+              "implied_probability": 0.514563,
+              "no_vig_probability": 0.491336
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32602,
+                "snapshot_id": 20391,
+                "bookmaker": "fanduel",
+                "side": "home",
+                "line": 4.5,
+                "price": -106,
+                "edge_points": 8.8,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:05+00:00",
+                "implied_probability": 0.514563,
+                "no_vig_probability": 0.491336
+              },
+              {
+                "quote_id": 32608,
+                "snapshot_id": 20391,
+                "bookmaker": "betmgm",
+                "side": "home",
+                "line": 4,
+                "price": -108,
+                "edge_points": 8.3,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.497805
+              },
+              {
+                "quote_id": 32596,
+                "snapshot_id": 20391,
+                "bookmaker": "draftkings",
+                "side": "home",
+                "line": 4,
+                "price": -110,
+                "edge_points": 8.3,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32608,
+                "snapshot_id": 20391,
+                "bookmaker": "betmgm",
+                "side": "home",
+                "line": 4,
+                "price": -108,
+                "edge_points": 8.3,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.497805
+              },
+              {
+                "quote_id": 32602,
+                "snapshot_id": 20391,
+                "bookmaker": "fanduel",
+                "side": "home",
+                "line": 4.5,
+                "price": -106,
+                "edge_points": 8.8,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:05+00:00",
+                "implied_probability": 0.514563,
+                "no_vig_probability": 0.491336
+              },
+              {
+                "quote_id": 32596,
+                "snapshot_id": 20391,
+                "bookmaker": "draftkings",
+                "side": "home",
+                "line": 4,
+                "price": -110,
+                "edge_points": 8.3,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0.5
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 229,
+      "away": "Florida",
+      "home": "Auburn",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:37-05:00",
+      "fresh_books": 3,
+      "confirming_books": 0,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 230,
+      "away": "Georgia State",
+      "home": "UCF",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:38-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch GAST +17.5 to cover",
+        "side": "away",
+        "edge": 3.1,
+        "market_line": 17.5,
+        "price": -112,
+        "bookmaker": "betmgm",
+        "market_quote_id": 32673,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": 14.4,
+        "market_home_line": -17.5,
+        "model_home_line": -14.4,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": true,
+        "reason": "Model: UCF -14.4; market: UCF -17.5. GAST has a 3.1-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+        "risk_flags": [
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": true,
+          "model_inputs_qualified": true,
+          "support_path": "early_season_prior_and_fpi",
+          "early_season_support": {
+            "eligible": true,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": []
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": []
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:49-05:00",
+          "observed_at": "2026-09-19T18:30:23+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32673,
+            "snapshot_id": 20395,
+            "bookmaker": "betmgm",
+            "side": "away",
+            "line": 17.5,
+            "price": -112,
+            "edge_points": 3.1,
+            "captured_at": "2026-09-19T13:32:49-05:00",
+            "provider_observed_at": "2026-09-19T18:30:23+00:00",
+            "implied_probability": 0.528302,
+            "no_vig_probability": 0.50433
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 17.5,
+            "line_range": 0,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32673,
+              "snapshot_id": 20395,
+              "bookmaker": "betmgm",
+              "side": "away",
+              "line": 17.5,
+              "price": -112,
+              "edge_points": 3.1,
+              "captured_at": "2026-09-19T13:32:49-05:00",
+              "provider_observed_at": "2026-09-19T18:30:23+00:00",
+              "implied_probability": 0.528302,
+              "no_vig_probability": 0.50433
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32673,
+                "snapshot_id": 20395,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 17.5,
+                "price": -112,
+                "edge_points": 3.1,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              },
+              {
+                "quote_id": 32667,
+                "snapshot_id": 20395,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 17.5,
+                "price": -112,
+                "edge_points": 3.1,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              },
+              {
+                "quote_id": 32661,
+                "snapshot_id": 20395,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 17.5,
+                "price": -114,
+                "edge_points": 3.1,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.53271,
+                "no_vig_probability": 0.508664
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32673,
+                "snapshot_id": 20395,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 17.5,
+                "price": -112,
+                "edge_points": 3.1,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              },
+              {
+                "quote_id": 32667,
+                "snapshot_id": 20395,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 17.5,
+                "price": -112,
+                "edge_points": 3.1,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              },
+              {
+                "quote_id": 32661,
+                "snapshot_id": 20395,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 17.5,
+                "price": -114,
+                "edge_points": 3.1,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.53271,
+                "no_vig_probability": 0.508664
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 231,
+      "away": "Murray State",
+      "home": "Oklahoma State",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:38-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 232,
+      "away": "UConn",
+      "home": "Southern Miss",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:39-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch USM +3.5 to cover",
+        "side": "home",
+        "edge": 8.6,
+        "market_line": 3.5,
+        "price": -120,
+        "bookmaker": "fanduel",
+        "market_quote_id": 32809,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": -5.1,
+        "market_home_line": 3.5,
+        "model_home_line": -5.1,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": false,
+        "reason": "Model: USM -5.1; market: USM +3.5. USM has a 8.6-point ATS edge. The numerical edge is visible, but the stored statistical sample does not clear the promotion gates.",
+        "risk_flags": [
+          "insufficient_team_metric_sample",
+          "insufficient_metric_reliability",
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": false,
+          "model_inputs_qualified": true,
+          "support_path": "insufficient_evidence",
+          "early_season_support": {
+            "eligible": false,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": [
+              "home_early_season_personnel_evidence_incomplete",
+              "away_early_season_personnel_evidence_incomplete"
+            ]
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": [
+            "insufficient_team_metric_sample",
+            "insufficient_metric_reliability"
+          ]
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:50-05:00",
+          "observed_at": "2026-09-19T18:32:04+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32809,
+            "snapshot_id": 20403,
+            "bookmaker": "fanduel",
+            "side": "home",
+            "line": 3.5,
+            "price": -120,
+            "edge_points": 8.6,
+            "captured_at": "2026-09-19T13:32:50-05:00",
+            "provider_observed_at": "2026-09-19T18:32:04+00:00",
+            "implied_probability": 0.545455,
+            "no_vig_probability": 0.51928
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "home",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 3,
+            "line_range": 0.5,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32809,
+              "snapshot_id": 20403,
+              "bookmaker": "fanduel",
+              "side": "home",
+              "line": 3.5,
+              "price": -120,
+              "edge_points": 8.6,
+              "captured_at": "2026-09-19T13:32:50-05:00",
+              "provider_observed_at": "2026-09-19T18:32:04+00:00",
+              "implied_probability": 0.545455,
+              "no_vig_probability": 0.51928
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32809,
+                "snapshot_id": 20403,
+                "bookmaker": "fanduel",
+                "side": "home",
+                "line": 3.5,
+                "price": -120,
+                "edge_points": 8.6,
+                "captured_at": "2026-09-19T13:32:50-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.545455,
+                "no_vig_probability": 0.51928
+              },
+              {
+                "quote_id": 32797,
+                "snapshot_id": 20403,
+                "bookmaker": "draftkings",
+                "side": "home",
+                "line": 3,
+                "price": -105,
+                "edge_points": 8.1,
+                "captured_at": "2026-09-19T13:32:50-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.489166
+              },
+              {
+                "quote_id": 32803,
+                "snapshot_id": 20403,
+                "bookmaker": "betmgm",
+                "side": "home",
+                "line": 3,
+                "price": -108,
+                "edge_points": 8.1,
+                "captured_at": "2026-09-19T13:32:50-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.497805
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32809,
+                "snapshot_id": 20403,
+                "bookmaker": "fanduel",
+                "side": "home",
+                "line": 3.5,
+                "price": -120,
+                "edge_points": 8.6,
+                "captured_at": "2026-09-19T13:32:50-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.545455,
+                "no_vig_probability": 0.51928
+              },
+              {
+                "quote_id": 32803,
+                "snapshot_id": 20403,
+                "bookmaker": "betmgm",
+                "side": "home",
+                "line": 3,
+                "price": -108,
+                "edge_points": 8.1,
+                "captured_at": "2026-09-19T13:32:50-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.497805
+              },
+              {
+                "quote_id": 32797,
+                "snapshot_id": 20403,
+                "bookmaker": "draftkings",
+                "side": "home",
+                "line": 3,
+                "price": -105,
+                "edge_points": 8.1,
+                "captured_at": "2026-09-19T13:32:50-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.489166
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0.5
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 233,
+      "away": "UT Martin",
+      "home": "Memphis",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:39-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 234,
+      "away": "Western Michigan",
+      "home": "Rice",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:39-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch WMU -8.5 to cover",
+        "side": "away",
+        "edge": 4.7,
+        "market_line": -8.5,
+        "price": -108,
+        "bookmaker": "betmgm",
+        "market_quote_id": 32792,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": -13.2,
+        "market_home_line": 8.5,
+        "model_home_line": 13.2,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": true,
+        "reason": "Model: RICE +13.2; market: RICE +8.5. WMU has a 4.7-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+        "risk_flags": [
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": true,
+          "model_inputs_qualified": true,
+          "support_path": "early_season_prior_and_fpi",
+          "early_season_support": {
+            "eligible": true,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 13
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": []
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": []
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:50-05:00",
+          "observed_at": "2026-09-19T18:30:23+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32792,
+            "snapshot_id": 20402,
+            "bookmaker": "betmgm",
+            "side": "away",
+            "line": -8.5,
+            "price": -108,
+            "edge_points": 4.7,
+            "captured_at": "2026-09-19T13:32:50-05:00",
+            "provider_observed_at": "2026-09-19T18:30:23+00:00",
+            "implied_probability": 0.519231,
+            "no_vig_probability": 0.497805
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": -8.5,
+            "line_range": 0,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32792,
+              "snapshot_id": 20402,
+              "bookmaker": "betmgm",
+              "side": "away",
+              "line": -8.5,
+              "price": -108,
+              "edge_points": 4.7,
+              "captured_at": "2026-09-19T13:32:50-05:00",
+              "provider_observed_at": "2026-09-19T18:30:23+00:00",
+              "implied_probability": 0.519231,
+              "no_vig_probability": 0.497805
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32792,
+                "snapshot_id": 20402,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": -8.5,
+                "price": -108,
+                "edge_points": 4.7,
+                "captured_at": "2026-09-19T13:32:50-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.497805
+              },
+              {
+                "quote_id": 32780,
+                "snapshot_id": 20402,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": -8.5,
+                "price": -110,
+                "edge_points": 4.7,
+                "captured_at": "2026-09-19T13:32:50-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              },
+              {
+                "quote_id": 32786,
+                "snapshot_id": 20402,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": -8.5,
+                "price": -112,
+                "edge_points": 4.7,
+                "captured_at": "2026-09-19T13:32:50-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32792,
+                "snapshot_id": 20402,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": -8.5,
+                "price": -108,
+                "edge_points": 4.7,
+                "captured_at": "2026-09-19T13:32:50-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.497805
+              },
+              {
+                "quote_id": 32786,
+                "snapshot_id": 20402,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": -8.5,
+                "price": -112,
+                "edge_points": 4.7,
+                "captured_at": "2026-09-19T13:32:50-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              },
+              {
+                "quote_id": 32780,
+                "snapshot_id": 20402,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": -8.5,
+                "price": -110,
+                "edge_points": 4.7,
+                "captured_at": "2026-09-19T13:32:50-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 235,
+      "away": "Delaware State",
+      "home": "South Florida",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:40-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 236,
+      "away": "Nevada",
+      "home": "Middle Tennessee",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:40-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch NEV -3.5 to cover",
+        "side": "away",
+        "edge": 3.7,
+        "market_line": -3.5,
+        "price": -110,
+        "bookmaker": "betmgm",
+        "market_quote_id": 32704,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": -7.2,
+        "market_home_line": 3.5,
+        "model_home_line": 7.2,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": true,
+        "reason": "Model: MTSU +7.2; market: MTSU +3.5. NEV has a 3.7-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+        "risk_flags": [
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": true,
+          "model_inputs_qualified": true,
+          "support_path": "early_season_prior_and_fpi",
+          "early_season_support": {
+            "eligible": true,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": []
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": []
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:49-05:00",
+          "observed_at": "2026-09-19T18:30:23+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32704,
+            "snapshot_id": 20397,
+            "bookmaker": "betmgm",
+            "side": "away",
+            "line": -3.5,
+            "price": -110,
+            "edge_points": 3.7,
+            "captured_at": "2026-09-19T13:32:49-05:00",
+            "provider_observed_at": "2026-09-19T18:30:23+00:00",
+            "implied_probability": 0.52381,
+            "no_vig_probability": 0.502195
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": -3.5,
+            "line_range": 0,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32704,
+              "snapshot_id": 20397,
+              "bookmaker": "betmgm",
+              "side": "away",
+              "line": -3.5,
+              "price": -110,
+              "edge_points": 3.7,
+              "captured_at": "2026-09-19T13:32:49-05:00",
+              "provider_observed_at": "2026-09-19T18:30:23+00:00",
+              "implied_probability": 0.52381,
+              "no_vig_probability": 0.502195
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32704,
+                "snapshot_id": 20397,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": -3.5,
+                "price": -110,
+                "edge_points": 3.7,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.502195
+              },
+              {
+                "quote_id": 32710,
+                "snapshot_id": 20397,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": -3.5,
+                "price": -110,
+                "edge_points": 3.7,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              },
+              {
+                "quote_id": 32698,
+                "snapshot_id": 20397,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": -3.5,
+                "price": -115,
+                "edge_points": 3.7,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32710,
+                "snapshot_id": 20397,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": -3.5,
+                "price": -110,
+                "edge_points": 3.7,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              },
+              {
+                "quote_id": 32704,
+                "snapshot_id": 20397,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": -3.5,
+                "price": -110,
+                "edge_points": 3.7,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.502195
+              },
+              {
+                "quote_id": 32698,
+                "snapshot_id": 20397,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": -3.5,
+                "price": -115,
+                "edge_points": 3.7,
+                "captured_at": "2026-09-19T13:32:49-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 237,
+      "away": "Ohio",
+      "home": "South Alabama",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:41-05:00",
+      "fresh_books": 3,
+      "confirming_books": 0,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 238,
+      "away": "Georgia Southern",
+      "home": "Jacksonville State",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:41-05:00",
+      "fresh_books": 3,
+      "confirming_books": 0,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 239,
+      "away": "Nicholls",
+      "home": "Sam Houston",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:42-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 240,
+      "away": "North Dakota",
+      "home": "Nebraska",
+      "kickoff": "2026-09-19T18:15:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:42-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 241,
+      "away": "Eastern Washington",
+      "home": "Washington",
+      "kickoff": "2026-09-19T18:15:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:43-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 242,
+      "away": "LSU",
+      "home": "Ole Miss",
+      "kickoff": "2026-09-19T18:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:43-05:00",
+      "fresh_books": 3,
+      "confirming_books": 0,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 243,
+      "away": "New Mexico",
+      "home": "Oklahoma",
+      "kickoff": "2026-09-19T18:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:44-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 244,
+      "away": "BYU",
+      "home": "Colorado State",
+      "kickoff": "2026-09-19T18:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:44-05:00",
+      "fresh_books": 3,
+      "confirming_books": 0,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 245,
+      "away": "Colorado",
+      "home": "Northwestern",
+      "kickoff": "2026-09-19T18:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:44-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch COLO +3.5 to cover",
+        "side": "away",
+        "edge": 3.6,
+        "market_line": 3.5,
+        "price": -110,
+        "bookmaker": "betmgm",
+        "market_quote_id": 32875,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": -0.1,
+        "market_home_line": -3.5,
+        "model_home_line": 0.1,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": true,
+        "reason": "Model: NU +0.1; market: NU -3.5. COLO has a 3.6-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+        "risk_flags": [
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": true,
+          "model_inputs_qualified": true,
+          "support_path": "early_season_prior_and_fpi",
+          "early_season_support": {
+            "eligible": true,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 1,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": []
+          },
+          "home_sample_games": 1,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.167,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": []
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:51-05:00",
+          "observed_at": "2026-09-19T18:30:23+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32875,
+            "snapshot_id": 20407,
+            "bookmaker": "betmgm",
+            "side": "away",
+            "line": 3.5,
+            "price": -110,
+            "edge_points": 3.6,
+            "captured_at": "2026-09-19T13:32:51-05:00",
+            "provider_observed_at": "2026-09-19T18:30:23+00:00",
+            "implied_probability": 0.52381,
+            "no_vig_probability": 0.502195
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 3.5,
+            "line_range": 0,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32875,
+              "snapshot_id": 20407,
+              "bookmaker": "betmgm",
+              "side": "away",
+              "line": 3.5,
+              "price": -110,
+              "edge_points": 3.6,
+              "captured_at": "2026-09-19T13:32:51-05:00",
+              "provider_observed_at": "2026-09-19T18:30:23+00:00",
+              "implied_probability": 0.52381,
+              "no_vig_probability": 0.502195
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32875,
+                "snapshot_id": 20407,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 3.5,
+                "price": -110,
+                "edge_points": 3.6,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.502195
+              },
+              {
+                "quote_id": 32863,
+                "snapshot_id": 20407,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 3.5,
+                "price": -110,
+                "edge_points": 3.6,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              },
+              {
+                "quote_id": 32869,
+                "snapshot_id": 20407,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 3.5,
+                "price": -115,
+                "edge_points": 3.6,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32875,
+                "snapshot_id": 20407,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 3.5,
+                "price": -110,
+                "edge_points": 3.6,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.502195
+              },
+              {
+                "quote_id": 32869,
+                "snapshot_id": 20407,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 3.5,
+                "price": -115,
+                "edge_points": 3.6,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              },
+              {
+                "quote_id": 32863,
+                "snapshot_id": 20407,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 3.5,
+                "price": -110,
+                "edge_points": 3.6,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 246,
+      "away": "West Virginia",
+      "home": "Virginia",
+      "kickoff": "2026-09-19T18:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:45-05:00",
+      "fresh_books": null,
+      "confirming_books": null,
+      "best": null,
+      "probability_status": null
+    },
+    {
+      "id": 247,
+      "away": "Virginia Tech",
+      "home": "Maryland",
+      "kickoff": "2026-09-19T18:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:45-05:00",
+      "fresh_books": 3,
+      "confirming_books": 0,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 248,
+      "away": "Michigan State",
+      "home": "Notre Dame",
+      "kickoff": "2026-09-19T18:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:46-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch MSU +29.5 to cover",
+        "side": "away",
+        "edge": 4.7,
+        "market_line": 29.5,
+        "price": -112,
+        "bookmaker": "draftkings",
+        "market_quote_id": 32923,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": 24.8,
+        "market_home_line": -29.5,
+        "model_home_line": -24.8,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": true,
+        "reason": "Model: ND -24.8; market: ND -29.5. MSU has a 4.7-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+        "risk_flags": [
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": true,
+          "model_inputs_qualified": true,
+          "support_path": "early_season_prior_and_fpi",
+          "early_season_support": {
+            "eligible": true,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": []
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": []
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:51-05:00",
+          "observed_at": "2026-09-19T18:32:29+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32923,
+            "snapshot_id": 20410,
+            "bookmaker": "draftkings",
+            "side": "away",
+            "line": 29.5,
+            "price": -112,
+            "edge_points": 4.7,
+            "captured_at": "2026-09-19T13:32:51-05:00",
+            "provider_observed_at": "2026-09-19T18:32:29+00:00",
+            "implied_probability": 0.528302,
+            "no_vig_probability": 0.50433
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 29.5,
+            "line_range": 0.5,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32923,
+              "snapshot_id": 20410,
+              "bookmaker": "draftkings",
+              "side": "away",
+              "line": 29.5,
+              "price": -112,
+              "edge_points": 4.7,
+              "captured_at": "2026-09-19T13:32:51-05:00",
+              "provider_observed_at": "2026-09-19T18:32:29+00:00",
+              "implied_probability": 0.528302,
+              "no_vig_probability": 0.50433
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32923,
+                "snapshot_id": 20410,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 29.5,
+                "price": -112,
+                "edge_points": 4.7,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              },
+              {
+                "quote_id": 32917,
+                "snapshot_id": 20410,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 29.5,
+                "price": -114,
+                "edge_points": 4.7,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.53271,
+                "no_vig_probability": 0.508664
+              },
+              {
+                "quote_id": 32929,
+                "snapshot_id": 20410,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 29,
+                "price": -110,
+                "edge_points": 4.2,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.502195
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32929,
+                "snapshot_id": 20410,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 29,
+                "price": -110,
+                "edge_points": 4.2,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:30:23+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.502195
+              },
+              {
+                "quote_id": 32923,
+                "snapshot_id": 20410,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 29.5,
+                "price": -112,
+                "edge_points": 4.7,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              },
+              {
+                "quote_id": 32917,
+                "snapshot_id": 20410,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 29.5,
+                "price": -114,
+                "edge_points": 4.7,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.53271,
+                "no_vig_probability": 0.508664
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0.5
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 249,
+      "away": "Kennesaw State",
+      "home": "Tennessee",
+      "kickoff": "2026-09-19T18:45:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:46-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch KENN +35.5 to cover",
+        "side": "away",
+        "edge": 7.3,
+        "market_line": 35.5,
+        "price": -112,
+        "bookmaker": "betmgm",
+        "market_quote_id": 32963,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": 28.2,
+        "market_home_line": -35.5,
+        "model_home_line": -28.2,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": true,
+        "reason": "Model: TENN -28.2; market: TENN -35.5. KENN has a 7.3-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+        "risk_flags": [
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": true,
+          "model_inputs_qualified": true,
+          "support_path": "early_season_prior_and_fpi",
+          "early_season_support": {
+            "eligible": true,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 13
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": []
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": []
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:51-05:00",
+          "observed_at": "2026-09-19T18:30:24+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32963,
+            "snapshot_id": 20412,
+            "bookmaker": "betmgm",
+            "side": "away",
+            "line": 35.5,
+            "price": -112,
+            "edge_points": 7.3,
+            "captured_at": "2026-09-19T13:32:51-05:00",
+            "provider_observed_at": "2026-09-19T18:30:24+00:00",
+            "implied_probability": 0.528302,
+            "no_vig_probability": 0.50774
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 35.5,
+            "line_range": 0,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32963,
+              "snapshot_id": 20412,
+              "bookmaker": "betmgm",
+              "side": "away",
+              "line": 35.5,
+              "price": -112,
+              "edge_points": 7.3,
+              "captured_at": "2026-09-19T13:32:51-05:00",
+              "provider_observed_at": "2026-09-19T18:30:24+00:00",
+              "implied_probability": 0.528302,
+              "no_vig_probability": 0.50774
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32963,
+                "snapshot_id": 20412,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 35.5,
+                "price": -112,
+                "edge_points": 7.3,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:30:24+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50774
+              },
+              {
+                "quote_id": 32957,
+                "snapshot_id": 20412,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 35.5,
+                "price": -112,
+                "edge_points": 7.3,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              },
+              {
+                "quote_id": 32951,
+                "snapshot_id": 20412,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 35.5,
+                "price": -115,
+                "edge_points": 7.3,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32963,
+                "snapshot_id": 20412,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 35.5,
+                "price": -112,
+                "edge_points": 7.3,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:30:24+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50774
+              },
+              {
+                "quote_id": 32957,
+                "snapshot_id": 20412,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 35.5,
+                "price": -112,
+                "edge_points": 7.3,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              },
+              {
+                "quote_id": 32951,
+                "snapshot_id": 20412,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 35.5,
+                "price": -115,
+                "edge_points": 7.3,
+                "captured_at": "2026-09-19T13:32:51-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 250,
+      "away": "UTSA",
+      "home": "Texas",
+      "kickoff": "2026-09-19T19:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:47-05:00",
+      "fresh_books": 3,
+      "confirming_books": 2,
+      "best": {
+        "type": "spread",
+        "label": "Watch TEX -29.5 to cover",
+        "side": "home",
+        "edge": 3.1,
+        "market_line": -29.5,
+        "price": -110,
+        "bookmaker": "fanduel",
+        "market_quote_id": 33019,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": -32.6,
+        "market_home_line": -29.5,
+        "model_home_line": -32.6,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": true,
+        "reason": "Model: TEX -32.6; market: TEX -29.5. TEX has a 3.1-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+        "risk_flags": [
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": true,
+          "model_inputs_qualified": true,
+          "support_path": "early_season_prior_and_fpi",
+          "early_season_support": {
+            "eligible": true,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": []
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": []
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:52-05:00",
+          "observed_at": "2026-09-19T18:32:05+00:00",
+          "book_count": 2,
+          "executable_quote": {
+            "quote_id": 33019,
+            "snapshot_id": 20416,
+            "bookmaker": "fanduel",
+            "side": "home",
+            "line": -29.5,
+            "price": -110,
+            "edge_points": 3.1,
+            "captured_at": "2026-09-19T13:32:52-05:00",
+            "provider_observed_at": "2026-09-19T18:32:05+00:00",
+            "implied_probability": 0.52381,
+            "no_vig_probability": 0.5
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "home",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 2,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": -29.5,
+            "line_range": 0.5,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 33019,
+              "snapshot_id": 20416,
+              "bookmaker": "fanduel",
+              "side": "home",
+              "line": -29.5,
+              "price": -110,
+              "edge_points": 3.1,
+              "captured_at": "2026-09-19T13:32:52-05:00",
+              "provider_observed_at": "2026-09-19T18:32:05+00:00",
+              "implied_probability": 0.52381,
+              "no_vig_probability": 0.5
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 33019,
+                "snapshot_id": 20416,
+                "bookmaker": "fanduel",
+                "side": "home",
+                "line": -29.5,
+                "price": -110,
+                "edge_points": 3.1,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:05+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              },
+              {
+                "quote_id": 33013,
+                "snapshot_id": 20416,
+                "bookmaker": "draftkings",
+                "side": "home",
+                "line": -29.5,
+                "price": -112,
+                "edge_points": 3.1,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 33025,
+                "snapshot_id": 20416,
+                "bookmaker": "betmgm",
+                "side": "home",
+                "line": -30,
+                "price": -112,
+                "edge_points": 2.6,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:30:24+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.493931
+              },
+              {
+                "quote_id": 33019,
+                "snapshot_id": 20416,
+                "bookmaker": "fanduel",
+                "side": "home",
+                "line": -29.5,
+                "price": -110,
+                "edge_points": 3.1,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:05+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              },
+              {
+                "quote_id": 33013,
+                "snapshot_id": 20416,
+                "bookmaker": "draftkings",
+                "side": "home",
+                "line": -29.5,
+                "price": -112,
+                "edge_points": 3.1,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0.5
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 251,
+      "away": "Arkansas State",
+      "home": "TCU",
+      "kickoff": "2026-09-19T19:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:47-05:00",
+      "fresh_books": 3,
+      "confirming_books": 1,
+      "best": {
+        "type": "spread",
+        "label": "Watch ARST +19.5 to cover",
+        "side": "away",
+        "edge": 3.4,
+        "market_line": 19.5,
+        "price": -115,
+        "bookmaker": "fanduel",
+        "market_quote_id": 32969,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": 16.1,
+        "market_home_line": -19.5,
+        "model_home_line": -16.1,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": true,
+        "reason": "Model: TCU -16.1; market: TCU -19.5. ARST has a 3.4-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+        "risk_flags": [
+          "insufficient_same_side_book_confirmation",
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": true,
+          "model_inputs_qualified": true,
+          "support_path": "early_season_prior_and_fpi",
+          "early_season_support": {
+            "eligible": true,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": []
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": []
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:52-05:00",
+          "observed_at": "2026-09-19T18:32:04+00:00",
+          "book_count": 1,
+          "executable_quote": {
+            "quote_id": 32969,
+            "snapshot_id": 20413,
+            "bookmaker": "fanduel",
+            "side": "away",
+            "line": 19.5,
+            "price": -115,
+            "edge_points": 3.4,
+            "captured_at": "2026-09-19T13:32:52-05:00",
+            "provider_observed_at": "2026-09-19T18:32:04+00:00",
+            "implied_probability": 0.534884,
+            "no_vig_probability": 0.510834
+          },
+          "confirmation": {
+            "supported": false,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 1,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 19,
+            "line_range": 1,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32969,
+              "snapshot_id": 20413,
+              "bookmaker": "fanduel",
+              "side": "away",
+              "line": 19.5,
+              "price": -115,
+              "edge_points": 3.4,
+              "captured_at": "2026-09-19T13:32:52-05:00",
+              "provider_observed_at": "2026-09-19T18:32:04+00:00",
+              "implied_probability": 0.534884,
+              "no_vig_probability": 0.510834
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32969,
+                "snapshot_id": 20413,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 19.5,
+                "price": -115,
+                "edge_points": 3.4,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 32981,
+                "snapshot_id": 20413,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 19,
+                "price": -108,
+                "edge_points": 2.9,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:30:24+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.497805
+              },
+              {
+                "quote_id": 32975,
+                "snapshot_id": 20413,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 18.5,
+                "price": -105,
+                "edge_points": 2.4,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.489166
+              },
+              {
+                "quote_id": 32969,
+                "snapshot_id": 20413,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 19.5,
+                "price": -115,
+                "edge_points": 3.4,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": [
+              "insufficient_same_side_book_confirmation"
+            ]
+          },
+          "bookmaker_home_line_range": 1
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 252,
+      "away": "East Texas A&M",
+      "home": "Tulsa",
+      "kickoff": "2026-09-19T19:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:48-05:00",
+      "fresh_books": 2,
+      "confirming_books": 2,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 253,
+      "away": "UAB",
+      "home": "Louisiana",
+      "kickoff": "2026-09-19T19:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:48-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch UL -6.5 to cover",
+        "side": "home",
+        "edge": 3.9,
+        "market_line": -6.5,
+        "price": -120,
+        "bookmaker": "fanduel",
+        "market_quote_id": 32995,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": -10.4,
+        "market_home_line": -6.5,
+        "model_home_line": -10.4,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": false,
+        "reason": "Model: UL -10.4; market: UL -6.5. UL has a 3.9-point ATS edge. The numerical edge is visible, but the stored statistical sample does not clear the promotion gates.",
+        "risk_flags": [
+          "insufficient_team_metric_sample",
+          "insufficient_metric_reliability",
+          "spread_calibration_unavailable",
+          "home_quarterback_evidence_missing",
+          "away_quarterback_evidence_missing"
+        ],
+        "statistical_support": {
+          "supported": false,
+          "model_inputs_qualified": true,
+          "support_path": "insufficient_evidence",
+          "early_season_support": {
+            "eligible": false,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": [
+              "home_quarterback_evidence_unresolved",
+              "away_early_season_personnel_evidence_incomplete",
+              "away_quarterback_evidence_unresolved"
+            ]
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": [
+            "insufficient_team_metric_sample",
+            "insufficient_metric_reliability"
+          ]
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:52-05:00",
+          "observed_at": "2026-09-19T18:32:04+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 32995,
+            "snapshot_id": 20415,
+            "bookmaker": "fanduel",
+            "side": "home",
+            "line": -6.5,
+            "price": -120,
+            "edge_points": 3.9,
+            "captured_at": "2026-09-19T13:32:52-05:00",
+            "provider_observed_at": "2026-09-19T18:32:04+00:00",
+            "implied_probability": 0.545455,
+            "no_vig_probability": 0.51928
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "home",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": -7,
+            "line_range": 0.5,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 32995,
+              "snapshot_id": 20415,
+              "bookmaker": "fanduel",
+              "side": "home",
+              "line": -6.5,
+              "price": -120,
+              "edge_points": 3.9,
+              "captured_at": "2026-09-19T13:32:52-05:00",
+              "provider_observed_at": "2026-09-19T18:32:04+00:00",
+              "implied_probability": 0.545455,
+              "no_vig_probability": 0.51928
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 32995,
+                "snapshot_id": 20415,
+                "bookmaker": "fanduel",
+                "side": "home",
+                "line": -6.5,
+                "price": -120,
+                "edge_points": 3.9,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.545455,
+                "no_vig_probability": 0.51928
+              },
+              {
+                "quote_id": 33007,
+                "snapshot_id": 20415,
+                "bookmaker": "betmgm",
+                "side": "home",
+                "line": -7,
+                "price": -105,
+                "edge_points": 3.4,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:30:24+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.49226
+              },
+              {
+                "quote_id": 33001,
+                "snapshot_id": 20415,
+                "bookmaker": "draftkings",
+                "side": "home",
+                "line": -7,
+                "price": -108,
+                "edge_points": 3.4,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 33007,
+                "snapshot_id": 20415,
+                "bookmaker": "betmgm",
+                "side": "home",
+                "line": -7,
+                "price": -105,
+                "edge_points": 3.4,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:30:24+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.49226
+              },
+              {
+                "quote_id": 33001,
+                "snapshot_id": 20415,
+                "bookmaker": "draftkings",
+                "side": "home",
+                "line": -7,
+                "price": -108,
+                "edge_points": 3.4,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.49567
+              },
+              {
+                "quote_id": 32995,
+                "snapshot_id": 20415,
+                "bookmaker": "fanduel",
+                "side": "home",
+                "line": -6.5,
+                "price": -120,
+                "edge_points": 3.9,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.545455,
+                "no_vig_probability": 0.51928
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0.5
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 254,
+      "away": "South Dakota",
+      "home": "Boise State",
+      "kickoff": "2026-09-19T21:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:49-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 255,
+      "away": "James Madison",
+      "home": "San Diego State",
+      "kickoff": "2026-09-19T21:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:49-05:00",
+      "fresh_books": 3,
+      "confirming_books": 1,
+      "best": {
+        "type": "spread",
+        "label": "Watch JMU +2.5 to cover",
+        "side": "away",
+        "edge": 3,
+        "market_line": 2.5,
+        "price": -115,
+        "bookmaker": "draftkings",
+        "market_quote_id": 33049,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": -0.5,
+        "market_home_line": -2.5,
+        "model_home_line": 0.5,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": true,
+        "reason": "Model: SDSU +0.5; market: SDSU -2.5. JMU has a 3.0-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+        "risk_flags": [
+          "insufficient_same_side_book_confirmation",
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": true,
+          "model_inputs_qualified": true,
+          "support_path": "early_season_prior_and_fpi",
+          "early_season_support": {
+            "eligible": true,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 13
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": []
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": []
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:52-05:00",
+          "observed_at": "2026-09-19T18:32:29+00:00",
+          "book_count": 1,
+          "executable_quote": {
+            "quote_id": 33049,
+            "snapshot_id": 20418,
+            "bookmaker": "draftkings",
+            "side": "away",
+            "line": 2.5,
+            "price": -115,
+            "edge_points": 3,
+            "captured_at": "2026-09-19T13:32:52-05:00",
+            "provider_observed_at": "2026-09-19T18:32:29+00:00",
+            "implied_probability": 0.534884,
+            "no_vig_probability": 0.510834
+          },
+          "confirmation": {
+            "supported": false,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 1,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 2,
+            "line_range": 1,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 33049,
+              "snapshot_id": 20418,
+              "bookmaker": "draftkings",
+              "side": "away",
+              "line": 2.5,
+              "price": -115,
+              "edge_points": 3,
+              "captured_at": "2026-09-19T13:32:52-05:00",
+              "provider_observed_at": "2026-09-19T18:32:29+00:00",
+              "implied_probability": 0.534884,
+              "no_vig_probability": 0.510834
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 33049,
+                "snapshot_id": 20418,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 2.5,
+                "price": -115,
+                "edge_points": 3,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 33061,
+                "snapshot_id": 20418,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 1.5,
+                "price": -105,
+                "edge_points": 2,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.489166
+              },
+              {
+                "quote_id": 33055,
+                "snapshot_id": 20418,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 2,
+                "price": -108,
+                "edge_points": 2.5,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:30:24+00:00",
+                "implied_probability": 0.519231,
+                "no_vig_probability": 0.497805
+              },
+              {
+                "quote_id": 33049,
+                "snapshot_id": 20418,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 2.5,
+                "price": -115,
+                "edge_points": 3,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.534884,
+                "no_vig_probability": 0.510834
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": [
+              "insufficient_same_side_book_confirmation"
+            ]
+          },
+          "bookmaker_home_line_range": 1
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 256,
+      "away": "Northern Illinois",
+      "home": "Arizona",
+      "kickoff": "2026-09-19T21:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:50-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch NIU +34.5 to cover",
+        "side": "away",
+        "edge": 10.3,
+        "market_line": 34.5,
+        "price": -110,
+        "bookmaker": "betmgm",
+        "market_quote_id": 33078,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": 24.2,
+        "market_home_line": -34.5,
+        "model_home_line": -24.2,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": true,
+        "reason": "Model: ARIZ -24.2; market: ARIZ -34.5. NIU has a 10.3-point ATS edge. The stored evidence clears the current-season or prior-season-plus-rating support checks.",
+        "risk_flags": [
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": true,
+          "model_inputs_qualified": true,
+          "support_path": "early_season_prior_and_fpi",
+          "early_season_support": {
+            "eligible": true,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": []
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": []
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:52-05:00",
+          "observed_at": "2026-09-19T18:30:24+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 33078,
+            "snapshot_id": 20419,
+            "bookmaker": "betmgm",
+            "side": "away",
+            "line": 34.5,
+            "price": -110,
+            "edge_points": 10.3,
+            "captured_at": "2026-09-19T13:32:52-05:00",
+            "provider_observed_at": "2026-09-19T18:30:24+00:00",
+            "implied_probability": 0.52381,
+            "no_vig_probability": 0.502195
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 34.5,
+            "line_range": 1,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 33078,
+              "snapshot_id": 20419,
+              "bookmaker": "betmgm",
+              "side": "away",
+              "line": 34.5,
+              "price": -110,
+              "edge_points": 10.3,
+              "captured_at": "2026-09-19T13:32:52-05:00",
+              "provider_observed_at": "2026-09-19T18:30:24+00:00",
+              "implied_probability": 0.52381,
+              "no_vig_probability": 0.502195
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 33078,
+                "snapshot_id": 20419,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 34.5,
+                "price": -110,
+                "edge_points": 10.3,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:30:24+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.502195
+              },
+              {
+                "quote_id": 33066,
+                "snapshot_id": 20419,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 34.5,
+                "price": -110,
+                "edge_points": 10.3,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              },
+              {
+                "quote_id": 33072,
+                "snapshot_id": 20419,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 33.5,
+                "price": -102,
+                "edge_points": 9.3,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.50495,
+                "no_vig_probability": 0.482636
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 33078,
+                "snapshot_id": 20419,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 34.5,
+                "price": -110,
+                "edge_points": 10.3,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:30:24+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.502195
+              },
+              {
+                "quote_id": 33072,
+                "snapshot_id": 20419,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 33.5,
+                "price": -102,
+                "edge_points": 9.3,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.50495,
+                "no_vig_probability": 0.482636
+              },
+              {
+                "quote_id": 33066,
+                "snapshot_id": 20419,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 34.5,
+                "price": -110,
+                "edge_points": 10.3,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 1
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 257,
+      "away": "North Dakota State",
+      "home": "Sacramento State",
+      "kickoff": "2026-09-19T21:30:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:50-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch SAC +26.5 to cover",
+        "side": "home",
+        "edge": 3.9,
+        "market_line": 26.5,
+        "price": -105,
+        "bookmaker": "draftkings",
+        "market_quote_id": 33084,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": 22.6,
+        "market_home_line": 26.5,
+        "model_home_line": 22.6,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": false,
+        "reason": "Model: SAC +22.6; market: SAC +26.5. SAC has a 3.9-point ATS edge. The numerical edge is visible, but the stored statistical sample does not clear the promotion gates.",
+        "risk_flags": [
+          "insufficient_team_metric_sample",
+          "insufficient_metric_reliability",
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": false,
+          "model_inputs_qualified": true,
+          "support_path": "insufficient_evidence",
+          "early_season_support": {
+            "eligible": false,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 3,
+              "away": 3
+            },
+            "prior_games": {
+              "home": 0,
+              "away": 0
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": [
+              "home_early_season_personnel_evidence_incomplete",
+              "home_insufficient_previous_season_evidence",
+              "home_prior_provenance_unverified",
+              "away_early_season_personnel_evidence_incomplete",
+              "away_insufficient_previous_season_evidence",
+              "away_prior_provenance_unverified"
+            ]
+          },
+          "home_sample_games": 3,
+          "away_sample_games": 3,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.5,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": [
+            "insufficient_team_metric_sample",
+            "insufficient_metric_reliability"
+          ]
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:52-05:00",
+          "observed_at": "2026-09-19T18:32:29+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 33084,
+            "snapshot_id": 20420,
+            "bookmaker": "draftkings",
+            "side": "home",
+            "line": 26.5,
+            "price": -105,
+            "edge_points": 3.9,
+            "captured_at": "2026-09-19T13:32:52-05:00",
+            "provider_observed_at": "2026-09-19T18:32:29+00:00",
+            "implied_probability": 0.512195,
+            "no_vig_probability": 0.489166
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "home",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 26.5,
+            "line_range": 0,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 33084,
+              "snapshot_id": 20420,
+              "bookmaker": "draftkings",
+              "side": "home",
+              "line": 26.5,
+              "price": -105,
+              "edge_points": 3.9,
+              "captured_at": "2026-09-19T13:32:52-05:00",
+              "provider_observed_at": "2026-09-19T18:32:29+00:00",
+              "implied_probability": 0.512195,
+              "no_vig_probability": 0.489166
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 33084,
+                "snapshot_id": 20420,
+                "bookmaker": "draftkings",
+                "side": "home",
+                "line": 26.5,
+                "price": -105,
+                "edge_points": 3.9,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.489166
+              },
+              {
+                "quote_id": 33096,
+                "snapshot_id": 20420,
+                "bookmaker": "fanduel",
+                "side": "home",
+                "line": 26.5,
+                "price": -110,
+                "edge_points": 3.9,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              },
+              {
+                "quote_id": 33090,
+                "snapshot_id": 20420,
+                "bookmaker": "betmgm",
+                "side": "home",
+                "line": 26.5,
+                "price": -118,
+                "edge_points": 3.9,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:30:24+00:00",
+                "implied_probability": 0.541284,
+                "no_vig_probability": 0.506069
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 33096,
+                "snapshot_id": 20420,
+                "bookmaker": "fanduel",
+                "side": "home",
+                "line": 26.5,
+                "price": -110,
+                "edge_points": 3.9,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.5
+              },
+              {
+                "quote_id": 33090,
+                "snapshot_id": 20420,
+                "bookmaker": "betmgm",
+                "side": "home",
+                "line": 26.5,
+                "price": -118,
+                "edge_points": 3.9,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:30:24+00:00",
+                "implied_probability": 0.541284,
+                "no_vig_probability": 0.506069
+              },
+              {
+                "quote_id": 33084,
+                "snapshot_id": 20420,
+                "bookmaker": "draftkings",
+                "side": "home",
+                "line": 26.5,
+                "price": -105,
+                "edge_points": 3.9,
+                "captured_at": "2026-09-19T13:32:52-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.512195,
+                "no_vig_probability": 0.489166
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 258,
+      "away": "Purdue",
+      "home": "UCLA",
+      "kickoff": "2026-09-19T22:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:51-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": {
+        "type": "spread",
+        "label": "Watch PUR +14.5 to cover",
+        "side": "away",
+        "edge": 5.7,
+        "market_line": 14.5,
+        "price": -120,
+        "bookmaker": "fanduel",
+        "market_quote_id": 33137,
+        "cover_probability": null,
+        "expected_value_per_unit": null,
+        "model_line": 8.8,
+        "market_home_line": -14.5,
+        "model_home_line": -8.8,
+        "grade": "Watch",
+        "risk_level": "medium",
+        "is_key_edge": false,
+        "stats_supported": false,
+        "reason": "Model: UCLA -8.8; market: UCLA -14.5. PUR has a 5.7-point ATS edge. The numerical edge is visible, but the stored statistical sample does not clear the promotion gates.",
+        "risk_flags": [
+          "insufficient_team_metric_sample",
+          "insufficient_metric_reliability",
+          "spread_calibration_unavailable"
+        ],
+        "statistical_support": {
+          "supported": false,
+          "model_inputs_qualified": true,
+          "support_path": "insufficient_evidence",
+          "early_season_support": {
+            "eligible": false,
+            "path": "early_season_prior_and_fpi",
+            "current_games": {
+              "home": 2,
+              "away": 2
+            },
+            "prior_games": {
+              "home": 12,
+              "away": 12
+            },
+            "minimum_prior_games": 8,
+            "risk_flags": [
+              "home_early_season_personnel_evidence_incomplete"
+            ]
+          },
+          "home_sample_games": 2,
+          "away_sample_games": 2,
+          "minimum_sample_games": 6,
+          "metric_reliability": 0.333,
+          "minimum_metric_reliability": 0.75,
+          "home_record_season": 2026,
+          "away_record_season": 2026,
+          "risk_flags": [
+            "insufficient_team_metric_sample",
+            "insufficient_metric_reliability"
+          ]
+        },
+        "market_evidence": {
+          "source": "market_quotes_executable_multibook",
+          "reference_consensus_source": "market_quotes_consensus",
+          "captured_at": "2026-09-19T13:32:53-05:00",
+          "observed_at": "2026-09-19T18:32:04+00:00",
+          "book_count": 3,
+          "executable_quote": {
+            "quote_id": 33137,
+            "snapshot_id": 20423,
+            "bookmaker": "fanduel",
+            "side": "away",
+            "line": 14.5,
+            "price": -120,
+            "edge_points": 5.7,
+            "captured_at": "2026-09-19T13:32:53-05:00",
+            "provider_observed_at": "2026-09-19T18:32:04+00:00",
+            "implied_probability": 0.545455,
+            "no_vig_probability": 0.51928
+          },
+          "confirmation": {
+            "supported": true,
+            "side": "away",
+            "minimum_books": 2,
+            "fresh_book_count": 3,
+            "confirming_book_count": 3,
+            "maximum_quote_age_minutes": 60,
+            "median_side_line": 14,
+            "line_range": 0.5,
+            "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+            "best_quote": {
+              "quote_id": 33137,
+              "snapshot_id": 20423,
+              "bookmaker": "fanduel",
+              "side": "away",
+              "line": 14.5,
+              "price": -120,
+              "edge_points": 5.7,
+              "captured_at": "2026-09-19T13:32:53-05:00",
+              "provider_observed_at": "2026-09-19T18:32:04+00:00",
+              "implied_probability": 0.545455,
+              "no_vig_probability": 0.51928
+            },
+            "confirmed_quotes": [
+              {
+                "quote_id": 33137,
+                "snapshot_id": 20423,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 14.5,
+                "price": -120,
+                "edge_points": 5.7,
+                "captured_at": "2026-09-19T13:32:53-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.545455,
+                "no_vig_probability": 0.51928
+              },
+              {
+                "quote_id": 33149,
+                "snapshot_id": 20423,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 14,
+                "price": -110,
+                "edge_points": 5.2,
+                "captured_at": "2026-09-19T13:32:53-05:00",
+                "provider_observed_at": "2026-09-19T18:30:24+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.502195
+              },
+              {
+                "quote_id": 33143,
+                "snapshot_id": 20423,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 14,
+                "price": -112,
+                "edge_points": 5.2,
+                "captured_at": "2026-09-19T13:32:53-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              }
+            ],
+            "fresh_quotes": [
+              {
+                "quote_id": 33149,
+                "snapshot_id": 20423,
+                "bookmaker": "betmgm",
+                "side": "away",
+                "line": 14,
+                "price": -110,
+                "edge_points": 5.2,
+                "captured_at": "2026-09-19T13:32:53-05:00",
+                "provider_observed_at": "2026-09-19T18:30:24+00:00",
+                "implied_probability": 0.52381,
+                "no_vig_probability": 0.502195
+              },
+              {
+                "quote_id": 33143,
+                "snapshot_id": 20423,
+                "bookmaker": "draftkings",
+                "side": "away",
+                "line": 14,
+                "price": -112,
+                "edge_points": 5.2,
+                "captured_at": "2026-09-19T13:32:53-05:00",
+                "provider_observed_at": "2026-09-19T18:32:29+00:00",
+                "implied_probability": 0.528302,
+                "no_vig_probability": 0.50433
+              },
+              {
+                "quote_id": 33137,
+                "snapshot_id": 20423,
+                "bookmaker": "fanduel",
+                "side": "away",
+                "line": 14.5,
+                "price": -120,
+                "edge_points": 5.7,
+                "captured_at": "2026-09-19T13:32:53-05:00",
+                "provider_observed_at": "2026-09-19T18:32:04+00:00",
+                "implied_probability": 0.545455,
+                "no_vig_probability": 0.51928
+              }
+            ],
+            "rejected_quotes": [],
+            "risk_flags": []
+          },
+          "bookmaker_home_line_range": 0.5
+        }
+      },
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 259,
+      "away": "Montana",
+      "home": "Oregon State",
+      "kickoff": "2026-09-19T22:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:51-05:00",
+      "fresh_books": 3,
+      "confirming_books": 3,
+      "best": null,
+      "probability_status": "unavailable"
+    },
+    {
+      "id": 260,
+      "away": "Fresno State",
+      "home": "San Jos\u00e9 State",
+      "kickoff": "2026-09-19T22:00:00-05:00",
+      "release": "1.5.1",
+      "generated_at": "2026-09-19T13:33:51-05:00",
+      "fresh_books": 3,
+      "confirming_books": 0,
+      "best": null,
+      "probability_status": "unavailable"
+    }
+  ],
+  "releases": {
+    "1.5.1": 55
+  },
+  "market_confirmed": 37,
+  "playable": 0,
+  "point_edge_candidates": 27,
+  "personnel_complete_sides": 73,
+  "personnel_missing": {
+    "head_coach": 37,
+    "returning_production": 16,
+    "talent": 14,
+    "recruiting": 6,
+    "transfers": 1
+  },
+  "hold_reasons": {
+    "insufficient_team_metric_sample": 34,
+    "insufficient_metric_reliability": 34,
+    "spread_calibration_unavailable": 42,
+    "home_quarterback_evidence_missing": 11,
+    "insufficient_same_side_book_confirmation": 17,
+    "spread_price_unavailable": 12,
+    "away_unverified_elo_provenance": 14,
+    "away_missing_team_metrics": 14,
+    "missing_model_inputs": 15,
+    "away_current_season_metrics_missing": 14,
+    "away_missing_opponent_adjusted_rating": 14,
+    "away_rating_provenance_unverified": 14,
+    "away_quarterback_evidence_missing": 18,
+    "away_quarterback_unresolved": 1
+  },
+  "prospective_decisions": {
+    "held_candidate": 55
+  },
+  "settlement_regrades": 690,
+  "unknown_cfb_returns": 353
+}

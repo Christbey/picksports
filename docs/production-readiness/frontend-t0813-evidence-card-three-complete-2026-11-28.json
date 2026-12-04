@@ -1,0 +1,32 @@
+{
+  "files": 3,
+  "lines": 1558,
+  "coverage_sha256": "0571ab790d562bd49a18fa923787404f8de9d4741c343972012b1fff6a9836fa",
+  "rows": [
+    {
+      "path": "resources/js/components/game-page/NflTeamEvidencePanel.vue",
+      "sha256": "8283b9da26959305515b8408bc276f663c82a37adab3b32898fcc3363aa623f5",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 535,
+      "semantic_notes": "Whole535line controlled evidence windows, permetric samples/nullability, tied league ranks and cross-season/overlapping sample caveats, workspace/nonworkspace views and nonoverlapping change comparison; no inference from empty history or betting recommendations."
+    },
+    {
+      "path": "resources/js/components/nfl/NflEvidenceLeaderboard.vue",
+      "sha256": "bddbcaf1f979717bb8b5fbb80e324e8d94ae5b156f02e1cd130303e1176cfaa5",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 469,
+      "semantic_notes": "Whole469line exploratory evidence sorting/filter scope emitted to parent, interval/sample/grade/control-overlap and holdout disclaimers, bounded50display and operational trial/coverage diagnostics. Observational associations and model baseline lift explicitly not causal/ROI/promotion; no trial execution."
+    },
+    {
+      "path": "resources/js/components/predictions/UnifiedPredictionCard.vue",
+      "sha256": "268b50ef1b2da776bf9e8eb347191b6b26c4fc5bc9c3a94f9ec77810e5dc8f00",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 554,
+      "semantic_notes": "Whole554line current composite connects separately reviewed game/recommendation/tracking owners, desktop/mobile compact/details states, pregame calls/grades separate from live insights, weather provenance, contribution-removal caveats, save actions delegate current state. No delegated composable/child credit or new approval rule."
+    }
+  ],
+  "scope": "Complete private current source only; no endpoint/browser/model/provider execution or new confirmed finding."
+}

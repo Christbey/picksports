@@ -1,0 +1,157 @@
+{
+  "schema": "offline-linux-aarch64-runtime-candidate-v1",
+  "created_at": "2026-11-27T17:13:11.561358+00:00",
+  "status": "offline_candidate_target_qualification_pending",
+  "source_paths": [
+    {
+      "path": "scripts/ml_runtime_contract.py",
+      "before_sha256": null,
+      "after_sha256": "95976043780a0da497e6fa21c3bf9a512cfe5e447a54ee04a154d44a9cd88ebc"
+    },
+    {
+      "path": "scripts/prepare-ml-runtime-wheelhouse.py",
+      "before_sha256": null,
+      "after_sha256": "02d71970201a20fa6272f9286d2eaefd434f9713342c3cf240a0fb9eab97baf7"
+    },
+    {
+      "path": "scripts/provision-ml-runtime.py",
+      "before_sha256": null,
+      "after_sha256": "150cf03ce3b107b642ef4fbf9494f61b02328ec35ed5004f65ef46c59633b17e"
+    },
+    {
+      "path": "scripts/qualify-ml-runtime.py",
+      "before_sha256": null,
+      "after_sha256": "2085f71c2116623bdade75a3cb9addfe076e34bda7ab5d18186d6f271db31240"
+    },
+    {
+      "path": "scripts/test_ml_runtime_contract.py",
+      "before_sha256": null,
+      "after_sha256": "ca7a0d0cdccacc480b1d1845faa21acc3b77e07a7dc7c1d039bd844559844fdc"
+    },
+    {
+      "path": "scripts/verify-ml-runtime-wheelhouse.py",
+      "before_sha256": null,
+      "after_sha256": "2e32756f5ec1f6ce281585160e9e2aaa6195b414d4db5991f4a776da22a85a7f"
+    },
+    {
+      "path": "docs/production-readiness/offline-linux-aarch64-runtime-candidate-2026-11-27.md",
+      "before_sha256": null,
+      "after_sha256": "7f7327e0b1d29b5b34d78e1e7475f56905f247ad8083f4d6d5d448ed3a59fea3"
+    },
+    {
+      "path": "docs/production-readiness/runtime-candidates/linux-aarch64-cp312/runtime-manifest-complete-source.json",
+      "before_sha256": null,
+      "after_sha256": "ed3f6a1115d1398372d5e6b0b4f69f64bec1ce3edee025743d1c34fe667f06b1"
+    },
+    {
+      "path": "docs/production-readiness/runtime-candidates/linux-aarch64-cp312/requirements-linux-aarch64-cp312.lock",
+      "before_sha256": null,
+      "after_sha256": "b73c11f3be47052cc016172effcd46ff1a126e764473e918aebaf65c8447e86f"
+    }
+  ],
+  "archive": {
+    "path": "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/offline-linux-aarch64-cp312-runtime-candidate.tar.gz",
+    "sha256": "5c91838c9a0f56e7b9ea0ffe208d84331ae42bfc51c0375be1c43038513d9d06",
+    "bytes": 190947235,
+    "all_file_readback": true,
+    "files": 201
+  },
+  "runtime_manifest_sha256": "ed3f6a1115d1398372d5e6b0b4f69f64bec1ce3edee025743d1c34fe667f06b1",
+  "lock_sha256": "b73c11f3be47052cc016172effcd46ff1a126e764473e918aebaf65c8447e86f",
+  "wheels": 33,
+  "wheel_bytes": 193388303,
+  "active_target_dependency_edges": 38,
+  "aarch64_elf_members": 306,
+  "local_tests": 20,
+  "offline_verifier_passed": true,
+  "default_plan_no_install": true,
+  "missing_numeric_canary_sports": [],
+  "mac_mlb_reference_single_batch_exact": true,
+  "mac_mlb_reference_is_independent_model_oracle": false,
+  "actual_target_runtime_qualified": false,
+  "wheel_import_or_install_performed": false,
+  "model_fitting_or_unpickling": false,
+  "production_or_resolution_mutations": false,
+  "new_dependencies_installed_on_host": false,
+  "public_advisory_audit_performed": false,
+  "evidence": {
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/alembic-1.20.1-artifact.json": "4e7fd8a98a3057b1365c142f3e8dd9d54895e838c29e7ea218dd5c3a35406def",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/canary-plan.log": "5348b5e2fab33a0f22cf4dc94c8b6792922e3a6481e5e3a97f4140bda1e66452",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/closure-download-001.json": "5d46f35c81cb19058c1be2b39f32694b3fc9929921e9f6ca3313a9fca6a18a77",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/closure-download-001.log": "0ed2e1717a47da2cc8abba4bf0152c7bb3ed6d54eff2b40b4ff815a3147e4acd",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/closure-download-002.json": "c6823721c2ba14b34382cd7a1b95437a5e6609be150a735dd128e6577370b34c",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/closure-download-002.log": "7ba26f3bd8ce7a983d6de1563541c80dac94b72db403ae8d31cb2f6fdd437786",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/closure-download-003.json": "7f06ba56acf4f87f42fe2613500fc87939a4e13f7b9cc0db90608ffdb053f585",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/closure-download-003.log": "e482a40f3dfb07e9e258bc137c9c4d2a629a1c782036aab48f6a214dcfd10509",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/closure-download-004.json": "b6d3df1847ce0f6561737a8bb17ab3db3b4e30b83a32f379544c3a5f14126825",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/closure-download-004.log": "c8738c6068a0d632bf799e682eb4227adcb16dded8f5f3491c62bfb626c60a48",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/cloudpickle-3.1.3-artifact.json": "27d33f04a35467edb291bec7aff939106e5ff4275c33f7c59e87df6ceb0df24c",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/colorlog-6.12.0-artifact.json": "6261e76757ae1278b9f430228a090ac07a1a740f2fd6c9fa48701aca35bcf4b4",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/first-closure-inspection-failure.json": "8e3461923dde773646af7a77f5f9a3f3d845488f5a198e8b0fe4a642c1581051",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/iniconfig-2.1.0-artifact.json": "b336824da0521e1c08d013059d79e537822b2b517b5d808761d1b537bbd9aa81",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/joblib-1.4.2-artifact.json": "844bb1ededd5fbef4d81602ebb74ceddb869b25bc0a9ad5f7d0bcd9e75913b54",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/llvmlite-0.50.0-artifact.json": "a299984647e67c3faefd682e7a570ed8aabe1eeddd79a2738ee8246f7ef8c3ba",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/local-unit-tests.log": "953cdee7903e19c92c879393bade093bdc639a9fec64704a9731b902a5a88031",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/mako-1.4.3-artifact.json": "e61f687d18bc1442dfbaf441a35648233f78078d5957e6a303052936fb2b65a2",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/markupsafe-3.0.4-artifact.json": "2c3db8b3fe14e14eeea15188df194fa896c5e6568b249a04f211ebda9f402d92",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/mlb-reference/batch-input-cli.json": "30b2b2fe928e9cc276422e2897b54e5ee8c7b71772c32572dd7de3e90b295a5a",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/mlb-reference/batch-input-cli.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/mlb-reference/cli-no-fit.py": "3e7599e1ac7eccb379d07d6915af9f798507c090b70abee3cad9d7aa0595ee51",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/mlb-reference/cli-prior-no-main-failure.json": "c925b6c6e7986ccb4264b3f1086ad038a2e405dd8108c12b16e5f6057c1e0dc1",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/mlb-reference/cli-receipt.json": "358f6e0d2a4ce8e0c4f8162c11eb39973c95da3c674bd26f293c838ae6d1404e",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/mlb-reference/input-cli.json": "ec24c658fefaa2bbf37ce6b155eded542a467e2e6db9886e805b4c40022ea2ee",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/mlb-reference/input-cli.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/mlb-reference/no-fit-reference.py": "0a57537781d092dbc95dde143b382b997d4f8fe6ec1de1dbe81c1ea8bc0ab93e",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/mlb-reference/qualify-cli-reference-prior-no-main.py": "790864351f63bd084f4b5a74309a54a7c56c5f099dd1f6b93f5f95f9a9a8d2ba",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/mlb-reference/qualify-cli-reference.py": "273ddc572723fcb7831c8d39b042fbcb6bce3f903e5be48e4173d52170d5ed6c",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/mlb-reference/receipt.json": "6915de5441e487d2cb91239a322d89986fdca61c77f0a1be01e97e3071ff4683",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/mlb-reference/reference-result.json": "e12ddb2e7ab81be2086c6cd02db5236cb14866eaad2a72235b55ec4712a37531",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/mlb-reference/reference.log": "e12ddb2e7ab81be2086c6cd02db5236cb14866eaad2a72235b55ec4712a37531",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/numba-0.68.1-artifact.json": "ab481e81dea52116d586252dfdd26e7d6041259d55a868b32da11334bf102cae",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/numpy-1.26.4-artifact.json": "28c76d362cbbb480ea11caf1d92a4f5d9d6334b6c1aef05cb89239b42df5ca1c",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/offline-wheel-verification.log": "6f34d69ca27553e61c8057dd9327ca09dc7e83b0fffb724b3a2a4f86b1e8476f",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/optuna-4.1.0-artifact.json": "c5445cffab34054928e974a86be6cb5a6c9bad915a70d376e9f2a629589807b6",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/packaging-24.2-artifact.json": "b6e4e59437ebd46e903d3098e4e6fcff5da496227d02032417a93243007c06a5",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/pandas-2.2.3-artifact.json": "9b5470a912bb5d76177aa4eb24dd16a4bec764cbd3d5c710a47e0def14e41d2a",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/pinned-wheel-download.log": "043b74b5e0c3136e1a5fab8627f85ff66350b097de4e248e926bb0877026dcd7",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/pip-26.2.2-artifact.json": "162c1e3bebdf6063eed18fbfb85390818f5337e27f091aa34333e71e1383f7d7",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/pluggy-1.6.0-artifact.json": "150614857a43d33705f1c768561f6e77e612f90d16ee106b9c5a2e55bd55ccb1",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/provision-plan.log": "183293815de3d99510827d645cf7717ec3b6b4f590a9b9ad09773818c7b75b10",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/pyarrow-18.1.0-artifact.json": "57e88211cf4e0cf7dd4bcf5b40d7b7f133b66e17f689919fa916325d44ec8244",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/pytest-8.3.4-artifact.json": "051c11007b06c7c295e32a760791d80193697ecd202b856354db21db9e65e6b6",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/python-dateutil-2.9.0.post0-artifact.json": "fee99e31e2ced7c5d81222ad3c61dfa4f6a3800a34cfa6bb68e9450790db458b",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/pytz-2024.2-artifact.json": "72bb2f354c9b6b4403eae24a1ec7695395796cf72edc0b6dd9ba279686da480d",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/pyyaml-6.0.2-artifact.json": "132c26f79af764512c9c522de765cc32d4e168f4b083dc03d264d869ccf29132",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/sandbox-download-refusal.json": "afee5e9d501fc343ba01f219287be1e0a0234c23dee456a496b0e66481910e50",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/scikit-learn-1.5.2-artifact.json": "86f34232834041c688381e12698d0eae6583e6f1095f21b762fea62f2ccaf234",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/scipy-1.14.1-artifact.json": "bdc31153cc487742c66cfbb56fce1710a64897b0ca5753b503e43e1233c6f4cd",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/setuptools-75.6.0-artifact.json": "72d377ab569e32a0bd05da35c15638138c542bcbb2a78b7eb33a06c593dc96ad",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/shap-0.46.0-artifact.json": "ff22544a36a9bb4609de850c84febfa3ab5ecb4d93f1e8657f91d7f8007c4d6c",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/six-1.17.0-artifact.json": "374c7b21adce94c6ad5669b0fa6bbf44eb84c6cd4128d55d1e601206ec1c76d2",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/slicer-0.0.8-artifact.json": "c50b5ccf1520cde7edae2bd33eea06ede11b8fc37d8932770c271ccac701b426",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/sqlalchemy-2.1.9-artifact.json": "b70ec21197bc159c3d2f0ef434dad6f72b8b4c6959198a216cfbe4bfd96f8328",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/threadpoolctl-3.5.0-artifact.json": "ef6982a3a4d9bd376e35850c92de8951474ffbda8a6d816f9875b89ef181ae3a",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/tqdm-4.70.1-artifact.json": "78235aba9f0a545d2fff2a80205ada8740d0c30ba7684454bf1b3a4479f329c6",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/typing-extensions-4.16.0-artifact.json": "5440ea96ba8cb96666e97f5fe4444d34097864e7ae914dcccdbe33e8197841ca",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/tzdata-2024.2-artifact.json": "02036fd7de018030b4d7d177860154f9c3c846b18ed3a75cc4b3fc06ffba86c8",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/v2-canary-plan.log": "8b2c5089b608f20a36dcdaf615771dc8686da2651c543c1274d8f5531675fa37",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/v2-local-unit-tests.log": "f22d232ed372ce48cfbdd7f8fb4c3086f2f7fbcc95f727f6333247c80bb11c38",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/v2-offline-wheel-verification.log": "e7a6d7642877d1e250ac5505153735a4a13b611ce7ba0fa29f31ca7e81943f25",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/v2-provision-plan.log": "35066bf1534d157bd598477e958a440fc86831b3e2492e2a9cf7bb546cef3e15",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/wheel-0.45.1-artifact.json": "e606d0d6a7c6beda3df932761a79f2166012eeb81f99b8995924e100785d87f3",
+    "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/metadata/xgboost-cpu-2.1.3-artifact.json": "6c1e3dd7c73aa791df71d099e54f6a0154df17e6d7df066e012d919c8dfd1fa7"
+  },
+  "receipt": {
+    "path": "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/local-qualification-receipt.json",
+    "sha256": "f027b1dd73bb0aeeb3473a0a0ebd3ff91d60f628f4a0c82f1642534b52c60ea1"
+  },
+  "limits": [
+    "Requires isolated actual Linux aarch64 CPython3.12.3 with verified glibc>=2.28 and libgomp; no base interpreter provisioned",
+    "No actual Linux imports ABI numeric or PHP interoperability acceptance",
+    "Both retained synthetic canaries present; MLB historical feature/output binding and trusted Mac CLI qualified, target execution pending",
+    "Previously floating transitives pinned by metadata constraints; runtime compatibility unexecuted",
+    "No activation settings upload deployment provider or production access",
+    "No vulnerability/advisory audit or dependency inventory submission",
+    "Owned quiescent inputs required; no same-UID security sandbox claim"
+  ]
+}

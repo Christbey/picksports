@@ -1,0 +1,24 @@
+
+   FAIL  Tests\Feature\NFL\MetricCaptureObservationClockTest
+  ⨯ it refuses an explicitly fractional cutoff rather than silently tru… 1.63s  
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NFL\MetricCaptureObservationClockTest > it refuses…    
+  Failed asserting that 0 is identical to 1.
+
+  at tests/Feature/NFL/MetricCaptureObservationClockTest.php:297
+    293▕ 
+    294▕ it('refuses an explicitly fractional cutoff rather than silently truncating it', function () {
+    295▕     expect(Artisan::call('nfl:snapshot-team-metrics', [
+    296▕         '--season' => 2026, '--date' => '2026-11-28T12:00:00.500000Z',
+  ➜ 297▕     ]))->toBe(1)->and(TeamMetricSnapshot::count())->toBe(0);
+    298▕     metricCaptureClockFixture();
+    299▕     expect(Artisan::call('nfl:snapshot-team-metrics', [
+    300▕         '--season' => 2026, '--date' => '2026-11-28T12:00:00.500000Z',
+    301▕     ]))->toBe(1)->and(TeamMetricSnapshot::count())->toBe(0);
+
+  1   tests/Feature/NFL/MetricCaptureObservationClockTest.php:297
+
+
+  Tests:    1 failed (1 assertions)
+  Duration: 1.68s
+

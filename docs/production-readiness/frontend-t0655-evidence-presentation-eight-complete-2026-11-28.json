@@ -1,0 +1,92 @@
+{
+  "status": "COMPLETE_FILE_SOURCE_REVIEW_ONLY",
+  "files": 8,
+  "lines": 823,
+  "coverage_sha256": "b9ab473997eae48a8f1dcc060bd5680935af95131b9b87cc52865e86d66c4ac0",
+  "source": [
+    {
+      "path": "resources/js/lib/nflBoxScore.ts",
+      "sha256": "ef8182ee8aa48deb9066aee4660757ab4045015d7bbb83b4ec459236f768faa0",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 147,
+      "prior_status": "inventoried_only",
+      "semantic_notes": "Pure NFL box-score builder rejects null/empty/boolean/nonfinite scalar coercions, preserves numeric0 and numericstrings, validates nonnegative integer paired counts/order, refuses partial turnover sums, validates possession seconds and suppresses unsupported better-side highlights. Complete-row labels are field coverage, not final-sync authority.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/lib/nflLiveSnapshot.ts",
+      "sha256": "da083e7af87df01f4bf9d457dbebc36334114c2d4d59545369c0f7d707d5cddc",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 46,
+      "prior_status": "inventoried_only",
+      "semantic_notes": "Typed live snapshot includes nullable rawscores/period/clock and all-or-null projection plus unverified record/source clock markers. Warning prioritizes refreshfailure/awaiting-consistentstate/missing-liveprojection and never derives source age from legacy updated_at aliases. No polling/network logic here.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/lib/liveGamePresentation.ts",
+      "sha256": "47899fd4e1dd5af32e50d6f3ef746f5847eecbcc5cdf0ec4843e638432aeb7c6",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 29,
+      "prior_status": "inventoried_only",
+      "semantic_notes": "Pure period/clock presentation uses explicit football halftime status or period2zero-clock dialect, Q/OT labeling and raw nonblank clock display; other sports use Period. No game-state admission/clock arithmetic or live prediction model policy.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/lib/nflMatchupSignals.ts",
+      "sha256": "d8c8ddffe3be2c756c4c52d4f5ef39a72612c8c9506b204af2d087ef3d52d10c",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 269,
+      "prior_status": "inventoried_only",
+      "semantic_notes": "Whole matchup evidence/position/situational DTOs and catalog helpers. Matched signals dedup by directional metricfamily, catalog rollup retains all directions/records and labels unavailable, finite defense/EPA text retains rank/sample. Descriptive rank-band interpretation consumes existingeligible evidence, not predictive bet strength.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/lib/nflMatchupBoardPresentation.ts",
+      "sha256": "e29746b5f0f40adbe0e5818bf2bc737aa0ce08a171873af8c3da3a20597658d1",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 107,
+      "prior_status": "inventoried_only",
+      "semantic_notes": "Pure board filtering/search normalizes supplied classification/tier strings; bets requires reviewed research candidate, watchlist/spread/total/winner thresholds retain existing presentationpolicy and finals uses storedstatus. No stored approval mutation or independent market/calibration evidence invented; delegated board-view formatter not transitively credited.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/lib/nflEvidenceLeaderboard.ts",
+      "sha256": "e3a0709fb595b6a3f41c0c1e1e230fa86f0dc66e8a510982b5724198024ea620",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 163,
+      "prior_status": "inventoried_only",
+      "semantic_notes": "Whole evidence leaderboard DTO plus pure filter/sort: market/state/search and optionalcohort substitution, missingcohort omitted, qualifiedsample first thenWilsonlower/sample/key. Types describe controls/overlap/discovery/later/trials, not validation or scientificapproval. No inputarray mutation via filter/flatMap/sort result.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/lib/sportSeason.ts",
+      "sha256": "68c206b37bc4199b8954169f03f56400572e4c437d182275282942e152ffe50e",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 42,
+      "prior_status": "inventoried_only",
+      "semantic_notes": "America/Chicago season helper follows existing per-sport rollover; default selects current ifavailable else mostrecentpast/minfuture and returns empty ifno finitecoverage. Date/season numericdomain assumes typed producer; no calendardefault/mathretune or providerlookup.",
+      "execution": "none_source_only"
+    },
+    {
+      "path": "resources/js/lib/cfbPostseason.ts",
+      "sha256": "7243219b8b2458bd3574e246a1256a36602ba70e10e5d72ae3f0a0e91d286e95",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 20,
+      "prior_status": "inventoried_only",
+      "semantic_notes": "CFB postseason roundlabels use explicitround thenfallbackweek, null/0 unavailable, unknownnonzero rounddisplay preserved. Pure presentationfallback, not schedule or tournament-authority admission.",
+      "execution": "none_source_only"
+    }
+  ],
+  "no_established_new_runtime_defect": true,
+  "contracts": "Pure presentation/data-shape helpers consumed by previously reviewed game evidence, monitoring and board owners. Nullable versus0 boundaries and descriptive-versus-approval distinction traced; no transitive whole-source/producer authority credit.",
+  "limits": "No runtime/tests/browser/PHP/Node/provider/model/fit/activation or currentapp/index changes. No scientific probability/calibration, historical/sourcefreshness or actualAPI producer/domain validation certificate from TypeScript types.",
+  "utc": "2026-11-28T07:21:47.522606+00:00"
+}

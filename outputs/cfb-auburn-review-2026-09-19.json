@@ -1,0 +1,599 @@
+{
+  "as_of": "2026-09-19T13:48:21-05:00",
+  "history_cutoff_exclusive": "2026-09-19",
+  "games": [
+    {
+      "game_id": 229,
+      "kickoff": "18:00",
+      "away": "Florida",
+      "home": "Auburn",
+      "historical_projection": {
+        "model": "cfb-historical-team-total-v1",
+        "as_of_exclusive": "2026-09-19",
+        "status": "experimental",
+        "home_points": 25.9,
+        "away_points": 19.22,
+        "league_points": 26.38,
+        "home_advantage_points": 3,
+        "history_games": 1663,
+        "history_seasons": {
+          "2024": 798,
+          "2025": 763,
+          "2026": 102
+        },
+        "limitations": [
+          "No calibrated Over probability.",
+          "Quarterback, injury, coaching changes and pace are not adjusted.",
+          "Historical records may contain later provider corrections."
+        ],
+        "teams": {
+          "home": {
+            "games": 24,
+            "weight": 13,
+            "by_season": {
+              "2024": 11,
+              "2025": 11,
+              "2026": 2
+            },
+            "offense_adjustment": -1.07,
+            "opponent_defense_adjustment": -2.4
+          },
+          "away": {
+            "games": 24,
+            "weight": 12.35,
+            "by_season": {
+              "2024": 12,
+              "2025": 11,
+              "2026": 1
+            },
+            "offense_adjustment": 0.33,
+            "opponent_defense_adjustment": -4.48
+          }
+        }
+      },
+      "teams": {
+        "home": {
+          "current": {
+            "n": 2,
+            "points_avg": 30,
+            "allowed_avg": 12,
+            "median": 30,
+            "first_half_avg": null,
+            "half_sample": 0,
+            "over_counts": {
+              "17.5": 1,
+              "20.5": 1,
+              "23.5": 1,
+              "27.5": 1,
+              "30.5": 1,
+              "34.5": 1,
+              "37.5": 1,
+              "41.5": 1
+            }
+          },
+          "prior": {
+            "n": 12,
+            "points_avg": 26.8,
+            "allowed_avg": 20.7,
+            "median": 25.5,
+            "first_half_avg": null,
+            "half_sample": 0,
+            "over_counts": {
+              "17.5": 7,
+              "20.5": 6,
+              "23.5": 6,
+              "27.5": 6,
+              "30.5": 6,
+              "34.5": 4,
+              "37.5": 4,
+              "41.5": 2
+            }
+          },
+          "last5": {
+            "n": 5,
+            "points_avg": 36,
+            "allowed_avg": 22.6,
+            "median": 38,
+            "first_half_avg": null,
+            "half_sample": 0,
+            "over_counts": {
+              "17.5": 4,
+              "20.5": 3,
+              "23.5": 3,
+              "27.5": 3,
+              "30.5": 3,
+              "34.5": 3,
+              "37.5": 3,
+              "41.5": 2
+            }
+          },
+          "current_fbs": {
+            "n": 2,
+            "points_avg": 30,
+            "allowed_avg": 12,
+            "median": 30,
+            "first_half_avg": null,
+            "half_sample": 0,
+            "over_counts": {
+              "17.5": 1,
+              "20.5": 1,
+              "23.5": 1,
+              "27.5": 1,
+              "30.5": 1,
+              "34.5": 1,
+              "37.5": 1,
+              "41.5": 1
+            }
+          },
+          "venue": {
+            "n": 8,
+            "points_avg": 28.5,
+            "allowed_avg": 15.4,
+            "median": 25.5,
+            "first_half_avg": null,
+            "half_sample": 0,
+            "over_counts": {
+              "17.5": 5,
+              "20.5": 4,
+              "23.5": 4,
+              "27.5": 4,
+              "30.5": 4,
+              "34.5": 3,
+              "37.5": 3,
+              "41.5": 3
+            }
+          },
+          "opponent_current": {
+            "n": 2,
+            "points_avg": 59,
+            "allowed_avg": 12,
+            "median": 59,
+            "first_half_avg": null,
+            "half_sample": 0,
+            "over_counts": {
+              "17.5": 2,
+              "20.5": 2,
+              "23.5": 2,
+              "27.5": 2,
+              "30.5": 2,
+              "34.5": 2,
+              "37.5": 2,
+              "41.5": 2
+            }
+          },
+          "opponent_prior": {
+            "n": 12,
+            "points_avg": 21.6,
+            "allowed_avg": 24,
+            "median": 18.5,
+            "first_half_avg": null,
+            "half_sample": 0,
+            "over_counts": {
+              "17.5": 6,
+              "20.5": 5,
+              "23.5": 4,
+              "27.5": 3,
+              "30.5": 2,
+              "34.5": 2,
+              "37.5": 2,
+              "41.5": 1
+            }
+          },
+          "last5_games": [
+            {
+              "game_id": 168,
+              "date": "2026-09-13",
+              "season": 2026,
+              "venue": "home",
+              "opponent": "Southern Miss",
+              "opponent_fbs": true,
+              "points": 43,
+              "allowed": 8,
+              "first_half": null
+            },
+            {
+              "game_id": 46,
+              "date": "2026-09-05",
+              "season": 2026,
+              "venue": "neutral",
+              "opponent": "Baylor",
+              "opponent_fbs": true,
+              "points": 17,
+              "allowed": 16,
+              "first_half": null
+            },
+            {
+              "game_id": 900,
+              "date": "2025-11-30",
+              "season": 2025,
+              "venue": "home",
+              "opponent": "Alabama",
+              "opponent_fbs": true,
+              "points": 20,
+              "allowed": 27,
+              "first_half": null
+            },
+            {
+              "game_id": 899,
+              "date": "2025-11-22",
+              "season": 2025,
+              "venue": "home",
+              "opponent": "Mercer",
+              "opponent_fbs": false,
+              "points": 62,
+              "allowed": 17,
+              "first_half": null
+            },
+            {
+              "game_id": 898,
+              "date": "2025-11-08",
+              "season": 2025,
+              "venue": "away",
+              "opponent": "Vanderbilt",
+              "opponent_fbs": true,
+              "points": 38,
+              "allowed": 45,
+              "first_half": null
+            }
+          ],
+          "current_games": [
+            {
+              "game_id": 168,
+              "date": "2026-09-13",
+              "season": 2026,
+              "venue": "home",
+              "opponent": "Southern Miss",
+              "opponent_fbs": true,
+              "points": 43,
+              "allowed": 8,
+              "first_half": null
+            },
+            {
+              "game_id": 46,
+              "date": "2026-09-05",
+              "season": 2026,
+              "venue": "neutral",
+              "opponent": "Baylor",
+              "opponent_fbs": true,
+              "points": 17,
+              "allowed": 16,
+              "first_half": null
+            }
+          ]
+        },
+        "away": {
+          "current": {
+            "n": 2,
+            "points_avg": 59,
+            "allowed_avg": 12,
+            "median": 59,
+            "first_half_avg": null,
+            "half_sample": 0,
+            "over_counts": {
+              "17.5": 2,
+              "20.5": 2,
+              "23.5": 2,
+              "27.5": 2,
+              "30.5": 2,
+              "34.5": 2,
+              "37.5": 2,
+              "41.5": 2
+            }
+          },
+          "prior": {
+            "n": 12,
+            "points_avg": 21.6,
+            "allowed_avg": 24,
+            "median": 18.5,
+            "first_half_avg": null,
+            "half_sample": 0,
+            "over_counts": {
+              "17.5": 6,
+              "20.5": 5,
+              "23.5": 4,
+              "27.5": 3,
+              "30.5": 2,
+              "34.5": 2,
+              "37.5": 2,
+              "41.5": 1
+            }
+          },
+          "last5": {
+            "n": 5,
+            "points_avg": 38.6,
+            "allowed_avg": 22,
+            "median": 40,
+            "first_half_avg": null,
+            "half_sample": 0,
+            "over_counts": {
+              "17.5": 4,
+              "20.5": 4,
+              "23.5": 4,
+              "27.5": 3,
+              "30.5": 3,
+              "34.5": 3,
+              "37.5": 3,
+              "41.5": 2
+            }
+          },
+          "current_fbs": {
+            "n": 1,
+            "points_avg": 66,
+            "allowed_avg": 21,
+            "median": 66,
+            "first_half_avg": null,
+            "half_sample": 0,
+            "over_counts": {
+              "17.5": 1,
+              "20.5": 1,
+              "23.5": 1,
+              "27.5": 1,
+              "30.5": 1,
+              "34.5": 1,
+              "37.5": 1,
+              "41.5": 1
+            }
+          },
+          "venue": {
+            "n": 5,
+            "points_avg": 13,
+            "allowed_avg": 30.4,
+            "median": 10,
+            "first_half_avg": null,
+            "half_sample": 0,
+            "over_counts": {
+              "17.5": 1,
+              "20.5": 1,
+              "23.5": 1,
+              "27.5": 0,
+              "30.5": 0,
+              "34.5": 0,
+              "37.5": 0,
+              "41.5": 0
+            }
+          },
+          "opponent_current": {
+            "n": 2,
+            "points_avg": 30,
+            "allowed_avg": 12,
+            "median": 30,
+            "first_half_avg": null,
+            "half_sample": 0,
+            "over_counts": {
+              "17.5": 1,
+              "20.5": 1,
+              "23.5": 1,
+              "27.5": 1,
+              "30.5": 1,
+              "34.5": 1,
+              "37.5": 1,
+              "41.5": 1
+            }
+          },
+          "opponent_prior": {
+            "n": 12,
+            "points_avg": 26.8,
+            "allowed_avg": 20.7,
+            "median": 25.5,
+            "first_half_avg": null,
+            "half_sample": 0,
+            "over_counts": {
+              "17.5": 7,
+              "20.5": 6,
+              "23.5": 6,
+              "27.5": 6,
+              "30.5": 6,
+              "34.5": 4,
+              "37.5": 4,
+              "41.5": 2
+            }
+          },
+          "last5_games": [
+            {
+              "game_id": 147,
+              "date": "2026-09-12",
+              "season": 2026,
+              "venue": "home",
+              "opponent": "Campbell",
+              "opponent_fbs": false,
+              "points": 52,
+              "allowed": 3,
+              "first_half": null
+            },
+            {
+              "game_id": 82,
+              "date": "2026-09-05",
+              "season": 2026,
+              "venue": "home",
+              "opponent": "Florida Atlantic",
+              "opponent_fbs": true,
+              "points": 66,
+              "allowed": 21,
+              "first_half": null
+            },
+            {
+              "game_id": 1078,
+              "date": "2025-11-29",
+              "season": 2025,
+              "venue": "home",
+              "opponent": "Florida State",
+              "opponent_fbs": true,
+              "points": 40,
+              "allowed": 21,
+              "first_half": null
+            },
+            {
+              "game_id": 1101,
+              "date": "2025-11-23",
+              "season": 2025,
+              "venue": "home",
+              "opponent": "Tennessee",
+              "opponent_fbs": true,
+              "points": 11,
+              "allowed": 31,
+              "first_half": null
+            },
+            {
+              "game_id": 1100,
+              "date": "2025-11-16",
+              "season": 2025,
+              "venue": "away",
+              "opponent": "Ole Miss",
+              "opponent_fbs": true,
+              "points": 24,
+              "allowed": 34,
+              "first_half": null
+            }
+          ],
+          "current_games": [
+            {
+              "game_id": 147,
+              "date": "2026-09-12",
+              "season": 2026,
+              "venue": "home",
+              "opponent": "Campbell",
+              "opponent_fbs": false,
+              "points": 52,
+              "allowed": 3,
+              "first_half": null
+            },
+            {
+              "game_id": 82,
+              "date": "2026-09-05",
+              "season": 2026,
+              "venue": "home",
+              "opponent": "Florida Atlantic",
+              "opponent_fbs": true,
+              "points": 66,
+              "allowed": 21,
+              "first_half": null
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "stored_team_total_markets": [],
+  "canonical": {
+    "release": "1.5.1",
+    "generated_at": "2026-09-19T13:33:37-05:00",
+    "markets": [
+      {
+        "type": "moneyline",
+        "selection": "away",
+        "line": null
+      },
+      {
+        "type": "moneyline",
+        "selection": "home",
+        "line": null
+      },
+      {
+        "type": "spread",
+        "selection": "home",
+        "line": "0.0000"
+      },
+      {
+        "type": "total",
+        "selection": "combined",
+        "line": "52.3000"
+      }
+    ],
+    "signal": {
+      "has_playable_value": false,
+      "play_count": 0,
+      "spread_assessment": {
+        "status": "insufficient_evidence",
+        "label": "Insufficient evidence for a cover recommendation",
+        "projected_cover": "underdog_cover",
+        "favorite_side": "away",
+        "market_home_line": 2.5,
+        "model_home_margin": 0,
+        "favorite_projected_margin": 0,
+        "favorite_cover_edge_points": -2.5,
+        "large_favorite_agreement": false,
+        "cover_probability": null,
+        "probability_status": "unavailable",
+        "risk_flags": [
+          "insufficient_team_metric_sample",
+          "insufficient_metric_reliability",
+          "insufficient_same_side_book_confirmation",
+          "spread_price_unavailable"
+        ],
+        "summary": "Insufficient evidence for a cover recommendation. Favorite: market by 2.5; model by 0.0; cover edge -2.5 points."
+      },
+      "market_confirmation": {
+        "supported": false,
+        "side": "home",
+        "minimum_books": 2,
+        "fresh_book_count": 3,
+        "confirming_book_count": 0,
+        "maximum_quote_age_minutes": 60,
+        "median_side_line": 2.5,
+        "line_range": 0.5,
+        "selection_policy": "best handicap among confirming quotes within price limits; highest price breaks line ties",
+        "best_quote": null,
+        "confirmed_quotes": [],
+        "fresh_quotes": [
+          {
+            "quote_id": 32625,
+            "snapshot_id": 20392,
+            "bookmaker": "betmgm",
+            "side": "home",
+            "line": 2,
+            "price": -108,
+            "edge_points": 2,
+            "captured_at": "2026-09-19T13:32:49-05:00",
+            "provider_observed_at": "2026-09-19T18:30:23+00:00",
+            "implied_probability": 0.519231,
+            "no_vig_probability": 0.497805
+          },
+          {
+            "quote_id": 32619,
+            "snapshot_id": 20392,
+            "bookmaker": "fanduel",
+            "side": "home",
+            "line": 2.5,
+            "price": -115,
+            "edge_points": 2.5,
+            "captured_at": "2026-09-19T13:32:49-05:00",
+            "provider_observed_at": "2026-09-19T18:32:04+00:00",
+            "implied_probability": 0.534884,
+            "no_vig_probability": 0.510834
+          },
+          {
+            "quote_id": 32613,
+            "snapshot_id": 20392,
+            "bookmaker": "draftkings",
+            "side": "home",
+            "line": 2.5,
+            "price": -115,
+            "edge_points": 2.5,
+            "captured_at": "2026-09-19T13:32:49-05:00",
+            "provider_observed_at": "2026-09-19T18:32:29+00:00",
+            "implied_probability": 0.534884,
+            "no_vig_probability": 0.510834
+          }
+        ],
+        "rejected_quotes": [],
+        "risk_flags": [
+          "insufficient_same_side_book_confirmation"
+        ]
+      },
+      "cover_probability_evidence": {
+        "status": "unavailable",
+        "probability_status": "unavailable",
+        "cover_probability": null,
+        "push_probability": null,
+        "loss_probability": null,
+        "expected_value_per_unit": null,
+        "positive_expected_value": false,
+        "artifact_id": null,
+        "risk_flags": [
+          "spread_price_unavailable"
+        ]
+      },
+      "best": null
+    }
+  }
+}

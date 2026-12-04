@@ -1,0 +1,35 @@
+{
+  "scope": "Private postFull9 Group PATCH persistence acknowledgement2; shared application/frozen9 unchanged",
+  "manifest_sha256": "1740618581e879691f7942f8342e7380bb7290f9d0511ec3a9964442370060c7",
+  "changes": [
+    {
+      "path": "app/Http/Controllers/Api/GroupController.php",
+      "source": "/private/tmp/group-update-ack-rf870wfl/overlay/source/app/Http/Controllers/Api/GroupController.php",
+      "sha256": "178316120e5facadf0e6e45ba04c7296e6b25e703f580e9f2b44e52ee236a1cb",
+      "expected_preimage_sha256": "bb7bfeba6aa5eefe54615ba0a3218af44294c4d726b9b1aba6723893aaa275dc"
+    },
+    {
+      "path": "tests/Feature/GroupUpdatePersistenceBoundaryTest.php",
+      "source": "/private/tmp/group-update-ack-rf870wfl/overlay/source/tests/Feature/GroupUpdatePersistenceBoundaryTest.php",
+      "sha256": "143c956152a48ff0a0fb877cd582f161b870e912603b0f2d33ed87854b419447",
+      "expected_preimage_sha256": null
+    }
+  ],
+  "portable_peer": {
+    "path": "/private/tmp/root-group-update-portable-source-peer-2026-11-27.json",
+    "sha256": "f331debbd440e459b6c363a9a79ff52069dc4a8455b1c6b95b176ad2430f43c1"
+  },
+  "native_peer": {
+    "path": "/private/tmp/root-group-update-native-final-peer-2026-11-27.json",
+    "sha256": "617a4571e397bf62af688cd199178dad49296c0f409348989794cfd5b69c6488"
+  },
+  "proof": "Before6:5genuinefail1positive18assert; formatted3file43/294portable; native SAME final7/40@128M12.04Pest12.17wrapper. Added retry seventh not retrocredited before.",
+  "native_effective_epoch": "frozen9-derived6761source/15859vendor/206assets; exact2posts match, distinct from current resolution",
+  "limits": [
+    "No nativebefore/concurrentwriter/PDOswap/wholeworkflow certification.",
+    "Initial/fresh model hydration unchanged and unbounded, no globalresource guarantee.",
+    "Ops receipt middleware repair is separate; combined acceptance not claimed.",
+    "No shared app/deploy/provider or business policy/science change."
+  ],
+  "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/group-update-persistence-adoption-backup"
+}

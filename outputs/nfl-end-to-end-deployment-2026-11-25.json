@@ -1,0 +1,151 @@
+{
+  "date": "2026-11-25",
+  "status": "deployed_and_verified",
+  "pull_requests": [
+    "https://github.com/Christbey/picksports/pull/193",
+    "https://github.com/Christbey/picksports/pull/194"
+  ],
+  "commits": {
+    "hardening": "f7bc26f5090e0f00a19accb991453854f1e519d9",
+    "first_merge": "1bd8c5be4d39b9478e8248aa15e92c17a638cc1e",
+    "timezone_hotfix_head": "5ab0fd5107f930c890c540b3187941d6954759c3",
+    "deployed_main": "9f6fdfccb38282c97d41179ea811f94d5bf4b2a4"
+  },
+  "deployed_source_tree": "3deb6aaf685330af5bfcfaa12c9ce6b523579c9f",
+  "deployment": {
+    "id": "depl-a3506f12-cb28-49fb-9b6b-b1563c515be1",
+    "status": "deployment.succeeded",
+    "finished_at": "2026-11-26T02:04:01.000000Z",
+    "environment": "production",
+    "domain": "https://picksports.app"
+  },
+  "ci": {
+    "tests_run": 45739765379,
+    "tests_conclusion": "success",
+    "quality_run": 45739765323,
+    "quality_conclusion": "success",
+    "completeness_job": 139642799629,
+    "php_tests": 6213,
+    "php_assertions": 48578,
+    "shards": 4,
+    "no_missing_duplicate_skipped_failed": true,
+    "frontend_tests": 442
+  },
+  "activation": {
+    "command_id": "comm-a3506a53-9c48-4058-a04a-91599c622fc7",
+    "exit_code": 0,
+    "result": {
+      "checked_at": "2026-11-25T19:49:26-06:00",
+      "release": {
+        "id": 44,
+        "semantic_version": "1.3.2",
+        "status": "approved",
+        "code_revision": "82ecab6ec5ec7f2f2826e9451fccfb54c68b1953141cadf99db822bb9aa995ac",
+        "effective_at": "2026-11-26T01:49:26.000000Z"
+      },
+      "effective_now": true,
+      "active_release_count": 1,
+      "releases": [
+        {
+          "id": 27,
+          "semantic_version": "1.3.0",
+          "status": "retired",
+          "effective_at": "2026-11-03T00:25:27.000000Z",
+          "retired_at": "2026-11-26T07:47:10.000000Z"
+        },
+        {
+          "id": 43,
+          "semantic_version": "1.3.1",
+          "status": "retired",
+          "effective_at": "2026-11-26T07:47:10.000000Z",
+          "retired_at": "2026-11-26T01:49:26.000000Z"
+        },
+        {
+          "id": 44,
+          "semantic_version": "1.3.2",
+          "status": "approved",
+          "effective_at": "2026-11-26T01:49:26.000000Z",
+          "retired_at": null
+        }
+      ]
+    }
+  },
+  "retirement_time_correction": {
+    "command_id": "comm-a3506af7-0818-401b-98c4-0d1b6e4b6386",
+    "exit_code": 0,
+    "result": {
+      "checked_at": "2026-11-25T19:51:13-06:00",
+      "corrected_retirement": {
+        "id": 27,
+        "semantic_version": "1.3.0",
+        "status": "retired",
+        "retired_at": "2026-11-26T01:47:10.000000Z"
+      },
+      "selected_release": {
+        "id": 44,
+        "semantic_version": "1.3.2",
+        "status": "approved",
+        "effective_at": "2026-11-26T01:49:26.000000Z"
+      }
+    }
+  },
+  "production_smoke": {
+    "command_id": "comm-a3507013-dfa0-44c3-a296-3a77864e2aa4",
+    "exit_code": 0,
+    "result": {
+      "checked_at": "2026-11-25T20:05:36-06:00",
+      "file_hashes_verified": 7,
+      "php_version": "8.5.13",
+      "app_timezone": "America/Chicago",
+      "selected_release": {
+        "id": 44,
+        "semantic_version": "1.3.2",
+        "status": "approved",
+        "effective_at": "2026-11-26T01:49:26.000000Z"
+      },
+      "utc_selector_verified": true,
+      "cli_default": "1.3.2",
+      "game_id": 1870,
+      "snapshot_safety": "verified",
+      "forecast_model_version": "nfl-historical-elo-v2-career-regular-v2-ats-v3-season-adaptive-v1-integrity-v5",
+      "ai_numeric_authority": false,
+      "market_available": true,
+      "market_count": 4,
+      "custom_epa_quarantined": true,
+      "published": false,
+      "mistimed_release_prediction_count": 0,
+      "admin_route": "admin/nfl-experimental-ratings",
+      "admin_middleware": [
+        "web",
+        "auth",
+        "admin"
+      ],
+      "queue_restart_exit": 0
+    }
+  },
+  "http": {
+    "homepage": {
+      "status": 200,
+      "time_to_first_byte_seconds": 0.369178,
+      "total_seconds": 0.371182
+    },
+    "experimental_admin": {
+      "status": 302,
+      "redirect": "https://picksports.app/login",
+      "total_seconds": 0.208546
+    }
+  },
+  "activation_incident": {
+    "cause": "Explicit UTC timestamp serialized as naive local database clock by previous release manager",
+    "resolution": "Retired immutable mistimed 1.3.1 record; approved distinct full-model 1.3.2 using correct instant; corrected permitted previous retirement timestamp; deployed storage-timezone normalization and UTC query-window regressions",
+    "mistimed_release_id": 43,
+    "mistimed_release_published_predictions": 0
+  },
+  "scope": {
+    "forecast_smoke_published": false,
+    "paid_ai_or_provider_calls_triggered": false,
+    "database_backfills_triggered": false,
+    "nba_worker_provisioned": false,
+    "existing_forecasts_rewritten": false
+  }
+}

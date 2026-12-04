@@ -1,0 +1,35 @@
+{
+  "finding": "CFB-STAGE-RECEIPT-GENERATION-01",
+  "status": "DEMONSTRATED_BEFORE; repair not yet adopted",
+  "created_at_utc": "2026-11-28T00:51:41.686779+00:00",
+  "actual_result": {
+    "failed": 3,
+    "passed": 1,
+    "assertions": 22,
+    "pest_seconds": 6.0,
+    "wrapper_seconds": 6.119348875,
+    "memory_limit": "128M"
+  },
+  "receipt_path": "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-generation-before-receipt.json",
+  "receipt_sha256": "d1520fdda2a1c1633257ac845bada364a80da1e879be1b3be6ee1ecfa9ad6032",
+  "log_path": "/private/tmp/cfb-stage-receipt-vie_x8f4/stage-generation-before.log",
+  "log_sha256": "6177d5dd4544517abd88b3d397107d7f379345ce8378636b9c64decb2f9f72dc",
+  "source_hashes": {
+    "app/Services/CFB/Data/CfbPipelineStage.php": "8331ffb47a00e94ee59b571fba879c0a9303f62f3d8388643383e5999e979a19",
+    "database/migrations/2026_09_25_210000_create_cfb_quality_and_pipeline_tables.php": "fe4938612d5731bc0062e23c52fbdf7b90da732120856b117f301b239d9eecef",
+    "tests/Integration/SQLite/CFB/CfbPipelineStageGenerationBoundaryTest.php": "750c0a322bddef96a35dec7eff01e3f772b08a3696ca89ce335df10001dde21c",
+    "composer.lock": "f1599beee8adb291541c7d37f153c03fb87d9d16dd74dcc034a006072f5c9440",
+    "scripts/php85.sh": "eef70076e14220d8097e37f9649f5acf448b2f231f9f6326edfc51c9c250dcc0",
+    "vendor/laravel/framework/src/Illuminate/Cache/Lock.php": "4c37ba03123b37d1f69284d88cac9e820a814be94f4d0cd43c0dd26382df172a",
+    "vendor/laravel/framework/src/Illuminate/Cache/ArrayLock.php": "3892be6df8312bb428f7cc739f8ccac289f8f9357b61596f543a5c1b81f5e147"
+  },
+  "source_unchanged": true,
+  "demonstrated": "Actual Cache ArrayLock600 and Carbon travel601 permit newer reentrant same-input stage B; older A then overwrites the SQL receipt. Both opposite terminal states and a stale complete resumed after newer failure are demonstrated. Unexpired lock exclusion and normal completion/resume remain positive.",
+  "limits": [
+    "SQLite/same-process synthetic scheduling; no native or distributed overlap qualification.",
+    "Receipt consistency only; arbitrary callback side effects/output publication cannot be rolled back by a receipt fence.",
+    "No old test identity movements; four new expanded controls.",
+    "Original source-plan UNEXECUTED epoch remains immutable; this report is the subsequent actual execution.",
+    "No source repair/adoption, provider requests, model work or production changes in this proof."
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "status": "SOURCE138_FINAL_ALL32_SOURCE_CI_ACCEPTED_OPERATIONAL_LIMITS_RETAINED",
+  "prepared_UTC": "2026-11-29T01:45:18.892547+00:00",
+  "head": "ec08bd3cc549f42a36407b45f9d1fdd073e03e8d",
+  "tree": "30123e8e9b8ac02a938bc551b4bc230f0b907a56",
+  "source_count": 5167,
+  "coverage": {
+    "CSV": "clean-release-source-semantic-coverage-2026-11-28.csv",
+    "csv_post_sha256": "fee335e72c65500347ec225e3dc96675b938a3ce0d5a4f8e96df5ae01125c1db",
+    "JSON": "clean-release-source-semantic-coverage-2026-11-28.json",
+    "json_post_sha256": "b12ec59818269ef1e7f21402a27637d959c2a7e684b071a9642e15846a5606b0",
+    "reviewed": 5132,
+    "typed_dispositions": 35,
+    "unattributed": 0,
+    "new_manual_credit_from_join": 0,
+    "md_post_sha256": "7bb864d8f2a5414b46298c1e915f955a6cd4424b4da26a2df72994c3e54bae80"
+  },
+  "adoption_and_history": [
+    {
+      "ordinal": 132,
+      "git_state": {
+        "artifact": "root-source132-git-state.json",
+        "sha256": "713f388d6d686b79fdd6e617175bed0630f01c563d8ada749cd31d97b045ee7a"
+      },
+      "head": "36be446edfe58422ca06da954b34f30ff6a3cc55",
+      "tree": "fedd24ec24127a41c0ffc43f63d25e4546f94ccf",
+      "dated_scope": "FailedPHP eightMLBcaller-observation regressions; scopedSDK/fast successes do not override failure.",
+      "exact_source132_map": {
+        "artifact": "source132-exact-raw-map.json",
+        "sha256": "72ff3ea3cdab185c0bf0491218162da03cde1d2f529b066345a1119451f05d2a"
+      },
+      "retrospective_composite": {
+        "artifact": "root-source132-adoption-composite-retrospective.json",
+        "sha256": "172253a8ca4c5b10bf561cdd5a29de98fb8533183ccc2d0b33757598c03a20e9",
+        "scope": "Actual56pathGitpre/post/compositeoriginalreceiptjoin, not newadoption/manual/CIcredit"
+      }
+    },
+    {
+      "ordinal": 133,
+      "git_state": {
+        "artifact": "root-source133-git-state.json",
+        "sha256": "d06312f3d49396055bb53a753139f5ad7f775596d470423b59634587ec045d8c"
+      },
+      "head": "b4b8e79be4b1f3f0f3659da16ea0d2528c5f7ae6",
+      "tree": "0e395abd1505fee760f337e3fe558c460e1558e7",
+      "adoption": {
+        "artifact": "root-source133-adoption.json",
+        "sha256": "9c764eb89c401ab38c97bc2f8a3c846355130ad5ce1ea625d951f189612f0dca"
+      },
+      "dated_scope": "PHP10459/68479 accepted; native lane12timeout599pass7unsuccessful15unfinished/strictgatefailed; notaccepted."
+    },
+    {
+      "ordinal": 134,
+      "git_state": {
+        "artifact": "root-source134-git-state.json",
+        "sha256": "71a352d04458819e9e8a0e8ca6679d20885d255551920f7963a4629148ef0092"
+      },
+      "head": "2c5f57f87afd0de80e068a8d05fefdf9e13c2354",
+      "tree": "0a8a3d391847670674642a7ceb807dd7ae2ee8f5",
+      "adoption": {
+        "artifact": "root-source134-adoption.json",
+        "sha256": "d11caba0d4a83646b79bedcb59404aff9126e3858ef59e3e168c52efdd08a22a"
+      },
+      "dated_scope": "DiagnosticCIisolation/eventtext only. FirstoriginalNFLcompletionreturned409; no runtimecause yet."
+    },
+    {
+      "ordinal": 135,
+      "git_state": {
+        "artifact": "root-source135-git-state.json",
+        "sha256": "9f1e19c97558fc9146dc9c63d368e0ee0f1932bf35a984c8bb86be29aff3018d"
+      },
+      "head": "f3721a97bf9fe15920697638f7d80212c02708ff",
+      "tree": "c1f8c2c080e84400da045566bf9cdc838a337e5b",
+      "adoption": {
+        "artifact": "root-source135-adoption.json",
+        "sha256": "55831aadfd26a3c766691366d017d1ff31febf4de1db661bcbeae5ccc09b8c87"
+      },
+      "dated_scope": "Test-only native migrate-once/truncation+proxy. SQLite55/717passed; hostedfirstmigrationPDOguard failed before applicationcompletion."
+    },
+    {
+      "ordinal": 136,
+      "git_state": {
+        "artifact": "root-source136-git-state.json",
+        "sha256": "93f72f18d0c2b4f4d240fd74b2e8b446a170ad6e3c4fccabc15dcd9337e95748"
+      },
+      "head": "6d9b47f267ba666e77d2ac466f8be956c55a4404",
+      "tree": "842ae1416dc0ca67a106d0612b528da962acb571",
+      "adoption": {
+        "artifact": "root-source136-adoption.json",
+        "sha256": "3d0f6deff659b4f67fee1e3e26c657b50ba0d3abb728e6a5bbe9ef9bc1da79ac"
+      },
+      "dated_scope": "Test-only guardedfirstmigrationreconnect. Native reachedactualruntimeSQL22001/1406 artifact_pathVARCHAR255overflow; otherlanesautocancelled; no wholePHP/nativeacceptance."
+    },
+    {
+      "ordinal": 137,
+      "git_state": {
+        "artifact": "root-source137-git-state.json",
+        "sha256": "2baefaee429d027237a1e69c1b2fb8f189c0333688014a76fced18de4d4074eb"
+      },
+      "head": "41b222aeefa22f9104444f00cffb3ff24b7c785b",
+      "tree": "754ef08ff3e0c989ea229227d3a801f32e9e2901",
+      "adoption": {
+        "artifact": "root-source137-adoption.json",
+        "sha256": "048efddd052e57d226156ebff905d116dc7f25aa3a615636209c374158404892"
+      },
+      "dated_scope": "Compactpreparedcacheappfix; actualPHP10461/68554 anddedicatednative13 55/686passed, butnative2expiredafter31/32cases; whole137NOTaccepted."
+    },
+    {
+      "ordinal": 138,
+      "head": "ec08bd3cc549f42a36407b45f9d1fdd073e03e8d",
+      "tree": "30123e8e9b8ac02a938bc551b4bc230f0b907a56",
+      "adoption": {
+        "artifact": "root-source138-adoption.json",
+        "sha256": "6037a3ce066bc3d5211844488e9d84fe9a559eea5dcc7b54a58a6e909718115d"
+      },
+      "git_state": {
+        "artifact": "root-source138-git-state.json",
+        "sha256": "b233811d6b0aae750567868e934c7ab4f958d05393d112d1f3b1e6d8d2fa3bc3"
+      },
+      "dated_scope": "OneexistingYAML/fourselectionlines only: unchangedClock10 2\u21925 andCFB7 7\u21926; same13jobs14plans32checks30min/max8; actualprior1899IDsconserved. No app/test/XMLchanges. Actualfresh138all32checks/catalogs/bodies/strictgatesaccepted; prior137failure unchanged."
+    }
+  ],
+  "native_acceptance": "ACTUAL1899_ONCE_ALL14_PLANS_STRICT0_AND_ALL32_ACCEPTED",
+  "staging": "USER_DECLINED_CREATION_NO_RESOURCE_OR_SPEND_AUTHORIZATION",
+  "operational_limits": [
+    "CI andsourcecoverage do not certify productiondeployments, schema/runtimepreparation, sourceauthority/scientificapproval, capacity/recovery, or manualaccessibility.",
+    "No productionmutation, modeltraining/activation, paidproviderrefresh or stagingcreation.",
+    "Source131fullCIcheckpoint remains historical; failed132\u2013137attempts preserved separately."
+  ],
+  "public_git_scope": "Sourceonly candidatebranch; privateQA/proofarchives excluded; main notmerged.",
+  "index_catchup": {
+    "basename": "actual-main-scoped-repair-adoptions-2026-11-27.json",
+    "post_sha256": "bbb3f9d2a10095c05523580992059642dfe7265c1f1bfb54d42f2c00b2b2d05a",
+    "preserved_prefix_count": 131,
+    "appended_entries": 7,
+    "post_receipt_count": 138,
+    "immutableCIverdict_only_checkpoint": true
+  },
+  "updated_UTC": "2026-11-29T01:45:18.892547+00:00",
+  "historical_source137_PHP7": {
+    "artifact": "independent-PHP7-scope-receipt.json",
+    "sha256": "005ff885593bb4f846039e8d72830f4d0de18cb816003d1c0c6c74e62201ef64",
+    "status": "ACCEPTED_STRICT_SOURCE_CATALOG_MATCH",
+    "tests": 10461,
+    "assertions": 68554,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "historical_source137_native13": {
+    "artifact": "native13-independent55-outcome.json",
+    "sha256": "beca4b4e701c5f9d5144fae4d1eedf85a85effac923dc7523e6b8afd74db2493",
+    "status": "ACTUAL_55_SUPPORTED_CASES_PASSED_ONCE",
+    "tests": 55,
+    "assertions": 686,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "opaque_ID_scope": "Exact same55literalIDs as136plan,112canonicaleventsincludingactualstart/end",
+    "limit": "Datedsource137scoped55/686; later137PHPpassedbutnative2timedout, sofull137wasnotaccepted."
+  },
+  "historical_source137_frontend_quality_fast10": {
+    "artifact": "sdk3-quality-fast6-terminal-readback.json",
+    "sha256": "ec9cfca470dcc7c2c34db4700c59beb1eefed81eda5ea838da3f0a58c4584edf",
+    "status": "SOURCE137_TEN_SCOPED_JOBS_SUCCESS_RAW_VERIFIED_FULL_NATIVE_PENDING",
+    "actual_checkout": "9ce9964f22e1d631a37c92473bcc1f9b15ca8f49",
+    "same_tree": "754ef08ff3e0c989ea229227d3a801f32e9e2901",
+    "limit": "Ten scopedjobs only; backendgates separate"
+  },
+  "historical_source137_native2": {
+    "status": "CANCELLED_30MINUTE_DEADLINE",
+    "last_printed_context": "SportEventIdentitySnapshotTest01:01:01UTC",
+    "observed_case_duration_seconds": "55\u201363",
+    "other_native_lanes": "Root reports12othernative lanes passed, including13qualified55/686",
+    "diagnosis": "All31completedcasespassed; soleunfinishedTeamSeasonPhasecaseand43\u201363spercasefullmigrations supportedcapacityrebalance. Source138 movedwholeunchangedclasses, notfixture/assertion/timeout weakening.",
+    "publication": "STOPPED_NO_FINAL_ROOT_ALL32_VERDICT",
+    "actual_partial_plan": 32,
+    "actual_passed_finished": 31,
+    "unsuccessful": 0,
+    "sole_unfinished": "Tests\\Integration\\MySql\\TeamSeasonPhaseIntegrityTest::test_integer_phase_aliases_do_not_admit_zero_and_football_keeps_string_aliases",
+    "full_native_global_passed": 1898,
+    "full_native_required": 1899,
+    "strict_native14_exit": "NONZERO; whole137notaccepted"
+  },
+  "current138_static_peer": {
+    "artifact": "ops-native138-selection-composition-peer.json",
+    "sha256": "419b0001e18abfc0a25a806d3237e99484cf2adadfd915530966fd7f191ff2c3",
+    "actual137_plan_to138_projection_peer_sha256": "fa2cfb13ab5fd9ef76803af8edd10f0f5c821b30eec46dd18c30ba39415b7220",
+    "scope": "Actualold14planbytecounter conservation; projection notnewbody/declaration"
+  },
+  "historical_source137_targeted_SQLite": {
+    "artifact": "final-source-and-targeted-result.json",
+    "sha256": "cd8188f46cc510f065d892d7b3c7823582de4a52588f88a808ce04c94e7c4033",
+    "BEFORE": {
+      "tests": 2,
+      "assertion_failures": 2,
+      "assertions": 4,
+      "errors": 0
+    },
+    "AFTER": {
+      "tests": 25,
+      "assertions": 489,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "scope": "Dated source137 synthetic SQLite25/489. Later source137 native13 passed55/686, but native2 timed out and whole137 failed; current138 all32 acceptance is separate and bound to the immutable verdict."
+  },
+  "current138_frontend_quality_fast10": {
+    "artifact": "sdk3-quality-fast6-terminal-readback.json",
+    "sha256": "22027a223de2adfc93b8ace3d12f32ab4c2b5a464c34f6b8590f08123a98c03e",
+    "status": "ACTUAL_TEN_SUCCESS_INCLUDED_IN_FINAL_ROOT_ALL32_VERDICT",
+    "actual_checkout": "5469fff03473c433953e6408226fc9a0fffbbe56",
+    "same_tree": "30123e8e9b8ac02a938bc551b4bc230f0b907a56",
+    "scope": "Freshsource138tenjobs accepted; separatePHP/native/all32nowacceptedbyimmutableRootverdict.",
+    "captured_receipt_status": "SOURCE138_TEN_SCOPED_JOBS_SUCCESS_RAW_VERIFIED_FULL_NATIVE_PENDING"
+  },
+  "Root_final_CI_verdict_sha256": "bf8305384b04b211e5b92f500c47ac99141b7ca51ce813de2203cc2f2ba01dfe",
+  "Root_final_CI_verdict_artifact": "root-source138-final-ci-independent-verdict.json",
+  "PHP": {
+    "tests": 10461,
+    "assertions": 68554,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "nativeMySQL": {
+    "tests": 1899,
+    "assertions": 10761,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "checks": 32,
+  "tested_checkout": "5469fff03473c433953e6408226fc9a0fffbbe56",
+  "tested_checkout_same_tree_not_literal_head": true,
+  "full_CI_source_scope": {
+    "PHP_shards": 7,
+    "native_plan_shards": 14,
+    "native_jobs": 13,
+    "backend_reconciliation_sha256": "18e73250ee8366a3d1cff9348e9640cb5cc10432e6937ded0b83ef2fa5a50936",
+    "actual22_checkout_identity_sha256": "577db55e2416b9cc568af4d5e6d7d73d9ee3a25a580a3e35c97773cc6b9366f4",
+    "scope": "All32samecandidate/tree; no production/scientific or feature-authority certificate."
+  }
+}

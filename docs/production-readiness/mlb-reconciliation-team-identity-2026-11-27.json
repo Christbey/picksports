@@ -1,0 +1,42 @@
+{
+  "finding": "MLBSCORE-01",
+  "status": "fixed_local_scoped_acceptance_current_full_integration_pending",
+  "source": [
+    {
+      "path": "app/Actions/MLB/ReconcileGameScoreFromTeamStats.php",
+      "sha256": "d752c4bb31cc5dc2c900b697978d79fc5f7828303a865e212ac80012b7eb9a6b",
+      "review_status": "full_read",
+      "purpose": "exact game/team/side score reconciliation and actual synthetic regression"
+    },
+    {
+      "path": "tests/Feature/MLB/ReconcileTeamScoreIdentityTest.php",
+      "sha256": "ee674bf4da43c53ddfd371077d64b71020cba5d19a5a17efc008b4bd198a3fe7",
+      "review_status": "full_read",
+      "purpose": "exact game/team/side score reconciliation and actual synthetic regression"
+    }
+  ],
+  "before": {
+    "failed": 2,
+    "passed": 1,
+    "assertions": 5,
+    "seconds": 1.77,
+    "log": "/private/tmp/mlb-wrong-team-before-20261127.log"
+  },
+  "after": {
+    "passed": 19,
+    "assertions": 78,
+    "seconds": 2.14,
+    "log": "/private/tmp/mlb-wrong-team-after-20261127.log"
+  },
+  "pint": {
+    "paths": 2,
+    "exit": 0,
+    "log": "/private/tmp/mlb-wrong-team-pint-20261127.log"
+  },
+  "limits": [
+    "Postdates frozen full7699pass snapshot",
+    "No new lock/transaction/named-connection/source-currentness guarantee",
+    "No provider/production/model execution",
+    "No historical score rewrite performed"
+  ]
+}

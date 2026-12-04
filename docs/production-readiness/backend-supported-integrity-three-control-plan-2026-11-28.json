@@ -1,0 +1,80 @@
+{
+  "status": "source_questions_unexecuted",
+  "scope": "Three supported-path plans derived from source reads, not demonstrated findings. No PHP/DB/provider/runtime or source edits; execute only after Root Full10 resource release and isolated-COW authorization.",
+  "questions": [
+    {
+      "priority": 1,
+      "question": "Does cancelled or rewritten WebPushSubscription persistence still return HTTP ok/id for a subscription that was not updated as requested?",
+      "entry": "POST /settings/web-push/subscriptions (web-push.subscriptions.store)",
+      "producer": "WebPushSubscriptionController::store \u2192 WebPushService::registerSubscription; validated endpoint/keys from authenticated browser.",
+      "source_observation": "Existing literal endpoint reservation plus locked owner/key check is deliberate. Final fill(...)->save() return ignored and controller unconditionally returns ok=true. No defect executed in this pass; initial cancelled firstOrCreate may already throw/refuse through missing id.",
+      "controls": [
+        "Use actual supported valid endpoint and same-owner existing subscription; saving returns false only on update. Compare entire raw row before/after and HTTP response.",
+        "Saving observer changes intended public key/name owner fields; require no desired-value false acknowledgement.",
+        "Unchanged normal create/update positive and foreign endpoint with mismatched keys409; possession-of-both-keys transfer contract preserved."
+      ],
+      "contract": "Success must describe persisted current intended subscription; no transport delivery claim, no weakening legitimate possession-based account switching.",
+      "paths": [
+        "app/Http/Controllers/Settings/WebPushSubscriptionController.php",
+        "app/Services/WebPushService.php",
+        "routes/settings.php",
+        "tests/Feature/Settings/WebPushSubscriptionControllerTest.php"
+      ],
+      "source_hashes": {
+        "app/Http/Controllers/Settings/WebPushSubscriptionController.php": "5933f584c7f01750f5019fe67715d985f12ae202766bbed5b4261de8904a34c1",
+        "app/Services/WebPushService.php": "db507cc0371bf3bbc1e886f963be8abd5ec60890d2f4ceebb41136fbfe3ae501",
+        "routes/settings.php": "07445cb3c486425dc2d1f6f762e5637025dbe79e28e3eca2a134a228abb9c46e",
+        "tests/Feature/Settings/WebPushSubscriptionControllerTest.php": "874156859688cd6e0a00f0672e43f509607a9c4521db9ed633d8f591e7920658"
+      }
+    },
+    {
+      "priority": 2,
+      "question": "Can cancelled or rewritten later boxscore creation remove prior complete observations and acknowledge a partial replacement?",
+      "entry": "espn:sync-nba-game-details via existing SyncGameDetails/SyncPlayerStats; actual synthetic supported boxscore payload.",
+      "producer": "NBA SyncPlayerStats \u2192 AbstractBasketballSyncPlayerStats transaction, ValidatesBoxscoreReplacement stages identities/observed facts then delete/create.",
+      "source_observation": "Existing AtomicIngestionReplacementTest exercises thrown later creation exceptions. Shared replacement creates rows without testing persisted return/postimage. False creating listener differs from exception and may skip a row without rollback. Unproven until actual controlled execution.",
+      "controls": [
+        "Reuse replacementFixture NBA valid two-team observations with old raw rows; cancel second creating event (return false), compare old/new raw row set and returned count.",
+        "Second created/saved observer rewrites/deletes earlier new row; test final intended-set verification separately.",
+        "Retain valid complete replacement, partial/unrecognized source refusal and existing thrown-exception rollback."
+      ],
+      "contract": "All-or-preserved observed replacement with truthful count; no new team/source approval flags, no broad observer external-sideeffect rollback claim.",
+      "paths": [
+        "app/Actions/ESPN/AbstractBasketballSyncPlayerStats.php",
+        "app/Actions/ESPN/NBA/SyncPlayerStats.php",
+        "app/Actions/ESPN/Concerns/ValidatesBoxscoreReplacement.php",
+        "tests/Feature/ESPN/AtomicIngestionReplacementTest.php"
+      ],
+      "source_hashes": {
+        "app/Actions/ESPN/AbstractBasketballSyncPlayerStats.php": "0b8e2b5a3176be9675b7a5bd2f4565ea484b7ddec39b97f54382e4d6308f8e54",
+        "app/Actions/ESPN/NBA/SyncPlayerStats.php": "fa32dcd0c026bd54094f81fb48d4a7a2338e3ca65fe54bd363f40d0fc48c047c",
+        "app/Actions/ESPN/Concerns/ValidatesBoxscoreReplacement.php": "7a6a039d54434ff1a6daddcd738098b253ab0c217c44a7a5256b43eb8b31b3f3",
+        "tests/Feature/ESPN/AtomicIngestionReplacementTest.php": "da07ca2102838dae6addb19ac09860fd40e66283abca46da14926aa139e0246b"
+      }
+    },
+    {
+      "priority": 3,
+      "question": "Can cancelled batch item creation leave an acknowledged developer meter batch whose totals exceed its persisted items?",
+      "entry": "developer-platform:build-meter-batch via BuildDeveloperMeterBatchCommand",
+      "producer": "DeveloperMeterBatchBuilder::build groups real synthetic usage rows in half-open period, creates parent then items inside transaction.",
+      "source_observation": "create() results not checked; item create may be cancelled without throwing. Existing DeveloperMeterBatchTest verifies ordinary aggregation/replay/no Stripe and invalid period, not cancelled create or final sum consistency. Not yet demonstrated.",
+      "controls": [
+        "Two real synthetic organization/product groups; cancel second DeveloperMeterBatchItem creating listener, assert command/result does not acknowledge incomplete persisted batch and raw parent/items atomicity.",
+        "Cancel parent create separately; observer desired units rewrite; identify actual exception/refusal rather than assuming every control fails.",
+        "Retain zero/nonzero normal aggregation, half-open endpoint exclusion and immutable replay after late usage. Mock StripeMeterAdapter export must never run."
+      ],
+      "contract": "Local pending metering receipt must truthfully match persisted count/units/items; no charge/export or production billing request, no retrospective recompute policy change.",
+      "paths": [
+        "app/Services/DeveloperPlatform/DeveloperMeterBatchBuilder.php",
+        "app/Console/Commands/DeveloperPlatform/BuildDeveloperMeterBatchCommand.php",
+        "tests/Feature/DeveloperPlatform/DeveloperMeterBatchTest.php"
+      ],
+      "source_hashes": {
+        "app/Services/DeveloperPlatform/DeveloperMeterBatchBuilder.php": "23f46628d86951f6330d5b3df6b76818c1461f41085106a5d293e7cad095fccb",
+        "app/Console/Commands/DeveloperPlatform/BuildDeveloperMeterBatchCommand.php": "3620f61699083b425efc7ec58547254666fd98d2fb59ec760fb2a30524bd1abc",
+        "tests/Feature/DeveloperPlatform/DeveloperMeterBatchTest.php": "b9854b1673c49165064bfd4afc0bb6f63b5223c956eabeed518541d2583064d8"
+      }
+    }
+  ],
+  "deferred": "Earlier uncertainty is_numeric questions not promoted: supported shadow CLI probability admission must be traced before claiming bypass. Existing accepted FPI/atomic generator/Stage source not duplicated."
+}

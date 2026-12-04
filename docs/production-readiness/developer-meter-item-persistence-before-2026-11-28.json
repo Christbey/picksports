@@ -1,0 +1,8 @@
+{
+  "id": "DEVELOPER-METER-ITEM-PERSISTENCE-01",
+  "status": "open_reproduced_private_candidate",
+  "evidence": "Actualoriginal6controls3fail3positive32assert; raw CLI0 with parent9/items[5] or[5,999]; portableCOWafter10/62; packetd70e0c5ca58db85a2b4c488a240a4fd78f67a31e971a92cb076b298c2e313402",
+  "finding": "New meter batch acknowledged success after a cancelled or rewritten item; parent totals differed from stored items. Later observer rewriting an earlier item also reproduced. Source usage unchanged. Portable repair pending native qualification and adoption; no provider export or real billing occurred.",
+  "production_accessed": false,
+  "scope": "Reproduced scoped engineering controls; not production incidence, release acceptance or a new fullsuite pass"
+}

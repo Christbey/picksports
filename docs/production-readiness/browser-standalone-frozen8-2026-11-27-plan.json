@@ -1,0 +1,63 @@
+{
+  "state": "PREPARED_ONLY no execution until root release",
+  "frozen_source": "/private/tmp/picksports-merged-full-2yfek2ni",
+  "capture_sha256": "f836f0d6ab9df11b4bc3915b1376416a7b082911553f812cd3492fad5f278729",
+  "harness_only_substitutions": [
+    {
+      "path": "tests/browser/slate-parity.mjs",
+      "before": "7e28508ed07ef55702300752ddf9f7a774666457a395bda1c12cd42c5933ee37",
+      "after": "93d13c572943f43a7ac1cf19c77249cc070937e2489d35b88e5e31346f01fddd",
+      "reason": "Only Vite cache and failure screenshot paths isolated to ownCOW; source/protocol/assertions unchanged."
+    },
+    {
+      "path": "tests/browser/settings-page-split.mjs",
+      "before": "7620cf2b0dbbfcc27fd37f2ac8ce15a0adecb11c4be7a0f78a8c6dd440fe649a",
+      "after": "b68bef2eaf0ba9c48d92c21d7a08eb7588d57f5d1aa5eca95ac44bb0cf9af2eb",
+      "reason": "Only Vite cache and failure screenshot paths isolated to ownCOW; source/protocol/assertions unchanged."
+    }
+  ],
+  "commands": [
+    [
+      "npm",
+      "run",
+      "frontend:typecheck"
+    ],
+    [
+      "npm",
+      "run",
+      "frontend:build"
+    ],
+    [
+      "node",
+      "tests/browser/slate-parity.mjs"
+    ],
+    [
+      "node",
+      "tests/browser/settings-page-split.mjs"
+    ]
+  ],
+  "browser": {
+    "channel": "chrome",
+    "path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "sha256": "c9a0f292a25c3771f1895ec3397d2cbbee3ce07ce967acd35f34a38978b4aacd",
+    "installed_version": "157.0.8103.51",
+    "download": false
+  },
+  "playwright_existing_locked_version": "1.65.1",
+  "synthetic_environment": {
+    "HOME": "/private/tmp/frontend-full8-browser-xb7_s9ox",
+    "TMPDIR": "/private/tmp/frontend-full8-browser-xb7_s9ox",
+    "CI": "true",
+    "PLAYWRIGHT_BROWSER_CHANNEL": "chrome",
+    "SETTINGS_SPLIT_BASELINE_REF": "OMITTED: current fixture behavior only; zero prior-release screenshot comparisons",
+    "VITE_API_BASE_URL": "OMITTED",
+    "FRONTEND_DEV_BACKEND": "OMITTED: no standalone devserver or backend calls"
+  },
+  "scope": "Existing browser fixture app/components with network interceptions and nonloopbackblock. LocalheadedlessChrome fresh contexts; not productionlogin/provider or SSRruntime. Standaloneworkspace static only. Main633 test/quality/build receipts are separate.",
+  "preconditions": [
+    "source and Node and assets inventory verify before/after; declared harness deltas only",
+    "no installs/advisory/network/model/SSRserver/PHPbackend",
+    "owned process groups/timeouts/boundedlogs/cleanup; no originalfrozen/resolutionwrites",
+    "no Git baseline setting: settings currentfunctional interactions only, not releasevisualparity"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "status": "DATED_PRE_ADOPTION_SCOPED_QUALIFICATION_RECORD",
+  "source_paths": [
+    ".github/workflows/tests.yml",
+    "tests/Feature/AI/AiGenerationRecorderIntegrityTest.php",
+    "tests/Feature/Events/CanonicalGameFinalizationTest.php",
+    "tests/Feature/NFL/MatchupPublicationSafetyTest.php",
+    "tests/Feature/Predictions/ReviewSpendAdmissionIntegrityTest.php",
+    "tests/Integration/MySql/AiTelemetryEngineBoundaryTest.php"
+  ],
+  "source_count": 5140,
+  "complete_current_or_preimage_delta": 5105,
+  "typed_dispositions": 35,
+  "new_unique_source_paths": 1,
+  "source_scope": "NativeCI explicitengine profile/realbuild/.env.testing setup + four portablefixture/testmatches + four new nativeboundary controls; no application/formula/policy/production schema changes.",
+  "light_qualification": "Pint5/syntax5/default10344; unfiltered1781 includes new native4; minus exactSQLite4 = applicable1777; all13disjointexactplans. One actual old/new NFL season_type opaqueID migration retained.",
+  "remaining": "Whole hosted native applicable1777 acceptance and finalproduction/deployment remain separate. The separately bound adoption receipt and current index control actual integration state; this dated qualification record does not assert that state.",
+  "source_manifest_sha256": "0458a5436c37f2186b606e321ee634243516f44a48ce2624c108519d76ebb990",
+  "actual_profiles": {
+    "native4": "4/56 strict0, actualsamePK separateownedaux schema complete/fail/defaultrowsunchanged, JSON22032/3140 andDECIMALHY000/1366 entirepriorrowsunchanged",
+    "grammar": "1/4 strict0, exact2queryassertion retained activegrammar wrapping",
+    "season": "Fullowning10/29 strict0, explicit supported2\u21923 drift preservesallidentity/refusal assertions",
+    "provider": "One injuries/false processrace1/28 strict0, sample.env.testing keygeneration/.env absent/workerisolationguard unchanged. Selected provider case only; full provider cohort remains part of hosted native replay.",
+    "build": "Actual realnpmrunbuild206 mainassets; source5140/vendor15837/Node25772 hashes+modes stable; no npmci/SQL/testbody/SSRclaim",
+    "account2": "Fresh1/4 strict0 withrealmanifest, originalHTTP200assertions; exact6branding publicbytes+oneownedcompiledBladebyteidentity exceptsingleownerfooter replacement"
+  },
+  "runtime_outcomes": {
+    "native4": {
+      "path": "/private/tmp/ops-native-profile-compat-proposal-20261128/runtime128-prep/native4-outer-terminal.json",
+      "sha256": "986f08c87ead9ae83b54a66a7fae95087352649dea72ec499db74090f3645377",
+      "seconds": 49.903292875000005
+    },
+    "grammar": {
+      "path": "/private/tmp/ops-native-profile-compat-proposal-20261128/runtime128-prep/grammar-outer-terminal.json",
+      "sha256": "50cb2895e18674b5a5b5805c1710957cb2e19f9c36612a6e3b9309b2908bc2fa",
+      "seconds": 20.003716459
+    },
+    "season": {
+      "path": "/private/tmp/ops-native-profile-compat-proposal-20261128/runtime128-prep/season-outer-terminal.json",
+      "sha256": "b5489e5ab306aef16e6541d4b22ced0d58b4fab43bcb340287ffd08c19c16d90",
+      "seconds": 20.231228875
+    },
+    "provider": {
+      "path": "/private/tmp/ops-native-profile-compat-proposal-20261128/runtime128-prep/provider-outer-terminal.json",
+      "sha256": "75745f6afd73663ec3e67e4f8c100754c6148d3cfb6e4eddb4bf77acc3c0ef9a",
+      "seconds": 19.983900249999998
+    },
+    "build": {
+      "path": "/private/tmp/ops-native-profile-compat-proposal-20261128/runtime128-prep/build-outer-terminal.json",
+      "sha256": "7fac852237fa7258c9e2e4f25225ae5416d46a849e0a523f68de4d7e882e72f0",
+      "seconds": 19.449613499999998
+    },
+    "account2": {
+      "path": "/private/tmp/ops-native-profile-compat-proposal-20261128/runtime128-prep/account2-outer-terminal.json",
+      "sha256": "11d042e39ed1021f41edfff60b7dd0bad4c027a0389bb420c2a39401f65e781b",
+      "seconds": 22.381611292
+    }
+  },
+  "failed_account1_preserved": {
+    "path": "/private/tmp/ops-native-profile-compat-proposal-20261128/runtime128-prep/account-outer-terminal.json",
+    "sha256": "d16934c16e16339d77fa14c21b4293ff05a56c1982bf2061333591ae2e9bb4dd",
+    "scope": "Actualbody1/4/strict0, wrapperFAILEDexact7runtimeartifactallowlist. Originalfailed wrapper not relabeled; not counted as another uniquecase."
+  },
+  "root_source_and_qualification_review": {
+    "path": "/private/tmp/root-final128-source-and-scoped-qualification-review.json",
+    "sha256": "58e98068d6a8118c605ca87e6c847ca9141aae97da54cc2df8dc6f5464e82e7a"
+  },
+  "metadata": "Actual default10344; nativeunfiltered1781 minus exactSQLite4 equalsapplicable1777;13disjointplans [32,32,46,36,31,31,31,31,250,457,250,549,1]. Oldnative1261777failed/skipped epoch preserved; four new native IDs replace4explicitSQLite-only IDs. One NFL dataset ID old/new actualXML migration. No reverseTestDox inference.",
+  "scope_limits": [
+    "Scopedsuccessfulnative cases17/121 acrossfivefreshservices, separate206assetbuild; no full1777local orhostedacceptance transfer.",
+    "FreshlocalMySQL8.4.6 notproduction8.4.7-7; auxiliaryLIKEtable doesnotcertifyforeignkeys; no productiongrants/schema writes.",
+    "CurrentC/R source128 proposal hasone newnative-only test path; defaultPHPcasecount unchanged. LaterCFB129/worker130 notincluded.",
+    "Physicaldatadirs/.env.testing/credentials/dependencies excludedpublishedQA/rawproofs remainprivate."
+  ],
+  "historical": "Full15 frozen121, PHP126strict10344, originalnative126failure/skips, mixedlocal20timeout andaccount1wrapperfailure preserved as distinctepochs."
+}

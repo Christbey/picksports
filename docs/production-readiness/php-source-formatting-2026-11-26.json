@@ -1,0 +1,105 @@
+{
+  "files": 3411,
+  "batches": [
+    {
+      "first_index": 0,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 200,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 400,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 600,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 800,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 1000,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 1200,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 1400,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 1600,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 1800,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 2000,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 2200,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 2400,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 2600,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 2800,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 3000,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 3200,
+      "files": 200,
+      "exit_code": 0
+    },
+    {
+      "first_index": 3400,
+      "files": 11,
+      "exit_code": 0
+    }
+  ],
+  "seconds": 76.46,
+  "source_unchanged": true,
+  "scope": "Captured repository PHP source only; generated bootstrap caches and isolated probe excluded; no formatting mutation.",
+  "supplemental_binding_recorded_at_utc": "2026-11-26T10:35:00Z",
+  "original_receipt_sha256": "40488e0b9421b6d31bd6add4fea5fe0509ad7dec13f18061a423d2037dbc25b3",
+  "tested_root": "/private/tmp/picksports-current-sqlite-714uy_48",
+  "base_manifest_sha256": "f415672424f975bf9df664ac3f433f90051318b29aedee319c6975ffddf7dcd6",
+  "manifest": "current-sqlite-source-manifest-2026-11-26.json",
+  "selection": "manifest-owned PHP in app/bootstrap/config/database/routes/scripts/tests/public, plus artisan; before later declared test/runtime overlays",
+  "binding_scope": "Supplemental manifest binding from recorded runner; no claim latest source was formatted."
+}

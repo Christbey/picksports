@@ -1,0 +1,36 @@
+{
+  "schema": "historical-play-coverage-contract-qualification-v1",
+  "utc": "2026-11-28T00:07:09.899284+00:00",
+  "reader_sha256": "8d159699d2aede1133d3730780e2fb5a1131daf58a245ec4c346161d51efc2a2",
+  "dependencies": {
+    "app/Services/MachineLearning/HistoricalPlayArchiveExporter.php": "10c71492d28254481c8783b0857e48520ff59ba984d5d217882e3268a4227a0d",
+    "app/Actions/Validation/Checks/FinalizedDataCompletenessCheck.php": "68b21aaadcf7f921efb68dfdeb8cd06988dc5eb075b76561ec1b366066e86931",
+    "app/Models/DatasetExportManifest.php": "c35d252030e43aac64e6df18f8d3fff514879a8fb07b927241c4480d7d133bb7"
+  },
+  "owning_guide_corrections": [
+    {
+      "root": "private",
+      "path": "docs/model-lifecycle.md",
+      "pre_sha256": "ec3dfcb2f95a2ae430396681085c54fd3d33f7003e04dd83127d1d9e254d11a7",
+      "post_sha256": "f7b00c949a1206c139cf44e913d04d72f0c7d3c4112e0b1db37e578674b1287b",
+      "backup": "/private/tmp/ops-mlb-archive-coverage-2DV9RK/owning-guide-preimages/private/model-lifecycle.md"
+    },
+    {
+      "root": "shared",
+      "path": "docs/model-lifecycle.md",
+      "pre_sha256": "ec3dfcb2f95a2ae430396681085c54fd3d33f7003e04dd83127d1d9e254d11a7",
+      "post_sha256": "f7b00c949a1206c139cf44e913d04d72f0c7d3c4112e0b1db37e578674b1287b",
+      "backup": "/private/tmp/ops-mlb-archive-coverage-2DV9RK/owning-guide-preimages/shared/model-lifecycle.md"
+    }
+  ],
+  "contract": "Historical SQL writer-attested per-game counts, aggregate rowcount agreement, current object+sidecar exists/objectsize; no repeated current content or sidecar hashing. Exporter verifies digest atwrite/re-export, never deletes sourceSQL.",
+  "disposition": "No established current bug or runtime repair from stronger current-byte integrity expectations; owner policy explicitly preserves existing coverage contract. Separate readback/integrity/restore gate open.",
+  "proposed_controls": {
+    "path": "/private/tmp/ops-mlb-archive-coverage-2DV9RK/work/tests/Feature/MachineLearning/MlbArchiveCoverageIntegrityBoundaryTest.php",
+    "sha256": "98db62b6e00e144f1b720a96973f587c5811c9ec6a7f1831901aa6b818925fee",
+    "status": "UNEXECUTED proposed stronger contract, not failing regressions or actual Parquet validation",
+    "no_app_runtime_edits": true
+  },
+  "verification_scope": "Source reading and documentation only; no PHP/app/database/native/provider/fit or integrity scan executed.",
+  "semantic_complete": false
+}

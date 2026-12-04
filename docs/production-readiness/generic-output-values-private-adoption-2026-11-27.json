@@ -1,0 +1,34 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T16:37:46.232543+00:00",
+  "manifest": "/private/tmp/generic-output-values-8l0w31la/native-qualified-overlay/manifest.json",
+  "manifest_sha256": "fcc961d09fe6f094e97bc218da2baf98539af9db6db48cd2dd7e16d416f00b77",
+  "peer": "/private/tmp/root-generic-output-values-native-final-source-peer-20261127.json",
+  "peer_sha256": "102cd437ee8df9d3a7883aa9affac7ff9fcafc7d02be46c4e2cc5a9839ef3261",
+  "changes": [
+    {
+      "path": "app/Services/ML/ShadowModelOutputRecorder.php",
+      "source": "/private/tmp/generic-output-values-8l0w31la/native-qualified-overlay/app/Services/ML/ShadowModelOutputRecorder.php",
+      "expected_preimage_sha256": "96420aaa21dc81a7cddb72ea2656edf00c7ca3ff1302dcd2de6efe3495f23d29",
+      "sha256": "b85d230d00017f1751b07d0826f45bc567ddb55bf12b00adb83830fb614a5a62"
+    },
+    {
+      "path": "tests/Feature/CFB/GenericShadowPersistenceBoundaryTest.php",
+      "source": "/private/tmp/generic-output-values-8l0w31la/native-qualified-overlay/tests/Feature/CFB/GenericShadowPersistenceBoundaryTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "dce48916a88412558cb43908095231941deb1b2ffc3672b4df724595ce581c35"
+    },
+    {
+      "path": "tests/Integration/MySql/GenericShadowPersistenceNativeTest.php",
+      "source": "/private/tmp/generic-output-values-8l0w31la/native-qualified-overlay/tests/Integration/MySql/GenericShadowPersistenceNativeTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "9599d705230dab0e2ea6c1b1a9a2e909401df91baf04c7e08fe27be4b2d521a7"
+    }
+  ],
+  "proof": "Separate portable33/284 and supported4/65(oneoverlap), nativebefore3fail1positive53 thenafter4/60at128M; exact3Pint",
+  "full_seventh_excludes_these_changes": true,
+  "shared_application_changed": false,
+  "production_changed": false,
+  "native_fixture_cleanup": "Exact382/269/source/dependencies/assets/syntheticenv stable, serverstopped/socketPIDabsent, no grants/instrumentchanges",
+  "next_gate": "FreshcombinedPHP/UI/build/integration required"
+}

@@ -1,0 +1,305 @@
+{
+  "status": "portable_qualified_pending_independent_peer_no_adoption",
+  "finding_id": "MLB-SCORE-RECONCILE-PERSISTENCE-01",
+  "paths": [
+    {
+      "path": "app/Actions/MLB/ReconcileGameScoreFromTeamStats.php",
+      "source": "/private/tmp/backend-reconcile-score-vd760kx3/final-overlay/source/app/Actions/MLB/ReconcileGameScoreFromTeamStats.php",
+      "preimage_sha256": "d752c4bb31cc5dc2c900b697978d79fc5f7828303a865e212ac80012b7eb9a6b",
+      "postimage_sha256": "28d1f75a4d340f7be630b35a2ebb09ab5d19ef8d8e67440c5ea3946b73cc0c45",
+      "disposition": "modified"
+    },
+    {
+      "path": "app/Console/Commands/MLB/ReconcileFinalScoresCommand.php",
+      "source": "/private/tmp/backend-reconcile-score-vd760kx3/final-overlay/source/app/Console/Commands/MLB/ReconcileFinalScoresCommand.php",
+      "preimage_sha256": "c0ddf1bcf787d6fb1ac93d3d7bb1e03ab86c6d2e6714658a98cd1a56a93ad1dc",
+      "postimage_sha256": "489452b9b2b1fba30c4d727f87c60c8cc270e6eebc29f5f5fce306dd193a87ca",
+      "disposition": "modified"
+    },
+    {
+      "path": "app/Exceptions/MlbScoreReconciliationPersistenceException.php",
+      "source": "/private/tmp/backend-reconcile-score-vd760kx3/final-overlay/source/app/Exceptions/MlbScoreReconciliationPersistenceException.php",
+      "preimage_sha256": null,
+      "postimage_sha256": "5ea54d925184dcfd33a95801a2319a186ebc43f5e2661d67a5050387d1d9323c",
+      "disposition": "new"
+    },
+    {
+      "path": "tests/Feature/MLB/ReconcileFinalScorePersistenceBoundaryTest.php",
+      "source": "/private/tmp/backend-reconcile-score-vd760kx3/final-overlay/source/tests/Feature/MLB/ReconcileFinalScorePersistenceBoundaryTest.php",
+      "preimage_sha256": null,
+      "postimage_sha256": "a31febe817b1e13e2941ecc88d25d85976303904fa9dc5d49a3d5fa4648e6458",
+      "disposition": "new"
+    }
+  ],
+  "evidence": {
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five-receipt.json": "5e3ea4f57c006aa5c3c348dded42ebd8f1fbbc387e827b54c160a9dc8ca92171",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five.log": "e25d17274fbe703e45bc22c14db65afe3194d4f38016594b08f26268eb9fcab4",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five.xml": "37b547ca9cb031620d593955093472bf63fc737442250140577a5cb33d8a8ad2",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five.original-setup.php": "ff91416b18b7846be2e6a51912db35f99b1080206034adf34e94924370d5e0e0",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five-v2-receipt.json": "7c803ddb8363706ffc34f9f8aa0871dea005d8ad7a25a98c25ac48420d840589",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five-v2.log": "eed0596d26b2d6874f44720e4b011afdcf0b754d582081389a2b2210ef814148",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-five-v2.xml": "cb44d786c72b8ddc5088ba70adb3ad5c88bd55c63683f21a15e67a4213f00274",
+    "/private/tmp/backend-reconcile-score-vd760kx3/before-v2-raw-states.jsonl": "0e74573b4355a52e862067bb799304bd333f1bb65ccd725b761268f82976b184",
+    "/private/tmp/backend-reconcile-score-vd760kx3/expanded-before14-evidence-report.json": "b6e48320eaab1c696e2e58579d5ddd845a48a159e8c7e3ceb877808abd18835d",
+    "/private/tmp/backend-reconcile-score-vd760kx3/expanded-before14-receipt.json": "c479fb01c777e928e11d87ebf6f406b4c64972937ef09db9687bfdfa53d27f25",
+    "/private/tmp/backend-reconcile-score-vd760kx3/expanded-before14.log": "9f1351bc5ad6582b6a3c1c0bb2b0c084faf04dd1f4e9affd2691f89f26e1fbe6",
+    "/private/tmp/backend-reconcile-score-vd760kx3/expanded-before14.xml": "799e6b0e01d7c5736bef9f23a203325ea2d7da73345d289c35215aea7e26288f",
+    "/private/tmp/backend-reconcile-score-vd760kx3/expanded-before14-raw-states.jsonl": "8ab1835ac3d973e5547f22c2000a6ea2b638ee32f0b0c90b118c7f603c5344e6",
+    "/private/tmp/backend-reconcile-score-vd760kx3/expanded-before14-autoload.log": "4c648e97462b4661ef9c6aba4a2aa2ed0941e2cadeafba5fd03ad52c51a0bfc2",
+    "/private/tmp/backend-reconcile-score-vd760kx3/run-expanded-before14.prepared.py": "ed4bfdf91b3db2db5bf128b1b23d6f990fcd8b55eadec78410d25f870e515b71",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-focused14-receipt.json": "445038e6fd3170d3466e729bc459678ca22d4b170ffc2fa59d134a0dd707e054",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-focused14.log": "7722a34e735dc8fb627b16b0e550f22857468e480ae44c74cf526f9b1f0fbd0d",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-focused14.xml": "27b77e60eb0705617b769ac7ad40d14d98c1cf68ef2ebe54da98f06d85905241",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-compat-receipt.json": "e82cf92868631c35a09c2a1bd244e84e1fca14b9ba5d3ebacde67535519ba626",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-compat.log": "6dde5567f274fcc108f198092258250e43544f4bf1b34fc715d898702e989a8e",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-compat.xml": "a2cee6b7a2ec4c7dfc2f8c0c7bccbdb7f4747cd8e90b4c3d9489f5bc76c3c632",
+    "/private/tmp/backend-reconcile-score-vd760kx3/pint-unformatted-failure.json": "525c6cfbedad619f15485cbd33c902bfe26f70e916665b705963b299b2631dfb",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-final-compat-receipt.json": "77e31477f6bc6e50a9c4bb3e570c68d5aa13fe76b988d3215a498c293dd195ac",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-final-compat.log": "b5b73d4de4cb79c56b7bdc477a23b47bd807329e8999c4bf79909ceb909ac61f",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-final-compat.xml": "b6a01f839191062fc25ffe784ac380572a040aaf3e0e08ab5920bd94710651b8",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-final-compat-autoload.log": "1d05ca0ad25caf6ef10a6edd6b0c74efd824bc62389cc347bcc2017b4e6a3ee1",
+    "/private/tmp/backend-reconcile-score-vd760kx3/run-repair-final-compat.prepared.py": "44ce94977d4c587df6a94a2c1a2a699230a402df7d593269996ddccc8adfc27f",
+    "/private/tmp/backend-reconcile-score-vd760kx3/final-pint.log": "523e7370ab1fa4f64e0ede3a9dc8c0ed4be2d3da49c6f869b3e52b05e463a4ee",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-draft-manifest.json": "147d0ee6d53c76f885ac020041753985f04ccf25dd504e4d2bbe5a1dba5af9d9",
+    "/private/tmp/backend-reconcile-score-vd760kx3/repair-runtime-draft.diff": "7323dd469b3b3999fc96fbfc43d43f8c2ed66b56cb99f1c99adcba349c097d7d"
+  },
+  "current_candidate_preimages_verified": true,
+  "baseline_original_source_map_unchanged_except_declared3runtime": true,
+  "original14_canonical_cases": [
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it refuses to acknowledge a cancelled final-score save through the reconciliation command"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it refuses to acknowledge a rewritten planned score through the reconciliation command"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it refuses to acknowledge a saved-hook persisted score rewrite through the reconciliation command"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it persists genuine zero scores and preserves all rows on a public missing-only replay"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it preserves conflict and dry-run policies while supporting an explicit forced score reconciliation"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it pins the original game when a saved callback retargets model memory to a different correct row"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it refuses a changed game owner header after the score save"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it rechecks team stat run sources on the owning write PDO after saving the game"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it refuses a dirty caller status instead of promoting a scheduled game through score reconciliation"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it uses the current persisted game header rather than a stale clean final model"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it refuses a same-shaped temporary store transplanted onto a persisted game model"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it preserves genuine zero and idempotence when the same public game object is reused"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it does not swallow a refused score save as invalid input while replacing genuine team stats"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it preserves supported team-stat replacement and genuine score persistence through the real producer"
+    ]
+  ],
+  "final44_canonical_cases": [
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it refuses to acknowledge a cancelled final-score save through the reconciliation command"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it refuses to acknowledge a rewritten planned score through the reconciliation command"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it refuses to acknowledge a saved-hook persisted score rewrite through the reconciliation command"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it persists genuine zero scores and preserves all rows on a public missing-only replay"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it preserves conflict and dry-run policies while supporting an explicit forced score reconciliation"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it pins the original game when a saved callback retargets model memory to a different correct row"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it refuses a changed game owner header after the score save"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it rechecks team stat run sources on the owning write PDO after saving the game"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it refuses a dirty caller status instead of promoting a scheduled game through score reconciliation"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it uses the current persisted game header rather than a stale clean final model"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it refuses a same-shaped temporary store transplanted onto a persisted game model"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it preserves genuine zero and idempotence when the same public game object is reused"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it does not swallow a refused score save as invalid input while replacing genuine team stats"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileFinalScorePersistenceBoundaryTest",
+      "it preserves supported team-stat replacement and genuine score persistence through the real producer"
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it fills missing final scores from home and away team stat runs"
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it does not reconcile scheduled or live games with data set \"('STATUS_SCHEDULED')\""
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it does not reconcile scheduled or live games with data set \"('STATUS_IN_PROGRESS')\""
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it does not reconcile scheduled or live games with data set \"('STATUS_DELAYED')\""
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it does not reconcile scheduled or live games with data set \"('STATUS_POSTPONED')\""
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it does not reconcile scheduled or live games with data set \"('STATUS_SUSPENDED')\""
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it is idempotent when scores already match team stat runs"
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it does not overwrite score conflicts by default"
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it fills a partial missing score when the present side matches team stats"
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it skips final games when team stat runs are incomplete"
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it supports dry-run command mode without writing scores"
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it applies score reconciliation from the command"
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it runs missing-only reconciliation idempotently without scanning complete finals again"
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it schedules final-score reconciliation before the nightly team metric refresh"
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it validation fails when final mlb scores are reconstructable but missing"
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it validation reports but does not fail when missing scores are not reconstructable yet"
+    ],
+    [
+      "Tests.Feature.MLB.MlbFinalScoreReconciliationTest",
+      "it uses verified MLB archive coverage for the specific game and fails closed when the object is absent"
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileTeamScoreIdentityTest",
+      "it refuses an unrelated team stat row even when its home-away label matches with data set \"(true)\""
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileTeamScoreIdentityTest",
+      "it refuses an unrelated team stat row even when its home-away label matches with data set \"(false)\""
+    ],
+    [
+      "Tests.Feature.MLB.ReconcileTeamScoreIdentityTest",
+      "it preserves genuine zero runs from the exact home and away identities"
+    ],
+    [
+      "Tests.Feature.ESPN.MLB.SyncGameDetailsTest",
+      "it updates inning half and count state from mlb game details"
+    ],
+    [
+      "Tests.Feature.ESPN.MLB.SyncGameDetailsTest",
+      "it reconciles missing final scores after normal team stat ingestion"
+    ],
+    [
+      "Tests.Feature.ESPN.MLB.SyncGameDetailsTest",
+      "it does not overwrite score conflicts during normal final game sync"
+    ],
+    [
+      "Tests.Feature.ESPN.MLB.SyncGameDetailsTest",
+      "it normalizes mlb team innings pitched from baseball decimal notation"
+    ],
+    [
+      "Tests.Feature.ESPN.MLB.SyncGameDetailsTest",
+      "it stores official mlb team obp inputs from boxscore team stats"
+    ],
+    [
+      "Tests.Feature.ESPN.MLB.SyncGameDetailsTest",
+      "it dispatches final mlb games missing player stats even when linescores exist"
+    ],
+    [
+      "Tests.Feature.ESPN.MLB.SyncGameDetailsTest",
+      "it dispatches final mlb games missing inning line scores even when other details exist"
+    ],
+    [
+      "Tests.Feature.ESPN.MLB.SyncGameDetailsTest",
+      "it can dispatch mlb game detail jobs to a requested queue"
+    ],
+    [
+      "Tests.Feature.ESPN.MLB.SyncGameDetailsTest",
+      "it can run an mlb game detail job synchronously without dispatching to the queue"
+    ],
+    [
+      "Tests.Feature.ESPN.MLB.SyncGameDetailsTest",
+      "it can refresh final mlb games that already have player stats"
+    ]
+  ],
+  "no_runtime_candidate_writes": true
+}

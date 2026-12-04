@@ -1,0 +1,70 @@
+path,sha256,status,depth,scope
+resources/js/pages/NBA/Team.vue,a5d36ae212a46f4abc77f61430024f569ba72677710f2e1b949321b3596aac87,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/NBA/TeamMetrics.vue,c2908d772e1cd5d660c0208979b108f7d94503ce9b6483e747f381943505a4fc,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/NBA/Injuries.vue,7896f806317fe97e51d2c0b15577b7d7e34bebda2126611c5a5aa93e3260ddbb,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/NBA/PlayerStats.vue,daa764fe60e3ce523323063be2ac6f5e4dc982735b37e9c09a4e2356a35d20b9,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/NFL/Team.vue,84be25b70f882c9f2433005c10f333092d336bf06d9f4633ca641143838fa828,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/NFL/TeamMetrics.vue,667e910f573dede27fc189397f75241e58c9d6d8f61233b9f75e48c874ce35cb,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/NFL/Injuries.vue,33f1c7df3a570468f0ec65740b436f411829d2c9c4de9118ca3daaca7a6c4d34,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/NFL/PlayerStats.vue,ad23ae123c1f33155449578676b07d626a96a56b31d8f21fc9412f02a38e64f1,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/MLB/Team.vue,c633dc0dee40e36aafa7b9ea0b8788a09c51b48eff9733c3b5e85a07c4697b7b,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/MLB/TeamMetrics.vue,175f4340d0df2af5ed37a5e34ba802b19c0ad7d4cc8ad70f71236d4fde2130d6,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/MLB/Injuries.vue,a1475db0f4b381866978b031e647b161dc33f4f66b9198a7b83f52588f3ff131,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/MLB/PlayerStats.vue,4f5a2ae8af31966a9eee28dd6fc284bc1717b84a69e3d5eed1ce0d4dfcdc5a8f,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/CBB/Team.vue,42a910edec90ad3bbb27988c0891d7869ffb38230491ef71e16e0dc2231ceec2,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/CBB/TeamMetrics.vue,eaa58e7a0c92964c8f8b855e4721b39e4323db143966e437b1dc37e1bd6e9be7,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/CBB/Injuries.vue,3513e4da7f55368e146b0a7493e175d5a5c7aef192c6b13a011b10e096dc2554,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/CBB/PlayerStats.vue,eee1394f4dbe241a7e657ea39fbc6326a40c34a08557d9f9b0b0b0a8296eafd0,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/WCBB/Team.vue,135ec1c144cf808c342ca4247def9d4063776c2dc4d30266e83ca89c5e9c3b7e,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/WCBB/TeamMetrics.vue,433d6a3f22fd54d82f88f9582f1eba5f335e63f1f03161cdb71b9800b74d0d4e,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/WCBB/Injuries.vue,e2a91112894c441ae50502b3e462018d9342477de366364c6a4e274c2976bedc,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/WNBA/Team.vue,bf065cbb5aa508804e570471174d454e8477e1ba1279352781b7076354062519,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/WNBA/TeamMetrics.vue,344e9d4597a3b810f097e6598ed045ee0f67963e03e19c990d198ce1abab9599,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/WNBA/Injuries.vue,96ad32c4ab82f560f3a4bfee365ed51440b7e0ecfcb6115c74f9ba92d1d788c0,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/CFB/Injuries.vue,b52f890e36a5c888393afc13bca89ca3fb8c0610c5fb822d26bec724e456effc,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/pages/CFB/PlayerStats.vue,ac24370a3ec87dc023f17e3a858170aad963f96773c30e1d0fc595379df5e558,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/composables/useSportTeamData.ts,477b9123e0b9e9102bba12ba5e787e3ac4d6180b0fd005270d9facb42a13e573,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/composables/useSportTeamRequests.ts,062bc27d39397cdbdedbbd8b1ad77f7272df1ba1fcb9c4f1e85c6f7e5fc29324,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/composables/useApiV2StatsAdapter.ts,97b43126bec49a518a5398d37dfb8998709e083432cd1e1abb2dc89f0fb48797,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/composables/useTeamTrends.ts,2e0b23987cb95df57d37340252651b242ed8c8c3b2d9226e376d1852e9e22d7d,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/config/team-page-configs.ts,6a8f1fca30f8a13b2be55357a2287b178c809246d291addbadcb3384dba5e5c2,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/config/sport-injuries-configs.ts,58307eaabe8aacfea30fa143840c5535d283bcb69d18f48a2af9df601a825567,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/components/SportTeam.vue,f4ddbfaa6633f31d80636f537b43660bd767ff151d05d6948ad7bfe0e387e95d,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/components/sport-team/TeamHeader.vue,8438afdca1a32bb723280b4d7e0b371cf1a49bc75f7475e50f28ac4cccc04a09,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/components/sport-team/TeamPowerRecentCards.vue,df92bf3aea90fae5e01199fa514418ad8c6b52689c7d3d6106a9034f28799aad,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/components/sport-team/TeamGamesCard.vue,cec160970d38ab3563b5e92c58f8cdb37f60689deb2a538de175430c2e50a19e,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/components/sport-team/TeamMetricsCard.vue,18855486e9dd297a038b4536394eba5f0b3d9d5d63de10d282a225ad0b0ccd26,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/components/sport-team/TeamSeasonStatsCard.vue,c223607f56a379ac862669236ee7adf25e957b1f31b0e9fc55b27d6519670f87,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/components/SportInjuries.vue,7fd6051910f0d41706a487d0a332dedcafa9b1c95850b273e7a6418edc24f0e0,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/types/sport-team.ts,abc0552d54a84174effdd9441ee2e551b13726dd51e9db8b6799fb22d338f42a,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+app/Services/Api/V2/SportTeamQuery.php,e01c5938eb43365d4df8caac8675c59975b8bfe12ce7f8ae11820ed9d9f5df94,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+app/Services/Api/V2/SportTeamMetricQuery.php,0bc256fedd6a02338d5cc3f12de50e360e138cd17167a6d9c7f395a91704713c,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+app/Services/Api/V2/SportTeamSeasonAverageQuery.php,8ede0eac753b96356f2d79094e1d08f80d931ff1e1c6c60647daa52fc164948e,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+app/Services/Api/V2/SportInjuryQuery.php,7fde0b4fb82de23d5d3d4d60447a5a4216b5ae73f991124447c8128611f59060,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+app/Http/Controllers/Api/V2/SportTeamController.php,227762efaf9b0812173f5e40666316456edfff768273f181c65555c5359bb6c7,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+app/Http/Controllers/Api/V2/SportTeamMetricController.php,2990335a34ff64c02105a9ce454d6a237d47cf4c0e68b885333035f2d4293fd1,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+app/Http/Controllers/Api/V2/SportTeamStatAverageController.php,f8ebcf05268dd7adaa0bd9e31394679d18d509ecaccb6d1ba69ee02c75402e3a,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+app/Http/Controllers/Api/V2/SportInjuryController.php,cd6a53bdcb87cb4e2277962bf00387a9cba812086d0d41bf01e0c4dc97db434d,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+app/Http/Requests/Api/V2/SportTeamIndexRequest.php,159c2614d8c98c779a283c47f855ac36773a201f0a5e088fd0773ffc1199832a,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+app/Http/Requests/Api/V2/SportTeamMetricIndexRequest.php,f1f507a26118c0ab5a98e3b98741ecf80ed4fc7b4c11ef13bb3a044753587241,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+app/Http/Requests/Api/V2/SportInjuryIndexRequest.php,8d654e0ffb57fefa27bce568fce537b6df25925cd6babd3d9c67d32867118f8b,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+app/Http/Resources/Api/V2/SportTeamMetricResource.php,8bc2851181a4b87cd96964564e6f60128be6e8b5877f37a8903b909e7ffca5ca,reviewed,full_file,Primary 50; wrappers certify delegation/route contents only.
+resources/js/lib/teamPageDates.ts,31d89f79fa709972c0216100c41fd7cea5bccb3632e3ac8d1d2172311f04edd4,reviewed,full_file,Additional helper/test full source; source review is not independent execution of every branch.
+resources/js/lib/gameStatus.ts,181e54515d52f190aa6282ad65a102d8976327e418e217db6b830c358a671a58,reviewed,full_file,Additional helper/test full source; source review is not independent execution of every branch.
+resources/js/lib/gameOutcome.ts,a3211bd3e07f023414244ee03e34896018c407eba168635e3921bfa94471814f,reviewed,full_file,Additional helper/test full source; source review is not independent execution of every branch.
+resources/js/components/sport-team-metrics-helpers.ts,a8992bb615ea530b5084e22a0384959b9a2d51e57ac5700d75e86c23a7d3115f,reviewed,full_file,Additional helper/test full source; source review is not independent execution of every branch.
+app/Services/TeamStats/BasketballTeamSeasonAveragesService.php,fb39d49378e14b9c3f65a93c4e7ad1b1cfd769377edad63837f57d549a11c168,reviewed,full_file,Additional helper/test full source; source review is not independent execution of every branch.
+app/Services/TeamStats/CompletedTeamStatScope.php,50640cb86c863f12ac79cd3914fadee26e067ac31a1f3d18d15527ddcba1fde5,reviewed,full_file,Additional helper/test full source; source review is not independent execution of every branch.
+app/Services/Api/V2/Concerns/BuildsSportQueries.php,e2ad7f349cd51a047f3b94b2aac3505482ecdad0854e91de378e87d2f8fa6ff3,reviewed,full_file,Additional helper/test full source; source review is not independent execution of every branch.
+app/Http/Requests/Api/V2/SportTeamSeasonAverageRequest.php,041ba8491d10c39befdc3d75cfdbd8465a0eb04ade57c712945622c880fe2706,reviewed,full_file,Additional helper/test full source; source review is not independent execution of every branch.
+app/Support/StatsMath.php,f934c8059b9241d885f1ebf0618915de75967c9c002f08d0ee1e983e5090d75e,reviewed,full_file,Additional helper/test full source; source review is not independent execution of every branch.
+tests/frontend/teamPageRequests.test.mjs,1a9a444042a59d3d42e40b7ea195a9fe9ee9dae13367c98a036d5ffa3fcbe78e,reviewed,full_file,Additional helper/test full source; source review is not independent execution of every branch.
+tests/frontend/frontendRefactor.test.mjs,612fa6612148454342f2e0e38cee0e3a5036b5f85f2e177438792f75363b3d5b,reviewed,full_file,Additional helper/test full source; source review is not independent execution of every branch.
+tests/frontend/teamInjuryEvidence.test.mjs,1c53a18340d3c343acde5ea30ea3688e840486eb2f2b999a26ae9f24345e600a,reviewed,full_file,Additional helper/test full source; source review is not independent execution of every branch.
+tests/Feature/Api/V2/TeamSeasonAverageIntegrityTest.php,fb072295e1463caedf39c0fb8c1b9670af5da018e5fa04c0a731b510b8d24a17,reviewed,full_file,Additional helper/test full source; source review is not independent execution of every branch.
+tests/Feature/Api/V2/TeamReadOpenApiContractTest.php,27dd1dfa86128cfe0ee931a8af9a4cad01f243f491373d2f97ba0bdb3aa3bc73,reviewed,full_file,Additional helper/test full source; source review is not independent execution of every branch.
+tests/Integration/MySql/TeamSeasonPhaseIntegrityTest.php,f339dd91050e1adb2ca57a8ecdf4a093293fd483bd77495611c23112c3d1159c,reviewed,full_file,Additional helper/test full source; source review is not independent execution of every branch.
+resources/js/types/models.ts,b846f81c2d0c4b67d501a9085827ba7a256e2eae5e0aa2cc8c8259c09c64db0f,reviewed,targeted_boundary,Optional nullable Game.starts_at declaration only; not whole family.
+app/Services/Api/V2/SportGameQuery.php,0478111e10171fefbc173eafed2e57b4922b49210606604e92d4d865bf9f3464,reviewed,targeted_boundary,Phase candidates and date/status route consumers; preserved MLB branches.
+app/Console/Commands/Api/V2OpenApiGenerateCommand.php,e3b0c2bb256dad2b0d77e7b66114d6548005b85856efd8d7c4336228f4153e75,reviewed,targeted_boundary,Team/injury query catalog and core schema/response contracts only.
+resources/js/composables/useApiV2Client.ts,47de01ccaaf40559826353800d23b39686e4e331f6108df3fb6b0b1c51b2f386,reviewed,targeted_boundary,Team-average query forwarding contract only.

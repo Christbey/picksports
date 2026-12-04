@@ -1,0 +1,29 @@
+{
+  "status": "fixed_private_pending_full_release",
+  "scope": "CFB calibration replacement storage atomicity and cancelled-create acknowledgement.",
+  "manifest": "/private/tmp/ops-cfb-calibration-atomic-after-format-20261128/manifest.json",
+  "manifest_sha256": "8cd45ba5bc8ef4172c864930ce82be16905f9679834dfb20b0ee29f9bb73c4a3",
+  "source_peer": "/private/tmp/ops-cfb-calibration-atomic-after-format-20261128/root-source-adoption-peer.json",
+  "source_peer_sha256": "082291e9456d5f3604e829af7801e25513ceafdd592b4ed2c17ce25c36836941",
+  "before": "Clean4:2 genuine failures2 positives31 assertions; original teardown-error epoch preserved.",
+  "after": "Same4 plus unchanged public-handle compatibility:5/44; successful current-byte Pint receipt separately required.",
+  "limits": "SQLite only; tiny synthetic PHP learning compatibility; no native/concurrent activation uniqueness/production/approval/full-candidate certificate. Learning math/defaults unchanged.",
+  "files": [
+    {
+      "path": "app/Console/Commands/CFB/UpdateAdaptiveCalibrationCommand.php",
+      "source": "/private/tmp/ops-cfb-calibration-formatted108-wixd4kzo/work/app/Console/Commands/CFB/UpdateAdaptiveCalibrationCommand.php",
+      "preimage_sha256": "5164ca7256c14436379a9668388fc3b6a9f397ac934e6ee4afff8be4562222d3",
+      "postimage_sha256": "0f823568088abc5cab56dfc04ca78d36f1c6f08d490d0ac3812c958fbc8a7eac"
+    },
+    {
+      "path": "tests/Integration/SQLite/CFB/AdaptiveCalibrationStorageAtomicityTest.php",
+      "source": "/private/tmp/ops-cfb-calibration-formatted108-wixd4kzo/work/tests/Integration/SQLite/CFB/AdaptiveCalibrationStorageAtomicityTest.php",
+      "preimage_sha256": null,
+      "postimage_sha256": "b349f4bb4a49954285e7377887a0fce066d58dda2d6cdfbb5e36b38172be8331"
+    }
+  ],
+  "prior_index_count": 109,
+  "new_index_count": 110,
+  "prior_index_sha256": "db348c3ed12f63bc904cb9145fc06b1a6a3a2ced876470649e07fed4b9a741f2",
+  "guide_sha256": "2e0bd2897bc0f365f35b6d79977337dc41db9db95e1590c00777e079790235c6"
+}

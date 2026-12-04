@@ -2,6 +2,8 @@
 
 PickSports is a Laravel 12 application for sports data, predictions, betting analysis, and subscriptions. The main web application uses Inertia 2, Vue 3, TypeScript, Tailwind CSS 4, and Vite. A separate Vue frontend workspace lives in `frontend/`.
 
+**Production-readiness review is active; acceptance remains open.** See the [continuing remediation report](docs/production-readiness/continuing-remediation-2026-11-29.md) for current verification results, remaining code gaps and operational release requirements. No staging has been created or production deployment performed.
+
 ## Start here
 
 | Task | Guide |

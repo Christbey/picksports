@@ -1,0 +1,3 @@
+path,sha256,status,review_scope,owner
+app/Models/CalculationRunAttempt.php,5a22e622b69080f02d09274321608af24b26bba2b5f2daaf4c1fd698beca5f2a,reviewed,"complete-file semantic review; persisted current-state model guards, quiet/numeric bypass and stale terminal regression review; SQLite52/218; not raw SQL immutability",backend_database
+tests/Feature/Predictions/CalculationRunAttemptIntegrityTest.php,8bb6bd7623a4f4e570812a2d16442238fba1e9d18e12fbabbc8a53f2a4b5585c,reviewed,"complete-file semantic review; persisted current-state model guards, quiet/numeric bypass and stale terminal regression review; SQLite52/218; not raw SQL immutability",backend_database

@@ -1,0 +1,5 @@
+{
+  "status": "command.success",
+  "output": "{\n    \"status\": \"insufficient_evidence\",\n    \"reason\": \"minimum_samples_500_200_200\",\n    \"counts\": {\n        \"train\": 0,\n        \"validation\": 0,\n        \"test\": 0\n    },\n    \"release_version\": \"1.6.3\",\n    \"release_configuration_hash\": null,\n    \"excluded\": {\n        \"unverified_or_unqualified_frozen_prediction\": 774,\n        \"current_release_output_incompatible\": 802,\n        \"no_verified_contemporaneous_prediction\": 5033\n    },\n    \"trained_at\": \"2026-09-19T19:00:47-05:00\"\n}\n",
+  "exitCode": 0
+}

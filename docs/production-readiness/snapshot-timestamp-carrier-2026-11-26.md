@@ -1,0 +1,11 @@
+# Feature snapshot legacy timestamp carrier
+
+An actual NBA recorder/save/fresh regression reproduced a correct 18:00 UTC kickoff returning as 23:00 UTC: one semantic failure/one assertion. Operations independently reproduced the same five-hour shift through the MLB recorder. These are producer/persistence observations, unlike earlier fixtures that bypassed canonical event wall-clock conventions.
+
+The shared `LegacyTimestampCarrier` converts actual instants into the application-wall representation expected by existing Eloquent TIMESTAMP casts. It checks signed MySQL TIMESTAMP bounds for both the instant and stored literal and refuses a daylight-saving fold that cannot survive the actual parser roundtrip. The recorder uses it for generated, feature-available and kickoff timestamps after UTC provenance calculation, before model-run/snapshot writes. Unrepresentable required capture/availability refuses; nullable kickoff becomes unavailable and unsafe. No historical row or global casting convention is changed.
+
+These existing columns have **second precision**. The helper preserves the UTC second, not a UTC6 attestation; fractional data alone cannot establish exact capture evidence. MLB's future owned marker retains its distinct exact UTC6 evidence. Unsupported legacy fold/range values do not become guessed instants.
+
+Final private SQLite proof: **9 tests/15 assertions**, comprising the actual recorder roundtrip and eight adapter/cast/range/fold controls, at 128 MiB. The copy binds original source plus declared overlays, actual cloned vendor dependencies and synthetic environment. Its source/dependency/environment hashes remained unchanged. Before/adapter receipts inherit the earlier clock-purpose text; actual test arguments and overlays identify this slice, and this report corrects the label without rewriting receipts.
+
+The after proof used recorder hash `95beedd19ecb893eb2d23c38227a1a8fef5420bc365ac8cc3637acb7e5376ed5`, before the later MLB capture-marker integration. It is not full current application/native acceptance. Connection ownership, atomic prediction/snapshot persistence, additional historical admission contracts and new MLB marker gates remain separately tracked work. No providers, production writes or training were used.

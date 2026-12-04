@@ -1,0 +1,7 @@
+path,sha256,status,scope
+app/Models/Concerns/RejectsPersistedModelMutation.php,0ad94a03509bd57b84c711253903b084723239f91b3a95731caf4d390be2a540,reviewed,full-file source-only peer review; no independent test execution
+app/Models/CFB/LivePredictionSnapshot.php,f362940320196fe1306233c6115353cf586755f74e91df2bbedd5c598674e5ec,reviewed,full-file source-only peer review; no independent test execution
+app/Models/CFB/ResultRatingRun.php,7526cda2c801b83835e3c48ea30857d1fb3a5afe04f33785bdcb905869bda3cf,reviewed,full-file source-only peer review; no independent test execution
+app/Models/DatasetExportManifest.php,c35d252030e43aac64e6df18f8d3fff514879a8fb07b927241c4480d7d133bb7,reviewed,full-file source-only peer review; no independent test execution
+tests/Feature/Predictions/ImmutableCarrierModelMethodsTest.php,08b4f9e8129dca1f9ed0c7a56ee83bc20dfad894ff656503ad7a7dc636ce9b2e,reviewed,full-file source-only peer review; no independent test execution
+app/Models/LivePredictionSnapshot.php,818ca1f9c5c651d81280faa9098c418240c11d4716c582cea3195cb529dda4a2,reviewed,full-file source-only peer rereview; generic canonical snapshot guard now included

@@ -1,0 +1,448 @@
+{
+  "status": "TEST_FIXTURE_PORTABLE_PASS_NO_RUNTIME_CHANGE_PENDING_NATIVE_MATRIX_AND_PEER",
+  "frozen_full11_preserved": "/private/tmp/picksports-merged-full-wp2k15bl",
+  "before": {
+    "exit": 1,
+    "cases": 34,
+    "assertions": 101,
+    "failures": 11,
+    "errors": 0,
+    "skips": 0,
+    "commands": [
+      {
+        "label": "baseline-eight-discovery",
+        "args": [
+          "vendor/bin/pest",
+          "--configuration=phpunit.xml",
+          "tests/Feature/NFL/FuturesCalculationIntegrityTest.php",
+          "tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+          "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+          "tests/Feature/NFL/PlayoffForecastApiTest.php",
+          "tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+          "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+          "tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+          "tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+          "--list-tests-xml",
+          "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/baseline-eight.xml"
+        ],
+        "exit": 0,
+        "seconds": 0.15939608299999997,
+        "log_sha256": "51da46a0a7b1688d52c7dad2d18d5e1d151a2bf9c8306784582f1b159c08085d"
+      },
+      {
+        "label": "before-seven-discovery",
+        "args": [
+          "vendor/bin/pest",
+          "--configuration=phpunit.xml",
+          "tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+          "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+          "tests/Feature/NFL/PlayoffForecastApiTest.php",
+          "tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+          "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+          "tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+          "tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+          "--list-tests-xml",
+          "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/before-seven.xml"
+        ],
+        "exit": 0,
+        "seconds": 0.08199458400000004,
+        "log_sha256": "aec4dcfa42bb2c18ad5089ead3423d480571a90d3db127ff8529577e73183563"
+      },
+      {
+        "label": "before-seven",
+        "args": [
+          "vendor/bin/pest",
+          "--configuration=phpunit.xml",
+          "--bootstrap=scripts/php-ci-bootstrap.php",
+          "tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+          "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+          "tests/Feature/NFL/PlayoffForecastApiTest.php",
+          "tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+          "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+          "tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+          "tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+          "--colors=never",
+          "--log-junit",
+          "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/before-seven-junit.xml"
+        ],
+        "exit": 1,
+        "seconds": 2.9052119999999997,
+        "log_sha256": "8d1fd27168e843c3648ba2bb4ac9c8c5c03b547215678a7c3609afc6dd2e58ca"
+      }
+    ],
+    "source_unchanged": true
+  },
+  "v4": {
+    "before": {
+      "cases": 34,
+      "assertions": 101,
+      "failures": 11,
+      "errors": 0,
+      "skips": 0
+    },
+    "before_exit": 1,
+    "after": {
+      "cases": 53,
+      "assertions": 666,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "after_exit": 0,
+    "strict_exit": 0,
+    "pint_exit": 1,
+    "old8_canonical_count": 45,
+    "after9_canonical_count": 53,
+    "old_ids_removed": [],
+    "new8_matrix_ids": [
+      "P\\Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest::__pest_evaluable_it_refuses_the_later_repeated_Chicago_hour_when_the_existing_wall_carrier_cannot_round_trip_its_instant",
+      "P\\Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest::__pest_evaluable_it_round_trips_actual_configured_UTC_and_Chicago_snapshot_clocks_without_changing_instants#('America/Chicago', '2026-03-08T07:59:59Z', '2026-03-08 01:59:59')",
+      "P\\Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest::__pest_evaluable_it_round_trips_actual_configured_UTC_and_Chicago_snapshot_clocks_without_changing_instants#('America/Chicago', '2026-03-08T08:00:00Z', '2026-03-08 03:00:00')",
+      "P\\Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest::__pest_evaluable_it_round_trips_actual_configured_UTC_and_Chicago_snapshot_clocks_without_changing_instants#('America/Chicago', '2026-07-01T12:00:00Z', '2026-07-01 07:00:00')",
+      "P\\Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest::__pest_evaluable_it_round_trips_actual_configured_UTC_and_Chicago_snapshot_clocks_without_changing_instants#('America/Chicago', '2026-11-01T06:30:00Z', '2026-11-01 01:30:00')",
+      "P\\Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest::__pest_evaluable_it_round_trips_actual_configured_UTC_and_Chicago_snapshot_clocks_without_changing_instants#('America/Chicago', '2026-11-28T06:00:00Z', '2026-11-28 00:00:00')",
+      "P\\Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest::__pest_evaluable_it_round_trips_actual_configured_UTC_and_Chicago_snapshot_clocks_without_changing_instants#('America/Chicago', '2026-11-28T12:00:00Z', '2026-11-28 06:00:00')",
+      "P\\Tests\\Feature\\NFL\\MetricSnapshotTimezoneMatrixTest::__pest_evaluable_it_round_trips_actual_configured_UTC_and_Chicago_snapshot_clocks_without_changing_instants#('UTC', '2026-11-28T12:00:00Z', '2026-11-28 12:00:00')"
+    ],
+    "runtime_unchanged": true,
+    "only_declared_test_support_changes": true,
+    "commands": [
+      {
+        "label": "baseline-eight-discovery",
+        "args": [
+          "vendor/bin/pest",
+          "--configuration=phpunit.xml",
+          "tests/Feature/NFL/FuturesCalculationIntegrityTest.php",
+          "tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+          "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+          "tests/Feature/NFL/PlayoffForecastApiTest.php",
+          "tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+          "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+          "tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+          "tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+          "--list-tests-xml",
+          "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/baseline-eight.xml"
+        ],
+        "exit": 0,
+        "seconds": 0.15939608299999997,
+        "log_sha256": "51da46a0a7b1688d52c7dad2d18d5e1d151a2bf9c8306784582f1b159c08085d"
+      },
+      {
+        "label": "before-seven-discovery",
+        "args": [
+          "vendor/bin/pest",
+          "--configuration=phpunit.xml",
+          "tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+          "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+          "tests/Feature/NFL/PlayoffForecastApiTest.php",
+          "tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+          "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+          "tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+          "tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+          "--list-tests-xml",
+          "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/before-seven.xml"
+        ],
+        "exit": 0,
+        "seconds": 0.08199458400000004,
+        "log_sha256": "aec4dcfa42bb2c18ad5089ead3423d480571a90d3db127ff8529577e73183563"
+      },
+      {
+        "label": "before-seven",
+        "args": [
+          "vendor/bin/pest",
+          "--configuration=phpunit.xml",
+          "--bootstrap=scripts/php-ci-bootstrap.php",
+          "tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+          "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+          "tests/Feature/NFL/PlayoffForecastApiTest.php",
+          "tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+          "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+          "tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+          "tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+          "--colors=never",
+          "--log-junit",
+          "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/before-seven-junit.xml"
+        ],
+        "exit": 1,
+        "seconds": 2.9052119999999997,
+        "log_sha256": "8d1fd27168e843c3648ba2bb4ac9c8c5c03b547215678a7c3609afc6dd2e58ca"
+      },
+      {
+        "label": "v4-after-nine-discovery",
+        "args": [
+          "vendor/bin/pest",
+          "--configuration=phpunit.xml",
+          "tests/Feature/NFL/FuturesCalculationIntegrityTest.php",
+          "tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+          "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+          "tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php",
+          "tests/Feature/NFL/PlayoffForecastApiTest.php",
+          "tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+          "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+          "tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+          "tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+          "--list-tests-xml",
+          "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-after-results/full.xml"
+        ],
+        "exit": 0,
+        "seconds": 0.08924704199999933,
+        "log_sha256": "5c1962aed2731340da9a654e640d494d88ddc8173df6826b92de0e1cb52af1c8"
+      },
+      {
+        "label": "v4-after-nine",
+        "args": [
+          "vendor/bin/pest",
+          "--configuration=phpunit.xml",
+          "--bootstrap=scripts/php-ci-bootstrap.php",
+          "tests/Feature/NFL/FuturesCalculationIntegrityTest.php",
+          "tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+          "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+          "tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php",
+          "tests/Feature/NFL/PlayoffForecastApiTest.php",
+          "tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+          "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+          "tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+          "tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+          "--colors=never",
+          "--log-junit",
+          "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-after-results/junit-1.xml"
+        ],
+        "exit": 0,
+        "seconds": 7.303361709000001,
+        "log_sha256": "5807a0fac0957c8883541a3d3155abd4d00d371459e4190264ea3195adc08dee"
+      },
+      {
+        "label": "v4-pint-test",
+        "args": [
+          "vendor/bin/pint",
+          "--test",
+          "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+          "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+          "tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+          "tests/Feature/NFL/PlayoffForecastApiTest.php",
+          "tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+          "tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+          "tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+          "tests/Support/NflFutures.php",
+          "tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php"
+        ],
+        "exit": 1,
+        "seconds": 0.43458208300000045,
+        "log_sha256": "88ebd247e6796a81625e17290f28d2618965b26ff63254a080da3cd91db52178"
+      }
+    ],
+    "unexpected_failures_preserved_no_retry": true
+  },
+  "v5": {
+    "after_exit": 0,
+    "strict_exit": 0,
+    "cases": 53,
+    "assertions": 670,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 6.764484833,
+    "runtime_unchanged": true,
+    "canonical_sets_unchanged_from_v4_53": true,
+    "discovery_order_changed_observed": true,
+    "cache_causation_not_established": true,
+    "setup_failure_preserved": "v5-setup-assessment.json; no test bodies before this first v5 execution",
+    "source_changes": [
+      {
+        "path": "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+        "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+        "preimage_sha256": "d0fea33994d71255308aafdb5b87b1439b1c9baff6e157147a9610418d9734a4",
+        "sha256": "cc72fc3b381fe5cb08a9528305d91347592df184c057af2b458a7549961dbb7f"
+      },
+      {
+        "path": "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+        "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+        "preimage_sha256": "99efb140ff958b1c38687aa655f42fe530a9ce234e0d388b7bdc50a1770cea5c",
+        "sha256": "ba9993c6cb566fb7162c90d5ee48e739dbea9727b89669642db6f1b60f7cd3a5"
+      },
+      {
+        "path": "tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+        "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+        "preimage_sha256": "444172d036fc29dcc52a3f47344bcd2cd517ccba1050587be4d848779ae25373",
+        "sha256": "e5530ba50302f6bceb5af4639223dcc487a88d0ed2fa284ff3321b4745a593c6"
+      },
+      {
+        "path": "tests/Feature/NFL/PlayoffForecastApiTest.php",
+        "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/PlayoffForecastApiTest.php",
+        "preimage_sha256": "b2066d279ceeae54f4872b0025297b6048f9394e60f254532e57cea4d47f38d9",
+        "sha256": "c50d4b009b7cbabbede55593831e34ae04dc231ce49df494e131a67b98494486"
+      },
+      {
+        "path": "tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+        "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+        "preimage_sha256": "7f75328b6f7d0fe2c7427524aa5dfa5c616f367726239763aa17a4946a1a1895",
+        "sha256": "991e1b5c2e9feecb2040129625af5eaf34316a23b62ed0e67032001ce79e38c0"
+      },
+      {
+        "path": "tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+        "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+        "preimage_sha256": "1320d3395ebc59f6d437b3ccda2cbf657d821fbab7e286e1c3d6ddd55e12572b",
+        "sha256": "3e870c9ce59c2a69352399da82c7c421c7c2eacbd433fa06c0360999d47c04ab"
+      },
+      {
+        "path": "tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+        "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+        "preimage_sha256": "bc71f9e3feb1a96efe39e5d717b9e30757bb83332b77cbf0852f9e4c69967156",
+        "sha256": "f06905fcb71bc3b72bf69637aa9313a723f10ba58cd5d72ae6529829bda8a39f"
+      },
+      {
+        "path": "tests/Support/NflFutures.php",
+        "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Support/NflFutures.php",
+        "preimage_sha256": "53d32f114fdf12b977a4b216857c73cd85a8d80a6f22fa774cd636323b6a5071",
+        "sha256": "83d845815fa55f570b749f1c16cb159cfdabeeb5894a105e70a4ac9f5a71c78d"
+      },
+      {
+        "path": "tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php",
+        "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php",
+        "preimage_sha256": null,
+        "sha256": "23341111c1c4236b67d9e33efb5963823dcb7b3de3d060612b3eef6b7d3044d2"
+      },
+      {
+        "path": "tests/Feature/NFL/FuturesCalculationIntegrityTest.php",
+        "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/FuturesCalculationIntegrityTest.php",
+        "preimage_sha256": "992e7ab1dea7637536ce9bd4d92f18dc24353f29f5db56b1b2948482df93f24e",
+        "sha256": "13d0de9c5637f7827a74ac400fb040d78bfa9ae6173590738e367ac4467e5b95"
+      }
+    ],
+    "injury_counterfactual": {
+      "test_name": "it does not convert a scoring-total injury penalty into a win-strength penalty",
+      "assertions": 5,
+      "before_rows_asserted": 32,
+      "after_rows_asserted": 32,
+      "before_lineage_asserted": "current_capture",
+      "after_lineage_asserted": "legacy_unverified",
+      "original_projected_total_equality_retained": true,
+      "note": "Exact values enforced by passed assertions; full projections were not separately dumped."
+    },
+    "command": [
+      "/Users/bey/Library/Application Support/Herd/bin/php85",
+      "-d",
+      "memory_limit=256M",
+      "vendor/bin/pest",
+      "--configuration=phpunit.xml",
+      "--bootstrap=scripts/php-ci-bootstrap.php",
+      "tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+      "tests/Feature/NFL/PlayoffForecastApiTest.php",
+      "tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+      "tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+      "tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+      "tests/Feature/NFL/FuturesCalculationIntegrityTest.php",
+      "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+      "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+      "tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php",
+      "--colors=never",
+      "--log-junit",
+      "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-results/junit-1.xml"
+    ],
+    "log_sha256": "b8b270af96c06d57c24bf1431285d657ac3dcfdc61ef8125fed41a730eb3440f",
+    "junit_sha256": "cbadcb533be3d6686a1da2abbba52052134a4ffc07427a3492384ec1958c508f",
+    "failed_epochs_preserved": "FrozenFull11 +pristine7 elevenfails +v4 stylefail +v5 setup ordering refusal retained."
+  },
+  "classification": "Three configUTC/processChicago fixture mismatches; one sameinstant local-string assertion; seven manualrawUTC-looking fixture rows excluded by appwall cutoff, not blanketPIT refusal. Descriptivelegacy remains distinct from strictpointInTime.",
+  "source_changes": [
+    {
+      "path": "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+      "preimage_sha256": "d0fea33994d71255308aafdb5b87b1439b1c9baff6e157147a9610418d9734a4",
+      "sha256": "cc72fc3b381fe5cb08a9528305d91347592df184c057af2b458a7549961dbb7f"
+    },
+    {
+      "path": "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+      "preimage_sha256": "99efb140ff958b1c38687aa655f42fe530a9ce234e0d388b7bdc50a1770cea5c",
+      "sha256": "ba9993c6cb566fb7162c90d5ee48e739dbea9727b89669642db6f1b60f7cd3a5"
+    },
+    {
+      "path": "tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+      "preimage_sha256": "444172d036fc29dcc52a3f47344bcd2cd517ccba1050587be4d848779ae25373",
+      "sha256": "e5530ba50302f6bceb5af4639223dcc487a88d0ed2fa284ff3321b4745a593c6"
+    },
+    {
+      "path": "tests/Feature/NFL/PlayoffForecastApiTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/PlayoffForecastApiTest.php",
+      "preimage_sha256": "b2066d279ceeae54f4872b0025297b6048f9394e60f254532e57cea4d47f38d9",
+      "sha256": "c50d4b009b7cbabbede55593831e34ae04dc231ce49df494e131a67b98494486"
+    },
+    {
+      "path": "tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+      "preimage_sha256": "7f75328b6f7d0fe2c7427524aa5dfa5c616f367726239763aa17a4946a1a1895",
+      "sha256": "991e1b5c2e9feecb2040129625af5eaf34316a23b62ed0e67032001ce79e38c0"
+    },
+    {
+      "path": "tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+      "preimage_sha256": "1320d3395ebc59f6d437b3ccda2cbf657d821fbab7e286e1c3d6ddd55e12572b",
+      "sha256": "3e870c9ce59c2a69352399da82c7c421c7c2eacbd433fa06c0360999d47c04ab"
+    },
+    {
+      "path": "tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+      "preimage_sha256": "bc71f9e3feb1a96efe39e5d717b9e30757bb83332b77cbf0852f9e4c69967156",
+      "sha256": "f06905fcb71bc3b72bf69637aa9313a723f10ba58cd5d72ae6529829bda8a39f"
+    },
+    {
+      "path": "tests/Support/NflFutures.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Support/NflFutures.php",
+      "preimage_sha256": "53d32f114fdf12b977a4b216857c73cd85a8d80a6f22fa774cd636323b6a5071",
+      "sha256": "83d845815fa55f570b749f1c16cb159cfdabeeb5894a105e70a4ac9f5a71c78d"
+    },
+    {
+      "path": "tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php",
+      "preimage_sha256": null,
+      "sha256": "23341111c1c4236b67d9e33efb5963823dcb7b3de3d060612b3eef6b7d3044d2"
+    },
+    {
+      "path": "tests/Feature/NFL/FuturesCalculationIntegrityTest.php",
+      "source": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/FuturesCalculationIntegrityTest.php",
+      "preimage_sha256": "992e7ab1dea7637536ce9bd4d92f18dc24353f29f5db56b1b2948482df93f24e",
+      "sha256": "13d0de9c5637f7827a74ac400fb040d78bfa9ae6173590738e367ac4467e5b95"
+    }
+  ],
+  "runtime_unchanged": true,
+  "old45_canonical_ids_preserved": true,
+  "only8_added_matrix_ids": true,
+  "limits": [
+    "No production UTC/carrier bug established; no runtime/math/default/PIT gate changed.",
+    "Timezonefixture correction restores prior config/PHPtimezone/Carbon clock; legacy strictunavailable positive remains unchanged.",
+    "Native SQL/carrier qualification remains pending; portableSQLite alone notMySQL certificate.",
+    "Firstv5 ordering setup refusal preserved; actual53setsidentical, orderchange observed/cachecausation not established; no prior v5 bodies ran.",
+    "Existing full11 gate remainsfailed/immutable; focused53PASS does not rewrite full suite result."
+  ],
+  "evidence": {
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/capture.json": "4af31f30ae0d1bae77f45109b8723ae805bf2912a9118048e284fdce519caf22",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/before-seven.xml": "7c5ebcbeccc7634f3ce14f0ec1cde951966701a287f8de7bb5303eac50328f54",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/baseline-eight.xml": "8ca8e894dcb0476eb3699b50db39b18a137be617c52b2b91bfc958ae0c36d9cf",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/before-seven-junit.xml": "7cd5126ada5aa5f582df27a74e9eafeb6d2039d6d047137a1d377bf3f13af433",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/before-seven-events.jsonl": "9e67fb390a86c403b91ed82949daa80ddd91cdecaafa7f50fe05bd6c2f52cc8d",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/before-seven.log": "8d1fd27168e843c3648ba2bb4ac9c8c5c03b547215678a7c3609afc6dd2e58ca",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/before-seven-receipt.json": "c213692bcdd1e296f8bb8d4d159061eafefb75583e54275a094c69aaba5ac932",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-diagnostic-receipt.json": "a31316858098f12a5887639dad31fa04d5f65c7df83381d6c25a19fad4b28602",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-after-nine.log": "5807a0fac0957c8883541a3d3155abd4d00d371459e4190264ea3195adc08dee",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-after-results/full.xml": "df424c1e806cf6bd57f49946e132594055beb109279a5529068531aee2b6875e",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-after-results/planned-1.xml": "df424c1e806cf6bd57f49946e132594055beb109279a5529068531aee2b6875e",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-after-results/events-1.jsonl": "cc60b0599b232d81333378bbe8edaaa2c785884e6e37c4162f2fa8760c2c48ea",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-after-results/junit-1.xml": "64a217d0e685a745fbc4aa0e67bd66f0f2647a95d0611338a5166c53e42971a2",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-after-strict.log": "ac5bf1f9e822519f1bb3fc8c15b45c1254c09325ed80b8ded0b19186a54a6117",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-pint-test.log": "88ebd247e6796a81625e17290f28d2618965b26ff63254a080da3cd91db52178",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-setup-assessment.json": "cccca7ff2b4ecbc92b114d58070f1f76d2870b2a9cda22301e551ef6e3c36564",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-format-ten.log": "65fa1dbea00f595e68c65ad4bb85e590a6225e7f9c2ce919d7d10683ace5dc47",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-pint-ten-test.log": "b8c5269887f26f70fdf87368d2d6f3debea3c019730d48ccd301ec1b49aeb224",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-nine-discovery.log": "cac39a068419f3a10026d7c8e64983fb2ca69392869eaa02174f5b45e4407344",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-nine-after.log": "b8b270af96c06d57c24bf1431285d657ac3dcfdc61ef8125fed41a730eb3440f",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-results/full.xml": "6063b56971e43f66c6b7a4d65d3935067153b49a5ca8694980a884ae31e2bff7",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-results/planned-1.xml": "6063b56971e43f66c6b7a4d65d3935067153b49a5ca8694980a884ae31e2bff7",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-results/events-1.jsonl": "0ca4bef6a649072cc57b1c6c34612433ea1cd2a57ed91e0abc0094477ef2056b",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-results/junit-1.xml": "cbadcb533be3d6686a1da2abbba52052134a4ffc07427a3492384ec1958c508f",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-strict.log": "da931907bbafbddcdfba1df010fb917297417ea838e6c4975a1546626a6db22f",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-focused-receipt.json": "cc8101b058edc80754ed5ffd9b0502d2b0b977b0ae4dd57d0d60510515c5140e",
+    "/private/tmp/ops-nfl-fixture-v4-source-peer-erratum-permit-20261128.json": "eb33249571e8e2c1b514e41ead51d5af45a3f7b398ac2a39cc6bf8791b4c56d9"
+  }
+}

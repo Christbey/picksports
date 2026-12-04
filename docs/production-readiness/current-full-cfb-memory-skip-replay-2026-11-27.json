@@ -1,0 +1,22 @@
+{
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 2.15,
+  "summary": "13 passed (52 assertions)",
+  "memory_limit": "128M",
+  "command": [
+    "bash",
+    "scripts/php85.sh",
+    "-d",
+    "memory_limit=128M",
+    "vendor/bin/pest",
+    "tests/Feature/CFB/CfbSignalArtifactRecoveryTest.php",
+    "--display-skipped",
+    "--compact"
+  ],
+  "source_unchanged": true,
+  "environment_allowlist": true,
+  "scope": "Fresh caller-memory controls with mocked trainer",
+  "parent_manifest_sha256": "4fcd2b503a8b3f6f01d8e5328f8ecf429c9d29c0139ec52be39e23c446417bdc",
+  "log_sha256": "ae5ca975f80f56c84141ee1fcd7d34c0fa47963ac67bf77a70172abfa766834e"
+}

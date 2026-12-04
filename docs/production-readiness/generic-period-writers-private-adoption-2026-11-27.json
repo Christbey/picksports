@@ -1,0 +1,71 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T15:59:54.489179+00:00",
+  "manifest": "/private/tmp/generic-period-rebased-tuz267va/overlay/manifest.json",
+  "manifest_sha256": "6f95a5a5cf8e9bacd16320bcf4961f53bb5b4c2f5ec15ac03cab7a72364c4e20",
+  "peer": "/private/tmp/frontend-generic-period-nine-fixture-source-peer-2026-11-27.json",
+  "peer_sha256": "e38ba2c72711a841134d4674f26c920ea38dcd9bceeab6e4d6bd554c24187dad",
+  "original_eight_peer": "/private/tmp/ops-generic-period-eight-source-evidence-peer-2026-11-27.json",
+  "original_eight_peer_sha256": "a363e0c727280fe0152b1d9201a76bb59663699be377fa6a4d3e881cd7004d71",
+  "changes": [
+    {
+      "path": "app/Services/ML/ShadowModelOutputRecorder.php",
+      "source": "/private/tmp/generic-period-rebased-tuz267va/overlay/app/Services/ML/ShadowModelOutputRecorder.php",
+      "expected_preimage_sha256": "8311ec3d554a7e79937a3bc5c45be32a9afe835cc27539759ecca17aaa46868b",
+      "sha256": "96420aaa21dc81a7cddb72ea2656edf00c7ca3ff1302dcd2de6efe3495f23d29"
+    },
+    {
+      "path": "app/Services/MLB/MlbPeriodModelRunRegistrar.php",
+      "source": "/private/tmp/generic-period-rebased-tuz267va/overlay/app/Services/MLB/MlbPeriodModelRunRegistrar.php",
+      "expected_preimage_sha256": "d277794d009996bd1d71343e3b565aa1f6abab456692acf5890418d1fb4df8c7",
+      "sha256": "e60c22678a5ade746e8851a22cfa045dc4a14c6101d3de1b44d24d82ce13df30"
+    },
+    {
+      "path": "tests/Integration/SQLite/GenericMlbInferenceAuthorityBoundaryTest.php",
+      "source": "/private/tmp/generic-period-rebased-tuz267va/overlay/tests/Integration/SQLite/GenericMlbInferenceAuthorityBoundaryTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "cd44efaeec11ac432df37486266cd7a78cef465dcb437b8873083aa142cf0e65"
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbPeriodRegistrationPartialBoundaryTest.php",
+      "source": "/private/tmp/generic-period-rebased-tuz267va/overlay/tests/Integration/SQLite/MlbPeriodRegistrationPartialBoundaryTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "c1cf8d33cd0d36a86fed20b83d93691ea81172f88e0ed2845106e504e493d92f"
+    },
+    {
+      "path": "tests/Feature/Sports/ShadowModelFeedbackTest.php",
+      "source": "/private/tmp/generic-period-rebased-tuz267va/overlay/tests/Feature/Sports/ShadowModelFeedbackTest.php",
+      "expected_preimage_sha256": "de080b4d0d1eb06776ad94c487c049455acad580db0abac07d6d8450db054c50",
+      "sha256": "afe94c0dbacde812b94ffa5273d2f4eccb2e1ffea125244951b0c3e5fe4bc372"
+    },
+    {
+      "path": "tests/Support/HistoricalMlbShadowFeedbackFixture.php",
+      "source": "/private/tmp/generic-period-rebased-tuz267va/overlay/tests/Support/HistoricalMlbShadowFeedbackFixture.php",
+      "expected_preimage_sha256": null,
+      "sha256": "701f427bd233f2a119e980b45ed31ed328b58fed0055c165c103710c54422de8"
+    },
+    {
+      "path": "tests/Integration/MySql/GenericShadowCurrentClassificationTest.php",
+      "source": "/private/tmp/generic-period-rebased-tuz267va/overlay/tests/Integration/MySql/GenericShadowCurrentClassificationTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "0528b221ebdfbb9f8cd316e4e18e50416b05041fd7ac005d04550468b0c59e2b"
+    },
+    {
+      "path": "docs/mlb-output-and-period-registration-boundaries.md",
+      "source": "/private/tmp/generic-period-rebased-tuz267va/overlay/docs/mlb-output-and-period-registration-boundaries.md",
+      "expected_preimage_sha256": null,
+      "sha256": "2bce0887bde5f4fcf451c84421cab078a9e81acacc78b1b1892067e957e4e828"
+    },
+    {
+      "path": "tests/Feature/CFB/MoneylineCalibrationTest.php",
+      "source": "/private/tmp/generic-period-rebased-tuz267va/overlay/tests/Feature/CFB/MoneylineCalibrationTest.php",
+      "expected_preimage_sha256": "2625d1f6b76c7b15b1413b1d49a8874827469ba5c4e7a0bb018d4bc57f493713",
+      "sha256": "ed97ee4acea24ee6c7f023ab549657c5f4c0aba71752523e0e5cfb74082743c1"
+    }
+  ],
+  "proof": "Current accepted dependency rebase34/275 and separate supported4/65 at128M, one overlapping case; original native3/31 retained at older Recorder epoch",
+  "full_five_excludes_these_changes": true,
+  "shared_application_changed": false,
+  "production_changed": false,
+  "limits": "No new MLB dictionary execution; retained historical bookkeeping only. New period registration explicitly unavailable. Generic finite-value/observer/output atomicity and inherited transaction/version IO remain separately open. Current combined native epoch not rerun."
+}

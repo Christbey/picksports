@@ -1,0 +1,66 @@
+{
+  "audit_code_revision": "bbc150ffa4e5591c9ab73593771a2173c5978a50",
+  "files": {
+    "frozen.json": {
+      "sha256": "82410fed8b485839494015ea1a407c0b3481412980cdafa9d9e4b7371667d11a",
+      "bytes": 96793614
+    },
+    "runs.json": {
+      "sha256": "11d345991a44541f953d44335cd66887fc7dac05fe9746daa15bca5abfe3f3e6",
+      "bytes": 1123054
+    },
+    "markets.json": {
+      "sha256": "b605eee842d51c555f34346f15d1456666664d11e0e466849352daa438933762",
+      "bytes": 597980
+    },
+    "parity.json": {
+      "sha256": "25321fd0dd3a31f2d8dbb442d7ed1f07b3c873a9b2855b4dd8e894b098fee44f",
+      "bytes": 39293959
+    },
+    "ablations.json": {
+      "sha256": "77ed9b682dfb0891d8166dc3373de8b8aa2b92fd765d69e5ad19b541fdce092c",
+      "bytes": 9890497
+    },
+    "helpers.php": {
+      "sha256": "f53a8a36e78cc7ef2ec3896dd11134738a97ff2bd65cd8e8a2c4e6cf035506fc",
+      "bytes": 1623
+    },
+    "replay.php": {
+      "sha256": "edbc7ae27e6f3207760f80c1172b36d0fef52b01b2cbaf98da3191dfe99d6022",
+      "bytes": 1282
+    },
+    "ablate.php": {
+      "sha256": "ae67b2258193f67a59a91363658755866694d5283ecdc429c7bd5692aca07256",
+      "bytes": 11672
+    },
+    "checks.php": {
+      "sha256": "e4d5b51f8bbf61d02d75bf564b55f4395820547683c74d4243ea5b31a4d1ad4c",
+      "bytes": 2860
+    },
+    "validate.py": {
+      "sha256": "116ba2e000c480e4acf498c80a1e7081156c606cdaaa46e01354816f85ae9771",
+      "bytes": 3064
+    },
+    "summarize.py": {
+      "sha256": "b0618f260e0eb1fe88f606be36c7b46d2f92a106cb3e4f41e8b776a0c6142257",
+      "bytes": 7587
+    },
+    "old-calculator.php": {
+      "sha256": "5e8f2a0254afbb46f6257995fc9f5ea59f3551d8c27458696a9f0ef6961d5501",
+      "bytes": 11511
+    },
+    "old-base-source.php": {
+      "sha256": "5b2076f25ae568c4f8912b36be5225d709ebcce57af97b504f56891227fd9d2d",
+      "bytes": 11318
+    },
+    "result-model.php": {
+      "sha256": "9f141a6ad4fdccf9a65c0cf33a457a8e3e4a8d9d1147333e7f44b1847097dfd9",
+      "bytes": 8300
+    },
+    "build_report.py": {
+      "sha256": "7451439cb1317d7114cebebb8a9e63a9d58e46ab667b33d8bd215dcdf9090326",
+      "bytes": 18785
+    }
+  },
+  "rerun": "The analysis scripts use /tmp/cfb-bias-audit and the existing PickSports workspace. They read frozen.json, runs.json, and markets.json and never write predictions or production settings. Run checks.php, replay.php, ablate.php, validate.py, summarize.py in that order with the recorded application revision. build_report.py generates the readable report."
+}

@@ -1,0 +1,52 @@
+{
+  "status": "ACTIVE_COMBINED_RECOVERY_PORTABLE_FULL_RUNNING_CATALOGS_STYLE_RECONCILED",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/recovery-integration-ci-ready-binding.json",
+  "binding_sha256": "f82b7bfb5290a8e3bc6b11bc8e5d39952e225ef3f2fd7c70109656778851ef40",
+  "work": "/private/tmp/root-cfb-recovery-integration-ci-gb5o2gi6/work",
+  "composition": {
+    "private_delta_paths": 120,
+    "new_paths": 77
+  },
+  "input_paths": 21195,
+  "catalogs": {
+    "portable": 11202,
+    "native": 2383,
+    "exact_catalogs": 29,
+    "reconciliation_sha256": "ca579bd002b9e3484d0bc8ca7a1e2fde30148880545867e0009c97f39d27a8e9",
+    "interop_unchanged": 4,
+    "native_engine_exclusions_unchanged": 4
+  },
+  "style": {
+    "actual_full_pint_files": 4122,
+    "source_equivalence": "Only YAML native-lane selection differs from actual full Pint source; every other input hash is identical.",
+    "proof": "/private/tmp/root-cfb-resumed157-PREP/recovery-integration-ci-pint-reuse.json"
+  },
+  "preserved_failed_catalog": {
+    "missing_native_cases": 9,
+    "cause": "Native contention test file discoverable but omitted from explicit CI lane selections.",
+    "repair": "Explicitly include the file in native lane3; complete exact-once catalogs now reconcile."
+  },
+  "whole_portable": {
+    "session_id": 49281,
+    "owner": "/private/tmp/root-cfb-recovery-integration-ci-gb5o2gi6/portable-full-attempt1",
+    "runner_pid": 38099,
+    "status_at_snapshot": "RUNNING_COMBINED_PRIVATE_PORTABLE_PLANS",
+    "current_scope_at_snapshot": 1,
+    "completed_scopes_at_snapshot": [],
+    "limits": "Actually polled live in plan1 at state creation; snapshot alone is not subsequent liveness evidence. Freeze all source/bindings; do not restart on an observation timeout."
+  },
+  "prior_failed_whole": "outputs/production-readiness/resumed-mutation-full-terminal-2026-11-30.json",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-recovery-integration-start-yq28qsa9",
+  "manifest_sha256": "7da9ba7eeacb6b07b5795942a23232d060a1a8500e11d008d93b79a44c6208e4",
+  "next": [
+    "Poll actual full portable session49281 and independently reconcile all eleven terminal outcomes.",
+    "Run final integrated native/hosted validation, final source attribution and populated upgrade.",
+    "Verify remaining operational recovery, runtime dependencies, fleet, manual accessibility and rollout gates."
+  ],
+  "limits": [
+    "Full portable bodies are incomplete until actual terminal evidence. Earlier11169/3-failure run remains terminal; do not poll86943.",
+    "Scoped native flow/races and catalogs are not complete2383-case native acceptance.",
+    "Client assets are exactly identical to earlier actual build, not a new frontend build qualification.",
+    "Source157 remains last accepted whole checkpoint; no staging or production mutation/deployment."
+  ]
+}

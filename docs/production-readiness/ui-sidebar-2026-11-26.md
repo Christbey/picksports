@@ -1,0 +1,7 @@
+# Sidebar primitive source review — November 26, 2026
+
+All 26 sidebar files were read completely; the [receipt](ui-sidebar-2026-11-26-coverage.csv) binds their actual paths/hashes. The provider uses VueUse-owned event/media cleanup and exposes sidebar state through the typed Reka context. AppShell supplies the server-provided cookie-derived default to keep the actual initial application state consistent. Menu links/actions retain caller-owned targets and generic primitive semantics; these wrappers do not authorize navigation.
+
+Four small corrections followed: skeleton width is a deterministic 70% instead of independently random server/client output; the rail and trigger explicitly use `type=button` so toggling cannot submit an enclosing form; the submenu has its own `data-sidebar=menu-sub` marker instead of the badge marker. Scoped ESLint with `--no-ignore` passed all four files. No mirror tests were added for these reversible changes. The frontend agent is incorporating their current hashes into the next TypeScript/build check.
+
+Skeleton/submenu/rail currently have no application callers; the actual header does use SidebarTrigger. Cookie preference is non-sensitive presentation state. Browser breakpoint behavior, mobile sheet focus, keyboard interaction, actual hydration and screen-reader navigation still require composed-flow acceptance. Complete source read does not establish that acceptance.

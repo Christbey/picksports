@@ -1,0 +1,52 @@
+{
+  "status": "actual_bounded_format_provenance_privacy_shipping_classification_no_semantic_upgrade",
+  "files": 2037,
+  "bytes_read": 151516046,
+  "csv_sha256": "1df8cec7d6a4bb4275787b089a1c13a69133cc07b4ce1e105fbdb76022bc9a5e",
+  "format_counts": {
+    ".md": 383,
+    ".json": 1110,
+    ".csv": 500,
+    ".log": 28,
+    ".jsonl": 4,
+    ".xml": 9,
+    ".diff": 1,
+    ".lock": 1,
+    ".patch": 1
+  },
+  "readability_counts": {
+    "readable_utf8_text": 414,
+    "valid_json": 1110,
+    "valid_csv_rectangular": 500,
+    "valid_jsonl": 4,
+    "valid_xml": 9
+  },
+  "roles": {
+    "private_audit_narrative_manual_semantics_pending": 383,
+    "structured_private_audit_evidence": 932,
+    "coverage_or_inventory_table_no_automatic_semantic_credit": 490,
+    "raw_execution_log_historical_outcome_preserved": 28,
+    "execution_or_gate_outcome_not_source_semantic_review": 29,
+    "private_evidence_table": 10,
+    "source_review_claim_report_not_transitive_semantic_credit": 84,
+    "evidence_manifest_or_receipt_hash_binding": 65,
+    "event_or_raw_trace_execution_evidence": 4,
+    "declaration_or_junit_execution_evidence_not_manual_source_review": 9,
+    "source_delta_evidence_not_whole_source_read": 2,
+    "machine_manifest_or_lock_requires_owner_format_contract": 1
+  },
+  "stale_inventory_rows": 3,
+  "privacy_flags_files": 0,
+  "exact_hash_provenance_edges": 2682,
+  "source_barriers": true,
+  "manual_semantic_credit": 0,
+  "shipping": "All2037 readiness proof artifacts excluded from proposed public distribution; retain private/archive. This is a proposal, no packaging/config/deletion action executed.",
+  "pending": "Narrative semantics and missing/embedded-only provenance remain pending; exact doc hash references do not authenticate producer, scientific findings, deployed settings or private data absence. Curated59 docs still require owning-source manual review.",
+  "bounds": {
+    "max_file_bytes": 8388608,
+    "max_total_bytes": 209715200,
+    "json_metadata_nodes_per_file": 25000,
+    "reference_samples_per_file": 64
+  },
+  "no_execution": "No application/module/test/provider/format renderer/external reference execution, no docs/index/publication mutation."
+}

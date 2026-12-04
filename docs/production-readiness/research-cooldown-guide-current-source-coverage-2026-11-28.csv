@@ -1,0 +1,2 @@
+path,sha256,review_depth,status,scope
+docs/operations/nfl-research-cost-controls.md,4383ddb1cda8262d8e7f1340dc6f28155fd36d1bb52032db7546ae064f33b3d7,complete_file_source_review,reviewed,Prior whole guide plus reviewed source-backed cooldown documentation delta; no provider/runtime execution

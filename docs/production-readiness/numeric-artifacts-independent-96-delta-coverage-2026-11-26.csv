@@ -1,0 +1,10 @@
+path,sha256,status,depth,scope,checkpoint_match
+ml/mlb/src/picksports_mlb_ml/inference.py,c30ef210cbce34a8d8c067ad49eca23619fd16bbc6514758d1c1178b8060b2c2,reviewed,targeted execution/producer delta,96 delta source-only; no independent execution,True
+ml/mlb/src/picksports_mlb_ml/blending.py,017207ad1f8351a7edad27a13acf8abeb98b7ad06ed4a750015ed81f196f002b,reviewed,full file,96 delta source-only; no independent execution,True
+ml/mlb/tests/test_numeric_role_admission.py,b6d60f428459a84b53e4913bc83913fad9d385168e1f1969536efc6cbf2bf6f1,reviewed,full file,96 delta source-only; no independent execution,True
+ml/mlb/tests/test_package_version.py,211778fc7f7dd49108565eaf4f1caba614eb62906d1db45fe9707e699003d88b,reviewed,full file,96 delta source-only; no independent execution,True
+ml/mlb/src/picksports_mlb_ml/__init__.py,4672b54a0b466b0f79dd7ee5b771546a6439c3694e224b93820a152c0d1c7982,reviewed,full file,96 delta source-only; no independent execution,True
+ml/mlb/pyproject.toml,495c585aa8e1ac5863c9b31278af570227a096a2cd6768fadf7e650b4567ef4f,reviewed,full file,"Packaging-only SciPy direct-pin overlay; source-only read, intentionally differs from core96 checkpoint",False
+ml/mlb/src/picksports_mlb_ml/pipeline.py,4c903ba8331606a4559f39e77874fb8749d74341b907b0ab91fc56bc73224d40,reviewed,targeted execution/producer delta,96 delta source-only; no independent execution,True
+ml/mlb/src/picksports_mlb_ml/periods.py,f695d7d93ec41636f4afae4ab16732f4d880bbf894696a1f9b86a159ee37cd8a,reviewed,targeted execution/producer delta,96 delta source-only; no independent execution,True
+ml/mlb/README.md,f376b98c21285318ff4abfcdbb69f12c7d62a50e5c67da3fecbd01e1b5ad7098,reviewed,full file,Documentation/version/readiness caveats source-only; no runtime claim,True

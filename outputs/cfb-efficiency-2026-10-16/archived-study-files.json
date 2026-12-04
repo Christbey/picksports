@@ -1,0 +1,42 @@
+{
+  "model": {
+    "key": "cfb/efficiency-v2/model/e67bf8dc1fda10c14997b3e73d4a3ec1e11df4ca17a5be10ccbf5efeafe25c90.json",
+    "sha256": "e67bf8dc1fda10c14997b3e73d4a3ec1e11df4ca17a5be10ccbf5efeafe25c90",
+    "size": 1581428
+  },
+  "dataset": {
+    "key": "cfb/efficiency-v2/dataset/5cddfdbfd86d06771756b8fba54aa9643613dcc2b39060dc08dd56347f1977f2.jsonl",
+    "sha256": "5cddfdbfd86d06771756b8fba54aa9643613dcc2b39060dc08dd56347f1977f2",
+    "size": 52159087
+  },
+  "evaluation": {
+    "key": "cfb/efficiency-v2/evaluation/0d272edff4709f6b0d4380d6e5216d3f2fa8b416247d0d54bf1f5ac641747db9.json",
+    "sha256": "0d272edff4709f6b0d4380d6e5216d3f2fa8b416247d0d54bf1f5ac641747db9",
+    "size": 1187906
+  },
+  "manifest": {
+    "key": "cfb/efficiency-v2/manifest/391b42c8dd6c2847be0b0d528b69fe722bba7fd6da7e71f6dc6dbd3039d4c635.json",
+    "sha256": "391b42c8dd6c2847be0b0d528b69fe722bba7fd6da7e71f6dc6dbd3039d4c635",
+    "size": 70401
+  },
+  "postgame": {
+    "key": "cfb/efficiency-v2/postgame/412391909d50a8cf7b6a47c10b4e71d31d15aff582428a924e85532b549ff806.json",
+    "sha256": "412391909d50a8cf7b6a47c10b4e71d31d15aff582428a924e85532b549ff806",
+    "size": 135562
+  },
+  "selected-comparison": {
+    "key": "cfb/efficiency-v2/selected-comparison/741d8ed3d724782a220d0a19360c123354c37d89f0f1e66728a8a948b8783b9b.json",
+    "sha256": "741d8ed3d724782a220d0a19360c123354c37d89f0f1e66728a8a948b8783b9b",
+    "size": 29574
+  },
+  "independent-comparison": {
+    "key": "cfb/efficiency-v2/independent-comparison/f07456a28ae51040fd6db2712a8804de88ce7e8dee042fd38f4bf57fe15cdbf9.json",
+    "sha256": "f07456a28ae51040fd6db2712a8804de88ce7e8dee042fd38f4bf57fe15cdbf9",
+    "size": 29569
+  },
+  "independent-preview": {
+    "key": "cfb/efficiency-v2/independent-preview/721fd1c5ccd9dc7b95e33ddee3859f60b7604a551004f0b7428fa2ff5179b87a.json",
+    "sha256": "721fd1c5ccd9dc7b95e33ddee3859f60b7604a551004f0b7428fa2ff5179b87a",
+    "size": 362340
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "NATIVE_ACCESSIBILITY_FEASIBILITY_BLOCKED_MAC_LOCKED_NO_TESTS_EXECUTED",
+  "observed_utc": "2026-12-01T07:38:20.330023+00:00",
+  "candidate": "91ed115bb2eec8426edfbf028f3088620c24d6e0",
+  "inspected_fixture_sources": [
+    {
+      "path": "/private/tmp/psb-epvee9m6/w/tests/browser/accessibility/acceptance.mjs",
+      "sha256": "e60c3e7eb021a9a996dfc75b67c4f3e5581f6a47a68464d027c4b30f3d3087b1"
+    },
+    {
+      "path": "/private/tmp/psb-epvee9m6/w/tests/browser/accessibility/runtime.mjs",
+      "sha256": "ba64d45fb9c8baf32a4bfacf64dfb99aa8293c80e9419526a4f9889b4be23b82"
+    },
+    {
+      "path": "/private/tmp/psb-epvee9m6/w/tests/browser/accessibility/entry.mjs",
+      "sha256": "1dbfb607b2f8b41a9be60834a10c4210f5f6937e0ea1477d30f0c84a003d7441"
+    },
+    {
+      "path": "/private/tmp/psb-epvee9m6/w/tests/browser/accessibility/board-api.mjs",
+      "sha256": "92bfaa2541abba04cc1269c81799f249a3f7f15cc4c25a9efe069546fccb54a1"
+    }
+  ],
+  "computer_inventory": {
+    "native_apps": [],
+    "browsers": [
+      "ChatGPT in-app browser",
+      "Codex MCP Apps"
+    ],
+    "native_error": "The Mac is locked and automatic unlock could not unlock it. Ask the user to unlock the Mac manually before continuing."
+  },
+  "requested_user_action": "Unlock the Mac to allow native OS keyboard/accessibility checks.",
+  "actions_not_performed": [
+    "No fixture server started",
+    "No native test executed",
+    "No OS setting changed",
+    "No browser tab opened"
+  ],
+  "limits": [
+    "Existing DOM automation already qualified; repeating it cannot establish manual OS/screen-reader acceptance.",
+    "Independent reviewer choice and owner recovery/SLO targets remain pending; no staging/production action authorized."
+  ]
+}

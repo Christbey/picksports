@@ -1,0 +1,11 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/accepted-private-candidate-20261127T141617Z.tar.gz",
+  "archive_sha256": "7773d7563ccdce30a68e1c8983fed7e693d61d055339f3f60fd92bc1519c9f94",
+  "archive_bytes": 49852986,
+  "source_files": 6595,
+  "entries": 6874,
+  "archive_readback_verified": true,
+  "source_unchanged_during_archive": true,
+  "manifest_sha256": "c1b8a5ffe9d6e113f6ca4007d135191831947acbe2cbc7e6e6a8b36d3b707342",
+  "scope": "Durable local private integrated source/evidence backup. Includes subsequently accepted final-output, cache and passkey ownership repairs; exact source hashes control scope; not a clean release commit or production-ready certificate."
+}

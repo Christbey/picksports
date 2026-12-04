@@ -19,7 +19,7 @@ it('reports healthy cfb odds match coverage', function () {
     Artisan::registerCommand(app(SyncOddsCommand::class));
 
     $this->artisan('cfb:sync-odds', ['--days' => 7])
-        ->expectsOutput('Odds match coverage: 10/10 local actionable games (100.0%).')
+        ->expectsOutput('Odds match coverage: 10/10 offered events (100.0%); 10 local actionable games.')
         ->expectsOutput('Successfully updated odds for 10 games.')
         ->assertSuccessful();
 });
@@ -39,7 +39,7 @@ it('fails cfb odds sync loudly when match coverage is too low', function () {
     Artisan::registerCommand(app(SyncOddsCommand::class));
 
     $this->artisan('cfb:sync-odds', ['--days' => 7])
-        ->expectsOutput('Odds match coverage: 1/10 local actionable games (10.0%).')
+        ->expectsOutput('Odds match coverage: 1/10 offered events (10.0%); 10 local actionable games.')
         ->expectsOutput('Odds sync coverage 10.0% is below the required 80.0%; unmatched events require attention.')
         ->assertFailed();
 });
@@ -60,3 +60,23 @@ function cfbOddsDiagnostics(int $localGames, int $matchedEvents): array
         'unmatched_events' => [],
     ];
 }
+
+it('does not treat local games without offered markets as unmatched provider events', function () {
+    $syncAction = Mockery::mock(SyncOddsForGames::class);
+    $syncAction->shouldReceive('execute')->once()->with(7, null)->andReturn(66);
+    $syncAction->shouldReceive('diagnostics')->once()->with(7, null)
+        ->andReturn([...cfbOddsDiagnostics(126, 66), 'in_window_events' => 66]);
+    app()->instance(SyncOddsForGames::class, $syncAction);
+    Artisan::registerCommand(app(SyncOddsCommand::class));
+    $this->artisan('cfb:sync-odds')->expectsOutput('Odds match coverage: 66/66 offered events (100.0%); 126 local actionable games.')->assertSuccessful();
+});
+
+it('still fails an empty provider response when local actionable games exist', function () {
+    $syncAction = Mockery::mock(SyncOddsForGames::class);
+    $syncAction->shouldReceive('execute')->once()->with(7, null)->andReturn(0);
+    $syncAction->shouldReceive('diagnostics')->once()->with(7, null)
+        ->andReturn([...cfbOddsDiagnostics(10, 0), 'in_window_events' => 0]);
+    app()->instance(SyncOddsForGames::class, $syncAction);
+    Artisan::registerCommand(app(SyncOddsCommand::class));
+    $this->artisan('cfb:sync-odds')->assertFailed();
+});

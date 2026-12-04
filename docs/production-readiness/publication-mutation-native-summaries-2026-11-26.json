@@ -1,0 +1,12 @@
+[
+  {
+    "name": "publication-effect-current-state-native",
+    "log_sha256": "cc85dd3ad56ba12daecacd0276b20c5fad7c783849e665621136622773f4d6ca",
+    "summary": "3 passed (11 assertions)"
+  },
+  {
+    "name": "publication-effect-methods-and-delivery",
+    "log_sha256": "56dd1b15f5ee552b52dfc38b07d89a071a3830b47aa633cf8b69c00af73d7efd",
+    "summary": "43 passed (162 assertions)"
+  }
+]

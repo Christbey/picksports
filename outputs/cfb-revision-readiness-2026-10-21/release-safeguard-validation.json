@@ -1,0 +1,26 @@
+{
+  "verified_at": "2026-10-21T22:05:00.313277+00:00",
+  "scope": "Local CFB release registration and persisted artifact integrity; no production writes",
+  "changes": [
+    "Reject incompatible, tampered, malformed, and unavailable artifact pins before CFB draft release registration.",
+    "Preserve optional timestamp compatibility with older personnel payloads."
+  ],
+  "verified_cases": [
+    "Invalid explicit pins create no draft release, including approval-disabled registration.",
+    "Pinned evidence remains exact after database serialization and later replay.",
+    "Changing runtime configuration does not change stored release evidence.",
+    "Adding pinned weights to an existing release identity is rejected.",
+    "Pinning preserves insufficient-evidence status and does not approve a release."
+  ],
+  "tests": {
+    "command": "php artisan test --compact tests/Unit/CFB tests/Feature/CFB tests/Feature/Predictions",
+    "passed": 576,
+    "assertions": 3855,
+    "duration_seconds": 17.51
+  },
+  "formatting": "Pint passed for edited CFB files",
+  "whitespace": "git diff --check passed",
+  "production_deployment": false,
+  "production_model_change": false,
+  "trial_manifest_change": false
+}

@@ -4,6 +4,7 @@ namespace App\Services\CBB\Predictions;
 
 use App\Models\CalculationRelease;
 use App\Services\Predictions\Basketball\CanonicalBasketballReleaseRegistrar;
+use App\Services\Predictions\Basketball\NeutralAwareBasketballCandidateRegistrar;
 use Carbon\CarbonImmutable;
 
 class CbbCalculationReleaseRegistrar
@@ -29,6 +30,13 @@ class CbbCalculationReleaseRegistrar
             $actor,
             $reason,
             $effectiveAt,
+        );
+    }
+
+    public function registerNeutralAwareDraft(string $actor = 'artisan', string $reason = 'Opt-in neutral-aware draft candidate.'): CalculationRelease
+    {
+        return app(NeutralAwareBasketballCandidateRegistrar::class)->registerDraft(
+            $this->definition, CbbCalculator::class, $actor, $reason,
         );
     }
 }

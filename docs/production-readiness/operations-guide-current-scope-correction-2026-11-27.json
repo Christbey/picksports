@@ -1,0 +1,43 @@
+{
+  "scope": "Dated operational documentation corrections only; no index/app/source writes",
+  "at_utc": "2026-11-27T23:38:33.399588+00:00",
+  "updates": [
+    {
+      "root": "private",
+      "path": "docs/operations/cfb-live-betting.md",
+      "pre_sha256": "969da8981a1bbcf816dc344177c98f1b4f60d80679377c97f1751e2c5d501406",
+      "post_sha256": "856ab70d224363a306bfb8fa9dac0b2970b2ac430fcc88785f2fd6f44f1a011c",
+      "backup": "/private/tmp/ops-operational-guide-correction-preimages-20261127/private/docs/operations/cfb-live-betting.md"
+    },
+    {
+      "root": "private",
+      "path": "docs/operations/ml-artifact-storage.md",
+      "pre_sha256": "feeaf782ed810a093fb3ab2bc01459a5f9b1f973785a711396ec3b525eaf6ebb",
+      "post_sha256": "e2ab40b86751966bd5556c4ae55e9d44d3269d0ea462d18a05899a654f56d556",
+      "backup": "/private/tmp/ops-operational-guide-correction-preimages-20261127/private/docs/operations/ml-artifact-storage.md"
+    },
+    {
+      "root": "shared",
+      "path": "docs/operations/cfb-live-betting.md",
+      "pre_sha256": "969da8981a1bbcf816dc344177c98f1b4f60d80679377c97f1751e2c5d501406",
+      "post_sha256": "856ab70d224363a306bfb8fa9dac0b2970b2ac430fcc88785f2fd6f44f1a011c",
+      "backup": "/private/tmp/ops-operational-guide-correction-preimages-20261127/shared/docs/operations/cfb-live-betting.md"
+    },
+    {
+      "root": "shared",
+      "path": "docs/operations/ml-artifact-storage.md",
+      "pre_sha256": "feeaf782ed810a093fb3ab2bc01459a5f9b1f973785a711396ec3b525eaf6ebb",
+      "post_sha256": "e2ab40b86751966bd5556c4ae55e9d44d3269d0ea462d18a05899a654f56d556",
+      "backup": "/private/tmp/ops-operational-guide-correction-preimages-20261127/shared/docs/operations/ml-artifact-storage.md"
+    }
+  ],
+  "accepted_receipt_hashes": {
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/dataset-p2-adoption-receipt.json": "c0c5c8f1389623118bf932eca6e56b010dc2e2a604482444fccaf0d0da211a9a",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/registry-cache-writers-adoption-receipt.json": "02defa25aa4f57c853c356a6958bcf33de7b41f3154f0f051fad28b46491e0b3",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/mlb-final-output-commit-adoption-receipt.json": "60adfd7f04d5c031255fa48a7218a76e12c6f76d63aa10e49475bc1bd06ad967",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cfb-current-clock-adoption-receipt.json": "b7f20b5c0d3028108400f82a63b0d5b695e08d565b80f6cc5bedb0ac06962594"
+  },
+  "current_source_equal_frozen9": true,
+  "full9_manifest_sha256": "66a6e269396d19dcd674102dfff466dfa1f7a575aa2677db6d25c4cfcdca63f7",
+  "no_runtime_execution": true
+}

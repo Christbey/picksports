@@ -1,0 +1,727 @@
+{
+  "as_of": "2026-09-19T17:46:56-05:00",
+  "games": [
+    {
+      "time": "18:00",
+      "away": "Troy",
+      "home": "Missouri",
+      "away_pts": 15.1,
+      "home_pts": 38.5,
+      "model_home_line": -23.4,
+      "stored_home_line": -26.5,
+      "lean": "Troy",
+      "edge": 3.1,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 53.6
+    },
+    {
+      "time": "18:00",
+      "away": "Florida",
+      "home": "Auburn",
+      "away_pts": 27.1,
+      "home_pts": 25.1,
+      "model_home_line": 2,
+      "stored_home_line": 2.0,
+      "lean": "No edge",
+      "edge": 0.0,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 52.3
+    },
+    {
+      "time": "18:00",
+      "away": "Georgia State",
+      "home": "UCF",
+      "away_pts": 21.2,
+      "home_pts": 33.6,
+      "model_home_line": -12.4,
+      "stored_home_line": -17.5,
+      "lean": "Georgia State",
+      "edge": 5.1,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 54.8
+    },
+    {
+      "time": "18:00",
+      "away": "Murray State",
+      "home": "Oklahoma State",
+      "away_pts": 27.6,
+      "home_pts": 25.5,
+      "model_home_line": 2.1,
+      "stored_home_line": -56.5,
+      "lean": "Murray State",
+      "edge": 58.6,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 53.1
+    },
+    {
+      "time": "18:00",
+      "away": "UConn",
+      "home": "Southern Miss",
+      "away_pts": 27.4,
+      "home_pts": 30.5,
+      "model_home_line": -3.1,
+      "stored_home_line": 3.5,
+      "lean": "Southern Miss",
+      "edge": 6.6,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 57.9
+    },
+    {
+      "time": "18:00",
+      "away": "UT Martin",
+      "home": "Memphis",
+      "away_pts": 26.0,
+      "home_pts": 30.4,
+      "model_home_line": -4.4,
+      "stored_home_line": -33.5,
+      "lean": "UT Martin",
+      "edge": 29.1,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 56.4
+    },
+    {
+      "time": "18:00",
+      "away": "Western Michigan",
+      "home": "Rice",
+      "away_pts": 31.5,
+      "home_pts": 16.3,
+      "model_home_line": 15.2,
+      "stored_home_line": 8.5,
+      "lean": "Western Michigan",
+      "edge": 6.7,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 47.8
+    },
+    {
+      "time": "18:00",
+      "away": "Delaware State",
+      "home": "South Florida",
+      "away_pts": 26.0,
+      "home_pts": 30.8,
+      "model_home_line": -4.8,
+      "stored_home_line": -36.5,
+      "lean": "Delaware State",
+      "edge": 31.7,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 56.7
+    },
+    {
+      "time": "18:00",
+      "away": "Nevada",
+      "home": "Middle Tennessee",
+      "away_pts": 28.0,
+      "home_pts": 22.8,
+      "model_home_line": 5.2,
+      "stored_home_line": 3.5,
+      "lean": "Nevada",
+      "edge": 1.7,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 50.8
+    },
+    {
+      "time": "18:00",
+      "away": "Ohio",
+      "home": "South Alabama",
+      "away_pts": 26.1,
+      "home_pts": 29.3,
+      "model_home_line": -3.3,
+      "stored_home_line": -6.5,
+      "lean": "Ohio",
+      "edge": 3.2,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 55.4
+    },
+    {
+      "time": "18:00",
+      "away": "Georgia Southern",
+      "home": "Jacksonville State",
+      "away_pts": 25.1,
+      "home_pts": 27.9,
+      "model_home_line": -2.8,
+      "stored_home_line": -3.5,
+      "lean": "Georgia Southern",
+      "edge": 0.7,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 53.0
+    },
+    {
+      "time": "18:00",
+      "away": "Nicholls",
+      "home": "Sam Houston",
+      "away_pts": 28.2,
+      "home_pts": 25.8,
+      "model_home_line": 2.4,
+      "stored_home_line": -21.0,
+      "lean": "Nicholls",
+      "edge": 23.4,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 54.0
+    },
+    {
+      "time": "18:15",
+      "away": "North Dakota",
+      "home": "Nebraska",
+      "away_pts": 26.3,
+      "home_pts": 30.9,
+      "model_home_line": -4.6,
+      "stored_home_line": -27.5,
+      "lean": "North Dakota",
+      "edge": 22.9,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 57.3
+    },
+    {
+      "time": "18:15",
+      "away": "Eastern Washington",
+      "home": "Washington",
+      "away_pts": 22.9,
+      "home_pts": 29.2,
+      "model_home_line": -6.3,
+      "stored_home_line": -43.0,
+      "lean": "Eastern Washington",
+      "edge": 36.7,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 52.1
+    },
+    {
+      "time": "18:30",
+      "away": "LSU",
+      "home": "Ole Miss",
+      "away_pts": 28.9,
+      "home_pts": 25.9,
+      "model_home_line": 3,
+      "stored_home_line": 3.0,
+      "lean": "No edge",
+      "edge": 0.0,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 54.9
+    },
+    {
+      "time": "18:30",
+      "away": "New Mexico",
+      "home": "Oklahoma",
+      "away_pts": 18.9,
+      "home_pts": 31.2,
+      "model_home_line": -12.4,
+      "stored_home_line": -21.0,
+      "lean": "New Mexico",
+      "edge": 8.6,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_quarterback_unresolved"
+        ],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 50.1
+    },
+    {
+      "time": "18:30",
+      "away": "BYU",
+      "home": "Colorado State",
+      "away_pts": 35.1,
+      "home_pts": 20.4,
+      "model_home_line": 14.8,
+      "stored_home_line": 17.5,
+      "lean": "Colorado State",
+      "edge": 2.7,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 55.5
+    },
+    {
+      "time": "18:30",
+      "away": "Colorado",
+      "home": "Northwestern",
+      "away_pts": 24.1,
+      "home_pts": 25.9,
+      "model_home_line": -1.9,
+      "stored_home_line": -3.5,
+      "lean": "Colorado",
+      "edge": 1.6,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 1
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 50.0
+    },
+    {
+      "time": "18:30",
+      "away": "West Virginia",
+      "home": "Virginia",
+      "away_pts": 21.2,
+      "home_pts": 34.1,
+      "model_home_line": -12.9,
+      "stored_home_line": null,
+      "lean": "No edge",
+      "edge": null,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 55.3
+    },
+    {
+      "time": "18:30",
+      "away": "Virginia Tech",
+      "home": "Maryland",
+      "away_pts": 28.8,
+      "home_pts": 28.4,
+      "model_home_line": 0.4,
+      "stored_home_line": 3.0,
+      "lean": "Maryland",
+      "edge": 2.6,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 57.1
+    },
+    {
+      "time": "18:30",
+      "away": "Michigan State",
+      "home": "Notre Dame",
+      "away_pts": 16.4,
+      "home_pts": 39.8,
+      "model_home_line": -23.4,
+      "stored_home_line": -29.0,
+      "lean": "Michigan State",
+      "edge": 5.6,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 56.1
+    },
+    {
+      "time": "18:45",
+      "away": "Kennesaw State",
+      "home": "Tennessee",
+      "away_pts": 16.9,
+      "home_pts": 43.1,
+      "model_home_line": -26.2,
+      "stored_home_line": -35.5,
+      "lean": "Kennesaw State",
+      "edge": 9.3,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 60.0
+    },
+    {
+      "time": "19:00",
+      "away": "UTSA",
+      "home": "Texas",
+      "away_pts": 13.4,
+      "home_pts": 44.0,
+      "model_home_line": -30.6,
+      "stored_home_line": -30.0,
+      "lean": "Texas",
+      "edge": 0.6,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 57.5
+    },
+    {
+      "time": "19:00",
+      "away": "Arkansas State",
+      "home": "TCU",
+      "away_pts": 19.6,
+      "home_pts": 35.9,
+      "model_home_line": -16.2,
+      "stored_home_line": -19.0,
+      "lean": "Arkansas State",
+      "edge": 2.8,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 55.5
+    },
+    {
+      "time": "19:00",
+      "away": "East Texas A&M",
+      "home": "Tulsa",
+      "away_pts": 26.4,
+      "home_pts": 26.2,
+      "model_home_line": 0.3,
+      "stored_home_line": -42.5,
+      "lean": "East Texas A&M",
+      "edge": 42.8,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 52.6
+    },
+    {
+      "time": "19:00",
+      "away": "UAB",
+      "home": "Louisiana",
+      "away_pts": 24.3,
+      "home_pts": 34.9,
+      "model_home_line": -10.6,
+      "stored_home_line": -7.0,
+      "lean": "Louisiana",
+      "edge": 3.6,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 59.2
+    },
+    {
+      "time": "21:00",
+      "away": "South Dakota",
+      "home": "Boise State",
+      "away_pts": 25.7,
+      "home_pts": 30.3,
+      "model_home_line": -4.6,
+      "stored_home_line": -28.0,
+      "lean": "South Dakota",
+      "edge": 23.4,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 56.0
+    },
+    {
+      "time": "21:00",
+      "away": "James Madison",
+      "home": "San Diego State",
+      "away_pts": 26.9,
+      "home_pts": 25.1,
+      "model_home_line": 1.9,
+      "stored_home_line": -1.5,
+      "lean": "James Madison",
+      "edge": 3.4,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 52.0
+    },
+    {
+      "time": "21:30",
+      "away": "Northern Illinois",
+      "home": "Arizona",
+      "away_pts": 10.7,
+      "home_pts": 36.9,
+      "model_home_line": -26.2,
+      "stored_home_line": -34.5,
+      "lean": "Northern Illinois",
+      "edge": 8.3,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 47.5
+    },
+    {
+      "time": "21:30",
+      "away": "North Dakota State",
+      "home": "Sacramento State",
+      "away_pts": 39.2,
+      "home_pts": 14.6,
+      "model_home_line": 24.6,
+      "stored_home_line": 26.5,
+      "lean": "Sacramento State",
+      "edge": 1.9,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 3,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 53.8
+    },
+    {
+      "time": "22:00",
+      "away": "Purdue",
+      "home": "UCLA",
+      "away_pts": 22.2,
+      "home_pts": 33.1,
+      "model_home_line": -10.9,
+      "stored_home_line": -14.0,
+      "lean": "Purdue",
+      "edge": 3.1,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 55.3
+    },
+    {
+      "time": "22:00",
+      "away": "Montana",
+      "home": "Oregon State",
+      "away_pts": 28.1,
+      "home_pts": 25.4,
+      "model_home_line": 2.8,
+      "stored_home_line": -17.5,
+      "lean": "Montana",
+      "edge": 20.3,
+      "quality": {
+        "qualified": false,
+        "risk_flags": [
+          "away_unverified_elo_provenance",
+          "away_missing_team_metrics"
+        ],
+        "sample_games": {
+          "away": 0,
+          "home": 2
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 53.5
+    },
+    {
+      "time": "22:00",
+      "away": "Fresno State",
+      "home": "San Jos\u00e9 State",
+      "away_pts": 28.4,
+      "home_pts": 23.2,
+      "model_home_line": 5.3,
+      "stored_home_line": 5.5,
+      "lean": "San Jos\u00e9 State",
+      "edge": 0.2,
+      "quality": {
+        "qualified": true,
+        "risk_flags": [],
+        "sample_games": {
+          "away": 2,
+          "home": 3
+        },
+        "probability_status": "uncalibrated_model_estimate"
+      },
+      "total": 51.6
+    }
+  ]
+}

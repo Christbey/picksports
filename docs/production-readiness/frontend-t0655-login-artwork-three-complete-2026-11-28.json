@@ -1,0 +1,32 @@
+{
+  "files": 3,
+  "lines": 625,
+  "coverage_sha256": "665144b4e17d740c9fa5ced1c10f48fcfd83aee26b0a8ec26072afa1eabb675f",
+  "rows": [
+    {
+      "path": "resources/js/pages/auth/Login.vue",
+      "sha256": "18965dadc600705d5aebc877055b41a0d55ee85c42f58453989fac13728c85e7",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 547,
+      "semantic_notes": "Whole547line SFC including styles; generated password form and passkey flow, explicit start/pending-complete telemetry with error clear, password success reset, pending/error/UI alternate login state and server-configured providers. No credentials/authenticator/external navigation executed."
+    },
+    {
+      "path": "resources/js/assets/auth/passkey-mark-gray.svg",
+      "sha256": "89a2996b4ed778d134fd69fc773a9b42e917c087b4471296720e73302971e88d",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 39,
+      "semantic_notes": "Whole39line static SVG source: local styled paths/groups/viewBox only, no script/foreignObject/external image/link/font references. Login light mode consumer trace; no raster/visual certification or manual artwork authorship claim."
+    },
+    {
+      "path": "resources/js/assets/auth/passkey-mark-white.svg",
+      "sha256": "b858097072710fd1eb861aa6af2b2f4f66f1601986b4325cb46aa13633843468",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 39,
+      "semantic_notes": "Whole39line dark-mode variant static SVG source, explicit local fills and geometric paths; no executable or external resource reference. Generated Illustrator provenance preserved; no image edit or visual contrast acceptance claimed."
+    }
+  ],
+  "scope": "Complete private current source; static SVG XML review distinct from visual/creative generation and routehelper provenance. No runtime/device/network execution or new confirmed defect."
+}

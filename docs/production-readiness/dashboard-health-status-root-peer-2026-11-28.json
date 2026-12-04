@@ -1,0 +1,16 @@
+{
+  "schema": "root-dashboard-health-source-peer-v1",
+  "utc": "2026-11-27T23:59:21.482618+00:00",
+  "status": "accepted_for_strict_private_adoption",
+  "manifest_sha256": "9b3137385dcf14eb01692f63cd7d0ba85321a57de6f3122297a9d4b90bc1be1b",
+  "report_sha256": "9df2cf9d5cc52f2758e246265195a2e38460bebaa63015cba21e8eb53d1703b9",
+  "method": "Complete final controller and13-case test read, current2preimages/allpostimages/all18evidence/delegated6hashes verified. Inclusive observed1hour range, fail dominates unknown then warning then passing; single scalar SQL aggregate.",
+  "evidence": "Actual7misclassifications4positives before,74/1534 final focused/cohort,2Pint; no new execution by reviewer.",
+  "limits": [
+    "SQLite actual HTTP only; no native/production/all-driver or case/collation certificate.",
+    "No scheduler/service SLO/freshness completeness for all health checks, covered sports or scopes.",
+    "SQL aggregate returns bounded scalar projection, but does not bound rows scanned/storage/DB work.",
+    "Existing shared cacheTTL may retain prior payload until normal expiration; no cachepolicy retune.",
+    "No routes/controllers other than this private DashboardController repaired; no side-effecting healthcheck command executed."
+  ]
+}

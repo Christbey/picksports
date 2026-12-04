@@ -1,0 +1,14 @@
+# Small HTTP and page delegation wrappers
+
+Completed full reads of 40 current-source wrappers: 20 controllers, eight resources, one Fortify response and 11 page delegation components. Selection excluded any path already having a current SHA256/status=reviewed receipt; the adjacent 862-byte NBA Predictions wrapper was added to the <=800-byte selection. Exact scope and hashes are in the adjacent coverage CSV.
+
+Static binding checks:
+
+- All 18 sport ID controllers import the corresponding sport model, pass the intended gameId/teamId/playerId and render an existing matching sport page. The domain map's enabled detail routes use that namespace and matching parameter, behind auth/onboarded/verified and the configured prediction permission policy. No global custom route model binding overrides were found. Parent renderIdPage only forwards that ID.
+- Live scoreboard binds its authenticated web GET to LiveScoreboardPayloadService::payload(current user). Admin MLB monitoring binds an auth/admin GET to the MLB dashboard and mlb training dashboard. These checks do not certify service capacity, learned-model eligibility or all returned fields.
+- Permission resources have their intended role/permission callers; permissions are eager loaded and users_count is selected. Tier option resource emits only id/name/slug through the admin subscription caller. Admin payload inspector emits the service's data/meta shape behind v2.auth/admin; SportResource delegates the public catalog's SportContext metadata, not model credential/config objects.
+- CBB/NBA/WCBB TeamStat resources bind their own sport Game/Team resource constants to the shared basketball resource. Resolver mappings match model/resource families. This does not extend acceptance to all parent arithmetic or nested resource branches.
+- BracketInviteRegisterResponse is the actual Fortify RegisterResponse singleton. Both invitation redirect session writers use the server-generated relative bracket route; the response consumes redirect state/tokens and otherwise uses dashboard/intended redirect. No user-supplied arbitrary redirect writer was established.
+- Prediction pages use matching configured sport boards, stable banner keys and matching generated GET route helpers. Player-prop pages receive their uppercase sport and filters from the corresponding controller method, map to the matching lowercase API slug, and delegate to the shared shell. Parent shells/services were checked at binding boundaries, not newly certified end to end.
+
+No established wrapper misbinding was found, and no source changes or blanket new tests were introduced. This is source-only review: no runtime app/route bootstrap, database, provider, training, message or production operation ran. Existing business-service concerns (including monitoring resource volume and historical timestamps) remain outside this small-wrapper receipt.

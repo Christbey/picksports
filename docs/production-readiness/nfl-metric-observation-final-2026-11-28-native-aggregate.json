@@ -1,0 +1,21 @@
+{
+  "exit_code": 0,
+  "output": "PHP CI verified: 31 tests, 154 assertions, 4 shards; no missing, duplicate, skipped or failed tests.\n",
+  "command": [
+    "/usr/bin/python3",
+    "/private/tmp/nfl-metric-native-ygszlkwg/work/scripts/verify-php-ci-results.py",
+    "/private/tmp/nfl-metric-native-ygszlkwg/native-results",
+    "--shards=4"
+  ],
+  "log_sha256": "cfbce3e9796ac69867a7d25d4a4c3b013b74bc4cc360c9c61bd0983129e07882",
+  "exact_count": 31,
+  "shards": [
+    8,
+    8,
+    8,
+    7
+  ],
+  "legacy_preservation_separate": true,
+  "source_manifest_sha256": "a9160c5da6e1fe434e011ea83dff061b0feba6e30097e336218c8d7276cd5604",
+  "scope": "Native metric receipt inputs/storage/readers only, not whole application/Python/UI qualification."
+}

@@ -46,7 +46,7 @@ The read-only production audit on September 18, 2026 observed 432 completed call
 - Within 6 hours: 90-minute freshness, never extending beyond kickoff.
 - Existing report timestamps and expirations are never renewed by reuse. Entering a tighter window can make an earlier report due before its stored expiry.
 - Material source documents, availability/player-linkage, synced injury details, team/QB/coach/venue/kickoff changes and coarse weather/roof changes invalidate reuse. Document ordering, source-check timestamps and market-only changes do not cause paid research. Material candidate changes (bucketed outputs or decision context) require revalidation; identical and immaterial forecasts reuse the report.
-- Partial/insufficient reports and unknown failures with unchanged evidence retry no sooner than six hours (90 minutes near kickoff). Changed evidence can retry after a 15-minute minimum interval. A shared per-game lock prevents overlapping manual and scheduled requests.
+- Partial/insufficient reports and unknown failures with unchanged evidence retry no sooner than six hours (this interval can shorten when a tighter stage-specific freshness override is configured). Changed evidence can retry after a 15-minute minimum interval. A shared per-game lock prevents overlapping manual and scheduled requests.
 - Numerical projections and market revisions continue locally. Candidate hashes are captured before prompt compaction and include `raw_bet_classification`, exactly as the reviewer expects. The reuse check validates both evidence and candidate identity. The attempt fingerprint combines both identities, allowing a changed candidate to revalidate after the minimum interval, subject to the unchanged global/per-game budgets. No-web reviews or deferred revalidation retain `research_candidate_changed`; old arguments are never certified against a new forecast. Expired, changed, partial or deferred research remains on hold, including prop/market holds. Prediction payloads reject changed fingerprinted evidence and cannot fall back past a newer insufficient report to an older ready one.
 
 The scheduler still checks regularly and source ingestion continues. Full, bounded sourced requests are used when due; this is not yet a delta-only synthesis or Batch API implementation. Compact JSON removes prompt whitespace without dropping selected facts. The existing provider-citation contract remains enforced.
@@ -61,9 +61,9 @@ The scheduler still checks regularly and source ingestion continues. Full, bound
 | `NFL_RESEARCH_RESERVATION_USD` | 0.15 | Estimated reservation before a request; retained when cost is unknown |
 | `NFL_RESEARCH_MINIMUM_INTERVAL_MINUTES` | 15 | Minimum interval even when evidence changes |
 | `NFL_RESEARCH_RETRY_UNCHANGED_MINUTES` | 360 | Unchanged partial/failed retry interval, shortened by pregame freshness |
-| `NFL_RESEARCH_EARLY_FRESHNESS_MINUTES` | 1440 | Early-week research freshness |
-| `AI_NFL_GAME_CONTEXT_RESEARCH_FRESHNESS_MINUTES` | 360 | Standard research freshness |
-| `NFL_RESEARCH_PREGAME_FRESHNESS_MINUTES` | 90 | Close-to-kickoff freshness |
+| `NFL_RESEARCH_EARLY_FRESHNESS_MINUTES` | 2160 | Early-week research freshness |
+| `AI_NFL_GAME_CONTEXT_RESEARCH_FRESHNESS_MINUTES` | 2160 | Standard research freshness |
+| `NFL_RESEARCH_PREGAME_FRESHNESS_MINUTES` | 2160 | Close-to-kickoff freshness |
 
 A shared cache lock serializes the budget check and creation of the durable `ai_generations` reservation. The production cache must support distributed atomic locks. Completed/failed requests with measured usage use their recorded estimate; running requests, timeouts and other unpriced attempts retain at least the reservation. A missing usage ledger or model without matching configured pricing fails closed. `--force` bypasses reuse, not budgets, locks or retry spacing. Budget deferrals do not invoke the provider.
 
@@ -101,3 +101,9 @@ Deployed to Laravel Cloud production on September 18, 2026 in commit `f4231e88d4
 The cost controls need no new database migration beyond the existing AI usage ledger. The accompanying NFL signal index migration was confirmed applied. Deploy application code and rebuilt config cache together on future releases. Inspect `nfl:research-costs` and scheduler deferral reasons, and measure actual provider spend and coverage over a full cycle before claiming savings. Source checks and stale-data holds must remain active when the budget prevents more paid research.
 
 Official references: [OpenAI pricing](https://developers.openai.com/api/docs/pricing), [token usage and output limits](https://developers.openai.com/api/docs/guides/token-counting), [Batch API](https://developers.openai.com/api/docs/guides/batch). Batch processing is not used for late injury/inactive updates because its documented turnaround can be up to 24 hours.
+
+## Repository-default clarification — 2026-11-28
+
+The freshness table above now agrees with the current `config/nfl_research.php`: all three report-reuse defaults are 2,160 minutes. This corrects documentation only; it does not change configuration or establish effective production environment overrides. The separately configured source freshness, market freshness, and retry intervals retain their own meanings. Prior guide bytes are retained in the dated review evidence.
+
+The unchanged-evidence cooldown uses the smaller of the configured stage freshness and the unchanged retry interval, subject to other minimum intervals. At the repository defaults, `min(2160, 360)` is 360 minutes in every stage; 90 minutes is not a fixed near-kickoff default. This clarification is based on `ResearchSpendGuard` and `ResearchRefreshPolicy`, not an executed provider request.

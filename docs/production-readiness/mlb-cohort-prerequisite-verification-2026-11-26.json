@@ -1,0 +1,45 @@
+{
+  "status": "prerequisite_only_not_integrated",
+  "native_receipt": "/private/tmp/picksports-cohort-prerequisite-mysql-2026-11-26-attempt2-cleanup.json",
+  "native_receipt_sha256": "1ea6546de88bdbaa77acb0d572b9852da6dd8ed2ff02bdb089534c3e564205b8",
+  "native_chunks": [
+    {
+      "name": "instrumentation-unavailable",
+      "path": "tests/Integration/MySql/MlbArtifactCohortUnavailableTest.php",
+      "exit_code": 0,
+      "seconds": 0.29,
+      "summary": "1 passed (3 assertions)",
+      "log_sha256": "67d7e22398a753dd51d386977b8ed7dc30e1e3c0d125de4e1aabaefb49dc71dd"
+    },
+    {
+      "name": "cohort-prerequisites",
+      "path": "tests/Integration/MySql/MlbArtifactCohortSerializationTest.php",
+      "exit_code": 0,
+      "seconds": 51.67,
+      "summary": "4 passed (9 assertions)",
+      "log_sha256": "912df29ae3376a3aebd3755221b5da11f1e39bed891a31ffd5a42c7d10b2d218"
+    }
+  ],
+  "fixture_only_grants": [
+    "SELECT performance_schema.events_transactions_current",
+    "SELECT performance_schema.threads"
+  ],
+  "fixture_grants_restored": true,
+  "native_original_test_sha256": "387d3c452e4e10cdb3c96a844fe7aa74714dad55f3a22605f00fab96c8c6d66b",
+  "current_sources": {
+    "app/Services/MLB/MlbArtifactCohortSerializer.php": "47925f9caa117f07e8475f28edecfdf6b508904028c696d2346e9dfa022b9f5c",
+    "tests/Unit/MlbArtifactCohortSerializerTest.php": "7cc70aef92528b561996e59adfc1d66241ea9d491d6f5c21f3d1b0626b1c86cb",
+    "tests/Integration/MySql/MlbArtifactCohortSerializationTest.php": "a414e66848b08e2ac12d87684e00f2733587000e49c83ea97eb157a915f59d85",
+    "app/Services/ML/ModelPromotionEvaluator.php": "fbf6a4fe22594eacd9d142a5fd93f36c97fec920f12c58835eb08b290cdbd019"
+  },
+  "unit_tests": 7,
+  "unit_assertions": 20,
+  "open": [
+    "Actual staged weekly and remote completion integration",
+    "Two actual competing completions/current credential/source-context rollback proof",
+    "All observable MLB cohort mutation callers",
+    "Native instrumentation-off/missing-row control",
+    "Final current source primary-clock integration",
+    "No whole-tree green claim"
+  ]
+}

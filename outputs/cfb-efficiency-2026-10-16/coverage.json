@@ -1,0 +1,23 @@
+{
+  "games_by_season": {
+    "2026": 711,
+    "2025": 538
+  },
+  "play_observations_by_season": {
+    "2026": 92391,
+    "2025": 70480
+  },
+  "non_null_epa_by_season": {},
+  "overtime_observations": {
+    "2026:1": 41,
+    "2026:2": 15,
+    "2026:3": 3,
+    "2026:4": 1,
+    "2025:1": 32,
+    "2025:2": 13,
+    "2025:3": 2,
+    "2025:4": 2,
+    "2025:5": 2
+  },
+  "source": "authenticated PickSports production exports; accepted revisions; fixed as_of"
+}

@@ -1,0 +1,14 @@
+{
+  "scope": "# NFL monitoring market display qualification\n\nPrivate proposal: recorded win probabilities are displayed separately from market-specific scalars. Only the win-probability market retains its scalar probability fallback. Missing spread/total win probabilities remain unavailable; observed zero remains zero. Market deltas are separately labeled with probability units or points. No probability formulas, model/default/approval changes.\n\nPHP qualification is scoped to seven DTO cases (70 assertions) and separate existing compatibility (14 cases/166 assertions); these are not a whole PHP suite. Fresh Node qualification conserves 662 prior identities and adds six, with global quality and static client/SSR/standalone builds. Browser/SSR server and full-current PHP release acceptance remain separate. Original seven fixture setup errors and earlier UI formatting refusals remain immutable evidence.\n",
+  "qualified_base": 113,
+  "adopted_index": 114,
+  "source_asset_records": 557,
+  "asset_outputs": 380,
+  "obsolete_deletes": 173,
+  "standalone_dist_adopted": false,
+  "final_manifest_sha256": "80dff0fa1f891e0c14c6e386f6272639c2d3bd08084c8e9af01d005f066a806a",
+  "peer_path": "/private/tmp/nfl-monitor-final668-independent-20261128/root-final-adoption114-peer.json",
+  "peer_sha256": "74a3a2258e14e7234d61bfd6d513108fd52dda8e2e5ad91d753b6d2c24225c88",
+  "backups": "/private/tmp/nfl-monitor114-adoption-k161s6hg",
+  "no_bootstrap_schema_deployment": true
+}

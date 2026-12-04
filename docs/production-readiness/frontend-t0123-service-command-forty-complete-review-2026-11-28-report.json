@@ -1,0 +1,27 @@
+{
+  "files": 40,
+  "lines": 4086,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "inventory": "docs/production-readiness/private-candidate-current-file-inventory-2026-11-28T0123Z.csv",
+  "inventory_sha256": "aaa0d5042bf5178333039bd373319aba30d5543e1509e9efede88720c95106ce",
+  "selection": "inventoried_only command/service entries excluding current matching complete CSVs; six known prior full peer files additionally excluded without new credit.",
+  "status": "reviewed",
+  "depth": "complete_file_source_review",
+  "hash_recheck": "All40 exact current selected hashes stable at read completion",
+  "execution": "None; no PHP/Node/tests/native/provider/fit/simulation/application/index changes.",
+  "qualified_questions": [
+    "Operator failure/success summaries and optionalselector/current-versushistorical scope require actual supported controls after Full10.",
+    "Snapshot evaluation numericfinite/domain expectations and empty marketset evaluator behavior need owning callsite contract, no sourcepattern-onlyfix.",
+    "Typed artifact/schema budgets and archive duplicate release do not certify every downstream initial hydration/current owner or global memory bound."
+  ],
+  "coverage_sha256": "5b361523cfcace71f4112d99c42f60609b6be6cd683b0bb30bf059a18801f053",
+  "remaining_queue_count": 265,
+  "remaining_queue_sha256": "ab8e5afa3271cfb533aaadd5b71efbd64f05596f929a7bc644001ed61a96b30c",
+  "known_exclusions_sha256": "1ce1218058506f98670763b745464a3867da542218bb25fddaf1d63d4702e125",
+  "limits": [
+    "No delegated dependency whole-file credit from references.",
+    "No scientificapproval/calibration/actualprovider/license/nativeconcurrency acceptance.",
+    "Currentmatching standardizedreceipts excluded but no claim no other owner ever read selectedfiles.",
+    "Remainingqueue is inventory only; generateddocs denominator not inferred complete."
+  ]
+}

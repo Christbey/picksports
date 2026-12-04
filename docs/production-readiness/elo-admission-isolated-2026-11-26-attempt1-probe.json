@@ -1,0 +1,22 @@
+{
+  "base_path": "/private/tmp/picksports-elo-admission-verification-_t6jpok9",
+  "storage_path": "/private/tmp/picksports-elo-admission-verification-_t6jpok9/storage",
+  "environment": "testing",
+  "database_driver": "sqlite",
+  "configuration_cached": false,
+  "class_paths": {
+    "App\\Services\\Sports\\Elo\\EloDependencyGraph": "/private/tmp/picksports-elo-admission-verification-_t6jpok9/app/Services/Sports/Elo/EloDependencyGraph.php",
+    "App\\Services\\Sports\\Elo\\EloInputAdmission": "/private/tmp/picksports-elo-admission-verification-_t6jpok9/app/Services/Sports/Elo/EloInputAdmission.php",
+    "App\\Services\\Sports\\Elo\\EloAdmissionMode": "/private/tmp/picksports-elo-admission-verification-_t6jpok9/app/Services/Sports/Elo/EloAdmissionMode.php",
+    "App\\Services\\Predictions\\CanonicalTeamInputSnapshotBuilder": "/private/tmp/picksports-elo-admission-verification-_t6jpok9/app/Services/Predictions/CanonicalTeamInputSnapshotBuilder.php",
+    "App\\Support\\Sports\\CanonicalEventStart": "/private/tmp/picksports-elo-admission-verification-_t6jpok9/app/Support/Sports/CanonicalEventStart.php",
+    "App\\Services\\Sports\\Elo\\EloSourceContext": "/private/tmp/picksports-elo-admission-verification-_t6jpok9/app/Services/Sports/Elo/EloSourceContext.php",
+    "App\\Services\\Sports\\Elo\\EloCoordinatedWriter": "/private/tmp/picksports-elo-admission-verification-_t6jpok9/app/Services/Sports/Elo/EloCoordinatedWriter.php",
+    "App\\Services\\Sports\\Elo\\EloSeasonRollover": "/private/tmp/picksports-elo-admission-verification-_t6jpok9/app/Services/Sports/Elo/EloSeasonRollover.php",
+    "App\\Models\\SportEloApplication": "/private/tmp/picksports-elo-admission-verification-_t6jpok9/app/Models/SportEloApplication.php",
+    "App\\Models\\User": "/private/tmp/picksports-elo-admission-verification-_t6jpok9/app/Models/User.php",
+    "Tests\\TestCase": "/private/tmp/picksports-elo-admission-verification-_t6jpok9/tests/TestCase.php",
+    "Illuminate\\Foundation\\Application": "/private/tmp/picksports-elo-admission-verification-_t6jpok9/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+    "PHPUnit\\Framework\\TestCase": "/private/tmp/picksports-elo-admission-verification-_t6jpok9/vendor/phpunit/phpunit/src/Framework/TestCase.php"
+  }
+}

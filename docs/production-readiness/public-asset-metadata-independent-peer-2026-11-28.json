@@ -1,0 +1,79 @@
+{
+  "status": "ACCEPTED_SCOPED_STATIC_METADATA",
+  "accepted": true,
+  "proposal_sha256": "2167ab2ce55b09dacb4762592ad5adb72e57d6e03425da06e2ac91a84ac97d14",
+  "source_records": [
+    {
+      "path": "public/site.webmanifest",
+      "before": "09f3b39eb6c7b57613301bc09ab8b0d4fedec7ccd1294edf69948472547fba16",
+      "after": "21beb48e116a756e1150f96d0c78fce14b1414d30d2691b11694be08be2ce0de",
+      "source": "/private/tmp/root-public-asset-metadata-repair-20261128/source/public/site.webmanifest"
+    },
+    {
+      "path": "resources/views/app.blade.php",
+      "before": "fc5feff87ce1dabeeea4670082b4b9133aaa02a9c5ea8d0dca07c7a0b4ecab36",
+      "after": "c210080c7603c3cd56ad66f4d15a8a3a676435bbadeeed079e0c375a9eb6386b",
+      "source": "/private/tmp/root-public-asset-metadata-repair-20261128/source/resources/views/app.blade.php"
+    }
+  ],
+  "pins": {
+    "/private/tmp/root-public-asset-metadata-repair-20261128/proposal.json": "2167ab2ce55b09dacb4762592ad5adb72e57d6e03425da06e2ac91a84ac97d14",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/public/site.webmanifest": "09f3b39eb6c7b57613301bc09ab8b0d4fedec7ccd1294edf69948472547fba16",
+    "/private/tmp/root-public-asset-metadata-repair-20261128/source/public/site.webmanifest": "21beb48e116a756e1150f96d0c78fce14b1414d30d2691b11694be08be2ce0de",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/resources/views/app.blade.php": "fc5feff87ce1dabeeea4670082b4b9133aaa02a9c5ea8d0dca07c7a0b4ecab36",
+    "/private/tmp/root-public-asset-metadata-repair-20261128/source/resources/views/app.blade.php": "c210080c7603c3cd56ad66f4d15a8a3a676435bbadeeed079e0c375a9eb6386b",
+    "/private/tmp/root-public-asset-metadata-repair-20261128/app.blade.php.diff": "719a2e017d6cd60cc0c43b20b9341dc1903c1d96f5e47923a32a6b2f0bb70e5e",
+    "/private/tmp/root-public-asset-metadata-repair-20261128/site.webmanifest.diff": "974b6150a49af5bcfd51ebf4de5107355540876f3222326a8e00822be8c34d35"
+  },
+  "manifest_icons": [
+    {
+      "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/public/icon-192.png",
+      "sha256": "5192742f34e63eaddf58c86eea70386c4a6ea29272fb77e0c161f66642051717",
+      "actual_IHDR": [
+        192,
+        192
+      ],
+      "declared_sizes": "192x192"
+    },
+    {
+      "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/public/icon-512.png",
+      "sha256": "ad47c541688e554b1f79f77aae66a77e8cfc73de00e987f6f7994a5cf7c2503e",
+      "actual_IHDR": [
+        512,
+        512
+      ],
+      "declared_sizes": "512x512"
+    },
+    {
+      "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/public/icon-512-maskable.png",
+      "sha256": "ad47c541688e554b1f79f77aae66a77e8cfc73de00e987f6f7994a5cf7c2503e",
+      "actual_IHDR": [
+        512,
+        512
+      ],
+      "declared_sizes": "512x512"
+    },
+    {
+      "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/public/apple-touch-icon.png",
+      "sha256": "ad47c541688e554b1f79f77aae66a77e8cfc73de00e987f6f7994a5cf7c2503e",
+      "actual_IHDR": [
+        512,
+        512
+      ],
+      "declared_sizes": "512x512"
+    }
+  ],
+  "checks": [
+    "Exactcurrent2preimages/proposedposts match",
+    "Only declared applePNGsize180x180->512x512; all4declaredPNG IHDRs matchactualbytes",
+    "Only fixedOpenGraphwidth/heighttags removed; imageURL/alt/canonical/title/Twitter/otherBladebytes unchanged",
+    "No images edited; no appbootstrap/test/browser/network/provider executed"
+  ],
+  "depth": "Exact2sourcepost/preimage comparison +completeJSONmanifest/staticIHDRvalidation; targetedowningOpenGraphBladefragment, not duplicatewholeBladecredit",
+  "reason": "Current configured/mirroredshare image is not proven to have a universal fixeddimension; omission is truthful without asserting remoteobjectsize or editingbinaryassets.",
+  "limits": [
+    "No remote mirror dimension, productionasset/deployment or browser-render/PWAplatformbehavior certificate.",
+    "PNGheader staticvalidation only, no imageediting or visualquality claim."
+  ],
+  "utc": "2026-11-28T07:41:18.869680+00:00"
+}

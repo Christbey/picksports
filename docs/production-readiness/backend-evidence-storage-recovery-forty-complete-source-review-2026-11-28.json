@@ -1,0 +1,256 @@
+{
+  "files": 40,
+  "lines": 4008,
+  "review_depth": "complete_file_source_review",
+  "status": "reviewed",
+  "scope": "Complete current source reads; selected remaining exact-current receipt gaps, smallest-file order to complete bounded cohorts; historical targeted reviews may overlap.",
+  "execution": "No PHP, Node, tests, DB, providers, model fits or application edits. Python used only for file reads/hashes/report publication.",
+  "limits": [
+    "No new pass counts/native or production certification. Existing MySQL tests read only; native labels describe intended test controls.",
+    "Synthetic factory approval/provenance/activation settings are local fixture declarations, not production source certification.",
+    "No new demonstrated runtime defect; observer/bulk/concurrency boundaries retain owning protocol limits.",
+    "Selection excludes exact current full-file receipts and T0123 complete rows, including prior80 publications; not80 historically unique reviews."
+  ],
+  "files_reviewed": [
+    {
+      "path": "tests/Integration/MySql/NflUnknownKickoffSchemaTest.php",
+      "sha256": "df169f568390ccf047f499ac150fbf34c0b6d85390055a0add9551c55543f7ce",
+      "lines": 80,
+      "semantic_notes": "Native NFL TIME nullable expansion preserves metadata/fractional bytes; unknown imported clock versus genuine midnight and unexpected-type refusal."
+    },
+    {
+      "path": "tests/Feature/Validation/PredictionValidationCoverageTest.php",
+      "sha256": "587a0864d580b9636d953f7a3077f19f6468c2a769002a17cd0e54f33bc4c8b5",
+      "lines": 81,
+      "semantic_notes": "Completeness/readiness share selected authority, published revision/future-date rules; factory safety flags are synthetic fixtures."
+    },
+    {
+      "path": "tests/Feature/InjuryImpactPreloadTest.php",
+      "sha256": "d8ef2cf2fdd4030de9ed0cc1f58bf85283c8fb4904c82dc1909f4948ab379877",
+      "lines": 82,
+      "semantic_notes": "Batch injury lookback equals individual scores with one stats query; disabled weighting zero reads; public page bounded query count."
+    },
+    {
+      "path": "tests/Feature/ML/TrainingSourceInventoryAdmissionTest.php",
+      "sha256": "e82b73cf45f0b6e035aa421ce6b3ace8cdc87849643c768a875f7275cf187c27",
+      "lines": 82,
+      "semantic_notes": "Temporary source inventory checks per-file budget/symlink refusal and distinct weekly/remote hashing extension semantics; no executor runs."
+    },
+    {
+      "path": "tests/Feature/Predictions/GeneratePredictionNarrativeJobTest.php",
+      "sha256": "772d647f6aae27908ebb7ce34c853d17c0087ee58da4cb37505bb6b2c20d68ad",
+      "lines": 83,
+      "semantic_notes": "Fake narrative agent and synthetic token settings verify unique mode and persisted input hash/narrative; no live AI prompt."
+    },
+    {
+      "path": "tests/Feature/Notifications/PredictionDeliveryPreparationTest.php",
+      "sha256": "074aa1021f924f23ee8b328c96c1c02666a202f8dd2cd660c6e7c08abd0a6121",
+      "lines": 87,
+      "semantic_notes": "Digest exact eligibility precedes cap; legacy clock overrides retained; missing selected MLB forecast not re-resolved; explicit context sport check."
+    },
+    {
+      "path": "tests/Feature/Api/V2/PredictionSourceSelectionTest.php",
+      "sha256": "37f473f69e5993e306296efb81c1a11fcc6b938128c574ad8431a6d4e891c181",
+      "lines": 89,
+      "semantic_notes": "All seven sports select canonical or legacy consistently with no fallback; draft excluded and published public IDs propagated."
+    },
+    {
+      "path": "tests/Feature/ML/CsvDatasetStreamingTest.php",
+      "sha256": "522498121b8a1017dc31de3b7779d3f8f1d030bacf1841e368f97ec4e2663181",
+      "lines": 89,
+      "semantic_notes": "Single-use CSV spooling retains late columns/binary scalar bytes; producer failure and empty iterable preserve destination; derived collision refused."
+    },
+    {
+      "path": "tests/Feature/AdminEmailReportRenderingTest.php",
+      "sha256": "c7c94c0853ad6770be3fb9abf05c1da6479df1aa5b33e48321c89d701ee3fd05",
+      "lines": 91,
+      "semantic_notes": "Rendered report distinguishes transport acceptance/backlog/unavailable evidence and bounded failure samples; no delivery certification."
+    },
+    {
+      "path": "tests/Feature/Api/V2/GameObservedStartContractTest.php",
+      "sha256": "2acf82811287ff6fe9b9112b47f9cd862e9b41f7659a414439e595cde420fe2e",
+      "lines": 91,
+      "semantic_notes": "Observed clocks govern before-game cutoff, completed-only filtering and null-versus-zero dashboard markets; invalid TIME retained raw/unavailable."
+    },
+    {
+      "path": "tests/Feature/Settings/WebPushSubscriptionControllerTest.php",
+      "sha256": "874156859688cd6e0a00f0672e43f509607a9c4521db9ed633d8f591e7920658",
+      "lines": 91,
+      "semantic_notes": "Web push endpoints preserve per-user subscription create/delete/config and unavailable test response; mocked service only."
+    },
+    {
+      "path": "tests/Integration/SQLite/CFB/ImportFpiRequiredDataTest.php",
+      "sha256": "35c1d466f5e7022d82ce20f9930d7e06ba6db14703ba1700c2c1ee2ede0b28ab",
+      "lines": 91,
+      "semantic_notes": "Original seven FPI declarations expanded to observed standalone contracts: empty/coverage/unchanged timestamp/cache1call2weeks; activated synthetic head."
+    },
+    {
+      "path": "tests/Integration/SQLite/RegistryDatasetAllocationTest.php",
+      "sha256": "e09ec9f71540e8e685c1e524165583fa031dc2fdbebe2e9abface69fdb042c73",
+      "lines": 91,
+      "semantic_notes": "Large metadata built inside SQLite tests2MiB and lexical budgets; near-budget key preservation; no native allocation or hard RSS proof from source read."
+    },
+    {
+      "path": "tests/Feature/BettingRecommendations/NflPropMatchupAdjustmentTest.php",
+      "sha256": "3ea1e8d32f115858125723c1e3b65b7f169c018414ddc3a0f6a3260015c461e8",
+      "lines": 92,
+      "semantic_notes": "Experiment-only matchup adjustment excludes future/prior/preseason/unfinished and missing stats; published v4 math stays unchanged."
+    },
+    {
+      "path": "tests/Feature/MarchMadnessBracketPageTest.php",
+      "sha256": "62056b3b0d2856e01fae5a06e0a566cf72997554998fe2bd7733b3ff7fd4c50b",
+      "lines": 93,
+      "semantic_notes": "Bracket unresolved teams render; probability null/zero/valid retained without invented opposite side when unknown."
+    },
+    {
+      "path": "tests/Feature/Api/V2/SanctumScopeAdmissionTest.php",
+      "sha256": "e70b557b14d80b2614429a385304d986ca5f48d2f42d2f34b7f6d561153282e9",
+      "lines": 94,
+      "semantic_notes": "Real token ability checks separate read/write/admin policy and web sessions; revoked/expired rejected, queue/HTTP faked."
+    },
+    {
+      "path": "tests/Feature/CFB/CfbWeatherEvidenceTest.php",
+      "sha256": "eeebae95b161db4814b2096f0eb3676190c0b2f7f3cd68b4b9096129827b8e05",
+      "lines": 94,
+      "semantic_notes": "Fake forecast/geocoding uses UTC kickoff, qualified venue and receipt-before-capture; per-game timeout reports partial failure."
+    },
+    {
+      "path": "tests/Feature/Predictions/CurrentPredictionReviewTest.php",
+      "sha256": "328d07ceb7c35a6d79a3a0dfd4592acb67547efa1f4ac3cd47e5b0ea8a0b2126",
+      "lines": 97,
+      "semantic_notes": "Current review rechecks quote/evidence/approval and does no SQL writes; withdrawn/expired/incompatible hidden; instance history immutability."
+    },
+    {
+      "path": "tests/Integration/MySql/EloBaselineAdmissionSnapshotTest.php",
+      "sha256": "2bb6d38a3e4f190a92ffa51cd6a042bc498644189488f461344af7d7043074e2",
+      "lines": 98,
+      "semantic_notes": "Native baseline projection drift and newer admission behind RR; datetime6/restrictive FKs and physical-target alias identity."
+    },
+    {
+      "path": "tests/Feature/Api/Auth/PasskeyTokenAuthTest.php",
+      "sha256": "978d8bbc5fdde626469f981ef480b908ce26a8688004a0fc6a3a95a26516380c",
+      "lines": 101,
+      "semantic_notes": "Actual synthetic RSA signed assertion issues bearer and advances passkey counter; crypto code read, not executed."
+    },
+    {
+      "path": "tests/Feature/Services/OddsApiServiceTest.php",
+      "sha256": "0c8158b511b4aca62ed40120e685d81ac92a8953f2d2603a20ffc94893aa968b",
+      "lines": 101,
+      "semantic_notes": "Fake odds calls preserve Z timestamp,4h NFL TTL,24h quota cooldown/account-key isolation and WCBB two-book request."
+    },
+    {
+      "path": "tests/Integration/SQLite/ProfileUpdateTest.php",
+      "sha256": "ce3653a6fd6088ced663c40bbe2b0e4653a5d625b1d30eaf62b85aae5a804651",
+      "lines": 101,
+      "semantic_notes": "Standalone profile commit fixture retains update/email verification/delete/password controls and resets migration state."
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbPeriodRegistrationPartialBoundaryTest.php",
+      "sha256": "c1cf8d33cd0d36a86fed20b83d93691ea81172f88e0ed2845106e504e493d92f",
+      "lines": 102,
+      "semantic_notes": "Reconstructed or caller-flag period registration refuses before SQL/storage partials; explicitly unsupported reviewed source/selection protocol."
+    },
+    {
+      "path": "tests/Feature/DeveloperPlatform/DeveloperMeterBatchTest.php",
+      "sha256": "b9854b1673c49165064bfd4afc0bb6f63b5223c956eabeed518541d2583064d8",
+      "lines": 103,
+      "semantic_notes": "Half-open developer usage aggregation and immutable repeat batch; command builds pending payload without Stripe export."
+    },
+    {
+      "path": "tests/Feature/CBBPlayerStatsLeaderboardTest.php",
+      "sha256": "4215aa0a79c7bd8ca4e4b14b292acdcc41e70f9040e3ecc273f7fcb909c95477",
+      "lines": 105,
+      "semantic_notes": "CBB estimated EPA exact fixture arithmetic and season-filtered threes distinguish null samples from recorded zero."
+    },
+    {
+      "path": "tests/Feature/Listeners/TriggerGameFinalizationGradingTest.php",
+      "sha256": "0b5eb2420d14f7d9373a81822b8229c8ec84dead8c779d7499fdf87a6ebc659f",
+      "lines": 105,
+      "semantic_notes": "Finalization listener unique per game; grades only target and records baseline/calibrated Brier comparison without changing other game."
+    },
+    {
+      "path": "tests/Feature/ScheduledWorkloadMemoryTest.php",
+      "sha256": "f6137b12c8cfa7d2516fd5e76d935522701fff91c3c8a00b4ef22b4349e963e8",
+      "lines": 105,
+      "semantic_notes": "Heavy scheduler dispatch unique pending work, worker success/failure heartbeats, nested ownership and payload-free timing sample."
+    },
+    {
+      "path": "tests/Feature/Auth/PasskeyRegistrationOwnershipTest.php",
+      "sha256": "bbfe694f169149c81aa7a51bfaea536c85f7a12d95d8e03433ccad69a50c697d",
+      "lines": 110,
+      "semantic_notes": "Same-connection query hook inserts foreign credential between lookup/write; cancellation refused; parsing boundary mocked, not native concurrency proof."
+    },
+    {
+      "path": "tests/Integration/SQLite/WeeklyTrainingRecoveryTest.php",
+      "sha256": "d5f78f3c1aa35ac114886def0f682aabb0a962b04b3ddc631ebd8182defe0e5a",
+      "lines": 110,
+      "semantic_notes": "Real observed MLB export and opaque synthetic bundle with fake executor qualify recovery/replay; changed frozen dataset refuses, no fit."
+    },
+    {
+      "path": "tests/Feature/Api/V2/CfbGenericWindowRecoveryTest.php",
+      "sha256": "ca6510e6a6a53d34b6ab59ed1e53f903bb8ed09c5155d88a3452375cd1be37c4",
+      "lines": 112,
+      "semantic_notes": "CFB calendar inventory permits unknown descriptive date while precise cutoff requires observation; bounded SQL header/1001 overflow/prelimited refusal."
+    },
+    {
+      "path": "tests/Feature/Api/V2/LiveScoreboardDateWindowTest.php",
+      "sha256": "25f68aeef3388c679e643b5bb0e9b0332ad68969bf3e31fc37bd51815d0c42c9",
+      "lines": 113,
+      "semantic_notes": "Business-day scoreboard distinguishes MLB epoch/NFL date-only/UTC midnight and canonical wall storage; oversized metadata excluded."
+    },
+    {
+      "path": "tests/Feature/Predictions/PredictionFeatureSnapshotArchiveTest.php",
+      "sha256": "2ce42f2e324c672a1ce7acff2817d1a4d9823fb73ecbb6fb1e7ac8fe4dc99747",
+      "lines": 113,
+      "semantic_notes": "Feature archive projections preserve logical JSON/SQL scalars; missing object refuses; pilot leaves inline source untouched; explicit payload release."
+    },
+    {
+      "path": "tests/Feature/Validation/CollegeBasketballReadinessEligibilityTest.php",
+      "sha256": "54673556f54f1b07ef1684f629e97686df8f08b1481edc5078858e4f52b8e139",
+      "lines": 113,
+      "semantic_notes": "College readiness counts placeholder holds separately from missing teams/forecasts; prior-season frozen metrics require permission and correct identity."
+    },
+    {
+      "path": "tests/Feature/CFB/CfbMetadataHorizonRecoveryTest.php",
+      "sha256": "1ad578924f8d8a6ea5fc2fa286872c3c4030e981cbad80f42f5a9b683aa5d8a0",
+      "lines": 114,
+      "semantic_notes": "Explicit unknown CFB carrier verifies before horizon, dry-run no provider, past-known excluded, malformed ID/capacity cannot broaden recovery."
+    },
+    {
+      "path": "tests/Integration/MySql/MlbArtifactCohortSerializationTest.php",
+      "sha256": "a414e66848b08e2ac12d87684e00f2733587000e49c83ea97eb157a915f59d85",
+      "lines": 114,
+      "semantic_notes": "Native cohort actual TX isolation versus session default, empty-range insert1205/retry and full-membership lock; same-PDO reopen refused."
+    },
+    {
+      "path": "tests/Feature/Predictions/SnapshotStoredClockIntegrityTest.php",
+      "sha256": "377aaf8f7d9f672d9a3d4fb7335e5910d356d3ca018b056da9a67ab7913333b4",
+      "lines": 116,
+      "semantic_notes": "Raw clock provenance cannot be upgraded by caller safety flags or stale Event midnight; genuine/fractional clocks and identity backfill retained."
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbPeriodMaterializationBoundaryTest.php",
+      "sha256": "b0c55ac1af432642fda1e448ae4b172725f6a797e2a0f45398a33a5b49df1356",
+      "lines": 116,
+      "semantic_notes": "Period standalone store refuses inherited TX, retains observed unknown-pitcher fallback and refuses late Event owner without lock widening."
+    },
+    {
+      "path": "tests/Integration/MySql/MlbPeriodMaterializationLockOrderTest.php",
+      "sha256": "84a08207ce94819b3ca4f49118d076ae61d0cfbb9990ecfc7ba8276b12c02f97",
+      "lines": 118,
+      "semantic_notes": "Native independent Event owner leaves Game available before Event1205; rollback/no snapshots and released-owner positive; bounded schedule only."
+    },
+    {
+      "path": "tests/Feature/Sports/EloImportedClockAdmissionTest.php",
+      "sha256": "970a975da6565e92d7c950a990e0da2fbc95f80d7d98f267c9d9a73f262d3442",
+      "lines": 120,
+      "semantic_notes": "Activated synthetic Elo baseline refuses proven imported missing clock/oversized metadata but admits observed midnight; no fabricated application flags."
+    },
+    {
+      "path": "tests/Integration/MySql/BasketballLeaderboardPhaseIntegrityTest.php",
+      "sha256": "2de866c5baa77a437951dc761b9b96f0974e2ad4abbfcaba57190d4146b8dfe0",
+      "lines": 120,
+      "semantic_notes": "Native configured integer phase binding excludes unknown/coercible aliases, empty candidates do not broaden; football VARCHAR aliases separate."
+    }
+  ]
+}

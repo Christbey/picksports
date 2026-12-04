@@ -1,0 +1,34 @@
+{
+  "schema": "strict-private-subscription-tier-boundary-adoption-v1",
+  "at_utc": "2026-11-27T23:27:57.480040+00:00",
+  "manifest": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/manifest.json",
+  "manifest_sha256": "7681d62ed72954732b3580338175fceffbe2d58b4ef6439350396b30ffe48d97",
+  "report_sha256": "09c6a5587747c476407e06b2596616aa15423a26390487cc4827430ca623d684",
+  "changes": [
+    {
+      "path": "app/Http/Middleware/EnsureUserIsSubscribed.php",
+      "source": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/overlay/app/Http/Middleware/EnsureUserIsSubscribed.php",
+      "expected_preimage_sha256": "7adab62086f44fb9335129d01ba5b3957314dca0e71ac97e48ecfeeda76c5997",
+      "sha256": "b4a675ee3dfcbde77b2e5f2153f58bcec23b84baf488f22639af7e4f5c0abf64"
+    },
+    {
+      "path": "tests/Feature/Authorization/SubscriptionTierBoundaryTest.php",
+      "source": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/overlay/tests/Feature/Authorization/SubscriptionTierBoundaryTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "45eb6c4d1f4657660c59a288d07bbd70051b99101172b382f4a3615e790dd8b5"
+    }
+  ],
+  "peer": {
+    "path": "/private/tmp/frontend-subscription-tier-two-source-evidence-peer-2026-11-27.json",
+    "sha256": "b53bb65c8f9f5655decab1b72cf0ea2ba9b21a9182300249b2f2ed80d02b96ee"
+  },
+  "proof": "Before8actualsyntheticrouteHTTP200fail4configuredpositive16assert; formatted21/46PASS256M2.10Pest/2.189wrapper +2Pint0; all9originalsubscriptioncases retained.",
+  "scope": "Unknown explicit tier refusal; null omission/configured tier ordering/auth/subscription and explicit bypass preserved. Defensive middleware only; no production alias route usage found.",
+  "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/subscription-tier-boundary-adoption-backup",
+  "limits": [
+    "Actual production route inventory currently has no subscribed alias usage outside synthetic test routes; defensive middleware correction, not demonstrated production access bypass.",
+    "Configuration tier ordering/default tier/founding/stripe paid logic unchanged; no charges/providercalls/nativeDB.",
+    "Frozen9COW only; later acceptedsource not blanketqualified; no Full9pass transferred to new repair."
+  ],
+  "source_posts_verified": true
+}

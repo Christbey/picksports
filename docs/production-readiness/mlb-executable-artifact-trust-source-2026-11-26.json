@@ -1,0 +1,20 @@
+{
+  "finding": "MLBEXEC-01",
+  "state": "OPEN; source-only trust-boundary evidence, no payload execution",
+  "source_state_at_review": {
+    "ml/mlb/src/picksports_mlb_ml/inference.py": "b00e2b1b8d498fd5c71900ba9a308ff12321e041f14349d7dc16d460f1bd0b94",
+    "ml/mlb/src/picksports_mlb_ml/periods.py": "23d7494e69683335f12e61fbc389ca0594e2b8e788bc9f20b2b39018b49216eb",
+    "app/Services/MLB/MlbTabularModelInferenceService.php": "611890865a5a0fd4e477d787bbbd112986eedf48730de3e4d0031c0281808ab5",
+    "app/Services/MLB/MlbPeriodModelInferenceService.php": "799fd10cbd30487c9fb4b8d88bd927ed8899969fc2e1d0969ed9c05f5d57d362",
+    "app/Services/ML/RemoteTrainingService.php": "a89b2ccd05a9c9c92146c68da2f3e51036463f83abe660768d779ec79d899801",
+    "app/Console/Commands/Sports/TrainingWorkerCredentialCommand.php": "4df2ef083ed2eac599f15502932d6cea9c396b62d6e5cc9ef455dc28c1ff7216",
+    "app/Http/Middleware/AuthenticateTrainingWorker.php": "a60e8e4c877c5c1b0c9aacc3d1299716817ed33108df9df4db5650f418746856",
+    "routes/ml-worker.php": "8ed7157c719003db3c1d026cacb088d4863500ec7c98cde9b9816cded67ff820"
+  },
+  "limits": [
+    "Inference env blocks separately owned by root; later hashes may differ",
+    "No unauthenticated endpoint exploitation claimed",
+    "ZIP/content hashes attest consistency, not safe executable deserialization",
+    "No malicious pickle/model executed; no training/provider/network operations"
+  ]
+}

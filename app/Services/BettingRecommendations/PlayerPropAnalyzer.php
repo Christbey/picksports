@@ -13,7 +13,6 @@ use App\Services\CFB\CfbPropScoringShadowRecorder;
 use App\Services\CFB\CfbRelativeVariabilityPenalty;
 use App\Services\NFL\NflPlayerPropCoverage;
 use App\Services\OddsApi\OddsApiService;
-use App\Services\Sports\SportsDateWindowService;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -388,7 +387,7 @@ class PlayerPropAnalyzer
         $playerPropModel = $sportConfig['player_prop_model'];
 
         // Get player props filtered by date/game selection
-        $props = $playerPropModel::query()
+        $props = $playerPropModel::query()->whereNull('graded_at')->whereDoesntHave('gradeRevisions')
             ->when($sport === 'CFB', fn ($query) => $query->where('is_current', true))
             ->whereHas('game', function ($q) use ($dateFilter, $gameFilter) {
                 if ($dateFilter) {
@@ -1689,7 +1688,7 @@ class PlayerPropAnalyzer
         if ($prop instanceof PlayerProp) {
             app(CfbPropScoringShadowRecorder::class)->record($prop, $analysis);
         }
-        $prop->forceFill([
+        $this->persistMutableSnapshot($prop, [
             'recommended_side' => $analysis['recommendation'] ?? null,
             'confidence_score' => $analysis['confidence'] ?? null,
             'predicted_over_probability' => $analysis['model_over_probability'] ?? null,
@@ -1707,12 +1706,12 @@ class PlayerPropAnalyzer
                 'narrative_latency_ms' => null,
                 'narrative_generated_at' => null,
             ] : []),
-        ])->saveQuietly();
+        ]);
     }
 
     protected function clearPredictionSnapshot(Model $prop): void
     {
-        $prop->forceFill([
+        $this->persistMutableSnapshot($prop, [
             'recommended_side' => null,
             'confidence_score' => null,
             'predicted_over_probability' => null,
@@ -1728,11 +1727,27 @@ class PlayerPropAnalyzer
             'narrative_input_hash' => null,
             'narrative_latency_ms' => null,
             'narrative_generated_at' => null,
-        ])->saveQuietly();
+        ]);
+    }
+
+    private function persistMutableSnapshot(Model $prop, array $attributes): void
+    {
+        $prop->getConnection()->transaction(function () use ($prop, $attributes): void {
+            $prop->game()->getRelated()->newQuery()->whereKey($prop->game_id)->lockForUpdate()->firstOrFail();
+            $locked = $prop->newQuery()->whereKey($prop->id)->lockForUpdate()->first();
+            if ($locked === null || $locked->graded_at !== null || $locked->gradeRevisions()->lockForUpdate()->first() !== null) {
+                return;
+            }
+            $locked->forceFill($attributes)->saveQuietly();
+            $prop->setRawAttributes($locked->getAttributes(), true);
+        });
     }
 
     protected function precomputedRecommendationPayload(Model $prop, string $sport): ?array
     {
+        if (! is_numeric($prop->line) || ! is_finite((float) $prop->line)) {
+            return null;
+        }
         if ($prop instanceof PlayerProp && ! CfbPropEligibility::eligible($prop)) {
             return null;
         }
@@ -2790,9 +2805,7 @@ class PlayerPropAnalyzer
     protected function wherePropGameDate(Builder $query, string $date): Builder
     {
         if ($query->getModel() instanceof \App\Models\NFL\Game) {
-            $dates = app(SportsDateWindowService::class);
-
-            return $dates->applyGameDateWindow($query, $dates->forDate($date));
+            return app(NflPropCalendarRead::class)->onDate($query, $date);
         }
 
         return $query->getModel() instanceof Game
@@ -2806,11 +2819,7 @@ class PlayerPropAnalyzer
         $gameModel = $sportConfig['game_model'];
 
         if ($sport === 'NFL') {
-            $times = app(NflPropGameTime::class);
-
-            return $gameModel::whereHas('playerProps')->get(['id', 'game_date', 'game_time'])
-                ->map(fn ($game) => $times->forGame($game)['date'])
-                ->filter()->unique()->sort()->values()
+            return app(NflPropCalendarRead::class)->datesFor($gameModel::whereHas('playerProps'))
                 ->map(fn ($date) => ['value' => $date, 'label' => Carbon::parse($date)->format('l, F j, Y')]);
         }
 

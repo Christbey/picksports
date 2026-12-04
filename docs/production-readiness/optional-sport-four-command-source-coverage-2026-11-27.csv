@@ -1,0 +1,5 @@
+path,sha256,lines,review_status,review_depth,reviewer,scope
+app/Console/Commands/SyncSportsAssetsCommand.php,00c7592923ba7933950967132057231be0c6f1bb12427bb96a0d843e17c4ce6e,192,reviewed,complete file source review,root,Fullcommand source; delegated provider/storage/SQL/metrics behavior separately qualified
+app/Console/Commands/SyncTeamLogosCommand.php,2949f4f0cc8b32fba311f71b7a1be20bb4acf96f77e9f196b359abc561fa3976,103,reviewed,complete file source review,root,Fullcommand source; delegated provider/storage/SQL/metrics behavior separately qualified
+app/Console/Commands/PopulateOddsApiTeamMappingsCommand.php,42dc6a6863f2c3bb944e0479a7f1261ee68a1663476b764091ab555d60098d87,116,reviewed,complete file source review,root,Fullcommand source; delegated provider/storage/SQL/metrics behavior separately qualified
+app/Console/Commands/Sports/ReportPlayerPropsCalibrationCommand.php,803a5c76cc2e4b254ec20c40d03248ebaeea61e1365c686091f1d114775927d4,224,reviewed,complete file source review,root,Fullcommand source; delegated provider/storage/SQL/metrics behavior separately qualified

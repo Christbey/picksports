@@ -1,0 +1,18 @@
+{
+  "scope": "75 complete historical migration source reads, selected material consumer traces",
+  "files": 75,
+  "bytes": 114614,
+  "all_match_original_frozen19": true,
+  "historical_source_changed": false,
+  "production_accessed": false,
+  "runtime_evidence": [
+    "current19-engine-checkpoint-2026-11-26.md",
+    "legacy-probability-precision-verification-2026-11-26.json"
+  ],
+  "residuals": {
+    "DBM-02": "dormant NotificationChannel schema/model/factory mismatch; no active caller found",
+    "DBM-03": "named Team query helpers connection inheritance; approved regression/repair queued",
+    "retention": "physical cascade/database deletion policy not certified by model-event guards"
+  },
+  "coverage_sha256": "56b8bbc31229992d7535f578304c26a035679cb530e667aac430beedd899e99d"
+}

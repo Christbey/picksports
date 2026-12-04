@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<testSuite xmlns="https://xml.phpunit.de/testSuite">
+ <tests>
+  <testClass name="P\Tests\Feature\NFL\MetricCaptureObservationClockTest" file="/private/tmp/nfl-metric-native-ygszlkwg/work/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(170) : eval()'d code">
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('relative-clock')" name="__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('source-identity')" name="__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('extra-source-field')" name="__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('cutoff-identity')" name="__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('mode-identity')" name="__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_retains_actual_observation_microseconds_and_admits_only_at_or_after_that_instant" name="__pest_evaluable_it_retains_actual_observation_microseconds_and_admits_only_at_or_after_that_instant"/>
+   <testMethod id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_an_explicitly_fractional_cutoff_rather_than_silently_truncating_it" name="__pest_evaluable_it_refuses_an_explicitly_fractional_cutoff_rather_than_silently_truncating_it"/>
+  </testClass>
+  <testClass name="P\Tests\Feature\NFL\SnapshotTeamMetricsCommandTest" file="/private/tmp/nfl-metric-native-ygszlkwg/work/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(170) : eval()'d code">
+   <testMethod id="P\Tests\Feature\NFL\SnapshotTeamMetricsCommandTest::__pest_evaluable_it_captures_nfl_team_metric_snapshots_for_a_season" name="__pest_evaluable_it_captures_nfl_team_metric_snapshots_for_a_season"/>
+  </testClass>
+ </tests>
+ <groups>
+  <group name="default">
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('relative-clock')"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('source-identity')"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('extra-source-field')"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('cutoff-identity')"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_receipt_metadata_drift_rather_than_relabeling_its_source#('mode-identity')"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_retains_actual_observation_microseconds_and_admits_only_at_or_after_that_instant"/>
+   <test id="P\Tests\Feature\NFL\MetricCaptureObservationClockTest::__pest_evaluable_it_refuses_an_explicitly_fractional_cutoff_rather_than_silently_truncating_it"/>
+   <test id="P\Tests\Feature\NFL\SnapshotTeamMetricsCommandTest::__pest_evaluable_it_captures_nfl_team_metric_snapshots_for_a_season"/>
+  </group>
+ </groups>
+</testSuite>

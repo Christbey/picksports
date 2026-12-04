@@ -94,3 +94,38 @@ test('partial training dispatches the next batch without publishing a success he
     Queue::assertPushed(TrainFootballSignalBatch::class);
     expect(CommandHeartbeat::count())->toBe(0);
 });
+
+test('synchronous signal training preserves caller memory limits on success and failure', function (string $callerLimit, bool $fails) {
+    if ($callerLimit === '256M' && memory_get_usage(true) >= 200 * 1024 * 1024) {
+        $this->markTestSkipped('Run this lower-limit regression in isolation when the shared process exceeds 200 MB.');
+    }
+    CalculationRelease::factory()->create(['sport' => 'cfb', 'phase' => 'pregame', 'status' => 'approved',
+        'effective_at' => now()->subDay(), 'retired_at' => null, 'configuration' => $this->config]);
+    $originalLimit = ini_get('memory_limit');
+    $trainer = Mockery::mock(CfbFootballSignalHistoricalTrainer::class);
+    $trainer->shouldReceive('train')->once()->andReturnUsing(function () use ($callerLimit, $fails) {
+        expect(ini_get('memory_limit'))->toBe($callerLimit === '256M' ? '512M' : $callerLimit);
+        if ($fails) {
+            throw new RuntimeException('Training interrupted.');
+        }
+
+        return $this->artifact;
+    });
+    app()->instance(CfbFootballSignalHistoricalTrainer::class, $trainer);
+
+    try {
+        ini_set('memory_limit', $callerLimit);
+        if ($fails) {
+            expect(fn () => $this->artisan('cfb:train-football-signals')->run())
+                ->toThrow(RuntimeException::class, 'Training interrupted.');
+        } else {
+            $this->artisan('cfb:train-football-signals')->assertSuccessful();
+        }
+        expect(ini_get('memory_limit'))->toBe($callerLimit);
+        $lock = Cache::lock('cfb:signal-training', 1800);
+        expect($lock->get())->toBeTrue();
+        $lock->release();
+    } finally {
+        ini_set('memory_limit', $originalLimit);
+    }
+})->with([['1536M', false], ['1536M', true], ['-1', false], ['-1', true], ['256M', false], ['256M', true]]);

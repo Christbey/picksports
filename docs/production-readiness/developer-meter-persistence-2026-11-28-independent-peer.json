@@ -1,0 +1,14 @@
+{
+  "verdict": "accepted_final_debug_free_scoped_epoch",
+  "manifest_sha256": "a0ae1552328ab50a1e05926522a1cc6b24c6599caf3ee7b3b462de7c797244d3",
+  "report_sha256": "423498ec69fd7eba22715b5d52acd3e52d142dbe38e934edefba6012643b2c49",
+  "source": "Prior whole runtime/test review + exactdebug-only delta;3currentpre/posts43evidenceandguide2preconditionsverified",
+  "native": "Actualexactcanonical6passed+finished/JUnit6+50/noerrors/skips;strict1zero;383/271/stopped/zero grantsinstruments/current5263+15859+envmaps rehashed",
+  "guide": "Fullappendread scoped providedfields/membership/immutableexistingreplay; draft metadata pendingGO is historical stage wording superseded by currentnative proof",
+  "limits": [
+    "AFTERONLY; no nativebefore/concurrency/production/capacity/globalobserver certificate",
+    "Runtimeed932unchanged; historical noisyepoch preserved, no relabel",
+    "PostFull10 source unadopted; no reviewerexecution/indexwrite"
+  ],
+  "adopted": false
+}

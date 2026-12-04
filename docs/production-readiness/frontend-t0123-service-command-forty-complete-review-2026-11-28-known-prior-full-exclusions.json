@@ -1,0 +1,32 @@
+[
+  [
+    "app/Services/CollegeFootballData/Fpi/FpiAcquisition.php",
+    9,
+    "4114edf777ad72e4507c9c96db1f53acd9a267f5d72d214e93789e3ecff6f070"
+  ],
+  [
+    "app/Services/CollegeFootballData/Fpi/BoundedFpiSink.php",
+    30,
+    "ef4eb53b1a959bde5c181d7f0c76d53eb10cc3fd581d0f0a20955e9c32f2c404"
+  ],
+  [
+    "app/Console/Commands/CFB/ActivateFpiSeasonRefreshCommand.php",
+    61,
+    "cc1313966108973b76b403896df01f91df545e0853a70697bf754693d076e102"
+  ],
+  [
+    "app/Console/Commands/CFB/GenerateCanonicalPredictionsCommand.php",
+    65,
+    "e7c8b9ec9bfb9967a900798617bea1ad7ac1ab815f570859b7e622529651d188"
+  ],
+  [
+    "app/Console/Commands/Concerns/PersistsMirroredAssetPaths.php",
+    101,
+    "8692aae0aac91f61eb945be7b8000aa36e01c8db250244e1e88addc62013af06"
+  ],
+  [
+    "app/Services/CollegeFootballData/Fpi/FpiSourceCache.php",
+    104,
+    "7f3a1e6d059c8a8083609ccfd3bc1c68a75c0f9ea16d8bd8036172f7ba815585"
+  ]
+]

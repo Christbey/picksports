@@ -1,0 +1,137 @@
+{
+  "schema": "complete-source-review-v1",
+  "observed_at_utc": "2026-11-27T22:28:21.695815+00:00",
+  "files": 13,
+  "lines": 858,
+  "rows": [
+    {
+      "path": "app/Jobs/Billing/ExecuteBillingMutation.php",
+      "sha256": "be682098acd4a7fda10146fabd246a7b6c6f799a66692ca9548424fa107118bf",
+      "lines": 23,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current source read; replaces excerpt/targeted/unspecified/stale credit only for exact current hash. No queued job/provider/model training executed."
+    },
+    {
+      "path": "app/Jobs/Billing/ReconcileBillingCustomer.php",
+      "sha256": "bc921168ecafd6e24e9e351f741c7dbd8bd7a88dcf45026a331c1d53fd4a8225",
+      "lines": 27,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current source read; replaces excerpt/targeted/unspecified/stale credit only for exact current hash. No queued job/provider/model training executed."
+    },
+    {
+      "path": "app/Jobs/CFB/RunPregamePipeline.php",
+      "sha256": "1745bacf6debef55faee41d67cdb64485df0df85acc01ab8853730f8add7abb5",
+      "lines": 153,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current source read; replaces excerpt/targeted/unspecified/stale credit only for exact current hash. No queued job/provider/model training executed."
+    },
+    {
+      "path": "app/Jobs/CFB/TrainFootballSignalBatch.php",
+      "sha256": "9440faeafcf737fa96925a10706e1fc584927a95a410b2899083ee9ec9e86c78",
+      "lines": 65,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current source read; replaces excerpt/targeted/unspecified/stale credit only for exact current hash. No queued job/provider/model training executed."
+    },
+    {
+      "path": "app/Jobs/ESPN/CBB/FetchPlayers.php",
+      "sha256": "36cb596866b5f32549d839e3020cd91d798d9a9a179614983f23b57464ca1114",
+      "lines": 70,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current source read; replaces excerpt/targeted/unspecified/stale credit only for exact current hash. No queued job/provider/model training executed."
+    },
+    {
+      "path": "app/Jobs/ESPN/CFB/FetchPlayerInjuries.php",
+      "sha256": "d0b9f8454be47b595d32b88d6701f7458466417578befb5cb38d25c7b53b3d77",
+      "lines": 55,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current source read; replaces excerpt/targeted/unspecified/stale credit only for exact current hash. No queued job/provider/model training executed."
+    },
+    {
+      "path": "app/Jobs/ESPN/WCBB/FetchPlayerInjuries.php",
+      "sha256": "a64486c05fd00288836691ed944ed044e287b340508290511c049edd32b014e1",
+      "lines": 34,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current source read; replaces excerpt/targeted/unspecified/stale credit only for exact current hash. No queued job/provider/model training executed."
+    },
+    {
+      "path": "app/Jobs/NBA/GeneratePredictionNarrative.php",
+      "sha256": "366ed67abad2d9c58c2a5c8306e5d72e65fdb4f81d2101c0933d78431013e29f",
+      "lines": 42,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current source read; replaces excerpt/targeted/unspecified/stale credit only for exact current hash. No queued job/provider/model training executed."
+    },
+    {
+      "path": "app/Jobs/NBA/RefreshOvernightSources.php",
+      "sha256": "28224d81f98cfb374f5198b4d45ab39c3c381eda4db3919ea29a84a05992feda",
+      "lines": 59,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current source read; replaces excerpt/targeted/unspecified/stale credit only for exact current hash. No queued job/provider/model training executed."
+    },
+    {
+      "path": "app/Jobs/NFL/EvaluateShadowPrediction.php",
+      "sha256": "51225d445388e7934d2960c693a30651efcf19c3a43db13d2c6202970ce51a23",
+      "lines": 75,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current source read; replaces excerpt/targeted/unspecified/stale credit only for exact current hash. No queued job/provider/model training executed."
+    },
+    {
+      "path": "app/Jobs/NFL/RetryGameResearch.php",
+      "sha256": "624088d64aba235e82c1da2b69ed5a7da2a71f710637d30e0b99b84c643ecf64",
+      "lines": 75,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current source read; replaces excerpt/targeted/unspecified/stale credit only for exact current hash. No queued job/provider/model training executed."
+    },
+    {
+      "path": "app/Jobs/Predictions/ReviewPredictionWorkItem.php",
+      "sha256": "d58524d99e345a110678c98dae75c146d0e9386d2f6fac3eae985e312ad626d4",
+      "lines": 35,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current source read; replaces excerpt/targeted/unspecified/stale credit only for exact current hash. No queued job/provider/model training executed."
+    },
+    {
+      "path": "app/Jobs/RunScheduledCommand.php",
+      "sha256": "745c468c504d0b75b6194a9b17b1f47f53e090e68cc92efed960cf2f4a7451b8",
+      "lines": 145,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Complete current source read; replaces excerpt/targeted/unspecified/stale credit only for exact current hash. No queued job/provider/model training executed."
+    }
+  ],
+  "observations": [
+    "Billing jobs delegate scalar state/intent/owner tokens; no payment/reconciliation semantics inferred solely from wrappers. Reconciler job timeout configured budget+30 can exceed120default worker and needs actual configured worker contract, not automatic timeout change.",
+    "CFB pregame1700s/sync queue, run-owned heartbeat/status, batchpending75/busy76 continuation and terminal failures distinct. Cachecheck/forget and heartbeatexists/write not cross-process atomic by themselves; underlying pipeline ownership and exactly-once continuation not established by wrapper.",
+    "CFB signal batch uses150s sharedcachelock versus120job timeout, bounded250game trainer request; no actualtraining/modelapproval runs. Lock availability/release continuation trusts shared cache/queue; trainer semantics separate.",
+    "CBB roster dispatcher positive provider IDs in team fanout; explicit teamEspnId truthiness could treat string0 as all-team scope. Reachability through actual commands and genuine controls unverified; no production paid-call claim. Prior roster observation rejection logs and returns intentionally; completeness semantics separate.",
+    "CFB/WCBB explicit nonnull injury selector and lastSyncReliable failure; CFB official availability command runs finally even injury failure, logs missingcoverage rather than treating healthy. Actual source/failure masking and service bounds separately qualified.",
+    "NBA narrative delegates generic context; overnight source checks enabled at execution, dedicatedredis/nba-sources,1try600timeout; zero commandexit differs from complete acquired source coverage explicitly recorded.",
+    "NFL legacy shadow job cutoff twice beforetransaction, audit clone inferredtimestamp, latest-snapshot/model-version checks beforemetadatawrite. Currentgame/event/owner recheck undercommit and output persistence acknowledgement not newly verified. It is legacy-only and does not flip canonical/model approval.",
+    "NFL research retry checks ownercachedstate/admin/enabled/pregame eligibility, explicit ingestor+forcedresearch then boundedUIstatus+owned lockrelease; caught exceptions report failedstate. No actualresearch/providercalled; cacheowner race and heartbeat/queue terminal semantics separate.",
+    "RunScheduledCommand reviewed wholefile: queue routing, executiongroup locks timeout+60<reservation, owned release30retrydeadline, nonzero fail,queueddelegation distinct; syncworker quitsfinally to bound lifecycle memory. Existing validation receipts remain distinct from this source read."
+  ],
+  "changes": "None; listed unverified concerns require owning route/caller trace and actual negative+positive controls."
+}

@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "runtime": {
+    "config": {
+      "ml.remote.enabled": true,
+      "ml.monitoring.enabled": true,
+      "nfl_ml.weekly_training.enabled": true,
+      "mlb_ml.weekly_training.enabled": true,
+      "nfl_ml.weekly_training.auto_promote": false,
+      "mlb_ml.weekly_training.auto_promote": false,
+      "nfl_ml.shadow.enabled": false,
+      "mlb_ml.shadow.enabled": false,
+      "nfl_ml.shadow.auto_select": false,
+      "mlb_ml.shadow.auto_select": false,
+      "nfl_ml.weekly_training.threads": 1,
+      "mlb_ml.weekly_training.threads": 1,
+      "nfl_ml.weekly_training.timeout_seconds": 3600,
+      "mlb_ml.weekly_training.timeout_seconds": 3600,
+      "ml.remote.maximum_file_bytes": 33554432,
+      "ml.remote.maximum_total_bytes": 67108864,
+      "ml.remote.maximum_input_bytes": 268435456
+    },
+    "worker_id": "ce62fdda-1c08-47d3-b02d-9a6bbe99fc1d",
+    "source_hash": {
+      "nfl": "7c08b97283a7f229178bb03f587712227b5c031d3339ba3c7dfc178641dc7112",
+      "mlb": "ce360f825b39ff82a1723c35105030727ef19cc57a037a71a033cfda15e25671"
+    },
+    "completion_admission": {
+      "required_bytes": 2684354560,
+      "available_bytes": 67376607232,
+      "private_staging_mode": "0700",
+      "cache_adapter": "League\\Flysystem\\Local\\LocalFilesystemAdapter"
+    },
+    "fpm_hard_termination_seconds": 125,
+    "upload_lease_seconds": 600,
+    "fpm_selected_directives": [
+      "[02-Dec-2026 07:37:25] NOTICE: \tpm.max_children = 34",
+      "[02-Dec-2026 07:37:25] NOTICE: \tpm.max_requests = 500",
+      "[02-Dec-2026 07:37:25] NOTICE: \trequest_slowlog_timeout = 6s",
+      "[02-Dec-2026 07:37:25] NOTICE: \trequest_terminate_timeout = 125s"
+    ],
+    "maintenance": false
+  },
+  "health_http_status": 200,
+  "health_elapsed_seconds": 0.482
+}

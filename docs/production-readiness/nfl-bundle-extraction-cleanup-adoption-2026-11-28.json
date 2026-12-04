@@ -1,0 +1,27 @@
+{
+  "status": "ADOPTED_PRIVATE_PENDING_FULL_RELEASE",
+  "manifest_sha256": "c2cba3047f0bdcf33488308245a68873e4c5de8f06e41e43caf7df79fde2e153",
+  "report_sha256": "07cdac442b5fbc8466842c4a2dc739a466d6dc48e154db810a41692a7b9802e5",
+  "peer": "/private/tmp/backend-nfl-bundle-cleanup-final-source-evidence-peer-20261128.json",
+  "peer_sha256": "a95d49df202cfbcafda0a7a1ebb4e212eedc2d657a52bc22e6373d6bd9c965e7",
+  "prior_index_sha256": "8ad293138edb96f34f91ac89eb1dec5cf1e610b990f4b63f8257455f4cd91f1d",
+  "prior_receipts_preserved": 110,
+  "index_count": 111,
+  "code": [
+    {
+      "path": "app/Services/NFL/NflTabularModelBundle.php",
+      "source": "/private/tmp/nfl-bundle-cleanup-boundary-20261128/final-overlay/source/app/Services/NFL/NflTabularModelBundle.php",
+      "post_sha256": "ccc2ce581e19c2eb4fb71755d863412c5135f62fac38cac5d0979c8c0c09a8f8",
+      "pre_sha256": "f7ad8b8291c92ce106e5886c0e868d0a62b0f7bd14930a56dc948846cad7882f"
+    },
+    {
+      "path": "tests/Feature/NFL/NflNumericBundleExtractionCleanupTest.php",
+      "source": "/private/tmp/nfl-bundle-cleanup-boundary-20261128/final-overlay/source/tests/Feature/NFL/NflNumericBundleExtractionCleanupTest.php",
+      "post_sha256": "eadacf161056d0c285b2d9602d19c46b588efebc5203174153faee4a810bc00f",
+      "pre_sha256": null
+    }
+  ],
+  "proof": "Final formatted4/49 +Pint2; original before1failure1positive14 and wrapper refusal retained separately.",
+  "scope": "Local registered opaque-container/filesystem cleanup only. No Python/model inference/fitting/native/fullsuite/production/activation. Shared application/XML/env/dependencies/assets unchanged; no bootstrap/schema/package/service cache operations.",
+  "utc": "2026-11-28T07:09:54.921870+00:00"
+}

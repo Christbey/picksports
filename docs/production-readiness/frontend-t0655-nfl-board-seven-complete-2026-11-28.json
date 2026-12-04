@@ -1,0 +1,64 @@
+{
+  "files": 7,
+  "lines": 1224,
+  "coverage_sha256": "9ed3e545ac7ac0b6286dfcf01a230fb741aa2959718443123b5ef018857d850c",
+  "scope": "Exact private-current whole source only. No application body execution, delegated-file credit or new confirmed defect.",
+  "rows": [
+    {
+      "path": "resources/js/composables/useNflMatchupBoard.ts",
+      "sha256": "faddc778768aad76404c42c89b9c689479534d93a658351f44ee9b6c3772f567",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 114,
+      "semantic_notes": "Injected board context; search and independent visible filter counts distinguish no slate, filtered empty and search empty. No network side effect in filter computation."
+    },
+    {
+      "path": "resources/js/composables/useNflMatchupBoardData.ts",
+      "sha256": "0137759b9c9e30fafae98ec2527bd75359695592071a66a97914938faf84bbd4",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 222,
+      "semantic_notes": "Season/date query ownership and abort guards, all-page slate fetch, changed-scope immediate clear, same-scope failed refresh stale flag, details reconcile by current row ID; disposed guards and both controllers aborted."
+    },
+    {
+      "path": "resources/js/components/nfl/NflMatchupBoard.vue",
+      "sha256": "80fb6f589781adcb27d7cbd37c071833b3debbe8c3c20dc2f041305f8918b029",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 66,
+      "semantic_notes": "Provides one owned board context; explicit loading/recovery/toolbar/results/detail wiring; research completion reloads board, no provider call in mount itself beyond delegated stored API reads."
+    },
+    {
+      "path": "resources/js/components/nfl/NflMatchupBoardToolbar.vue",
+      "sha256": "0d68eafdbfe450e64637ef71ad8badbaef3bce1a77b7516c9668fedb07f39a9d",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 114,
+      "semantic_notes": "Accessible date/season/search and filter controls, refresh disabled while pending; selectable date disabled during filter loading. No authorization claim from controls."
+    },
+    {
+      "path": "resources/js/components/nfl/NflMatchupCard.vue",
+      "sha256": "9f2cb3c83e05feea5a9577f18936bd991e232d88a55629a69c2a87c22d2a9363",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 117,
+      "semantic_notes": "Structured board presentation and recorded-market label/timestamps; stored final/winner grades separate, keyboard button emits exact selected prediction. No approval inferred from forecast."
+    },
+    {
+      "path": "resources/js/components/nfl/NflMatchupDetailDrawer.vue",
+      "sha256": "0ffedc243cd42312b03bb51eabfc2f22ca4e56e1a3c23b001ce6e045fe0b6218",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 397,
+      "semantic_notes": "Retry capability/admin visibility plus version-fenced polling and submitting state; close/game/capability change invalidates old responses, terminal run dedup emits refresh. Market/history/signals children delegated; diagnostics and research copy explicitly not approval."
+    },
+    {
+      "path": "resources/js/lib/nflBoardPresentation.ts",
+      "sha256": "39843c0e9283ed68af705cda2bfbae312a08b3a80ccf0168e03a005b82982ffc",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 194,
+      "semantic_notes": "Canonical versus legacy spread sign bridge, HOME probability winner mapping including zero/even/unavailable, independent market home-line side, small-edge pass and historical quote labels, validated timestamp formatting. No probability recalibration or quote refresh."
+    }
+  ]
+}

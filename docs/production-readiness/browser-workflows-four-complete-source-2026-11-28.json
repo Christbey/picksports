@@ -1,0 +1,7 @@
+{
+  "files": 4,
+  "lines": 1197,
+  "runtime_execution": false,
+  "scope": "Full source; 12of29browserfiles nowreadbyRoot inthiscontinuation; no actualbrowsertest outcomes claimed",
+  "limits": "Syntheticnetwork/auth/data mocks do not certify productionintegration or transport; optionalbaseline comparisonsrequire explicitref andbuiltCSS qualification; no codechange fromsourcequestionalone"
+}

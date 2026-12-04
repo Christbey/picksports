@@ -1,0 +1,426 @@
+{
+  "environment_id": "env-a27d3483-e0d2-445f-9993-e61fffd04683",
+  "deployment_id": "depl-a3506f12-cb28-49fb-9b6b-b1563c515be1",
+  "deployment_status": "deployment.succeeded",
+  "deployment_commit": "9f6fdfccb38282c97d41179ea811f94d5bf4b2a4",
+  "metadata_command_id": "comm-a3509c81-61c3-4ee3-b7ac-3145462b63e5",
+  "object_command_id": "comm-a3509ce5-6851-4ce9-91a8-6cfa0fc53a47",
+  "metadata": {
+    "environment": "production",
+    "host": "picksports.app",
+    "archives": [
+      {
+        "dataset": "nfl-boxscore",
+        "status": "no_matching_stored_metadata"
+      },
+      {
+        "id": 122001,
+        "provider": "espn",
+        "dataset": "cfb_boxscore",
+        "sha256": "a0163d4a14c730fbb525089ffb1a361c144cc25e06a4fd7ed9261c36b14035f5",
+        "disk": "provider-object-storage",
+        "compression": null,
+        "size_bytes": 530623,
+        "created_at": "2026-11-25 21:54:11",
+        "object_key_hash": "84bec6e02aeee9ec18d3c8405f8ec84224c26065060dbeea8ea0809c4440280b"
+      },
+      {
+        "dataset": "mlb_boxscore",
+        "status": "no_matching_stored_metadata"
+      },
+      {
+        "dataset": "nba_boxscore",
+        "status": "no_matching_stored_metadata"
+      },
+      {
+        "dataset": "cbb_boxscore",
+        "status": "no_matching_stored_metadata"
+      },
+      {
+        "dataset": "wcbb_boxscore",
+        "status": "no_matching_stored_metadata"
+      },
+      {
+        "dataset": "wnba_boxscore",
+        "status": "no_matching_stored_metadata"
+      },
+      {
+        "dataset": "mlb-boxscore",
+        "status": "no_matching_stored_metadata"
+      }
+    ],
+    "read_only_transaction_closed": true
+  },
+  "object_format": {
+    "environment": "production",
+    "host": "picksports.app",
+    "migration_count": 356,
+    "migration_names_sha256": "5269d8af34b73e19cd0efb0352e972033cd2e2d296208a4bd98f886ab6624379",
+    "available_espn_sport_datasets": [
+      "cfb_boxscore",
+      "cfb_plays",
+      "nfl-team-win-rates"
+    ],
+    "archive": {
+      "id": 122001,
+      "provider": "espn",
+      "dataset": "cfb_boxscore",
+      "sha256": "a0163d4a14c730fbb525089ffb1a361c144cc25e06a4fd7ed9261c36b14035f5",
+      "created_at": "2026-11-25 21:54:11"
+    },
+    "hash_verified": true,
+    "player_category_layouts": [
+      [
+        {
+          "name": "passing",
+          "labels": [
+            "C/ATT",
+            "YDS",
+            "AVG",
+            "TD",
+            "INT"
+          ],
+          "athlete_cell_lengths": [
+            5
+          ],
+          "cell_types": [
+            "string"
+          ]
+        },
+        {
+          "name": "rushing",
+          "labels": [
+            "CAR",
+            "YDS",
+            "AVG",
+            "TD",
+            "LONG"
+          ],
+          "athlete_cell_lengths": [
+            5
+          ],
+          "cell_types": [
+            "string"
+          ]
+        },
+        {
+          "name": "receiving",
+          "labels": [
+            "REC",
+            "YDS",
+            "AVG",
+            "TD",
+            "LONG"
+          ],
+          "athlete_cell_lengths": [
+            5
+          ],
+          "cell_types": [
+            "string"
+          ]
+        },
+        {
+          "name": "fumbles",
+          "labels": [
+            "FUM",
+            "LOST",
+            "REC"
+          ],
+          "athlete_cell_lengths": [
+            3
+          ],
+          "cell_types": [
+            "string"
+          ]
+        },
+        {
+          "name": "defensive",
+          "labels": [
+            "TOT",
+            "SOLO",
+            "SACKS",
+            "TFL",
+            "PD",
+            "QB HUR",
+            "TD"
+          ],
+          "athlete_cell_lengths": [
+            7
+          ],
+          "cell_types": [
+            "string"
+          ]
+        },
+        {
+          "name": "interceptions",
+          "labels": [
+            "INT",
+            "YDS",
+            "TD"
+          ],
+          "athlete_cell_lengths": [],
+          "cell_types": []
+        },
+        {
+          "name": "kickReturns",
+          "labels": [
+            "NO",
+            "YDS",
+            "AVG",
+            "LONG",
+            "TD"
+          ],
+          "athlete_cell_lengths": [
+            5
+          ],
+          "cell_types": [
+            "string"
+          ]
+        },
+        {
+          "name": "puntReturns",
+          "labels": [
+            "NO",
+            "YDS",
+            "AVG",
+            "LONG",
+            "TD"
+          ],
+          "athlete_cell_lengths": [
+            5
+          ],
+          "cell_types": [
+            "string"
+          ]
+        },
+        {
+          "name": "kicking",
+          "labels": [
+            "FG",
+            "PCT",
+            "LONG",
+            "XP",
+            "PTS"
+          ],
+          "athlete_cell_lengths": [
+            5
+          ],
+          "cell_types": [
+            "string"
+          ]
+        },
+        {
+          "name": "punting",
+          "labels": [
+            "NO",
+            "YDS",
+            "AVG",
+            "TB",
+            "In 20",
+            "LONG"
+          ],
+          "athlete_cell_lengths": [],
+          "cell_types": []
+        }
+      ],
+      [
+        {
+          "name": "passing",
+          "labels": [
+            "C/ATT",
+            "YDS",
+            "AVG",
+            "TD",
+            "INT"
+          ],
+          "athlete_cell_lengths": [
+            5
+          ],
+          "cell_types": [
+            "string"
+          ]
+        },
+        {
+          "name": "rushing",
+          "labels": [
+            "CAR",
+            "YDS",
+            "AVG",
+            "TD",
+            "LONG"
+          ],
+          "athlete_cell_lengths": [
+            5
+          ],
+          "cell_types": [
+            "string"
+          ]
+        },
+        {
+          "name": "receiving",
+          "labels": [
+            "REC",
+            "YDS",
+            "AVG",
+            "TD",
+            "LONG"
+          ],
+          "athlete_cell_lengths": [
+            5
+          ],
+          "cell_types": [
+            "string"
+          ]
+        },
+        {
+          "name": "fumbles",
+          "labels": [
+            "FUM",
+            "LOST",
+            "REC"
+          ],
+          "athlete_cell_lengths": [
+            3
+          ],
+          "cell_types": [
+            "string"
+          ]
+        },
+        {
+          "name": "defensive",
+          "labels": [
+            "TOT",
+            "SOLO",
+            "SACKS",
+            "TFL",
+            "PD",
+            "QB HUR",
+            "TD"
+          ],
+          "athlete_cell_lengths": [
+            7
+          ],
+          "cell_types": [
+            "string"
+          ]
+        },
+        {
+          "name": "interceptions",
+          "labels": [
+            "INT",
+            "YDS",
+            "TD"
+          ],
+          "athlete_cell_lengths": [],
+          "cell_types": []
+        },
+        {
+          "name": "kickReturns",
+          "labels": [
+            "NO",
+            "YDS",
+            "AVG",
+            "LONG",
+            "TD"
+          ],
+          "athlete_cell_lengths": [
+            5
+          ],
+          "cell_types": [
+            "string"
+          ]
+        },
+        {
+          "name": "puntReturns",
+          "labels": [
+            "NO",
+            "YDS",
+            "AVG",
+            "LONG",
+            "TD"
+          ],
+          "athlete_cell_lengths": [],
+          "cell_types": []
+        },
+        {
+          "name": "kicking",
+          "labels": [
+            "FG",
+            "PCT",
+            "LONG",
+            "XP",
+            "PTS"
+          ],
+          "athlete_cell_lengths": [
+            5
+          ],
+          "cell_types": [
+            "string"
+          ]
+        },
+        {
+          "name": "punting",
+          "labels": [
+            "NO",
+            "YDS",
+            "AVG",
+            "TB",
+            "In 20",
+            "LONG"
+          ],
+          "athlete_cell_lengths": [
+            6
+          ],
+          "cell_types": [
+            "string"
+          ]
+        }
+      ]
+    ],
+    "team_stat_names": [
+      [
+        "firstDowns",
+        "thirdDownEff",
+        "fourthDownEff",
+        "totalYards",
+        "netPassingYards",
+        "completionAttempts",
+        "yardsPerPass",
+        "rushingYards",
+        "rushingAttempts",
+        "yardsPerRushAttempt",
+        "totalPenaltiesYards",
+        "turnovers",
+        "fumblesLost",
+        "interceptions",
+        "possessionTime"
+      ],
+      [
+        "firstDowns",
+        "thirdDownEff",
+        "fourthDownEff",
+        "totalYards",
+        "netPassingYards",
+        "completionAttempts",
+        "yardsPerPass",
+        "rushingYards",
+        "rushingAttempts",
+        "yardsPerRushAttempt",
+        "totalPenaltiesYards",
+        "turnovers",
+        "fumblesLost",
+        "interceptions",
+        "possessionTime"
+      ]
+    ],
+    "read_only_transaction_closed": true
+  },
+  "pure_parser_replay": "not_executed_approval_review_rejected_source_egress",
+  "object_reads": 1,
+  "max_object_bytes": 20971520,
+  "candidate_helper_hashes": {
+    "app/Support/ESPN/ObservedStatValue.php": "57371b0f0664f9312d7770b2a4dc6d1ab776308804391656003c087b3ef59184",
+    "app/Services/ESPN/FootballPlayerStatParser.php": "d8f22e81f9a55fb6fc7ed4c7bcbc8dc6869252c2b0d7810ae622a236abc9ff55",
+    "app/Services/ESPN/FootballTeamStatParser.php": "c3427bddc9c6da4f1051bf4a0767c2e7528f6c72b2914997b52e468a0659de2c"
+  }
+}

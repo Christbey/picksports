@@ -1,0 +1,13 @@
+{
+  "created_at": "2026-11-27T22:21:19.538116+00:00",
+  "path": "phpunit.mysql.xml",
+  "pre_sha256": "d18ec8d29c9794842889df03e2654b4b151172a30378710e89ea76631d081914",
+  "post_sha256": "a1124ea7b6204d46352fb5cedfc0303762a2dba811c07b74bd216068f0276206",
+  "existing_files_preserved": 75,
+  "file_count_after": 76,
+  "new_entry": "tests/Feature/CBB/TournamentRepairPersistenceBoundaryTest.php",
+  "entry_count": 1,
+  "environment_unchanged": true,
+  "proof": "Same Feature12/72native proof preceded registration; no rerun or hostedCI claim",
+  "excluded_from_frozen_full9": true
+}

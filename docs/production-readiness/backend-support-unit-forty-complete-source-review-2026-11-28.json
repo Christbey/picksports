@@ -1,0 +1,21 @@
+{
+  "status": "COMPLETE_FILE_SOURCE_REVIEW_ONLY",
+  "created_at_utc": "2026-11-28T01:26:13.400784+00:00",
+  "files": 40,
+  "support_files": 13,
+  "unit_test_files": 27,
+  "lines": 2106,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "controlling_inventory": "private-candidate-current-file-inventory-2026-11-28T0123Z.csv",
+  "csv_sha256": "8da1ef20f71eea91948fb6b1b936a3f526877738de7c51a1c3702ed02ad2e1c1",
+  "all_current_hashes_rechecked_after_complete_reads": true,
+  "execution": "NONE: no PHP/Node/Pest/Pint/native/DB/provider/Pythonfit or simulation execution; Python used only metadata/hash/CSV publication.",
+  "interpretation": "This receipt credits complete test/support source reads, not implementation/service coverage or executed passing controls. Existing assertions and fixtures remain byte-identical.",
+  "findings": "No newly demonstrated runtime defect. Explicit fixture-only/historical/singleactor labels, guards and proof limitations recorded per row; no false transfer of test status or source authenticity.",
+  "limits": [
+    "Fixture-approved releases/history and synthetic acquisition timestamps are declared isolated test facts, never production approval or retained-source backstamps.",
+    "SingleActorSqlite adapter cannot validate concurrency; native safety helper is complemented by stronger runner ownership/lifecycle guards.",
+    "Large simulations/joint synthetic fits appear in test source but were not run during Full10.",
+    "No index/scope/central/application edits or native/runtime execution."
+  ]
+}

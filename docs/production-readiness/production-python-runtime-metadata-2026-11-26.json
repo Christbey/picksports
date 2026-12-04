@@ -1,0 +1,189 @@
+{
+  "observed_utc": "2026-11-26T22:08:01Z",
+  "scope": "read-only Laravel Cloud deployment and default python3 metadata; not configured application interpreter or candidate certification",
+  "method": "existing token privately mapped; exact environment ID; allowlisted CLI fields; fixed public standard-library introspection only",
+  "observations": {
+    "environment": {
+      "id": "env-a27d3483-e0d2-445f-9993-e61fffd04683",
+      "url": "https://picksports-production-z1cnxz.laravel.cloud",
+      "name": "production",
+      "branch": "main",
+      "status": "running",
+      "vanityDomain": "picksports-production-z1cnxz.laravel.cloud",
+      "phpMajorVersion": "8.5",
+      "nodeVersion": "24",
+      "application": {
+        "id": "app-a27d3482-11f3-4bdf-8824-a509bad594b0",
+        "name": "picksports"
+      },
+      "currentDeploymentId": "depl-a3520bf3-045b-49e3-8fac-8bc491150648"
+    },
+    "deployment": {
+      "id": "depl-a3520bf3-045b-49e3-8fac-8bc491150648",
+      "status": "deployment.succeeded",
+      "commitHash": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+      "startedAt": "2026-11-26T21:17:11.000000Z",
+      "finishedAt": "2026-11-26T21:18:18.000000Z",
+      "branchName": "main",
+      "phpMajorVersion": "8.5",
+      "nodeVersion": "24",
+      "environment": {
+        "id": "env-a27d3483-e0d2-445f-9993-e61fffd04683"
+      }
+    },
+    "domains": [
+      {
+        "id": "domain-a2a57417-3064-4427-a5d9-42149fb2466b",
+        "name": "picksports.app",
+        "hostnameStatus": "verified",
+        "sslStatus": "verified",
+        "environmentId": null
+      }
+    ],
+    "runtime_initial": {
+      "id": "comm-a3521df6-dc2b-45b2-a317-1012ac2ad1a7",
+      "status": "command.success",
+      "exitCode": 0,
+      "startedAt": "2026-11-26T22:07:33.000000Z",
+      "finishedAt": "2026-11-26T22:07:34.000000Z",
+      "environment": {
+        "id": "env-a27d3483-e0d2-445f-9993-e61fffd04683"
+      },
+      "parsed_output": {
+        "architecture": "aarch64",
+        "distributions": {
+          "numpy": null,
+          "pandas": null,
+          "picksports-mlb": null,
+          "picksports-nfl": null,
+          "pyarrow": null,
+          "scikit-learn": null,
+          "scipy": null,
+          "xgboost": null
+        },
+        "implementation": "CPython",
+        "python_executable": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "system": "Linux"
+      }
+    },
+    "runtime_corrected_names": {
+      "id": "comm-a3521e20-a9b0-4d83-b4c3-cadabcc94d60",
+      "status": "command.success",
+      "exitCode": 0,
+      "startedAt": "2026-11-26T22:08:01.000000Z",
+      "finishedAt": "2026-11-26T22:08:01.000000Z",
+      "environment": {
+        "id": "env-a27d3483-e0d2-445f-9993-e61fffd04683"
+      },
+      "parsed_output": {
+        "architecture": "aarch64",
+        "distributions": {
+          "numpy": null,
+          "pandas": null,
+          "picksports-mlb-ml": null,
+          "picksports-nfl-ml": null,
+          "pyarrow": null,
+          "scikit-learn": null,
+          "scipy": null,
+          "xgboost": null
+        },
+        "implementation": "CPython",
+        "python_executable": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "system": "Linux"
+      }
+    },
+    "environment_after": {
+      "id": "env-a27d3483-e0d2-445f-9993-e61fffd04683",
+      "name": "production",
+      "status": "running",
+      "currentDeploymentId": "depl-a3520bf3-045b-49e3-8fac-8bc491150648"
+    }
+  },
+  "evidence_files": {
+    "picksports-runtime-environment-20261126.json": "cc96cc674367e83882470b70a68aca011edd1abc48d90f989d4f33f361e7e604",
+    "picksports-runtime-deployment-20261126.json": "3d6ad014957cf04a6f40856990801e978ae3de646fe1a23d8c5ed3f0497a2bbc",
+    "picksports-runtime-domains-20261126.json": "a083c43c42c4602bb72da5ed9155805f81298343fb5f14b94167bcef4b4b19b4",
+    "picksports-runtime-command-result-20261126.json": "f88128e979aad530344d2244bed52849148b30f3f72d2acc5816ffc85a03d99b",
+    "picksports-runtime-command-result-corrected-names-20261126.json": "e8f8b0cce2f3670007f4249b93d169f9171a7ff96d90b254e7c82cfd15f5830b",
+    "picksports-runtime-environment-after-20261126.json": "cff46459095fd65d11a9ee61d36c4ff8f35daab0aaea36f5671e4d058fcdd2c8",
+    "picksports-runtime-configured-commands-20261126.json": "28015df0bbce113569c16a39948c32c7adef15b2a6705244d27e9ea618b9100c"
+  },
+  "limits": [
+    "metadata absence applies only /usr/bin/python3 sys.path",
+    "application Python executable overrides and virtual environments not inspected",
+    "no model imports/load/inference/fit; no production candidate upload/deploy/install/settings changes",
+    "no fleet or candidate Linux compatibility certification",
+    "initial shortened sport distribution names not authoritative; corrected exact names command retained"
+  ],
+  "configured_command_metadata": {
+    "environment_id": "env-a27d3483-e0d2-445f-9993-e61fffd04683",
+    "deployment_id": "depl-a3520bf3-045b-49e3-8fac-8bc491150648",
+    "build": {
+      "sha256": "fd47573f4ec83b367c9989fb8b43b34b26f22fffb487d6e5a92b06fdccd07895",
+      "bytes": 136,
+      "mentions_python": false,
+      "mentions_pip_install": false,
+      "mentions_venv": false,
+      "mentions_sport_ml_path": false,
+      "mentions_post_deploy_script": false
+    },
+    "deploy": {
+      "sha256": "e667bdd9235da191ad43b590f4aa83f0020e8a87a6cb6ddc7c8c03d7ee2532b5",
+      "bytes": 27,
+      "mentions_python": false,
+      "mentions_pip_install": false,
+      "mentions_venv": false,
+      "mentions_sport_ml_path": false,
+      "mentions_post_deploy_script": false
+    },
+    "instances": [
+      {
+        "id": "inst-a27d3483-e8c3-4844-9b0a-fbea69139b4c",
+        "name": "App",
+        "minReplicas": 1,
+        "maxReplicas": 1,
+        "usesScheduler": true
+      },
+      {
+        "id": "inst-a2c36af5-8690-4ed4-a105-6273ddb20e51",
+        "name": "Bulk sync",
+        "minReplicas": 1,
+        "maxReplicas": 1,
+        "usesScheduler": false
+      }
+    ],
+    "workers": {
+      "inst-a27d3483-e8c3-4844-9b0a-fbea69139b4c": [],
+      "inst-a2c36af5-8690-4ed4-a105-6273ddb20e51": [
+        {
+          "id": "process-a2c36bef-e013-47c9-aac7-123d2d63202f",
+          "processes": 1,
+          "command": {
+            "sha256": "451ae5e032bed9676a5f9685b7abda76bf77f215dccd2d14db2e3127965e7b38",
+            "bytes": 133,
+            "mentions_python": false,
+            "mentions_pip_install": false,
+            "mentions_venv": false,
+            "mentions_sport_ml_path": false,
+            "mentions_post_deploy_script": false
+          }
+        },
+        {
+          "id": "process-a2fe178e-c1f6-45db-8b54-4145562d7909",
+          "processes": 1,
+          "command": {
+            "sha256": "94bf4ce5e6c669b6a9c2cb6c8f67bb0443776fb1db3f8d0143d64930e6fe158d",
+            "bytes": 135,
+            "mentions_python": false,
+            "mentions_pip_install": false,
+            "mentions_venv": false,
+            "mentions_sport_ml_path": false,
+            "mentions_post_deploy_script": false
+          }
+        }
+      ]
+    }
+  }
+}

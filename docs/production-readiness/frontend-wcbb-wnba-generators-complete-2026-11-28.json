@@ -1,0 +1,17 @@
+{
+  "files": 3,
+  "lines": 1190,
+  "coverage_sha256": "043b4cda2e1dde883a19ca7947a7ce3bc220a1bb807375b5f33d8992ad976b3a",
+  "exclusion_basis": "T0433 and current matching whole-complete CSV scan; no matching current complete receipt for these3. No duplicate Root NBAforecast/CFB action credit.",
+  "depth": "All3complete bytes read; caller/test/source searches targeted only,not containing-file whole credit.",
+  "consumer_trace": [
+    "WCBB GenerateTournamentForecastCommand invokes writer; existing WCBB GenerateTournamentForecastTest owns seededmetric/realpersist positives. WcbbForecastReadOnlyTest scopes noAPIgeneration.",
+    "WcbbInputSnapshotBuilder andWcbbPregameInputReadiness use currentmetric holds/evidence selection; ordinary historicalmethod explicitly throws.",
+    "WNBA CalculateBettingValueTest invokes specialization throughrealexecute; inheritedLineBased action supplies market analysis andgrader,notnewlywhole-reviewed here."
+  ],
+  "qualified_questions": [
+    "WCBB final-score record SQL uses CASE false ELSE0 with nullable scores,matching CBB candidate pattern; no actualWCBB before control yet,not a confirmedfinding.",
+    "WCBB seasonforecast deletion/upsert lack explicit enclosingtransaction inthis action; no actual persistencefault reproduced,not a confirmedfinding."
+  ],
+  "limits": "No PHP/Node/native/provider execution. No scientificapproval,calibration,allconsumer,PIT,productionorfullrelease claim. All formulas/config/defaults/source unchanged."
+}

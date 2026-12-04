@@ -1,0 +1,34 @@
+{
+  "method": "Source-only, exact90 bytes reconstructed from immutable86+saved90delta and verified against90manifest before comparison",
+  "old90_bytes": "/private/tmp/picksports-peer90-reconstructed",
+  "checkpoint": "numeric-model-92-test-checkpoint-2026-11-26-source-manifest.json",
+  "reviewed_hashes": {
+    "ml/mlb/src/picksports_mlb_ml/inference.py": "11d26e11d11aa3e6c4011326e6821b2c34acde05182103585fef31bfc7731222",
+    "ml/mlb/tests/test_numeric_role_admission.py": "af206c29919b77bfc1160d215153a69dcd260e1f051c6ee73611fe5e9718c721"
+  },
+  "owner_reported_execution": {
+    "passed": 92,
+    "duration_seconds": 19.65,
+    "before_constructor_traps": 2,
+    "executed_by": "root"
+  },
+  "findings": [
+    {
+      "id": "NUMERIC-ANCHOR-DISABLED-EPSILON",
+      "scope": "inference _validate_execution_manifest",
+      "observation": "Shared1e-12 tolerance admits a positive tiny anchor even with enabled=false",
+      "disposition": "Root accepted exact disabled-zero follow-up; no reviewer runtime execution or source edits"
+    },
+    {
+      "id": "NUMERIC-ANCHOR-GRID-CAP",
+      "scope": "Targeted existing blending.select_probability_blend producer trace",
+      "observation": "int(round(maximum*10)) may produce0.7 under a declared0.66 cap; new loader refuses such an artifact",
+      "disposition": "Root accepted floor-to-existing-grid boundary correction and actual producer tests; no fitted artifact rewrite or reviewer execution"
+    }
+  ],
+  "limits": [
+    "No project Python/native test execution by reviewer",
+    "Not final acceptance of follow-up source",
+    "No host sandbox, parser fuzz, capacity or activation certification"
+  ]
+}

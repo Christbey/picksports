@@ -1,0 +1,68 @@
+{
+  "created_at": "2026-11-27T22:32:07.093692+00:00",
+  "status": "strict_private_adoption_complete",
+  "source_manifest_sha256": "dc2ede77a4edbfbe5c1265024af401a23e502915ba51455e7ea99459f532f624",
+  "source_report_sha256": "689618eeea532d6dc42926625e6005294b8443d1641f59338c4c67a447d2b633",
+  "independent_peer": "/private/tmp/root-idempotency-native-final-peer-2026-11-27.json",
+  "independent_peer_sha256": "caa3396e050a12b45b849ac7eabce65718489d01dee3e938835f07448b65a0f1",
+  "target": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "changes": [
+    {
+      "path": "app/Http/Middleware/EnsureIdempotentApiRequest.php",
+      "pre_sha256": "3ba4c4f8f691d2465e690fad61f66551caa06b3df4518cdd30fd7b27d1185aee",
+      "post_sha256": "abaca9ec2a40f4e18ae61b6948f967077ebd5b47bbd2c21f74c11edfe7cd8980",
+      "source": "/private/tmp/ops-idempotency-receipt-ymexzjuy/native-qualified-overlay/app/Http/Middleware/EnsureIdempotentApiRequest.php"
+    },
+    {
+      "path": "tests/Feature/Api/V2/IdempotencyReceiptPersistenceBoundaryTest.php",
+      "pre_sha256": null,
+      "post_sha256": "14443801680b804763051612a1e7dae89d4be0eba9d696815591dea51cdb68d3",
+      "source": "/private/tmp/ops-idempotency-receipt-ymexzjuy/native-qualified-overlay/tests/Feature/Api/V2/IdempotencyReceiptPersistenceBoundaryTest.php"
+    }
+  ],
+  "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/idempotency-receipt-persistence-adoption-backup",
+  "backup_hashes": {
+    "evidence/run-after.py": "792cde0fcef39ee6da7d81177892b1c7cd7a033ff069c5fb4af8a617a962db91",
+    "evidence/native-idempotency8-archive.log": "5a9feacc69dff2b81cfb5c593898d22e242fad82a84c5bf9b21c0abb2df3d385",
+    "evidence/native-idempotency8-cleanup.json": "0aad9ed391f2b0b8ac8b612d8fe917635187d36f299f6563e1a20df27dd2760a",
+    "evidence/run-formatted-combined.py": "e5daead4cf08d2a80e1b7e82abc394ea3a7648ee898a2bf5469c8794a8c3ca80",
+    "evidence/run-expanded-after.py": "d75fd72f1adb86ca093888a3a7038cd217b6aed823dd171b37037942915bc1ef",
+    "evidence/native-state.json": "7d92921f3a5d6cfa4d63e56cf0d11a539def8c6f4194167a0c882d20b053a325",
+    "evidence/formatted-combined-receipt.json": "e7540b90f1dbbc40911c32ef0bf5f0e7406a72cfa7f4cee355e66e290a43982d",
+    "evidence/expanded-after.log": "9d138ff3604cf40858a9ef6962579f449060deb05223edc0a8c496e3100e534c",
+    "evidence/run-observed-before.py": "74f30216bef45c8bea7a0128486160c9de0686e460b98a813fc88d57214d4b4a",
+    "evidence/verification-effective-source-manifest.json": "cc77ad4615cd69eb14b1e3fc02e2b7082a04b17bc000c18ab9a53874e7b42975",
+    "evidence/formatted-combined.log": "096c00ab8ab2b4d3e6a47c99bb37216e7384f95bb4e4526dc0e414411d1ce1dd",
+    "evidence/expanded-expanded-before-receipt.json": "42d312c09545643ef7111d425620e75217c955cc983b12558aafd494f083060d",
+    "evidence/after-receipt.json": "3574e1174c24cfa0c195f225404257a73afcdeadad69f599adc298e6ad6203e7",
+    "evidence/portable-report.json": "777f6f26ea84fbfa57eee918ffbf10e56b0ade2d85da6e81d0f3d1c595aa415d",
+    "evidence/before-receipt.json": "85085be5d2062244100a3dc57e5b37e3e595d3a6235e89719bad1bddc9a00077",
+    "evidence/verification-build-fixture.json": "b9c60b2937cfb988309ad0c99e82997ebaafb0c1616b0d8b82e0df81b1974b54",
+    "evidence/observed-before-receipt.json": "d284d65cd00a0dc51dfba60ef1edf76b540329d170082ff7a255acae690120a4",
+    "evidence/observed-before.log": "ff7b9b6ea9da04d3703c5eaa8e8db27dbf01aba16b6cff64168e1dd005225b19",
+    "evidence/manifest.json": "dc2ede77a4edbfbe5c1265024af401a23e502915ba51455e7ea99459f532f624",
+    "evidence/expanded-expanded-before.log": "4d057556592461ce33846642ab01134057f27e58a7fd3ca40669a92bde31773a",
+    "evidence/root-idempotency-native-final-peer-2026-11-27.json": "caa3396e050a12b45b849ac7eabce65718489d01dee3e938835f07448b65a0f1",
+    "evidence/before.log": "0f5b9b3738f47e3f8584e3dac9fb4dcab50bc39968d0875675d230e06771b67e",
+    "evidence/run-before.py": "8090e550f6ee2bd84ed7cff31db178915da72af96aafe814dbf118a3608201ea",
+    "evidence/native-qualified-report.json": "689618eeea532d6dc42926625e6005294b8443d1641f59338c4c67a447d2b633",
+    "evidence/expanded-after-receipt.json": "42acff685c851ebc95d84e504bc947dbedfca4b4312e4ed8d0cfd6cf32776104",
+    "evidence/run-native-idempotency8.py": "f2d006a50c08e2ff02f9fa06dfb5bdb45c2a99a3d859b80dbf1e148209a04a46",
+    "evidence/after.log": "60ccb3a70d8b22ee6c1f1c4512b5d1fcb905b5862eda9d3da6fa45624341f57e",
+    "preimages/app/Http/Middleware/EnsureIdempotentApiRequest.php": "3ba4c4f8f691d2465e690fad61f66551caa06b3df4518cdd30fd7b27d1185aee"
+  },
+  "proof": {
+    "original_before": "7 failures /1 positive /22 assertions; each observer reached and business row committed without exception",
+    "portable": "39 tests /324 assertions, including original31 AtomicApiIdempotency tests",
+    "native": "Same8 boundary Feature cases /99 assertions @128M;10.64s Pest /10.78s wrapper",
+    "native_stability": "6792 source /15859 dependencies /206 assets /synthetic env unchanged;382 migration rows /269 tables;zero grants/instrumentation changes;ownedfixture stopped/socketPIDabsent",
+    "pint": "Exact2 --test passed, no native source drift"
+  },
+  "limits": [
+    "Initial reservation and locked model hydration remain full; final bounded projection is not general request/replay allocation closure",
+    "Admitted local atomic operations only; not arbitrary observer/PDO/global concurrency resistance",
+    "SQLite/MySQL only qualified; not broad driver certification",
+    "Excluded frozen Full9; no shared application/provider/customer/deploy changes"
+  ],
+  "tests_rerun_for_adoption": false
+}

@@ -1,0 +1,59 @@
+{
+  "decision": "native_group_admission_scoped_pass",
+  "root": "/private/tmp/picksports-group-native-fuez4ds9/work",
+  "capture_receipt_sha256": "c6b58547bda6e7af0acce8c1e05b691487c36c523f9f671afd5167d4562deb3e",
+  "adoption_receipt_sha256": "8ad2f0a18ea5dd4da598dc7aee908a3f23acdb9aeb8c2df9bfe6d2bf9029f18e",
+  "all_8_group_runtime_and_prior_test_postimages_match_accepted_adoption": true,
+  "cleanup_receipt": "/private/tmp/picksports-group-native-fuez4ds9/group-native-attempt1-cleanup.json",
+  "cleanup_sha256": "83d6bde3b7f2e3017d86965c13e709074759d47ef35496fd5b7c4971b6537ee8",
+  "test_overlay": {
+    "path": "tests/Integration/MySql/GroupMembershipAdmissionConcurrencyTest.php",
+    "before_sha256": null,
+    "after_sha256": "c90f19f8cc428da5cf9eecfc0bb20cc8abacd7a9cb5a5a59676b44028d3acb82"
+  },
+  "runtime_or_schema_overlays": [],
+  "runner": {
+    "path": "/private/tmp/run-group-native-attempt1.py",
+    "sha256": "b80dcc787b0af9d51c983f481c50f8df3a6adaeaf577ef58ae019638ea1cf006",
+    "attempts": 1,
+    "failed_attempts": []
+  },
+  "result": {
+    "exit_code": 0,
+    "seconds": 90.19,
+    "summary": "9 passed (84 assertions)",
+    "log_sha256": "608d3c8c06de220e858ff905f195ae9253cc11c8eb7407c17749403f756498bc"
+  },
+  "pest_seconds": 90.1,
+  "memory_limit": "128M",
+  "source_files": 6530,
+  "private_vendor_files": 15859,
+  "client_assets": 206,
+  "migration_rows": 380,
+  "tables": 269,
+  "proved": [
+    "Two distinct native PDO objects/server connection IDs; no inherited test transaction.",
+    "Old plain RR token view remains stale but real admission locking read refuses currently expired invitation/revoked link.",
+    "Competing real invitation and shared-link service calls encounter native1205 while first token lock held; retries yield invitation404/no receipt rewrite or idempotent single link membership.",
+    "Prior revocation and same-row token rotation block actual admission; after writer commit old-token retry refuses, no partial pivot.",
+    "Acceptance token lock blocks peer revocation; committed membership remains after later revocation, later admission refuses.",
+    "Invitation receipt exception AND saving-listener false cause real native pivot+receipt rollback."
+  ],
+  "not_proved": [
+    "Native HTTP/CSRF/browser acceptance for all326 routes; these nine cases call the actual central service, existing separate SQLite HTTP31/144 proves owned route behavior.",
+    "Wholeapplication/currentUI4 proof; UI4 unadopted at this capture and absent.",
+    "Native same-PDO transaction-ID replacement or arbitrary trusted SQL/manual database bypass.",
+    "Account creation rollback; no new policy asserted.",
+    "No comparative native before run of old broken service; genuine original unsafeGET and atomicity failures remain earlier SQLite receipts."
+  ],
+  "cleanup": {
+    "exact_owned_identity_verified": true,
+    "server_stopped": true,
+    "socket_absent": true,
+    "pid_absent": true,
+    "no_networking": true,
+    "grants_or_instrumentation_changes": false,
+    "all_hashes_unchanged": true
+  },
+  "scope": "Own immutable accepted-sourceCOW plus single testonly overlay; no shared/resolution/frozen source writes."
+}

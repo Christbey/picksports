@@ -1,0 +1,9 @@
+# Billing classification metadata connection
+
+A real independent write-PDO/empty-read-PDO regression reproduced durable billing role classification returning false with new admissions OFF, even though the authoritative database retained the grant. One semantic before failure/two assertions is preserved. The class bytes matched the private before source. This proves lost classification, not an actual charge, privilege disclosure or production incident.
+
+The existence query now compiles with the resolved connection's schema grammar and explicitly uses its write PDO. Existing connection-coherence checks and transaction/current user/provenance reads remain. Missing storage retains the existing enabled/legacy policy; no role, customer or provider state was changed.
+
+The first narrow after test passed 1/2 but primed the schema grammar while demonstrating the old convenience query. Frontend's broader admin replay exposed **35 failures** because an uninitialized grammar can be NULL; this was a root implementation regression, not a health-test defect. The correction initializes the builder without a metadata read before compiling. The test now runs the old convenience check on a clone and asserts the actual connection starts with a NULL grammar. Original narrow and failed admin results remain historical evidence; the narrow warm test alone was insufficient.
+
+Final cold-path plus billing compatibility: **145 tests/1,114 assertions**, at 128 MiB, using private source/actual cloned dependencies, synthetic configuration and fake billing providers. Source/dependency/environment/build hashes were unchanged. Frontend then passed **88/464** admin compatibility tests on the corrected source. Its report preserves the prior 35-failure log. No Stripe call, real customer message, financial mutation, rollout or new activation occurred. This does not replace earlier native billing receipts with a current native claim.

@@ -1,0 +1,20 @@
+{
+  "status": "COMPLETED_ACCEPTED_FROZEN_SCOPE",
+  "root": "/private/tmp/picksports-merged-full-pa3_aevf",
+  "manifest_sha256": "66a6e269396d19dcd674102dfff466dfa1f7a575aa2677db6d25c4cfcdca63f7",
+  "planned": 9741,
+  "planned_counts": [
+    2149,
+    2445,
+    2254,
+    2889,
+    4
+  ],
+  "sealed_at_utc": "2026-11-27T21:30:05.000883+00:00",
+  "added_vs_eighth": 33,
+  "removed_vs_eighth": 0,
+  "excluded_later": "AlertCLIselector/dispatchterminology, legacygamepredictionselector, OpenAPI6gaprepair andlaterbreadth/docs",
+  "acceptance": "Rawfiveexit0/strictzeroSkip/uniqueexactplans/allstability required; collectorwrapper0 alone nevermeansaccepted. Lastcomplete8FAILED;fourthlastsuccessful.",
+  "status_at_publication": "EXECUTING_NO_VERDICT",
+  "completion": "full9-completed-checkpoint-reconciliation-2026-11-27.json"
+}

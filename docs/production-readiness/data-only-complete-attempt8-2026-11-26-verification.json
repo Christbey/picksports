@@ -1,0 +1,28 @@
+{
+  "started_at_utc": "2026-11-26T20:49:04.699553+00:00",
+  "scope": "Private complete MLB numeric tabular and period prototypes plus bounded inventory; synthetic parity and negative controls only",
+  "source_files": 33,
+  "manifest_sha256": "4a02a617ba9032cd117ad5805badd237cb86393e00764f56fd50aa8984df96af",
+  "environment_allowlist_names": [
+    "HOME",
+    "LANG",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONNOUSERSITE",
+    "PYTHONPATH",
+    "PYTHONUTF8",
+    "TMPDIR",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "production_accessed": false,
+  "exit_code": 0,
+  "seconds": 20.42,
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T20:49:25.123584+00:00",
+  "log_sha256": "44d6663d625521c2687c9a40cfae0da919ba54119640ffa2a09c8cf989adc936",
+  "terminal_summary": "........................................................................ [ 76%]\n......................                                                   [100%]\n94 passed in 19.80s\n"
+}

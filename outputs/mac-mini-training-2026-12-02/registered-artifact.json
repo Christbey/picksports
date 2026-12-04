@@ -1,0 +1,158 @@
+{
+  "cycle": {
+    "id": "ccf66749-2f0a-4740-be79-6be89fa3e44e",
+    "status": "completed",
+    "completed_at": "2026-12-02T01:38:03-06:00",
+    "stage": "completed",
+    "worker": "ce62fdda-1c08-47d3-b02d-9a6bbe99fc1d",
+    "source_hash": "7c08b97283a7f229178bb03f587712227b5c031d3339ba3c7dfc178641dc7112"
+  },
+  "attempt": {
+    "id": 1,
+    "attempt_number": 1,
+    "status": "succeeded",
+    "python_run_id": "d7b6d49b-7ef1-4bc0-a3c1-7d338b028fef",
+    "started_at": "2026-12-02T06:58:22.000000Z",
+    "completed_at": "2026-12-02T07:38:02.000000Z",
+    "output_hash": "5e948fbd3b550625a25fc423cc601ae49e86cfd689f78d7c837b66a1879f5e89",
+    "result": {
+      "status": "completed",
+      "message": "NFL weekly challenger trained, registered, and evaluated.",
+      "artifact_id": "0c0f6bf5-a629-4ef6-9265-3b6928c27ca3",
+      "cycle_run_id": "ccf66749-2f0a-4740-be79-6be89fa3e44e",
+      "dataset_hash": "be4babbbc7bb6c504e38ddec983e31ed90e0d79658c17213575f22e239bce0d4",
+      "model_run_id": "d7b6d49b-7ef1-4bc0-a3c1-7d338b028fef",
+      "artifact_status": "challenger",
+      "shadow_artifact_id": null,
+      "training_fingerprint": "a55e22620119207607614a6e3e2e3a376fe61f07e6d1c904eabb17e00b54b1d1"
+    }
+  },
+  "artifact": {
+    "id": "0c0f6bf5-a629-4ef6-9265-3b6928c27ca3",
+    "training_run_id": "d7b6d49b-7ef1-4bc0-a3c1-7d338b028fef",
+    "sport": "nfl",
+    "status": "challenger",
+    "promoted_at": null,
+    "dataset_hash": "be4babbbc7bb6c504e38ddec983e31ed90e0d79658c17213575f22e239bce0d4",
+    "artifact_hash": "9e8dfef9ab8ee7d8eb7d9c984934c9881e46acfdb34935708a836e71550e7249",
+    "artifact_size": 1135238,
+    "evaluation_report_hash": "7eb7a570050edd398bfd36e76c77f9718f15e8b77cea0f947fe96ab0e18ebfc0",
+    "evaluation_report_size": 29361
+  },
+  "run": {
+    "id": "d7b6d49b-7ef1-4bc0-a3c1-7d338b028fef",
+    "code_version": "5645b79900be5653b1152acb312f53f28d3fa41a",
+    "status": "completed",
+    "completed_at": "2026-12-02T07:38:02.000000Z"
+  },
+  "stored_object_checks": [
+    {
+      "path": "calibrators/logistic_regression_isotonic.json",
+      "bytes": 671,
+      "sha256": "c4b8d9f177a8127732ab11c34610fd45776cf6690bae682ac4bb95abf085f8b2"
+    },
+    {
+      "path": "calibrators/logistic_regression_platt.json",
+      "bytes": 293,
+      "sha256": "9f46f497c73304dbdce6fb0715cd2a737a4fcbc8524e18ecdb58fd0bf21a00a3"
+    },
+    {
+      "path": "calibrators/xgboost_isotonic.json",
+      "bytes": 669,
+      "sha256": "bec95c9e93a018e8840848c8d83d56c514697ea4e9579ab756e53e5b6c538f9c"
+    },
+    {
+      "path": "calibrators/xgboost_platt.json",
+      "bytes": 291,
+      "sha256": "ee907942dee0c0c0aea44836b3d4f3651b8fe64a7d56d854179672ab93c7e6c5"
+    },
+    {
+      "path": "evaluation.json",
+      "bytes": 29361,
+      "sha256": "7eb7a570050edd398bfd36e76c77f9718f15e8b77cea0f947fe96ab0e18ebfc0"
+    },
+    {
+      "path": "explanations/global_shap_importance.json",
+      "bytes": 50,
+      "sha256": "ae5fa392ceddf84af3e9c955d66f67ad62e08ccd429dfa0485260ab7f149ab5c"
+    },
+    {
+      "path": "explanations/shap_values.parquet",
+      "bytes": 2715,
+      "sha256": "6464359b45b8ec2bb5944a63ad6459bf55ed1758054a74e64e2622ff42453e75"
+    },
+    {
+      "path": "explanations/xgboost_feature_importance.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "feature_schema.json",
+      "bytes": 8439,
+      "sha256": "cc50701e4cf62f731876c9f4ca14bdc557cf678a6b9dda2571f10ff33a5cb988"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 13504,
+      "sha256": "a9bba4141c9f61cd3ba1fa6c15b77ab67114a03e45dfdcdfe3b7407f1b548f52"
+    },
+    {
+      "path": "models/logistic_classifier.json",
+      "bytes": 1757,
+      "sha256": "8f8c3bf1167cf39d8e152e9ed56522fef7c7b2ea333847f733893d5429ef6117"
+    },
+    {
+      "path": "models/xgboost_classifier.json",
+      "bytes": 272687,
+      "sha256": "0c7828f9558a30c66b98c07c428d8f3ebd6658787677b51046d34df2452ae860"
+    },
+    {
+      "path": "models/xgboost_home_margin.json",
+      "bytes": 318300,
+      "sha256": "ff550a75f4123cb64133084f3c78c44bfe291aafd51dca6d5349d8b8e49cb84d"
+    },
+    {
+      "path": "models/xgboost_total_points.json",
+      "bytes": 318909,
+      "sha256": "08d198e3e04355e486da4e1d241df3d78a9e91f2490c4c2512926907fb8ea9c7"
+    },
+    {
+      "path": "prediction_example.json",
+      "bytes": 434,
+      "sha256": "562af6dfc8a37b07bb4b4d02b64deb640d558037fad02305f573b67c3ae49994"
+    },
+    {
+      "path": "preprocessor.json",
+      "bytes": 7311,
+      "sha256": "947de2bda051d062f6520200fbdd56bb48415b85c3d5c99b2fbcfdbe7acef2e4"
+    },
+    {
+      "path": "tuning/optuna_provenance.json",
+      "bytes": 518,
+      "sha256": "ff024cabf684dedd6c83ae200dbb3dda5688ef1ec32ae894c20638bf2484da2c"
+    },
+    {
+      "path": "registered:artifact",
+      "bytes": 1135238,
+      "sha256": "9e8dfef9ab8ee7d8eb7d9c984934c9881e46acfdb34935708a836e71550e7249"
+    },
+    {
+      "path": "registered:dataset",
+      "bytes": 3376895,
+      "sha256": "be4babbbc7bb6c504e38ddec983e31ed90e0d79658c17213575f22e239bce0d4"
+    },
+    {
+      "path": "registered:evaluation_report",
+      "bytes": 29361,
+      "sha256": "7eb7a570050edd398bfd36e76c77f9718f15e8b77cea0f947fe96ab0e18ebfc0"
+    }
+  ],
+  "config": {
+    "nfl_auto_promote": false,
+    "mlb_auto_promote": false,
+    "nfl_shadow": false,
+    "mlb_shadow": false,
+    "nfl_shadow_auto_select": false,
+    "mlb_shadow_auto_select": false
+  }
+}

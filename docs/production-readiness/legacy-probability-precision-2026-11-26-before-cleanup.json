@@ -1,0 +1,64 @@
+{
+  "snapshot_root": "/private/tmp/picksports-current19-nr46r5_3",
+  "started_at_utc": "2026-11-26T09:24:34.304497+00:00",
+  "source_files": 5481,
+  "dependency_files": 15860,
+  "source_manifest_sha256": "8a9144db3ea5169d09700728425072cea80730e9e526d96ea83ba6a2a1d6a804",
+  "production_accessed": false,
+  "environment_allowlist": true,
+  "memory_limit": "128M",
+  "chunks": [
+    {
+      "name": "probability-before",
+      "path": "tests/Integration/MySql/LegacyProbabilityPrecisionProbeTest.php",
+      "exit_code": 1,
+      "seconds": 10.73,
+      "summary": "1 failed (4 assertions)",
+      "log_sha256": "9a49ba0b564aa5c25af5c7f59da16acd480607a4e9f1eba9a64108417cd7089b"
+    }
+  ],
+  "identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "identity_after": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "migration_rows": 375,
+  "tables": 267,
+  "shutdown_identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "test_overlay": {
+    "path": "tests/Integration/MySql/LegacyProbabilityPrecisionProbeTest.php",
+    "sha256": "7d6d351305c4a6c8e2aada486a7414fe31db3a89627fe89c50e304eea8f52862",
+    "unchanged": true
+  },
+  "server_stopped": true,
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "source_unchanged": true,
+  "dependencies_unchanged_except_declared_generated_cache": true,
+  "synthetic_environment_unchanged": true,
+  "completed_at_utc": "2026-11-26T09:24:48.040762+00:00"
+}

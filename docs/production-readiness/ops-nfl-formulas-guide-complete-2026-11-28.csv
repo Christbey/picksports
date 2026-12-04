@@ -1,0 +1,2 @@
+path,sha256,status,review_depth,lines,notes
+docs/operations/nfl-prediction-formulas.md,269075df4429d4a75ad0592ebb9e81072e011fe97449595df87fee5a52d086e8,reviewed,complete_file_documentation_review,698,"Whole698-line formula guide, including dated tie-correction addendum. Source/config defaults distinct from production overrides, heuristics distinct calibrated probabilities, mutable-history/QB/proxy limits and historical audit caveats preserved. No formula/default/approval changes or calibration execution."

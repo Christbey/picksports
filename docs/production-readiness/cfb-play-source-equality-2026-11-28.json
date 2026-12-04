@@ -1,0 +1,59 @@
+{
+  "status": "DATED_PRE_ADOPTION_SCOPED_QUALIFICATION_RECORD",
+  "source_repairs": [
+    {
+      "path": "tests/Integration/MySql/CfbClosingEvidenceCurrentStateTest.php",
+      "pre_sha256": "3e3bf0e4ae4783537392a2a1dbd6ac1f9433cb4ad5ea64a993d0ecf37f459d18",
+      "post_sha256": "1d17c0e299efc7d632021f1b5117beb516b404a623ceb191b4d87e0b75faad5f"
+    },
+    {
+      "path": "app/Actions/ESPN/CFB/SyncPlays.php",
+      "pre_sha256": "9ce9a7d547e416794d6ca8665967c85acb851cd1cd97b4a06e6158494c7ba684",
+      "post_sha256": "37f1244f74412c6947e363a6e48458be78015bba9c1b78ae3aed251d5b29b73c"
+    },
+    {
+      "path": "tests/Unit/CfbPlaySourceStateComparisonTest.php",
+      "pre_sha256": null,
+      "post_sha256": "12d0f736abe235c579a32f741ae4491b108601913a4d3fbabba6ca1a233cbccd"
+    }
+  ],
+  "scope": [
+    "CFB native closing fixture now records explicit observed kickoff through the existing owning fixture helper. Unknown-clock refusal and capture hashes are unchanged.",
+    "CFB play projection comparison ignores only recursively reordered object keys when scalar types, list order and every other dirty field agree. Equal-source observed acceptance remains required. Equal no-op preserves EPA; meaningful source changes retain existing reset behavior."
+  ],
+  "proofs": {
+    "pure8": {
+      "passed": 8,
+      "assertions": 8,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "receipt_sha256": "0f1f2a34eec2dc635f43fee29b563fca8d5d0e47aade80d4ea70873695764c4b",
+      "scope": "Pure comparison distinctions; no SQL or provider reachability claim."
+    },
+    "Pint": "Three clean paths passed; formatted bytes equal proposed source.",
+    "native5": {
+      "tests": 5,
+      "assertions": 47,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "strict_verifier_exit": 0,
+      "terminal_sha256": "c55365b1bc90f799f7a7d3526d4a4516e75c2564d61ede5337934368285e6dec",
+      "Backend_independent_peer_sha256": "c2ce6141491e8a2e71c926cd4aade41717c5e4232be2e3f58b8e3a7ae3363b2e"
+    },
+    "Root_formatted_source_review_sha256": "82ef678cff941f574fa8c861c81ccd567b9335c2703a4ca1068ecea932ff2063",
+    "Root_native5_review_sha256": "c6087cca3dc751d076049ef1c0a94a224d0e20a44d9720f9e50edf475c17bdea"
+  },
+  "historical_before": {
+    "closing": "Stored hashes matched; marker kickoff null caused chronology refusal. This was an omitted observed-input fixture, not a global JSON hash defect.",
+    "EPA": "Actual native repeat returned2 instead of0, only dirty field source_state; canonical values equal after MySQL key reorder; seeded EPA1.250 resetnull.",
+    "publication": "Separate diagnostic timeout/trace work; excluded from this CFB three-source adoption."
+  },
+  "limits": [
+    "Native5/47 and Pure8/8 are separate scoped outcomes; neither is a whole hosted/full-release verdict. Actual adoption is recorded separately.",
+    "No global hasher/historical marker, model math, clock policy, provider refresh, schema or production change.",
+    "Frozen Full15/source121 and current hosted epochs remain separately attributed."
+  ],
+  "adoption_state_scope": "This immutable record describes qualification performed before adoption. The separately bound scoped adoption receipt and repair index control actual adoption state; no current pending/completed state is asserted here."
+}

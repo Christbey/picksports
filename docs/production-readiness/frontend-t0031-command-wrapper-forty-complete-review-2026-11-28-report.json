@@ -1,0 +1,21 @@
+{
+  "files": 40,
+  "lines": 2037,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "selection": "Current T0031 inventory-only app/Console wrappers, matching current complete CSV rows excluded; no remaining ESPN DTO matched requested inventory filter.",
+  "execution": "No PHP/Node/native/tests/model/provider execution; no candidate/shared app or index changes.",
+  "post_read_hashes": "All40 exact selection hashes stable.",
+  "qualified_followups": [
+    "MLB period/tabular shadow wrappers ignore nested tracking-command exit result; actual supported failure reproduction required.",
+    "Some CLI optional IDs cast or truthiness omit explicit0; actual owning action/provider contract and CLI before needed.",
+    "Football metric presentation rounds nullable metrics; genuine supported null-input CLI control required.",
+    "Several local operator file reads have no predecode size bound or writes no explicit acknowledgement; no reproduced resource or persistence failure in this batch."
+  ],
+  "limits": [
+    "Full wrapper read does not credit inherited bases, action/service bodies or full routes.",
+    "Provider-sync commands are side-effecting even with fetch-only dry-run; reviewer executed none.",
+    "No empirical activation/approval or whole-app concurrency/resource claim.",
+    "Some files may have prior owner full reads outside standardized complete CSV receipts; no never-read-global claim."
+  ],
+  "coverage_sha256": "9b3ff0e04bc77f9134ccdec44d418e63a7059140f5e4bdd3f05e77ad646df4f0"
+}

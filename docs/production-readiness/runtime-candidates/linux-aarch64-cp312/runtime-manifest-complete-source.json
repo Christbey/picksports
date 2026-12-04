@@ -1,0 +1,1396 @@
+{
+  "active_requires_dist_edges": [
+    {
+      "from": "pandas",
+      "requirement": "numpy>=1.26.0; python_version >= \"3.12\""
+    },
+    {
+      "from": "pandas",
+      "requirement": "python-dateutil>=2.8.2"
+    },
+    {
+      "from": "pandas",
+      "requirement": "pytz>=2020.1"
+    },
+    {
+      "from": "pandas",
+      "requirement": "tzdata>=2022.7"
+    },
+    {
+      "from": "pytest",
+      "requirement": "iniconfig"
+    },
+    {
+      "from": "pytest",
+      "requirement": "packaging"
+    },
+    {
+      "from": "pytest",
+      "requirement": "pluggy<2,>=1.5"
+    },
+    {
+      "from": "python-dateutil",
+      "requirement": "six >=1.5"
+    },
+    {
+      "from": "scikit-learn",
+      "requirement": "numpy>=1.19.5"
+    },
+    {
+      "from": "scikit-learn",
+      "requirement": "scipy>=1.6.0"
+    },
+    {
+      "from": "scikit-learn",
+      "requirement": "joblib>=1.2.0"
+    },
+    {
+      "from": "scikit-learn",
+      "requirement": "threadpoolctl>=3.1.0"
+    },
+    {
+      "from": "scipy",
+      "requirement": "numpy<2.3,>=1.23.5"
+    },
+    {
+      "from": "xgboost-cpu",
+      "requirement": "numpy"
+    },
+    {
+      "from": "xgboost-cpu",
+      "requirement": "scipy"
+    },
+    {
+      "from": "optuna",
+      "requirement": "alembic>=1.5.0"
+    },
+    {
+      "from": "optuna",
+      "requirement": "colorlog"
+    },
+    {
+      "from": "optuna",
+      "requirement": "numpy"
+    },
+    {
+      "from": "optuna",
+      "requirement": "packaging>=20.0"
+    },
+    {
+      "from": "optuna",
+      "requirement": "sqlalchemy>=1.4.2"
+    },
+    {
+      "from": "optuna",
+      "requirement": "tqdm"
+    },
+    {
+      "from": "optuna",
+      "requirement": "PyYAML"
+    },
+    {
+      "from": "shap",
+      "requirement": "numpy"
+    },
+    {
+      "from": "shap",
+      "requirement": "scipy"
+    },
+    {
+      "from": "shap",
+      "requirement": "scikit-learn"
+    },
+    {
+      "from": "shap",
+      "requirement": "pandas"
+    },
+    {
+      "from": "shap",
+      "requirement": "tqdm >=4.27.0"
+    },
+    {
+      "from": "shap",
+      "requirement": "packaging >20.9"
+    },
+    {
+      "from": "shap",
+      "requirement": "slicer ==0.0.8"
+    },
+    {
+      "from": "shap",
+      "requirement": "numba"
+    },
+    {
+      "from": "shap",
+      "requirement": "cloudpickle"
+    },
+    {
+      "from": "alembic",
+      "requirement": "SQLAlchemy>=2.0"
+    },
+    {
+      "from": "alembic",
+      "requirement": "Mako"
+    },
+    {
+      "from": "alembic",
+      "requirement": "typing-extensions>=4.12"
+    },
+    {
+      "from": "sqlalchemy",
+      "requirement": "typing-extensions>=4.6.0"
+    },
+    {
+      "from": "numba",
+      "requirement": "llvmlite<0.51,>=0.50.0dev0"
+    },
+    {
+      "from": "numba",
+      "requirement": "numpy<2.6,>=1.22"
+    },
+    {
+      "from": "mako",
+      "requirement": "MarkupSafe>=2.0"
+    }
+  ],
+  "base_manifest_sha256": "0975075065f7c4ad662e7925d34f16ce73a037c252d846d9fd3a1b3a77420d65",
+  "created_at_utc": "2026-11-27T16:48:55.627078+00:00",
+  "host_tool": {
+    "executable": "/Users/bey/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "python_version": "3.12.14",
+    "scope": "Downloader/static inspector only; not target import/runtime evidence"
+  },
+  "limits": [
+    "Explicit target metadata closure and archive/ELF-header qualification only, not import/ABI/numeric compatibility.",
+    "Production libc, shared-library availability, effective interpreter/worker binding and rollback remain deployment acceptance gates.",
+    "No advisory audit, production commands, settings, uploads, installs, fitting or pickle loading."
+  ],
+  "lock_sha256": "b73c11f3be47052cc016172effcd46ff1a126e764473e918aebaf65c8447e86f",
+  "minimum_glibc": "2.28",
+  "platforms": [
+    "manylinux_2_28_aarch64",
+    "manylinux_2_27_aarch64",
+    "manylinux_2_26_aarch64",
+    "manylinux_2_25_aarch64",
+    "manylinux_2_24_aarch64",
+    "manylinux_2_23_aarch64",
+    "manylinux_2_22_aarch64",
+    "manylinux_2_21_aarch64",
+    "manylinux_2_20_aarch64",
+    "manylinux_2_19_aarch64",
+    "manylinux_2_18_aarch64",
+    "manylinux_2_17_aarch64",
+    "manylinux2014_aarch64"
+  ],
+  "prior_complete_source_manifest_sha256": "0bf390a0aa245d2e8be23b4c6b0bd5c278c6a8ad5c2fe55a19fb0c3fd8f0b596",
+  "projects": {
+    "mlb": {
+      "name": "picksports-mlb-ml",
+      "version": "0.3.0"
+    },
+    "nfl": {
+      "name": "picksports-nfl-ml",
+      "version": "0.3.0"
+    }
+  },
+  "qualification": {
+    "activated": false,
+    "actual_linux_import_abi_numeric": false,
+    "offline_metadata_verified": true,
+    "production_or_php_interop": false
+  },
+  "root_requirements": [
+    "joblib==1.4.2",
+    "iniconfig==2.1.0",
+    "numpy==1.26.4",
+    "packaging==24.2",
+    "pandas==2.2.3",
+    "pyarrow==18.1.0",
+    "pluggy==1.6.0",
+    "pytest==8.3.4",
+    "python-dateutil==2.9.0.post0",
+    "pytz==2024.2",
+    "PyYAML==6.0.2",
+    "scikit-learn==1.5.2",
+    "scipy==1.14.1",
+    "six==1.17.0",
+    "threadpoolctl==3.5.0",
+    "tzdata==2024.2",
+    "xgboost-cpu==2.1.3; platform_system == \"Linux\"",
+    "optuna==4.1.0",
+    "shap==0.46.0",
+    "pip==26.2.2",
+    "setuptools==75.6.0",
+    "wheel==0.45.1"
+  ],
+  "schema": 1,
+  "source_bindings": {
+    "ml/mlb/Dockerfile": "0a222de0950ef2dc0e0e776efe990e452e6449d160b996a7a695368e290e9e65",
+    "ml/mlb/README.md": "f376b98c21285318ff4abfcdbb69f12c7d62a50e5c67da3fecbd01e1b5ad7098",
+    "ml/mlb/config/feature_schema.yaml": "d41fc496ef4157a7529dbaaaa767efac9d93655c8241798a521cc3fbf9f70b5b",
+    "ml/mlb/config/period_feature_schema.yaml": "e30f81177783b124e234a74b47d63c003d26c61b149ebf0223b008c373c51436",
+    "ml/mlb/pyproject.toml": "495c585aa8e1ac5863c9b31278af570227a096a2cd6768fadf7e650b4567ef4f",
+    "ml/mlb/requirements.lock.txt": "a74b9032d261b62646c0fdf84433bf48af50906dfec335a78867bc393da756be",
+    "ml/mlb/src/picksports_mlb_ml/__init__.py": "4672b54a0b466b0f79dd7ee5b771546a6439c3694e224b93820a152c0d1c7982",
+    "ml/mlb/src/picksports_mlb_ml/__main__.py": "867a22d18db34a56b38ff5168e951a94cb8ea1d84d1c29e02ea23f9bb99a5a01",
+    "ml/mlb/src/picksports_mlb_ml/artifacts.py": "43d61c92cd3586cee7e4b678a598177ceddc2f665cd5a421250107f4a5f0849c",
+    "ml/mlb/src/picksports_mlb_ml/blending.py": "017207ad1f8351a7edad27a13acf8abeb98b7ad06ed4a750015ed81f196f002b",
+    "ml/mlb/src/picksports_mlb_ml/calibration.py": "bd0a63704c333ca8b18e8d13fcd90b9289e0c3945c1dc64def5939452a109379",
+    "ml/mlb/src/picksports_mlb_ml/cli.py": "0e4baccc339c1b697b1271409e851b5f8ea4f6e79af1bdb7a9843afd04f34485",
+    "ml/mlb/src/picksports_mlb_ml/data.py": "b55e887b08cf3c3f3b84d8c3363eeb7e4f0edb8547e0298c92898b4b6b79737d",
+    "ml/mlb/src/picksports_mlb_ml/dependencies.py": "5650da1fbdca924b229cc64bed548ac08fed6798e9f14b45a2b90800422e6687",
+    "ml/mlb/src/picksports_mlb_ml/hashing.py": "3fa65ac1a776e14db67e938056421e720854d47090702b8c3855bb903092f6dc",
+    "ml/mlb/src/picksports_mlb_ml/inference.py": "c30ef210cbce34a8d8c067ad49eca23619fd16bbc6514758d1c1178b8060b2c2",
+    "ml/mlb/src/picksports_mlb_ml/metrics.py": "7f14a8cebefcaea4f237fce466181be2ea8e2451add9f5daaafc33be6c4f6f9e",
+    "ml/mlb/src/picksports_mlb_ml/models.py": "4deb4a0a1e67d77fc7c78a7369dec95fe8e50039fd11c7da8fd1d2672d1b50bd",
+    "ml/mlb/src/picksports_mlb_ml/numeric_artifacts.py": "4643da97dafe5d6c9c28f3f52f7771847909558ef7cad1fb91b778753ce20b3c",
+    "ml/mlb/src/picksports_mlb_ml/periods.py": "d089cba0d6e267dfafdcce88aebeba33b10a9282a8ccbbb8376b1f8f61639592",
+    "ml/mlb/src/picksports_mlb_ml/pipeline.py": "3d0ec4e1b55f3065524174e6677f3dc7ce6a522563daaf43d41b3a7c0d00ed10",
+    "ml/mlb/src/picksports_mlb_ml/schema.py": "7b7a16c7e475ec83fd823d2874cde0b17a591ffa4dc0328c4ab52a3f0cce19c4",
+    "ml/mlb/src/picksports_mlb_ml/splits.py": "035505db389a2ec92717a1ff8017d21d46edd25ff0e95510e06cb5748075bf73",
+    "ml/nfl/Dockerfile": "2ce5142b45302fe71ddb5aad1ffaf57c5a8ff6e7e0073554bed6bbbc38179d14",
+    "ml/nfl/README.md": "4c9f06739d4436aa693fce24bfc8eedaa23b3f319f6557a1251828fb4aa4ac30",
+    "ml/nfl/config/feature_schema.yaml": "44a9070fdbb2d4d14e4363df5fcb277a395b2359bc592f9f1505ceb20aab3ab9",
+    "ml/nfl/config/feature_schema_v3.yaml": "88494b8dd750db03ccbf150c652b2e326f320344b8a28930e917f3c31d4ce2c0",
+    "ml/nfl/config/nfl_prop_shadow_20261023.json": "bf629101dd5d96d83491778f4550756a8d6625b1f4697f638fd2cee9ef552730",
+    "ml/nfl/pyproject.toml": "632cf2efd42ed1321db68d0ff393492d3f346984b025665ae42e9f563195f7b6",
+    "ml/nfl/requirements.lock.txt": "27c946769d1fd752809251ca4f5ed93cb565da635fc9398425efbbe5d833a8c5",
+    "ml/nfl/src/picksports_nfl_ml/__init__.py": "3d114e9e0b21c5ff8c1499b3f81a794b52dae862d28c57a16a408fdf5b507acb",
+    "ml/nfl/src/picksports_nfl_ml/__main__.py": "7e16b585d178492a1ce923971c2738fe64fadc95585af50e32bcaef104f86591",
+    "ml/nfl/src/picksports_nfl_ml/artifacts.py": "e963a24d70e0d6bf59a0eacbc07ef1f4f06a4f646458c08b88b25ff2f9eb385f",
+    "ml/nfl/src/picksports_nfl_ml/blending.py": "2256a9a8014d09759ae8e9ab327fbc50c3efec138147ac1ae6eba20d10325456",
+    "ml/nfl/src/picksports_nfl_ml/calibration.py": "a5a07dd9c77e15515bed6e104d0dc2c94ccb3c0837c189d093635cad142d9403",
+    "ml/nfl/src/picksports_nfl_ml/cli.py": "98e81326dd421c5743077fd5961e176d9a87ee8b6a178329e7496a06c95598d2",
+    "ml/nfl/src/picksports_nfl_ml/data.py": "0bb2672ff7b806eadf1e6c7c53f76090739e183238d8502676ca0e80445569b4",
+    "ml/nfl/src/picksports_nfl_ml/experiments.py": "348f1d74ceb21cf63f24a5d90b296fe68bbe3da874ab36d7c55ea3b5af5d9aee",
+    "ml/nfl/src/picksports_nfl_ml/explanations.py": "df1b0af0dffeab4a48721b525eb91ae0b64c71d6da5cb34123b6f7056e612c14",
+    "ml/nfl/src/picksports_nfl_ml/hashing.py": "3fa65ac1a776e14db67e938056421e720854d47090702b8c3855bb903092f6dc",
+    "ml/nfl/src/picksports_nfl_ml/inference.py": "d884a52833b8cb749b9243cc7aa2f50ad7dfcd0c30826ce2f2f6aaee041886c2",
+    "ml/nfl/src/picksports_nfl_ml/metrics.py": "7f14a8cebefcaea4f237fce466181be2ea8e2451add9f5daaafc33be6c4f6f9e",
+    "ml/nfl/src/picksports_nfl_ml/models.py": "c34b6c249c9c600b8175c73c932ecdf5c17dac6318b3de5ee3a104f688c5391e",
+    "ml/nfl/src/picksports_nfl_ml/numeric_artifacts.py": "75c36b86eabbf23006e92f4912c32c6624f59532f8c6db7385f302976cf2f544",
+    "ml/nfl/src/picksports_nfl_ml/pipeline.py": "0df13b692b4e9c2fe891264e0784e6afdb1ab7e56526a6525eb861a64eacdb0c",
+    "ml/nfl/src/picksports_nfl_ml/prop_shadow.py": "bdfd8de0b6f775985984eff515e601f44a6b74673e51d448730c5c1b2d0d0fd7",
+    "ml/nfl/src/picksports_nfl_ml/props.py": "0132f2599f71607e7598ba2d3f559e91e9d340be5000129f3e8bd84f28e6198b",
+    "ml/nfl/src/picksports_nfl_ml/schema.py": "ee95c4a77dfcb917b45d7b4b11f6b5c0a9b56b4e73f24afa2c167fea716a1988",
+    "ml/nfl/src/picksports_nfl_ml/splits.py": "4e931f6ed4106a934d032825cd7077fcd3f5044d44ef63e28c0b6597421d64a0",
+    "ml/nfl/src/picksports_nfl_ml/totals.py": "6781e8fc3e6dcadb24375a3303595f12da45c1aa09fd8136782f6b1efc471822",
+    "ml/nfl/src/picksports_nfl_ml/tuning.py": "49a99cdbc284f8438c39c03091c34b92fa34519e61f8752162e1406ed4f411c4",
+    "scripts/install-ml-packages.sh": "f68a97b6b6a875e0ee100a883c95731a799a762485cb9a0da5e1af8055c7545c"
+  },
+  "target": {
+    "extra": "",
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.3",
+    "os_name": "posix",
+    "platform_machine": "aarch64",
+    "platform_python_implementation": "CPython",
+    "platform_release": "",
+    "platform_system": "Linux",
+    "platform_version": "",
+    "python_full_version": "3.12.3",
+    "python_version": "3.12",
+    "sys_platform": "linux"
+  },
+  "tool_sources": {
+    "scripts/ml_runtime_contract.py": "95976043780a0da497e6fa21c3bf9a512cfe5e447a54ee04a154d44a9cd88ebc",
+    "scripts/prepare-ml-runtime-wheelhouse.py": "02d71970201a20fa6272f9286d2eaefd434f9713342c3cf240a0fb9eab97baf7",
+    "scripts/provision-ml-runtime.py": "150cf03ce3b107b642ef4fbf9494f61b02328ec35ed5004f65ef46c59633b17e",
+    "scripts/qualify-ml-runtime.py": "2085f71c2116623bdade75a3cb9addfe076e34bda7ab5d18186d6f271db31240",
+    "scripts/test_ml_runtime_contract.py": "ca7a0d0cdccacc480b1d1845faa21acc3b77e07a7dc7c1d039bd844559844fdc",
+    "scripts/verify-ml-runtime-wheelhouse.py": "2e32756f5ec1f6ce281585160e9e2aaa6195b414d4db5991f4a776da22a85a7f"
+  },
+  "wheels": {
+    "alembic": {
+      "aarch64_elf_members": 0,
+      "bytes": 270355,
+      "filename": "alembic-1.20.1-py3-none-any.whl",
+      "name": "alembic",
+      "published_artifact": {
+        "bytes": 270355,
+        "metadata_url": "https://pypi.org/pypi/alembic/1.20.1/json",
+        "sha256": "9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598",
+        "url": "https://files.pythonhosted.org/packages/11/3c/8740f5b4e1bd57333e4f84265b9b6363da4f7cf70f5622dd1e2fde7a0bd5/alembic-1.20.1-py3-none-any.whl"
+      },
+      "requires_dist": [
+        "SQLAlchemy>=2.0",
+        "Mako",
+        "typing-extensions>=4.12",
+        "tomli; python_version < \"3.11\"",
+        "tzdata; extra == \"tz\""
+      ],
+      "requires_python": ">=3.10",
+      "sha256": "9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "1.20.1"
+    },
+    "cloudpickle": {
+      "aarch64_elf_members": 0,
+      "bytes": 22399,
+      "filename": "cloudpickle-3.1.3-py3-none-any.whl",
+      "name": "cloudpickle",
+      "published_artifact": {
+        "bytes": 22399,
+        "metadata_url": "https://pypi.org/pypi/cloudpickle/3.1.3/json",
+        "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+        "url": "https://files.pythonhosted.org/packages/a4/42/3b121b42b114919ffc6195a81c1c7065a465f62f46477fbdb87a07699e51/cloudpickle-3.1.3-py3-none-any.whl"
+      },
+      "requires_dist": [],
+      "requires_python": ">=3.8",
+      "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "3.1.3"
+    },
+    "colorlog": {
+      "aarch64_elf_members": 0,
+      "bytes": 12239,
+      "filename": "colorlog-6.12.0-py3-none-any.whl",
+      "name": "colorlog",
+      "published_artifact": {
+        "bytes": 12239,
+        "metadata_url": "https://pypi.org/pypi/colorlog/6.12.0/json",
+        "sha256": "30d392604e9110045a2c2aeefc27d7a017abbab63f3a8aee594eac0801df784e",
+        "url": "https://files.pythonhosted.org/packages/d4/19/0b6647bf5e331521e55d2b63bfbdc210bd9cd605189273f03614a05f702d/colorlog-6.12.0-py3-none-any.whl"
+      },
+      "requires_dist": [
+        "colorama; sys_platform == \"win32\"",
+        "black; extra == \"development\"",
+        "flake8; extra == \"development\"",
+        "mypy; extra == \"development\"",
+        "pytest; extra == \"development\"",
+        "types-colorama; extra == \"development\""
+      ],
+      "requires_python": ">=3.6",
+      "sha256": "30d392604e9110045a2c2aeefc27d7a017abbab63f3a8aee594eac0801df784e",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "6.12.0"
+    },
+    "iniconfig": {
+      "aarch64_elf_members": 0,
+      "bytes": 6050,
+      "filename": "iniconfig-2.1.0-py3-none-any.whl",
+      "name": "iniconfig",
+      "published_artifact": {
+        "bytes": 6050,
+        "metadata_url": "https://pypi.org/pypi/iniconfig/2.1.0/json",
+        "sha256": "9deba5723312380e77435581c6bf4935c94cbfab9b1ed33ef8d238ea168eb760",
+        "url": "https://files.pythonhosted.org/packages/2c/e1/e6716421ea10d38022b952c159d5161ca1193197fb744506875fbb87ea7b/iniconfig-2.1.0-py3-none-any.whl"
+      },
+      "requires_dist": [],
+      "requires_python": ">=3.8",
+      "sha256": "9deba5723312380e77435581c6bf4935c94cbfab9b1ed33ef8d238ea168eb760",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "2.1.0"
+    },
+    "joblib": {
+      "aarch64_elf_members": 0,
+      "bytes": 301817,
+      "filename": "joblib-1.4.2-py3-none-any.whl",
+      "name": "joblib",
+      "published_artifact": {
+        "bytes": 301817,
+        "metadata_url": "https://pypi.org/pypi/joblib/1.4.2/json",
+        "sha256": "06d478d5674cbc267e7496a410ee875abd68e4340feff4490bcb7afb88060ae6",
+        "url": "https://files.pythonhosted.org/packages/91/29/df4b9b42f2be0b623cbd5e2140cafcaa2bef0759a00b7b70104dcfe2fb51/joblib-1.4.2-py3-none-any.whl"
+      },
+      "requires_dist": [],
+      "requires_python": ">=3.8",
+      "sha256": "06d478d5674cbc267e7496a410ee875abd68e4340feff4490bcb7afb88060ae6",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "1.4.2"
+    },
+    "llvmlite": {
+      "aarch64_elf_members": 1,
+      "bytes": 58344485,
+      "filename": "llvmlite-0.50.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+      "name": "llvmlite",
+      "published_artifact": {
+        "bytes": 58344485,
+        "metadata_url": "https://pypi.org/pypi/llvmlite/0.50.0/json",
+        "sha256": "6e8df54380110ea5e9127386e739d2b0829cc6dfa4a24a9195226336c91b06d5",
+        "url": "https://files.pythonhosted.org/packages/7a/c4/e86f30b2b09c310c02ffdd8afd00f7e127d365131d163c926c98fc3ece22/llvmlite-0.50.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl"
+      },
+      "requires_dist": [],
+      "requires_python": ">=3.10",
+      "sha256": "6e8df54380110ea5e9127386e739d2b0829cc6dfa4a24a9195226336c91b06d5",
+      "tags": [
+        "cp312-cp312-manylinux_2_27_aarch64",
+        "cp312-cp312-manylinux_2_28_aarch64"
+      ],
+      "version": "0.50.0"
+    },
+    "mako": {
+      "aarch64_elf_members": 0,
+      "bytes": 80164,
+      "filename": "mako-1.4.3-py3-none-any.whl",
+      "name": "mako",
+      "published_artifact": {
+        "bytes": 80164,
+        "metadata_url": "https://pypi.org/pypi/mako/1.4.3/json",
+        "sha256": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f",
+        "url": "https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl"
+      },
+      "requires_dist": [
+        "MarkupSafe>=2.0",
+        "pytest; extra == \"testing\"",
+        "Babel; extra == \"babel\"",
+        "lingua>=4.16; extra == \"lingua\""
+      ],
+      "requires_python": ">=3.10",
+      "sha256": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "1.4.3"
+    },
+    "markupsafe": {
+      "aarch64_elf_members": 1,
+      "bytes": 24363,
+      "filename": "markupsafe-3.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "name": "markupsafe",
+      "published_artifact": {
+        "bytes": 24363,
+        "metadata_url": "https://pypi.org/pypi/markupsafe/3.0.4/json",
+        "sha256": "6a45c3d514f2436064db00d7fc8778d888f0236ebfed649b53d13a59e69ad51b",
+        "url": "https://files.pythonhosted.org/packages/0d/f2/8f18e0b806eb13c1f8d07d917a720831ead54253a6dec011fbc78098a6f8/markupsafe-3.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
+      },
+      "requires_dist": [],
+      "requires_python": ">=3.9",
+      "sha256": "6a45c3d514f2436064db00d7fc8778d888f0236ebfed649b53d13a59e69ad51b",
+      "tags": [
+        "cp312-cp312-manylinux2014_aarch64",
+        "cp312-cp312-manylinux_2_17_aarch64",
+        "cp312-cp312-manylinux_2_28_aarch64"
+      ],
+      "version": "3.0.4"
+    },
+    "numba": {
+      "aarch64_elf_members": 13,
+      "bytes": 3602382,
+      "filename": "numba-0.68.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+      "name": "numba",
+      "published_artifact": {
+        "bytes": 3602382,
+        "metadata_url": "https://pypi.org/pypi/numba/0.68.1/json",
+        "sha256": "fc764aa37deab88718de20151af0f53aa72d1c5cb3b54c6eb648473323f80a5c",
+        "url": "https://files.pythonhosted.org/packages/a5/4c/64fb7fe88e040e85a16e2c2924d36c0289529403de11e017e65d707d786c/numba-0.68.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl"
+      },
+      "requires_dist": [
+        "llvmlite<0.51,>=0.50.0dev0",
+        "numpy<2.6,>=1.22"
+      ],
+      "requires_python": ">=3.10",
+      "sha256": "fc764aa37deab88718de20151af0f53aa72d1c5cb3b54c6eb648473323f80a5c",
+      "tags": [
+        "cp312-cp312-manylinux_2_27_aarch64",
+        "cp312-cp312-manylinux_2_28_aarch64"
+      ],
+      "version": "0.68.1"
+    },
+    "numpy": {
+      "aarch64_elf_members": 21,
+      "bytes": 13925109,
+      "filename": "numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "name": "numpy",
+      "published_artifact": {
+        "bytes": 13925109,
+        "metadata_url": "https://pypi.org/pypi/numpy/1.26.4/json",
+        "sha256": "9fad7dcb1aac3c7f0584a5a8133e3a43eeb2fe127f47e3632d43d677c66c102b",
+        "url": "https://files.pythonhosted.org/packages/79/f8/97f10e6755e2a7d027ca783f63044d5b1bc1ae7acb12afe6a9b4286eac17/numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl"
+      },
+      "requires_dist": [],
+      "requires_python": ">=3.9",
+      "sha256": "9fad7dcb1aac3c7f0584a5a8133e3a43eeb2fe127f47e3632d43d677c66c102b",
+      "tags": [
+        "cp312-cp312-manylinux2014_aarch64",
+        "cp312-cp312-manylinux_2_17_aarch64"
+      ],
+      "version": "1.26.4"
+    },
+    "optuna": {
+      "aarch64_elf_members": 0,
+      "bytes": 364429,
+      "filename": "optuna-4.1.0-py3-none-any.whl",
+      "name": "optuna",
+      "published_artifact": {
+        "bytes": 364429,
+        "metadata_url": "https://pypi.org/pypi/optuna/4.1.0/json",
+        "sha256": "1763856b01c9238594d9d21db92611aac9980e9a6300bd658a7c6464712c704e",
+        "url": "https://files.pythonhosted.org/packages/e8/30/35111dae435c640694d616a611b7ff6b2482cfd977f8f572ff960a321d66/optuna-4.1.0-py3-none-any.whl"
+      },
+      "requires_dist": [
+        "alembic>=1.5.0",
+        "colorlog",
+        "numpy",
+        "packaging>=20.0",
+        "sqlalchemy>=1.4.2",
+        "tqdm",
+        "PyYAML",
+        "asv>=0.5.0; extra == \"benchmark\"",
+        "cma; extra == \"benchmark\"",
+        "virtualenv; extra == \"benchmark\"",
+        "black; extra == \"checking\"",
+        "blackdoc; extra == \"checking\"",
+        "flake8; extra == \"checking\"",
+        "isort; extra == \"checking\"",
+        "mypy; extra == \"checking\"",
+        "mypy-boto3-s3; extra == \"checking\"",
+        "types-PyYAML; extra == \"checking\"",
+        "types-redis; extra == \"checking\"",
+        "types-setuptools; extra == \"checking\"",
+        "types-tqdm; extra == \"checking\"",
+        "typing-extensions>=3.10.0.0; extra == \"checking\"",
+        "ase; extra == \"document\"",
+        "cmaes>=0.10.0; extra == \"document\"",
+        "fvcore; extra == \"document\"",
+        "kaleido; extra == \"document\"",
+        "lightgbm; extra == \"document\"",
+        "matplotlib!=3.6.0; extra == \"document\"",
+        "pandas; extra == \"document\"",
+        "pillow; extra == \"document\"",
+        "plotly>=4.9.0; extra == \"document\"",
+        "scikit-learn; extra == \"document\"",
+        "sphinx; extra == \"document\"",
+        "sphinx-copybutton; extra == \"document\"",
+        "sphinx-gallery; extra == \"document\"",
+        "sphinx-rtd-theme>=1.2.0; extra == \"document\"",
+        "torch; extra == \"document\"",
+        "torchvision; extra == \"document\"",
+        "boto3; extra == \"optional\"",
+        "cmaes>=0.10.0; extra == \"optional\"",
+        "google-cloud-storage; extra == \"optional\"",
+        "matplotlib!=3.6.0; extra == \"optional\"",
+        "pandas; extra == \"optional\"",
+        "plotly>=4.9.0; extra == \"optional\"",
+        "redis; extra == \"optional\"",
+        "scikit-learn>=0.24.2; extra == \"optional\"",
+        "scipy; extra == \"optional\"",
+        "torch; python_version <= \"3.12\" and extra == \"optional\"",
+        "coverage; extra == \"test\"",
+        "fakeredis[lua]; extra == \"test\"",
+        "kaleido; extra == \"test\"",
+        "moto; extra == \"test\"",
+        "pytest; extra == \"test\"",
+        "scipy>=1.9.2; extra == \"test\"",
+        "torch; python_version <= \"3.12\" and extra == \"test\""
+      ],
+      "requires_python": ">=3.8",
+      "sha256": "1763856b01c9238594d9d21db92611aac9980e9a6300bd658a7c6464712c704e",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "4.1.0"
+    },
+    "packaging": {
+      "aarch64_elf_members": 0,
+      "bytes": 65451,
+      "filename": "packaging-24.2-py3-none-any.whl",
+      "name": "packaging",
+      "published_artifact": {
+        "bytes": 65451,
+        "metadata_url": "https://pypi.org/pypi/packaging/24.2/json",
+        "sha256": "09abb1bccd265c01f4a3aa3f7a7db064b36514d2cba19a2f694fe6150451a759",
+        "url": "https://files.pythonhosted.org/packages/88/ef/eb23f262cca3c0c4eb7ab1933c3b1f03d021f2c48f54763065b6f0e321be/packaging-24.2-py3-none-any.whl"
+      },
+      "requires_dist": [],
+      "requires_python": ">=3.8",
+      "sha256": "09abb1bccd265c01f4a3aa3f7a7db064b36514d2cba19a2f694fe6150451a759",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "24.2"
+    },
+    "pandas": {
+      "aarch64_elf_members": 44,
+      "bytes": 15188645,
+      "filename": "pandas-2.2.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "name": "pandas",
+      "published_artifact": {
+        "bytes": 15188645,
+        "metadata_url": "https://pypi.org/pypi/pandas/2.2.3/json",
+        "sha256": "5de54125a92bb4d1c051c0659e6fcb75256bf799a732a87184e5ea503965bce3",
+        "url": "https://files.pythonhosted.org/packages/c6/2a/4bba3f03f7d07207481fed47f5b35f556c7441acddc368ec43d6643c5777/pandas-2.2.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl"
+      },
+      "requires_dist": [
+        "numpy>=1.22.4; python_version < \"3.11\"",
+        "numpy>=1.23.2; python_version == \"3.11\"",
+        "numpy>=1.26.0; python_version >= \"3.12\"",
+        "python-dateutil>=2.8.2",
+        "pytz>=2020.1",
+        "tzdata>=2022.7",
+        "hypothesis>=6.46.1; extra == \"test\"",
+        "pytest>=7.3.2; extra == \"test\"",
+        "pytest-xdist>=2.2.0; extra == \"test\"",
+        "pyarrow>=10.0.1; extra == \"pyarrow\"",
+        "bottleneck>=1.3.6; extra == \"performance\"",
+        "numba>=0.56.4; extra == \"performance\"",
+        "numexpr>=2.8.4; extra == \"performance\"",
+        "scipy>=1.10.0; extra == \"computation\"",
+        "xarray>=2022.12.0; extra == \"computation\"",
+        "fsspec>=2022.11.0; extra == \"fss\"",
+        "s3fs>=2022.11.0; extra == \"aws\"",
+        "gcsfs>=2022.11.0; extra == \"gcp\"",
+        "pandas-gbq>=0.19.0; extra == \"gcp\"",
+        "odfpy>=1.4.1; extra == \"excel\"",
+        "openpyxl>=3.1.0; extra == \"excel\"",
+        "python-calamine>=0.1.7; extra == \"excel\"",
+        "pyxlsb>=1.0.10; extra == \"excel\"",
+        "xlrd>=2.0.1; extra == \"excel\"",
+        "xlsxwriter>=3.0.5; extra == \"excel\"",
+        "pyarrow>=10.0.1; extra == \"parquet\"",
+        "pyarrow>=10.0.1; extra == \"feather\"",
+        "tables>=3.8.0; extra == \"hdf5\"",
+        "pyreadstat>=1.2.0; extra == \"spss\"",
+        "SQLAlchemy>=2.0.0; extra == \"postgresql\"",
+        "psycopg2>=2.9.6; extra == \"postgresql\"",
+        "adbc-driver-postgresql>=0.8.0; extra == \"postgresql\"",
+        "SQLAlchemy>=2.0.0; extra == \"mysql\"",
+        "pymysql>=1.0.2; extra == \"mysql\"",
+        "SQLAlchemy>=2.0.0; extra == \"sql-other\"",
+        "adbc-driver-postgresql>=0.8.0; extra == \"sql-other\"",
+        "adbc-driver-sqlite>=0.8.0; extra == \"sql-other\"",
+        "beautifulsoup4>=4.11.2; extra == \"html\"",
+        "html5lib>=1.1; extra == \"html\"",
+        "lxml>=4.9.2; extra == \"html\"",
+        "lxml>=4.9.2; extra == \"xml\"",
+        "matplotlib>=3.6.3; extra == \"plot\"",
+        "jinja2>=3.1.2; extra == \"output-formatting\"",
+        "tabulate>=0.9.0; extra == \"output-formatting\"",
+        "PyQt5>=5.15.9; extra == \"clipboard\"",
+        "qtpy>=2.3.0; extra == \"clipboard\"",
+        "zstandard>=0.19.0; extra == \"compression\"",
+        "dataframe-api-compat>=0.1.7; extra == \"consortium-standard\"",
+        "adbc-driver-postgresql>=0.8.0; extra == \"all\"",
+        "adbc-driver-sqlite>=0.8.0; extra == \"all\"",
+        "beautifulsoup4>=4.11.2; extra == \"all\"",
+        "bottleneck>=1.3.6; extra == \"all\"",
+        "dataframe-api-compat>=0.1.7; extra == \"all\"",
+        "fastparquet>=2022.12.0; extra == \"all\"",
+        "fsspec>=2022.11.0; extra == \"all\"",
+        "gcsfs>=2022.11.0; extra == \"all\"",
+        "html5lib>=1.1; extra == \"all\"",
+        "hypothesis>=6.46.1; extra == \"all\"",
+        "jinja2>=3.1.2; extra == \"all\"",
+        "lxml>=4.9.2; extra == \"all\"",
+        "matplotlib>=3.6.3; extra == \"all\"",
+        "numba>=0.56.4; extra == \"all\"",
+        "numexpr>=2.8.4; extra == \"all\"",
+        "odfpy>=1.4.1; extra == \"all\"",
+        "openpyxl>=3.1.0; extra == \"all\"",
+        "pandas-gbq>=0.19.0; extra == \"all\"",
+        "psycopg2>=2.9.6; extra == \"all\"",
+        "pyarrow>=10.0.1; extra == \"all\"",
+        "pymysql>=1.0.2; extra == \"all\"",
+        "PyQt5>=5.15.9; extra == \"all\"",
+        "pyreadstat>=1.2.0; extra == \"all\"",
+        "pytest>=7.3.2; extra == \"all\"",
+        "pytest-xdist>=2.2.0; extra == \"all\"",
+        "python-calamine>=0.1.7; extra == \"all\"",
+        "pyxlsb>=1.0.10; extra == \"all\"",
+        "qtpy>=2.3.0; extra == \"all\"",
+        "scipy>=1.10.0; extra == \"all\"",
+        "s3fs>=2022.11.0; extra == \"all\"",
+        "SQLAlchemy>=2.0.0; extra == \"all\"",
+        "tables>=3.8.0; extra == \"all\"",
+        "tabulate>=0.9.0; extra == \"all\"",
+        "xarray>=2022.12.0; extra == \"all\"",
+        "xlrd>=2.0.1; extra == \"all\"",
+        "xlsxwriter>=3.0.5; extra == \"all\"",
+        "zstandard>=0.19.0; extra == \"all\""
+      ],
+      "requires_python": ">=3.9",
+      "sha256": "5de54125a92bb4d1c051c0659e6fcb75256bf799a732a87184e5ea503965bce3",
+      "tags": [
+        "cp312-cp312-manylinux2014_aarch64",
+        "cp312-cp312-manylinux_2_17_aarch64"
+      ],
+      "version": "2.2.3"
+    },
+    "pip": {
+      "aarch64_elf_members": 0,
+      "bytes": 1819850,
+      "filename": "pip-26.2.2-py3-none-any.whl",
+      "name": "pip",
+      "published_artifact": {
+        "bytes": 1819850,
+        "metadata_url": "https://pypi.org/pypi/pip/26.2.2/json",
+        "sha256": "fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70",
+        "url": "https://files.pythonhosted.org/packages/3f/06/3e4420302363fbb71be3c7f35ce042f54bfca330e3e66b3a2e3c4cca579f/pip-26.2.2-py3-none-any.whl"
+      },
+      "requires_dist": [],
+      "requires_python": ">=3.10",
+      "sha256": "fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "26.2.2"
+    },
+    "pluggy": {
+      "aarch64_elf_members": 0,
+      "bytes": 20538,
+      "filename": "pluggy-1.6.0-py3-none-any.whl",
+      "name": "pluggy",
+      "published_artifact": {
+        "bytes": 20538,
+        "metadata_url": "https://pypi.org/pypi/pluggy/1.6.0/json",
+        "sha256": "e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746",
+        "url": "https://files.pythonhosted.org/packages/54/20/4d324d65cc6d9205fabedc306948156824eb9f0ee1633355a8f7ec5c66bf/pluggy-1.6.0-py3-none-any.whl"
+      },
+      "requires_dist": [
+        "pre-commit; extra == \"dev\"",
+        "tox; extra == \"dev\"",
+        "pytest; extra == \"testing\"",
+        "pytest-benchmark; extra == \"testing\"",
+        "coverage; extra == \"testing\""
+      ],
+      "requires_python": ">=3.9",
+      "sha256": "e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "1.6.0"
+    },
+    "pyarrow": {
+      "aarch64_elf_members": 30,
+      "bytes": 38618629,
+      "filename": "pyarrow-18.1.0-cp312-cp312-manylinux_2_28_aarch64.whl",
+      "name": "pyarrow",
+      "published_artifact": {
+        "bytes": 38618629,
+        "metadata_url": "https://pypi.org/pypi/pyarrow/18.1.0/json",
+        "sha256": "d4b3d2a34780645bed6414e22dda55a92e0fcd1b8a637fba86800ad737057e33",
+        "url": "https://files.pythonhosted.org/packages/bb/e6/9b3afbbcf10cc724312e824af94a2e993d8ace22994d823f5c35324cebf5/pyarrow-18.1.0-cp312-cp312-manylinux_2_28_aarch64.whl"
+      },
+      "requires_dist": [
+        "pytest ; extra == 'test'",
+        "hypothesis ; extra == 'test'",
+        "cffi ; extra == 'test'",
+        "pytz ; extra == 'test'",
+        "pandas ; extra == 'test'"
+      ],
+      "requires_python": ">=3.9",
+      "sha256": "d4b3d2a34780645bed6414e22dda55a92e0fcd1b8a637fba86800ad737057e33",
+      "tags": [
+        "cp312-cp312-manylinux_2_28_aarch64"
+      ],
+      "version": "18.1.0"
+    },
+    "pytest": {
+      "aarch64_elf_members": 0,
+      "bytes": 343083,
+      "filename": "pytest-8.3.4-py3-none-any.whl",
+      "name": "pytest",
+      "published_artifact": {
+        "bytes": 343083,
+        "metadata_url": "https://pypi.org/pypi/pytest/8.3.4/json",
+        "sha256": "50e16d954148559c9a74109af1eaf0c945ba2d8f30f0a3d3335edde19788b6f6",
+        "url": "https://files.pythonhosted.org/packages/11/92/76a1c94d3afee238333bc0a42b82935dd8f9cf8ce9e336ff87ee14d9e1cf/pytest-8.3.4-py3-none-any.whl"
+      },
+      "requires_dist": [
+        "colorama; sys_platform == \"win32\"",
+        "exceptiongroup>=1.0.0rc8; python_version < \"3.11\"",
+        "iniconfig",
+        "packaging",
+        "pluggy<2,>=1.5",
+        "tomli>=1; python_version < \"3.11\"",
+        "argcomplete; extra == \"dev\"",
+        "attrs>=19.2; extra == \"dev\"",
+        "hypothesis>=3.56; extra == \"dev\"",
+        "mock; extra == \"dev\"",
+        "pygments>=2.7.2; extra == \"dev\"",
+        "requests; extra == \"dev\"",
+        "setuptools; extra == \"dev\"",
+        "xmlschema; extra == \"dev\""
+      ],
+      "requires_python": ">=3.8",
+      "sha256": "50e16d954148559c9a74109af1eaf0c945ba2d8f30f0a3d3335edde19788b6f6",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "8.3.4"
+    },
+    "python-dateutil": {
+      "aarch64_elf_members": 0,
+      "bytes": 229892,
+      "filename": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+      "name": "python-dateutil",
+      "published_artifact": {
+        "bytes": 229892,
+        "metadata_url": "https://pypi.org/pypi/python-dateutil/2.9.0.post0/json",
+        "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+        "url": "https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl"
+      },
+      "requires_dist": [
+        "six >=1.5"
+      ],
+      "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7",
+      "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+      "tags": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "version": "2.9.0.post0"
+    },
+    "pytz": {
+      "aarch64_elf_members": 0,
+      "bytes": 508002,
+      "filename": "pytz-2024.2-py2.py3-none-any.whl",
+      "name": "pytz",
+      "published_artifact": {
+        "bytes": 508002,
+        "metadata_url": "https://pypi.org/pypi/pytz/2024.2/json",
+        "sha256": "31c7c1817eb7fae7ca4b8c7ee50c72f93aa2dd863de768e1ef4245d426aa0725",
+        "url": "https://files.pythonhosted.org/packages/11/c3/005fcca25ce078d2cc29fd559379817424e94885510568bc1bc53d7d5846/pytz-2024.2-py2.py3-none-any.whl"
+      },
+      "requires_dist": [],
+      "requires_python": "",
+      "sha256": "31c7c1817eb7fae7ca4b8c7ee50c72f93aa2dd863de768e1ef4245d426aa0725",
+      "tags": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "version": "2024.2"
+    },
+    "pyyaml": {
+      "aarch64_elf_members": 1,
+      "bytes": 739154,
+      "filename": "PyYAML-6.0.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "name": "pyyaml",
+      "published_artifact": {
+        "bytes": 739154,
+        "metadata_url": "https://pypi.org/pypi/pyyaml/6.0.2/json",
+        "sha256": "1f71ea527786de97d1a0cc0eacd1defc0985dcf6b3f17bb77dcfc8c34bec4dc5",
+        "url": "https://files.pythonhosted.org/packages/c3/93/9916574aa8c00aa06bbac729972eb1071d002b8e158bd0e83a3b9a20a1f7/PyYAML-6.0.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl"
+      },
+      "requires_dist": [],
+      "requires_python": ">=3.8",
+      "sha256": "1f71ea527786de97d1a0cc0eacd1defc0985dcf6b3f17bb77dcfc8c34bec4dc5",
+      "tags": [
+        "cp312-cp312-manylinux2014_aarch64",
+        "cp312-cp312-manylinux_2_17_aarch64"
+      ],
+      "version": "6.0.2"
+    },
+    "scikit-learn": {
+      "aarch64_elf_members": 68,
+      "bytes": 12085794,
+      "filename": "scikit_learn-1.5.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "name": "scikit-learn",
+      "published_artifact": {
+        "bytes": 12085794,
+        "metadata_url": "https://pypi.org/pypi/scikit-learn/1.5.2/json",
+        "sha256": "f60021ec1574e56632be2a36b946f8143bf4e5e6af4a06d85281adc22938e0dd",
+        "url": "https://files.pythonhosted.org/packages/a1/32/4a7a205b14c11225609b75b28402c196e4396ac754dab6a81971b811781c/scikit_learn-1.5.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl"
+      },
+      "requires_dist": [
+        "numpy>=1.19.5",
+        "scipy>=1.6.0",
+        "joblib>=1.2.0",
+        "threadpoolctl>=3.1.0",
+        "numpy>=1.19.5; extra == \"build\"",
+        "scipy>=1.6.0; extra == \"build\"",
+        "cython>=3.0.10; extra == \"build\"",
+        "meson-python>=0.16.0; extra == \"build\"",
+        "numpy>=1.19.5; extra == \"install\"",
+        "scipy>=1.6.0; extra == \"install\"",
+        "joblib>=1.2.0; extra == \"install\"",
+        "threadpoolctl>=3.1.0; extra == \"install\"",
+        "matplotlib>=3.3.4; extra == \"benchmark\"",
+        "pandas>=1.1.5; extra == \"benchmark\"",
+        "memory_profiler>=0.57.0; extra == \"benchmark\"",
+        "matplotlib>=3.3.4; extra == \"docs\"",
+        "scikit-image>=0.17.2; extra == \"docs\"",
+        "pandas>=1.1.5; extra == \"docs\"",
+        "seaborn>=0.9.0; extra == \"docs\"",
+        "memory_profiler>=0.57.0; extra == \"docs\"",
+        "sphinx>=7.3.7; extra == \"docs\"",
+        "sphinx-copybutton>=0.5.2; extra == \"docs\"",
+        "sphinx-gallery>=0.16.0; extra == \"docs\"",
+        "numpydoc>=1.2.0; extra == \"docs\"",
+        "Pillow>=7.1.2; extra == \"docs\"",
+        "pooch>=1.6.0; extra == \"docs\"",
+        "sphinx-prompt>=1.4.0; extra == \"docs\"",
+        "sphinxext-opengraph>=0.9.1; extra == \"docs\"",
+        "plotly>=5.14.0; extra == \"docs\"",
+        "polars>=0.20.30; extra == \"docs\"",
+        "sphinx-design>=0.5.0; extra == \"docs\"",
+        "sphinx-design>=0.6.0; extra == \"docs\"",
+        "sphinxcontrib-sass>=0.3.4; extra == \"docs\"",
+        "pydata-sphinx-theme>=0.15.3; extra == \"docs\"",
+        "sphinx-remove-toctrees>=1.0.0.post1; extra == \"docs\"",
+        "matplotlib>=3.3.4; extra == \"examples\"",
+        "scikit-image>=0.17.2; extra == \"examples\"",
+        "pandas>=1.1.5; extra == \"examples\"",
+        "seaborn>=0.9.0; extra == \"examples\"",
+        "pooch>=1.6.0; extra == \"examples\"",
+        "plotly>=5.14.0; extra == \"examples\"",
+        "matplotlib>=3.3.4; extra == \"tests\"",
+        "scikit-image>=0.17.2; extra == \"tests\"",
+        "pandas>=1.1.5; extra == \"tests\"",
+        "pytest>=7.1.2; extra == \"tests\"",
+        "pytest-cov>=2.9.0; extra == \"tests\"",
+        "ruff>=0.2.1; extra == \"tests\"",
+        "black>=24.3.0; extra == \"tests\"",
+        "mypy>=1.9; extra == \"tests\"",
+        "pyamg>=4.0.0; extra == \"tests\"",
+        "polars>=0.20.30; extra == \"tests\"",
+        "pyarrow>=12.0.0; extra == \"tests\"",
+        "numpydoc>=1.2.0; extra == \"tests\"",
+        "pooch>=1.6.0; extra == \"tests\"",
+        "conda-lock==2.5.6; extra == \"maintenance\""
+      ],
+      "requires_python": ">=3.9",
+      "sha256": "f60021ec1574e56632be2a36b946f8143bf4e5e6af4a06d85281adc22938e0dd",
+      "tags": [
+        "cp312-cp312-manylinux2014_aarch64",
+        "cp312-cp312-manylinux_2_17_aarch64"
+      ],
+      "version": "1.5.2"
+    },
+    "scipy": {
+      "aarch64_elf_members": 116,
+      "bytes": 35319299,
+      "filename": "scipy-1.14.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "name": "scipy",
+      "published_artifact": {
+        "bytes": 35319299,
+        "metadata_url": "https://pypi.org/pypi/scipy/1.14.1/json",
+        "sha256": "30ac8812c1d2aab7131a79ba62933a2a76f582d5dbbc695192453dae67ad6310",
+        "url": "https://files.pythonhosted.org/packages/f0/5a/efa92a58dc3a2898705f1dc9dbaf390ca7d4fba26d6ab8cfffb0c72f656f/scipy-1.14.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl"
+      },
+      "requires_dist": [
+        "numpy<2.3,>=1.23.5",
+        "pytest; extra == \"test\"",
+        "pytest-cov; extra == \"test\"",
+        "pytest-timeout; extra == \"test\"",
+        "pytest-xdist; extra == \"test\"",
+        "asv; extra == \"test\"",
+        "mpmath; extra == \"test\"",
+        "gmpy2; extra == \"test\"",
+        "threadpoolctl; extra == \"test\"",
+        "scikit-umfpack; extra == \"test\"",
+        "pooch; extra == \"test\"",
+        "hypothesis>=6.30; extra == \"test\"",
+        "array-api-strict>=2.0; extra == \"test\"",
+        "Cython; extra == \"test\"",
+        "meson; extra == \"test\"",
+        "ninja; sys_platform != \"emscripten\" and extra == \"test\"",
+        "sphinx<=7.3.7,>=5.0.0; extra == \"doc\"",
+        "pydata-sphinx-theme>=0.15.2; extra == \"doc\"",
+        "sphinx-design>=0.4.0; extra == \"doc\"",
+        "matplotlib>=3.5; extra == \"doc\"",
+        "numpydoc; extra == \"doc\"",
+        "jupytext; extra == \"doc\"",
+        "myst-nb; extra == \"doc\"",
+        "pooch; extra == \"doc\"",
+        "jupyterlite-sphinx>=0.13.1; extra == \"doc\"",
+        "jupyterlite-pyodide-kernel; extra == \"doc\"",
+        "mypy==1.10.0; extra == \"dev\"",
+        "typing_extensions; extra == \"dev\"",
+        "types-psutil; extra == \"dev\"",
+        "pycodestyle; extra == \"dev\"",
+        "ruff>=0.0.292; extra == \"dev\"",
+        "cython-lint>=0.12.2; extra == \"dev\"",
+        "rich-click; extra == \"dev\"",
+        "doit>=0.36.0; extra == \"dev\"",
+        "pydevtool; extra == \"dev\""
+      ],
+      "requires_python": ">=3.10",
+      "sha256": "30ac8812c1d2aab7131a79ba62933a2a76f582d5dbbc695192453dae67ad6310",
+      "tags": [
+        "cp312-cp312-manylinux2014_aarch64",
+        "cp312-cp312-manylinux_2_17_aarch64"
+      ],
+      "version": "1.14.1"
+    },
+    "setuptools": {
+      "aarch64_elf_members": 0,
+      "bytes": 1224032,
+      "filename": "setuptools-75.6.0-py3-none-any.whl",
+      "name": "setuptools",
+      "published_artifact": {
+        "bytes": 1224032,
+        "metadata_url": "https://pypi.org/pypi/setuptools/75.6.0/json",
+        "sha256": "ce74b49e8f7110f9bf04883b730f4765b774ef3ef28f722cce7c273d253aaf7d",
+        "url": "https://files.pythonhosted.org/packages/55/21/47d163f615df1d30c094f6c8bbb353619274edccf0327b185cc2493c2c33/setuptools-75.6.0-py3-none-any.whl"
+      },
+      "requires_dist": [
+        "pytest!=8.1.*,>=6; extra == \"test\"",
+        "virtualenv>=13.0.0; extra == \"test\"",
+        "wheel>=0.44.0; extra == \"test\"",
+        "pip>=19.1; extra == \"test\"",
+        "packaging>=24.2; extra == \"test\"",
+        "jaraco.envs>=2.2; extra == \"test\"",
+        "pytest-xdist>=3; extra == \"test\"",
+        "jaraco.path>=3.2.0; extra == \"test\"",
+        "build[virtualenv]>=1.0.3; extra == \"test\"",
+        "filelock>=3.4.0; extra == \"test\"",
+        "ini2toml[lite]>=0.14; extra == \"test\"",
+        "tomli-w>=1.0.0; extra == \"test\"",
+        "pytest-timeout; extra == \"test\"",
+        "pytest-perf; sys_platform != \"cygwin\" and extra == \"test\"",
+        "jaraco.develop>=7.21; (python_version >= \"3.9\" and sys_platform != \"cygwin\") and extra == \"test\"",
+        "pytest-home>=0.5; extra == \"test\"",
+        "pytest-subprocess; extra == \"test\"",
+        "pyproject-hooks!=1.1; extra == \"test\"",
+        "jaraco.test>=5.5; extra == \"test\"",
+        "sphinx>=3.5; extra == \"doc\"",
+        "jaraco.packaging>=9.3; extra == \"doc\"",
+        "rst.linker>=1.9; extra == \"doc\"",
+        "furo; extra == \"doc\"",
+        "sphinx-lint; extra == \"doc\"",
+        "jaraco.tidelift>=1.4; extra == \"doc\"",
+        "pygments-github-lexers==0.0.5; extra == \"doc\"",
+        "sphinx-favicon; extra == \"doc\"",
+        "sphinx-inline-tabs; extra == \"doc\"",
+        "sphinx-reredirects; extra == \"doc\"",
+        "sphinxcontrib-towncrier; extra == \"doc\"",
+        "sphinx-notfound-page<2,>=1; extra == \"doc\"",
+        "pyproject-hooks!=1.1; extra == \"doc\"",
+        "towncrier<24.7; extra == \"doc\"",
+        "packaging>=24.2; extra == \"core\"",
+        "more_itertools>=8.8; extra == \"core\"",
+        "jaraco.text>=3.7; extra == \"core\"",
+        "importlib_metadata>=6; python_version < \"3.10\" and extra == \"core\"",
+        "tomli>=2.0.1; python_version < \"3.11\" and extra == \"core\"",
+        "wheel>=0.43.0; extra == \"core\"",
+        "platformdirs>=4.2.2; extra == \"core\"",
+        "jaraco.collections; extra == \"core\"",
+        "jaraco.functools>=4; extra == \"core\"",
+        "packaging; extra == \"core\"",
+        "more_itertools; extra == \"core\"",
+        "pytest-checkdocs>=2.4; extra == \"check\"",
+        "pytest-ruff>=0.2.1; sys_platform != \"cygwin\" and extra == \"check\"",
+        "ruff>=0.7.0; sys_platform != \"cygwin\" and extra == \"check\"",
+        "pytest-cov; extra == \"cover\"",
+        "pytest-enabler>=2.2; extra == \"enabler\"",
+        "pytest-mypy; extra == \"type\"",
+        "mypy<1.14,>=1.12; extra == \"type\"",
+        "importlib_metadata>=7.0.2; python_version < \"3.10\" and extra == \"type\"",
+        "jaraco.develop>=7.21; sys_platform != \"cygwin\" and extra == \"type\""
+      ],
+      "requires_python": ">=3.9",
+      "sha256": "ce74b49e8f7110f9bf04883b730f4765b774ef3ef28f722cce7c273d253aaf7d",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "75.6.0"
+    },
+    "shap": {
+      "aarch64_elf_members": 1,
+      "bytes": 540735,
+      "filename": "shap-0.46.0-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "name": "shap",
+      "published_artifact": {
+        "bytes": 540735,
+        "metadata_url": "https://pypi.org/pypi/shap/0.46.0/json",
+        "sha256": "b6e5dc5257b747a784f7a9b3acb64216a9011f01734f3c96b27fe5e15ae5f99f",
+        "url": "https://files.pythonhosted.org/packages/8f/8f/ca077689b76161b51b420031b88948ef92ade55730e85490215222734729/shap-0.46.0-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl"
+      },
+      "requires_dist": [
+        "numpy",
+        "scipy",
+        "scikit-learn",
+        "pandas",
+        "tqdm >=4.27.0",
+        "packaging >20.9",
+        "slicer ==0.0.8",
+        "numba",
+        "cloudpickle",
+        "matplotlib ; extra == 'docs'",
+        "ipython ; extra == 'docs'",
+        "numpydoc ; extra == 'docs'",
+        "sphinx-rtd-theme ==2.0.0 ; extra == 'docs'",
+        "sphinx ==7.2.6 ; extra == 'docs'",
+        "nbsphinx ==0.9.3 ; extra == 'docs'",
+        "sphinx-github-changelog ==1.2.1 ; extra == 'docs'",
+        "myst-parser ==2.0.0 ; extra == 'docs'",
+        "requests ; extra == 'docs'",
+        "lime ; extra == 'others'",
+        "matplotlib ; extra == 'plots'",
+        "ipython ; extra == 'plots'",
+        "pytest ; extra == 'test'",
+        "pytest-mpl ; extra == 'test'",
+        "pytest-cov ; extra == 'test'",
+        "xgboost ; extra == 'test'",
+        "lightgbm ; extra == 'test'",
+        "catboost ; extra == 'test'",
+        "gpboost ; extra == 'test'",
+        "ngboost ; extra == 'test'",
+        "pyspark ; extra == 'test'",
+        "pyod ; extra == 'test'",
+        "transformers ; extra == 'test'",
+        "tf-keras ; extra == 'test'",
+        "protobuf ==3.20.3 ; extra == 'test'",
+        "torchvision ; extra == 'test'",
+        "tensorflow ; extra == 'test'",
+        "sentencepiece ; extra == 'test'",
+        "opencv-python ; extra == 'test'",
+        "pytest ; extra == 'test-core'",
+        "pytest-mpl ; extra == 'test-core'",
+        "pytest-cov ; extra == 'test-core'",
+        "torch ; (sys_platform != \"darwin\") and extra == 'test'",
+        "torch ==2.2.0 ; (sys_platform == \"darwin\") and extra == 'test'",
+        "jupyter ; extra == 'test_notebooks'",
+        "nbconvert ; extra == 'test_notebooks'",
+        "nbformat ; extra == 'test_notebooks'",
+        "nlp ; extra == 'test_notebooks'",
+        "transformers ; extra == 'test_notebooks'",
+        "datasets ; extra == 'test_notebooks'",
+        "keras ; extra == 'test_notebooks'"
+      ],
+      "requires_python": ">=3.9",
+      "sha256": "b6e5dc5257b747a784f7a9b3acb64216a9011f01734f3c96b27fe5e15ae5f99f",
+      "tags": [
+        "cp312-cp312-manylinux2014_aarch64",
+        "cp312-cp312-manylinux_2_17_aarch64"
+      ],
+      "version": "0.46.0"
+    },
+    "six": {
+      "aarch64_elf_members": 0,
+      "bytes": 11050,
+      "filename": "six-1.17.0-py2.py3-none-any.whl",
+      "name": "six",
+      "published_artifact": {
+        "bytes": 11050,
+        "metadata_url": "https://pypi.org/pypi/six/1.17.0/json",
+        "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+        "url": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl"
+      },
+      "requires_dist": [],
+      "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*",
+      "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+      "tags": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "version": "1.17.0"
+    },
+    "slicer": {
+      "aarch64_elf_members": 0,
+      "bytes": 15251,
+      "filename": "slicer-0.0.8-py3-none-any.whl",
+      "name": "slicer",
+      "published_artifact": {
+        "bytes": 15251,
+        "metadata_url": "https://pypi.org/pypi/slicer/0.0.8/json",
+        "sha256": "6c206258543aecd010d497dc2eca9d2805860a0b3758673903456b7df7934dc3",
+        "url": "https://files.pythonhosted.org/packages/63/81/9ef641ff4e12cbcca30e54e72fb0951a2ba195d0cda0ba4100e532d929db/slicer-0.0.8-py3-none-any.whl"
+      },
+      "requires_dist": [],
+      "requires_python": ">=3.6",
+      "sha256": "6c206258543aecd010d497dc2eca9d2805860a0b3758673903456b7df7934dc3",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "0.0.8"
+    },
+    "sqlalchemy": {
+      "aarch64_elf_members": 8,
+      "bytes": 4700635,
+      "filename": "sqlalchemy-2.1.9-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "name": "sqlalchemy",
+      "published_artifact": {
+        "bytes": 4700635,
+        "metadata_url": "https://pypi.org/pypi/sqlalchemy/2.1.9/json",
+        "sha256": "43f06bc438916c29b1eb7b16b4041a4112fb6b88dd90489b48aff5126ecd2fcf",
+        "url": "https://files.pythonhosted.org/packages/e5/d3/58f7ef0df1e15b2aa6d49df3059c77761cf67e9d2ded693096ac5906fd7e/sqlalchemy-2.1.9-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
+      },
+      "requires_dist": [
+        "typing-extensions>=4.6.0",
+        "greenlet>=1; extra == \"asyncio\"",
+        "mypy>=2.4; extra == \"mypy\"",
+        "types-greenlet>=2; extra == \"mypy\"",
+        "pyodbc; extra == \"mssql\"",
+        "pymssql; extra == \"mssql-pymssql\"",
+        "pyodbc; extra == \"mssql-pyodbc\"",
+        "mssql-python>=1.9.0; extra == \"mssql-python\"",
+        "mysqlclient>=1.4.0; extra == \"mysql\"",
+        "mysql-connector-python; extra == \"mysql-connector\"",
+        "mariadb!=1.1.10,!=1.1.2,!=1.1.5,>=1.0.1; extra == \"mariadb-connector\"",
+        "oracledb>=2.0.1; extra == \"oracle\"",
+        "cx_oracle>=8; extra == \"oracle-cxoracle\"",
+        "oracledb>=2.0.1; extra == \"oracle-oracledb\"",
+        "psycopg!=3.1.15,>=3.0.7; extra == \"postgresql\"",
+        "pg8000>=1.29.3; extra == \"postgresql-pg8000\"",
+        "sqlalchemy[asyncio]; extra == \"postgresql-asyncpg\"",
+        "asyncpg; extra == \"postgresql-asyncpg\"",
+        "psycopg2-binary; extra == \"postgresql-psycopg2binary\"",
+        "psycopg2cffi; extra == \"postgresql-psycopg2cffi\"",
+        "psycopg!=3.1.15,>=3.0.7; extra == \"postgresql-psycopg\"",
+        "psycopg[binary]!=3.1.15,>=3.0.7; extra == \"postgresql-psycopgbinary\"",
+        "pymysql; extra == \"pymysql\"",
+        "cymysql; extra == \"cymysql\"",
+        "sqlalchemy[asyncio]; extra == \"aiomysql\"",
+        "aiomysql; extra == \"aiomysql\"",
+        "sqlalchemy[asyncio]; extra == \"aioodbc\"",
+        "aioodbc; extra == \"aioodbc\"",
+        "sqlalchemy[asyncio]; extra == \"asyncmy\"",
+        "asyncmy>=0.2.12; extra == \"asyncmy\"",
+        "sqlalchemy[asyncio]; extra == \"aiosqlite\"",
+        "aiosqlite; extra == \"aiosqlite\"",
+        "sqlcipher3_binary; extra == \"sqlcipher\""
+      ],
+      "requires_python": ">=3.11",
+      "sha256": "43f06bc438916c29b1eb7b16b4041a4112fb6b88dd90489b48aff5126ecd2fcf",
+      "tags": [
+        "cp312-cp312-manylinux2014_aarch64",
+        "cp312-cp312-manylinux_2_17_aarch64",
+        "cp312-cp312-manylinux_2_28_aarch64"
+      ],
+      "version": "2.1.9"
+    },
+    "threadpoolctl": {
+      "aarch64_elf_members": 0,
+      "bytes": 18414,
+      "filename": "threadpoolctl-3.5.0-py3-none-any.whl",
+      "name": "threadpoolctl",
+      "published_artifact": {
+        "bytes": 18414,
+        "metadata_url": "https://pypi.org/pypi/threadpoolctl/3.5.0/json",
+        "sha256": "56c1e26c150397e58c4926da8eeee87533b1e32bef131bd4bf6a2f45f3185467",
+        "url": "https://files.pythonhosted.org/packages/4b/2c/ffbf7a134b9ab11a67b0cf0726453cedd9c5043a4fe7a35d1cefa9a1bcfb/threadpoolctl-3.5.0-py3-none-any.whl"
+      },
+      "requires_dist": [],
+      "requires_python": ">=3.8",
+      "sha256": "56c1e26c150397e58c4926da8eeee87533b1e32bef131bd4bf6a2f45f3185467",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "3.5.0"
+    },
+    "tqdm": {
+      "aarch64_elf_members": 0,
+      "bytes": 80199,
+      "filename": "tqdm-4.70.1-py3-none-any.whl",
+      "name": "tqdm",
+      "published_artifact": {
+        "bytes": 80199,
+        "metadata_url": "https://pypi.org/pypi/tqdm/4.70.1/json",
+        "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+        "url": "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl"
+      },
+      "requires_dist": [
+        "colorama; platform_system == \"Windows\"",
+        "requests; extra == \"discord\"",
+        "envwrap; extra == \"discord\"",
+        "slack-sdk; extra == \"slack\"",
+        "envwrap; extra == \"slack\"",
+        "requests; extra == \"telegram\"",
+        "envwrap; extra == \"telegram\"",
+        "ipywidgets>=6; extra == \"notebook\""
+      ],
+      "requires_python": ">=3.8",
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "4.70.1"
+    },
+    "typing-extensions": {
+      "aarch64_elf_members": 0,
+      "bytes": 45571,
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "name": "typing-extensions",
+      "published_artifact": {
+        "bytes": 45571,
+        "metadata_url": "https://pypi.org/pypi/typing-extensions/4.16.0/json",
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+        "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl"
+      },
+      "requires_dist": [],
+      "requires_python": ">=3.9",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "4.16.0"
+    },
+    "tzdata": {
+      "aarch64_elf_members": 0,
+      "bytes": 346586,
+      "filename": "tzdata-2024.2-py2.py3-none-any.whl",
+      "name": "tzdata",
+      "published_artifact": {
+        "bytes": 346586,
+        "metadata_url": "https://pypi.org/pypi/tzdata/2024.2/json",
+        "sha256": "a48093786cdcde33cad18c2555e8532f34422074448fbc874186f0abd79565cd",
+        "url": "https://files.pythonhosted.org/packages/a6/ab/7e5f53c3b9d14972843a647d8d7a853969a58aecc7559cb3267302c94774/tzdata-2024.2-py2.py3-none-any.whl"
+      },
+      "requires_dist": [],
+      "requires_python": ">=2",
+      "sha256": "a48093786cdcde33cad18c2555e8532f34422074448fbc874186f0abd79565cd",
+      "tags": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "version": "2024.2"
+    },
+    "wheel": {
+      "aarch64_elf_members": 0,
+      "bytes": 72494,
+      "filename": "wheel-0.45.1-py3-none-any.whl",
+      "name": "wheel",
+      "published_artifact": {
+        "bytes": 72494,
+        "metadata_url": "https://pypi.org/pypi/wheel/0.45.1/json",
+        "sha256": "708e7481cc80179af0e556bbf0cc00b8444c7321e2700b8d8580231d13017248",
+        "url": "https://files.pythonhosted.org/packages/0b/2c/87f3254fd8ffd29e4c02732eee68a83a1d3c346ae39bc6822dcbcb697f2b/wheel-0.45.1-py3-none-any.whl"
+      },
+      "requires_dist": [
+        "pytest >= 6.0.0 ; extra == \"test\"",
+        "setuptools >= 65 ; extra == \"test\""
+      ],
+      "requires_python": ">=3.8",
+      "sha256": "708e7481cc80179af0e556bbf0cc00b8444c7321e2700b8d8580231d13017248",
+      "tags": [
+        "py3-none-any"
+      ],
+      "version": "0.45.1"
+    },
+    "xgboost-cpu": {
+      "aarch64_elf_members": 2,
+      "bytes": 4441207,
+      "filename": "xgboost_cpu-2.1.3-py3-none-manylinux2014_aarch64.whl",
+      "name": "xgboost-cpu",
+      "published_artifact": {
+        "bytes": 4441207,
+        "metadata_url": "https://pypi.org/pypi/xgboost-cpu/2.1.3/json",
+        "sha256": "5e90c250f4fbfe823b905ff54404705a7109905e14168c2ed4f0f68e728886ac",
+        "url": "https://files.pythonhosted.org/packages/f1/96/3598a70c759b67f0c4b39964edcf06b736599e74060491df46fca60f2287/xgboost_cpu-2.1.3-py3-none-manylinux2014_aarch64.whl"
+      },
+      "requires_dist": [
+        "numpy",
+        "scipy",
+        "dask; extra == 'dask'",
+        "distributed; extra == 'dask'",
+        "pandas; extra == 'dask'",
+        "datatable; extra == 'datatable'",
+        "pandas>=1.2; extra == 'pandas'",
+        "graphviz; extra == 'plotting'",
+        "matplotlib; extra == 'plotting'",
+        "cloudpickle; extra == 'pyspark'",
+        "pyspark; extra == 'pyspark'",
+        "scikit-learn; extra == 'pyspark'",
+        "scikit-learn; extra == 'scikit-learn'"
+      ],
+      "requires_python": ">=3.8",
+      "sha256": "5e90c250f4fbfe823b905ff54404705a7109905e14168c2ed4f0f68e728886ac",
+      "tags": [
+        "py3-none-manylinux2014_aarch64"
+      ],
+      "version": "2.1.3"
+    }
+  }
+}

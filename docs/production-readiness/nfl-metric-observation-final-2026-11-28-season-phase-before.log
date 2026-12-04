@@ -1,0 +1,23 @@
+
+   FAIL  Tests\Feature\NFL\MetricCaptureObservationClockTest
+  ⨯ it captures only the owning regular season metric when another phas… 3.27s  
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NFL\MetricCaptureObservationClockTest > it captures…   
+  Failed asserting that 2 is identical to 9.
+
+  at tests/Feature/NFL/MetricCaptureObservationClockTest.php:82
+     78▕     expect(TeamMetric::where('team_id', $regular->team_id)->count())->toBe(2);
+     79▕     Artisan::call('nfl:snapshot-team-metrics', ['--season' => 2026]);
+     80▕     $stored = TeamMetricSnapshot::query()->firstOrFail();
+     81▕     expect(TeamMetricSnapshot::query()->count())->toBe(1)
+  ➜  82▕         ->and($stored->wins)->toBe(9)
+     83▕         ->and((float) $stored->predictive_rating)->toBe(1700.0);
+     84▕ });
+     85▕
+
+  1   tests/Feature/NFL/MetricCaptureObservationClockTest.php:82
+
+
+  Tests:    1 failed (3 assertions)
+  Duration: 3.78s
+

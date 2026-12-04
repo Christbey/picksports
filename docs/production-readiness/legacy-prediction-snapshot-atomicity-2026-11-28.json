@@ -1,0 +1,205 @@
+{
+  "finding_id": "LEGACY-PREDICTION-SNAPSHOT-ATOMIC-01",
+  "status": "final source/evidence peer pending; NOT adopted",
+  "utc": "2026-11-28T01:01:40.450707+00:00",
+  "code_paths": 5,
+  "runtime_paths": 3,
+  "test_paths": 2,
+  "portable": {
+    "passed": 30,
+    "assertions": 203,
+    "pest_seconds": 25.1,
+    "wrapper_seconds": 25.228644708999997,
+    "memory_limit": "256M",
+    "composition": [
+      "16 new owning controls",
+      "5 existing ModelRunRecorder cache-identity controls",
+      "9 existing MLB backend-safety controls"
+    ],
+    "pint": "4 exact paths, exit0; final source hashes stable"
+  },
+  "native": {
+    "accepted_scoped_native_after_only": true,
+    "utc": "2026-11-28T01:00:19.940319+00:00",
+    "passed": 17,
+    "assertions": 139,
+    "failed": 0,
+    "skipped": 0,
+    "exact_disjoint_canonical_ID_union": true,
+    "groups": [
+      {
+        "group": 1,
+        "passed": 6,
+        "assertions": 60,
+        "pest_duration": "61.69s",
+        "php_process_wrapper_seconds": 61.8,
+        "cleanup": "/private/tmp/ops-generator-cancel-xq93l__6/native-split-group1-attempt1-cleanup.json",
+        "cleanup_sha256": "d78fa153865524cefe9f9d0a50cdc7f38125b657bce77a6d53a80be7335fe501",
+        "log_sha256": "3f6321afb057063adeb8be5dfda5a9ac676261f33342d6d6821c3da0e5d99a2d"
+      },
+      {
+        "group": 2,
+        "passed": 5,
+        "assertions": 44,
+        "pest_duration": "53.52s",
+        "php_process_wrapper_seconds": 53.67,
+        "cleanup": "/private/tmp/ops-generator-cancel-xq93l__6/native-split-group2-attempt1-cleanup.json",
+        "cleanup_sha256": "88ac1bcec002f30e21109530353537f20f2775688284841cf7604f04ed452963",
+        "log_sha256": "45c0a49a5b8c18668d22c99bb2ad780cdfe4871582cc33a3996a6dfbee04f2c5"
+      },
+      {
+        "group": 3,
+        "passed": 6,
+        "assertions": 35,
+        "pest_duration": "107.67s",
+        "php_process_wrapper_seconds": 107.82,
+        "cleanup": "/private/tmp/ops-generator-cancel-xq93l__6/native-split-group3-attempt1-cleanup.json",
+        "cleanup_sha256": "8858cd8851dd221f38284a539c9f5a2bdb16d58c73b8445be294a1eb61ff3741",
+        "log_sha256": "8f9bceb4a2b6f2bd081d8e2f99941da1e2011756910f5907957885755c7d5556"
+      }
+    ],
+    "strict_log_sha256": "28d962786c97354a72dbbc62b09edb0f7d206a825dda810277af132752b7d87f",
+    "coordinator_result_sha256": "226fda84b89688e9f8ce9bae64580dddc457cf527eb6f7e5a11121ac02b3ea2d",
+    "same_native_test_sha256": "dbfa6531ecb262bde56da407ecfa2ac00c745c58c584bdffe737aca3e2c2f665",
+    "source_files": 7048,
+    "dependencies": 15859,
+    "assets": 206,
+    "all_three_owned_lifecycles_stopped_and_unchanged": true,
+    "mlb_current_native_dependency": {
+      "path": "app/Actions/MLB/GeneratePrediction.php",
+      "native_and_current_candidate_sha256": "02da26018ff5e95eb68d92936ce2dff58de857cc2ab5153bc5af321483a5ea9e",
+      "portable_prior_dependency_sha256": "d83b5376fe5afe2f1ff814612f13208fea78700a169dbdf072279ea545b0aba6",
+      "qualification": "Real no-odds current/historical MLB generator companions use accepted02da native dependency; this is not a separate native away-first market-matcher numeric test."
+    },
+    "original_monolithic_timeout_still_failed": true,
+    "no_latest_whole_candidate_or_production_certificate": true
+  },
+  "prior_epochs": {
+    "original_clock": {
+      "failed": 4,
+      "passed": 2,
+      "assertions": 50,
+      "pest_seconds": 8.92
+    },
+    "original_expanded": {
+      "failed": 7,
+      "passed": 4,
+      "assertions": 102,
+      "pest_seconds": 16.03
+    },
+    "original_cancellation": {
+      "failed": 3,
+      "assertions": 15,
+      "pest_seconds": 4.88
+    },
+    "prior_prototype_cancellation": {
+      "failed": 3,
+      "assertions": 15,
+      "pest_seconds": 4.51
+    }
+  },
+  "code_contract": [
+    "Known standalone entry locks Game before Prediction for all current/historical sports; nonMLB retains original calculated input/provenance, lock only serializes persistence. MLB current additionally retains original context/status check and explicit own-capture path. Unknown inherited lock order is unsupported; no new explicit late Game lock.",
+    "Preserves firstOrCreate unique-race handling; new model must exist, existing save boolean must succeed and pinned Prediction key remain unchanged. Actual persisted Prediction owner is checked.",
+    "Returned snapshot must exist and match actual primary Game/Prediction/run ownership; actual ModelRun parent on same owning connection/config must exist. Failure rolls back whole owning transaction.",
+    "Prepared sport/config/code-version context moves new run code-version discovery before SQL without global mutation; default recorder callers unchanged.",
+    "Same resolved Connection/physical PDO participant checks; cloned relation-detached afterCommit dispatch registered inside successful transaction suppresses outer rollback and caller key mutation."
+  ],
+  "source_scope_limits": [
+    "No all-sport/all-writer deadlock freedom, arbitrary observer/PDO resistance or global source-concurrency guarantee.",
+    "No scientific/approval/provenance elevation. Historical/inherited MLB stays unsafe as before.",
+    "Existing metadata compression/resolution and inherited downstream IO remain; no all-IO-outside-SQL or allocation certificate.",
+    "Original expanded late-failure assertion stops at retained prediction count; post-failure parent count is not retrospectively credited (parent existence was observed inside real listener).",
+    "Fakes prevent external provider/notification work; no production/model fit/native activity.",
+    "Native17 is now scoped and qualified exactly as the final gate; no production/latestwholecandidate/global lock-order/allocation certificate."
+  ],
+  "additional_qualifications": [
+    "Before receipts used template Notification::fake wording; actual setup is Queue::fake and Http::preventStrayRequests, corrected by preserved erratum. No notification facade/transport proof.",
+    "Run config/code-version discovery is before newly owned transaction only; inherited outer SQL/metadata IO remains possible.",
+    "Final native uses current accepted MLB matcher02da; portable used prior d83 dependency. No-odds companion is not separate native market-matcher proof.",
+    "Old native124 timeout and failed0-selection discovery remain failures, not retrospective passes.",
+    "Existing native directory registration selects this test; no XML mutation/hosted CI certificate."
+  ],
+  "mlb_dependency_bindings": {
+    "native_and_current_candidate": "02da26018ff5e95eb68d92936ce2dff58de857cc2ab5153bc5af321483a5ea9e",
+    "portable_prior": "d83b5376fe5afe2f1ff814612f13208fea78700a169dbdf072279ea545b0aba6"
+  },
+  "current_candidate_preimages_verified_before_seal": true,
+  "no_candidate_shared_application_or_index_writes": true,
+  "evidence": {
+    "/private/tmp/ops-generator-cancel-xq93l__6/final-portable-overlay/manifest.json": "cfe7270a1a9bf7d0cb9e9de2f58bb11f6b4655d965f2fa690c3d0d73840fcea2",
+    "/private/tmp/ops-generator-cancel-xq93l__6/final-portable-overlay/report.json": "689df5378d5834da7fe7d90fd48c5e42ba04f8371618aaf936b38f8b93616b7d",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-review/packet.json": "ac63cdcc6d9f96bddfbe1afd4773b2e18bbe9c8520154534842e91be562c275a",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-generator17-attempt1-cleanup.json": "1e71ed67157bd3a409b23f65efa01625ed647e80bd0bb224fa59fad235687a9d",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-generator17-attempt1-archive.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-generator17-attempt1-failure-assessment.json": "184ebbb06bdf89152c49cb34dc557ee58c98cdae098d4fa2162d22a2622217c4",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-independent-final-gate.json": "4ea242565808168799eb41563036b1b0ee553a34bbd59bc5483f25122b1808f2",
+    "/private/tmp/ops-generator-cancel-xq93l__6/safety-instrumentation-wording-erratum.json": "147ec0e0ce7536d117ea633c61bcf8a8838df3221c7c42f0f8cdab9961972649",
+    "/private/tmp/ops-generator-native-ghso17kv/verification-source-manifest.json": "e308ac82443fe9ffbd6e5cc715ce7ef6bb44503208f94b28ccd3c331eb8c5fa3",
+    "/private/tmp/ops-generator-native-ghso17kv/verification-effective-source-manifest.json": "e8ae76e2281774d26f41390034676c6aa8629eb978e9cc7a4ce2152014b5092d",
+    "/private/tmp/ops-generator-native-ghso17kv/verification-build-fixture.json": "53c2c6de46b908f13c918a56ebc2b9fe3c2733d643e21a0bd87fe242b9909f84",
+    "/private/tmp/ops-generator-cancel-xq93l__6/final-native-qualified-overlay/owning-guide-manifest.json": "644bacad4511c0e4ea0e9e9af3cc95faf0b971d13353816626f84c81ba94879f",
+    "/private/tmp/root-generator-atomic-portable-source-peer-2026-11-28.json": "47bd10b4e0544d4b03ba34efb4a12953e848bde4f708c95475d060693ffd775c",
+    "/private/tmp/backend-generator-native17-preexecution-source-peer-2026-11-28.json": "65018e2d94e22431d868fc3f8d133a6cf3e20ad28b51df96901190c4dec7cfd7",
+    "/private/tmp/backend-generator-native-split-preexecution-peer-2026-11-28.json": "10d45e60a284e9dedde55a7cf504812c3727a50a1399591c947f140014fa24e2",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-final-review/packet.json": "0c9d21aaaebd1b82a07f975d276776c5c910c6396fc3102db1ddc60a1ec3c7cb",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-final-review/catalog-plan.json": "1c7822f3ade5110ff368da9c168884508f182e63901125e0bacd3d6c69cbf414",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-final-review/coordinator-result.json": "226fda84b89688e9f8ce9bae64580dddc457cf527eb6f7e5a11121ac02b3ea2d",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-final-review/strict-verifier.log": "28d962786c97354a72dbbc62b09edb0f7d206a825dda810277af132752b7d87f",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-final-review/run-three-groups.prepared.py": "b1bbbd916928eaede58b544f9e974371b415bbbe93aa768310b177a2a3da374b",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-final-review/run-group-1.prepared.py": "2b6e3de899e96715bea3f8fa6183ef8878b32e6c8f3fe4f6af3ee2a4aafb5c48",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-final-review/run-group-2.prepared.py": "810f048b3e4076eac09f8a2b53755462cb21256bb9506068c08dcf24fca7fd3d",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-final-review/run-group-3.prepared.py": "2f2efa9b22a6d251149f00a17fc158a7120fcd158a51777d2e432d9574257721",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-final-review/packet-before-coordinator-strict-verifier.json": "85ce84b5d944dc761903dbe52d77cebd4dcc8d1ba472e19e78e6e6cf2bff5577",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-final-review/run-three-groups-before-strict-verifier.py": "f5236552b15d8e4d81866eca05dfb527b8b034cee6f0a2c9cf6538f4bc6fd6f9",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-proof/junit-1.xml": "e49e826ca98a886a5f561718ad99878c7c15a06ad0b79f6a5cc88244ef664d0e",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-proof/junit-3.xml": "ceba5204bc830955ecc5528ffb662cb463fb2c6add26121c9e093af93f7b2dde",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-proof/junit-2.xml": "de33761ebdff64da94bf2eba4f14287df563a80db17485d6754d83222e65f356",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-proof/events-2.jsonl": "ac0119e9dd78a08feb46e504102304ccc81cd952eb8c1e863cdd3aa643ccbfd1",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-proof/events-3.jsonl": "0d09b253bc21b41ca6bfcb18aba81de8274e2fc87fe8a96f867de5ff78855603",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-proof/events-1.jsonl": "69a69712513634fe8c196d3a803fbefe89e3d4f704228f45e18221b530a000e3",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-proof/planned-1.xml": "96da1d341e80ccd60641d4a38959e5a628b210761ce6d6c1efd44360616ea60d",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-proof/planned-2.xml": "6f4d34d48ab8c221dd05d415ed7232ce31dd4f028d0df09e2896348c3a950133",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-proof/planned-3.xml": "2902f45287e26f367d90c1fecb3d772e24f1ef60bf369f01e9bd65545d30c21c",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-proof/full.xml": "396e8d4ddb75c3f153a149750f64cffb5ea82d22af9b4a0e21b49e472cd0e5c6",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-group1-attempt1-cleanup.json": "d78fa153865524cefe9f9d0a50cdc7f38125b657bce77a6d53a80be7335fe501",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-group1-attempt1-archive.log": "3f6321afb057063adeb8be5dfda5a9ac676261f33342d6d6821c3da0e5d99a2d",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-group2-attempt1-cleanup.json": "88ac1bcec002f30e21109530353537f20f2775688284841cf7604f04ed452963",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-group2-attempt1-archive.log": "45c0a49a5b8c18668d22c99bb2ad780cdfe4871582cc33a3996a6dfbee04f2c5",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-group3-attempt1-cleanup.json": "8858cd8851dd221f38284a539c9f5a2bdb16d58c73b8445be294a1eb61ff3741",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-group3-attempt1-archive.log": "8f9bceb4a2b6f2bd081d8e2f99941da1e2011756910f5907957885755c7d5556",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-review/planned-1.xml": "0ab3538d5da92b3c5fbf3e9b8695fa796d1dbb3fac8cff5588b820e86368e814",
+    "/private/tmp/ops-generator-cancel-xq93l__6/native-split-review/discovery-1.log": "3306038c1c0bd05ecbff1c82cde67ecdc482e2920fe8dd9ba71994df5a61a03d",
+    "/private/tmp/ops-generator-snapshot-76tKxL/before.log": "1e88b8fc8a001df9724da59ed62c61157c52862eae5b8e29a3a9e9a7db327a23",
+    "/private/tmp/ops-generator-snapshot-76tKxL/before-receipt.json": "313bebc4bed726a00c6f7924ed81b0fea1516589331cbe5516066a667897b703",
+    "/private/tmp/ops-generator-snapshot-76tKxL/before-expanded.log": "3af3ae8dba4fe08ae2a26158cbc3c2cc1a8d62968409098b51d24c3e0346f974",
+    "/private/tmp/ops-generator-snapshot-76tKxL/before-expanded-receipt.json": "0e28d0a0641500d57952cdcff8b3927e7375d1655231cc3183c460c4caf3d5fc",
+    "/private/tmp/ops-generator-snapshot-76tKxL/before-expanded-test.php": "2802ad4d90974a7a36460ca4e157ab8dfe998e121f0fb996a286641ab77010ca",
+    "/private/tmp/ops-generator-snapshot-76tKxL/final-portable.log": "d81a31d2a594265b6610f7f8ec85d1e85e84f56e5ad5ceff433088e4d2a9f7db",
+    "/private/tmp/ops-generator-snapshot-76tKxL/final-portable-receipt.json": "c09634624d0915a6ccc29e93e9746e0abe3c04fccb9eeaa46610db92407ed494",
+    "/private/tmp/ops-generator-snapshot-76tKxL/overlay/manifest.json": "5cb57ddeb7fac8e429070762dd3b8746e7418b995434795c121b29dca262b536",
+    "/private/tmp/ops-generator-snapshot-76tKxL/overlay/report.json": "b656469522b531782184c38423a8910e57dfcb6f1fb7e5a71aa0631d48aacb52",
+    "/private/tmp/ops-generator-cancel-xq93l__6/original-cancellation-before.log": "17b6006571e5bae117e88f562b4ff5c9b7802ea30f87f82a46daec500ce0c6ea",
+    "/private/tmp/ops-generator-cancel-xq93l__6/original-cancellation-before-receipt.json": "415a0f5a51ec6a7227868056705e0fb3695e9ac57457901e28c6f1e68afeeefc",
+    "/private/tmp/ops-generator-cancel-xq93l__6/prototype-cancellation-before.log": "9582af785a7fd8dad3e80725cf3f3bd17858f05c357448599c04725ee3c0be54",
+    "/private/tmp/ops-generator-cancel-xq93l__6/prototype-cancellation-before-receipt.json": "b078e1f11144169ec0de95ad3d1ec349adfd52399086612f795b21f35062e260",
+    "/private/tmp/ops-generator-cancel-xq93l__6/cancellation-before-summary.json": "a0d516fe87f8755d05f7d32254b656ed989af02f02d594bdc4853e20033ac7cc",
+    "/private/tmp/ops-generator-cancel-xq93l__6/work/tests/Integration/SQLite/PredictionGeneratorSaveCancellationTest.php": "a6c4d590e1b68e29401f6f768f389a7e873463f248ef11ac8bb15ec04e9cd546",
+    "/private/tmp/ops-generator-cancel-xq93l__6/cancellation-after.log": "54bfcd496a467c88471db854a6c77d9678bb1c222fdea5579762b1a2857ac1b8",
+    "/private/tmp/ops-generator-cancel-xq93l__6/cancellation-after-receipt.json": "f694c61fe952ec91ef1de2d9046c21269fb2baf8f898811ddd51410e01ae02d0",
+    "/private/tmp/ops-generator-cancel-xq93l__6/final-expanded-portable.log": "eea7b707537ab705ba4c675195bafe43245a85add33359b0accfd70aa68139d3",
+    "/private/tmp/ops-generator-cancel-xq93l__6/final-expanded-portable-receipt.json": "889dca0464911ef2f294786161cc6be0ff160ff7f4d2cee0b34ff6a9f71212a3",
+    "/private/tmp/ops-generator-cancel-xq93l__6/final-pint.log": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e",
+    "/private/tmp/ops-generator-cancel-xq93l__6/run-final-expanded.py": "5f74449f3cb7233b03ddcad5cec1c67585ac55a5914d6630087b962233031efc",
+    "/private/tmp/ops-generator-snapshot-76tKxL/legacy-prediction-snapshot-atomic-before-2026-11-28.json": "f42a9466352b196c121b399c53842f7243b3638f15e991f7e0c3a396c8174dd3",
+    "/private/tmp/ops-generator-cancel-xq93l__6/final-native-qualified-overlay/owning-guide.md": "7eeef4334804f699a4a9f1cce0dd9e57001dccd7828704b9eb99ae831d0aab91"
+  },
+  "portable_epoch_limitations_preserved_as_history": [
+    "No native engine qualification yet; MySQL same-controls plus Game-before-Prediction independent-PDO 1205 test planned.",
+    "No all-sport/all-writer deadlock freedom, arbitrary observer/PDO resistance or global source-concurrency guarantee.",
+    "No scientific/approval/provenance elevation. Historical/inherited MLB stays unsafe as before.",
+    "Existing metadata compression/resolution and inherited downstream IO remain; no all-IO-outside-SQL or allocation certificate.",
+    "Original expanded late-failure assertion stops at retained prediction count; post-failure parent count is not retrospectively credited (parent existence was observed inside real listener).",
+    "Fakes prevent external provider/notification work; no production/model fit/native activity."
+  ]
+}

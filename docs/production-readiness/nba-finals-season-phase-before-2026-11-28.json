@@ -1,0 +1,22 @@
+{
+  "finding_id": "NBA-FINALS-OBSERVATION-PHASE-01",
+  "status": "open_reproduced",
+  "source": "app/Actions/NBA/GeneratePlayoffForecast.php",
+  "source_sha256": "a4f82d82c5e18dad03078be7ca21e2595996ebf69548c2fc91bc3cf8a36a00eb",
+  "before_cases": 4,
+  "genuine_failures": 1,
+  "supported_positives": 3,
+  "assertions": 18,
+  "errors": 0,
+  "skips": 0,
+  "effect": "Two November regular-season cross-conference games activate the Finals shortcut, reduce persisted forecast pool from three teams to two and remove the third team.",
+  "evidence_root": "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k",
+  "evidence_sha256": {
+    "before-junit.xml": "567ebf64958ef1fb54bb725423d6da8652a06034294cc89274d38343ea72015c",
+    "before-raw-trace.jsonl": "6349dd81de81e3b6ed2629f845010dc42a9aee646aea115dbb203bca33562029",
+    "before-receipt.json": "b1f991908f0480f397c82017515356591a3d9e6339c47f234705b869b2e60dc8",
+    "before.log": "97abeb72ff27f4e68a10edba452c256b82481ce84b3300a49b38474f0b74cbef"
+  },
+  "qualification": "Original June regular-phase compatibility is an explicit existing test contract and remains preserved; a conservative postseason-evidence contract migration requires separate review. No month heuristic or probability retuning approved.",
+  "scope": "Actual public actions in synthetic SQLite, unchanged runtime/source/vendor/assets/XML/env, no provider/production/native operations. Full12 includes original runtime; no repair adopted."
+}

@@ -1,0 +1,45 @@
+{
+  "status": "offline_plan_only_no_production_execution",
+  "deployed_git_commit": "611581146f240c5e038d47a8faa76bd08b0c0c22",
+  "deployed_lineage_source_not_runtime_reverification": true,
+  "summary_cache_enabled_in_getGame": false,
+  "redis_summary_absence_expected_not_measured": true,
+  "actual_stored_boxscore_layout_gate": "open_no_verified_raw_summary_found",
+  "framework": {
+    "version": "v12.66.0",
+    "source_reference": "82a53323c701a668f9054cbeb1d6b6cdbb6a5e10"
+  },
+  "files": {
+    "app/Services/ESPN/BaseEspnService.php": {
+      "deployed_git_sha256": "90e4aaee6d40fed37dcd5a0f608c98d3886cb70250d6a103d351341412dfbbf2",
+      "same_as_current": true
+    },
+    "config/espn.php": {
+      "deployed_git_sha256": "07716083599cf0a313104d438e29722c1fba3d457583bb334ee26afc8fc70f29",
+      "same_as_current": true
+    },
+    "app/Services/ESPN/NBA/EspnService.php": {
+      "deployed_git_sha256": "aced4649cd529f17586334aba7a86fe10d26daa25c9c0bb30c98e6ae59ff8422",
+      "same_as_current": true
+    },
+    "app/Services/ESPN/CBB/EspnService.php": {
+      "deployed_git_sha256": "d944f2bac66bfe2ed66d02d2f2d337f644116ee9acadc8991797b6652faeda81",
+      "same_as_current": false
+    },
+    "app/Services/ESPN/WNBA/EspnService.php": {
+      "deployed_git_sha256": "d65b133eb130cecf21eaa940f800398d4fc8c7e60aa5b4dbba804d61ad7ba28a",
+      "same_as_current": true
+    },
+    "app/Services/ESPN/WCBB/EspnService.php": {
+      "deployed_git_sha256": "51e7179e2c367bc9cf983b4765ffa1835b6b0ac4028be4f400d09299beaf69e7",
+      "same_as_current": true
+    }
+  },
+  "reviewed_local_vendor_sources": {
+    "vendor/laravel/framework/src/Illuminate/Cache/TagSet.php": "0736cd790398f408513ed0f81f97d8363c630029b097525a262c4d2fe70bb3e7",
+    "vendor/laravel/framework/src/Illuminate/Cache/RedisTagSet.php": "bac41aaf13ad4e3c8e84e5ead89eb255a60ac2f22f99407712465f738e4da18c",
+    "vendor/laravel/framework/src/Illuminate/Cache/TaggedCache.php": "68e6b5ad32c13b631af1b04492b7142db387e9c59b79e7dcec4343748dfc792a",
+    "vendor/laravel/framework/src/Illuminate/Cache/RedisStore.php": "bcb8fe1c600dbd475184c451cc24bde502e7b83a326ef940a627749e9fce6b77",
+    "vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php": "69b80422ba2982300164a1ccbea2d1f6b6e16fed2a46fa690ed7cfedc6a4f45a"
+  }
+}

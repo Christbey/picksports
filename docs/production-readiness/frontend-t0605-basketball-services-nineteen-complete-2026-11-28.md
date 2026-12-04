@@ -1,0 +1,7 @@
+# Nineteen current basketball service source reads
+
+Read all 1321 lines across nineteen NBA/WCBB/WNBA services selected from the T0605 incomplete ledger, with exact source hashes rechecked against private current108. The CSV records explicit reviewed/complete_file_source_review attribution and separate ownership/clock/side-effect/error notes per file. Prior statuses: {'reviewed_targeted': 5, 'inventoried_only': 5, 'requires_recheck_hash_mismatch': 9}. Matching complete-file services were excluded; stale or previously targeted reads do not become first-ever review credit.
+
+The release wrappers preserve explicit sport/schema/source dispatch, draft/approval delegation and existing model configuration. Injury acquisition has opt-in canary/registered-destination controls and original network-observation timestamps; the recorder relies on its caller transaction. Research capture has an after-decoding packet cap and no local final owned-row recheck, so neither preallocation nor global concurrency closure is claimed.
+
+Three source-only questions remain unproven: injury receipt persistence acknowledgements under actual model cancellation, strict absolute syntax for configured canary expiry, and sport-aware interpretation of partial-game EPA period inference. They require supported-path controls before any change. No scientific probability, model, approval or source policy was modified. No tests, providers, native database or model/calibration bodies ran. Named consumer/test references are targeted traces rather than full delegated-file certification.

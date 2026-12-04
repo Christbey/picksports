@@ -1,0 +1,50 @@
+{
+  "scope": "Local disabled provider-refresh candidate; frozenroot5503+2declaredtestvariants+110explicitoverlays; not whole-current-app certification",
+  "local": {
+    "tests_passed": 241,
+    "assertions": 801,
+    "seconds": 14.39,
+    "memory_limit": "128M"
+  },
+  "native": {
+    "tests_passed": 255,
+    "tests_skipped": 2,
+    "assertions": 1154,
+    "driver": "MySQL8.4.6",
+    "memory_limit": "128M",
+    "captured_additives": 21,
+    "migration_rows": 377,
+    "tables": 269,
+    "subsequent150_covered": false
+  },
+  "runtime_and_test_hashes": {
+    "config/provider_refresh.php": "88c1ea036174e931c9a1e1e28987066e4697ca0262754989ec5f73c270da01a5",
+    "database/migrations/2026_11_26_130000_create_provider_refresh_fencing.php": "a9c8cec4c2b7ebea42a93b85dd2bcc497e1ba62956e6a47191487556b064bf4c",
+    "app/Models/ProviderRefreshHead.php": "79e3987902294f76b4cc06fb8fd744dfc32371d25382295c4620872692455170",
+    "app/Models/ProviderRefreshAttempt.php": "bf3cebeeffd8d335cfd7a70d0b4a98a8a5d8aec7c2b7d03892149f5a0bfd486b",
+    "app/Services/ProviderData/Refresh/RefreshBudget.php": "e2f714e0a89f464cfe3c6a94febec766d4d32fe83d1f9755760c6152be1bf994",
+    "app/Services/ProviderData/Refresh/RefreshContext.php": "cf349dbdaa0f8a669de7d8cc6b3610fba95da1e7bd85a27b0960e13fd5adec1d",
+    "app/Services/ProviderData/Refresh/ProviderRefreshCoordinator.php": "eef8fd2e009ec97473c4dc4deefaa4f28efb9a1c3658c3fbbb78fc60dbaa8772",
+    "app/Services/ESPN/BaseEspnService.php": "cd6a2bed3f92cd1577e2e7053a1986d98b9fe132a058db84addc1fac89e099e2",
+    "app/Services/Http/ApprovedHostGet.php": "1201c15043a1778e187af3d03b46ce522ac4f1e5c7858a6196fc8ca7d98d0f1c",
+    "app/Actions/ESPN/AbstractSyncPlayerInjuries.php": "489b6f31c340ff4492e70289f859129400087ba6fe0c9127e92b37e1c7ce4287",
+    "app/Actions/ESPN/AbstractSyncTeamDepthCharts.php": "712382410357f2d122788e0835d5b4e0ba05bba95af42a17a01abb4fefa24656",
+    "tests/Feature/ESPN/ProviderRefreshOrderingTest.php": "41362058670729149fbd9fe1176bc9c3b0f3b7b7ab443da2b75f37e50271acbc",
+    "tests/Support/ProviderRefreshFixture.php": "d2db59501e67a1138b9f6e3a6ee6b2b8e56d016b2d80e7651357df34e6f0372b",
+    "tests/Feature/ESPN/ProviderRefreshReceiptIntegrityTest.php": "d0f56cc552894005fa0aaac3b1cdba1e06c6836be7ac282871b4dde1d6a2dc0f",
+    "tests/Feature/ESPN/ProviderRefreshResourceTest.php": "91f868c927047d64afd6ae2ed01ea38de06eef5d290d7986acb2b521c03d35a5",
+    "tests/Integration/MySql/CandidateCorrectionMigrationUpgradeTest.php": "4cb93f9875063c02b55fbdb56f9c33090c58b6dd86523ab175a01e7a0b2bc61e",
+    "app/Console/Commands/ExpireProviderRefreshAttempts.php": "1be769123edeffa1f9e1deb5d715c5f1e6d859ac39bcd1210d284819acee009d",
+    "tests/Feature/ESPN/ProviderRefreshUtcClockTest.php": "8b4ba45c2d2375273f530392833ec2d8d2c890432f3b135a975bc6b13ade6ea9",
+    "app/Actions/ESPN/NFL/SyncPlayerInjuries.php": "26e751b8991708c8e6feeb7f3f02270e765742a1fc23ec58ab653193470bb1d0",
+    "app/Actions/ESPN/NFL/SyncTeamDepthCharts.php": "f415c5aa5e42e25c8f670864df0a875c19a1a8caa3f3ec83c5e6d8e9d545ea9c",
+    "tests/Feature/ESPN/ProviderRefreshHistoryLinkTest.php": "1e19d2275b5e8a7c9f28700561d372d3dd22b93019ac2df84e5887276e06fb33",
+    "tests/Integration/MySql/ProviderRefreshConcurrencyTest.php": "79c6ee9ec7717d9e700024b7ab733f2e14747b1436365a5c48f9b0ee66ddf4b0",
+    "tests/Fixtures/provider-refresh-worker.php": "12a6b65d21063816f9938bf400a37357778c6b3d888ec6ca5d9ca53ea02851f4"
+  },
+  "cleanup_receipt": "provider-refresh-isolated-mysql-2026-11-26-attempt1-cleanup.json",
+  "config_enabled_default": false,
+  "real_heads_created": false,
+  "production_accessed": false,
+  "providers_contacted": false
+}

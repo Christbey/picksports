@@ -34,11 +34,16 @@ class GroupJoinLinkController
 
     public static function joinGroup(Group $group, User $user): void
     {
-        $group->users()->syncWithoutDetaching([
-            $user->id => [
-                'role' => 'member',
+        $group->getConnection()->transaction(function () use ($group, $user): void {
+            $lockedGroup = Group::query()->lockForUpdate()->findOrFail($group->id);
+            if ($lockedGroup->users()->where('users.id', $user->id)->lockForUpdate()->first() !== null) {
+                return;
+            }
+
+            $lockedGroup->users()->attach($user->id, [
+                'role' => (int) $lockedGroup->owner_id === (int) $user->id ? 'owner' : 'member',
                 'joined_at' => now(),
-            ],
-        ]);
+            ]);
+        });
     }
 }

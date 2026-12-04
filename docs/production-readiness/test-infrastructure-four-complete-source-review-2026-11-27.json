@@ -1,0 +1,53 @@
+{
+  "schema": "complete-source-review-v1",
+  "at_utc": "2026-11-27T23:06:59.740351+00:00",
+  "files": 4,
+  "lines": 651,
+  "rows": [
+    {
+      "path": "tests/Pest.php",
+      "sha256": "94ddc83129bb80efa3db5027178230ee4b54a4f2bca8125f271d62042c32e71d",
+      "lines": 102,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current file read; owning tests/helpers and tracer semantics reviewed. Current source snapshot only, not new target execution or alltransitive proof."
+    },
+    {
+      "path": "tests/TestCase.php",
+      "sha256": "d6fd2ea54c026dd67dfc2739e9e4e19fc63570d76b7c956f4bfe32e280641ec5",
+      "lines": 47,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current file read; owning tests/helpers and tracer semantics reviewed. Current source snapshot only, not new target execution or alltransitive proof."
+    },
+    {
+      "path": "tests/Feature/NFL/NflNumericBundleTest.php",
+      "sha256": "39c0abfb7b5ea366c80208fc81b5903e2a8f76fd648cbd91d8f6a2c48b452c55",
+      "lines": 428,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current file read; owning tests/helpers and tracer semantics reviewed. Current source snapshot only, not new target execution or alltransitive proof."
+    },
+    {
+      "path": "scripts/php-ci-bootstrap.php",
+      "sha256": "e77384a7462ac605b02788f6594515b00409b24604f3a252cb7db24651f05c4b",
+      "lines": 74,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current file read; owning tests/helpers and tracer semantics reviewed. Current source snapshot only, not new target execution or alltransitive proof."
+    }
+  ],
+  "observations": [
+    "Pest Feature suiteRefreshDatabase remains TestDatabaseSafety guarded beforeproviders/DBtraits; TestCase rejects cachedconfig and checks resolvedeffectiveURL/config; CSRF disabled intentionally fortests. No claim everytest trait or helper reviewed.",
+    "NFLNumericBundleTest includes explicit2ci-isolated-interop entries: real Process then realregistered inference, retainedfixture isboundedregularfiles/hash/expected10fielddescriptor and source_mode retainednofit or tinyCI fitexplicit. Missingfixture skips; targetqualification musttreatskipasfailure.",
+    "Other numeric container tests use declaredopaque nonexecuted synthetic bytes/metrics to exercise packagingbounds, not realnumeric/trainingapproval. They are not part of chosen2targetlane. Unchangedretainedexpected data neverrewritten.",
+    "Actuallegacyjoblib packaging refusal precedes execution; overflowmap/component/rawJSON/cachedidentity/sourcedigest controls covered byexistingassertions. Test source read isnot runtimepass credit.",
+    "Canonical tracer excludesdiscoveryfromevents, exclusivefreshlog path, emits exactPHPUnitidentity forpass/finish/unsuccessful, writes+flushes. Full identity/JUnitreconciliation remainsrunner responsibility.",
+    "Target capsuledeclares test-only appendedHTTPstray/fakeNotification/Mailguard and separateexacttracer supplement; originalselectedtestassertions/fixtureauthorityunchanged. FutureLinuxexecutionproof distinct from full9Maclane."
+  ],
+  "changes": "None to these sourcefiles; capsuleguard onlyisolatedpayload."
+}

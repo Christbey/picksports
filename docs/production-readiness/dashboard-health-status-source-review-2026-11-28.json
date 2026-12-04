@@ -1,0 +1,87 @@
+{
+  "schema": "dashboard-health-observation-status-v1",
+  "utc": "2026-11-27T23:53:14.542062+00:00",
+  "scope": "Authenticated dashboard payload recent health status, isolated synthetic SQLite no providers",
+  "changes": [
+    {
+      "path": "app/Http/Controllers/DashboardController.php",
+      "source": "/private/tmp/ops-dashboard-health-EX9Lta/overlay/app/Http/Controllers/DashboardController.php",
+      "expected_preimage_sha256": "2a0aed5aecf94a0b33ea8e36f04bd22fbd0f9d8e45c97ba9e2c8bb69c720128f",
+      "sha256": "2cd592f2ff648ab8e8433fb9af7df8403ba86006b8808abfa859145e77a41181"
+    },
+    {
+      "path": "tests/Feature/DashboardHealthStatusBoundaryTest.php",
+      "source": "/private/tmp/ops-dashboard-health-EX9Lta/overlay/tests/Feature/DashboardHealthStatusBoundaryTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "a91d1188a7f24a01ab6012050dcde1197a64d13eeed3a6576948505f53f5283d"
+    }
+  ],
+  "before": {
+    "qualified": "11 actual authenticated route cases:7 misclassifications/4positives150assert2.45s unchangedcontroller. No rows/stale/futurepassing/unknown/mixedpassunknown/warning returnedpassing, futurefailing returnedfailing; expectedunknown orwarning respectively.",
+    "setup_error": "Initial8HTTP500 due intentionally blocked localhost Inertia SSR render; preserved. Corrected test-only inertia.ssr.enabled=false, no runtime assertion bypass. Raw HTTP derived props values are reflected in before assertion diff, no separate raw response archive."
+  },
+  "after": "11/220 PASS2.40s before two additional mixed-status cases; final13new+existing3dashboardfiles74/1534PASS5.10s256M,2Pint--testPASS. No source edits during finalproof.",
+  "contract": "Inclusive observed window[now-1h,now]. Any fresh failing dominates; otherwise absence or any unrecognized status=>unknown; recognizedwarning dominatespassing. Scalar SQL COUNT/MAX/CASE only, no healthcheck message/metadata/model hydration. Existing dashboardcache/date/sport/permission/prediction selection unchanged.",
+  "helper_trace": "HealthcheckOutcome models execution exit/completion, not aggregate observation freshness; reuse inappropriate. Local private controller method, no new service.",
+  "ui_trace": "Dashboard.vue passesstats to DashboardOverview. DashboardStats.healthcheck_status:string; component onlypassing getsgreen and rawlabel text otherwise. Unknown/warning display through existing component; no JS changes or new UI claims.",
+  "dependencies": {
+    "app/Models/Healthcheck.php": {
+      "cow_sha256": "e1a8e070775f2487ac02cb759e3d2cbca3782ca1825645818c350a636aab0bd8",
+      "current_sha256": "e1a8e070775f2487ac02cb759e3d2cbca3782ca1825645818c350a636aab0bd8",
+      "equal": true
+    },
+    "app/Services/Api/V2/DashboardSportConfig.php": {
+      "cow_sha256": "8702ee72037473de639235aaec8f10804dc60363878e16a2fb48162be3fc3f12",
+      "current_sha256": "8702ee72037473de639235aaec8f10804dc60363878e16a2fb48162be3fc3f12",
+      "equal": true
+    },
+    "app/Support/HealthcheckOutcome.php": {
+      "cow_sha256": "f925b4acc141cc6703dfad3fab76190669756b8480c166f273032e6cc94782c5",
+      "current_sha256": "f925b4acc141cc6703dfad3fab76190669756b8480c166f273032e6cc94782c5",
+      "equal": true
+    },
+    "resources/js/pages/Dashboard.vue": {
+      "cow_sha256": "093778d4e90fadc2236f8f4e5e87c0e704df349f5c38a416dd1c3d74aa878bb9",
+      "current_sha256": "093778d4e90fadc2236f8f4e5e87c0e704df349f5c38a416dd1c3d74aa878bb9",
+      "equal": true
+    },
+    "resources/js/components/dashboard/DashboardOverview.vue": {
+      "cow_sha256": "713461f2376436e184c4bac587506930141b26656110ca82a0de4a31e9a9c2d9",
+      "current_sha256": "713461f2376436e184c4bac587506930141b26656110ca82a0de4a31e9a9c2d9",
+      "equal": true
+    },
+    "resources/js/types/dashboard.ts": {
+      "cow_sha256": "ca381bcffb93bfee59061e766fc6bf50085cb456a0e83c62668c682c3f3a4109",
+      "current_sha256": "ca381bcffb93bfee59061e766fc6bf50085cb456a0e83c62668c682c3f3a4109",
+      "equal": true
+    }
+  },
+  "evidence": {
+    "run-after.py": "a0fb59cbb8096bc4df1d9c775e51028187e0dab56acd53f654bd512e03c0050f",
+    "qualified-before-receipt.json": "ade83c6c27b14b077f20ca8af8b48ab63b094dd524e08a738a85a951112ae588",
+    "review.diff": "2d7bf94a15651fe26fc352554be24682535c6cd2160a10dff4864854979d9061",
+    "compatibility-summary.json": "e9ab8500317baa52d08e4548e384869f2e782fe7720462b6bc73ad1a64073221",
+    "after-summary.json": "f30912993847ab98b3617463e899f081abe6bace15fbc5ed527950a1adf1ef2d",
+    "after-receipt.json": "02dc261ca8cf39930fc94be8de9bb2dfb6b1d2d79fc7445d546dedac03be1cde",
+    "pint-test.log": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e",
+    "before-receipt.json": "d683a92fb00202b68425c861407e6d45c32abfac05d2e0fee1d376ec2704c37d",
+    "run-compatibility.py": "e939c3e20781dec1981bcfd12e8c7f793485f20a7dc94afe0a210324f28d2804",
+    "before.log": "3930c7c88caa6bf8be278800be49c61710d9a46a501da4f7087230a03f6d09e4",
+    "run-before.py": "6664ea21a3fc91cbee25b936c731405cccd565f74e9c05357718fa79c7a66d20",
+    "formatted-compatibility-receipt.json": "1b73bdf7c0e664723e31b38c7709a02d1d148fef4115772d97ec9474569faed9",
+    "DashboardController-before.php": "2a0aed5aecf94a0b33ea8e36f04bd22fbd0f9d8e45c97ba9e2c8bb69c720128f",
+    "qualified-before.log": "74bde7ae08fef755400ebd460febbeff0e7b86cd57c857dc8bb82483be7b563d",
+    "qualified-before-summary.json": "82d321f0a7ce473cf5cd5f40b63a60f86f368f23300457142f457229c13045f5",
+    "formatted-compatibility.log": "cbc3a19fb9809b3baeb314bd80f69caabdcc6cc6d99440efa8c672c14ed6bfe8",
+    "run-qualified-before.py": "7cfa7e3a36686779b989b4af80e2bdcd8f7c2b34af39997d1ef18d2b68699a02",
+    "after.log": "bf95ac3bc3c1faa1bcbeea9ad99d39129bebc258f796e8c926c14ab7e0754480"
+  },
+  "limits": [
+    "SQLite actual HTTP only; no native/production/all-driver or case/collation certificate.",
+    "No scheduler/service SLO/freshness completeness for all health checks, covered sports or scopes.",
+    "SQL aggregate returns bounded scalar projection, but does not bound rows scanned/storage/DB work.",
+    "Existing shared cacheTTL may retain prior payload until normal expiration; no cachepolicy retune.",
+    "No routes/controllers other than this private DashboardController repaired; no side-effecting healthcheck command executed."
+  ],
+  "unadopted": true
+}

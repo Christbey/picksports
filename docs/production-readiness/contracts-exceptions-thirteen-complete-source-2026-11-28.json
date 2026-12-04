@@ -1,0 +1,7 @@
+{
+  "scope": "13 whole-file source reads with targeted caller references only; no tests, runtime, adapter binding or transport certification",
+  "count": 13,
+  "lines": 147,
+  "changes": false,
+  "limitations": "No universal implementation conformity or production behavior inferred from typed interfaces; caller search is targeted and incomplete."
+}

@@ -1,0 +1,206 @@
+{
+  "status": "RESUMED_READONLY_AUDIT_NO_NEW_LIVE_EVIDENCE_SETTLEMENT_PIPELINE_VERIFIED",
+  "created_at_utc": "2026-12-03T17:02:21.607463+00:00",
+  "readiness": {
+    "status": "read_only_activation_assessment",
+    "observed_at_utc": "2026-12-03T17:01:00+00:00",
+    "release_id": 45,
+    "release_public_id": "01M8XQ0KTA1D2ZX2G0HZRZG4CC",
+    "artifact_id": "f5be9e60-8470-42bc-a9fa-d86c63a516b6",
+    "qualified_code_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "report_sha256": "ebc71debe8704aede6e057943bed86de93661bf848723cc7d0c92ca3c677a679",
+    "inspection_plan_sha256": "890e5927683bb512e61786132d6fec1b3465937b8a97e4b6b5e624d681e12056",
+    "eligible_for_activation_review": false,
+    "eligible_for_promotion_review": false,
+    "markets": {
+      "win_probability": {
+        "passed": false,
+        "checks": {
+          "artifact_promoted_for_market": false,
+          "offline_improvement": true,
+          "real_live_evidence": false,
+          "package_winner_gate": true
+        },
+        "eligible_for_promotion_review": false,
+        "offline": {
+          "available": true,
+          "eligible": true,
+          "checks": {
+            "metrics_available": true,
+            "minimum_windows": true,
+            "better_window_rate": true,
+            "positive_average_primary_metric": true,
+            "positive_average_secondary_metric": true,
+            "worst_primary_window_regression": true,
+            "worst_secondary_window_regression": true
+          },
+          "window_count": 3,
+          "challenger_better_window_count": 2,
+          "challenger_better_window_rate": 0.6666666666666666,
+          "average_primary_improvement": 0.005467169327070994,
+          "average_secondary_improvement": 0.0156470923595942,
+          "worst_primary_window_regression": 0,
+          "worst_secondary_window_regression": 0.00012501634413464302,
+          "maximum_primary_window_regression": 0.02,
+          "maximum_secondary_window_regression": 0.1
+        },
+        "live": {
+          "passed": false,
+          "checks": {
+            "minimum_live_observations": false,
+            "minimum_settled_decisions": false
+          },
+          "live_pregame_safe_observations": 1,
+          "settled_pregame_safe_decisions": 0,
+          "minimum_live_pregame_safe_observations": 25,
+          "minimum_settled_pregame_safe_decisions": 10
+        }
+      },
+      "spread": {
+        "passed": false,
+        "checks": {
+          "artifact_promoted_for_market": false,
+          "offline_improvement": true,
+          "real_live_evidence": false
+        },
+        "eligible_for_promotion_review": false,
+        "offline": {
+          "available": true,
+          "eligible": true,
+          "checks": {
+            "metrics_available": true,
+            "minimum_windows": true,
+            "better_window_rate": true,
+            "positive_average_primary_metric": true,
+            "positive_average_secondary_metric": true,
+            "worst_primary_window_regression": true,
+            "worst_secondary_window_regression": true
+          },
+          "window_count": 3,
+          "challenger_better_window_count": 2,
+          "challenger_better_window_rate": 0.6666666666666666,
+          "average_primary_improvement": 0.2028339866394505,
+          "average_secondary_improvement": null,
+          "worst_primary_window_regression": 0.13752817040966647,
+          "worst_secondary_window_regression": null,
+          "maximum_primary_window_regression": 1,
+          "maximum_secondary_window_regression": null
+        },
+        "live": {
+          "passed": false,
+          "checks": {
+            "minimum_live_observations": false,
+            "minimum_settled_decisions": false
+          },
+          "live_pregame_safe_observations": 1,
+          "settled_pregame_safe_decisions": 0,
+          "minimum_live_pregame_safe_observations": 25,
+          "minimum_settled_pregame_safe_decisions": 10
+        }
+      }
+    },
+    "criteria": {
+      "minimum_windows": 3,
+      "minimum_better_window_rate": 0.6,
+      "maximum_brier_regression": 0.02,
+      "maximum_log_loss_regression": 0.1,
+      "maximum_mae_regression": 1,
+      "minimum_live_shadow_observations": 25,
+      "minimum_settled_shadow_decisions": 10
+    },
+    "approved": false,
+    "mutations": false
+  },
+  "stored_game_and_collector_state": {
+    "status": "READ_ONLY_RESUMED_REAL_GAME_DEPENDENCY_AUDIT",
+    "observed_at_utc": "2026-12-03T17:01:07+00:00",
+    "application_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "game_id": 1885,
+    "game_status": "STATUS_SCHEDULED",
+    "canonical_kickoff_utc": "2026-12-04T01:15:00+00:00",
+    "kickoff_is_future": true,
+    "collector_inspection": {
+      "status": "inspection_only",
+      "game_ids": [],
+      "source_admission": "required_by_collector"
+    },
+    "private_collection_enabled": true,
+    "activation_enabled": false,
+    "qualified_code_pin": null,
+    "provider_refresh_performed": false,
+    "collection_or_settlement_triggered": false
+  },
+  "schedule_and_actual_worker_heartbeat": {
+    "observed_at_utc": "2026-12-03T17:01:33.875098Z",
+    "schedule": {
+      "settlement": [
+        {
+          "expression": "45 8 * * *",
+          "timezone": "America/Chicago",
+          "filters_pass": true,
+          "on_one_server": true,
+          "without_overlapping": true,
+          "background": false
+        }
+      ],
+      "private_collection": [
+        {
+          "expression": "*/5 * * * *",
+          "timezone": "America/Chicago",
+          "filters_pass": true,
+          "on_one_server": true,
+          "without_overlapping": true,
+          "background": false
+        }
+      ]
+    },
+    "recent_settlement_heartbeats": [
+      {
+        "command": "sports:settle-bet-decisions --sport=nfl",
+        "status": "success",
+        "source": "worker",
+        "ran_at": "2026-12-03T14:47:17.000000Z"
+      },
+      {
+        "command": "sports:settle-bet-decisions --sport=nfl",
+        "status": "success",
+        "source": "worker",
+        "ran_at": "2026-12-02T14:47:40.000000Z"
+      },
+      {
+        "command": "sports:settle-bet-decisions --sport=nfl",
+        "status": "success",
+        "source": "worker",
+        "ran_at": "2026-12-01T14:49:45.000000Z"
+      }
+    ],
+    "actual_private_decisions": [
+      {
+        "id": 131856,
+        "market_type": "moneyline",
+        "status": "shadow_candidate",
+        "is_public": false,
+        "is_bet": false,
+        "is_tracking_only": true,
+        "pregame_safe": true
+      },
+      {
+        "id": 131855,
+        "market_type": "spread",
+        "status": "shadow_candidate",
+        "is_public": false,
+        "is_bet": false,
+        "is_tracking_only": true,
+        "pregame_safe": true
+      }
+    ],
+    "command_executed": false,
+    "database_writes": false,
+    "provider_calls": false
+  },
+  "source": "authorized read-only production DB/effective configuration and inspection-only collector command; not API",
+  "collection_or_settlement_manually_triggered": false,
+  "provider_refresh_performed": false,
+  "customer_picks_changed": false,
+  "model_activated": false
+}

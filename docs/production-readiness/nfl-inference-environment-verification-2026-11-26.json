@@ -1,0 +1,25 @@
+{
+  "source_hashes": {
+    "app/Services/NFL/NflTabularModelInferenceService.php": "24e909cef3836b8fb8cb7abe015b040cd878b140f7968cd1ddc6e68bce3dbe98",
+    "tests/Feature/NFL/NflTabularModelIntegrationTest.php": "6392ab70c94818c1bfa67eb9942a4c6d8b33b4c914e6e14e1801b78940dbc154",
+    "app/Support/Processes/InferenceProcessEnvironment.php": "8c16f930055008129f10a291cc5937511dd60e6cc4d3231b95f10890e041c513",
+    "tests/Feature/MLB/InferenceProcessEnvironmentTest.php": "62badbcc12e9363aeaa0374f2596ad0803588b2d05363b6fbeaade000a8ddf6c"
+  },
+  "before": {
+    "failed": 1,
+    "assertions": 0,
+    "seconds": 1.93,
+    "interpretation": "Genuine registered fake-CLI child reached synthetic sentinel refusal; not a fixture/setup failure."
+  },
+  "after": {
+    "tests": 9,
+    "assertions": 72,
+    "seconds": 2.21
+  },
+  "logs": {
+    "/private/tmp/picksports-nfl-inference-env-before.log": "5aa3701c0937580a2b1e74af175a32cbe76c527ac6ad2fe14cc23229609f2f4a",
+    "/private/tmp/picksports-nfl-inference-env-after1.log": "cbc0bf9beadbb9c6a139b112db69baaabbc39b03fd8056ab34cbd5279f9dc564",
+    "/private/tmp/picksports-nfl-inference-env-pint.log": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e"
+  },
+  "no_real_python_training_or_provider_calls": true
+}

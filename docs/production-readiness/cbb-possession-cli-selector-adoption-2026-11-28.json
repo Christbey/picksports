@@ -1,0 +1,29 @@
+{
+  "status": "fixed_private_pending_full_release",
+  "scope": "Strict CBB possession CLI season/game/limit selector admission before any maintenance writes; intentional rebuild scope preserved.",
+  "manifest": "/private/tmp/ops-cbb-possession-cli-k340atd6/final-overlay/manifest.json",
+  "manifest_sha256": "d89de0f3d1017cb52fd2e309d58715ca9a6c363d2b43855394a76a74d229f233",
+  "source_peer": "/private/tmp/frontend-cbb-possession-cli-source-evidence-peer-20261128.json",
+  "source_peer_sha256": "aa90104c8a952c565b511f2b6e3c892d3ceb1eac30bbd5d52bc6341d55dae79b",
+  "before": "Original11fail5positive26assert; deterministic expanded16fail7positive37assert.",
+  "after": "Same expanded23pass; final29/96 including existing6,2Pint. SQLite actual CLI/action only.",
+  "limits": "No native command proof transfer from prior native22. No concurrent source/whole-suite/production/provider/deployment certificate. Rebuild remains season-wide even with narrow input.",
+  "files": [
+    {
+      "path": "app/Console/Commands/CBB/CalculatePossessionMetricsCommand.php",
+      "source": "/private/tmp/ops-cbb-possession-cli-k340atd6/final-overlay/source/app/Console/Commands/CBB/CalculatePossessionMetricsCommand.php",
+      "preimage_sha256": "866182024cc1a08811cdd09ba703f9c540f3c702a98ea81bb8076256b29808b9",
+      "post_sha256": "6bb2890faa9f6542f8e551bb152d43c6d16547d53054caa7feff414968f93a90"
+    },
+    {
+      "path": "tests/Feature/Actions/CBB/PossessionMetricSelectorBoundaryTest.php",
+      "source": "/private/tmp/ops-cbb-possession-cli-k340atd6/final-overlay/source/tests/Feature/Actions/CBB/PossessionMetricSelectorBoundaryTest.php",
+      "preimage_sha256": null,
+      "post_sha256": "be4dc8fff6c1767e2f6f0a85dd43217de835d50076dd1e7dfc4ff68c5fed5fbd"
+    }
+  ],
+  "prior_index_count": 101,
+  "new_index_count": 102,
+  "prior_index_sha256": "c1c406f89a014420a96203da31e75a3e8b1b95abbb0836a398c13b67f422cb8c",
+  "guide_sha256": "a05efb44475044fe3588a3b3a4f5226bcad2995a4fa6f817c1ed6efd0f697376"
+}

@@ -1,0 +1,26 @@
+{
+  "status": "SCOPED_COMBINED108_PROOF_PRESERVED_NOT_FULL_RELEASE",
+  "created_at_utc": "2026-11-28T06:23:46.725453+00:00",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/combined108-dependency-security-scoped-proof-20261128T062312Z-5d3e5eb578322559.tar.gz",
+  "archive_sha256": "60caead05bb38e2263dc9863ccbea4e59883df0063f90d5757f015081e4d1adf",
+  "bytes": 18132166,
+  "members": 1079,
+  "payloads": 1078,
+  "all_streamed_members_verified": true,
+  "all_members_regular_mode0600": true,
+  "whitelist_plan_sha256": "bf8e754904fb2305ee1f5ade61f8431cacd5eb2e3981fe8617e5e775957d6304",
+  "archive_member_manifest_sha256": "c765a26f8752c7a68f511a28f4760ab1b95e854c4788a46b128dd95325c2ab9b",
+  "both_index108_sha256_before_after": "0350aedc09419a4c1d8bd84f7b12a639eac0332abaebcca6f677b699ac83b3b6",
+  "adoption_receipt_sha256": "020a39bce6cab0a3687ea378abe3c86728589586c602a82c4811bb90ead6ca98",
+  "current_source4_assets380_vendor_node_shared_env_xml_unchanged": true,
+  "scope": "Scoped combined108 adoption/source4/compiled380 plus original advisory/install/refused+successfulNode662/Composer132 evidence; not a complete app checkpoint or production/activation certificate.",
+  "exclusions": [
+    "No raw vendor/node_modules or old dependency backup bodies; metadata maps and compiled browser outputs only.",
+    "No .env contents, actual credentials/auth files, Git bodies, database dumps, model bundles or external-provider data.",
+    "No overwrite/extraction/import/bootstrap/test/browser/index/success-pointer changes."
+  ],
+  "success_pointer_changed": false,
+  "dependency_bodies_archived": false,
+  "environment_contents_archived": false,
+  "application_execution": false
+}

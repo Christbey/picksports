@@ -1,0 +1,57 @@
+{
+  "manifest": "/private/tmp/backend-reconcile-score-vd760kx3/final-overlay/manifest.json",
+  "manifest_sha256": "d594b9e33cf1c5e586fab3dc0ced7718856b952ac42d67aff775245148536913",
+  "original_before5": {
+    "genuine_failures": 3,
+    "positive": 2,
+    "assertions": 30,
+    "earlier_setup_errors": 5
+  },
+  "expanded_before14": {
+    "genuine_assertion_failures": 10,
+    "positive": 4,
+    "assertions": 64,
+    "errors": 0,
+    "producer_saving_reached": true
+  },
+  "first_repair14": {
+    "passed": 14,
+    "assertions": 80
+  },
+  "final_formatted_compatibility": {
+    "passed": 44,
+    "assertions": 236,
+    "errors": 0,
+    "skips": 0,
+    "memory": "256M",
+    "files": [
+      "tests/Feature/MLB/ReconcileFinalScorePersistenceBoundaryTest.php",
+      "tests/Feature/MLB/MlbFinalScoreReconciliationTest.php",
+      "tests/Feature/MLB/ReconcileTeamScoreIdentityTest.php",
+      "tests/Feature/ESPN/MLB/SyncGameDetailsTest.php"
+    ]
+  },
+  "pint": {
+    "paths": 4,
+    "exit": 0
+  },
+  "source_uniqueness": "Existing create_mlb_team_stats migration unique(team_id,game_id); read source2 pins id/game/team/type/runs and rechecks after save. No new duplicate semantics.",
+  "receipt_erratum": "Inherited repair runner owning8_source_matches_preserved_original boolean denotes original baseline provenance, not equality of modified2 runtime paths. This report and exact3 runtime overlay supersede that overbroad label. Unchanged remainder full source map independently checked.",
+  "limits": [
+    "SQLite only; native type/JSON/date/current-lock behavior not qualified.",
+    "Per-game sameConnection transaction; earlier successful CLI games may commit.",
+    "No rollback guarantee for earlier SyncGameDetails/provider/finalization/queue work.",
+    "No arbitrary foreign connection/physical PDO replacement or observer side-effect rollback certificate.",
+    "Temporary alternate table fixture has no full FK/index parity claim.",
+    "No score arithmetic, numeric admission, conflict/dryrun/force policy or model approval changes.",
+    "Full12 excludes this later repair."
+  ],
+  "supersedes_report_sha256": "0636a6f972d74337c23d533f51569ffabc3891a01da44bd3edc457fac94d9fe8",
+  "identity_erratum": "Sealed manifest arrays named original14_canonical_cases/final44_canonical_cases contain JUnit classname/display-name pairs, NOT opaque discovery/event canonical IDs. They prove unique JUnit identity conservation only; no reverse-inferred dataset IDs or canonical catalog claim. No actual discovery catalog was obtained in this portable epoch.",
+  "junit_identity_conservation": {
+    "before_unique": 14,
+    "final_unique": 44,
+    "all_original14_display_pairs_retained": true
+  },
+  "sealed_manifest_preserved_sha256": "d594b9e33cf1c5e586fab3dc0ced7718856b952ac42d67aff775245148536913"
+}

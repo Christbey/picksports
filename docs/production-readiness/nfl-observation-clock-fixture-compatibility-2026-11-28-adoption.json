@@ -1,0 +1,198 @@
+{
+  "accepted_private_only": true,
+  "completed_at_utc": "2026-11-28T04:15:04.107449+00:00",
+  "manifest_sha256": "3e896fe38d03788e3fdc30e0096559f03480c1609fb1f2259cdfd25f603e2dc6",
+  "report_sha256": "3b62a6f1f3e077f39eceb803a78ae5efcd7a12a90549408a94cee49df06afc64",
+  "native_report_sha256": "0a2f75725d252bdff3b88d4ebff85cee367433521db9abf4adc445d45da1abef",
+  "root_peer": "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/root-final-fixture-adoption-peer.json",
+  "root_peer_sha256": "3532d92dffd2386d98dd66032c735975b6814bf5b5043b76c06297bec3455c75",
+  "independent_peer": "/private/tmp/ops-nfl-fixture-v5-portable-source-evidence-peer-20261128.json",
+  "independent_peer_sha256": "8934382cd7dce2b91c79a8ff5534bff96573fbfad053b0e87557fa54f1b17712",
+  "native_peer": "/private/tmp/ops-combined-native22-final-source-evidence-peer-20261128.json",
+  "native_peer_sha256": "efbcc365e336fea54857b2eef6a2783bb14f57206c548dedd344fc9cf4569c26",
+  "backup_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nfl-observation-fixture-strict-preimages-iqb4v5l6",
+  "changes": [
+    {
+      "path": "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+      "sha256": "cc72fc3b381fe5cb08a9528305d91347592df184c057af2b458a7549961dbb7f",
+      "expected_preimage_sha256": "d0fea33994d71255308aafdb5b87b1439b1c9baff6e157147a9610418d9734a4",
+      "private_post_sha256": "cc72fc3b381fe5cb08a9528305d91347592df184c057af2b458a7549961dbb7f"
+    },
+    {
+      "path": "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+      "sha256": "ba9993c6cb566fb7162c90d5ee48e739dbea9727b89669642db6f1b60f7cd3a5",
+      "expected_preimage_sha256": "99efb140ff958b1c38687aa655f42fe530a9ce234e0d388b7bdc50a1770cea5c",
+      "private_post_sha256": "ba9993c6cb566fb7162c90d5ee48e739dbea9727b89669642db6f1b60f7cd3a5"
+    },
+    {
+      "path": "tests/Feature/NFL/GenerateTeamPlayoffForecastCommandTest.php",
+      "sha256": "e5530ba50302f6bceb5af4639223dcc487a88d0ed2fa284ff3321b4745a593c6",
+      "expected_preimage_sha256": "444172d036fc29dcc52a3f47344bcd2cd517ccba1050587be4d848779ae25373",
+      "private_post_sha256": "e5530ba50302f6bceb5af4639223dcc487a88d0ed2fa284ff3321b4745a593c6"
+    },
+    {
+      "path": "tests/Feature/NFL/PlayoffForecastApiTest.php",
+      "sha256": "c50d4b009b7cbabbede55593831e34ae04dc231ce49df494e131a67b98494486",
+      "expected_preimage_sha256": "b2066d279ceeae54f4872b0025297b6048f9394e60f254532e57cea4d47f38d9",
+      "private_post_sha256": "c50d4b009b7cbabbede55593831e34ae04dc231ce49df494e131a67b98494486"
+    },
+    {
+      "path": "tests/Feature/NFL/ReportRegressionRiskCommandTest.php",
+      "sha256": "991e1b5c2e9feecb2040129625af5eaf34316a23b62ed0e67032001ce79e38c0",
+      "expected_preimage_sha256": "7f75328b6f7d0fe2c7427524aa5dfa5c616f367726239763aa17a4946a1a1895",
+      "private_post_sha256": "991e1b5c2e9feecb2040129625af5eaf34316a23b62ed0e67032001ce79e38c0"
+    },
+    {
+      "path": "tests/Feature/NFL/TeamFuturesOffseasonSignalsTest.php",
+      "sha256": "3e870c9ce59c2a69352399da82c7c421c7c2eacbd433fa06c0360999d47c04ab",
+      "expected_preimage_sha256": "1320d3395ebc59f6d437b3ccda2cbf657d821fbab7e286e1c3d6ddd55e12572b",
+      "private_post_sha256": "3e870c9ce59c2a69352399da82c7c421c7c2eacbd433fa06c0360999d47c04ab"
+    },
+    {
+      "path": "tests/Feature/NFL/TeamFuturesProjectionServiceTest.php",
+      "sha256": "f06905fcb71bc3b72bf69637aa9313a723f10ba58cd5d72ae6529829bda8a39f",
+      "expected_preimage_sha256": "bc71f9e3feb1a96efe39e5d717b9e30757bb83332b77cbf0852f9e4c69967156",
+      "private_post_sha256": "f06905fcb71bc3b72bf69637aa9313a723f10ba58cd5d72ae6529829bda8a39f"
+    },
+    {
+      "path": "tests/Support/NflFutures.php",
+      "sha256": "83d845815fa55f570b749f1c16cb159cfdabeeb5894a105e70a4ac9f5a71c78d",
+      "expected_preimage_sha256": "53d32f114fdf12b977a4b216857c73cd85a8d80a6f22fa774cd636323b6a5071",
+      "private_post_sha256": "83d845815fa55f570b749f1c16cb159cfdabeeb5894a105e70a4ac9f5a71c78d"
+    },
+    {
+      "path": "tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php",
+      "sha256": "23341111c1c4236b67d9e33efb5963823dcb7b3de3d060612b3eef6b7d3044d2",
+      "expected_preimage_sha256": null,
+      "private_post_sha256": "23341111c1c4236b67d9e33efb5963823dcb7b3de3d060612b3eef6b7d3044d2"
+    },
+    {
+      "path": "tests/Feature/NFL/FuturesCalculationIntegrityTest.php",
+      "sha256": "13d0de9c5637f7827a74ac400fb040d78bfa9ae6173590738e367ac4467e5b95",
+      "expected_preimage_sha256": "992e7ab1dea7637536ce9bd4d92f18dc24353f29f5db56b1b2948482df93f24e",
+      "private_post_sha256": "13d0de9c5637f7827a74ac400fb040d78bfa9ae6173590738e367ac4467e5b95"
+    }
+  ],
+  "deletions": [],
+  "evidence_hashes": {
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/capture.json": "4af31f30ae0d1bae77f45109b8723ae805bf2912a9118048e284fdce519caf22",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/before-seven.xml": "7c5ebcbeccc7634f3ce14f0ec1cde951966701a287f8de7bb5303eac50328f54",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/baseline-eight.xml": "8ca8e894dcb0476eb3699b50db39b18a137be617c52b2b91bfc958ae0c36d9cf",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/before-seven-junit.xml": "7cd5126ada5aa5f582df27a74e9eafeb6d2039d6d047137a1d377bf3f13af433",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/before-seven-events.jsonl": "9e67fb390a86c403b91ed82949daa80ddd91cdecaafa7f50fe05bd6c2f52cc8d",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/before-seven.log": "8d1fd27168e843c3648ba2bb4ac9c8c5c03b547215678a7c3609afc6dd2e58ca",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/before-seven-receipt.json": "c213692bcdd1e296f8bb8d4d159061eafefb75583e54275a094c69aaba5ac932",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-diagnostic-receipt.json": "a31316858098f12a5887639dad31fa04d5f65c7df83381d6c25a19fad4b28602",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-after-nine.log": "5807a0fac0957c8883541a3d3155abd4d00d371459e4190264ea3195adc08dee",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-after-results/full.xml": "df424c1e806cf6bd57f49946e132594055beb109279a5529068531aee2b6875e",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-after-results/planned-1.xml": "df424c1e806cf6bd57f49946e132594055beb109279a5529068531aee2b6875e",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-after-results/events-1.jsonl": "cc60b0599b232d81333378bbe8edaaa2c785884e6e37c4162f2fa8760c2c48ea",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-after-results/junit-1.xml": "64a217d0e685a745fbc4aa0e67bd66f0f2647a95d0611338a5166c53e42971a2",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-after-strict.log": "ac5bf1f9e822519f1bb3fc8c15b45c1254c09325ed80b8ded0b19186a54a6117",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v4-pint-test.log": "88ebd247e6796a81625e17290f28d2618965b26ff63254a080da3cd91db52178",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-setup-assessment.json": "cccca7ff2b4ecbc92b114d58070f1f76d2870b2a9cda22301e551ef6e3c36564",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-format-ten.log": "65fa1dbea00f595e68c65ad4bb85e590a6225e7f9c2ce919d7d10683ace5dc47",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-pint-ten-test.log": "b8c5269887f26f70fdf87368d2d6f3debea3c019730d48ccd301ec1b49aeb224",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-nine-discovery.log": "cac39a068419f3a10026d7c8e64983fb2ca69392869eaa02174f5b45e4407344",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-nine-after.log": "b8b270af96c06d57c24bf1431285d657ac3dcfdc61ef8125fed41a730eb3440f",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-results/full.xml": "6063b56971e43f66c6b7a4d65d3935067153b49a5ca8694980a884ae31e2bff7",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-results/planned-1.xml": "6063b56971e43f66c6b7a4d65d3935067153b49a5ca8694980a884ae31e2bff7",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-results/events-1.jsonl": "0ca4bef6a649072cc57b1c6c34612433ea1cd2a57ed91e0abc0094477ef2056b",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-results/junit-1.xml": "cbadcb533be3d6686a1da2abbba52052134a4ffc07427a3492384ec1958c508f",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-strict.log": "da931907bbafbddcdfba1df010fb917297417ea838e6c4975a1546626a6db22f",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/v5-focused-receipt.json": "cc8101b058edc80754ed5ffd9b0502d2b0b977b0ae4dd57d0d60510515c5140e",
+    "/private/tmp/ops-nfl-fixture-v4-source-peer-erratum-permit-20261128.json": "eb33249571e8e2c1b514e41ead51d5af45a3f7b398ac2a39cc6bf8791b4c56d9",
+    "/private/tmp/backend-combined-native22-plan/native-plan/preexecution-packet.json": "3f8ba9db80a5decae906a2e19a08de0f958940941dc4f45d1b87bae04b28b72d",
+    "/private/tmp/backend-combined-native22-plan/native-plan/run-native-combined22.prepared.py": "72254e384df7967828d61c2d1d9e9c92edfbdddcba295962b389b13c7b8720d6",
+    "/private/tmp/backend-combined-native22-plan/native-plan/captured-state.json": "9306559f936c4702b25b71b9f6707b2a85003caa83a16c8104f0f83182baa572",
+    "/private/tmp/combined-native22-iraptuso/work/verification-effective-source-manifest.json": "69926516ef7eda04c51211b612a721b29f0880b6302e09ad31dd5d95d363a2ad",
+    "/private/tmp/backend-combined-native22-plan/native-plan/partition22.json": "4d5a8bf1ad87ca53f55bbf49edfb6e45f94c4651d7faa96b43fb1f8f7e0e8f36",
+    "/private/tmp/backend-combined-native22-plan/native-plan/map-validation.json": "9f3b64ad5f01f67b8e7132b81fa8cee3a64b1d6426fd17c957a6b23db05e79c1",
+    "/private/tmp/backend-combined-native22-plan/native-plan/reflection.log": "c2848342d1cc519a2f2eace45fb3476d7047280d29ff2b39f30a89d43c187f23",
+    "/private/tmp/backend-combined-native22-plan/capture.json": "a0d51912cfc36f99f73cb580d45072a46b5da892c87ebd1cc5586c6784a39f43",
+    "/private/tmp/backend-combined-native22-plan/overlays.json": "50db284e271b13e19c211c3ab87f1b3c0fe831747cfe24e058557a2bf3ebda4d",
+    "/private/tmp/capture-combined-native22-v2.prepared.py": "b9c5a2e5df2ba9a501a3e7831116649ff537c1bccfa268f7d0176ddd0b20e0a5",
+    "/private/tmp/combined-native22-iraptuso/native-combined22-attempt1-cleanup.json": "7a7f9de5c97fa6b069d1bfd9cbf472e69d0a55e1572d304326163d3f2d56bae5",
+    "/private/tmp/combined-native22-iraptuso/native-combined22-attempt1-pest.log": "eddee4933e71068e1386dba4184d8422edd3268693fb34a68f0167d7dacc1121",
+    "/private/tmp/combined-native22-iraptuso/native-results/full.xml": "847270926be80add2804b4b469bed8f2c39a4202b27bb8171e9ebcaf740dc1a0",
+    "/private/tmp/combined-native22-iraptuso/native-results/planned-1.xml": "847270926be80add2804b4b469bed8f2c39a4202b27bb8171e9ebcaf740dc1a0",
+    "/private/tmp/combined-native22-iraptuso/native-results/events-1.jsonl": "8a66957394607aa682cc46192456b38a522109c504fee182da1870aad600047a",
+    "/private/tmp/combined-native22-iraptuso/native-results/junit-1.xml": "2d7127f4b5fc1e38cf73a14e55b1b6183326f1e09b8acd7c821957191e95c7ae",
+    "/private/tmp/combined-native22-iraptuso/native-results/strict-verifier.log": "c69cce9ce85e4e91e51f21d4201281bdd4ca1f3b0da8e0392e27f026087f0e26",
+    "/private/tmp/ops-combined-native22-preexecution-source-peer-20261128.json": "c3adc73720b2b56802ef3d3feb8e69fe85a2350cab9f19ef830078b73e31ae6c",
+    "/private/tmp/backend-combined-native22-plan/native-plan/full-discovery.log": "267bfecb3912aaa043e77026580979be1fdcacc97d5f0d8fe91a71332cc55493",
+    "/private/tmp/backend-combined-native22-plan/native-plan/existing2-discovery.log": "ab84e0102212f874ea0afc181cf95c0c1d64bf95a4190b2645f35325cb20934d",
+    "/private/tmp/backend-combined-native22-plan/native-plan/forecast8-discovery.log": "1c776bf3762323d0fd0d42a4be51a0ae477e9f07574ebe0997396f017b9bdd76",
+    "/private/tmp/backend-combined-native22-plan/native-plan/chronological4-discovery.log": "4e0bfa21a30700be4d2a8f8cf02f159bffec703da1a72f296dded5d06ea13573",
+    "/private/tmp/backend-combined-native22-plan/native-plan/matrix8-discovery.log": "82a10815988b9c18d09331d0e6c26693df28a38eafa508b5f2ddf438670607a5",
+    "/private/tmp/backend-combined-native22-plan/native-plan/planned-1-discovery.log": "049cb1fe689d825c8837a5746bc9199bd4cea478f87d573fbdeb0d6cfa187a0f",
+    "/private/tmp/backend-combined-native22-plan/native-plan/full.xml": "847270926be80add2804b4b469bed8f2c39a4202b27bb8171e9ebcaf740dc1a0",
+    "/private/tmp/backend-combined-native22-plan/native-plan/planned-1.xml": "847270926be80add2804b4b469bed8f2c39a4202b27bb8171e9ebcaf740dc1a0",
+    "/private/tmp/combined-native22-iraptuso/work/scripts/php-ci-bootstrap.php": "e77384a7462ac605b02788f6594515b00409b24604f3a252cb7db24651f05c4b",
+    "/private/tmp/combined-native22-iraptuso/work/scripts/verify-php-ci-results.py": "1a3eb7508a29cd54027664d64d84c7f0d684f0c9d96a6acbb674628e62d04207",
+    "/private/tmp/combined-native22-iraptuso/work/phpunit.mysql.xml": "4463db1c6bebe3e6c84b97762cc1e2c3823a875ec28f02b03cf02dccace70f34",
+    "/private/tmp/combined-native22-iraptuso/work/tests/TestCase.php": "d6fd2ea54c026dd67dfc2739e9e4e19fc63570d76b7c956f4bfe32e280641ec5",
+    "/private/tmp/combined-native22-iraptuso/work/tests/Support/TestDatabaseSafety.php": "55e1fe6f0953740c013223f2734189c1ea30a1832bf82c947c1d0d68baccddb8",
+    "/Users/bey/Library/Application Support/Herd/bin/php85": "4f7af87083b643710922eb73172c18470d137c7a3c8be473a554da112518d2d2",
+    "/private/tmp/backend-nfl-full11-fixtures-ahbry5q_/draft-v5/tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php": "23341111c1c4236b67d9e33efb5963823dcb7b3de3d060612b3eef6b7d3044d2",
+    "/private/tmp/root-cbb-possession-order-223avz3t/source/app/Actions/CBB/CalculatePossessionMetrics.php": "f45b8cd34e6e4119f53ea77a5f9d44f1d4802c8947776ef95b3cddd14af3485d",
+    "/private/tmp/root-cbb-possession-order-223avz3t/final/tests/Feature/CBB/PossessionMetricChronologicalBatchTest.php": "f5e4d9c6bc0515c8b4f6fbb668679e78ce2e85310596dc07327d59533e1db89d",
+    "/private/tmp/root-scoreboard-duplicate-preload-qm1urtbp/source/app/Services/Api/V2/LiveScoreboardPayloadService.php": "f4e6972f9340d522e740027ec5243fc88b0b0b9c741ecb4517b268a2c10e855b",
+    "/private/tmp/cbb-forecast-score-completeness-20261128/final-overlay/source/app/Services/Api/V2/SportForecastQuery.php": "e9f1303f6264f9a9c384fbd54ee1c295c612db331b6a33fc13b68f75507407a2",
+    "/private/tmp/cbb-forecast-score-completeness-20261128/final-overlay/source/tests/Feature/Api/V2/CbbForecastScoreCompletenessTest.php": "abd297619564159d9ac1e2462da2bd6fb4d6dd8811239a1e0fcd2cc80a9c3707",
+    "/private/tmp/combined-native22-iraptuso/work/tests/Feature/NFL/MetricSnapshotTimezoneMatrixTest.php": "23341111c1c4236b67d9e33efb5963823dcb7b3de3d060612b3eef6b7d3044d2",
+    "/private/tmp/combined-native22-iraptuso/work/tests/Feature/CBB/PossessionMetricChronologicalBatchTest.php": "f5e4d9c6bc0515c8b4f6fbb668679e78ce2e85310596dc07327d59533e1db89d",
+    "/private/tmp/combined-native22-iraptuso/work/tests/Feature/CBB/CalculatePossessionMetricsTest.php": "9b9dc2fb093364ee9eda26f3e3ba8b23082d56c73396e56c29afab84c981ef28",
+    "/private/tmp/combined-native22-iraptuso/work/tests/Feature/Actions/CBB/CalculatePossessionMetricsCommandTest.php": "a4793a124afcea22b0deb0cc602f269e668ba63228abe31fb5cedcd8b7e158da",
+    "/private/tmp/combined-native22-iraptuso/work/tests/Feature/Api/V2/CbbForecastScoreCompletenessTest.php": "abd297619564159d9ac1e2462da2bd6fb4d6dd8811239a1e0fcd2cc80a9c3707",
+    "/private/tmp/combined-native22-iraptuso/work/app/Actions/CBB/CalculatePossessionMetrics.php": "f45b8cd34e6e4119f53ea77a5f9d44f1d4802c8947776ef95b3cddd14af3485d",
+    "/private/tmp/combined-native22-iraptuso/work/app/Services/Api/V2/LiveScoreboardPayloadService.php": "f4e6972f9340d522e740027ec5243fc88b0b0b9c741ecb4517b268a2c10e855b",
+    "/private/tmp/combined-native22-iraptuso/work/app/Services/Api/V2/SportForecastQuery.php": "e9f1303f6264f9a9c384fbd54ee1c295c612db331b6a33fc13b68f75507407a2",
+    "/private/tmp/backend-combined-native22-plan/native-plan/matrix8.xml": "cea618d7c9b0e17fcfe4f0d8e0c3a86d2eff82679c4f0cb67a2e11276382d4f8",
+    "/private/tmp/backend-combined-native22-plan/native-plan/chronological4.xml": "93c6d5701a1f1c00a5bcced38756216b8d2506e427b60ba5e6666dcc2d78d958",
+    "/private/tmp/backend-combined-native22-plan/native-plan/existing2.xml": "f0dfee2005a29368106c12dace9c25cc3fa9c5ee55073feaac65929931da6c81",
+    "/private/tmp/backend-combined-native22-plan/native-plan/forecast8.xml": "bccb6ad9225cd94761a84bb6c93194aebb2c6e7f38a304723ecc784af8a1408b"
+  },
+  "proof": {
+    "pristine_before": "Exact seven-file34cases11fail23positive101assert/noerrors/skips; frozenFull11 failure retained.",
+    "portable": "Finalnine-file53/670PASS256M strict1zero;10PintPASS;45existingopaqueIDs retained+8additiveclockmatrix.",
+    "native_subset": "Only SAME8matrix/68assertions AFTERONLY within combined22/364 at128M strict1zero;384/271/allmaps/env/pinsstable/stopped/zero grants. Other9NFLfixturefiles not overlaid/nativelyqualified.",
+    "history": "V4stylefailure and V5ordered-XML setuprefusal preserved; no bodies before firstV5execution.",
+    "interpretation": "Fixtureconfig/PHPtimezone alignment and authentic synthetic sourcecapture only. SevenmanualrawUTC-looking fixture incompatibilities include descriptive paths; no blanketstrictlegacy refusal or runtimebug claim.",
+    "full11": "Frozenfailed result unchanged; focusedqualification does not rewrite whole-suite gate."
+  },
+  "limits": [
+    "No production UTC/carrier bug established; no runtime/math/default/PIT gate changed.",
+    "Timezonefixture correction restores prior config/PHPtimezone/Carbon clock; legacy strictunavailable positive remains unchanged.",
+    "Firstv5 ordering setup refusal preserved; actual53setsidentical, orderchange observed/cachecausation not established; no prior v5 bodies ran.",
+    "Existing full11 gate remainsfailed/immutable; focused53PASS does not rewrite full suite result.",
+    "Portable report predates native22 and remains immutable; AFTERONLY8matrix/68qualified SQL/carrier, not other9fixturefiles or entire53cohort.",
+    "Combined22 scoreboard overlay present but notdirectlyqualified; no scoreboardnative claim fromthis adoption."
+  ],
+  "runtime_model_math_defaults_unchanged": true,
+  "private_runtime_unchanged": true,
+  "shared_application_unchanged": true,
+  "xml_unchanged": true,
+  "xml_preimage_hashes": {
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/phpunit.mysql.xml": "4463db1c6bebe3e6c84b97762cc1e2c3823a875ec28f02b03cf02dccace70f34",
+    "/Users/bey/Herd/github/picksports/phpunit.mysql.xml": "ce8a3953fea446550db0270889d4eec091c7cdb6bf11f9e465b4fd0122d616e3"
+  },
+  "environment_preimage_metadata": {
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/.env": {
+      "exists": true,
+      "sha256": "e75bbba8682cc96675877eeb2c551b3ef3ca9b22c0825f2c69eb56dc65563493"
+    },
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/.env.testing": {
+      "exists": false,
+      "sha256": null
+    },
+    "/Users/bey/Herd/github/picksports/.env": {
+      "exists": true,
+      "sha256": "5d18951c7533549bebb0c3431031d68c2ada3928efba0124b8cefdcd230a3f1f"
+    },
+    "/Users/bey/Herd/github/picksports/.env.testing": {
+      "exists": false,
+      "sha256": null
+    }
+  }
+}

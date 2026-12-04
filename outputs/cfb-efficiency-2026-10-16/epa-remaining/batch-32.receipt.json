@@ -1,0 +1,37 @@
+{
+  "key": "cfb/training/epa-normalization/ed108b28a8db3aa82d7586b5fd441200ad3c33f751be125436e60ce5dfc71068.json",
+  "sha256": "ed108b28a8db3aa82d7586b5fd441200ad3c33f751be125436e60ce5dfc71068",
+  "states": {
+    "6831": {
+      "state": "complete"
+    },
+    "6832": {
+      "state": "complete"
+    },
+    "6837": {
+      "state": "complete"
+    },
+    "6838": {
+      "state": "complete"
+    },
+    "6842": {
+      "state": "complete"
+    },
+    "6843": {
+      "state": "complete"
+    },
+    "6844": {
+      "state": "complete"
+    },
+    "6852": {
+      "state": "complete"
+    },
+    "6853": {
+      "state": "complete"
+    },
+    "6864": {
+      "state": "complete"
+    }
+  },
+  "rows": 10
+}

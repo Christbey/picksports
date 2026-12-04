@@ -1,0 +1,354 @@
+{
+  "schema": "complete-source-review-v1",
+  "at_utc": "2026-11-27T22:37:36.791686+00:00",
+  "files": 37,
+  "lines": 3282,
+  "rows": [
+    {
+      "path": "app/Models/CBB/RosterEntry.php",
+      "sha256": "873acde0b975c96168c62e75fa23159933815643a1e1c36dc95dfdaabdcb5bd0",
+      "lines": 46,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/CBB/RosterSnapshot.php",
+      "sha256": "00bb85360aba21e6c2910681352800e3e658ac8b6e8ccb1a7d9bed8a256e488c",
+      "lines": 54,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/CBB/TeamMetric.php",
+      "sha256": "0df1739c12761b84ccb15db2776deeb7d233884b2462792dd34a2e0f0dffb985",
+      "lines": 110,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/CBB/TournamentForecast.php",
+      "sha256": "85f10b2136a16989aa5ba50443830d1e201cf3e420f142cfe28f95a24243de22",
+      "lines": 103,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/CFB/GameContextSignal.php",
+      "sha256": "5887ef07879202054d9c115f57f71ca583dac839dc54d033ebf22d288bff8188",
+      "lines": 149,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/CFB/PreseasonTeamSignal.php",
+      "sha256": "b74a4a0e210ef209dbfd0b1332d2c230499d37f0df5f5cb54c695e852fa9f658",
+      "lines": 164,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/CFB/TeamMetric.php",
+      "sha256": "b99b42b5f0c3290a926a8852b366415a3ba52925b7bb04b8af81fcc790f35b26",
+      "lines": 121,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/Concerns/CachesJsonArrayCasts.php",
+      "sha256": "2899956ababb74e4f3533a7733bc617294b5f68dc223b3e5b7f8d96a826af929",
+      "lines": 58,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/MLB/BetFilterResult.php",
+      "sha256": "e021506efaeb32f0ce94ef70e34a1e93c9ae2f8ffe248ac20619c0c8100b092d",
+      "lines": 94,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/MLB/PickCandidate.php",
+      "sha256": "9129cf84546daa8f61754bb8e6dbbc78428fb3182479ebc1e713686feaa40b62",
+      "lines": 170,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/MLB/Team.php",
+      "sha256": "fe383bbde0e69512c05b6337b48a05a19552894283b5ada027d73aeca4b85f6a",
+      "lines": 112,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/MLB/TeamMetric.php",
+      "sha256": "4d44d080582c48db0a5f5df7c34946de47be77e11557ef6b354da1525ed827dc",
+      "lines": 73,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/ModelArtifact.php",
+      "sha256": "93d252ed9dd71736efb41c9ce50b19ad4202f43090236ada741b53a8c71931e3",
+      "lines": 131,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/NBA/TeamMetric.php",
+      "sha256": "2df86bda2b6d8347cf493eb834f50964ee5fcb2efae71e51744be3bcdbc10053",
+      "lines": 71,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/NFL/Game.php",
+      "sha256": "c8685cf894bd490e3ed89ff5b1c1cd397fff9db422261a85150d709bfa54f751",
+      "lines": 160,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/NFL/TeamMetric.php",
+      "sha256": "401cd1ee8666cbb42fd4d42762a72743902ac5342e398e7d2316c12baa606b97",
+      "lines": 141,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/NflSignalObservation.php",
+      "sha256": "cdb7d9b3b1e18be146508b9595ca1a8d8187e8df2d07351ba7ffa9c1155abb96",
+      "lines": 104,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/PlayerProp.php",
+      "sha256": "06ece36c38428253d57c81c578eca5c69a2309462c73ad14e976e8d8218a212e",
+      "lines": 90,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/Relations/AllowedPredictionMorphTo.php",
+      "sha256": "65f15c543f467800accdf032999000a491a24115d81fcde6762443ea29ac91aa",
+      "lines": 91,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/Sports/FuturesOdd.php",
+      "sha256": "bc4809717d26cbc3180ee437ff2ff01de1ca172fc9734c91768196cd1c0ff9cd",
+      "lines": 89,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/Sports/FuturesOddsSnapshot.php",
+      "sha256": "d1a96c2d6336b1c43df5dd94203676698db64700084bae9b53d695a2531fef71",
+      "lines": 90,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/SportsAiPredictionAnalysis.php",
+      "sha256": "e34877a8441ddff47d9020b4d1d5ead796d4e03b97b2092fca695729b836f214",
+      "lines": 55,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/SportsGameContextReport.php",
+      "sha256": "ae006291cbc749efc47c8b491d11dcf483055fb84c29d1ddefe208d349f3ce7c",
+      "lines": 50,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/UserAlertPreference.php",
+      "sha256": "040d4759262ed056d73398848df54b4f4a9f643f5d9e54782b6c4f3a758eeeea",
+      "lines": 118,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/UserBet.php",
+      "sha256": "540742977d05484fb95daec05a73ba8f4f649c58bfef3880e0cdcf96d780e533",
+      "lines": 108,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/WCBB/Play.php",
+      "sha256": "0ce1765caadd139ab10606705228fe9921109f73edd2649740af7d857417986e",
+      "lines": 58,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/WCBB/Player.php",
+      "sha256": "4fc71614e85b8461456634d3866b7d1bd90d66adaf45c1ec98bca1fc4d9d6e2b",
+      "lines": 55,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/WCBB/PlayerInjury.php",
+      "sha256": "b21a9f28d75f2920fa4414f7c3be41a8aef89742d9c7dfd424720270b7dfbc06",
+      "lines": 50,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/WCBB/TeamMetric.php",
+      "sha256": "dd4c0d3560bb8513bbd4d480a2fb8be3d268312b2b6f57fccb3910526387a06a",
+      "lines": 110,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/WCBB/TeamStat.php",
+      "sha256": "c46943ed39cf229de12ece18b69a62363eca380225f4353426a9191d5110f8aa",
+      "lines": 60,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/WCBB/TournamentForecast.php",
+      "sha256": "8778fc2df05ed1d2648870791fd0ea06d84af4ce4c84e566a5be0e30e009258a",
+      "lines": 70,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/WNBA/EloRating.php",
+      "sha256": "8578796ce483550196a773d3bdd1087a83e952a95812d3d16d5933c543c3a924",
+      "lines": 45,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/WNBA/Play.php",
+      "sha256": "6ef496e107aae37914809678cca9a9313e35f27788633488ade7bda44d7ba6c1",
+      "lines": 48,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/WNBA/Player.php",
+      "sha256": "96c7370ef4cccb64ba9be011eb44f72c2631e73454f860c6bb1e21f1eb1b4990",
+      "lines": 57,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/WNBA/PlayerInjury.php",
+      "sha256": "fcafde95bc5d4a44e97f42992034de23b6430af5694502c51a6b9f2194cfb59b",
+      "lines": 50,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/WNBA/TeamMetric.php",
+      "sha256": "050b58cbe5499f560af5048b86cf4d6c40a8f1cb987adb16e7cde8fcd46e459b",
+      "lines": 65,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    },
+    {
+      "path": "app/Models/WNBA/TeamStat.php",
+      "sha256": "6691ce865cdb51db665eb8a26fffe57c4d99f164ed2ebf5ab5f1b4a2a67e85f3",
+      "lines": 62,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current file read; selected inventory-only atT2228 epoch. Casts/fillable/relations/scopes/guards inspected; no transitive writer/schema/scientific certificate."
+    }
+  ],
+  "selection": "CurrentT2228 inventory-only37models, exact SHA rechecked before each whole read and publication. Not a count of all historical review uniqueness.",
+  "observations": [
+    "CBB RosterSnapshot/Entry declared immutable only via events; actualnew15case boundary found10quiet-method mutations/deletes succeed and4ordinary protections+creationpositive pass,29assert. Owned isolated reproduction in /private/tmp/root-roster-quiet-v8t0jg3l; repair pending. No live historical rows changed.",
+    "NflSignalObservation similarly event-only immutable; quiet method behavior not yet separately reproduced for this class, remains source concern. ModelArtifact special nfl_evidence_trial event guard quiet bypass candidate likewise requires actual model/domain controls before repair. No approval changed.",
+    "TeamMetric classes serialize selected decimal precisions,season_type strings,nullable metrics. NFL customEPA accessors returnnull while quarantineenabled; no weights/formulas or scientific statuses changed. Model casts are not input finite/range/schema validation.",
+    "MLB PickCandidate performance eligibility blocks named postgame/source risks,missing generated/start and generated>=start. Missing/null signal_layer.pregame_safe alone is not false; upstream capability/point-in-time evidence required, not inferredvalidated.",
+    "AllowedPredictionMorphTo constrains lazy/eager stored types and sport/event identity; legacy noevent behavior distinct canonical requiredevent. UserBet enum/raw normalization avoids arbitrarystoredclass; owning write/querytests separate. PlayerProp allowlists four legacy domains.",
+    "CachesJsonArrayCasts releases decoded documents finally and keys cacheddecoded values to exactraw bytes; nested read scopes shareouter lifecycle. No generalJSON capacity claim.",
+    "Futures rows/snapshots are storage mappings with sportspecific FKs,not schema cross-sport identity guards or refresh authority bythemselves. AI/context report models similarly storepayloads without validatingprovidertruth.",
+    "UserAlertPreference timewindow includesovernight case andmissingwindowfalse; delivery-channel methods checkenabled but sports/types nullablebag/malformed scope not newlyqualified. No messages sent.",
+    "WCBB/WNBA play/player/stat/metric models are mappings; reusedCBB factorydoc annotations not runtime factory ownership proof. Existing factoryresolver/fixtures need separatefullreview."
+  ],
+  "runtime_scope": "Only newCBBsynthetic mutation reproduction executed outsidecandidate. No providers,models fitted,SQLproduction/schema changes or othermodelbehaviorruns."
+}

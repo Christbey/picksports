@@ -1,0 +1,7 @@
+# CBB and ESPN sixteen complete source reads
+
+Read all 710 lines of ten remaining CBB services and six ESPN services selected from T0635 incomplete rows. Every current109 hash was rechecked and everyCSV row explicitly states reviewed/complete_file_source_review. Smallwrappers earn onlytheir ownbytes/dispatch/capabilitysemantics; inheritedimplementations andnamedtests are nottransitivelycertified. Independentlyoverlappingreceipts must mergebypath/hash ratherthancreateuniquecredit.
+
+The CBB sample path requires reconciledfinalscores/boxscores, retains current/priorprovisional evidence andexistingdatecutoff/modelweights, and leaves defaultconnection/readview/materialization limits explicit. Release/calculator/snapshot wrappers preserve sport/schema/version and frozenmarket contracts. ESPNwrappers bind existing sport/requestlimit/cache/capability policy; CFBplay pagination checks laterpage/countconsistency but thisread doesnotcertify completeprovidercoverage. No provider wascalled.
+
+Two qualifiedsourcequestions remain unproven: legacyCBB resultparticipant fallback casts missingcurrent scores to0 before comparison, and seasoninitializer update/receipt acknowledgements may need actual observer-refusal controls. Neither is a confirmedruntimefinding and neither authorizes model/default/season/scientificpolicychanges. The reviewedNFLcleanup beforecontrol remainsseparatepriority. No tests, native/Node/PHP/model/calibration body ran and no application/index file changed.

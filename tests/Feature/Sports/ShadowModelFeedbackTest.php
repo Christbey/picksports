@@ -805,3 +805,16 @@ function createShadowFeedbackQuote(
         ])),
     ]);
 }
+
+it('applies shadow decision limits to pending outputs rather than reprocessing immutable history', function () {
+    Carbon::setTestNow('2026-07-29 12:00:00');
+    [$artifact, $game, $snapshot] = createStructuredMlbShadowFeedbackFixture();
+    app(ShadowModelOutputRecorder::class)->record($snapshot);
+    foreach ([1, 2, 3] as $expected) {
+        $this->artisan('sports:record-shadow-bet-decisions', ['--sport' => 'mlb', '--artifact' => $artifact->id, '--limit' => 1])
+            ->expectsOutput('Recorded 1 new immutable shadow decision(s).')->assertSuccessful();
+        expect(BetDecision::where('model_artifact_id', $artifact->id)->count())->toBe($expected);
+    }
+    $this->artisan('sports:record-shadow-bet-decisions', ['--sport' => 'mlb', '--artifact' => $artifact->id, '--limit' => 1])
+        ->expectsOutput('Recorded 0 new immutable shadow decision(s).')->assertSuccessful();
+});

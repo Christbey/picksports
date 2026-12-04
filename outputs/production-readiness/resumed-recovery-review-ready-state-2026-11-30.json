@@ -1,0 +1,70 @@
+{
+  "status": "ACTIVE_REVIEW_READY_INTEGRATION_FROZEN_AND_CURRENT_PORTABLE_FULL_RUNNING",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/recovery-review-ready-binding.json",
+  "binding_sha256": "930dff768f9bf5180562e9335a45fb4bb55f2cb38887cd5d950ff5ef21710556",
+  "work": "/private/tmp/root-cfb-recovery-review-ready-wca78692/work",
+  "composition": {
+    "private_delta_paths": 124,
+    "new_paths": 81
+  },
+  "input_paths": 21199,
+  "catalogs": {
+    "portable": 11207,
+    "native": 2386,
+    "exact_catalogs": 29,
+    "retired_ids": 0,
+    "native_engine_exclusions_unchanged": 4,
+    "interop_unchanged": 4,
+    "reconciliation_sha256": "2475cb0ae0f14e25708b4fd56787fbff30ff4cf53d118bef11ae411d42148826"
+  },
+  "full_pint": {
+    "files": 4126,
+    "actual_invocation": true,
+    "receipt_sha256": "bd906a44fb10a11e1b4419d50bda0123945fab27393345490f987da752b6bcb9"
+  },
+  "annotation_cleanup": {
+    "php_paths": 3,
+    "executable_tokens_identical": true,
+    "proof_sha256": "7c79d3d1b1168161e3e2ddfe0eb91717ddf0c04ec0d8c214bdf8f6cad94b29c2",
+    "unwired_reader_annotation_retained": "CfbFinalStartRecoveryPlanReader has no application caller; header remains accurate."
+  },
+  "source_review_carry": {
+    "paths": 9,
+    "exact_hash_unchanged": 8,
+    "carried_via_noncomment_token_proof": 1,
+    "limits": "Primary-agent nine-path review only; remaining path/workflow dispositions and independent review requirements stay open."
+  },
+  "current_portable": {
+    "session_id": 4822,
+    "owner": "/private/tmp/root-cfb-recovery-review-ready-wca78692/portable-full-attempt1",
+    "runner_pid": 41500,
+    "current_scope_at_snapshot": 1,
+    "planned_cases": 11207,
+    "limits": "Actually polled live in plan1; preserve source/input maps/bindings and use the actual handle for subsequent liveness."
+  },
+  "older_full_runs": {
+    "portable_session": 49281,
+    "native_session": 28671,
+    "limits": "Retain original source and all terminal outcomes; these runs do not qualify later acknowledgment fixes."
+  },
+  "resources": {
+    "physical_memory_bytes_observed": 25769803776,
+    "regular_php_test_memory_limit": "1536M",
+    "interop_memory_limit": "128M",
+    "priority": 15,
+    "limits": "Capacity observation to bound concurrent local runs only; not measured production memory/throughput acceptance."
+  },
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-recovery-review-ready-t9dizgp7",
+  "manifest_sha256": "ea43a2f8ac0c43cc3dbfc2f98ac06a6d7f2de41251a3c097b7bea917db71393d",
+  "next": [
+    "Poll current portable4822 and original portable49281/native28671; retain and independently reconcile their complete outcomes.",
+    "Prepare separate current-source native runtime and complete2386-case native verification; actual hosted Linux/Docker remains required.",
+    "Finish remaining source/workflow attribution and independent review requirements.",
+    "Broader production-shaped upgrade and operational/runtime/recovery/fleet/manual-accessibility/rollout gates."
+  ],
+  "limits": [
+    "Current full bodies are incomplete; metadata/style and scoped behavior do not imply full acceptance.",
+    "Retained client assets exactly match earlier actual build; fresh frontend/hosted acceptance remains separate.",
+    "Source157 remains last accepted whole checkpoint; no staging or production mutation/deployment."
+  ]
+}

@@ -1,0 +1,3 @@
+path,sha256,status,review_scope
+app/Services/ProviderData/Refresh/ProviderRefreshCoordinator.php,48440f3504355a9e96b1d28980dd09cae05523b875588749d22d5abfd8b5c10b,reviewed,Full file; authoritative metadata and disabled activated-scope fallback; split-PDO isolated regression and existing ordering controls
+tests/Feature/ESPN/ProviderRefreshWriteMetadataTest.php,67bd06c62eb83980a39e3ac7ec32cd3cf83575b3d15e837009d0056ae3a2f74f,reviewed,Full file; authoritative metadata and disabled activated-scope fallback; split-PDO isolated regression and existing ordering controls

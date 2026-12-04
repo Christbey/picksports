@@ -1,0 +1,70 @@
+{
+  "started_at_utc": "2026-11-26T06:53:15.960696+00:00",
+  "production_accessed": false,
+  "source_paths": 4182,
+  "private_pid": 82151,
+  "identity": {
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "private_datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "chunks": [
+    {
+      "name": "cfb-token",
+      "test_paths": [
+        "tests/Integration/MySql/CfbClosingEvidenceCurrentStateTest.php",
+        "tests/Feature/CFB/CfbClosingMarketEvidenceTest.php",
+        "tests/Integration/MySql/FiniteTokenEpochTest.php",
+        "tests/Feature/Api/Auth/FiniteTokenPolicyTest.php"
+      ],
+      "exit_code": 1,
+      "timeout_seconds": 180,
+      "elapsed_seconds": 68.07,
+      "log": "/tmp/coordinated-writers-cfb-epoch-mysql-2026-11-26-attempt4-cfb-token.log",
+      "source_unchanged": true
+    },
+    {
+      "name": "billing",
+      "test_paths": [
+        "tests/Integration/MySql/BillingAdmissionIdentityTest.php",
+        "tests/Integration/MySql/BillingRecoveryConcurrencyTest.php",
+        "tests/Integration/MySql/StripeWebhookSnapshotTest.php"
+      ],
+      "exit_code": 124,
+      "timeout_seconds": 180,
+      "elapsed_seconds": 180.17,
+      "log": "/tmp/coordinated-writers-cfb-epoch-mysql-2026-11-26-attempt4-billing.log",
+      "source_unchanged": true
+    }
+  ],
+  "exit_code": 124,
+  "identity_after": {
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "private_datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "migration_rows": 129,
+  "tables": 90,
+  "shutdown_identity": {
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "private_datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "process_exit_code": 0,
+  "source_added": [],
+  "source_removed": [],
+  "source_changed": [],
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T06:57:25.948048+00:00"
+}

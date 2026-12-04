@@ -1,0 +1,50 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_NO_EXECUTION",
+  "files": [
+    {
+      "path": "tests/Feature/DashboardBoardSelectionTest.php",
+      "sha256": "2181975d24d07bd0d3c06a44e8bb1cf8aaee940eb58e2ff64668241a66b5883c",
+      "lines": 158,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Public board pagination/dashboard/date parity over seven sports, DST, canonical/legacy switches and synthetic observed kickoff helpers. Date fallback/schema-column intersection fixture does not certify all source provenance; no browser/live data."
+    },
+    {
+      "path": "tests/Feature/GroupApiTest.php",
+      "sha256": "e9ace79271b53c44330b82f6066c0546cb2ce02e99962d84706a1792adc1ea52",
+      "lines": 129,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "HTTP owner membership rollback/retry, create/list/rename positives; duplicate API/v2 names call same v2 routes. No negative foreign-owner rename control in this file."
+    },
+    {
+      "path": "tests/Feature/CbbBracketApiTest.php",
+      "sha256": "9a3e0e4c623d04112e7774e075d5f15e219788321ba021a1e521f360783df59b",
+      "lines": 244,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "HTTP season upsert/multiple group brackets/auth/lock boundary with deterministic clock; duplicate API/v2 titles target same routes; no cross-owner authorization assertion here."
+    },
+    {
+      "path": "tests/Feature/NBAPlayerStatsLeaderboardTest.php",
+      "sha256": "c9b3e4bef0e1c802a4a6b14188ec25eedb92b7e44c30fbfef40db80f8204a03d",
+      "lines": 143,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Synthetic boxscores assert averages/minimum sample and hardcoded estimated-EPA calculations plus page auth; no predictive validation or production completed-season coverage."
+    },
+    {
+      "path": "tests/Feature/Notifications/AlertReservationPersistenceBoundaryTest.php",
+      "sha256": "50b817637aea2ce7223b72f4e008d9b992ad47bad68b3bc026dbc7718db7f4ae",
+      "lines": 121,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Actual synthetic AlertService persistence plus mocked recommendations/Notification fake verifies dedup, canceled/rewrite/deleted reservations and fractional8.125\u21928.13; no real transport or proof of database-wide observer resistance."
+    }
+  ],
+  "csv_sha256": "5bae365bdbb85af98f199a82e5225c3a095e5e453f3b0669e8bc83e4dd83dda3",
+  "limits": [
+    "Whole primary source read only; no reviewer execution/native/production/betting calibration certification.",
+    "Missing negative assertions noted as scope limits, not newly reproduced application defects."
+  ]
+}

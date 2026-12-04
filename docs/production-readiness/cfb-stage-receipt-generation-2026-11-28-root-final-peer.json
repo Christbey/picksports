@@ -1,0 +1,21 @@
+{
+  "accepted_private_scoped_adoption": true,
+  "manifest_sha256": "1c5f1645080b596d694497ce5814373cb594587a17949c0ed978eb8a93bf5ff2",
+  "evidence_count": 35,
+  "native": "7/59; raw and strict zero;383/271 fixture stopped",
+  "all_actual_root_hashes_verified": {
+    "source": 7050,
+    "vendor": 15859,
+    "assets": 206,
+    "synthetic_env": 2
+  },
+  "descriptor_erratum": {
+    "effective_manifest_immutable_sha256": "1e96e66ab85b009335bc6580d9d5f7fcfaec0e23cb3d4917c250da07829bb81a",
+    "incorrect_informational_root": "/private/tmp/ops-generator-native-ghso17kv",
+    "actual_execution_root": "/private/tmp/cfb-stage-native-n5108sq3",
+    "basis": "Pinned state root, runner literal assertion, cwd and APP_BASE_PATH, test Reflection assertion, cleanup snapshot_root; maps verified relative to actual root. Wrong top-level informational field is not execution input. Original manifest preserved."
+  },
+  "source_preimages_verified": true,
+  "all_35_evidence_verified": true,
+  "limitations": "Only scoped receipt-generation fencing; no callback sideeffect rollback, inherited durability, separate-PDO concurrency, fleet/deadlock-free or fullcandidate certificate."
+}

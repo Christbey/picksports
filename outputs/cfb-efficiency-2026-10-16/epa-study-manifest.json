@@ -1,0 +1,2974 @@
+{
+  "schema": "cfb-scoring-v1",
+  "sha256": "5cddfdbfd86d06771756b8fba54aa9643613dcc2b39060dc08dd56347f1977f2",
+  "data_path": "/Users/bey/Herd/github/picksports/outputs/cfb-efficiency-2026-10-16/study-dataset-with-epa.jsonl",
+  "as_of": "2026-10-17T04:53:10.549169+00:00",
+  "from_season": 2025,
+  "to_season": 2026,
+  "scan": {
+    "after_game_id": 0,
+    "scanned_games": 150,
+    "last_game_id": 150,
+    "has_more": true
+  },
+  "test_season": null,
+  "test_from": "2026-10-05T00:00:00Z",
+  "test_until": "2026-10-12T00:00:00Z",
+  "coverage": {
+    "included_games": 1249,
+    "games_by_season": {
+      "2026": 711,
+      "2025": 538
+    },
+    "held_2026_game_ids": []
+  },
+  "signal_families": {
+    "scoring_pressure": "matchup",
+    "defensive_control": "matchup",
+    "margin_quality": "matchup",
+    "yards_mismatch": "matchup",
+    "efficiency_mismatch": "matchup",
+    "pass_attack": "matchup",
+    "rush_attack": "matchup",
+    "pass_efficiency": "matchup",
+    "rush_efficiency": "matchup",
+    "possession_security": "matchup",
+    "takeaway_pressure": "matchup",
+    "conversion_pressure": "matchup",
+    "red_zone_finish": "matchup",
+    "drive_volume": "matchup",
+    "clean_offense": "matchup",
+    "disrupted_offense": "matchup",
+    "empty_yards": "matchup",
+    "short_field_scoring": "matchup",
+    "balanced_attack": "matchup",
+    "one_dimensional_pass": "matchup",
+    "one_dimensional_rush": "matchup",
+    "accuracy_without_depth": "matchup",
+    "vertical_inaccuracy": "matchup",
+    "run_stop_test": "matchup",
+    "pass_stop_test": "matchup",
+    "low_efficiency_defense": "matchup",
+    "bend_no_break": "matchup",
+    "fourth_down_reliance": "matchup",
+    "red_zone_waste": "matchup",
+    "discipline_gap": "matchup",
+    "recent_points_per_game": "recent_form",
+    "recent_points_allowed_per_game": "recent_form",
+    "recent_margin_per_game": "recent_form",
+    "recent_total_yards_per_game": "recent_form",
+    "recent_yards_allowed_per_game": "recent_form",
+    "recent_passing_yards_per_game": "recent_form",
+    "recent_rushing_yards_per_game": "recent_form",
+    "recent_yards_per_play": "recent_form",
+    "recent_opponent_yards_per_play": "recent_form",
+    "recent_passing_yards_per_attempt": "recent_form",
+    "recent_rushing_yards_per_attempt": "recent_form",
+    "recent_completion_rate": "recent_form",
+    "recent_third_down_rate": "recent_form",
+    "recent_red_zone_score_rate": "recent_form",
+    "recent_turnovers_per_game": "recent_form",
+    "recent_takeaways_per_game": "recent_form",
+    "recent_sacks_allowed_per_game": "recent_form",
+    "recent_penalty_yards_per_game": "recent_form",
+    "recent_first_downs_per_game": "recent_form",
+    "recent_fourth_down_rate": "recent_form",
+    "venue_points_per_game": "venue",
+    "venue_points_allowed_per_game": "venue",
+    "venue_margin_per_game": "venue",
+    "venue_total_yards_per_game": "venue",
+    "venue_yards_allowed_per_game": "venue",
+    "venue_yards_per_play": "venue",
+    "venue_opponent_yards_per_play": "venue",
+    "venue_turnover_margin_per_game": "venue",
+    "venue_third_down_rate": "venue",
+    "venue_red_zone_score_rate": "venue",
+    "neutral_experience": "venue",
+    "conference_scoring": "venue",
+    "road_defense": "venue",
+    "home_offense": "venue",
+    "neutral_defense": "venue",
+    "conference_turnovers": "venue",
+    "short_rest_protection": "schedule",
+    "short_rest_rush": "schedule",
+    "short_rest_defense": "schedule",
+    "rest_advantage_accuracy": "schedule",
+    "rest_disadvantage_turnovers": "schedule",
+    "bye_new_passer": "schedule",
+    "bye_defense": "schedule",
+    "bye_coach_change": "schedule",
+    "wind_pass_volume": "weather",
+    "rain_ball_security": "weather",
+    "cold_accuracy": "weather",
+    "gusts_total": "weather",
+    "road_new_passer": "schedule",
+    "road_poor_accuracy": "schedule",
+    "road_clean_play": "schedule",
+    "early_returning": "schedule",
+    "late_low_depth_proxy": "schedule",
+    "opponent_bye": "schedule",
+    "neutral_new_coach": "schedule",
+    "season_opener_qb": "schedule",
+    "returning_passing": "personnel",
+    "returning_rushing": "personnel",
+    "returning_receiving": "personnel",
+    "low_returning_high_rating": "personnel",
+    "new_passer_strong_prior": "personnel",
+    "new_passer_sacks": "personnel",
+    "same_passer_accuracy": "personnel",
+    "same_passer_turnovers": "personnel",
+    "new_coach_low_returning": "personnel",
+    "new_coach_poor_prior": "personnel",
+    "coach_stability_low_penalties": "personnel",
+    "talent_scoring_gap": "personnel",
+    "talent_efficiency_gap": "personnel",
+    "recruiting_returning": "personnel",
+    "recruiting_coach_change": "personnel",
+    "talent_road": "personnel",
+    "returning_defense_test": "personnel",
+    "qb_changes_both": "personnel",
+    "coaches_changes_both": "personnel",
+    "unrated_transfers_qb": "personnel",
+    "both_fast_proxy": "total",
+    "both_low_volume": "total",
+    "two_pass_attacks": "total",
+    "two_run_attacks": "total",
+    "two_efficient_attacks": "total",
+    "two_efficient_defenses": "total",
+    "red_zone_both": "total",
+    "red_zone_stalls": "total",
+    "third_down_both": "total",
+    "turnovers_both": "total",
+    "clean_possessions": "total",
+    "sacks_both": "total",
+    "penalties_both": "total",
+    "short_rest_both": "total",
+    "fpi_elo_disagree": "rating_context",
+    "power_fpi_disagree": "rating_context",
+    "rating_margin_disagree": "rating_context",
+    "rating_efficiency_disagree": "rating_context",
+    "rating_defense_disagree": "rating_context",
+    "elite_fpi_new_qb": "rating_context",
+    "elite_fpi_new_coach": "rating_context",
+    "negative_fpi_wins": "rating_context",
+    "positive_fpi_losses": "rating_context",
+    "prior_strength_current_decline": "rating_context",
+    "prior_weak_current_growth": "rating_context",
+    "rating_growth_returning": "rating_context",
+    "rating_growth_turnovers": "rating_context",
+    "rating_decline_qb": "rating_context",
+    "form_rating_efficiency": "rating_context",
+    "form_rating_defense": "rating_context",
+    "injury_rating_pass": "rating_context",
+    "fatigue_rush_defense": "rating_context",
+    "rating_edge_low_talent": "rating_context",
+    "rating_edge_low_returning": "rating_context",
+    "lead_extension": "late_game",
+    "late_defense_low_volume": "late_game",
+    "late_defense_takeaways": "late_game",
+    "late_drop_high_margin": "late_game",
+    "late_strength_low_margin": "late_game",
+    "high_volume_sacks": "late_game",
+    "high_volume_turnovers": "late_game",
+    "low_volume_efficiency": "late_game",
+    "high_volume_low_efficiency": "late_game",
+    "late_both_allow": "late_game",
+    "late_protection": "late_game",
+    "late_discipline": "late_game",
+    "late_rushing": "late_game",
+    "late_new_passer": "late_game",
+    "late_short_rest": "late_game",
+    "rush_protection_escape": "interaction",
+    "pass_third_down_gap": "interaction",
+    "completion_red_zone_gap": "interaction",
+    "defense_turnover_dependency": "interaction",
+    "rush_defense_pass_exposure": "interaction",
+    "pass_defense_run_exposure": "interaction",
+    "drives_without_firstdowns": "interaction",
+    "turnover_reversal_risk": "interaction",
+    "schedule_defense_shift": "interaction",
+    "opponent_accuracy_pressure": "interaction"
+  },
+  "feature_policy": "cfb-efficiency-context-v2",
+  "availability_policy": "strict_recorded_time; retrospective replay must be labeled separately",
+  "source_exports": [
+    {
+      "command_id": "comm-a30019cf-d168-49b5-a68b-f5a493ad13a3",
+      "sha256": "79e400da87fd4140b4f7ac41c6f5f7a0b784f599620fa595903e89a980a7be7e",
+      "scan": {
+        "after_game_id": 0,
+        "scanned_games": 150,
+        "last_game_id": 150,
+        "has_more": true
+      },
+      "coverage": {
+        "included": 150,
+        "excluded": [],
+        "frozen_context": 125,
+        "retrospective_labels": 150
+      }
+    },
+    {
+      "command_id": "comm-a3001a4f-c5e7-4bc5-b3e0-42d6aef28fe1",
+      "sha256": "de557348362f52fe335c200f7f37ce99f5824b6647ffed54ccf8a07cb9a1c1a0",
+      "scan": {
+        "after_game_id": 150,
+        "scanned_games": 150,
+        "last_game_id": 300,
+        "has_more": true
+      },
+      "coverage": {
+        "included": 150,
+        "excluded": [],
+        "frozen_context": 150,
+        "retrospective_labels": 150
+      }
+    },
+    {
+      "command_id": "comm-a3001ad0-6eec-4489-8195-17e97cf5c02c",
+      "sha256": "3aad43747933fe69a944a59f1459425f2481250d63f84121578e82c8f015e8e5",
+      "scan": {
+        "after_game_id": 300,
+        "scanned_games": 150,
+        "last_game_id": 450,
+        "has_more": true
+      },
+      "coverage": {
+        "included": 148,
+        "excluded": {
+          "unverified_drives": 1,
+          "unverified_sources": 1
+        },
+        "frozen_context": 148,
+        "retrospective_labels": 148
+      }
+    },
+    {
+      "command_id": "comm-a3001b50-4a7e-4ea5-9ee4-1cecb706e87b",
+      "sha256": "27d931a897eab720c221d847177e74772355ea842563c3727dfe1520613854aa",
+      "scan": {
+        "after_game_id": 450,
+        "scanned_games": 150,
+        "last_game_id": 1030,
+        "has_more": true
+      },
+      "coverage": {
+        "included": 13,
+        "excluded": {
+          "unverified_drives": 1,
+          "missing_or_future_kickoff": 3,
+          "unverified_sources": 133
+        },
+        "frozen_context": 4,
+        "retrospective_labels": 13
+      }
+    },
+    {
+      "command_id": "comm-a3001b62-cb47-40fb-b1d6-04ddbae475b1",
+      "sha256": "5260edae6521dc0ea094c1fa9bcb93c7af62fc0a5fcc9902e3197af748d4fce6",
+      "scan": {
+        "after_game_id": 1030,
+        "scanned_games": 150,
+        "last_game_id": 1180,
+        "has_more": true
+      },
+      "coverage": {
+        "included": 7,
+        "excluded": {
+          "unverified_sources": 143
+        },
+        "frozen_context": 0,
+        "retrospective_labels": 7
+      }
+    },
+    {
+      "command_id": "comm-a3001b70-0e5b-4b8f-a0a7-5f1a19d4a8a3",
+      "sha256": "e8ce687901b9ce7cf1273cc9c49f8ae6ad17096958e8c633363d44053655ff9d",
+      "scan": {
+        "after_game_id": 1180,
+        "scanned_games": 150,
+        "last_game_id": 1330,
+        "has_more": true
+      },
+      "coverage": {
+        "included": 8,
+        "excluded": {
+          "unverified_sources": 142
+        },
+        "frozen_context": 0,
+        "retrospective_labels": 8
+      }
+    },
+    {
+      "command_id": "comm-a3001b82-7a3c-4d81-ba79-04be9c81887c",
+      "sha256": "b0713ea43a8c1a7d445eecc14968fafdc63636a192420f86fbb6dc976589efb4",
+      "scan": {
+        "after_game_id": 1330,
+        "scanned_games": 150,
+        "last_game_id": 1480,
+        "has_more": true
+      },
+      "coverage": {
+        "included": 14,
+        "excluded": {
+          "unverified_sources": 136
+        },
+        "frozen_context": 0,
+        "retrospective_labels": 14
+      }
+    },
+    {
+      "command_id": "comm-a3001b95-7fe1-4ef8-9abc-04c279322e44",
+      "sha256": "635b24aa0f6f58be7fccab6a8c7b06ac94a24b4ba7da1cd7e55755869d0e0214",
+      "scan": {
+        "after_game_id": 1480,
+        "scanned_games": 150,
+        "last_game_id": 1630,
+        "has_more": true
+      },
+      "coverage": {
+        "included": 11,
+        "excluded": {
+          "unverified_sources": 138,
+          "unverified_drives": 1
+        },
+        "frozen_context": 0,
+        "retrospective_labels": 11
+      }
+    },
+    {
+      "command_id": "comm-a3001ba9-0fba-4259-a592-26e8d32f7b17",
+      "sha256": "5be2844f1fdf30d13fe598ea7e730242792fa748cdb2d48ddc347fbab7301961",
+      "scan": {
+        "after_game_id": 1630,
+        "scanned_games": 150,
+        "last_game_id": 1780,
+        "has_more": true
+      },
+      "coverage": {
+        "included": 27,
+        "excluded": {
+          "unverified_sources": 122,
+          "unverified_drives": 1
+        },
+        "frozen_context": 0,
+        "retrospective_labels": 27
+      }
+    },
+    {
+      "command_id": "comm-a3001bc6-f2da-4c9c-b1a8-379641028cc9",
+      "sha256": "93604f10b47abb17e9786af6046bcf0a60e57d092605640d637170c2573417e0",
+      "scan": {
+        "after_game_id": 1780,
+        "scanned_games": 150,
+        "last_game_id": 5854,
+        "has_more": true
+      },
+      "coverage": {
+        "included": 120,
+        "excluded": {
+          "unverified_sources": 29,
+          "unverified_drives": 1
+        },
+        "frozen_context": 5,
+        "retrospective_labels": 120
+      }
+    },
+    {
+      "command_id": "comm-a3001c2c-70a8-4afd-b71f-7fd064eae8e5",
+      "sha256": "fe9ad8601888225681109e9bbfc5b7e7f186ddf5b1dd229114885033c73c3406",
+      "scan": {
+        "after_game_id": 5854,
+        "scanned_games": 150,
+        "last_game_id": 6071,
+        "has_more": true
+      },
+      "coverage": {
+        "included": 131,
+        "excluded": {
+          "unverified_sources": 14,
+          "unverified_drives": 5
+        },
+        "frozen_context": 4,
+        "retrospective_labels": 131
+      }
+    },
+    {
+      "command_id": "comm-a3001c9c-4ec6-4aae-bfba-7b332cdda4ae",
+      "sha256": "1d29623c07210bb37868468c80c8cfc28852782b247ad99a9a165da6ee25e503",
+      "scan": {
+        "after_game_id": 6071,
+        "scanned_games": 150,
+        "last_game_id": 6296,
+        "has_more": true
+      },
+      "coverage": {
+        "included": 141,
+        "excluded": {
+          "unverified_sources": 7,
+          "unverified_drives": 2
+        },
+        "frozen_context": 6,
+        "retrospective_labels": 141
+      }
+    },
+    {
+      "command_id": "comm-a3001d14-d6ef-40ba-b87c-120d9f8b34e3",
+      "sha256": "ecfc4e1fc2a52f6bf57dd63804030bfe5c473f7885843c0cdf3e82e861a85526",
+      "scan": {
+        "after_game_id": 6296,
+        "scanned_games": 150,
+        "last_game_id": 6544,
+        "has_more": true
+      },
+      "coverage": {
+        "included": 121,
+        "excluded": {
+          "unverified_sources": 27,
+          "unverified_drives": 2
+        },
+        "frozen_context": 9,
+        "retrospective_labels": 121
+      }
+    },
+    {
+      "command_id": "comm-a3001d7a-162d-417d-be39-901c0a5f840e",
+      "sha256": "b61e7989bda5dd5b7a7c553a39dfc4f65fc9d2ad4e2a657913c4e6cce5ba1658",
+      "scan": {
+        "after_game_id": 6544,
+        "scanned_games": 150,
+        "last_game_id": 6747,
+        "has_more": true
+      },
+      "coverage": {
+        "included": 139,
+        "excluded": {
+          "unverified_sources": 10,
+          "unverified_drives": 1
+        },
+        "frozen_context": 5,
+        "retrospective_labels": 139
+      }
+    },
+    {
+      "command_id": "comm-a3001dee-91bc-40cc-83b7-aa2fc44f44b4",
+      "sha256": "981451a249733f7a8ff2b581996788e37a7667d5bf4431801484b081db1831e0",
+      "scan": {
+        "after_game_id": 6747,
+        "scanned_games": 97,
+        "last_game_id": 6866,
+        "has_more": false
+      },
+      "coverage": {
+        "included": 69,
+        "excluded": {
+          "unverified_sources": 24,
+          "unverified_drives": 4
+        },
+        "frozen_context": 0,
+        "retrospective_labels": 69
+      }
+    }
+  ],
+  "merge_policy": "unchanged original rows; unique game IDs; fixed as_of and feature policy",
+  "parent_dataset_sha256": "0f8c11aa63c890c1c509e3e917cb0ce09cdc8ef139dfcad4e78781333fad1872",
+  "parent_coverage": {
+    "included": 1249,
+    "excluded": {
+      "unverified_drives": 19,
+      "unverified_sources": 926,
+      "missing_or_future_kickoff": 3
+    }
+  },
+  "epa_normalization_receipts": [
+    {
+      "key": "cfb/training/epa-normalization/223774f65600757bc9d151c9a8a8dddaa3fa454b70aafccfb951076aa34e465d.json",
+      "sha256": "223774f65600757bc9d151c9a8a8dddaa3fa454b70aafccfb951076aa34e465d",
+      "states": {
+        "1": {
+          "state": "complete"
+        },
+        "2": {
+          "state": "complete"
+        },
+        "3": {
+          "state": "complete"
+        },
+        "4": {
+          "state": "complete"
+        },
+        "5": {
+          "state": "complete"
+        },
+        "6": {
+          "state": "complete"
+        },
+        "7": {
+          "state": "complete"
+        },
+        "8": {
+          "state": "complete"
+        },
+        "9": {
+          "state": "complete"
+        },
+        "10": {
+          "state": "complete"
+        },
+        "11": {
+          "state": "complete"
+        },
+        "12": {
+          "state": "complete"
+        },
+        "13": {
+          "state": "complete"
+        },
+        "14": {
+          "state": "complete"
+        },
+        "15": {
+          "state": "complete"
+        },
+        "16": {
+          "state": "complete"
+        },
+        "17": {
+          "state": "complete"
+        },
+        "18": {
+          "state": "complete"
+        },
+        "19": {
+          "state": "complete"
+        },
+        "20": {
+          "state": "complete"
+        },
+        "21": {
+          "state": "complete"
+        },
+        "22": {
+          "state": "complete"
+        },
+        "23": {
+          "state": "complete"
+        },
+        "24": {
+          "state": "complete"
+        },
+        "25": {
+          "state": "complete"
+        },
+        "26": {
+          "state": "complete"
+        },
+        "27": {
+          "state": "complete"
+        },
+        "28": {
+          "state": "complete"
+        },
+        "29": {
+          "state": "complete"
+        },
+        "30": {
+          "state": "complete"
+        }
+      },
+      "rows": 30
+    },
+    {
+      "key": "cfb/training/epa-normalization/53a7a13759855b06e4c1807bd6f0388e44b757046bd17a074fd20251be0c89db.json",
+      "sha256": "53a7a13759855b06e4c1807bd6f0388e44b757046bd17a074fd20251be0c89db",
+      "states": {
+        "271": {
+          "state": "complete"
+        },
+        "272": {
+          "state": "complete"
+        },
+        "273": {
+          "state": "complete"
+        },
+        "274": {
+          "state": "complete"
+        },
+        "275": {
+          "state": "complete"
+        },
+        "276": {
+          "state": "complete"
+        },
+        "277": {
+          "state": "complete"
+        },
+        "278": {
+          "state": "complete"
+        },
+        "279": {
+          "state": "complete"
+        },
+        "280": {
+          "state": "complete"
+        },
+        "281": {
+          "state": "complete"
+        },
+        "282": {
+          "state": "complete"
+        },
+        "283": {
+          "state": "complete"
+        },
+        "284": {
+          "state": "complete"
+        },
+        "285": {
+          "state": "complete"
+        },
+        "286": {
+          "state": "complete"
+        },
+        "287": {
+          "state": "complete"
+        },
+        "288": {
+          "state": "complete"
+        },
+        "289": {
+          "state": "complete"
+        },
+        "290": {
+          "state": "complete"
+        },
+        "291": {
+          "state": "complete"
+        },
+        "292": {
+          "state": "complete"
+        },
+        "293": {
+          "state": "complete"
+        },
+        "294": {
+          "state": "complete"
+        },
+        "295": {
+          "state": "complete"
+        },
+        "296": {
+          "state": "complete"
+        },
+        "297": {
+          "state": "complete"
+        },
+        "298": {
+          "state": "complete"
+        },
+        "299": {
+          "state": "complete"
+        },
+        "300": {
+          "state": "complete"
+        }
+      },
+      "rows": 30
+    },
+    {
+      "key": "cfb/training/epa-normalization/0ab1f3138c33a4f338579c5eca809e5d39ee35ebea302f14931e10d2bc396bbb.json",
+      "sha256": "0ab1f3138c33a4f338579c5eca809e5d39ee35ebea302f14931e10d2bc396bbb",
+      "states": {
+        "301": {
+          "state": "complete"
+        },
+        "302": {
+          "state": "complete"
+        },
+        "303": {
+          "state": "complete"
+        },
+        "304": {
+          "state": "complete"
+        },
+        "305": {
+          "state": "complete"
+        },
+        "306": {
+          "state": "complete"
+        },
+        "307": {
+          "state": "complete"
+        },
+        "308": {
+          "state": "complete"
+        },
+        "309": {
+          "state": "complete"
+        },
+        "310": {
+          "state": "complete"
+        },
+        "311": {
+          "state": "complete"
+        },
+        "312": {
+          "state": "complete"
+        },
+        "313": {
+          "state": "complete"
+        },
+        "315": {
+          "state": "complete"
+        },
+        "316": {
+          "state": "complete"
+        },
+        "317": {
+          "state": "complete"
+        },
+        "318": {
+          "state": "complete"
+        },
+        "319": {
+          "state": "complete"
+        },
+        "320": {
+          "state": "complete"
+        },
+        "321": {
+          "state": "complete"
+        },
+        "322": {
+          "state": "complete"
+        },
+        "323": {
+          "state": "complete"
+        },
+        "324": {
+          "state": "complete"
+        },
+        "325": {
+          "state": "complete"
+        },
+        "326": {
+          "state": "complete"
+        },
+        "327": {
+          "state": "complete"
+        },
+        "328": {
+          "state": "complete"
+        },
+        "329": {
+          "state": "complete"
+        },
+        "330": {
+          "state": "complete"
+        },
+        "331": {
+          "state": "complete"
+        }
+      },
+      "rows": 30
+    },
+    {
+      "key": "cfb/training/epa-normalization/650760659ac87c60efa721162486f0d318d38916d53cc8d88d299866839b42d4.json",
+      "sha256": "650760659ac87c60efa721162486f0d318d38916d53cc8d88d299866839b42d4",
+      "states": {
+        "332": {
+          "state": "complete"
+        },
+        "333": {
+          "state": "complete"
+        },
+        "334": {
+          "state": "complete"
+        },
+        "335": {
+          "state": "complete"
+        },
+        "336": {
+          "state": "complete"
+        },
+        "337": {
+          "state": "complete"
+        },
+        "338": {
+          "state": "complete"
+        },
+        "339": {
+          "state": "complete"
+        },
+        "340": {
+          "state": "complete"
+        },
+        "341": {
+          "state": "complete"
+        },
+        "342": {
+          "state": "complete"
+        },
+        "343": {
+          "state": "complete"
+        },
+        "344": {
+          "state": "complete"
+        },
+        "345": {
+          "state": "complete"
+        },
+        "346": {
+          "state": "complete"
+        },
+        "347": {
+          "state": "complete"
+        },
+        "348": {
+          "state": "complete"
+        },
+        "349": {
+          "state": "complete"
+        },
+        "350": {
+          "state": "complete"
+        },
+        "351": {
+          "state": "complete"
+        },
+        "352": {
+          "state": "complete"
+        },
+        "353": {
+          "state": "complete"
+        },
+        "354": {
+          "state": "complete"
+        },
+        "355": {
+          "state": "complete"
+        },
+        "356": {
+          "state": "complete"
+        },
+        "357": {
+          "state": "complete"
+        },
+        "358": {
+          "state": "complete"
+        },
+        "359": {
+          "state": "complete"
+        },
+        "360": {
+          "state": "complete"
+        },
+        "361": {
+          "state": "complete"
+        }
+      },
+      "rows": 30
+    },
+    {
+      "key": "cfb/training/epa-normalization/b1295640b6fd1e1cf271b696c0ba27f856348fd4d193f52e8ffcf1fdb6fa8223.json",
+      "sha256": "b1295640b6fd1e1cf271b696c0ba27f856348fd4d193f52e8ffcf1fdb6fa8223",
+      "states": {
+        "362": {
+          "state": "complete"
+        },
+        "363": {
+          "state": "complete"
+        },
+        "364": {
+          "state": "complete"
+        },
+        "365": {
+          "state": "complete"
+        },
+        "366": {
+          "state": "complete"
+        },
+        "367": {
+          "state": "complete"
+        },
+        "368": {
+          "state": "complete"
+        },
+        "369": {
+          "state": "complete"
+        },
+        "370": {
+          "state": "complete"
+        },
+        "371": {
+          "state": "complete"
+        },
+        "372": {
+          "state": "complete"
+        },
+        "373": {
+          "state": "complete"
+        },
+        "374": {
+          "state": "complete"
+        },
+        "375": {
+          "state": "complete"
+        },
+        "376": {
+          "state": "complete"
+        },
+        "377": {
+          "state": "complete"
+        },
+        "378": {
+          "state": "complete"
+        },
+        "379": {
+          "state": "complete"
+        },
+        "380": {
+          "state": "complete"
+        },
+        "381": {
+          "state": "complete"
+        },
+        "382": {
+          "state": "complete"
+        },
+        "383": {
+          "state": "complete"
+        },
+        "384": {
+          "state": "complete"
+        },
+        "385": {
+          "state": "complete"
+        },
+        "386": {
+          "state": "complete"
+        },
+        "387": {
+          "state": "complete"
+        },
+        "388": {
+          "state": "complete"
+        },
+        "389": {
+          "state": "complete"
+        },
+        "390": {
+          "state": "complete"
+        },
+        "391": {
+          "state": "complete"
+        }
+      },
+      "rows": 30
+    },
+    {
+      "key": "cfb/training/epa-normalization/e875485143e502caf5858ce67d3dd685f8afb46abf3522f25e6a8ec1d830691e.json",
+      "sha256": "e875485143e502caf5858ce67d3dd685f8afb46abf3522f25e6a8ec1d830691e",
+      "states": {
+        "31": {
+          "state": "complete"
+        },
+        "32": {
+          "state": "complete"
+        },
+        "33": {
+          "state": "complete"
+        },
+        "34": {
+          "state": "complete"
+        },
+        "35": {
+          "state": "complete"
+        },
+        "36": {
+          "state": "complete"
+        },
+        "37": {
+          "state": "complete"
+        },
+        "38": {
+          "state": "complete"
+        },
+        "39": {
+          "state": "complete"
+        },
+        "40": {
+          "state": "complete"
+        },
+        "41": {
+          "state": "complete"
+        },
+        "42": {
+          "state": "complete"
+        },
+        "43": {
+          "state": "complete"
+        },
+        "44": {
+          "state": "complete"
+        },
+        "45": {
+          "state": "complete"
+        },
+        "46": {
+          "state": "complete"
+        },
+        "47": {
+          "state": "complete"
+        },
+        "48": {
+          "state": "complete"
+        },
+        "49": {
+          "state": "complete"
+        },
+        "50": {
+          "state": "complete"
+        },
+        "51": {
+          "state": "complete"
+        },
+        "52": {
+          "state": "complete"
+        },
+        "53": {
+          "state": "complete"
+        },
+        "54": {
+          "state": "complete"
+        },
+        "55": {
+          "state": "complete"
+        },
+        "56": {
+          "state": "complete"
+        },
+        "57": {
+          "state": "complete"
+        },
+        "58": {
+          "state": "complete"
+        },
+        "59": {
+          "state": "complete"
+        },
+        "60": {
+          "state": "complete"
+        }
+      },
+      "rows": 30
+    },
+    {
+      "key": "cfb/training/epa-normalization/1b11b69de9d20894f07f8a584577437161669793e8b59fa81cb52540b043b17b.json",
+      "sha256": "1b11b69de9d20894f07f8a584577437161669793e8b59fa81cb52540b043b17b",
+      "states": {
+        "61": {
+          "state": "complete"
+        },
+        "62": {
+          "state": "complete"
+        },
+        "63": {
+          "state": "complete"
+        },
+        "64": {
+          "state": "complete"
+        },
+        "65": {
+          "state": "complete"
+        },
+        "66": {
+          "state": "complete"
+        },
+        "67": {
+          "state": "complete"
+        },
+        "68": {
+          "state": "complete"
+        },
+        "69": {
+          "state": "complete"
+        },
+        "70": {
+          "state": "complete"
+        },
+        "71": {
+          "state": "complete"
+        },
+        "72": {
+          "state": "complete"
+        },
+        "73": {
+          "state": "complete"
+        },
+        "74": {
+          "state": "complete"
+        },
+        "75": {
+          "state": "complete"
+        },
+        "76": {
+          "state": "complete"
+        },
+        "77": {
+          "state": "complete"
+        },
+        "78": {
+          "state": "complete"
+        },
+        "79": {
+          "state": "complete"
+        },
+        "80": {
+          "state": "complete"
+        },
+        "81": {
+          "state": "complete"
+        },
+        "82": {
+          "state": "complete"
+        },
+        "83": {
+          "state": "complete"
+        },
+        "84": {
+          "state": "complete"
+        },
+        "85": {
+          "state": "complete"
+        },
+        "86": {
+          "state": "complete"
+        },
+        "87": {
+          "state": "complete"
+        },
+        "88": {
+          "state": "complete"
+        },
+        "89": {
+          "state": "complete"
+        },
+        "90": {
+          "state": "complete"
+        }
+      },
+      "rows": 30
+    },
+    {
+      "key": "cfb/training/epa-normalization/98c4e7cdd112e11c346be7a37ad63947fe04a1740e2ab741689e8e6645715229.json",
+      "sha256": "98c4e7cdd112e11c346be7a37ad63947fe04a1740e2ab741689e8e6645715229",
+      "states": {
+        "91": {
+          "state": "complete"
+        },
+        "92": {
+          "state": "complete"
+        },
+        "93": {
+          "state": "complete"
+        },
+        "94": {
+          "state": "complete"
+        },
+        "95": {
+          "state": "complete"
+        },
+        "96": {
+          "state": "complete"
+        },
+        "97": {
+          "state": "complete"
+        },
+        "98": {
+          "state": "complete"
+        },
+        "99": {
+          "state": "complete"
+        },
+        "100": {
+          "state": "complete"
+        },
+        "101": {
+          "state": "complete"
+        },
+        "102": {
+          "state": "complete"
+        },
+        "103": {
+          "state": "complete"
+        },
+        "104": {
+          "state": "complete"
+        },
+        "105": {
+          "state": "complete"
+        },
+        "106": {
+          "state": "complete"
+        },
+        "107": {
+          "state": "complete"
+        },
+        "108": {
+          "state": "complete"
+        },
+        "109": {
+          "state": "complete"
+        },
+        "110": {
+          "state": "complete"
+        },
+        "111": {
+          "state": "complete"
+        },
+        "112": {
+          "state": "complete"
+        },
+        "113": {
+          "state": "complete"
+        },
+        "114": {
+          "state": "complete"
+        },
+        "115": {
+          "state": "complete"
+        },
+        "116": {
+          "state": "complete"
+        },
+        "117": {
+          "state": "complete"
+        },
+        "118": {
+          "state": "complete"
+        },
+        "119": {
+          "state": "complete"
+        },
+        "120": {
+          "state": "complete"
+        }
+      },
+      "rows": 30
+    },
+    {
+      "key": "cfb/training/epa-normalization/39ba1b65642ff31a7270bcddfc23c510de1210ddf8c1238f03ae99da186f3db8.json",
+      "sha256": "39ba1b65642ff31a7270bcddfc23c510de1210ddf8c1238f03ae99da186f3db8",
+      "states": {
+        "121": {
+          "state": "complete"
+        },
+        "122": {
+          "state": "complete"
+        },
+        "123": {
+          "state": "complete"
+        },
+        "124": {
+          "state": "complete"
+        },
+        "125": {
+          "state": "complete"
+        },
+        "126": {
+          "state": "complete"
+        },
+        "127": {
+          "state": "complete"
+        },
+        "128": {
+          "state": "complete"
+        },
+        "129": {
+          "state": "complete"
+        },
+        "130": {
+          "state": "complete"
+        },
+        "131": {
+          "state": "complete"
+        },
+        "132": {
+          "state": "complete"
+        },
+        "133": {
+          "state": "complete"
+        },
+        "134": {
+          "state": "complete"
+        },
+        "135": {
+          "state": "complete"
+        },
+        "136": {
+          "state": "complete"
+        },
+        "137": {
+          "state": "complete"
+        },
+        "138": {
+          "state": "complete"
+        },
+        "139": {
+          "state": "complete"
+        },
+        "140": {
+          "state": "complete"
+        },
+        "141": {
+          "state": "complete"
+        },
+        "142": {
+          "state": "complete"
+        },
+        "143": {
+          "state": "complete"
+        },
+        "144": {
+          "state": "complete"
+        },
+        "145": {
+          "state": "complete"
+        },
+        "146": {
+          "state": "complete"
+        },
+        "147": {
+          "state": "complete"
+        },
+        "148": {
+          "state": "complete"
+        },
+        "149": {
+          "state": "complete"
+        },
+        "150": {
+          "state": "complete"
+        }
+      },
+      "rows": 30
+    },
+    {
+      "key": "cfb/training/epa-normalization/077cd4ae9c11da64642e2f5e4d7e6f64c2255397e872f28eb668252a15ef233f.json",
+      "sha256": "077cd4ae9c11da64642e2f5e4d7e6f64c2255397e872f28eb668252a15ef233f",
+      "states": {
+        "151": {
+          "state": "complete"
+        },
+        "152": {
+          "state": "complete"
+        },
+        "153": {
+          "state": "complete"
+        },
+        "154": {
+          "state": "complete"
+        },
+        "155": {
+          "state": "complete"
+        },
+        "156": {
+          "state": "complete"
+        },
+        "157": {
+          "state": "complete"
+        },
+        "158": {
+          "state": "complete"
+        },
+        "159": {
+          "state": "complete"
+        },
+        "160": {
+          "state": "complete"
+        },
+        "161": {
+          "state": "complete"
+        },
+        "162": {
+          "state": "complete"
+        },
+        "163": {
+          "state": "complete"
+        },
+        "164": {
+          "state": "complete"
+        },
+        "165": {
+          "state": "complete"
+        },
+        "166": {
+          "state": "complete"
+        },
+        "167": {
+          "state": "complete"
+        },
+        "168": {
+          "state": "complete"
+        },
+        "169": {
+          "state": "complete"
+        },
+        "170": {
+          "state": "complete"
+        },
+        "171": {
+          "state": "complete"
+        },
+        "172": {
+          "state": "complete"
+        },
+        "173": {
+          "state": "complete"
+        },
+        "174": {
+          "state": "complete"
+        },
+        "175": {
+          "state": "complete"
+        },
+        "176": {
+          "state": "complete"
+        },
+        "177": {
+          "state": "complete"
+        },
+        "178": {
+          "state": "complete"
+        },
+        "179": {
+          "state": "complete"
+        },
+        "180": {
+          "state": "complete"
+        }
+      },
+      "rows": 30
+    },
+    {
+      "key": "cfb/training/epa-normalization/1c6c7dd5412fef790de73ebadd134072054ddcb7043f8b7af197adcd7f59fb95.json",
+      "sha256": "1c6c7dd5412fef790de73ebadd134072054ddcb7043f8b7af197adcd7f59fb95",
+      "states": {
+        "181": {
+          "state": "complete"
+        },
+        "182": {
+          "state": "complete"
+        },
+        "183": {
+          "state": "complete"
+        },
+        "184": {
+          "state": "complete"
+        },
+        "185": {
+          "state": "complete"
+        },
+        "186": {
+          "state": "complete"
+        },
+        "187": {
+          "state": "complete"
+        },
+        "188": {
+          "state": "complete"
+        },
+        "189": {
+          "state": "complete"
+        },
+        "190": {
+          "state": "complete"
+        },
+        "191": {
+          "state": "complete"
+        },
+        "192": {
+          "state": "complete"
+        },
+        "193": {
+          "state": "complete"
+        },
+        "194": {
+          "state": "complete"
+        },
+        "195": {
+          "state": "complete"
+        },
+        "196": {
+          "state": "complete"
+        },
+        "197": {
+          "state": "complete"
+        },
+        "198": {
+          "state": "complete"
+        },
+        "199": {
+          "state": "complete"
+        },
+        "200": {
+          "state": "complete"
+        },
+        "201": {
+          "state": "complete"
+        },
+        "202": {
+          "state": "complete"
+        },
+        "203": {
+          "state": "complete"
+        },
+        "204": {
+          "state": "complete"
+        },
+        "205": {
+          "state": "complete"
+        },
+        "206": {
+          "state": "complete"
+        },
+        "207": {
+          "state": "complete"
+        },
+        "208": {
+          "state": "complete"
+        },
+        "209": {
+          "state": "complete"
+        },
+        "210": {
+          "state": "complete"
+        }
+      },
+      "rows": 30
+    },
+    {
+      "key": "cfb/training/epa-normalization/411e849a5089d31c0700d9bfef295eb9a7dd90fc75e5bb59209f20ce70f927b7.json",
+      "sha256": "411e849a5089d31c0700d9bfef295eb9a7dd90fc75e5bb59209f20ce70f927b7",
+      "states": {
+        "211": {
+          "state": "complete"
+        },
+        "212": {
+          "state": "complete"
+        },
+        "213": {
+          "state": "complete"
+        },
+        "214": {
+          "state": "complete"
+        },
+        "215": {
+          "state": "complete"
+        },
+        "216": {
+          "state": "complete"
+        },
+        "217": {
+          "state": "complete"
+        },
+        "218": {
+          "state": "complete"
+        },
+        "219": {
+          "state": "complete"
+        },
+        "220": {
+          "state": "complete"
+        },
+        "221": {
+          "state": "complete"
+        },
+        "222": {
+          "state": "complete"
+        },
+        "223": {
+          "state": "complete"
+        },
+        "224": {
+          "state": "complete"
+        },
+        "225": {
+          "state": "complete"
+        },
+        "226": {
+          "state": "complete"
+        },
+        "227": {
+          "state": "complete"
+        },
+        "228": {
+          "state": "complete"
+        },
+        "229": {
+          "state": "complete"
+        },
+        "230": {
+          "state": "complete"
+        },
+        "231": {
+          "state": "complete"
+        },
+        "232": {
+          "state": "complete"
+        },
+        "233": {
+          "state": "complete"
+        },
+        "234": {
+          "state": "complete"
+        },
+        "235": {
+          "state": "complete"
+        },
+        "236": {
+          "state": "complete"
+        },
+        "237": {
+          "state": "complete"
+        },
+        "238": {
+          "state": "complete"
+        },
+        "239": {
+          "state": "complete"
+        },
+        "240": {
+          "state": "complete"
+        }
+      },
+      "rows": 30
+    },
+    {
+      "key": "cfb/training/epa-normalization/4c6e9cb4ac366e7a3b2a4dffb85be07dca26a11d2c0629c0188621cc7845bc3d.json",
+      "sha256": "4c6e9cb4ac366e7a3b2a4dffb85be07dca26a11d2c0629c0188621cc7845bc3d",
+      "states": {
+        "241": {
+          "state": "complete"
+        },
+        "242": {
+          "state": "complete"
+        },
+        "243": {
+          "state": "complete"
+        },
+        "244": {
+          "state": "complete"
+        },
+        "245": {
+          "state": "complete"
+        },
+        "246": {
+          "state": "complete"
+        },
+        "247": {
+          "state": "complete"
+        },
+        "248": {
+          "state": "complete"
+        },
+        "249": {
+          "state": "complete"
+        },
+        "250": {
+          "state": "complete"
+        },
+        "251": {
+          "state": "complete"
+        },
+        "252": {
+          "state": "complete"
+        },
+        "253": {
+          "state": "complete"
+        },
+        "254": {
+          "state": "complete"
+        },
+        "255": {
+          "state": "complete"
+        },
+        "256": {
+          "state": "complete"
+        },
+        "257": {
+          "state": "busy"
+        },
+        "258": {
+          "state": "complete"
+        },
+        "259": {
+          "state": "complete"
+        },
+        "260": {
+          "state": "complete"
+        },
+        "261": {
+          "state": "complete"
+        },
+        "262": {
+          "state": "complete"
+        },
+        "263": {
+          "state": "complete"
+        },
+        "264": {
+          "state": "complete"
+        },
+        "265": {
+          "state": "complete"
+        },
+        "266": {
+          "state": "complete"
+        },
+        "267": {
+          "state": "complete"
+        },
+        "268": {
+          "state": "complete"
+        },
+        "269": {
+          "state": "complete"
+        },
+        "270": {
+          "state": "complete"
+        }
+      },
+      "rows": 29
+    },
+    {
+      "key": "cfb/training/epa-normalization/b21c4067f59914992e9aeb47f74383114c41c71ffe700686130e234c91c4c659.json",
+      "sha256": "b21c4067f59914992e9aeb47f74383114c41c71ffe700686130e234c91c4c659",
+      "states": {
+        "257": {
+          "state": "busy"
+        },
+        "392": {
+          "state": "complete"
+        },
+        "393": {
+          "state": "complete"
+        },
+        "394": {
+          "state": "complete"
+        },
+        "395": {
+          "state": "complete"
+        },
+        "396": {
+          "state": "complete"
+        },
+        "397": {
+          "state": "complete"
+        },
+        "398": {
+          "state": "complete"
+        },
+        "399": {
+          "state": "complete"
+        },
+        "400": {
+          "state": "complete"
+        }
+      },
+      "rows": 9
+    },
+    {
+      "key": "cfb/training/epa-normalization/68aa4486efff9ace7aeb672a9ec422ee0d1da146c6e30026fb6eab85ff2b5f92.json",
+      "sha256": "68aa4486efff9ace7aeb672a9ec422ee0d1da146c6e30026fb6eab85ff2b5f92",
+      "states": {
+        "5800": {
+          "state": "complete"
+        },
+        "5816": {
+          "state": "complete"
+        },
+        "5817": {
+          "state": "complete"
+        },
+        "5818": {
+          "state": "complete"
+        },
+        "5819": {
+          "state": "complete"
+        },
+        "5835": {
+          "state": "complete"
+        },
+        "5836": {
+          "state": "complete"
+        },
+        "5837": {
+          "state": "complete"
+        },
+        "5838": {
+          "state": "complete"
+        },
+        "5853": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/082e085653ddef22415608a3c5a9fd37601df54bfd8a075ef5c9a4f2e39d85a7.json",
+      "sha256": "082e085653ddef22415608a3c5a9fd37601df54bfd8a075ef5c9a4f2e39d85a7",
+      "states": {
+        "5854": {
+          "state": "complete"
+        },
+        "5855": {
+          "state": "complete"
+        },
+        "5856": {
+          "state": "complete"
+        },
+        "5857": {
+          "state": "complete"
+        },
+        "5873": {
+          "state": "complete"
+        },
+        "5874": {
+          "state": "complete"
+        },
+        "5875": {
+          "state": "complete"
+        },
+        "5876": {
+          "state": "complete"
+        },
+        "5877": {
+          "state": "complete"
+        },
+        "5894": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/3344f971100d9baba8e27ff519db0e907bdad53a9b17d161942b276fe541275a.json",
+      "sha256": "3344f971100d9baba8e27ff519db0e907bdad53a9b17d161942b276fe541275a",
+      "states": {
+        "5895": {
+          "state": "complete"
+        },
+        "5896": {
+          "state": "complete"
+        },
+        "5897": {
+          "state": "complete"
+        },
+        "5898": {
+          "state": "complete"
+        },
+        "5915": {
+          "state": "complete"
+        },
+        "5916": {
+          "state": "complete"
+        },
+        "5917": {
+          "state": "complete"
+        },
+        "5918": {
+          "state": "complete"
+        },
+        "5919": {
+          "state": "complete"
+        },
+        "5920": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/6354c16d471f2eeac2e453b5d184ad9d111bc4136c877d64ef97b370ee749a61.json",
+      "sha256": "6354c16d471f2eeac2e453b5d184ad9d111bc4136c877d64ef97b370ee749a61",
+      "states": {
+        "5934": {
+          "state": "complete"
+        },
+        "5935": {
+          "state": "complete"
+        },
+        "5951": {
+          "state": "complete"
+        },
+        "5952": {
+          "state": "complete"
+        },
+        "5953": {
+          "state": "complete"
+        },
+        "5954": {
+          "state": "complete"
+        },
+        "5955": {
+          "state": "complete"
+        },
+        "5972": {
+          "state": "complete"
+        },
+        "5973": {
+          "state": "complete"
+        },
+        "5975": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/ede195366abecc25da4e8ecca3b5b788dd4dc2dd073bffc2dbd79de73525a4be.json",
+      "sha256": "ede195366abecc25da4e8ecca3b5b788dd4dc2dd073bffc2dbd79de73525a4be",
+      "states": {
+        "5990": {
+          "state": "complete"
+        },
+        "5991": {
+          "state": "complete"
+        },
+        "5992": {
+          "state": "complete"
+        },
+        "6009": {
+          "state": "complete"
+        },
+        "6010": {
+          "state": "complete"
+        },
+        "6011": {
+          "state": "complete"
+        },
+        "6013": {
+          "state": "complete"
+        },
+        "6027": {
+          "state": "complete"
+        },
+        "6028": {
+          "state": "complete"
+        },
+        "6042": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/1b8cfef7bacb0d3c568391dcfb6f250a064a34b3aa5af3173f4e656bcc925ebc.json",
+      "sha256": "1b8cfef7bacb0d3c568391dcfb6f250a064a34b3aa5af3173f4e656bcc925ebc",
+      "states": {
+        "6043": {
+          "state": "complete"
+        },
+        "6044": {
+          "state": "complete"
+        },
+        "6045": {
+          "state": "complete"
+        },
+        "6046": {
+          "state": "complete"
+        },
+        "6059": {
+          "state": "complete"
+        },
+        "6060": {
+          "state": "complete"
+        },
+        "6061": {
+          "state": "complete"
+        },
+        "6073": {
+          "state": "complete"
+        },
+        "6074": {
+          "state": "complete"
+        },
+        "6085": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/a915a6138bf94ab3668056181bf956f52a173d766cc157b9c47135bc928f8932.json",
+      "sha256": "a915a6138bf94ab3668056181bf956f52a173d766cc157b9c47135bc928f8932",
+      "states": {
+        "6086": {
+          "state": "complete"
+        },
+        "6098": {
+          "state": "complete"
+        },
+        "6099": {
+          "state": "complete"
+        },
+        "6100": {
+          "state": "complete"
+        },
+        "6101": {
+          "state": "complete"
+        },
+        "6112": {
+          "state": "complete"
+        },
+        "6113": {
+          "state": "complete"
+        },
+        "6114": {
+          "state": "complete"
+        },
+        "6127": {
+          "state": "complete"
+        },
+        "6128": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/3e8649b5c654670ef9b6bcbe47bda13d0defa70638f6a65b520f55ecf6595626.json",
+      "sha256": "3e8649b5c654670ef9b6bcbe47bda13d0defa70638f6a65b520f55ecf6595626",
+      "states": {
+        "6129": {
+          "state": "complete"
+        },
+        "6142": {
+          "state": "complete"
+        },
+        "6143": {
+          "state": "complete"
+        },
+        "6144": {
+          "state": "complete"
+        },
+        "6145": {
+          "state": "complete"
+        },
+        "6146": {
+          "state": "complete"
+        },
+        "6163": {
+          "state": "complete"
+        },
+        "6164": {
+          "state": "complete"
+        },
+        "6165": {
+          "state": "complete"
+        },
+        "6176": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/1b340182062cac715a4b1c4e76f04ab3f805c2774cef6bed14b415a20e690d1e.json",
+      "sha256": "1b340182062cac715a4b1c4e76f04ab3f805c2774cef6bed14b415a20e690d1e",
+      "states": {
+        "6177": {
+          "state": "complete"
+        },
+        "6178": {
+          "state": "complete"
+        },
+        "6179": {
+          "state": "complete"
+        },
+        "6192": {
+          "state": "complete"
+        },
+        "6208": {
+          "state": "complete"
+        },
+        "6209": {
+          "state": "complete"
+        },
+        "6226": {
+          "state": "complete"
+        },
+        "6227": {
+          "state": "complete"
+        },
+        "6228": {
+          "state": "complete"
+        },
+        "6229": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/d55eb1bbd10a6896693d9a3019608a5992cdd7cc15b9f282d118acf1d6127192.json",
+      "sha256": "d55eb1bbd10a6896693d9a3019608a5992cdd7cc15b9f282d118acf1d6127192",
+      "states": {
+        "6243": {
+          "state": "complete"
+        },
+        "6244": {
+          "state": "complete"
+        },
+        "6245": {
+          "state": "complete"
+        },
+        "6246": {
+          "state": "complete"
+        },
+        "6259": {
+          "state": "complete"
+        },
+        "6261": {
+          "state": "complete"
+        },
+        "6262": {
+          "state": "complete"
+        },
+        "6263": {
+          "state": "complete"
+        },
+        "6275": {
+          "state": "complete"
+        },
+        "6276": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/352d29d9f3940cce5d1ad2faa863f869641edf5cb699b1e37f40356a0088ca6e.json",
+      "sha256": "352d29d9f3940cce5d1ad2faa863f869641edf5cb699b1e37f40356a0088ca6e",
+      "states": {
+        "401": {
+          "state": "complete"
+        },
+        "402": {
+          "state": "complete"
+        },
+        "403": {
+          "state": "complete"
+        },
+        "404": {
+          "state": "busy"
+        },
+        "405": {
+          "state": "complete"
+        },
+        "406": {
+          "state": "complete"
+        },
+        "407": {
+          "state": "complete"
+        },
+        "408": {
+          "state": "complete"
+        },
+        "409": {
+          "state": "complete"
+        },
+        "410": {
+          "state": "complete"
+        }
+      },
+      "rows": 9
+    },
+    {
+      "key": "cfb/training/epa-normalization/2b1adabd7b37adc0b6afbd986b88b449b7e09b90540061ac886a38fb84682db1.json",
+      "sha256": "2b1adabd7b37adc0b6afbd986b88b449b7e09b90540061ac886a38fb84682db1",
+      "states": {
+        "6277": {
+          "state": "complete"
+        },
+        "6278": {
+          "state": "complete"
+        },
+        "6291": {
+          "state": "complete"
+        },
+        "6292": {
+          "state": "complete"
+        },
+        "6293": {
+          "state": "complete"
+        },
+        "6294": {
+          "state": "complete"
+        },
+        "6295": {
+          "state": "complete"
+        },
+        "6296": {
+          "state": "complete"
+        },
+        "6308": {
+          "state": "complete"
+        },
+        "6309": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/990e7d865b71df315b4d26a3c0c30f27ce19c8422b41ee37702a06b65ea3e3df.json",
+      "sha256": "990e7d865b71df315b4d26a3c0c30f27ce19c8422b41ee37702a06b65ea3e3df",
+      "states": {
+        "6320": {
+          "state": "complete"
+        },
+        "6321": {
+          "state": "complete"
+        },
+        "6322": {
+          "state": "complete"
+        },
+        "6331": {
+          "state": "complete"
+        },
+        "6332": {
+          "state": "complete"
+        },
+        "6333": {
+          "state": "complete"
+        },
+        "6344": {
+          "state": "complete"
+        },
+        "6345": {
+          "state": "complete"
+        },
+        "6346": {
+          "state": "complete"
+        },
+        "6347": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/c696fd897a5bc226e977bd4fcd3ee7c61e296b7062934ad5573f3f9d785bc89e.json",
+      "sha256": "c696fd897a5bc226e977bd4fcd3ee7c61e296b7062934ad5573f3f9d785bc89e",
+      "states": {
+        "6348": {
+          "state": "complete"
+        },
+        "6358": {
+          "state": "complete"
+        },
+        "6359": {
+          "state": "complete"
+        },
+        "6368": {
+          "state": "complete"
+        },
+        "6369": {
+          "state": "complete"
+        },
+        "6380": {
+          "state": "complete"
+        },
+        "6391": {
+          "state": "complete"
+        },
+        "6403": {
+          "state": "complete"
+        },
+        "6404": {
+          "state": "complete"
+        },
+        "6418": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/6a9939622cf62a07e0fb61700d03f016d17fee7ad6284c51be418e44964f1f69.json",
+      "sha256": "6a9939622cf62a07e0fb61700d03f016d17fee7ad6284c51be418e44964f1f69",
+      "states": {
+        "6419": {
+          "state": "complete"
+        },
+        "6420": {
+          "state": "complete"
+        },
+        "6427": {
+          "state": "complete"
+        },
+        "6428": {
+          "state": "complete"
+        },
+        "6429": {
+          "state": "complete"
+        },
+        "6430": {
+          "state": "complete"
+        },
+        "6443": {
+          "state": "complete"
+        },
+        "6452": {
+          "state": "complete"
+        },
+        "6454": {
+          "state": "complete"
+        },
+        "6455": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/73e203749c46c5daacc8cd59ac629c395d65a3e27613f03a2422e187d3f2770f.json",
+      "sha256": "73e203749c46c5daacc8cd59ac629c395d65a3e27613f03a2422e187d3f2770f",
+      "states": {
+        "6466": {
+          "state": "complete"
+        },
+        "6467": {
+          "state": "complete"
+        },
+        "6468": {
+          "state": "complete"
+        },
+        "6482": {
+          "state": "complete"
+        },
+        "6483": {
+          "state": "complete"
+        },
+        "6484": {
+          "state": "complete"
+        },
+        "6501": {
+          "state": "complete"
+        },
+        "6502": {
+          "state": "complete"
+        },
+        "6503": {
+          "state": "complete"
+        },
+        "6515": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/4f5e6570c52f5f3944d0b9169b62a5e7bfc089515eabb9a6b4dc3665722ea92b.json",
+      "sha256": "4f5e6570c52f5f3944d0b9169b62a5e7bfc089515eabb9a6b4dc3665722ea92b",
+      "states": {
+        "6524": {
+          "state": "complete"
+        },
+        "6525": {
+          "state": "complete"
+        },
+        "6526": {
+          "state": "complete"
+        },
+        "6536": {
+          "state": "complete"
+        },
+        "6537": {
+          "state": "complete"
+        },
+        "6538": {
+          "state": "complete"
+        },
+        "6548": {
+          "state": "complete"
+        },
+        "6549": {
+          "state": "complete"
+        },
+        "6559": {
+          "state": "complete"
+        },
+        "6560": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/7fc6eb3b0861518dee3e44454029fa6088db980b7d1cd12c31bc60cdd44c91a8.json",
+      "sha256": "7fc6eb3b0861518dee3e44454029fa6088db980b7d1cd12c31bc60cdd44c91a8",
+      "states": {
+        "6561": {
+          "state": "complete"
+        },
+        "6562": {
+          "state": "complete"
+        },
+        "6575": {
+          "state": "complete"
+        },
+        "6576": {
+          "state": "complete"
+        },
+        "6577": {
+          "state": "complete"
+        },
+        "6578": {
+          "state": "complete"
+        },
+        "6596": {
+          "state": "complete"
+        },
+        "6598": {
+          "state": "complete"
+        },
+        "6599": {
+          "state": "complete"
+        },
+        "6610": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/3bd3f3ce49f4a81896ec8140aa720a7eabc44cdaa70ad2976b12bd4f913c5cc2.json",
+      "sha256": "3bd3f3ce49f4a81896ec8140aa720a7eabc44cdaa70ad2976b12bd4f913c5cc2",
+      "states": {
+        "6611": {
+          "state": "complete"
+        },
+        "6619": {
+          "state": "complete"
+        },
+        "6620": {
+          "state": "complete"
+        },
+        "6631": {
+          "state": "complete"
+        },
+        "6632": {
+          "state": "complete"
+        },
+        "6633": {
+          "state": "complete"
+        },
+        "6634": {
+          "state": "complete"
+        },
+        "6645": {
+          "state": "complete"
+        },
+        "6653": {
+          "state": "complete"
+        },
+        "6654": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/8bfaaaeb15ca6a549419804e1a72ae6061fa54420841e2d71747e95b348d7d60.json",
+      "sha256": "8bfaaaeb15ca6a549419804e1a72ae6061fa54420841e2d71747e95b348d7d60",
+      "states": {
+        "6663": {
+          "state": "complete"
+        },
+        "6664": {
+          "state": "complete"
+        },
+        "6671": {
+          "state": "complete"
+        },
+        "6672": {
+          "state": "complete"
+        },
+        "6673": {
+          "state": "complete"
+        },
+        "6684": {
+          "state": "complete"
+        },
+        "6685": {
+          "state": "complete"
+        },
+        "6686": {
+          "state": "complete"
+        },
+        "6687": {
+          "state": "complete"
+        },
+        "6701": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/28b8a0590a3fc9390983e653f746a50ea358a3cff2eec17c211fe917efdbf0be.json",
+      "sha256": "28b8a0590a3fc9390983e653f746a50ea358a3cff2eec17c211fe917efdbf0be",
+      "states": {
+        "6702": {
+          "state": "complete"
+        },
+        "6703": {
+          "state": "complete"
+        },
+        "6712": {
+          "state": "complete"
+        },
+        "6713": {
+          "state": "complete"
+        },
+        "6720": {
+          "state": "complete"
+        },
+        "6728": {
+          "state": "complete"
+        },
+        "6729": {
+          "state": "complete"
+        },
+        "6730": {
+          "state": "complete"
+        },
+        "6731": {
+          "state": "complete"
+        },
+        "6743": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/43cc37b0e3ba491ef2727d1fe09dd85be7e1ea1683699045155c43584f6f8d01.json",
+      "sha256": "43cc37b0e3ba491ef2727d1fe09dd85be7e1ea1683699045155c43584f6f8d01",
+      "states": {
+        "411": {
+          "state": "complete"
+        },
+        "412": {
+          "state": "complete"
+        },
+        "413": {
+          "state": "complete"
+        },
+        "414": {
+          "state": "complete"
+        },
+        "415": {
+          "state": "complete"
+        },
+        "416": {
+          "state": "complete"
+        },
+        "417": {
+          "state": "complete"
+        },
+        "418": {
+          "state": "complete"
+        },
+        "419": {
+          "state": "complete"
+        },
+        "420": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/f07d17b1e51d2427d52aad181f2a1097ed2921e60fd1de39ca87062c82744459.json",
+      "sha256": "f07d17b1e51d2427d52aad181f2a1097ed2921e60fd1de39ca87062c82744459",
+      "states": {
+        "6744": {
+          "state": "complete"
+        },
+        "6745": {
+          "state": "complete"
+        },
+        "6746": {
+          "state": "complete"
+        },
+        "6747": {
+          "state": "complete"
+        },
+        "6756": {
+          "state": "complete"
+        },
+        "6757": {
+          "state": "complete"
+        },
+        "6758": {
+          "state": "complete"
+        },
+        "6769": {
+          "state": "complete"
+        },
+        "6770": {
+          "state": "complete"
+        },
+        "6784": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/4d80c2adc7f49a4ac23b3141f4b8ca1bf651db04e942f8221210cf1e72417948.json",
+      "sha256": "4d80c2adc7f49a4ac23b3141f4b8ca1bf651db04e942f8221210cf1e72417948",
+      "states": {
+        "6785": {
+          "state": "complete"
+        },
+        "6786": {
+          "state": "complete"
+        },
+        "6787": {
+          "state": "complete"
+        },
+        "6796": {
+          "state": "complete"
+        },
+        "6797": {
+          "state": "complete"
+        },
+        "6809": {
+          "state": "complete"
+        },
+        "6821": {
+          "state": "complete"
+        },
+        "6822": {
+          "state": "complete"
+        },
+        "6829": {
+          "state": "complete"
+        },
+        "6830": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/ed108b28a8db3aa82d7586b5fd441200ad3c33f751be125436e60ce5dfc71068.json",
+      "sha256": "ed108b28a8db3aa82d7586b5fd441200ad3c33f751be125436e60ce5dfc71068",
+      "states": {
+        "6831": {
+          "state": "complete"
+        },
+        "6832": {
+          "state": "complete"
+        },
+        "6837": {
+          "state": "complete"
+        },
+        "6838": {
+          "state": "complete"
+        },
+        "6842": {
+          "state": "complete"
+        },
+        "6843": {
+          "state": "complete"
+        },
+        "6844": {
+          "state": "complete"
+        },
+        "6852": {
+          "state": "complete"
+        },
+        "6853": {
+          "state": "complete"
+        },
+        "6864": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/5464ca769c5864983ab964c06a34e97e0a0008aa565d724ea1269a21b3aa7985.json",
+      "sha256": "5464ca769c5864983ab964c06a34e97e0a0008aa565d724ea1269a21b3aa7985",
+      "states": {
+        "6865": {
+          "state": "complete"
+        },
+        "6866": {
+          "state": "complete"
+        }
+      },
+      "rows": 2
+    },
+    {
+      "key": "cfb/training/epa-normalization/85830d348954bdd2b6a1f4908123fef8f52fbc1e4cf1ff7083d0afe4c8ae0410.json",
+      "sha256": "85830d348954bdd2b6a1f4908123fef8f52fbc1e4cf1ff7083d0afe4c8ae0410",
+      "states": {
+        "421": {
+          "state": "complete"
+        },
+        "422": {
+          "state": "complete"
+        },
+        "423": {
+          "state": "complete"
+        },
+        "424": {
+          "state": "complete"
+        },
+        "425": {
+          "state": "complete"
+        },
+        "426": {
+          "state": "complete"
+        },
+        "427": {
+          "state": "complete"
+        },
+        "428": {
+          "state": "complete"
+        },
+        "429": {
+          "state": "complete"
+        },
+        "430": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/a74de068b9529b1f997a527dcd3998d7bb5692aefa3019a24fd5787c2a403f88.json",
+      "sha256": "a74de068b9529b1f997a527dcd3998d7bb5692aefa3019a24fd5787c2a403f88",
+      "states": {
+        "431": {
+          "state": "complete"
+        },
+        "432": {
+          "state": "complete"
+        },
+        "433": {
+          "state": "complete"
+        },
+        "434": {
+          "state": "complete"
+        },
+        "435": {
+          "state": "complete"
+        },
+        "436": {
+          "state": "complete"
+        },
+        "437": {
+          "state": "complete"
+        },
+        "438": {
+          "state": "complete"
+        },
+        "439": {
+          "state": "complete"
+        },
+        "440": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/2950e2fd34d9abd2865e72879543f0c6d86da005935866f186e4517452e5fa8c.json",
+      "sha256": "2950e2fd34d9abd2865e72879543f0c6d86da005935866f186e4517452e5fa8c",
+      "states": {
+        "441": {
+          "state": "complete"
+        },
+        "442": {
+          "state": "complete"
+        },
+        "443": {
+          "state": "complete"
+        },
+        "444": {
+          "state": "complete"
+        },
+        "445": {
+          "state": "complete"
+        },
+        "446": {
+          "state": "complete"
+        },
+        "448": {
+          "state": "complete"
+        },
+        "449": {
+          "state": "complete"
+        },
+        "450": {
+          "state": "complete"
+        },
+        "451": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/28d5ce07cb08c160a5a0b1365422b5ab439ba1e94b06652f3caf9b8eec850994.json",
+      "sha256": "28d5ce07cb08c160a5a0b1365422b5ab439ba1e94b06652f3caf9b8eec850994",
+      "states": {
+        "452": {
+          "state": "complete"
+        },
+        "454": {
+          "state": "complete"
+        },
+        "455": {
+          "state": "complete"
+        },
+        "5697": {
+          "state": "complete"
+        },
+        "5698": {
+          "state": "complete"
+        },
+        "5699": {
+          "state": "complete"
+        },
+        "5700": {
+          "state": "complete"
+        },
+        "5717": {
+          "state": "complete"
+        },
+        "5718": {
+          "state": "complete"
+        },
+        "5719": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/8d7408885ad69d4a235cd41eb5e5c79aadef13fc89301f6ec07d047c6ecdd009.json",
+      "sha256": "8d7408885ad69d4a235cd41eb5e5c79aadef13fc89301f6ec07d047c6ecdd009",
+      "states": {
+        "5720": {
+          "state": "complete"
+        },
+        "5721": {
+          "state": "complete"
+        },
+        "5722": {
+          "state": "complete"
+        },
+        "5737": {
+          "state": "complete"
+        },
+        "5739": {
+          "state": "complete"
+        },
+        "5758": {
+          "state": "complete"
+        },
+        "5759": {
+          "state": "complete"
+        },
+        "5760": {
+          "state": "complete"
+        },
+        "5761": {
+          "state": "complete"
+        },
+        "5762": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/8871df8ace8cdda3ddfa8e747011ef05f00b76822245b22dc5430ce1e3c4e354.json",
+      "sha256": "8871df8ace8cdda3ddfa8e747011ef05f00b76822245b22dc5430ce1e3c4e354",
+      "states": {
+        "5763": {
+          "state": "complete"
+        },
+        "5778": {
+          "state": "complete"
+        },
+        "5779": {
+          "state": "complete"
+        },
+        "5780": {
+          "state": "complete"
+        },
+        "5781": {
+          "state": "complete"
+        },
+        "5782": {
+          "state": "complete"
+        },
+        "5796": {
+          "state": "complete"
+        },
+        "5797": {
+          "state": "complete"
+        },
+        "5798": {
+          "state": "complete"
+        },
+        "5799": {
+          "state": "complete"
+        }
+      },
+      "rows": 10
+    },
+    {
+      "key": "cfb/training/epa-normalization/eb1090728b65c54d33038e055e204dcf090da3bafc9376e284aa74da57fde4be.json",
+      "sha256": "eb1090728b65c54d33038e055e204dcf090da3bafc9376e284aa74da57fde4be",
+      "states": {
+        "257": {
+          "state": "complete"
+        },
+        "404": {
+          "state": "complete"
+        }
+      },
+      "rows": 2
+    }
+  ],
+  "derivation": "Accepted 2026 sources reconstructed against strictly prior-season 2025 EPA state values. No new provider requests.",
+  "selection_from": "2026-09-14T00:00:00Z",
+  "calibration_from": "2026-09-28T00:00:00Z",
+  "study_plan": {
+    "policy": "cfb-efficiency-context-v2",
+    "source": "same verified production history with accepted-play EPA reconstruction from strictly prior-season 2025 baseline",
+    "selection_from": "2026-09-14T00:00:00Z",
+    "calibration_from": "2026-09-28T00:00:00Z",
+    "test_from": "2026-10-05T00:00:00Z",
+    "test_until_exclusive": "2026-10-12T00:00:00Z",
+    "reason": "Keep model selection and calibration in the current season so the newly available EPA inputs are represented before the final completed-week test. Dates fixed before reading model-v3 performance metrics.",
+    "selection_target": "regulation-score energy; minimum 50 and 80% coverage",
+    "test_target": "full final-score joint distribution",
+    "paired_reference": "same-game stored compatible FPI primary predictions",
+    "direct_market_features": false,
+    "status": "retrospective exploratory; not a blind prospective study",
+    "promotion": "existing unchanged prospective/calibration gates"
+  }
+}

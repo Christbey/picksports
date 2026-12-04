@@ -1,0 +1,92 @@
+{
+  "status": "deployed_and_verified",
+  "commit": "599d4c99754c3b4916563b15f28acb1fa02f8f1c",
+  "backend_tests": {
+    "passed": 287,
+    "assertions": 1463
+  },
+  "frontend": [
+    "ESLint passed",
+    "Vite production build passed"
+  ],
+  "backup": "cfb-six-improvements-predeploy-backup-2026-09-19.json",
+  "preexisting_personnel_rows": 347,
+  "preexisting_settlements": 690,
+  "preexisting_decisions": 1737,
+  "provider_probe": {
+    "returning": 136,
+    "transfers": 4471,
+    "talent": 138,
+    "recruiting": 221,
+    "head_coaches": 138
+  },
+  "release": "1.5.1",
+  "deployment": "depl-a2c90440-f16c-4a89-a225-f3d85970aa93",
+  "verified_at": "2026-09-19T13:34:15-05:00",
+  "followup_backend_tests": {
+    "passed": 256,
+    "assertions": 1243,
+    "scope": "CFB, OddsAPI, performance statistics, model feedback, canonical football lifecycle and identity"
+  },
+  "production": {
+    "personnel_import": {
+      "quarterback_usage_pairs": 259,
+      "head_coach_records": 138,
+      "returning_rows": 136,
+      "transfer_teams": 353,
+      "talent_rows": 138,
+      "recruiting_rows": 218
+    },
+    "team_metrics_refreshed": 138,
+    "odds_match_coverage": {
+      "matched": 69,
+      "actionable": 71
+    },
+    "forecasts": {
+      "succeeded": 55,
+      "failed": 0
+    },
+    "personnel": {
+      "upcoming_teams": 110,
+      "complete_before_followup": 6,
+      "complete_after_followup": 73,
+      "missing_components": {
+        "head_coach": 37,
+        "returning_production": 16,
+        "talent": 14,
+        "recruiting": 6,
+        "transfers": 1
+      }
+    },
+    "market_confirmed_games": 37,
+    "point_edge_watch_candidates": 27,
+    "playable_bets": 0,
+    "frozen_decisions": {
+      "held_candidate": 55
+    },
+    "regraded_settlements": 690,
+    "unknown_price_returns": 353,
+    "calibration_status": "insufficient_evidence",
+    "approved_releases": [
+      "1.5.1"
+    ]
+  },
+  "operational_recovery": [
+    "Initial combined refresh stopped during metrics with exit code 1; no forecast generation completed in that run. Cause not conclusively established.",
+    "Stale application lock released only after command completion, replacement deployment, and two process checks confirming no active pipeline.",
+    "Personnel followup encountered one external HTTP 503; retry completed successfully before caching success.",
+    "Metrics, odds and generation then ran separately and each completed successfully."
+  ],
+  "commands": {
+    "personnel": "comm-a2c905a6-657f-49d3-a773-260215c9c457",
+    "metrics": "comm-a2c905c0-fffd-400e-875f-a7e8ec9b30ef",
+    "release_activation": "comm-a2c90610-0263-4446-961c-511c7bd2264d",
+    "odds": "comm-a2c90638-53c2-44ba-954b-c1330022fd76",
+    "generation": "comm-a2c90677-289f-43b1-bea1-26e57d985297",
+    "calibration": "comm-a2c9067e-3136-4ef5-8ef7-4a0e7e690b55",
+    "personnel_report": "comm-a2c90664-f506-4b5c-b9c4-998847b4bed7",
+    "live_audit": "comm-a2c906c2-0c02-4efb-bb15-3d689fa9f8df",
+    "decision_report": "comm-a2c906c7-9bad-465d-9d46-26d21a44935c",
+    "settlement_regrade": "comm-a2c90095-e16d-4859-b825-132e0545c20d"
+  }
+}

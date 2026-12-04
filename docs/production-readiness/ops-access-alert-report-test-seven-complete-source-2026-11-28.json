@@ -1,0 +1,66 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_NO_EXECUTION",
+  "files": [
+    {
+      "path": "tests/Feature/AdminEmailReportCommandTest.php",
+      "sha256": "05db3c834312c00043976bf54ed71511598a2fd8c9144f216152c51e8294f47a",
+      "lines": 263,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Mail-faked reporting counts, completed validation scope, prior-day outcome timestamps, dedup/dry-run and DST boundaries; acceptance is not recipient delivery."
+    },
+    {
+      "path": "tests/Feature/Alerts/TierBasedAlertEnforcementTest.php",
+      "sha256": "8eae2661aa4531681e23bf472b5b6bb111228af4626fee13b49721ca984a60fd",
+      "lines": 526,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Synthetic NBA games/subscriptions and Notification fake test tier access, daily limits, stored alert details and probability/calculator edges independent of confidence; no transport or production scientific qualification."
+    },
+    {
+      "path": "tests/Feature/AssetMirrorPersistenceBoundaryTest.php",
+      "sha256": "29ed59cce836f6fb57f48f0b6b7f87cfa62b8622d8523bbf0201388df934e483",
+      "lines": 164,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Mocked mirror IO with actual Artisan persistence cancellation/rewrite/delete/source-owner/provider races and explicit/omitted sport selectors; no external asset download."
+    },
+    {
+      "path": "tests/Feature/Authorization/AccountGroupIntegrityTest.php",
+      "sha256": "f2f01848a4cfb9f39b3f1a87788c7c49fc749eb50595debf81ba668760177249",
+      "lines": 176,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "HTTP verification/account recovery, role cleanup and join idempotence plus injected later group SQL rollback; Http stray prevention/Notification fake, no billing transport."
+    },
+    {
+      "path": "tests/Feature/Authorization/SubscriptionMiddlewareTest.php",
+      "sha256": "8720d384dda67e4702b1ab7710c5759c39b02a381940de3aed6bd9a8964fe9b2",
+      "lines": 149,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Synthetic authenticated web/API subscribed routes, basic/pro refusal and bypass IDs with raw local subscription rows; no billing provider or unknown-required-tier control."
+    },
+    {
+      "path": "tests/Feature/BettingRecommendationSportResourceTest.php",
+      "sha256": "1234d593b42629c87bd65055ab9622b8d1b5e4e9ab30ddd3da27f1a1e4370e1e",
+      "lines": 25,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Loaded-model resource sport-specific player link and freshness config assertions; no provider observation freshness proof."
+    },
+    {
+      "path": "tests/Feature/BoardTrackingScheduleTest.php",
+      "sha256": "f6c433055f1796291c62ca59c37944a9b4fe196b73306fbb82468ef4129103b1",
+      "lines": 20,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "HTTP markup checks board-only tag deferral and script presence; no browser execution or network timing certificate."
+    }
+  ],
+  "csv_sha256": "ff8c2d56c220ef2c2e481accb0038109637784121672e0f2f13033f80240847b",
+  "limits": [
+    "Exact whole test source review only; no transitive application or production/native/browser certificate.",
+    "Assertions describe intended controls; no new actual execution or defect established by this review."
+  ]
+}

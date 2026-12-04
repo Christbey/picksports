@@ -1,0 +1,70 @@
+{
+  "adopted_at_utc": "2026-11-27T17:23:32.857443+00:00",
+  "target": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "manifest": "/private/tmp/mlb-period-capability-aszfp6s5/scheduler-final-overlay/manifest.json",
+  "manifest_sha256": "50b406f3c77028027b4cc25794a3328851dcce3d6ec277dd01440e537d389b21",
+  "peer": "/private/tmp/ops-mlb-period-scheduler-final-source-peer-2026-11-27.json",
+  "peer_sha256": "4f7545f978d736b46bf1341dde389412d8a82567072320eec46a1d9ea0e40466",
+  "verified_evidence_count": 11,
+  "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/period-workflow-adoption-preimages-7kvix11r",
+  "records": [
+    {
+      "path": "app/Console/Commands/MLB/TrainPeriodModelsCommand.php",
+      "preimage": "ec10e4e1e3435a0739531d1bbec278ae80767b10fa0c42feb48f0ebf0772bf81",
+      "postimage": "3e4508997e4ac5fa1f3728d808d0d16bd3d43d1e724243a7fabe8d86eae4d1eb"
+    },
+    {
+      "path": "tests/Feature/MLB/MlbPeriodTrainingCapabilityTest.php",
+      "preimage": null,
+      "postimage": "1fdefb994d6372bb74b5da52c324a49d83c39ca4e4f93b6efb4f671363a5552f"
+    },
+    {
+      "path": "tests/Feature/MLB/MlbObservedStartContractTest.php",
+      "preimage": "ea7d92210ec897a44e1964deb2e006bc6fc9432787ea55c808b60d5a7e346a5c",
+      "postimage": "18efa812633bbe7c254bc5e110afdc2dd74f81862c24dd02baccd0121ae97d63"
+    },
+    {
+      "path": "docs/mlb-output-and-period-registration-boundaries.md",
+      "preimage": "2bce0887bde5f4fcf451c84421cab078a9e81acacc78b1b1892067e957e4e828",
+      "postimage": "25cf787429ee9e3cfcef2b114a20247f02d7e2386631fcd01a6d423252b673a1"
+    },
+    {
+      "path": "routes/console.php",
+      "preimage": "f97fa33ffba538319be83e25397bd7acc4688e5199fbdef7d14da1de4ab50610",
+      "postimage": "466fa96f74af491945341859798778e2d08bb03cbde01e9e246f2aad93499a80"
+    },
+    {
+      "path": "tests/Feature/Sports/ScheduledPredictionPipelineTest.php",
+      "preimage": "77294d457c2463d749b37d59b3482d913999a17f7bdf9c86b8456ede856bb8fd",
+      "postimage": "c98624cc13b3ffdf55b91c3e00b499d416e4907324341d870c5fcd299b050a8d"
+    },
+    {
+      "path": "tests/Feature/Sports/MlbPeriodTrainingScheduleCapabilityTest.php",
+      "preimage": null,
+      "postimage": "ef77a2fa1afdbccaa973807034349234ba0b45bf2b90fb34c57320a20740acb5"
+    },
+    {
+      "path": "docs/model-lifecycle.md",
+      "preimage": "25006229a75c75a5f1df245eaa6caa498fdfefb354aa26f95574797613e7d252",
+      "postimage": "dccf4670deacd9d012309b590892b13cb749fd0ee8de48c5c2f6065a283df657"
+    }
+  ],
+  "shared_docs_only": [
+    {
+      "path": "docs/mlb-output-and-period-registration-boundaries.md",
+      "preimage": "2bce0887bde5f4fcf451c84421cab078a9e81acacc78b1b1892067e957e4e828",
+      "postimage": "25cf787429ee9e3cfcef2b114a20247f02d7e2386631fcd01a6d423252b673a1",
+      "wholefile_copy_safe": "Shared exact preimage equaled private parent; identical targeted doc delta preserves all original text except reviewed manual command example replacement."
+    },
+    {
+      "path": "docs/model-lifecycle.md",
+      "preimage": "25006229a75c75a5f1df245eaa6caa498fdfefb354aa26f95574797613e7d252",
+      "postimage": "dccf4670deacd9d012309b590892b13cb749fd0ee8de48c5c2f6065a283df657",
+      "wholefile_copy_safe": "Shared exact preimage equaled private parent; identical targeted doc delta preserves all original text except reviewed manual command example replacement."
+    }
+  ],
+  "shared_application_changes": false,
+  "proof_scope": "Author current24/150128M fullschedule+newcommand cohort, prior4/15 unchangedcommand/sourcegate; actual schedulerpolicybefore2fail1positive separate. No reviewer execution/native or production action.",
+  "index_update_pending_parent_release": false,
+  "index_parent_release_observed": true
+}

@@ -1,0 +1,12 @@
+{
+  "status": "SCOPED_PRIVATE_PROOF_ARCHIVED_READBACK_PASS",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/nfl-historical-qb-provenance-private-proof-20261128T071037Z.tar.gz",
+  "sha256": "d365eae26c168692f5bc1d86692c0033304b268722bbcbb59ed6cb37d06c610d",
+  "bytes": 460909,
+  "members": 79,
+  "payloads": 78,
+  "whitelist_sha256": "c5c1c8d0e996bce4f31eed4e19f2c203ec8415ed53357ec8714ba0878f4fe1c1",
+  "all_literal_source_barriers": true,
+  "scope": "Scoped adopted106 nfl-historical-qb-provenance private proof. Failed/setup/style epochs and original source preserved; no Full12/native/production transfer. Literal payload barriers. Actual historical index preimages plus current-prefix value conservation, not fabricated historical index bytes.",
+  "latest_success_pointer_mutation": false
+}

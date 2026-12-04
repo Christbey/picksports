@@ -1,0 +1,186 @@
+{
+  "schema_version": "nba_overnight_bridge_deployment_v1",
+  "deployment": {
+    "id": "depl-a34a202a-1759-4702-909e-da7fa99ef9cd",
+    "status": "deployment.succeeded",
+    "commitHash": "611581146f240c5e038d47a8faa76bd08b0c0c22",
+    "startedAt": "2026-11-22T22:47:05.000000Z",
+    "finishedAt": "2026-11-22T22:48:21.000000Z",
+    "failureReason": null
+  },
+  "previous_deployment": "depl-a3485047-ec10-4722-8c72-7733e8d95827",
+  "previous_release": "4df92d6802cb8ba1356ad888d500347b4f2c6b56",
+  "verification": {
+    "verified_at": "2026-11-22T16:49:57-06:00",
+    "migration_count": 356,
+    "pending_migrations": [],
+    "nfl_schemas_unchanged": 37,
+    "nfl_samples_unchanged": 2,
+    "bridge_enabled": false,
+    "analysis_automation": false,
+    "staged_and_running_environment_values_unchanged": 146,
+    "disabled_command": "passed, no source/AI requests, writes, jobs or new health records",
+    "context_version": "nba-context-v2",
+    "source_scope_expired_no_renewal": true,
+    "dedicated_worker_provisioned": false,
+    "public_health": {
+      "/up": {
+        "status": "200",
+        "curl_exit": 0
+      },
+      "/api/v2/sports": {
+        "status": "200",
+        "curl_exit": 0
+      },
+      "/nfl": {
+        "status": "200",
+        "curl_exit": 0
+      }
+    }
+  },
+  "settings_changed": false,
+  "worker_provisioned": false,
+  "production_provenance": "Authorized Laravel Cloud console with explicit read-only database transactions; public curl health checks. No authenticated sports API token minted or used.",
+  "smoke": {
+    "observed_at": "2026-11-22T16:49:57-06:00",
+    "transaction": "read_only",
+    "bridge_enabled": false,
+    "analysis_scheduler": false,
+    "analysis_publisher": false,
+    "source_team_ids": [
+      "2",
+      "26"
+    ],
+    "source_expires": "2026-11-22T01:55:04+00:00",
+    "effective_source_team_ids": [],
+    "context_version": "nba-context-v2",
+    "disabled_command_exit": 0,
+    "disabled_command_result": {
+      "status": "disabled",
+      "reason": "bridge_disabled",
+      "dry_run": false
+    },
+    "new_heartbeats": 0,
+    "provider_calls": 0,
+    "queued_jobs": 0,
+    "write_queries": 0,
+    "new_event": {
+      "cron": "12,42 * * * *",
+      "timezone": "America/Chicago",
+      "filters_pass": false
+    },
+    "worker": {
+      "connection": "redis",
+      "queue": "nba-sources",
+      "timeout": 600,
+      "tries": 1,
+      "unique_for": 720
+    },
+    "redis_retry_after": 2100,
+    "file_sha256": {
+      "app/Actions/ESPN/NBA/SyncPlayerInjuries.php": "1633df11027c96abb36c6a8fcda66c1165cbc627f97a35999d2087acc3198e28",
+      "app/Services/NBA/Research/GameContextEvidence.php": "26277f6ab2b276d50ca586fcad2885b435514b2485bda63c93dfe2c4cd851287",
+      "app/Services/NBA/Research/OvernightSourceBridge.php": "74c7d388a495f0bb4c5f00b63f00818539fedb1804622d361de1f7e31a13727f",
+      "app/Services/NBA/Injuries/BoundedInjuryFeedClient.php": "1fa7ce50477ae9524944a6c0ab8dccf956b8c9a627f4df4c1c70c1906ea7d0f0",
+      "app/Console/Commands/Sports/RefreshNbaOvernightSourcesCommand.php": "ff97fcc77dca689d2aeac1420bed1b43372625f29f80aa551082573c979d6300",
+      "app/Jobs/NBA/RefreshOvernightSources.php": "28224d81f98cfb374f5198b4d45ab39c3c381eda4db3919ea29a84a05992feda",
+      "config/nba.php": "bf155a11e75db70c9f5b649d1ee5224e8cfebf6e90712fad17f9a02f269cf63e",
+      "routes/console.php": "0af6f8d1ee5c59c278676a90e535bfc1ae93c472569e83211891425dc36d18e6"
+    }
+  },
+  "nfl_before": {
+    "observed_at": "2026-11-22T16:45:48-06:00",
+    "transaction": "read_only",
+    "games": [
+      {
+        "game_id": 1867,
+        "sport_event_id": 9675,
+        "status": "STATUS_SCHEDULED",
+        "prediction_source": "predictions",
+        "prediction_id": 77510,
+        "research_schema": "game_research_summary_v1",
+        "research_status": "partial",
+        "research_applicability": "outdated",
+        "research_revision_id": 18804,
+        "numeric_adjustment_policy": "existing_nfl_compatibility",
+        "active_injury_rows": 34
+      },
+      {
+        "game_id": 1857,
+        "sport_event_id": 9665,
+        "status": "STATUS_FINAL",
+        "prediction_source": "predictions",
+        "prediction_id": 76862,
+        "research_schema": "game_research_summary_v1",
+        "research_status": "unavailable",
+        "research_applicability": "archived",
+        "research_revision_id": 18777,
+        "numeric_adjustment_policy": "existing_nfl_compatibility",
+        "active_injury_rows": 28
+      }
+    ],
+    "write_queries": 0,
+    "provider_calls": 0,
+    "queued_jobs": 0
+  },
+  "nfl_after": {
+    "observed_at": "2026-11-22T16:49:57-06:00",
+    "transaction": "read_only",
+    "games": [
+      {
+        "game_id": 1867,
+        "sport_event_id": 9675,
+        "status": "STATUS_SCHEDULED",
+        "prediction_source": "predictions",
+        "prediction_id": 77510,
+        "research_schema": "game_research_summary_v1",
+        "research_status": "partial",
+        "research_applicability": "outdated",
+        "research_revision_id": 18804,
+        "numeric_adjustment_policy": "existing_nfl_compatibility",
+        "active_injury_rows": 34
+      },
+      {
+        "game_id": 1857,
+        "sport_event_id": 9665,
+        "status": "STATUS_FINAL",
+        "prediction_source": "predictions",
+        "prediction_id": 76862,
+        "research_schema": "game_research_summary_v1",
+        "research_status": "unavailable",
+        "research_applicability": "archived",
+        "research_revision_id": 18777,
+        "numeric_adjustment_policy": "existing_nfl_compatibility",
+        "active_injury_rows": 28
+      }
+    ],
+    "write_queries": 0,
+    "provider_calls": 0,
+    "queued_jobs": 0
+  },
+  "command_ids": {
+    "schema_before": "comm-a34a1fb0-70f0-472f-ba83-b08757a7e44c",
+    "nfl_before": "comm-a34a1fb3-87da-486a-b7bd-b0cb8d19d743",
+    "schema_after": "comm-a34a212c-7364-4823-97f1-180b15134692",
+    "nfl_after": "comm-a34a212e-4ae4-4536-afad-0b2367dc53c4",
+    "disabled_execution_smoke": "comm-a34a212e-8667-4e36-bec7-41d98eb8d67f",
+    "running_environment_comparison": "comm-a34a212e-b1c3-4686-b86d-23664dd4bdd4"
+  },
+  "local_tests_before_deployment": {
+    "sqlite": {
+      "tests": 320,
+      "assertions": 2097
+    },
+    "mysql": {
+      "tests": 320,
+      "assertions": 2097
+    }
+  },
+  "remaining_gates": [
+    "Review disabled deployment results before any activation",
+    "Provision a dedicated nba-sources worker only after review",
+    "Choose and authorize a new explicit team/event trial and expiry; previous source window remains expired",
+    "Run a genuine overnight source-only cycle before claiming live coverage",
+    "Keep paid review/analysis automation off pending separate review"
+  ]
+}

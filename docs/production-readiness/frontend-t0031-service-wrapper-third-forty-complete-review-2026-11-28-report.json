@@ -1,0 +1,22 @@
+{
+  "files": 40,
+  "lines": 3216,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "depth": "complete_file_source_review",
+  "selection": "Current saved371 queue, matching post-T0031 complete CSV exclusions and current hashes checked. No global never-read claim.",
+  "execution": "None: no PHP, Node, tests, native, provider, model, application or index changes.",
+  "post_read_hashes": "All40 match exact selected hashes.",
+  "qualified_questions": [
+    "CFB live current-owner/provider IO and MLB stale-reconciler save acknowledgements require actual supported controls; no source pattern alone called a reproduced defect.",
+    "NBA explicit requested-season fallback is current visible CLI behavior; owning expectation not yet established.",
+    "CFB forecast candidate missing-price loss settlement requires report pricing contract before defect attribution."
+  ],
+  "remaining_queue_count": 331,
+  "remaining_queue_sha256": "b71e5263aa01097e05d3cf0d2393f1c8767670f9f129d3fe0129dda1a3ba6631",
+  "coverage_sha256": "7aa869030e6a60dce41b71dce0fdc93153545433fc1194a354f73566c334dd89",
+  "limits": [
+    "Only listed files read completely; delegated services and callers not credited by reference.",
+    "No empirical calibration, approval, native concurrency, provider freshness or capacity certification.",
+    "Remaining queue inventory only, no semantic credit."
+  ]
+}

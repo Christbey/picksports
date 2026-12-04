@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PlayerStatsTeamSelect from './PlayerStatsTeamSelect.vue';
 import SeasonSelect from '@/components/SeasonSelect.vue';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -6,7 +7,10 @@ import { Input } from '@/components/ui/input';
 import { usePlayerStatsContext } from '@/composables/usePlayerStats';
 const {
     config,
+    loading,
     searchQuery,
+    selectedTeam,
+    teamOptions,
     selectedSeasonType,
     sortBy,
     sortDesc,
@@ -48,10 +52,21 @@ const {
                         </option>
                     </select>
                 </div>
+                <PlayerStatsTeamSelect
+                    v-if="config.showTeamFilter"
+                    v-model="selectedTeam"
+                    :options="teamOptions"
+                    :disabled="loading"
+                />
                 <div class="min-w-[200px] flex-1">
                     <Input
                         v-model="searchQuery"
-                        placeholder="Search by player or team name..."
+                        :placeholder="
+                            config.showTeamFilter
+                                ? 'Search players...'
+                                : 'Search by player or team name...'
+                        "
+                        aria-label="Search players"
                         class="w-full"
                     />
                 </div>

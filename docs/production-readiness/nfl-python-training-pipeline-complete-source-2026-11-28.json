@@ -1,0 +1,26 @@
+{
+  "scope": "Whole trainingpipeline source only; no Pythonimports/fits/inference/calibration/gates executed",
+  "source": {
+    "path": "ml/nfl/src/picksports_nfl_ml/pipeline.py",
+    "sha256": "0df13b692b4e9c2fe891264e0784e6afdb1ab7e56526a6525eb861a64eacdb0c",
+    "status": "reviewed",
+    "review_depth": "complete_file_source_review",
+    "lines": 1045,
+    "notes": "Whole1045lines read ranges1-350/351-700/701-end. Immutableinput validation, complete-season evaluation/folds/innerselection, frozenchoicebefore deploymentrefit, separate eval/artifacttrainingprovenance, safeJSONartifactwrite. Offlinegate public_promotion_allowedfalse. No fits/imports/activation. Potentialpartialmarketbaseline/fullchallengermetriccohort discrepancy and allmissingbaseline summaryKeyError need actualsupported-schema nofit controls; notconfirmedproductionincidence."
+  },
+  "queued_controls": [
+    {
+      "question": "Do supported validated folds allow missing feature_market_home_spread? _evaluate_baselines filters marketvalid subset, while _promotion_summary compares fulltest champion metrics; verify samecohort accounting before scienceacceptance.",
+      "status": "source_question_pending_supported_control"
+    },
+    {
+      "question": "Can supported frame have no current predictedtotal in a fold? Baseline returns unavailable/count0, summary assumesmae; verify actualschema and CLIexpectedrefusal/availability.",
+      "status": "source_question_pending_supported_control"
+    },
+    {
+      "question": "Calibrator candidates selectedmethod excludesuncalibrated and fallbackadmitscalibratedwhenbothloglossregress; verify intendedpolicy vs reportphrase rejects materiallyworse.",
+      "status": "source_question_pending_policy_control"
+    }
+  ],
+  "limits": "Offlinegate is not promotion; sourcequestions not proven production defects; no default/modelmath/approval changes."
+}

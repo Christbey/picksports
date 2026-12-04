@@ -1,0 +1,11 @@
+# Billing admission review
+
+Local source review found three concrete issues: an unsubscribed account hit a response-type error on management; a retired database tier remained eligible through a configured fallback; and the application webhook inherited optional signature admission and browser CSRF behavior. See the [operator guide](../operations/billing-webhooks.md) for the final behavior and remaining live billing gates.
+
+The management regression reproduced a server error before the response union fix. The retired-tier regression reached the checkout service before validation excluded the inactive database tier. With actual CSRF middleware enabled, all three initial webhook admission cases failed with 419; the signed request now succeeds without a browser token, missing configuration returns 503, and unsigned/stale/modified payloads return 403 before billing event dispatch. Checkout still rejects a missing CSRF token. Signature verification delegates to the installed Cashier/Stripe implementation; it is mandatory even when configuration is absent.
+
+Focused validation passed 44 tests and 140 assertions: subscription tests, tier lifecycle, subscription authorization and existing API browser CSRF behavior. Tests use synthetic signatures and mocks; no Stripe request, payment, production configuration change or deployment occurred. [Machine-readable evidence](billing-admission-2026-11-25.json) and [full-file review receipts](billing-admission-coverage.csv) identify this checkpoint. The earlier full PHP correction checkpoint predates these changes and is not final verification for them.
+
+Cashier's existing event processing can still perform multiple subscription/item writes before application role synchronization, and no application event-order/replay ledger was introduced. Test-mode provider lifecycle, delivery ordering and durable reconciliation remain open. Current source does not establish the secret or endpoint state of production.
+
+Actual disposable MySQL replay passed **20 tests / 50 assertions** in 77.61 seconds, exit 0, covering relationship boundaries and the three billing admission files. A preceding Artisan invocation passed the same tests but exited nonzero on a duplicated configuration option; the clean replay used Pest directly. This is scoped engine evidence, not a full MySQL suite rerun.

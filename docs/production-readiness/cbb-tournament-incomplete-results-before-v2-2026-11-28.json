@@ -1,0 +1,43 @@
+{
+  "status": "GENUINE_BEFORE_FAILURES_REPRODUCED_NO_RUNTIME_FIX_IN_THIS_PROOF",
+  "scope": "cbb-tournament-incomplete-results",
+  "test_cases": 16,
+  "genuine_failures": 6,
+  "passed": 10,
+  "assertions": 151,
+  "memory_limit": "256M",
+  "pest_seconds": 2.14,
+  "wrapper_seconds": 2.205220917,
+  "source_pins": {
+    "app/Actions/CBB/GenerateTournamentForecast.php": "936f318d9cd1b1aec24e3d85965ebfd24794a18fc23439f083f46e0dc423a3d8",
+    "app/Actions/CBB/RecalculateTournamentOutlook.php": "82ec3b62858ac0ce98ff1548dcfff32ba151bba09124cf3371e13a3d101ef905",
+    "tests/Feature/CBB/TournamentIncompleteResultBoundaryTest.php": "344af725ccb8efc6f2e35785054c20e0e996150d2a8138ba2222d265db2ec6bd"
+  },
+  "evidence": {
+    "/private/tmp/tournament-mlb-live-serial-before-harness-20261128/serial-before-j6vzgyhv/cbb16/discovery.log": "d934e642ad339103397ac0cba169ffe74ffa159cb8c3e63be38e20674b355c99",
+    "/private/tmp/tournament-mlb-live-serial-before-harness-20261128/serial-before-j6vzgyhv/cbb16/events-1.jsonl": "0f08df1621413ed9f965ff70bf6b044682386cc3a47a977edc23d2857036b442",
+    "/private/tmp/tournament-mlb-live-serial-before-harness-20261128/serial-before-j6vzgyhv/cbb16/execution.log": "4c65428a69f82e5810b0d7499d604ccd49bcd07b975a46fc4f88ba915b057827",
+    "/private/tmp/tournament-mlb-live-serial-before-harness-20261128/serial-before-j6vzgyhv/cbb16/full.xml": "356a8797c9e6154cca8d5c5f9a35d943f933cda7e8f644df86a0f7e381eb30a2",
+    "/private/tmp/tournament-mlb-live-serial-before-harness-20261128/serial-before-j6vzgyhv/cbb16/junit-1.xml": "85303f82c254fecfb1547b556f9249d5508394ae42bc30b41dc893dea07fd98d",
+    "/private/tmp/tournament-mlb-live-serial-before-harness-20261128/serial-before-j6vzgyhv/cbb16/planned-1.xml": "356a8797c9e6154cca8d5c5f9a35d943f933cda7e8f644df86a0f7e381eb30a2",
+    "/private/tmp/tournament-mlb-live-serial-before-harness-20261128/serial-before-j6vzgyhv/cbb16/receipt.json": "5aaac78140cc2f7d57e2530ee3396e7906113d24bcf8367348fd579c57d347ca",
+    "/private/tmp/tournament-mlb-live-serial-before-harness-20261128/serial-before-j6vzgyhv/cbb16/responses.jsonl": "8831759ce04797a089d5189cc5c7dcb2278fe10676d56ea834552d84e2f058af",
+    "/private/tmp/tournament-mlb-live-serial-before-harness-20261128/serial-before-j6vzgyhv/receipt.json": "54f54bbf1cc2bcc63a5078c3c229278a07a371784e9c572e4be6dd851b2c8866",
+    "/private/tmp/tournament-mlb-live-serial-before-harness-20261128/serial-before-fulqk410/receipt.json": "c833c2196acade9a2fcd87b142a301894e38abda1a344649bc2bb0aa914ea489",
+    "/private/tmp/tournament-mlb-live-serial-before-harness-20261128/serial-before-fulqk410/cbb16/execution.log": "92e1936d440ff2664f46758f266a2f9c2759e9924f0068e2af91df2304e0ada4",
+    "/private/tmp/tournament-mlb-live-serial-before-harness-20261128/serial-before-fulqk410/cbb16/junit-1.xml": "5bc0d0750b57630db821eaa0d7fe1044499780ef1c30eab204e0fe965f987dad"
+  },
+  "all5_barriers_true": true,
+  "old_setup_epoch": "Originalapproveddrafts andfirstserialsession unchanged; CBB numericint-float positiveassertion/prior2026same-team UNIQUE collision andMLB absentPredictionfactory setup errors preserved,notrecreditedasruntimefindings.",
+  "v2_fixture_delta": "CBB priorcompletedhistory2025 becauseactualschema UNIQUEteam+season,explicitweakercrossseason preservation; numericcastassertion only;SQLQueryExceptionnotvalidrefusal;MLBquerycreate existingfixture. Exact16/12titles/data conserved.",
+  "provider_boundary": "No external network. Http.preventStrayRequests. MLBonly EspnServicefakeIO +Queuefake; realDTO/scoreboard/action/store. CBBrealactions/syntheticrows/Sanctum,nomodel/action/provider mocks.",
+  "production_accessed": false,
+  "candidate_changed": false,
+  "not_release_verdict": true,
+  "actual_observations": [
+    "Threegeneratorincompletefinals change bothteams absent0W/0L/.5 to0W/1L/0 withsamefixedseed; wholeenrichedarraysdiffer.",
+    "Outlook80/null publishescompletedwinnerhome1/away0+awayeliminated;null/75 reverse;null/null publishescompleted0/0advance mass. No exception inthese3.",
+    "Fourcompletezero/homeawaywinner andnative-scheduled.7/.3 positivecases pass;prior2025literalrows/inputrowsunchanged."
+  ],
+  "limits": "No same-seasonmulti-snapshothistory guarantee; actualuniqueconstraintprevents fixture. No replacementprobabilities,math/default/approvalchanges. No nativequalification."
+}

@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-27T16:56:58.742816+00:00",
+  "verdict": "Accepted strict generated assets/source overlay",
+  "manifest": "/private/tmp/frontend-current-accepted-l7f83y50/overlay/manifest.json",
+  "manifest_sha256": "937090d07724adf4afb858ba63b3247cf1bbc65ced5fc5b016e867b2c2a2b126",
+  "proof_sha256": "cc5f6564fff86e9f09f62cc19137d4e7b6f199f9354c539b89cc19414041a287",
+  "checks": "All564 pre/postimages,380 outputs and obsolete179 hash-bound deletes; independent TypeScript scanner5 nontrivia equality plus exhaustive added/removed-line @see-only check; source/log/asset manifest hashes validated",
+  "proof": "623pass0fail0skip0cancel0todo; globalformat/lint/mainTypeScript0; main+SSRstaticbuild0",
+  "scope": "Tests/quality use pregeneration source; staticbuild generated5commentpostimages. Capturedsource6535/vendor15859/Node25491; onlyoneVitecache metadata changed,25490exact; no install or SSRserver",
+  "limits": "No fullPHP/currentlateNFLsource/SSRruntime/browser/fleet/production certificate"
+}

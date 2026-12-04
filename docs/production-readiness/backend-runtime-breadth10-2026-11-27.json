@@ -1,0 +1,138 @@
+{
+  "reviewed_at_utc": "2026-11-27T17:26:36.360306+00:00",
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "scope": "10 complete runtime files selected from exactcurrentexplicitreviewed/fullread path-hash docsunion. Snapshotmanifest inventories correctly excluded as nonreviewcoverage; unstructured historical priorreads mayexist, not claimed firstever. Sourceonlyquietwindow, no PHP/native/provider/fits/sourcewrites.",
+  "records": [
+    {
+      "path": "app/Models/SportEventProviderMapping.php",
+      "sha256": "69201de42fb18bcc707635f7e05e5795d0d19f8e70304093a4ae99a5cf9e0f4d",
+      "lines": 31
+    },
+    {
+      "path": "app/Services/NFL/NflEvidenceOperations.php",
+      "sha256": "59e74f7a5f8513269351a7aedcfd50fb8ce50ecfe0f59f0ff4cfba4db34f04d3",
+      "lines": 33
+    },
+    {
+      "path": "app/Services/NFL/Matchups/NflMatchupWorkloads.php",
+      "sha256": "30b9a57639a2efe57abc79c2cc3cbcb656eeba013acf319e7bee96d4b6a6b812",
+      "lines": 35
+    },
+    {
+      "path": "app/Services/NFL/NflInjuryTotalAdjustment.php",
+      "sha256": "9c85bb270de1eadaf30176fbd83cde539b355439a339ad6459417d83c00c2241",
+      "lines": 36
+    },
+    {
+      "path": "app/Actions/Trends/Collectors/ScoringTrendCollector.php",
+      "sha256": "f1ec602d510f895cba825a7bd5ca5c492c5753642455d9fb0b0940d95b7e2cad",
+      "lines": 37
+    },
+    {
+      "path": "app/Services/NFL/Matchups/NflMatchupAltitudeContext.php",
+      "sha256": "6cfd2dbd7fe359a98444651ca5933144f86b01106f9966c9dfe9bf148b23e56b",
+      "lines": 37
+    },
+    {
+      "path": "app/Services/Predictions/Basketball/CollegeBasketballPregameEligibility.php",
+      "sha256": "7c7aac2a029f083d983d05c09656a358a5258175cf5d28c0234ca97a9b2b72c6",
+      "lines": 37
+    },
+    {
+      "path": "app/Services/CBB/CbbForecastEvidence.php",
+      "sha256": "7cf2870589a0d90dd2dc4dadd8c7c07e941f5cf6fd6aa6d49a87cac0ee5e14d8",
+      "lines": 38
+    },
+    {
+      "path": "app/Services/CFB/CfbTeamEvidenceService.php",
+      "sha256": "7a8a3ca68b783d0a96d9a11759a337c1abe1666e5aa62f2c5f445744dcba4c3b",
+      "lines": 38
+    },
+    {
+      "path": "app/Services/NFL/Matchups/NflMatchupTravelContext.php",
+      "sha256": "6be2427a1e9ef3dffafa0d557c6cba8c6ec43bcdd9ed8acda433e7146729a3ba",
+      "lines": 39
+    }
+  ],
+  "lines": 361,
+  "owning_references": [
+    {
+      "path": "app/Http/Controllers/Api/V2/NflMatchupSignalController.php",
+      "sha256": "dc54b89efbf6850fb97814b47fc3a95d28c9d4d950f650814ab7c2e4675442a3",
+      "depth": "targeted callers/constructor/score admission only"
+    },
+    {
+      "path": "app/Services/NFL/NflSituationalRecordService.php",
+      "sha256": "84414bf9cb651165b90bf284a3a46a1c59d69f6cffd3d00d9d6b2457f7ac4e31",
+      "depth": "targeted callers/constructor/score admission only"
+    },
+    {
+      "path": "app/Services/NFL/NflModelMonitoringService.php",
+      "sha256": "6305ce91b41ed6343920b9ac4188045b1274b1b3f66dc8b90383802c1a1e4579",
+      "depth": "targeted callers/constructor/score admission only"
+    },
+    {
+      "path": "app/Actions/NFL/GeneratePredictionFromHistoricalElo.php",
+      "sha256": "57f05a4a04a42590b393b9930a4746d8a87cac006825e176d17d2a634ae2dd90",
+      "depth": "targeted callers/constructor/score admission only"
+    },
+    {
+      "path": "app/Console/Commands/CBB/BacktestTotalsCommand.php",
+      "sha256": "15f284411c0eded9582419228f95437ae8ededc91d6f93b5048f2117c3f7f911",
+      "depth": "targeted callers/constructor/score admission only"
+    },
+    {
+      "path": "app/Console/Commands/CBB/BacktestSpreadsCommand.php",
+      "sha256": "25dbc0b1e265c018564d92451ab89e0e68447355635d60a750427f398ef91ec8",
+      "depth": "targeted callers/constructor/score admission only"
+    },
+    {
+      "path": "app/Services/PerformanceStatistics.php",
+      "sha256": "8933d290efa4aa9af63c335d150b39c87ef2819e9329e82c7fc95aea371e43ca",
+      "depth": "targeted callers/constructor/score admission only"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbInputSnapshotBuilder.php",
+      "sha256": "5639d929d6ba7b26d227eaf69b55a078ca0478a235e0f0301be62a161e685a05",
+      "depth": "targeted callers/constructor/score admission only"
+    },
+    {
+      "path": "app/Actions/Trends/TrendCollector.php",
+      "sha256": "c14fdebdd4b2b3ac82e93a547759e8631a4a7c5483385b63214755a405b87816",
+      "depth": "targeted callers/constructor/score admission only"
+    },
+    {
+      "path": "app/Console/Commands/Sports/EnsureBasketballPredictionsCommand.php",
+      "sha256": "f93958ee585694a66f6268858b02b8a53631b63658d2a84e7d5275e66929f82f",
+      "depth": "targeted callers/constructor/score admission only"
+    },
+    {
+      "path": "app/Actions/CBB/GeneratePrediction.php",
+      "sha256": "014f77f43359d769fc4895ca97669f799f2c3c360456a5fd280e82beca5609b0",
+      "depth": "targeted callers/constructor/score admission only"
+    },
+    {
+      "path": "app/Actions/WCBB/GeneratePrediction.php",
+      "sha256": "24ca09a7596c148abc2572243246a031659924852f4d4bf1c12862d7f0a25fb6",
+      "depth": "targeted callers/constructor/score admission only"
+    }
+  ],
+  "notes": {
+    "provider_mapping": "Fillable Event/provider-event identity model+belongsTo only; synchronizer and schema provide ownership/unique policy, model alone not universalimmutable fence.",
+    "evidence_operations": "Monitoring service invokes season/version audit plus latest10trial-type artifacts, catches integrityfailures withoutpromotion,1minute key includes canonical/legacy mode. Query not advertised globalallocationbound; trial bodies/semantic checks delegated.",
+    "workloads": "Only two distinct teamstat rows and exact home/awaymembership included, three nonnegative numeric counts summed; incomplete teamsunset. Active matchup controller passes boundedhistoricalgames. Integer/finite strictness not independentnewproof against rawcorruptrows; producer/schema contracts separate.",
+    "injury": "Unitaware offense reduction/defense increase weightedcount/cap heuristic, unknownpositions excluded, calibrated=false retained. No math/config retune; actual caller derives counts, arbitrarymalformedconfig notcertified.",
+    "scoring": "Complete-score filtered parent context, average and nested-thresholddedup preserved; count-derived significance. Parent constructor/resolvedScores targetedonly because fullparent tooloutputtruncated; no additionalfullcoverage claimed. Emptycontextcall guard mustremaincaller-owned, not tested.",
+    "altitude_and_travel": "Static cachedgeography identityhash+coordinate agreement, boundedfiniteelevation, missingreturnsnull. Travel validates coordinatebounds/timezones, haversine clamped, computeskickoff DSToffset; explicitlyhomebasecomparison notitinerary. Configintegrity/finite malformedcoordinates not universalexternalfeedproof.",
+    "collegeeligibility": "Knownteams rejects placeholdersincludingnegativeESPNIDs; identityMatchesclockneutral only, notstandaloneEvent/teamowneradmission. Actual callers shown useknownteams and currentcanonicalsupply additionalidentity; no source-onlyownershipbug established.",
+    "CBBlegacycohort": "Allowedcohortsstrict, latestsnapshotperlegacyprediction, pregame requiresobservedpolicy/generated<start; reconstructionexplicitlineage. Doesnotclaimcanonical/currentpredictionexecutionauthority.",
+    "CFBdescriptive": "FinalnonNULLscore regularseason historybeforetargetDATE andlast3years; producesoverlappinglast5/10/current/historical separatewindows withnullaverages whenempty. Conservativeexcludessamedate, no projectedprobabilities/independentevidenceaddition. Eloquentrawscorecastbehavior not separatelyvalidatedhere."
+  },
+  "established_new_defects": [],
+  "limits": [
+    "No runtime testproof for speculative corruptedrawstat/configvalues, no automaticrepair.",
+    "No globalquery/memory/currentPDO/sourceauthority or scientificcalibration certification.",
+    "Coverage/status files only outside frozenresolution; no source/docs changes."
+  ],
+  "coverage_sha256": "bfd5c15085e6ad8fdb568b6c4f6f028633765a6cb6ba3feff653ba0d13780e00"
+}

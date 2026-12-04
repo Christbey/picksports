@@ -1,0 +1,58 @@
+{
+  "status": "COMPLETE_TWENTY_DATED_NBA_OPERATIONAL_EVIDENCE_FILES_SOURCE_ONLY",
+  "created_at_utc": "2026-11-28T03:33:41.866221+00:00",
+  "selection_inventory_sha256": "5c5a720fcc0fad7158bbe15edc59d3488297469fa986761d63aed33d05debde5",
+  "files": 20,
+  "bytes": 159035,
+  "lines": 4732,
+  "coverage_csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+  "read_method": "Entire JSON contents displayed compactly without field omission across four bounded batches; original exacthash retained. No linked report or command executed.",
+  "source_trace": [
+    {
+      "path": "config/nba.php",
+      "sha256": "bf155a11e75db70c9f5b649d1ee5224e8cfebf6e90712fad17f9a02f269cf63e",
+      "depth": "targeted_source_excerpt"
+    },
+    {
+      "path": "routes/console.php",
+      "sha256": "466fa96f74af491945341859798778e2d08bb03cbde01e9e246f2aad93499a80",
+      "depth": "targeted_source_excerpt"
+    },
+    {
+      "path": "app/Console/Commands/Sports/RefreshNbaOvernightSourcesCommand.php",
+      "sha256": "ff97fcc77dca689d2aeac1420bed1b43372625f29f80aa551082573c979d6300",
+      "depth": "targeted_source_excerpt"
+    },
+    {
+      "path": "app/Jobs/NBA/RefreshOvernightSources.php",
+      "sha256": "28224d81f98cfb374f5198b4d45ab39c3c381eda4db3919ea29a84a05992feda",
+      "depth": "complete_file_source_review"
+    }
+  ],
+  "source_backed_questions": [
+    {
+      "id": "NBA-HISTORICAL-RC-CHRONOLOGY-01",
+      "path": "docs/operations/nba-adapter-release-candidate-2026-11-21.json",
+      "finding": "scope_note says no push/deployment, while later fields pushed/deployed=true and deploymentid are appended. Treat scope_note as preparation-stage scope, not entirefile currentstatus. Historical supporting deployment report exists but not included in this20cohort; no rewrite authorized/performed.",
+      "severity": "documentation interpretation, no reproduced runtime defect"
+    },
+    {
+      "id": "NBA-LATEST-HISTORICAL-02",
+      "path": "docs/operations/nba-rollout-preflight-latest.json",
+      "finding": "latest filename still binds observed2026-11-21 predeployment report with absentcandidate tables. Not currentproduction state; timestamp governs.",
+      "severity": "historical freshness qualification"
+    },
+    {
+      "id": "NBA-OVERNIGHT-CAPACITY-03",
+      "path": "docs/operations/nba-overnight-source-bridge-deployment-2026-11-22.json",
+      "finding": "Report explicitly disabledbridge/expiredscope/no worker; current source still separatequeue+offdefault and same600/720jobpolicy. Queue name alone does not guarantee capacity isolation; actualdeployedworkers/leaseexpiry/overnight livecoverage remain separategates.",
+      "severity": "open operational prerequisite, not source defect"
+    }
+  ],
+  "limits": [
+    "HistoricalSQL/provider/canary/scientific/sports facts merely read, not corroborated throughliveAPI/network/DB.",
+    "Oldnative schema340/341/354/356 and old131files1448tests not transferable to current384migration/Full11 source.",
+    "Recorded sourcehashcurrentmatches only identity correlation, no fulltransitivedependencyreview credit.",
+    "No PHP/VM/load/provider/job/paidAI/source/runtime/index changes; no globalunique coverage count."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "exit_code": 1,
+  "seconds": 1.87,
+  "source_hashes": {
+    "app/Console/Commands/SyncTiersFromConfig.php": "d04ba63840cbe40576a3992f0828fe99fd454a6cdfd8485f932b6b1525e0e3a3",
+    "app/Services/Admin/TierPermissionSyncService.php": "9d5ceda818514d0f5b10782d50b8716e808e7cc04a3785e3598d127d65e09d22",
+    "tests/Feature/Admin/TierConfigSyncAtomicityTest.php": "ed4ea44531a3a271b5b0247c575b6953a93aea1a2e77b8aa3b0d9e1265621e87",
+    "tests/Feature/Admin/TierPermissionSyncServiceTest.php": "42059f6134c2f6f0241fdb54d0336e737810d4fc2a8476d44de1d5261051629a",
+    "tests/Feature/Admin/TierPermissionDerivationTest.php": "07bc702043d4b4ffb76cb10254fc5eb1474431e1ba653b5b37a552b226ab13bc",
+    "tests/Feature/Auth/SyncUserRolesProvenanceTest.php": "fcf48b314616c0de8ca5a480d9e7c80e0ebe2afbc33f3111fb0e3645e1265a1d"
+  },
+  "source_unchanged": true,
+  "scope": "Private synthetic SQLite actual CLI; no real billing/provider"
+}

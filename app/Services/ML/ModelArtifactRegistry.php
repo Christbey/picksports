@@ -4,11 +4,22 @@ namespace App\Services\ML;
 
 use App\Models\ModelArtifact;
 use App\Models\ModelRun;
+use App\Services\MLB\MlbArtifactCohortSerializer;
+use App\Services\MLB\MlbArtifactCohortState;
+use App\Services\MLB\MlbModelRunAdmissionGuard;
+use App\Services\MLB\MlbTabularDatasetAdmission;
+use App\Services\MLB\MlbTabularDatasetProjector;
+use App\Services\MLB\MlbTabularFiles;
+use App\Services\MLB\MlbTabularJsonBudget;
+use App\Services\MLB\MlbTabularSourceFence;
+use App\Services\MLB\ValidatedMlbTabularBundle;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
 class ModelArtifactRegistry
 {
+    private ?\WeakMap $preparedMlb = null;
+
     public function __construct(
         private readonly MlArtifactStorage $storage,
     ) {}
@@ -20,6 +31,7 @@ class ModelArtifactRegistry
 
     /**
      * @param  array<string, mixed>  $metrics
+     * @param  array<string, array{bytes: int, sha256: string}>|null  $storageExpectations
      */
     public function register(
         string $id,
@@ -33,17 +45,47 @@ class ModelArtifactRegistry
         array $metrics,
         ?string $datasetPath = null,
         ?string $evaluationReportPath = null,
+        ?array $storageExpectations = null,
     ): ModelArtifact {
-        if ($datasetPath !== null) {
+        if ($modelType === 'mlb_tabular_bundle' && strtolower(trim((string) $trainingRun->sport)) === 'mlb') {
+            throw new \RuntimeException('MLB tabular artifacts require the typed staged registrar and exact dataset evidence; direct generic registration is unsupported.');
+        }
+        if ($storageExpectations !== null) {
+            if (count($storageExpectations) > 3) {
+                throw new \RuntimeException('Bounded registration accepts at most three object descriptors.');
+            }
+            $expectedKinds = ['artifact'];
+            if ($datasetPath !== null) {
+                $expectedKinds[] = 'dataset';
+            }
+            if ($evaluationReportPath !== null) {
+                $expectedKinds[] = 'report';
+            }
+            $actualKinds = array_keys($storageExpectations);
+            sort($expectedKinds);
+            sort($actualKinds);
+            if ($actualKinds !== $expectedKinds) {
+                throw new \RuntimeException('Bounded artifact registration requires exact expectations for every supplied path.');
+            }
+            foreach ($storageExpectations as $expected) {
+                if (! is_array($expected) || count($expected) !== 2 || ! is_int($expected['bytes'] ?? null) || $expected['bytes'] < 0 || $expected['bytes'] > 1073741824
+                    || ! is_string($expected['sha256'] ?? null) || preg_match('/^[a-f0-9]{64}$/D', $expected['sha256']) !== 1) {
+                    throw new \RuntimeException('Bounded registration descriptor must contain exact bytes and SHA-256.');
+                }
+            }
+            if ($datasetPath !== null && ! hash_equals($datasetHash, $storageExpectations['dataset']['sha256'])) {
+                throw new \RuntimeException('Bounded dataset descriptor differs from its registered lineage.');
+            }
+        } elseif ($datasetPath !== null) {
             $this->assertSourceHash($datasetPath, $datasetHash, 'dataset');
         }
 
-        $storedArtifact = $this->storage->storeArtifact($trainingRun, $id, $artifactPath);
+        $storedArtifact = $this->storage->storeArtifact($trainingRun, $id, $artifactPath, expectedBytes: $storageExpectations['artifact']['bytes'] ?? null, expectedSha256: $storageExpectations['artifact']['sha256'] ?? null);
         $storedDataset = $datasetPath !== null
-            ? $this->storage->storeDataset($trainingRun, $id, $datasetPath)
+            ? $this->storage->storeDataset($trainingRun, $id, $datasetPath, expectedBytes: $storageExpectations['dataset']['bytes'] ?? null, expectedSha256: $storageExpectations['dataset']['sha256'] ?? null)
             : null;
         $storedReport = $evaluationReportPath !== null
-            ? $this->storage->storeReport($trainingRun, $id, $evaluationReportPath)
+            ? $this->storage->storeReport($trainingRun, $id, $evaluationReportPath, expectedBytes: $storageExpectations['report']['bytes'] ?? null, expectedSha256: $storageExpectations['report']['sha256'] ?? null)
             : null;
 
         $artifact = ModelArtifact::query()->create([
@@ -82,6 +124,136 @@ class ModelArtifactRegistry
         ])->save();
 
         return $artifact;
+    }
+
+    /** MLB-only staged entry. No row is created and no object becomes active here. */
+    public function prepareMlbRegistration(
+        string $id,
+        ModelRun $trainingRun,
+        string $marketType,
+        string $modelType,
+        string $modelVersion,
+        string $featureVersion,
+        string $datasetHash,
+        string $artifactPath,
+        array $metrics,
+        string $datasetPath,
+        ?string $evaluationReportPath = null,
+        ?ValidatedMlbTabularBundle $validatedBundle = null,
+    ): MlPreparedArtifactRegistration {
+        if ($validatedBundle === null) {
+            throw new \RuntimeException('MLB staging requires an opaque inspected bundle context.');
+        }
+        $validatedBundle->assertOwned();
+        app(MlbArtifactCohortSerializer::class)->assertSupported($trainingRun->getConnection());
+        $rawMetadata = $trainingRun->getAttributes()['metadata'] ?? null;
+        if (is_string($rawMetadata)) {
+            MlbTabularJsonBudget::decode($rawMetadata, 2097152, 100000);
+        }
+        $manifest = $validatedBundle->bundle['manifest'];
+        if ($id !== $manifest['artifact_id'] || $datasetHash !== $manifest['dataset_hash']
+            || $modelVersion !== $manifest['model_version'] || $featureVersion !== $manifest['feature_schema_version']
+            || $trainingRun->config_hash !== $manifest['config_hash'] || $trainingRun->model_version !== $modelVersion
+            || $trainingRun->feature_version !== $featureVersion
+            || data_get($trainingRun->metadata, 'python_model_run_id') !== $manifest['model_run_id']
+            || realpath($artifactPath) === false || realpath($artifactPath) !== realpath($validatedBundle->bundle['path'])
+            || $evaluationReportPath === null || realpath($evaluationReportPath) !== realpath($validatedBundle->bundle['report_source_path'])) {
+            throw new \RuntimeException('MLB staging identity does not match its inspected bundle context.');
+        }
+        $connection = $trainingRun->getConnection();
+        if ($trainingRun->sport !== 'mlb' || $modelType !== 'mlb_tabular_bundle' || ! Str::isUuid($id)
+            || ! Str::isUuid((string) $trainingRun->getKey()) || $connection->transactionLevel() !== 0
+            || (new ModelArtifact)->getConnection()->getName() !== $connection->getName()) {
+            throw new \RuntimeException('MLB artifact preparation requires owned UUIDs, coherent connection and no inherited SQL transaction.');
+        }
+        $proof = app(MlbTabularDatasetAdmission::class)->inspect($this->absolutePath($datasetPath));
+        if (! hash_equals($proof['dataset_sha256'], $datasetHash)
+            || app(MlbTabularDatasetProjector::class)->stableHash($proof) !== app(MlbTabularDatasetProjector::class)->stableHash($validatedBundle->admission)) {
+            throw new \RuntimeException('MLB artifact dataset hash does not match its admitted source evidence.');
+        }
+        if ($validatedBundle->bytes > 268435456) {
+            throw new \RuntimeException('MLB prepared archive exceeds the bounded storage limit.');
+        }
+        $reportEntry = $validatedBundle->bundle['bundle']['files']['evaluation.json'];
+        $storedArtifact = $this->storage->storeArtifact($trainingRun, $id, $artifactPath,
+            expectedBytes: $validatedBundle->bytes, expectedSha256: $validatedBundle->sha256);
+        $storedDataset = $this->storage->storeDataset($trainingRun, $id, $validatedBundle->bundle['dataset_path'],
+            expectedBytes: $proof['dataset_bytes'], expectedSha256: $datasetHash);
+        $storedReport = $evaluationReportPath === null ? null : $this->storage->storeReport($trainingRun, $id, $validatedBundle->bundle['report_path'],
+            expectedBytes: $reportEntry['bytes'], expectedSha256: $reportEntry['sha256']);
+        if (! hash_equals($storedDataset->sha256, $datasetHash) || $storedDataset->size !== $proof['dataset_bytes']
+            || ! hash_equals($storedArtifact->sha256, $validatedBundle->sha256) || $storedArtifact->size !== $validatedBundle->bytes
+            || $storedReport === null || $storedReport->sha256 !== $validatedBundle->bundle['bundle']['files']['evaluation.json']['sha256']) {
+            throw new \RuntimeException('MLB staged dataset changed after admission; owned staged objects remain unregistered.');
+        }
+        $metadata = [
+            ...(array) $trainingRun->metadata,
+            'mlb_tabular_admission' => MlbModelRunAdmissionGuard::envelope($trainingRun, $id, $proof, ['artifact_hash' => $storedArtifact->sha256, 'artifact_bytes' => $storedArtifact->size, 'dataset_hash' => $datasetHash,
+                'manifest_sha256' => app(MlbTabularDatasetProjector::class)->stableHash($manifest),
+                'evaluation_sha256' => $storedReport->sha256, 'evaluation_bytes' => $storedReport->size,
+                'python_model_run_id' => $manifest['model_run_id'], 'feature_schema_hash' => $manifest['feature_schema_hash'],
+                'execution_format' => $manifest['execution_format'], 'market_type' => $marketType]),
+            'model_artifact_id' => $id,
+            'artifact_storage' => $this->storageMetadata($storedArtifact),
+            'dataset_storage' => $this->storageMetadata($storedDataset),
+            'evaluation_report_storage' => $storedReport ? $this->storageMetadata($storedReport) : null,
+        ];
+
+        MlbTabularJsonBudget::inspect(json_encode($metadata, JSON_THROW_ON_ERROR), 2097152, 100000);
+        MlbTabularJsonBudget::inspect(json_encode($metrics, JSON_THROW_ON_ERROR), 2097152, 50000);
+        $prepared = new MlPreparedArtifactRegistration(
+            (string) $trainingRun->getKey(), $id, $this->mlbRunContext($trainingRun),
+            ['id' => $id, 'training_run_id' => $trainingRun->getKey(), 'sport' => 'mlb', 'market_type' => $marketType,
+                'model_type' => $modelType, 'model_version' => $modelVersion, 'feature_version' => $featureVersion,
+                'dataset_hash' => $datasetHash, ...$this->datasetAttributes($storedDataset), ...$this->artifactAttributes($storedArtifact),
+                'status' => 'challenger', 'metrics' => $metrics, ...$this->reportAttributes($storedReport)],
+            ['artifact_path' => $storedArtifact->localPath, 'artifact_hash' => $storedArtifact->sha256,
+                'status' => 'completed', 'completed_at' => now(), 'metadata' => $metadata], $proof,
+        );
+        $this->preparedMlb ??= new \WeakMap;
+        $this->preparedMlb[$prepared] = true;
+
+        return $prepared;
+    }
+
+    public function assertPreparedMlbOwned(MlPreparedArtifactRegistration $prepared): void
+    {
+        if (! ($this->preparedMlb[$prepared] ?? false)) {
+            throw new \RuntimeException('MLB prepared artifact owner changed or its descriptor is not owned.');
+        }
+    }
+
+    public function insertPreparedMlbRun(MlPreparedArtifactRegistration $prepared, ModelRun $run): void
+    {
+        MlbModelRunAdmissionGuard::insert($this, $prepared, $run);
+    }
+
+    /** Database-only; preparation and source admission must finish before entering SQL. */
+    public function persistPreparedMlb(MlPreparedArtifactRegistration $prepared, ModelRun $trainingRun): ModelArtifact
+    {
+        $connection = $trainingRun->getConnection();
+        MlbTabularSourceFence::assertOwned($connection, $prepared->admission);
+        MlbArtifactCohortSerializer::assertOwned($connection);
+        app(MlbArtifactCohortState::class)->assertAddition($connection, $prepared->artifactAttributes['metrics']);
+        if (! ($this->preparedMlb[$prepared] ?? false) || ! $trainingRun->exists || (string) $trainingRun->getKey() !== $prepared->trainingRunId
+            || $trainingRun->sport !== 'mlb' || ! hash_equals($prepared->runContextHash, $this->mlbRunContext($trainingRun))
+            || (new ModelArtifact)->getConnection()->getName() !== $connection->getName()
+            || ModelArtifact::query()->whereKey($prepared->artifactId)->lockForUpdate()->exists()) {
+            throw new \RuntimeException('MLB prepared artifact owner changed or its target UUID is already registered.');
+        }
+        $artifact = ModelArtifact::query()->create($prepared->artifactAttributes);
+        $trainingRun->forceFill($prepared->runUpdates)->save();
+
+        return $artifact;
+    }
+
+    private function mlbRunContext(ModelRun $run): string
+    {
+        return app(MlbTabularDatasetProjector::class)->stableHash([
+            'id' => $run->getKey(), 'sport' => $run->sport, 'run_type' => $run->run_type,
+            'model_version' => $run->model_version, 'feature_version' => $run->feature_version, 'blend_version' => $run->blend_version,
+            'config_hash' => $run->config_hash, 'code_version' => $run->code_version, 'parameters' => $run->parameters,
+        ]);
     }
 
     public function attachDataset(ModelArtifact $artifact, string $datasetPath): ModelArtifact
@@ -128,18 +300,35 @@ class ModelArtifactRegistry
         return $artifact->refresh();
     }
 
-    public function materializeArtifact(ModelArtifact $artifact): string
+    public function materializeArtifact(ModelArtifact $artifact, bool $persistCachePath = true, ?int $maximumBytes = null): string
     {
+        $expectedBytes = null;
+        if ($maximumBytes !== null) {
+            if (! is_int($artifact->artifact_size) || $artifact->artifact_size < 0 || $artifact->artifact_size > $maximumBytes || $maximumBytes < 0 || $maximumBytes > 1073741824) {
+                throw new \RuntimeException('ML artifact lacks a supported bounded recorded byte length.');
+            }
+            $expectedBytes = $artifact->artifact_size;
+        }
         if ($this->hasCanonicalObject($artifact->artifact_disk, $artifact->artifact_object_key)) {
             $path = $this->storage->materialize(
                 disk: $artifact->artifact_disk,
                 objectKey: $artifact->artifact_object_key,
                 sha256: $artifact->artifact_hash,
                 contentType: $artifact->artifact_content_type,
+                expectedBytes: $expectedBytes,
             );
 
-            if ($artifact->artifact_path !== $path) {
+            if ($persistCachePath && $artifact->artifact_path !== $path) {
                 $artifact->forceFill(['artifact_path' => $path])->save();
+            }
+
+            return $path;
+        }
+
+        if ($expectedBytes !== null) {
+            $path = $this->absolutePath((string) $artifact->artifact_path);
+            if (! hash_equals((string) $artifact->artifact_hash, MlbTabularFiles::hash($path, $expectedBytes))) {
+                throw new \RuntimeException('Bounded legacy artifact hash does not match its registered content.');
             }
 
             return $path;

@@ -1,0 +1,311 @@
+{
+  "status": "PRIVATE_UI121_SCOPED_ACCEPTANCE_WITH_SEPARATE_FULL15",
+  "checkpoint": "Private UI121",
+  "source_coverage": [
+    {
+      "path": "resources/js/pages/auth/Login.vue",
+      "sha256": "ca0c528ea5b3df0f30c4cb6d5936e13d0c7b303a53b7a384e86f7f8bf4d8d991",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "attribution": "Existing independent whole-file source receipt; current postimage equality verified; no new first-read credit.",
+      "receipt_sha256": "1cde8bd4e2d4d753cb34f88be3abe48f83f08cdd1efdad229ac6a3fe0f4d609c",
+      "lines": 563
+    },
+    {
+      "path": "resources/js/pages/settings/Profile.vue",
+      "sha256": "d46e0d547f6cb909bc54a974fd76e859e60a1ef167db45e3a94904afbdd3500f",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "attribution": "Existing independent whole-file source receipt; current postimage equality verified; no new first-read credit.",
+      "receipt_sha256": "1cde8bd4e2d4d753cb34f88be3abe48f83f08cdd1efdad229ac6a3fe0f4d609c",
+      "lines": 337
+    },
+    {
+      "path": "resources/js/components/settings/AlertPreferencePhone.vue",
+      "sha256": "87768af8be937a91a01900ef0d88c2bc04676e0c09a3b854548407c86943cedd",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "attribution": "Existing independent whole-file source receipt; current postimage equality verified; no new first-read credit.",
+      "receipt_sha256": "1cde8bd4e2d4d753cb34f88be3abe48f83f08cdd1efdad229ac6a3fe0f4d609c",
+      "lines": 35
+    },
+    {
+      "path": "resources/js/components/predictions/PredictionBoardPagination.vue",
+      "sha256": "256ecff25ea5b5ff4fc1ddc2acbdabc0a07c9241729fc5aa811450ee9baefc62",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "attribution": "Existing independent whole-file source receipt; current postimage equality verified; no new first-read credit.",
+      "receipt_sha256": "1cde8bd4e2d4d753cb34f88be3abe48f83f08cdd1efdad229ac6a3fe0f4d609c",
+      "lines": 109
+    },
+    {
+      "path": "tests/browser/accessibility/acceptance.mjs",
+      "sha256": "a0ded99bf1f8fd816e3b244c69ee87717088b512e9579cf725f5dc7371e34443",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "attribution": "Existing independent whole-file source receipt; current postimage equality verified; no new first-read credit.",
+      "receipt_sha256": "1cde8bd4e2d4d753cb34f88be3abe48f83f08cdd1efdad229ac6a3fe0f4d609c",
+      "lines": 951
+    },
+    {
+      "path": "tests/browser/accessibility/ownership.mjs",
+      "sha256": "ebcdd8bce6b5af6b84c64c16f219d46401f14ba8b012e35b056340ec3ff3d336",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "attribution": "Existing independent whole-file source receipt; current postimage equality verified; no new first-read credit.",
+      "receipt_sha256": "1cde8bd4e2d4d753cb34f88be3abe48f83f08cdd1efdad229ac6a3fe0f4d609c",
+      "lines": 393
+    },
+    {
+      "path": "tests/browser/accessibility/inertia.mjs",
+      "sha256": "8f95ae0280910adba868a91581eab9f3c76757710a3fbf41a731ee4662653bfa",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "attribution": "Existing independent whole-file source receipt; current postimage equality verified; no new first-read credit.",
+      "receipt_sha256": "1cde8bd4e2d4d753cb34f88be3abe48f83f08cdd1efdad229ac6a3fe0f4d609c",
+      "lines": 116
+    },
+    {
+      "path": "tests/browser/accessibility/board-api.mjs",
+      "sha256": "92bfaa2541abba04cc1269c81799f249a3f7f15cc4c25a9efe069546fccb54a1",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "attribution": "Existing independent whole-file source receipt; current postimage equality verified; no new first-read credit.",
+      "receipt_sha256": "1cde8bd4e2d4d753cb34f88be3abe48f83f08cdd1efdad229ac6a3fe0f4d609c",
+      "lines": 1
+    },
+    {
+      "path": "tests/browser/accessibility/entry.mjs",
+      "sha256": "1dbfb607b2f8b41a9be60834a10c4210f5f6937e0ea1477d30f0c84a003d7441",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "attribution": "Existing independent whole-file source receipt; current postimage equality verified; no new first-read credit.",
+      "receipt_sha256": "1cde8bd4e2d4d753cb34f88be3abe48f83f08cdd1efdad229ac6a3fe0f4d609c",
+      "lines": 345
+    },
+    {
+      "path": "tests/browser/accessibility/runtime.mjs",
+      "sha256": "ba64d45fb9c8baf32a4bfacf64dfb99aa8293c80e9419526a4f9889b4be23b82",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "attribution": "Existing independent whole-file source receipt; current postimage equality verified; no new first-read credit.",
+      "receipt_sha256": "1cde8bd4e2d4d753cb34f88be3abe48f83f08cdd1efdad229ac6a3fe0f4d609c",
+      "lines": 181
+    },
+    {
+      "path": "package.json",
+      "sha256": "20b316c9aeda2c983e744e629cb087e3e29f42d56a75a90439d2166b1bf88d5d",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "attribution": "Existing independent whole-file source receipt; current postimage equality verified; no new first-read credit.",
+      "receipt_sha256": "1cde8bd4e2d4d753cb34f88be3abe48f83f08cdd1efdad229ac6a3fe0f4d609c",
+      "lines": 74
+    },
+    {
+      "path": "docs/operations/accessibility-fixtures.md",
+      "sha256": "2c52cf3f2b0181900eea700248284649652cf4c52fe87642e64c54113edab13c",
+      "status": "historical_reviewed",
+      "depth": "complete_file_source_review",
+      "attribution": "Frozen UI121 whole-file receipt at this historical SHA; current guide is separately attributed by complete preimage plus doc-only122 delta. No new unique read credit.",
+      "receipt_sha256": "1cde8bd4e2d4d753cb34f88be3abe48f83f08cdd1efdad229ac6a3fe0f4d609c",
+      "lines": 11
+    }
+  ],
+  "coverage_csv_sha256": "81ddf44b517276decf05e093ea17eccb1a28f17463f21ec156d16fd115f3b25e",
+  "catalogs": {
+    "node_tests": 673,
+    "selected_accessibility_browser_controls": 24,
+    "separate_diagnostic_browser_controls": 38,
+    "actual_combined_browser_aggregate_executed": false,
+    "historical_initial24_and38_runs_remain_separate": true,
+    "later_actual_combined_browser_aggregate_executed": true,
+    "later_aggregate_scope": "Separate source121 build-first local unchanged62 run; original UI121 catalog result is unchanged."
+  },
+  "workflow_matrix": [
+    {
+      "workflow": "Selected navigation, dialogs, tabs, tables and standalone states",
+      "acceptance": "passed_selected_fixture_controls",
+      "evidence": "24-control browser catalog",
+      "limit": "Actual components; synthetic authentication/API/form boundaries."
+    },
+    {
+      "workflow": "Login/profile/phone field errors and passkey-list error announcement semantics",
+      "acceptance": "confirmed_gaps_repaired_and_selected_controls_passed",
+      "evidence": "Original C01-C04 failures; final permanent24",
+      "limit": "DOM associations and role semantics tested; actual screen-reader speech not certified."
+    },
+    {
+      "workflow": "Pagination terminal pages and asynchronous focus ownership",
+      "acceptance": "passed_supported_positive_and_negative_controls",
+      "evidence": "Completed-loading failure reproduced; repaired two directions and four ownership controls",
+      "limit": "User-moved focus, supported date-filter supersession, failed request and rapid activation covered; disabled Season/Reset not forced."
+    },
+    {
+      "workflow": "Slate and settings regression",
+      "acceptance": "earlier_diagnostic38_and_later_unmodified62_passed",
+      "evidence": "Earlier28+10 diagnosticrun; lateractualcleanbuild+unmodified28+10+20+4aggregate",
+      "limit": "Earlierdiagnostic3 overlays retained; lateractual62hasnone. LocalChrome nothostedCI."
+    },
+    {
+      "workflow": "Frontend unit/contracts and production asset generation",
+      "acceptance": "passed_673_and_global_quality_builds",
+      "evidence": "673 retained identities and137 prior helper/test hashes; format/lint/types/main client+SSR/standalone builds",
+      "limit": "Static closure of380 main outputs; standalone10 retained as proof only; no running SSR acceptance."
+    },
+    {
+      "workflow": "Real authentication, passkeys, authorization and billing",
+      "acceptance": "outside_fixture_certificate",
+      "evidence": "Source ownership and separate backend tests remain distinct evidence",
+      "limit": "These UI fixtures neither replace nor invalidate backend evidence. Release requires the applicable real deployment configuration and authorized end-to-end outcome; no real credentials or purchases exercised here."
+    },
+    {
+      "workflow": "Backend API parity and release PHP suite",
+      "acceptance": "separate_frozen_PHP_accepted_real_API_runtime_scope_separate",
+      "evidence": "Full15 independently accepted10344tests/66675assertions on frozenprivate121; no transfer of browser counts into PHP or production acceptance.",
+      "limit": "No transfer from673/24/38 into PHP or production backend acceptance."
+    },
+    {
+      "workflow": "Assistive technology and native date keyboard selection",
+      "acceptance": "manual_assessment_unverified",
+      "evidence": "Native and uncontrolled select diagnostics both showed environment limitation",
+      "limit": "B01 proves reachability/labeling plus programmatic functional selection; no native keyboard-selection, VoiceOver, contrast, zoom/reflow or WCAG conformance claim."
+    },
+    {
+      "workflow": "Hosted CI, running SSR, production delivery and capacity",
+      "acceptance": "separate_operational_acceptance_required",
+      "evidence": "Local static builds and isolated fixtures only",
+      "limit": "No actual hosted aggregate, SSR server, notification delivery, deployment or measured capacity certificate."
+    },
+    {
+      "workflow": "Optional disabled features",
+      "acceptance": "remain_subject_to_existing_configuration",
+      "evidence": "No feature enablement or entitlement change in UI121",
+      "limit": "A disabled optional feature is not declared a failing enabled workflow; enabling it requires its owning acceptance evidence."
+    }
+  ],
+  "assets": {
+    "main_outputs": 380,
+    "obsolete_outputs_removed": 181,
+    "standalone_outputs_proof_only": 10
+  },
+  "preserved_history": "Earlier global checkpoint failed on five browser-test ESLint errors; the original failed result remains failed. Minimal test-source corrections were followed by fresh24 and fresh673/global qualification. Original accessibility failures, fixture deficiencies and environment refusals remain distinct.",
+  "publication_privacy": "No host paths, control-plane identifiers, credentials or raw fixture payloads included.",
+  "release_status": "Private integration accepted; no shared application merge, deployment or full-release claim.",
+  "separate_PHP_checkpoint": {
+    "tests": 10344,
+    "assertions": 66675,
+    "final_gate_sha256": "4699fb8aa9a4c9d1c0d891163c2eaf6790a86583851b18e9da41dd93c01ba0a0",
+    "scope": "Separate frozen private121 local PHP acceptance; browser fixtures do not certify real backend/API operations."
+  },
+  "later_actual_clean_build_browser_aggregate": {
+    "status": "accepted_local_unmodified62",
+    "checkpoint": "clean121-build-browser62-scoped-checkpoint-2026-11-28.md",
+    "catalog": {
+      "slate_comparisons": 28,
+      "settings_variants": 10,
+      "selected_accessibility": 20,
+      "pagination_ownership": 4,
+      "total": 62,
+      "baseline_screenshot_comparisons": 0
+    },
+    "provenance_sha256": {
+      "actual_outcome": "4ed9942b90e184b42667bf1c2f5d8bab865b198f51d2742d14ffe4a310f43948",
+      "independent_readback": "3446a2d52262ca2b3ba169a74caaf12cf91228e758dcc572e22d31e2de9d0170",
+      "independent_donor_stage_supplement": "548a15ae8a1ec0b32b832466c58c66aaaeb1b03cc9b399ff196a10a977ca8507",
+      "preserved_missing_build_failure": "c21d157a1a193efc08d8138542ddb5216d5810c901050da97aacce196665ddc4"
+    },
+    "scope": [
+      "Local installedChrome; actualhostedPlaywright/CI notexecuted.",
+      "No freshSSRbuild or prior380clientSSR byteequivalence.",
+      "Synthetic API/auth/forms/push, no realcustomer/provideroperation or deployment.",
+      "Permanent24 networkreceipt scope only; legacy38 loopback/WS/browserbackground limits retained.",
+      "Native date keyboard selection/manualscreenreader/contrast/zoom/reflow/runningSSR/productiondelivery/capacity notcertified."
+    ]
+  },
+  "source_coverage_scope": "Frozen UI121 source12. Eleven app/test/package postimages remain current126; historical guide2c52 is not falsely represented as current1e8.",
+  "current_guide_attribution": {
+    "path": "docs/operations/accessibility-fixtures.md",
+    "status": "reviewed",
+    "depth": "complete_preimage_plus_exact_doc_delta",
+    "complete_preimage_sha256": "2c52cf3f2b0181900eea700248284649652cf4c52fe87642e64c54113edab13c",
+    "complete_preimage_receipt_sha256": "1cde8bd4e2d4d753cb34f88be3abe48f83f08cdd1efdad229ac6a3fe0f4d609c",
+    "post_sha256": "1e8e3cc005af63aaf579761b8ff5652d7f890f7f59299da55682bf83f83b5a96",
+    "adoption_ordinal": 122,
+    "adoption_receipt_sha256": "88fe81030eb6c9fba6f2743485d043dc0cb12451f05dc59afc52e6a11d629dea",
+    "delta": "One explicit fresh-checkout npmrunbuild prerequisite sentence; all other guide content preserved.",
+    "new_unique_first_read_credit": 0
+  },
+  "current_release_relation": {
+    "private_adoption_count": 126,
+    "current_index_sha256": "cc1a2038edc0a01d4242ff11af201c5e6e97120fedb79fa335e1ceb08852277f",
+    "Full15_and_build_first62_tested_source": 121,
+    "later_deltas": {
+      "122": "Two documentation paths: scheduler-reference sentence and browser guide prerequisite.",
+      "123": "One redundant EOF LF removed; exact AST with locations and compiled-code conservation on pinned CPython3.12.14, no module execution."
+    },
+    "current_selected_source_reconciliation": "Final126: 5,139 selected paths; 5,104 complete-source or reviewed-delta; 35 typed dispositions; zero unattributed. See final126 coverage/version receipts."
+  },
+  "publication_release_binding": {
+    "final_private_adoption_count": 126,
+    "final_index_sha256": "cc1a2038edc0a01d4242ff11af201c5e6e97120fedb79fa335e1ceb08852277f",
+    "actual124_receipt_sha256": "1a590b774577ae2d010b71aa364d07e15757c78ced172c7021ce47f63053eeb9",
+    "actual125_receipt_sha256": "8b5e23923f7a4390bbaeb15a1b1db980809d27c8c0b2b07dd0908aba21b12fef",
+    "native126_relation": "Private126 corrects native CI partition preparation in the existing test workflow; declaration metadata alone is not a hosted native execution pass.",
+    "coverage_relation": {
+      "selected_paths": 5139,
+      "complete_source_or_reviewed_delta": 5104,
+      "typed_dispositions": 35,
+      "unattributed": 0,
+      "not_new_manual_whole_file_credit": true
+    },
+    "first_hosted_epoch": {
+      "successful": 10,
+      "failed": 5,
+      "cancelled": 2,
+      "NFL_ARM64_3_12_16": 154,
+      "MLB_ARM64_3_12_16": 99,
+      "contracts_separate_inventory": 20,
+      "corrected_head_replay": "SDK TypeScript/Swift/Kotlin successful at 6d9aa75; remaining PHP/SQLite/native/aggregate pending at 15:39 UTC snapshot."
+    }
+  },
+  "corrected_head_ci126": {
+    "head": "6d9aa75a7570656093d88c4016c2d3f38c722476",
+    "sdk_receipt_sha256": "1544a3f42b6d3689ced368848f38b6dabae5839895c13884833aa699db0899a1",
+    "sdk_independent_readback_sha256": "3ed3f4d66825931895db181066a7d0a94d97d56cb2a1e617a32688a32261dca1",
+    "coverage_proposal_sha256": "e035b6ce5008575d52fdef0cca63096409a3535763aede1d94e4dc7f62501ff8",
+    "fast_lane_receipt_sha256": "c9f69d0bd501c850d4442ac80c392b080a4165eb057c08a82e5b953e69a2cf49",
+    "actual_sdk_checkout": "0b1ade3182d58e5031da1299e996a9e6e10360b3",
+    "tested_merge_tree_identity_sha256": "6fce3bbd2e83cacb1177a7b3351c603ca74fc92e1d20ad1f92f45e2e09e60230",
+    "not_a_new_full15_or_source121_browser_execution": true,
+    "snapshot": "Latest saved watch005; no new API poll",
+    "successful_jobs": [
+      "SDK TypeScript",
+      "SDK Swift",
+      "SDK Kotlin",
+      "quality",
+      "standalone frontend",
+      "Chromium",
+      "Redis",
+      "NFL science",
+      "MLB science",
+      "inventory",
+      "isolated interoperability",
+      "PHP shards1\u20134"
+    ],
+    "pending_jobs": [
+      "SQLite5",
+      "SQLite6",
+      "native",
+      "aggregate"
+    ],
+    "node_tests": {
+      "passed": 673,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "browser_accounting": "28 slate +10 settings +20 accessibility printed; unchanged four-ownership command normal exit, no new per-ID artifact",
+    "current_status_document": "scope-of-work.md",
+    "source_version_document": "clean-release-source-version126.json"
+  }
+}

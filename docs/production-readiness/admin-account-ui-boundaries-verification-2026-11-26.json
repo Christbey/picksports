@@ -1,0 +1,47 @@
+{
+  "primary_full_files": 4,
+  "supplemental_full_reads": 7,
+  "before": {
+    "unsafe_link": {
+      "semantic_failed": 1,
+      "positive": 1,
+      "log": "/private/tmp/picksports-admin-feedback-link-before.log"
+    },
+    "anchor": {
+      "semantic_failed": 1,
+      "positive": 2,
+      "log": "/private/tmp/picksports-admin-submission-anchor-before.log"
+    }
+  },
+  "after": {
+    "compiled_ssr_passed": 3,
+    "log": "/private/tmp/picksports-admin-account-final-node.log",
+    "http_reachability_positive": {
+      "passed": 1,
+      "assertions": 16,
+      "seconds": 2.03,
+      "log": "/private/tmp/picksports-admin-feedback-http-proof.log"
+    }
+  },
+  "limits": [
+    "No executable URL clicked; SSR emission and actual fake-DB input reachability only",
+    "Raw submitted context retained, no server data filtering or historical rewrite",
+    "No billing/permission server mutation logic changed",
+    "No concurrency/atomicity/full feature certification of read-only tier/permission screens",
+    "New UI source postdates public538 global/frontend and client/SSR checkpoint"
+  ],
+  "checks": {
+    "typecheck": {
+      "passed": true,
+      "log": "/private/tmp/picksports-admin-account-typecheck.log"
+    },
+    "scoped_eslint": {
+      "passed": true,
+      "log": "/private/tmp/picksports-admin-account-eslint.log"
+    },
+    "exact_test_pint": {
+      "passed": true,
+      "log": "/private/tmp/picksports-admin-account-pint.log"
+    }
+  }
+}

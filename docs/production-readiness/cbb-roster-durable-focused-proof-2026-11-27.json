@@ -1,0 +1,9 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/cbb-roster-quiet-repair-proof-20261127.tar.gz",
+  "sha256": "5665390e039a33058f442c73dfd5e11eee08c01c3c94575968a56bbdf39401a5",
+  "bytes": 17339,
+  "files": 28,
+  "full_readback_verified": true,
+  "evidence_unchanged": true,
+  "scope": "Accepted CBB roster focused proof: exact allowlisted source/preimages/portable/native logs/scripts/receipts. Excludes worktree/dependencies/runtime/tempfiles/realenv/fixture credential state; native-state rootpointeronly validated. No production/history data."
+}

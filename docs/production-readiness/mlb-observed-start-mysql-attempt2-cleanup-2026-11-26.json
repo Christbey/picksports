@@ -1,0 +1,75 @@
+{
+  "snapshot_root": "/private/tmp/picksports-current23-mlb-myn0yu71",
+  "started_at_utc": "2026-11-26T11:51:59.310366+00:00",
+  "source_files": 5711,
+  "dependency_files": 15860,
+  "source_manifest_sha256": "44ecfac4d790966bb40e37f138297dc8bd8cd082929bde2f258c4589e9ec1a05",
+  "production_accessed": false,
+  "environment_allowlist": true,
+  "memory_limit": "128M",
+  "chunks": [
+    {
+      "name": "schema-preflight",
+      "path": "tests/Integration/MySql/SchemaInstallPreflightTest.php",
+      "exit_code": 0,
+      "seconds": 10.11,
+      "summary": "1 passed (4 assertions)",
+      "log_sha256": "5df3adda14db744c38cbb8ef16b1127eaea6aeeeb5249073dbe6beed0ac0111b"
+    },
+    {
+      "name": "twentythree-upgrade",
+      "path": "tests/Integration/MySql/CandidateCorrectionMigrationUpgradeTest.php",
+      "exit_code": 0,
+      "seconds": 9.9,
+      "summary": "1 passed (192 assertions)",
+      "log_sha256": "d7cb0dfd003fdd3afd513716ec2458c2bc4cfcba4ddf8fb4432684fbfc3bd53d"
+    },
+    {
+      "name": "mlb-epoch-json",
+      "path": "tests/Integration/MySql/MlbObservedStartIntegrityTest.php",
+      "exit_code": 2,
+      "seconds": 19.6,
+      "summary": "1 failed, 1 passed (26 assertions)",
+      "log_sha256": "e959a834f3e7e298b8a08ef5ca58cbbf52d6e5d319bd5c575406e90845e0e064"
+    }
+  ],
+  "identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "identity_after": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "migration_rows": 379,
+  "tables": 269,
+  "shutdown_identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "server_stopped": true,
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "source_unchanged": true,
+  "dependencies_unchanged_except_declared_generated_cache": true,
+  "synthetic_environment_unchanged": true,
+  "completed_at_utc": "2026-11-26T11:52:41.851813+00:00"
+}

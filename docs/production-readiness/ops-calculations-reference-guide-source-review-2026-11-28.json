@@ -1,0 +1,6 @@
+{
+  "status": "SOURCE_ONLY_COMPLETE_DOCUMENTATION_REVIEW",
+  "coverage_csv": "ops-calculations-reference-guide-complete-2026-11-28.csv",
+  "coverage_sha256": "be627f0878df4462727a967653ea3a2d6079a2776269a2fd058ef41e8b51a0e5",
+  "limits": "Entire primary body read in eight bounded untruncated chunks. Owning source paths are cross-reference pointers, not freshly whole-read source or independently executed/calibrated formula verification. No model fit, provider/production read, app/test execution, change to coefficients/approval, unique-firstread or global source certification."
+}

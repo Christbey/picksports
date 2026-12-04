@@ -1,0 +1,24 @@
+# Independent prop correction review — November 25, 2026
+
+Read-only cross-review of the new prop receipt migration/model/recorder/command, complete shared prop model and two refresh implementations, complete GradePlayerProps, and bounded changed PlayerPropAnalyzer admission/persistence methods. Source may still be changing under its owning agent; exact hashes identify the reviewed snapshot and must be invalidated when changed. No tests, database access, provider calls or edits to implementation occurred in this review.
+
+## Verified issues reported immediately
+
+1. PlayerPropGradeRevision guards save/delete and eventful updates, but its reviewed snapshot did not override Eloquent's separate incrementOrDecrement path. incrementQuietly/decrementQuietly can therefore mutate receipt revision or numeric identities without save/events. The identical framework path was already reproduced with the new legacy receipts. Owner notified to guard and regress these entry points. AbstractPlayerProp has the same bypass for frozen numeric entry fields such as line/player_id: a later entry-hash conflict is detection, not prevention of the mutation. No raw-SQL immutability claim is appropriate.
+2. Shared odds refresh still infers player_id using first full-name substring,82% similarity and first last-name matches. The new grader correctly refuses ambiguous missing-ID names but trusts a stored linked ID, so a guessed ingestion link can still grade the wrong player. Owner/root notified: preserve explicit reviewed mapping identity; otherwise require a unique normalized exact name across the two game teams, with ambiguity/near-name/last-name-only left unlinked. This is a pre-existing owning-path gap, not newly introduced by the receipt service.
+
+These are reported findings against the coverage hashes, not a claim they remain after the owner's later fixes. Parent must retain focused before/after evidence and independent final recheck.
+
+## Reviewed mechanisms
+
+The grading transaction locks game, current stat rows, sorted player identities, prop, then latest receipt. Changed analyzer persistence and refresh paths take the same game lock first. Within these reviewed paths this avoids an inverted same-game lock order; arbitrary callers/other ingesters are not globally certified. The recorder validates entry hash against the retained head, reads current rows with locking reads, and receives a derive callback using that locked collection. Linked stat selection requires exactly one matching player ID; missing links require one normalized exact name. Scalar/composite missing fields remain unavailable; unsupported markets remain pending.
+
+Semantic stat fingerprints exclude database stat row ID and created/updated timestamps, sort semantic rows deterministically, and retain observed IDs separately in the receipt. Thus delete/reinsert of equivalent stat content need not create a false changed-stat grade. Player identity/content remains part of semantic evidence. Actual-to-pending correction clears current grading fields while storing previous projection and source evidence; prior receipts remain. Fingerprints explicitly describe a local locked observation, not an authoritative provider revision ordering guarantee.
+
+The six nullable sport-specific receipt foreign keys use restrict-on-delete. The model requires exactly one matching sport/table/source identity. This protects receipted props from normal parent deletion and the shared bulk refresh excludes graded or receipted entries. CFB refresh also leaves receipted quote entries unchanged. Fresh mutable quote entries can be separate rows; an existing CFB quote_key remains a single frozen contract rather than being overwritten. Analyzer admission excludes graded/receipted entries, and its changed persistence helper rechecks frozen state under locks before saving. The full2941-line forecasting algorithm was not independently reviewed by this bounded correction pass.
+
+## Explicit limits
+
+The repair command validates syntax/count and processes requested prop IDs independently, reporting not-found/identity failures. It is not an all-IDs atomic transaction: an earlier valid ID can commit before a later missing ID is reported. Dry-run uses the same current-state transaction/locks but does not write. All current reviewed sport models use ordinary application connections; this review does not certify arbitrary per-model alternate connections or production settings.
+
+Model input inference/odds refresh identity needs the correction above. Missing MLB-specific prop mappings or absent WCBB support are not supplied by this patch. Cached readers, provider-stat revision ordering and universal SQL immutability remain separate boundaries. Root reserves actual MySQL/concurrency verification; no such result is claimed here.

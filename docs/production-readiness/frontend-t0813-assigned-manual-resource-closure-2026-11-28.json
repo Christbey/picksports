@@ -1,0 +1,448 @@
+{
+  "status": "ASSIGNED_MANUAL_QUEUE_COMPLETE_ROOT_BLADE_OWNED_SEPARATELY",
+  "inventory": "private-candidate-current-file-inventory-2026-11-28T0813Z.csv",
+  "inventory_sha256": "d9ac3b8a32978cc68c68f7039ca6400e67e6bfa03102c7bf11b088ca238b4db2",
+  "T0813_noncomplete_manual_paths": 36,
+  "now_exact_matching_complete_source_receipts": 35,
+  "child_assigned_manual_remaining": 0,
+  "root_owned_separate_remaining": [
+    {
+      "path": "resources/views/app.blade.php",
+      "sha256": "c210080c7603c3cd56ad66f4d15a8a3a676435bbadeeed079e0c375a9eb6386b",
+      "original_inventory_status": "requires_recheck_hash_mismatch",
+      "matching_complete_receipts": []
+    }
+  ],
+  "generated290_excluded_from_manual_read_credit": 290,
+  "generated_disposition_receipt": "frontend-t0655-generated-wayfinder-disposition-2026-11-28.csv",
+  "generated_disposition_sha256": "3d2e4fa02416fd32c25c3c3a3a56cb120bb9e53e9a1661e4e681f5bad276b370",
+  "closed_rows": [
+    {
+      "path": "resources/js/components/NflTeamMetricsBoard.vue",
+      "sha256": "cc3e6e8a942d25d5f8eeb86807722b35f4879c5943c81beca5dd85c1de5ca490",
+      "original_inventory_status": "reviewed_depth_unspecified",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0655-metrics-boards-two-complete-2026-11-28.csv",
+          "receipt_sha256": "608ab8aaaa81e39beba2170adbd850056654d667f243df40aab884061a3b41b5",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/SportTeamMetrics.vue",
+      "sha256": "94603d40248323c9b149c20eb445d4bd3d5585f171f4d40c4e0abbdf32a75c20",
+      "original_inventory_status": "reviewed_depth_unspecified",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0655-metrics-boards-two-complete-2026-11-28.csv",
+          "receipt_sha256": "608ab8aaaa81e39beba2170adbd850056654d667f243df40aab884061a3b41b5",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/dashboard/DashboardLiveStrip.vue",
+      "sha256": "45ab2baf772f338ce056c4c17b1e8290a52d217ecdec906cf7e1277890a7ce8f",
+      "original_inventory_status": "requires_recheck_hash_mismatch",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-nba-dashboard-signals-two-complete-2026-11-28.csv",
+          "receipt_sha256": "f78f6dfb2fa92deb975726b76b87cddc38cacfb4a0967173f73874464f4ef83f",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/dashboard/DashboardPredictionRow.vue",
+      "sha256": "3824e5c1a4970468ffc37328a016ca6b4c1f3f6b0710014a52028291e8f26360",
+      "original_inventory_status": "requires_recheck_hash_mismatch",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-prediction-rows-four-complete-2026-11-28.csv",
+          "receipt_sha256": "ff2489fe2ad0a94b539ca00885cd037b1465fadc58ae1d40954b98e5f16a55a1",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/game-page/CfbLiveBettingCard.vue",
+      "sha256": "317c815804a55d02c63e3979bc185b299152025f7978287f1220cd9ba25b9480",
+      "original_inventory_status": "reviewed_targeted",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-live-checklist-two-complete-2026-11-28.csv",
+          "receipt_sha256": "130fcedb3b2e49555ab35c8ab7490fa5cba36fa888baee1ce71f3a7bfc676bdb",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/game-page/InjuryReportCard.vue",
+      "sha256": "f2d367ff79cd15e3f0a19bdc01c6f40a052546efe45509fd18b4ac00b1eac2bd",
+      "original_inventory_status": "requires_recheck_hash_mismatch",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-matchup-availability-two-complete-2026-11-28.csv",
+          "receipt_sha256": "768075191e513fd7e9c4a1eed292ee8806bfda07d604593979f8c97dd195656f",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/game-page/MatchupHero.vue",
+      "sha256": "0a060fe6bd804bab7ef215db82e4bb952afae59ac3c9348d95e2b468167fad1f",
+      "original_inventory_status": "requires_recheck_hash_mismatch",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-matchup-availability-two-complete-2026-11-28.csv",
+          "receipt_sha256": "768075191e513fd7e9c4a1eed292ee8806bfda07d604593979f8c97dd195656f",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/game-page/NFLPredictionModelCard.vue",
+      "sha256": "42f2e422a0fcdc5ccd334e85e82c9ee3c25c08447e9ef4f63ac3d667bf988f98",
+      "original_inventory_status": "requires_recheck_hash_mismatch",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-nfl-market-model-two-complete-2026-11-28.csv",
+          "receipt_sha256": "4b78762d6d4ac0569a1e770a9091b29deab96d3ba86219d1e8a789c3cbb0b20d",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/game-page/NflMarketHistory.vue",
+      "sha256": "7c045cfa443e492351837c722641bf9a6bcef0c8bb16afa265f1afea67770c5a",
+      "original_inventory_status": "inventoried_only",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-nfl-market-model-two-complete-2026-11-28.csv",
+          "receipt_sha256": "4b78762d6d4ac0569a1e770a9091b29deab96d3ba86219d1e8a789c3cbb0b20d",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/game-page/NflMatchupCatalog.vue",
+      "sha256": "debf5b3cbd5149847877a620d1680b38bb572832958486b63b8e9205f79463ad",
+      "original_inventory_status": "inventoried_only",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-live-checklist-two-complete-2026-11-28.csv",
+          "receipt_sha256": "130fcedb3b2e49555ab35c8ab7490fa5cba36fa888baee1ce71f3a7bfc676bdb",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/game-page/NflTeamEvidencePanel.vue",
+      "sha256": "8283b9da26959305515b8408bc276f663c82a37adab3b32898fcc3363aa623f5",
+      "original_inventory_status": "inventoried_only",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-evidence-card-three-complete-2026-11-28.csv",
+          "receipt_sha256": "0571ab790d562bd49a18fa923787404f8de9d4741c343972012b1fff6a9836fa",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/game-page/TopPerformersCard.vue",
+      "sha256": "a504ed5e9f08eb8594fc9dff5759c5fa1087d93a6a85a440675e85370e03affb",
+      "original_inventory_status": "requires_recheck_hash_mismatch",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-prediction-rows-four-complete-2026-11-28.csv",
+          "receipt_sha256": "ff2489fe2ad0a94b539ca00885cd037b1465fadc58ae1d40954b98e5f16a55a1",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/mlb/MlbMatchupPeriodInsights.vue",
+      "sha256": "8dbfe6e6888dc8c95ee7e4ba3355b1634a4c209c73569c181d043290d99c6a57",
+      "original_inventory_status": "inventoried_only",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-period-signals-three-complete-2026-11-28.csv",
+          "receipt_sha256": "1b1823dfa9061e4bbbdb028f3f5bf510194e9b7334a759ec7c54990f91b413d8",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/mlb/MlbMatchupPeriodModels.vue",
+      "sha256": "598e58baa0034dc9088ba5df3fb5ff451df5f0e8ca2de99fd00eab2ed195c7b3",
+      "original_inventory_status": "inventoried_only",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-period-signals-three-complete-2026-11-28.csv",
+          "receipt_sha256": "1b1823dfa9061e4bbbdb028f3f5bf510194e9b7334a759ec7c54990f91b413d8",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/nba/NbaSignalsPanel.vue",
+      "sha256": "00b077c2c297176560e61682bdc9d2c852b644a31c55b31f22779617e6b95744",
+      "original_inventory_status": "inventoried_only",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-nba-dashboard-signals-two-complete-2026-11-28.csv",
+          "receipt_sha256": "f78f6dfb2fa92deb975726b76b87cddc38cacfb4a0967173f73874464f4ef83f",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/nfl/NflEvidenceLeaderboard.vue",
+      "sha256": "bddbcaf1f979717bb8b5fbb80e324e8d94ae5b156f02e1cd130303e1176cfaa5",
+      "original_inventory_status": "inventoried_only",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-evidence-card-three-complete-2026-11-28.csv",
+          "receipt_sha256": "0571ab790d562bd49a18fa923787404f8de9d4741c343972012b1fff6a9836fa",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/nfl/NflSignalsPanel.vue",
+      "sha256": "37748d392576b67ae211517fe9c97614b1aa6608d2e46f14308d906a92998684",
+      "original_inventory_status": "inventoried_only",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-period-signals-three-complete-2026-11-28.csv",
+          "receipt_sha256": "1b1823dfa9061e4bbbdb028f3f5bf510194e9b7334a759ec7c54990f91b413d8",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/predictions/PredictionBoardResults.vue",
+      "sha256": "ebdb99a09c8794f0485b5b403bd2c99521c10f581d765e8019a6addff6f81424",
+      "original_inventory_status": "requires_recheck_hash_mismatch",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-prediction-rows-four-complete-2026-11-28.csv",
+          "receipt_sha256": "ff2489fe2ad0a94b539ca00885cd037b1465fadc58ae1d40954b98e5f16a55a1",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/predictions/PredictionTableRow.vue",
+      "sha256": "9a75d6383010ef88f43b37c8da5bd63450f668e97c63654002043c32e8a2c15e",
+      "original_inventory_status": "inventoried_only",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-prediction-rows-four-complete-2026-11-28.csv",
+          "receipt_sha256": "ff2489fe2ad0a94b539ca00885cd037b1465fadc58ae1d40954b98e5f16a55a1",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "resources/js/components/predictions/UnifiedPredictionCard.vue",
+      "sha256": "268b50ef1b2da776bf9e8eb347191b6b26c4fc5bc9c3a94f9ec77810e5dc8f00",
+      "original_inventory_status": "requires_recheck_hash_mismatch",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-evidence-card-three-complete-2026-11-28.csv",
+          "receipt_sha256": "0571ab790d562bd49a18fa923787404f8de9d4741c343972012b1fff6a9836fa",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "resources/js/composables/useNflGamePage.ts",
+      "sha256": "37f229e1c5be1a3d571b63f456cfd5a02cf63969ea9eeeeeff81c55c444a3c02",
+      "original_inventory_status": "requires_recheck_hash_mismatch",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-nfl-game-owner-complete-2026-11-28.csv",
+          "receipt_sha256": "5c644007696203f4734026afc0981ad3bd58e537b83dbc2a92f3221a68136170",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "resources/js/config/sport-team-metrics-configs.ts",
+      "sha256": "345ae20b00ea11e6594e09cc9f0552d5fd1d93571b9d9dd71ec1c2bc886210d1",
+      "original_inventory_status": "reviewed_targeted",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-config-account-four-complete-2026-11-28.csv",
+          "receipt_sha256": "b28e572f4a977d5c26176466a2a138d474d282bb0f51e9a7d4b7c364bf2c146c",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "resources/js/layouts/app/AppSidebarLayout.vue",
+      "sha256": "1b79d2a087e926b7e19d62bed0575e72c4cc2f9104d02e48b55b511c270b6838",
+      "original_inventory_status": "reviewed_targeted",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-workspace-diagnostics-four-complete-2026-11-28.csv",
+          "receipt_sha256": "45ca063d58e45134b27499b90702658b332b4f4cbec7d0322316b6ef61a05b7d",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "resources/js/lib/analytics.ts",
+      "sha256": "417611ce4d552512053f13291062222ea5e9f4f3e3aefdb605dd17b69daccad5",
+      "original_inventory_status": "requires_recheck_hash_mismatch",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-config-account-four-complete-2026-11-28.csv",
+          "receipt_sha256": "b28e572f4a977d5c26176466a2a138d474d282bb0f51e9a7d4b7c364bf2c146c",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "resources/js/lib/nflUnitMetrics.json",
+      "sha256": "0d44a95f950338c0f1c137dedc3aa5b60ffd2d4ca300aad24ad94a6cb1073264",
+      "original_inventory_status": "inventoried_only",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-workspace-diagnostics-four-complete-2026-11-28.csv",
+          "receipt_sha256": "45ca063d58e45134b27499b90702658b332b4f4cbec7d0322316b6ef61a05b7d",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "resources/js/pages/Admin/NflExperimentalRatings.vue",
+      "sha256": "14bf47b1dc975fc86fb1225d85bcbea16d360a19d75d0dd12c556515900f13dd",
+      "original_inventory_status": "inventoried_only",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-workspace-diagnostics-four-complete-2026-11-28.csv",
+          "receipt_sha256": "45ca063d58e45134b27499b90702658b332b4f4cbec7d0322316b6ef61a05b7d",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "resources/js/pages/Admin/Subscriptions.vue",
+      "sha256": "243c11ffd1020bcc8bb7e0ac66448f0487caad6f35e22445123e6ddc9ed2249f",
+      "original_inventory_status": "reviewed_depth_unspecified",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-admin-subscription-owner-complete-2026-11-28.csv",
+          "receipt_sha256": "894756a56e23bc1e1e1e53fe970a6b1ffb6312798036debcff5fd181ff04581d",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "resources/js/pages/Debug/PredictionAccess.vue",
+      "sha256": "09fc464dc43289ead315c8aa48d3a60605788d60b782988b956bd5a07a1d4a7b",
+      "original_inventory_status": "inventoried_only",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-workspace-diagnostics-four-complete-2026-11-28.csv",
+          "receipt_sha256": "45ca063d58e45134b27499b90702658b332b4f4cbec7d0322316b6ef61a05b7d",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "resources/js/pages/Legal/Privacy.vue",
+      "sha256": "461034256fbca87e55a6e7faa30e649e01d468669d65b4a0bc1deb79b319cd11",
+      "original_inventory_status": "inventoried_only",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-legal-pages-three-complete-2026-11-28.csv",
+          "receipt_sha256": "f64e8dbdb6980e6518a68775b924616414514027b50f7337fc314aab1437f36e",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "resources/js/pages/Legal/ResponsibleGambling.vue",
+      "sha256": "f52a135e4041c73bd86fa7b25ce1acaa9f264583c47468e67d17f3b9753f2be2",
+      "original_inventory_status": "inventoried_only",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-legal-pages-three-complete-2026-11-28.csv",
+          "receipt_sha256": "f64e8dbdb6980e6518a68775b924616414514027b50f7337fc314aab1437f36e",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "resources/js/pages/Legal/Terms.vue",
+      "sha256": "aa0ce7daee8b198e99e1c65b78d6f67fce126d4c8401acf753ed891e79f81e53",
+      "original_inventory_status": "inventoried_only",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-legal-pages-three-complete-2026-11-28.csv",
+          "receipt_sha256": "f64e8dbdb6980e6518a68775b924616414514027b50f7337fc314aab1437f36e",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "resources/js/pages/Subscription/Plans.vue",
+      "sha256": "b6f0c0b3ca57a2ac37b4593a2d97d00af0cc28f3695b93a65cb27c038c84229b",
+      "original_inventory_status": "requires_recheck_hash_mismatch",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-config-account-four-complete-2026-11-28.csv",
+          "receipt_sha256": "b28e572f4a977d5c26176466a2a138d474d282bb0f51e9a7d4b7c364bf2c146c",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "path": "resources/js/pages/settings/Profile.vue",
+      "sha256": "1add494736168278b4574295281b29c2df2babf58a38b5c23ecda21895075b8d",
+      "original_inventory_status": "requires_recheck_hash_mismatch",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-config-account-four-complete-2026-11-28.csv",
+          "receipt_sha256": "b28e572f4a977d5c26176466a2a138d474d282bb0f51e9a7d4b7c364bf2c146c",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "resources/js/types/api-v2.ts",
+      "sha256": "a400dce221f5ef2b08a81740b70c1ef2d50a749c2dba4b8a096f60031e4932b6",
+      "original_inventory_status": "requires_recheck_hash_mismatch",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-core-sports-types-two-complete-2026-11-28.csv",
+          "receipt_sha256": "617319ef496a8f06fb44f0cffc340879705bad5bd11e31d895f58ffbed6aa638",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "path": "resources/js/types/sports.ts",
+      "sha256": "015db4a626421a445a3e6b28727890794baeb6b39f443617df05f2a4e982297f",
+      "original_inventory_status": "requires_recheck_hash_mismatch",
+      "matching_complete_receipts": [
+        {
+          "receipt": "frontend-t0813-core-sports-types-two-complete-2026-11-28.csv",
+          "receipt_sha256": "617319ef496a8f06fb44f0cffc340879705bad5bd11e31d895f58ffbed6aa638",
+          "line": 3
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Whole current SHA revalidation includes already accepted repair files; not35new firstreads.",
+    "Original T0813 inventory immutable. Later proposed monitoring SFC/PHP/test4 are not adopted and do not replace current-source receipts.",
+    "No full runtime/browser/API/model/approval/release certificate from source review.",
+    "Root owns current Blade metadata closure; no duplicate read credit. Generated provenance remains separate from manual semantics."
+  ],
+  "utc": "2026-11-28T08:29:58.556621+00:00"
+}

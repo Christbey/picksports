@@ -1,0 +1,16 @@
+{
+  "files": 3,
+  "lines": 1757,
+  "coverage_sha256": "262c5f61173d3dc59dfa3b2be9820bde1c190500d47e49eed6a82b93a6bd3b66",
+  "review": "All1757lines complete currentbytes; NBA GeneratePrediction chunks1-200/201-400/401-600/601-800/801-1000/1001-1123;WNBA1-200/201-371;NBA livewhole263. No matching currentwholeCSVreceipt beforepublication; staleolderproof notrelabeled.",
+  "owning_consumers_targeted": [
+    "NBA GeneratePredictionTest/TotalInputIntegrityTest invokeactualpreviewandexecute;ActionsNBAUpdateLivePredictionTest exerciseslivecontract.",
+    "WNBA GeneratePrediction inheritedexecute andsnapshot calculator providecurrentproductionstructure;no delegatedfile wholecredit."
+  ],
+  "qualified_questions": [
+    "NBAisHomeTeamOutcome usesnullablelocation/name asuncheckedsubstringneedles; actualnullablemigration supportsquestion but no NBA behaviorcontrol yet. AdoptedMLBminimalfilter proof doesnottransfer.",
+    "WNBA historicalPITlabels/currentfallback context requireowningallinputauthority proof beforeas-knowncertificate; no invalidscientificpolicy inferredhere.",
+    "NBArestcandidate30limit maydeliberatelyboundinventory; nofilteredcapacityorcurrentrecordclockcertificate claimed."
+  ],
+  "limits": "Sourceonly. NoPHP/Node/native/test/model/providerbodies,formula/default/calibration/approval/source/index change. RootNBA tournamentforecast isnotinthiscohort."
+}

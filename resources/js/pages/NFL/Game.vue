@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
+import { provideNflChartTeams } from '@/composables/useNflChartColors';
+import { storedTimestamp } from '@/lib/dataFreshness';
+import { Button } from '@/components/ui/button';
+import { Activity, ClipboardList, Shield, TrendingUp } from 'lucide-vue-next';
 import BettingPlanCard from '@/components/game-page/BettingPlanCard.vue';
 import DepthChartCard from '@/components/game-page/DepthChartCard.vue';
 import InjuryReportCard from '@/components/game-page/InjuryReportCard.vue';
@@ -23,6 +27,16 @@ const {
     depthCharts,
 } = useNflDetailedGamePage(props.gameId);
 
+provideNflChartTeams(
+    computed(() => ({
+        away: pageProps.value.awayTeam,
+        home: pageProps.value.homeTeam,
+    })),
+);
+
+const forecastSourceUpdatedAt = computed(
+    () => predictionSectionProps.value.prediction?.source_updated_at,
+);
 const awayInjuries = computed(
     () => pageProps.value.awayTeam?.active_injuries ?? [],
 );
@@ -35,18 +49,19 @@ watch(isAdmin, (allowed) => {
     if (!allowed && mobileSection.value === 'research')
         mobileSection.value = 'overview';
 });
-const mobileContent = ref<HTMLElement | null>(null);
-const selectSection = async (section: string) => {
+const selectSection = (section: string) => {
     if (section === 'research' && !isAdmin.value) return;
     mobileSection.value = section;
-    await nextTick();
-    mobileContent.value?.scrollIntoView({ block: 'start' });
 };
-const mobileSections = computed(() => ({
-    overview: 'Overview',
-    ...(isAdmin.value ? { research: 'Research' } : {}),
-    trends: 'Trends',
-    roster: 'Roster',
+const mobileSections = computed<
+    Record<string, { label: string; icon: typeof Activity }>
+>(() => ({
+    overview: { label: 'Overview', icon: Activity },
+    trends: { label: 'Trends', icon: TrendingUp },
+    roster: { label: 'Roster', icon: Shield },
+    ...(isAdmin.value
+        ? { research: { label: 'Research', icon: ClipboardList } }
+        : {}),
 }));
 // Keep panels mounted: navigation must not restart polling or fetch research again.
 const sectionClass = (section: string) =>
@@ -59,56 +74,48 @@ const sectionClass = (section: string) =>
     <SportDetailedGamePage
         v-bind="pageProps"
         compact-matchup
+        trends-workspace
         :linescore-class="sectionClass('overview')"
         :trends-class="sectionClass('trends')"
     >
         <template #afterHero>
             <nav
                 aria-label="Game sections"
-                :class="isAdmin ? 'grid-cols-4' : 'grid-cols-3'"
-                class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 grid gap-1 rounded-xl border bg-background p-1 shadow-lg md:static md:inset-auto md:mb-4 md:flex md:w-fit md:gap-2 md:shadow-none"
+                class="grid grid-cols-4 gap-1 border-b border-border/70 pb-2"
             >
-                <button
-                    v-for="(label, key) in mobileSections"
+                <Button
+                    v-for="(section, key) in mobileSections"
                     :key="key"
                     type="button"
-                    class="min-h-11 rounded-lg px-4 py-2 text-sm font-medium"
-                    :class="
-                        mobileSection === key
-                            ? 'bg-primary text-primary-foreground'
-                            : 'text-muted-foreground'
-                    "
+                    class="min-h-11 min-w-0 flex-1 flex-col gap-1 px-1 text-xs sm:flex-row sm:justify-center"
+                    :variant="mobileSection === key ? 'default' : 'ghost'"
                     :aria-pressed="mobileSection === key"
                     @click="selectSection(key)"
                 >
-                    {{ label }}
-                </button>
+                    <component :is="section.icon" aria-hidden="true" />
+                    {{ section.label }}
+                </Button>
             </nav>
-            <p class="text-xs text-muted-foreground">
-                Latest saved game information · updates may be delayed.<span
-                    v-if="
-                        analysisSectionProps.livePredictionData?.sourceUpdatedAt
-                    "
+            <p
+                v-if="mobileSection !== 'research'"
+                class="text-xs text-muted-foreground"
+            >
+                <span v-if="forecastSourceUpdatedAt"
+                    >Forecast source updated
+                    {{ storedTimestamp(forecastSourceUpdatedAt) }}</span
                 >
-                    Updated
-                    {{
-                        new Date(
-                            analysisSectionProps.livePredictionData
-                                .sourceUpdatedAt,
-                        ).toLocaleString()
-                    }}.</span
-                >
+                <span v-else>Forecast update time unavailable</span>
             </p>
-            <div ref="mobileContent" class="scroll-mt-36 md:hidden" />
             <div :class="sectionClass('overview')">
                 <NflGameEnhancements v-bind="predictionSectionProps" />
-                <button
+                <Button
                     type="button"
-                    class="min-h-11 w-full rounded-lg border px-4 py-3 text-left text-sm font-medium md:hidden"
+                    variant="outline"
+                    class="h-auto min-h-11 w-full justify-start whitespace-normal md:hidden"
                     @click="selectSection('roster')"
                 >
                     View injuries, availability &amp; depth charts →
-                </button>
+                </Button>
             </div>
             <div :class="sectionClass('roster')">
                 <p
@@ -118,6 +125,7 @@ const sectionClass = (section: string) =>
                     Current availability report—not a preserved kickoff roster.
                 </p>
                 <InjuryReportCard
+                    stored-listings
                     :away-team-abbr="pageProps.awayTeam?.abbreviation"
                     :home-team-abbr="pageProps.homeTeam?.abbreviation"
                     :away-injuries="awayInjuries"
@@ -190,7 +198,6 @@ const sectionClass = (section: string) =>
                 </p>
                 <NflGameEnhancements v-bind="recentSectionProps" />
             </div>
-            <div aria-hidden="true" class="h-24 shrink-0 md:hidden" />
         </template>
     </SportDetailedGamePage>
 </template>

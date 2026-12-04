@@ -1,0 +1,41 @@
+{
+  "status": "ACTIVE_ORIGINAL_FULL_RECONCILED_FAILED_LINKED_REVIEW_SCOPED_PASS",
+  "original_portable": {
+    "cases": 11147,
+    "assertions": 75711,
+    "unsuccessful": 5,
+    "scopes": 11,
+    "tool_session": null,
+    "terminal": true,
+    "reconciliation": "/private/tmp/root-cfb-resumed157-PREP/original-portable-full-reconciliation.json",
+    "reconciliation_sha256": "68a2747b422acded213eba0095d7b86c920511c339bf3ab3e06bccee685f8698",
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-original-portable-terminal-h6jsch_y",
+    "manifest_sha256": "5e0811bf1eb9968e8ff54b67a24c60d88cc00cec9d027f484249ffb21c6e45a9",
+    "groups_actual_ESRCH": 12,
+    "fixture_python_source_assets_rehashed": true
+  },
+  "linked_review": {
+    "binding": "/private/tmp/root-cfb-resumed157-PREP/linked-review-binding.json",
+    "work": "/private/tmp/root-cfb-linked-review-btp1zfy5/work",
+    "tests": 7,
+    "assertions": 59,
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-linked-review-scope-wkqe4it3",
+    "manifest_sha256": "3d3c280d8b94aa5077b5db10bd92e1bdd39e15423d4b1cc1ee49d6670e07339a",
+    "apply_available": false,
+    "native_unexecuted": true,
+    "whole_style_metadata_pending": true
+  },
+  "latest_completed_catalog_checkpoint": "outputs/production-readiness/resumed-live-release-state-2026-11-30.json",
+  "next": [
+    "Retain all five failures in the original epoch; verify current successor as a whole after outstanding source work is ready.",
+    "Finish linked-review admission: expiry at final boundary, SQL clock ownership and native physical-row/target checks. It does not grant apply authority.",
+    "Bind independently reviewed exact target/plan authority, durable before/after evidence and atomic release-first Game/linked-Event changes; separate Elo rebuild/publication remains required.",
+    "Finish final per-path attribution, whole native/hosted and operational gates."
+  ],
+  "limits": [
+    "Source157 remains the last accepted whole checkpoint.",
+    "Original full run is terminal; do not keep polling or restart solely due missing handle.",
+    "New recovery review envelope is not an executable plan, approval or recovery apply.",
+    "No staging or production mutation/deployment."
+  ]
+}

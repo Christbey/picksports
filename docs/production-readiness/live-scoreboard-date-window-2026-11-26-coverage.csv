@@ -1,0 +1,12 @@
+path,sha256,status,depth,scope
+app/Services/Api/V2/LiveScoreboardPayloadService.php,530211b30e853dd17ded385fb8ca4aaafc9139952611b1c1b386f6353a3a4668,reviewed,full current file reread,Supplemental source previously read in rail chain; repaired calendar and canonical selection with meaningful HTTP proofs
+app/Http/Resources/CanonicalDashboardPredictionResource.php,214fe65467e59766533dd143a6297a6174b806adb888b2c86bdbaa87f27fd437,reviewed,full file,Current canonical response clock source; other projection math unchanged
+resources/js/types/dashboard.ts,f6cff88e5ec89283335ccb954cba42d8d5f9be81d7df30178995bf3cb54deb61,reviewed,full file,Actual optional-nullable live response variants; omission vs null preserved
+tests/Feature/Api/V2/LiveScoreboardDateWindowTest.php,c4ce9107dccaf35015af03f193d3c0b614f0daaacc1320d7aa33feb384cb2c4e,reviewed,full test fixture,Nine new actual HTTP controls; synthetic source observations and known inputs
+app/Services/Sports/SportsDateWindowService.php,f29f0915aa9094f5474290e5c463eb58ff5a3bf0d74491ac2b228c73986cbc62,reviewed,targeted delegated boundary,"Unchanged owned helper SQL/model dispatch; source contract reuse, not new producer/native acceptance"
+app/Support/NFL/NflGameStart.php,aaca73fddeca24e5f88ae8f42c6384a14f4185ff7900e92bcb20f2bdba269ada,reviewed,targeted delegated boundary,Unchanged exact old imported missing-clock classification
+app/Services/Api/V2/CanonicalSportPredictionQuery.php,62fd822633b485fbb7cc9b130a0206eb41c6bc361365e216c8a47df05b3b862c,reviewed,targeted delegated boundary,Existing published/input/release/current source bindings preserved
+app/Http/Resources/Api/V2/CanonicalSportPredictionResource.php,6a3bc9a01ad5dcf19abaee367a43293e642832e841048b3f975fa5f48f40fa2d,reviewed,targeted delegated boundary,Existing current starts_at contract and response composition
+resources/js/composables/useApiV2Client.ts,47de01ccaaf40559826353800d23b39686e4e331f6108df3fb6b0b1c51b2f386,reviewed,targeted route/consumer,Actual client scoreboard method; rest of large service not claimed
+routes/api-v2.php,dbb62196fdbfef51fd003099a93b01a745892831700a7408faca7802e83a36aa,reviewed,targeted route/middleware,v2.auth no date FormRequest
+routes/web/sports.php,67e39a042be75d26b34f740df122ebc7cf8ad4552c3dcece93c115171d34cc9d,reviewed,targeted route/middleware,auth/onboarded/verified shared service delegation

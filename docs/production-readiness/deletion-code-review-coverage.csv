@@ -1,0 +1,5 @@
+path,sha256,status,review_scope,git_blob,head_equals_index
+app/Actions/CBB/TunePossessionCoefficient.php,bfec0ff89ea1fb582c714ef558dc7ab06618c651bb69cf2393fb2eb33ee88208,reviewed,complete HEAD/index preimage deletion-disposition review only; absent working file; user intent unverified,15eb07a8eeecb5dee202e4608b411d3c5cc133d6,true
+app/Services/NotificationTemplatePreviewService.php,2f17061a1ec0c779619bb1cbf7917c13c5c461b7951f5f7463ee32d10f588c61,reviewed,complete HEAD/index preimage deletion-disposition review only; absent working file; user intent unverified,59de49c31f100d6122800f403610de6fa11d681c,true
+app/Services/TeamLogoStorage.php,098968d939589ccabfdebda93352040bc961a659657df37b2bae5bf85f8dc92a,reviewed,complete HEAD/index preimage deletion-disposition review only; absent working file; user intent unverified,07b68d70e01d9b2ebf45135d4dce13c8a48e6330,true
+app/Services/TeamMetrics/TeamRecordService.php,307c9e5eb0f68f7a7e0a3d93d141aeceeda982224c948e863d18441cfbdfe223,reviewed,complete HEAD/index preimage deletion-disposition review only; absent working file; user intent unverified,ff4d10e554dd2fcb082cd5717b1ea97b9b5449ce,true

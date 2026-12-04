@@ -45,6 +45,17 @@ return [
             'max_time' => 3600,
             'memory' => 768,
         ],
+        'nba-sources' => [
+            'purpose' => 'Dedicated NBA overnight source acquisition; provision before enabling the bridge',
+            'connection' => 'redis',
+            'provisioning' => 'required_before_activation',
+            'timeout' => 600,
+            'tries' => 1,
+            'backoff' => 30,
+            'max_jobs' => 100,
+            'max_time' => 3600,
+            'memory' => 384,
+        ],
     ],
 
     /*

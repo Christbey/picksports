@@ -1,0 +1,20 @@
+{
+  "scope": "Original frozen3-derived runtime; functional SQLite final-output before-controls only, no runtime fix or native/production certification",
+  "receipt": "/private/tmp/ops-inference-before-proof/attempt1.json",
+  "receipt_sha256": "886061c6f537727c08b13bf09193d5360aeaa0dd51d4504dee1bde24a6ae9fde",
+  "log": "/private/tmp/ops-inference-before-proof/attempt1.log",
+  "log_sha256": "0dd60d88493fa9747700b0d5fe1553a35fa59e631ac22f7a025b351f9836f308",
+  "test_sha256": "c562e1fce099791e1c0df35d0ba631e3e0e9da2dea7152d7482a83e8c94088c0",
+  "failed": 6,
+  "passed_controls": 2,
+  "assertions": 59,
+  "memory_limit": "128M",
+  "pest_seconds": 12.12,
+  "observations": [
+    "Legacy target status or starter drift still persisted three outputs",
+    "Canonical target status, starter or withdrawn publication still persisted three outputs",
+    "Same-status removal of synthetic promoted-market role still persisted one stale promoted_shadow output"
+  ],
+  "fixture": "Real protected tabular registration and source admission, disjoint inference target, opaque synthetic bundle and fake PHP child; post-inference scheduling callback; original protected training report/hash unchanged. Trusted SQL market-role fixture is not a scientific promotion approval.",
+  "status": "Open final-output repair; source review approved concrete before-controls; no passing repair or release claim"
+}

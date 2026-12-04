@@ -1,0 +1,2 @@
+path,sha256,status,depth,scope,lines
+app/Console/Commands/Api/V2OpenApiGenerateCommand.php,082ebdade63d9d45477976c5c3f1670579aaa83c7afda8d55e2c393a26ac24dc,reviewed,complete,All2115lines source/read-only selected route/request/schema correspondence; not124schema runtime certification,2115

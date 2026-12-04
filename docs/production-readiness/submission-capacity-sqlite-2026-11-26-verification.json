@@ -1,0 +1,11 @@
+{
+  "exit_code": 1,
+  "seconds": 2.43,
+  "source_hashes": {
+    "database/migrations/2026_11_26_180000_expand_submission_page_url_capacity.php": "8fbeab06a90ec5733640e0476bda01f8fdca0ef10f80cd42e6cc04d7b3877bb4",
+    "tests/Architecture/MigrationSafetyTest.php": "05e447c18ff721a8b57df67f82a86606708225f7bc0bd086be99b876dac76f82",
+    "tests/Feature/Admin/UserOverviewControllerTest.php": "d9d46302053015e0623a8dd260806897f481d51ff85362a9c589f11ae4f6fd25"
+  },
+  "source_unchanged": true,
+  "scope": "Private synthetic SQLite actual CLI; no real billing/provider"
+}

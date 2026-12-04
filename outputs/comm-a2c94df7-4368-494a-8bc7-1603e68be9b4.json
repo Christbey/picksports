@@ -1,0 +1,5 @@
+{
+  "status": "command.success",
+  "output": "{\n    \"spread.validation_baseline_mae\": {\n        \"before_database\": 13.961739130434761,\n        \"after_database\": 13.96173913043476\n    },\n    \"spread.validation_mae_improvement\": {\n        \"before_database\": 0.44532608695652187,\n        \"after_database\": 0.4453260869565218\n    }\n}\n",
+  "exitCode": 0
+}

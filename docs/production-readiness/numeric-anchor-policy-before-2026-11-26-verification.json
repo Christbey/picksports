@@ -1,0 +1,28 @@
+{
+  "started_at_utc": "2026-11-26T20:40:07.390267+00:00",
+  "scope": "Private complete MLB numeric tabular and period prototypes plus bounded inventory; synthetic parity and negative controls only",
+  "source_files": 33,
+  "manifest_sha256": "f6d7e416b7b8121ab30ffb9083a57da4ae7701bab8594982faf90a67137edcf9",
+  "environment_allowlist_names": [
+    "HOME",
+    "LANG",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONNOUSERSITE",
+    "PYTHONPATH",
+    "PYTHONUTF8",
+    "TMPDIR",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "production_accessed": false,
+  "exit_code": 1,
+  "seconds": 4.48,
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T20:40:11.876366+00:00",
+  "log_sha256": "181a2f10a284efb211bade52b0a77e9c4509837a0e1dbaa71b5efdd159918b13",
+  "terminal_summary": "))\n        manifest['classifier_blend']['weights'] = {'logistic_regression': .1, 'xgboost': .1, 'anchor': .8 if mutation == 'anchor_cap' else .2}\n        if mutation == 'anchor_disabled':\n            manifest['classifier_blend']['weights'] = {'logistic_regression': .4, 'xgboost': .4, 'anchor': .2}\n            schema_file = root / 'feature_schema.json'\n            schema = json.loads(schema_file.read_text())\n            schema['training']['blend']['enabled'] = False\n            schema_file.write_text(json.dumps(schema))\n            manifest['feature_schema_hash'] = sha256_json(schema)\n            manifest['artifacts']['feature_schema.json'] = {'bytes': schema_file.stat().st_size, 'sha256': hashlib.sha256(schema_file.read_bytes()).hexdigest()}\n        path.write_text(json.dumps(manifest))\n        monkeypatch.setattr(XGBClassifier, '__init__', lambda *args, **kwargs: pytest.fail('Native constructor reached with mismatched anchor policy'))\n        with pytest.raises(ValueError, match='anchor policy'):\n>           InferenceBundle.load(root)\n\ntests/test_numeric_role_admission.py:155: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/picksports_mlb_ml/inference.py:67: in load\n    classifier = load_tree(states[\"classifier\"], expected_kind=\"xgboost_binary_classifier\", feature_count=len(schema.feature_names))\nsrc/picksports_mlb_ml/numeric_artifacts.py:438: in load_tree\n    estimator = XGBRegressor(n_jobs=1) if expected_kind == \"xgboost_regressor\" else XGBClassifier(n_jobs=1)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nargs = (<[RuntimeError(\"scikit-learn estimators should always specify their parameters in the signature of their __init__ (no...nstructor (*args, **kwargs) doesn't  follow this convention.\") raised in repr()] XGBClassifier object at 0x119c942f0>,)\nkwargs = {'n_jobs': 1}\n\n>   monkeypatch.setattr(XGBClassifier, '__init__', lambda *args, **kwargs: pytest.fail('Native constructor reached with mismatched anchor policy'))\nE   Failed: Native constructor reached with mismatched anchor policy\n\ntests/test_numeric_role_admission.py:153: Failed\n=========================== short test summary info ============================\nFAILED tests/test_numeric_role_admission.py::test_manifest_blend_preserves_consumed_schema_anchor_policy[anchor_cap]\nFAILED tests/test_numeric_role_admission.py::test_manifest_blend_preserves_consumed_schema_anchor_policy[anchor_disabled]\n2 failed, 15 deselected in 3.35s\n"
+}

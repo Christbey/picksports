@@ -1,0 +1,40 @@
+{
+  "finding": "NATIVE-PKCE-02",
+  "status": "fixed_local_scoped_acceptance_current_full_integration_pending",
+  "policy": "Refuse structurally inconsistent first-party public authorization-code clients; do not treat strict-null failure as owned-client exemption",
+  "before": {
+    "failed": 8,
+    "assertions": 28,
+    "seconds": 2.54,
+    "log": "/private/tmp/native-pkce-owner-before-20261126.log"
+  },
+  "after": {
+    "passed": 53,
+    "assertions": 284,
+    "seconds": 4.51,
+    "log": "/private/tmp/native-pkce-owner-after-20261126.log"
+  },
+  "pint": {
+    "paths": 2,
+    "exit": 0,
+    "log": "/private/tmp/native-pkce-owner-pint-20261126.log"
+  },
+  "source": [
+    {
+      "path": "app/Services/Auth/NativeOAuthPkcePolicy.php",
+      "sha256": "7b910a569a8a16918276d78c0ebd197271c723f4944719a61bcc13ed22f49db5",
+      "review_status": "full_read"
+    },
+    {
+      "path": "tests/Feature/Auth/NativeOAuthPkcePolicyTest.php",
+      "sha256": "a48789b2047776e698bf58e7cb61b95a199223bfc25f09042494d3d3998a494a",
+      "review_status": "full_read"
+    }
+  ],
+  "limits": [
+    "No evidence of malformed production rows",
+    "No arbitrary owner type class loading or ownership backfill",
+    "No concurrent client metadata mutation/RSA production signing/fleet acceptance",
+    "Actual keyless synthetic router/grant/repository flows; no provider or real keys"
+  ]
+}

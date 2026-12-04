@@ -1,0 +1,20 @@
+{
+  "synthetic_only": true,
+  "server_version": "8.4.6",
+  "export_exit": 0,
+  "restore_exit": 0,
+  "table_counts": {
+    "picksports_test_readiness": 243,
+    "picksports_test_restore_reconciled": 243
+  },
+  "migration_counts": {
+    "picksports_test_readiness": 359,
+    "picksports_test_restore_reconciled": 359
+  },
+  "canary_rows_equal": true,
+  "dump_mode": "0o600",
+  "dump_bytes": 50053,
+  "dump_sha256": "adfa28d1e55d9d74965eee9dbd2e03fa05bb536c177bb94d0df7e6f4a4b9e661",
+  "elapsed_seconds": 2.84,
+  "production_restore_verified": false
+}

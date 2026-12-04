@@ -1,0 +1,22 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/passed-full12-frozen102-evidence-20261128T045917Z.tar.gz",
+  "sha256": "c7d82559bda6744d9b6af699fab7d6f2d8cc08463bb12c269b597577033946fd",
+  "bytes": 62466193,
+  "payloads": 7878,
+  "members": 7879,
+  "checkpoint_passed": true,
+  "outcomes": {
+    "canonical": {
+      "passed": 10211
+    },
+    "junit": {
+      "passed": 10211
+    },
+    "assertions": 65425,
+    "planned": 10211
+  },
+  "full_readback": true,
+  "all_source_evidence_barriers": true,
+  "scope": "PASSED Full12 frozen102 evidence;102 individually accepted repairs do not imply release or production acceptance. Current docs are separately hashed; non-doc runtime equals frozen tested source in both directions. No previous failed outcomes relabeled.",
+  "latest_success_pointer_modified": false
+}

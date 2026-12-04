@@ -1,0 +1,28 @@
+{
+  "started_at_utc": "2026-11-26T19:17:54.740819+00:00",
+  "scope": "Private complete MLB Python package with numeric tabular prototype; period legacy scope still open; synthetic tests only",
+  "source_files": 32,
+  "manifest_sha256": "c028a1a70383cc00c2050dc58f2510940ccf324fc5ab2853310ca18ad0e4bcb9",
+  "environment_allowlist_names": [
+    "HOME",
+    "LANG",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONNOUSERSITE",
+    "PYTHONPATH",
+    "PYTHONUTF8",
+    "TMPDIR",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "production_accessed": false,
+  "exit_code": 0,
+  "seconds": 8.3,
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T19:18:03.044618+00:00",
+  "log_sha256": "d6ddda6d7b2e450256726b460bcabae8ea33357603fb7d2f8398a11c55183afd",
+  "terminal_summary": "......................................................................   [100%]\n70 passed in 7.67s\n"
+}

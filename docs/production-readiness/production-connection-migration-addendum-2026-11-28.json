@@ -1,0 +1,159 @@
+{
+  "schema": "production_connection_migration_addendum_v1",
+  "created_at": "2026-11-28T06:21:34.711746+00:00",
+  "source": "Authorized existing Cloud command transport; direct PDO read-only transaction, no Laravel application/provider bootstrap",
+  "command_id": "comm-a354d095-2ccf-4f87-ae70-ef0e214a20fe",
+  "controlled_result_sha256": "190995a22e9b4f9ce3e1bf62e38b26d5a561d2cc43502085a8ccbd56c13a2485",
+  "probe_sha256": "c0a8261721695450050aa8c0ae99ae3a48714209c0d02d58a03cbaf5f75e9b97",
+  "wrapper_sha256": "3bf0fec8325414130654d79a9f7b698141a731aa2510487efb42613cf028a6fd",
+  "source_query_utc": "2026-11-28 06:18:40",
+  "collected_at_utc": "2026-11-28T06:19:04.714158+00:00",
+  "deployment_before_after_equal": true,
+  "database": {
+    "engine_version": "8.4.7-7",
+    "session_time_zone": "SYSTEM",
+    "session_sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+    "table_count": 241,
+    "read_only_transaction_closed": true
+  },
+  "migration_reconciliation": {
+    "production_rows": 356,
+    "unique_production_migrations": 356,
+    "current_source_files": 384,
+    "pending_count": 28,
+    "unknown_applied_count": 0,
+    "ordered_name_batch_fingerprint_sha256": "3288334c170731f56d4d44467e361e1ee95312d7144d075f2d67767803cc07a5",
+    "current_filename_sha256_map_fingerprint": "cef39fece337245634eb362dab9dc71441cbac2e03ec24a8fdefdacb86ff0f83",
+    "applied_order_preserved": true,
+    "pending_source_migrations": [
+      {
+        "migration": "2026_11_25_010000_add_atomic_mode_to_api_idempotency_keys",
+        "source_sha256": "936f1e91c7bc670935fe0181dc199ea853bec47a3c0a4af5ce51a8c8b6191b65"
+      },
+      {
+        "migration": "2026_11_25_010000_create_calculation_run_attempts",
+        "source_sha256": "4ce6c813544d454a8fbdd36288a12b65d3178bb3739a1fd931116b812c0f18cf"
+      },
+      {
+        "migration": "2026_11_25_020000_reconcile_futures_snapshot_indexes",
+        "source_sha256": "359a05df6484d431ec7d8da6e74eb4aa8469d5a87f6448e765667bcf69858d61"
+      },
+      {
+        "migration": "2026_11_25_030000_create_prediction_publication_effects",
+        "source_sha256": "364a781c04e64a8e6dc4b737597c33b33834bbfa22f780be8daaf4134621a937"
+      },
+      {
+        "migration": "2026_11_25_040000_create_legacy_prediction_grade_revisions",
+        "source_sha256": "b248e8c6806a90827fcf032e41a16945a3a7f60c4a1205862b7f00df38c9e759"
+      },
+      {
+        "migration": "2026_11_25_050000_create_player_prop_grade_revisions",
+        "source_sha256": "3f85e9cd734cedfaaf4366ba4c1285239be446a458796ebb5a9bc6d6de5f0fb6"
+      },
+      {
+        "migration": "2026_11_25_060000_create_cfb_source_assessment_revisions",
+        "source_sha256": "b7bb48eea187a4a5a19af547d5aa728c3696d6893e42c592df996574c890b5f2"
+      },
+      {
+        "migration": "2026_11_26_010000_create_model_training_attempts",
+        "source_sha256": "455ef303fda3ffde4e9c0266d79539ee7117a7f776a4a8a577be08ed5b4bafd5"
+      },
+      {
+        "migration": "2026_11_26_020000_create_ml_worker_transfer_tables",
+        "source_sha256": "b4cecdbd5cb17aef9dd62a766d336e3a8747d9385c0cb398ba40fd7f26b824f1"
+      },
+      {
+        "migration": "2026_11_26_030000_create_training_monitoring_tables",
+        "source_sha256": "a2c20f5eaaca1ad7da021bf10cea1233ee3123648e4e5925c5679f26548512c5"
+      },
+      {
+        "migration": "2026_11_26_040000_create_billing_recovery_tables",
+        "source_sha256": "c96f98ac5119a069b892675c4c1d516c862bcf3397235e2fe85f228fddc7b02d"
+      },
+      {
+        "migration": "2026_11_26_050000_add_neutral_site_to_wnba_games",
+        "source_sha256": "d7abc37fda86854653545682fb7833ba663730c163a6b4d968b2c69601e4f48d"
+      },
+      {
+        "migration": "2026_11_26_060000_create_sport_elo_integrity_tables",
+        "source_sha256": "4e53b27ad16e5e152a22018726aaf54aa008c62d378b0d0e7baa8cc5b7849913"
+      },
+      {
+        "migration": "2026_11_26_070000_create_prediction_postgame_enrichments",
+        "source_sha256": "8e02de3d0294e3dc1a90aecfb4e7bf3c4b2a19299895ec0a5fb5d840485e3e0d"
+      },
+      {
+        "migration": "2026_11_26_080000_add_api_token_policy_epochs",
+        "source_sha256": "3a865fe5a2dc9ae54be65e653faafe0f4d1e7d5ff5d29ef3958e4f92c5bc58e6"
+      },
+      {
+        "migration": "2026_11_26_090000_add_canonical_billing_epochs_to_subscriptions",
+        "source_sha256": "25b9a21cd857a6ac2fa049024c112b6ff86b6086d11d41fdda7b4bcea39ccbd2"
+      },
+      {
+        "migration": "2026_11_26_100000_create_billing_mutation_journal",
+        "source_sha256": "8c38ea7a067daf25397d7e14ed6848b2dbc3b3fe5ffed51051fd01f81f6e94cd"
+      },
+      {
+        "migration": "2026_11_26_110000_create_billing_role_entitlements",
+        "source_sha256": "d83626777205ff95d06b0110e2077de9b9bb49b54460f09943aa5c7d3e39b5f4"
+      },
+      {
+        "migration": "2026_11_26_120000_add_native_credential_epoch_policy",
+        "source_sha256": "73275e6ff6905440914b845debb5e1765739b4e4cdfdaab70da36edf1f52209a"
+      },
+      {
+        "migration": "2026_11_26_130000_create_provider_refresh_fencing",
+        "source_sha256": "a9c8cec4c2b7ebea42a93b85dd2bcc497e1ba62956e6a47191487556b064bf4c"
+      },
+      {
+        "migration": "2026_11_26_140000_expand_legacy_prediction_probability_precision",
+        "source_sha256": "81b19910a7ca67474f4c9b80aad734e128f3ee7b886fb73494777bc690abca47"
+      },
+      {
+        "migration": "2026_11_26_150000_add_mlb_observed_start_provenance",
+        "source_sha256": "982d4929e5a5383365c727b08f05e870c0495a77b02b78f244eca7c424e8b58c"
+      },
+      {
+        "migration": "2026_11_26_170000_allow_unknown_nfl_game_times",
+        "source_sha256": "eda26a9ddabd44630e3c0e8ed4242a35d015e533669b675261e3cf4177517378"
+      },
+      {
+        "migration": "2026_11_26_180000_expand_submission_page_url_capacity",
+        "source_sha256": "8fbeab06a90ec5733640e0476bda01f8fdca0ef10f80cd42e6cc04d7b3877bb4"
+      },
+      {
+        "migration": "2026_11_27_120000_expand_passkey_credential_identity",
+        "source_sha256": "d1b02504acc5370665f0705700ed6ab2d5e11b438fcee353995b17c54ad36d34"
+      },
+      {
+        "migration": "2026_11_27_210000_add_cfb_kickoff_observation",
+        "source_sha256": "2eeb3afc50532760233a96cb502910db63d181a408ea2773a07bdb9c40b77707"
+      },
+      {
+        "migration": "2026_11_27_230000_create_cfbd_fpi_season_refresh_fencing",
+        "source_sha256": "bcee0b47ea2ce2e4cd53c190a51931c85990e92cc3b556139553ea054cb270fb"
+      },
+      {
+        "migration": "2026_11_28_020000_add_observation_to_nfl_team_metric_snapshots",
+        "source_sha256": "bd5fd9c94e2401b52ac2e6085111bf7183111906877b3be8a3f977e20d7bc3c0"
+      }
+    ],
+    "full_ledger_location": "Retained only in private controlled-result.json bound by controlled_result_sha256 and command_id"
+  },
+  "wcbb_scope": {
+    "sample_window_chicago": {
+      "from_date": "2026-11-21",
+      "to_date": "2026-11-28"
+    },
+    "bounded_games": 5,
+    "play_label_rows": 0,
+    "interpretation": "Stored period and linescore carriers alone do not prove period duration or authorize rule-policy changes. Raw game records withheld from documentation. No external sports research performed."
+  },
+  "limits": [
+    "Snapshot of this exact production connection and query time; not current ongoing health or target deployment certification",
+    "Pending migration names are a reconciliation result, not authorization to migrate",
+    "No customer records, account identity hash, raw games/play bodies, credentials, or Cloud configuration published",
+    "No new remote query, provider refresh, production write or setting change by reviewer"
+  ]
+}

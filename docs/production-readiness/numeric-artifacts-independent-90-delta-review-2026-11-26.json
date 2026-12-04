@@ -1,0 +1,43 @@
+{
+  "method": "Independent source-only reread; no Python or native constructor execution",
+  "old86_manifest": "numeric-model-86-test-checkpoint-2026-11-26-source-manifest.json",
+  "old_bytes_root": "/private/tmp/picksports-final-integration-kw_qjqv_",
+  "old_bytes_hashes_match_manifest": true,
+  "owner_reported_execution": {
+    "passed": 90,
+    "duration_seconds": 15.31,
+    "before_constructor_traps": 4,
+    "executed_by": "root"
+  },
+  "findings": [],
+  "disposition": [
+    "Schema inventory bytes/hash admission still precedes version equality; version mismatch refuses before numeric/native loading",
+    "Finite bounded scalar parse precedes binary-only strict0<base_score<1; validate_tree_state precedes native estimator construction",
+    "New tests trap native constructor for0,1,-1 binary base scores and schema-version mismatch; prior positive/role/inventory tests retained"
+  ],
+  "limits": [
+    "Targeted runtime delta, not full new numeric loader review",
+    "Owner test attribution only; no independent runtime execution",
+    "No native parser fuzzing, host sandbox, volume or activation certification"
+  ],
+  "deltas": [
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/numeric_artifacts.py",
+      "old86_sha256": "5c1947288bacd1dfcc40fb85555c70b855b34d2fd842fe31cad2d16d50f5c7b5",
+      "current_sha256": "4643da97dafe5d6c9c28f3f52f7771847909558ef7cad1fb91b778753ce20b3c",
+      "diff": "--- \n+++ \n@@ -331,7 +331,9 @@\n     _small_integer(parameters[\"boost_from_average\"], 0, 1)\n     if type(parameters[\"base_score\"]) is not str:\n         raise ValueError(\"Invalid native tree base score\")\n-    _number(parameters[\"base_score\"])\n+    base_score = _number(parameters[\"base_score\"])\n+    if expected_kind == \"xgboost_binary_classifier\" and not 0 < base_score < 1:\n+        raise ValueError(\"Binary native tree base score must be strictly between zero and one\")\n     objective = learner[\"objective\"]\n     parameter_key = \"softmax_multiclass_param\" if classes else \"reg_loss_param\"\n     _keys(objective, [\"name\", parameter_key])\n"
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/inference.py",
+      "old86_sha256": "6f6a56b1571f4658c4a21759fec719ddf45dbdce0629939cd1dc7d622206411f",
+      "current_sha256": "b082d7fa9cf6ffbf399d4f28b74bf476f7d724102ec28d56f11d4ecd02fdc5f9",
+      "diff": "--- \n+++ \n@@ -46,6 +46,8 @@\n         schema = FeatureSchema.from_artifact(root / \"feature_schema.json\", expected_sha256=schema_descriptor[\"sha256\"], expected_bytes=schema_descriptor[\"bytes\"])\n         if schema.hash != manifest.get(\"feature_schema_hash\"):\n             raise ValueError(\"Feature schema hash does not match the registered run manifest.\")\n+        if manifest.get(\"feature_schema_version\") != schema.version:\n+            raise ValueError(\"Feature schema version does not match the run manifest\")\n         _validate_execution_manifest(manifest, schema)\n         preprocessor = load_preprocessor(component(\"preprocessor.json\"))\n         logistic = load_logistic(component(\"models/logistic_classifier.json\"))\n"
+    },
+    {
+      "path": "ml/mlb/tests/test_numeric_role_admission.py",
+      "old86_sha256": "6bce32d7b4a244ea9ad402bd9128572993c31f011b865d163a5294a77b943be7",
+      "current_sha256": "711de59ff04a9199e2805ab80ad5655434e7abfe7db3d58835e59d3128ce958e",
+      "diff": "--- \n+++ \n@@ -107,3 +107,27 @@\n     monkeypatch.setattr(XGBClassifier, 'load_model', lambda *args, **kwargs: pytest.fail('Native loader reached before manifest admission'))\n     with pytest.raises(ValueError, match='manifest'):\n         InferenceBundle.load(root)\n+\n+\n+@pytest.mark.parametrize('value', ['0', '1', '-1'])\n+def test_binary_native_base_score_refuses_before_constructor(value, monkeypatch):\n+    from picksports_mlb_ml.numeric_artifacts import load_tree\n+    values = np.arange(36).reshape(18, 2)\n+    fitted = XGBClassifier(n_estimators=1, max_depth=1, n_jobs=1).fit(values, np.arange(18) % 2)\n+    state = tree_state(fitted, kind='xgboost_binary_classifier', feature_count=2)\n+    state['model']['learner']['learner_model_param']['base_score'] = value\n+    monkeypatch.setattr(XGBClassifier, '__init__', lambda *args, **kwargs: pytest.fail('Native constructor reached with invalid binary base score'))\n+    with pytest.raises(ValueError, match='base score'):\n+        load_tree(state, expected_kind='xgboost_binary_classifier', feature_count=2)\n+\n+\n+def test_manifest_schema_version_refuses_before_constructor(synthetic_csv, schema_path, tmp_path, monkeypatch):\n+    result = train(synthetic_csv, schema_path, tmp_path / 'artifacts', run_id='schema-version-admission')\n+    root = Path(result['run_dir'])\n+    path = root / 'manifest.json'\n+    manifest = json.loads(path.read_text())\n+    manifest['feature_schema_version'] = 'different-schema-version'\n+    path.write_text(json.dumps(manifest))\n+    monkeypatch.setattr(XGBClassifier, '__init__', lambda *args, **kwargs: pytest.fail('Native constructor reached with a mismatched schema version'))\n+    with pytest.raises(ValueError, match='schema version'):\n+        InferenceBundle.load(root)\n"
+    }
+  ]
+}

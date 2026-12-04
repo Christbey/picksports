@@ -1,0 +1,47 @@
+{
+  "scope": "53 full source files; post6120 capture repairs",
+  "php": {
+    "passed": 26,
+    "assertions": 162,
+    "duration_seconds": 2.47,
+    "log": "/private/tmp/picksports-daily-picks-final-php.log"
+  },
+  "node": {
+    "passed": 29,
+    "duration_seconds": 0.565,
+    "log": "/private/tmp/picksports-daily-picks-final-node.log"
+  },
+  "checks": [
+    "exact owned PHP Pint after proof",
+    "exact12 JavaScript ESLint",
+    "scoped Prettier",
+    "global vue-tsc"
+  ],
+  "before_logs": [
+    "/private/tmp/picksports-daily-performance-before.log",
+    "/private/tmp/picksports-daily-period-before.log",
+    "/private/tmp/picksports-mlb-clock-before.log",
+    "/private/tmp/picksports-mlb-order-before.log",
+    "/private/tmp/picksports-daily-resource-before-corrected.log",
+    "/private/tmp/picksports-signals-race-before.log",
+    "/private/tmp/picksports-market-identity-before.log",
+    "/private/tmp/picksports-stored-assessment-before.log"
+  ],
+  "fixture_diagnostic": "/private/tmp/picksports-daily-resource-before.log",
+  "limits": [
+    "no provider/model/training",
+    "no native/current whole-app/build certification",
+    "no historical row rewrite",
+    "stored assessment not current source revalidation"
+  ],
+  "contracts": {
+    "passed": 11,
+    "assertions": 707,
+    "duration_seconds": 2.3,
+    "log": "/private/tmp/picksports-daily-openapi-after.log",
+    "before": "/private/tmp/picksports-daily-openapi-before.log",
+    "before_result": "one genuine missing typed schema failure;2 assertions",
+    "artifact_regenerated": true,
+    "schema_scope": "Narrow daily summary/board safety +candidate game starts_at; existing additionalProperties retained"
+  }
+}

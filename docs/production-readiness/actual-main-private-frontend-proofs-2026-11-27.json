@@ -1,0 +1,52 @@
+{
+  "scope": "Private source overlays only; no shared runtime adoption or whole-candidate acceptance",
+  "incoming_commit": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+  "private_draft": "/private/tmp/picksports-frontend-nine-union-2026-11-27",
+  "helper_before": {
+    "failed": 2,
+    "passed": 1,
+    "assertions": 5,
+    "seconds": 0.11,
+    "log": "/private/tmp/picksports-incoming-rating-identity-before-2026-11-27.log"
+  },
+  "helper_after": {
+    "passed": 3,
+    "assertions": 5,
+    "seconds": 0.05,
+    "log": "/private/tmp/picksports-incoming-rating-identity-after-private-2026-11-27.log"
+  },
+  "helper_execution_limit": "Exact fetched/helper-overlay class and real current Eloquent/vendor objects, pure unit no application/DB bootstrap; not actual-main whole-tree execution",
+  "boundary_before": {
+    "failed": 2,
+    "passed": 2,
+    "seconds": 0.239,
+    "log": "/private/tmp/picksports-empty-error-boundary-before-corrected-2026-11-27.log"
+  },
+  "boundary_after": {
+    "passed": 4,
+    "seconds": 0.245,
+    "log": "/private/tmp/picksports-empty-error-boundary-after-private-2026-11-27.log"
+  },
+  "initial_boundary_attempt": {
+    "failed_fixture_render_cases": 4,
+    "reason": "SSR-only compiled module lacks client render function; not semantic evidence",
+    "log": "/private/tmp/picksports-empty-error-boundary-before-2026-11-27.log"
+  },
+  "boundary_execution_limit": "Actual SFC client compile/inline template +Vue custom renderer; Alert primitives stubbed; frozen captured resource copies and existing shared node dependencies",
+  "hashes": {
+    "UNION-NOTES.txt": "e1fc70df8ed4f3d05a382e7ae17485a1dd75267af88ff730f3742acbc86484f2",
+    "app/Http/Resources/Api/V2/CanonicalSportPredictionResource.php": "03968138f0f33b06db2e6c4dead7f0ffaf5f725e2dc3a145cacd397210f346ba",
+    "app/Services/Api/V2/NflSnapshotTeamRatings.php": "6da4844649fb7145b42888b7ae71e360483de3cdf73050d2402db6a6cdde72da",
+    "frontend/index.html": "fb383a2d00a45d3b104ce42d21c4d3199bb72804683d6d760f183108f6c02db5",
+    "resources/js/components/RenderErrorBoundary.vue": "1416b4ce4f5104c4894a42342daf3a673d5f1d304b070b260725953fd96e955f",
+    "resources/js/components/game-page/NFLPredictionModelCard.vue": "42f2e422a0fcdc5ccd334e85e82c9ee3c25c08447e9ef4f63ac3d667bf988f98",
+    "resources/js/components/game-page/GamePageErrorBoundary.vue": "297ee00d512e7956d87fd1349555957900d3f9684e061f1cc04aef64f89dbdc5",
+    "resources/views/app.blade.php": "fc5feff87ce1dabeeea4670082b4b9133aaa02a9c5ea8d0dca07c7a0b4ecab36",
+    "tests/Unit/NflSnapshotTeamRatingsIdentityTest.php": "6d8e89ee71ecbe901d79ee9210e7cdfb7111286ee1163f4e01d798f2ffe66c18",
+    "tests/Unit/NflSnapshotTeamRatingsTest.php": "79e9f50fcb1527f08401d7ab47c632a85240beee9fc2c155caf32c8fbc7b19e4",
+    "tests/frontend/nflGamePresentation.test.mjs": "194060384dc50c9bae98315fe4fa3947b9909fd2274a00adc12a0bf17dfa2732",
+    "tests/frontend/emptyErrorBoundary.test.mjs": "e1d70de6679d10966a5b096fddfef0fab960c67e764d30da2c2b30b07c6725d6",
+    "tests/browser/safari-reader-app.mjs": "e69dbf59ba5fcbed6ad8a7c58e1fe6bab6ff4951743042faa20e5b7dac70afda",
+    "tests/browser/safari-reader.mjs": "d535537e3b716c83611d60a6d55bdb348ec85c9e62ff826034f491c0b97e8ea0"
+  }
+}

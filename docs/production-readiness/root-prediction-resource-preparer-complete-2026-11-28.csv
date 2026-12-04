@@ -1,0 +1,2 @@
+path,sha256,status,review_depth,notes
+app/Services/Predictions/PredictionResourcePreparer.php,dee92ac6c0c859df05e5adf0c58cc137b2d85abb3aac049cb79d945cc6671769,reviewed,complete_file source review,"Root previously read entire source in this pass: permission-aware preparation, canonical input validation, immutable presentation selection, narrative fallback, context links and WeakMap behavior. Source review only; no runtime entitlement or publication authority certificate. Questions about loading bounds and resource invocation remain unproven."

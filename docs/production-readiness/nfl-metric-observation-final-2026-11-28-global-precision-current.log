@@ -1,0 +1,45 @@
+
+   PASS  Tests\Feature\NFL\MetricCaptureObservationClockTest
+  ✓ it does not admit a newly observed current metric as an old point i… 1.57s  
+  ✓ it does not replace an earlier cutoff snapshot with a later current… 0.03s  
+  ✓ it captures a current observation by default and retains genuine ze… 0.03s  
+  ✓ it captures only the owning regular season metric when another phas… 0.03s  
+  ✓ it keeps an exact retry receipt immutable and admits it only after…  0.03s  
+  ✓ it rolls back a cancelled snapshot save without acknowledging succe… 0.03s  
+  ✓ it labels a current fallback as mutable unverified even without an…  0.02s  
+  ✓ it leaves a legacy row unchanged and excludes it only from strict r… 0.02s  
+  ✓ it refuses altered receipt values and an oversized descriptor witho… 0.03s  
+  ✓ it labels reconstruction separately from a current receipt at the s… 0.02s  
+  ✓ it does not move observation time to a requested future cutoff       0.02s  
+  ✓ it checks every receipt again after the final creating observer      0.03s  
+  ✓ it keeps an empty season empty without manufacturing a receipt       0.02s  
+  ✓ it refuses receipt metadata drift rather than relabeling its source… 0.02s  
+  ✓ it refuses receipt metadata drift rather than relabeling its source… 0.02s  
+  ✓ it refuses receipt metadata drift rather than relabeling its source… 0.02s  
+  ✓ it refuses receipt metadata drift rather than relabeling its source… 0.02s  
+  ✓ it refuses receipt metadata drift rather than relabeling its source… 0.02s  
+  ✓ it round trips the declared application wall carrier including real… 0.02s  
+  ✓ it round trips the declared application wall carrier including real… 0.02s  
+  ✓ it does not admit an observation from later in the same stored seco… 0.02s  
+  ✓ it retains actual observation microseconds and admits only at or af… 0.02s  
+  ✓ it refuses an explicitly fractional cutoff rather than silently tru… 0.02s  
+
+   PASS  Tests\Feature\NFL\SnapshotTeamMetricsCommandTest
+  ✓ it captures nfl team metric snapshots for a season                   0.03s  
+  ✓ it can backfill nfl team metric snapshots from game records across…  0.05s  
+
+   PASS  Tests\Feature\NFL\TeamFuturesProjectionServiceTest
+  ✓ it prefers historical team metric snapshots for as-of team futures…  0.02s  
+  ✓ it can require historical team metric snapshots for as-of projectio… 0.02s  
+  ✓ it produces different preseason win projections for teams with diff… 0.02s  
+
+   PASS  Tests\Feature\NFL\ReportTeamFuturesBetsCommandTest
+  ✓ it writes an nfl team futures bets report with ranked edges          0.03s  
+
+   PASS  Tests\Feature\NFL\ReportTeamFuturesBacktestCommandTest
+  ✓ it writes an nfl team futures backtest report                        0.04s  
+  ✓ it can require historical team metric snapshots in the backtest com… 0.03s  
+
+  Tests:    31 passed (154 assertions)
+  Duration: 2.36s
+

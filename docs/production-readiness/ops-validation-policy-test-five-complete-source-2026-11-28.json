@@ -1,0 +1,50 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_NO_EXECUTION",
+  "files": [
+    {
+      "path": "tests/Feature/Validation/AdminOperationalAssessmentTest.php",
+      "sha256": "0be2947d94ee4d35318e6e91fc76793d871a31d533756292cf03106b314de5f0",
+      "lines": 147,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Synthetic completed/attempted run identities, day baselines, missing/unknown/stale evidence and conservative affected counts/actions; no completed run alone certifies source freshness or actual user impact."
+    },
+    {
+      "path": "tests/Feature/Validation/CfbHealthFreshnessTest.php",
+      "sha256": "8bb6657f5f5bf88434ff3891d12a3ec86b66f208c7b744a1fa47600fa55d0098",
+      "lines": 196,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Synthetic canonical published/draft/future/stale/member scope, source ordering and final completeness; injected validator error continues findings; configured schedule inspection is not deployed execution."
+    },
+    {
+      "path": "tests/Feature/Validation/NflOddsFreshnessPolicyTest.php",
+      "sha256": "56494c500ae2b652bd039ac2ff399919718205c09d83e28af0f4c4ea0fff31ef",
+      "lines": 26,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Configured NFL36/48-hour monitoring policy versus shared8-hour cutoff; market key-only synthetic payload not playable paired quote or betting authority proof."
+    },
+    {
+      "path": "tests/Feature/Validation/NflResearchCoverageCheckTest.php",
+      "sha256": "6006d8e2e23b118e303d2166c2cc4f6b09fba1c026de41ca487cc098d03781bf",
+      "lines": 210,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Synthetic cited reports/revisions and partial/data holds, season/horizon/expiry, batched queries and readiness old-provider-clock refusal; core generation/evidence packet mocked in review subcases, citation URL string not independently verified document."
+    },
+    {
+      "path": "tests/Feature/Validation/OddsCompletenessCheckTest.php",
+      "sha256": "3b0d1dbd88d5bf46d1b0d07653ca83283058acaaffc2824ac14dcae9e9ecbcf7",
+      "lines": 181,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Synthetic missing/stale percentage and early availability buckets/market-key presence; no provider reachability, quoted outcomes validity or production odds availability certificate."
+    }
+  ],
+  "csv_sha256": "9498f6d1cc7edcd111493d46ac429174a931048b43acf328fe1d5243e3e9fa62",
+  "limits": [
+    "Whole primary tests read; no actual tests or remediation/provider actions.",
+    "No health/SLO/production/betting/model-approval certificate inferred from intended checks."
+  ]
+}

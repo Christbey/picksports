@@ -1,0 +1,7 @@
+path,sha256,review_status,review_depth,reviewer,lines,scope
+app/Services/AdminQueueSnapshot.php,f5ca228488abb2480387e9738237b979c16bed0d91175ecb958ee28bf11e34c2,reviewed,complete_file_source_review,root,144,Source review only; no runtime execution or production acceptance
+app/Services/AlertService.php,43be604bc6f2644933b1234d063eed2a1e5660bf84b6c90b838f2f816befb4f1,reviewed,complete_file_source_review,root,182,Source review only; no runtime execution or production acceptance
+app/Services/NotificationDeliveryService.php,0a32fd85999e888a53ad5d84b8294580a12ccdefab0add36084d8a89529246f1,reviewed,complete_file_source_review,root,62,Source review only; no runtime execution or production acceptance
+app/Services/BettingAlertEligibility.php,feca40b2382ea2319c28c8a6f55b4f9a119019c0e65b256cc3d51cf050dd8184,reviewed,complete_file_source_review,root,55,Source review only; no runtime execution or production acceptance
+app/Models/UserAlertSent.php,68103687295b426cecd36a4277b68f21efb46b9abe7a3b84c08c010180e90029,reviewed,complete_file_source_review,root,49,Source review only; no runtime execution or production acceptance
+tests/Feature/AdminQueueSnapshotTest.php,46fc2baa5d54b71f6ef79efae1ace2e0c74cba847cbe0c55b6c3cd4ca5068d3a,reviewed,complete_file_source_review,root,92,Source review only; no runtime execution or production acceptance

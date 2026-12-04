@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<testSuite xmlns="https://xml.phpunit.de/testSuite">
+ <tests>
+  <testClass name="P\Tests\Feature\NFL\SnapshotTeamMetricsCommandTest" file="/private/tmp/nfl-metric-native-ygszlkwg/work/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(170) : eval()'d code">
+   <testMethod id="P\Tests\Feature\NFL\SnapshotTeamMetricsCommandTest::__pest_evaluable_it_can_backfill_nfl_team_metric_snapshots_from_game_records_across_dates" name="__pest_evaluable_it_can_backfill_nfl_team_metric_snapshots_from_game_records_across_dates"/>
+  </testClass>
+  <testClass name="P\Tests\Feature\NFL\TeamFuturesProjectionServiceTest" file="/private/tmp/nfl-metric-native-ygszlkwg/work/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(170) : eval()'d code">
+   <testMethod id="P\Tests\Feature\NFL\TeamFuturesProjectionServiceTest::__pest_evaluable_it_prefers_historical_team_metric_snapshots_for_as_of_team_futures_projections" name="__pest_evaluable_it_prefers_historical_team_metric_snapshots_for_as_of_team_futures_projections"/>
+   <testMethod id="P\Tests\Feature\NFL\TeamFuturesProjectionServiceTest::__pest_evaluable_it_can_require_historical_team_metric_snapshots_for_as_of_projections" name="__pest_evaluable_it_can_require_historical_team_metric_snapshots_for_as_of_projections"/>
+   <testMethod id="P\Tests\Feature\NFL\TeamFuturesProjectionServiceTest::__pest_evaluable_it_produces_different_preseason_win_projections_for_teams_with_different_historical_strengths" name="__pest_evaluable_it_produces_different_preseason_win_projections_for_teams_with_different_historical_strengths"/>
+  </testClass>
+  <testClass name="P\Tests\Feature\NFL\ReportTeamFuturesBetsCommandTest" file="/private/tmp/nfl-metric-native-ygszlkwg/work/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(170) : eval()'d code">
+   <testMethod id="P\Tests\Feature\NFL\ReportTeamFuturesBetsCommandTest::__pest_evaluable_it_writes_an_nfl_team_futures_bets_report_with_ranked_edges" name="__pest_evaluable_it_writes_an_nfl_team_futures_bets_report_with_ranked_edges"/>
+  </testClass>
+  <testClass name="P\Tests\Feature\NFL\ReportTeamFuturesBacktestCommandTest" file="/private/tmp/nfl-metric-native-ygszlkwg/work/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(170) : eval()'d code">
+   <testMethod id="P\Tests\Feature\NFL\ReportTeamFuturesBacktestCommandTest::__pest_evaluable_it_writes_an_nfl_team_futures_backtest_report" name="__pest_evaluable_it_writes_an_nfl_team_futures_backtest_report"/>
+   <testMethod id="P\Tests\Feature\NFL\ReportTeamFuturesBacktestCommandTest::__pest_evaluable_it_can_require_historical_team_metric_snapshots_in_the_backtest_command" name="__pest_evaluable_it_can_require_historical_team_metric_snapshots_in_the_backtest_command"/>
+  </testClass>
+ </tests>
+ <groups>
+  <group name="default">
+   <test id="P\Tests\Feature\NFL\SnapshotTeamMetricsCommandTest::__pest_evaluable_it_can_backfill_nfl_team_metric_snapshots_from_game_records_across_dates"/>
+   <test id="P\Tests\Feature\NFL\TeamFuturesProjectionServiceTest::__pest_evaluable_it_prefers_historical_team_metric_snapshots_for_as_of_team_futures_projections"/>
+   <test id="P\Tests\Feature\NFL\TeamFuturesProjectionServiceTest::__pest_evaluable_it_can_require_historical_team_metric_snapshots_for_as_of_projections"/>
+   <test id="P\Tests\Feature\NFL\TeamFuturesProjectionServiceTest::__pest_evaluable_it_produces_different_preseason_win_projections_for_teams_with_different_historical_strengths"/>
+   <test id="P\Tests\Feature\NFL\ReportTeamFuturesBetsCommandTest::__pest_evaluable_it_writes_an_nfl_team_futures_bets_report_with_ranked_edges"/>
+   <test id="P\Tests\Feature\NFL\ReportTeamFuturesBacktestCommandTest::__pest_evaluable_it_writes_an_nfl_team_futures_backtest_report"/>
+   <test id="P\Tests\Feature\NFL\ReportTeamFuturesBacktestCommandTest::__pest_evaluable_it_can_require_historical_team_metric_snapshots_in_the_backtest_command"/>
+  </group>
+ </groups>
+</testSuite>

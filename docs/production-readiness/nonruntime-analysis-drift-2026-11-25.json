@@ -1,0 +1,9 @@
+{
+  "recorded_at_utc": "2026-11-26T03:34:13.951006+00:00",
+  "path": "outputs/nfl-prop-missing-source-audit-2026-11-25.json",
+  "frozen_sha256": "41c2eadb09dd44a53663c0b6ff0c381cb009700a6566989f8d752ba9fb14e8b7",
+  "current_sha256": "0cc0e8e9c80183311fd5b4db14541ab46ccdf041964b475ef06f38e0f7507466",
+  "disposition": "Concurrent non-runtime analysis receipt; preserve, exclude from runtime/test freeze comparison",
+  "basis": "Exact format is produced by app/Services/NFL/NflPropMissingActualAudit.php::report and the operations investigation note references the output. The producer returns SQL-derived aggregates and does not read this receipt. No default app/config/route/script/test/resource/ML reader of this output filename was found; the producer itself was already present in the frozen source snapshot.",
+  "limits": "Not a license, provenance, content correctness or release inclusion certification; artifact disposition remains in PR-01."
+}

@@ -1,0 +1,20 @@
+{
+  "root": "/private/tmp/picksports-current-sqlite-714uy_48",
+  "started_at_utc": "2026-11-26T09:10:10.245005+00:00",
+  "source_files": 5503,
+  "dependency_files": 15860,
+  "build_fixture_files": 202,
+  "memory_limit": "1536M",
+  "purpose": "Full default PHP/SQLite suite; targeted business resource tests at128MiB remain separate. No MySQL or SSR server started.",
+  "environment_allowlist": true,
+  "production_accessed": false,
+  "exit_code": 2,
+  "seconds": 228.58,
+  "source_unchanged": true,
+  "dependency_bytes_unchanged_except_declared_pest_cache": true,
+  "build_fixture_unchanged": true,
+  "synthetic_environment_unchanged": true,
+  "completed_at_utc": "2026-11-26T09:13:59.831186+00:00",
+  "summary": "1 failed, 2 skipped, 3590 passed, 2846 pending (29277 assertions)",
+  "log_sha256": "0ac19e7dc9cb449650cc16d0e8f4a6997ebec6ee3fe63fbec4ab97492e6390a8"
+}

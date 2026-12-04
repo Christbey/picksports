@@ -1,0 +1,26 @@
+{
+  "status": "ACCEPTED_SCOPED_FINAL_V3_NO_ADOPTION",
+  "manifest_sha256": "71304b7ca2f0ced3622a8fcdb0cc74117b020263ba99e479ef780a355e540987",
+  "report_sha256": "ea5be4be72bd4cfe213a18bc59f90e212f9bfbbc1663550e7fb763c734c233c1",
+  "prior_v2_peer": "ops-webpush-v2-final-native-source-evidence-peer-20261128.json",
+  "copy_only_preexecution_peer": "ops-webpush-v3-native-preexecution-source-peer-20261128.json",
+  "evidence_hashes_verified": 110,
+  "current2_preimages_posts_verified": true,
+  "both_guide_preimages_unchanged_append_verified": true,
+  "native_actual_tests": 17,
+  "native_assertions": 143,
+  "canonical_passed_finished_exactly_once": true,
+  "failed_error_skip": 0,
+  "strict_exit": 0,
+  "current_map_files_rehashed": 23418,
+  "cleanup_stopped_schema384271_zerograntsinstruments": true,
+  "pest_seconds": 10.53,
+  "wrapper_test_seconds": 10.628279667,
+  "total_lifecycle_seconds": 16.796127084,
+  "limits": [
+    "Approvedliteral-only runtime delta, priorv2 evidence immutable and not relabeled.",
+    "Same17 after-only native cases, no fullsuite/production/browserprovider/concurrency/physicalPDO/globalbounds certificate.",
+    "Initial pretransaction reservation unchanged; only final staged-field persistence acknowledged.",
+    "No reviewer execution/application/index/adoption writes."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "strict-private-offensive-trend-data-adoption-v1",
+  "at_utc": "2026-11-27T23:34:06.515069+00:00",
+  "manifest": "/private/tmp/ops-offensive-trend-data-bfk6mm5f/nonnegative-final-overlay/manifest.json",
+  "manifest_sha256": "51e9dc759d300b2f2dfe1dde0eb092d5b8f70c73b8fb9d9557af132e0c7a13c6",
+  "report_sha256": "d856782c1b1d8ac62bf74f78de57214c02be3648e980813b1048f8af075c4ebd",
+  "changes": [
+    {
+      "path": "app/Actions/Trends/Collectors/OffensiveEfficiencyTrendCollector.php",
+      "source": "/private/tmp/ops-offensive-trend-data-bfk6mm5f/nonnegative-final-overlay/app/Actions/Trends/Collectors/OffensiveEfficiencyTrendCollector.php",
+      "sha256": "6fcba2cfbed3c9bf23b057810c33f69c6eee6de71d5aa3f98bcc51d3f581115f",
+      "expected_preimage_sha256": "0a925ecde3ae7dd92f6a657cb7a3bc81602a04e2522952108315e49d5120391d"
+    },
+    {
+      "path": "tests/Unit/Trends/OffensiveEfficiencyDataBoundaryTest.php",
+      "source": "/private/tmp/ops-offensive-trend-data-bfk6mm5f/nonnegative-final-overlay/tests/Unit/Trends/OffensiveEfficiencyDataBoundaryTest.php",
+      "sha256": "1adc8fe44d5b6bf5c8a1b9f689ed0141c015269aacb0082015e222af9935de08",
+      "expected_preimage_sha256": null
+    }
+  ],
+  "peer": {
+    "path": "/private/tmp/root-offensive-trend-two-final-peer-2026-11-27.json",
+    "sha256": "a7fe8c6a65437fed5d87f525ccd1d28a8ff376fdec9c6814e7b404c5154e546e"
+  },
+  "proof": "Before10fail5positive52; expanded15semanticfail7positive+1NAN accessor error separate. Withheldprototype4negativefail25positive96; final8file85/643PASS256M3.87Pest4.043wrapper,29new0query/HTTP controls;2independentRootPint0.",
+  "scope": "Basketball/baseball observed-count admission and means, nonnegativefinite perfieldpairs; realzero kept, footballmethod/thresholds unchanged.",
+  "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/offensive-trend-data-adoption-backup",
+  "limits": [
+    "No provider/native/concurrency/calibration/production or wholecurrent suite certificate",
+    "Full9 excludeslater source; onlyprivateapplication adopted,sharedapplication unchanged"
+  ],
+  "source_posts_verified": true
+}

@@ -1,0 +1,173 @@
+{
+  "utc": "2026-11-27T16:04:14.424351+00:00",
+  "files": [
+    {
+      "path": "app/Console/Commands/CFB/ReportCanonicalCutoverReadinessCommand.php",
+      "sha256": "23710eaff05154b8c8c37fd710d1723c25de1541b4038b12c9567403f04384a0",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 18,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Console/Commands/MLB/ReportCanonicalCutoverReadinessCommand.php",
+      "sha256": "aeb9b356fbf656c2f8045254ef513d14ac107680b80ea38fe13da4d60b4a553a",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 18,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Console/Commands/NBA/ReportCanonicalCutoverReadinessCommand.php",
+      "sha256": "c0800e49271cf4a717fc5a6b72031debf14ccc992d714369fb6e17cbe440669a",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 21,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Console/Commands/NFL/ReportCanonicalCutoverReadinessCommand.php",
+      "sha256": "0404a4e81303ba45488769eb3025d37cb6186c0371bcedd65882f5cd78a9d13c",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 23,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Console/Commands/CBB/ReportCanonicalCutoverReadinessCommand.php",
+      "sha256": "f91f9ee73ebbde96581d46f8d5e7b6e8f48752ab12741fb6d45d3a5c940c1f59",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 21,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Console/Commands/WCBB/ReportCanonicalCutoverReadinessCommand.php",
+      "sha256": "353648a15183c05020cec2cfcfe686409fe217c5e39a90053494ec9a1bc83f81",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 21,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Console/Commands/WNBA/ReportCanonicalCutoverReadinessCommand.php",
+      "sha256": "8e7a64623c8d3be17776c50bfd9a5c8cce24009b37d5f23b9bc3d7d97b569d42",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 18,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Console/Commands/Sports/Canonical/AbstractReportCanonicalCutoverReadinessCommand.php",
+      "sha256": "c244194824233346287259b8590f0496987e70f891ce255a4737652530db8d1c",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 41,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Services/Predictions/EstablishedModelCutoverReadiness.php",
+      "sha256": "21ffc55523a85b069826cfe02eee9a5511e6aa6cdcbdc25dd908d3de1afc5696",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 106,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Services/Predictions/CanonicalSportCutoverReadinessService.php",
+      "sha256": "888c61c92190f67f5b2e43425bba99421f32458ba5c8327758d9db1a6f8b833a",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 265,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbCanonicalCutoverReadinessService.php",
+      "sha256": "3dcef3f244b6f05b1c0b977b7e9851b1c95df4d6f670baa803254eee270bec8d",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 16,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Services/MLB/Predictions/MlbCanonicalCutoverReadinessService.php",
+      "sha256": "29e90a127b5fd1f4a053dd17cdcb581560cf59d7f1800825d1dea9718336e7c5",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 50,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Services/NBA/Predictions/NbaCanonicalCutoverReadinessService.php",
+      "sha256": "d744851c9166329a3b2cf422fbc912da442113c1136d75e919c2853ace1c3b45",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 24,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Services/NFL/Predictions/NflCanonicalCutoverReadinessService.php",
+      "sha256": "103560b5e95ccafdbb3a050d7a667074319fc638f74a96b90cb9f2d69c181da7",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 454,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Services/CBB/Predictions/CbbCanonicalCutoverReadinessService.php",
+      "sha256": "b8528bb3dff9820bd8feb6f17352024bfb594e9397ed549a49770f630144b198",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 27,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Services/WCBB/Predictions/WcbbCanonicalCutoverReadinessService.php",
+      "sha256": "334c7b9d5fcbeeede6d105bf73341a0303dbf95e9a2312aa8a3eb38343ccdd1c",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 54,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Services/WNBA/Predictions/WnbaCanonicalCutoverReadinessService.php",
+      "sha256": "1470afcbea510e7184c7a484a5abdaf766e9b170a9f35692b53bdefe80fd80fb",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 64,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    },
+    {
+      "path": "app/Services/Predictions/SportsAiPublishingDecisionPolicy.php",
+      "sha256": "d9a88022a63404c6e5d2d788ddb9b2d96a618694c90bfe94d31c4b7423d4496d",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 280,
+      "scope": "Complete current source read; read-only cutover report entrypoints/conditions and publishing classification policy. Reports are readiness diagnostics, not deployment or betting approval."
+    }
+  ],
+  "scope": "Full listed source review; no report command execution, flag activation, retrospective forecast backfill, calibration or production access.",
+  "findings": [
+    {
+      "state": "requires_control",
+      "detail": "Generic readiness can treat an empty eligible set as complete once a cutover exists; CFB delegates directly without distinguishing currently unknown/unlinked kickoff games. Test actual CFB report behavior before changing semantics; other sports have distinct offseason guards."
+    },
+    {
+      "state": "documentation_gap",
+      "detail": "Generic report next_action says backfill missing safe predictions/evaluations; operators must never manufacture historical pregame records. Owning report remediation wording needs safe current/future vs retained historical distinction."
+    },
+    {
+      "state": "scope_limit",
+      "detail": "NFL report reviews frozen quote/source snapshots and disposition provenance, not external model performance. It explicitly retains a separate performance approval gate."
+    },
+    {
+      "state": "scope_limit",
+      "detail": "Publishing policy applies current canonical approved-recommendation ceiling or NFL deterministic contract; other legacy sports rely on configured guardrail path. This is not a universal deterministic eligibility proof."
+    }
+  ],
+  "open": [
+    "Actual unknown-clock/unlinked CFB before control",
+    "Whole report query allocator/concurrency capacity",
+    "Source-to-release and production-effective flags remain separately certified"
+  ]
+}

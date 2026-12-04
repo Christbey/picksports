@@ -1,0 +1,5 @@
+path,sha256,review_status,purpose
+app/Services/NFL/NflTabularModelRunRegistrar.php,72844bf95a41fabca4b4b484899dee3b33860357f63fa2a1b654ebcab2176d9c,full_read,NFL generation instant persistence/admission; shared helpers reused unchanged
+tests/Feature/NFL/NflNumericBundleTest.php,7caa13bf9f2605641ff3a98540e74021b6403a5ebe4bc07028e401e769d291b1,full_read,NFL generation instant persistence/admission; shared helpers reused unchanged
+app/Support/Sports/ExplicitOffsetInstant.php,2b2195fa62d2382d6f450c37261511d23a3b067a0a94ee8d2e2cb5dda98ab13e,full_read,NFL generation instant persistence/admission; shared helpers reused unchanged
+app/Support/Sports/LegacyTimestampCarrier.php,70c59aa6f4bb1870ccd62fd4472c20934e2be62a5aca25a48d6d1c5e8366e940,full_read,NFL generation instant persistence/admission; shared helpers reused unchanged

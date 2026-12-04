@@ -1,0 +1,68 @@
+{
+  "accepted_private_only": true,
+  "scope": "Post-frozen-Full9 calculation-release persistence2; shared application unchanged",
+  "manifest_sha256": "af239f03df57be43b1f5b54822ebcf3ec516e008d8cf8146a7c617b7d1ed29b1",
+  "report_sha256": "ea6c34afcde02d34f3031499c6f889dc4d689d7d0ef14cdcd07f70c893dc1e30",
+  "peer": "/private/tmp/frontend-release-asset-native-supplements-peer-2026-11-27.json",
+  "peer_sha256": "3f813ace1317f64e70987c4d95973a78e07358378cafa5613037b2d7a04b5bcb",
+  "native_supplement_sha256": "9f966f89c9759c090a45d145b0917180dc736916e59543e126b0c56b6de5ed9d",
+  "proof": "Originalruntime7fail1existingrefusal;33/187portable128M+native8/17after-only128M+2Pint",
+  "changes": [
+    {
+      "path": "app/Services/Predictions/CalculationReleaseManager.php",
+      "preimage_sha256": "5c5faadbc0ed3fd7888b284e1f4d9b2f05a23e7de99ecf3c667abfd7458221c4",
+      "postimage_sha256": "8062d94a3fcd961e0438d7d6d6bcbf44042e5828475d2d38fc8cbce79761b5d0"
+    },
+    {
+      "path": "tests/Feature/Predictions/CalculationReleasePersistenceBoundaryTest.php",
+      "preimage_sha256": null,
+      "postimage_sha256": "e8bdee08fb6235b1ebc7f697a3719eb74e3b2f8252b47614448a13a681df8099"
+    },
+    {
+      "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/model-lifecycle.md",
+      "preimage_sha256": "dccf4670deacd9d012309b590892b13cb749fd0ee8de48c5c2f6065a283df657",
+      "postimage_sha256": "3263a3e21c5b16c33652aadd981aa09bbbdfc2c83e35545c3cbbca86fec730c6",
+      "scope": "owningdocumentation append"
+    },
+    {
+      "path": "/Users/bey/Herd/github/picksports/docs/model-lifecycle.md",
+      "preimage_sha256": "dccf4670deacd9d012309b590892b13cb749fd0ee8de48c5c2f6065a283df657",
+      "postimage_sha256": "3263a3e21c5b16c33652aadd981aa09bbbdfc2c83e35545c3cbbca86fec730c6",
+      "scope": "owningdocumentation append"
+    }
+  ],
+  "evidence_hashes": {
+    "release-persistence-first-after.log": "1090157d06ce780fb9910353601fd4deebc7a7cf8a56f8e815a72b509db0801d",
+    "release-finaltest-original-before-receipt.json": "511e235809b757520bea98eeb3115f406e0216dbc1e25185c4eee114c062181c",
+    "release-cancel-before-receipt.json": "3c22730bdbbf7148b02a320a8834bdddf56c70ab176d420ed7a2b45ffa2280d7",
+    "release-rewrite-before-receipt.json": "6afa53fda4140158d877d27ca18a70822b9df85f21f1821189176de48b81f40c",
+    "release-rollback-final-receipt.json": "a7db798c4e7c554f521c7e691850e1ec9d7f0317280205b50f99cbf1d1244573",
+    "release-final-pint.log": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e",
+    "release-rollback-final.log": "6548407aca8a88f3e6dc737bb0331f027789bf2ca0c93c02f1f2fd31fc0299dd",
+    "release-persistence-first-after-receipt.json": "36236b3447cbdf1fe834d0c9483bbaaf5cf227668a997d3d91fd6189437a8880",
+    "release-owner-first-after-receipt.json": "4d4ab8eb9ff43f7e48606d152bd50b0b0fe19cbeb989d3c6fbc9673a654da68d",
+    "release-owner-fixture-after.log": "486ba53b16fa2f1a4e5a94dc3c3ad51c21afbb4e2494abd4f6bf4e2f5120492c",
+    "release-owner-before-receipt.json": "adbebdf1261f6083d38b9f23131f4f9c2be96f8989bda1bc8723ee1d34c35c31",
+    "release-rewrite-before.log": "84e8d85e2550cfe68eaf90127a43e36d0f3405e5b756a3bfc6c62b067009d4f2",
+    "release-owner-first-after.log": "d1aed60734da621d4151b0a72912261257756de6b334c3f7e362a094271153b6",
+    "release-owner-fixture-after-receipt.json": "0cfb5466f6e9959ef4560c58f90df9d9ea4a4e3322f32cf7e9c99bee5e2e5497",
+    "release-finaltest-original-before.log": "46b339033aa9bf6f21681ca409a20f563c865829d8001fde7ff64ef3c55febd9",
+    "release-cancel-before.log": "c002e080863191af5200843753500b33428ae26c866e8dbccd49432108bf9122",
+    "release-combined-final.log": "8e7a7f126ef7c7e607a75eeb159354b1ade5836d8ea786c28ff0233a6e3ec515",
+    "release-combined-final-receipt.json": "826271005cdf6ac11e0bd69c5457e0d528d653f185c7c7fe41b1b644f8245218",
+    "release-owner-before.log": "65d2af35e4a16d05c64414c1751a6c1903ae8b2a8ce62e86858d9e4f8c496181",
+    "release-nativeportable-final.log": "c4ff6800b88353279c3af48ef19589bf66c7998b0c99a773bf59b30b86b42533",
+    "release-nativeportable-final-receipt.json": "143e436e29a4c5a43666d7a6756a952e5e898e5fc209b1826e4258b8bfefbc5d",
+    "release-nativeportable-pint.log": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e",
+    "native-release8-cleanup.json": "f6f78b996c0f442659846c16d461694ecd541612ee2dae0900e7a1367ab49ea3",
+    "native-release8-archive.log": "b474d4e409bcc0ba0a499c4021ab3eb78c45ca40aedc6695300f58978c7b321f",
+    "run-native-release8.prepared.py": "5b65d03b03658ea2ff36f4b0b37185ae8f55341c4d49683241c18a510cfd77d9",
+    "native-release8-plan.json": "438dc6ed86195b8c4ffa70aa96a56fef850f7275b798ceccb789f40e331ae380",
+    "work/verification-effective-source-manifest.json": "c504969e9dfa35255ceeb0ccb92380893a5a0e10525fcacb5e3f93b67988e04d"
+  },
+  "limits": [
+    "No native-before/concurrency/PDOreplacement/productioncertificate",
+    "Unrelateddefinitionobserverchanges separate;requestedtransitionfields checked",
+    "Originalsealedportable/fixtureepochs retained"
+  ]
+}

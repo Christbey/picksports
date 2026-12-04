@@ -1,0 +1,17 @@
+{
+  "files": 6,
+  "lines": 757,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "status": "reviewed",
+  "depth": "complete_file_source_review",
+  "selection": "Current T0123 remaining queue, matching complete CSV exclusions.",
+  "hash_recheck": "All6 exact current selected hashes stable",
+  "execution": "None: no PHP/Node/tests/native/provider/model/fit/simulation/app/index changes.",
+  "qualified_followup": "TeamMetricSnapshotService.capture explicitold timestamp reads currentmetrics; actualSnapshotTeamMetricsCommand --date nonbackfill path reaches it. Requires supported historical-observation contract and genuine synthetic before afterFull10; no production incidence or runtimefailure claimed.",
+  "coverage_sha256": "d0e916b96f63c25668731f08eb9a643496611c9b8474019843278d99d211cc2d",
+  "limits": [
+    "Input projections/rowchunks do not certify all accessor/freshreload allocation.",
+    "No approved calibration/wagering or historicalsource revision guarantee.",
+    "Dependencies referenced not extra complete-file credit."
+  ]
+}

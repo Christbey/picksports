@@ -1,0 +1,17 @@
+{
+  "generated_at_utc": "2026-11-28T06:05:21.295063+00:00",
+  "primary_whole_file_records": 12,
+  "new_unique_first_review_count": null,
+  "semantic_complete": false,
+  "csv_sha256": "fc1a1eef4da4a14b173cba2b20c902914445250de40382b8e67b3eb358466dfc",
+  "source_plan": "/private/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/ops-wcbb-clock-source-plan-96wvhpkm/source-and-read-only-inspection-plan-v2.json",
+  "source_plan_sha256": "8c32c28a190abcb81f6ed3d3977b81ed16a16487b221bda3d945e64e8c53f819",
+  "status": "SOURCE_QUESTION_OPEN_NO_FINDING",
+  "conclusion": "WCBB calculator/owningtests assume halves; producers retain numeric period/clock without normalized units. No authoritative four-quarter evidence established. Actual WCBB page hides linescore; genericQ labels not consumed here.",
+  "production_inspection": "Root approved bounded read-only plan. Existing API auth unavailable; privately selected Cloud auth exists but no Cloud/PDO call executed; awaiting retained transport wrapper. No credentials exported/minted.",
+  "limits": [
+    "No PHP/test/native/Node/provider/production request bodies executed for this source review.",
+    "No source/index/central findings changes.",
+    "Other sources in source-plan are targeted traces only, no complete-file credit frominventory/dependency names."
+  ]
+}

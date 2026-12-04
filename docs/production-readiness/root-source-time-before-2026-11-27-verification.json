@@ -1,0 +1,12 @@
+{
+  "exit_code": 1,
+  "seconds": 0.26,
+  "source_hashes": {
+    "app/Services/Predictions/CanonicalTeamInputSnapshotBuilder.php": "d0d2a9af47c376c2ca59d37cca24909a76ec03c1cb2f08f3ab39e44189e9584b",
+    "app/Services/NBA/Predictions/NbaInputSnapshotBuilder.php": "b5840eb5d128ae6f5b7daf1f1e67d4e47f8b2b165bfedb030e34bf01c86f6c67",
+    "tests/Unit/CanonicalInputSourceTimestampTest.php": "699c2b21d09a69ac024328de55619038d2412777cd6722b3f6bf30b4e8107c09"
+  },
+  "source_unchanged": true,
+  "scope": "Filesystem-only unit control of source instant selection; no app bootstrap, database, providers, or model execution",
+  "memory_limit": "128M"
+}

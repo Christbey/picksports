@@ -1,0 +1,94 @@
+{
+  "decision": "ACCEPTED_SOURCE_AND_OWNER_EVIDENCE_NO_REVIEWER_EXECUTION",
+  "checks": [
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/manifest.json",
+      "sha256": "7681d62ed72954732b3580338175fceffbe2d58b4ef6439350396b30ffe48d97"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/report.json",
+      "sha256": "09c6a5587747c476407e06b2596616aa15423a26390487cc4827430ca623d684"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/formatted-after.log",
+      "sha256": "faecb77100483916347287024555e2dbe70f68a4ca81b315a88bc08e919e8d62"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/run.py",
+      "sha256": "a7b4081e4217169777fdea73ddcd2bf1142862001cf5a530d9dfecd066407619"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/9471c6b999f07e7e638ccb8fc22a9eb5",
+      "sha256": "eec93a22640097c3099c9d90f061617d426e99628f4c89426859c0c167f2f862"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/format.log",
+      "sha256": "1e01d02d2cb94fb59b56f79e03119ad172f19f4014e72ffc4c2de02625ba631e"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/format.py",
+      "sha256": "95f6821edbc887f3928ad6a22a7be3c73b3cb5adb9a7c255bb9c395499c7615f"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/formatted-after-receipt.json",
+      "sha256": "011c0ce0d6c1b5bbf29cba4e56d39d9fc99efaea7fc0b23b36a70354bfa29d1b"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/after-receipt.json",
+      "sha256": "31d8ab19b462c5f9d6ed6aca4891e750895014d66d9ae720319666226306d0b8"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/pint-test.log",
+      "sha256": "1e01d02d2cb94fb59b56f79e03119ad172f19f4014e72ffc4c2de02625ba631e"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/before-receipt.json",
+      "sha256": "88097836c0ae114b8d550ea8de871252084479264586a9aaf1b005a5577cf2c2"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/before.log",
+      "sha256": "b9aac66daec39ca8bd9a5a9e05e4f6dce4ee4b7bd376651c701a4fa4d56d5dc9"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/6be909f47ab582b297c8c04019695669.php",
+      "sha256": "2544131b62e0fd7f19e366752b5f04ab7c5823a2a243f07f3b355b8f35690709"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/after.log",
+      "sha256": "525dd6358199cdfa6967c4ff23f70862c1bd99e5c27836dfcac914cb039a15c9"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/overlay/app/Http/Middleware/EnsureUserIsSubscribed.php",
+      "sha256": "b4a675ee3dfcbde77b2e5f2153f58bcec23b84baf488f22639af7e4f5c0abf64"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/overlay/tests/Feature/Authorization/SubscriptionTierBoundaryTest.php",
+      "sha256": "45eb6c4d1f4657660c59a288d07bbd70051b99101172b382f4a3615e790dd8b5"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/work/app/Support/TierAccessBypass.php",
+      "sha256": "335e61370f08ad2664821e036c07f547712f460e2c8bd52e71cf55477f813913"
+    },
+    {
+      "path": "/private/tmp/root-subscription-tier-boundary-tgpo1ima/work/tests/Feature/Authorization/SubscriptionMiddlewareTest.php",
+      "sha256": "8720d384dda67e4702b1ab7710c5759c39b02a381940de3aed6bd9a8964fe9b2"
+    },
+    {
+      "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/app/Http/Middleware/EnsureUserIsSubscribed.php",
+      "sha256": "7adab62086f44fb9335129d01ba5b3957314dca0e71ac97e48ecfeeda76c5997"
+    }
+  ],
+  "complete_reads": [
+    "EnsureUserIsSubscribed.php",
+    "SubscriptionTierBoundaryTest.php",
+    "TierAccessBypass.php",
+    "SubscriptionMiddlewareTest.php"
+  ],
+  "reason": "Explicit null omission retained; non-null empty/0/case-different/unconfigured tiers require exact configured identity and both index searches succeed before ordering. Existing auth/base subscription/founding/configured ordering/bypass source preserved.",
+  "evidence_scope": "Owner actual registered synthetic web/API before8fail4positive; formatted combined21/46 with original9; Pint2 pass.",
+  "limits": [
+    "No production subscribed alias route usage established; defensive configuration boundary only.",
+    "No payment/provider/native/concurrent/policy activation claim.",
+    "No reviewer execution or adoption."
+  ]
+}

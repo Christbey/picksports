@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "path": "app/Actions/CBB/TunePossessionCoefficient.php",
+      "absent_in_worktree": true,
+      "reviewed_git_object": "HEAD:app/Actions/CBB/TunePossessionCoefficient.php",
+      "prior_sha256": "bfec0ff89ea1fb582c714ef558dc7ab06618c651bb69cf2393fb2eb33ee88208",
+      "prior_bytes": 7643,
+      "scope": "Complete prior source read and literal current symbol caller search; no deletion restoration or final disposition inferred"
+    },
+    {
+      "path": "app/Services/NotificationTemplatePreviewService.php",
+      "absent_in_worktree": true,
+      "reviewed_git_object": "HEAD:app/Services/NotificationTemplatePreviewService.php",
+      "prior_sha256": "2f17061a1ec0c779619bb1cbf7917c13c5c461b7951f5f7463ee32d10f588c61",
+      "prior_bytes": 9728,
+      "scope": "Complete prior source read and literal current symbol caller search; no deletion restoration or final disposition inferred"
+    },
+    {
+      "path": "app/Services/TeamLogoStorage.php",
+      "absent_in_worktree": true,
+      "reviewed_git_object": "HEAD:app/Services/TeamLogoStorage.php",
+      "prior_sha256": "098968d939589ccabfdebda93352040bc961a659657df37b2bae5bf85f8dc92a",
+      "prior_bytes": 84,
+      "scope": "Complete prior source read and literal current symbol caller search; no deletion restoration or final disposition inferred"
+    },
+    {
+      "path": "app/Services/TeamMetrics/TeamRecordService.php",
+      "absent_in_worktree": true,
+      "reviewed_git_object": "HEAD:app/Services/TeamMetrics/TeamRecordService.php",
+      "prior_sha256": "307c9e5eb0f68f7a7e0a3d93d141aeceeda982224c948e863d18441cfbdfe223",
+      "prior_bytes": 8794,
+      "scope": "Complete prior source read and literal current symbol caller search; no deletion restoration or final disposition inferred"
+    },
+    {
+      "path": "tests/Feature/Settings/ProfileUpdateTest.php",
+      "absent_in_worktree": true,
+      "reviewed_git_object": "HEAD:tests/Feature/Settings/ProfileUpdateTest.php",
+      "prior_sha256": "2618f8802b1dcbfeb95c580d0d6ccf747ff1b4735ff1de7cb031ff796f73aa30",
+      "prior_bytes": 2135,
+      "scope": "Complete prior source read and literal current symbol caller search; no deletion restoration or final disposition inferred"
+    }
+  ],
+  "release_disposition": "Pending broader deletion-intent review; runtime source review is not authorization to rewrite unrelated changes"
+}

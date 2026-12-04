@@ -1,0 +1,264 @@
+{
+  "verified": {
+    "label": "resumed-independent-producer-verification",
+    "binding": "/private/tmp/root-cfb-producers157-PREP/core-clock-fixed-binding.json",
+    "binding_sha256": "8ad50a8678634bde5cff7609bc902632d718e081ea2c025526630dff29bf349e",
+    "work": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/work",
+    "receipt": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/receipt.json",
+    "receipt_sha256": "3f63b5f3dc815086c33c60e92927c58763a054e56906f5006095258e59eb454c",
+    "groups_ESRCH": 16,
+    "inputs_rehashed": 21172,
+    "scopes": [
+      {
+        "name": "endpoints17",
+        "tests": 17,
+        "passed": 17,
+        "unsuccessful": [],
+        "assertions": 118,
+        "ids": [
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_preserves_the_recovered_receipt_when_an_ordinary_endpoint_repeats_the_same_final_facts#('core')",
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_preserves_the_recovered_receipt_when_an_ordinary_endpoint_repeats_the_same_final_facts#('schedule')",
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_preserves_the_recovered_receipt_when_an_ordinary_endpoint_repeats_the_same_final_facts#('scoreboard')",
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_refuses_revoked_prospective_authority_before_every_producer_fetch#('core')",
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_refuses_revoked_prospective_authority_before_every_producer_fetch#('schedule')",
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_refuses_revoked_prospective_authority_before_every_producer_fetch#('scoreboard')",
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_refuses_revoked_prospective_authority_before_every_producer_fetch#('metadata')",
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_rechecks_producer_authority_after_the_actual_provider_response_before_changing_either_row#('core')",
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_rechecks_producer_authority_after_the_actual_provider_response_before_changing_either_row#('schedule')",
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_rechecks_producer_authority_after_the_actual_provider_response_before_changing_either_row#('scoreboard')",
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_keeps_new_provider_game_creation_under_current_authority_without_manufacturing_a_recovered_receipt#('core')",
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_keeps_new_provider_game_creation_under_current_authority_without_manufacturing_a_recovered_receipt#('schedule')",
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_keeps_new_provider_game_creation_under_current_authority_without_manufacturing_a_recovered_receipt#('scoreboard')",
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_refuses_changed_final_results_from_non_summary_producers_without_replacing_recovered_history#('core')",
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_refuses_changed_final_results_from_non_summary_producers_without_replacing_recovered_history#('schedule')",
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_refuses_changed_final_results_from_non_summary_producers_without_replacing_recovered_history#('scoreboard')",
+          "P\\Tests\\Integration\\SQLite\\CfbProviderWriteCoordinationTest::__pest_evaluable_it_supports_the_genuine_orphan_summary_path_while_keeping_an_ordinary_v1_game_ordinary"
+        ],
+        "records": [
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/endpoints17-declaration.xml",
+            "sha256": "e8dd5b986a9a1716d5119794913d73a1b6356d501b6004a6bc209d331f3de6b6"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/endpoints17-junit.xml",
+            "sha256": "a3153fc4ccfe5686f4da5c3c23da38abd4d4582ec6b2b0c6a403740c364194eb"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/endpoints17-canonical.jsonl",
+            "sha256": "971962c486356551b26b18573eb979fde52d62d67da64aafa97cff545f6a055b"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/endpoints17-events.txt",
+            "sha256": "3384499b77e247459c333d19b444a35494f19b96c62707315afdfd2e3ea88894"
+          }
+        ]
+      },
+      {
+        "name": "details9",
+        "tests": 9,
+        "passed": 9,
+        "unsuccessful": [],
+        "assertions": 96,
+        "ids": [
+          "P\\Tests\\Integration\\SQLite\\CfbDetailsReceiptProducerTest::__pest_evaluable_it_preserves_the_exact_first_observation_receipt_on_repeated_genuine_identical_summary_polls",
+          "P\\Tests\\Integration\\SQLite\\CfbDetailsReceiptProducerTest::__pest_evaluable_it_records_a_changed_genuine_summary_once_and_conserves_its_acquisition_time_on_the_next_identical_poll",
+          "P\\Tests\\Integration\\SQLite\\CfbDetailsReceiptProducerTest::__pest_evaluable_it_refuses_revoked_release_authority_before_spending_a_summary_request",
+          "P\\Tests\\Integration\\SQLite\\CfbDetailsReceiptProducerTest::__pest_evaluable_it_rechecks_actual_release_authority_after_provider_work_before_any_game_or_canonical_event_write",
+          "P\\Tests\\Integration\\SQLite\\CfbDetailsReceiptProducerTest::__pest_evaluable_it_refuses_current_team_provider_identity_changes_during_fetch_without_replacing_either_business_row",
+          "P\\Tests\\Integration\\SQLite\\CfbDetailsReceiptProducerTest::__pest_evaluable_it_rolls_back_a_summary_whose_actual_participants_conflict_with_the_current_fenced_teams",
+          "P\\Tests\\Integration\\SQLite\\CfbDetailsReceiptProducerTest::__pest_evaluable_it_refuses_mismatched_existing_receipt_carriers_rather_than_silently_repairing_unreviewed_history",
+          "P\\Tests\\Integration\\SQLite\\CfbDetailsReceiptProducerTest::__pest_evaluable_it_checks_the_raw_final_receipt_after_event_synchronization_and_rolls_back_callback_substitution",
+          "P\\Tests\\Integration\\SQLite\\CfbDetailsReceiptProducerTest::__pest_evaluable_it_preserves_ordinary_v1_summary_behavior_without_creating_or_approving_a_release"
+        ],
+        "records": [
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/details9-declaration.xml",
+            "sha256": "c323d98fe53d88ca01326ea73896eff42d3c1b731b6731c85aea1cf3565af76c"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/details9-junit.xml",
+            "sha256": "9fd9dafb24ffd45df5c6362ef24079e2f2ba41457432f33d828c0b066e1285c0"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/details9-canonical.jsonl",
+            "sha256": "939b9c4cc4b49b6e29c25aa88a9825cecadd63a4958e8b6319b4d28948487e9a"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/details9-events.txt",
+            "sha256": "25d67910e1a67e2ac5f66c5181a1aa7f796c26ecf9d2b3afd8bb052956c6e27a"
+          }
+        ]
+      },
+      {
+        "name": "otherSports11",
+        "tests": 11,
+        "passed": 11,
+        "unsuccessful": [],
+        "assertions": 61,
+        "ids": [
+          "P\\Tests\\Feature\\ESPN\\MLB\\SyncGamesTest::__pest_evaluable_it_stores_probable_pitcher_ids_from_mlb_schedule_sync",
+          "P\\Tests\\Feature\\ESPN\\MLB\\SyncGamesTest::__pest_evaluable_it_stores_mlb_west_coast_night_games_on_the_local_venue_date",
+          "P\\Tests\\Feature\\ESPN\\MLB\\SyncGamesTest::__pest_evaluable_it_does_not_downgrade_finalized_mlb_games_when_schedule_sync_has_stale_status",
+          "P\\Tests\\Feature\\ESPN\\MLB\\SyncGamesTest::__pest_evaluable_it_updates_orphaned_scheduled_mlb_games_from_summary_using_local_venue_date",
+          "P\\Tests\\Feature\\ESPN\\MLB\\SyncGamesTest::__pest_evaluable_it_refreshes_the_game_row_timestamp_when_scoreboard_confirms_unchanged_mlb_games",
+          "P\\Tests\\Feature\\ESPN\\MLB\\SyncGamesTest::__pest_evaluable_it_normalizes_mislabeled_pre_opener_mlb_games_to_spring_training_during_sync",
+          "P\\Tests\\Feature\\ESPN\\WCBB\\SyncGamesFromScheduleTest::__pest_evaluable_it_keeps_an_unresolved_opponent_off_the_team_table_and_initializes_its_schedule_service",
+          "P\\Tests\\Feature\\ESPN\\WCBB\\SyncGamesFromScheduleTest::__pest_evaluable_it_resolves_competitors_by_side_and_retains_distinct_identities_with_colliding_provider_abbreviations",
+          "P\\Tests\\Feature\\ESPN\\WCBB\\SyncGamesFromScheduleTest::__pest_evaluable_it_bounds_generated_abbreviations_to_the_production_column_length_and_avoids_existing_fallback_collisions",
+          "P\\Tests\\Feature\\ESPN\\WNBA\\SyncGamesFromScoreboardTest::__pest_evaluable_wnba_scoreboard_sync_does_not_promote_a_game_to_final_before_the_post_tip_window",
+          "P\\Tests\\Feature\\ESPN\\WNBA\\SyncGamesFromScoreboardTest::__pest_evaluable_wnba_scoreboard_sync_does_not_promote_a_game_to_final_with_a_non_final_game_clock"
+        ],
+        "records": [
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/otherSports11-declaration.xml",
+            "sha256": "d7942965d49fd9b4e828fd9e9d3b8d3ff2dc59eb21f861c9f8866010e807cc5b"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/otherSports11-junit.xml",
+            "sha256": "45d670d099a3c8bdee76f746dc42ebe66fc31c8aebfaa6ff8703134ff3218bbb"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/otherSports11-canonical.jsonl",
+            "sha256": "3423ab30fb3226edfe0812940a68072db2e050dd5ed79a6c8bff85b35f661e82"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/otherSports11-events.txt",
+            "sha256": "ba7d65c983776cd42493938022b94a40649e1d5b7fb2f66a8e6b4cd949cd5334"
+          }
+        ]
+      },
+      {
+        "name": "clock27",
+        "tests": 27,
+        "passed": 27,
+        "unsuccessful": [],
+        "assertions": 160,
+        "ids": [
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_does_not_publish_a_known_instant_from_explicitly_unconfirmed_provider_schedule_time#('time_invalid')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_does_not_publish_a_known_instant_from_explicitly_unconfirmed_provider_schedule_time#('tbd')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_does_not_publish_a_known_instant_from_explicitly_unconfirmed_provider_schedule_time#('date_only')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_does_not_publish_a_known_instant_from_explicitly_unconfirmed_provider_schedule_time#('known_midnight')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_downgrades_a_same_event_explicitly_unconfirmed_summary_without_erasing_its_stored_carriers#('time_invalid')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_downgrades_a_same_event_explicitly_unconfirmed_summary_without_erasing_its_stored_carriers#('tbd')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_requires_bounded_current_schema_and_matching_carriers_rather_than_inferring_known_from_absence#('absent')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_requires_bounded_current_schema_and_matching_carriers_rather_than_inferring_known_from_absence#('known_midnight')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_requires_bounded_current_schema_and_matching_carriers_rather_than_inferring_known_from_absence#('changed_clock')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_requires_bounded_current_schema_and_matching_carriers_rather_than_inferring_known_from_absence#('oversized')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_requires_bounded_current_schema_and_matching_carriers_rather_than_inferring_known_from_absence#('wrong_owner')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_requires_bounded_current_schema_and_matching_carriers_rather_than_inferring_known_from_absence#('wrong_source')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_requires_bounded_current_schema_and_matching_carriers_rather_than_inferring_known_from_absence#('partial')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_rechecks_the_current_confirmed_kickoff_after_synthetic_provider_IO_without_retiring_existing_quotes",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_refuses_legacy_unverified_eligibility_without_losing_its_stored_quote_or_actual_statistics",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_retains_unverified_raw_date_inventory_and_labels_while_known_midnight_belongs_to_its_Central_day",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_does_not_reuse_a_cached_event_instant_or_frozen_live_baseline_after_the_current_clock_becomes_unconfirmed",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_serializes_explicit_clock_status_and_nullable_instant_through_actual_game_endpoint_without_losing_zero_scores#(false)",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_serializes_explicit_clock_status_and_nullable_instant_through_actual_game_endpoint_without_losing_zero_scores#(true)",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_publishes_the_three_CFB_clock_statuses_in_the_existing_bounded_OpenAPI_provenance_enum",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_records_scoreboard_current_observations_and_preserves_prior_carriers_when_a_same_event_becomes_TBD",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_keeps_current_observed_evidence_after_access_or_wrong_identity_summary_failure#('access')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_keeps_current_observed_evidence_after_access_or_wrong_identity_summary_failure#('identity')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_uses_unknown_raw_date_inventory_when_a_known_status_descriptor_no_longer_matches_current_clock_or_event_identity#('clock')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_uses_unknown_raw_date_inventory_when_a_known_status_descriptor_no_longer_matches_current_clock_or_event_identity#('event_identity')",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_refuses_over_capacity_calendar_candidates_without_returning_a_silently_truncated_day",
+          "P\\Tests\\Feature\\CFB\\CfbScheduleClockObservationTest::__pest_evaluable_it_projects_bounded_clock_headers_rather_than_whole_Game_bodies_during_calendar_qualification"
+        ],
+        "records": [
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/clock27-declaration.xml",
+            "sha256": "f1d3c543e7d9580b91edc3a8895b32e87de0323311ef010003f9699ef42f0ca8"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/clock27-junit.xml",
+            "sha256": "b35215416ba994a662155b1ebca345b4beb089104a91000a5bd0d0a70f16517d"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/clock27-canonical.jsonl",
+            "sha256": "3732307c01f760a692f0c60b429daad8a5440598eabfc67e4afd01404d728ad6"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/clock27-events.txt",
+            "sha256": "b9997cbdc43cecb343359ba4ada2c238ffb3f545461c26c9904af57a159ca655"
+          }
+        ]
+      },
+      {
+        "name": "metadata7",
+        "tests": 7,
+        "passed": 7,
+        "unsuccessful": [],
+        "assertions": 33,
+        "ids": [
+          "P\\Tests\\Feature\\CFB\\CfbPregameMetadataTest::__pest_evaluable_it_replaces_imported_placeholders_with_verified_kickoff_times_and_updates_the_canonical_event",
+          "P\\Tests\\Feature\\CFB\\CfbPregameMetadataTest::__pest_evaluable_it_refreshes_verified_source_age_even_when_provider_metadata_is_unchanged",
+          "P\\Tests\\Feature\\CFB\\CfbPregameMetadataTest::__pest_evaluable_it_refuses_wrong_identities__wrong_seasons__unconfirmed_times_and_non_pregame_summaries#('header.id', 'another-event')",
+          "P\\Tests\\Feature\\CFB\\CfbPregameMetadataTest::__pest_evaluable_it_refuses_wrong_identities__wrong_seasons__unconfirmed_times_and_non_pregame_summaries#('header.season.year', 2025)",
+          "P\\Tests\\Feature\\CFB\\CfbPregameMetadataTest::__pest_evaluable_it_refuses_wrong_identities__wrong_seasons__unconfirmed_times_and_non_pregame_summaries#('header.competitions.0.status.type.name', 'STATUS_FINAL')",
+          "P\\Tests\\Feature\\CFB\\CfbPregameMetadataTest::__pest_evaluable_it_runs_standalone_without_requesting_plays_or_box_scores",
+          "P\\Tests\\Feature\\CFB\\CfbPregameMetadataTest::__pest_evaluable_it_refuses_a_summary_whose_team_identity_disagrees_with_the_stored_matchup"
+        ],
+        "records": [
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/metadata7-declaration.xml",
+            "sha256": "5ae0ec6e5bb94f04b670284ae62b1496fab791011487fbfb7eccb11ce8efbfcc"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/metadata7-junit.xml",
+            "sha256": "4dc6c4e50068a10d22a520dbbf473ed422576d05863c5658eeed94f63dd77a97"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/metadata7-canonical.jsonl",
+            "sha256": "a2caa44cd9001bfd02bcdf65ad1eb89cae945918f57f4593e45b4f1794981f9c"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/metadata7-events.txt",
+            "sha256": "2125db967b8cea64b38b17998f0d9a5094e6b8fb8dacf5aa0a0d53853d8fd916"
+          }
+        ]
+      },
+      {
+        "name": "props16",
+        "tests": 16,
+        "passed": 16,
+        "unsuccessful": [],
+        "assertions": 90,
+        "ids": [
+          "P\\Tests\\Feature\\CFB\\PlayerPropsPipelineTest::__pest_evaluable_imports_FanDuel_props_idempotently_and_preserves_grades_and_moved_lines",
+          "P\\Tests\\Feature\\CFB\\PlayerPropsPipelineTest::__pest_evaluable_empty_successful_responses_retire_quotes_while_API_failures_preserve_them",
+          "P\\Tests\\Feature\\CFB\\PlayerPropsPipelineTest::__pest_evaluable_keeps_alternate_lines_separate_and_leaves_ambiguous_players_unlinked",
+          "P\\Tests\\Feature\\CFB\\PlayerPropsPipelineTest::__pest_evaluable_supports_January_postseason_and_Central_dates_crossing_UTC_midnight_but_skips_kickoff",
+          "P\\Tests\\Feature\\CFB\\PlayerPropsPipelineTest::__pest_evaluable_grades_football_yardage_and_pushes_only_after_final_with_reported_stats#('player_pass_yds', 'passing_yards')",
+          "P\\Tests\\Feature\\CFB\\PlayerPropsPipelineTest::__pest_evaluable_grades_football_yardage_and_pushes_only_after_final_with_reported_stats#('player_rush_yds', 'rushing_yards')",
+          "P\\Tests\\Feature\\CFB\\PlayerPropsPipelineTest::__pest_evaluable_grades_football_yardage_and_pushes_only_after_final_with_reported_stats#('player_reception_yds', 'receiving_yards')",
+          "P\\Tests\\Feature\\CFB\\PlayerPropsPipelineTest::__pest_evaluable_missing_categories_nonparticipants_and_unsupported_touchdown_markets_stay_pending",
+          "P\\Tests\\Feature\\CFB\\PlayerPropsPipelineTest::__pest_evaluable_blocks_unavailable_players_stale_quotes_and_departed_roster_links",
+          "P\\Tests\\Feature\\CFB\\PlayerPropsPipelineTest::__pest_evaluable_scores_from_prior_reported_current_team_stats_and_excludes_future_and_transferred_team_games",
+          "P\\Tests\\Feature\\CFB\\PlayerPropsPipelineTest::__pest_evaluable_serves_the_college_board_and_raw_props_through_authenticated_v2_endpoints",
+          "P\\Tests\\Feature\\CFB\\PlayerPropsPipelineTest::__pest_evaluable_preparation_imports_roster_before_box_scores_and_links_previously_unknown_props",
+          "P\\Tests\\Feature\\CFB\\PlayerPropsPipelineTest::__pest_evaluable_expired_high_confidence_college_quotes_do_not_hide_eligible_lower_ranked_picks_at_the_board_limit",
+          "P\\Tests\\Feature\\CFB\\PlayerPropsPipelineTest::__pest_evaluable_grades_college_props_immediately_after_final_game_details_ingest_player_stats",
+          "P\\Tests\\Feature\\CFB\\PlayerPropsPipelineTest::__pest_evaluable_six_recorded_college_games_remain_usable_when_receiving_workload_data_is_missing",
+          "P\\Tests\\Feature\\CFB\\PlayerPropsPipelineTest::__pest_evaluable_college_yardage_analysis_applies_one_relative_variability_penalty"
+        ],
+        "records": [
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/props16-declaration.xml",
+            "sha256": "dc58ad19c2ac298ab9021822bc0098e9ec2546397317752756f89e4e89125cbd"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/props16-junit.xml",
+            "sha256": "fead43064cbdf5228632cdca2c131536de5322ab9915fe860649c798e3d3c4c8"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/props16-canonical.jsonl",
+            "sha256": "6e09ae1dc0b78fec031ed0232e8d4790a7477be77f9a019f423c7f9cfafdc4ae"
+          },
+          {
+            "path": "/private/tmp/root-cfb-producer-core-clock-fix-bgmr1byf/qualification-attempt1/props16-events.txt",
+            "sha256": "e852ea466e094a2968dc3001a5be3d10c94d9871763ed5d4b2dbb6d4797c729b"
+          }
+        ]
+      }
+    ]
+  },
+  "limits": "Independent readback by the resumed root agent; not separate-agent review, native execution or full integration acceptance."
+}

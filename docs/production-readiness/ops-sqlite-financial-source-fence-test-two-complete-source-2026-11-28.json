@@ -1,0 +1,22 @@
+{
+  "scope": "Whole primary source only; no reviewer execution or transitive certification.",
+  "files": [
+    {
+      "path": "tests/Integration/SQLite/MlbTabularSourceFenceTest.php",
+      "sha256": "66be13ca245b9a1214b9fbab938973380855dc245ba1b0b847be06b1f2c99c8a",
+      "lines": 333,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole real synthetic dataset/source fence and registry staging tests with single-actor SQLite cohort collaborator; late source correction, current primary vs stale read replica, opaque context identity/PDO/timezone drift and staged-object retention. No MySQL range-concurrency or model-quality certification."
+    },
+    {
+      "path": "tests/Integration/SQLite/BillingFinancialOperationsTest.php",
+      "sha256": "ec61805d139b86e817b03fe7997423092361b27fc1b9d0d58ad3d2e546d3e656",
+      "lines": 435,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole durable synthetic billing admission/execution/reconciliation controls: ambiguous send, lease fencing, current paid invoice/operation proof, encrypted owned continuation, managed legacy refusal and atomic outcome rollback. Stripe SDK and HTTP guarded/mocked; no real financial transaction/provider execution by reviewer."
+    }
+  ],
+  "new_finding_claims": []
+}

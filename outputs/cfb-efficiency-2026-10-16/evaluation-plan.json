@@ -1,0 +1,48 @@
+{
+  "code_commit": "58a1d863043e666282634c63be224f2fc6cd389e",
+  "policy": "cfb-efficiency-context-v2",
+  "test_from": "2026-08-31T00:00:00Z",
+  "test_until_exclusive": "2026-10-12T00:00:00Z",
+  "training_selection_calibration": "chronological pre-test weeks; selection 60%, calibration 80% of pre-test week identities",
+  "ridge_penalties": [
+    10,
+    30,
+    100
+  ],
+  "season_decays": [
+    0.5,
+    0.8,
+    1
+  ],
+  "external_fpi_blends": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "direct_market_features": false,
+  "calibration_temperatures": [
+    0.7,
+    0.85,
+    1,
+    1.15,
+    1.3
+  ],
+  "source_policy": "accepted production revisions and actual derived availability; corrected history labeled retrospective",
+  "paired_reference": "earlier frozen compatible FPI primary forecasts, matched by game ID; disclose coverage and releases",
+  "primary_comparisons": [
+    "margin_mae",
+    "total_mae",
+    "winner_record"
+  ],
+  "postgame_diagnostic": "pre-test evaluation artifact only; no target final-score/EPA/direct-turnover inputs",
+  "promotion": "existing unchanged prospective and calibration gates; no automatic promotion",
+  "limitation": "Exploratory historical comparison. Earlier season results were already known in this chat; not a blind prospective experiment.",
+  "season_decay_policy": "Grid only with at least two training seasons having 20 games each; otherwise equal season weights (1.0), explicitly not identified from one season.",
+  "pre_fit_corrections": [
+    "UTC week boundaries aligned to the declared UTC window.",
+    "Indoor weather excluded and numeric context normalized.",
+    "Season decay identifiability checked before fitting; no results observed for this model."
+  ]
+}

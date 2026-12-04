@@ -1,0 +1,15 @@
+{
+  "base_path": "/private/tmp/picksports-publication-effect-verification-6z028ho8",
+  "storage_path": "/private/tmp/picksports-publication-effect-verification-6z028ho8/storage",
+  "environment": "testing",
+  "database_driver": "sqlite",
+  "configuration_cached": false,
+  "class_paths": {
+    "App\\Models\\PredictionPublicationEffect": "/private/tmp/picksports-publication-effect-verification-6z028ho8/app/Models/PredictionPublicationEffect.php",
+    "App\\Services\\Predictions\\CoreEvidenceMutationGuard": "/private/tmp/picksports-publication-effect-verification-6z028ho8/app/Services/Predictions/CoreEvidenceMutationGuard.php",
+    "App\\Services\\Predictions\\CanonicalPayloadHasher": "/private/tmp/picksports-publication-effect-verification-6z028ho8/app/Services/Predictions/CanonicalPayloadHasher.php",
+    "Tests\\TestCase": "/private/tmp/picksports-publication-effect-verification-6z028ho8/tests/TestCase.php",
+    "Illuminate\\Foundation\\Application": "/private/tmp/picksports-publication-effect-verification-6z028ho8/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+    "PHPUnit\\Framework\\TestCase": "/private/tmp/picksports-publication-effect-verification-6z028ho8/vendor/phpunit/phpunit/src/Framework/TestCase.php"
+  }
+}

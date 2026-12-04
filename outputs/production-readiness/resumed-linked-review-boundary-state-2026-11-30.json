@@ -1,0 +1,112 @@
+{
+  "status": "ACTIVE_LINKED_REVIEW_BOUNDARIES_QUALIFIED_APPLY_UNIMPLEMENTED",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/linked-review-native-binding.json",
+  "work": "/private/tmp/root-cfb-linked-review-native-g5mkgahu/work",
+  "composition": {
+    "private_delta_paths": 103,
+    "new_paths": 61
+  },
+  "sqlite": {
+    "tests": 11,
+    "assertions": 76
+  },
+  "native": {
+    "tests": 11,
+    "assertions": 65,
+    "reconciliation_sha256": "e694794d5307230081728c0b2baec2af127a911926f5ec0c4213392a8e7b537c",
+    "server_exit": 0,
+    "all_owned_groups_ESRCH": true,
+    "credentials_removed": true,
+    "synthetic_datadir_removed": true
+  },
+  "catalogs": {
+    "php": {
+      "full": 11164,
+      "parts": {
+        "php-plan-1": 2122,
+        "php-plan-2": 2219,
+        "php-plan-3": 2154,
+        "php-plan-4": 2439,
+        "php-plan-5": 529,
+        "php-plan-6": 281,
+        "php-plan-7": 346,
+        "php-plan-8": 258,
+        "php-plan-9": 419,
+        "php-plan-10": 393,
+        "php-plan-11": 4
+      }
+    },
+    "native": {
+      "full": 2336,
+      "parts": {
+        "native-plan-1": 15,
+        "native-plan-2": 36,
+        "native-plan-3": 65,
+        "native-plan-4": 36,
+        "native-plan-5": 42,
+        "native-plan-6": 38,
+        "native-plan-7": 28,
+        "native-plan-8": 31,
+        "native-plan-9": 286,
+        "native-plan-10": 591,
+        "native-plan-11": 549,
+        "native-plan-12": 546,
+        "native-plan-13": 72,
+        "native-plan-14": 1
+      }
+    },
+    "delta_from_live_guard": {
+      "php-full": {
+        "before": 11157,
+        "after": 11164,
+        "added": [
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_captures_physical_linked_Event_preimages_without_changing_v1_review_authority_or_expiry",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_captures_the_physical_Event_without_invoking_model_hydration_callbacks",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_refuses_SQL_clock_policy_changes_during_linked_source_capture",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_refuses_a_changed_Game_preimage_and_caller_owned_transaction_before_linked_review_capture",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_refuses_a_linked_Event_from_another_sport",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_refuses_review_expiry_during_source_capture_without_extending_the_original_lifetime",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_retains_an_explicit_unlinked_Event_disposition_rather_than_inventing_a_linked_target"
+        ],
+        "removed": []
+      },
+      "native-full": {
+        "before": 2325,
+        "after": 2336,
+        "added": [
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_captures_physical_linked_Event_preimages_without_changing_v1_review_authority_or_expiry",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_captures_the_physical_Event_without_invoking_model_hydration_callbacks",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_constructs_a_hash_bound_current_mock_acquisition_plan_without_applying_clocks_or_manufacturing_Elo_history",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_inspects_explicit_missing_clock_identities_without_provider_acquisition_or_persisted_changes",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_plans_old_receipt_carrier_repair_separately_from_a_genuine_unchanged_poll_without_resampling_first_observation",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_refuses_SQL_clock_policy_changes_during_linked_source_capture",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_refuses_a_changed_Game_preimage_and_caller_owned_transaction_before_linked_review_capture",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_refuses_a_linked_Event_from_another_sport",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_refuses_incomplete_local_provider_identity_and_foreign_transactions_before_acquiring_a_summary",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_refuses_review_expiry_during_source_capture_without_extending_the_original_lifetime",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_retains_an_explicit_unlinked_Event_disposition_rather_than_inventing_a_linked_target"
+        ],
+        "removed": []
+      }
+    }
+  },
+  "style": {
+    "status": "PASS_FULL_PINT_TEST",
+    "files": 4109
+  },
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-linked-review-boundary-ready-jkkrz1ux",
+  "manifest_sha256": "eff89e89c55ebaf3b59f4e302c4a49b831d8dba7ded4c8763ff0d588a65e38b3",
+  "original_run": "outputs/production-readiness/resumed-original-full-terminal-2026-11-30.json",
+  "next": [
+    "Construct exact mutation preview from reviewed Game and physical linked Event beforeimages, frozen clock policy and late receipt; preserve UTC evidence and existing Event storage conventions.",
+    "Bind independent approved exact-plan/target/code authority, durable immutable before/after audit and atomic release-first application; keep rebuild/publication separately reviewed.",
+    "Finish per-path attribution and whole portable/native/hosted verification on final source; original failed epoch remains retained.",
+    "Complete operational/recovery/accessibility/fleet release gates without staging or production mutation."
+  ],
+  "limits": [
+    "Review capture and tests do not grant mutation authority or implement apply.",
+    "No production readiness; source157 remains last accepted whole checkpoint.",
+    "Original suite is terminal; no live original runner to poll.",
+    "No staging or production mutation/deployment."
+  ]
+}

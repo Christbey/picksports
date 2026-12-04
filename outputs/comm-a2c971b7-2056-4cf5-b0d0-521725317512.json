@@ -1,0 +1,5 @@
+{
+  "status": "command.success",
+  "output": "{\"game_id\":202,\"status\":\"captured\",\"snapshot_id\":25589,\"market_status\":\"received\",\"markets\":6,\"props\":5,\"props_with_live_quotes\":0}\n{\"games\":1,\"failed\":0}\n",
+  "exitCode": 0
+}

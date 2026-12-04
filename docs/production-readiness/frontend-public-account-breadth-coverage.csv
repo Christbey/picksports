@@ -1,0 +1,65 @@
+path,sha256,status,scope,reviewed_at
+resources/js/pages/Dashboard.vue,093778d4e90fadc2236f8f4e5e87c0e704df349f5c38a416dd1c3d74aa878bb9,reviewed,full-file primary batch,2026-11-26
+resources/js/pages/Welcome.vue,355e67820f18981d05541bba59820a6cefc7991db76dfbe1b1a4a06379a9d38b,reviewed,full-file primary batch,2026-11-26
+resources/js/pages/PublicSport.vue,ec1628ba4e671bc412f5faa305672687653fb0fc3fb3cfe7bb4fbef8d6bc3bae,reviewed,full-file primary batch,2026-11-26
+resources/js/pages/MyBets.vue,b7f99bff14653f984f386f3f15afc5299c78c8a45442a8112def8c08243b0f10,reviewed,full-file primary batch,2026-11-26
+resources/js/pages/Performance.vue,27a4abdc488a5f19061fe4c691277e3fba0b1d77390a0935b76639c455431a18,reviewed,full-file primary batch,2026-11-26
+resources/js/composables/usePublicSport.ts,3c72f052de5dbb380b71fc0d995e73524faf2f192a734da1a2404f909098dca1,reviewed,full-file primary batch,2026-11-26
+resources/js/composables/useDashboardView.ts,dfe78e86796676a0ce4c81d2808ecba7a9eb5001cc3bbf4fe9a0676bc8a4add2,reviewed,full-file primary batch,2026-11-26
+resources/js/composables/useMyBets.ts,6c665f994a19d857d112283cd9164707354a2cde4d32187cde6f1196948bdc8d,reviewed,full-file primary batch,2026-11-26
+resources/js/composables/useAsyncResource.ts,c54e19848ec2d299a0940f7d1e8692e7fff48fdd3aaab01672ee4ae8697d4ec3,reviewed,full-file primary batch,2026-11-26
+resources/js/composables/useAsyncPolling.ts,3d1a9c3e2f17155d3df70f28d83dafdfcf186b43da0f9e6e476ece8fa8413e4f,reviewed,full-file primary batch,2026-11-26
+resources/js/composables/useApiV2Resource.ts,2e2f5f03e1330a1c8eb5d37c1165fc696991790af7704a55b28659154edc351f,reviewed,full-file primary batch,2026-11-26
+resources/js/composables/usePredictionTracking.ts,79bd82118af286ee84b68a14e8d60ecfe8fd8ec107ea214af70216c15eed923c,reviewed,full-file primary batch,2026-11-26
+resources/js/composables/usePredictionList.ts,eeb203e0fa9bbbbe0732c0e7d4e935477c9b6163debf97fcafc84853a9b633a7,reviewed,full-file primary batch,2026-11-26
+resources/js/composables/useCurrentUrl.ts,4ee9eab56b02587b80e1546ca9de758654b88319a427cba1ccf08b63f4f59df0,reviewed,full-file primary batch,2026-11-26
+resources/js/lib/publicSportPresentation.ts,17b771ffd75d538515392a39b92539ea0ad2ce7c186b06e104f6263a683d9989,reviewed,full-file primary batch,2026-11-26
+resources/js/lib/homePresentation.ts,f9cd7831b4da3c1f2fe275ebd1f93913bf3181d83a679d1d91f9a06620795040,reviewed,full-file primary batch,2026-11-26
+resources/js/lib/myBetsPresentation.ts,963c3ed7cc4377cb0a19239b6faad69a58a52664ebc2d96f9f055bcfc157e90b,reviewed,full-file primary batch,2026-11-26
+resources/js/lib/performance.ts,89a7e7930ea8ef221e846269eb22ae6b35b1c7d31fdf117675fc12ae53f9bdb9,reviewed,full-file primary batch,2026-11-26
+resources/js/lib/analytics.ts,dade057555330675ff8111bdc1d93c79367d3437c2ea567e21634f2c5ee4d889,reviewed,full-file primary batch,2026-11-26
+resources/js/lib/dataFreshness.ts,2a942171ee1e0538448d1f2c7fb9776fb61c4374583fb1b79f8d3f85ceb15b59,reviewed,full-file primary batch,2026-11-26
+resources/js/lib/apiV2Routes.ts,b5db12c536a7af813f739c7693cf8a627f53751df936ef67be7d0eacbe9dd111,reviewed,full-file primary batch,2026-11-26
+resources/js/lib/predictionNormalization.ts,27b0b4adf42c833477ddadceac1f870126991db7c2a759514e1413d201494988,reviewed,full-file primary batch,2026-11-26
+resources/js/components/home/HomeHero.vue,acb80cc0c97735ed59a68238309791a0913ea208ca1d101e69f195d917a1e1c2,reviewed,full-file primary batch,2026-11-26
+resources/js/components/home/HomeMethod.vue,e7bb05f8d8af3890daa3ee6b269d13852d230439a8d7fa70a3c49298f94f0db3,reviewed,full-file primary batch,2026-11-26
+resources/js/components/home/HomeSports.vue,ded2e77861622f303c8fd6bc61b4a27ace0a67b933e9c80a1d17431384175dd5,reviewed,full-file primary batch,2026-11-26
+resources/js/components/home/HomeRecord.vue,cc985e0ead9ca2e164450e16ad9ff1c488b4164c9980e45bbe86762b94c01265,reviewed,full-file primary batch,2026-11-26
+resources/js/components/home/HomeNavigation.vue,1265c2d076ac7cc4a704ea06bf9bc9d1e6e84506f3e1cd8a1962b52d10188a47,reviewed,full-file primary batch,2026-11-26
+resources/js/components/home/HomeFooter.vue,75245dcb7d42b2e2d315b7b27bf02531eb0b512971b5c3d7a67fe7d704acec5a,reviewed,full-file primary batch,2026-11-26
+resources/js/components/home/HomeCallToAction.vue,c87a7ade93b42f74cfaa72de608712843a498e277e8fcac519caec1647549801,reviewed,full-file primary batch,2026-11-26
+resources/js/components/my-bets/MyBetsEntryForm.vue,c59c653105c415fbd3548b275902bd17fc8db6e22f37c8b52f8c96379468be44,reviewed,full-file primary batch,2026-11-26
+resources/js/components/my-bets/MyBetsHistory.vue,ed040e1af69742f5e033519533c7997a51d1e89a93a33f4d0dc86d25c649fdac,reviewed,full-file primary batch,2026-11-26
+resources/js/components/my-bets/MyBetsStatistics.vue,1e8732a3b526a9ed4bb4f2cd4a743d586995297fda7dc22d075f7668a2bfcf12,reviewed,full-file primary batch,2026-11-26
+resources/js/components/my-bets/MyBetsActions.vue,100fd468d118364c97f580947bf2f5d8fce39a18efcf98697294468322c3817a,reviewed,full-file primary batch,2026-11-26
+resources/js/components/dashboard/DashboardSportSections.vue,bea0763d56dded42e626f00692ecd8178e6524d0d35fc32e3f7ab8577568a687,reviewed,full-file primary batch,2026-11-26
+resources/js/components/dashboard/DashboardLiveStrip.vue,6993e4e28d2bbc2885e90ad1f9c18d4fb5bcc2271a5e155779a9843342cfc7d5,reviewed,full-file primary batch,2026-11-26
+resources/js/components/dashboard/DashboardOverview.vue,713461f2376436e184c4bac587506930141b26656110ca82a0de4a31e9a9c2d9,reviewed,full-file primary batch,2026-11-26
+resources/js/components/dashboard/DashboardEmptyState.vue,1c41db2e38838fc7660d59d5d606674cab51416e035ae10280c1973dafafe499,reviewed,full-file primary batch,2026-11-26
+resources/js/components/dashboard/DashboardPredictionRow.vue,11f5fefbf266ab7288f2a7b8c6651aa809bc499663100db1948da7a655119f59,reviewed,full-file primary batch,2026-11-26
+app/Http/Controllers/PublicSportPageController.php,75fa761c7e6ad06abd98f3f40f818077fe9fec2b18fea874579da582469fe699,reviewed,full-file primary batch,2026-11-26
+app/Services/Api/V2/PublicSportPageData.php,3571d6db96c575f1676d32bd9d8660c36ae591c49ddbc501a7cae92415ccaa37,reviewed,full-file primary batch,2026-11-26
+app/Http/Controllers/PerformanceController.php,4f0672d6bd50f26a248ddbb752d36f72765286f53df85c83ef11c6de1962798e,reviewed,full-file primary batch,2026-11-26
+app/Services/PerformanceStatistics.php,7c41b7a7e89aceb69dcc4cbc345879787aa71f165e238482aac0cf53e4c8baf9,reviewed,full-file primary batch,2026-11-26
+routes/web/public.php,fb7dd504b7a9bf16ef15a06d9a77ff5f0c9eadab1bf7edec9e30907c97ae21f2,reviewed,full-file primary batch,2026-11-26
+routes/web/sports.php,67e39a042be75d26b34f740df122ebc7cf8ad4552c3dcece93c115171d34cc9d,reviewed,full-file primary batch,2026-11-26
+resources/js/app.ts,d0c52e5f7ab85c8e7c3e54ec7ce4cfe487a8cffc1552f277d8b84bfdf05c97ea,reviewed,full-file privacy integration dependency,2026-11-26
+resources/views/app.blade.php,d3733d203359137bd1da5c9a43955e65c215fe63f60bab37fd730630bc87c0f8,reviewed,full-file privacy integration dependency,2026-11-26
+resources/js/types/my-bets.ts,f916ae3feabb620c57d834cfbce65263683e321b463ac13688d2c242bbd77a4c,reviewed,full-file actual resource pagination contract dependency,2026-11-26
+resources/js/lib/sensitiveNavigation.ts,79aa7af95b9ca7f5df2feca6bd9a3881b2dfc768cd76d87963e6994bfd01676a,reviewed,full-file new privacy policy helper,2026-11-26
+app/Support/Privacy/SensitiveDocument.php,1401fbdc029ca4fe3d9b736d19511c66cf331c8e9f92fb99f3062e3d7ca102e4,reviewed,full-file new named-route privacy policy,2026-11-26
+app/Http/Middleware/AddSecurityHeaders.php,d3a29ce12310f2c9405d237b4f627d9e13fd82e99b0dd98a65cf311e50662bcb,reviewed,full-file privacy header integration; CSP retained,2026-11-26
+app/Http/Resources/UserBetResource.php,fdc63175593ee67e51e7e7f27375391c05a49c193362211e2ac9d8d4e0c7ccaa,reviewed,full-file personal-history resource contract dependency,2026-11-26
+app/Http/Requests/BetTrackerIndexRequest.php,0305303f4829bb492ed8f45cd1ec4eda287d6dc5aee42da79cb14d2e0807594d,reviewed,full-file personal-history input contract dependency,2026-11-26
+bootstrap/app.php,e01f792b6a148e3d084f6f180f684c5f403d31c688f5fd571f8386a99f05dd3e,reviewed,targeted boundary: web middleware ordering only; not full bootstrap review,2026-11-26
+app/Http/Controllers/BetTrackerController.php,748a726baa7371e02618698637eb2575f9f544bbb1a1d5749e09481712b46529,reviewed,targeted boundary: index pagination/ownership and resource response; not full controller review,2026-11-26
+routes/web/invitations.php,63f0d6568c4bb2a51a8673394c47aa55e83f991ed08ff4a19c95c1aea720dd12,reviewed,full-file invitation route classification dependency,2026-11-26
+routes/web/passkeys.php,5921a8f365fcb460c202b35cec3cb4e968f9acf90e4b93f71b0865ec55863ff4,reviewed,full-file credential route classification dependency,2026-11-26
+routes/web/oauth.php,63b60ba60e55279197c9f9e82789172c6c91da7a91baf7b1dee6e04c187c05ea,reviewed,full-file authentication route classification dependency,2026-11-26
+routes/settings.php,07445cb3c486425dc2d1f6f762e5637025dbe79e28e3eca2a134a228abb9c46e,reviewed,targeted boundary: named credential/admin-invite route classification only,2026-11-26
+routes/web/subscription.php,561bebc20abefdfd447d40eccb081b05a15215eeba04ef9aa4d20c24c78e12fc,reviewed,targeted boundary: named billing/payment route classification only,2026-11-26
+routes/web/admin.php,241cd69e89d9a9c588fb18876c87bf3431b439ae6a82fa7da8d083862f936604,reviewed,targeted boundary: account-management route classification only,2026-11-26
+tests/frontend/publicAccountBoundary.test.mjs,5ab55c288cb5d9fcb523749f676d8b1d3240f05dd5083c7ca49cc31c20724bdb,reviewed,full-file authored/updated regression review,2026-11-26
+tests/frontend/myBets.test.mjs,281ad0d19f52df91e2acca3c124313b55a50adcd47ef3629e32e4af8ea5de6ce,reviewed,full-file authored/updated regression review,2026-11-26
+tests/Feature/Privacy/SensitivePageTelemetryTest.php,89ac2fb8d028b2e847b2f863d4a79401f253471aea10be11c6be3a35647fdc77,reviewed,full-file authored/updated regression review,2026-11-26
+tests/Feature/Api/V2/UserBetPaginationContractTest.php,9fb6b06f2fb7e20095619f3c160449c0580de20a268248363148b65540007dac,reviewed,full-file authored/updated regression review,2026-11-26

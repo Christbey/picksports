@@ -1,0 +1,83 @@
+{
+  "status": "accepted_portable_source_pending_native",
+  "at_utc": "2026-11-27T22:34:14.638594+00:00",
+  "manifest": "/private/tmp/group-update-ack-rf870wfl/overlay/manifest.json",
+  "sha256": "b4a7a3a469857aa955c98e54d5a849def7f31149dee64c3d26db03a1add2fe8c",
+  "source_depth": "Root whole original and corrected GroupController and new7case Feature read; actual original5fail1positive proof is separate6case epoch; extra final retry case not retrocredited.",
+  "evidence_checked": [
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/run.py",
+      "sha256": "5d48fe67d81cadb55315b86b2df51083a07dc5d52810f2dcb46e6df0c4a9141d"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/compatibility.log",
+      "sha256": "f3782d03b7534fbaf78bd869a6a093bf2281aa89fa4cfb8bd4dfa59186722100"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/format.log",
+      "sha256": "171b3993521651daf8e2e37214cd4d1e07dcdf5144ef7bd76b5f9c326d430fdf"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/final-pint-receipt.json",
+      "sha256": "10cec27b8f42bb7acd1aebc5b9d509c9729ff4f3aa9001b2eea235f5878757c6"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/format.py",
+      "sha256": "04ff64f1663bbf8780f35fe3ad2d4fab3bb789176bf087b9683440f37fa67bba"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/pint-test.py",
+      "sha256": "2015f84b3915953003f7902b5d08d89a621ae3cad2ca201e3e81ac506b52d87f"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/final-pint.log",
+      "sha256": "1e01d02d2cb94fb59b56f79e03119ad172f19f4014e72ffc4c2de02625ba631e"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/format-receipt.json",
+      "sha256": "39b31c0b00bf5985525cf01ba186bd9f224c454540bdf838312acc0ffa6890dc"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/after-receipt.json",
+      "sha256": "453886dcccc588324e83091b75f4ff54c3afe77a0ad21e29b75b2b62f91f2dca"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/before-receipt.json",
+      "sha256": "1d8545c1b7ee4e7d541196e4ccce0c462d2b5b7345a682471aecaa09bf42e14b"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/source-epoch.json",
+      "sha256": "3297b12830328913512168d1bf52be469812eb6ad0d0697f7101c495993d9fb5"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/compatibility-receipt.json",
+      "sha256": "f642a01cacfd9bc7992e267aa2a8fb4a656856c93199942297ca67c38d8c08f0"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/before.log",
+      "sha256": "2ad704e21ddceaab4cfb77c6a8c8c2eac516f4d5f4aadbba45604c0b90425dc0"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/formatted-compatibility-receipt.json",
+      "sha256": "93871287f0abb72354639f40f396610fe721478f40b8393bf9d93954b52b8c8b"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/formatted-compatibility.log",
+      "sha256": "19df759c7f7f90a61b33bdfd318cf9bfe8ceafda22fe2eb65c70717b0571843c"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/after.log",
+      "sha256": "a43885efee1d76c0f3a3e099dd13e4f0888a2d6874577321010465a560a71704"
+    }
+  ],
+  "finding": "Original actual PATCH returned200 under five reached cancellation/rewrites/delete, before tests stopped at status; full row rollback proof belongs after.",
+  "after": "Formatted43/294PASS256M includes groupAPI+oldAtomic idempotency; native7 after-only pending.",
+  "review": "Original owner-only query retained; raw stored publicID/PK +authenticated owner and actualConnection/PDO pinned; locked current primary owner before fill, save true and current stored requestedname/owner/public/ID before TX commit. Narrowname field remains existing validator semantics.",
+  "limits": [
+    "Initial/fresh wholemodel hydration and resource serialization unchanged",
+    "No native/concurrency/PDO replacement certificate yet",
+    "Group creation/membership authorization/middleware outside this repair",
+    "Latercombined currentmiddleware integration pending; frozen9 excluded"
+  ],
+  "adoption": "Withhold until native proof verified; no source edits by reviewer"
+}

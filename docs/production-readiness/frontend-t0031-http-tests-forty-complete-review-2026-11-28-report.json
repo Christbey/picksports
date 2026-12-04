@@ -1,0 +1,17 @@
+{
+  "files": 40,
+  "lines": 3647,
+  "selection_inventory_sha256": "6a09b5aaa4587ffc95d8a651c76b44506f35061b0da2c4d58ef26f2279fd277f",
+  "coverage_sha256": "a57330965e5584634227a9abecc3e3f3b967f5213d412075496b173ac9980a6f",
+  "decision": "COMPLETE_CURRENT_TEST_SOURCE_REVIEW_NO_EXECUTION",
+  "gaps": [
+    "GameAnalysisRetryEndpointTest currently NBA-only; CFB actual known\u2192unknown same-event+staleEvent retry remains queued before-control.",
+    "Seven-sport research GET mocksforGame; does not test actual CFB assessment currentclock eligibility.",
+    "Representative tests/empty-success smoke not everyroute acceptance or native/provider/browser proof."
+  ],
+  "limits": [
+    "No PHP/Node/native/provider execution or candidate app/index changes.",
+    "All40 selected T0031 inventoried_only matching bytes; did not pad known12 support-helper rereads.",
+    "Actual historical executions remain owner receipts; no new pass/fail numbers inferred from source review."
+  ]
+}

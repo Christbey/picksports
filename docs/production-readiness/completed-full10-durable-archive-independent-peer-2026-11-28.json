@@ -1,0 +1,25 @@
+{
+  "verdict": "accepted_scoped_durable_archive_readback",
+  "observed_utc": "2026-11-28T01:43:24.165476+00:00",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/accepted-private-candidate-20261128T014234Z.tar.gz",
+  "archive_sha256": "9540fbde79a429fe5730dd03d80b7157b1f72501e5a8e1c1678c8af4c6461915",
+  "archive_bytes": 56274790,
+  "source_files": 7211,
+  "entries_excluding_manifest": 7555,
+  "full_member_readback": true,
+  "permissions": "parent0700/archive0600",
+  "adoption_receipts_verified": 91,
+  "raw_full10_proof_files": 33,
+  "generated_storage_helpers_preserved": 2,
+  "full10": {
+    "passed": 10101,
+    "assertions": 64610,
+    "failed": 0,
+    "skipped": 0
+  },
+  "limits": [
+    "Read-only archive verification, no extraction, execution or restore",
+    "Writer before/after stability is recorded proof; reviewer independently verifies archived bytes and bindings, not historical timing",
+    "Current source/docs and frozen Full10 remain distinct; no production/release/every-file semantic certificate"
+  ]
+}

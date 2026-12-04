@@ -1,0 +1,58 @@
+{
+  "recorded_at_utc": "2026-11-28T04:43:46.844870+00:00",
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "count": 20,
+  "lines": 1303,
+  "csv_sha256": "2fe449de14c547382b4b4d4f6fa77ac8cb2b6f04f02e10a9db2acfe72f11e444",
+  "selection": "Exact T0433 inventoried-only NFL report/ingest and MLB maintenance/shadow command leaves; Root NBA playoff/CFB metrics/NFL metrics/MLB playoff-live/ESPN9/CBB14 excluded.",
+  "dependency_targeted_only": {
+    "app/Services/MLB/Odds/MlbInningOddsSyncService.php": "3a78ce597ee1679915d6c78687b23f118b734ca6fcd7bc83ce7f6fcad7c9a7c2",
+    "app/Services/MLB/MlbLineScoreBackfillService.php": "79039d2c9235c65d305246a9303ff4371e0968732122bfcedab71c94b6e75fb1",
+    "app/Services/NFL/NflEvidenceTrialService.php": "07fd6df9f464db36e72bb6e465671022d310ede16f1fbf31014a08ba423101ab",
+    "routes/console.php": "466fa96f74af491945341859798778e2d08bb03cbde01e9e246f2aad93499a80"
+  },
+  "source_contracts": [
+    "NFL validation/backtest/calibration reports label chronological/descriptive evaluation and no promotion; read-only here means no persistent deployment, not absence of local calibration computation if invoked. No invocation by reviewer.",
+    "NFL pregame pipeline requires configured canonical pipeline and verifies fresh published input evidence after generation; no provider refresh step is added here.",
+    "MLB period-history command propagates failed date counts; line-score command separately always returns success after summary.",
+    "Scheduled MLB shadow commands currently pass skip-decisions and schedule decision recording separately; direct CLI default chaining has a distinct exit-handling surface.",
+    "Roster/PBP commands check source identities/coverage and archive input before delegated import; they perform real remote I/O if invoked, so not analysis read-only tools."
+  ],
+  "unreproduced_source_questions": [
+    {
+      "path": "app/Console/Commands/MLB/NormalizeSeasonTypesCommand.php",
+      "question": "Explicit nonnumeric season becomes null and therefore an unfiltered all-season mutation scope; fractional numeric input is cast. Need actual public synthetic selector controls before any runtime repair."
+    },
+    {
+      "paths": [
+        "app/Console/Commands/MLB/RunTabularShadowCommand.php",
+        "app/Console/Commands/MLB/RunPeriodShadowCommand.php"
+      ],
+      "question": "Direct default decision subprocess exit is ignored; return depends only on shadow inference status. Scheduled skip-decisions path is distinct and must not be mislabeled affected without an actual control."
+    },
+    {
+      "path": "app/Console/Commands/MLB/BackfillLineScoresCommand.php",
+      "question": "Service report may carry nonzero failed_dates but command always success. Owning partial-success contract and actual service-fake CLI control required; source-only not yet finding."
+    },
+    {
+      "paths": [
+        "app/Console/Commands/NFL/ReportRegressionRiskCommand.php",
+        "app/Console/Commands/NFL/AuditProspectivePropsCommand.php"
+      ],
+      "question": "Output write byte counts/close returns unchecked; actual failed-write controls needed before acknowledgement finding. Exclusive private dataset open in prospective audit is present."
+    },
+    {
+      "paths": [
+        "app/Console/Commands/NFL/EvidenceTrialCommand.php",
+        "app/Console/Commands/NFL/SeedPreseasonTeamMetricsCommand.php"
+      ],
+      "question": "Model update/updateOrCreate acknowledgement unchecked before retired/seeded report; standard event cancellation/current-header controls unexecuted."
+    },
+    {
+      "path": "app/Console/Commands/NFL/SyncNflversePlayByPlayCommand.php",
+      "question": "Compressed provider body is fully materialized before gzip validation, and roster/win-rate sources similarly load body; this source review does not certify input allocation or remote response ceilings."
+    }
+  ],
+  "semantic_complete": false,
+  "execution": "No PHP/test/build/native/VM/provider/model or app/index/default/approval changes."
+}

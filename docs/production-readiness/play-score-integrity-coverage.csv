@@ -1,0 +1,39 @@
+path,sha256,status,scope
+app/Support/ScoreObservation.php,0a54210c1b45276b53df69e650e27418de2a8c194dda3ff705a94cef7852a99e,reviewed,full-file: play score/identity/EPA integrity review
+app/Support/ESPN/PlayTeamReferences.php,ffccf02300107c77daec3fd50d914e259f606b907dedec464340682d7ed004b3,reviewed,full-file: play score/identity/EPA integrity review
+app/DataTransferObjects/ESPN/Concerns/ParsesEspnGameFields.php,1ae86fc505a728ae978f4048cc2381e823a3fbc91f0effcf2c6791afc2c01876,reviewed,full-file: play score/identity/EPA integrity review
+app/DataTransferObjects/ESPN/Concerns/ParsesEspnPlayFields.php,17065158a1877349c77c6215f41507be11c93fc6c04fa9fee715c9f303eaf6c6,reviewed,full-file: play score/identity/EPA integrity review
+app/DataTransferObjects/ESPN/Concerns/SerializesEspnPlayFields.php,c6338610a59e8bdb50227e18bb6836d2ac1f9abf78b7da0d2b1ff111d165fe0b,reviewed,full-file: play score/identity/EPA integrity review
+app/DataTransferObjects/ESPN/AbstractPlayData.php,2feb3e1bee48628995c8e80838576469a51eda8698943b815e4aa42d38ded46b,reviewed,full-file: play score/identity/EPA integrity review
+app/DataTransferObjects/ESPN/FootballPlayData.php,d18fdc0024e99959850438b80e5fcf5ae6a5219afb653fb45df14a6eebd2ee85,reviewed,full-file: play score/identity/EPA integrity review
+app/DataTransferObjects/ESPN/BasketballPlayData.php,691966f51eb33bdd106153007eb553e368bd3e1b6bc43021c8fdec36b90fbb3b,reviewed,full-file: play score/identity/EPA integrity review
+app/DataTransferObjects/ESPN/BaseballPlayData.php,9a275298609b7145cd0984daa4ff9990697a07f515a8a074004536c08f4678eb,reviewed,full-file: play score/identity/EPA integrity review
+app/Actions/ESPN/AbstractSyncPlays.php,466c6064d2da56d9d1764ff28028c0a5575d6da75d2db428aa0c249e2367a766,reviewed,full-file: play score/identity/EPA integrity review
+app/Actions/ESPN/CFB/SyncPlays.php,9ce9a7d547e416794d6ca8665967c85acb851cd1cd97b4a06e6158494c7ba684,reviewed,full-file: play score/identity/EPA integrity review
+app/Actions/ESPN/CBB/SyncPlays.php,f7d801f34dc650e6439f06c29fd03271a1dac4ae192a6e423e4ed1080966e6ee,reviewed,full-file: play score/identity/EPA integrity review
+app/Services/NBA/TrueEpaCalculator.php,8de0365836fd6cacbf948f77e3b8357d7dd8c1bab81ac10145b973c65edc03bc,reviewed,full-file: play score/identity/EPA integrity review
+app/Services/NBA/PlayEpaDataService.php,3dc45fc2f0cc5fe3b8be6d7271fe98c7302410a5613b46626f9931ea077ce4b9,reviewed,full-file: play score/identity/EPA integrity review
+app/Services/NFL/TrueEpaCalculator.php,c7bfd66bcb89f6e0065bac6d6547ebfd6eb97dffc8a77ab7d6be3e56e3b24bd6,reviewed,full-file: play score/identity/EPA integrity review
+app/Services/CFB/TrueEpaCalculator.php,f671c924274f35aecb4d2b8b87e610bbed2ea14e6063fdff683780eaeefbedf0,reviewed,full-file: play score/identity/EPA integrity review
+app/Services/CFB/Data/CfbGameDataValidator.php,e75c77a2c306e279e9f3192aeeb97515749261810b97412800b1d9f52e6cd6c6,reviewed,targeted: play validation/score/team identity and processing-policy evidence; remaining validator policies not recertified
+app/Console/Commands/CFB/TrainEpaBaselineCommand.php,9c11d1b9ae8a7e15d965aecb80541cb459653816b4d9b1641a042870932a40b6,reviewed,full-file: play score/identity/EPA integrity review
+app/Console/Commands/Sports/AbstractBasketballCalculatePlayEpaCommand.php,e2919d67fb4f611d0e43bcb2384fabdda84207b799befc6528a27c2cda5f00d7,reviewed,full-file: play score/identity/EPA integrity review
+app/Console/Commands/NFL/CalculatePlayEpaCommand.php,ace5598af7ea3e7baa7afae71223a53f9bf08f19df3fa8373d2b7ed991707fc2,reviewed,targeted: nullable calculation result persistence and pending timestamp
+app/Console/Commands/Sports/BuildEpaStateBaselineCommand.php,6ba237b5fbf89bff0d7a3d17103f6f594cf039d4de79d8a9243ab0ddff591d9e,reviewed,full-file: play score/identity/EPA integrity review
+app/Actions/CBB/CalculateGamePlayEpa.php,8832c43f4046c62300b56955f2e97867de3f33c33ecf1df9c43af144bd33bb0b,reviewed,full-file: play score/identity/EPA integrity review
+tests/Unit/ESPN/PlayScoreObservationTest.php,56632dcd0be5a18c7faa4472204c923c50c9ce5d14a762cce0dee8687d7010da,reviewed,full-file: play score/identity/EPA integrity review
+tests/Feature/ESPN/PlayScoreIntegrityTest.php,f4455ba6b49d7edb0a5b3dc223e5fc6587d92a9f53bebd53122af7a3a9733435,reviewed,full-file: play score/identity/EPA integrity review
+tests/Feature/ESPN/PlayIdentityIntegrityTest.php,32da49aae470aa068df71ba84e5baffba09f013077cd72bce5b2607babddf2af,reviewed,full-file: play score/identity/EPA integrity review
+tests/Unit/NBA/TrueEpaCalculatorTest.php,4ca3c3f7c5ccaca044260389094986ce45dad01510a30733253f8c1b7aea7a29,reviewed,full-file: play score/identity/EPA integrity review
+app/Support/ESPN/PlayIdentity.php,91e9e741d34c56d5980f657d7157337a832eb4c8794ad5bb5b36b31fd57b9db0,reviewed,full-file: play score/identity/EPA integrity review
+tests/Feature/CBB/RepairPlayEpaTest.php,4b2c7428f272c60197c65483d9cb9019e6b5a7bb42464dd852a86852089b959d,reviewed,full-file: play score/identity/EPA integrity review
+tests/Feature/CFB/CfbEpaAndDriveIntegrityTest.php,6400832fb810d9516fbbd3ecebb48b26fd975c55926ec182ce3ceea7e0f21ba1,reviewed,targeted: observed score arithmetic compatibility; actual training case explicitly excluded
+tests/Feature/ESPN/AtomicIngestionReplacementTest.php,b9b7327b2fdcc3570f205dd90bbad2f8687711fab92646439cd07cf82e3be9ff,reviewed,targeted: play replacement preservation and two bounded owned-team reads
+app/DataTransferObjects/ESPN/CbbPlayData.php,5755feadb94138f110277c3a278ec8faed37942f9741256b22e9cef92d5285c3,reviewed,full-file: play score/identity/EPA integrity review
+app/Actions/ESPN/NBA/SyncPlays.php,894e583999d8c3fdf761ca978d6e8a61dfd213b2a086664c04d987c1e09f19ad,reviewed,full-file: play score/identity/EPA integrity review
+app/Actions/ESPN/MLB/SyncPlays.php,ab494e6cfa7195c3b88a5bd28cfac6626f04667a632105ee8be3b2b5fcc3c2d7,reviewed,full-file: play score/identity/EPA integrity review
+app/Services/CFB/PlayEpaDataService.php,46994cbb25852245b2ae24a1c166ba1d63ff9f53efb0a7a7190b580f4a45ce0b,reviewed,full-file: play score/identity/EPA integrity review
+app/Services/Epa/StateBaselineService.php,602e726280c57007e1f2acdbfd719e5ff7fe67df1bd088532b7e8b5ad78e3621,reviewed,full-file: play score/identity/EPA integrity review
+tests/Unit/NFL/TrueEpaCalculatorTest.php,7267d25cc223c3370948b9128ca5f2fb78dcfd551b128ac2032808edb9554020,reviewed,full-file: play score/identity/EPA integrity review
+tests/Fixtures/play-identity-concurrency-worker.php,1d7dce7dd6b9a6ffbb839858f0bbd73db85856861d0cb8edfd5885cfeabf76c1,reviewed,full-file: guarded isolated DB-only native play identity/concurrency harness
+tests/Integration/MySql/PlayIdentityConcurrencyTest.php,df2ee2030a9a259081dc0b2bb1de2505da3d1a029172e3a4c94bc499b9259824,reviewed,full-file: guarded isolated DB-only native play identity/concurrency harness

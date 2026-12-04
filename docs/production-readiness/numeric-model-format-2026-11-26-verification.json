@@ -1,0 +1,114 @@
+{
+  "scope": "Scoped synthetic model-format evidence; no production/customer data or deployment",
+  "receipts": [
+    {
+      "receipt": "data-only-python-baseline-2026-11-26-verification.json",
+      "sha256": "c1a258ed120c26206f65d95466f421c90b5c30a0f3b70bdf66c36216ba452ceb",
+      "exit_code": 0,
+      "summary": "........................................                                 [100%]\n40 passed in 7.16s\n"
+    },
+    {
+      "receipt": "data-only-contract-before-2026-11-26-verification.json",
+      "sha256": "f27f0032fab13713b98e1c1aaf790c93ccaf1cb28a7ff9842ef97527d3be977e",
+      "exit_code": 1,
+      "summary": "00+00:00', 'test_end_at': '2025-11-05T11:00:00+00:00', 'test_start_at': '2025-10-28T17:00:00+00:00', ...}, ...}.get\n\ntests/test_data_only_contract.py:13: AssertionError\n_____ test_missing_execution_format_refuses_before_executable_deserializer _____\n\nsynthetic_csv = PosixPath('/private/tmp/picksports-data-only-working-d2wn_e4p/pytest-temp/test_missing_execution_format_0/mlb.csv')\nschema_path = PosixPath('/private/tmp/picksports-data-only-working-d2wn_e4p/pytest-temp/test_missing_execution_format_0/feature_schema.yaml')\ntmp_path = PosixPath('/private/tmp/picksports-data-only-working-d2wn_e4p/pytest-temp/test_missing_execution_format_0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x119576000>\n\n    def test_missing_execution_format_refuses_before_executable_deserializer(synthetic_csv, schema_path, tmp_path, monkeypatch):\n        result = train(synthetic_csv, schema_path, tmp_path / 'artifacts', run_id='legacy-format-refusal')\n        root = Path(result['run_dir'])\n        path = root / 'manifest.json'\n        manifest = json.loads(path.read_text())\n        manifest.pop('execution_format', None)\n        path.write_text(json.dumps(manifest))\n    \n        def forbidden_load(*args, **kwargs):\n            raise AssertionError('Executable model deserializer was reached')\n    \n        monkeypatch.setattr(joblib, 'load', forbidden_load)\n        with pytest.raises(ValueError, match='execution format'):\n>           InferenceBundle.load(root)\n\ntests/test_data_only_contract.py:29: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/picksports_mlb_ml/inference.py:53: in load\n    f\"{model}:{method}\": joblib.load(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nargs = (PosixPath('/private/tmp/picksports-data-only-working-d2wn_e4p/pytest-temp/test_missing_execution_format_0/artifacts/legacy-format-refusal/calibrators/logistic_regression_platt.joblib'),)\nkwargs = {}\n\n    def forbidden_load(*args, **kwargs):\n>       raise AssertionError('Executable model deserializer was reached')\nE       AssertionError: Executable model deserializer was reached\n\ntests/test_data_only_contract.py:25: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_data_only_contract.py::test_new_artifacts_declare_data_only_execution_format\nFAILED tests/test_data_only_contract.py::test_missing_execution_format_refuses_before_executable_deserializer\n2 failed in 2.08s\n"
+    },
+    {
+      "receipt": "data-only-contract-before-v2-2026-11-26-verification.json",
+      "sha256": "3683218ca547c3b2152328950451fedfde5d25f915c4b2bf395208d40264dd62",
+      "exit_code": 1,
+      "summary": "025-11-05T11:00:00+00:00', 'test_start_at': '2025-10-28T17:00:00+00:00', ...}, ...}.get\n\ntests/test_data_only_contract.py:13: AssertionError\n_____ test_missing_execution_format_refuses_before_executable_deserializer _____\n\nsynthetic_csv = PosixPath('/private/tmp/picksports-data-only-working-before-cpwct8qh/pytest-temp/test_missing_execution_format_0/mlb.csv')\nschema_path = PosixPath('/private/tmp/picksports-data-only-working-before-cpwct8qh/pytest-temp/test_missing_execution_format_0/feature_schema.yaml')\ntmp_path = PosixPath('/private/tmp/picksports-data-only-working-before-cpwct8qh/pytest-temp/test_missing_execution_format_0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11a728b90>\n\n    def test_missing_execution_format_refuses_before_executable_deserializer(synthetic_csv, schema_path, tmp_path, monkeypatch):\n        result = train(synthetic_csv, schema_path, tmp_path / 'artifacts', run_id='legacy-format-refusal')\n        root = Path(result['run_dir'])\n        path = root / 'manifest.json'\n        manifest = json.loads(path.read_text())\n        manifest.pop('execution_format', None)\n        path.write_text(json.dumps(manifest))\n    \n        def forbidden_load(*args, **kwargs):\n            raise AssertionError('Executable model deserializer was reached')\n    \n        monkeypatch.setattr(joblib, 'load', forbidden_load)\n        with pytest.raises(ValueError, match='execution format'):\n>           InferenceBundle.load(root)\n\ntests/test_data_only_contract.py:29: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/picksports_mlb_ml/inference.py:53: in load\n    f\"{model}:{method}\": joblib.load(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nargs = (PosixPath('/private/tmp/picksports-data-only-working-before-cpwct8qh/pytest-temp/test_missing_execution_format_0/artifacts/legacy-format-refusal/calibrators/logistic_regression_platt.joblib'),)\nkwargs = {}\n\n    def forbidden_load(*args, **kwargs):\n>       raise AssertionError('Executable model deserializer was reached')\nE       AssertionError: Executable model deserializer was reached\n\ntests/test_data_only_contract.py:25: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_data_only_contract.py::test_new_artifacts_declare_data_only_execution_format\nFAILED tests/test_data_only_contract.py::test_missing_execution_format_refuses_before_executable_deserializer\n2 failed in 1.94s\n"
+    },
+    {
+      "receipt": "data-only-contract-after-attempt1-2026-11-26-verification.json",
+      "sha256": "34bcf466fd87c20a4ee7e6425daf22b0c4982c5f8ae5f5801fe57a1958d5cd1f",
+      "exit_code": 0,
+      "summary": "..                                                                       [100%]\n2 passed in 3.82s\n"
+    },
+    {
+      "receipt": "numeric-parity-attempt1-2026-11-26-verification.json",
+      "sha256": "1b3d6dce148f8b4b7c59134b466051a845588e0025ebec3d53308eccb6b061c7",
+      "exit_code": 0,
+      "summary": "............................                                             [100%]\n28 passed in 0.69s\n"
+    },
+    {
+      "receipt": "data-only-tabular-full-attempt1-2026-11-26-verification.json",
+      "sha256": "5a5ed68e78f57356a0c61a1577da26389ec0d4765905d8e71baa3115974e5144",
+      "exit_code": 0,
+      "summary": "......................................................................   [100%]\n70 passed in 7.67s\n"
+    },
+    {
+      "receipt": "period-format-before-2026-11-26-verification.json",
+      "sha256": "8c47e98eb3176af74d2d141e56c20edc0cc381d14e0b186d5c6bb9a13dbcdc4e",
+      "exit_code": 1,
+      "summary": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______ test_missing_period_execution_format_refuses_before_deserializer _______\n\ntmp_path = PosixPath('/private/tmp/picksports-data-only-working-d2wn_e4p/pytest-temp/test_missing_period_execution_0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1175355e0>\n\n    def test_missing_period_execution_format_refuses_before_deserializer(tmp_path, monkeypatch):\n        from picksports_mlb_ml.periods import predict_period_models\n        bundle = tmp_path / 'legacy-period.json'\n        bundle.write_text('{}')\n        inputs = tmp_path / 'input.json'\n        inputs.write_text('[]')\n    \n        def forbidden_load(*args, **kwargs):\n            raise AssertionError('Executable period deserializer was reached')\n    \n        monkeypatch.setattr(joblib, 'load', forbidden_load)\n        with pytest.raises(ValueError, match='execution format'):\n>           predict_period_models(bundle, inputs)\n\ntests/test_data_only_contract.py:44: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/picksports_mlb_ml/periods.py:160: in predict_period_models\n    bundle = joblib.load(Path(bundle_path).expanduser().resolve())\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nargs = (PosixPath('/private/tmp/picksports-data-only-working-d2wn_e4p/pytest-temp/test_missing_period_execution_0/legacy-period.json'),)\nkwargs = {}\n\n    def forbidden_load(*args, **kwargs):\n>       raise AssertionError('Executable period deserializer was reached')\nE       AssertionError: Executable period deserializer was reached\n\ntests/test_data_only_contract.py:40: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_data_only_contract.py::test_missing_period_execution_format_refuses_before_deserializer\n1 failed, 2 deselected in 0.69s\n"
+    },
+    {
+      "receipt": "data-only-complete-attempt1-2026-11-26-verification.json",
+      "sha256": "b0abf46410b6816bb2c34fd8a4d65db69e8f889706ab9cee08e5f4811762a40d",
+      "exit_code": 0,
+      "summary": "........................................................................ [ 96%]\n...                                                                      [100%]\n75 passed in 8.10s\n"
+    },
+    {
+      "receipt": "period-php-format-before-2026-11-26-verification.json",
+      "sha256": "03f48d4f7ad3b7a0242fd2e1c5c0eb243a70a2ae27baa8b7511f56993b8d427f",
+      "exit_code": 2,
+      "summary": "2 failed (1 assertions)"
+    },
+    {
+      "receipt": "period-php-format-before-v2-2026-11-26-verification.json",
+      "sha256": "9566291fafc543177e52f1c6cc359a8cd35e1cfebae855fabb309ed649fb2f07",
+      "exit_code": 1,
+      "summary": "2 failed (3 assertions)"
+    },
+    {
+      "receipt": "period-php-format-after-2026-11-26-verification.json",
+      "sha256": "7bec0864a49b25d1bca3aa9963f7cf821d214b348cf75b7d4596a831631310b5",
+      "exit_code": 0,
+      "summary": "2 passed (5 assertions)"
+    },
+    {
+      "receipt": "data-only-complete-attempt5-2026-11-26-verification.json",
+      "sha256": "dba7b38960779b1d48381ff1088f84de29176f903655560cbe520e0c90144ebb",
+      "scope": "Later scoped runtime or packaging receipt; see receipt for source manifest and exact result."
+    },
+    {
+      "receipt": "data-only-complete-attempt6-2026-11-26-verification.json",
+      "sha256": "b4f9007474b138af86c44b16841f5d90ee2eeb0b7552c31524c4a9256c9117a1",
+      "scope": "Later scoped runtime or packaging receipt; see receipt for source manifest and exact result."
+    },
+    {
+      "receipt": "data-only-complete-attempt7-2026-11-26-verification.json",
+      "sha256": "aa2a0cd0bbe63ddd045899a0a9d8820a883320149cbcf3d3bde0fde044b091f5",
+      "scope": "Later scoped runtime or packaging receipt; see receipt for source manifest and exact result."
+    },
+    {
+      "receipt": "data-only-complete-attempt8-2026-11-26-verification.json",
+      "sha256": "a7604c8c8634dc32ccb387f0bddc9c983c08bfd82549090cfd890e37935b7cf1",
+      "scope": "Later scoped runtime or packaging receipt; see receipt for source manifest and exact result."
+    },
+    {
+      "receipt": "data-only-complete-attempt9-2026-11-26-verification.json",
+      "sha256": "970d1efc3332eee353961662ae1144be8d4402bb5d2e6de6fc94b7fce98a50e7",
+      "scope": "Later scoped runtime or packaging receipt; see receipt for source manifest and exact result."
+    },
+    {
+      "receipt": "numeric-model-wheel-attempt1-2026-11-26-verification.json",
+      "sha256": "775e46feed7460f581af8c063300aa449bd27d32e3160e153939bc277a6efe4e",
+      "scope": "Later scoped runtime or packaging receipt; see receipt for source manifest and exact result."
+    },
+    {
+      "receipt": "numeric-model-wheel-attempt2-2026-11-26-verification.json",
+      "sha256": "ac64a8c2ac349769d811dd3ebf506d7cccfe38b5be224d6c4341428d44436bfb",
+      "scope": "Later scoped runtime or packaging receipt; see receipt for source manifest and exact result."
+    },
+    {
+      "receipt": "numeric-model-installed-wheel-smoke-2026-11-26-verification.json",
+      "sha256": "d33becbaa639c6b9bce7486d3d83e56e9600ae065d5291532c6fc7419d4fa13f",
+      "scope": "Offline installed-wheel provenance and actual CLI help; no numerical replay or Linux rollout certification"
+    }
+  ],
+  "dependency_manifest_sha256": "83d7cddedae63d6e92fe132a7645d376729b4e04debb0bf26a0acf8e786b77d0",
+  "dependency_capture_scope": "20 installed distributions / 7976 non-pyc files captured after successful tests; not a pre-install supply-chain attestation",
+  "shared_pint_incident": "Root accidentally passed --dirty together with paths; Pint formatted MlbTabularModelInferenceService.php beyond the intended four files. Retained formatting with agent-coordinated hash/replay; no uncertain restoration."
+}

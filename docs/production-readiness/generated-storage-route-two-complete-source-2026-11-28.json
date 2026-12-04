@@ -1,0 +1,22 @@
+{
+  "recorded_at_utc": "2026-11-28T02:42:30.829731+00:00",
+  "files": 2,
+  "lines": 182,
+  "scope": "Complete current generated-source reads only. Earlier capture/inventory path-any-part storage filter omitted these files; new root-anchored epochs preserve them. No old checkpoint/source hash or frontend build claim rewritten.",
+  "rows": [
+    {
+      "path": "resources/js/routes/storage/index.ts",
+      "sha256": "2b9ed7bcf2113ec44c4c061251d6181eeaba68850bff8240fabbdd96a871fda1",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "notes": "Entire98-line generated helper read: framework local download GET/HEAD route and form shapes, wildcard path interpolation, query/default handling and nested upload helper merge. Client helper does not establish backend disk serving, signatures or permissions. No regeneration, browser request or manual source change."
+    },
+    {
+      "path": "resources/js/routes/storage/local/index.ts",
+      "sha256": "ce189907568b966c16e44448b8fe38d008ea0e3f43e1cc9d3d103642cf0bab62",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "notes": "Entire84-line generated upload helper read: PUT URL and POST method-override form, wildcard path/query/default behavior. Framework-generated provenance retained; no actual upload, backend access or signature certificate."
+    }
+  ]
+}

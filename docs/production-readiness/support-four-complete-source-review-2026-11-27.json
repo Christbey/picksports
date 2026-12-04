@@ -1,0 +1,51 @@
+{
+  "schema": "complete-source-review-v1",
+  "observed_at_utc": "2026-11-27T22:28:50.848385+00:00",
+  "files": 4,
+  "lines": 346,
+  "rows": [
+    {
+      "path": "app/Support/HealthcheckOutcome.php",
+      "sha256": "f925b4acc141cc6703dfad3fab76190669756b8480c166f273032e6cc94782c5",
+      "lines": 22,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current source read; no runtime or delegated route/principal/config certificate, no unique-first-review claim."
+    },
+    {
+      "path": "app/Support/TierAccessBypass.php",
+      "sha256": "335e61370f08ad2664821e036c07f547712f460e2c8bd52e71cf55477f813913",
+      "lines": 40,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current source read; no runtime or delegated route/principal/config certificate, no unique-first-review claim."
+    },
+    {
+      "path": "app/Support/Privacy/SensitiveDocument.php",
+      "sha256": "1401fbdc029ca4fe3d9b736d19511c66cf331c8e9f92fb99f3062e3d7ca102e4",
+      "lines": 37,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current source read; no runtime or delegated route/principal/config certificate, no unique-first-review claim."
+    },
+    {
+      "path": "app/Support/Api/ApiV2ErrorResponse.php",
+      "sha256": "031a4a1f3c8512354cd5f11ba19767d0e402d94181940aed3814c8b948fe102d",
+      "lines": 247,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current source read; no runtime or delegated route/principal/config certificate, no unique-first-review claim."
+    }
+  ],
+  "observations": [
+    "HealthcheckOutcome preserves execution failure even report-only; only failing/critical findings fail successful execution by default. Unknown status policy not independently changed.",
+    "Tier bypass applies configured enforcement and explicit numeric user allowlist; anonymous does not become explicit bypass user. Input integer normalization and flag consumers remain separate source contracts.",
+    "SensitiveDocument matches named sensitive routes/settings and query key names, returns route templates not values for paths. Unnamed path-only secrets outside classification require route inventory, no universal privacy claim.",
+    "APIv2 error normalization pins validated request ID128chars, masks all5xx generic messages, retains compatible4xxerrors and standardcode/message, excludes content length/type rebuilding while copying cookies/otherheaders. JSON body size/response subtype and upstream exception logs separate boundaries."
+  ],
+  "changes": "None; whole-file source review only."
+}

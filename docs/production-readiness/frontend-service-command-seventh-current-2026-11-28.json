@@ -1,0 +1,55 @@
+{
+  "status": "source_only_complete_selected_cohort",
+  "utc": "2026-11-28T04:24:59.870067+00:00",
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "selected_files": 39,
+  "complete_current_hash_files": 39,
+  "lines": 26374,
+  "selection_sha256": "728210532fe71fd79a9fea17da6d2e104d3ce1b84629c3b653d8eb3b28aec44a",
+  "notes_sha256": "56d020dc87b91f9b1ec911bc0606cf6a3deccb8a8d6fbe045cce931c16b00f76",
+  "coverage_sha256": "f6e33a9eadb3b1dcd48b0e9e08fae694247ddc3ff6d72d604465a8ffcc49dc77",
+  "current_all39_hashes_reverified": true,
+  "prior_complete_exclusions": [
+    {
+      "path": "app/Services/CollegeFootballData/Fpi/FpiSeasonCoordinator.php",
+      "sha256": "b3f776be4c21e102e8b461258fab9a8b6f8df1a343e6827707428a6b836b5ef7",
+      "receipts": [
+        "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/production-readiness/fpi-season-fence-2026-11-28-source-coverage.csv"
+      ]
+    }
+  ],
+  "limits": [
+    "Complete file semantic review is not runtime/route/provider/native/science/release certification. No delegated source file inferred complete from calls.",
+    "Every source concern in rows is qualified/unproven unless separately reproduced and independently accepted. No code/policy changes performed by this source cohort.",
+    "Earlier targeted/partial bytes preserved; no duplicate full-review credit for the excluded prior-complete file or build/test hash conservation.",
+    "CBB live before/after and forecast native/adoption packets are separate work and not counted among these39 files.",
+    "Current whole-app Full11 failed; later accepted index/runtime groups have separate evidence, not inherited full release acceptance."
+  ],
+  "qualified_control_priorities": [
+    {
+      "question": "Nullable pregame forecasts cast into display/edge zero or away probability in signals",
+      "required_trace": "BettingForecastSource actual nullable admission plus public signal reader/controller/DTO; authenticated actual output, known0 andnormalpositive before any fix.",
+      "files": [
+        "app/Services/NFL/NflBettingSignalService.php",
+        "app/Services/NBA/NbaBettingSignalService.php",
+        "app/Services/MLB/MlbBettingSignalService.php"
+      ]
+    },
+    {
+      "question": "Historical model-vs-market warnings compare different availability subsets",
+      "required_trace": "Owning report CLI expected matched comparison contract and actual sparse synthetic cohort; report already exposes some subsetcounts, no unqualified false-performance claim.",
+      "files": [
+        "app/Console/Commands/NFL/AnalyzePointProjectionsCommand.php",
+        "app/Console/Commands/MLB/ReportCalibrationCommand.php"
+      ]
+    },
+    {
+      "question": "OperationsSentinel defaultSeason vs actual basketball producer ending-year contract",
+      "required_trace": "Actual registered CLI selectors/action mock test, preserve explicitseason/calendar sports; no implicit science/activation or source-only defect claim.",
+      "files": [
+        "app/Console/Commands/Sports/OperationsSentinelCommand.php"
+      ]
+    }
+  ],
+  "remaining_queue": "Selected seventh39 complete. Next current inventory-only cohort requires fresh matching complete-receipt exclusion; no blanket remainingwholequeue claim."
+}

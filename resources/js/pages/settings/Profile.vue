@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import type { AuthenticatedAppPageProps } from '@/types';
 import { Form, Head, Link, usePage } from '@inertiajs/vue3';
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import DeleteUser from '@/components/DeleteUser.vue';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
@@ -37,8 +38,8 @@ const breadcrumbItems: BreadcrumbItem[] = [
     },
 ];
 
-const page = usePage();
-const user = page.props.auth.user;
+const page = usePage<AuthenticatedAppPageProps>();
+const user = computed(() => page.props.auth.user);
 const passkeys = ref<PasskeySummary[]>([]);
 const loadingPasskeys = ref(false);
 const passkeyMessage = ref<string | null>(null);
@@ -47,7 +48,10 @@ const passkeyProcessing = ref(false);
 
 async function handleProfileUpdateSuccess() {
     try {
-        await signalCurrentUserDetails(String(user.id), String(user.email));
+        await signalCurrentUserDetails(
+            String(user.value.id),
+            String(user.value.email),
+        );
     } catch {
         // Signal API is best-effort and should never block profile updates.
     }

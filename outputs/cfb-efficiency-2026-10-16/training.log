@@ -1,0 +1,38 @@
+{"at": "2026-10-17T03:50:25.634087+00:00", "phase": "fit_started", "cutoff": "2025-10-27T00:00:00+00:00"}
+{"at": "2026-10-17T03:50:56.061586+00:00", "phase": "fit_finished", "games": 349, "seconds": 30.43, "efficiency_keys": ["pass", "rush", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T03:50:56.061882+00:00", "phase": "evaluation_started", "games": 172, "benchmark": false}
+{"at": "2026-10-17T03:51:00.564706+00:00", "phase": "evaluation_finished", "games": 8, "excluded": {"No observed overtime outcomes for applicable rule state": 160, "Opponent has no connected observed history": 4}, "seconds": 4.5}
+{"at": "2026-10-17T03:51:00.564862+00:00", "phase": "fit_started", "cutoff": "2025-10-27T00:00:00+00:00"}
+{"at": "2026-10-17T03:51:28.203344+00:00", "phase": "fit_finished", "games": 349, "seconds": 27.64, "efficiency_keys": ["pass", "rush", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T03:51:28.208190+00:00", "phase": "evaluation_started", "games": 172, "benchmark": false}
+{"at": "2026-10-17T03:51:32.671117+00:00", "phase": "evaluation_finished", "games": 5, "excluded": {"No observed overtime outcomes for applicable rule state": 163, "Opponent has no connected observed history": 4}, "seconds": 4.46}
+{"at": "2026-10-17T03:51:32.671395+00:00", "phase": "fit_started", "cutoff": "2025-10-27T00:00:00+00:00"}
+{"at": "2026-10-17T03:51:47.747037+00:00", "phase": "fit_finished", "games": 349, "seconds": 15.08, "efficiency_keys": ["pass", "rush", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T03:51:47.748521+00:00", "phase": "evaluation_started", "games": 172, "benchmark": false}
+{"at": "2026-10-17T03:51:52.296740+00:00", "phase": "evaluation_finished", "games": 5, "excluded": {"No observed overtime outcomes for applicable rule state": 163, "Opponent has no connected observed history": 4}, "seconds": 4.55}
+{"at": "2026-10-17T03:51:52.296987+00:00", "phase": "fit_started", "cutoff": "2025-10-27T00:00:00+00:00"}
+{"at": "2026-10-17T03:52:08.451798+00:00", "phase": "fit_finished", "games": 349, "seconds": 16.15, "efficiency_keys": ["pass", "rush", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T03:52:12.841598+00:00", "phase": "fit_started", "cutoff": "2025-11-24T00:00:00+00:00"}
+{"at": "2026-10-17T03:52:43.679670+00:00", "phase": "fit_finished", "games": 521, "seconds": 30.84, "efficiency_keys": ["pass", "rush", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+{"at": "2026-10-17T03:52:48.215998+00:00", "phase": "evaluation_started", "games": 656, "benchmark": false}
+{"at": "2026-10-17T03:53:11.966638+00:00", "phase": "evaluation_finished", "games": 319, "excluded": {"Opponent has no connected observed history": 337}, "seconds": 23.75}
+{"at": "2026-10-17T03:53:11.967673+00:00", "phase": "evaluation_started", "games": 656, "benchmark": true}
+{"at": "2026-10-17T03:53:11.976157+00:00", "phase": "evaluation_finished", "games": 0, "excluded": {"Opponent has no connected observed history": 337, "No eligible FPI distribution benchmark": 319}, "seconds": 0.01}
+{"at": "2026-10-17T03:53:11.981583+00:00", "phase": "fit_started", "cutoff": "2026-10-17T03:38:02+00:00"}
+{"at": "2026-10-17T03:55:09.707428+00:00", "phase": "fit_finished", "games": 1249, "seconds": 117.73, "efficiency_keys": ["pass", "rush", "pass_success", "rush_success", "pass_explosive", "rush_explosive", "sacks"]}
+Traceback (most recent call last):
+  File "/tmp/cfb_efficiency_train.py", line 30, in <module>
+    (out/'training-result.json').write_text(json.dumps(result,indent=2))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/__init__.py", line 234, in dumps
+    return cls(
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 201, in encode
+    chunks = list(chunks)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 431, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 438, in _iterencode
+    o = _default(o)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type PosixPath is not JSON serializable

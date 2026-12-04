@@ -9,12 +9,13 @@ use App\Models\User;
 use App\Services\NFL\NflPredictionBoardContext;
 use App\Services\NFL\Research\ResearchPipeline;
 use App\Services\Sports\SportsDateWindowService;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\Sanctum;
 
 function boardFixture(): array
 {
-    $game = Game::factory()->create(['home_team_id' => Team::factory()->create()->id, 'away_team_id' => Team::factory()->create()->id, 'status' => 'STATUS_SCHEDULED', 'game_date' => now()->addDay()->toDateString(), 'odds_data' => [
+    $game = Game::factory()->create(['home_team_id' => Team::factory()->create()->id, 'away_team_id' => Team::factory()->create()->id, 'status' => 'STATUS_SCHEDULED', 'game_date' => now('UTC')->addDay()->toDateString(), 'game_time' => '18:00:00', 'odds_data' => [
         'home_team' => 'Home', 'away_team' => 'Away', 'bookmakers' => [['key' => 'draftkings', 'last_update' => now()->toIso8601String(), 'markets' => [
             ['key' => 'spreads', 'outcomes' => [['name' => 'Home', 'point' => -8.5, 'price' => -110], ['name' => 'Away', 'point' => 8.5, 'price' => -110]]],
             ['key' => 'totals', 'outcomes' => [['name' => 'Over', 'point' => 42.5, 'price' => -110], ['name' => 'Under', 'point' => 42.5, 'price' => -110]]],
@@ -180,6 +181,8 @@ it('marks lines stale only when older than 36 hours', function (int $ageSeconds,
 ]);
 
 it('exposes the retry action only to admins for pregame predictions', function (bool $admin, bool $started, bool $allowed) {
+    // UTC has crossed midnight while the business calendar is still yesterday.
+    $this->travelTo(CarbonImmutable::parse('2026-11-26T00:45:00Z'));
     [$prediction] = boardFixture();
     $user = User::factory()->create(['is_admin' => $admin]);
     config(['subscriptions.tier_bypass_user_ids' => [$user->id]]);

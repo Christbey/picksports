@@ -1,0 +1,11 @@
+# API controller and accounting continuation
+
+The admin payload inspector normalized each sport element through a string cast before validation. A nested array reproduced a server error rather than the intended validation response. Invalid element shapes now remain available to `sports.*` validation. The complete inspector test file passed **12 tests / 118 assertions**; the new desired assertion failed before the change. No API fields or routes changed.
+
+The developer sandbox and frontend-context controllers were read in full; the relevant entitlement/admin/auth route boundaries were inspected as supporting excerpts. No new actionable issue was found in those owning files. Their downstream entitlement, quota and payload services are not newly certified by this review. See [current hashes and exact scope](api-controller-continuation-coverage.csv).
+
+The endpoint contract table omitted three existing routes even though two were described later in prose: frontend context, shared stored research and shared research retry. The table now matches all **89 API v2 method/path entries**, with no missing, extra or duplicate entries, against the regenerated 274-route application inventory and stored OpenAPI schema names. This is documentation reconciliation, not 89-route authorization certification.
+
+Inventory receipt discovery also excluded dated filenames such as `*-coverage-2026-11-25.csv`. It now accepts both dated and undated coverage ledgers, retaining the existing current-hash requirement and stale-receipt protection. An isolated Git-fixture regression failed before the change and passes afterward, including source changes after a dated review. It still reports `semantic_review_complete: false`; adding file accounting does not create semantic approval.
+
+The stored CFB readiness audit also falsely returned success for an empty explicit game scope because 0 ready equaled 0 total. Its report now includes status=no_data and exits failure when no final games match; nonempty ready/incomplete results retain their existing exit behavior. The desired regression failed before remediation and passes 1 test / 2 assertions afterward; exact-path Pint passes. This command does not refresh providers.

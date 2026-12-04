@@ -1,0 +1,17 @@
+{
+  "plan": "/private/tmp/ops-linux-aarch64-runtime-plan-2026-11-27.md",
+  "plan_sha256": "38d8bcefffc70dd690dbc8642c15246965be3db1cc9b35364be54e66f83a978c",
+  "source_root": "/Users/bey/Herd/github/picksports",
+  "sources": {
+    "scripts/install-ml-packages.sh": "f68a97b6b6a875e0ee100a883c95731a799a762485cb9a0da5e1af8055c7545c",
+    "scripts/post-deploy.sh": "9b648a840ce7cdf2965f7f11954e70a880f733fca3bb9cb109960e925f6503ef",
+    "ml/mlb/Dockerfile": "0a222de0950ef2dc0e0e776efe990e452e6449d160b996a7a695368e290e9e65",
+    "ml/nfl/Dockerfile": "2ce5142b45302fe71ddb5aad1ffaf57c5a8ff6e7e0073554bed6bbbc38179d14",
+    "ml/mlb/pyproject.toml": "495c585aa8e1ac5863c9b31278af570227a096a2cd6768fadf7e650b4567ef4f",
+    "ml/nfl/pyproject.toml": "632cf2efd42ed1321db68d0ff393492d3f346984b025665ae42e9f563195f7b6",
+    "ml/mlb/requirements.lock.txt": "a74b9032d261b62646c0fdf84433bf48af50906dfec335a78867bc393da756be",
+    "ml/nfl/requirements.lock.txt": "27c946769d1fd752809251ca4f5ed93cb565da635fc9398425efbbe5d833a8c5",
+    "docs/production-readiness/production-effective-ml-runtime-2026-11-27.md": "c9901b9026f8d785d91eb8d3e0e4b3081804218d413b668b32dbe086b80063d7"
+  },
+  "scope": "source-only plan; target wheels/build/deployment/canary not executed; config-key search only, not full config certification"
+}

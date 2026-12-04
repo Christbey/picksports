@@ -1,0 +1,126 @@
+TAP version 13
+# Subtest: actual final basketball table preserves missing top-performer observations
+not ok 1 - actual final basketball table preserves missing top-performer observations
+  ---
+  duration_ms: 267.564458
+  type: 'test'
+  location: '/private/tmp/top-performer-null-wgk7ohsc/work/tests/frontend/topPerformerObservation.test.mjs:32:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 5
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 5
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/top-performer-null-wgk7ohsc/work/tests/frontend/topPerformerObservation.test.mjs:35:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: actual final basketball table preserves partial counts and real zero
+not ok 2 - actual final basketball table preserves partial counts and real zero
+  ---
+  duration_ms: 1.065791
+  type: 'test'
+  location: '/private/tmp/top-performer-null-wgk7ohsc/work/tests/frontend/topPerformerObservation.test.mjs:38:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /2-Unavailable/. Input:
+    
+    'Impact Players Top Performers Player Team PTS REB AST FG Player #2 AWY 12 0 0 2-0'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Impact Players Top Performers Player Team PTS REB AST FG Player #2 AWY 12 0 0 2-0'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/top-performer-null-wgk7ohsc/work/tests/frontend/topPerformerObservation.test.mjs:41:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: actual final basketball list preserves missing top-performer observations
+not ok 3 - actual final basketball list preserves missing top-performer observations
+  ---
+  duration_ms: 0.402875
+  type: 'test'
+  location: '/private/tmp/top-performer-null-wgk7ohsc/work/tests/frontend/topPerformerObservation.test.mjs:32:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 5
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 5
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/top-performer-null-wgk7ohsc/work/tests/frontend/topPerformerObservation.test.mjs:35:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: actual final basketball list preserves partial counts and real zero
+not ok 4 - actual final basketball list preserves partial counts and real zero
+  ---
+  duration_ms: 0.316584
+  type: 'test'
+  location: '/private/tmp/top-performer-null-wgk7ohsc/work/tests/frontend/topPerformerObservation.test.mjs:38:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /2-Unavailable/. Input:
+    
+    'Impact Players Top Performers Player #2 AWY 12 PTS 0 REB 0 AST 2-0 FG'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Impact Players Top Performers Player #2 AWY 12 PTS 0 REB 0 AST 2-0 FG'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/top-performer-null-wgk7ohsc/work/tests/frontend/topPerformerObservation.test.mjs:41:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: actual parent keeps known-zero shooting and hides pending-game impact players
+ok 5 - actual parent keeps known-zero shooting and hides pending-game impact players
+  ---
+  duration_ms: 0.571792
+  type: 'test'
+  ...
+# Subtest: actual V2 display name reaches final performer card while legacy name and ID fallback stay available
+not ok 6 - actual V2 display name reaches final performer card while legacy name and ID fallback stay available
+  ---
+  duration_ms: 0.293458
+  type: 'test'
+  location: '/private/tmp/top-performer-null-wgk7ohsc/work/tests/frontend/topPerformerObservation.test.mjs:54:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Observed V2 Name/. Input:
+    
+    'Impact Players Top Performers Player Team PTS REB AST FG Legacy Name AWY 1 0 0 0-0'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Impact Players Top Performers Player Team PTS REB AST FG Legacy Name AWY 1 0 0 0-0'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/top-performer-null-wgk7ohsc/work/tests/frontend/topPerformerObservation.test.mjs:55:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 1
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 432.919291

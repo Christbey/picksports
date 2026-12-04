@@ -1,0 +1,28 @@
+{
+  "started_at_utc": "2026-11-26T14:53:13.942134+00:00",
+  "scope": "Private data-only prototype first desired contract replay; synthetic fits only, no malicious payload/app/DB/provider workflow",
+  "source_files": 31,
+  "manifest_sha256": "75d0b992a32ee33cff0a9da1dbac34bb1d467d765b89c2f8e0d50415bc34d86e",
+  "environment_allowlist_names": [
+    "HOME",
+    "LANG",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONNOUSERSITE",
+    "PYTHONPATH",
+    "PYTHONUTF8",
+    "TMPDIR",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "production_accessed": false,
+  "exit_code": 0,
+  "seconds": 6.11,
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T14:53:20.053806+00:00",
+  "log_sha256": "bb01f79c51193e3de3dbe95d64cba68eaafad7622baa7551cea2e83dcf2ee4e6",
+  "terminal_summary": "..                                                                       [100%]\n2 passed in 3.82s\n"
+}

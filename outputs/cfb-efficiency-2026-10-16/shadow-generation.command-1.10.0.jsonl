@@ -1,0 +1,3 @@
+{"command_id":"comm-a300f795-5d0a-425d-b4db-0a24c2a5ce47","status":"command.running","message":"Running"}
+{"command_id":"comm-a300f795-5d0a-425d-b4db-0a24c2a5ce47","status":"command.success","message":"Success"}
+{"id":"comm-a300f795-5d0a-425d-b4db-0a24c2a5ce47","command":"php artisan cfb:generate-canonical-predictions --game=460 --isolate","status":"command.success","output":"Canonical CFB generation complete: 1 succeeded, 0 failed.\n","exitCode":0,"startedAt":"2026-10-17T13:58:10.000000Z","finishedAt":"2026-10-17T13:58:53.000000Z","createdAt":"2026-10-17T13:58:10.000000Z","updatedAt":null,"environment":null,"instance":null,"initiator":null}

@@ -10,7 +10,16 @@ class WcbbCalculationReleaseDefinition extends CollegeBasketballReleaseDefinitio
 
     public const INPUT_SCHEMA_VERSION = 'wcbb-pregame-v1';
 
-    public const SEMANTIC_VERSION = '1.0.0';
+    public const SEMANTIC_VERSION = '1.1.0';
+
+    /** @return array<string, mixed> */
+    public function configuration(): array
+    {
+        $configuration = parent::configuration();
+        $configuration['elo']['respect_neutral_site'] = true;
+
+        return $configuration;
+    }
 
     public function sport(): string
     {

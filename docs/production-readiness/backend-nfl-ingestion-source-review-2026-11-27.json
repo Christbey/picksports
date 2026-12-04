@@ -1,0 +1,103 @@
+{
+  "scope": "Source-only backend ingestion breadth, separate from finite2 executable proofs and excluded from frozenfull6; no app edits",
+  "base_root": "/private/tmp/generic-output-values-8l0w31la/work",
+  "coverage": [
+    {
+      "path": "app/Actions/ESPN/NFL/SyncCoaches.php",
+      "sha256": "faf73daa29edc583fa4d5ff9496c0a89b42ca3ddebb3b2a89b5cead4c34530d9",
+      "lines": 455,
+      "scope": "Complete-file source read; no actual providers or application execution for this breadth pass"
+    },
+    {
+      "path": "app/Actions/ESPN/NFL/SyncGameDetails.php",
+      "sha256": "785551795538719dec2b0e84a84a0f30ef60a3fd18602d1e791d706a0ee5d35b",
+      "lines": 48,
+      "scope": "Complete-file source read; no actual providers or application execution for this breadth pass"
+    },
+    {
+      "path": "app/Actions/ESPN/NFL/SyncPlays.php",
+      "sha256": "e0393dbeb03ead412eaec6de4f8e8fcfbdb7f67a0bd7a83eaf5f3cf14bb3cc1e",
+      "lines": 54,
+      "scope": "Complete-file source read; no actual providers or application execution for this breadth pass"
+    },
+    {
+      "path": "app/Actions/ESPN/NFL/SyncGameMetadata.php",
+      "sha256": "3ffb387ab0e46c0fc97c34e368cadaaa956c1b622abb42d16cacb15ff2d4da5a",
+      "lines": 54,
+      "scope": "Complete-file source read; no actual providers or application execution for this breadth pass"
+    },
+    {
+      "path": "app/Actions/ESPN/AbstractStandardSyncGameDetails.php",
+      "sha256": "cd81356e4969360cf7e94ec7058fabef0c1054f61e972d0a8e58da815c13c8ab",
+      "lines": 5,
+      "scope": "Complete-file source read; no actual providers or application execution for this breadth pass"
+    },
+    {
+      "path": "app/Actions/ESPN/AbstractSyncGameDetails.php",
+      "sha256": "b744cc38a41877e6230c7b2070b4f13529f9944d00b96186ebce7012350212f9",
+      "lines": 110,
+      "scope": "Complete-file source read; no actual providers or application execution for this breadth pass"
+    },
+    {
+      "path": "app/Actions/ESPN/AbstractSyncPlays.php",
+      "sha256": "466c6064d2da56d9d1764ff28028c0a5575d6da75d2db428aa0c249e2367a766",
+      "lines": 326,
+      "scope": "Complete-file source read; no actual providers or application execution for this breadth pass"
+    },
+    {
+      "path": "app/DataTransferObjects/ESPN/FootballPlayData.php",
+      "sha256": "d18fdc0024e99959850438b80e5fcf5ae6a5219afb653fb45df14a6eebd2ee85",
+      "lines": 86,
+      "scope": "Complete-file source read; no actual providers or application execution for this breadth pass"
+    },
+    {
+      "path": "app/DataTransferObjects/ESPN/AbstractPlayData.php",
+      "sha256": "2feb3e1bee48628995c8e80838576469a51eda8698943b815e4aa42d38ded46b",
+      "lines": 43,
+      "scope": "Complete-file source read; no actual providers or application execution for this breadth pass"
+    },
+    {
+      "path": "app/DataTransferObjects/ESPN/Concerns/ParsesEspnPlayFields.php",
+      "sha256": "17065158a1877349c77c6215f41507be11c93fc6c04fa9fee715c9f303eaf6c6",
+      "lines": 53,
+      "scope": "Complete-file source read; no actual providers or application execution for this breadth pass"
+    },
+    {
+      "path": "app/Support/ScoreObservation.php",
+      "sha256": "0a54210c1b45276b53df69e650e27418de2a8c194dda3ff705a94cef7852a99e",
+      "lines": 41,
+      "scope": "Complete-file source read; no actual providers or application execution for this breadth pass"
+    },
+    {
+      "path": "app/Support/NflGameStateGuard.php",
+      "sha256": "1ac50d33f2483adc6bfd70df0a80fc795bc8109ebd8446c361d41b4881081d37",
+      "lines": 45,
+      "scope": "Complete-file source read; no actual providers or application execution for this breadth pass"
+    },
+    {
+      "path": "app/Services/ESPN/NFL/EspnService.php",
+      "sha256": "b304e8a343f2fe28ad4d045d35fdd8b06ad17b9f4f9cd6856f24419589101406",
+      "lines": 10,
+      "scope": "Complete-file source read; no actual providers or application execution for this breadth pass"
+    }
+  ],
+  "dedup": "Compared public *coverage.csv reviewed status records. SyncCoaches only inventoried; four smallNFLleaf paths no reviewedCSV status. All source-manifest inventories intentionally do not imply review; complete historical JSON-coverage union not exhaustively reconciled. Shared bases and DTO helpers dependency rereads, not new unique breadth count.",
+  "invariants": [
+    "GameDetails fetch\u2192outer canonical mutation\u2192archive/currentmetadata\u2192separate plays/stats; no all-producer atomicity claim",
+    "Abstract plays stages DTOs and locks current Game/teambindings before destructive replacement; rawbad/fractional score concern is already refused by shared ScoreObservation DTO, not an established bug",
+    "NFL directmetadata execute has an explicit headerID guard but no direct competitor identity/season/current-binding recheck after IO; reachable from active CLI, proposed actual fake controls pending",
+    "Coach current/historical/configured fallback paths traced; requested-team historical fallback ignores reportedpayloadteamref, but actual provider historical semantics need confirmation before defect assertion"
+  ],
+  "findings": [
+    {
+      "path": "app/Actions/ESPN/NFL/SyncGameMetadata.php",
+      "status": "Source concern only; actual before-controls pending",
+      "concern": "Same-ID wrongteam summary or stored owner reassignment during IO can update names/neutral venue through direct execute; GameDetails outer/archive path separate; avoid claiming all metadata fields define scientific identity"
+    },
+    {
+      "path": "app/Actions/ESPN/NFL/SyncCoaches.php",
+      "status": "Contract question only",
+      "concern": "Historical requestedTeam association vs payloadteamref and per-coach regular-record fetch after Coach persistence; no producer-occurrence/corruption claimed"
+    }
+  ]
+}

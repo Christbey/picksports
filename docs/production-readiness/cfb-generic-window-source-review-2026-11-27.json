@@ -1,0 +1,38 @@
+{
+  "schema": "independent-source-evidence-peer-v1",
+  "verdict": "ACCEPTED scoped eleven-path source/evidence overlay; no reviewer execution/adoption",
+  "manifest": {
+    "path": "/private/tmp/cfb-window-recovery-krbpo8nh/overlay/manifest.json",
+    "sha256": "a2d2da4b4b0707c63b6c76d1791f67331d1ba322d496c7c66bd8bbac1125d970"
+  },
+  "report": {
+    "path": "/private/tmp/cfb-window-recovery-krbpo8nh/report.json",
+    "sha256": "33fe11bb78e8e9a76c3d9596e034b2ce5d9b11a3bb0fce97484ded6f17d9eade"
+  },
+  "verified": {
+    "postimages": 11,
+    "target_preimages": 11,
+    "evidence_hashes": 65,
+    "native_effective_postimages": 11,
+    "read_scope": "Full new calendar helper, adapter, standalone command, three new test files and all eleven diffs; modified generic/window/pipeline/large existing test and guide targeted owning context, not exhaustive transitive certification"
+  },
+  "findings": [
+    "No blocking finding in inspected scope. Known CFB observations use exact instants; unknown clocks retain valid raw-date inventory but never qualify precise before cutoff; real UTC midnight and zero results retained.",
+    "Bounded CASE clock header scans strip eager team relations and use lazy8,10k candidate/1k selectedID limits; prelimited/grouped/unions refuse for new generic filtering. No partial truncation. Existing props day1k policy preserved.",
+    "Unknown scheduled current-season/explicit scoped candidates are verified before horizon exclusion; pipeline >200 refuses before provider IO, standalone caps200 calls and reports deferred non-success. Dry-run avoids verification, malformed explicit game refuses widening.",
+    "Current kickoff+Event match is checked after verification; failures/unconfirmed outcomes retain held stage/non-success, verified past kickoff is logged excluded. Queued selected_count includes early holds while continuation cursor counts only eligible gameIds.",
+    "Existing pipeline fake metadata boundary now writes explicit synthetic source observation from linked testEvent; no production bypass or approval activation."
+  ],
+  "owner_evidence": {
+    "portable": "139/614 at256M,5.12sPest; separate source stable receipt, nine exact Pint--test",
+    "native": "3/41 at128M,29.36sPest29.51s wrapper; MySQL8.4.6 native TIME NOTNULL preserved with actual provider observation helper, realHTTP and command fake-provider calls",
+    "cleanup": "382/269,6646source15859vendor206assets/env unchanged; exactowned UUID/socket/datadir/port0/noNetworking; stopped/socketPIDabsent; no grants/instrumentation changes"
+  },
+  "limits": [
+    "Portable dependency epoch precedes fresh native accepted-root6642 capture; all eleven final postimages match native effective6646 map. No relabel of earlier portable baseline.",
+    "Bounded-header selection is not a global full-model payload bound, concurrent SQL snapshot/PIT protocol, immediate scoreboard-cache invalidation, Redis-worker or fleet certification.",
+    "Single-sided raw-date contracts and other sports parsers retained; no blanket historical/current-allcallers guarantee.",
+    "No UI/migration/scientific math/weights/default activation changes, no real providers/network/fits or production effects.",
+    "Old source epochs and intermediate fixture/setup/Pint failures retained as stated; native29.51 is wrapper duration, raw Pest29.36."
+  ]
+}

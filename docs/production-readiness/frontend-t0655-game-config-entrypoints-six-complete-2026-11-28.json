@@ -1,0 +1,56 @@
+{
+  "files": 6,
+  "lines": 768,
+  "coverage_sha256": "17400aa72019b9dbbf662e6be58777ddcabf32618ca7afe387944231446d8766",
+  "rows": [
+    {
+      "path": "resources/js/config/app-navigation.ts",
+      "sha256": "651e60ff18c13baade12a2648380f98e296d6b84b799a0be24588d94d2ec01a4",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 197,
+      "semantic_notes": "Generated application links and fixed seasonal navigation grouping by local month; inactive sports retained under More Sports, no calendar availability or entitlement guarantee inferred from group label."
+    },
+    {
+      "path": "resources/js/config/sport-game-page-configs.ts",
+      "sha256": "1c30bf5a18d385ffb840af7939adba13f9e2e7bc86b72da06a3eea79a8c5e372",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 162,
+      "semantic_notes": "Typed per-sport visual/period labels with nullish explicit overrides including false/empty; caller-owned team link and consistent breadcrumb identity, no forecast calculations."
+    },
+    {
+      "path": "resources/js/components/SeasonSelect.vue",
+      "sha256": "371f2426e0b48e575b8137cf3931e5f3a6300993e873f982939a49e9c6c94792",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 55,
+      "semantic_notes": "Controlled string selected season, explicit no-seasons option and disabled state, typed emitted select value; no coercion/default season policy."
+    },
+    {
+      "path": "resources/js/pages/CBB/Game.vue",
+      "sha256": "bef50d01b7f5b85527ba3755f2752f53a98b150e1d12165d38b5462d106ee270",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 71,
+      "semantic_notes": "Actual CBB detailed-page consumer, observed box score/final linescore, copied basketball stats sorting, injuries and betting-plan sections; delegated canonical/prediction admission not transitive credit."
+    },
+    {
+      "path": "resources/js/pages/MLB/Game.vue",
+      "sha256": "6b60704d479a5c5bcd1ab4e1b2fc59dc5221d259388718880d415d706eb03247",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 159,
+      "semantic_notes": "Actual probable-starter fallback versus depth chart, visible lazy trends/depth chart once observers with no-API fallback and unmount disconnect, historical forecast slot distinct from current prediction."
+    },
+    {
+      "path": "resources/js/pages/NBA/Game.vue",
+      "sha256": "a205e48f9328c266d9ff850585e0d65977a9e743f6f56ebd85d63155da6f8699",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 124,
+      "semantic_notes": "Basketball detailed adapter and separate pregame projection versus final recap, props shown only pregame statuses, current depth/injury metadata; no claim of live model or provider refresh."
+    }
+  ],
+  "scope": "Private current whole files; no imports transitively credited, no application execution/new confirmed defect."
+}

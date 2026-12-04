@@ -44,7 +44,7 @@ class SportFuturesOddController extends Controller
         SportFuturesOddQuery $futures,
     ): JsonResponse {
         $context = $sports->resolve($sport);
-        $filters = $request->validatedFilters() + ['team_id' => (int) $team];
+        $filters = array_replace($request->validatedFilters(), ['team_id' => (int) $team]);
         $paginator = $futures->paginate($context->slug, $filters);
 
         $paginator->setCollection(

@@ -1,0 +1,11 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/pending-deletion-originals-and-dispositions-20261128.tar.gz",
+  "sha256": "9796cc1152d72b65053afac6b1d827f52067aa5c1889fc99365d3f7083d28e78",
+  "bytes": 317660,
+  "entries": 75,
+  "readback_all_members_verified": true,
+  "all_original_41_hashes_verified": true,
+  "source_and_shared_ledger_unchanged": true,
+  "mode": "0600",
+  "disposition_report_sha256": "6efb4c7ffcf2840f580bfad25735a52a763087963e69e6df7200921182453799"
+}

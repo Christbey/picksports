@@ -1,0 +1,160 @@
+{
+  "scope": "Read-only production cached configuration/filesystem and isolated default-interpreter metadata; no live model/importability/fleet certificate",
+  "environment_identity_before": {
+    "observed_at_utc": "2026-11-27T13:29:42.533659+00:00",
+    "identity_verified": true,
+    "environment": {
+      "id": "env-a27d3483-e0d2-445f-9993-e61fffd04683",
+      "name": "production",
+      "status": "running",
+      "currentDeploymentId": "depl-a3520bf3-045b-49e3-8fac-8bc491150648"
+    },
+    "scope": "Read-only selected Cloud control-plane identity; no deployment/settings/provider/database mutation"
+  },
+  "environment_identity_after_and_build_deploy_fingerprints": {
+    "observed_utc": "2026-11-27T13:47:14.810852+00:00",
+    "environment": {
+      "id": "env-a27d3483-e0d2-445f-9993-e61fffd04683",
+      "name": "production",
+      "status": "running",
+      "currentDeploymentId": "depl-a3520bf3-045b-49e3-8fac-8bc491150648"
+    },
+    "configured_build": {
+      "present": true,
+      "sha256": "fd47573f4ec83b367c9989fb8b43b34b26f22fffb487d6e5a92b06fdccd07895",
+      "bytes": 136,
+      "mentions_python": false,
+      "mentions_pip_install": false,
+      "mentions_venv": false,
+      "mentions_ml_package_path": false
+    },
+    "configured_deploy": {
+      "present": true,
+      "sha256": "e667bdd9235da191ad43b590f4aa83f0020e8a87a6cb6ddc7c8c03d7ee2532b5",
+      "bytes": 27,
+      "mentions_python": false,
+      "mentions_pip_install": false,
+      "mentions_venv": false,
+      "mentions_ml_package_path": false
+    },
+    "scope": "Read-only allowlisted control-plane fields; command strings omitted, indirect scripts/worker paths not expanded"
+  },
+  "same_deployment_observed_before_after": true,
+  "cached_configuration_command_id": "comm-a353688f-2c4a-4553-9b76-776083af822a",
+  "cached_configuration_observation": {
+    "schema": 1,
+    "observed_utc": "2026-11-27T13:31:58+00:00",
+    "cached_configuration_available": true,
+    "production_identity_verified": true,
+    "php_version": "8.5.13",
+    "processes": {
+      "mlb": {
+        "process_configuration_present": true,
+        "command_shape": "string_array",
+        "command_sha256": "858ad1f92f1cdfc3c76e3ee948671461260ada3b6aa1e7f044f29f80dd47c131",
+        "argument_count": 3,
+        "interpreter_lookup": {
+          "plain_python_name": true,
+          "lookup_found_executable": true,
+          "lookup_path": "/usr/bin/python3",
+          "resolved_path": "/usr/bin/python3.12",
+          "venv_configuration_present": false
+        },
+        "package_directory_is_expected_app_source": true,
+        "package_directory_exists": true,
+        "package_directory_readable": true,
+        "module_cli_exists": true,
+        "module_cli_readable": true,
+        "requirements_lock_sha256": "a74b9032d261b62646c0fdf84433bf48af50906dfec335a78867bc393da756be"
+      },
+      "nfl": {
+        "process_configuration_present": true,
+        "command_shape": "string_array",
+        "command_sha256": "42f18b24d5a353bd07af643238bced50e8f16d61c5d4cc4664c9c72e6504a83d",
+        "argument_count": 3,
+        "interpreter_lookup": {
+          "plain_python_name": true,
+          "lookup_found_executable": true,
+          "lookup_path": "/usr/bin/python3",
+          "resolved_path": "/usr/bin/python3.12",
+          "venv_configuration_present": false
+        },
+        "package_directory_is_expected_app_source": true,
+        "package_directory_exists": true,
+        "package_directory_readable": true,
+        "module_cli_exists": true,
+        "module_cli_readable": true,
+        "requirements_lock_sha256": "27c946769d1fd752809251ca4f5ed93cb565da635fc9398425efbbe5d833a8c5"
+      }
+    },
+    "limits": [
+      "Command-run instance configuration and PATH only; no worker/fleet parity or importability certification.",
+      "No Python execution, package import/install, model load/fit, provider request, SQL query or application bootstrap.",
+      "Opaque commands are not expanded or executed; command argument values and credentials are not emitted."
+    ]
+  },
+  "interpreter_metadata_command_id": "comm-a35369ba-499f-40db-a029-4f649eb43fb3",
+  "interpreter_result_received_utc": "2026-11-27T13:39:41.401859+00:00",
+  "interpreter_observation": {
+    "architecture": "aarch64",
+    "distributions": {
+      "numpy": null,
+      "pandas": null,
+      "picksports-mlb-ml": null,
+      "picksports-nfl-ml": null,
+      "pyarrow": null,
+      "scikit-learn": null,
+      "scipy": null,
+      "xgboost": null
+    },
+    "implementation": "CPython",
+    "isolated_mode": true,
+    "python_executable": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "schema": 1,
+    "scope": "Isolated configured default interpreter on command-run instance; own package PYTHONPATH intentionally ignored. No target module import, model load/fit, install, provider, SQL or settings mutation.",
+    "system": "Linux",
+    "top_level_module_specs": {
+      "numpy": false,
+      "pandas": false,
+      "picksports-mlb-ml": false,
+      "picksports-nfl-ml": false,
+      "pyarrow": false,
+      "scikit-learn": false,
+      "scipy": false,
+      "xgboost": false
+    }
+  },
+  "deployed_requirements_locks_match_private_candidate": {
+    "mlb": true,
+    "nfl": true
+  },
+  "exact_default_command_fingerprints_match_private_candidate": {
+    "mlb": true,
+    "nfl": true
+  },
+  "application_mutations": false,
+  "application_database_or_provider_queries": false,
+  "model_load_or_fit": false,
+  "installs_or_deployments": false,
+  "required_followup": [
+    "Prepare reproducible Linuxaarch64/Python3.12 per-package dependency/runtime contract from actual locks; qualify outside live app before configuring interpreter paths",
+    "Verify actual PHP consumer environment and worker/fleet parity; isolated discovery intentionally ignores application PYTHONPATH",
+    "Run actual package/CLI and synthetic data-only inference canary on isolated target runtime after installation; no scientific fit required",
+    "Gate release and rollback/recovery against exact source/runtime manifest; never change approval or enable unsupported workflows to pass"
+  ],
+  "qualifications": [
+    "Own application modules are present as source and may be supplied via PYTHONPATH; absent distribution/spec in isolatedmode is not proof the apppackage source is missing.",
+    "All six queried scientific dependency distributions and top-level specs were absent in the checked isolated system interpreter. This is a concrete runtime acceptance gap, not a fleetwide outage diagnosis.",
+    "Build/deploy commands were fingerprinted only; absence of direct Python/pip/venv mentions does not rule out indirect provisioning.",
+    "No credential/command argument values or raw configuration were emitted. Existing authorized Cloud token was used privately."
+  ],
+  "evidence_sha256": {
+    "/private/tmp/picksports-effective-ml-config-identity-20261127.json": "908ffc1ba70414a37a387fe850ec06b783ade1e7b7b937b6eebfc395de5d0b5c",
+    "/private/tmp/picksports-effective-ml-config-post-identity-20261127.json": "7e39eccd3d3e25a9f118990b177709cb3422b29a14dce6729e28ffa36cb8596e",
+    "/private/tmp/picksports-effective-ml-config-result-20261127.json": "37f42821c9f5da76c56e6231ae0ff63d0b0de1292c2e5dcbc3c98d38f393e21b",
+    "/private/tmp/picksports-effective-ml-dependencies-result-20261127.json": "c6fe82e1725c6b0278488de4683ae497df766952bcfdede4b595fd3a1c93eec0",
+    "/private/tmp/picksports-effective-ml-config-probe-20261127.php": "cb6e4c57771f569f06d0c58d099ffb7959c76a2ddf2024dbde324aec131178e0",
+    "/private/tmp/picksports-submit-effective-ml-dependencies-20261127.py": "ce44e66a9394f1a5444b17dc92715d9c4c793033175d1f99f6717acf5df889c1"
+  }
+}

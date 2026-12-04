@@ -1,0 +1,106 @@
+{
+  "schema": "complete-source-review-v1",
+  "at_utc": "2026-11-27T22:42:40.402121+00:00",
+  "files": 10,
+  "lines": 557,
+  "rows": [
+    {
+      "path": "app/Models/BillingCustomerReconciliation.php",
+      "sha256": "6d0f5c807e56538751201793722103eec50d1ff99972b6b406809d6e8f4c96e3",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Current entire source read; upgrades previously unspecified depth only if currenthashmatches. No billing/provider/customer/connection execution."
+    },
+    {
+      "path": "app/Models/BillingLedgerEntry.php",
+      "sha256": "04dfe7479f794b747d25427ca3c4f516f7f84a1dbf06043b37e206f037c53be3",
+      "lines": 82,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Current entire source read; upgrades previously unspecified depth only if currenthashmatches. No billing/provider/customer/connection execution."
+    },
+    {
+      "path": "app/Models/BillingMutationIntent.php",
+      "sha256": "e584f360d188a93babce43a203090388920aa23e1c95916ce2acb7fcacff4341",
+      "lines": 12,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Current entire source read; upgrades previously unspecified depth only if currenthashmatches. No billing/provider/customer/connection execution."
+    },
+    {
+      "path": "app/Models/BillingMutationReceipt.php",
+      "sha256": "028be8ecfedc4cdd1ae6912f4cb18d1e7aded49dd5c38ed048a486fefecd5af0",
+      "lines": 12,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Current entire source read; upgrades previously unspecified depth only if currenthashmatches. No billing/provider/customer/connection execution."
+    },
+    {
+      "path": "app/Models/BillingMutationRecord.php",
+      "sha256": "6f4647bcdced048701e55b7bf96c9f926636032bc96eece354a13f304326bc7e",
+      "lines": 36,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Current entire source read; upgrades previously unspecified depth only if currenthashmatches. No billing/provider/customer/connection execution."
+    },
+    {
+      "path": "app/Models/BillingMutationState.php",
+      "sha256": "c3b220bb6d4afde4b5b774e6abe29d52efc508825a6a4237198f033891a98197",
+      "lines": 24,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Current entire source read; upgrades previously unspecified depth only if currenthashmatches. No billing/provider/customer/connection execution."
+    },
+    {
+      "path": "app/Models/BillingReconciliationAttempt.php",
+      "sha256": "8855492ffffe167c3897e60c40b228f63fb52536f0839ff4b2b2182638c0c3d5",
+      "lines": 35,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Current entire source read; upgrades previously unspecified depth only if currenthashmatches. No billing/provider/customer/connection execution."
+    },
+    {
+      "path": "app/Models/BillingSubscription.php",
+      "sha256": "64c2ff208891f14a07b54b8a97623097518b55c5be5c43f95c5ec869da8924c4",
+      "lines": 272,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Current entire source read; upgrades previously unspecified depth only if currenthashmatches. No billing/provider/customer/connection execution."
+    },
+    {
+      "path": "app/Models/BillingWebhookReceipt.php",
+      "sha256": "a7de705086efc68b7d32867f6c71dbb77c43887e6dac27ab6b3445ca7fabcf3d",
+      "lines": 33,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Current entire source read; upgrades previously unspecified depth only if currenthashmatches. No billing/provider/customer/connection execution."
+    },
+    {
+      "path": "app/Models/Concerns/UsesBillingUtcDates.php",
+      "sha256": "cd1fa4be645bf5376324eaef9ac8f5468d00eb994994c3e40484b6ef326edd58",
+      "lines": 27,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Current entire source read; upgrades previously unspecified depth only if currenthashmatches. No billing/provider/customer/connection execution."
+    }
+  ],
+  "observations": [
+    "Immutable mutation journal overrides save/delete/numeric mutation, including quiet paths through inherited modelmethods. Raw builders/admin operations remain trusted boundary. Mutablestate and reconciliationcursor intentionally not immutable journal.",
+    "BillingLedgerEntry validates status,locks reconciliation+currententry,compares originalimmutablefields/allowedmutablefields and terminalstatus. JSON objectkey canonicalization versus listorder/instantformat explicit. Caller PK/table/physical target and observerpostimage guarantees require owning coordinator proof, not inferred from directmodels.",
+    "BillingSubscription canonicalepoch accessor/querybranches preserve untouchedlegacyCashier semantics,strictinstant trial/grace expiration,canonicalprojectionwritecontext and ownerchecks. Default durableflag no businesswritefallback for existing canonicalrows; canonical provenance removal/evidence rewrite must remain scopedcoordinator behavior.",
+    "BusinessAssigned tracks evenvalueassignments andresetsafterparent save; explicit protected epoch/business numericmutation differs nonbusiness columns. Saveboolean and post-event actualcurrentrow proof are caller responsibilities,notnewlycertified.",
+    "Dates use UTCmicrosecond SQL while legacyCashier rows retain configuredapp interpretation. No target SQLtimezone/fleet/keyrotation/billingrecovery/nativecertificate inthisbatch."
+  ],
+  "changes": "None. No live financial guidance,charges,reconciliation/provider calls or modelapproval/policy changes."
+}

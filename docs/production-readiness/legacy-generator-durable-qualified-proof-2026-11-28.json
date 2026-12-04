@@ -1,0 +1,22 @@
+{
+  "utc": "2026-11-28T01:10:09.377145+00:00",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/legacy-generator-atomicity-20261128T011009Z/qualified-proof.tar.gz",
+  "sha256": "327c19d54cd2fcac57066249cf445f508df72ddc94d833c8ed0981ec1fbea55e",
+  "bytes": 2304685,
+  "entries": 77,
+  "mode_parent": "0700",
+  "mode_file": "0600",
+  "full_readback_all_entry_bytes": true,
+  "whitelisted_sources_unchanged_before_after": true,
+  "adopted5_posts_unchanged_before_after": true,
+  "archive_manifest_sha256": "787f752d807d25b13c303a982664ab5bbf2348792be6288d08f9c02d86df82b2",
+  "included_regular_files": 76,
+  "excluded_metadata_entries": 6,
+  "scope": "Credential-free qualified generator evidence subset, not full environment/release certificate; original failed gates retained.",
+  "exclusions": "No actual MySQL credential state, real env, dependency packages/binaries, private Git, customer records, or credential-reference execution wrappers. Report historical paths/hashes retained; complete runnable environment not archived.",
+  "failed_evidence_preserved": [
+    "Monolithic124/180.01s emptylog/interrupted200/120 cleanup",
+    "Declaration-only0-selected canonical-method filter",
+    "Original invalid-clock/outerdispatch/lateobserver and save-cancellation reds"
+  ]
+}

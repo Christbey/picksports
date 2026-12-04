@@ -1,0 +1,495 @@
+{
+  "accepted_private_only": true,
+  "completed_at_utc": "2026-11-28T00:22:11.823896+00:00",
+  "scope": "FPI dedicated season fence19paths +2explicit conserved test moves; no production activation/shared app changes.",
+  "manifest_sha256": "23a05205eda275c293642f2b74c731a8184025ee46cc6558fe4d72c2e7bfc010",
+  "report_sha256": "e866e9076262e24234f36d53ce738af4d962cb4000d4cba8875104ca379cace9",
+  "root_peer_sha256": "2ba8913f9e2d91c27509905dc6e16ad1c71d146675bb05bcac67ef7e64cc9fe7",
+  "frontend_peer_sha256": "d6ecb4864e4d17559b7c31ffd52061e06e125e1c45747292144ad515975bda4d",
+  "backup_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/fpi-strict-adoption-preimages-8h6f0v31",
+  "changes": [
+    {
+      "path": "app/Console/Commands/CFB/ImportFpiRatingsCommand.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/app/Console/Commands/CFB/ImportFpiRatingsCommand.php",
+      "expected_preimage_sha256": "74f26893b53693da1c666aa9a23ae50d944b683fc3e0cb330a4ad21fef4a5396",
+      "sha256": "a33afb054a28dfe1f47f95b812ab6d699f1ca8637762d935e4977055fd135706",
+      "kind": "PHP source/test/support",
+      "lines": 453,
+      "private_post_sha256": "a33afb054a28dfe1f47f95b812ab6d699f1ca8637762d935e4977055fd135706"
+    },
+    {
+      "path": "app/Console/Commands/CFB/ActivateFpiSeasonRefreshCommand.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/app/Console/Commands/CFB/ActivateFpiSeasonRefreshCommand.php",
+      "expected_preimage_sha256": null,
+      "sha256": "cc1313966108973b76b403896df01f91df545e0853a70697bf754693d076e102",
+      "kind": "PHP source/test/support",
+      "lines": 61,
+      "private_post_sha256": "cc1313966108973b76b403896df01f91df545e0853a70697bf754693d076e102"
+    },
+    {
+      "path": "app/Services/CollegeFootballData/CollegeFootballDataService.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/app/Services/CollegeFootballData/CollegeFootballDataService.php",
+      "expected_preimage_sha256": "6ea39f018d5a7425873a42d11a2f86b58e35ee2874cd267b295cf24c3415ed5a",
+      "sha256": "effba8558152b177721a189c9b8cae81200dbebd19b4f12cbf41b1197cbf5009",
+      "kind": "PHP source/test/support",
+      "lines": 411,
+      "private_post_sha256": "effba8558152b177721a189c9b8cae81200dbebd19b4f12cbf41b1197cbf5009"
+    },
+    {
+      "path": "app/Services/CollegeFootballData/Fpi/BoundedFpiSink.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/app/Services/CollegeFootballData/Fpi/BoundedFpiSink.php",
+      "expected_preimage_sha256": null,
+      "sha256": "ef4eb53b1a959bde5c181d7f0c76d53eb10cc3fd581d0f0a20955e9c32f2c404",
+      "kind": "PHP source/test/support",
+      "lines": 30,
+      "private_post_sha256": "ef4eb53b1a959bde5c181d7f0c76d53eb10cc3fd581d0f0a20955e9c32f2c404"
+    },
+    {
+      "path": "app/Services/CollegeFootballData/Fpi/FpiSourceCache.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/app/Services/CollegeFootballData/Fpi/FpiSourceCache.php",
+      "expected_preimage_sha256": null,
+      "sha256": "7f3a1e6d059c8a8083609ccfd3bc1c68a75c0f9ea16d8bd8036172f7ba815585",
+      "kind": "PHP source/test/support",
+      "lines": 104,
+      "private_post_sha256": "7f3a1e6d059c8a8083609ccfd3bc1c68a75c0f9ea16d8bd8036172f7ba815585"
+    },
+    {
+      "path": "app/Services/CollegeFootballData/Fpi/FpiSeasonCoordinator.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/app/Services/CollegeFootballData/Fpi/FpiSeasonCoordinator.php",
+      "expected_preimage_sha256": null,
+      "sha256": "b3f776be4c21e102e8b461258fab9a8b6f8df1a343e6827707428a6b836b5ef7",
+      "kind": "PHP source/test/support",
+      "lines": 504,
+      "private_post_sha256": "b3f776be4c21e102e8b461258fab9a8b6f8df1a343e6827707428a6b836b5ef7"
+    },
+    {
+      "path": "app/Services/CollegeFootballData/Fpi/FpiSourceInventory.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/app/Services/CollegeFootballData/Fpi/FpiSourceInventory.php",
+      "expected_preimage_sha256": null,
+      "sha256": "1bb5cc09fa2c03c537b21f88ebf04ac7a6da317145fd3c6a1ce20dccf2c7349e",
+      "kind": "PHP source/test/support",
+      "lines": 190,
+      "private_post_sha256": "1bb5cc09fa2c03c537b21f88ebf04ac7a6da317145fd3c6a1ce20dccf2c7349e"
+    },
+    {
+      "path": "app/Services/CollegeFootballData/Fpi/FpiAcquisition.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/app/Services/CollegeFootballData/Fpi/FpiAcquisition.php",
+      "expected_preimage_sha256": null,
+      "sha256": "4114edf777ad72e4507c9c96db1f53acd9a267f5d72d214e93789e3ecff6f070",
+      "kind": "PHP source/test/support",
+      "lines": 9,
+      "private_post_sha256": "4114edf777ad72e4507c9c96db1f53acd9a267f5d72d214e93789e3ecff6f070"
+    },
+    {
+      "path": "database/migrations/2026_11_27_230000_create_cfbd_fpi_season_refresh_fencing.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/database/migrations/2026_11_27_230000_create_cfbd_fpi_season_refresh_fencing.php",
+      "expected_preimage_sha256": null,
+      "sha256": "bcee0b47ea2ce2e4cd53c190a51931c85990e92cc3b556139553ea054cb270fb",
+      "kind": "PHP source/test/support",
+      "lines": 66,
+      "private_post_sha256": "bcee0b47ea2ce2e4cd53c190a51931c85990e92cc3b556139553ea054cb270fb"
+    },
+    {
+      "path": "tests/Integration/SQLite/CFB/FpiBatchPersistenceBoundaryTest.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/tests/Integration/SQLite/CFB/FpiBatchPersistenceBoundaryTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "cb1991fbaf19c8ea9e9dd841f87ab17aa81cd516ae4fe7c9d7348c887e3298fe",
+      "kind": "PHP source/test/support",
+      "lines": 410,
+      "private_post_sha256": "cb1991fbaf19c8ea9e9dd841f87ab17aa81cd516ae4fe7c9d7348c887e3298fe"
+    },
+    {
+      "path": "tests/Integration/SQLite/CFB/ImportFpiAtomicAdmissionTest.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/tests/Integration/SQLite/CFB/ImportFpiAtomicAdmissionTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "a5dc3067d45b86308ae737e336d1611ca60f13b8e12815bc86ded76c896819be",
+      "kind": "PHP source/test/support",
+      "lines": 71,
+      "private_post_sha256": "a5dc3067d45b86308ae737e336d1611ca60f13b8e12815bc86ded76c896819be"
+    },
+    {
+      "path": "tests/Integration/SQLite/CFB/FpiSeasonAcquisitionBoundaryTest.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/tests/Integration/SQLite/CFB/FpiSeasonAcquisitionBoundaryTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "a75665a6663d603ea82957bdc9462738d8e85ca95320b25d647b4072d6c1c92c",
+      "kind": "PHP source/test/support",
+      "lines": 230,
+      "private_post_sha256": "a75665a6663d603ea82957bdc9462738d8e85ca95320b25d647b4072d6c1c92c"
+    },
+    {
+      "path": "tests/Integration/SQLite/CFB/FpiStorageDomainTest.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/tests/Integration/SQLite/CFB/FpiStorageDomainTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "70b145bf1f66657861d1883eecd5ecaf17ea7f1411ed1dc7c364024f38fa74e1",
+      "kind": "PHP source/test/support",
+      "lines": 42,
+      "private_post_sha256": "70b145bf1f66657861d1883eecd5ecaf17ea7f1411ed1dc7c364024f38fa74e1"
+    },
+    {
+      "path": "tests/Integration/SQLite/CFB/ImportFpiRequiredDataTest.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/tests/Integration/SQLite/CFB/ImportFpiRequiredDataTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "35c1d466f5e7022d82ce20f9930d7e06ba6db14703ba1700c2c1ee2ede0b28ab",
+      "kind": "PHP source/test/support",
+      "lines": 91,
+      "private_post_sha256": "35c1d466f5e7022d82ce20f9930d7e06ba6db14703ba1700c2c1ee2ede0b28ab"
+    },
+    {
+      "path": "tests/Integration/SQLite/CFB/FpiSourceInventoryBudgetTest.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/tests/Integration/SQLite/CFB/FpiSourceInventoryBudgetTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "cf4f657406644ddcd79c9bb3aa0939225bd399851e1f7272a303773550ad9645",
+      "kind": "PHP source/test/support",
+      "lines": 76,
+      "private_post_sha256": "cf4f657406644ddcd79c9bb3aa0939225bd399851e1f7272a303773550ad9645"
+    },
+    {
+      "path": "tests/Unit/CollegeFootballData/FpiResponseBudgetTest.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/tests/Unit/CollegeFootballData/FpiResponseBudgetTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "ca0bcdb35ffc4c986f0fb317fe84df08d8dbcd5ae38253db01f2e424634344a5",
+      "kind": "PHP source/test/support",
+      "lines": 87,
+      "private_post_sha256": "ca0bcdb35ffc4c986f0fb317fe84df08d8dbcd5ae38253db01f2e424634344a5"
+    },
+    {
+      "path": "tests/Support/FpiSeasonFixture.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/tests/Support/FpiSeasonFixture.php",
+      "expected_preimage_sha256": null,
+      "sha256": "39499f2a6e675e915ee7af8370d2c5bbff16d9d35525ec8cb4fa619627709235",
+      "kind": "PHP source/test/support",
+      "lines": 15,
+      "private_post_sha256": "39499f2a6e675e915ee7af8370d2c5bbff16d9d35525ec8cb4fa619627709235"
+    },
+    {
+      "path": "tests/Integration/MySql/FpiSeasonAcquisitionConcurrencyTest.php",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/tests/Integration/MySql/FpiSeasonAcquisitionConcurrencyTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "8a9b8154799a4babdf4e1ffad34328aa4e4d287335400abc9bc32e10924ca2eb",
+      "kind": "new native6 after-only contract",
+      "lines": 231,
+      "private_post_sha256": "8a9b8154799a4babdf4e1ffad34328aa4e4d287335400abc9bc32e10924ca2eb"
+    },
+    {
+      "path": "docs/production-readiness/fpi-atomic-batch-2026-11-26.md",
+      "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/source/docs/production-readiness/fpi-atomic-batch-2026-11-26.md",
+      "expected_preimage_sha256": "37bd3fc481cd9dfd1c9875aa65f721ac9b017a1c4fb01bb13fcbb544c5ff361d",
+      "sha256": "b4252e0eb74e7031dfd4161aef1e90c713b64cd64b0194bf6d3381a16aa2fb8f",
+      "kind": "append historical owning guide; preserve old proof and explicit new activation/cost limits",
+      "private_post_sha256": "b4252e0eb74e7031dfd4161aef1e90c713b64cd64b0194bf6d3381a16aa2fb8f"
+    }
+  ],
+  "deletions": [
+    {
+      "path": "tests/Feature/CFB/ImportFpiRequiredDataTest.php",
+      "expected_preimage_sha256": "4e728593db2a6d845c325b8d643903e2c8916f22686f8038c427d461f13de5fc",
+      "replacement": "tests/Integration/SQLite/CFB/ImportFpiRequiredDataTest.php",
+      "reason": "Exact fifteen expanded original identities and assertions conserved by explicit standalone move; one malformed source expectation documented."
+    },
+    {
+      "path": "tests/Feature/CFB/ImportFpiAtomicAdmissionTest.php",
+      "expected_preimage_sha256": "a5d8ca8ad74a8386e7e7a64f8366216f9ecbd34f41badea40158b4cea11e5858",
+      "replacement": "tests/Integration/SQLite/CFB/ImportFpiAtomicAdmissionTest.php",
+      "reason": "Exact fifteen expanded original identities and assertions conserved by explicit standalone move; one malformed source expectation documented."
+    }
+  ],
+  "shared_doc_append": {
+    "path": "docs/production-readiness/fpi-atomic-batch-2026-11-26.md",
+    "expected_preimage_sha256": "37bd3fc481cd9dfd1c9875aa65f721ac9b017a1c4fb01bb13fcbb544c5ff361d",
+    "source": "/private/tmp/fpi-season-boundary-lv3zq2td/final-overlay/shared-guide.md",
+    "sha256": "b4252e0eb74e7031dfd4161aef1e90c713b64cd64b0194bf6d3381a16aa2fb8f",
+    "scope": "docs-only bounded append; never shared app adoption"
+  },
+  "proof": {
+    "portable": "89/420128M currentv5 full17unchanged",
+    "native": "6/101128M after-only v5,383/271,all6805/15859/206/env stable/zero grantsinstruments/exact stopped",
+    "original_tests": "15expanded identities moved,0substantive removals; earlier11title-count erratum retained",
+    "cost": "Intentional validnonempty projection-refusal retry1old\u21922currentHTTP; no auto retry/fullcostcompat claim; applied/empty1h originalTTL preserved"
+  },
+  "evidence_hashes": [
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/acquisition-before.log",
+      "sha256": "4552291d3c8f893092e07f7623d59f1aafa656c3a6101d34dd5bdc2509f987aa"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/persistence-v1-before.log",
+      "sha256": "98eb19c2e95167f4614593ddfbdf44b28ded3c830fb489678b013393ce44b9e6"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/real-cache-v1-before.log",
+      "sha256": "a60469489b9904e20774ca96e48ec6d1f9e8c96bbfa1aa5ebab7fc413e9bd6a6"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/failure-tuple-v2-before.log",
+      "sha256": "e81cba4c4d4327f04820d1c05f61338969e0ed5dd7572c62a68d5392e52bafcc"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/failure-tuple-v2-after.log",
+      "sha256": "b34a1f7473c5b4d240b36aad70dc1c18b3d158c7990fc00dc04c1a6c647a05a6"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/reference-v2-before.log",
+      "sha256": "7358a794199167c9f8091351ced2c7b29d8da7ae009be105b42b5a161c11b8cf"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/reference-v2-after.log",
+      "sha256": "92c78f8c67fbcf76e2e4633cfe9b7bd6f9dedc4ee0675ec1e53ef78517daed82"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/rating-plan-v2-before.log",
+      "sha256": "37785764e846bb2f576e1f710a03eab1e598c6a5095e749664ea6e736335c611"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/rating-plan-v2-after.log",
+      "sha256": "9584faed121d3b99933b2eb2401fde03fa11f87b541fb44765e1ab8592fa9784"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/retained-v2-before.log",
+      "sha256": "9b175adeb21eb20378276c3c6b5d1dddb356b71b65290c01bebb0cbd2e42e336"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/retained-v2-before-corrected-fixture.log",
+      "sha256": "8281fa03e946ad7016afb15309061dd6a2d7fa4fea2fcd8a6994c7c0640c2a30"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/retained-v2-after.log",
+      "sha256": "8a8e7931b16315e64b13ac935bd5439cb797a7b514d5a7e2af5baea4d0b76ad5"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/empty-superseded-v3-before.log",
+      "sha256": "a72c29861257e5f249eab54fff182f2cf083bb543d58cf12bb89852ddc01370c"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/empty-cache-v3-before.log",
+      "sha256": "051b1145ddd0b57b4572c4a2c06e3465f02d4a44808440f8f622c5b3d39c6de7"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/empty-cache-v4-first.log",
+      "sha256": "44babdb352ac9f8b8cce2710c10b05ae6e3309ced040a39fc7c1ba5e36ccca8e"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/empty-superseded-v4-final.log",
+      "sha256": "2cc51a866cd7491bc66836d6a024a26a993e3d01d9ab634484efe962e24fadd9"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/phantom-alias-v4-before.log",
+      "sha256": "fd6b5bd67aed7eb2aece2e15258d30f930716c2012614e78b28cbd6d80260494"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/real-columns-v4-before.log",
+      "sha256": "0987a5b6f0e5c523f11f3c36d537e30235fc859d6237a51a915d6b026bf16845"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/v4-current-complete.log",
+      "sha256": "b178c83829d67d0b7eb4ebeacc79bc6b381be1b6009f1ab3f69be4e40ae200d0"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/v4-current-complete-receipt.json",
+      "sha256": "b69ccb945cf72991dae1101285a913fa7b3953621a40a03e8c4539da68665438"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/v5-current-complete.log",
+      "sha256": "9ebda41aa8824acb1c074d459dcb9e41d510404528e900be228f41bb32e21e60"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/v5-current-complete-receipt.json",
+      "sha256": "72c4beeb3b1abbf0fb0164c85afb186b0e17381ff9f688da3ad15c0d47dd6091"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/native-fpi6-v4-archive.log",
+      "sha256": "4075a17d4244845dd83e65131fa286e190237cce9a43cb8890b03a22c9688d30"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/native-fpi6-v4-cleanup.json",
+      "sha256": "5ef018fff7fcdb9c867b5514f91c65186b37ebb81f6ec2f68f8fd63fc33d4de7"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/native-fpi6-v5-archive.log",
+      "sha256": "8b906819099458ccb5cbd53f263a8bd3237d6e418a603ff68f9e3f3cf4d14898"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/native-fpi6-v5-cleanup.json",
+      "sha256": "e5b7fe59fedfea24d38a3ca44c98fda8ca43b1dd897675e943f50ca4e2c93b5a"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/safe-refusal-v5-legacy-expectation.log",
+      "sha256": "0e3b9ccbacfccec889e1f3ea3aa873328c16b7d2a92aabc5bea75b36c1aaadf9"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/safe-refusal-v5-legacy-expectation-receipt.json",
+      "sha256": "a5cb8a04b59070851b2dd4a970b460242f796da0fd004c00435983613a1df3be"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/safe-refusal-original-compatibility.log",
+      "sha256": "667458c8a6fb0f3159d55716e35fe876f32b5736fc5cd78086110e6dbd4c84fb"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/safe-refusal-original-compatibility-receipt.json",
+      "sha256": "a543f9c4372357c4a615a27cdd18a182359e49d34184d530e85491713df09951"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/safe-refusal-v5-declared-contract.log",
+      "sha256": "addb1dfb83d16f8c43d582f54ff10dcc462756245f25128f8c0d2aff2451bf36"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/safe-refusal-v5-declared-contract-receipt.json",
+      "sha256": "717356a3f07e641db0f7796c584692ffc32275b0a7a8efab78829acf98b5b451"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/safe-refusal-cost-summary.json",
+      "sha256": "de9f4d136eefeb2596294bec3aa8b5f0687f18c704f7cc3b8ae2effdb09598d3"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/original-fifteen-final-catalog.json",
+      "sha256": "281398e350c2d7f3a26c144cfa6df795d6b5aeb925ad2fbab6b587af1bab1e08"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/original-fifteen-list.xml",
+      "sha256": "f587db8909a417e420085abeb9fb611a8387f2200caad160fc80c320b04a771a"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/original-fifteen-discovery-receipt.json",
+      "sha256": "c191e175547e7ff6d501674ccddfd8360cf6a095daa00af0cb745d7d6d365d29"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/v5-pint.json",
+      "sha256": "11abb145fd455f52853eb27e70d97928bb1ff9c1a4750d75438697fb8dd44881"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/v5-pint.log",
+      "sha256": "e6c85159079b6111ac25167161ffbd62d39cde887516dd96e8b693188ad57411"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/runtime-review-v5/manifest.json",
+      "sha256": "91de2d5954c19ac84586679f0076446ac0dace50a0730509a4492aae01de268e"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/native-review/packet-v5.json",
+      "sha256": "39ba6a6f5826ed3501a519cfabb39185e9d32de0d7fe131fc11ca57d258da716"
+    },
+    {
+      "path": "/private/tmp/fpi-native6-v5-tawea7ou/verification-effective-source-manifest.json",
+      "sha256": "6e53184f3a425716ad035f9c6c3b1be1c2fc939f3d45486b73a5fa76fc691f30"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/run-native-fpi6-v5.prepared.py",
+      "sha256": "59128857f8836542ec9ab7963679fdd9446f3d82c453b6cdeae222bf1bd7abbf"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/native-state-v5.final.json",
+      "sha256": "107066a28b0f9558c092a277a8167cc7966e6eaea80faf294a89bce457907617"
+    },
+    {
+      "path": "/private/tmp/root-fpi-v5-native-evidence-peer-2026-11-28.json",
+      "sha256": "74a1f2ab70b8ef90198b168aeac42dce45944efb41a28863fbe48be164da3e86"
+    },
+    {
+      "path": "/private/tmp/frontend-fpi-v5-tests-catalog-source-peer-2026-11-28.json",
+      "sha256": "7d8f6684b20c1279fd3e1fc57a6f2e45c1b9a25f5d34e5a12852c989a695ac8b"
+    },
+    {
+      "path": "/private/tmp/ops-fpi-native-six-v5-preexecution-source-peer-2026-11-28.json",
+      "sha256": "defccbb1585e2e4500a42e886ccff51db9fa9037b0c12be174cf10547fce7e45"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/acquisition-before-receipt.json",
+      "sha256": "8cc724c68a8b33df110195c65512b2791b9653d3c252e82abef6da284aaedf22"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/persistence-v1-before-receipt.json",
+      "sha256": "c4d7a801210c70b5e3e6f9fafcb60d1bb0efadaa3bf6a6e3fef6e2761b3040e7"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/real-cache-v1-before-receipt.json",
+      "sha256": "b96cd70aaa4aaa8134f6bb6fc09f3e588b0051bfdf6cb3c040a35253d4b0e26e"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/failure-tuple-v2-before-receipt.json",
+      "sha256": "8f49a66eab482ab18bb2ca2c79f3f2b177553ba00dd16751bd72d8d7effb9e5f"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/failure-tuple-v2-after-receipt.json",
+      "sha256": "4520f1b1d4f2874d2d22614c951ea668711dde355fdb58329c25ace10c8fd167"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/reference-v2-before-receipt.json",
+      "sha256": "a8c8dbedb3a50e2826ea1d5de3eaef66fe39a18fe70e5c7bb45ae7fddb574fe0"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/reference-v2-after-receipt.json",
+      "sha256": "fdf3259376a4f73a772db06a726dad0ab554e3ac6a7d1615a443d8f439404b46"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/rating-plan-v2-before-receipt.json",
+      "sha256": "50a3ca12e405977d56d2078be77fb5dccef775e437d91908e953ff4a3074f760"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/rating-plan-v2-after-receipt.json",
+      "sha256": "fc38ee9674be1369f06f4d4cf07533f662a0486b1abeb91aee30e3a2cfc08ff3"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/retained-v2-before-receipt.json",
+      "sha256": "d3fda2a9496a2e38b9e3bca515f96674f5e308662c433a08e987dea496b9b8f1"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/retained-v2-before-corrected-fixture-receipt.json",
+      "sha256": "db1be04243f9893394f2dd95fc5270f158be9c886d21aee07e79219b59e5380c"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/retained-v2-after-receipt.json",
+      "sha256": "d7843a95ecdea232bfa4c2e296db3a21dbc7a1737a8e4aa7ccf7bf80dc1f731e"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/empty-superseded-v3-before-receipt.json",
+      "sha256": "b38106f317dcc250552b0751944768024af9bfcead45bec51e23acada142c97d"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/empty-cache-v3-before-receipt.json",
+      "sha256": "3a2263d064c66141d7f5df0e0dbf1ee593a63c4df0feb695d821c8b9bf60da5b"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/empty-cache-v4-first-receipt.json",
+      "sha256": "1249fff30737828d2b2399284608a0612c66ea0df67a3bd35ad367d59f976905"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/empty-superseded-v4-final-receipt.json",
+      "sha256": "ee6b83f73999921df24f059ecd2672a7b8f7fe0ea4aae7fad4b7a5b03a42eeaa"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/phantom-alias-v4-before-receipt.json",
+      "sha256": "58f790ebfcd1e85638ccabe0fde69eef56f2d62336a2043899b3218064bd0b2d"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/real-columns-v4-before-receipt.json",
+      "sha256": "2f903f11a87b5ac316b5e77387d9c2b47e12e0eebdb7e09bc2a97a689a7c3e02"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/ImportFpiRatingsCommand.original.php",
+      "sha256": "74f26893b53693da1c666aa9a23ae50d944b683fc3e0cb330a4ad21fef4a5396"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/CollegeFootballDataService.original.php",
+      "sha256": "6ea39f018d5a7425873a42d11a2f86b58e35ee2874cd267b295cf24c3415ed5a"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/fixture-move-disposition.json",
+      "sha256": "9ce4d53f800c49654d21dcdcd49cf37766e622ff22dbfd6ecd001ce3c506bc3c"
+    },
+    {
+      "path": "/private/tmp/fpi-season-boundary-lv3zq2td/original-fifteen-title-count-erratum.original.json",
+      "sha256": "fa002d0685cb1e8e3f60ca64094f7a40c0c85f37243f19b39944703b82e0ea1d"
+    }
+  ],
+  "native_ci": "Unchanged XML4463...80 explicit files +existingIntegration/MySql directory covers native6; no duplicate entry.",
+  "limits": [
+    "No production activation/provider requests/DDL/row changes/model fits or approval changes.",
+    "New activation/drain/target/account/size review is mandatory availability prerequisite; no automatic unsafe fallback.",
+    "Conservative budgets require observed production/provider compatibility; earlier scalar counts alone insufficient.",
+    "Method-level current ownership/SQL atomicity, not arbitrary PHP callbacks/foreignConnection side effects/native TXID/privileged SQL tamper immunity.",
+    "Synchronous independent-PDO1205 schedules and only mapping retry shown; no fleet/deadlockfree/affiliation-new-key gap guarantee.",
+    "Fresh disposable383/271 schema proof only, not populated production upgrade/onlineDDL/PITR/TLS/defaultPDO certification.",
+    "Native COW derived frozen9 with206assets, not latest accepted UI380/wholecandidate verdict.",
+    "Framework cache backend/deserializer trusted; logical own-body bounds, no hard RSS/wall-clock/global-cache-memory guarantee.",
+    "Expired pending attempts may remain audit rows and do not become cache origins or block new sequences."
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "status": "HOLD_NOT_READY_NO_PROMOTION",
+  "observed_utc": "2026-12-02T23:28:28+00:00",
+  "artifact_id": "f5be9e60-8470-42bc-a9fa-d86c63a516b6",
+  "report_sha256": "ebc71debe8704aede6e057943bed86de93661bf848723cc7d0c92ca3c677a679",
+  "report_bytes": 35336,
+  "window_count": 3,
+  "offline_eligible_markets": [
+    "win_probability",
+    "spread"
+  ],
+  "offline_criteria": {
+    "minimum_windows": 3,
+    "minimum_better_window_rate": 0.6,
+    "maximum_worst_window_regression": {
+      "brier": 0.02,
+      "log_loss": 0.1,
+      "mae": 1
+    },
+    "normalized_delta_convention": "baseline_minus_challenger",
+    "positive_delta_means": "challenger_better"
+  },
+  "live_criteria": {
+    "minimum_live_shadow_observations": 25,
+    "minimum_settled_shadow_decisions": 10,
+    "availability_status": "observed_pregame",
+    "requires_pregame_safe_features": true
+  },
+  "markets": {
+    "win_probability": {
+      "offline_eligible": true,
+      "checks": {
+        "metrics_available": true,
+        "minimum_windows": true,
+        "better_window_rate": true,
+        "positive_average_primary_metric": true,
+        "positive_average_secondary_metric": true,
+        "worst_primary_window_regression": true,
+        "worst_secondary_window_regression": true
+      },
+      "live_evidence": {
+        "passed": false,
+        "checks": {
+          "minimum_live_observations": false,
+          "minimum_settled_decisions": false
+        },
+        "live_pregame_safe_observations": 1,
+        "settled_pregame_safe_decisions": 0,
+        "minimum_live_pregame_safe_observations": 25,
+        "minimum_settled_pregame_safe_decisions": 10
+      },
+      "promotion_ready": false
+    },
+    "spread": {
+      "offline_eligible": true,
+      "checks": {
+        "metrics_available": true,
+        "minimum_windows": true,
+        "better_window_rate": true,
+        "positive_average_primary_metric": true,
+        "positive_average_secondary_metric": true,
+        "worst_primary_window_regression": true,
+        "worst_secondary_window_regression": true
+      },
+      "live_evidence": {
+        "passed": false,
+        "checks": {
+          "minimum_live_observations": false,
+          "minimum_settled_decisions": false
+        },
+        "live_pregame_safe_observations": 1,
+        "settled_pregame_safe_decisions": 0,
+        "minimum_live_pregame_safe_observations": 25,
+        "minimum_settled_pregame_safe_decisions": 10
+      },
+      "promotion_ready": false
+    },
+    "total": {
+      "offline_eligible": false,
+      "checks": {
+        "metrics_available": true,
+        "minimum_windows": true,
+        "better_window_rate": false,
+        "positive_average_primary_metric": false,
+        "positive_average_secondary_metric": true,
+        "worst_primary_window_regression": true,
+        "worst_secondary_window_regression": true
+      },
+      "live_evidence": null,
+      "promotion_ready": false
+    }
+  },
+  "artifact_raw_row_unchanged": true,
+  "persisted_promotion_decision_written": false,
+  "customer_model_selection_changed": false
+}

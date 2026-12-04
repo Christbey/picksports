@@ -1,0 +1,37 @@
+{
+  "recorded_at_utc": "2026-11-26T04:24:24.844373+00:00",
+  "production_mutated": false,
+  "preimage_sha256": {
+    "app/Console/Commands/NFL/ImportCsvDataCommand.php": "b487c7294ca2116298a65ba5177c06ffd0c413552f04560a30b1737d1339be8d",
+    "app/Console/Commands/NFL/ImportGamesFromJsonCommand.php": "5cf576eb28309ca0d512869f44a2526f74f43696b3b46e9748a994b56f97ccf0",
+    "app/Console/Commands/NFL/ImportLineScoresCommand.php": "82050cb32b0f22764fcb55d8e7d420f208cf4c98be54091493e3a1876dcba4d2"
+  },
+  "candidate_sha256": {
+    "app/Console/Commands/NFL/ImportCsvDataCommand.php": "5801edad90400a5a589aec0c6b9bbcd9b2d2423ddecd04ff94491c811f3d9557",
+    "app/Console/Commands/NFL/ImportGamesFromJsonCommand.php": "fd29a7d17293e99214fc4ab8f682127085c495a0e7c58f9f7d4f5856f0ba0681",
+    "app/Console/Commands/NFL/ImportLineScoresCommand.php": "4e0b306079b14a21258c434a504456d96308e6bde9592a0a296926bded1fed51",
+    "tests/Feature/NFL/LegacyImportRetirementTest.php": "1604327ea0e4708d8cd96bbb28272b22d30aab4803fd212b653c112cadabc08b",
+    "tests/Unit/LegacyNflImportRetirementTest.php": "5d337f8d81c301d408203d8bbd870dd4abae67c92a28d79f60d2e77e250feda0"
+  },
+  "before": {
+    "failed": 3,
+    "assertions": 4,
+    "duration_seconds": 1.59,
+    "log": "/tmp/picksports-nfl-import-before.log",
+    "sha256": "72586521f8c1c49a12ebc58f23eb8c96824f25e182925bd2161fb49a3497ab24"
+  },
+  "after": {
+    "passed": 33,
+    "assertions": 239,
+    "duration_seconds": 2.56,
+    "log": "/tmp/picksports-nfl-import-after.log",
+    "sha256": "11fe0d27f56e3c3c723f7c500d82efcfc28ca617022aab82d4c5d49f94c76192"
+  },
+  "pint": "exactfivepathsPASS",
+  "limits": [
+    "Synthetic absent-observation and empty-input fixtures, no provider payload certification",
+    "External operator callers unknown",
+    "Whole-application final pass remains required",
+    "Queue pruning capacity finding remains unresolved"
+  ]
+}

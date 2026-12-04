@@ -1,0 +1,9 @@
+{
+  "base_manifest_sha256": "9f535798b9e4317a5a1bbd7d7b336be249df626039bfe8922162eecf097eb828",
+  "updated_hashes": {
+    "tests/Feature/MLB/ExportTrainingDataCommandTest.php": "45ac88350cb9b8126a2cfbe33852fde7d94fcb6423195e7f0b3e9391b325bd82",
+    "app/Services/MLB/MlbTabularDatasetExporter.php": "2c2931c0f4787b21f6f8a17a923eab9433905e27601adc3436fa87f85054c71a",
+    "tests/Feature/MLB/MlbTabularTimingAdmissionTest.php": "760e78ee15375df7afd2a9e2a9d64a0198fd2dc9c7e25c5cd65396e25f20608c"
+  },
+  "scope": "Owned-protocol candidate filter only; newer malformed/unqualified claimed captures retain refusal, no fallback"
+}

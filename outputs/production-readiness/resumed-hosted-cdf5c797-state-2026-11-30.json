@@ -1,0 +1,75 @@
+{
+  "status": "EXACT_REVIEW_COMMIT_PUSHED_THREE_HOSTED_RUNS_OBSERVED_NOT_ACCEPTANCE",
+  "push": {
+    "status": "FAST_FORWARD_EXISTING_REVIEW_PR_HEAD_VERIFIED_HOSTED_RESULTS_PENDING",
+    "transport": "Existing configured repository SSH remote/key",
+    "old_head": "a048b0662f705492cf6f1755b72fef170d48606d",
+    "new_head": "cdf5c7972de42f47abaf76bcc4e024d3bb9457a1",
+    "local_tree": "2c7789c4f6cb2d92a8665318d335907d6203035b",
+    "pr": {
+      "baseRefName": "main",
+      "headRefName": "codex/production-readiness-final-pass-20261128",
+      "headRefOid": "cdf5c7972de42f47abaf76bcc4e024d3bb9457a1",
+      "number": 198,
+      "state": "OPEN",
+      "url": "https://github.com/Christbey/picksports/pull/198"
+    },
+    "https_refusal_retained": "OAuth credential lacks workflow scope; initial HTTPS push rejected without ref update. Existing configured SSH push then fast-forwarded successfully.",
+    "readback_limit": "First immediate post-push API readback assertion did not confirm updated head; later read-only PR query confirmed exact newhead. Push was not repeated.",
+    "limits": [
+      "No credential/permission change, force push, merge, staging dispatch or deployment.",
+      "Hosted exact source, full results and independent review remain unaccepted."
+    ]
+  },
+  "runs": [
+    {
+      "conclusion": "",
+      "createdAt": "2026-12-01T05:21:09Z",
+      "databaseId": 46582316949,
+      "event": "pull_request",
+      "headSha": "cdf5c7972de42f47abaf76bcc4e024d3bb9457a1",
+      "status": "queued",
+      "updatedAt": "2026-12-01T05:21:09Z",
+      "url": "https://github.com/Christbey/picksports/actions/runs/46582316949",
+      "workflowName": "tests"
+    },
+    {
+      "conclusion": "",
+      "createdAt": "2026-12-01T05:21:09Z",
+      "databaseId": 46582317030,
+      "event": "pull_request",
+      "headSha": "cdf5c7972de42f47abaf76bcc4e024d3bb9457a1",
+      "status": "queued",
+      "updatedAt": "2026-12-01T05:21:09Z",
+      "url": "https://github.com/Christbey/picksports/actions/runs/46582317030",
+      "workflowName": "SDK Contracts"
+    },
+    {
+      "conclusion": "",
+      "createdAt": "2026-12-01T05:21:09Z",
+      "databaseId": 46582316980,
+      "event": "pull_request",
+      "headSha": "cdf5c7972de42f47abaf76bcc4e024d3bb9457a1",
+      "status": "in_progress",
+      "updatedAt": "2026-12-01T05:21:37Z",
+      "url": "https://github.com/Christbey/picksports/actions/runs/46582316980",
+      "workflowName": "quality"
+    }
+  ],
+  "local_full_results": {
+    "portable": {
+      "tests": 11207,
+      "assertions": 76257,
+      "unsuccessful": 0
+    },
+    "native": {
+      "tests": 2413,
+      "assertions": 15800,
+      "unsuccessful": 0
+    }
+  },
+  "limits": [
+    "Hosted results and actual tested merge tree remain unverified; independent review/operational gates remain open.",
+    "No merge, staging workflow dispatch or production mutation/deployment."
+  ]
+}

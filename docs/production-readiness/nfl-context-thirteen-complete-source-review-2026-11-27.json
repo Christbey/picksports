@@ -1,0 +1,137 @@
+{
+  "schema": "complete-source-review-v1",
+  "observed_at_utc": "2026-11-27T23:39:19.864264+00:00",
+  "files": 13,
+  "lines": 790,
+  "rows": [
+    {
+      "path": "app/Services/Api/V2/NflSnapshotTeamRatings.php",
+      "sha256": "a66290d3f11f069135b87a17bb8e9fc573cbeed35bef50703e82b38f5745ca74",
+      "lines": 40,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Services/NFL/Predictions/NflPregameHorizon.php",
+      "sha256": "bf6fec8478d55728b3df0e354656609af4601a178f9e29fd60a4e2be615bf97c",
+      "lines": 42,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Services/NFL/Matchups/NflEpaMatchupContext.php",
+      "sha256": "7316f6ce3265e96263adce4e193c8b7353b5e00168e9a8078d2f23fa437f4088",
+      "lines": 54,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Services/NFL/NflRushingMatchup.php",
+      "sha256": "7c6a9dd9fa0d1edbf6e499444e343dc605a50af67a91c1e1013e711e81dddd36",
+      "lines": 40,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Services/NFL/NflQuarterbackStatsSummary.php",
+      "sha256": "d4c8a4186389c3699da024d8b7b7792ac0d4f68beaaaaf7932e2a88dea3a9118",
+      "lines": 47,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Services/NFL/NflTotalRuleSupport.php",
+      "sha256": "0100c9f03709d97550549a93752edfcc1d3eba785d8b23bf893e153c94fedc74",
+      "lines": 60,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Services/NFL/NflSpreadAssessmentService.php",
+      "sha256": "74d54c358fb6eeef13f14a5757858dba0b55d629387ab05ba4b7660bcff219fe",
+      "lines": 49,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Services/BettingRecommendations/NflPropCountDistribution.php",
+      "sha256": "17cd05effa67835ce14e327748f63c317867d741f1c10668fc6bd8dd255e9b8a",
+      "lines": 41,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Services/BettingRecommendations/NflPropBoardOrder.php",
+      "sha256": "18c3fe3ffdcbc22797d13b87562cd7da769eb93b2c67e230245fcd84fb96fe41",
+      "lines": 37,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Services/BettingRecommendations/NflPropRoleHistory.php",
+      "sha256": "3b5cbbb287111468b38231bff7a2c1eb98c315d2bc03cd126e07c0c27b5a540d",
+      "lines": 43,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/NFL/CalculateBettingValue.php",
+      "sha256": "85efc8915aac1a75609f208592c3c66ada073afdef09f2a2f7e36df533099bf2",
+      "lines": 154,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Support/NflBetRuleEngine.php",
+      "sha256": "ddb7c135574c8b33678146599e2183f2a1b669197799847ec56afe8b0dec3e99",
+      "lines": 116,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "tests/Unit/NFL/NflTotalRuleDirectionBoundaryTest.php",
+      "sha256": "e8e50b1c65facfc200b313caeb34e33a3aaa93f8659e02b24c396e751bddf2fd",
+      "lines": 67,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    }
+  ],
+  "observations": [
+    "Full13current files read, including newtotaldirection test and actualengine/caller. This is not a full review of imported datasets/readers/configuration; selectedactualruleconfig andBacktest caller block targeted only.",
+    "Snapshotratings display only capturedNFLinputs with matching side teamIDs and positivefinite Elo, nevercurrentfallback. PregameHorizon clamps start to now or later explicit businessdate, expands supported regular/post aliases; arbitrary future days/date parsing bounds remain owning caller contract.",
+    "EPAmatchup context labels bootstrap uncertainty descriptive, fixedlocalRNG and whole-game resampling. Positiveplaycounts and keyed game membership assumed from caller; this source does not certify denominator/finite/capacity bounds or empirical confidence.",
+    "Rushingmatchup checks finite rates/positive attempts, centers on matchupmean and leaves legacydifference visible; finite arithmeticoverflow and all sourceprofile denominators remain separate, no calibrated yardage/point claim.",
+    "QBsummary intentionally applies caller-owned regular/asof/source defaults and casts missing raw counts0; display consumers must distinguish sourceabsence. No new sourceavailability evidence inferred.",
+    "Spreadassessment requires futurecanonicalkickoff and prioravailable results/generatedpregame residuals, sameversion/source. Output explicitlyheldoutvalidationrequired or insufficienthistory; this does not validate calibrators or modelquality.",
+    "Propcount distribution uses Poisson/overdispersed recurrence and upper-tail accounting with no explicitlocal finite/iterationcap; actualcallers mean/line/stddev admission and extreme-loop work require further qualification before universal resourceclaim. No parameter retune.",
+    "Propboard orders by storedfreshness/evidence andprice-awareexpectedreturn, not approval; nonfiniteodds/metadata and numeric sort arithmetic not locallycertified. Rolehistory excludes knownQBrelief and uses sameQB subcohort onlywith3matches, explicitunknownstarter/injuryexitlimitation; missingrelationship/wholehistorybound delegated.",
+    "NFLtotal rule direction3actualfailures repaired in indexed2file slice130/849; neutralglobaledge prerequisite retained, opposite/ambiguouslocaltokensrefuse. No probabilities/coefficients/engineconfig/approvalstatus mutation. NFL recommendation grade still applies existingedgewindow/watchlistrules andmoneyline defaultoff playflag."
+  ],
+  "changes": "None. No provider, forecast generation, database mutation, jobs or fits executed."
+}

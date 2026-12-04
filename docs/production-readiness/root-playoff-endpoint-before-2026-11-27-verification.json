@@ -1,0 +1,11 @@
+{
+  "exit_code": 1,
+  "seconds": 0.13,
+  "source_hashes": {
+    "app/Services/NFL/NflPlayoffRandom.php": "44ce5c2240089673ef49ef8b71c1f0ac8d5de98f2ef64aa2e4e436cd1cc1d780",
+    "tests/Unit/NflPlayoffRandomEndpointTest.php": "167f4bf56ddbe739c3273477c12a077d642665440194c3743bff7261d894d104"
+  },
+  "source_unchanged": true,
+  "scope": "Filesystem-only deterministic random-engine endpoint controls; no app bootstrap, database, providers, or model execution",
+  "memory_limit": "128M"
+}

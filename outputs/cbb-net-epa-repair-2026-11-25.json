@@ -1,0 +1,1212 @@
+{
+  "source": "PickSports production database and existing ESPN CBB service",
+  "final_verification": {
+    "season": 2027,
+    "verified_at": "2026-11-25T15:52:09-06:00",
+    "scoped_teams": 607,
+    "with_net_epa": 593,
+    "held": [
+      {
+        "team_id": 2,
+        "name": "Air Force Falcons",
+        "stored_games": 7,
+        "sample_games": 7,
+        "missing_game_ids": [
+          6618
+        ],
+        "reason": "play_coverage"
+      },
+      {
+        "team_id": 337,
+        "name": "Vanderbilt Commodores",
+        "stored_games": 7,
+        "sample_games": 7,
+        "missing_game_ids": [
+          6883
+        ],
+        "reason": "play_coverage"
+      },
+      {
+        "team_id": 17,
+        "name": "Austin Peay Governors",
+        "stored_games": 6,
+        "sample_games": 6,
+        "missing_game_ids": [
+          6898
+        ],
+        "reason": "play_coverage"
+      },
+      {
+        "team_id": 138,
+        "name": "Lafayette Leopards",
+        "stored_games": 7,
+        "sample_games": 7,
+        "missing_game_ids": [
+          6865
+        ],
+        "reason": "play_coverage"
+      },
+      {
+        "team_id": 163,
+        "name": "Memphis Tigers",
+        "stored_games": 5,
+        "sample_games": 5,
+        "missing_game_ids": [
+          6883
+        ],
+        "reason": "play_coverage"
+      },
+      {
+        "team_id": 216,
+        "name": "Ohio Bobcats",
+        "stored_games": 6,
+        "sample_games": 6,
+        "missing_game_ids": [
+          7605
+        ],
+        "reason": "play_coverage"
+      },
+      {
+        "team_id": 124,
+        "name": "Iowa Hawkeyes",
+        "stored_games": 6,
+        "sample_games": 6,
+        "missing_game_ids": [
+          6870
+        ],
+        "reason": "play_coverage"
+      },
+      {
+        "team_id": 193,
+        "name": "New Mexico State Aggies",
+        "stored_games": 7,
+        "sample_games": 7,
+        "missing_game_ids": [
+          7605
+        ],
+        "reason": "play_coverage"
+      },
+      {
+        "team_id": 341,
+        "name": "Virginia Tech Hokies",
+        "stored_games": 7,
+        "sample_games": 7,
+        "missing_game_ids": [
+          6870
+        ],
+        "reason": "play_coverage"
+      },
+      {
+        "team_id": 465,
+        "name": "Calumet St. Joseph Crimson Wave",
+        "stored_games": 3,
+        "sample_games": 3,
+        "missing_game_ids": [
+          6618
+        ],
+        "reason": "play_coverage"
+      },
+      {
+        "team_id": 199,
+        "name": "North Carolina A&T Aggies",
+        "stored_games": 6,
+        "sample_games": 6,
+        "missing_game_ids": [
+          6508
+        ],
+        "reason": "play_coverage"
+      },
+      {
+        "team_id": 788,
+        "name": "Penn State Lehigh Valley Nittany Lions",
+        "stored_games": 1,
+        "sample_games": 1,
+        "missing_game_ids": [
+          6865
+        ],
+        "reason": "play_coverage"
+      },
+      {
+        "team_id": 791,
+        "name": "Livingstone Blue Bears",
+        "stored_games": 1,
+        "sample_games": 1,
+        "missing_game_ids": [
+          6898
+        ],
+        "reason": "play_coverage"
+      },
+      {
+        "team_id": 425,
+        "name": "Warren Wilson Owls",
+        "stored_games": 1,
+        "sample_games": 1,
+        "missing_game_ids": [
+          6508
+        ],
+        "reason": "play_coverage"
+      }
+    ],
+    "source_gaps": [
+      {
+        "id": 6508,
+        "event_id": "401921153",
+        "home": "North Carolina A&T Aggies",
+        "away": "Warren Wilson Owls"
+      },
+      {
+        "id": 6618,
+        "event_id": "401911334",
+        "home": "Air Force Falcons",
+        "away": "Calumet St. Joseph Crimson Wave"
+      },
+      {
+        "id": 6865,
+        "event_id": "401924949",
+        "home": "Lafayette Leopards",
+        "away": "Penn State Lehigh Valley Nittany Lions"
+      },
+      {
+        "id": 6870,
+        "event_id": "401920378",
+        "home": "Iowa Hawkeyes",
+        "away": "Virginia Tech Hokies"
+      },
+      {
+        "id": 6883,
+        "event_id": "401918987",
+        "home": "Vanderbilt Commodores",
+        "away": "Memphis Tigers"
+      },
+      {
+        "id": 6898,
+        "event_id": "401917950",
+        "home": "Austin Peay Governors",
+        "away": "Livingstone Blue Bears"
+      },
+      {
+        "id": 7605,
+        "event_id": "401928791",
+        "home": "New Mexico State Aggies",
+        "away": "Ohio Bobcats"
+      }
+    ],
+    "sample_mismatches": [],
+    "unsafe_non_null_rows": [],
+    "arithmetic_mismatches": []
+  },
+  "initial_held_scope": {
+    "season": 2027,
+    "team_ids": [
+      21,
+      24,
+      47,
+      49,
+      76,
+      273,
+      337,
+      9,
+      27,
+      28,
+      31,
+      67,
+      74,
+      94,
+      107,
+      129,
+      139,
+      140,
+      141,
+      152,
+      165,
+      172,
+      182,
+      183,
+      189,
+      234,
+      244,
+      245,
+      258,
+      263,
+      269,
+      289,
+      318,
+      333,
+      335,
+      339,
+      361,
+      101,
+      124,
+      238,
+      199,
+      788,
+      791,
+      425,
+      368,
+      379,
+      393,
+      406,
+      407,
+      514,
+      530,
+      534,
+      550,
+      567,
+      572,
+      719,
+      726,
+      814,
+      815,
+      817,
+      818,
+      819,
+      820,
+      869
+    ],
+    "game_ids": [
+      6508,
+      6865,
+      6870,
+      6883,
+      6898,
+      7384,
+      7386,
+      7387,
+      7388,
+      7391,
+      7392,
+      7398,
+      7409,
+      7410,
+      7411,
+      7414,
+      7417,
+      7421,
+      7423,
+      7425,
+      7426,
+      7431,
+      7434,
+      7436,
+      7437,
+      7440,
+      7446,
+      7453,
+      7455,
+      7457,
+      7463,
+      7467,
+      7468,
+      7469,
+      7472,
+      7474,
+      7476,
+      7479,
+      7480,
+      7488,
+      7492,
+      7493,
+      7494,
+      7497,
+      7499,
+      7502,
+      7506,
+      7520,
+      7524,
+      7526,
+      7530,
+      7531,
+      7688,
+      7697
+    ],
+    "sample_mismatch_team_ids": [
+      361,
+      820
+    ]
+  },
+  "stored_feed_recovery": [
+    {
+      "id": 7355,
+      "state": "calculated",
+      "epa_plays": 202
+    },
+    {
+      "id": 7363,
+      "state": "calculated",
+      "epa_plays": 305
+    },
+    {
+      "id": 7375,
+      "state": "calculated",
+      "epa_plays": 221
+    },
+    {
+      "id": 7376,
+      "state": "calculated",
+      "epa_plays": 206
+    },
+    {
+      "id": 7383,
+      "state": "calculated",
+      "epa_plays": 212
+    },
+    {
+      "id": 7385,
+      "state": "calculated",
+      "epa_plays": 187
+    },
+    {
+      "id": 7389,
+      "state": "calculated",
+      "epa_plays": 241
+    },
+    {
+      "id": 7393,
+      "state": "calculated",
+      "epa_plays": 203
+    },
+    {
+      "id": 7394,
+      "state": "calculated",
+      "epa_plays": 219
+    },
+    {
+      "id": 7395,
+      "state": "calculated",
+      "epa_plays": 202
+    },
+    {
+      "id": 7396,
+      "state": "calculated",
+      "epa_plays": 202
+    },
+    {
+      "id": 7399,
+      "state": "calculated",
+      "epa_plays": 207
+    },
+    {
+      "id": 7401,
+      "state": "calculated",
+      "epa_plays": 213
+    },
+    {
+      "id": 7403,
+      "state": "calculated",
+      "epa_plays": 193
+    },
+    {
+      "id": 7404,
+      "state": "calculated",
+      "epa_plays": 226
+    },
+    {
+      "id": 7405,
+      "state": "calculated",
+      "epa_plays": 227
+    },
+    {
+      "id": 7407,
+      "state": "calculated",
+      "epa_plays": 221
+    },
+    {
+      "id": 7408,
+      "state": "calculated",
+      "epa_plays": 183
+    },
+    {
+      "id": 7412,
+      "state": "calculated",
+      "epa_plays": 181
+    },
+    {
+      "id": 7413,
+      "state": "calculated",
+      "epa_plays": 278
+    },
+    {
+      "id": 7415,
+      "state": "calculated",
+      "epa_plays": 220
+    },
+    {
+      "id": 7416,
+      "state": "calculated",
+      "epa_plays": 224
+    },
+    {
+      "id": 7418,
+      "state": "calculated",
+      "epa_plays": 185
+    },
+    {
+      "id": 7419,
+      "state": "calculated",
+      "epa_plays": 199
+    },
+    {
+      "id": 7420,
+      "state": "calculated",
+      "epa_plays": 192
+    },
+    {
+      "id": 7422,
+      "state": "calculated",
+      "epa_plays": 174
+    },
+    {
+      "id": 7424,
+      "state": "calculated",
+      "epa_plays": 230
+    },
+    {
+      "id": 7427,
+      "state": "calculated",
+      "epa_plays": 183
+    },
+    {
+      "id": 7428,
+      "state": "calculated",
+      "epa_plays": 222
+    },
+    {
+      "id": 7429,
+      "state": "calculated",
+      "epa_plays": 212
+    },
+    {
+      "id": 7430,
+      "state": "calculated",
+      "epa_plays": 213
+    },
+    {
+      "id": 7432,
+      "state": "calculated",
+      "epa_plays": 183
+    },
+    {
+      "id": 7433,
+      "state": "calculated",
+      "epa_plays": 195
+    },
+    {
+      "id": 7435,
+      "state": "calculated",
+      "epa_plays": 195
+    },
+    {
+      "id": 7438,
+      "state": "calculated",
+      "epa_plays": 194
+    },
+    {
+      "id": 7444,
+      "state": "calculated",
+      "epa_plays": 198
+    },
+    {
+      "id": 7445,
+      "state": "calculated",
+      "epa_plays": 228
+    },
+    {
+      "id": 7447,
+      "state": "calculated",
+      "epa_plays": 187
+    },
+    {
+      "id": 7448,
+      "state": "calculated",
+      "epa_plays": 241
+    },
+    {
+      "id": 7449,
+      "state": "calculated",
+      "epa_plays": 172
+    },
+    {
+      "id": 7450,
+      "state": "calculated",
+      "epa_plays": 205
+    },
+    {
+      "id": 7451,
+      "state": "calculated",
+      "epa_plays": 208
+    },
+    {
+      "id": 7452,
+      "state": "calculated",
+      "epa_plays": 204
+    },
+    {
+      "id": 7454,
+      "state": "calculated",
+      "epa_plays": 192
+    },
+    {
+      "id": 7456,
+      "state": "calculated",
+      "epa_plays": 169
+    },
+    {
+      "id": 7458,
+      "state": "calculated",
+      "epa_plays": 210
+    },
+    {
+      "id": 7460,
+      "state": "calculated",
+      "epa_plays": 211
+    },
+    {
+      "id": 7461,
+      "state": "calculated",
+      "epa_plays": 187
+    },
+    {
+      "id": 7462,
+      "state": "calculated",
+      "epa_plays": 214
+    },
+    {
+      "id": 7464,
+      "state": "calculated",
+      "epa_plays": 216
+    },
+    {
+      "id": 7470,
+      "state": "calculated",
+      "epa_plays": 195
+    },
+    {
+      "id": 7471,
+      "state": "calculated",
+      "epa_plays": 266
+    },
+    {
+      "id": 7473,
+      "state": "calculated",
+      "epa_plays": 219
+    },
+    {
+      "id": 7475,
+      "state": "calculated",
+      "epa_plays": 179
+    },
+    {
+      "id": 7477,
+      "state": "calculated",
+      "epa_plays": 175
+    },
+    {
+      "id": 7478,
+      "state": "calculated",
+      "epa_plays": 233
+    },
+    {
+      "id": 7481,
+      "state": "calculated",
+      "epa_plays": 205
+    },
+    {
+      "id": 7482,
+      "state": "calculated",
+      "epa_plays": 199
+    },
+    {
+      "id": 7483,
+      "state": "calculated",
+      "epa_plays": 214
+    },
+    {
+      "id": 7484,
+      "state": "calculated",
+      "epa_plays": 216
+    },
+    {
+      "id": 7485,
+      "state": "calculated",
+      "epa_plays": 206
+    },
+    {
+      "id": 7486,
+      "state": "calculated",
+      "epa_plays": 201
+    },
+    {
+      "id": 7495,
+      "state": "calculated",
+      "epa_plays": 194
+    },
+    {
+      "id": 7496,
+      "state": "calculated",
+      "epa_plays": 181
+    },
+    {
+      "id": 7498,
+      "state": "calculated",
+      "epa_plays": 213
+    },
+    {
+      "id": 7500,
+      "state": "calculated",
+      "epa_plays": 186
+    },
+    {
+      "id": 7501,
+      "state": "calculated",
+      "epa_plays": 202
+    },
+    {
+      "id": 7503,
+      "state": "calculated",
+      "epa_plays": 234
+    },
+    {
+      "id": 7505,
+      "state": "calculated",
+      "epa_plays": 192
+    },
+    {
+      "id": 7507,
+      "state": "calculated",
+      "epa_plays": 209
+    },
+    {
+      "id": 7508,
+      "state": "calculated",
+      "epa_plays": 213
+    },
+    {
+      "id": 7509,
+      "state": "calculated",
+      "epa_plays": 159
+    },
+    {
+      "id": 7510,
+      "state": "calculated",
+      "epa_plays": 180
+    },
+    {
+      "id": 7511,
+      "state": "calculated",
+      "epa_plays": 168
+    },
+    {
+      "id": 7512,
+      "state": "calculated",
+      "epa_plays": 199
+    },
+    {
+      "id": 7513,
+      "state": "calculated",
+      "epa_plays": 200
+    },
+    {
+      "id": 7515,
+      "state": "calculated",
+      "epa_plays": 188
+    },
+    {
+      "id": 7516,
+      "state": "calculated",
+      "epa_plays": 192
+    },
+    {
+      "id": 7517,
+      "state": "calculated",
+      "epa_plays": 188
+    },
+    {
+      "id": 7518,
+      "state": "calculated",
+      "epa_plays": 202
+    },
+    {
+      "id": 7519,
+      "state": "calculated",
+      "epa_plays": 207
+    },
+    {
+      "id": 7521,
+      "state": "calculated",
+      "epa_plays": 184
+    },
+    {
+      "id": 7523,
+      "state": "calculated",
+      "epa_plays": 236
+    },
+    {
+      "id": 7525,
+      "state": "calculated",
+      "epa_plays": 195
+    },
+    {
+      "id": 7527,
+      "state": "calculated",
+      "epa_plays": 196
+    },
+    {
+      "id": 7528,
+      "state": "calculated",
+      "epa_plays": 228
+    },
+    {
+      "id": 7529,
+      "state": "calculated",
+      "epa_plays": 201
+    },
+    {
+      "id": 7687,
+      "state": "calculated",
+      "epa_plays": 235
+    },
+    {
+      "id": 7690,
+      "state": "calculated",
+      "epa_plays": 227
+    },
+    {
+      "id": 7691,
+      "state": "calculated",
+      "epa_plays": 219
+    },
+    {
+      "id": 7692,
+      "state": "calculated",
+      "epa_plays": 169
+    },
+    {
+      "id": 7693,
+      "state": "calculated",
+      "epa_plays": 204
+    },
+    {
+      "id": 7694,
+      "state": "calculated",
+      "epa_plays": 225
+    },
+    {
+      "id": 7695,
+      "state": "calculated",
+      "epa_plays": 223
+    },
+    {
+      "id": 7696,
+      "state": "calculated",
+      "epa_plays": 220
+    },
+    {
+      "id": 7698,
+      "state": "calculated",
+      "epa_plays": 224
+    },
+    {
+      "id": 7699,
+      "state": "calculated",
+      "epa_plays": 177
+    },
+    {
+      "id": 7700,
+      "state": "calculated",
+      "epa_plays": 180
+    },
+    {
+      "id": 7701,
+      "state": "calculated",
+      "epa_plays": 174
+    },
+    {
+      "id": 7703,
+      "state": "calculated",
+      "epa_plays": 198
+    },
+    {
+      "id": 12430,
+      "state": "calculated",
+      "epa_plays": 190
+    }
+  ],
+  "initial_sample_rebuilds": {
+    "rebuilt": [
+      {
+        "team_id": 361,
+        "before_games": 8,
+        "after_games": 9,
+        "rebuilt": true
+      },
+      {
+        "team_id": 820,
+        "before_games": 1,
+        "after_games": 2,
+        "rebuilt": true
+      }
+    ],
+    "scoped_teams": 64,
+    "epa_rows_refreshed": 58,
+    "current_scope": {
+      "total": 64,
+      "with_epa": 58
+    }
+  },
+  "canonical_sample_rebuilds": {
+    "season": 2027,
+    "rebuilds": [
+      {
+        "id": 22,
+        "before": 7,
+        "after": 8,
+        "rebuilt": true
+      },
+      {
+        "id": 30,
+        "before": 7,
+        "after": 8,
+        "rebuilt": true
+      },
+      {
+        "id": 48,
+        "before": 6,
+        "after": 7,
+        "rebuilt": true
+      },
+      {
+        "id": 58,
+        "before": 6,
+        "after": 7,
+        "rebuilt": true
+      },
+      {
+        "id": 63,
+        "before": 6,
+        "after": 7,
+        "rebuilt": true
+      },
+      {
+        "id": 69,
+        "before": 6,
+        "after": 7,
+        "rebuilt": true
+      },
+      {
+        "id": 78,
+        "before": 7,
+        "after": 8,
+        "rebuilt": true
+      },
+      {
+        "id": 84,
+        "before": 7,
+        "after": 8,
+        "rebuilt": true
+      },
+      {
+        "id": 91,
+        "before": 7,
+        "after": 8,
+        "rebuilt": true
+      },
+      {
+        "id": 145,
+        "before": 6,
+        "after": 7,
+        "rebuilt": true
+      },
+      {
+        "id": 157,
+        "before": 6,
+        "after": 7,
+        "rebuilt": true
+      },
+      {
+        "id": 167,
+        "before": 5,
+        "after": 6,
+        "rebuilt": true
+      },
+      {
+        "id": 204,
+        "before": 7,
+        "after": 8,
+        "rebuilt": true
+      },
+      {
+        "id": 208,
+        "before": 7,
+        "after": 8,
+        "rebuilt": true
+      },
+      {
+        "id": 210,
+        "before": 7,
+        "after": 8,
+        "rebuilt": true
+      },
+      {
+        "id": 216,
+        "before": 5,
+        "after": 6,
+        "rebuilt": true
+      },
+      {
+        "id": 241,
+        "before": 7,
+        "after": 8,
+        "rebuilt": true
+      },
+      {
+        "id": 242,
+        "before": 7,
+        "after": 8,
+        "rebuilt": true
+      },
+      {
+        "id": 253,
+        "before": 6,
+        "after": 7,
+        "rebuilt": true
+      },
+      {
+        "id": 256,
+        "before": 6,
+        "after": 7,
+        "rebuilt": true
+      },
+      {
+        "id": 278,
+        "before": 8,
+        "after": 9,
+        "rebuilt": true
+      },
+      {
+        "id": 279,
+        "before": 7,
+        "after": 8,
+        "rebuilt": true
+      },
+      {
+        "id": 286,
+        "before": 5,
+        "after": 6,
+        "rebuilt": true
+      },
+      {
+        "id": 304,
+        "before": 5,
+        "after": 6,
+        "rebuilt": true
+      },
+      {
+        "id": 340,
+        "before": 7,
+        "after": 8,
+        "rebuilt": true
+      },
+      {
+        "id": 352,
+        "before": 6,
+        "after": 7,
+        "rebuilt": true
+      },
+      {
+        "id": 358,
+        "before": 7,
+        "after": 8,
+        "rebuilt": true
+      },
+      {
+        "id": 373,
+        "before": 7,
+        "after": 8,
+        "rebuilt": true
+      },
+      {
+        "id": 404,
+        "before": 1,
+        "after": 2,
+        "rebuilt": true
+      }
+    ],
+    "refreshed_epa_rows": 585,
+    "scoped_teams": 607
+  },
+  "final_sample_rebuilds": {
+    "season": 2027,
+    "rebuilds": [
+      {
+        "id": 1,
+        "before": 6,
+        "after": 7,
+        "rebuilt": true
+      },
+      {
+        "id": 14,
+        "before": 6,
+        "after": 7,
+        "rebuilt": true
+      },
+      {
+        "id": 155,
+        "before": 6,
+        "after": 7,
+        "rebuilt": true
+      },
+      {
+        "id": 186,
+        "before": 8,
+        "after": 9,
+        "rebuilt": true
+      },
+      {
+        "id": 271,
+        "before": 8,
+        "after": 9,
+        "rebuilt": true
+      },
+      {
+        "id": 272,
+        "before": 6,
+        "after": 7,
+        "rebuilt": true
+      },
+      {
+        "id": 349,
+        "before": 5,
+        "after": 6,
+        "rebuilt": true
+      },
+      {
+        "id": 826,
+        "before": 1,
+        "after": 2,
+        "rebuilt": true
+      }
+    ],
+    "refreshed_epa_rows": 593,
+    "scoped_teams": 607
+  },
+  "source_score_reconciliation_evidence": [
+    {
+      "id": 6339,
+      "event_id": "401919014",
+      "expected": {
+        "2377": 99,
+        "5": 78
+      },
+      "explicit_scoring_totals": {
+        "5": 78,
+        "2377": 99
+      },
+      "unknown_scorers": 0,
+      "last_scores": [
+        78,
+        99
+      ],
+      "count": 495
+    },
+    {
+      "id": 6462,
+      "event_id": "401909694",
+      "expected": {
+        "50": 69,
+        "52": 112
+      },
+      "explicit_scoring_totals": {
+        "52": 112,
+        "50": 69
+      },
+      "unknown_scorers": 0,
+      "last_scores": [
+        69,
+        113
+      ],
+      "count": 515
+    },
+    {
+      "id": 6618,
+      "event_id": "401911334",
+      "expected": {
+        "2005": 107,
+        "502": 58
+      },
+      "explicit_scoring_totals": {
+        "502": 55,
+        "2005": 107
+      },
+      "unknown_scorers": 0,
+      "last_scores": [
+        107,
+        55
+      ],
+      "count": 576
+    },
+    {
+      "id": 7106,
+      "event_id": "401925889",
+      "expected": {
+        "2458": 46,
+        "2571": 71
+      },
+      "explicit_scoring_totals": {
+        "2458": 46,
+        "2571": 71
+      },
+      "unknown_scorers": 0,
+      "last_scores": [
+        71,
+        46
+      ],
+      "count": 487
+    }
+  ],
+  "unusable_core_feeds": [
+    {
+      "id": 6508,
+      "error": "Invalid CBB play pagination; preserving stored plays."
+    },
+    {
+      "id": 6870,
+      "error": "Invalid CBB play pagination; preserving stored plays."
+    },
+    {
+      "id": 6883,
+      "error": "Invalid CBB play pagination; preserving stored plays."
+    },
+    {
+      "id": 6898,
+      "error": "Invalid CBB play pagination; preserving stored plays."
+    }
+  ],
+  "remaining_source_classification": {
+    "unusable_play_feed": [
+      6508,
+      6870,
+      6883,
+      6898,
+      7605
+    ],
+    "incomplete_scoring_events": [
+      6618
+    ],
+    "inconsistent_opponent_identity": [
+      6865
+    ]
+  },
+  "deployed_commit": "f38a4c6124af315bb937ea38854f01b506b5597d",
+  "deployment_id": "depl-a3501407-d141-4fca-9458-dc71f73cbc56",
+  "focused_tests": {
+    "passed": 140,
+    "assertions": 581
+  },
+  "changes": [
+    "shared reconciled team-metric sample",
+    "same full-coverage requirement in both writers",
+    "hold while attributed plays await calculation",
+    "automatic EPA scoring after final-game play ingestion",
+    "score reconstruction only from known scorers and exact final totals"
+  ]
+}

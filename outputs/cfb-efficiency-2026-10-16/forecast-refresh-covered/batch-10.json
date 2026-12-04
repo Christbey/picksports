@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "game_id": 485,
+      "exit_code": 0,
+      "output": "Canonical CFB generation complete: 1 succeeded, 0 failed.",
+      "error": "",
+      "prediction_id": "01m5539ksp41kzxeht1gbxb3p9",
+      "published_at": "2026-10-17T09:12:17-05:00",
+      "release": "1.10.1",
+      "shadow_state": "ready",
+      "shadow_reason": null,
+      "promoted": false,
+      "fpi_weight": 1
+    },
+    {
+      "game_id": 488,
+      "exit_code": 0,
+      "output": "Canonical CFB generation complete: 1 succeeded, 0 failed.",
+      "error": "",
+      "prediction_id": "01m5539q1qm77khkw0szm1165f",
+      "published_at": "2026-10-17T09:12:20-05:00",
+      "release": "1.10.1",
+      "shadow_state": "ready",
+      "shadow_reason": null,
+      "promoted": false,
+      "fpi_weight": 1
+    },
+    {
+      "game_id": 491,
+      "exit_code": 0,
+      "output": "Canonical CFB generation complete: 1 succeeded, 0 failed.",
+      "error": "",
+      "prediction_id": "01m5539rmq7hywa62rs8q279aj",
+      "published_at": "2026-10-17T09:12:22-05:00",
+      "release": "1.10.1",
+      "shadow_state": "unavailable",
+      "shadow_reason": "incomplete_historical_play_evidence",
+      "promoted": false,
+      "fpi_weight": null
+    },
+    {
+      "game_id": 496,
+      "exit_code": 0,
+      "output": "Canonical CFB generation complete: 1 succeeded, 0 failed.",
+      "error": "",
+      "prediction_id": "01m5539vv10pgksrdx5nr22wak",
+      "published_at": "2026-10-17T09:12:25-05:00",
+      "release": "1.10.1",
+      "shadow_state": "ready",
+      "shadow_reason": null,
+      "promoted": false,
+      "fpi_weight": 1
+    },
+    {
+      "game_id": 501,
+      "exit_code": 0,
+      "output": "Canonical CFB generation complete: 1 succeeded, 0 failed.",
+      "error": "",
+      "prediction_id": "01m5539yqz8y3mzgt4nma1vfhv",
+      "published_at": "2026-10-17T09:12:28-05:00",
+      "release": "1.10.1",
+      "shadow_state": "ready",
+      "shadow_reason": null,
+      "promoted": false,
+      "fpi_weight": 1
+    }
+  ]
+}

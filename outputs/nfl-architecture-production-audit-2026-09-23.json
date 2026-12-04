@@ -1,0 +1,4143 @@
+{
+  "scope": "Read-only production architecture audit. Source-file hashes do not prove built frontend asset parity. Heartbeat exit success is not data-completeness or predictive-accuracy validation.",
+  "prediction_capture_at": "2026-09-23T17:49:32-05:00",
+  "operations_capture_at": "2026-09-23T17:53:36-05:00",
+  "config": {
+    "app.timezone": "America/Chicago",
+    "prediction_lifecycle.canonical_pipeline.nfl": true,
+    "prediction_lifecycle.canonical_reads.nfl": false,
+    "nfl_ml.shadow.enabled": false,
+    "nfl_ml.shadow.auto_select": true,
+    "nfl_ml.weekly_training.enabled": false,
+    "nfl_ml.weekly_training.auto_promote": false,
+    "nfl.predictions.model_version": "nfl-historical-elo-v2",
+    "nfl.predictions.points_per_elo": 0.09,
+    "nfl.predictions.true_epa.enabled": true,
+    "nfl.predictions.true_epa.custom_epa_quarantined": null,
+    "nfl.predictions.rolling_efficiency": {
+      "enabled": false,
+      "min_games": 2,
+      "blend_weight": 0.35,
+      "margin_weight": 0.55,
+      "recent_margin_weight": 0.25,
+      "yard_diff_weight": 0.12,
+      "turnover_weight": 0.75,
+      "max_signal_spread": 14,
+      "recent_games": 5
+    },
+    "nfl.predictions.opponent_adjusted_efficiency": {
+      "enabled": false,
+      "min_games": 3,
+      "blend_weight": 0.18,
+      "margin_weight": 0.45,
+      "yard_weight": 0.08,
+      "red_zone_weight": 2,
+      "third_down_weight": 2,
+      "opponent_elo_weight": 0.015,
+      "max_signal_spread": 5
+    },
+    "nfl.predictions.qb_form": {
+      "enabled": true,
+      "min_prior_attempts": 30,
+      "blend_weight": 0.22,
+      "max_signal_spread": 6,
+      "max_qb_score": 4,
+      "full_weight_attempts": 30,
+      "full_weight_games": 1,
+      "early_season_week": 4,
+      "early_season_weight": 1,
+      "baseline_yards_per_attempt": 6.9,
+      "baseline_td_rate": 0.045,
+      "baseline_int_rate": 0.025,
+      "baseline_sack_rate": 0.065,
+      "ypa_weight": 1.2,
+      "td_rate_weight": 28,
+      "int_rate_weight": 35,
+      "sack_rate_weight": 18,
+      "rush_yards_weight": 0.03,
+      "experience_weight": 0.35
+    },
+    "nfl.predictions.line_matchup": {
+      "enabled": true,
+      "min_games": 2,
+      "blend_weight": 0.18,
+      "run_edge_weight": 1.35,
+      "pressure_edge_weight": 34,
+      "max_signal_spread": 4,
+      "total_run_edge_weight": 0.8,
+      "total_pressure_edge_weight": 14,
+      "max_total_adjustment": 3
+    },
+    "nfl.predictions.market_blend": {
+      "enabled": true,
+      "spread_model_weight": 0.5,
+      "total_model_weight": 0.6
+    },
+    "nfl.predictions.adaptive_calibration": null,
+    "nfl.predictions.full_historical_shadow": {
+      "enabled": true,
+      "profile": "full-historical",
+      "artifact_path": "storage/app/ml/models/nfl_full_historical_profile.json"
+    },
+    "nfl_research.enabled": true
+  },
+  "source_sha256": {
+    "app/Actions/NFL/GeneratePredictionFromHistoricalElo.php": "eb05dc61fab88dfe312c71b9436e8e4c30228434ac3373ed04caa631eb48ed82",
+    "app/Services/Predictions/Football/CanonicalFootballCalculator.php": "bc6190c58d9bf5e9891344dd11cb67d80c66802ff3fe95bb673dd49443b4506b",
+    "app/Services/NFL/Predictions/NflInputSnapshotBuilder.php": "af657cee3d18bbe4e21dd6b7047032018f7e5842f32439f9688e533575f185a2",
+    "app/Services/NFL/NflFullHistoricalShadowInferenceService.php": "bcb28c37f8d1a1dac60778cfcd7c197cd5f92812637c0c72d9207fd4882cc097",
+    "app/Services/NFL/QuarterbackAvailability.php": "272bc33066b519d90cedd10c00cc9e2fc7cf67423f4ec5f2912885fad9a74a58",
+    "app/Services/NFL/NflTeamHistory.php": null,
+    "app/Services/NFL/Matchups/NflMatchupSignalService.php": null,
+    "app/Services/NFL/NflHistoricalMarketEvidence.php": null,
+    "app/Services/Api/V2/CanonicalPredictionPresentationService.php": null,
+    "app/Http/Controllers/Api/V2/SportPredictionController.php": "07d0a9b59a7bc9f1fa797f20196a4748a684c634fbca9449c99f80f29f56d73f",
+    "routes/console.php": "3287391179f7603ca3d3fd8336dc7afdaa51e189ed580dcabcc5af8d6351e540",
+    "app/Services/NFL/Research/ResearchPipeline.php": "a39a19589218365863e12abc2785a8fa6a14a06934412e379f32270c5b7b4850",
+    "app/Services/NFL/NflPredictionBoardContext.php": "cf14084d7b8f89f9b001c804e57aaf8b398cb8dba3c624fc2c55306b7f371fb1",
+    "resources/js/lib/nflBoardPresentation.ts": "f9095672981a7aa6fafb98fca01fa7084d8c8a3f8cd1ccc170b8406cd571b49d",
+    "app/Services/Predictions/CanonicalTeamInputSnapshotBuilder.php": "db8612f3bba0b328b516ac84c6bd40bfa69d8eeabce45c08fffbade4de076d5b",
+    "app/Services/Api/V2/CanonicalSportPredictionQuery.php": "f75803abf138819a89089b6797ce87b93f05ecb69c592108a90aad372232fd3d",
+    "app/Services/NFL/NflReleasedBetDecisionRecorder.php": "63a8d3d3c7d0eaf476c65e5c5b6712136f759fdfcb4054608d0c79944cbeb7b6"
+  },
+  "artifact_counts": [
+    {
+      "status": "challenger",
+      "total": 4
+    },
+    {
+      "status": "promotion_eligible",
+      "total": 1
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "c12502b8-c9da-48b5-9fb8-e1099a250c46",
+      "model_type": "nfl_tabular_bundle",
+      "model_version": "nfl-tabular-v3",
+      "status": "challenger",
+      "created_at": "2026-07-30T04:14:37.000000Z",
+      "promoted_at": null,
+      "promotion_decision": {
+        "checks": {
+          "total.minimum_windows": false,
+          "spread.minimum_windows": false,
+          "total.metrics_available": true,
+          "spread.metrics_available": true,
+          "total.better_window_rate": false,
+          "spread.better_window_rate": true,
+          "total.live_shadow_evidence": false,
+          "spread.live_shadow_evidence": false,
+          "win_probability.minimum_windows": false,
+          "win_probability.metrics_available": true,
+          "win_probability.better_window_rate": true,
+          "win_probability.live_shadow_evidence": false,
+          "total.positive_average_primary_metric": false,
+          "total.worst_primary_window_regression": true,
+          "spread.positive_average_primary_metric": true,
+          "spread.worst_primary_window_regression": true,
+          "total.positive_average_secondary_metric": true,
+          "total.worst_secondary_window_regression": true,
+          "spread.positive_average_secondary_metric": true,
+          "spread.worst_secondary_window_regression": true,
+          "win_probability.positive_average_primary_metric": true,
+          "win_probability.worst_primary_window_regression": true,
+          "win_probability.positive_average_secondary_metric": true,
+          "win_probability.worst_secondary_window_regression": true
+        },
+        "markets": {
+          "total": {
+            "checks": {
+              "minimum_windows": false,
+              "metrics_available": true,
+              "better_window_rate": false,
+              "live_shadow_evidence": false,
+              "positive_average_primary_metric": false,
+              "worst_primary_window_regression": true,
+              "positive_average_secondary_metric": true,
+              "worst_secondary_window_regression": true
+            },
+            "eligible": false,
+            "promoted": false,
+            "available": true,
+            "window_count": 2,
+            "promotion_ready": false,
+            "average_primary_improvement": 0,
+            "average_secondary_improvement": null,
+            "challenger_better_window_rate": 0,
+            "challenger_better_window_count": 0,
+            "worst_primary_window_regression": 0,
+            "maximum_primary_window_regression": 1,
+            "worst_secondary_window_regression": null,
+            "maximum_secondary_window_regression": null
+          },
+          "spread": {
+            "checks": {
+              "minimum_windows": false,
+              "metrics_available": true,
+              "better_window_rate": true,
+              "live_shadow_evidence": false,
+              "positive_average_primary_metric": true,
+              "worst_primary_window_regression": true,
+              "positive_average_secondary_metric": true,
+              "worst_secondary_window_regression": true
+            },
+            "eligible": false,
+            "promoted": false,
+            "available": true,
+            "window_count": 2,
+            "promotion_ready": false,
+            "average_primary_improvement": 0.03145900695543702,
+            "average_secondary_improvement": null,
+            "challenger_better_window_rate": 1,
+            "challenger_better_window_count": 2,
+            "worst_primary_window_regression": 0,
+            "maximum_primary_window_regression": 1,
+            "worst_secondary_window_regression": null,
+            "maximum_secondary_window_regression": null
+          },
+          "win_probability": {
+            "checks": {
+              "minimum_windows": false,
+              "metrics_available": true,
+              "better_window_rate": true,
+              "live_shadow_evidence": false,
+              "positive_average_primary_metric": true,
+              "worst_primary_window_regression": true,
+              "positive_average_secondary_metric": true,
+              "worst_secondary_window_regression": true
+            },
+            "eligible": false,
+            "promoted": false,
+            "available": true,
+            "window_count": 2,
+            "promotion_ready": false,
+            "average_primary_improvement": 0.005038949137368243,
+            "average_secondary_improvement": 0.013116900608164894,
+            "challenger_better_window_rate": 1,
+            "challenger_better_window_count": 2,
+            "worst_primary_window_regression": 0,
+            "maximum_primary_window_regression": 0.02,
+            "worst_secondary_window_regression": 0,
+            "maximum_secondary_window_regression": 0.1
+          }
+        },
+        "criteria": {
+          "live_shadow": {
+            "availability_status": "observed_pregame",
+            "requires_pregame_safe_features": true,
+            "minimum_live_shadow_observations": 25,
+            "minimum_settled_shadow_decisions": 10
+          },
+          "minimum_windows": 3,
+          "positive_delta_means": "challenger_better",
+          "minimum_better_window_rate": 0.6,
+          "normalized_delta_convention": "baseline_minus_challenger",
+          "maximum_worst_window_regression": {
+            "mae": 1,
+            "brier": 0.02,
+            "log_loss": 0.1
+          }
+        },
+        "eligible": false,
+        "window_count": 2,
+        "delta_convention": {
+          "source": "walk_forward_layout",
+          "reported": "baseline_minus_challenger",
+          "normalized": "baseline_minus_challenger",
+          "positive_means": "challenger_better"
+        },
+        "eligible_markets": [],
+        "promoted_markets": [],
+        "available_markets": [
+          "win_probability",
+          "spread",
+          "total"
+        ],
+        "promotion_summary": {
+          "policy": {
+            "required_baseline_win_rate": 0.6,
+            "requires_latest_window_win": true,
+            "minimum_chronological_windows": 3,
+            "requires_live_shadow_evidence": true,
+            "requires_positive_average_brier_delta": true,
+            "requires_positive_average_log_loss_delta": true
+          },
+          "recommendation": "retain_current_pipeline_and_continue_challenger_testing",
+          "baseline_comparisons": {
+            "elo_only": {
+              "wins": 2,
+              "windows": 2,
+              "win_rate": 1,
+              "available": true,
+              "avg_brier_delta": 0.006646624886025715,
+              "latest_window_win": true,
+              "avg_log_loss_delta": 0.01444747796606788
+            },
+            "market_favorite": {
+              "wins": 0,
+              "windows": 0,
+              "win_rate": null,
+              "available": false,
+              "latest_window_win": null
+            },
+            "current_picksports": {
+              "wins": 2,
+              "windows": 2,
+              "win_rate": 1,
+              "available": true,
+              "avg_brier_delta": 0.005038949137368243,
+              "latest_window_win": true,
+              "avg_log_loss_delta": 0.013116900608164894
+            }
+          },
+          "public_promotion_reason": "Live shadow evidence is evaluated outside this package.",
+          "public_promotion_allowed": false,
+          "offline_challenger_gate_passed": false
+        },
+        "requested_markets": [],
+        "live_shadow_evidence": {
+          "passed": true,
+          "markets": [],
+          "criteria": {
+            "availability_status": "observed_pregame",
+            "requires_pregame_safe_features": true,
+            "minimum_live_shadow_observations": 25,
+            "minimum_settled_shadow_decisions": 10
+          }
+        }
+      },
+      "walk_forward": {
+        "test_seasons": [
+          2023,
+          2024
+        ],
+        "window_count": 2,
+        "avg_brier_delta": 0.005038949137368243,
+        "champion_counts": {
+          "blend": 2,
+          "xgboost": 0,
+          "logistic_regression": 0
+        },
+        "avg_log_loss_delta": 0.013116900608164894,
+        "avg_total_mae_delta": 0,
+        "average_champion_brier": 0.22327236336263176,
+        "total_residual_weights": [
+          0,
+          0
+        ],
+        "average_home_margin_mae": 10.415783640103388,
+        "average_total_points_mae": 10.336397058823527,
+        "challenger_better_window_count": 2,
+        "average_picksports_total_points_mae": 10.336397058823527
+      },
+      "holdout_baselines": {
+        "regressors": {
+          "current_picksports_home_margin": {
+            "mae": 9.96875,
+            "rmse": 12.954528790213503,
+            "count": 272,
+            "residual_std": 12.976774843656507
+          },
+          "current_picksports_total_points": {
+            "mae": 9.952941176470588,
+            "rmse": 12.99926185687208,
+            "count": 272,
+            "residual_std": 12.938017885894084
+          }
+        },
+        "classifiers": {
+          "elo_only": {
+            "brier": 0.2154340787905097,
+            "count": 272,
+            "roc_auc": 0.7244094488188977,
+            "accuracy": 0.6617647058823529,
+            "log_loss": 0.621962185022586,
+            "available": true
+          },
+          "home_rate": {
+            "brier": 0.2489912631719354,
+            "count": 272,
+            "roc_auc": 0.5,
+            "accuracy": 0.5330882352941176,
+            "log_loss": 0.6911286091719249,
+            "available": true
+          },
+          "market_favorite": {
+            "count": 0,
+            "reason": "No point-in-time spread is available in this window.",
+            "available": false
+          },
+          "current_picksports": {
+            "brier": 0.20764241911764705,
+            "count": 272,
+            "roc_auc": 0.7415150692370351,
+            "accuracy": 0.6654411764705882,
+            "log_loss": 0.6022782177941199,
+            "available": true
+          }
+        },
+        "closing_market": {
+          "reason": "No point-in-time moneyline probability is declared in schema.",
+          "available": false
+        }
+      },
+      "holdout_blend": {
+        "brier": 0.20591303644671569,
+        "count": 272,
+        "roc_auc": 0.7491718707575347,
+        "accuracy": 0.6727941176470589,
+        "log_loss": 0.60005082362709
+      }
+    },
+    {
+      "id": "3e9d83a7-5fcc-45a4-abd5-1ec098723716",
+      "model_type": "nfl_tabular_bundle",
+      "model_version": "nfl-tabular-v3",
+      "status": "challenger",
+      "created_at": "2026-07-30T04:11:32.000000Z",
+      "promoted_at": null,
+      "promotion_decision": {
+        "checks": {
+          "total.minimum_windows": false,
+          "spread.minimum_windows": false,
+          "total.metrics_available": true,
+          "spread.metrics_available": true,
+          "total.better_window_rate": false,
+          "spread.better_window_rate": true,
+          "total.live_shadow_evidence": false,
+          "spread.live_shadow_evidence": false,
+          "win_probability.minimum_windows": false,
+          "win_probability.metrics_available": true,
+          "win_probability.better_window_rate": true,
+          "win_probability.live_shadow_evidence": false,
+          "total.positive_average_primary_metric": false,
+          "total.worst_primary_window_regression": true,
+          "spread.positive_average_primary_metric": true,
+          "spread.worst_primary_window_regression": true,
+          "total.positive_average_secondary_metric": true,
+          "total.worst_secondary_window_regression": true,
+          "spread.positive_average_secondary_metric": true,
+          "spread.worst_secondary_window_regression": true,
+          "win_probability.positive_average_primary_metric": true,
+          "win_probability.worst_primary_window_regression": true,
+          "win_probability.positive_average_secondary_metric": true,
+          "win_probability.worst_secondary_window_regression": true
+        },
+        "markets": {
+          "total": {
+            "checks": {
+              "minimum_windows": false,
+              "metrics_available": true,
+              "better_window_rate": false,
+              "live_shadow_evidence": false,
+              "positive_average_primary_metric": false,
+              "worst_primary_window_regression": true,
+              "positive_average_secondary_metric": true,
+              "worst_secondary_window_regression": true
+            },
+            "eligible": false,
+            "promoted": false,
+            "available": true,
+            "window_count": 2,
+            "promotion_ready": false,
+            "average_primary_improvement": 0,
+            "average_secondary_improvement": null,
+            "challenger_better_window_rate": 0,
+            "challenger_better_window_count": 0,
+            "worst_primary_window_regression": 0,
+            "maximum_primary_window_regression": 1,
+            "worst_secondary_window_regression": null,
+            "maximum_secondary_window_regression": null
+          },
+          "spread": {
+            "checks": {
+              "minimum_windows": false,
+              "metrics_available": true,
+              "better_window_rate": true,
+              "live_shadow_evidence": false,
+              "positive_average_primary_metric": true,
+              "worst_primary_window_regression": true,
+              "positive_average_secondary_metric": true,
+              "worst_secondary_window_regression": true
+            },
+            "eligible": false,
+            "promoted": false,
+            "available": true,
+            "window_count": 2,
+            "promotion_ready": false,
+            "average_primary_improvement": 0.03145900695543702,
+            "average_secondary_improvement": null,
+            "challenger_better_window_rate": 1,
+            "challenger_better_window_count": 2,
+            "worst_primary_window_regression": 0,
+            "maximum_primary_window_regression": 1,
+            "worst_secondary_window_regression": null,
+            "maximum_secondary_window_regression": null
+          },
+          "win_probability": {
+            "checks": {
+              "minimum_windows": false,
+              "metrics_available": true,
+              "better_window_rate": true,
+              "live_shadow_evidence": false,
+              "positive_average_primary_metric": true,
+              "worst_primary_window_regression": true,
+              "positive_average_secondary_metric": true,
+              "worst_secondary_window_regression": true
+            },
+            "eligible": false,
+            "promoted": false,
+            "available": true,
+            "window_count": 2,
+            "promotion_ready": false,
+            "average_primary_improvement": 0.005038949137368243,
+            "average_secondary_improvement": 0.013116900608164894,
+            "challenger_better_window_rate": 1,
+            "challenger_better_window_count": 2,
+            "worst_primary_window_regression": 0,
+            "maximum_primary_window_regression": 0.02,
+            "worst_secondary_window_regression": 0,
+            "maximum_secondary_window_regression": 0.1
+          }
+        },
+        "criteria": {
+          "live_shadow": {
+            "availability_status": "observed_pregame",
+            "requires_pregame_safe_features": true,
+            "minimum_live_shadow_observations": 25,
+            "minimum_settled_shadow_decisions": 10
+          },
+          "minimum_windows": 3,
+          "positive_delta_means": "challenger_better",
+          "minimum_better_window_rate": 0.6,
+          "normalized_delta_convention": "baseline_minus_challenger",
+          "maximum_worst_window_regression": {
+            "mae": 1,
+            "brier": 0.02,
+            "log_loss": 0.1
+          }
+        },
+        "eligible": false,
+        "window_count": 2,
+        "delta_convention": {
+          "source": "walk_forward_layout",
+          "reported": "baseline_minus_challenger",
+          "normalized": "baseline_minus_challenger",
+          "positive_means": "challenger_better"
+        },
+        "eligible_markets": [],
+        "promoted_markets": [],
+        "available_markets": [
+          "win_probability",
+          "spread",
+          "total"
+        ],
+        "promotion_summary": {
+          "policy": {
+            "required_baseline_win_rate": 0.6,
+            "requires_latest_window_win": true,
+            "minimum_chronological_windows": 3,
+            "requires_live_shadow_evidence": true,
+            "requires_positive_average_brier_delta": true,
+            "requires_positive_average_log_loss_delta": true
+          },
+          "recommendation": "retain_current_pipeline_and_continue_challenger_testing",
+          "baseline_comparisons": {
+            "elo_only": {
+              "wins": 2,
+              "windows": 2,
+              "win_rate": 1,
+              "available": true,
+              "avg_brier_delta": 0.006646624886025715,
+              "latest_window_win": true,
+              "avg_log_loss_delta": 0.01444747796606788
+            },
+            "market_favorite": {
+              "wins": 0,
+              "windows": 0,
+              "win_rate": null,
+              "available": false,
+              "latest_window_win": null
+            },
+            "current_picksports": {
+              "wins": 2,
+              "windows": 2,
+              "win_rate": 1,
+              "available": true,
+              "avg_brier_delta": 0.005038949137368243,
+              "latest_window_win": true,
+              "avg_log_loss_delta": 0.013116900608164894
+            }
+          },
+          "public_promotion_reason": "Live shadow evidence is evaluated outside this package.",
+          "public_promotion_allowed": false,
+          "offline_challenger_gate_passed": false
+        },
+        "requested_markets": [],
+        "live_shadow_evidence": {
+          "passed": true,
+          "markets": [],
+          "criteria": {
+            "availability_status": "observed_pregame",
+            "requires_pregame_safe_features": true,
+            "minimum_live_shadow_observations": 25,
+            "minimum_settled_shadow_decisions": 10
+          }
+        }
+      },
+      "walk_forward": {
+        "test_seasons": [
+          2023,
+          2024
+        ],
+        "window_count": 2,
+        "avg_brier_delta": 0.005038949137368243,
+        "champion_counts": {
+          "blend": 2,
+          "xgboost": 0,
+          "logistic_regression": 0
+        },
+        "avg_log_loss_delta": 0.013116900608164894,
+        "avg_total_mae_delta": 0,
+        "average_champion_brier": 0.22327236336263176,
+        "total_residual_weights": [
+          0,
+          0
+        ],
+        "average_home_margin_mae": 10.415783640103388,
+        "average_total_points_mae": 10.336397058823527,
+        "challenger_better_window_count": 2,
+        "average_picksports_total_points_mae": 10.336397058823527
+      },
+      "holdout_baselines": {
+        "regressors": {
+          "current_picksports_home_margin": {
+            "mae": 9.96875,
+            "rmse": 12.954528790213503,
+            "count": 272,
+            "residual_std": 12.976774843656507
+          },
+          "current_picksports_total_points": {
+            "mae": 9.952941176470588,
+            "rmse": 12.99926185687208,
+            "count": 272,
+            "residual_std": 12.938017885894084
+          }
+        },
+        "classifiers": {
+          "elo_only": {
+            "brier": 0.2154340787905097,
+            "count": 272,
+            "roc_auc": 0.7244094488188977,
+            "accuracy": 0.6617647058823529,
+            "log_loss": 0.621962185022586,
+            "available": true
+          },
+          "home_rate": {
+            "brier": 0.2489912631719354,
+            "count": 272,
+            "roc_auc": 0.5,
+            "accuracy": 0.5330882352941176,
+            "log_loss": 0.6911286091719249,
+            "available": true
+          },
+          "market_favorite": {
+            "count": 0,
+            "reason": "No point-in-time spread is available in this window.",
+            "available": false
+          },
+          "current_picksports": {
+            "brier": 0.20764241911764705,
+            "count": 272,
+            "roc_auc": 0.7415150692370351,
+            "accuracy": 0.6654411764705882,
+            "log_loss": 0.6022782177941199,
+            "available": true
+          }
+        },
+        "closing_market": {
+          "reason": "No point-in-time moneyline probability is declared in schema.",
+          "available": false
+        }
+      },
+      "holdout_blend": {
+        "brier": 0.20591303644671569,
+        "count": 272,
+        "roc_auc": 0.7491718707575347,
+        "accuracy": 0.6727941176470589,
+        "log_loss": 0.60005082362709
+      }
+    },
+    {
+      "id": "281b6d60-8eac-45a5-b561-6bad43380deb",
+      "model_type": "nfl_tabular_bundle",
+      "model_version": "nfl-tabular-v2",
+      "status": "challenger",
+      "created_at": "2026-07-30T03:38:10.000000Z",
+      "promoted_at": null,
+      "promotion_decision": {
+        "checks": {
+          "total.minimum_windows": false,
+          "spread.minimum_windows": false,
+          "total.metrics_available": true,
+          "spread.metrics_available": true,
+          "total.better_window_rate": false,
+          "spread.better_window_rate": true,
+          "total.live_shadow_evidence": false,
+          "spread.live_shadow_evidence": false,
+          "win_probability.minimum_windows": false,
+          "win_probability.metrics_available": true,
+          "win_probability.better_window_rate": true,
+          "win_probability.live_shadow_evidence": false,
+          "total.positive_average_primary_metric": false,
+          "total.worst_primary_window_regression": false,
+          "spread.positive_average_primary_metric": true,
+          "spread.worst_primary_window_regression": true,
+          "total.positive_average_secondary_metric": true,
+          "total.worst_secondary_window_regression": true,
+          "spread.positive_average_secondary_metric": true,
+          "spread.worst_secondary_window_regression": true,
+          "win_probability.positive_average_primary_metric": true,
+          "win_probability.worst_primary_window_regression": true,
+          "win_probability.positive_average_secondary_metric": true,
+          "win_probability.worst_secondary_window_regression": true
+        },
+        "markets": {
+          "total": {
+            "checks": {
+              "minimum_windows": false,
+              "metrics_available": true,
+              "better_window_rate": false,
+              "live_shadow_evidence": false,
+              "positive_average_primary_metric": false,
+              "worst_primary_window_regression": false,
+              "positive_average_secondary_metric": true,
+              "worst_secondary_window_regression": true
+            },
+            "eligible": false,
+            "promoted": false,
+            "available": true,
+            "window_count": 2,
+            "promotion_ready": false,
+            "average_primary_improvement": -0.8331477922551764,
+            "average_secondary_improvement": null,
+            "challenger_better_window_rate": 0,
+            "challenger_better_window_count": 0,
+            "worst_primary_window_regression": 1.3363858363207637,
+            "maximum_primary_window_regression": 1,
+            "worst_secondary_window_regression": null,
+            "maximum_secondary_window_regression": null
+          },
+          "spread": {
+            "checks": {
+              "minimum_windows": false,
+              "metrics_available": true,
+              "better_window_rate": true,
+              "live_shadow_evidence": false,
+              "positive_average_primary_metric": true,
+              "worst_primary_window_regression": true,
+              "positive_average_secondary_metric": true,
+              "worst_secondary_window_regression": true
+            },
+            "eligible": false,
+            "promoted": false,
+            "available": true,
+            "window_count": 2,
+            "promotion_ready": false,
+            "average_primary_improvement": 0.03145900695543702,
+            "average_secondary_improvement": null,
+            "challenger_better_window_rate": 1,
+            "challenger_better_window_count": 2,
+            "worst_primary_window_regression": 0,
+            "maximum_primary_window_regression": 1,
+            "worst_secondary_window_regression": null,
+            "maximum_secondary_window_regression": null
+          },
+          "win_probability": {
+            "checks": {
+              "minimum_windows": false,
+              "metrics_available": true,
+              "better_window_rate": true,
+              "live_shadow_evidence": false,
+              "positive_average_primary_metric": true,
+              "worst_primary_window_regression": true,
+              "positive_average_secondary_metric": true,
+              "worst_secondary_window_regression": true
+            },
+            "eligible": false,
+            "promoted": false,
+            "available": true,
+            "window_count": 2,
+            "promotion_ready": false,
+            "average_primary_improvement": 0.005038949137368243,
+            "average_secondary_improvement": 0.013116900608164894,
+            "challenger_better_window_rate": 1,
+            "challenger_better_window_count": 2,
+            "worst_primary_window_regression": 0,
+            "maximum_primary_window_regression": 0.02,
+            "worst_secondary_window_regression": 0,
+            "maximum_secondary_window_regression": 0.1
+          }
+        },
+        "criteria": {
+          "live_shadow": {
+            "availability_status": "observed_pregame",
+            "requires_pregame_safe_features": true,
+            "minimum_live_shadow_observations": 25,
+            "minimum_settled_shadow_decisions": 10
+          },
+          "minimum_windows": 3,
+          "positive_delta_means": "challenger_better",
+          "minimum_better_window_rate": 0.6,
+          "normalized_delta_convention": "baseline_minus_challenger",
+          "maximum_worst_window_regression": {
+            "mae": 1,
+            "brier": 0.02,
+            "log_loss": 0.1
+          }
+        },
+        "eligible": false,
+        "window_count": 2,
+        "delta_convention": {
+          "source": "walk_forward_layout",
+          "reported": "baseline_minus_challenger",
+          "normalized": "baseline_minus_challenger",
+          "positive_means": "challenger_better"
+        },
+        "eligible_markets": [],
+        "promoted_markets": [],
+        "available_markets": [
+          "win_probability",
+          "spread",
+          "total"
+        ],
+        "promotion_summary": {
+          "policy": {
+            "required_baseline_win_rate": 0.6,
+            "requires_latest_window_win": true,
+            "minimum_chronological_windows": 3,
+            "requires_live_shadow_evidence": true,
+            "requires_positive_average_brier_delta": true,
+            "requires_positive_average_log_loss_delta": true
+          },
+          "recommendation": "retain_current_pipeline_and_continue_challenger_testing",
+          "baseline_comparisons": {
+            "elo_only": {
+              "wins": 2,
+              "windows": 2,
+              "win_rate": 1,
+              "available": true,
+              "avg_brier_delta": 0.006646624886025715,
+              "latest_window_win": true,
+              "avg_log_loss_delta": 0.01444747796606788
+            },
+            "market_favorite": {
+              "wins": 0,
+              "windows": 0,
+              "win_rate": null,
+              "available": false,
+              "latest_window_win": null
+            },
+            "current_picksports": {
+              "wins": 2,
+              "windows": 2,
+              "win_rate": 1,
+              "available": true,
+              "avg_brier_delta": 0.005038949137368243,
+              "latest_window_win": true,
+              "avg_log_loss_delta": 0.013116900608164894
+            }
+          },
+          "public_promotion_reason": "Live shadow evidence is evaluated outside this package.",
+          "public_promotion_allowed": false,
+          "offline_challenger_gate_passed": false
+        },
+        "requested_markets": [],
+        "live_shadow_evidence": {
+          "passed": true,
+          "markets": [],
+          "criteria": {
+            "availability_status": "observed_pregame",
+            "requires_pregame_safe_features": true,
+            "minimum_live_shadow_observations": 25,
+            "minimum_settled_shadow_decisions": 10
+          }
+        }
+      },
+      "walk_forward": {
+        "test_seasons": [
+          2023,
+          2024
+        ],
+        "window_count": 2,
+        "avg_brier_delta": 0.005038949137368243,
+        "champion_counts": {
+          "blend": 2,
+          "xgboost": 0,
+          "logistic_regression": 0
+        },
+        "avg_log_loss_delta": 0.013116900608164894,
+        "average_champion_brier": 0.22327236336263176,
+        "average_home_margin_mae": 10.415783640103388,
+        "average_total_points_mae": 11.169544851078706,
+        "challenger_better_window_count": 2
+      },
+      "holdout_baselines": {
+        "regressors": {
+          "current_picksports_home_margin": {
+            "mae": 9.96875,
+            "rmse": 12.954528790213503,
+            "count": 272,
+            "residual_std": 12.976774843656507
+          },
+          "current_picksports_total_points": {
+            "mae": 9.952941176470588,
+            "rmse": 12.99926185687208,
+            "count": 272,
+            "residual_std": 12.938017885894084
+          }
+        },
+        "classifiers": {
+          "elo_only": {
+            "brier": 0.2154340787905097,
+            "count": 272,
+            "roc_auc": 0.7244094488188977,
+            "accuracy": 0.6617647058823529,
+            "log_loss": 0.621962185022586,
+            "available": true
+          },
+          "home_rate": {
+            "brier": 0.2489912631719354,
+            "count": 272,
+            "roc_auc": 0.5,
+            "accuracy": 0.5330882352941176,
+            "log_loss": 0.6911286091719249,
+            "available": true
+          },
+          "market_favorite": {
+            "count": 0,
+            "reason": "No point-in-time spread is available in this window.",
+            "available": false
+          },
+          "current_picksports": {
+            "brier": 0.20764241911764705,
+            "count": 272,
+            "roc_auc": 0.7415150692370351,
+            "accuracy": 0.6654411764705882,
+            "log_loss": 0.6022782177941199,
+            "available": true
+          }
+        },
+        "closing_market": {
+          "reason": "No point-in-time moneyline probability is declared in schema.",
+          "available": false
+        }
+      },
+      "holdout_blend": {
+        "brier": 0.20591303644671569,
+        "count": 272,
+        "roc_auc": 0.7491718707575347,
+        "accuracy": 0.6727941176470589,
+        "log_loss": 0.60005082362709
+      }
+    },
+    {
+      "id": "1799eae4-bb93-4eab-9d85-85a865ace912",
+      "model_type": "nfl_tabular_bundle",
+      "model_version": "nfl-tabular-v2",
+      "status": "challenger",
+      "created_at": "2026-07-30T03:34:12.000000Z",
+      "promoted_at": null,
+      "promotion_decision": {
+        "checks": {
+          "total.minimum_windows": false,
+          "spread.minimum_windows": false,
+          "total.metrics_available": true,
+          "spread.metrics_available": true,
+          "total.better_window_rate": false,
+          "spread.better_window_rate": true,
+          "total.live_shadow_evidence": false,
+          "spread.live_shadow_evidence": false,
+          "win_probability.minimum_windows": false,
+          "win_probability.metrics_available": true,
+          "win_probability.better_window_rate": true,
+          "win_probability.live_shadow_evidence": false,
+          "total.positive_average_primary_metric": false,
+          "total.worst_primary_window_regression": false,
+          "spread.positive_average_primary_metric": true,
+          "spread.worst_primary_window_regression": true,
+          "total.positive_average_secondary_metric": true,
+          "total.worst_secondary_window_regression": true,
+          "spread.positive_average_secondary_metric": true,
+          "spread.worst_secondary_window_regression": true,
+          "win_probability.positive_average_primary_metric": true,
+          "win_probability.worst_primary_window_regression": true,
+          "win_probability.positive_average_secondary_metric": true,
+          "win_probability.worst_secondary_window_regression": true
+        },
+        "markets": {
+          "total": {
+            "checks": {
+              "minimum_windows": false,
+              "metrics_available": true,
+              "better_window_rate": false,
+              "live_shadow_evidence": false,
+              "positive_average_primary_metric": false,
+              "worst_primary_window_regression": false,
+              "positive_average_secondary_metric": true,
+              "worst_secondary_window_regression": true
+            },
+            "eligible": false,
+            "promoted": false,
+            "available": true,
+            "window_count": 2,
+            "promotion_ready": false,
+            "average_primary_improvement": -0.8331477922551764,
+            "average_secondary_improvement": null,
+            "challenger_better_window_rate": 0,
+            "challenger_better_window_count": 0,
+            "worst_primary_window_regression": 1.3363858363207637,
+            "maximum_primary_window_regression": 1,
+            "worst_secondary_window_regression": null,
+            "maximum_secondary_window_regression": null
+          },
+          "spread": {
+            "checks": {
+              "minimum_windows": false,
+              "metrics_available": true,
+              "better_window_rate": true,
+              "live_shadow_evidence": false,
+              "positive_average_primary_metric": true,
+              "worst_primary_window_regression": true,
+              "positive_average_secondary_metric": true,
+              "worst_secondary_window_regression": true
+            },
+            "eligible": false,
+            "promoted": false,
+            "available": true,
+            "window_count": 2,
+            "promotion_ready": false,
+            "average_primary_improvement": 0.03145900695543702,
+            "average_secondary_improvement": null,
+            "challenger_better_window_rate": 1,
+            "challenger_better_window_count": 2,
+            "worst_primary_window_regression": 0,
+            "maximum_primary_window_regression": 1,
+            "worst_secondary_window_regression": null,
+            "maximum_secondary_window_regression": null
+          },
+          "win_probability": {
+            "checks": {
+              "minimum_windows": false,
+              "metrics_available": true,
+              "better_window_rate": true,
+              "live_shadow_evidence": false,
+              "positive_average_primary_metric": true,
+              "worst_primary_window_regression": true,
+              "positive_average_secondary_metric": true,
+              "worst_secondary_window_regression": true
+            },
+            "eligible": false,
+            "promoted": false,
+            "available": true,
+            "window_count": 2,
+            "promotion_ready": false,
+            "average_primary_improvement": 0.005038949137368243,
+            "average_secondary_improvement": 0.013116900608164894,
+            "challenger_better_window_rate": 1,
+            "challenger_better_window_count": 2,
+            "worst_primary_window_regression": 0,
+            "maximum_primary_window_regression": 0.02,
+            "worst_secondary_window_regression": 0,
+            "maximum_secondary_window_regression": 0.1
+          }
+        },
+        "criteria": {
+          "live_shadow": {
+            "availability_status": "observed_pregame",
+            "requires_pregame_safe_features": true,
+            "minimum_live_shadow_observations": 25,
+            "minimum_settled_shadow_decisions": 10
+          },
+          "minimum_windows": 3,
+          "positive_delta_means": "challenger_better",
+          "minimum_better_window_rate": 0.6,
+          "normalized_delta_convention": "baseline_minus_challenger",
+          "maximum_worst_window_regression": {
+            "mae": 1,
+            "brier": 0.02,
+            "log_loss": 0.1
+          }
+        },
+        "eligible": false,
+        "window_count": 2,
+        "delta_convention": {
+          "source": "walk_forward_layout",
+          "reported": "baseline_minus_challenger",
+          "normalized": "baseline_minus_challenger",
+          "positive_means": "challenger_better"
+        },
+        "eligible_markets": [],
+        "promoted_markets": [],
+        "available_markets": [
+          "win_probability",
+          "spread",
+          "total"
+        ],
+        "promotion_summary": {
+          "policy": {
+            "required_baseline_win_rate": 0.6,
+            "requires_latest_window_win": true,
+            "minimum_chronological_windows": 3,
+            "requires_live_shadow_evidence": true,
+            "requires_positive_average_brier_delta": true,
+            "requires_positive_average_log_loss_delta": true
+          },
+          "recommendation": "retain_current_pipeline_and_continue_challenger_testing",
+          "baseline_comparisons": {
+            "elo_only": {
+              "wins": 2,
+              "windows": 2,
+              "win_rate": 1,
+              "available": true,
+              "avg_brier_delta": 0.006646624886025715,
+              "latest_window_win": true,
+              "avg_log_loss_delta": 0.01444747796606788
+            },
+            "market_favorite": {
+              "wins": 0,
+              "windows": 0,
+              "win_rate": null,
+              "available": false,
+              "latest_window_win": null
+            },
+            "current_picksports": {
+              "wins": 2,
+              "windows": 2,
+              "win_rate": 1,
+              "available": true,
+              "avg_brier_delta": 0.005038949137368243,
+              "latest_window_win": true,
+              "avg_log_loss_delta": 0.013116900608164894
+            }
+          },
+          "public_promotion_reason": "Live shadow evidence is evaluated outside this package.",
+          "public_promotion_allowed": false,
+          "offline_challenger_gate_passed": false
+        },
+        "requested_markets": [],
+        "live_shadow_evidence": {
+          "passed": true,
+          "markets": [],
+          "criteria": {
+            "availability_status": "observed_pregame",
+            "requires_pregame_safe_features": true,
+            "minimum_live_shadow_observations": 25,
+            "minimum_settled_shadow_decisions": 10
+          }
+        }
+      },
+      "walk_forward": {
+        "test_seasons": [
+          2023,
+          2024
+        ],
+        "window_count": 2,
+        "avg_brier_delta": 0.005038949137368243,
+        "champion_counts": {
+          "blend": 2,
+          "xgboost": 0,
+          "logistic_regression": 0
+        },
+        "avg_log_loss_delta": 0.013116900608164894,
+        "average_champion_brier": 0.22327236336263176,
+        "average_home_margin_mae": 10.415783640103388,
+        "average_total_points_mae": 11.169544851078706,
+        "challenger_better_window_count": 2
+      },
+      "holdout_baselines": {
+        "regressors": {
+          "current_picksports_home_margin": {
+            "mae": 9.96875,
+            "rmse": 12.954528790213503,
+            "count": 272,
+            "residual_std": 12.976774843656507
+          },
+          "current_picksports_total_points": {
+            "mae": 9.952941176470588,
+            "rmse": 12.99926185687208,
+            "count": 272,
+            "residual_std": 12.938017885894084
+          }
+        },
+        "classifiers": {
+          "elo_only": {
+            "brier": 0.2154340787905097,
+            "count": 272,
+            "roc_auc": 0.7244094488188977,
+            "accuracy": 0.6617647058823529,
+            "log_loss": 0.621962185022586,
+            "available": true
+          },
+          "home_rate": {
+            "brier": 0.2489912631719354,
+            "count": 272,
+            "roc_auc": 0.5,
+            "accuracy": 0.5330882352941176,
+            "log_loss": 0.6911286091719249,
+            "available": true
+          },
+          "market_favorite": {
+            "count": 0,
+            "reason": "No point-in-time spread is available in this window.",
+            "available": false
+          },
+          "current_picksports": {
+            "brier": 0.20764241911764705,
+            "count": 272,
+            "roc_auc": 0.7415150692370351,
+            "accuracy": 0.6654411764705882,
+            "log_loss": 0.6022782177941199,
+            "available": true
+          }
+        },
+        "closing_market": {
+          "reason": "No point-in-time moneyline probability is declared in schema.",
+          "available": false
+        }
+      },
+      "holdout_blend": {
+        "brier": 0.20591303644671569,
+        "count": 272,
+        "roc_auc": 0.7491718707575347,
+        "accuracy": 0.6727941176470589,
+        "log_loss": 0.60005082362709
+      }
+    },
+    {
+      "id": "223b7233-5928-4d8c-a5cc-8113a8aa63bd",
+      "model_type": "nfl_tabular_bundle",
+      "model_version": "nfl-tabular-v2",
+      "status": "promotion_eligible",
+      "created_at": "2026-07-29T23:26:14.000000Z",
+      "promoted_at": null,
+      "promotion_decision": {
+        "checks": {
+          "total.minimum_windows": true,
+          "spread.minimum_windows": true,
+          "total.metrics_available": true,
+          "spread.metrics_available": true,
+          "total.better_window_rate": false,
+          "spread.better_window_rate": true,
+          "total.live_shadow_evidence": false,
+          "spread.live_shadow_evidence": false,
+          "win_probability.minimum_windows": true,
+          "win_probability.metrics_available": true,
+          "win_probability.better_window_rate": true,
+          "win_probability.live_shadow_evidence": false,
+          "total.positive_average_primary_metric": false,
+          "total.worst_primary_window_regression": true,
+          "spread.positive_average_primary_metric": true,
+          "spread.worst_primary_window_regression": true,
+          "total.positive_average_secondary_metric": true,
+          "total.worst_secondary_window_regression": true,
+          "spread.positive_average_secondary_metric": true,
+          "spread.worst_secondary_window_regression": true,
+          "win_probability.positive_average_primary_metric": true,
+          "win_probability.worst_primary_window_regression": true,
+          "win_probability.positive_average_secondary_metric": true,
+          "win_probability.worst_secondary_window_regression": true
+        },
+        "markets": {
+          "total": {
+            "checks": {
+              "minimum_windows": true,
+              "metrics_available": true,
+              "better_window_rate": false,
+              "live_shadow_evidence": false,
+              "positive_average_primary_metric": false,
+              "worst_primary_window_regression": true,
+              "positive_average_secondary_metric": true,
+              "worst_secondary_window_regression": true
+            },
+            "eligible": false,
+            "promoted": false,
+            "available": true,
+            "window_count": 3,
+            "promotion_ready": false,
+            "average_primary_improvement": -0.44905931196287874,
+            "average_secondary_improvement": null,
+            "challenger_better_window_rate": 0,
+            "challenger_better_window_count": 0,
+            "worst_primary_window_regression": 0.6156099796295162,
+            "maximum_primary_window_regression": 1,
+            "worst_secondary_window_regression": null,
+            "maximum_secondary_window_regression": null
+          },
+          "spread": {
+            "checks": {
+              "minimum_windows": true,
+              "metrics_available": true,
+              "better_window_rate": true,
+              "live_shadow_evidence": false,
+              "positive_average_primary_metric": true,
+              "worst_primary_window_regression": true,
+              "positive_average_secondary_metric": true,
+              "worst_secondary_window_regression": true
+            },
+            "eligible": true,
+            "promoted": false,
+            "available": true,
+            "window_count": 3,
+            "promotion_ready": false,
+            "average_primary_improvement": 0.14271732618831656,
+            "average_secondary_improvement": null,
+            "challenger_better_window_rate": 0.6666666666666666,
+            "challenger_better_window_count": 2,
+            "worst_primary_window_regression": 0.26243811432710196,
+            "maximum_primary_window_regression": 1,
+            "worst_secondary_window_regression": null,
+            "maximum_secondary_window_regression": null
+          },
+          "win_probability": {
+            "checks": {
+              "minimum_windows": true,
+              "metrics_available": true,
+              "better_window_rate": true,
+              "live_shadow_evidence": false,
+              "positive_average_primary_metric": true,
+              "worst_primary_window_regression": true,
+              "positive_average_secondary_metric": true,
+              "worst_secondary_window_regression": true
+            },
+            "eligible": true,
+            "promoted": false,
+            "available": true,
+            "window_count": 3,
+            "promotion_ready": false,
+            "average_primary_improvement": 0.0025790275585926468,
+            "average_secondary_improvement": 0.008135292740617047,
+            "challenger_better_window_rate": 0.6666666666666666,
+            "challenger_better_window_count": 2,
+            "worst_primary_window_regression": 0.005618362834013013,
+            "maximum_primary_window_regression": 0.02,
+            "worst_secondary_window_regression": 0.01367379858761708,
+            "maximum_secondary_window_regression": 0.1
+          }
+        },
+        "criteria": {
+          "live_shadow": {
+            "availability_status": "observed_pregame",
+            "requires_pregame_safe_features": true,
+            "minimum_live_shadow_observations": 25,
+            "minimum_settled_shadow_decisions": 10
+          },
+          "minimum_windows": 3,
+          "positive_delta_means": "challenger_better",
+          "minimum_better_window_rate": 0.6,
+          "normalized_delta_convention": "baseline_minus_challenger",
+          "maximum_worst_window_regression": {
+            "mae": 1,
+            "brier": 0.02,
+            "log_loss": 0.1
+          }
+        },
+        "eligible": true,
+        "window_count": 3,
+        "delta_convention": {
+          "source": "walk_forward_layout",
+          "reported": "baseline_minus_challenger",
+          "normalized": "baseline_minus_challenger",
+          "positive_means": "challenger_better"
+        },
+        "eligible_markets": [
+          "win_probability",
+          "spread"
+        ],
+        "promoted_markets": [],
+        "available_markets": [
+          "win_probability",
+          "spread",
+          "total"
+        ],
+        "promotion_summary": {
+          "policy": {
+            "required_baseline_win_rate": 0.6,
+            "requires_latest_window_win": true,
+            "minimum_chronological_windows": 3,
+            "requires_live_shadow_evidence": true,
+            "requires_positive_average_brier_delta": true,
+            "requires_positive_average_log_loss_delta": true
+          },
+          "recommendation": "eligible_for_live_shadow",
+          "baseline_comparisons": {
+            "elo_only": {
+              "wins": 3,
+              "windows": 3,
+              "win_rate": 1,
+              "available": true,
+              "avg_brier_delta": 0.002796927718140302,
+              "latest_window_win": true,
+              "avg_log_loss_delta": 0.004562414208676424
+            },
+            "market_favorite": {
+              "wins": 0,
+              "windows": 0,
+              "win_rate": null,
+              "available": false,
+              "latest_window_win": null
+            },
+            "current_picksports": {
+              "wins": 2,
+              "windows": 3,
+              "win_rate": 0.6666666666666666,
+              "available": true,
+              "avg_brier_delta": 0.0025790275585926468,
+              "latest_window_win": true,
+              "avg_log_loss_delta": 0.008135292740617047
+            }
+          },
+          "public_promotion_reason": "Live shadow evidence is evaluated outside this package.",
+          "public_promotion_allowed": false,
+          "offline_challenger_gate_passed": true
+        },
+        "requested_markets": [
+          "win_probability",
+          "spread",
+          "total"
+        ],
+        "live_shadow_evidence": {
+          "passed": false,
+          "markets": {
+            "total": {
+              "checks": {
+                "minimum_live_observations": false,
+                "minimum_settled_decisions": false
+              },
+              "passed": false,
+              "live_pregame_safe_observations": 0,
+              "settled_pregame_safe_decisions": 0,
+              "minimum_live_pregame_safe_observations": 25,
+              "minimum_settled_pregame_safe_decisions": 10
+            },
+            "spread": {
+              "checks": {
+                "minimum_live_observations": false,
+                "minimum_settled_decisions": false
+              },
+              "passed": false,
+              "live_pregame_safe_observations": 0,
+              "settled_pregame_safe_decisions": 0,
+              "minimum_live_pregame_safe_observations": 25,
+              "minimum_settled_pregame_safe_decisions": 10
+            },
+            "win_probability": {
+              "checks": {
+                "minimum_live_observations": false,
+                "minimum_settled_decisions": false
+              },
+              "passed": false,
+              "live_pregame_safe_observations": 1,
+              "settled_pregame_safe_decisions": 0,
+              "minimum_live_pregame_safe_observations": 25,
+              "minimum_settled_pregame_safe_decisions": 10
+            }
+          },
+          "criteria": {
+            "availability_status": "observed_pregame",
+            "requires_pregame_safe_features": true,
+            "minimum_live_shadow_observations": 25,
+            "minimum_settled_shadow_decisions": 10
+          }
+        }
+      },
+      "walk_forward": {
+        "test_seasons": [
+          2023,
+          2024,
+          2025
+        ],
+        "window_count": 3,
+        "avg_brier_delta": 0.0025790275585926468,
+        "champion_counts": {
+          "blend": 3,
+          "xgboost": 0,
+          "logistic_regression": 0
+        },
+        "avg_log_loss_delta": 0.008135292740617047,
+        "average_champion_brier": 0.2300238529719406,
+        "average_home_margin_mae": 10.507629519191903,
+        "average_total_points_mae": 10.9160054446595,
+        "challenger_better_window_count": 2
+      },
+      "holdout_baselines": {
+        "regressors": {
+          "current_picksports_home_margin": {
+            "mae": 11.083025830258302,
+            "rmse": 13.67117121936614,
+            "count": 271,
+            "residual_std": 13.684978462034753
+          },
+          "current_picksports_total_points": {
+            "mae": 10.728044280442806,
+            "rmse": 13.495951285737924,
+            "count": 271,
+            "residual_std": 13.498251467304696
+          }
+        },
+        "classifiers": {
+          "elo_only": {
+            "brier": 0.23862436557292777,
+            "count": 271,
+            "roc_auc": 0.6362739726027398,
+            "accuracy": 0.6236162361623616,
+            "log_loss": 0.6722385863131692,
+            "available": true
+          },
+          "home_rate": {
+            "brier": 0.2485287654800853,
+            "count": 271,
+            "roc_auc": 0.5,
+            "accuracy": 0.5387453874538746,
+            "log_loss": 0.6902019966503662,
+            "available": true
+          },
+          "market_favorite": {
+            "count": 0,
+            "reason": "No point-in-time spread is available in this window.",
+            "available": false
+          },
+          "current_picksports": {
+            "brier": 0.24192051291512912,
+            "count": 271,
+            "roc_auc": 0.6658630136986301,
+            "accuracy": 0.6273062730627307,
+            "log_loss": 0.6877572467539599,
+            "available": true
+          }
+        },
+        "closing_market": {
+          "reason": "No point-in-time moneyline probability is declared in schema.",
+          "available": false
+        }
+      },
+      "holdout_blend": {
+        "brier": 0.23840044760624743,
+        "count": 271,
+        "roc_auc": 0.6667397260273973,
+        "accuracy": 0.6273062730627307,
+        "log_loss": 0.6760706233121745
+      }
+    }
+  ],
+  "releases": [
+    {
+      "id": 4,
+      "calculator_name": "nfl-pregame-rules",
+      "release_type": "rules",
+      "semantic_version": "1.1.0",
+      "code_revision": "f7b95cdaf1560a89d450de6eb3d8bddde56dd074e432d98e94a3c133b9076f94",
+      "configuration": {
+        "elo": {
+          "default": 1500,
+          "home_field_advantage": 25,
+          "points_per_spread_point": 25
+        },
+        "total": {
+          "average_total": 45,
+          "default_team_points": 22.5,
+          "output_regression_weight": 0.2
+        },
+        "inputs": {
+          "use_previous_season_metrics_fallback": true
+        },
+        "spread": {
+          "metric_weight": 0.5,
+          "power_rating_weight": 0.15,
+          "minimum_metric_games": 6,
+          "probability_coefficient": 6,
+          "output_regression_weight": 0.1
+        },
+        "context": {
+          "recent_total_weight": 0.08,
+          "fatigue_total_weight": 0.15,
+          "recent_spread_weight": 0.1,
+          "fatigue_spread_weight": 0.15,
+          "turnover_spread_weight": 0.2,
+          "injury_rating_spread_weight": 0.025
+        },
+        "injuries": {
+          "out_total_penalty": 0.25,
+          "out_spread_penalty": 0.6,
+          "questionable_total_penalty": 0.1,
+          "questionable_spread_penalty": 0.2
+        }
+      },
+      "status": "approved",
+      "approved_at": "2026-09-16T23:55:11.000000Z"
+    }
+  ],
+  "games": [
+    {
+      "game_id": 1738,
+      "matchup": "ATL @ GB",
+      "legacy": {
+        "id": 71,
+        "predicted_spread": "5.3",
+        "predicted_total": "38.4",
+        "win_probability": "0.660",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-23T21:20:15.000000Z"
+      },
+      "legacy_stages": {
+        "model": "nfl_historical_elo",
+        "legacy": [],
+        "blended": [],
+        "qb_form": {
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 0.959,
+          "effective_weight": 0.22
+        },
+        "true_epa": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "line_matchup": {
+          "weight": 0.18,
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 1.376
+        },
+        "market_blend": {
+          "applied": true,
+          "enabled": true
+        },
+        "epa_component": [],
+        "actual_weather": {
+          "applied": false,
+          "enabled": true
+        },
+        "analysis_layer": {
+          "applied": true,
+          "enabled": true
+        },
+        "preseason_signal": {
+          "reason": "true_epa_already_applied",
+          "applied": false,
+          "enabled": true
+        },
+        "total_environment": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "contextual_factors": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 1.007
+        },
+        "rolling_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "depth_chart_injuries": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -1.1
+        },
+        "player_position_grades": {
+          "reason": null,
+          "applied": true,
+          "enabled": true
+        },
+        "adaptive_point_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.024
+        },
+        "automated_calibration_tweaks": {
+          "applied": true,
+          "enabled": true
+        },
+        "opponent_adjusted_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "adaptive_win_probability_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true
+        }
+      },
+      "canonical": {
+        "id": 8088,
+        "revision": 50,
+        "model_version": "1.1.0",
+        "model_artifact_id": null,
+        "generated_at": "2026-09-23T21:20:45.000000Z",
+        "calculation_run_id": "26952a31-c140-41d1-83db-e2f5e41bc575"
+      },
+      "canonical_home_margin": 3,
+      "canonical_home_probability": 0.622459,
+      "canonical_total": 38.9
+    },
+    {
+      "game_id": 1739,
+      "matchup": "LAC @ BUF",
+      "legacy": {
+        "id": 72,
+        "predicted_spread": "10.0",
+        "predicted_total": "44.4",
+        "win_probability": "0.730",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-23T21:20:17.000000Z"
+      },
+      "legacy_stages": {
+        "model": "nfl_historical_elo",
+        "legacy": [],
+        "blended": [],
+        "qb_form": {
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 1.519,
+          "effective_weight": 0.22
+        },
+        "true_epa": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "line_matchup": {
+          "weight": 0.18,
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 4
+        },
+        "market_blend": {
+          "applied": true,
+          "enabled": true
+        },
+        "epa_component": [],
+        "actual_weather": {
+          "applied": false,
+          "enabled": true
+        },
+        "analysis_layer": {
+          "applied": true,
+          "enabled": true
+        },
+        "preseason_signal": {
+          "reason": "true_epa_already_applied",
+          "applied": false,
+          "enabled": true
+        },
+        "total_environment": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "contextual_factors": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.742
+        },
+        "rolling_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "depth_chart_injuries": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 3.34
+        },
+        "player_position_grades": {
+          "reason": null,
+          "applied": true,
+          "enabled": true
+        },
+        "adaptive_point_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.024
+        },
+        "automated_calibration_tweaks": {
+          "applied": true,
+          "enabled": true
+        },
+        "opponent_adjusted_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "adaptive_win_probability_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true
+        }
+      },
+      "canonical": {
+        "id": 8089,
+        "revision": 18,
+        "model_version": "1.1.0",
+        "model_artifact_id": null,
+        "generated_at": "2026-09-23T21:20:45.000000Z",
+        "calculation_run_id": "eb4f5d44-3744-434a-9610-b0530e547a92"
+      },
+      "canonical_home_margin": 11.8,
+      "canonical_home_probability": 0.877253,
+      "canonical_total": 51.1
+    },
+    {
+      "game_id": 1740,
+      "matchup": "CAR @ CLE",
+      "legacy": {
+        "id": 73,
+        "predicted_spread": "-1.0",
+        "predicted_total": "39.4",
+        "win_probability": "0.480",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-23T21:20:19.000000Z"
+      },
+      "legacy_stages": {
+        "model": "nfl_historical_elo",
+        "legacy": [],
+        "blended": [],
+        "qb_form": {
+          "applied": true,
+          "enabled": true,
+          "signal_spread": -0.084,
+          "effective_weight": 0.22
+        },
+        "true_epa": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "line_matchup": {
+          "weight": 0.18,
+          "applied": true,
+          "enabled": true,
+          "signal_spread": -4
+        },
+        "market_blend": {
+          "applied": true,
+          "enabled": true
+        },
+        "epa_component": [],
+        "actual_weather": {
+          "applied": false,
+          "enabled": true
+        },
+        "analysis_layer": {
+          "applied": true,
+          "enabled": true
+        },
+        "preseason_signal": {
+          "reason": "true_epa_already_applied",
+          "applied": false,
+          "enabled": true
+        },
+        "total_environment": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "contextual_factors": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 2
+        },
+        "rolling_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "depth_chart_injuries": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -0.78
+        },
+        "player_position_grades": {
+          "reason": null,
+          "applied": true,
+          "enabled": true
+        },
+        "adaptive_point_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.024
+        },
+        "automated_calibration_tweaks": {
+          "applied": true,
+          "enabled": true
+        },
+        "opponent_adjusted_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "adaptive_win_probability_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true
+        }
+      },
+      "canonical": {
+        "id": 8090,
+        "revision": 24,
+        "model_version": "1.1.0",
+        "model_artifact_id": null,
+        "generated_at": "2026-09-23T21:20:46.000000Z",
+        "calculation_run_id": "110a2e9f-df97-4057-9b97-85f03f5efc50"
+      },
+      "canonical_home_margin": -4,
+      "canonical_home_probability": 0.339244,
+      "canonical_total": 51.1
+    },
+    {
+      "game_id": 1741,
+      "matchup": "NYJ @ DET",
+      "legacy": {
+        "id": 74,
+        "predicted_spread": "9.3",
+        "predicted_total": "40.4",
+        "win_probability": "0.710",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-23T21:20:21.000000Z"
+      },
+      "legacy_stages": {
+        "model": "nfl_historical_elo",
+        "legacy": [],
+        "blended": [],
+        "qb_form": {
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 1.148,
+          "effective_weight": 0.22
+        },
+        "true_epa": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "line_matchup": {
+          "weight": 0.18,
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 3.194
+        },
+        "market_blend": {
+          "applied": true,
+          "enabled": true
+        },
+        "epa_component": [],
+        "actual_weather": {
+          "reason": "indoor_venue",
+          "applied": false,
+          "enabled": true
+        },
+        "analysis_layer": {
+          "applied": true,
+          "enabled": true
+        },
+        "preseason_signal": {
+          "reason": "true_epa_already_applied",
+          "applied": false,
+          "enabled": true
+        },
+        "total_environment": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "contextual_factors": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 1.832
+        },
+        "rolling_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "depth_chart_injuries": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.99
+        },
+        "player_position_grades": {
+          "reason": null,
+          "applied": true,
+          "enabled": true
+        },
+        "adaptive_point_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.024
+        },
+        "automated_calibration_tweaks": {
+          "applied": true,
+          "enabled": true
+        },
+        "opponent_adjusted_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "adaptive_win_probability_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true
+        }
+      },
+      "canonical": {
+        "id": 8091,
+        "revision": 18,
+        "model_version": "1.1.0",
+        "model_artifact_id": null,
+        "generated_at": "2026-09-23T21:20:46.000000Z",
+        "calculation_run_id": "f4140cd5-0514-4593-8356-dbe9010d6d68"
+      },
+      "canonical_home_margin": 1.4,
+      "canonical_home_probability": 0.55807,
+      "canonical_total": 48.2
+    },
+    {
+      "game_id": 1742,
+      "matchup": "HOU @ IND",
+      "legacy": {
+        "id": 75,
+        "predicted_spread": "-1.6",
+        "predicted_total": "40.6",
+        "win_probability": "0.420",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-23T21:20:23.000000Z"
+      },
+      "legacy_stages": {
+        "model": "nfl_historical_elo",
+        "legacy": [],
+        "blended": [],
+        "qb_form": {
+          "applied": true,
+          "enabled": true,
+          "signal_spread": -0.68,
+          "effective_weight": 0.22
+        },
+        "true_epa": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "line_matchup": {
+          "weight": 0.18,
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 2.122
+        },
+        "market_blend": {
+          "applied": true,
+          "enabled": true
+        },
+        "epa_component": [],
+        "actual_weather": {
+          "reason": "unconfirmed_retractable_roof",
+          "applied": false,
+          "enabled": true
+        },
+        "analysis_layer": {
+          "applied": true,
+          "enabled": true
+        },
+        "preseason_signal": {
+          "reason": "true_epa_already_applied",
+          "applied": false,
+          "enabled": true
+        },
+        "total_environment": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "contextual_factors": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -2
+        },
+        "rolling_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "depth_chart_injuries": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 3.8
+        },
+        "player_position_grades": {
+          "reason": null,
+          "applied": true,
+          "enabled": true
+        },
+        "adaptive_point_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.024
+        },
+        "automated_calibration_tweaks": {
+          "applied": true,
+          "enabled": true
+        },
+        "opponent_adjusted_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "adaptive_win_probability_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true
+        }
+      },
+      "canonical": {
+        "id": 8092,
+        "revision": 21,
+        "model_version": "1.1.0",
+        "model_artifact_id": null,
+        "generated_at": "2026-09-23T21:20:46.000000Z",
+        "calculation_run_id": "244f1861-1904-4c0e-94c5-fb9be45acbba"
+      },
+      "canonical_home_margin": 0.2,
+      "canonical_home_probability": 0.508333,
+      "canonical_total": 50.6
+    },
+    {
+      "game_id": 1743,
+      "matchup": "KC @ MIA",
+      "legacy": {
+        "id": 76,
+        "predicted_spread": "-10.9",
+        "predicted_total": "44.3",
+        "win_probability": "0.260",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-23T21:20:25.000000Z"
+      },
+      "legacy_stages": {
+        "model": "nfl_historical_elo",
+        "legacy": [],
+        "blended": [],
+        "qb_form": {
+          "applied": true,
+          "enabled": true,
+          "signal_spread": -0.866,
+          "effective_weight": 0.22
+        },
+        "true_epa": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "line_matchup": {
+          "weight": 0.18,
+          "applied": true,
+          "enabled": true,
+          "signal_spread": -4
+        },
+        "market_blend": {
+          "applied": true,
+          "enabled": true
+        },
+        "epa_component": [],
+        "actual_weather": {
+          "applied": true,
+          "enabled": true
+        },
+        "analysis_layer": {
+          "applied": true,
+          "enabled": true
+        },
+        "preseason_signal": {
+          "reason": "true_epa_already_applied",
+          "applied": false,
+          "enabled": true
+        },
+        "total_environment": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "contextual_factors": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -0.579
+        },
+        "rolling_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "depth_chart_injuries": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -1.63
+        },
+        "player_position_grades": {
+          "reason": null,
+          "applied": true,
+          "enabled": true
+        },
+        "adaptive_point_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.024
+        },
+        "automated_calibration_tweaks": {
+          "applied": true,
+          "enabled": true
+        },
+        "opponent_adjusted_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "adaptive_win_probability_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true
+        }
+      },
+      "canonical": {
+        "id": 8093,
+        "revision": 21,
+        "model_version": "1.1.0",
+        "model_artifact_id": null,
+        "generated_at": "2026-09-23T21:20:46.000000Z",
+        "calculation_run_id": "363c53d1-4307-4097-bf88-2d03bb56da61"
+      },
+      "canonical_home_margin": -14.5,
+      "canonical_home_probability": 0.081911,
+      "canonical_total": 46
+    },
+    {
+      "game_id": 1744,
+      "matchup": "TEN @ NYG",
+      "legacy": {
+        "id": 77,
+        "predicted_spread": "3.4",
+        "predicted_total": "38.1",
+        "win_probability": "0.590",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-23T21:20:27.000000Z"
+      },
+      "legacy_stages": {
+        "model": "nfl_historical_elo",
+        "legacy": [],
+        "blended": [],
+        "qb_form": {
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 2.002,
+          "effective_weight": 0.22
+        },
+        "true_epa": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "line_matchup": {
+          "weight": 0.18,
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 1.202
+        },
+        "market_blend": {
+          "applied": true,
+          "enabled": true
+        },
+        "epa_component": [],
+        "actual_weather": {
+          "applied": false,
+          "enabled": true
+        },
+        "analysis_layer": {
+          "applied": true,
+          "enabled": true
+        },
+        "preseason_signal": {
+          "reason": "true_epa_already_applied",
+          "applied": false,
+          "enabled": true
+        },
+        "total_environment": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "contextual_factors": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.701
+        },
+        "rolling_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "depth_chart_injuries": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -2.54
+        },
+        "player_position_grades": {
+          "reason": null,
+          "applied": true,
+          "enabled": true
+        },
+        "adaptive_point_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.024
+        },
+        "automated_calibration_tweaks": {
+          "applied": true,
+          "enabled": true
+        },
+        "opponent_adjusted_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "adaptive_win_probability_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true
+        }
+      },
+      "canonical": {
+        "id": 8094,
+        "revision": 23,
+        "model_version": "1.1.0",
+        "model_artifact_id": null,
+        "generated_at": "2026-09-23T21:20:47.000000Z",
+        "calculation_run_id": "53094b02-cdba-459c-b30f-0b4429e3e762"
+      },
+      "canonical_home_margin": 0.9,
+      "canonical_home_probability": 0.53743,
+      "canonical_total": 39.1
+    },
+    {
+      "game_id": 1745,
+      "matchup": "CIN @ PIT",
+      "legacy": {
+        "id": 78,
+        "predicted_spread": "-2.9",
+        "predicted_total": "41.7",
+        "win_probability": "0.420",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-23T21:20:29.000000Z"
+      },
+      "legacy_stages": {
+        "model": "nfl_historical_elo",
+        "legacy": [],
+        "blended": [],
+        "qb_form": {
+          "applied": true,
+          "enabled": true,
+          "signal_spread": -4.076,
+          "effective_weight": 0.22
+        },
+        "true_epa": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "line_matchup": {
+          "weight": 0.18,
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 2.722
+        },
+        "market_blend": {
+          "applied": true,
+          "enabled": true
+        },
+        "epa_component": [],
+        "actual_weather": {
+          "applied": false,
+          "enabled": true
+        },
+        "analysis_layer": {
+          "applied": true,
+          "enabled": true
+        },
+        "preseason_signal": {
+          "reason": "true_epa_already_applied",
+          "applied": false,
+          "enabled": true
+        },
+        "total_environment": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "contextual_factors": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -1.403
+        },
+        "rolling_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "depth_chart_injuries": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -2.46
+        },
+        "player_position_grades": {
+          "reason": null,
+          "applied": true,
+          "enabled": true
+        },
+        "adaptive_point_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.024
+        },
+        "automated_calibration_tweaks": {
+          "applied": true,
+          "enabled": true
+        },
+        "opponent_adjusted_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "adaptive_win_probability_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true
+        }
+      },
+      "canonical": {
+        "id": 8095,
+        "revision": 24,
+        "model_version": "1.1.0",
+        "model_artifact_id": null,
+        "generated_at": "2026-09-23T21:20:47.000000Z",
+        "calculation_run_id": "3a74c88c-afcd-4db1-910c-4847288b844d"
+      },
+      "canonical_home_margin": -5.4,
+      "canonical_home_probability": 0.28905,
+      "canonical_total": 37.2
+    },
+    {
+      "game_id": 1746,
+      "matchup": "SEA @ WSH",
+      "legacy": {
+        "id": 79,
+        "predicted_spread": "-8.1",
+        "predicted_total": "39.7",
+        "win_probability": "0.300",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-23T21:20:31.000000Z"
+      },
+      "legacy_stages": {
+        "model": "nfl_historical_elo",
+        "legacy": [],
+        "blended": [],
+        "qb_form": {
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 0.286,
+          "effective_weight": 0.22
+        },
+        "true_epa": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "line_matchup": {
+          "weight": 0.18,
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 3.673
+        },
+        "market_blend": {
+          "applied": true,
+          "enabled": true
+        },
+        "epa_component": [],
+        "actual_weather": {
+          "applied": false,
+          "enabled": true
+        },
+        "analysis_layer": {
+          "applied": true,
+          "enabled": true
+        },
+        "preseason_signal": {
+          "reason": "true_epa_already_applied",
+          "applied": false,
+          "enabled": true
+        },
+        "total_environment": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "contextual_factors": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -2
+        },
+        "rolling_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "depth_chart_injuries": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -1.51
+        },
+        "player_position_grades": {
+          "reason": null,
+          "applied": true,
+          "enabled": true
+        },
+        "adaptive_point_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.024
+        },
+        "automated_calibration_tweaks": {
+          "applied": true,
+          "enabled": true
+        },
+        "opponent_adjusted_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "adaptive_win_probability_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true
+        }
+      },
+      "canonical": {
+        "id": 8096,
+        "revision": 24,
+        "model_version": "1.1.0",
+        "model_artifact_id": null,
+        "generated_at": "2026-09-23T21:20:47.000000Z",
+        "calculation_run_id": "f357d2cb-adf0-4f1b-a6be-9ed2a6bd0708"
+      },
+      "canonical_home_margin": -10.2,
+      "canonical_home_probability": 0.154465,
+      "canonical_total": 40.9
+    },
+    {
+      "game_id": 1747,
+      "matchup": "NE @ JAX",
+      "legacy": {
+        "id": 80,
+        "predicted_spread": "3.3",
+        "predicted_total": "40.6",
+        "win_probability": "0.590",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-23T21:20:33.000000Z"
+      },
+      "legacy_stages": {
+        "model": "nfl_historical_elo",
+        "legacy": [],
+        "blended": [],
+        "qb_form": {
+          "applied": true,
+          "enabled": true,
+          "signal_spread": -1.323,
+          "effective_weight": 0.22
+        },
+        "true_epa": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "line_matchup": {
+          "weight": 0.18,
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 1.002
+        },
+        "market_blend": {
+          "applied": true,
+          "enabled": true
+        },
+        "epa_component": [],
+        "actual_weather": {
+          "applied": false,
+          "enabled": true
+        },
+        "analysis_layer": {
+          "applied": true,
+          "enabled": true
+        },
+        "preseason_signal": {
+          "reason": "true_epa_already_applied",
+          "applied": false,
+          "enabled": true
+        },
+        "total_environment": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "contextual_factors": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -2
+        },
+        "rolling_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "depth_chart_injuries": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 3.25
+        },
+        "player_position_grades": {
+          "reason": null,
+          "applied": true,
+          "enabled": true
+        },
+        "adaptive_point_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.024
+        },
+        "automated_calibration_tweaks": {
+          "applied": true,
+          "enabled": true
+        },
+        "opponent_adjusted_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "adaptive_win_probability_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true
+        }
+      },
+      "canonical": {
+        "id": 8097,
+        "revision": 24,
+        "model_version": "1.1.0",
+        "model_artifact_id": null,
+        "generated_at": "2026-09-23T21:20:47.000000Z",
+        "calculation_run_id": "a3513956-6935-40f8-9b15-f83ea7dc5f72"
+      },
+      "canonical_home_margin": 4.8,
+      "canonical_home_probability": 0.689974,
+      "canonical_total": 33.6
+    },
+    {
+      "game_id": 1748,
+      "matchup": "ARI @ SF",
+      "legacy": {
+        "id": 81,
+        "predicted_spread": "7.7",
+        "predicted_total": "39.9",
+        "win_probability": "0.690",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-23T21:20:35.000000Z"
+      },
+      "legacy_stages": {
+        "model": "nfl_historical_elo",
+        "legacy": [],
+        "blended": [],
+        "qb_form": {
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 3.123,
+          "effective_weight": 0.22
+        },
+        "true_epa": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "line_matchup": {
+          "weight": 0.18,
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 2.952
+        },
+        "market_blend": {
+          "applied": true,
+          "enabled": true
+        },
+        "epa_component": [],
+        "actual_weather": {
+          "applied": true,
+          "enabled": true
+        },
+        "analysis_layer": {
+          "applied": true,
+          "enabled": true
+        },
+        "preseason_signal": {
+          "reason": "true_epa_already_applied",
+          "applied": false,
+          "enabled": true
+        },
+        "total_environment": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "contextual_factors": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 2
+        },
+        "rolling_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "depth_chart_injuries": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -4.55
+        },
+        "player_position_grades": {
+          "reason": null,
+          "applied": true,
+          "enabled": true
+        },
+        "adaptive_point_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.024
+        },
+        "automated_calibration_tweaks": {
+          "applied": true,
+          "enabled": true
+        },
+        "opponent_adjusted_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "adaptive_win_probability_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true
+        }
+      },
+      "canonical": {
+        "id": 8098,
+        "revision": 23,
+        "model_version": "1.1.0",
+        "model_artifact_id": null,
+        "generated_at": "2026-09-23T21:20:47.000000Z",
+        "calculation_run_id": "047664a3-a2f9-4d04-b772-0acbc5bf0719"
+      },
+      "canonical_home_margin": 8.8,
+      "canonical_home_probability": 0.81255,
+      "canonical_total": 40.2
+    },
+    {
+      "game_id": 1749,
+      "matchup": "MIN @ TB",
+      "legacy": {
+        "id": 82,
+        "predicted_spread": "-3.3",
+        "predicted_total": "42.4",
+        "win_probability": "0.410",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-23T21:20:37.000000Z"
+      },
+      "legacy_stages": {
+        "model": "nfl_historical_elo",
+        "legacy": [],
+        "blended": [],
+        "qb_form": {
+          "applied": true,
+          "enabled": true,
+          "signal_spread": -0.404,
+          "effective_weight": 0.22
+        },
+        "true_epa": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "line_matchup": {
+          "weight": 0.18,
+          "applied": true,
+          "enabled": true,
+          "signal_spread": -0.446
+        },
+        "market_blend": {
+          "applied": true,
+          "enabled": true
+        },
+        "epa_component": [],
+        "actual_weather": {
+          "applied": false,
+          "enabled": true
+        },
+        "analysis_layer": {
+          "applied": true,
+          "enabled": true
+        },
+        "preseason_signal": {
+          "reason": "true_epa_already_applied",
+          "applied": false,
+          "enabled": true
+        },
+        "total_environment": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "contextual_factors": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -2
+        },
+        "rolling_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "depth_chart_injuries": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 1.21
+        },
+        "player_position_grades": {
+          "reason": null,
+          "applied": true,
+          "enabled": true
+        },
+        "adaptive_point_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.024
+        },
+        "automated_calibration_tweaks": {
+          "applied": true,
+          "enabled": true
+        },
+        "opponent_adjusted_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "adaptive_win_probability_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true
+        }
+      },
+      "canonical": {
+        "id": 8099,
+        "revision": 23,
+        "model_version": "1.1.0",
+        "model_artifact_id": null,
+        "generated_at": "2026-09-23T21:20:48.000000Z",
+        "calculation_run_id": "e588ffc5-c309-4b25-9504-69e5e7aaf8ab"
+      },
+      "canonical_home_margin": -7.3,
+      "canonical_home_probability": 0.228524,
+      "canonical_total": 44
+    },
+    {
+      "game_id": 1750,
+      "matchup": "BAL @ DAL",
+      "legacy": {
+        "id": 83,
+        "predicted_spread": "-5.5",
+        "predicted_total": "45.4",
+        "win_probability": "0.340",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-23T21:20:39.000000Z"
+      },
+      "legacy_stages": {
+        "model": "nfl_historical_elo",
+        "legacy": [],
+        "blended": [],
+        "qb_form": {
+          "applied": true,
+          "enabled": true,
+          "signal_spread": -1.685,
+          "effective_weight": 0.22
+        },
+        "true_epa": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "line_matchup": {
+          "weight": 0.18,
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 0.012
+        },
+        "market_blend": {
+          "applied": true,
+          "enabled": true
+        },
+        "epa_component": [],
+        "actual_weather": {
+          "applied": false,
+          "enabled": true
+        },
+        "analysis_layer": {
+          "applied": true,
+          "enabled": true
+        },
+        "preseason_signal": {
+          "reason": "true_epa_already_applied",
+          "applied": false,
+          "enabled": true
+        },
+        "total_environment": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "contextual_factors": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -2
+        },
+        "rolling_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "depth_chart_injuries": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -1.3
+        },
+        "player_position_grades": {
+          "reason": null,
+          "applied": true,
+          "enabled": true
+        },
+        "adaptive_point_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.024
+        },
+        "automated_calibration_tweaks": {
+          "applied": true,
+          "enabled": true
+        },
+        "opponent_adjusted_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "adaptive_win_probability_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true
+        }
+      },
+      "canonical": {
+        "id": 8100,
+        "revision": 23,
+        "model_version": "1.1.0",
+        "model_artifact_id": null,
+        "generated_at": "2026-09-23T21:20:48.000000Z",
+        "calculation_run_id": "92c7dac5-2bc8-44e2-a7c3-de09a662f9a0"
+      },
+      "canonical_home_margin": -4.1,
+      "canonical_home_probability": 0.335518,
+      "canonical_total": 50.7
+    },
+    {
+      "game_id": 1751,
+      "matchup": "LV @ NO",
+      "legacy": {
+        "id": 84,
+        "predicted_spread": "0.9",
+        "predicted_total": "40.6",
+        "win_probability": "0.520",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-23T21:20:41.000000Z"
+      },
+      "legacy_stages": {
+        "model": "nfl_historical_elo",
+        "legacy": [],
+        "blended": [],
+        "qb_form": {
+          "applied": true,
+          "enabled": true,
+          "signal_spread": -0.812,
+          "effective_weight": 0.22
+        },
+        "true_epa": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "line_matchup": {
+          "weight": 0.18,
+          "applied": true,
+          "enabled": true,
+          "signal_spread": -3.464
+        },
+        "market_blend": {
+          "applied": true,
+          "enabled": true
+        },
+        "epa_component": [],
+        "actual_weather": {
+          "reason": "indoor_venue",
+          "applied": false,
+          "enabled": true
+        },
+        "analysis_layer": {
+          "applied": true,
+          "enabled": true
+        },
+        "preseason_signal": {
+          "reason": "true_epa_already_applied",
+          "applied": false,
+          "enabled": true
+        },
+        "total_environment": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "contextual_factors": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -1.248
+        },
+        "rolling_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "depth_chart_injuries": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -2.3
+        },
+        "player_position_grades": {
+          "reason": null,
+          "applied": true,
+          "enabled": true
+        },
+        "adaptive_point_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.024
+        },
+        "automated_calibration_tweaks": {
+          "applied": true,
+          "enabled": true
+        },
+        "opponent_adjusted_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "adaptive_win_probability_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true
+        }
+      },
+      "canonical": {
+        "id": 8101,
+        "revision": 23,
+        "model_version": "1.1.0",
+        "model_artifact_id": null,
+        "generated_at": "2026-09-23T21:20:48.000000Z",
+        "calculation_run_id": "52de1c74-4d38-4e8f-ae5d-05b574ed078a"
+      },
+      "canonical_home_margin": -3,
+      "canonical_home_probability": 0.377541,
+      "canonical_total": 45.3
+    },
+    {
+      "game_id": 1752,
+      "matchup": "LAR @ DEN",
+      "legacy": {
+        "id": 85,
+        "predicted_spread": "0.0",
+        "predicted_total": "42.4",
+        "win_probability": "0.500",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-23T21:20:43.000000Z"
+      },
+      "legacy_stages": {
+        "model": "nfl_historical_elo",
+        "legacy": [],
+        "blended": [],
+        "qb_form": {
+          "applied": true,
+          "enabled": true,
+          "signal_spread": -0.91,
+          "effective_weight": 0.22
+        },
+        "true_epa": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "line_matchup": {
+          "weight": 0.18,
+          "applied": true,
+          "enabled": true,
+          "signal_spread": -1.026
+        },
+        "market_blend": {
+          "applied": true,
+          "enabled": true
+        },
+        "epa_component": [],
+        "actual_weather": {
+          "applied": false,
+          "enabled": true
+        },
+        "analysis_layer": {
+          "applied": true,
+          "enabled": true
+        },
+        "preseason_signal": {
+          "reason": "true_epa_already_applied",
+          "applied": false,
+          "enabled": true
+        },
+        "total_environment": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "contextual_factors": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -0.07
+        },
+        "rolling_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "depth_chart_injuries": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.65
+        },
+        "player_position_grades": {
+          "reason": null,
+          "applied": true,
+          "enabled": true
+        },
+        "adaptive_point_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.024
+        },
+        "automated_calibration_tweaks": {
+          "applied": true,
+          "enabled": true
+        },
+        "opponent_adjusted_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "adaptive_win_probability_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true
+        }
+      },
+      "canonical": {
+        "id": 8102,
+        "revision": 21,
+        "model_version": "1.1.0",
+        "model_artifact_id": null,
+        "generated_at": "2026-09-23T21:20:48.000000Z",
+        "calculation_run_id": "32d364fd-5fed-40d2-8f4d-ed1572ba77a2"
+      },
+      "canonical_home_margin": -2,
+      "canonical_home_probability": 0.41743,
+      "canonical_total": 36.4
+    },
+    {
+      "game_id": 1753,
+      "matchup": "PHI @ CHI",
+      "legacy": {
+        "id": 86,
+        "predicted_spread": "-4.7",
+        "predicted_total": "43.7",
+        "win_probability": "0.350",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-23T21:20:45.000000Z"
+      },
+      "legacy_stages": {
+        "model": "nfl_historical_elo",
+        "legacy": [],
+        "blended": [],
+        "qb_form": {
+          "applied": true,
+          "enabled": true,
+          "signal_spread": -1.423,
+          "effective_weight": 0.22
+        },
+        "true_epa": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "line_matchup": {
+          "weight": 0.18,
+          "applied": true,
+          "enabled": true,
+          "signal_spread": 4
+        },
+        "market_blend": {
+          "applied": true,
+          "enabled": true
+        },
+        "epa_component": [],
+        "actual_weather": {
+          "applied": false,
+          "enabled": true
+        },
+        "analysis_layer": {
+          "applied": true,
+          "enabled": true
+        },
+        "preseason_signal": {
+          "reason": "true_epa_already_applied",
+          "applied": false,
+          "enabled": true
+        },
+        "total_environment": {
+          "weight": 0.35,
+          "applied": true,
+          "enabled": true
+        },
+        "contextual_factors": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 1.38
+        },
+        "rolling_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "depth_chart_injuries": {
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": -3.05
+        },
+        "player_position_grades": {
+          "reason": null,
+          "applied": true,
+          "enabled": true
+        },
+        "adaptive_point_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true,
+          "spread_adjustment": 0.024
+        },
+        "automated_calibration_tweaks": {
+          "applied": true,
+          "enabled": true
+        },
+        "opponent_adjusted_efficiency": {
+          "reason": "feature_disabled",
+          "applied": false,
+          "enabled": false
+        },
+        "adaptive_win_probability_calibration": {
+          "reason": "calibrated",
+          "applied": true,
+          "enabled": true
+        }
+      },
+      "canonical": {
+        "id": 8103,
+        "revision": 17,
+        "model_version": "1.1.0",
+        "model_artifact_id": null,
+        "generated_at": "2026-09-23T21:20:48.000000Z",
+        "calculation_run_id": "a868c329-bd35-4ca5-b088-c03da0066704"
+      },
+      "canonical_home_margin": -1.7,
+      "canonical_home_probability": 0.429637,
+      "canonical_total": 47.9
+    }
+  ],
+  "heartbeats": [
+    {
+      "command": "espn:sync-nfl-games-scoreboard 20260923",
+      "status": "success",
+      "ran_at": "2026-09-23T22:53:09.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 3128,
+        "scheduled_name": "NFL: Live Scoreboard Sync"
+      }
+    },
+    {
+      "command": "espn:sync-nfl-injuries",
+      "status": "success",
+      "ran_at": "2026-09-23T22:53:08.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 2697,
+        "scheduled_name": "NFL: Sync Injuries"
+      }
+    },
+    {
+      "command": "sports:ai-daily-predictions --sport=nfl --season=2026 --days-forward=7 --limit=4 --retry-rate-limit=2 --retry-rate-limit-delay=30",
+      "status": "success",
+      "ran_at": "2026-09-23T22:50:30.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 25478,
+        "scheduled_name": "NFL: Context-Aware AI Prediction Analysis"
+      }
+    },
+    {
+      "command": "nfl:grade-signal-observations --season=2026 --limit=1000 --batch-size=250",
+      "status": "success",
+      "ran_at": "2026-09-23T22:50:14.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 9569,
+        "scheduled_name": "NFL: Grade Signal Observations"
+      }
+    },
+    {
+      "command": "espn:sync-nfl-game-details --lookback-days=7 --days-forward=1 --limit=50 --latest",
+      "status": "success",
+      "ran_at": "2026-09-23T22:49:07.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 2794,
+        "scheduled_name": "NFL: Sync Game Details"
+      }
+    },
+    {
+      "command": "nfl:research-pipeline --days-forward=7 --limit=8 --ingest-only",
+      "status": "success",
+      "ran_at": "2026-09-23T22:45:58.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 52103,
+        "scheduled_name": "NFL: Ingest Research Evidence"
+      }
+    },
+    {
+      "command": "nfl:sync-odds --days=8",
+      "status": "success",
+      "ran_at": "2026-09-23T22:40:13.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 5441,
+        "scheduled_name": "NFL: Research Market Refresh"
+      }
+    },
+    {
+      "command": "nfl:research-readiness --days-forward=2",
+      "status": "success",
+      "ran_at": "2026-09-23T22:35:17.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 637,
+        "scheduled_name": "NFL: Research Readiness"
+      }
+    },
+    {
+      "command": "nfl:calculate-play-epa --season=2026 --limit=4",
+      "status": "success",
+      "ran_at": "2026-09-23T22:28:06.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 2189,
+        "scheduled_name": "NFL: Calculate Incremental Play EPA"
+      }
+    },
+    {
+      "command": "nfl:research-pipeline --days-forward=7 --no-ingest --limit=4",
+      "status": "success",
+      "ran_at": "2026-09-23T21:40:18.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 193147,
+        "scheduled_name": "NFL: Build Research Revisions"
+      }
+    },
+    {
+      "command": "nfl:generate-predictions --season=2026 --date=2026-09-23 --days-forward=8",
+      "status": "success",
+      "ran_at": "2026-09-23T21:20:45.000000Z",
+      "error": null,
+      "metadata": {
+        "recorded_by": "command_finished_listener"
+      }
+    },
+    {
+      "command": "sports:sync-futures-odds --sport=nfl --season=2026",
+      "status": "success",
+      "ran_at": "2026-09-23T21:10:16.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 3389,
+        "scheduled_name": "NFL: Sync Futures Odds"
+      }
+    },
+    {
+      "command": "nfl:research-pipeline --grade --grade-limit=250 --grade-batch-size=50 --grade-retry-after-minutes=55",
+      "status": "success",
+      "ran_at": "2026-09-23T20:55:18.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 10857,
+        "scheduled_name": "NFL: Grade Research Revisions"
+      }
+    },
+    {
+      "command": "nfl:sync-game-weather --season=2026 --days-back=0 --days-forward=8 --force",
+      "status": "success",
+      "ran_at": "2026-09-23T19:05:24.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 16275,
+        "scheduled_name": "NFL: Sync Game Weather"
+      }
+    },
+    {
+      "command": "espn:sync-nfl-pregame-metadata --season=2026 --days-forward=8 --limit=32",
+      "status": "success",
+      "ran_at": "2026-09-23T18:55:14.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 6485,
+        "scheduled_name": "NFL: Sync Pregame Metadata"
+      }
+    },
+    {
+      "command": "nfl:materialize-signal-observations --season=2026",
+      "status": "success",
+      "ran_at": "2026-09-23T15:26:06.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 59921,
+        "scheduled_name": "NFL: Materialize Signal Observations"
+      }
+    },
+    {
+      "command": "sports:operations-sentinel --sport=nfl --season=2026 --validate-only --skip-ai-review",
+      "status": "success",
+      "ran_at": "2026-09-23T15:25:11.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 5060,
+        "scheduled_name": "NFL: Operations Sentinel"
+      }
+    },
+    {
+      "command": "sports:record-shadow-bet-decisions --sport=nfl",
+      "status": "success",
+      "ran_at": "2026-09-23T15:15:09.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 5444,
+        "scheduled_name": "NFL: Record Shadow Bet Decisions"
+      }
+    },
+    {
+      "command": "nfl:sync-player-props",
+      "status": "success",
+      "ran_at": "2026-09-23T15:11:43.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 97996,
+        "scheduled_name": "NFL: Sync Player Props"
+      }
+    },
+    {
+      "command": "nfl:calculate-team-metrics --season=2026",
+      "status": "success",
+      "ran_at": "2026-09-23T14:30:17.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 13541,
+        "scheduled_name": "NFL: Calculate Team Metrics"
+      }
+    },
+    {
+      "command": "nfl:calculate-elo --season=2026",
+      "status": "success",
+      "ran_at": "2026-09-23T14:00:13.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 6140,
+        "scheduled_name": "NFL: Calculate Elo"
+      }
+    },
+    {
+      "command": "nfl:grade-player-props --season=2026",
+      "status": "success",
+      "ran_at": "2026-09-23T13:40:19.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 6176,
+        "scheduled_name": "NFL: Grade Player Props"
+      }
+    },
+    {
+      "command": "nfl:evaluate-canonical-predictions --season=2026",
+      "status": "success",
+      "ran_at": "2026-09-23T13:35:11.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 4874,
+        "scheduled_name": "NFL: Evaluate Canonical Predictions"
+      }
+    },
+    {
+      "command": "nfl:grade-predictions --season=2026",
+      "status": "success",
+      "ran_at": "2026-09-23T13:30:11.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 6041,
+        "scheduled_name": "NFL: Grade Predictions"
+      }
+    },
+    {
+      "command": "espn:sync-nfl-current --skip-teams",
+      "status": "success",
+      "ran_at": "2026-09-23T13:00:19.000000Z",
+      "error": null,
+      "metadata": {
+        "exit_code": 0,
+        "duration_ms": 4394,
+        "scheduled_name": "NFL: Sync Current Week"
+      }
+    }
+  ],
+  "research": [
+    {
+      "game_id": 1743,
+      "created_at": "2026-09-23T18:39:55.000000Z",
+      "revised": {
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "predicted_total": 44.3,
+        "win_probability": 0.262,
+        "confidence_score": 73.8,
+        "predicted_spread": -10.9
+      },
+      "eligibility": {
+        "status": "pass",
+        "reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "eligible": false,
+        "data_reasons": [],
+        "data_complete": true,
+        "model_reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "model_approved": false
+      },
+      "refresh": {
+        "deferred_reason": null,
+        "evidence_current": true,
+        "candidate_current": true
+      }
+    },
+    {
+      "game_id": 1746,
+      "created_at": "2026-09-23T18:54:07.000000Z",
+      "revised": {
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "predicted_total": 39.2,
+        "win_probability": 0.292,
+        "confidence_score": 70.81,
+        "predicted_spread": -9.1
+      },
+      "eligibility": {
+        "status": "hold",
+        "reasons": [
+          "research_incomplete_or_stale",
+          "unresolved_research_questions",
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "eligible": false,
+        "data_reasons": [
+          "research_incomplete_or_stale",
+          "unresolved_research_questions"
+        ],
+        "data_complete": false,
+        "model_reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "model_approved": false
+      },
+      "refresh": {
+        "deferred_reason": null,
+        "evidence_current": false,
+        "candidate_current": false
+      }
+    },
+    {
+      "game_id": 1739,
+      "created_at": "2026-09-23T19:26:27.000000Z",
+      "revised": {
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "predicted_total": 44.1,
+        "win_probability": 0.727,
+        "confidence_score": 72.67,
+        "predicted_spread": 9.9
+      },
+      "eligibility": {
+        "status": "pass",
+        "reasons": [
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "eligible": false,
+        "data_reasons": [],
+        "data_complete": true,
+        "model_reasons": [
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "model_approved": false
+      },
+      "refresh": {
+        "deferred_reason": null,
+        "evidence_current": true,
+        "candidate_current": true
+      }
+    },
+    {
+      "game_id": 1738,
+      "created_at": "2026-09-23T20:38:10.000000Z",
+      "revised": {
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "predicted_total": 38,
+        "win_probability": 0.659,
+        "confidence_score": 65.87,
+        "predicted_spread": 5.3
+      },
+      "eligibility": {
+        "status": "pass",
+        "reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "eligible": false,
+        "data_reasons": [],
+        "data_complete": true,
+        "model_reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "model_approved": false
+      },
+      "refresh": {
+        "deferred_reason": null,
+        "evidence_current": true,
+        "candidate_current": true
+      }
+    },
+    {
+      "game_id": 1744,
+      "created_at": "2026-09-23T20:38:54.000000Z",
+      "revised": {
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "predicted_total": 37.9,
+        "win_probability": 0.595,
+        "confidence_score": 59.49,
+        "predicted_spread": 3.6
+      },
+      "eligibility": {
+        "status": "hold",
+        "reasons": [
+          "research_incomplete_or_stale",
+          "unresolved_research_questions",
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "eligible": false,
+        "data_reasons": [
+          "research_incomplete_or_stale",
+          "unresolved_research_questions"
+        ],
+        "data_complete": false,
+        "model_reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "model_approved": false
+      },
+      "refresh": {
+        "deferred_reason": null,
+        "evidence_current": false,
+        "candidate_current": false
+      }
+    },
+    {
+      "game_id": 1745,
+      "created_at": "2026-09-23T20:39:31.000000Z",
+      "revised": {
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "predicted_total": 41.7,
+        "win_probability": 0.412,
+        "confidence_score": 58.75,
+        "predicted_spread": -3.1
+      },
+      "eligibility": {
+        "status": "pass",
+        "reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "eligible": false,
+        "data_reasons": [],
+        "data_complete": true,
+        "model_reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "model_approved": false
+      },
+      "refresh": {
+        "deferred_reason": null,
+        "evidence_current": true,
+        "candidate_current": true
+      }
+    },
+    {
+      "game_id": 1747,
+      "created_at": "2026-09-23T21:37:52.000000Z",
+      "revised": {
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "predicted_total": 40.5,
+        "win_probability": 0.588,
+        "confidence_score": 58.8,
+        "predicted_spread": 3.2
+      },
+      "eligibility": {
+        "status": "pass",
+        "reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "eligible": false,
+        "data_reasons": [],
+        "data_complete": true,
+        "model_reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "model_approved": false
+      },
+      "refresh": {
+        "deferred_reason": null,
+        "evidence_current": true,
+        "candidate_current": true
+      }
+    },
+    {
+      "game_id": 1748,
+      "created_at": "2026-09-23T21:38:42.000000Z",
+      "revised": {
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "predicted_total": 39.9,
+        "win_probability": 0.69,
+        "confidence_score": 69.02,
+        "predicted_spread": 7.7
+      },
+      "eligibility": {
+        "status": "pass",
+        "reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "eligible": false,
+        "data_reasons": [],
+        "data_complete": true,
+        "model_reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "model_approved": false
+      },
+      "refresh": {
+        "deferred_reason": null,
+        "evidence_current": true,
+        "candidate_current": true
+      }
+    },
+    {
+      "game_id": 1749,
+      "created_at": "2026-09-23T21:39:28.000000Z",
+      "revised": {
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "predicted_total": 42,
+        "win_probability": 0.396,
+        "confidence_score": 60.39,
+        "predicted_spread": -2.7
+      },
+      "eligibility": {
+        "status": "pass",
+        "reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "eligible": false,
+        "data_reasons": [],
+        "data_complete": true,
+        "model_reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "model_approved": false
+      },
+      "refresh": {
+        "deferred_reason": null,
+        "evidence_current": true,
+        "candidate_current": true
+      }
+    },
+    {
+      "game_id": 1750,
+      "created_at": "2026-09-23T21:40:17.000000Z",
+      "revised": {
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "predicted_total": 45.1,
+        "win_probability": 0.346,
+        "confidence_score": 65.43,
+        "predicted_spread": -5
+      },
+      "eligibility": {
+        "status": "pass",
+        "reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "eligible": false,
+        "data_reasons": [],
+        "data_complete": true,
+        "model_reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "model_approved": false
+      },
+      "refresh": {
+        "deferred_reason": null,
+        "evidence_current": true,
+        "candidate_current": true
+      }
+    },
+    {
+      "game_id": 1751,
+      "created_at": "2026-09-23T21:52:54.000000Z",
+      "revised": {
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "predicted_total": 40.4,
+        "win_probability": 0.513,
+        "confidence_score": 51.25,
+        "predicted_spread": 0.7
+      },
+      "eligibility": {
+        "status": "pass",
+        "reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "eligible": false,
+        "data_reasons": [],
+        "data_complete": true,
+        "model_reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "model_approved": false
+      },
+      "refresh": {
+        "deferred_reason": null,
+        "evidence_current": true,
+        "candidate_current": true
+      }
+    },
+    {
+      "game_id": 1753,
+      "created_at": "2026-09-23T21:53:53.000000Z",
+      "revised": {
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "predicted_total": 43.7,
+        "win_probability": 0.351,
+        "confidence_score": 64.87,
+        "predicted_spread": -4.7
+      },
+      "eligibility": {
+        "status": "hold",
+        "reasons": [
+          "research_incomplete_or_stale",
+          "unresolved_research_questions",
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "eligible": false,
+        "data_reasons": [
+          "research_incomplete_or_stale",
+          "unresolved_research_questions"
+        ],
+        "data_complete": false,
+        "model_reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "model_approved": false
+      },
+      "refresh": {
+        "deferred_reason": null,
+        "evidence_current": false,
+        "candidate_current": false
+      }
+    },
+    {
+      "game_id": 1752,
+      "created_at": "2026-09-23T21:54:51.000000Z",
+      "revised": {
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "predicted_total": 42.4,
+        "win_probability": 0.499,
+        "confidence_score": 50.11,
+        "predicted_spread": 0
+      },
+      "eligibility": {
+        "status": "pass",
+        "reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "eligible": false,
+        "data_reasons": [],
+        "data_complete": true,
+        "model_reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "model_approved": false
+      },
+      "refresh": {
+        "deferred_reason": null,
+        "evidence_current": true,
+        "candidate_current": true
+      }
+    },
+    {
+      "game_id": 1740,
+      "created_at": "2026-09-23T22:52:48.000000Z",
+      "revised": {
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "predicted_total": 39.4,
+        "win_probability": 0.481,
+        "confidence_score": 51.93,
+        "predicted_spread": -1
+      },
+      "eligibility": {
+        "status": "pass",
+        "reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "eligible": false,
+        "data_reasons": [],
+        "data_complete": true,
+        "model_reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "model_approved": false
+      },
+      "refresh": {
+        "deferred_reason": null,
+        "evidence_current": true,
+        "candidate_current": true
+      }
+    },
+    {
+      "game_id": 1741,
+      "created_at": "2026-09-23T22:53:21.000000Z",
+      "revised": {
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "predicted_total": 40.4,
+        "win_probability": 0.71,
+        "confidence_score": 71.02,
+        "predicted_spread": 9.3
+      },
+      "eligibility": {
+        "status": "pass",
+        "reasons": [
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "eligible": false,
+        "data_reasons": [],
+        "data_complete": true,
+        "model_reasons": [
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "model_approved": false
+      },
+      "refresh": {
+        "deferred_reason": null,
+        "evidence_current": true,
+        "candidate_current": true
+      }
+    },
+    {
+      "game_id": 1742,
+      "created_at": "2026-09-23T22:53:22.000000Z",
+      "revised": {
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "predicted_total": 40.5,
+        "win_probability": 0.476,
+        "confidence_score": 52.39,
+        "predicted_spread": -1.3
+      },
+      "eligibility": {
+        "status": "hold",
+        "reasons": [
+          "research_incomplete_or_stale",
+          "research_game_attempt_limit_reached",
+          "research_candidate_changed",
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "eligible": false,
+        "data_reasons": [
+          "research_incomplete_or_stale",
+          "research_game_attempt_limit_reached",
+          "research_candidate_changed"
+        ],
+        "data_complete": false,
+        "model_reasons": [
+          "general_model_does_not_approve",
+          "specialist_tier_does_not_approve",
+          "specialist_market_scores_spread_tier_does_not_approve"
+        ],
+        "model_approved": false
+      },
+      "refresh": {
+        "deferred_reason": "research_game_attempt_limit_reached",
+        "evidence_current": false,
+        "candidate_current": false
+      }
+    }
+  ],
+  "tests": {
+    "passed": 43,
+    "assertions": 338,
+    "duration_seconds": 3.65,
+    "scope": "In-memory SQLite; four focused local test files; not a complete system suite or accuracy backtest."
+  }
+}

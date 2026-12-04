@@ -1,0 +1,27 @@
+{
+  "scope": "Source-only candidate role command peer against exact User and provenance guard; no reviewer test execution",
+  "sources": [
+    {
+      "path": "/private/tmp/picksports-final-repair-4w5klbqm/app/Console/Commands/SyncUserRoles.php",
+      "sha256": "da77f1eae060fed44e1ecf9d632dc8347c98f86232641e6d5a4ffb5c620afda8",
+      "depth": "full candidate command"
+    },
+    {
+      "path": "app/Models/User.php",
+      "sha256": "544e74ef59f8520ee958a491e8144a971eb67ce7ee0a7c4de661d2f39f8b272f",
+      "depth": "targeted guard/resolved-tier branches"
+    },
+    {
+      "path": "app/Services/Billing/BillingRoleEntitlements.php",
+      "sha256": "ddc510bd3942955339ece4c8a3562327e243a188008d426ea36598a5bd163788",
+      "depth": "targeted guard/resolved-tier branches"
+    }
+  ],
+  "disposition": "No new established defect within managed skip/legacy preservation scope",
+  "limits": [
+    "Not atomic fleet/User transaction concurrency acceptance; concurrent managed classification may safely refuse at repeated guard",
+    "250 user batch does not independently cap subscription history per user",
+    "Operator CLI output includes emails; no remote exposure established",
+    "Owner actual fixture proof attribution only"
+  ]
+}

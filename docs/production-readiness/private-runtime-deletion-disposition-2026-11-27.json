@@ -1,0 +1,86 @@
+{
+  "scope": "private candidate only; original shared pending deletions unchanged",
+  "authorization": "User explicitly approved all necessary changes; removal of obsolete duplicate paths retains migrated tests and no located runtime callers",
+  "items": [
+    {
+      "path": "app/Actions/CBB/TunePossessionCoefficient.php",
+      "preimage_sha256": "bfec0ff89ea1fb582c714ef558dc7ab06618c651bb69cf2393fb2eb33ee88208",
+      "archived_preimage": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/retired-duplicate-and-unused-preimages/app/Actions/CBB/TunePossessionCoefficient.php",
+      "decision": "retire unused already-deleted runtime source; literal candidate caller search found only declaration"
+    },
+    {
+      "path": "app/Services/TeamLogoStorage.php",
+      "preimage_sha256": "098968d939589ccabfdebda93352040bc961a659657df37b2bae5bf85f8dc92a",
+      "archived_preimage": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/retired-duplicate-and-unused-preimages/app/Services/TeamLogoStorage.php",
+      "decision": "retire unused already-deleted runtime source; literal candidate caller search found only declaration"
+    },
+    {
+      "path": "app/Services/TeamMetrics/TeamRecordService.php",
+      "preimage_sha256": "307c9e5eb0f68f7a7e0a3d93d141aeceeda982224c948e863d18441cfbdfe223",
+      "archived_preimage": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/retired-duplicate-and-unused-preimages/app/Services/TeamMetrics/TeamRecordService.php",
+      "decision": "retire unused already-deleted runtime source; literal candidate caller search found only declaration"
+    },
+    {
+      "path": "tests/Feature/Settings/ProfileUpdateTest.php",
+      "preimage_sha256": "2618f8802b1dcbfeb95c580d0d6ccf747ff1b4735ff1de7cb031ff796f73aa30",
+      "archived_preimage": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/retired-duplicate-and-unused-preimages/tests/Feature/Settings/ProfileUpdateTest.php",
+      "decision": "retire obsolete original path; all original cases retained in default-discovered standalone SQLite suite",
+      "replacement": "tests/Integration/SQLite/ProfileUpdateTest.php",
+      "replacement_sha256": "ce3653a6fd6088ced663c40bbe2b0e4653a5d625b1d30eaf62b85aae5a804651",
+      "retained_test_titles": [
+        "profile page is displayed",
+        "profile information can be updated",
+        "email verification status is unchanged when the email address is unchanged",
+        "user can delete their account",
+        "correct password must be provided to delete account"
+      ]
+    },
+    {
+      "path": "tests/Feature/MLB/MlbTabularModelIntegrationTest.php",
+      "preimage_sha256": "56adc948f60eee598ea55f5e94db365cd573a739693fbdb7f7e7f2b4d4b6bd7a",
+      "archived_preimage": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/retired-duplicate-and-unused-preimages/tests/Feature/MLB/MlbTabularModelIntegrationTest.php",
+      "decision": "retire obsolete original path; all original cases retained in default-discovered standalone SQLite suite",
+      "replacement": "tests/Integration/SQLite/MlbTabularModelIntegrationTest.php",
+      "replacement_sha256": "aa85636813d55d0f2e82eebe3eb3ee74b184d00be8de607b464895d83ad342ed",
+      "retained_test_titles": [
+        "registers and invokes a verified Python MLB bundle with the finalized contract",
+        "records canonical MLB shadow outputs and tracking-only no-bet decisions",
+        "returns stable readiness and inference failure reasons without publishing",
+        "runs the active MLB challenger and latest promoted champion together when unpinned"
+      ]
+    }
+  ],
+  "discovery_before": {
+    "exit_code": 255,
+    "reason": "obsolete Feature and migrated Integration MLB helper both declare mlbTabularRunFixture",
+    "log": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/root-duplicate-migrated-tests-before.log"
+  },
+  "survivor_validation": {
+    "passed": 8,
+    "failed": 1,
+    "assertions": 132,
+    "reason_for_failure": "profile page HTTP rendering requires private Vite build manifest, not generated yet",
+    "log": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/root-retained-migrated-tests-after.log",
+    "replay_after_build_pending": true
+  },
+  "full_default_discovery": {
+    "exit_code": 1,
+    "reason": "separate automatic-merge duplicate Pest title in NflCanonicalMarketLifecycleTest",
+    "owner": "backend_database_audit",
+    "log": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/root-full-default-discovery-after-retirement.log"
+  },
+  "survivor_replay_after_build": {
+    "passed": 9,
+    "assertions": 132,
+    "php_memory_limit": "128M",
+    "test_seconds": 13.13,
+    "source_unchanged": true,
+    "log": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/root-retained-migrated-tests-built-after.log"
+  },
+  "full_default_discovery_repair": {
+    "owner": "backend_database_audit",
+    "result": "9296 test declarations; exit0; no test bodies executed",
+    "reason": "second byte-identical median-quote test merged twice; preserved first and all distinct cases",
+    "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/backend-default-discovery-attempt1.json"
+  }
+}

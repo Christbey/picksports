@@ -1,0 +1,73 @@
+{
+  "created_at_utc": "2026-11-28T03:54:05.730749+00:00",
+  "finding": "Final CBB NCAA tournament game with exactly one missing score was treated as a known win/loss in baseline forecast API; computed loser received is_eliminated=true and three stored positive probabilities returned as0.",
+  "source_reachability": [
+    "Nullable SQL INTEGER scorecolumns in actual cbb_games migration; Game fillable retains null.",
+    "GameData ScoreObservation parser distinguishes null and0; CBB SyncGames status and scorefields stored independently. GameFinalizationDispatcher explicitly delays work when final status arrives before bothscores.",
+    "Authenticated /api/v2/sports/cbb/forecasts?season=2026 real request/controller/query/resource path; baseline branch when no completed tournament state snapshot.",
+    "Existing tests cover scheduled fallback/nullforecasts and stored quote freshness but not one-sided finalscores."
+  ],
+  "fix": "Exactly whereNotNull(home_score) and whereNotNull(away_score) added to cbbEliminatedTeamIds; no comparator, modelprobability, price, sourcewriter, season/status/tournament/snapshot policy changed.",
+  "proof": {
+    "before": {
+      "failed": 2,
+      "passed": 6,
+      "assertions": 225,
+      "pest_seconds": 1.88,
+      "wrapper_seconds": 1.930657916
+    },
+    "same8after": {
+      "passed": 8,
+      "assertions": 252,
+      "pest_seconds": 2.31,
+      "wrapper_seconds": 2.39394425
+    },
+    "three_file_compatibility": {
+      "passed": 36,
+      "assertions": 462,
+      "existing_cases_unchanged": 28,
+      "pest_seconds": 2.73,
+      "wrapper_seconds": 2.78150725
+    },
+    "memory_limit": "128M",
+    "Pint2": "--test exit0, no source edits",
+    "raw_http": "All eight each phase captured200 JSONL via reviewed PHPUnitPrepared/LaravelRequestHandled sidecar; no requesttokens/cookies saved."
+  },
+  "integrity": {
+    "selected_source_before": 5078,
+    "effective_source": 5079,
+    "selected_source_post_only_runtime_delta": true,
+    "vendor15859_unchanged": true,
+    "existing_two_tests_unchanged": {
+      "tests/Feature/Api/V2/ForecastEvidenceIntegrityTest.php": "fe44dce3350b395fe3d54c42830ceb91589703b832c49c35e98f55e27e0d52ab",
+      "tests/Feature/Api/V2/SportForecastEndpointContractTest.php": "f4431cc68b7d90c68c2fb9a48fdb8933ae867dfd6bdb4b5b8af986d530c9392c"
+    },
+    "new_test_exact_approved_bytes_preserved": true,
+    "source_pins": {
+      "app/Services/Api/V2/SportForecastQuery.php": "0ffef7ae9e7b146939aef66e11437c39a5456fdb2fddebc7d1729b4af358f498",
+      "app/Http/Controllers/Api/V2/SportForecastController.php": "a03d2e75b1faf6d1454ddb2aa5b4aa9514bf6b0c3f29eb3ad347918949eb3975",
+      "app/Http/Requests/Api/V2/SportForecastIndexRequest.php": "77c6bb8c8bd67403b5161f277162c063fbefb8d0684119f890c5bebabb2c3f50",
+      "app/Http/Resources/CBB/TournamentForecastResource.php": "97231e251c31aad7ef02df2fea854a68bd4788d2cc4572ce63c2f42c827195d1",
+      "app/Models/CBB/Game.php": "fd130c10fcde61eeaff9faa7fcceaede2cdcef18a39b7d216ef58de28eb7306e",
+      "database/migrations/2026_01_30_030301_create_cbb_games_table.php": "71d3f2df89cd5bc5fdc6c4f4ef90a1dd4547faa4c042c9f08f6c84da06e1b29d",
+      "app/Actions/ESPN/CBB/SyncGames.php": "ef417e3123aa2ffa29fa7bb58ac0a08870b1c5dc21f5feab73b9c07f63c4c18f",
+      "app/Actions/ESPN/AbstractSyncGames.php": "750746f0667a6a56c4f69d0e0379723cb472fd55e2459f90fd343e790c1c1802",
+      "app/DataTransferObjects/ESPN/GameData.php": "b8cf9977bf5b44d5714a49adc0580938425858b3d716b4c0822d16a7b5d268ce",
+      "app/DataTransferObjects/ESPN/Concerns/ParsesEspnGameFields.php": "1ae86fc505a728ae978f4048cc2381e823a3fbc91f0effcf2c6791afc2c01876",
+      "app/Support/ScoreObservation.php": "0a54210c1b45276b53df69e650e27418de2a8c194dda3ff705a94cef7852a99e",
+      "app/Services/GameFinalizationDispatcher.php": "0d2c9f824a5bf20d60143bf06aac75a8c421ff9bcecfc1cd5116ff8f60d4733e",
+      "app/Actions/ESPN/Concerns/UpdatesGameFromSummary.php": "df26c34de8f3a18e1d10987dc61ac5f142231da8ac3d92386005018602eb8eb9",
+      "tests/Feature/Api/V2/ForecastEvidenceIntegrityTest.php": "fe44dce3350b395fe3d54c42830ceb91589703b832c49c35e98f55e27e0d52ab",
+      "tests/Feature/Api/V2/SportForecastEndpointContractTest.php": "f4431cc68b7d90c68c2fb9a48fdb8933ae867dfd6bdb4b5b8af986d530c9392c",
+      "routes/api-v2.php": "dbb62196fdbfef51fd003099a93b01a745892831700a7408faca7802e83a36aa"
+    }
+  },
+  "limits": [
+    "SQLite local functional evidence, not MySQL/native concurrency/storage certification or live provider incidence.",
+    "Synthetic authenticated user configured tierbypass follows existing API test fixture; auth/payment/approval policy unchanged.",
+    "No provider/model/query mocks, network refresh, model fit, messages, approval, generation or migrations on production.",
+    "No candidate/shared app/index/source adoption; UI97 and failed Full11 frozen96 remain separate epochs.",
+    "Whole final query and newtest read; existing request/controller/producer/delegates only targeted trace here, not new whole-file credit.",
+    "Existing cache TTL/whole-season collection/bounds behavior unchanged; no all-route, all-schema or fullforecast calibration certificate."
+  ]
+}

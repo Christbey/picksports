@@ -1,0 +1,179 @@
+{
+  "backup_captured_at": "2026-09-19T11:05:24-05:00",
+  "total_history_rows": 6892,
+  "seasons": {
+    "2021": {
+      "rows": 1332,
+      "teams": 123,
+      "transitions": 1209,
+      "gaps_over_1": 817,
+      "max_gap": 120.9,
+      "same_date_transitions": 0,
+      "mean_abs_gap": 19.74,
+      "gap_rate_percent": 67.6
+    },
+    "2022": {
+      "rows": 1344,
+      "teams": 123,
+      "transitions": 1221,
+      "gaps_over_1": 802,
+      "max_gap": 136.2,
+      "same_date_transitions": 0,
+      "mean_abs_gap": 17.582,
+      "gap_rate_percent": 65.7
+    },
+    "2023": {
+      "rows": 1356,
+      "teams": 123,
+      "transitions": 1233,
+      "gaps_over_1": 824,
+      "max_gap": 147.8,
+      "same_date_transitions": 0,
+      "mean_abs_gap": 18.026,
+      "gap_rate_percent": 66.8
+    },
+    "2024": {
+      "rows": 1374,
+      "teams": 122,
+      "transitions": 1252,
+      "gaps_over_1": 838,
+      "max_gap": 126.6,
+      "same_date_transitions": 0,
+      "mean_abs_gap": 18.192,
+      "gap_rate_percent": 66.9
+    },
+    "2025": {
+      "rows": 1316,
+      "teams": 123,
+      "transitions": 1193,
+      "gaps_over_1": 847,
+      "max_gap": 116.4,
+      "same_date_transitions": 0,
+      "mean_abs_gap": 20.461,
+      "gap_rate_percent": 71.0
+    },
+    "2026": {
+      "rows": 170,
+      "teams": 118,
+      "transitions": 52,
+      "gaps_over_1": 0,
+      "max_gap": 0.5,
+      "same_date_transitions": 0,
+      "mean_abs_gap": 0.213,
+      "gap_rate_percent": 0.0
+    }
+  },
+  "largest_examples": [
+    {
+      "season": 2023,
+      "team_id": 157,
+      "prior_game_id": 4108,
+      "game_id": 4109,
+      "previous_ending": 1440.0,
+      "inferred_next_start": 1587.8,
+      "gap": 147.8
+    },
+    {
+      "season": 2022,
+      "team_id": 419,
+      "prior_game_id": 3428,
+      "game_id": 3419,
+      "previous_ending": 1563.0,
+      "inferred_next_start": 1426.8,
+      "gap": 136.2
+    },
+    {
+      "season": 2024,
+      "team_id": 619,
+      "prior_game_id": 4933,
+      "game_id": 5079,
+      "previous_ending": 1599.0,
+      "inferred_next_start": 1472.4,
+      "gap": 126.6
+    },
+    {
+      "season": 2021,
+      "team_id": 213,
+      "prior_game_id": 2482,
+      "game_id": 2274,
+      "previous_ending": 1464.0,
+      "inferred_next_start": 1584.9,
+      "gap": 120.9
+    },
+    {
+      "season": 2023,
+      "team_id": 157,
+      "prior_game_id": 4107,
+      "game_id": 3769,
+      "previous_ending": 1588.0,
+      "inferred_next_start": 1470.3,
+      "gap": 117.7
+    },
+    {
+      "season": 2025,
+      "team_id": 213,
+      "prior_game_id": 1583,
+      "game_id": 1584,
+      "previous_ending": 1546.0,
+      "inferred_next_start": 1429.6,
+      "gap": 116.4
+    },
+    {
+      "season": 2022,
+      "team_id": 419,
+      "prior_game_id": 3419,
+      "game_id": 5411,
+      "previous_ending": 1447.0,
+      "inferred_next_start": 1562.6,
+      "gap": 115.6
+    },
+    {
+      "season": 2025,
+      "team_id": 163,
+      "prior_game_id": 1507,
+      "game_id": 1488,
+      "previous_ending": 1426.0,
+      "inferred_next_start": 1541.4,
+      "gap": 115.4
+    },
+    {
+      "season": 2023,
+      "team_id": 157,
+      "prior_game_id": 4110,
+      "game_id": 4111,
+      "previous_ending": 1555.0,
+      "inferred_next_start": 1440.3,
+      "gap": 114.7
+    },
+    {
+      "season": 2024,
+      "team_id": 176,
+      "prior_game_id": 5026,
+      "game_id": 5673,
+      "previous_ending": 1540.0,
+      "inferred_next_start": 1653.2,
+      "gap": 113.2
+    },
+    {
+      "season": 2022,
+      "team_id": 419,
+      "prior_game_id": 3427,
+      "game_id": 3388,
+      "previous_ending": 1427.0,
+      "inferred_next_start": 1539.8,
+      "gap": 112.8
+    },
+    {
+      "season": 2023,
+      "team_id": 372,
+      "prior_game_id": 4033,
+      "game_id": 4274,
+      "previous_ending": 1433.0,
+      "inferred_next_start": 1545.0,
+      "gap": 112.0
+    }
+  ],
+  "method": "Within-team same-season order by stored date then game_id then history id; inferred pregame rating=ending minus stored rounded change. >1 Elo threshold exceeds rounding tolerance. No same-day kickoff tie assumptions needed unless same_date_transitions nonzero.",
+  "total_transitions": 6160,
+  "total_gaps_over_1": 4128
+}

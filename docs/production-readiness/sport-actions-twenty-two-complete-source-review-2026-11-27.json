@@ -1,0 +1,217 @@
+{
+  "schema": "complete-source-review-v1",
+  "observed_at_utc": "2026-11-27T23:18:10.542829+00:00",
+  "files": 22,
+  "lines": 1075,
+  "rows": [
+    {
+      "path": "app/Actions/CBB/CalculateElo.php",
+      "sha256": "8b7b8114e2f60c4ddbe1efc47a70e12f6df79c2bbf66057d3fcc2c10807381ac",
+      "lines": 46,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/CBB/CalculateTeamMetrics.php",
+      "sha256": "2868875c361e99841a22f2ca72a105eea9d16f83d1c464642dd13699df044e3e",
+      "lines": 70,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/CBB/CalculateTeamTrends.php",
+      "sha256": "427f88ff793b5ae4fe5a2314328fcb494740adbb3be4beaf67f4d86f9ffed574",
+      "lines": 55,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/CBB/RefreshTeamPlayEpa.php",
+      "sha256": "992e8c433ddc02e57742a7f91d922d2ca4efb308592038f50be96f97ab98ad77",
+      "lines": 48,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/CFB/CalculateTeamTrends.php",
+      "sha256": "4e1d5776310dd1096bfc949eea6a4e588b5109f3f5ef2ad6d08c030cfd6fd0b9",
+      "lines": 59,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/CFB/GenerateCanonicalPrediction.php",
+      "sha256": "c15afe02440c1e13eb48e191cde17d28d2257c204244ba86ba347b0527c82418",
+      "lines": 28,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/MLB/GenerateCanonicalPrediction.php",
+      "sha256": "19678a34ca0de6eb9fb0e656884faf6010050a20eded15bca41b4d9d7d565661",
+      "lines": 21,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/NBA/CalculateBettingValue.php",
+      "sha256": "c7d5bf7f21a671b7694314c3042bb2c9d08a6f615fc3057d2b9d955767d91c96",
+      "lines": 64,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/NBA/CalculateElo.php",
+      "sha256": "45528af6312c0ca80f119300405c088ea4e9e5fb36975fda5e75a153dca56ab3",
+      "lines": 32,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/NBA/CalculateTeamMetrics.php",
+      "sha256": "ebc1137ed04e29355872358b67d0011ff059eae9e49ff67d21071a241eedd5a6",
+      "lines": 61,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/NBA/CalculateTeamTrends.php",
+      "sha256": "2a6d716caa68bcc60b332cd8404c55a20ee53a43964958c88e4ca27bf85d4891",
+      "lines": 57,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/NFL/CalculateElo.php",
+      "sha256": "7ee50fb599fa312e2ea0a3e0887f343813f5d349082e0ab322aadb88aa71b6f2",
+      "lines": 43,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/NFL/CalculateLiveWinProbability.php",
+      "sha256": "e59052a2e7988253c7153a7530de3e5fe4715076743e674dbb7f11c909c47aab",
+      "lines": 42,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/NFL/GenerateCanonicalPrediction.php",
+      "sha256": "bb94dcd4ff872ce26d152e868f6c4e3569e3069a7e7bac6800c27688295d294c",
+      "lines": 27,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/NFL/LiveGameState.php",
+      "sha256": "4a86aca937029e9e029e18fa239083735495e095967b6945fd020c52cab91da9",
+      "lines": 64,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/NFL/UpdateLivePrediction.php",
+      "sha256": "8db10b5ede3be94331e7ce67b74aac360376615ae9b1c0bfe35fe381b5a917df",
+      "lines": 54,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/WCBB/CalculateElo.php",
+      "sha256": "6e34df91b9f84119d299c6f39b223d6dc1824fc13775c823c3cdafe57c46dfc9",
+      "lines": 32,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/WCBB/CalculateTeamMetrics.php",
+      "sha256": "8350c79a01b9c43b3386db18f6658f27218a54c6d1277a0b33c01a4ff02907a4",
+      "lines": 81,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/WCBB/CalculateTeamTrends.php",
+      "sha256": "9976d8f4e16f84b39f181e2b9ced3b25a1d47764d763fbf1c17954c56befcbd0",
+      "lines": 55,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/WCBB/GenerateCanonicalPrediction.php",
+      "sha256": "7a56ebe7517ca15da5e1bf39bc0e4115fcbec4e75eff9fe88869c3c0b10ef4b8",
+      "lines": 32,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/WNBA/CalculateTeamMetrics.php",
+      "sha256": "7485f35f3b0081efca212142c60beae37f6420be915a5678a176c6164165f52b",
+      "lines": 47,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/WNBA/CalculateTeamTrends.php",
+      "sha256": "13fca183a5048ae57840a751d2a5a9fd5f7b88e981f306e80ba135013e8073b6",
+      "lines": 57,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    }
+  ],
+  "observations": [
+    "Sport Elo wrappers select sport/rating model and configured postseason, K/margin/SOS factors. Reviewed selection and direct implementation, not empirical validation or full inherited write/locking correctness; configured divisors and finite metrics remain owning-base input contracts.",
+    "CBB metrics use TeamMetricSample and withhold EPA when required samples incomplete; RefreshTeamPlayEpa requires metric denominator agreement then bulk updates. Its sample-read-to-write interval and hold update acknowledgement are not independently fenced/certified by these wrappers.",
+    "WCBB metrics exclude unknown/future starts and require usable paired games equal completed coverage; shouldGateByMinimumGames false is explicit existing policy, not changed or called calibrated. Underlying coverage query/current-owner concurrency remains separate.",
+    "NBA/WNBA metrics choose distinct models/configuration; NBA includes EPA and validation/logging, WNBA explicitly excludes true-EPA persistence. Shared calculator source not credited from these wrappers.",
+    "College basketball trend wrappers exclude quarter and drive collectors; NBA/WNBA include quarter collectors. CFB uses16game default and drive category. Existing model-relative descriptions remain distinct from market ATS.",
+    "Canonical generators delegate snapshot/calculation/publish to lifecycle orchestrator; CFB/NFL/WCBB add decision/spread records only after publish. This wrapper does not prove cross-recorder atomicity or approve models.",
+    "NFL LiveGameState validates stored score/clock/status and explicit overtime duration; clamps provisional probability and labels heuristic. Live update preview does not persist, execute subsequently resolves baseline and records/clears store; same-source concurrency and target acknowledgement delegated.",
+    "NBA outcome matching normalizes names and aliases then allows substring matches; team-location ambiguity is a source candidate requiring actual provider/outcome reproduction, not a demonstrated wrong market selection in this pass."
+  ],
+  "changes": "None. No provider, forecast generation, database mutation, jobs or fits executed."
+}

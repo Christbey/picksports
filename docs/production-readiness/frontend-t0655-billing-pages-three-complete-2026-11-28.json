@@ -1,0 +1,32 @@
+{
+  "files": 3,
+  "lines": 753,
+  "coverage_sha256": "09d5580af6e0e7dda90781399e6bb838c95cea736038fd3b07ed64d5099ac7cf",
+  "rows": [
+    {
+      "path": "resources/js/pages/Subscription/Operation.vue",
+      "sha256": "6c3a14e082680bf4482b5e573966aa683ec8812d39f5d3cb2125a734e25639a5",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 162,
+      "semantic_notes": "Intent-ID/generation-owned bounded30polls,10s abort and4s retry; validates response ID/status/message, terminal/uncertain/expired holds distinct, HTTPS Stripe-host continuation rejects credentials/port/hash; no automatic purchase retry or paid-access claim."
+    },
+    {
+      "path": "resources/js/pages/Subscription/Manage.vue",
+      "sha256": "025a21ac1350edf1bd2481844a42e4b9ad48f32184ec031cbac36988300afaea",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 290,
+      "semantic_notes": "Effective access distinct billing plan/status and observed period, explicit server can_cancel/resume precedence, billing_review warning, pending/error portal and cancel/resume forms. Client fallbacks are not provider policy guarantees."
+    },
+    {
+      "path": "resources/js/pages/settings/Subscription.vue",
+      "sha256": "4ce43cb5598d89f4c29ce20d18a454dbd254aee14d53de3e3e8ea9e58bcda191",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 301,
+      "semantic_notes": "Settings counterpart with same access/billing distinction and server capabilities, pending/error actions and scheduled access date, explicit reload on successful cancel/resume. No subscription provider/checkout execution or entitlement change."
+    }
+  ],
+  "scope": "Private current whole source; no application/provider/payment execution, no new confirmed defect or access policy change."
+}

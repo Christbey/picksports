@@ -1,0 +1,17 @@
+{
+  "status": "archived_scoped_proof_no_release_certificate",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/mlb-live-observed-state-private-proof-20261128-final.tar.gz",
+  "sha256": "8237cd900e1b7f81fd09917e2f4db26637a348e5bde7c5eefad23c4ea107f196",
+  "bytes": 4341527,
+  "payloads": 112,
+  "members": 113,
+  "full_stream_readback": true,
+  "mode": "0600",
+  "historical_prefix": 109,
+  "current_index_count": 109,
+  "current_index_sha256": "db348c3ed12f63bc904cb9145fc06b1a6a3a2ced876470649e07fed4b9a741f2",
+  "scope": "Adopted private109 ONLY2paths, portable54historical evidence and actual newdependency108 native55/531strict0 (53owning+2private schema50 diagnostics); initial107two schema-prerequisite failures preserved as setup refutation, no capacity defect/newDDL. No Full12/current whole release transfer.",
+  "source_index_environment_barriers": true,
+  "no_extraction_or_runtime_index_pointer_mutation": true,
+  "completed_at_utc": "2026-11-28T06:54:12.100298+00:00"
+}

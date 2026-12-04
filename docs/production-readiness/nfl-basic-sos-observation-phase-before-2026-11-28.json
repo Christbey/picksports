@@ -1,0 +1,21 @@
+{
+  "finding_id": "NFL-BASIC-SOS-OBSERVATION-PHASE-01",
+  "status": "open_reproduced",
+  "source": "app/Actions/NFL/CalculateTeamMetrics.php",
+  "source_sha256": "afaf0a9b428167546c262024bd56db6767a828dd18e8192e0face1bf90133c2a",
+  "before_cases": 9,
+  "genuine_failures": 4,
+  "supported_positives": 5,
+  "assertions": 51,
+  "errors": 0,
+  "skips": 0,
+  "evidence_root": "/private/tmp/ops-nfl-basic-sos-plan-9hq9qg47",
+  "evidence_sha256": {
+    "before-receipt.json": "14ac6b26e2ba9a0a477d3ff39fd2aee3e9875f5351eb292a112f981014a2ae28",
+    "before-junit.xml": "fa2f60a414a729efd377351d8fec2592d4114dbeaabcbdc9e96363b85aa22625",
+    "before-raw-trace.jsonl": "b3dbdd0580041871447d8d23e17e021778930766ba55934b9c94780ccbdf59a2",
+    "before.log": "1bc692bda106413c183a94c161c3d2a165a79131dfb96902158b37052fab0f3a"
+  },
+  "effect": "Actual public execute(team,2026,2) persists basic SOS0.5 instead of0.0 or1.0 when secondary opponent finals have one missing score or belong to preseason/postseason. Primary completed-game sample remains one regular-season game.",
+  "scope": "Synthetic SQLite before only; runtime unchanged, no provider/production/native access. Zero score, complete regular result and existing tie exclusion positives pass. Repair pending, futureSOS/math/policy unrelated. Full12 includes original runtime."
+}

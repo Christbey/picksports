@@ -1,0 +1,69 @@
+{
+  "scope": "Primary-only MLB source-fence actual connection/policy rechecks; native pending",
+  "before": {
+    "log": "/private/tmp/picksports-mlb-source-primary-clock-before.log",
+    "failed": 2,
+    "passed": 1,
+    "assertions": 7,
+    "duration_seconds": 4.75,
+    "classification": "two actual commit-boundary callbacks returned without requested refusal; no target writes in these two callbacks"
+  },
+  "after": {
+    "log": "/private/tmp/picksports-mlb-source-primary-clock-after.log",
+    "passed": 23,
+    "assertions": 185,
+    "duration_seconds": 36.65,
+    "memory_limit": "128MiB"
+  },
+  "pint": "/private/tmp/picksports-mlb-source-primary-clock-pint.log",
+  "files": [
+    {
+      "path": "app/Services/MLB/MlbTabularSourceFence.php",
+      "sha256": "31b225e5935d11607b8772712c6de92af9bbbbbec7a00f0bd4419b764b5bb54c",
+      "scope": "targeted source-fence/staging/inference compatibility"
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbTabularSourceFenceTest.php",
+      "sha256": "a4a614aeebb62649e7149c5029515745151333003daea0a1cb42a07b3a57c42c",
+      "scope": "targeted source-fence/staging/inference compatibility"
+    },
+    {
+      "path": "app/Services/MLB/MlbModelRunAdmissionGuard.php",
+      "sha256": "614a4fcec5acd69838404357d4567895bf4cfc2ef5ed0af3ff72662406a0785b",
+      "scope": "targeted source-fence/staging/inference compatibility"
+    },
+    {
+      "path": "app/Services/MLB/MlbTabularSnapshotReader.php",
+      "sha256": "d43b64b1dd15c33f500064fb673b6a33f39e4ef04b29158289b4e7cf0ce2a352",
+      "scope": "targeted source-fence/staging/inference compatibility"
+    },
+    {
+      "path": "app/Services/MLB/MlbTabularModelInferenceService.php",
+      "sha256": "8cbf66f3fe9e7c037e070676f177565d864ac9a408e07897c7fdc14254c0b2b5",
+      "scope": "targeted source-fence/staging/inference compatibility"
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbTabularModelIntegrationTest.php",
+      "sha256": "aee1edd8e0a56a380238acafe2a54992e80e1938a9b08ccf58484b47d212fda1",
+      "scope": "targeted source-fence/staging/inference compatibility"
+    },
+    {
+      "path": "app/Services/Sports/Elo/EloSqlClockPolicy.php",
+      "sha256": "8a7ecaf7777a251b168156e4cd78682f2c0a72f36800ab648496da280f85ca30",
+      "scope": "declared backend-owned dependency; own primary callsite exercised"
+    },
+    {
+      "path": "app/Services/Sports/Elo/EloSqlClockToken.php",
+      "sha256": "ad827cd04e2de8548792061763a250bd5f815be93fd392219eea83fa31d64742",
+      "scope": "declared backend-owned dependency; own primary callsite exercised"
+    }
+  ],
+  "inference_current_diff": "/private/tmp/picksports-mlb-tabular-inference-current-diff.patch",
+  "limitations": [
+    "No native primary-only source gate acceptance",
+    "SQLite cannot prove MySQL session timezone or gap locks",
+    "No arbitrary callback IO/connection-rewiring certification",
+    "Artifact eligibility, weekly/remote/cohort/promotion entrances remain open",
+    "Pint updated test imports/format after run; app source unchanged by that Pint"
+  ]
+}

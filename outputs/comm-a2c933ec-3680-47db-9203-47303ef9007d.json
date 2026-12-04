@@ -1,0 +1,5 @@
+{
+  "status": "command.running",
+  "output": "CFB weather sync complete. Created 62, updated 8, skipped 3, failed 0.\n",
+  "exitCode": null
+}

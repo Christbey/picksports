@@ -1,0 +1,104 @@
+{
+  "status": "ACCEPTED_SCOPED_PORTABLE_SOURCE_EVIDENCE_NO_ADOPTION",
+  "manifest": "/private/tmp/ops-nfl-qb-profile-before-plan-4e_tr_75/final-overlay/manifest.json",
+  "manifest_sha256": "4863b06dd26652518f3d6c5619b9c378e24ab9272fec1553e5021e47637d8961",
+  "report_sha256": "0f642f2643258950042e750931ae617afdac875e4c96dc15d30f360c1779bb07",
+  "evidence_rehashed": 55,
+  "current2preimages_posts_verified": true,
+  "review_depth": "Whole final newtest plus full3-hunk runtime diff, complete generate/publish entry and consumed QB source-selection/form methods; original large generator full-file review is Root existing5797-line record, NOT a new independent whole5797 claim.",
+  "reviewed_context_ranges": [
+    "generate/execute/preview1-365",
+    "applyQbFormBlend715-815",
+    "QB identity/priorStats3595-4115",
+    "NflPredictionPublisher whole and SnapshotRecorder record/local context"
+  ],
+  "newtest_lines_whole_read": 287,
+  "junit": {
+    "before": {
+      "cases": 5,
+      "assertions": 31,
+      "failures": 3,
+      "errors": 0,
+      "skips": 0
+    },
+    "after": {
+      "cases": 5,
+      "assertions": 34,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "final": {
+      "cases": 40,
+      "assertions": 271,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "five_unique_display_pairs_retained": true,
+    "opaque_catalog_claim": false
+  },
+  "independently_reconciled_numerical_conservation": [
+    {
+      "case": [
+        "qb-form",
+        null,
+        "mutable"
+      ],
+      "six_numeric_fields_exact": true,
+      "entire_outputs_exact": true,
+      "verified": false
+    },
+    {
+      "case": [
+        "qb-form",
+        "2026-07-20 12:00:00",
+        "mutable"
+      ],
+      "six_numeric_fields_exact": true,
+      "entire_outputs_exact": true,
+      "verified": false
+    },
+    {
+      "case": [
+        "elo-only",
+        null,
+        "mutable"
+      ],
+      "six_numeric_fields_exact": true,
+      "entire_outputs_exact": true,
+      "verified": true
+    },
+    {
+      "case": [
+        "qb-form",
+        null,
+        "observed-identity"
+      ],
+      "six_numeric_fields_exact": true,
+      "entire_outputs_exact": true,
+      "verified": false
+    },
+    {
+      "case": [
+        "qb-form",
+        null,
+        "no-sample"
+      ],
+      "six_numeric_fields_exact": true,
+      "entire_outputs_exact": true,
+      "verified": true
+    }
+  ],
+  "source_assessment": "Per-generate metadata reset; internal actual qb_form.applied stricttrue on final nonconfigured profile withholds PIT attestation, uses existing unverified_reconstruction/resolver and marks snapshot model-lineage reason. Calculation/fallback/source selectors/weights/outputs/defaults unchanged. Nonfinal/configured and nonapplied behavior preserved.",
+  "unsupported_boundary": "Real pregame append-only depth identity snapshots are qualified for identity only. Both ESPN PlayerStat and NFLverse weekly consumed form queries still select mutable numeric rows without immutable pregame observation receipts. No fully verified observed-form positive was fabricated; elo-only/no-sample are existing diagnostic positives, not universalPIT certificates.",
+  "limits": [
+    "SyntheticSQLite only; no native/current-source concurrency/allinputPIT/production/approval/modelmath certificate.",
+    "Tiny existingPHPcalibration compatibility computations retained, no externalPythonfit or calibration activation.",
+    "Root original3 and first5 fixture errors plus missingSOURCE_VERSION compatibility error and initialPint failure remain separate immutable epochs.",
+    "Explicit synthetic patched-generator sourceDigest version is test metadata prerequisite, not releaseGitcommit.",
+    "Full12 predates repair; isolatedownerCOW also contains unrelated acceptedSOS delta.",
+    "SnapshotRecorder/publisher broader persistence/foreignobserver/inheritedTX concerns are outside this narrow metadata-attestation repair.",
+    "No reviewerPHP/test/providerexecution or candidate/index/docs writes."
+  ]
+}

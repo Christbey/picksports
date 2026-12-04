@@ -1,0 +1,153 @@
+{
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "at_utc": "2026-11-27T21:34:28.359209+00:00",
+  "scope": "20 substantive complete runtime service files, distinctfrom prior10+20wrapperbatch. Selectionbased explicit path/hashreviewrecords notsnapshot inventories; prior unstructured/peer reads mayexist, nofirsteverclaim.",
+  "records": [
+    {
+      "path": "app/Services/MetricValidator.php",
+      "sha256": "8a586ba7efe391c9e3cb1717a09300fb8345070b9022ae5d394737478d2a410d",
+      "lines": 95,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/NFL/Research/ResearchSpendGuard.php",
+      "sha256": "366e0eb76c4ad63004457133991f4b9a1f723f3f0160d62315467b8ab54bea57",
+      "lines": 91,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/NFL/Matchups/NflMatchupDefensiveSize.php",
+      "sha256": "a48fb34b86232871821943f7b973c79f4ba3beb264956d928f209476db762364",
+      "lines": 93,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/NFL/NflTrueEpaReadinessService.php",
+      "sha256": "48527a2f9a2244dd9da13b60a884eed34ba7b406874c520eeeafe7910a29b4e1",
+      "lines": 94,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/Predictions/Review/CurrentPredictionReview.php",
+      "sha256": "e3e5878f6126e84a207a2e639199e356b62685647b8920e9bee5f76f3fa2a4e6",
+      "lines": 96,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/NFL/Research/ResearchClaimGrounding.php",
+      "sha256": "4b9e6adf6ba995d329294263051de543245c781411c1ac6afc6386ea1fb9dfb2",
+      "lines": 103,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/NFL/Research/ResearchRefreshPolicy.php",
+      "sha256": "9fb0a970565e9702d494980f8aaa530d67678acf13267bebc8756f8f07e62f69",
+      "lines": 108,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/NFL/NflSpreadBacktestEvaluator.php",
+      "sha256": "0818e464cd8b62b32e24aa2bbfd604f2dc48cd5e21e18894ec823a380b4ed97e",
+      "lines": 109,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/NBA/WinProbabilityCalibrationInferenceService.php",
+      "sha256": "1ddd10d280718466224b1f9b06def9be91abfeb1a9c00c7825d1efa2a68bf7e6",
+      "lines": 114,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/CFB/Live/Overtime/OvertimeProjector.php",
+      "sha256": "4d8a8554bf73173894130c31380f02dc555217d84c0ba9f4f33ccd608f4ffc03",
+      "lines": 115,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/Trends/TrendForecastSource.php",
+      "sha256": "0cd517ca911ecb4629e25bc86e0a3c002fe0cb84b5dad99432c69f860703cb67",
+      "lines": 115,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/CBB/CbbSeasonInputs.php",
+      "sha256": "14eb6a68e9c045f0830c7a095d393f60e0a1300344ad0b9552bc63c45d92ac39",
+      "lines": 108,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/CFB/Predictions/CfbQuarterbackAdjustment.php",
+      "sha256": "e1bc79f9027cd59dc2e9a24075dd724611f429473297d89910a71057bd6aa8f6",
+      "lines": 104,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/CFB/Scoring/CfbScoreDistribution.php",
+      "sha256": "9f8e60c6d1c30f6506c9653d9f397193b1da51ff12ebd279ce22f89703252e11",
+      "lines": 118,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/CFB/Signals/CfbFootballSignalJointModel.php",
+      "sha256": "3b8475f62c4d1fa11d4332b0286e5993d78909a1bd60d32b6cf391ffbab9ff8b",
+      "lines": 119,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/CFB/TeamTotals/HistoricalTeamTotalProjector.php",
+      "sha256": "f26204df516b2eb5cc802da2703f3e5814d8053ff016b9b2029df286fa6f752d",
+      "lines": 123,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/BettingRecommendations/NflPropParticipation.php",
+      "sha256": "ebfe2b197be9348674d3b304da6bb61873962257c1f5d2d3ea00fdea2044a73a",
+      "lines": 131,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/Validation/PredictionValidationCoverage.php",
+      "sha256": "1bc6deb02e4478fcb1923966b440bf285b97ed85b604aa2fdb18dff50f712918",
+      "lines": 131,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/NFL/Simulation/SimulationHistory.php",
+      "sha256": "e08764b52e3a080f9eedd552fe81ce0072fece028ab8765719f29040438bc139",
+      "lines": 137,
+      "depth": "complete-file source review only"
+    },
+    {
+      "path": "app/Services/Predictions/CalculationReleaseManager.php",
+      "sha256": "5c5faadbc0ed3fd7888b284e1f4d9b2f05a23e7de99ecf3c667abfd7458221c4",
+      "lines": 139,
+      "depth": "complete-file source review only"
+    }
+  ],
+  "lines": 2243,
+  "notes": {
+    "research": "Spendguard cache global15slease/block3s accounts ledgerlastday+pergame budgets/attempts/cooldown, callback owns actualstart. No SQL uniqueness/leaseoverrun guarantee; metadata bodies unbounded bythisfile. Grounding requires allowed present nonnullapplicationref or exact officialdocURL+normalizedexcerpt; verified reference doesnotprove semanticclaim matches value. Refreshpolicy current/partial reuse requiresgame/sport/time/fingerprint/candidate and boundedfreshness; kickoff helper sourcequalification inherited notcertified.",
+    "defensive_size": "Snapshot/link observed/source dates+season/team/playerunique/GSISunique/dimensionranges, cross-team measurement explicitlytagged notplayercoverage. All-team roster/header loads not globallybounded; firstlinks replace targetteamcharts. Exactknown-roster historical sourceauthority notdemonstrated anew.",
+    "readiness": "TrueEPA prepare defaultquarantined/off checks then exactteam-season targets; recalculates missing3values. NonNULLnotfinite predicate and numericcasts source-only followup; no flag change. Validationcoverage selects configuredlifecycle+CFBdelegate, frozenbasketball metricfinitepositive/season/release/sourceidentity gates; no new universal sourceproof.",
+    "review": "Currentreview reads only, fingerprint/freshness/creatednotfuture checks and freshdeterministicdecision constrain storedoutput; no new AI/work creation here. NBAreuse/evidenceinputs delegated.",
+    "backtest": "NFLsportsbookline sign normalized thenpick/cover/CLV andimplausibilityflags; numericfinite callercontract not enforced bytypedfloatalone, source-only not a demonstratedsupportedbadinput.",
+    "calibration": "NBA calibration enabled/shadow config, registeredforPath/materialize chain, promoted-only liveapply; fallbacklocalunregisteredJSON allowedshadow, alpha/beta is_numeric notfinite, Fileget/decode no localbodybound. Supportedartifactproducer validation/callers needbeforecontrols; no calibration/default retune.",
+    "overtime": "CFB observedstate matchesperiod/scores/fresh3min then completedpossessions or>=30independent historicalgames empiricalprojection; malformedtimestamp parse/type/completedarray and castedunknownscore are source-only concern. Currentbuilder contract needs tracing. Allhistory loaded/cacheday, notboundedresourcecertificate.",
+    "trends": "Canonicalchunk25/fromPrediction provenance gate then scalarlineage, strictlegacy forecastupdatedbeforekickoff; currentcache relation modes retained. Strictlegacy UTCclock assumption and metadatafinite gate needactualsupportedcontrols beforedefectclaim.",
+    "season_inputs": "CBBsource reconciledregular current/prior beforetargetdate andboxscorequality, weightedpriorretention/transition/venue/rolling; zero possessions possible onlyifquality contract permits. No newmath/parameterchange.",
+    "quarterback": "Version/status/countedplays/games/identity/finiteEPA baseline, shrunkreplacementdelta boundedteamcap, removesgenericQBpenalty andapplyonceafterblend. Callerpolicy/marketcompleteness needed; baselineplaysfinite gap onlysourcefinding.",
+    "score_distribution": "Normalizes probabilitysum,tie/negative checks andmarket side/participant/price, uncalibratedlabels preserved. NAN passescomparisons potentially; actualproducerrows notyetproved, no fixorfit.",
+    "signal_joint": "Source-only chronological70/30 split+daypurge, uniquegames/rarefeatures>=20/fixed100ridge/cappedwholemodelheldoutlift; no execution orsciencevalidationclaim. Matrix/inputdimension bound and finitefeatures delegated/open.",
+    "historical_total": "Independentexperimental current/prior3seasonFBSscorehistoryexcludeentiretargetday,12alternatingridgeiterations, thresholds, no calibratedprobability. Instancelocalfits/affiliations cache key season/date notDBsourcehash; currentfreshness/callerlifetime unproved.",
+    "participation": "Samecurrentteam completedseason prioractualkickoff, recordedstat exactteam, latestfullpregameinjuryreport/source/entry timestamps, unresolvedabsence explicitnotzero; no sourceclockcertforrawunqualifiedoldkickoff.",
+    "simulation": "Bothcorpora sourceversion/time/maturity/excludedtarget/finitevalidmeans and1024cap; canonicalreleaseID matching. Actual fit pair rawscorecasts/currentconnection/cache limits source-only, no syntheticfit.",
+    "release_manager": "Completeapprove/retire/invalidate currentlock+state/hash/evidence checks andtimezone normalization. DefaultDBtransaction/staticquery mayignoreinputconnection; updateboolean ignored, fresh mayreturnunchanged lifecycle onlistener cancellation; componentowner/sport coherence notexplicitlycompared beforepromoted/hashes/schema checks. These requireactualsyntheticbeforecontrols, not established productionissue or automaticapproval."
+  },
+  "established_new_defects": [],
+  "limits": [
+    "No tests/native/provider/fits/science/default/approval/sourcechanges",
+    "Source concern is not proven supported badinput or deployedissue",
+    "No production/concurrency/resource/globalcurrentconnection certificate"
+  ],
+  "coverage_sha256": "72f8d3ce0a390d3c38d0c1ce63411bdfb026c22509ea0e6ed9e96d561bf58659"
+}

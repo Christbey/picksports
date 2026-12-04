@@ -1,0 +1,15 @@
+{
+  "root": "/private/tmp/picksports-nov27-root-repair-71zi1maf",
+  "base": "/private/tmp/picksports-nov27-integration-91vnecat",
+  "parent_manifest_sha256": "4fcd2b503a8b3f6f01d8e5328f8ecf429c9d29c0139ec52be39e23c446417bdc",
+  "copy_parent_source_matched": true,
+  "declared_overlays": {
+    "app/Services/Predictions/CanonicalTeamInputSnapshotBuilder.php": "aba11add413eab5d4e778279bfb3d6cd2a09c70b982cf97ffa706d4baf7a1d5a",
+    "app/Services/NFL/NflPlayoffRandom.php": "81c192ff033d3dae6e19c888d89c70bde964f54de7b06916568a5182ae05c846",
+    "tests/Unit/CanonicalInputSourceTimestampTest.php": "699c2b21d09a69ac024328de55619038d2412777cd6722b3f6bf30b4e8107c09",
+    "tests/Unit/NflPlayoffRandomEndpointTest.php": "428a7246f66b48762d1c1b0b7fb4a0e5f801263707b27dd6623c9e67ae3c8edb",
+    "tests/Unit/ML/LocalTrainingExecutorTest.php": "d6710434b467786e758f9ed8f938b42e46a95b5ac5a08238c658ed01ae982365"
+  },
+  "real_environment_copied": false,
+  "scope": "Mutable root repair candidate from completed immutable full checkpoint, with exactly five declared root overlays"
+}

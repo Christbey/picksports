@@ -1,0 +1,10 @@
+{
+  "status": "accepted_scoped_adoption_readback",
+  "targets": 17,
+  "all_current_postimages_match": true,
+  "all_existing_backups_match_preimages": true,
+  "shared_application_preimages_unchanged": true,
+  "index112_prefix_preserved": true,
+  "receipt_sha256": "c568093398268522ad6b48eec40a18d6b1025e994f19299a2b2768d867d6ce5d",
+  "limits": "Readback only, no runtime execution or release certificate."
+}

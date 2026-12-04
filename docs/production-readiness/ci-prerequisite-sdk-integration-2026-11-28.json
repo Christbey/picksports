@@ -1,0 +1,43 @@
+{
+  "status": "SCOPED_PRIVATE124_THREE_SOURCE_INTEGRATION_QUALIFIED_PENDING_HOSTED_REPLAY",
+  "paths": [
+    ".github/workflows/tests.yml",
+    "scripts/prepare_sdk_spec.py",
+    "scripts/test_prepare_sdk_spec.py"
+  ],
+  "base_commit": "86c9127c72f349f4b2a612749807e92f61fad950",
+  "base_private_index": 123,
+  "workflow": {
+    "scope": "Standalone Node root-component tests require generated Laravel route helpers, absent after standalone-only workspace build. All24hosted failure blocks were missing Wayfinder modules; existing quality job already generates them. Seven-lane repartition keeps standalone prerequisite and all opaquePHP10344 identities; actualdiscovery only, hostedreplay pending.",
+    "actual_local": "Fresh generated292helpers then existing standalone typecheck/build +same673 title set:673pass0fail/cancel/skip. Source/vendor/Node/currentGit barriers intact. Hostedafterpass not claimed.",
+    "receipt_sha256": "6eee71fba7490809973dc699414ab1f4eadec15dff160254c68437bdccb7542a"
+  },
+  "SDK_core": {
+    "scope": "SDK3.0 adapter standalone type:null normalization only; published3.1 API unchanged. Original5unitcontrols retained, expanded8beforefail\u21928afterpass, real full3generation and TS/Swiftcompile controls bound by accepted report.",
+    "manifest_sha256": "46d3ebb20807a4e5bd06da1a75df0d5a7447ff58c39f1859f1fc1712c4222be7",
+    "report_sha256": "ed549de2a2367ff7fe8efcc771f0bce792158b8743155841c6318564f1ef472e",
+    "remaining": "Required-nullable date/datetime serializer question stays separate pending Front/Root controls; no SDK runtime-complete or Kotlin compile pass claim.",
+    "independent_peer_sha256": "91a3ae1acefd52b1366e60fbaca23c1a1287ed7bb39235e39ec4ef63b0b28f99",
+    "Root_whole_review_sha256": "0143762055f1e0925b17afa9b150e8fe23e93396d89beabc3aa14b329975c824"
+  },
+  "targets": "Only three source files in R/C; sharedapplication and allother source/env/locks unaffected. CleanGit index notstaged; no commit/push/deployment. Bothprivateadoptionindexes append124 while preserving exact123prefix.",
+  "historical_scopes": "Full15 frozen121/10344/66675, source123two docs+EOF, hostedfirstCI failures preserved; new124source proof not transferred backward.",
+  "source_review_scope": "Both final SDK source files wholly read independently; workflow previously-whole-reviewed source plus exact job-only prerequisite delta. No new unique first-read credit.",
+  "new_unique_first_read_credit": 0,
+  "seven_lane_partition": {
+    "source_packet_sha256": "e1b0b68be42b6d64c893c3f807ef029b2bb144c75bcf91cbcfd2358e4091ffe7",
+    "catalog_receipt_sha256": "ab5dbe18157b131fa37f33a153db1dbaa0afc67a3d54c6315dc0a5dfa51ecf53",
+    "counts": [
+      2209,
+      2446,
+      2405,
+      2777,
+      273,
+      230,
+      4
+    ],
+    "actual_unique_disjoint_union": 10344,
+    "body_free_only": true,
+    "scope": "Four fast Architecture/Unit/Feature suites; twoSQLiteIntegration20minute lanes; originalfour ARMisolated tests lane7. Genericstrictverifier --shards7; no timeoutincrease, tests/assertions/skips unchanged. Firsthosted4lane/MySQLtimeouts retained; this metadata declaration is not hostedbodypass."
+  }
+}

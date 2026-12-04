@@ -1,0 +1,22 @@
+{
+  "scope": "Whole primary source only; no reviewer execution or transitive certification.",
+  "files": [
+    {
+      "path": "tests/Feature/Predictions/PredictionCalculationLifecycleTest.php",
+      "sha256": "0d2917989363e516667d9f75b1f898a2273d9a712d94608f7a33d18ab4bf13e2",
+      "lines": 449,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole synthetic calculator/snapshot lifecycle: frozen release selection, revision/publication ordering, signed-zero hashing, timing/capture/source cutoff refusal and failed-run audit; queue fake, fixture approval not empirical model qualification."
+    },
+    {
+      "path": "tests/Feature/CanonicalVuePredictionSourcesTest.php",
+      "sha256": "f95cb6b1f9dd22b958b2dffd40b3713a083473f876b2e8841e27d03cf8d2c8f9",
+      "lines": 566,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole seven-sport canonical Inertia/API source contracts: legacy identity exclusion, latest evaluations, ordered bounded row hydration/JSON release, CFB board startup/live version selectors, stale live projection/weather/quotes and decision-held rendering. HTTP payload assertions with Vite bypass, not browser/SSR/performance or source-data scientific certificate."
+    }
+  ],
+  "new_finding_claims": []
+}

@@ -1,6 +1,6 @@
 # API V2 Endpoint Contracts
 
-Last reviewed: 2026-09-26. All 86 registered route entries are listed below; GET also supports HEAD.
+Route table reconciled against local source on 2026-11-25: all 89 registered route entries are listed below; GET also supports HEAD. This count check is separate from complete route authorization/workflow certification.
 
 Read the [API reference](api-v2-reference.md) for authentication, supported sports, filters, examples and errors. Schema names resolve under `components.schemas` in [OpenAPI](openapi-v2.json). These are schema identifiers, not literal JSON wrapper names. Extensible sport fields are defined in the resources and contract tests.
 
@@ -12,6 +12,7 @@ This inventory is based on `php artisan route:list --path=api/v2 --json` and `ph
 
 | Method | Full path | JSON request schema | Success response schema | Write behavior |
 | --- | --- | --- | --- | --- |
+| `GET` | `/api/v2/auth/context` | — | 200 `FrontendContextResponse` | — |
 | `POST` | `/api/v2/auth/device-sessions` | `NativeDeviceSessionStoreRequest` | 201 `NativeDeviceTokenResponse` | Write limit |
 | `POST` | `/api/v2/auth/device-sessions/refresh` | `NativeDeviceSessionRefreshRequest` | 200 `NativeDeviceTokenResponse` | — |
 | `DELETE` | `/api/v2/auth/device-sessions/{deviceSession}` | — | 204 empty | Key, Write limit |
@@ -29,6 +30,7 @@ This inventory is based on `php artisan route:list --path=api/v2 --json` and `ph
 | Method | Full path | JSON request schema | Success response schema | Write behavior |
 | --- | --- | --- | --- | --- |
 | `GET` | `/api/v2/admin/payload-inspector` | — | 200 `PayloadInspectorResponse` | — |
+| `POST` | `/api/v2/admin/{sport}/games/{game}/analysis/retry` | — | 202 `GameAnalysisRetryResponse` | Admin only, Write limit |
 | `GET` | `/api/v2/admin/nfl/games/{game}/research-retry` | — | 200 `NflResearchRetryResponse` | Admin only |
 | `POST` | `/api/v2/admin/nfl/games/{game}/research-retry` | — | 202 `NflResearchRetryResponse` | Admin only, Write limit, per-game deduplication |
 | `GET` | `/api/v2/alert-preferences` | — | 200 `AlertPreferenceResponse` | — |
@@ -57,7 +59,17 @@ This inventory is based on `php artisan route:list --path=api/v2 --json` and `ph
 | `DELETE` | `/api/v2/user-bets/{bet}` | — | 204 empty | Key, Write limit |
 | `PUT` | `/api/v2/user-bets/{bet}` | `UserBetUpdateRequest` | 200 `UserBetResponse` | Key, Write limit |
 
+### Mutation and export details
+
+Group creation commits the group and its owner membership in one database transaction. Keyed operations marked `Key` additionally serialize on a durable receipt and commit their local business writes and successful response together. They are restricted to 14 explicitly classified same-connection database operations; external side effects are not admitted. Incomplete legacy outcomes fail closed and are not expired or pruned. See the [atomic idempotency and cutover contract](production-readiness/api-idempotency-2026-11-25.md).
+
+User-bet CSV exports contain only the authenticated user's bets. Formula-leading user text in selection labels, odds and notes is prefixed with an apostrophe for spreadsheet safety, including whitespace/control-prefixed formula markers. Plain numeric odds such as `-110` retain their existing representation. Stored values are unchanged.
+
+The first-party JSON transport treats explicit HTTP 204 as no content. Other successful responses must use `application/json` or an application media type with a `+json` suffix and contain valid JSON; unexpected HTML, missing content types and malformed JSON raise `ApiProtocolError` with status, request ID and a stable reason code. CSV downloads use the export URL directly rather than the JSON transport.
+
 ## Sport data
+
+MLB daily-pick `summary`/`board_health.pregame_safe_rate` is a nullable historical stored assessment, not current safety verification. Unknown included assessments keep it null. Candidate `game.starts_at` is nullable observed current-game kickoff; `game.game_date` is calendar storage, not an inferred instant. OpenAPI names these boundaries `MlbDailyStoredAssessment` and `MlbDailyPickGame`.
 
 | Method | Full path | JSON request schema | Success response schema | Write behavior |
 | --- | --- | --- | --- | --- |
@@ -65,6 +77,7 @@ This inventory is based on `php artisan route:list --path=api/v2 --json` and `ph
 | `GET` | `/api/v2/sports/{sport}/forecasts` | — | 200 `SportForecastResponse` | — |
 | `GET` | `/api/v2/sports/{sport}/games` | — | 200 `SportGameCollectionResponse` | — |
 | `GET` | `/api/v2/sports/{sport}/games/{game}` | — | 200 `SportGameResponse` | — |
+| `GET` | `/api/v2/sports/{sport}/games/{game}/analysis/research` | — | 200 `GameResearchSummaryResponse` | Admin only |
 | `GET` | `/api/v2/sports/{sport}/games/{game}/depth-charts` | — | 200 `SportDepthChartResponse` | — |
 | `GET` | `/api/v2/sports/{sport}/games/{game}/live-betting` | — | 200 `CfbLiveBettingResponse` | — |
 | `GET` | `/api/v2/sports/{sport}/games/{game}/live-snapshot` | — | 200 `NflLiveSnapshotResponse` | — |
@@ -122,12 +135,12 @@ Required means the schema requires the field when submitting that body. Passkey 
 | `CbbBracketUpsertRequest` | `season`, `picks` | `name`, `group_id` |
 | `GroupStoreRequest` | `name` | `type`, `sport`, `season` |
 | `GroupUpdateRequest` | — | `name` |
-| `LoginRequest` | `email`, `password` | `device_name` |
+| `LoginRequest` | `email`, `password` | `device_name`, `token_profile` |
 | `NativeDeviceSessionRefreshRequest` | `refresh_token` | — |
 | `NativeDeviceSessionStoreRequest` | `device_name`, `platform` | `device_identifier` |
 | `NativePushRegistrationStoreRequest` | `provider`, `device_token` | `environment` |
 | `PasskeyAuthenticationOptionsRequest` | — | `email` |
-| `PasskeyAuthenticationVerifyRequest` | `challenge_id`, `credential_id`, `client_data_json`, `authenticator_data`, `signature` | `device_name` |
+| `PasskeyAuthenticationVerifyRequest` | `challenge_id`, `credential_id`, `client_data_json`, `authenticator_data`, `signature` | `device_name`, `token_profile` |
 | `SecurityReportRequest` | — | — |
 | `UserBetStoreRequest` | `bet_amount`, `odds`, `bet_type` | `selection_side`, `selection_label`, `line`, `notes`, `placed_at`, `prediction_id`, `prediction_sport`, `prediction_type` |
 | `UserBetUpdateRequest` | — | `bet_amount`, `odds`, `bet_type`, `selection_side`, `selection_label`, `line`, `notes`, `placed_at`, `result`, `profit_loss`, `settled_at`, `prediction_type` |
@@ -145,3 +158,33 @@ Game queries keep selected canonical forecasts separate from the sport model's l
 Stats and team metrics use explicit per-sport public field lists in `SportPublicFields`; a new schema/model field is not automatically public. Stat values honor declared model casts. Team metric numeric coercion remains compatible with the existing API. Query column capabilities in `SportQuerySchema` are checked against migrated schema in tests and must be deliberately updated alongside applicable schema changes. Missing required tables fail visibly; unsupported sport capabilities return the declared unsupported response.
 
 Prediction live fields and loaded injury impacts are prepared before resource serialization. Main page/list readers retain batch snapshot/stat/player preparation; callers of legacy injury resources must prepare the explicitly loaded graph through `PreparedInjuryImpacts`. This preparation does not load additional injury coverage. NFL legacy game resources accept a prepared live win estimate; standalone resources omit unavailable estimates rather than selecting a forecast during JSON serialization. Recommendation resources use supplied batch season summaries and make no single-prop summary query fallback.
+## Shared game research summary and review
+
+`GET /api/v2/sports/{sport}/games/{game}/analysis/research` is an additive, admin-only read endpoint for all seven supported sports. It accepts a sport-scoped legacy numeric game ID or canonical sport-event ULID. It retains API/sport access checks and the existing research prediction/spread/probability/betting-value disclosure permissions, including the established tier-bypass policy. Subscriber access remains denied even when subscription tiers are disabled. The existing NFL `/research` endpoint and its revision envelope remain unchanged.
+
+The `data` envelope contains research `status`, separate `applicability`, stored assessment/expiry timestamps, `supporting`, `concerns`, neutral `facts`, `unresolved`, source references, and an allowlisted completed-game `season_evidence` sample. Findings retain team side and provenance. Missing evidence is unavailable or partial; a completed assessment never grants betting approval. The nested `review` distinguishes pending/current/outdated/expired/deferred/failed results. Its `summary` describes the effective deterministic decision, while `context_summary` is separately labeled AI interpretation. No AI confidence score is exposed as a probability. Raw documents, prompts, provider failures, fingerprints and internal metadata are excluded. Source links must be credential-free HTTPS URLs.
+
+This GET never fetches providers, ingests sources, dispatches work, or regenerates predictions. Ordinary authentication activity bookkeeping is unchanged. The response's `capabilities.can_retry` is true only for a future scheduled/delayed game with an enabled research or review capability. Automatic dispatch settings are separate.
+
+`POST /api/v2/admin/{sport}/games/{game}/analysis/retry` explicitly queues an authorized refresh and returns 202 with `data: { status: "queued", game_id, sport }`. It uses the same disclosure policy, the admin requirement, and write throttling. Existing NFL retry URLs remain supported. A queued response establishes dispatch, not completed research or a playable selection; subsequent read responses show saved results. Normal navigation does not invoke this mutation. Shared game pages mount the admin research disclosure lazily and use bounded read polling only after an explicit retry.
+
+### Basketball leaderboard observation samples
+
+`GET /api/v2/sports/{sport}/leaderboards/players` retains nullable basketball averages and optional `field_samples`, `shooting_samples`, `minutes_samples`, and `complete_box_score_games`. Missing observations are not measured zeroes. Shooting rates require matched stored numerator/denominator observations; the estimated box-score EPA and per36 proxy require complete, matching observed cohorts. See the API reference for the exact read-time rule. Other sport aggregate contracts and endpoint filters are unchanged.
+
+### Live scoreboard calendar window
+
+The no-query-date scoreboard contract is the configured business-date slate, not a rolling exact-instant lookback. Verified starts use UTC bounds for that business date; source-qualified MLB epochs take precedence over mixed venue civil fields. Date-only inventory may have a null kickoff and must not be rendered as guessed midnight. Canonical results retain existing publication/source checks and use the same game-date selection policy as legacy results. Known real midnight is preserved. The existing global 24-row limit is applied after candidate classification. See the API reference for the bounded extra NFL legacy-carrier metadata policy.
+
+
+## November 27 private candidate: player-prop route selectors
+
+The private candidate validates player-prop `{game}` and `{player}` route IDs through the same integer/minimum-one request policy as query IDs. The route identity is authoritative over a conflicting query ID. Malformed route selectors return the existing JSON validation response (422); a syntactically valid positive ID with no matching rows retains 200 with an empty list. This is an identifier contract, not permission to disclose other accounts or bypass the existing authentication/tier policy.
+
+Omitting the selector retains the existing unscoped endpoint behavior. Direct query-service null/omitted ID filters remain unscoped, while an explicit zero stays restrictive rather than dropping its predicate. This does not add nullable HTTP ID support or change board/analyzer validation. Stored line zero, pagination, other filters and response fields remain unchanged. Owner evidence is ten malformed-route failures with two valid positives before repair and 36 passing tests / 649 assertions afterward at 256 MiB; no native concurrency or production deployment is certified. The exact private source/adoption scope is recorded in `production-readiness/prop-route-selector-private-adoption-2026-11-27.json`.
+
+The private November27 futures-route repair validates raw team route selectors through the existing Form Request before integer conversion. Malformed zero, junk, partial, exponent and overflow selectors return422. A valid route team overrides a conflicting query team; a valid unknown positive team retains200 with an empty collection. Omitted/null direct-query filters remain absent; explicit zero direct-query entity filters remain restrictive. Scoped portable evidence is38tests/353assertions across the existing five-sport futures controls; this is not verification of every route or a native SQL coercion exploit.
+
+The private post-ninth legacy game-prediction repair validates positive integer game identities before casting and keeps explicit zero query scope restrictive. Zero, junk, partial, exponent and overflow legacy route selectors return404 through the existing model-not-found channel; valid unknown positive IDs also remain404. Valid matching legacy reads preserve their prediction and game identity. The canonical read branch is unchanged. Scoped actual HTTP evidence covers the supported NFL legacy configuration plus the full58-test endpoint cohort; this does not close all route/engine identity validation.
+
+The private post-ninth generated-contract repair keeps queued research-retry fields optional in closed objects and includes its actual422 response; adds optional CFB prop `is_current`; documents the two validated prop-route integer IDs and selected request query bounds; qualifies CFB-only board filters; and includes declared numeric throttle429 responses. The internal research event FK remains integer/null; public ULID identity is a separate domain. The scoped79-test/1,652-assertion cohort uses actual queue-faked HTTP responses and a single preprimed limiter request. Only two schemas and nine operations changed; other122schemas remain byte-equivalent as parsed data. This is not complete validation of every endpoint or schema. Shared generated OpenAPI remains on the shared baseline until integrated source is adopted.

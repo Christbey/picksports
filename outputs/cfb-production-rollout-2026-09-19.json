@@ -1,0 +1,46 @@
+{
+  "deployed_commits": [
+    "5b84cd71bc9b798332887702b02e20ad94806384",
+    "424754c38b9caacca2eae9f2cf2e6fc946af03d6",
+    "f4f8dad047466646ed0fe8e86d5fceda5ea14e0f"
+  ],
+  "release": "1.3.0",
+  "release_approved_at": "2026-09-19T01:47:39Z",
+  "deployment_id": "depl-a2c7a486-401c-4e55-8f6d-87d6964f8e1e",
+  "verification": {
+    "targeted_tests": 172,
+    "assertions": 851,
+    "followup_tests": 9,
+    "build": "passed",
+    "broad_suite": "646 passed, 5 failures in pre-existing API documentation/frontend migration checks",
+    "odds_regression_tests": 31
+  },
+  "refresh": {
+    "metrics_teams": 124,
+    "odds_games": 71,
+    "odds_coverage_percent": 95.9,
+    "prop_quotes": 268,
+    "prior_season_metric_records": 123,
+    "history_games": 141,
+    "player_stat_rows": 7730,
+    "linked_prop_quotes": 241
+  },
+  "status": "deployed_refreshed_and_reassessed",
+  "completed_at": "2026-09-19T02:08:00.694410+00:00",
+  "prior_release_retired": "1.1.0",
+  "reassessment": {
+    "saturday_forecasts": 71,
+    "qualifying_spreads": 14,
+    "qualifying_props": 0,
+    "original_watchlist": {
+      "not_qualified": 29,
+      "qualifies": 9
+    }
+  },
+  "generation": {
+    "succeeded": 72,
+    "failed": 0,
+    "command_id": "comm-a2c7a543-765f-4144-a1ab-630872472c83"
+  },
+  "audit_command_id": "comm-a2c7a5aa-ae5e-4595-968d-af474293f249"
+}

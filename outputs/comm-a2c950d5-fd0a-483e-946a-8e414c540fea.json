@@ -1,0 +1,5 @@
+{
+  "status": "command.success",
+  "output": "   Illuminate\\Contracts\\Cache\\LockTimeoutException  \n",
+  "exitCode": 0
+}

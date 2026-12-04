@@ -1,0 +1,36 @@
+{
+  "candidate_directory": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "baseline": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+  "actual_main": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+  "captured_candidate": "aca4a59d7d7819a9005a3d1205dafcaba527adf7",
+  "raw_merge_tree": "507daccc5759a47a00fb8f751e25c287ba69169f",
+  "original_textual_conflicts": 446,
+  "source_manifest_sha256": "7267bd05f64bae5bb84d30e6cdabac8585ffe0eee7361ec7d3b9826d6f6de2c7",
+  "selected_source_files": 6053,
+  "marker_candidates": [],
+  "bootstrap": [
+    {
+      "name": "version",
+      "exit_code": 0,
+      "seconds": 0.304,
+      "log": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/initial-bootstrap-version.log",
+      "log_sha256": "7c8b571320ecfa6411a3b4c891cc2dd67e2dfad55bfb9a023654dd030e2014f4"
+    },
+    {
+      "name": "routes",
+      "exit_code": 0,
+      "seconds": 0.214,
+      "log": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/initial-bootstrap-routes.log",
+      "log_sha256": "9b9465bd26a2e6ac193989ce7b5f6b134ec6554bc8dbf6f4597d4e8a8e83fb84",
+      "route_count": 324
+    }
+  ],
+  "limitations": [
+    "Mutable private resolved candidate, not a clean release commit",
+    "Initial route listing is registration evidence, not route acceptance",
+    "Subsequent test repairs invalidate initial whole source manifest for later claims",
+    "41 deletion dispositions unresolved; baseline retained privately",
+    "No deployment or production mutation",
+    "Full candidate suite, native, frontend, dependency and operational acceptance remain open"
+  ]
+}

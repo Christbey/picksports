@@ -1,0 +1,3944 @@
+{
+  "schema": "accepted-current-account-ui-frontend-adoption-v1",
+  "at_utc": "2026-11-28T00:01:09.300631+00:00",
+  "target": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "qualified_ui_manifest_sha256": "bfb6e66e2640c9a2bd5a6d79bcf36ff828c67fd5e826886a487a2d480cc6a01a",
+  "asset_manifest_sha256": "48d8cd25c73aa2ae4353838e9eba2bbdbe088da8100f9c3291065815779b2258",
+  "qualification_sha256": "b402451f69f3f21ed34b19ea95fb3f75dcacab8bbc7f1fe940194a149f2bb7bc",
+  "peer": {
+    "path": "/private/tmp/root-account-ui-final-assets-peer-2026-11-28.json",
+    "sha256": "f5ed013a6346202d951964c28b125b2be7d1da71d42d8e5967ac3ba8a6b15d4d"
+  },
+  "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/account-ui-current-frontend-adoption-backup",
+  "records": [
+    {
+      "path": "resources/js/pages/settings/Profile.vue",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/qualified-ui-batch/source/resources/js/pages/settings/Profile.vue",
+      "before": "cb22dadd97c5a6eb58fb82116f0273812ca2a8406ef142744aeb215ca31d2b70",
+      "after": "1add494736168278b4574295281b29c2df2babf58a38b5c23ecda21895075b8d",
+      "kind": "ui_source"
+    },
+    {
+      "path": "tests/frontend/profilePasskeyListState.test.mjs",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/qualified-ui-batch/source/tests/frontend/profilePasskeyListState.test.mjs",
+      "before": null,
+      "after": "399b6f54f6c004fbec1ce908ef765dd913f492465be73ac7c7ccc17a51f4a071",
+      "kind": "ui_source"
+    },
+    {
+      "path": "resources/js/lib/analytics.ts",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/qualified-ui-batch/source/resources/js/lib/analytics.ts",
+      "before": "dade057555330675ff8111bdc1d93c79367d3437c2ea567e21634f2c5ee4d889",
+      "after": "417611ce4d552512053f13291062222ea5e9f4f3e3aefdb605dd17b69daccad5",
+      "kind": "ui_source"
+    },
+    {
+      "path": "resources/js/pages/Subscription/Plans.vue",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/qualified-ui-batch/source/resources/js/pages/Subscription/Plans.vue",
+      "before": "556aa2719c7a90e605705ed1e6122949c83e48c01714f42185f38d769ed36c24",
+      "after": "b6f0c0b3ca57a2ac37b4593a2d97d00af0cc28f3695b93a65cb27c038c84229b",
+      "kind": "ui_source"
+    },
+    {
+      "path": "tests/frontend/checkoutAnalyticsAuthority.test.mjs",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/qualified-ui-batch/source/tests/frontend/checkoutAnalyticsAuthority.test.mjs",
+      "before": null,
+      "after": "e45e317ff21f485d40c5d5e9b93f427ca96b70d264063871929a4515c3f6516e",
+      "kind": "ui_source"
+    },
+    {
+      "path": "docs/gtm-event-map.md",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/qualified-ui-batch/source/docs/gtm-event-map.md",
+      "before": "cce0ace910e062980445e77b14d7f7e8f5cb0c6595c625e5a4b75869f9aca8bd",
+      "after": "a2e30f1ac3bc3249bc022c985e978fee40831ab28cd5717d6da1427efa3318d5",
+      "kind": "ui_source"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Admin-BAfJWJqa.js",
+      "kind": "asset",
+      "before": "0d1238d96dfb016456c53e368a69ec93672a8f5bde1fa6a5a3c208ccfd2b53d1",
+      "after": "0d1238d96dfb016456c53e368a69ec93672a8f5bde1fa6a5a3c208ccfd2b53d1",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Admin-BAfJWJqa.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/AlertPreferences-pN-DoSH2.js",
+      "kind": "asset",
+      "before": "39d62bf3da0abd238237f7a962da0cca6470a86567e7fc7f29ffc016c1f60ad6",
+      "after": "39d62bf3da0abd238237f7a962da0cca6470a86567e7fc7f29ffc016c1f60ad6",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/AlertPreferences-pN-DoSH2.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/AppLayout-NbLYk8HI.js",
+      "kind": "asset",
+      "before": "c2ce06ca8fc6a3a8f96ca8c8ee6df4f0ba9359beaeb0f852e2d352f72aa9bbe7",
+      "after": "c2ce06ca8fc6a3a8f96ca8c8ee6df4f0ba9359beaeb0f852e2d352f72aa9bbe7",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/AppLayout-NbLYk8HI.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Appearance-DZZbJJKH.js",
+      "kind": "asset",
+      "before": "7665cb1cdc07acc27291dbd078f466ef2e4ed3e655aefdd736aad6899a16b125",
+      "after": "7665cb1cdc07acc27291dbd078f466ef2e4ed3e655aefdd736aad6899a16b125",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Appearance-DZZbJJKH.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/AuthLayout-DRBx6NdU.js",
+      "kind": "asset",
+      "before": "e0fafcce56ab244befe93f6578ad38a5594b8649a48d486548ccd3080205e674",
+      "after": "e0fafcce56ab244befe93f6578ad38a5594b8649a48d486548ccd3080205e674",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/AuthLayout-DRBx6NdU.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/CardTitle-QuOD94kV.js",
+      "kind": "asset",
+      "before": "2aa077bcebae7ad5ad3278deac3f58f5f636a976032bf794b0f5a82bd9458a11",
+      "after": "2aa077bcebae7ad5ad3278deac3f58f5f636a976032bf794b0f5a82bd9458a11",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/CardTitle-QuOD94kV.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Checkbox-Bxtkfb19.js",
+      "kind": "asset",
+      "before": "a7999d2987a8c66263f6db0decf343785dcfadf3ba4232f0a3cc6863646163c4",
+      "after": "a7999d2987a8c66263f6db0decf343785dcfadf3ba4232f0a3cc6863646163c4",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Checkbox-Bxtkfb19.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/ConfirmPassword-xgthT5Jm.js",
+      "kind": "asset",
+      "before": "ef016eef0734bd51bb3311200272ae315fe72e27a08d07c91b6a6cbed9130d5d",
+      "after": "ef016eef0734bd51bb3311200272ae315fe72e27a08d07c91b6a6cbed9130d5d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/ConfirmPassword-xgthT5Jm.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Dashboard-imUBLbC6.js",
+      "kind": "asset",
+      "before": "f3ad2cc5278e7692e2e943545aad70824f7a2ae86abf932c425ebf98aee7a8a2",
+      "after": "f3ad2cc5278e7692e2e943545aad70824f7a2ae86abf932c425ebf98aee7a8a2",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Dashboard-imUBLbC6.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/DataRecovery-Hu2dJO0R.js",
+      "kind": "asset",
+      "before": "e1d951c89e4a122df19b655fb9d49dfcd4137387bd6fac723327971005894e6f",
+      "after": "e1d951c89e4a122df19b655fb9d49dfcd4137387bd6fac723327971005894e6f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/DataRecovery-Hu2dJO0R.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/DialogTrigger-DOWRu-ve.js",
+      "kind": "asset",
+      "before": "711b8b36cc46f85a8d20ae4364ee1d69a96f6a58cc65bed58361099462d47ee2",
+      "after": "711b8b36cc46f85a8d20ae4364ee1d69a96f6a58cc65bed58361099462d47ee2",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/DialogTrigger-DOWRu-ve.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/FeedbackSubmissionModal-C75LN2gF.js",
+      "kind": "asset",
+      "before": "55f017bf85d858f35cbd6b4fdbb49c46b2874225815c25182b6d8c0650a9c55b",
+      "after": "55f017bf85d858f35cbd6b4fdbb49c46b2874225815c25182b6d8c0650a9c55b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/FeedbackSubmissionModal-C75LN2gF.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/ForgotPassword-CqNEy2pY.js",
+      "kind": "asset",
+      "before": "cfe31b814a8d7fe83299de92221fb2f59469cae18885c8ab295985c660482b95",
+      "after": "cfe31b814a8d7fe83299de92221fb2f59469cae18885c8ab295985c660482b95",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/ForgotPassword-CqNEy2pY.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Form-Dfq1nSxS.js",
+      "kind": "asset",
+      "before": "a9fa69cbf00edc42cf453c7ab0d4bb5b02b8a0acd278af5e4067b706ef79e356",
+      "after": "a9fa69cbf00edc42cf453c7ab0d4bb5b02b8a0acd278af5e4067b706ef79e356",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Form-Dfq1nSxS.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Futures-CJqlzBRk.js",
+      "kind": "asset",
+      "before": "349f477a9e93f540284a5bf6fde2b31726ecf917e087dc8d43a948878b8b839f",
+      "after": "349f477a9e93f540284a5bf6fde2b31726ecf917e087dc8d43a948878b8b839f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Futures-CJqlzBRk.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Futures-EMskySwU.js",
+      "kind": "asset",
+      "before": "48430d41eb9aa43db98cc38fea5f5f1e53c7cf11704628367a8d47d54396018a",
+      "after": "48430d41eb9aa43db98cc38fea5f5f1e53c7cf11704628367a8d47d54396018a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Futures-EMskySwU.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Futures-TTtwRB72.js",
+      "kind": "asset",
+      "before": "5e36fdb374918bf004e1e882686e0c062b470618b77ec2032940785234e6c8da",
+      "after": "5e36fdb374918bf004e1e882686e0c062b470618b77ec2032940785234e6c8da",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Futures-TTtwRB72.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/FuturesQuote-BF-2gVYw.js",
+      "kind": "asset",
+      "before": "54f561fd8b3a2c0bc265b88a388f12a0e7af0a56ea3e251b3bbf3b395d67e903",
+      "after": "54f561fd8b3a2c0bc265b88a388f12a0e7af0a56ea3e251b3bbf3b395d67e903",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/FuturesQuote-BF-2gVYw.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Game-CF1oTd9M.js",
+      "kind": "asset",
+      "before": "564f4c1936eaf5145aa049b1faedb93209b22df5ef621b6baa3531398166b1e6",
+      "after": "564f4c1936eaf5145aa049b1faedb93209b22df5ef621b6baa3531398166b1e6",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Game-CF1oTd9M.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Game-CcpYUwOW.js",
+      "kind": "asset",
+      "before": "69b9a515f3b98e236c5fd020573de5b6b76b0ca5e517497c3907e390aebd61e4",
+      "after": "69b9a515f3b98e236c5fd020573de5b6b76b0ca5e517497c3907e390aebd61e4",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Game-CcpYUwOW.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Game-Ci09CX5m.js",
+      "kind": "asset",
+      "before": "31b609dc1c9e237291588bdbb5729371501ed228c26ea3704f5b38774fcb3cf5",
+      "after": "31b609dc1c9e237291588bdbb5729371501ed228c26ea3704f5b38774fcb3cf5",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Game-Ci09CX5m.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Game-Csnqu-NS.js",
+      "kind": "asset",
+      "before": "08f3fd1f36f53513c183a481b484e8bf0e669bb54e6b821a7ad5777862467f76",
+      "after": "08f3fd1f36f53513c183a481b484e8bf0e669bb54e6b821a7ad5777862467f76",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Game-Csnqu-NS.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Game-DAWlRKDN.js",
+      "kind": "asset",
+      "before": "3f941f254579f54d5b47d7db7a85b0572dbbb6f961ff4a8909711f849f5a9dcd",
+      "after": "3f941f254579f54d5b47d7db7a85b0572dbbb6f961ff4a8909711f849f5a9dcd",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Game-DAWlRKDN.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Game-ECWn3RiV.js",
+      "kind": "asset",
+      "before": "45bc3d4193cc7e44e16a16259ec5f7affb01e0b1ab8582b5ffae20089b48863a",
+      "after": "45bc3d4193cc7e44e16a16259ec5f7affb01e0b1ab8582b5ffae20089b48863a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Game-ECWn3RiV.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Game-mYqMWofh.js",
+      "kind": "asset",
+      "before": "0d31dd0bb13bf58a3a0aa97915dd85500be85b3e255515b90cdb1bc47d581569",
+      "after": "0d31dd0bb13bf58a3a0aa97915dd85500be85b3e255515b90cdb1bc47d581569",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Game-mYqMWofh.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/GameController-4WqzX7b0.js",
+      "kind": "asset",
+      "before": "39911512b5b08ce79ae2866712c51b603396e268e756a9d75469e8721b6c4232",
+      "after": "39911512b5b08ce79ae2866712c51b603396e268e756a9d75469e8721b6c4232",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/GameController-4WqzX7b0.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/GameController-B9p8Yz59.js",
+      "kind": "asset",
+      "before": "12625b1ad7e24a59ce957510752044caa370831f82b0df2faa542e744cb8cc05",
+      "after": "12625b1ad7e24a59ce957510752044caa370831f82b0df2faa542e744cb8cc05",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/GameController-B9p8Yz59.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/GameController-BS5BcN_a.js",
+      "kind": "asset",
+      "before": "79eae0a210694bf22e6fb2e0d56032c3bddb34c15e614faf6dacc04d1d8329b7",
+      "after": "79eae0a210694bf22e6fb2e0d56032c3bddb34c15e614faf6dacc04d1d8329b7",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/GameController-BS5BcN_a.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/GamePlayerPropsCard-r3HaZr6w.js",
+      "kind": "asset",
+      "before": "45f51f8d8fed19d222c1debbc55d4341cf118d943ccbb8596296e061010a20f3",
+      "after": "45f51f8d8fed19d222c1debbc55d4341cf118d943ccbb8596296e061010a20f3",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/GamePlayerPropsCard-r3HaZr6w.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Healthchecks-CQPk76SV.js",
+      "kind": "asset",
+      "before": "3cd56b537ce4687f86f3a9d9a0020b9a1429bc4afc916ad7fd9c42a2d3842b3f",
+      "after": "3cd56b537ce4687f86f3a9d9a0020b9a1429bc4afc916ad7fd9c42a2d3842b3f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Healthchecks-CQPk76SV.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/HistoricalForecastReview-YFnfCs-p.js",
+      "kind": "asset",
+      "before": "ebbf8cb44211f6abbcc79fbee1665c321716ae4031ff00c6024d85b6d5506666",
+      "after": "ebbf8cb44211f6abbcc79fbee1665c321716ae4031ff00c6024d85b6d5506666",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/HistoricalForecastReview-YFnfCs-p.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Index-CU3XdIiO.js",
+      "kind": "asset",
+      "before": "e910e1fd48647a70d0d915bf52a9a83a4c26a093f156ba7e909d0ab82ddb3e03",
+      "after": "e910e1fd48647a70d0d915bf52a9a83a4c26a093f156ba7e909d0ab82ddb3e03",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Index-CU3XdIiO.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Injuries-0xA2k_z7.js",
+      "kind": "asset",
+      "before": "9637521a88f3261e4cb5b7bcfd78fd5d395decd0583466cc6e11e61f8da93ea6",
+      "after": "9637521a88f3261e4cb5b7bcfd78fd5d395decd0583466cc6e11e61f8da93ea6",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Injuries-0xA2k_z7.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Injuries-BE62JtQR.js",
+      "kind": "asset",
+      "before": "e6012b3f852220826922a0bb5c641a6bfc471af5b91ec2f7f31a7e0c3472145e",
+      "after": "e6012b3f852220826922a0bb5c641a6bfc471af5b91ec2f7f31a7e0c3472145e",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Injuries-BE62JtQR.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Injuries-BedMd2Ab.js",
+      "kind": "asset",
+      "before": "a892f6086b63c04a29c6489520920c60c73885d6076ee0c6fe3d89a3c61e690b",
+      "after": "a892f6086b63c04a29c6489520920c60c73885d6076ee0c6fe3d89a3c61e690b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Injuries-BedMd2Ab.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Injuries-CMe9dhrI.js",
+      "kind": "asset",
+      "before": "b855ce88d34e83b15fad0767134ce1fa61232067c1a3301b2de161729a0c8785",
+      "after": "b855ce88d34e83b15fad0767134ce1fa61232067c1a3301b2de161729a0c8785",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Injuries-CMe9dhrI.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Injuries-D_gFiNRH.js",
+      "kind": "asset",
+      "before": "a2b4da5b1143d02588f9713eeb774a8df45ad61849299eb776cfb9d017c3d573",
+      "after": "a2b4da5b1143d02588f9713eeb774a8df45ad61849299eb776cfb9d017c3d573",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Injuries-D_gFiNRH.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Injuries-DlN4tsOv.js",
+      "kind": "asset",
+      "before": "99fedc1300a0675067c48717b52ff36b561802055b34daaf66fb15e55322d9d1",
+      "after": "99fedc1300a0675067c48717b52ff36b561802055b34daaf66fb15e55322d9d1",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Injuries-DlN4tsOv.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Injuries-blG6i0TN.js",
+      "kind": "asset",
+      "before": "b36a30e6d578faa11811b9808a55478a0349bfbce9726488935468612cba2d99",
+      "after": "b36a30e6d578faa11811b9808a55478a0349bfbce9726488935468612cba2d99",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Injuries-blG6i0TN.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Input-DYN4Efgc.js",
+      "kind": "asset",
+      "before": "447d9b74f1739d3a21a54fc0f7df0a1f6d1ed3622faf4fda6343de409bfd05de",
+      "after": "447d9b74f1739d3a21a54fc0f7df0a1f6d1ed3622faf4fda6343de409bfd05de",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Input-DYN4Efgc.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/InputError-BhTWS2NZ.js",
+      "kind": "asset",
+      "before": "da3ba769e40601d6d2b9919015710f4cdddf1ea55ab348c4b8a71aafc3f5491e",
+      "after": "da3ba769e40601d6d2b9919015710f4cdddf1ea55ab348c4b8a71aafc3f5491e",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/InputError-BhTWS2NZ.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/InputOTPSlot-aUwf47iZ.js",
+      "kind": "asset",
+      "before": "65e52cb45bf6a2fd16882be0c0594c53c1da6e4fa66841a9e2cc5b89480a0d75",
+      "after": "65e52cb45bf6a2fd16882be0c0594c53c1da6e4fa66841a9e2cc5b89480a0d75",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/InputOTPSlot-aUwf47iZ.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Label-SAx9CWWn.js",
+      "kind": "asset",
+      "before": "8b570089231dc13692f7ab3475d329f0f46b643303c711485e8cda992eddb388",
+      "after": "8b570089231dc13692f7ab3475d329f0f46b643303c711485e8cda992eddb388",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Label-SAx9CWWn.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Layout-DrQoTXoT.js",
+      "kind": "asset",
+      "before": "e94643b1b92188f49ddce1b5becc2613bbd3f75c2aef5ab4ab3191fee1d2c3b7",
+      "after": "e94643b1b92188f49ddce1b5becc2613bbd3f75c2aef5ab4ab3191fee1d2c3b7",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Layout-DrQoTXoT.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/LiveBettingAnalysisCard-Bt7VRkbv.js",
+      "kind": "asset",
+      "before": "c1e64bc6e15103742a707cebc6af8ff3d45fb4a8e70c14c49eff9562277a160c",
+      "after": "c1e64bc6e15103742a707cebc6af8ff3d45fb4a8e70c14c49eff9562277a160c",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/LiveBettingAnalysisCard-Bt7VRkbv.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Login-DPRxCq3U.js",
+      "kind": "asset",
+      "before": "a906133bf25b973245f11330da93158e26886fd56463e7b73a0a1cd0a09421a2",
+      "after": "a906133bf25b973245f11330da93158e26886fd56463e7b73a0a1cd0a09421a2",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Login-DPRxCq3U.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Manage-Cr6WLc7a.js",
+      "kind": "asset",
+      "before": "05dc84409ca4756fe7daa5a83f46eaeb007e7524a3beedea0c8ef8644e031510",
+      "after": "05dc84409ca4756fe7daa5a83f46eaeb007e7524a3beedea0c8ef8644e031510",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Manage-Cr6WLc7a.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/MarchMadnessBracket-UaZaCY6u.js",
+      "kind": "asset",
+      "before": "3cb204eab451410c02051a6cefbee7b182c86e50a8f8ad518385999bce923566",
+      "after": "3cb204eab451410c02051a6cefbee7b182c86e50a8f8ad518385999bce923566",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/MarchMadnessBracket-UaZaCY6u.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/MlbModelMonitoring-D5Ni498W.js",
+      "kind": "asset",
+      "before": "a60e04e10556fee4d4e15a71021b19faf21b405595dfe4e8f1aeb62c9623673b",
+      "after": "a60e04e10556fee4d4e15a71021b19faf21b405595dfe4e8f1aeb62c9623673b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/MlbModelMonitoring-D5Ni498W.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/MyBets-CTc87RAz.js",
+      "kind": "asset",
+      "before": "16a459f9200c4dab26173da35ab1ce522ca3e4e4821eea8167c4bed1bf051538",
+      "after": "16a459f9200c4dab26173da35ab1ce522ca3e4e4821eea8167c4bed1bf051538",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/MyBets-CTc87RAz.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/NflExperimentalRatings-C39mPQFM.js",
+      "kind": "asset",
+      "before": "fd471cea43c4433c4f164f4439c6087186a1000595a2eb648d824b5ca47313e3",
+      "after": "fd471cea43c4433c4f164f4439c6087186a1000595a2eb648d824b5ca47313e3",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/NflExperimentalRatings-C39mPQFM.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/NflGameEnhancements-CFTubGN8.js",
+      "kind": "asset",
+      "before": "b50be1a115757edb612f1da40ee90d151bbc2789bd3bdd7ae7409e7c6330fa61",
+      "after": "b50be1a115757edb612f1da40ee90d151bbc2789bd3bdd7ae7409e7c6330fa61",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/NflGameEnhancements-CFTubGN8.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/NflMarketHistory-hW2NjBtg.js",
+      "kind": "asset",
+      "before": "1291e94ba772fb5fad47e21bcb806d0b3ee47d75d1d5df7c476a5145f2a808d5",
+      "after": "1291e94ba772fb5fad47e21bcb806d0b3ee47d75d1d5df7c476a5145f2a808d5",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/NflMarketHistory-hW2NjBtg.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/NflModelMonitoring-SkU3a3eB.js",
+      "kind": "asset",
+      "before": "d9e8cd7d8279b69c65331786147c6b9ce6a991a6e7715fe9403aadd93157d269",
+      "after": "d9e8cd7d8279b69c65331786147c6b9ce6a991a6e7715fe9403aadd93157d269",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/NflModelMonitoring-SkU3a3eB.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/OAuthOnboarding-DpNxQ_DX.js",
+      "kind": "asset",
+      "before": "5eae8eaa9f99b9e05b89ddf8a5db3e7a29548c69817a414a2016209121affa2f",
+      "after": "5eae8eaa9f99b9e05b89ddf8a5db3e7a29548c69817a414a2016209121affa2f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/OAuthOnboarding-DpNxQ_DX.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Operation-C9m1-mna.js",
+      "kind": "asset",
+      "before": "685eaaaa2910147876b412c104d1bec98938603c146d27b7c2c6ba838f5054b3",
+      "after": "685eaaaa2910147876b412c104d1bec98938603c146d27b7c2c6ba838f5054b3",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Operation-C9m1-mna.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Password-BRj1xh0S.js",
+      "kind": "asset",
+      "before": "9ff49b74e032b8389b7c7d6c90fa83498f2a210130f9bc8611ec0bd40e25869d",
+      "after": "9ff49b74e032b8389b7c7d6c90fa83498f2a210130f9bc8611ec0bd40e25869d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Password-BRj1xh0S.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Performance-8mro9Aa6.js",
+      "kind": "asset",
+      "before": "1111254af2636140a092ad3ffeb7210e4088bc9cc4c6d2deeaefbcd9d826e39e",
+      "after": "1111254af2636140a092ad3ffeb7210e4088bc9cc4c6d2deeaefbcd9d826e39e",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Performance-8mro9Aa6.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Permissions-aLCc-pC9.js",
+      "kind": "asset",
+      "before": "cc7ad8b947d71626e27f4653dfdcf7a5f33116f66becc315ecadaf24a51394ba",
+      "after": "cc7ad8b947d71626e27f4653dfdcf7a5f33116f66becc315ecadaf24a51394ba",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Permissions-aLCc-pC9.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Plans-BPOPxIrP.js",
+      "kind": "asset",
+      "before": "d4bf756585e50a3cb493dfd18533652bb7322000bf865f31976c5dbb31d62498",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "bootstrap/ssr/assets/Plans-D0UR3nJc.js",
+      "kind": "asset",
+      "before": null,
+      "after": "3f9b4715bc87a870cbb6f7fb8450e039d3b95cb35dc239dd43ce366528b52f87",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Plans-D0UR3nJc.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Player-2faCjsJK.js",
+      "kind": "asset",
+      "before": "46ccea907c5956cb5bb8a2eeb2bf4ab571471292da44c4b5d5cb85b3d32504c6",
+      "after": "46ccea907c5956cb5bb8a2eeb2bf4ab571471292da44c4b5d5cb85b3d32504c6",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Player-2faCjsJK.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Player-BKVG96D1.js",
+      "kind": "asset",
+      "before": "edc47d228da7a7eae5b18a95a45331ce0420f6428184a20ea583c185677414a7",
+      "after": "edc47d228da7a7eae5b18a95a45331ce0420f6428184a20ea583c185677414a7",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Player-BKVG96D1.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Player-CKRDUEVZ.js",
+      "kind": "asset",
+      "before": "0fd99f3e28098ecc3b9d5c902ec0bd47894eff5a1d0bb2b17772e4b18a151079",
+      "after": "0fd99f3e28098ecc3b9d5c902ec0bd47894eff5a1d0bb2b17772e4b18a151079",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Player-CKRDUEVZ.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Player-D7vzy65t.js",
+      "kind": "asset",
+      "before": "87c0b2a919de533c0d258e2c9b7af7a333472d6c1e08205d9219efb4939904a5",
+      "after": "87c0b2a919de533c0d258e2c9b7af7a333472d6c1e08205d9219efb4939904a5",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Player-D7vzy65t.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Player-DkLgjZQt.js",
+      "kind": "asset",
+      "before": "5afed5ae6864d9d12f01baab5de879ac3dbccae2fbeefcb3d5bca6bb3b687813",
+      "after": "5afed5ae6864d9d12f01baab5de879ac3dbccae2fbeefcb3d5bca6bb3b687813",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Player-DkLgjZQt.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/PlayerPropExports-CY_15_31.js",
+      "kind": "asset",
+      "before": "98495d7e8ce147b004ee6c00697f87f00f8c9050d89b0bc14f0c44e26cbfb631",
+      "after": "98495d7e8ce147b004ee6c00697f87f00f8c9050d89b0bc14f0c44e26cbfb631",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/PlayerPropExports-CY_15_31.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/PlayerProps--ssncq8a.js",
+      "kind": "asset",
+      "before": "6a6556e24fd9d43d594603922f9acf37f1ba29cc9eeb7d434e27ec73eba2809d",
+      "after": "6a6556e24fd9d43d594603922f9acf37f1ba29cc9eeb7d434e27ec73eba2809d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/PlayerProps--ssncq8a.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/PlayerProps-D3W2C-g2.js",
+      "kind": "asset",
+      "before": "cf1bc78aa51af61c6920b2923b874ab314c6b09340100cd38dd00644bc23f41b",
+      "after": "cf1bc78aa51af61c6920b2923b874ab314c6b09340100cd38dd00644bc23f41b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/PlayerProps-D3W2C-g2.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/PlayerProps-DCd13XmR.js",
+      "kind": "asset",
+      "before": "f614ec0dc815096b1b3a4507f457ac4e7a51028c5e85f4b5f65cd6cb87d2a284",
+      "after": "f614ec0dc815096b1b3a4507f457ac4e7a51028c5e85f4b5f65cd6cb87d2a284",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/PlayerProps-DCd13XmR.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/PlayerProps-Dcz7TvXH.js",
+      "kind": "asset",
+      "before": "09586c9ca139f7ee81838823673ed0d9cb15b873c294b40ac0745f545c8cfdf1",
+      "after": "09586c9ca139f7ee81838823673ed0d9cb15b873c294b40ac0745f545c8cfdf1",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/PlayerProps-Dcz7TvXH.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/PlayerProps-DkJLx6mu.js",
+      "kind": "asset",
+      "before": "02f1bf1ce7ce65b848ef74415c25764516e7a2f15454b0586d2f2fc1aebead23",
+      "after": "02f1bf1ce7ce65b848ef74415c25764516e7a2f15454b0586d2f2fc1aebead23",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/PlayerProps-DkJLx6mu.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/PlayerProps-Oy2OmnOO.js",
+      "kind": "asset",
+      "before": "1e1ab9d792fafdf556bfba95bc8b08046abbce676e3df87f88caef51eb6ea63f",
+      "after": "1e1ab9d792fafdf556bfba95bc8b08046abbce676e3df87f88caef51eb6ea63f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/PlayerProps-Oy2OmnOO.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/PlayerStats-0zuE7ZMe.js",
+      "kind": "asset",
+      "before": "d064de3f9d833469b0f88f37886f06ef12451de90c99b86b3e1df009a7be253c",
+      "after": "d064de3f9d833469b0f88f37886f06ef12451de90c99b86b3e1df009a7be253c",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/PlayerStats-0zuE7ZMe.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/PlayerStats-BOvONKbJ.js",
+      "kind": "asset",
+      "before": "fe0f579eb96a59dd496d02186ebd95cb8efdc26b01c82b2d816bc1ed51e52dd5",
+      "after": "fe0f579eb96a59dd496d02186ebd95cb8efdc26b01c82b2d816bc1ed51e52dd5",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/PlayerStats-BOvONKbJ.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/PlayerStats-CBGsJ-qe.js",
+      "kind": "asset",
+      "before": "dc1c0a9c5c70293d8e796ea056d9fffbcd4599bff2b377c71f4a7cb697bd5dc0",
+      "after": "dc1c0a9c5c70293d8e796ea056d9fffbcd4599bff2b377c71f4a7cb697bd5dc0",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/PlayerStats-CBGsJ-qe.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/PlayerStats-CKLtm3jP.js",
+      "kind": "asset",
+      "before": "8a485b28a5ad0f33d71880971613d038fc5ca694335bcd30d04e6cd09664d6c4",
+      "after": "8a485b28a5ad0f33d71880971613d038fc5ca694335bcd30d04e6cd09664d6c4",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/PlayerStats-CKLtm3jP.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/PlayerStats-CjCtZI3h.js",
+      "kind": "asset",
+      "before": "1cba3ba9f0cc6c0dd5b5c649410fea45382e59364d97919aee4394e264d3b4cc",
+      "after": "1cba3ba9f0cc6c0dd5b5c649410fea45382e59364d97919aee4394e264d3b4cc",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/PlayerStats-CjCtZI3h.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/PredictionAccess-Be1rHeeN.js",
+      "kind": "asset",
+      "before": "48ecb446c006c358580f02f024f14507afd30e992f26eae242aaaed05aba22b9",
+      "after": "48ecb446c006c358580f02f024f14507afd30e992f26eae242aaaed05aba22b9",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/PredictionAccess-Be1rHeeN.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Predictions-B79bkbZs.js",
+      "kind": "asset",
+      "before": "806fa5c2e3f298a43141a87c6e24359514cd626d70aaaab96bf5274c737d6b4a",
+      "after": "806fa5c2e3f298a43141a87c6e24359514cd626d70aaaab96bf5274c737d6b4a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Predictions-B79bkbZs.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Predictions-BLWzM918.js",
+      "kind": "asset",
+      "before": "24f4af35c81125a6d0e88272b64712525e239c06cde4739573dc005ea3f065ec",
+      "after": "24f4af35c81125a6d0e88272b64712525e239c06cde4739573dc005ea3f065ec",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Predictions-BLWzM918.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Predictions-Bz1JHEh0.js",
+      "kind": "asset",
+      "before": "b7b65530830b5246f9e2c6654691b980dbb455fd120e080a3386a4e22a52e5d1",
+      "after": "b7b65530830b5246f9e2c6654691b980dbb455fd120e080a3386a4e22a52e5d1",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Predictions-Bz1JHEh0.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Predictions-Ca4KHdH5.js",
+      "kind": "asset",
+      "before": "8a8deb63f16878515dcc4aead5c1be4a4a727c0afe1ec6a142ab7676aec982a8",
+      "after": "8a8deb63f16878515dcc4aead5c1be4a4a727c0afe1ec6a142ab7676aec982a8",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Predictions-Ca4KHdH5.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Predictions-JBDn13pC.js",
+      "kind": "asset",
+      "before": "299b60fb42e4c7f739c8fab21b0eb6740a09430ec8399010176c844efed412b2",
+      "after": "299b60fb42e4c7f739c8fab21b0eb6740a09430ec8399010176c844efed412b2",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Predictions-JBDn13pC.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Predictions-eTav8_90.js",
+      "kind": "asset",
+      "before": "d1e19a8bec9f4c0deb6885058729028fe7e664880dc41570c9b2ae6e2410c2c5",
+      "after": "d1e19a8bec9f4c0deb6885058729028fe7e664880dc41570c9b2ae6e2410c2c5",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Predictions-eTav8_90.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Predictions-oRQXeoyz.js",
+      "kind": "asset",
+      "before": "bc7434b5754684737c2e97654080a2d7f7a037b7e935b072e27aa603fe428382",
+      "after": "bc7434b5754684737c2e97654080a2d7f7a037b7e935b072e27aa603fe428382",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Predictions-oRQXeoyz.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/PredictionsPageShell-CbvdkZIu.js",
+      "kind": "asset",
+      "before": "dc7ccaea955cab141f9dbf1d805ec21b8538c1e161093d420f0298bb8f6e5018",
+      "after": "dc7ccaea955cab141f9dbf1d805ec21b8538c1e161093d420f0298bb8f6e5018",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/PredictionsPageShell-CbvdkZIu.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Privacy-CYdvtgk8.js",
+      "kind": "asset",
+      "before": "c2f9cd9ff0027146e125c99f302111ea89dd3eceae4115305b538fe89afef94a",
+      "after": "c2f9cd9ff0027146e125c99f302111ea89dd3eceae4115305b538fe89afef94a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Privacy-CYdvtgk8.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Profile-4lwBcVgl.js",
+      "kind": "asset",
+      "before": null,
+      "after": "ce5aaac961e91bd69febee766632783d4ae40b3a1ea808e0272899864845f29a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Profile-4lwBcVgl.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Profile-D5QJKiVC.js",
+      "kind": "asset",
+      "before": "3ce74dd00909cb5254226a87ca5632ec8b63dd9878d193425f9867d2fd908380",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "bootstrap/ssr/assets/PublicSport-Bx7hAOUT.js",
+      "kind": "asset",
+      "before": "7d0661f342ac7833f3c2ef34dafa8609fbbc2b205d2de104f42fb66122ff3f4b",
+      "after": "7d0661f342ac7833f3c2ef34dafa8609fbbc2b205d2de104f42fb66122ff3f4b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/PublicSport-Bx7hAOUT.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Register-CnRz1D8B.js",
+      "kind": "asset",
+      "before": "d407d60683983db2e866a7524facf8de84461aa4a29a00803fe5c95e79b8685e",
+      "after": "d407d60683983db2e866a7524facf8de84461aa4a29a00803fe5c95e79b8685e",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Register-CnRz1D8B.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/RenderErrorBoundary-BCqGOkBE.js",
+      "kind": "asset",
+      "before": "e2bff4694827da7865ef7212bf6ecff18110b7342f21cb088ab8b78d0204d58f",
+      "after": "e2bff4694827da7865ef7212bf6ecff18110b7342f21cb088ab8b78d0204d58f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/RenderErrorBoundary-BCqGOkBE.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/ResetPassword-QczNVotK.js",
+      "kind": "asset",
+      "before": "ddc19ab1e204b3aec5c443a49686af16b9c66f0f0832be8cc3237c6f6e2c06c0",
+      "after": "ddc19ab1e204b3aec5c443a49686af16b9c66f0f0832be8cc3237c6f6e2c06c0",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/ResetPassword-QczNVotK.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/ResponsibleGambling-BhWradZq.js",
+      "kind": "asset",
+      "before": "528fd215d61769fe684c26a92e4a78e8072a2355c7fc360c91ee36e343e4e944",
+      "after": "528fd215d61769fe684c26a92e4a78e8072a2355c7fc360c91ee36e343e4e944",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/ResponsibleGambling-BhWradZq.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/SeasonSelect-qDeqnVHj.js",
+      "kind": "asset",
+      "before": "4ece361e19244fa911742556944d45eebee3f6887edb5fe0728b5d88d0f322a5",
+      "after": "4ece361e19244fa911742556944d45eebee3f6887edb5fe0728b5d88d0f322a5",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/SeasonSelect-qDeqnVHj.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Spinner-D0SRSJG3.js",
+      "kind": "asset",
+      "before": "9ce4a198efa708bced93d10909dfde7c7dc71e2ca9e679f3f2a5ae15a8bd99bc",
+      "after": "9ce4a198efa708bced93d10909dfde7c7dc71e2ca9e679f3f2a5ae15a8bd99bc",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Spinner-D0SRSJG3.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Subscription-BDOa6b-4.js",
+      "kind": "asset",
+      "before": "2b6b349f50bed8b7f01c64374821cea3190d947061c1b7570a558ef714e3e9b5",
+      "after": "2b6b349f50bed8b7f01c64374821cea3190d947061c1b7570a558ef714e3e9b5",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Subscription-BDOa6b-4.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/SubscriptionBanner-BR3Gb0ER.js",
+      "kind": "asset",
+      "before": "e1840feaf2ba6108cf9db5672ad8802e4d103c57297c33ff4306e8ce3bb6c7f0",
+      "after": "e1840feaf2ba6108cf9db5672ad8802e4d103c57297c33ff4306e8ce3bb6c7f0",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/SubscriptionBanner-BR3Gb0ER.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Subscriptions-B2fUU_D_.js",
+      "kind": "asset",
+      "before": "3b9af7c867c567a3863430340923afe2ebb1e900568da52c633582edfe5d95c1",
+      "after": "3b9af7c867c567a3863430340923afe2ebb1e900568da52c633582edfe5d95c1",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Subscriptions-B2fUU_D_.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TabsContent-D6kVmRzx.js",
+      "kind": "asset",
+      "before": "6d6d2c68018a7b8469bded06144a5b45a317bae345f4c8b0089161323ad03f6b",
+      "after": "6d6d2c68018a7b8469bded06144a5b45a317bae345f4c8b0089161323ad03f6b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TabsContent-D6kVmRzx.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Team-BkmMPKyJ.js",
+      "kind": "asset",
+      "before": "bc0e7f59b83dcf2bf178cb65c28cbdf186db7abff3c1dddd3d63844a077cd7e4",
+      "after": "bc0e7f59b83dcf2bf178cb65c28cbdf186db7abff3c1dddd3d63844a077cd7e4",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Team-BkmMPKyJ.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Team-CS1wBRi6.js",
+      "kind": "asset",
+      "before": "259df13565423b0e3c2c9156b87f858d0bd2d09fc00893627c813f7eb6a0c80f",
+      "after": "259df13565423b0e3c2c9156b87f858d0bd2d09fc00893627c813f7eb6a0c80f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Team-CS1wBRi6.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Team-DjcJQp9Y.js",
+      "kind": "asset",
+      "before": "5c23e0e0668dffb56ed0e8802f3f136e011a406ba5ecba2315a4dac36a3c0a7e",
+      "after": "5c23e0e0668dffb56ed0e8802f3f136e011a406ba5ecba2315a4dac36a3c0a7e",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Team-DjcJQp9Y.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Team-DzVxkuzp.js",
+      "kind": "asset",
+      "before": "701a435ea42196d2a3c96e610da7a0115e14fc62643ab143d1c77571d53be752",
+      "after": "701a435ea42196d2a3c96e610da7a0115e14fc62643ab143d1c77571d53be752",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Team-DzVxkuzp.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Team-G7B5o77T.js",
+      "kind": "asset",
+      "before": "3866f988de1c2af81dc398872def364d25dfc2c1c141fd798c371ac69dfc9e97",
+      "after": "3866f988de1c2af81dc398872def364d25dfc2c1c141fd798c371ac69dfc9e97",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Team-G7B5o77T.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Team-eGoiEGxe.js",
+      "kind": "asset",
+      "before": "2f621b5cc4248cb8ddcde245ba4ec9c8dc913c2abfb891b2b530bd22ce0b63d6",
+      "after": "2f621b5cc4248cb8ddcde245ba4ec9c8dc913c2abfb891b2b530bd22ce0b63d6",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Team-eGoiEGxe.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TeamController-BAF9ox0s.js",
+      "kind": "asset",
+      "before": "d6c7170812d357e661b6a7a9781563e4810031dd2da15d37ecf83663d023dfa6",
+      "after": "d6c7170812d357e661b6a7a9781563e4810031dd2da15d37ecf83663d023dfa6",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TeamController-BAF9ox0s.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TeamController-Bjj_jDyS.js",
+      "kind": "asset",
+      "before": "bcd80d9a71f953212117e5b9f50a657c4933dbeffc685e26e8715cd9ab4cfce7",
+      "after": "bcd80d9a71f953212117e5b9f50a657c4933dbeffc685e26e8715cd9ab4cfce7",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TeamController-Bjj_jDyS.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TeamController-DlPn4tlG.js",
+      "kind": "asset",
+      "before": "f9aa1ec68719183773e35274d46257b6ddeb33f14a79f71df337c59392f1b3e8",
+      "after": "f9aa1ec68719183773e35274d46257b6ddeb33f14a79f71df337c59392f1b3e8",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TeamController-DlPn4tlG.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TeamController-FFPkN4kO.js",
+      "kind": "asset",
+      "before": "23fd06707190b59df5910b8dca36c0636e839d5174a03bb7513f3d23f1e1ee3d",
+      "after": "23fd06707190b59df5910b8dca36c0636e839d5174a03bb7513f3d23f1e1ee3d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TeamController-FFPkN4kO.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TeamController-U4CbW5aL.js",
+      "kind": "asset",
+      "before": "e8c92caaff7a6c03969ad49de79ddb341ce66eacfe562bf93e62c80439143bec",
+      "after": "e8c92caaff7a6c03969ad49de79ddb341ce66eacfe562bf93e62c80439143bec",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TeamController-U4CbW5aL.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TeamController-u-0lY67M.js",
+      "kind": "asset",
+      "before": "c5608c077f462f735f24fcda1517bde8acb3d60bb5de211e8e0a16bf4d3cf28f",
+      "after": "c5608c077f462f735f24fcda1517bde8acb3d60bb5de211e8e0a16bf4d3cf28f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TeamController-u-0lY67M.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TeamMappings-CC-Xzbwz.js",
+      "kind": "asset",
+      "before": "e55f83e926bddefd1e716f42633c3f9afd222969c954a10042b9d17709f2ad9c",
+      "after": "e55f83e926bddefd1e716f42633c3f9afd222969c954a10042b9d17709f2ad9c",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TeamMappings-CC-Xzbwz.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TeamMetrics-7YoduBag.js",
+      "kind": "asset",
+      "before": "2408ffed5fd073163057713c0b26e72fae7fcf75bd77785d6a334d25135e9218",
+      "after": "2408ffed5fd073163057713c0b26e72fae7fcf75bd77785d6a334d25135e9218",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TeamMetrics-7YoduBag.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TeamMetrics-A1lNHi3I.js",
+      "kind": "asset",
+      "before": "708854093053ab29aab64187a107ea6ddb92371a2a410dbfa3fef579f77dd14f",
+      "after": "708854093053ab29aab64187a107ea6ddb92371a2a410dbfa3fef579f77dd14f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TeamMetrics-A1lNHi3I.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TeamMetrics-B3kbyeC2.js",
+      "kind": "asset",
+      "before": "23d61199ad6ae4655e6e567fbd8d96b5b71533fb3d3c1f6369c2944cb3a6d460",
+      "after": "23d61199ad6ae4655e6e567fbd8d96b5b71533fb3d3c1f6369c2944cb3a6d460",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TeamMetrics-B3kbyeC2.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TeamMetrics-BAg0AsmU.js",
+      "kind": "asset",
+      "before": "6265df9b2ac5d30ba2b476b1c25d9b30b2d25061dd3d185e64d45c5552c309ca",
+      "after": "6265df9b2ac5d30ba2b476b1c25d9b30b2d25061dd3d185e64d45c5552c309ca",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TeamMetrics-BAg0AsmU.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TeamMetrics-DBkTXcxQ.js",
+      "kind": "asset",
+      "before": "2ab7633a59f3807eefb85fa2126a318c0cd01177355528a22cb02bda0dce464f",
+      "after": "2ab7633a59f3807eefb85fa2126a318c0cd01177355528a22cb02bda0dce464f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TeamMetrics-DBkTXcxQ.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TeamMetrics-DpW5mehv.js",
+      "kind": "asset",
+      "before": "64bbefb918b48dec01a7e2db6442cef234841ba3eb047e2da0ed04da9714e641",
+      "after": "64bbefb918b48dec01a7e2db6442cef234841ba3eb047e2da0ed04da9714e641",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TeamMetrics-DpW5mehv.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TeamRecentGamesSection-TASdJDUZ.js",
+      "kind": "asset",
+      "before": "94b6642dde9aac9f6572a1af418afe86908374b37b292fed6c4fb7d63b50b590",
+      "after": "94b6642dde9aac9f6572a1af418afe86908374b37b292fed6c4fb7d63b50b590",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TeamRecentGamesSection-TASdJDUZ.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Terms-B41un8Om.js",
+      "kind": "asset",
+      "before": "8aa521a41cbf74a16066cc2250322e01eeceeba4db37ad8d711bd24cefedf8d1",
+      "after": "8aa521a41cbf74a16066cc2250322e01eeceeba4db37ad8d711bd24cefedf8d1",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Terms-B41un8Om.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TextLink-DTyK6a-s.js",
+      "kind": "asset",
+      "before": "cb604f203375d3916ccf41a6099098a115af5df3724c148933ac39351c3062f5",
+      "after": "cb604f203375d3916ccf41a6099098a115af5df3724c148933ac39351c3062f5",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TextLink-DTyK6a-s.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TournamentForecast-DGJzU0GF.js",
+      "kind": "asset",
+      "before": "62d1e3051ee081cd975378553b3d1cf559382e80ad0b2a9274a1614eef333f2b",
+      "after": "62d1e3051ee081cd975378553b3d1cf559382e80ad0b2a9274a1614eef333f2b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TournamentForecast-DGJzU0GF.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TournamentForecast-DJAib7SL.js",
+      "kind": "asset",
+      "before": "48960a57bd5a6e2c41c417917444f8d2ee067ee89355c0f03a913c0590024084",
+      "after": "48960a57bd5a6e2c41c417917444f8d2ee067ee89355c0f03a913c0590024084",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TournamentForecast-DJAib7SL.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TrainingOperationsPanel-CP6jE3An.js",
+      "kind": "asset",
+      "before": "6915bc62eb517ad74e3271f636396affe52a8d77a34d097f00047313f372059d",
+      "after": "6915bc62eb517ad74e3271f636396affe52a8d77a34d097f00047313f372059d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TrainingOperationsPanel-CP6jE3An.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TwoFactor-DWuYfWdU.js",
+      "kind": "asset",
+      "before": "a89c1410c9e54511dca50284f500ab020e532fdb961a6b2863e38a03cbbe9901",
+      "after": "a89c1410c9e54511dca50284f500ab020e532fdb961a6b2863e38a03cbbe9901",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TwoFactor-DWuYfWdU.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/TwoFactorChallenge-BvtRVycN.js",
+      "kind": "asset",
+      "before": "966fabef1c667f4e53ff54df66c7fe498dcfbecd723711bc29aa2eda3e74dfba",
+      "after": "966fabef1c667f4e53ff54df66c7fe498dcfbecd723711bc29aa2eda3e74dfba",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/TwoFactorChallenge-BvtRVycN.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/UnifiedPredictionCard-BnKGDs9s.js",
+      "kind": "asset",
+      "before": "fa59e3b1e32b91d04ab2206f8a227e973923d2134fce9364dfce079d12cd5e0f",
+      "after": "fa59e3b1e32b91d04ab2206f8a227e973923d2134fce9364dfce079d12cd5e0f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/UnifiedPredictionCard-BnKGDs9s.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Users-DoaABJ2q.js",
+      "kind": "asset",
+      "before": "ab41fcf1a4091ea6b47bb7deea9b9943e6634c324ee2b5c3b9bc934f554b2ae4",
+      "after": "ab41fcf1a4091ea6b47bb7deea9b9943e6634c324ee2b5c3b9bc934f554b2ae4",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Users-DoaABJ2q.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/VerifyEmail-DI_ls8GZ.js",
+      "kind": "asset",
+      "before": "b7438b4bdb016bf2bd445d79d9e24f0b4fb921d685e063cf9340ec9d948724b2",
+      "after": "b7438b4bdb016bf2bd445d79d9e24f0b4fb921d685e063cf9340ec9d948724b2",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/VerifyEmail-DI_ls8GZ.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/Welcome-DykmnMhL.js",
+      "kind": "asset",
+      "before": "fc2ce59f1cc5fe5b7c7e9e3bcdb6ef2c9ac6fd0b8f132a3d8fef916a096379cf",
+      "after": "fc2ce59f1cc5fe5b7c7e9e3bcdb6ef2c9ac6fd0b8f132a3d8fef916a096379cf",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/Welcome-DykmnMhL.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/analytics-Bh54mGoY.js",
+      "kind": "asset",
+      "before": "34312db84d509a71c454e6718de9876efbcc45a55417717b15dc502a73b86761",
+      "after": "34312db84d509a71c454e6718de9876efbcc45a55417717b15dc502a73b86761",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/analytics-Bh54mGoY.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/cfbPostseason-H-vE5vbS.js",
+      "kind": "asset",
+      "before": "8465da7b048d72a7564e96ee235062d6caa02faeaa504aff5f89468ceeaa5f20",
+      "after": "8465da7b048d72a7564e96ee235062d6caa02faeaa504aff5f89468ceeaa5f20",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/cfbPostseason-H-vE5vbS.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/depthChartContext-BaZFPLVt.js",
+      "kind": "asset",
+      "before": "ffd3e2d8b6666b8b635aa392a025288b6317546958a6de346c0d4a4afae36953",
+      "after": "ffd3e2d8b6666b8b635aa392a025288b6317546958a6de346c0d4a4afae36953",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/depthChartContext-BaZFPLVt.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/fetchPredictionSlate-CXJ7MVKg.js",
+      "kind": "asset",
+      "before": "ef0879b6e2cf8163cdaeb897ae163c5a1570e7eaf2b5005270936fa09e788f71",
+      "after": "ef0879b6e2cf8163cdaeb897ae163c5a1570e7eaf2b5005270936fa09e788f71",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/fetchPredictionSlate-CXJ7MVKg.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/futuresPresentation-BxznYFeE.js",
+      "kind": "asset",
+      "before": "bb7b57bc5adc6b983827780af01da485c5b08a10542dd96b233c67d3f11f0db7",
+      "after": "bb7b57bc5adc6b983827780af01da485c5b08a10542dd96b233c67d3f11f0db7",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/futuresPresentation-BxznYFeE.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/gameOutcome-BA8fhIrw.js",
+      "kind": "asset",
+      "before": "24869cc36cc5e29676f8eb81645dc97935dd10e9604fe7a0fd9eaea45803b34f",
+      "after": "24869cc36cc5e29676f8eb81645dc97935dd10e9604fe7a0fd9eaea45803b34f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/gameOutcome-BA8fhIrw.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/gameStatus-BZT6bNvh.js",
+      "kind": "asset",
+      "before": "e3da65ae764fb4c779bcdeb98f14a32fc4718bb10983580984f10dccc1a85a7a",
+      "after": "e3da65ae764fb4c779bcdeb98f14a32fc4718bb10983580984f10dccc1a85a7a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/gameStatus-BZT6bNvh.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/index-B4jnhdvP.js",
+      "kind": "asset",
+      "before": "ab1345d48c22eaef0ac9279ea14d322a712943870296bd8cc19763f587469226",
+      "after": "ab1345d48c22eaef0ac9279ea14d322a712943870296bd8cc19763f587469226",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/index-B4jnhdvP.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/index-CXVH-qCt.js",
+      "kind": "asset",
+      "before": "8b9db06523c830c03c51efdc13e566c3922a1ed6520f8cd6483ef3fdbdb9c649",
+      "after": "8b9db06523c830c03c51efdc13e566c3922a1ed6520f8cd6483ef3fdbdb9c649",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/index-CXVH-qCt.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/index-CsBDAftf.js",
+      "kind": "asset",
+      "before": "4e27cc03f22ac98d611e2e11b8f0aba509b14562b96ebe786ae6be72ae18041b",
+      "after": "4e27cc03f22ac98d611e2e11b8f0aba509b14562b96ebe786ae6be72ae18041b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/index-CsBDAftf.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/index-CsPMJtov.js",
+      "kind": "asset",
+      "before": "37fc9d1ec845efde2ec5551157b9802bd830d8ed0b0e6fd0c8b2240c3042cede",
+      "after": "37fc9d1ec845efde2ec5551157b9802bd830d8ed0b0e6fd0c8b2240c3042cede",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/index-CsPMJtov.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/index-CxT0o3sw.js",
+      "kind": "asset",
+      "before": "923fb04e4fc9986b9d41db0c86135d2a307b08fd2ce74ad4ef2f487bef4840c5",
+      "after": "923fb04e4fc9986b9d41db0c86135d2a307b08fd2ce74ad4ef2f487bef4840c5",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/index-CxT0o3sw.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/index-D2F02cL6.js",
+      "kind": "asset",
+      "before": "e0805e2cf02f2787c6935c1b9c1ec53fb0db449d917f3af4768a24e4b1e28321",
+      "after": "e0805e2cf02f2787c6935c1b9c1ec53fb0db449d917f3af4768a24e4b1e28321",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/index-D2F02cL6.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/index-D8XG_Dwd.js",
+      "kind": "asset",
+      "before": "27f9294847821e9980da45af637f081bd45b07fbc2c8f26ec0e1b6b7991da8a8",
+      "after": "27f9294847821e9980da45af637f081bd45b07fbc2c8f26ec0e1b6b7991da8a8",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/index-D8XG_Dwd.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/index-eEVAD-ia.js",
+      "kind": "asset",
+      "before": "322d474e7df5cc5cc793c520c8eadd6ba16576137384a214bac4f67d55794402",
+      "after": "322d474e7df5cc5cc793c520c8eadd6ba16576137384a214bac4f67d55794402",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/index-eEVAD-ia.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/matchupBoardPresentation-CydGhN3h.js",
+      "kind": "asset",
+      "before": "5112d748e1309c7e70e124841a8adff862c6a5ead57a74b74bceb1dcae18a631",
+      "after": "5112d748e1309c7e70e124841a8adff862c6a5ead57a74b74bceb1dcae18a631",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/matchupBoardPresentation-CydGhN3h.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/mlbSeasonType-bd4uql2N.js",
+      "kind": "asset",
+      "before": "21da8a266949251070d56d3cb2fd4d1cf6ef043470346d3b5750dda8490083c6",
+      "after": "21da8a266949251070d56d3cb2fd4d1cf6ef043470346d3b5750dda8490083c6",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/mlbSeasonType-bd4uql2N.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/player-page-configs-D2mEzfo8.js",
+      "kind": "asset",
+      "before": "c2e7b4f939a7a5a5b2d30f13e7f432b487bd276aeba5617e7d1b3c43e9e9bb6c",
+      "after": "c2e7b4f939a7a5a5b2d30f13e7f432b487bd276aeba5617e7d1b3c43e9e9bb6c",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/player-page-configs-D2mEzfo8.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/player-props-page-configs-CTRtL0hk.js",
+      "kind": "asset",
+      "before": "fdbb45a20698e3b3a53578eb05c60557e31e4c4210763ca7918eceb6ca3c62fe",
+      "after": "fdbb45a20698e3b3a53578eb05c60557e31e4c4210763ca7918eceb6ca3c62fe",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/player-props-page-configs-CTRtL0hk.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/player-stats-page-configs-BpuxlWlI.js",
+      "kind": "asset",
+      "before": "feca0f57afe8b72829d194951e788ccdc85167d0923f2dd156016b5972a9b8ad",
+      "after": "feca0f57afe8b72829d194951e788ccdc85167d0923f2dd156016b5972a9b8ad",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/player-stats-page-configs-BpuxlWlI.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/predictionNormalization-UwzUqQyY.js",
+      "kind": "asset",
+      "before": "2fc8513715e7b0b509bd5df9068f00dbb0773c0ccba68170fadb6539e3bdc71b",
+      "after": "2fc8513715e7b0b509bd5df9068f00dbb0773c0ccba68170fadb6539e3bdc71b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/predictionNormalization-UwzUqQyY.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/predictionPeriod-CW0ETjQl.js",
+      "kind": "asset",
+      "before": "2823dc0ca4d38b554939b202971c36620906db644c29ff9f0cb6aa8b85a17a3f",
+      "after": "2823dc0ca4d38b554939b202971c36620906db644c29ff9f0cb6aa8b85a17a3f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/predictionPeriod-CW0ETjQl.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/predictionRecommendation-B-L-t6mi.js",
+      "kind": "asset",
+      "before": "784d7de5ace49b69af93bedba6870aa8aee8563e19b9b6debdbb7c74838298d7",
+      "after": "784d7de5ace49b69af93bedba6870aa8aee8563e19b9b6debdbb7c74838298d7",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/predictionRecommendation-B-L-t6mi.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/predictionSpread-IwW_ne7b.js",
+      "kind": "asset",
+      "before": "8c297ded5cf65f1c7dfabe2fbe01048c92780e4bbea1f5211c36adfbbfd09a70",
+      "after": "8c297ded5cf65f1c7dfabe2fbe01048c92780e4bbea1f5211c36adfbbfd09a70",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/predictionSpread-IwW_ne7b.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/predictionWeather-BqsZjQmD.js",
+      "kind": "asset",
+      "before": "3e96efadfd860b833f1e0e9ef0f0d872a94fd77e2dcf696272687ea42b9a8079",
+      "after": "3e96efadfd860b833f1e0e9ef0f0d872a94fd77e2dcf696272687ea42b9a8079",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/predictionWeather-BqsZjQmD.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/predictions-configs-DuWDICt4.js",
+      "kind": "asset",
+      "before": "d43553c5a66e28d58f796c22c8c37dd25f339f99f708ed02e2215a000b08e8ca",
+      "after": "d43553c5a66e28d58f796c22c8c37dd25f339f99f708ed02e2215a000b08e8ca",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/predictions-configs-DuWDICt4.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/recentGameEvidence-D2y9XqiN.js",
+      "kind": "asset",
+      "before": "f215790c1c5e4c038c4f62a02d18e9f7cd25a5c6cf13e09ed1c23114820e1787",
+      "after": "f215790c1c5e4c038c4f62a02d18e9f7cd25a5c6cf13e09ed1c23114820e1787",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/recentGameEvidence-D2y9XqiN.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/sport-injuries-configs-BcrzSb7e.js",
+      "kind": "asset",
+      "before": "5e7af19c47a930d8ab7a39f81b50359a3c7d3c9ac3f6b58cf7e9109bd68ceb37",
+      "after": "5e7af19c47a930d8ab7a39f81b50359a3c7d3c9ac3f6b58cf7e9109bd68ceb37",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/sport-injuries-configs-BcrzSb7e.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/sport-team-metrics-configs-D5Rjej03.js",
+      "kind": "asset",
+      "before": "6614c5630cf72a0ec453c73a6e2291af97dfaa9fd482b0d7410daa816f473320",
+      "after": "6614c5630cf72a0ec453c73a6e2291af97dfaa9fd482b0d7410daa816f473320",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/sport-team-metrics-configs-D5Rjej03.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/sport-team-metrics-helpers-ZwiSHVs4.js",
+      "kind": "asset",
+      "before": "1ae0a3a1a92d7ca149dac2f6cbead287cb7bac69dd2627a63fee2051d358108b",
+      "after": "1ae0a3a1a92d7ca149dac2f6cbead287cb7bac69dd2627a63fee2051d358108b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/sport-team-metrics-helpers-ZwiSHVs4.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/sportSeason-qxLVJ70l.js",
+      "kind": "asset",
+      "before": "953315bebd608374eeb7a8e2579d328ac44b40806671bb32ee0647d2bd465522",
+      "after": "953315bebd608374eeb7a8e2579d328ac44b40806671bb32ee0647d2bd465522",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/sportSeason-qxLVJ70l.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/team-page-configs-Dg6kfb04.js",
+      "kind": "asset",
+      "before": "992d1cedfd062a390f5d11c2773135914e8d515f842998b3bdfe12bb203aad59",
+      "after": "992d1cedfd062a390f5d11c2773135914e8d515f842998b3bdfe12bb203aad59",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/team-page-configs-Dg6kfb04.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/teamPageDates-DGBxbKAf.js",
+      "kind": "asset",
+      "before": "862d44fb689d00796799c09a31629ff8824b557560024acbed7d6d7661591c55",
+      "after": "862d44fb689d00796799c09a31629ff8824b557560024acbed7d6d7661591c55",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/teamPageDates-DGBxbKAf.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/useApiV2Client-D_tss7Ju.js",
+      "kind": "asset",
+      "before": "0cedbb59089f15ecf9015a0a3d37d18afcb6df1905dcec815460f0f6760d2174",
+      "after": "0cedbb59089f15ecf9015a0a3d37d18afcb6df1905dcec815460f0f6760d2174",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/useApiV2Client-D_tss7Ju.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/useApiV2StatsAdapter-01hoxX-j.js",
+      "kind": "asset",
+      "before": "23f9659d5fa87103d231506b71bf7cc64d14eead8fef015862434193f573a76b",
+      "after": "23f9659d5fa87103d231506b71bf7cc64d14eead8fef015862434193f573a76b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/useApiV2StatsAdapter-01hoxX-j.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/useAppearance-CnrwDbtN.js",
+      "kind": "asset",
+      "before": "218a534dcce903c24cf62a60117287c66e747013f493f9524a9102199aa5fa33",
+      "after": "218a534dcce903c24cf62a60117287c66e747013f493f9524a9102199aa5fa33",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/useAppearance-CnrwDbtN.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/useAsyncResource-BvQ-JwJO.js",
+      "kind": "asset",
+      "before": "34ec7bc3a7a386a6d2383098b3e02a43cfc2b90152e2fe99d035d8d362e46ad9",
+      "after": "34ec7bc3a7a386a6d2383098b3e02a43cfc2b90152e2fe99d035d8d362e46ad9",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/useAsyncResource-BvQ-JwJO.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/useBasketballDetailedGamePage-BPJ11dSt.js",
+      "kind": "asset",
+      "before": "bd9220d7433591691fb42c6d91e5de7a80af0c47958c37e84c1e27a1b597d922",
+      "after": "bd9220d7433591691fb42c6d91e5de7a80af0c47958c37e84c1e27a1b597d922",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/useBasketballDetailedGamePage-BPJ11dSt.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/useGameDepthCharts-BWdw6Isr.js",
+      "kind": "asset",
+      "before": "953cadd9137ca9e740e56230e89b7a36e72694231f2b142221f9fd198f3e9372",
+      "after": "953cadd9137ca9e740e56230e89b7a36e72694231f2b142221f9fd198f3e9372",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/useGameDepthCharts-BWdw6Isr.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/useGameViewTracking-BvdSwfDS.js",
+      "kind": "asset",
+      "before": "729c5d9875ffcccaa053c08b462243a9cc13861fbb672ae02617e9ef35067577",
+      "after": "729c5d9875ffcccaa053c08b462243a9cc13861fbb672ae02617e9ef35067577",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/useGameViewTracking-BvdSwfDS.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/usePasskeys-pAE-IeG4.js",
+      "kind": "asset",
+      "before": "d0e7d999bde0e0fc556b30728369f0e3fe8fa3497c8bf3fa056e1580f26e2831",
+      "after": "d0e7d999bde0e0fc556b30728369f0e3fe8fa3497c8bf3fa056e1580f26e2831",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/usePasskeys-pAE-IeG4.js"
+    },
+    {
+      "path": "bootstrap/ssr/assets/useViewerAccess-7Rl2Whsx.js",
+      "kind": "asset",
+      "before": "a285275a12617d400deb1d1e6ad51cb6458b1b85aff993f692e7c63c594cfda7",
+      "after": "a285275a12617d400deb1d1e6ad51cb6458b1b85aff993f692e7c63c594cfda7",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/assets/useViewerAccess-7Rl2Whsx.js"
+    },
+    {
+      "path": "bootstrap/ssr/ssr-manifest.json",
+      "kind": "asset",
+      "before": "614fb497f5af8d01bce3a0082ec87f346df1027bba1ee13ecc140fffb7f948c1",
+      "after": "ac38583165ce684630221f322612f1d8cd310eb424ac83487d42c33ba90b016a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/ssr-manifest.json"
+    },
+    {
+      "path": "bootstrap/ssr/ssr.js",
+      "kind": "asset",
+      "before": "767e27d5dd8ff2250bcd09a7aaf0eca810075d39476a91ab239fe52cb419e6c6",
+      "after": "1fd9524cfc35e14e4ea4d120994edbfa25cceeddc20491d8bf4a5f8191d6a129",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/bootstrap/ssr/ssr.js"
+    },
+    {
+      "path": "public/build/assets/Admin-2hPEJXH6.js",
+      "kind": "asset",
+      "before": "5ab320c248ec54f8ca780a3e29f0dd3ae42f3b3415ec560f3542d201f697c708",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Admin-DuvizjVs.js",
+      "kind": "asset",
+      "before": null,
+      "after": "f07d9514fbda001749df946213f8b0c290b50e48b0eb80239566c3892a15d8ac",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Admin-DuvizjVs.js"
+    },
+    {
+      "path": "public/build/assets/AlertPreferences-B44ykjH3.js",
+      "kind": "asset",
+      "before": null,
+      "after": "646ece075b18e0c1a627658062beed799b6249688e8023a7288dd4d9c4232422",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/AlertPreferences-B44ykjH3.js"
+    },
+    {
+      "path": "public/build/assets/AlertPreferences-C6Axofvm.js",
+      "kind": "asset",
+      "before": "124fef7c09002b4c73554286758406b067e100964c2e5d73b4b251b114a8513b",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/AlertTitle.vue_vue_type_script_setup_true_lang-DZ1Aegph.js",
+      "kind": "asset",
+      "before": null,
+      "after": "3ffd2b97effb70d70af0b4860a640770c8d230953fa3f4052ce956eea4f4d6dc",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/AlertTitle.vue_vue_type_script_setup_true_lang-DZ1Aegph.js"
+    },
+    {
+      "path": "public/build/assets/AlertTitle.vue_vue_type_script_setup_true_lang-Jz6VpzG-.js",
+      "kind": "asset",
+      "before": "fab33b1ff64ed08696d2212acc057f1bde8fe4e63422eb75d6db6276ea4f8787",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/AppLayout.vue_vue_type_script_setup_true_lang-C6UUSkSP.js",
+      "kind": "asset",
+      "before": null,
+      "after": "fe105cc0d4d7869cf186653271e89d18478f2d5ddcb4d57739c0297617c3a621",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/AppLayout.vue_vue_type_script_setup_true_lang-C6UUSkSP.js"
+    },
+    {
+      "path": "public/build/assets/AppLayout.vue_vue_type_script_setup_true_lang-DwXEUiVK.js",
+      "kind": "asset",
+      "before": "0102d1fa08935d90d82f44ccfcf7f6ba0e4936a296432d1c915b4b4c256f0948",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Appearance-Cf20ha8M.js",
+      "kind": "asset",
+      "before": null,
+      "after": "bb585ae36d966641470f2b4568306e8f178b111bbdf8f1688ee6a29b4a364e9e",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Appearance-Cf20ha8M.js"
+    },
+    {
+      "path": "public/build/assets/Appearance-DOQ73bib.js",
+      "kind": "asset",
+      "before": "c28b4fae707e92fb46da2ea0cfd45cbf6f3c609893fb9406ca4abdc17f4bc42f",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/AuthLayout.vue_vue_type_script_setup_true_lang-BGfTRd0z.js",
+      "kind": "asset",
+      "before": "c1d0b60a2aa232810187ee8194c8e811a7f7603d78c15c80abfd87cbcd9729c5",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/AuthLayout.vue_vue_type_script_setup_true_lang-BxeOnHVw.js",
+      "kind": "asset",
+      "before": null,
+      "after": "066d25dcd5aceba6b14536160ff65d7909ddf740853fa65d3d4c5d39ecfd3424",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/AuthLayout.vue_vue_type_script_setup_true_lang-BxeOnHVw.js"
+    },
+    {
+      "path": "public/build/assets/CardContent.vue_vue_type_script_setup_true_lang-BzePH87Y.js",
+      "kind": "asset",
+      "before": "8f597e64e041b59434d1b088a4b4527fac0e702bed3b51335f15197d7404aa82",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/CardContent.vue_vue_type_script_setup_true_lang-DS2Ew6qZ.js",
+      "kind": "asset",
+      "before": null,
+      "after": "f2c99b77865f83bab73b0c89939df467c7f7bcf09537f1a91d23c7b06a63561b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/CardContent.vue_vue_type_script_setup_true_lang-DS2Ew6qZ.js"
+    },
+    {
+      "path": "public/build/assets/CardDescription.vue_vue_type_script_setup_true_lang-DEwSlgUM.js",
+      "kind": "asset",
+      "before": "d0525b87eca2ed52738474ff2b5178eb459c8839c65eb44e4d33c46b4fe46f06",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/CardDescription.vue_vue_type_script_setup_true_lang-LMrRaMO5.js",
+      "kind": "asset",
+      "before": null,
+      "after": "6b8039c603d4d76a677187dbc11a20579a775589ed8e96a0bda21f4ff34587b7",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/CardDescription.vue_vue_type_script_setup_true_lang-LMrRaMO5.js"
+    },
+    {
+      "path": "public/build/assets/CardHeader.vue_vue_type_script_setup_true_lang-wA6HuI_Z.js",
+      "kind": "asset",
+      "before": "f2373601a72868be8e56d2ab689e810f88b6598d0c08d8fb4423545544e20d59",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/CardHeader.vue_vue_type_script_setup_true_lang-z3UyCuDT.js",
+      "kind": "asset",
+      "before": null,
+      "after": "c566185c055cb977ecb5bbd4feff55a401a9de2db7ecb4533ff2d9d099752ed8",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/CardHeader.vue_vue_type_script_setup_true_lang-z3UyCuDT.js"
+    },
+    {
+      "path": "public/build/assets/CardTitle.vue_vue_type_script_setup_true_lang-Cc6sEtRl.js",
+      "kind": "asset",
+      "before": null,
+      "after": "aa82dffe0151b4da0e95b8333bfee0c641bc79654a0609defbed80b5725fb1e5",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/CardTitle.vue_vue_type_script_setup_true_lang-Cc6sEtRl.js"
+    },
+    {
+      "path": "public/build/assets/CardTitle.vue_vue_type_script_setup_true_lang-zDZdw16M.js",
+      "kind": "asset",
+      "before": "204aeb79d59728b8d0f89fa87dc07b0faa99a281067f1b2fc793e743aaf36460",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Checkbox.vue_vue_type_script_setup_true_lang-BaNRwjRH.js",
+      "kind": "asset",
+      "before": "bf4ec42171659a33c3eb70ebe54458e846fec566cca7fa672762b315f6e90858",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Checkbox.vue_vue_type_script_setup_true_lang-D2a0n4Sm.js",
+      "kind": "asset",
+      "before": null,
+      "after": "4c608ec71be923fb0a2de1d63ab4cff782431e3b54130aa10a7a387371559935",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Checkbox.vue_vue_type_script_setup_true_lang-D2a0n4Sm.js"
+    },
+    {
+      "path": "public/build/assets/ConfirmPassword-BrC8Psi2.js",
+      "kind": "asset",
+      "before": null,
+      "after": "1801e0f101e9f06bc88ab256f0c2116f218f660e308493aafc2b56941b4fc9db",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/ConfirmPassword-BrC8Psi2.js"
+    },
+    {
+      "path": "public/build/assets/ConfirmPassword-CUHw-iZe.js",
+      "kind": "asset",
+      "before": "b511dee5f50d58044d339e6a65e13ed652a20946527e85b5518faad4ffade26c",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Dashboard-BRF2_8Ne.js",
+      "kind": "asset",
+      "before": null,
+      "after": "753545ec3e850efd844ec1bd20ed56c2d647628fecf1393c2ecb01907b9ac8cc",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Dashboard-BRF2_8Ne.js"
+    },
+    {
+      "path": "public/build/assets/Dashboard-BzUwVp1g.js",
+      "kind": "asset",
+      "before": "099868ea9cc8df33424d109b0c4c97594e428dd373de411486392c869a364b0e",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/DataRecovery.vue_vue_type_script_setup_true_lang-CySPb1Y1.js",
+      "kind": "asset",
+      "before": null,
+      "after": "57757c338de9eef94a39d8bd86b09cf3775941e318f2a965593b26018409ce88",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/DataRecovery.vue_vue_type_script_setup_true_lang-CySPb1Y1.js"
+    },
+    {
+      "path": "public/build/assets/DataRecovery.vue_vue_type_script_setup_true_lang-DeqCmCKe.js",
+      "kind": "asset",
+      "before": "4f03dd8e6f67a3a33804e3e3ff19d709e62ea93e1a84788e060d25f35a48c5d6",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/DialogFooter.vue_vue_type_script_setup_true_lang-CEnlbjsF.js",
+      "kind": "asset",
+      "before": "bdbc9500c7f13fa41f8babe6eb86fbb10bc1d218c0aa926939b2531c9ae8d4c7",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/DialogFooter.vue_vue_type_script_setup_true_lang-CeQidxj0.js",
+      "kind": "asset",
+      "before": null,
+      "after": "433553236b72364189f54a0de61b1e0eb08fbfa76bf3d34ba3886d1f9f1a01cd",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/DialogFooter.vue_vue_type_script_setup_true_lang-CeQidxj0.js"
+    },
+    {
+      "path": "public/build/assets/DialogTitle.vue_vue_type_script_setup_true_lang-BCwWI4yb.js",
+      "kind": "asset",
+      "before": null,
+      "after": "6ea25021be2b549cc1790fa9146120d7d6f4939b195bc652af3fa76fe6d1b0f2",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/DialogTitle.vue_vue_type_script_setup_true_lang-BCwWI4yb.js"
+    },
+    {
+      "path": "public/build/assets/DialogTitle.vue_vue_type_script_setup_true_lang-BdWSphSa.js",
+      "kind": "asset",
+      "before": "7cde165e762d52adf51351d8e67bc655fb5e9c47ba13f41a8a4bed681cb2d7ef",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/FeedbackSubmissionModal-D-1ubmCU.js",
+      "kind": "asset",
+      "before": "eadd676ad73da55122b9a6a570b2cc034e5b02341b446aaff8a59ba599760034",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/FeedbackSubmissionModal-DzItXaNJ.js",
+      "kind": "asset",
+      "before": null,
+      "after": "ad471b39061b902f454bb3cfcb3374bdab666553312487f3e13ea04a86f7bd66",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/FeedbackSubmissionModal-DzItXaNJ.js"
+    },
+    {
+      "path": "public/build/assets/ForgotPassword-Bt50ItNE.js",
+      "kind": "asset",
+      "before": "7b0045314fd4e7becc344ca90ede68140c72bc64f9ff2ec9c4dec79aff96c3f8",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/ForgotPassword-CFY6Vydo.js",
+      "kind": "asset",
+      "before": null,
+      "after": "c2e853749bd444ecbdbcddfdf12ec5c462fb941a60c5088c5f7fcaa0e082056e",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/ForgotPassword-CFY6Vydo.js"
+    },
+    {
+      "path": "public/build/assets/Form-Xhlzvgo9.js",
+      "kind": "asset",
+      "before": "6ac91d7c290b1110f1076c60342adc2a97fd8fb79a2ea7021eecb923f98e1ef4",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Form-p9jmJtV8.js",
+      "kind": "asset",
+      "before": null,
+      "after": "eff3d5171d59130481f864b84075cee654208d11e957f7300e87892418d4f3f4",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Form-p9jmJtV8.js"
+    },
+    {
+      "path": "public/build/assets/Futures-AUEcYm2w.js",
+      "kind": "asset",
+      "before": "3a82552de5df9ce412d1ec87450eee20507e9ac30ca1d475aa7af1241ac51507",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Futures-BEnjEgwt.js",
+      "kind": "asset",
+      "before": null,
+      "after": "52a86794e31395aa52fd09c8543bb3e8f04a3ad71cf30ec5b3852708018cbba5",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Futures-BEnjEgwt.js"
+    },
+    {
+      "path": "public/build/assets/Futures-CCaNSojx.js",
+      "kind": "asset",
+      "before": null,
+      "after": "b22cd492d4af2ac864c5929a4f7d77fea66ba3318a12afad9a2f4f5152fa42cd",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Futures-CCaNSojx.js"
+    },
+    {
+      "path": "public/build/assets/Futures-CbSSQfUM.js",
+      "kind": "asset",
+      "before": "fa43683408ae595204c2dfdfd83f152daa4115ab826b81689961b94c1ac14177",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Futures-D5tbcI8e.js",
+      "kind": "asset",
+      "before": "95c75d05120fae2c11964623308a35fdc9dbe038ac3d498784c58e4fd6ea1fda",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Futures-DxmaVHvp.js",
+      "kind": "asset",
+      "before": null,
+      "after": "cf503520c48150b98da7bdd2eff376e9373c63f52d4785b1ed309e8fa7086537",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Futures-DxmaVHvp.js"
+    },
+    {
+      "path": "public/build/assets/FuturesQuote.vue_vue_type_script_setup_true_lang-Da9y_HwG.js",
+      "kind": "asset",
+      "before": null,
+      "after": "75a9beed107ba5db57c14f7f6aa2f0133a333e1479d27fcf3cb64f0a4f036e05",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/FuturesQuote.vue_vue_type_script_setup_true_lang-Da9y_HwG.js"
+    },
+    {
+      "path": "public/build/assets/FuturesQuote.vue_vue_type_script_setup_true_lang-DmJnI9Iq.js",
+      "kind": "asset",
+      "before": "347e724fc8916ccf059a43dca96674b4fbf9b507be7920069626e08708bcd08d",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Game--fWl78Vk.js",
+      "kind": "asset",
+      "before": "aa79a5595df5571deed70b401ea75008386eae5e954a7b853be691ddaefee1d5",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Game-3fnMSuUU.js",
+      "kind": "asset",
+      "before": null,
+      "after": "85e1ae261c445097710bae50d6c8bd9025cb9eb9b6e6e6f278db3b1f4fe1378a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Game-3fnMSuUU.js"
+    },
+    {
+      "path": "public/build/assets/Game-9aKxlo2z.js",
+      "kind": "asset",
+      "before": "5a046a1d499b061580b7d27aaca1a8b0f64773a1047b87b44fa9a331d7c9f237",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Game-BrAPEAZa.js",
+      "kind": "asset",
+      "before": null,
+      "after": "24a7170ab035dde3a6a3d30d718afd45cf0da63ae66554bab59aeded092cb004",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Game-BrAPEAZa.js"
+    },
+    {
+      "path": "public/build/assets/Game-CXbeigt-.js",
+      "kind": "asset",
+      "before": "8ba1a66598e31bdfd99e0a0019057b0e2a468e09ee1d806eb21071888fcc7f84",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Game-Ckgz6qJ5.js",
+      "kind": "asset",
+      "before": "ad5176bb3e845954ec051d147db73e5d0259d68525f503498939a3d101f31a2b",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Game-D016Hl0g.js",
+      "kind": "asset",
+      "before": null,
+      "after": "4173958c9cfd19152e1020c8a270084b4bfbf2ac57bd6ce82ec73b32ea5cd01e",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Game-D016Hl0g.js"
+    },
+    {
+      "path": "public/build/assets/Game-DO3B2_p8.js",
+      "kind": "asset",
+      "before": null,
+      "after": "7e5e4a2ce7e3fb30f980a418a63bc87380d2c99b07510833fe9b09137ebf9b5d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Game-DO3B2_p8.js"
+    },
+    {
+      "path": "public/build/assets/Game-DdTg0yOI.js",
+      "kind": "asset",
+      "before": "1f84f529f5230fd48137eb73c9b96976cecadc44afedbf95a38d638da88b48f6",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Game-DozHe3Ir.js",
+      "kind": "asset",
+      "before": "e51dbf55d6977f45499fabac4681bdd039a35581b9ff5ff5808e4cbe5db5aa07",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Game-EKr_GXLs.js",
+      "kind": "asset",
+      "before": null,
+      "after": "54ee8bf4fb5cbac0a15c2e02910dd68cb80d46b215915303f21c90430b4c314b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Game-EKr_GXLs.js"
+    },
+    {
+      "path": "public/build/assets/Game-F_99AP_X.js",
+      "kind": "asset",
+      "before": null,
+      "after": "02c7a6bd663470fda0c8c76ebb4283e2d64d1024efefe5c77b968f655ccb5304",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Game-F_99AP_X.js"
+    },
+    {
+      "path": "public/build/assets/Game-JWA8JG6I.js",
+      "kind": "asset",
+      "before": "70fa20b5f6fd81146e15bf31d90f4c79eb08d8c32a36aadb4e7c66316beb3509",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Game-wWfRZVxD.js",
+      "kind": "asset",
+      "before": null,
+      "after": "3d134e1bd85ba890363c1a4893cd25962a7e5dbd2c72d5a5d9f54673150e5333",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Game-wWfRZVxD.js"
+    },
+    {
+      "path": "public/build/assets/GameController-CW2dfHU1.js",
+      "kind": "asset",
+      "before": "da6f96c11a4e86cc9e901b9f6826d0b1405769f44da6e8c3f9a646119519e9ec",
+      "after": "da6f96c11a4e86cc9e901b9f6826d0b1405769f44da6e8c3f9a646119519e9ec",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/GameController-CW2dfHU1.js"
+    },
+    {
+      "path": "public/build/assets/GameController-DUpGuvaf.js",
+      "kind": "asset",
+      "before": "3651454392774f6c5f8501f9047f673f96eb0005cdc6d79c7f3c8c80e0ed0b28",
+      "after": "3651454392774f6c5f8501f9047f673f96eb0005cdc6d79c7f3c8c80e0ed0b28",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/GameController-DUpGuvaf.js"
+    },
+    {
+      "path": "public/build/assets/GameController-vA8ykeIl.js",
+      "kind": "asset",
+      "before": "bbe7bc005c8c80877293d4867e8d98b99464b1d3e2e18f0b4bc93f04f3d67392",
+      "after": "bbe7bc005c8c80877293d4867e8d98b99464b1d3e2e18f0b4bc93f04f3d67392",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/GameController-vA8ykeIl.js"
+    },
+    {
+      "path": "public/build/assets/GamePlayerPropsCard.vue_vue_type_script_setup_true_lang-BmVMaINm.js",
+      "kind": "asset",
+      "before": "272380d3c17e023e44da93ed757f88dae7d514a64250eb3ee273aba426b1edf8",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/GamePlayerPropsCard.vue_vue_type_script_setup_true_lang-CmfLgB38.js",
+      "kind": "asset",
+      "before": null,
+      "after": "0381c57a925d380d686816b31475de87f44db04b4071d6c13a9685e581cab607",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/GamePlayerPropsCard.vue_vue_type_script_setup_true_lang-CmfLgB38.js"
+    },
+    {
+      "path": "public/build/assets/Healthchecks-BDT1ID5A.js",
+      "kind": "asset",
+      "before": "9b2eb06700278b451f0aae970ba8ecf26ef0922c9d3c1d6ce704eec5df206cb0",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Healthchecks-Dhbtqkmf.js",
+      "kind": "asset",
+      "before": null,
+      "after": "760df3d2a250245155d3f6e016c8d49e4d15bea6072aab624ca22a4dc59e7b23",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Healthchecks-Dhbtqkmf.js"
+    },
+    {
+      "path": "public/build/assets/HistoricalForecastReview.vue_vue_type_script_setup_true_lang-B1RkgCsj.js",
+      "kind": "asset",
+      "before": null,
+      "after": "628ecc75d05d53e7d053ae7ff967d6cd51bc979f20f2bc3327dfad6dd155bb22",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/HistoricalForecastReview.vue_vue_type_script_setup_true_lang-B1RkgCsj.js"
+    },
+    {
+      "path": "public/build/assets/HistoricalForecastReview.vue_vue_type_script_setup_true_lang-CDMvLgcH.js",
+      "kind": "asset",
+      "before": "0c7476e9a0d0a708d0e4ebe9432c59d0da65c8882631e3f069162a4b90a3ed57",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Index-BOh2HT2M.js",
+      "kind": "asset",
+      "before": null,
+      "after": "44df5e0cf66acf0f4e2e984e61dd30167694af7bf9581f859e98fcf51ad65da7",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Index-BOh2HT2M.js"
+    },
+    {
+      "path": "public/build/assets/Index-BQOJYjMZ.js",
+      "kind": "asset",
+      "before": "a292c8384fa1f052c4e69e5d4f9575629f2f463d3678dd2b046838889ac11b35",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Injuries-B5aAudoP.js",
+      "kind": "asset",
+      "before": "5603728c3e4eff2f5d0de4857354b528df3b2a0bb6d3613cdcb92e0acd002929",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Injuries-BJTg0CaR.js",
+      "kind": "asset",
+      "before": "ec38dcff513e1cbe79f4e3e2ba8d15ff1e600072159ea4609f05680f9252618f",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Injuries-BfbCWnAH.js",
+      "kind": "asset",
+      "before": "b2c25991780ae6527909a04a43b993d18a9600220dc8ed3d499073d4639a811b",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Injuries-BpskRbBT.js",
+      "kind": "asset",
+      "before": null,
+      "after": "23b6f81ca0b908073514953cd18dba62acbbf358cfed0933e1e28335e86cdf51",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Injuries-BpskRbBT.js"
+    },
+    {
+      "path": "public/build/assets/Injuries-BvTWzZZm.js",
+      "kind": "asset",
+      "before": "c6f313863e017bfd5e410ef78ad623521a0e3f47f42698338fb924a0dcfb8ec4",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Injuries-C1MYCaa8.js",
+      "kind": "asset",
+      "before": null,
+      "after": "5b73175bd292aa5891636b343198557105f8d98ee90c0eb5e8e938c90fa5cf3b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Injuries-C1MYCaa8.js"
+    },
+    {
+      "path": "public/build/assets/Injuries-ClfKdaGC.js",
+      "kind": "asset",
+      "before": "ec54db3714fc1192fd82823bdff6548baef24da7e45f43e23f237e0e60500fd1",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Injuries-CoPMY8V7.js",
+      "kind": "asset",
+      "before": "d036fd6e41173bd0121fb7fd70803f9d6c2a2687324b24abe92333c8d9c90157",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Injuries-D1rcSSYm.js",
+      "kind": "asset",
+      "before": null,
+      "after": "a3ecc6ed41803f0a94fe7fbb72995741e3fe5dc9a40f8bcaccf6a3b4c0cc3891",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Injuries-D1rcSSYm.js"
+    },
+    {
+      "path": "public/build/assets/Injuries-DOEg75Sk.js",
+      "kind": "asset",
+      "before": "22b0714379c293141093fb61637df605f32d2432ff107af8246b2881116be5ca",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Injuries-Daxi7tsS.js",
+      "kind": "asset",
+      "before": null,
+      "after": "772c4cbec90ced2213b8290fe79371359cf99350193f65cb454a507dbc876dc8",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Injuries-Daxi7tsS.js"
+    },
+    {
+      "path": "public/build/assets/Injuries-DgxT5onk.js",
+      "kind": "asset",
+      "before": null,
+      "after": "fe02a017b6af74cbfa8b1f1d0f20546b5d2bc5d7c7418ba4ff3ed9cf966af83c",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Injuries-DgxT5onk.js"
+    },
+    {
+      "path": "public/build/assets/Injuries-DmyBtkTE.js",
+      "kind": "asset",
+      "before": null,
+      "after": "b3fc133bd11cc60617c03607a2f940473fbf6acf07dcc1c59da5ae1d18462616",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Injuries-DmyBtkTE.js"
+    },
+    {
+      "path": "public/build/assets/Injuries-JxhM8Zah.js",
+      "kind": "asset",
+      "before": null,
+      "after": "2d42bdebe96e4a7848837108624222321f76e52ad1ee3e376e64cab85530036f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Injuries-JxhM8Zah.js"
+    },
+    {
+      "path": "public/build/assets/Input.vue_vue_type_script_setup_true_lang-CzV6I8MF.js",
+      "kind": "asset",
+      "before": null,
+      "after": "ca34c044d4bf7c57fc771e8d17083fc1c700e75062a57a0fd28b0cc0f8acd3fc",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Input.vue_vue_type_script_setup_true_lang-CzV6I8MF.js"
+    },
+    {
+      "path": "public/build/assets/Input.vue_vue_type_script_setup_true_lang-llTu-eoF.js",
+      "kind": "asset",
+      "before": "511272e70cd4b0107f5e0ec56ded02002b8551122800a0580a43bf77be9e66a4",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/InputError.vue_vue_type_script_setup_true_lang--DyCkuuB.js",
+      "kind": "asset",
+      "before": "316423cd3058d34b7453a48ca4b9f2075c1c333cec8d58f5f10f6dd95eaf551f",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/InputError.vue_vue_type_script_setup_true_lang-jjhICARv.js",
+      "kind": "asset",
+      "before": null,
+      "after": "9a61ddcf01e7cd384d656623ca565896ce60d17b8fd2aa746368ac88652fd96c",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/InputError.vue_vue_type_script_setup_true_lang-jjhICARv.js"
+    },
+    {
+      "path": "public/build/assets/InputOTPSlot.vue_vue_type_script_setup_true_lang-C0_8vMZ1.js",
+      "kind": "asset",
+      "before": "80f0996a82313e90554c5e2acbc29523923c4882c4b97dc774e3de6003ee1c79",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/InputOTPSlot.vue_vue_type_script_setup_true_lang-Ce7yH_Yj.js",
+      "kind": "asset",
+      "before": null,
+      "after": "da8452362d55fe3df2756f8062afafd62bb2aa6fff76d5b8cbd339ce1d40cde9",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/InputOTPSlot.vue_vue_type_script_setup_true_lang-Ce7yH_Yj.js"
+    },
+    {
+      "path": "public/build/assets/Label.vue_vue_type_script_setup_true_lang-BAnU4BhZ.js",
+      "kind": "asset",
+      "before": null,
+      "after": "48070483d2c6230fed75de1199bfefc76cb77267a2bcc007a13979cd1467b33d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Label.vue_vue_type_script_setup_true_lang-BAnU4BhZ.js"
+    },
+    {
+      "path": "public/build/assets/Label.vue_vue_type_script_setup_true_lang-DDBvvXuy.js",
+      "kind": "asset",
+      "before": "ee3652851ceef9d2ef6d7138170896816d3677de0078706e8b9bcbb1195a0b4c",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Layout.vue_vue_type_script_setup_true_lang-AXlyH-lz.js",
+      "kind": "asset",
+      "before": null,
+      "after": "b344bdb34245039c7bb4850a8b3dec82d66cf2a8eae3df2613dc7be87655f014",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Layout.vue_vue_type_script_setup_true_lang-AXlyH-lz.js"
+    },
+    {
+      "path": "public/build/assets/Layout.vue_vue_type_script_setup_true_lang-CIbmRNS4.js",
+      "kind": "asset",
+      "before": "493a6f41ee23ac4058449fb9bbff6403483fe4268faabc613114a28ae60ae23e",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/LiveBettingAnalysisCard.vue_vue_type_script_setup_true_lang-BYi9xTK5.js",
+      "kind": "asset",
+      "before": "44dd1258083c69a0344aae3b6b8d9e20722e70f8523750fdef4f7095ba0c3db5",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/LiveBettingAnalysisCard.vue_vue_type_script_setup_true_lang-DFwfcP3J.js",
+      "kind": "asset",
+      "before": null,
+      "after": "eeff6403b98699a7f6924a0591fab2500ab62a02419fffd942b3414688aa7587",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/LiveBettingAnalysisCard.vue_vue_type_script_setup_true_lang-DFwfcP3J.js"
+    },
+    {
+      "path": "public/build/assets/Login-1Oen0DD1.js",
+      "kind": "asset",
+      "before": null,
+      "after": "d108335e7ff81db3bad2b1b223fe7385e322c2173d7323eebf51718d95d58e0e",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Login-1Oen0DD1.js"
+    },
+    {
+      "path": "public/build/assets/Login-CpLqq5Pn.css",
+      "kind": "asset",
+      "before": "8e9cb3cbbbbeb944aa84d2d8890489d6e6f361c1f3570c6943975c70d693ea38",
+      "after": "8e9cb3cbbbbeb944aa84d2d8890489d6e6f361c1f3570c6943975c70d693ea38",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Login-CpLqq5Pn.css"
+    },
+    {
+      "path": "public/build/assets/Login-bEiKX6Dx.js",
+      "kind": "asset",
+      "before": "92b7c8007cb14d9ebd28a8e08812e03d889609fb8c4d98bab4e18ea94466e322",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Manage-Cgyz6uII.js",
+      "kind": "asset",
+      "before": null,
+      "after": "7d0a8deb4890a3f140881a589d9f52476bbbe72cca0f85e071b7c21e411ea3ce",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Manage-Cgyz6uII.js"
+    },
+    {
+      "path": "public/build/assets/Manage-DofxkSMg.js",
+      "kind": "asset",
+      "before": "7dbc67525f8745e2bed6ff41624869721f7827f223bd944893bf9faafddb98ac",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/MarchMadnessBracket-Cj40DkTW.js",
+      "kind": "asset",
+      "before": null,
+      "after": "2b47bc98f999d6c6aa110261cf6186a6ed238948a5cba5d6fddf1b02abc058a5",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/MarchMadnessBracket-Cj40DkTW.js"
+    },
+    {
+      "path": "public/build/assets/MarchMadnessBracket-iAxO9-Eb.js",
+      "kind": "asset",
+      "before": "de1ce7260fc7a15ed030bb0b805fb94666dc815cd894cd5eaf75842c571c5c2c",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/MlbModelMonitoring-BgkuvJ86.js",
+      "kind": "asset",
+      "before": "57c938e9140054a92a016085753873ffaedfbf1843e5a9aa53ce81d2a74094f4",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/MlbModelMonitoring-DAD1zH7q.js",
+      "kind": "asset",
+      "before": null,
+      "after": "278023960eafb37366f5187b6ffedb8a811c06e60500ac9f2303f3b15aca7954",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/MlbModelMonitoring-DAD1zH7q.js"
+    },
+    {
+      "path": "public/build/assets/MyBets-BhRqGdYh.js",
+      "kind": "asset",
+      "before": null,
+      "after": "83d0d2756e28f341e092b66e151b4eb7f845649e9de81df9039a9820bcafe727",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/MyBets-BhRqGdYh.js"
+    },
+    {
+      "path": "public/build/assets/MyBets-gA4WQ5rT.js",
+      "kind": "asset",
+      "before": "71086b2fba3bd05c28a00806034f0adf19d91a0303ffcba2fbfe4950cff74841",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/NflExperimentalRatings-C7zJiHSC.js",
+      "kind": "asset",
+      "before": "c8f9bee9d1336b8319ed276e30f4b5ab91f309b794081319e80e414d98834765",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/NflExperimentalRatings-Dvukhqyk.js",
+      "kind": "asset",
+      "before": null,
+      "after": "a6e7858f60ff0f93cb3fc6a12d35a57d47d855cc7e1a93386d27f8d141326b9d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/NflExperimentalRatings-Dvukhqyk.js"
+    },
+    {
+      "path": "public/build/assets/NflGameEnhancements.vue_vue_type_script_setup_true_lang-BZ6r531N.js",
+      "kind": "asset",
+      "before": null,
+      "after": "6ce6faf18e35198c01812df97933c5890219a15917331b1e5f6558623b4e2c7f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/NflGameEnhancements.vue_vue_type_script_setup_true_lang-BZ6r531N.js"
+    },
+    {
+      "path": "public/build/assets/NflGameEnhancements.vue_vue_type_script_setup_true_lang-CvgbDOBn.js",
+      "kind": "asset",
+      "before": "8ea06d92995ea61d943dded97fcebdeeb10c74991d893400e5ffcfb324d90773",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/NflMarketHistory.vue_vue_type_script_setup_true_lang-Bk58_g7U.js",
+      "kind": "asset",
+      "before": null,
+      "after": "cabeb9127c8b64245c2fb49ca8be5e5dd578a8bf5fa299ca399b9c0d6758444f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/NflMarketHistory.vue_vue_type_script_setup_true_lang-Bk58_g7U.js"
+    },
+    {
+      "path": "public/build/assets/NflMarketHistory.vue_vue_type_script_setup_true_lang-C_hsrSrP.js",
+      "kind": "asset",
+      "before": "e3a867e6dda3b41224b053a1301cf3e3d3ba41c6f6d0db0d084f5ff43dd8b39f",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/NflModelMonitoring-BFrpvfyx.js",
+      "kind": "asset",
+      "before": null,
+      "after": "e14081e06bfb9cc4b85451aa8420f13472f12b4f27df4ff491bf5c781b59e2be",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/NflModelMonitoring-BFrpvfyx.js"
+    },
+    {
+      "path": "public/build/assets/NflModelMonitoring-Bxorj7cx.js",
+      "kind": "asset",
+      "before": "0fa449dec6a0c22f25173b5423b30ab863fc322afa0998db858e642062e6b3b4",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/OAuthOnboarding-0UI2MNDz.js",
+      "kind": "asset",
+      "before": null,
+      "after": "16d3dfdb8ed33d0a65e96a5be72d1a8b34a3883bed0d404b2ea1829c0cb4ce44",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/OAuthOnboarding-0UI2MNDz.js"
+    },
+    {
+      "path": "public/build/assets/OAuthOnboarding-CMpgnArv.js",
+      "kind": "asset",
+      "before": "1a71b17506f18bc6581b538bf0253b8265fa11a753e90a21439f6bc5a69aec4d",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Operation-BiNT1bNF.js",
+      "kind": "asset",
+      "before": null,
+      "after": "2b357731d25458445871f32e097379b56d17ec3b261666b42f9d0dd17588abd1",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Operation-BiNT1bNF.js"
+    },
+    {
+      "path": "public/build/assets/Operation-DK17kvrG.js",
+      "kind": "asset",
+      "before": "c204ea3c083f90ff3bcda7bf38e2be98fea130274831ce814441306f9f7418f4",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Password-BTzN_Z7P.js",
+      "kind": "asset",
+      "before": null,
+      "after": "0c1feafd31d106cefed091683bf438ff1b7883cce8f0a985e58ab4cef9a8f9fe",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Password-BTzN_Z7P.js"
+    },
+    {
+      "path": "public/build/assets/Password-JW4f1rR2.js",
+      "kind": "asset",
+      "before": "454a6b438204650d92feaa0bde5ad8829cd0549a6412c4f6ee7ac5e5ba24ff34",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Performance-0usFchio.js",
+      "kind": "asset",
+      "before": "2b577eaef76caa326a935758449a986630a3f71bf661067b692e29b92b2555eb",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Performance-CaBRqWkq.js",
+      "kind": "asset",
+      "before": null,
+      "after": "cd99aced40523a14bf3ce4cca95c81cd8f74cfa16ba30fdca662b1002afb58f4",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Performance-CaBRqWkq.js"
+    },
+    {
+      "path": "public/build/assets/Permissions-BExwvzo9.js",
+      "kind": "asset",
+      "before": null,
+      "after": "e18d4b335601e09c32cd489884a0a2a652621f20e01bba3f45a65b44f75cb298",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Permissions-BExwvzo9.js"
+    },
+    {
+      "path": "public/build/assets/Permissions-acvpjK4y.js",
+      "kind": "asset",
+      "before": "683115c9b57bbc0b2e090d2392739d9e8c013e2c1b887b2301cc573e93777872",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Plans-C8XhX5eA.js",
+      "kind": "asset",
+      "before": null,
+      "after": "605444228738f05cd7ae4396c076647463fabe337d7797c09e88b23784695784",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Plans-C8XhX5eA.js"
+    },
+    {
+      "path": "public/build/assets/Plans-CmiwyJfZ.js",
+      "kind": "asset",
+      "before": "2c0ad24ebc3b691ce740833c8ae9bf26f80c20897201525653509bd7cdcb829f",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Player-B1xyFwpJ.js",
+      "kind": "asset",
+      "before": null,
+      "after": "74fb12cf78cc59f9a4d71c13064a8bf0153172e11807b6bf69ea15aa8d8754eb",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Player-B1xyFwpJ.js"
+    },
+    {
+      "path": "public/build/assets/Player-BYgYzmqY.js",
+      "kind": "asset",
+      "before": null,
+      "after": "9344e5c359669bb38ae41e53d9ef46f8d798d235703fe3c3f5e4d6a055ee986a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Player-BYgYzmqY.js"
+    },
+    {
+      "path": "public/build/assets/Player-Bhq5T4-G.js",
+      "kind": "asset",
+      "before": "40da4dca5ebc672f6ff53162787b8b92044bc02b119c7ead8fcd9662350780d0",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Player-CIAB4yuJ.js",
+      "kind": "asset",
+      "before": "0e60efe077b39caab5a793681e51833e6662d82b354a83dc993e55619beb31a5",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Player-Cq0ooCMz.js",
+      "kind": "asset",
+      "before": null,
+      "after": "412a73d9182ea14675337711a13f4d2387e61f1b3fa20b9114409aca94874503",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Player-Cq0ooCMz.js"
+    },
+    {
+      "path": "public/build/assets/Player-CrIHFlhy.js",
+      "kind": "asset",
+      "before": "d6a7c21ef861e98651447f1b52d20e9132a104f18cfb72fda3f56a5413900d6e",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Player-D5bROG_m.js",
+      "kind": "asset",
+      "before": null,
+      "after": "bee45f14d80b00664a25e23fd6bf6552812f619c11a531b6ba1947256c339e45",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Player-D5bROG_m.js"
+    },
+    {
+      "path": "public/build/assets/Player-DOUGIKLt.js",
+      "kind": "asset",
+      "before": null,
+      "after": "5f10b06e450720797b1d78ca98ae51cae48cad6a9a271f3c301a6c4d39f8fc0c",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Player-DOUGIKLt.js"
+    },
+    {
+      "path": "public/build/assets/Player-DyjA8K_t.js",
+      "kind": "asset",
+      "before": "9ecd10d3e259c45f818b32c9ae5dbbe769f4bc176bac8a352f4f05f84528d3fe",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Player-_jKRk27O.js",
+      "kind": "asset",
+      "before": "5d27e66ca4d070cbd767f37c12660e3de588bb8b17010e7b7b62764266a344fa",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PlayerPropExports-BZfiLP0c.js",
+      "kind": "asset",
+      "before": "851258777bd263c63447f8c8fcefd322f3572b0f571e80aa22df0a792da1ee0c",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PlayerPropExports-BphGJzn7.js",
+      "kind": "asset",
+      "before": null,
+      "after": "0ce3908d903f4bdaf167b571b7851e439fcd911cbc21a7cfd8b28ed1e51602eb",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/PlayerPropExports-BphGJzn7.js"
+    },
+    {
+      "path": "public/build/assets/PlayerProps-BgZbCUzN.js",
+      "kind": "asset",
+      "before": "7e6dae9cb4f21ca53533a4dbbbe9f160e9f93234eab1dc0a21f231952fe24c5a",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PlayerProps-BoJaHMu-.js",
+      "kind": "asset",
+      "before": null,
+      "after": "a3c7d7fd1a3e08d327743b6eca72a75292d9dabfe0d933fae4159dee43e57075",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/PlayerProps-BoJaHMu-.js"
+    },
+    {
+      "path": "public/build/assets/PlayerProps-BtLxp4Zh.js",
+      "kind": "asset",
+      "before": "7e6dae9cb4f21ca53533a4dbbbe9f160e9f93234eab1dc0a21f231952fe24c5a",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PlayerProps-C7qnebHo.js",
+      "kind": "asset",
+      "before": "7e6dae9cb4f21ca53533a4dbbbe9f160e9f93234eab1dc0a21f231952fe24c5a",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PlayerProps-CdHtlqwD.js",
+      "kind": "asset",
+      "before": "7e6dae9cb4f21ca53533a4dbbbe9f160e9f93234eab1dc0a21f231952fe24c5a",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PlayerProps-Cr0W1JlL.js",
+      "kind": "asset",
+      "before": null,
+      "after": "a3c7d7fd1a3e08d327743b6eca72a75292d9dabfe0d933fae4159dee43e57075",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/PlayerProps-Cr0W1JlL.js"
+    },
+    {
+      "path": "public/build/assets/PlayerProps-D6QkvjC3.js",
+      "kind": "asset",
+      "before": null,
+      "after": "a3c7d7fd1a3e08d327743b6eca72a75292d9dabfe0d933fae4159dee43e57075",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/PlayerProps-D6QkvjC3.js"
+    },
+    {
+      "path": "public/build/assets/PlayerProps-DPF7L3YQ.js",
+      "kind": "asset",
+      "before": null,
+      "after": "a3c7d7fd1a3e08d327743b6eca72a75292d9dabfe0d933fae4159dee43e57075",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/PlayerProps-DPF7L3YQ.js"
+    },
+    {
+      "path": "public/build/assets/PlayerProps-DdxuO1rk.js",
+      "kind": "asset",
+      "before": "7e6dae9cb4f21ca53533a4dbbbe9f160e9f93234eab1dc0a21f231952fe24c5a",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PlayerProps-DmafegR0.js",
+      "kind": "asset",
+      "before": null,
+      "after": "a3c7d7fd1a3e08d327743b6eca72a75292d9dabfe0d933fae4159dee43e57075",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/PlayerProps-DmafegR0.js"
+    },
+    {
+      "path": "public/build/assets/PlayerProps-Dt4MLoXA.js",
+      "kind": "asset",
+      "before": null,
+      "after": "a3c7d7fd1a3e08d327743b6eca72a75292d9dabfe0d933fae4159dee43e57075",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/PlayerProps-Dt4MLoXA.js"
+    },
+    {
+      "path": "public/build/assets/PlayerProps-j0Ku1x6g.js",
+      "kind": "asset",
+      "before": "7e6dae9cb4f21ca53533a4dbbbe9f160e9f93234eab1dc0a21f231952fe24c5a",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PlayerStats-B2h5M7FL.js",
+      "kind": "asset",
+      "before": null,
+      "after": "59baede9bf7c1dfa5a92ed2f7483625e784ae0bd4fe18cdb6223be4157a9daaf",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/PlayerStats-B2h5M7FL.js"
+    },
+    {
+      "path": "public/build/assets/PlayerStats-BOl1wHQR.js",
+      "kind": "asset",
+      "before": "31530e2a651898786f89231b11002083967e7a623ec613d5044dc334f1c42d44",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PlayerStats-C1amWtHQ.js",
+      "kind": "asset",
+      "before": "54e3ce459eed90b4bc1dca77be7dd48322ac0a4e60898d5a2f286cb09cac3210",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PlayerStats-CNdWBKhw.js",
+      "kind": "asset",
+      "before": "a3e3c43d851754aa922d38357df0bdbda311c9f0e6f4ed1e33667a7f4babd313",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PlayerStats-DiBaClRm.js",
+      "kind": "asset",
+      "before": "db6f075b6576e656210f4fa99e145718d60741b24b300429d1a6546f0f58399d",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PlayerStats-DwDN7veO.js",
+      "kind": "asset",
+      "before": null,
+      "after": "a3a5737f955be5d75428ca7b7e1d8d2bd256b6b34b95da1b4ceeeb789ceeb279",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/PlayerStats-DwDN7veO.js"
+    },
+    {
+      "path": "public/build/assets/PlayerStats-DzaAQmHO.js",
+      "kind": "asset",
+      "before": null,
+      "after": "e9a805d590618db0c638e6751cb155b42c251f22be72a19f8cd7a6db723d5b79",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/PlayerStats-DzaAQmHO.js"
+    },
+    {
+      "path": "public/build/assets/PlayerStats-bpi1ae-M.js",
+      "kind": "asset",
+      "before": "807a1027d73f8f931fdb18d1b8beb76c4f4233178eb2241dd496d43ce46988a2",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PlayerStats-kD1RLZRD.js",
+      "kind": "asset",
+      "before": null,
+      "after": "5bc2d1db0afdb5bc3aee15b3b091647b6a75f899cb4d1f6bd628dcfb14cabb19",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/PlayerStats-kD1RLZRD.js"
+    },
+    {
+      "path": "public/build/assets/PlayerStats-lil9ojwT.js",
+      "kind": "asset",
+      "before": null,
+      "after": "01c7def75fb950b135f2b276aa3901f182e817b1cbb1d0725d4b1c418d8d17e6",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/PlayerStats-lil9ojwT.js"
+    },
+    {
+      "path": "public/build/assets/PredictionAccess-BcBt0P3B.js",
+      "kind": "asset",
+      "before": "5820f51598b92fac17605895c76651ab69dfe9c024944d86f6ad708a206c87e6",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PredictionAccess-CMRjOXzJ.js",
+      "kind": "asset",
+      "before": null,
+      "after": "c4a2b2025700fa0c87415c9042127b67e9d5957a2d316454bd9be367eff98085",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/PredictionAccess-CMRjOXzJ.js"
+    },
+    {
+      "path": "public/build/assets/Predictions-0RN6KPPz.js",
+      "kind": "asset",
+      "before": "e1901d9d68901624c9b532dd0efd1037dcc81270a4f3d02094a0acf840af90c4",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Predictions-73UjweaU.js",
+      "kind": "asset",
+      "before": null,
+      "after": "6dcf048b44703c075ae80713c20c3e62eb5db19b5d289741dacf1fae824dfe8b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Predictions-73UjweaU.js"
+    },
+    {
+      "path": "public/build/assets/Predictions-B3UZqFL3.js",
+      "kind": "asset",
+      "before": null,
+      "after": "1b47984419e1431907fa6055fa76818ba49836e8e903c33b0d61a2828910c417",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Predictions-B3UZqFL3.js"
+    },
+    {
+      "path": "public/build/assets/Predictions-BSTT1vVq.js",
+      "kind": "asset",
+      "before": "318ced56cbf6d0368829bbfe24dd24f7be9c926730b29d051198ead476ff3b31",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Predictions-BUv1jTai.js",
+      "kind": "asset",
+      "before": null,
+      "after": "665dedd19a8709cba21b9959a4940837bbd5856d3c0430f3b3f05cfa7c99f6e0",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Predictions-BUv1jTai.js"
+    },
+    {
+      "path": "public/build/assets/Predictions-BaEw9LO2.js",
+      "kind": "asset",
+      "before": null,
+      "after": "9950ac5d8c2ba50c73c2098910017e51c356bf4c4b1287ee877b6f5c09d318a7",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Predictions-BaEw9LO2.js"
+    },
+    {
+      "path": "public/build/assets/Predictions-BtqMrOLL.js",
+      "kind": "asset",
+      "before": null,
+      "after": "ed67829d9e2b90e1f30816a11926c34acf5fb8486775cc66a88d261df3b1d6f4",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Predictions-BtqMrOLL.js"
+    },
+    {
+      "path": "public/build/assets/Predictions-CLbKfeiL.js",
+      "kind": "asset",
+      "before": null,
+      "after": "279217689f91624d43445bbe9bf7ac18bb6e26d6a3067c4d237bd5ec9072a49a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Predictions-CLbKfeiL.js"
+    },
+    {
+      "path": "public/build/assets/Predictions-CeB70lpc.js",
+      "kind": "asset",
+      "before": "ea240ff622a8ddd2a4d45535c62a0c405da3574090c2eff8c65dad399bd558fa",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Predictions-Cj4kJbP4.js",
+      "kind": "asset",
+      "before": "9e824ec3fd6bab353a20e38dbcb7d0e8c37a6f4f02352e2bb9017af099fe1a43",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Predictions-D37OxRqf.js",
+      "kind": "asset",
+      "before": "3e003a04818a48884b9862f228333772054bd4318e57067a453d7215d7ac582e",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Predictions-DAJxygeP.js",
+      "kind": "asset",
+      "before": null,
+      "after": "4a4d6adadca2fe7d9194c3d10b5baf036514c7abab2a9f323a182a2a760a2a8d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Predictions-DAJxygeP.js"
+    },
+    {
+      "path": "public/build/assets/Predictions-DxNoKRvM.js",
+      "kind": "asset",
+      "before": "243c34ddeb5b2eeae77f45e7659b82aa8a73aa8ef31e9c7f6ce367322783fb2b",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Predictions-FF-Y9ktn.js",
+      "kind": "asset",
+      "before": "7de250b1f74e2737b3028c0ce04d6bace6a8eebbc10813abc0403fcd23bd19a2",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PredictionsPageShell.vue_vue_type_script_setup_true_lang-BWbnss11.js",
+      "kind": "asset",
+      "before": "cf8f4ab6a6cf4f96095205ef9963fc592b5eda66700c6652fe2f450f4d871c14",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PredictionsPageShell.vue_vue_type_script_setup_true_lang-CSTEnvrL.js",
+      "kind": "asset",
+      "before": null,
+      "after": "85360d1156f2e2888e01dfcfac47188ca3977cb259aa81f2d70c744ce47ecc58",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/PredictionsPageShell.vue_vue_type_script_setup_true_lang-CSTEnvrL.js"
+    },
+    {
+      "path": "public/build/assets/Presence-BE5IRwKp.js",
+      "kind": "asset",
+      "before": null,
+      "after": "531c01b6de54f0469cfd69828f4d4fac41299a4a3a3ff19fe13b13947066e381",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Presence-BE5IRwKp.js"
+    },
+    {
+      "path": "public/build/assets/Presence-Cy_5vfcE.js",
+      "kind": "asset",
+      "before": "96c161b28a7d52c8350a699bd603a369a1ad066dca777c13174579c9c9e0d92a",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Privacy-B5QWuG73.js",
+      "kind": "asset",
+      "before": null,
+      "after": "3d3a5dee99fc40a6fcd746e2faf1e7a4e622b274dcaa9df25f430b91d041468b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Privacy-B5QWuG73.js"
+    },
+    {
+      "path": "public/build/assets/Privacy-Ilyq-IZ-.js",
+      "kind": "asset",
+      "before": "f2352d1baba4637a53c0c6620bcaafa95125e7b805d104b4aa453df2dbba7114",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Profile-B1vQHjy7.js",
+      "kind": "asset",
+      "before": null,
+      "after": "7d942a1b8695617f89733aae63a92dd19e1f95ce12c3b9ece2c8b5bac65772b6",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Profile-B1vQHjy7.js"
+    },
+    {
+      "path": "public/build/assets/Profile-DFWbMGNc.js",
+      "kind": "asset",
+      "before": "e63f8fa5fe1bc4d403139fb0417ffa0d3432e788f6db0f346b353fb20034cddd",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PublicSport-B0g3-utX.js",
+      "kind": "asset",
+      "before": "add6172e101f400b9e94412aad81830eadefc9fb473f991a7061c1e26f26194f",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/PublicSport-D8IIMpS9.js",
+      "kind": "asset",
+      "before": null,
+      "after": "4fc3a9a9be6ceacc1d4c6f9fe23c0714bffa81aed5d40f5560571eb44018d406",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/PublicSport-D8IIMpS9.js"
+    },
+    {
+      "path": "public/build/assets/Register-DEe1mB43.js",
+      "kind": "asset",
+      "before": null,
+      "after": "14c5b99c17a3b40de869f5d70ede022d398e5b70ff4f70b27846d4da9a56e42a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Register-DEe1mB43.js"
+    },
+    {
+      "path": "public/build/assets/Register-DdMj4B5k.js",
+      "kind": "asset",
+      "before": "738d5193b310a2b63e8705c0cdffd12059138bedb9dcbe2778fe94f63cadafa5",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/RenderErrorBoundary.vue_vue_type_script_setup_true_lang-CB3vGiRc.js",
+      "kind": "asset",
+      "before": "50a73bc66534bb5d604ea22e7ea3db56dd8d2f6c59fb8e944d1dcf2df85afd4e",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/RenderErrorBoundary.vue_vue_type_script_setup_true_lang-cklHe5dl.js",
+      "kind": "asset",
+      "before": null,
+      "after": "16664f51ce442d521f3b2c2df05e14379fcbd758f3d26803e6ac500eaa03f4bf",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/RenderErrorBoundary.vue_vue_type_script_setup_true_lang-cklHe5dl.js"
+    },
+    {
+      "path": "public/build/assets/ResetPassword-Bm6yTEyH.js",
+      "kind": "asset",
+      "before": "dcf27e9d2f705b6574e949ced2cb430ecf13c4f07dc040c500addada6f6a3295",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/ResetPassword-Ca3ed6tE.js",
+      "kind": "asset",
+      "before": null,
+      "after": "10996ceef226c880ffb3dc4a39742368199a3bb4610d08abf0b7e2e61188cabe",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/ResetPassword-Ca3ed6tE.js"
+    },
+    {
+      "path": "public/build/assets/ResponsibleGambling-B7OWoc2o.js",
+      "kind": "asset",
+      "before": "3404b7005fd9aa607244d4db254c5ff3054376c7d87f2e282622e2df7ff361eb",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/ResponsibleGambling-CVDfH-hq.js",
+      "kind": "asset",
+      "before": null,
+      "after": "ea068949272a81a7eb58cfaf098d30b03a2d29c45dda3038e4b70dc6993104dc",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/ResponsibleGambling-CVDfH-hq.js"
+    },
+    {
+      "path": "public/build/assets/RovingFocusItem-DCFE8Pec.js",
+      "kind": "asset",
+      "before": null,
+      "after": "060d9f5998cebd6264e22fe279e9e05053bd81fa292611f5464ca91e91dca58b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/RovingFocusItem-DCFE8Pec.js"
+    },
+    {
+      "path": "public/build/assets/RovingFocusItem-DxatntQ1.js",
+      "kind": "asset",
+      "before": "8cca835c9e259af2ddaa080098f73f88e0b1e43e8c1c16d0672653f67f18a37a",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/SeasonSelect.vue_vue_type_script_setup_true_lang-CiRcEGUW.js",
+      "kind": "asset",
+      "before": null,
+      "after": "4336435bbab27d31738df056c83b70c305164640db704db2df9c9286e4514736",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/SeasonSelect.vue_vue_type_script_setup_true_lang-CiRcEGUW.js"
+    },
+    {
+      "path": "public/build/assets/SeasonSelect.vue_vue_type_script_setup_true_lang-DGRH2XJd.js",
+      "kind": "asset",
+      "before": "4c5d3718fe5c2e53c7642601bab67fc1aa79962dca1d513831d937cc2afe37eb",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Skeleton.vue_vue_type_script_setup_true_lang-CCNcbIUr.js",
+      "kind": "asset",
+      "before": null,
+      "after": "53cba19ba55ba237ac05a3bfe4729ccaba7012e590da57baa6aa742816d34a6d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Skeleton.vue_vue_type_script_setup_true_lang-CCNcbIUr.js"
+    },
+    {
+      "path": "public/build/assets/Skeleton.vue_vue_type_script_setup_true_lang-DtaeaWJt.js",
+      "kind": "asset",
+      "before": "60a070a5a050d4f8a10901145d0b28967edb2f6bd6f0996a2bb086c012a64eee",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Spinner.vue_vue_type_script_setup_true_lang-CylZAE8d.js",
+      "kind": "asset",
+      "before": "83c9adfb4b8b6efa752dc9d57039d784391fcce9a82715084ff26ad88fb67903",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Spinner.vue_vue_type_script_setup_true_lang-fszEiZRm.js",
+      "kind": "asset",
+      "before": null,
+      "after": "bac0015b9c064684665e28b65df9cecb517375dd803e06130c2c1252c8a5ca4a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Spinner.vue_vue_type_script_setup_true_lang-fszEiZRm.js"
+    },
+    {
+      "path": "public/build/assets/Subscription-CEf9kUfT.js",
+      "kind": "asset",
+      "before": null,
+      "after": "27e7cce41d5bf9c3a23beb468b48eb3f6179e67f809e09ec4253bc84541d0dff",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Subscription-CEf9kUfT.js"
+    },
+    {
+      "path": "public/build/assets/Subscription-D0kI7SIc.js",
+      "kind": "asset",
+      "before": "de01f45252d2e3cf96ab1b2339d9dc57f3132b6b1e0469e1916f3b9a57c904ce",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/SubscriptionBanner.vue_vue_type_script_setup_true_lang-CGVog_b3.js",
+      "kind": "asset",
+      "before": "ae321c581fba004a563bf2e491e9b781e1490e56e12caf68d04b8c22dcea4ca3",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/SubscriptionBanner.vue_vue_type_script_setup_true_lang-DQR-s1Pc.js",
+      "kind": "asset",
+      "before": null,
+      "after": "7e4ca10c2aa17d3152be94d186019657e221bae1a4e688a62e3b1bec62882f25",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/SubscriptionBanner.vue_vue_type_script_setup_true_lang-DQR-s1Pc.js"
+    },
+    {
+      "path": "public/build/assets/Subscriptions-C-ev-lKY.js",
+      "kind": "asset",
+      "before": "fa8836ae56fe7cb7019a50439089034e9de22296d096d4123e01dee717b09433",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Subscriptions-Dz8MCMPo.js",
+      "kind": "asset",
+      "before": null,
+      "after": "8ad9f9e28220a59e7a710fe5c0a669e7e4a4efbba6d7fb6e4585c555e343f8b2",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Subscriptions-Dz8MCMPo.js"
+    },
+    {
+      "path": "public/build/assets/TabsContent.vue_vue_type_script_setup_true_lang-CKpnN6sk.js",
+      "kind": "asset",
+      "before": null,
+      "after": "59419f89af25e7654ca3015f0df22638597093b81c743fcf7aaceaae4351900b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TabsContent.vue_vue_type_script_setup_true_lang-CKpnN6sk.js"
+    },
+    {
+      "path": "public/build/assets/TabsContent.vue_vue_type_script_setup_true_lang-CMPiLu3S.js",
+      "kind": "asset",
+      "before": "310f649010be1d7b3186b10b846c7fef554dd6f73a348e447a410155664df0ce",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Team-Bk60KZ_O.js",
+      "kind": "asset",
+      "before": "96ddd95b5fe11ce9c01a84abf9a6e0d20bb60d3db29fb043ff2facaf530c688a",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Team-BxiRozP1.js",
+      "kind": "asset",
+      "before": null,
+      "after": "f8374a7e4c690ab30495632df51aeb6a8268d3cbdf265f35f90bb11cf08c037d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Team-BxiRozP1.js"
+    },
+    {
+      "path": "public/build/assets/Team-CAVmNAlA.js",
+      "kind": "asset",
+      "before": null,
+      "after": "b0d0dbc7eaff0c00ef25dbf4e9f84a5459d6aeaa0890fc564d74bb320e541c89",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Team-CAVmNAlA.js"
+    },
+    {
+      "path": "public/build/assets/Team-D68oTaTS.js",
+      "kind": "asset",
+      "before": "3ff7a5fc9887ee1b5823cde2d8c30a3e6c83505c677c6c4e128f89a877255a06",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Team-DMzQxU05.js",
+      "kind": "asset",
+      "before": "21affe6da9f4daaf0d81cd3cac678ccfccde19a3f03d6a6569389b250d6ba92f",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Team-DQ5-kNZu.js",
+      "kind": "asset",
+      "before": "8fdd2d5f0c53481a93d80119156f9e42463c5f342b8b7e3d7d8d7fdf02fca89c",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Team-DZDW_4HW.js",
+      "kind": "asset",
+      "before": null,
+      "after": "b30091de57c028a97bb3dc8f6ad4f863327228dd63fc5ecc184aaad48d74d473",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Team-DZDW_4HW.js"
+    },
+    {
+      "path": "public/build/assets/Team-DgmN8dBQ.js",
+      "kind": "asset",
+      "before": "646aa7ac85a7764835528d756571fac9f4d3440414aa70a2692e8690488ffab8",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Team-DkElar1z.js",
+      "kind": "asset",
+      "before": null,
+      "after": "a8fce6bc91c852a727a7a853e2615e6666ad52637ffe7012028e55b46adb74bc",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Team-DkElar1z.js"
+    },
+    {
+      "path": "public/build/assets/Team-DzAIK9hV.js",
+      "kind": "asset",
+      "before": "f0360f7f3d1eb51c81603a6184b8aacfcdb75374774a8e62da0f4b11e3aeaff6",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Team-TYhf6Ppq.js",
+      "kind": "asset",
+      "before": null,
+      "after": "38ba6696061e26c55d54afe23bf04a77acad4bdff56a3b462f4ab3fabaefe223",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Team-TYhf6Ppq.js"
+    },
+    {
+      "path": "public/build/assets/Team-crdJaoUu.js",
+      "kind": "asset",
+      "before": null,
+      "after": "834081de5916f8d9382a6f65e3d31e2c55acbcb5988e368b913508551c31d65c",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Team-crdJaoUu.js"
+    },
+    {
+      "path": "public/build/assets/TeamController-BoVR3ExE.js",
+      "kind": "asset",
+      "before": "de50bfd674daa7c63a467a5254c1d0b3b2b7814d9d7bb27f6189b4386001d3cf",
+      "after": "de50bfd674daa7c63a467a5254c1d0b3b2b7814d9d7bb27f6189b4386001d3cf",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TeamController-BoVR3ExE.js"
+    },
+    {
+      "path": "public/build/assets/TeamController-CAAB_UrK.js",
+      "kind": "asset",
+      "before": "67116fb4b75a5793a2a56079e08bf6832b626d380ca25e72b40493d201d06323",
+      "after": "67116fb4b75a5793a2a56079e08bf6832b626d380ca25e72b40493d201d06323",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TeamController-CAAB_UrK.js"
+    },
+    {
+      "path": "public/build/assets/TeamController-CJYgIMlc.js",
+      "kind": "asset",
+      "before": "6aa6ff2e040b1735ba7b085485348e5c7bbab773aaed32069d8e9883fb71a431",
+      "after": "6aa6ff2e040b1735ba7b085485348e5c7bbab773aaed32069d8e9883fb71a431",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TeamController-CJYgIMlc.js"
+    },
+    {
+      "path": "public/build/assets/TeamController-DE_LLD0y.js",
+      "kind": "asset",
+      "before": "2bf9698a8a34cfe3284f0626a5ad9fee4873cc983737485028cdb32d92ed330f",
+      "after": "2bf9698a8a34cfe3284f0626a5ad9fee4873cc983737485028cdb32d92ed330f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TeamController-DE_LLD0y.js"
+    },
+    {
+      "path": "public/build/assets/TeamController-Dk9NESiH.js",
+      "kind": "asset",
+      "before": "1b6f8b5f68ad4325a4df8f146a61d5dccdac06a070a65b93f9087f20899e46f9",
+      "after": "1b6f8b5f68ad4325a4df8f146a61d5dccdac06a070a65b93f9087f20899e46f9",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TeamController-Dk9NESiH.js"
+    },
+    {
+      "path": "public/build/assets/TeamController-VgEKdvPZ.js",
+      "kind": "asset",
+      "before": "03ed76409f9b519d87d98588235238686cae279de54bf44f54fd324e3a2bf91c",
+      "after": "03ed76409f9b519d87d98588235238686cae279de54bf44f54fd324e3a2bf91c",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TeamController-VgEKdvPZ.js"
+    },
+    {
+      "path": "public/build/assets/TeamMappings-CxZHon15.js",
+      "kind": "asset",
+      "before": null,
+      "after": "a4cbf3e3fbe71b16a4b1bb54dd2afffa7c59b3d4d33c97e5bd0a9aa32287ab2c",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TeamMappings-CxZHon15.js"
+    },
+    {
+      "path": "public/build/assets/TeamMappings-c9KY768U.js",
+      "kind": "asset",
+      "before": "1f802aca2a2ce58dfa81eefd54c7fc1cca12083b52c11175e7274284b56fc17f",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/TeamMetrics-BH_gUO12.js",
+      "kind": "asset",
+      "before": null,
+      "after": "1cc5b424e1cec1e217a9cca3da4055a15719ed700a4e91cb025eb5cce6d7e893",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TeamMetrics-BH_gUO12.js"
+    },
+    {
+      "path": "public/build/assets/TeamMetrics-CNe0qL1l.js",
+      "kind": "asset",
+      "before": null,
+      "after": "dfd883465436faab2c5a82780020bdb38b7dff8ad18de414703a958bf442a0ec",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TeamMetrics-CNe0qL1l.js"
+    },
+    {
+      "path": "public/build/assets/TeamMetrics-CTYDektj.js",
+      "kind": "asset",
+      "before": "9dab8b10415ce0ce2e8af173bc932052cf5abbc9c7c1b7ed87debe2bdb938890",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/TeamMetrics-DFNd5lpA.js",
+      "kind": "asset",
+      "before": "18915ccdd4de1ce511705df1869fc426c8c3f503687e723dfb5787f20ad4ec9b",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/TeamMetrics-DPzoXM9m.js",
+      "kind": "asset",
+      "before": "6d8802120f22b750e806901f398a9308f2cda9f30cb08c244af4819f2bd2a67f",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/TeamMetrics-DVPyi3mw.js",
+      "kind": "asset",
+      "before": null,
+      "after": "1a6d224a7b6f82e79fb185a28cc7af586b839dab78764b55186f8acba78e7ec1",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TeamMetrics-DVPyi3mw.js"
+    },
+    {
+      "path": "public/build/assets/TeamMetrics-DqBVYWRU.js",
+      "kind": "asset",
+      "before": null,
+      "after": "91591a96541cfdbbde60a3cefeadd1f9e580d1ed2d9afcd0d8f46629099abbd3",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TeamMetrics-DqBVYWRU.js"
+    },
+    {
+      "path": "public/build/assets/TeamMetrics-ElsXiwkc.js",
+      "kind": "asset",
+      "before": "7f8eed741ea1467095e572601fd63df7780a754649dddeb9fad35b9f4a35cd03",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/TeamMetrics-P7ZDEXv0.js",
+      "kind": "asset",
+      "before": null,
+      "after": "6bc49e12b4545f84a9ca731518b5f294972b0ef543aa3b7a32037b1d304abf8d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TeamMetrics-P7ZDEXv0.js"
+    },
+    {
+      "path": "public/build/assets/TeamMetrics-ZlFXJtnY.js",
+      "kind": "asset",
+      "before": "990f67b5032ec633bbe9592fccc6eadbcb432bd6ac200c1dc95f0c7343005d28",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/TeamMetrics-ofhuMv1F.js",
+      "kind": "asset",
+      "before": "bf1f7f707b152b464addda6579c668a090d233a481ac453f425e532404c93da2",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/TeamMetrics-rOjejhD4.js",
+      "kind": "asset",
+      "before": null,
+      "after": "5d487794534713d00d7393f79c7d013025a7fccfb5a1340a0f4a7be43ecc588e",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TeamMetrics-rOjejhD4.js"
+    },
+    {
+      "path": "public/build/assets/TeamRecentGamesSection.vue_vue_type_script_setup_true_lang-BXvWknHH.js",
+      "kind": "asset",
+      "before": null,
+      "after": "135db012065c090a1689ba608a1524117a0bebfe1a1d55504c330cdbc520ad31",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TeamRecentGamesSection.vue_vue_type_script_setup_true_lang-BXvWknHH.js"
+    },
+    {
+      "path": "public/build/assets/TeamRecentGamesSection.vue_vue_type_script_setup_true_lang-DMp6CZZl.js",
+      "kind": "asset",
+      "before": "16855b57fe38b0b51f8386284da6f8b6f3e80c344c245ec2f83e80028ee350d7",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Terms-DpV3vfeT.js",
+      "kind": "asset",
+      "before": null,
+      "after": "4580cd453a97cce93b3524fb2a97de760b71d0cd08ed7b70b7d146196e07c04e",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Terms-DpV3vfeT.js"
+    },
+    {
+      "path": "public/build/assets/Terms-JPDVBOQ6.js",
+      "kind": "asset",
+      "before": "1e15ba02f9a10afa2f42f58d7eab5a328c843b04d02e73a38417320e247793d7",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/TextLink.vue_vue_type_script_setup_true_lang-DOWtKMyd.js",
+      "kind": "asset",
+      "before": "641012d3095061be38f45d038512ff3b3d7f76373674b68366a19701c2b8da95",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/TextLink.vue_vue_type_script_setup_true_lang-DvFZKzg2.js",
+      "kind": "asset",
+      "before": null,
+      "after": "97bbd2738ef3b478463542ec6fcc4135cc7792e7bdc09299e6a7cd82d1b71b9a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TextLink.vue_vue_type_script_setup_true_lang-DvFZKzg2.js"
+    },
+    {
+      "path": "public/build/assets/TournamentForecast-B46Xlxax.js",
+      "kind": "asset",
+      "before": "11c517758055446c72ca4e02f172801c14b42fed7a3c827afa6a63386026ea64",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/TournamentForecast-BOiOIS36.js",
+      "kind": "asset",
+      "before": null,
+      "after": "9c84436f433efda7701c3e580fe5fc2d6385e5e278eb8545f3a659b172763b95",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TournamentForecast-BOiOIS36.js"
+    },
+    {
+      "path": "public/build/assets/TournamentForecast-BpNCzs87.js",
+      "kind": "asset",
+      "before": null,
+      "after": "93ff1a8822da9b7a0f9896adcc804b6140a9faaf2ffc61a3e21bf487c0ab61a9",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TournamentForecast-BpNCzs87.js"
+    },
+    {
+      "path": "public/build/assets/TournamentForecast-CsRYDFdE.js",
+      "kind": "asset",
+      "before": "4bb42a6c340e472ee866acb40a1e6aa0381401e79b06272f754ce0ed9d473854",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/TrainingOperationsPanel.vue_vue_type_script_setup_true_lang-9aLnzz4S.js",
+      "kind": "asset",
+      "before": null,
+      "after": "2b5644ac0dddc8af94cf90166d420f34dbcc61068a85eb39179fa2472d5fae26",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TrainingOperationsPanel.vue_vue_type_script_setup_true_lang-9aLnzz4S.js"
+    },
+    {
+      "path": "public/build/assets/TrainingOperationsPanel.vue_vue_type_script_setup_true_lang-DOaz4gI4.js",
+      "kind": "asset",
+      "before": "dea5a56e4547a81caef66f0187838c20a26473ae348036b0c9d0e9bb1cc6e152",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/TwoFactor-BlDAL8rD.js",
+      "kind": "asset",
+      "before": "a38803c2e55f5e7d27a141dba0541f4791f5c74b61fa0d902366bf29e5112be6",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/TwoFactor-CtA4B-M3.js",
+      "kind": "asset",
+      "before": null,
+      "after": "2ddf2ddfe57ef1d31cef77de1f0e7d437307cd4102fa1e35d31971c50f4c0dd6",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TwoFactor-CtA4B-M3.js"
+    },
+    {
+      "path": "public/build/assets/TwoFactorChallenge-Bfz5kMPH.js",
+      "kind": "asset",
+      "before": null,
+      "after": "66bd2f434affe9a14c741d3a7a5054f9e54665c0a20a7ab9f1628e1365c30ab1",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/TwoFactorChallenge-Bfz5kMPH.js"
+    },
+    {
+      "path": "public/build/assets/TwoFactorChallenge-NPUV8E44.js",
+      "kind": "asset",
+      "before": "c6bd917aa556423dcb4b0050b2c1725ef994be30912ac43afc791f6b2161acd5",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/UnifiedPredictionCard.vue_vue_type_script_setup_true_lang-cNdCEuAz.js",
+      "kind": "asset",
+      "before": "ab328be4d18cfbc7f9c789b1f643fad775751167bb9a5eb01e7a21d55b504664",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/UnifiedPredictionCard.vue_vue_type_script_setup_true_lang-fQ4ncTgk.js",
+      "kind": "asset",
+      "before": null,
+      "after": "be4f18e2d472d693ef8dcfe643543f12fcaeddeb8193a3c3c07516502f25cb40",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/UnifiedPredictionCard.vue_vue_type_script_setup_true_lang-fQ4ncTgk.js"
+    },
+    {
+      "path": "public/build/assets/Users-DUK4LSiB.js",
+      "kind": "asset",
+      "before": null,
+      "after": "d5d7b612bfa59e5b2458f8e530aade7cb35aab45aad709fea5944d774db2c6b4",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Users-DUK4LSiB.js"
+    },
+    {
+      "path": "public/build/assets/Users-tmY4B70r.js",
+      "kind": "asset",
+      "before": "4241175797e86b6dad3c3b9a7b0756112d900abd9c878acfe1f553fa63286323",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/VerifyEmail-ClpcQbrZ.js",
+      "kind": "asset",
+      "before": null,
+      "after": "829153e091918f52ddeaf2da2fe12d46772ce74a8567210ae5f4447bdfc0421d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/VerifyEmail-ClpcQbrZ.js"
+    },
+    {
+      "path": "public/build/assets/VerifyEmail-DSzs-pnJ.js",
+      "kind": "asset",
+      "before": "21b14966acbcf9885fe6dcd5fc99e085160cf2f60c93968c6629c050b2986958",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/VisuallyHidden-4RaiFS-9.js",
+      "kind": "asset",
+      "before": null,
+      "after": "07c441d30abf8ba8780f56cb91792118ee39a7ae212969e0ea5aafa7e0ec3c59",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/VisuallyHidden-4RaiFS-9.js"
+    },
+    {
+      "path": "public/build/assets/VisuallyHidden-BU_XsPDf.js",
+      "kind": "asset",
+      "before": "4e3126629bf704797b0e20786b1283e178edd709fd30c3cdd935b783a7a10607",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/VisuallyHiddenInput-COX-zIFr.js",
+      "kind": "asset",
+      "before": "3ef6469f08f8a175f1ec6687cf208c2f92df45e9e16b0ca87784172c64fb351b",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/VisuallyHiddenInput-DYux2-xt.js",
+      "kind": "asset",
+      "before": null,
+      "after": "1613b00a2e1eaf8a7069c9aab41fbf07e2b6e8849daad77a625c6e9f37768442",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/VisuallyHiddenInput-DYux2-xt.js"
+    },
+    {
+      "path": "public/build/assets/Welcome-BIl4vpvX.js",
+      "kind": "asset",
+      "before": "3d43515f0fef4e05557fbeacb8d90cd0dafe58083b9d947cbf8dc2e276f2f771",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/Welcome-cksqQQ8c.js",
+      "kind": "asset",
+      "before": null,
+      "after": "542cb9622506a74f81281ff537643440ab70f0bc69d3fcef9ea38ff129d16e66",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/Welcome-cksqQQ8c.js"
+    },
+    {
+      "path": "public/build/assets/app-BgkKfkiv.css",
+      "kind": "asset",
+      "before": "a7e85f9bf3718f70682dfbe816e91d9381acfb6e1b3cec95b64c25d342f9fbd8",
+      "after": "a7e85f9bf3718f70682dfbe816e91d9381acfb6e1b3cec95b64c25d342f9fbd8",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/app-BgkKfkiv.css"
+    },
+    {
+      "path": "public/build/assets/app-BwPO-5w5.js",
+      "kind": "asset",
+      "before": null,
+      "after": "2a9296de188b929aad4471e636c27bebf6f19aac333408c9a619c52f3a14feb2",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/app-BwPO-5w5.js"
+    },
+    {
+      "path": "public/build/assets/app-Dnum23W_.js",
+      "kind": "asset",
+      "before": "059ccdf6204f0cb36335c5a4878577f49de6b0f1310489d94d63a2c8702aac6b",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/arrow-up-right-CB0xf2qP.js",
+      "kind": "asset",
+      "before": "cf803d16e1e5fcdfaf344ba31c95930ab22936bc406468ea01850f809b5d5b68",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/arrow-up-right-Dby1iRgM.js",
+      "kind": "asset",
+      "before": null,
+      "after": "0b677806ebade9011f0d04cf6158310b3af49e6dc1d6370991e2accea7eab6fa",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/arrow-up-right-Dby1iRgM.js"
+    },
+    {
+      "path": "public/build/assets/calendar-days-B2GwsMpQ.js",
+      "kind": "asset",
+      "before": null,
+      "after": "240167628961aba4a0ed8599895eea09171bbe721f0c504b8db76b6ec39b0209",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/calendar-days-B2GwsMpQ.js"
+    },
+    {
+      "path": "public/build/assets/calendar-days-BWnpH9b2.js",
+      "kind": "asset",
+      "before": "bbfcf299b9e887096285443dbaffc1e11c805f711a2cf96f62e9dcd4ffa23b61",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/cfbPostseason-EhyUOzfU.js",
+      "kind": "asset",
+      "before": "6649cfcaf86155eeeef2b280d553dc7b8c3a83f4b30107dad7157e6c897841d9",
+      "after": "6649cfcaf86155eeeef2b280d553dc7b8c3a83f4b30107dad7157e6c897841d9",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/cfbPostseason-EhyUOzfU.js"
+    },
+    {
+      "path": "public/build/assets/chart-column-CtdmVJJC.js",
+      "kind": "asset",
+      "before": "a8aade458b35d940e980bc1e644501ea4f1a59156f7cc697f12a9b4b25824c98",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/chart-column-DMWNX7Ex.js",
+      "kind": "asset",
+      "before": null,
+      "after": "138f1ec15b3f8440df06d01e1bb9467c0620b120eec27001c0a8853a8397f856",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/chart-column-DMWNX7Ex.js"
+    },
+    {
+      "path": "public/build/assets/check-CK2FW2xA.js",
+      "kind": "asset",
+      "before": "05e94df480a7616afb5364aff00c02e5c11da1671f2f4fecb4a77d87cd17a8be",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/check-Dj-cDELi.js",
+      "kind": "asset",
+      "before": null,
+      "after": "7c86938337d725f6c057518055a309f5729c2bab488b1646d2f1d44048311bcb",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/check-Dj-cDELi.js"
+    },
+    {
+      "path": "public/build/assets/circle-dollar-sign-DPMkMZWE.js",
+      "kind": "asset",
+      "before": "e41f376f607524ce5f821e840ee08126724a0a3f5a7487beb5d17fbafe0080d1",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/circle-dollar-sign-DzIFpX_3.js",
+      "kind": "asset",
+      "before": null,
+      "after": "8c42182e292f5095825f71cf9d65033e8c6174cf28b08e815d282148efe51951",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/circle-dollar-sign-DzIFpX_3.js"
+    },
+    {
+      "path": "public/build/assets/clock-CO6pl4ph.js",
+      "kind": "asset",
+      "before": null,
+      "after": "0528781449121bd32d4e922f9451f83350cb737f048aedcb3a1b420ab19e3f39",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/clock-CO6pl4ph.js"
+    },
+    {
+      "path": "public/build/assets/clock-k6ZJWD1_.js",
+      "kind": "asset",
+      "before": "809c87adff14bc130ea4d351a52e10f77cf6a9f42d85e0074b15256ae7873a3e",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/createLucideIcon-BI9_2c-b.js",
+      "kind": "asset",
+      "before": null,
+      "after": "0be8721a016bfeb761c1eb76a590ca3642a1313bcb2031810935dc3d1a0d0c8c",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/createLucideIcon-BI9_2c-b.js"
+    },
+    {
+      "path": "public/build/assets/createLucideIcon-BlKntkGf.js",
+      "kind": "asset",
+      "before": "e5a44bce94e7370335c72cfa77c977230e5c3bf09b1039a8d1b6be3257e17fe8",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/depthChartContext-4ECgDNL3.js",
+      "kind": "asset",
+      "before": null,
+      "after": "189812bef003f559f28f932a018e84096b0618a4106865c7d185ff666f2fed82",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/depthChartContext-4ECgDNL3.js"
+    },
+    {
+      "path": "public/build/assets/depthChartContext-BzmuPA0t.js",
+      "kind": "asset",
+      "before": "92f0982ef160685a2fbb9cbb4563c263c877456c1f71e815577dfa7f3e6c87eb",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/fetchPredictionSlate-CEpsSR8i.js",
+      "kind": "asset",
+      "before": "a12f829f7e8d18e9a684d908b7e6d8bf87ae92e8d42489b9657c84603afb71d2",
+      "after": "a12f829f7e8d18e9a684d908b7e6d8bf87ae92e8d42489b9657c84603afb71d2",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/fetchPredictionSlate-CEpsSR8i.js"
+    },
+    {
+      "path": "public/build/assets/futuresPresentation-CUo4IjP3.js",
+      "kind": "asset",
+      "before": "8f9463f5d8112d72c2cfefe5eca7e474d269e1800eebf86c3eda766f6542e8a2",
+      "after": "8f9463f5d8112d72c2cfefe5eca7e474d269e1800eebf86c3eda766f6542e8a2",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/futuresPresentation-CUo4IjP3.js"
+    },
+    {
+      "path": "public/build/assets/gameOutcome-DX_eJJ_c.js",
+      "kind": "asset",
+      "before": "bdc3331df3cc493e3938acfb34de12218766d455e22d362977ef80954098a917",
+      "after": "bdc3331df3cc493e3938acfb34de12218766d455e22d362977ef80954098a917",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/gameOutcome-DX_eJJ_c.js"
+    },
+    {
+      "path": "public/build/assets/gameStatus-B1W62_lk.js",
+      "kind": "asset",
+      "before": "1a39b11e49a5fce3f47e13cfac5f7dd47c4a9a67cd230a2c2b7febb9d881844c",
+      "after": "1a39b11e49a5fce3f47e13cfac5f7dd47c4a9a67cd230a2c2b7febb9d881844c",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/gameStatus-B1W62_lk.js"
+    },
+    {
+      "path": "public/build/assets/index-9wB-4lo8.js",
+      "kind": "asset",
+      "before": "41f9d28fb5ef88859ddc53635e54508071a98a3d9a6ddd3f0409764ab98ce6ea",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/index-BL9tXgqR.js",
+      "kind": "asset",
+      "before": "42c97fb4486105a641279790d3c941db15c891d984a163e655e0efdefc01aa77",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/index-BWcqZ22r.js",
+      "kind": "asset",
+      "before": null,
+      "after": "6447f45fb210021b7fb9dfd283a4cb3c3ac9e8baea246d2631d8ed3c8606887e",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/index-BWcqZ22r.js"
+    },
+    {
+      "path": "public/build/assets/index-BnLZQKKs.js",
+      "kind": "asset",
+      "before": "aaab2bf38ae3d2696d6f55485136445f820a389f1e71febcfef79127d5f87b76",
+      "after": "aaab2bf38ae3d2696d6f55485136445f820a389f1e71febcfef79127d5f87b76",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/index-BnLZQKKs.js"
+    },
+    {
+      "path": "public/build/assets/index-C5eBgOJe.js",
+      "kind": "asset",
+      "before": "baed1b5bfe99b82b17d699963648ef95d79b833f03570a644fa1bc116da86173",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/index-CMogSF6r.js",
+      "kind": "asset",
+      "before": null,
+      "after": "2dc3db76fe8ca989c1edaf5a569136698727cf833ceb476ec60a420046f7eec3",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/index-CMogSF6r.js"
+    },
+    {
+      "path": "public/build/assets/index-CWQQZ2fZ.js",
+      "kind": "asset",
+      "before": "fe3373b55e2cd26dfa8f5b30ff239d5dbcd44330c8b054beabae951b91666c35",
+      "after": "fe3373b55e2cd26dfa8f5b30ff239d5dbcd44330c8b054beabae951b91666c35",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/index-CWQQZ2fZ.js"
+    },
+    {
+      "path": "public/build/assets/index-CjVuORRN.js",
+      "kind": "asset",
+      "before": "85e0e5e2e14c5a5749c7335af5a3d716eb19b74362ba64646aa3567b0574ee07",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/index-DOKjSoFx.js",
+      "kind": "asset",
+      "before": null,
+      "after": "1682d9dbd41572963e94b5bac1e69978ac1d19ff0e0c8dfca92bf760ee6ee1ff",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/index-DOKjSoFx.js"
+    },
+    {
+      "path": "public/build/assets/index-DovBQIiP.js",
+      "kind": "asset",
+      "before": "04e915ff67848273c850e50ec736977a6df90230918f4288861f1ffa67625893",
+      "after": "04e915ff67848273c850e50ec736977a6df90230918f4288861f1ffa67625893",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/index-DovBQIiP.js"
+    },
+    {
+      "path": "public/build/assets/index-Dpq48b-G.js",
+      "kind": "asset",
+      "before": null,
+      "after": "e63ddd5c20b9723d750aa04abff0fa773150cfcea3adf57ba920ebc48d7b768e",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/index-Dpq48b-G.js"
+    },
+    {
+      "path": "public/build/assets/index-OOEqb2cj.js",
+      "kind": "asset",
+      "before": "2bed4d499c9bf2a36528de187df478699975b14f42e66f6f334d3403a320458b",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/index-T71i2qGx.js",
+      "kind": "asset",
+      "before": null,
+      "after": "92d13441064ca2c3fff7779b3fca987da4244ed73755c1cb65b8f3d4f654a6bf",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/index-T71i2qGx.js"
+    },
+    {
+      "path": "public/build/assets/index-Uzlm-3Fv.js",
+      "kind": "asset",
+      "before": "c58c5bd0747cb6742c9a95c998b3473535ba57faabe4c34d25a63e3e2f216894",
+      "after": "c58c5bd0747cb6742c9a95c998b3473535ba57faabe4c34d25a63e3e2f216894",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/index-Uzlm-3Fv.js"
+    },
+    {
+      "path": "public/build/assets/index-lV8QJoY7.js",
+      "kind": "asset",
+      "before": "b700e6828b3cb8f4a875ad59b5e317808ccfa6bb3636476ad853c408694ef2d5",
+      "after": "b700e6828b3cb8f4a875ad59b5e317808ccfa6bb3636476ad853c408694ef2d5",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/index-lV8QJoY7.js"
+    },
+    {
+      "path": "public/build/assets/loader-circle-ChkkjCg7.js",
+      "kind": "asset",
+      "before": "1a8cf958a33c864b15fd0d5484b1666529e006f86809b74446cbd6b8dc3d3b4b",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/loader-circle-CwOEcQfD.js",
+      "kind": "asset",
+      "before": null,
+      "after": "2e878c26fdb760ab8fda5362ce63f509ff0396e7580707ddf7769c6915782ec5",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/loader-circle-CwOEcQfD.js"
+    },
+    {
+      "path": "public/build/assets/lock-keyhole-CO_J9J1W.js",
+      "kind": "asset",
+      "before": null,
+      "after": "6bdeca10bd9c4920561906a36884e54d9d57a96e0f22ce655f13e3d2f108bab8",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/lock-keyhole-CO_J9J1W.js"
+    },
+    {
+      "path": "public/build/assets/lock-keyhole-UaiNwF7S.js",
+      "kind": "asset",
+      "before": "14e784cee41d7da0860abb27dc02337ce07ac46bbdc06fd84f741be358ffe211",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/matchupBoardPresentation-Bb64GOrY.js",
+      "kind": "asset",
+      "before": null,
+      "after": "e2eefce440eb09d172eb5bcb54fc355c5f58ef571aaa3860c45b16d0c33b7cf3",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/matchupBoardPresentation-Bb64GOrY.js"
+    },
+    {
+      "path": "public/build/assets/matchupBoardPresentation-C7zAkkib.js",
+      "kind": "asset",
+      "before": "6d8aad0d2c3b05d00a83748250309555e4a365eec49603d796557f00b51d1cc0",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/medal-BfZYSJmd.js",
+      "kind": "asset",
+      "before": null,
+      "after": "8dad6808ec98250fce86222090011df47bb1659027080221283760b61682700c",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/medal-BfZYSJmd.js"
+    },
+    {
+      "path": "public/build/assets/medal-D76t9haw.js",
+      "kind": "asset",
+      "before": "fa817d04247bc477ac943f5497395747965bbdca6a0f85d859fc9fdf80fb5bb6",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/mlbSeasonType-DnaG-KKu.js",
+      "kind": "asset",
+      "before": "bd52ba0f170496529787e14b55fa4a6da6629254cc7b08d255b17766ab552965",
+      "after": "bd52ba0f170496529787e14b55fa4a6da6629254cc7b08d255b17766ab552965",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/mlbSeasonType-DnaG-KKu.js"
+    },
+    {
+      "path": "public/build/assets/passkey-mark-gray-CYFLAtvj.svg",
+      "kind": "asset",
+      "before": "89a2996b4ed778d134fd69fc773a9b42e917c087b4471296720e73302971e88d",
+      "after": "89a2996b4ed778d134fd69fc773a9b42e917c087b4471296720e73302971e88d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/passkey-mark-gray-CYFLAtvj.svg"
+    },
+    {
+      "path": "public/build/assets/passkey-mark-white-CF5qC40w.svg",
+      "kind": "asset",
+      "before": "b858097072710fd1eb861aa6af2b2f4f66f1601986b4325cb46aa13633843468",
+      "after": "b858097072710fd1eb861aa6af2b2f4f66f1601986b4325cb46aa13633843468",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/passkey-mark-white-CF5qC40w.svg"
+    },
+    {
+      "path": "public/build/assets/player-page-configs-Byn9U7vD.js",
+      "kind": "asset",
+      "before": "59fbd999e6d42470594f7ff4423085290fdeaeaef627e64d5881ec1c4c6f50b1",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/player-page-configs-CR5krVyZ.js",
+      "kind": "asset",
+      "before": null,
+      "after": "3c7ea7a6b74ff4e1a00df74de3bde5722bd79975bfaf06a44dd49888ed851d08",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/player-page-configs-CR5krVyZ.js"
+    },
+    {
+      "path": "public/build/assets/player-props-page-configs-Cryf1uaJ.js",
+      "kind": "asset",
+      "before": "922475da60acf267980ce8db009497c38797dfc05448ea25cfa964552b31143d",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/player-props-page-configs-i75aF-03.js",
+      "kind": "asset",
+      "before": null,
+      "after": "4c037cb87b3ae40132176c41f3a1da8b5735ce4cd320fc08aff39de46fcec4d6",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/player-props-page-configs-i75aF-03.js"
+    },
+    {
+      "path": "public/build/assets/player-stats-page-configs-Dl9RqgV6.js",
+      "kind": "asset",
+      "before": null,
+      "after": "3ea9ad4ced5695e5cfd7b50682b54da16ca36e540580a0106c9bc25ceb4e937d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/player-stats-page-configs-Dl9RqgV6.js"
+    },
+    {
+      "path": "public/build/assets/player-stats-page-configs-g31AEEHZ.js",
+      "kind": "asset",
+      "before": "e3c34af7997a37e61890190e1ead13e266e5bb3cbb15a820e012f7fdff8f45cc",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/predictionNormalization-DoV1NthE.js",
+      "kind": "asset",
+      "before": "46d7212e638ab8d5a512ffc01e4f73acd7fbd7ffbe7da7d6ff5951bb3903e948",
+      "after": "46d7212e638ab8d5a512ffc01e4f73acd7fbd7ffbe7da7d6ff5951bb3903e948",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/predictionNormalization-DoV1NthE.js"
+    },
+    {
+      "path": "public/build/assets/predictionPeriod-B2Uvp8t-.js",
+      "kind": "asset",
+      "before": "3964e91e4802b105462e2571638f81067cef1366bd3aabbb06e48b6ad6ddc217",
+      "after": "3964e91e4802b105462e2571638f81067cef1366bd3aabbb06e48b6ad6ddc217",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/predictionPeriod-B2Uvp8t-.js"
+    },
+    {
+      "path": "public/build/assets/predictionRecommendation-eF8IdIHP.js",
+      "kind": "asset",
+      "before": "335137d6d218f66035f97fce1778a663d1adc3a0836b3c42ab7d15d61920f45a",
+      "after": "335137d6d218f66035f97fce1778a663d1adc3a0836b3c42ab7d15d61920f45a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/predictionRecommendation-eF8IdIHP.js"
+    },
+    {
+      "path": "public/build/assets/predictionSpread-CMuGoyYJ.js",
+      "kind": "asset",
+      "before": "f827ee6009691a45d574dd092d54a92723240972f0c775d4f1c3937dba34826f",
+      "after": "f827ee6009691a45d574dd092d54a92723240972f0c775d4f1c3937dba34826f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/predictionSpread-CMuGoyYJ.js"
+    },
+    {
+      "path": "public/build/assets/predictionWeather-BWuqtBjh.js",
+      "kind": "asset",
+      "before": null,
+      "after": "8b536732db39ba7f74eba76a3e2c71c9036b5c7f518b1b1b31b3efd309a895bf",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/predictionWeather-BWuqtBjh.js"
+    },
+    {
+      "path": "public/build/assets/predictionWeather-C3i1Vwrv.js",
+      "kind": "asset",
+      "before": "3bd41d7afffed9bf98a5274f67422637a2bb3bef4e191f10784eaae266987c39",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/predictions-configs-BZQdKF0k.js",
+      "kind": "asset",
+      "before": "dc86f93e0d7ec486269cfa7b085fb15eba129b65d0c1ca5a33b73a9ab7e413fe",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/predictions-configs-BpYVQXtR.js",
+      "kind": "asset",
+      "before": null,
+      "after": "3f9d03e4a0d877c2b180ac4e2eba8ff2790fff04ae292d94aff6da94aaac78f2",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/predictions-configs-BpYVQXtR.js"
+    },
+    {
+      "path": "public/build/assets/recentGameEvidence-BvkhLfIv.js",
+      "kind": "asset",
+      "before": "26204439b96e690e9e1c90b27b2e5effb7361b6015aa8b601fcbd886fa80df43",
+      "after": "26204439b96e690e9e1c90b27b2e5effb7361b6015aa8b601fcbd886fa80df43",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/recentGameEvidence-BvkhLfIv.js"
+    },
+    {
+      "path": "public/build/assets/refresh-cw-5sJYT3En.js",
+      "kind": "asset",
+      "before": "60cb7d8b4dab5412ceb0847b112c4078542ee10bf701a73069bd0f7a9d3b5e0c",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/refresh-cw-CwWJ_lXF.js",
+      "kind": "asset",
+      "before": null,
+      "after": "28547f8409fa00a0688b84ecb618df1b7d9423e14a866cbeb2b95316a0dbfd93",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/refresh-cw-CwWJ_lXF.js"
+    },
+    {
+      "path": "public/build/assets/shield-check-Cq_YprwY.js",
+      "kind": "asset",
+      "before": "6eabb531210ff9434e06705f4ab5b29f873864c2fc4be73a19b8bc9fd3f4dbea",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/shield-check-WxobAQZu.js",
+      "kind": "asset",
+      "before": null,
+      "after": "fe942f39842c4f27e7b1eef8ab853debc76694af8b00215f59b09bf8c2a42511",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/shield-check-WxobAQZu.js"
+    },
+    {
+      "path": "public/build/assets/sport-injuries-configs-BoGxgGVf.js",
+      "kind": "asset",
+      "before": "72681562fdc6940bb88a154a3bb7b0fd63ba8c56b7ca877fa88724b46ea7fa95",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/sport-injuries-configs-Cx22XCMM.js",
+      "kind": "asset",
+      "before": null,
+      "after": "f18f298a958509e1af46171b507b96f86fb05b74e022f3e4b0914e0f410251af",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/sport-injuries-configs-Cx22XCMM.js"
+    },
+    {
+      "path": "public/build/assets/sport-team-metrics-configs-CGN3CXnq.js",
+      "kind": "asset",
+      "before": "944d32e3669b9fb679d6e1d1483839e08d37b41d785b3867bd438c91758f0ed4",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/sport-team-metrics-configs-D9Y0KDOT.js",
+      "kind": "asset",
+      "before": null,
+      "after": "ade9273ca3401f35c060d3b3901b094210d83ff287e9eb3861e774394af05dd4",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/sport-team-metrics-configs-D9Y0KDOT.js"
+    },
+    {
+      "path": "public/build/assets/sport-team-metrics-helpers-DEB67rV_.js",
+      "kind": "asset",
+      "before": "b192ad9652258037f4ccd8b8e8b0524a8dbe1f33e833ad9ecc94260d25e828e1",
+      "after": "b192ad9652258037f4ccd8b8e8b0524a8dbe1f33e833ad9ecc94260d25e828e1",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/sport-team-metrics-helpers-DEB67rV_.js"
+    },
+    {
+      "path": "public/build/assets/sportSeason-DYX4tuf3.js",
+      "kind": "asset",
+      "before": "e21448f9b9ae6b53e16763fec331e0fcd3bb1f13b27a1cdfae9363578c2b580d",
+      "after": "e21448f9b9ae6b53e16763fec331e0fcd3bb1f13b27a1cdfae9363578c2b580d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/sportSeason-DYX4tuf3.js"
+    },
+    {
+      "path": "public/build/assets/target-CyYYUIAf.js",
+      "kind": "asset",
+      "before": null,
+      "after": "7e9466cc9cbc8b174d8990bfcd071db1379b4d3b86c4e5a061e7020680b8e736",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/target-CyYYUIAf.js"
+    },
+    {
+      "path": "public/build/assets/target-DcxdoCjC.js",
+      "kind": "asset",
+      "before": "4f635d03cd1549270189e7dd7e8cf5449cb7caeb3f14b4b53acd69b039343ab9",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/team-page-configs-C8SviD2S.js",
+      "kind": "asset",
+      "before": null,
+      "after": "f59573e4ee3fe0aa93ac56c391b51d19c786369bec2e977e5866f9901f99e69f",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/team-page-configs-C8SviD2S.js"
+    },
+    {
+      "path": "public/build/assets/team-page-configs-j22hLtyt.js",
+      "kind": "asset",
+      "before": "51e4ca21bfdef86a7228df39c464c76b7ca56f288bb915cd0c37d969f949b637",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/teamPageDates-CFbAeudF.js",
+      "kind": "asset",
+      "before": "72c8f942a8d7be1e105b8cfa2a7a0f18e58684389aae37138abd63640027e116",
+      "after": "72c8f942a8d7be1e105b8cfa2a7a0f18e58684389aae37138abd63640027e116",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/teamPageDates-CFbAeudF.js"
+    },
+    {
+      "path": "public/build/assets/trending-down-BnXUmpnU.js",
+      "kind": "asset",
+      "before": null,
+      "after": "075f0c7e47eca543a9fc37eccd8f7b3c798f0351100d1446a572737b8afc2664",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/trending-down-BnXUmpnU.js"
+    },
+    {
+      "path": "public/build/assets/trending-down-RJaHjcIT.js",
+      "kind": "asset",
+      "before": "eff20b28f8cb532ae3889a44c360c52c6b1abafaa1fadc7593f06b31d448a49d",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/trending-up-Bx6p_JAC.js",
+      "kind": "asset",
+      "before": null,
+      "after": "a39296382952ec7188f815340e9ca55ccc8a40b52a2fce8caad814f647d61f1d",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/trending-up-Bx6p_JAC.js"
+    },
+    {
+      "path": "public/build/assets/trending-up-CNe4pT6i.js",
+      "kind": "asset",
+      "before": "84859561e3e228cd479bc44a355977c4255d78768febba3e2c9f08003a3abaa4",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/triangle-alert-B9QBRHcC.js",
+      "kind": "asset",
+      "before": null,
+      "after": "fdbfe75b73f015f2fc746debb5aa3a8a8709a6875870199bdada1a0770be97a9",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/triangle-alert-B9QBRHcC.js"
+    },
+    {
+      "path": "public/build/assets/triangle-alert-DxvfWC0-.js",
+      "kind": "asset",
+      "before": "dd3c432256f06121869d5782de3faf514176cff99869d348c6d3c169d9622b24",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/useApiV2Client-C1JWd5Je.js",
+      "kind": "asset",
+      "before": "c1788b267bacf7eaba02092f492b607a8ccd0f99b97ccbd73ab8443c609c3260",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/useApiV2Client-Tmq1jSxT.js",
+      "kind": "asset",
+      "before": null,
+      "after": "ae58767339d19758eef615e804dfbd884636f2bf6d02380868f65c604f634f56",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/useApiV2Client-Tmq1jSxT.js"
+    },
+    {
+      "path": "public/build/assets/useApiV2StatsAdapter-D8zR0wU7.js",
+      "kind": "asset",
+      "before": "e42ddf0ed079d27561753dd94f9dd7906492c8491bd4ffedcd855522e5042035",
+      "after": "e42ddf0ed079d27561753dd94f9dd7906492c8491bd4ffedcd855522e5042035",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/useApiV2StatsAdapter-D8zR0wU7.js"
+    },
+    {
+      "path": "public/build/assets/useAsyncResource-PE0sE6m0.js",
+      "kind": "asset",
+      "before": null,
+      "after": "f1d287590bde35481cf9311b15dc6b788bf9e7d67d819bce0f909985bfc9fb3a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/useAsyncResource-PE0sE6m0.js"
+    },
+    {
+      "path": "public/build/assets/useAsyncResource-irH2kQj6.js",
+      "kind": "asset",
+      "before": "3f3e1ad11041f76ccc91ce3a03841d0045def7a7ceba0cdd5e54dfb3fdcb1007",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/useBasketballDetailedGamePage-CqqGl_pk.js",
+      "kind": "asset",
+      "before": "c3f637414101108d756791486e7f401370256e01332dfea74bcf31e2a75248a0",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/useBasketballDetailedGamePage-D0-f4sdY.js",
+      "kind": "asset",
+      "before": null,
+      "after": "172cd2ffd708d360598cd3a5e4b5eab6ccf4a4d55ae499ccb2518d97524cb82b",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/useBasketballDetailedGamePage-D0-f4sdY.js"
+    },
+    {
+      "path": "public/build/assets/useForwardExpose-ChyK0NEQ.js",
+      "kind": "asset",
+      "before": "a63e82d53b8c0619e181cc4963950ad5103eb9f3b61439f8d9773e409d6b1da9",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/useForwardExpose-yRlJVm67.js",
+      "kind": "asset",
+      "before": null,
+      "after": "6138e87433d853705d3ebe7453a32c8768d96304acc290727e287a83a8437176",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/useForwardExpose-yRlJVm67.js"
+    },
+    {
+      "path": "public/build/assets/useForwardPropsEmits-C4Oo3LnU.js",
+      "kind": "asset",
+      "before": null,
+      "after": "5fe5ffab65f4c18581a6db8207ecf8af09003b10410584f9d653de78fdc6c096",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/useForwardPropsEmits-C4Oo3LnU.js"
+    },
+    {
+      "path": "public/build/assets/useForwardPropsEmits-Dy-Pi-er.js",
+      "kind": "asset",
+      "before": "a364f9541d8fe716a70ba6eba377106f2712676dbdfed0916ecef30a96801487",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/useGameDepthCharts-DhlHnflA.js",
+      "kind": "asset",
+      "before": "9aab58e17243646980e4a0b7c338b837bf491b41dfc8b5ab25a8d09c6bfb9853",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/useGameDepthCharts-QxBWk381.js",
+      "kind": "asset",
+      "before": null,
+      "after": "7970df6caed5b571622a50308f1a5d70c5a51b05e0d7830ff111cb15cde3c28a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/useGameDepthCharts-QxBWk381.js"
+    },
+    {
+      "path": "public/build/assets/useGameViewTracking-ClG2GWQS.js",
+      "kind": "asset",
+      "before": null,
+      "after": "1166b25c95838e94cdd62b80a6fb239f6bead5ad16377aa91e022767e01d921a",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/useGameViewTracking-ClG2GWQS.js"
+    },
+    {
+      "path": "public/build/assets/useGameViewTracking-CpVUb6hQ.js",
+      "kind": "asset",
+      "before": "fcc9b404be657171dbebc00b0ed947efcf24e3b80a888d8f8e147f968377ca6d",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/usePasskeys-ChL-KfQx.js",
+      "kind": "asset",
+      "before": "2af1ed7bb127308d15944fbefe73c23e86bb314117877a974fc31bca54ff4d37",
+      "after": "2af1ed7bb127308d15944fbefe73c23e86bb314117877a974fc31bca54ff4d37",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/usePasskeys-ChL-KfQx.js"
+    },
+    {
+      "path": "public/build/assets/useViewerAccess-3TxNFeE8.js",
+      "kind": "asset",
+      "before": "e319d039ad5b7f1612a156e361d89b8c8bebe8b339b3d03d6d60d4acd15fd517",
+      "after": null,
+      "source": null
+    },
+    {
+      "path": "public/build/assets/useViewerAccess-DNUMFTFj.js",
+      "kind": "asset",
+      "before": null,
+      "after": "5b01965646b00ad58e68c8fc296eda9cc94cceeefc16ab4eb1e4fd34a03e8813",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/assets/useViewerAccess-DNUMFTFj.js"
+    },
+    {
+      "path": "public/build/manifest.json",
+      "kind": "asset",
+      "before": "35a7fb76128b9843f1386e8fbcdd77e3353cfd86aa99e6a4e585bec485b03c1a",
+      "after": "56095f111d25feb42c35f77f5b63348fd6de9d770946ee77be45af9aef1ae7ef",
+      "source": "/private/tmp/frontend-account-ui-accepted-uc09fsev/asset-overlay/source/public/build/manifest.json"
+    }
+  ],
+  "all_preconditions_checked_before_mutation": true,
+  "all_postimages_verified": true,
+  "proof": {
+    "tests": "656/656 zero skipped, previous639 TAP title multiset plus17 new;131 old test/helper hashes retained",
+    "quality": "Global quality/client+SSR static build exit0",
+    "outputs": "380 outputs206client174SSR;173obsolete deletions,204unchanged173added3updated;zero generated source changes",
+    "epochs": "Failed lint epoch and all prior seals preserved. Only post-peer correction removes unused h import from NEW test; whole656 rerun.",
+    "dependencies": "Vendor/both synthetic env unchanged; Node original-to-final only metadata.json, other25490 exact/no entries added/removed",
+    "environment": "Source .env.testing absence preserved at capture; ownCOW comment-only file created afterward; explicit synthetic SQLite allowlist"
+  },
+  "limits": [
+    "Private application only; shared changes restricted to scoped documentation and GTM guide.",
+    "No deployment/provider/install/model/SSRserver/browser/whole-current-PHP certificate.",
+    "Prior backups and173generated deletions remain distinct from unrelated pending source dispositions.",
+    "FPI prototype excluded from captured proof."
+  ]
+}

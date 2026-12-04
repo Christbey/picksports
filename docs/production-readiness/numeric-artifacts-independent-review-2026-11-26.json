@@ -1,0 +1,23 @@
+{
+  "created_at_utc": "2026-11-26T19:42:35.137812+00:00",
+  "source_stage": "Live owner-reported 75-test checkpoint, before pending private corrections are copied.",
+  "source_hashes": {
+    "ml/mlb/src/picksports_mlb_ml/numeric_artifacts.py": "772049a41938bacd4981f655567fca9185e9002dabf3be0a64cb54e65f539dcd",
+    "ml/mlb/src/picksports_mlb_ml/inference.py": "4fd112a9301f8645e5ac0e0f050c54b5d49f4a6713c6247fa6c8d6a45c6f7df6",
+    "ml/mlb/src/picksports_mlb_ml/artifacts.py": "43d61c92cd3586cee7e4b678a598177ceddc2f665cd5a421250107f4a5f0849c",
+    "ml/mlb/src/picksports_mlb_ml/schema.py": "701e2d243e9faa8c11982ea7cd93025a83206c14856f465c8c60befce62215c5",
+    "ml/mlb/tests/test_numeric_artifacts.py": "ebc086b8e285c44db67bc8b29b904ae6ac2db88b9144219807d7f09bb8e4b2c2",
+    "ml/mlb/src/picksports_mlb_ml/periods.py": "4f01ea29e99767fd437656abe1836b3d0ed9b2154b718e9be9c3e5c4fc72bc60",
+    "app/Services/MLB/MlbTabularModelBundle.php": "472c8bc0f543ad100913d6e011f4883093912cbc2b6b11de306acc5d39754290",
+    "app/Services/MLB/MlbTabularModelRunRegistrar.php": "f7be1fd3253cb3bce9e3c60ff691bf538773751736b3123585dbb30a82413c7d"
+  },
+  "independent_execution": false,
+  "owner_reported_followup": {
+    "role_negative_before": 3,
+    "role_after_tests": 78,
+    "role_after_seconds": 8.93,
+    "post_inventory_replacement_before": "one genuine native-trap failure",
+    "manifest_selection_before": "six desired controls running; no result claimed"
+  },
+  "disposition": "Source findings reported; final live post-fix hash rereview required. No native/parser/max-volume or whole-app certification."
+}

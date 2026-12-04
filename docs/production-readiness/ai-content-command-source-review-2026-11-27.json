@@ -1,0 +1,41 @@
+{
+  "utc": "2026-11-27T16:01:59.868067+00:00",
+  "files": [
+    {
+      "path": "app/Services/AI/SportsAiContentService.php",
+      "sha256": "91450172a4a884dda356043b352defb2388245303e3c4b4ded6bf08f449cabdc",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 1495,
+      "scope": "Whole file read; source-level call/generation/normalization/publishing orchestration traced. Identified operational acknowledgement concerns delegated for actual before controls; not closed by reading."
+    },
+    {
+      "path": "app/Console/Commands/Sports/AnalyzeDailyPredictionsWithAiCommand.php",
+      "sha256": "f31adf67b94e1758e6c5c45d3dab8978c0b492c6f9024e1113fd7b98d9f6928e",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 387,
+      "scope": "Whole file read; source-level call/generation/normalization/publishing orchestration traced. Identified operational acknowledgement concerns delegated for actual before controls; not closed by reading."
+    }
+  ],
+  "scope": "Complete listed source only; no executed provider calls or final defect closure. Later review receipt absent from frozen sixth source manifest; application bytes match frozen source.",
+  "findings": [
+    {
+      "status": "requires_before_control",
+      "detail": "All non-rate AI failures count as skipped and command can return SUCCESS, indistinguishable from intentional no-data/unchanged cases."
+    },
+    {
+      "status": "requires_before_control",
+      "detail": "Command increments processed and prints saved after updateOrCreate without verifying persisted desired output if model save is canceled."
+    },
+    {
+      "status": "consumer_contract",
+      "detail": "Service normalizes enum/status/score to allowed values, but does not itself enforce deterministic decision ceiling; command calls SportsAiPublishingDecisionPolicy before persistence. Prompt text alone does not establish eligibility."
+    }
+  ],
+  "open": [
+    "Ops assigned actual supported command controls and scoped fix if demonstrated",
+    "Whole publishing policy and narrative consumers are separate files; no transitive signoff",
+    "Effective configuration/provider cost/cancellation and production observability remain unverified"
+  ]
+}

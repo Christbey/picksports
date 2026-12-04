@@ -1,0 +1,24 @@
+{
+  "files": 2,
+  "lines": 651,
+  "coverage_sha256": "130fcedb3b2e49555ab35c8ab7490fa5cba36fa888baee1ce71f3a7bfc676bdb",
+  "rows": [
+    {
+      "path": "resources/js/components/game-page/CfbLiveBettingCard.vue",
+      "sha256": "317c815804a55d02c63e3979bc185b299152025f7978287f1220cd9ba25b9480",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 391,
+      "semantic_notes": "Whole391line persisted snapshot/history read with single in-flight guard and visible30s polling/unmount abort; fixed pregame versus separate live/final values, stale/failed comparisons withheld, quote/prop units and experimental limitations explicit. Same-instance game-prop lifecycle not certified; no provider refresh or model action invoked."
+    },
+    {
+      "path": "resources/js/components/game-page/NflMatchupCatalog.vue",
+      "sha256": "debf5b3cbd5149847877a620d1680b38bb572832958486b63b8e9205f79463ad",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 260,
+      "semantic_notes": "Whole260line independent checklist with diagnostics versus evaluated-item admission, category/status/search filters and bounded20 display expansion, both offense directions/sample/coverage/record types preserved. No confidence from counts, historical efficiency selectors distinguished from situation windows, prediction effect explicitly none."
+    }
+  ],
+  "scope": "Private current complete source only; no endpoint execution/provider/PIT/wholeapp certificate/new confirmed defect."
+}

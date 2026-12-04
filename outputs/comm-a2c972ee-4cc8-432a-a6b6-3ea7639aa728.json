@@ -1,0 +1,5 @@
+{
+  "status": "command.success",
+  "output": "   Illuminate\\Database\\QueryException  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'production.canonical_predictions' doesn't exist (Connection: mysql, Host: db-a280d080-a70b-4a0d-88de-ce496ac6753f.us-east-2.db.laravel.cloud, Port: 3306, Database: production, SQL: select c.semantic_version, count(distinct g.id) games,min(e.starts_at) first_kickoff,max(e.starts_at) last_kickoff from `canonical_predictions` as `p` inner join `sport_events` as `e` on `e`.`id` = `p`.`sport_event_id` inner join `cfb_games` as `g` on `g`.`sport_event_id` = `e`.`id` left join `calculation_runs` as `r` on `r`.`id` = `p`.`calculation_run_id` left join `calculation_releases` as `c` on `c`.`id` = `r`.`calculation_release_id` where `p`.`sport` = cfb and `p`.`phase` = pregame and `p`.`publication_state` in (published, superseded) and `g`.`status` = STATUS_FINAL and `p`.`generated_at` < `e`.`starts_at` and `p`.`published_at` < `e`.`starts_at` group by `c`.`semantic_version`).\n",
+  "exitCode": 0
+}

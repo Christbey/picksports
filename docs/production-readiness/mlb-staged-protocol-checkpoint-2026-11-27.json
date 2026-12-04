@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-27",
+  "scope": "Current functional MLB staged completion, recovery, source inventory and isolated budget units; not native concurrency or whole application acceptance",
+  "functional": {
+    "tests": 18,
+    "assertions": 102,
+    "seconds": 19.23,
+    "memory_limit_mib": 128,
+    "log": "/private/tmp/picksports-mlb-functional-protocol-checkpoint.log"
+  },
+  "fresh_units": [
+    {
+      "tests": 9,
+      "assertions": 26,
+      "seconds": 0.12,
+      "log": "/private/tmp/picksports-mlb-completion-state-fresh.log"
+    },
+    {
+      "tests": 45,
+      "assertions": 104,
+      "seconds": 0.44,
+      "log": "/private/tmp/picksports-mlb-protocol-units-fresh.log"
+    }
+  ],
+  "preserved_attempts": [
+    {
+      "log": "/private/tmp/picksports-mlb-current-protocol-checkpoint.log",
+      "result": "Shell permission denied before PHP; no application tests"
+    },
+    {
+      "log": "/private/tmp/picksports-mlb-current-protocol-checkpoint-attempt2.log",
+      "result": "128 MiB exhaustion constructing 8 MiB CompletionState fixture after 48 dots; no terminal test certificate"
+    }
+  ],
+  "limits": [
+    "SQLite uses explicitly installed single-actor cohort collaborator; actual source ownership guards remain",
+    "Native gap, competing completion and actual current PDO claims require separate unmocked MySQL proof",
+    "Full moved Remote API compatibility and remaining cohort mutation/inference entrants are open",
+    "Fresh-process checks do not establish combined-suite memory capacity"
+  ],
+  "sha256": {
+    "app/Services/MLB/MlbTrainingCompletion.php": "15e2c30b41dfe0123ef96206a7783ac7b5de17dbde72304f3da9cd78376bbb18",
+    "app/Services/MLB/MlbTrainingCompletionState.php": "66a0258f18dff01d1c3b8512120e90d8b6d26d7537bcb56a8a1a3758415253bb",
+    "app/Services/MLB/MlbArtifactCohortState.php": "48ce4d76f0fbc1457345fca86b9cc4aad67ff0b6a427b477ce9033c98f4917db",
+    "app/Services/ML/TrainingAttemptService.php": "63417c8df87e292140f8f64fa79419d64ce23a7a411bcacd310a7bbd95332438",
+    "app/Services/ML/WeeklyChallengerTrainingService.php": "669c7e3533ff3f9929db895df16ebefa366644e2b4bd37e92e56b3010f43f3f7",
+    "app/Services/ML/RemoteTrainingPreparation.php": "98b3d1bf99cacba52ca8030b4da9fae0cf732f18323698f603f67e0b184c37d4",
+    "app/Support/BoundedTrainingSourceInventory.php": "d576c1105cf05ff94f9f2a1704826494c3afb3c37ba95c7b566d81fd5b0c0205",
+    "app/Support/Json/JsonAllocationBudget.php": "d5235888dcb5682e9d1edfe45b5ce1b8adb4b11d95071ff01ec8ea593ca1ce5c",
+    "app/Services/MLB/MlbTabularJsonBudget.php": "8126873e0cf1becca85b6dc63a92e63d0be99fb4cdffb0a579d06e6fd8100346",
+    "tests/Integration/SQLite/MlbTrainingCompletionIntegrityTest.php": "2303f27a3198ea4710b1ae1c11f374bd85ff1322051d9b9efe49342df22cff85",
+    "tests/Integration/SQLite/WeeklyTrainingRecoveryTest.php": "d5f78f3c1aa35ac114886def0f682aabb0a962b04b3ddc631ebd8182defe0e5a",
+    "tests/Feature/ML/TrainingSourceInventoryAdmissionTest.php": "e82b73cf45f0b6e035aa421ce6b3ace8cdc87849643c768a875f7275cf187c27"
+  }
+}

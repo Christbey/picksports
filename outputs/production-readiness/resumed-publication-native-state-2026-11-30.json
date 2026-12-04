@@ -1,0 +1,118 @@
+{
+  "status": "ACTIVE_NATIVE24_CATALOGS_FULL_PINT_SCOPED_PASS",
+  "work": "/private/tmp/root-publication-native-controls-9uopm2s7/work",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/publication-native-controls-binding.json",
+  "native": {
+    "tests": 4,
+    "assertions": 43,
+    "reconciliation": "/private/tmp/root-cfb-resumed157-PREP/publication-native-controls-reconciliation.json",
+    "reconciliation_sha256": "5c8083bcb3a8729d041770440e384d20d17f6770b2344565e7c226e4205c33e0",
+    "server_exit": 0,
+    "server_actual_ESRCH": true,
+    "credentials_removed": true,
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-publication-native-543z5xtl",
+    "manifest_sha256": "7d65a60a9fd1e5092e6785354a673a902374f1cef4024125f46f7fc5478a5a96"
+  },
+  "metadata_session": null,
+  "original_portable_session": 46025,
+  "prior_scoped_state": "outputs/production-readiness/resumed-publication-release-guard-state-2026-11-30.json",
+  "next": [
+    "Finish original full portable run through session46025 (plan9 live); independently reconcile all eleven outcomes before successor whole verification.",
+    "Complete original full portable source outcomes and independent reconciliation; do not relabel failures as passing.",
+    "Complete remaining effect/read invalidation policy, recovery apply, full native/hosted and operational gates."
+  ],
+  "limits": [
+    "Source157 remains last accepted whole checkpoint.",
+    "Local Darwin MySQL8.4.6 scope only, no whole native acceptance.",
+    "No staging or production mutation/deployment."
+  ],
+  "style_session": null,
+  "contract_native": {
+    "tests": 20,
+    "assertions": 124,
+    "reconciliation_sha256": "b954de335040eff3c2432b999b4f78f66bd643014e51b597819e24c893d18bdf",
+    "server_exit": 0,
+    "server_actual_ESRCH": true,
+    "credentials_removed": true
+  },
+  "catalogs": {
+    "receipt_sha256": "220615795e283d694965adc4dadfef4546ccd0dc5993c5905f5a6b26057fc633",
+    "delta": {
+      "php-full": {
+        "before": 11147,
+        "after": 11149,
+        "added": [
+          "P\\Tests\\Feature\\Predictions\\PublicationEffectDeliveryTest::__pest_evaluable_it_refuses_publication_after_its_calculation_release_was_invalidated",
+          "P\\Tests\\Feature\\Predictions\\PublicationEffectDeliveryTest::__pest_evaluable_it_rolls_back_publication_when_a_save_callback_invalidates_its_calculation_release"
+        ],
+        "removed": []
+      },
+      "native-full": {
+        "before": 2297,
+        "after": 2301,
+        "added": [
+          "P\\Tests\\Feature\\Predictions\\PublicationEffectDeliveryTest::__pest_evaluable_it_refuses_publication_after_its_calculation_release_was_invalidated",
+          "P\\Tests\\Feature\\Predictions\\PublicationEffectDeliveryTest::__pest_evaluable_it_rolls_back_publication_when_a_save_callback_invalidates_its_calculation_release",
+          "Tests\\Integration\\MySql\\PublicationSnapshotConcurrencyTest::test_publication_holds_the_release_against_peer_invalidation_until_commit",
+          "Tests\\Integration\\MySql\\PublicationSnapshotConcurrencyTest::test_publication_sees_peer_invalidation_despite_an_inherited_approved_snapshot"
+        ],
+        "removed": []
+      }
+    },
+    "php": {
+      "full": 11149,
+      "parts": {
+        "php-plan-1": 2122,
+        "php-plan-2": 2219,
+        "php-plan-3": 2154,
+        "php-plan-4": 2431,
+        "php-plan-5": 529,
+        "php-plan-6": 274,
+        "php-plan-7": 346,
+        "php-plan-8": 258,
+        "php-plan-9": 419,
+        "php-plan-10": 393,
+        "php-plan-11": 4
+      }
+    },
+    "native": {
+      "full": 2301,
+      "parts": {
+        "native-plan-1": 15,
+        "native-plan-2": 36,
+        "native-plan-3": 65,
+        "native-plan-4": 36,
+        "native-plan-5": 42,
+        "native-plan-6": 38,
+        "native-plan-7": 26,
+        "native-plan-8": 31,
+        "native-plan-9": 286,
+        "native-plan-10": 564,
+        "native-plan-11": 585,
+        "native-plan-12": 504,
+        "native-plan-13": 72,
+        "native-plan-14": 1
+      }
+    }
+  },
+  "additional_archive": {
+    "path": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-publication-native-catalog-cn676f63",
+    "manifest_sha256": "8955c1bf12c573942c7c00ed13a147b6c027d39c5967e77a12a560e214139e97"
+  },
+  "style": {
+    "status": "PASS_FULL_PINT_TEST",
+    "files": 4108,
+    "receipt_sha256": "2830dc6abf6365b29ee78192377f39116bed74b8b6614e2fee62659b45f50730",
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-publication-style-uv6qs1dd",
+    "manifest_sha256": "8f9eb1a30232cb863973d143ce7c6d5a40aa28e65731eb87a6011a9aa1c00bf0"
+  },
+  "original_run_latest_verified": {
+    "session": 46025,
+    "completed_plans": 8,
+    "completed_cases": 10331,
+    "assertions": 68822,
+    "unsuccessful": 5,
+    "next_plan": 9,
+    "status": "LIVE_CONFIRMED_BY_TOOL_HANDLE"
+  }
+}

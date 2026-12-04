@@ -1,0 +1,49 @@
+{
+  "schema": "command_source_review_v1",
+  "created_at": "2026-11-28T06:30:09.504407+00:00",
+  "primary_files": 11,
+  "primary_lines": 4133,
+  "csv": "report-settlement-assets-command-eleven-complete-source-2026-11-28.csv",
+  "csv_sha256": "50044e8a40cb7963903534a811298e17e794aeadc81d7abfee1b0089105e5a86",
+  "status": "SOURCE_REVIEW_COMPLETE_NO_EXECUTION",
+  "unique_first_review_count_claimed": false,
+  "semantic_complete": false,
+  "large_file_read_scope": [
+    "MLB ResearchMarketBlends all1220lines in1-260/261-760/761-end",
+    "AI daily command all451 and settlement all546 including helpers",
+    "All mail/report, sharedElo, backfill and asset bodies read completely"
+  ],
+  "contracts": [
+    "MLB blend research explicitly report-only, strict filtering and samplewarnings distinct from approval; totalbias grids descriptive",
+    "AI daily current ack repair uses intendedprimarypostimage and nonzero failure, canonical selection checks preserved",
+    "Settlement locks Game before Decision and retains correction history/closingmarket preservation; CFB return precision canonicalization explicit",
+    "Asset trait pins original owner/PDO and verifies desired actualprimarypostimage; storageobjects staged separately",
+    "Shared Elo refuses destructive reset and admittedmode fallback; coordinated capacity/sourceclassification fences before loops",
+    "Historical backfills refuse retired regrade but generate/grade scopedrows under own caller semantics",
+    "Mail report distinguishes deliveryactivity/backlog/queues and absentdeploymentmetadata; no send invoked"
+  ],
+  "questions_not_findings": [
+    {
+      "source": "SendAdminEmailReportCommand::recipients",
+      "question": "Explicit falsey override values removed by array_filter may select configured/admin fallback; actual Mailfake public CLI controls required before asserting recipient widening."
+    },
+    {
+      "source": "SettleBetDecisionsCommand::handle/regradeCfb",
+      "question": "New firstOrCreate/existing update acknowledgement not independently verified here; actual synthetic cancellation/rewrites with owned receipts needed before repair. Keep existing correction policy and Game-first lock order."
+    },
+    {
+      "source": "ResearchMarketBlendsCommand",
+      "question": "Legacy price matcher permits empty/fuzzy substring aliases and overwrites prices across books; genuine supported report controls needed before claiming pairedmarket issue. No calibration/policy change."
+    },
+    {
+      "source": "Shared Elo/backfill commands",
+      "question": "Some explicit selectors use truthiness/casts and malformedlimits may select broader work. Source-only concern, current coordinated underlying admission not bypassed by assertion alone."
+    }
+  ],
+  "limits": [
+    "No PHPbody/tests/native/provider/mail/training/research/odds execution",
+    "No runtime/index/central findings or approvals changed",
+    "Receipt corroborates previously authored/peerreviewed epochs without invented uniquecoverage",
+    "59selected command paths now read across five newcohorts; excluded34matchingcurrentwholeCSV records not reread by this selection"
+  ]
+}

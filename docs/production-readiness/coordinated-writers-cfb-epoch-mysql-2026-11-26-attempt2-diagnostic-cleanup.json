@@ -1,0 +1,53 @@
+{
+  "started_at_utc": "2026-11-26T06:47:15.438661+00:00",
+  "production_accessed": false,
+  "source_paths": 4182,
+  "private_pid": 81714,
+  "identity": {
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "private_datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "chunks": [
+    {
+      "name": "first-file",
+      "test_paths": [
+        "tests/Integration/MySql/EloBaselineAdmissionSnapshotTest.php"
+      ],
+      "exit_code": 2,
+      "elapsed_seconds": 46.14,
+      "log": "/tmp/coordinated-writers-cfb-epoch-mysql-2026-11-26-attempt2-diagnostic-first-file.log",
+      "source_unchanged": true
+    }
+  ],
+  "exit_code": 2,
+  "identity_after": {
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "private_datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "migration_rows": 369,
+  "tables": 262,
+  "shutdown_identity": {
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "private_datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "process_exit_code": 0,
+  "source_added": [],
+  "source_removed": [],
+  "source_changed": [],
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T06:48:03.434287+00:00"
+}

@@ -1,0 +1,65 @@
+{
+  "frozen_manifest": "0c173855e0ae8f2e09e23398fe8593a38aac52c1e94020f58e8c479a385943da",
+  "original": {
+    "discovered": 9434,
+    "passed": 9428,
+    "failed": 2,
+    "skipped": 4,
+    "failed_ids": [
+      "P\\Tests\\Feature\\Authorization\\AccountGroupIntegrityTest::__pest_evaluable_it_adds_a_new_link_member_once_and_preserves_the_original_membership_on_repeated_joins",
+      "P\\Tests\\Feature\\Authorization\\AccountGroupIntegrityTest::__pest_evaluable_it_preserves_existing_owner_role_and_original_membership_time_when_reusing_a_join_link"
+    ],
+    "skipped_ids": [
+      "P\\Tests\\Feature\\CFB\\CfbSignalArtifactRecoveryTest::__pest_evaluable_synchronous_signal_training_preserves_caller_memory_limits_on_success_and_failure#('256M', false)",
+      "P\\Tests\\Feature\\CFB\\CfbSignalArtifactRecoveryTest::__pest_evaluable_synchronous_signal_training_preserves_caller_memory_limits_on_success_and_failure#('256M', true)",
+      "P\\Tests\\Feature\\NFL\\NflNumericBundleTest::__pest_evaluable_it_extracts_an_exact_numeric_inner_run_and_executes_the_real_NFL_Python_CLI",
+      "P\\Tests\\Feature\\NFL\\NflNumericBundleTest::__pest_evaluable_it_registers_a_numeric_archive_with_bounded_storage_and_runs_the_real_registered_inference_entry"
+    ],
+    "finished_exact_once": true
+  },
+  "replays": [
+    {
+      "name": "cfb-memory",
+      "passed": 13,
+      "credited_skips": [
+        "P\\Tests\\Feature\\CFB\\CfbSignalArtifactRecoveryTest::__pest_evaluable_synchronous_signal_training_preserves_caller_memory_limits_on_success_and_failure#('256M', false)",
+        "P\\Tests\\Feature\\CFB\\CfbSignalArtifactRecoveryTest::__pest_evaluable_synchronous_signal_training_preserves_caller_memory_limits_on_success_and_failure#('256M', true)"
+      ],
+      "ordinary_overlap": 11,
+      "events": "/private/tmp/picksports-actual-main-attempt3-cfb-memory-skip-replay-events.jsonl",
+      "events_sha256": "f44ea405adcecdad435c3fb8911099fc9cce09e4e3fc2aec2322cc069f28688d",
+      "junit": "/private/tmp/picksports-actual-main-attempt3-cfb-memory-skip-replay-junit.xml",
+      "junit_sha256": "c0a31818f9b4345cd4dbc3407dcc09fd91510c5abb8a7f3132e4ab4aab2b52d1"
+    },
+    {
+      "name": "nfl-numeric-optin",
+      "passed": 2,
+      "credited_skips": [
+        "P\\Tests\\Feature\\NFL\\NflNumericBundleTest::__pest_evaluable_it_extracts_an_exact_numeric_inner_run_and_executes_the_real_NFL_Python_CLI",
+        "P\\Tests\\Feature\\NFL\\NflNumericBundleTest::__pest_evaluable_it_registers_a_numeric_archive_with_bounded_storage_and_runs_the_real_registered_inference_entry"
+      ],
+      "ordinary_overlap": 0,
+      "events": "/private/tmp/picksports-actual-main-attempt3-nfl-numeric-optin-skip-replay-events.jsonl",
+      "events_sha256": "5c9cef49cfd045c981542f8b85f11eff767dbff46650d7f09c19e65a8fe6e965",
+      "junit": "/private/tmp/picksports-actual-main-attempt3-nfl-numeric-optin-skip-replay-junit.xml",
+      "junit_sha256": "d10be72cc5406ec8e88bf1c42d906c9d13380d90e7fb7150959c6f1425a6c694"
+    }
+  ],
+  "unique_passing_after_credit": 9432,
+  "remaining_failed_ids": [
+    "P\\Tests\\Feature\\Authorization\\AccountGroupIntegrityTest::__pest_evaluable_it_adds_a_new_link_member_once_and_preserves_the_original_membership_on_repeated_joins",
+    "P\\Tests\\Feature\\Authorization\\AccountGroupIntegrityTest::__pest_evaluable_it_preserves_existing_owner_role_and_original_membership_time_when_reusing_a_join_link"
+  ],
+  "strict_zero_skip_ci_pass": false,
+  "qualifications": [
+    "Original full summary unchanged. Two original failures remain; no 9434-pass claim.",
+    "Only exact four skipped canonical IDs credited from zero-skip source-bound replay. Eleven ordinary CFB successes are duplicate coverage, not additional unique tests.",
+    "Canonical schema1 unsuccessful does not encode fail/skip subtype: attribution here uses exact current classes with unambiguous all-nonpass JUnit outcome kind; no heuristic method-name inversion. If a class mixed fail and skip this algorithm would refuse attribution.",
+    "Replay source/runtime/fixture stability is attributed to owning replay receipts; no test rerun by this reconciler."
+  ],
+  "source_artifact_hashes": {
+    "planned": "dfcc7995539423e3ccff8342a88d6b8b964e5e3c2b40f9de9974340d7cb59f86",
+    "events": "d9f43a029c4716cb7cab25e0b31c20b8de60602c47d6f2029b447bd9e045598d",
+    "junit": "89930dbd38b20d068a212054fcfd2bb2bad1d679130f0232db41b2b4ae5da341"
+  }
+}

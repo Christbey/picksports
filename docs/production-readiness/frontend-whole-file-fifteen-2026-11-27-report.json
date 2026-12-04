@@ -1,0 +1,24 @@
+{
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "utc": "2026-11-27T17:01:14.793796+00:00",
+  "complete_files": 15,
+  "complete_lines": 1350,
+  "coverage_sha256": "4f0f152ec22286789f2e16bc47c96033e180a7e302bfc79ef0289e785cdf95f2",
+  "selection": "No exact reviewed-status/hash pair found in current readiness CSV receipts; inventories and prior slice context excluded from completion. Complete files read directly, context reviewed separately.",
+  "flows": [
+    "PayloadInspector only builds generated admin GET URLs; actual route requires v2.auth+admin. No provider retry dispatch in URL helper.",
+    "MlbMonitoring artifact selection issues stored-report admin GET under auth+admin, not promotion/training. Nullable metrics preserve zero; timestamp helper assumes typed valid server strings, no live freshness certification.",
+    "PredictionList latest-request sequencing and explicit reset reject superseded results. Date changes may retain internal prior items while loading but actual generic PredictionBoardResults hides all cards behind loading skeleton; unlike NFL specific result consumer, no same visible-pending defect established.",
+    "Trends selects explicit stored evidence windows, preserves missing side as null, distinguishes incomplete/no historical sample; display score/classification does not establish calibrated betting approval. No parameter edits.",
+    "Subscription banner dismiss writes sessionStorage only; UpgradeCard links plans, not charge/write. Server entitlement remains authority. Storage capability exception behavior not browser-tested or certified.",
+    "User menu uses generated logout RouteDefinition POST and explicit POST stop-impersonation (auth middleware); settings link GET only. Cache flush on logout click is client-only, not identity bypass.",
+    "Navigation receives static configured targets, uses Inertia links and closes mobile navigation; footer external links specify noopener noreferrer. No untrusted API URL source established. Layout shell wraps sidebar/content; feedback button dispatches local event, not submission.",
+    "SeasonSelect emits only selected string, disabled when empty; SportPredictions composes existing recovery/filters/results and CFB settled event; no extra network/paid-refresh calls."
+  ],
+  "findings": [],
+  "limitations": [
+    "Source-only additional breadth; no browser/storage/network/backend/provider execution or whole-route acceptance. No unchanged-wrapper tests added.",
+    "Marketing copy default feature claims not independently certified against all plans; no business-policy change inferred.",
+    "Original two concerns from prior eleven-file review are handled by separate sealed UI4 overlay, not relabelled as this source-only batch."
+  ]
+}

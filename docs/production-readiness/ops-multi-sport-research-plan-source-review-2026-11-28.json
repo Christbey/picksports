@@ -1,0 +1,10 @@
+{
+  "status": "SOURCE_ONLY_COMPLETE_DOCUMENTATION_REVIEW",
+  "coverage_csv": "ops-multi-sport-research-plan-complete-2026-11-28.csv",
+  "coverage_sha256": "ff48a34927ce0a24a436369e22bad3c4b4d8917d9a56212dc205f5f7bd3e3b84",
+  "targeted_configuration_only": {
+    "config/game_analysis.php": "d48160c3fa85474d77757c2afd274376ff087298ef642b966ab05240c59ce245",
+    "config/prediction_review.php": "3b3516cf8b396b28f1ca992b738241dc888c90224ee5bdfa63c48442594de5a0"
+  },
+  "limits": "No production/provider/AI/training/test/CLI execution, historical result refresh, scientific approval, current source consumer whole credit or unique firstread claim. Truncated initial output was reread in complete100-line chunks before credit."
+}

@@ -1,0 +1,5 @@
+{
+  "status": "command.success",
+  "output": "   InvalidArgumentException  ESPN sport key must be provided.\n",
+  "exitCode": 0
+}

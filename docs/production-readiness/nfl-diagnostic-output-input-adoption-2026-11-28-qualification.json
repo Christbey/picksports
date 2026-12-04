@@ -1,0 +1,37 @@
+{
+  "status": "SCOPED COW repair qualified, NOT adopted",
+  "files": [
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/experiments.py",
+      "source": "/private/tmp/root-nfl-diagnostic-output-yzx0fh0s/work/src/picksports_nfl_ml/experiments.py",
+      "before_sha256": "348f1d74ceb21cf63f24a5d90b296fe68bbe3da874ab36d7c55ea3b5af5d9aee",
+      "after_sha256": "3119b8f5ed7a8f2ed209df9700b6ed57e27371ca0bcf62064f3715a335ef0779"
+    },
+    {
+      "path": "ml/nfl/tests/test_diagnostic_output_boundary.py",
+      "source": "/private/tmp/root-nfl-diagnostic-output-yzx0fh0s/work/tests/test_diagnostic_output_boundary.py",
+      "before_sha256": null,
+      "after_sha256": "baa8fdf6c59e0d8c82e83671806cc37ae751b96e75733306c14aad39105586c1"
+    }
+  ],
+  "before": {
+    "actual": "6 failures/2 positives; all6 protecteddata/schema files replacedbyreport",
+    "raw_pytest_exit": 1,
+    "no_fits": true
+  },
+  "after": {
+    "actual": "8pass/0fail/error/skip",
+    "raw_pytest_exit": 0,
+    "seconds": 0.8,
+    "no_fits": true
+  },
+  "dependencies": "9688 retained Python runtime files unchanged vs frozenFull10; executable resolvedhash checked",
+  "epochs": "Original draft8before/after and finalformatted8before/after preserved separately; finalsourceboundbyfiles/final-after effective_source_hashes",
+  "limits": [
+    "Actualfunction+source-tracedCLI entry, not separateCLIprocess certification",
+    "Model fitting and diagnostic/ablation computation stubbed; real schema/dataset loading, chronological folds and report file IO execute. No fitting/approval/activation/production/nativeMySQL/browser.",
+    "Path.resolve/samefile guards trustedlocal aliases, not adversarial concurrentparentdirectory replacement",
+    "Defaultdistinctexistingreportoverwrite preserved; no outputatomicity/othertrainingwriters or universalcalibration certificate",
+    "PostFull10 source change, not included in immutableFull10/archivedruntime proof"
+  ]
+}

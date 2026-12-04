@@ -1,0 +1,73 @@
+{
+  "incident_central": "2026-10-28 13:30:53",
+  "requests": [
+    {
+      "logged_at": "2026-10-28T18:29:47.000000Z",
+      "method": "GET",
+      "path": "admin/nfl-model-monitoring",
+      "route": "admin.nfl-model-monitoring",
+      "status": 200,
+      "duration_ms": 14272.7,
+      "database_ms": 12171.8,
+      "query_count": 133
+    },
+    {
+      "logged_at": "2026-10-28T18:29:47.000000Z",
+      "status": 200,
+      "method": "GET",
+      "path": "/admin/nfl-model-monitoring",
+      "duration_ms": 14409,
+      "bytes_sent": "261611"
+    },
+    {
+      "logged_at": "2026-10-28T18:30:53.000000Z",
+      "status": 504,
+      "method": "GET",
+      "path": "/admin/nfl-model-monitoring",
+      "duration_ms": 20004,
+      "bytes_sent": "160"
+    },
+    {
+      "logged_at": "2026-10-28T18:31:30.000000Z",
+      "method": "GET",
+      "path": "admin/nfl-model-monitoring",
+      "route": "admin.nfl-model-monitoring",
+      "status": 200,
+      "duration_ms": 56463.2,
+      "database_ms": 54584.7,
+      "query_count": 143
+    }
+  ],
+  "ci_run": 40613319293,
+  "ci_test_seconds": 1222,
+  "ci_test_count": 3911,
+  "ci_completed_utc": "2026-10-28T01:30:45Z",
+  "deployment_finished_utc": "2026-10-28T01:10:51Z",
+  "nfl_matchup_tests_seconds": 409.88,
+  "finding": "Incident timing does not overlap CI. Monitor request is dominated by database time. Legacy signal reports remain computed in the web request; deferred tab still computes eager dashboard data.",
+  "ci_review": {
+    "runner": "GitHub ubuntu-latest",
+    "database": "SQLite :memory:",
+    "tests": 3911,
+    "test_seconds": 1222,
+    "slowest_file": "tests/Feature/NFL/NflMatchupSignalsTest.php",
+    "slowest_file_tests": 92,
+    "slowest_file_seconds": 409.88,
+    "queue_work_test_calls": 41,
+    "default_idle_sleep_seconds": 3,
+    "unnecessary_xdebug_enabled": true,
+    "coverage_report_requested": false,
+    "parallel_test_execution": false,
+    "workflow_concurrency_cancellation": false,
+    "same_release_pr_and_main_runs": true
+  },
+  "production_build_runs_tests": false,
+  "production_deploy_command": "php artisan migrate --force",
+  "recommended_order": [
+    "Move monitor reports to background-built cached summaries; do not run full report generation in HTTP requests.",
+    "Ensure partial Inertia requests only compute requested props; cache last-good report instead of blocking refresh.",
+    "Profile legacy signal aggregation queries and verify indexes before changing schema.",
+    "Remove idle queue worker sleeps from tests, disable unused Xdebug, and profile/shard CI on isolated GitHub runners.",
+    "Cancel superseded PR runs; retain necessary merge validation."
+  ]
+}

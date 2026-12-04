@@ -1,0 +1,113 @@
+{
+  "status": "ACTIVE_EFFECT_NATIVE30_EXACT_CATALOGS_FULL_STYLE_SCOPED_PASS",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/effect-native-controls-binding.json",
+  "work": "/private/tmp/root-effect-native-controls-lxrmb605/work",
+  "sqlite": {
+    "tests": 24,
+    "assertions": 156,
+    "failed_preimage": "Both new analysis/narrative invalidation cases failed before guard; handlers prohibited; preserved separately."
+  },
+  "native_session": null,
+  "native_owner": "/private/tmp/root-cfb-native-p1bpoxfg",
+  "original_full_session": 46025,
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-effect-release-guard-j9coitbl",
+  "manifest_sha256": "d35db019de3135ae4d6fa93a4bc5c155c4c89cd033e92640373f6e0fb94a3f6f",
+  "limits": [
+    "Guard fences handler admission; no promise to interrupt I/O already admitted before later invalidation.",
+    "Source157 remains last accepted whole checkpoint; new source metadata/style pending.",
+    "No staging or production mutation."
+  ],
+  "next": [
+    "Continue actual original full portable session46025 (plan9 live); independently reconcile all11 outcomes when terminal.",
+    "Update owning effect contract on separate successor and refresh catalogs/style after changes.",
+    "Finish original11 portable plans without changing their frozen source.",
+    "Complete read eligibility/recovery apply and remaining whole/native/hosted/operational gates."
+  ],
+  "metadata_session": null,
+  "style_session": null,
+  "contract_binding": "/private/tmp/root-cfb-resumed157-PREP/effect-contract-ready-binding.json",
+  "contract_work": "/private/tmp/root-effect-contract-ready-5gyn19wa/work",
+  "native": {
+    "tests": 30,
+    "assertions": 227,
+    "reconciliation_sha256": "689b133dd9fbac8963b7907f86ec58bd574f331fcff0e71c25c207318ba9c058",
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-effect-native30-t33_5904",
+    "manifest_sha256": "fece8a2e1a3f3a265f75b84f9921cc71616ab63689f69a71e9a545378f986ab9",
+    "only_successor_changes": [
+      "docs/contracts/publication-effects.md",
+      "docs/model-lifecycle.md"
+    ],
+    "server_exit": 0,
+    "groups_actual_ESRCH": true,
+    "credentials_removed": true
+  },
+  "catalogs": {
+    "php": {
+      "full": 11153,
+      "parts": {
+        "php-plan-1": 2122,
+        "php-plan-2": 2219,
+        "php-plan-3": 2154,
+        "php-plan-4": 2435,
+        "php-plan-5": 529,
+        "php-plan-6": 274,
+        "php-plan-7": 346,
+        "php-plan-8": 258,
+        "php-plan-9": 419,
+        "php-plan-10": 393,
+        "php-plan-11": 4
+      }
+    },
+    "native": {
+      "full": 2307,
+      "parts": {
+        "native-plan-1": 15,
+        "native-plan-2": 36,
+        "native-plan-3": 65,
+        "native-plan-4": 36,
+        "native-plan-5": 42,
+        "native-plan-6": 38,
+        "native-plan-7": 28,
+        "native-plan-8": 31,
+        "native-plan-9": 286,
+        "native-plan-10": 568,
+        "native-plan-11": 585,
+        "native-plan-12": 504,
+        "native-plan-13": 72,
+        "native-plan-14": 1
+      }
+    },
+    "delta_from_publication_guard": {
+      "php-full": {
+        "added": [
+          "P\\Tests\\Feature\\Predictions\\PublicationEffectDeliveryTest::__pest_evaluable_it_cancels_queued_provider_work_whose_calculation_release_was_invalidated#('analysis')",
+          "P\\Tests\\Feature\\Predictions\\PublicationEffectDeliveryTest::__pest_evaluable_it_cancels_queued_provider_work_whose_calculation_release_was_invalidated#('narrative')",
+          "P\\Tests\\Feature\\Predictions\\PublicationEffectDeliveryTest::__pest_evaluable_it_cancels_work_if_its_running_state_callback_invalidates_the_release_before_handler_admission#('analysis')",
+          "P\\Tests\\Feature\\Predictions\\PublicationEffectDeliveryTest::__pest_evaluable_it_cancels_work_if_its_running_state_callback_invalidates_the_release_before_handler_admission#('narrative')"
+        ],
+        "removed": []
+      },
+      "native-full": {
+        "added": [
+          "P\\Tests\\Feature\\Predictions\\PublicationEffectDeliveryTest::__pest_evaluable_it_cancels_queued_provider_work_whose_calculation_release_was_invalidated#('analysis')",
+          "P\\Tests\\Feature\\Predictions\\PublicationEffectDeliveryTest::__pest_evaluable_it_cancels_queued_provider_work_whose_calculation_release_was_invalidated#('narrative')",
+          "P\\Tests\\Feature\\Predictions\\PublicationEffectDeliveryTest::__pest_evaluable_it_cancels_work_if_its_running_state_callback_invalidates_the_release_before_handler_admission#('analysis')",
+          "P\\Tests\\Feature\\Predictions\\PublicationEffectDeliveryTest::__pest_evaluable_it_cancels_work_if_its_running_state_callback_invalidates_the_release_before_handler_admission#('narrative')",
+          "Tests\\Integration\\MySql\\PublicationSnapshotConcurrencyTest::test_effect_admission_locks_the_release_before_the_event_and_releases_it_after_rollback",
+          "Tests\\Integration\\MySql\\PublicationSnapshotConcurrencyTest::test_effect_admission_reads_committed_invalidation_behind_an_inherited_snapshot"
+        ],
+        "removed": []
+      }
+    },
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-effect-catalog-602r1_5r",
+    "manifest_sha256": "6be88b4ee6d4369cdf1d564b5774d050fc9c61967098574b47a1e72936e62fd5",
+    "receipt_sha256": "a239ff2239ef4138d7352754c7e4c6b8777c0abe5aa0fb3f2974d85e3624f769"
+  },
+  "style": {
+    "files": 4108,
+    "receipt_sha256": "73e3e1ec12defc3fab264cdab92048667b8bddc54033a433fb969fa889d4faa8",
+    "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-effect-style-2gw5rqna",
+    "manifest_sha256": "105bb903121f325cfd843f566680125d30108fb489a8b934828bdb213403d129"
+  },
+  "path_attribution": "outputs/production-readiness/resumed-current-path-attribution-2026-11-30.json"
+}

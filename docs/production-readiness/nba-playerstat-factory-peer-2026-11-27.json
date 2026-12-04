@@ -1,0 +1,10 @@
+{
+  "verdict": "ACCEPT narrow synthetic one-factory repair",
+  "manifest_sha256": "3822b095107415af1a1cc0ec70d4759597b3b9a0d3b23d9c970e93486bd30fa6",
+  "report_sha256": "d3dc73913a210f3a6c22fb1079f29d2e8fbd492186716976c23f9f807472b7e2",
+  "all_evidence_hashes_match": true,
+  "pre_and_post_match": true,
+  "read": "Full original/final factory, full actual seeded probe and runner/format scripts, raw before and after logs/receipts. Exactly three changed lines constrain threes within all field goals and compute points=2*allFG+3P+FT.",
+  "owner_proof": "3 genuine failures20 assertions to42/678 including same temporary probe and existing metrics/API. Probe not shipped; no reviewer execution.",
+  "limits": "Synthetic factory consistency only, not exhaustive random-domain realism or production math/data/full-suite certificate."
+}

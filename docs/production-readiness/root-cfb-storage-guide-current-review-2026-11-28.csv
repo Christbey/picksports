@@ -1,0 +1,2 @@
+path,sha256,status,review_depth,notes
+docs/operations/cfb-adaptive-calibration-storage.md,f3374b41a84dcee44e2464b7bf2eee3dba130071a5588f49b11d8d5bab8d5718,reviewed,complete_file_source_review,"Root whole identical nine-line guide read before exact one-sentence adoption-status correction; SQLite scoped qualification only, not native/concurrency/scientific/production certificate."

@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 
+from picksports_nfl_ml import __version__
 from picksports_nfl_ml.artifacts import save_run_artifacts
 from picksports_nfl_ml.blending import (
     select_probability_blend,
@@ -28,6 +29,7 @@ from picksports_nfl_ml.data import load_immutable_dataset
 from picksports_nfl_ml.explanations import explain_xgboost_models
 from picksports_nfl_ml.hashing import sha256_file, sha256_json
 from picksports_nfl_ml.inference import InferenceBundle
+from picksports_nfl_ml.numeric_artifacts import write_json, MAX_METADATA_BYTES
 from picksports_nfl_ml.metrics import classification_metrics, regression_metrics
 from picksports_nfl_ml.models import (
     ModelSet,
@@ -340,9 +342,7 @@ def train(
         native_feature_importance=native_importance,
     )
     example_output = InferenceBundle.load(run_dir).predict(example_frame)[0]
-    with (run_dir / "prediction_example.json").open("w", encoding="utf-8") as handle:
-        json.dump(example_output, handle, indent=2, sort_keys=True)
-        handle.write("\n")
+    write_json(run_dir / "prediction_example.json", example_output, max_bytes=MAX_METADATA_BYTES, max_tokens=50000)
 
     # Refresh the example hash in the immutable file inventory.
     with (run_dir / "manifest.json").open("r", encoding="utf-8") as handle:
@@ -352,9 +352,7 @@ def train(
         "sha256": sha256_file(example_path),
         "bytes": example_path.stat().st_size,
     }
-    with (run_dir / "manifest.json").open("w", encoding="utf-8") as handle:
-        json.dump(saved_manifest, handle, indent=2, sort_keys=True)
-        handle.write("\n")
+    write_json(run_dir / "manifest.json", saved_manifest, max_bytes=MAX_METADATA_BYTES, max_tokens=50000)
 
     return {
         "model_run_id": model_run_id,
@@ -979,10 +977,7 @@ def _set_deterministic_seed(seed: int) -> None:
 
 
 def _package_version() -> str:
-    try:
-        return importlib.metadata.version("picksports-nfl-ml")
-    except importlib.metadata.PackageNotFoundError:
-        return "0.2.0"
+    return __version__
 
 
 def _dependency_versions() -> dict[str, str]:

@@ -47,7 +47,9 @@ class SportPlayerQuery
         int|string $player,
         ?Authenticatable $user = null,
     ): Model {
-        return $this->query($context, [], $user)->findOrFail($player);
+        return $this->query($context, [], $user)
+            ->with($this->availableRelations($this->playerModel($context), ['activeInjuries']))
+            ->findOrFail($player);
     }
 
     /**

@@ -1,0 +1,49 @@
+{
+  "schema": "independent-source-evidence-peer-v1",
+  "reviewer": "operations_quality_audit",
+  "verdict": "ACCEPTED scoped eight-path source/evidence overlay; no execution or adoption by reviewer",
+  "manifest": {
+    "path": "/private/tmp/remaining-writers-h_f8el_s/overlay/manifest.json",
+    "sha256": "88260467cab56c1eb7d54410ed481516369bae504dd05b8e497552c031f5f26d"
+  },
+  "report": {
+    "path": "/private/tmp/remaining-writers-h_f8el_s/report.json",
+    "sha256": "091162fb173fec580aacd13b69c3906f94751a31e79e7f4c05700e8dd183093b"
+  },
+  "verified": {
+    "postimages": 8,
+    "current_target_preimages": 8,
+    "evidence_hashes": 43,
+    "native_php_postimages": 7,
+    "full_files_read": [
+      "app/Services/ML/ShadowModelOutputRecorder.php",
+      "app/Services/MLB/MlbPeriodModelRunRegistrar.php",
+      "tests/Integration/SQLite/GenericMlbInferenceAuthorityBoundaryTest.php",
+      "tests/Integration/SQLite/MlbPeriodRegistrationPartialBoundaryTest.php",
+      "tests/Feature/Sports/ShadowModelFeedbackTest.php",
+      "tests/Support/HistoricalMlbShadowFeedbackFixture.php",
+      "tests/Integration/MySql/GenericShadowCurrentClassificationTest.php",
+      "docs/mlb-output-and-period-registration-boundaries.md"
+    ],
+    "portable_receipts_source_stable": true
+  },
+  "source_findings": [
+    "No blocking finding in inspected scope. Stored literal snapshot identity is rechecked through current locking read inside same Connection/PDO transaction; inherited old RR view cannot supply current MLB classification authority.",
+    "Artifact UUID leaves are deduplicated and sorted before appending ModelRun, processing original context order; no newly introduced Event/Game/source-range or training-run-parent lock.",
+    "New MLB execution dictionaries never author output or inference receipts; existing identity-matching historical row return is bookkeeping only. Supported tabular execution remains separate coordinator.",
+    "Period manifest/source prefix are bounded negative preflight; unconditional unsupported-capability refusal precedes registry SQL/object/cache mutation. No fabricated qualified period positive.",
+    "Feedback changes seed explicitly labelled retained historical facts and keep existing decision/quote/settlement/hold assertions; NFL wrapper still invokes production recorder."
+  ],
+  "evidence_scope": {
+    "portable": "28/232 at 128M; separate supported4/63 includes one overlap, not32 unique",
+    "native": "3/31 at128M: genuine old-RR independent-PDO committed classification change refused, ordinaryNFL positive, actual nonFK artifact metrics UPDATE1205 for both sorted leaves before append, rollback/retry, original return order",
+    "cleanup": "Recorded380/269, exact owned UUID/socket/datadir/port0/noNetworking, stopped/socketPIDabsent, zero grants/instrumentation changes,6580 source/15859 deps/206assets/env stable"
+  },
+  "limits": [
+    "Native and portable dependencies are recorded Full4-derived original ModelRunRecorder epoch, NOT subsequently adopted ModelRunCache2. Explicit dependency rebase/compatibility qualification required before claiming current combined epoch.",
+    "No new period training/provenance or retained-period final-output authority; no universal atomicity/save-observer/finite-number/allocation/filesystem-race/nativeTXID/physicalPDO-transplant guarantee.",
+    "NonMLB metadata/explanation behavior retained, not certified as inference execution proof. Artifact models and metadata are not newly claimed universally bounded.",
+    "Same-process independent-PDO contention evidence is not separate-process/fleet/production/every-route certification.",
+    "Source-only reviewer; no PHP, database, tests, providers, training, application execution or source edits."
+  ]
+}

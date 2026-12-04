@@ -1,0 +1,24 @@
+
+> frontend:build
+> npm run build --workspace @picksports/frontend
+
+
+> build
+> vite build
+
+[36mvite v7.3.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 2281 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                                        [39m[1m[2m  0.55 kB[22m[1m[22m[2m │ gzip:  0.35 kB[22m
+[2mdist/[22m[2massets/[22m[35mindex-zxg4wgmN.css                                         [39m[1m[2m228.17 kB[22m[1m[22m[2m │ gzip: 31.38 kB[22m
+[2mdist/[22m[2massets/[22m[36mNotFound-5jEHRKjU.js                                       [39m[1m[2m  0.44 kB[22m[1m[22m[2m │ gzip:  0.33 kB[22m
+[2mdist/[22m[2massets/[22m[36museForwardExpose-OX562O2z.js                               [39m[1m[2m  3.88 kB[22m[1m[22m[2m │ gzip:  1.79 kB[22m
+[2mdist/[22m[2massets/[22m[36mLogin-C_8rVuTk.js                                          [39m[1m[2m  5.14 kB[22m[1m[22m[2m │ gzip:  2.34 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-BPemaC5N.js                                          [39m[1m[2m 29.77 kB[22m[1m[22m[2m │ gzip:  9.98 kB[22m
+[2mdist/[22m[2massets/[22m[36mAppLayout.vue_vue_type_script_setup_true_lang-C2gyozPa.js  [39m[1m[2m 50.97 kB[22m[1m[22m[2m │ gzip: 14.76 kB[22m
+[2mdist/[22m[2massets/[22m[36mNflPredictions-BP3Ajbb2.js                                 [39m[1m[2m 61.87 kB[22m[1m[22m[2m │ gzip: 20.04 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-CVOAxHsH.js                                          [39m[1m[2m102.72 kB[22m[1m[22m[2m │ gzip: 40.28 kB[22m
+[2mdist/[22m[2massets/[22m[36mGame-BSIzQ7Be.js                                           [39m[1m[2m156.01 kB[22m[1m[22m[2m │ gzip: 44.63 kB[22m
+[32m✓ built in 1.61s[39m

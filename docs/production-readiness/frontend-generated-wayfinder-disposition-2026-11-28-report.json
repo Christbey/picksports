@@ -1,0 +1,40 @@
+{
+  "scope": "292 generated Wayfinder helper dispositions; ZERO new manual semantic full reads or unique full-review credits",
+  "counts": {
+    "actions": 159,
+    "routes": 132,
+    "wayfinder": 1,
+    "original_capture_bound": 290,
+    "supplemental_only": 2
+  },
+  "generator": {
+    "composer_name": "laravel/wayfinder",
+    "version": "v0.1.14",
+    "source_reference": "57bbd154ae69b11513d459bb97a0db19a8b7c871",
+    "vite_plugin_version": "0.1.7",
+    "vite_command": "bash scripts/php85.sh artisan wayfinder:generate",
+    "formVariants": true
+  },
+  "generation_inputs_sha256": "c4f945c4759af1b7723a731e4265f44e95be2f3650938d8261a23805b9f90902",
+  "route_inputs_same_as_qualified_capture": true,
+  "provenance": {
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/capture-manifest.json": "c222a0160ae75ed709256a6c1b8eaf90426fd26817efd5fe9e6a7966f17645b9",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/main-ssr-build-receipt.json": "b5705497e16284c7695726c847a5547ef8168530d7fe9fa5b9d8fbb1b6823e9d",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/all-node-receipt.json": "fdde03c2be56304f6c09fd7f201487a220a175a51b3cc22eb942f4ffacdbe449",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/global-quality-receipt.json": "3f7f1228242df1cf76f67d59d33a8a40446bdfc93e3662ee33ab5bc72be888b5",
+    "/private/tmp/frontend-account-ui-accepted-uc09fsev/proof-receipt.json": "21057cdb976d587b80211b11332824bc85de0a7c60bf0c61d89ed086883584f0"
+  },
+  "disposition_csv_sha256": "befcdb1d5a65c5b81b5f72b10e691cfc7b428febfb04d63ef4fcc6792d6df821",
+  "supplemental_paths": [
+    "resources/js/routes/storage/index.ts",
+    "resources/js/routes/storage/local/index.ts"
+  ],
+  "qualification": [
+    "Existing qualified656 main+SSR static build exited0; no new generator/PHP/build/test executed for this ledger.",
+    "All292 current files match qualified656 COW disk. Only290 additionally appear in original source capture.",
+    "Old inventory filtering any storage path part excluded two legitimate storage route helpers. Their disk comparison is supplemental only, never retroactively original source invariance.",
+    "Route/config input hashes recorded explicitly; delegated controller/source route semantics require separate review and are not inferred from generated artifacts.",
+    "Full qualified source manifest retains broader controller/config/bootstrap inputs at that epoch. Later PHP app changes are excluded from whole-app build verdict even where generated outputs remain identical.",
+    "This ledger is an artifact disposition, not complete_file_source_review. Old source inventory remains immutable."
+  ]
+}

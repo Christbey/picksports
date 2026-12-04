@@ -1,0 +1,50 @@
+{
+  "status": "inspect_passed_first_populated_rehearsal_failed_harness_setup_preserved",
+  "source_scope": "Immutable frozen111 application +qualified sole Pest registry; all384migration bytes equal later current113 at published hash closure. No whole current application proof transferred. LocalMySQL8.4.6 differs observed production8.4.7-7.",
+  "source_hash_closure_sha256": "50b614d7b5bcc190231ea4465dbcdb68e9b525f69cd53236b2b9e5c4ab296860",
+  "inspection": {
+    "status": "read_only_inspect_and_stopped_copy_passed",
+    "tables": 271,
+    "migration_names": 384,
+    "synthetic_rows": 390,
+    "nonempty_rows": {
+      "migrations": 384,
+      "model_training_transfer_budgets": 1,
+      "sport_elo_writer_gates": 5
+    },
+    "actual_default_LaravelConnector_session_timezone": "SYSTEM",
+    "synthetic_phase_UTC_override": "+00:00 explicitly child-only, not productionconfiguration evidence",
+    "actual_schema_defaults": {
+      "schema_name": "picksports_test_readiness",
+      "default_character_set_name": "utf8mb4",
+      "default_collation_name": "utf8mb4_unicode_ci"
+    },
+    "wrapper_terminal_sha256": "14763f5ac6a8c5ed8f810a406eacf14460e80a028e99b7ce20a1e03a5ea7fe7a",
+    "lifecycle_terminal_sha256": "cb540cbae9e58fa63138df99967c9da51992913279561d1b9307b97c58aa4d6b",
+    "independent_readback_sha256": "d0f8a1f224a9cb44562b4af468db70d18bf942f6543439710c610a70a1767fe0"
+  },
+  "populated_attempt1": {
+    "status": "failed_harness_setup_no_retry",
+    "error": "Class DB not found",
+    "cause": "Minimal migration harness omitted global facade alias used by original Laravel migration; no production/application/migration defect established.",
+    "exact_migration": "2026_02_08_001717_add_team_metrics_limit_to_subscription_tiers_table",
+    "partialDDL": "team_metrics_limit was added before alias resolution failed; migration was not logged.110earlier names logged/83tables.",
+    "phases_not_executed": [
+      "populate",
+      "upgrade28",
+      "verify",
+      "schema-comparison",
+      "rollback-controls"
+    ],
+    "wrapper_terminal_sha256": "717481065c94224c1119bdc426e37e3e63cc2ea4d6e88878ebc0d9c3ec813c0f",
+    "lifecycle_terminal_sha256": "e88d73fe0326642e73ec4bfc36dc18adf52f33156ddc2e2c5a52610df65859e3",
+    "baseline_failure_sha256": "dfdc36d1778be0973fc26e6fae12754824c6d9f258ea8002726f0a8a385f3acf",
+    "baseline_log_sha256": "b57e211c0844e5f6170ec43cd9b794f2e392c6705da300f5c4615dcd18c92860",
+    "independent_readback_sha256": "8c6aec241848dc2e251f07549177fc643041a0d3eaa12781346581933930cf6e"
+  },
+  "cleanup": "Both actual lifecycles stopped with ownedserver+childgroups/socket/PID absent, globalreservation released, allsource/vendor/assets/env/staticstatepins unchanged, grants/instruments unchanged.",
+  "sensitive_local_preservation": "Original384 prestate and failed83-table datadir stopped copies rehashed fully;0700directories/0600files. These physical copies contain internal database state and MUST NOT enter proof archives/public docs or production recovery claims. No backup bodies or credentialstate/env/vendor data published here.",
+  "next_authorization": "Separate source-only attempt2 harness aliases and explicit failed-prestate reset permit require Rootwhole-review/newgrant; first grant cannot be resumed/reused. No automatic reset/down/restore/retry.",
+  "open_scope": "Original broad populated/backfill/futures negative/recovery matrix remains open; first attempted seeded rehearsal is not complete. No production upgrade, onlineDDL, concurrenttraffic, capacity, disasterrecovery or fullrelease certificate.",
+  "no_index_or_success_pointer_change": true
+}

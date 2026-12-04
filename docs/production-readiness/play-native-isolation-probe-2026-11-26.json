@@ -1,0 +1,17 @@
+{
+  "base_path": "/private/tmp/picksports-play-native-dc8d4cm3",
+  "storage_path": "/private/tmp/picksports-play-native-dc8d4cm3/storage",
+  "environment": "testing",
+  "database_driver": "sqlite",
+  "configuration_cached": false,
+  "class_paths": {
+    "App\\Actions\\ESPN\\NBA\\SyncPlays": "/private/tmp/picksports-play-native-dc8d4cm3/app/Actions/ESPN/NBA/SyncPlays.php",
+    "App\\Actions\\ESPN\\CFB\\SyncPlays": "/private/tmp/picksports-play-native-dc8d4cm3/app/Actions/ESPN/CFB/SyncPlays.php",
+    "App\\Support\\ESPN\\PlayIdentity": "/private/tmp/picksports-play-native-dc8d4cm3/app/Support/ESPN/PlayIdentity.php",
+    "App\\Support\\ScoreObservation": "/private/tmp/picksports-play-native-dc8d4cm3/app/Support/ScoreObservation.php",
+    "App\\Models\\User": "/private/tmp/picksports-play-native-dc8d4cm3/app/Models/User.php",
+    "Tests\\TestCase": "/private/tmp/picksports-play-native-dc8d4cm3/tests/TestCase.php",
+    "Illuminate\\Foundation\\Application": "/private/tmp/picksports-play-native-dc8d4cm3/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+    "PHPUnit\\Framework\\TestCase": "/private/tmp/picksports-play-native-dc8d4cm3/vendor/phpunit/phpunit/src/Framework/TestCase.php"
+  }
+}

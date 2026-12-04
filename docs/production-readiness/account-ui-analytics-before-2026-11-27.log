@@ -1,0 +1,108 @@
+TAP version 13
+# Subtest: a payment_pending checkout followed by dashboard navigation does not claim purchase
+not ok 1 - a payment_pending checkout followed by dashboard navigation does not claim purchase
+  ---
+  duration_ms: 36.410208
+  type: 'test'
+  location: '/private/tmp/profile-passkey-list-pidxvt_r/work/tests/frontend/checkoutAnalyticsAuthority.test.mjs:23:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    dashboard auth/navigation is not confirmed purchase evidence
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/profile-passkey-list-pidxvt_r/work/tests/frontend/checkoutAnalyticsAuthority.test.mjs:28:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a session_open checkout followed by dashboard navigation does not claim purchase
+not ok 2 - a session_open checkout followed by dashboard navigation does not claim purchase
+  ---
+  duration_ms: 0.616291
+  type: 'test'
+  location: '/private/tmp/profile-passkey-list-pidxvt_r/work/tests/frontend/checkoutAnalyticsAuthority.test.mjs:23:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    dashboard auth/navigation is not confirmed purchase evidence
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/profile-passkey-list-pidxvt_r/work/tests/frontend/checkoutAnalyticsAuthority.test.mjs:28:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a awaiting_reconciliation checkout followed by dashboard navigation does not claim purchase
+not ok 3 - a awaiting_reconciliation checkout followed by dashboard navigation does not claim purchase
+  ---
+  duration_ms: 0.286292
+  type: 'test'
+  location: '/private/tmp/profile-passkey-list-pidxvt_r/work/tests/frontend/checkoutAnalyticsAuthority.test.mjs:23:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    dashboard auth/navigation is not confirmed purchase evidence
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/profile-passkey-list-pidxvt_r/work/tests/frontend/checkoutAnalyticsAuthority.test.mjs:28:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a uncertain checkout followed by dashboard navigation does not claim purchase
+not ok 4 - a uncertain checkout followed by dashboard navigation does not claim purchase
+  ---
+  duration_ms: 0.229667
+  type: 'test'
+  location: '/private/tmp/profile-passkey-list-pidxvt_r/work/tests/frontend/checkoutAnalyticsAuthority.test.mjs:23:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    dashboard auth/navigation is not confirmed purchase evidence
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/profile-passkey-list-pidxvt_r/work/tests/frontend/checkoutAnalyticsAuthority.test.mjs:28:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: actual helper preserves authenticated login completion on a nonsensitive destination
+ok 5 - actual helper preserves authenticated login completion on a nonsensitive destination
+  ---
+  duration_ms: 0.324125
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 1
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 179.18775

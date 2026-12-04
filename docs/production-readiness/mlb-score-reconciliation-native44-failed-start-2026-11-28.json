@@ -1,0 +1,27 @@
+{
+  "phase": "mlb-score44",
+  "root": "/private/tmp/mlb-score-native-uf0ic3da/work",
+  "source_manifest_sha256": "458127fae7e2a8faedac6ab6e045416d1fc59d1600411038cb876fb5ba0709ee",
+  "source_count": 7464,
+  "dependency_count": 15859,
+  "asset_count": 206,
+  "memory_limit": "128M",
+  "production_accessed": false,
+  "started_at_utc": "2026-11-28T05:10:36.338091+00:00",
+  "watchdog_triggered": false,
+  "commands": [],
+  "runner_error": {
+    "type": "RuntimeError",
+    "message": "Owned server exited before readiness"
+  },
+  "server_stopped": true,
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "source_unchanged": true,
+  "dependencies_unchanged": true,
+  "assets_unchanged": true,
+  "environment_unchanged": true,
+  "preexec_pins_unchanged": true,
+  "total_seconds": 4.090441333,
+  "completed_at_utc": "2026-11-28T05:10:38.090724+00:00"
+}

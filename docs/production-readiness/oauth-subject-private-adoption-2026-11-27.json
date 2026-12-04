@@ -1,0 +1,26 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T14:47:32.468684+00:00",
+  "manifest": "/private/tmp/picksports-oauth-boundary-co7731m1/subject-manifest.json",
+  "manifest_sha256": "3c2f2f0eef6b1a3f2e2b79c24c7946794d42f94ecd0015f09124603138792f00",
+  "peer": "/private/tmp/ops-oauth-subject-self-contained-source-evidence-peer-2026-11-27.json",
+  "peer_sha256": "9911013dbd6850d565065558b34006c3c123a636b63c1fee4287151f32591c46",
+  "changes": [
+    {
+      "path": "app/Http/Controllers/Auth/OauthController.php",
+      "source": "/private/tmp/picksports-oauth-boundary-co7731m1/work/app/Http/Controllers/Auth/OauthController.php",
+      "expected_preimage_sha256": "505de798543ef64dd547f43c2b63ccad56d9472a360922636c8b79ae3bc01c95",
+      "sha256": "1628f9eec401c950661bf01df741b583bafdef14572f2d92fcd6f53db8214284"
+    },
+    {
+      "path": "tests/Feature/Auth/OauthSubjectBoundaryTest.php",
+      "source": "/private/tmp/picksports-oauth-boundary-co7731m1/work/tests/Feature/Auth/OauthSubjectBoundaryTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "dd6a98b88a08ec0a6d4590d7b52138e38470e336ad1cad252ff48d0be0d31671"
+    }
+  ],
+  "full_four_excludes_these_changes": true,
+  "shared_application_changed": false,
+  "production_changed": false,
+  "proof_qualification": "Finalcontroller+oldhelper combined17/131; self-contained testfinal3/24 and exacthelper/bodyequivalence; no relabel"
+}

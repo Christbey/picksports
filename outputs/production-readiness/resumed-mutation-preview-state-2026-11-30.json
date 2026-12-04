@@ -1,0 +1,115 @@
+{
+  "status": "ACTIVE_EXACT_PREVIEW_SCOPED_PASS_CURRENT_WHOLE_PORTABLE_RUNNING",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/mutation-postimage-binding.json",
+  "work": "/private/tmp/root-cfb-mutation-postimage-ghp4lqbm/work",
+  "composition": {
+    "private_delta_paths": 104,
+    "new_paths": 62
+  },
+  "sqlite": {
+    "tests": 16,
+    "assertions": 112
+  },
+  "native": {
+    "tests": 16,
+    "assertions": 96,
+    "reconciliation_sha256": "7217aac33b9dfc4a7c28a9530a5d02e70a44f5fdfeaea80a04d89f6942ce6b95",
+    "groups_actual_ESRCH": true,
+    "credentials_and_datadirs_removed": true
+  },
+  "preserved_native_fixture_failure": {
+    "tests": 16,
+    "unsuccessful": 1,
+    "reconciliation_sha256": "888e421ce8bee5c2cb617b104e6a381679df27afccae3c5bc7314b148cd40c28",
+    "reason": "Test compared caller JSON insertion bytes instead of physical MySQL JSON preimage; actual failed epoch preserved."
+  },
+  "catalogs": {
+    "php": {
+      "full": 11169,
+      "parts": {
+        "php-plan-1": 2122,
+        "php-plan-2": 2219,
+        "php-plan-3": 2154,
+        "php-plan-4": 2439,
+        "php-plan-5": 529,
+        "php-plan-6": 286,
+        "php-plan-7": 346,
+        "php-plan-8": 258,
+        "php-plan-9": 419,
+        "php-plan-10": 393,
+        "php-plan-11": 4
+      }
+    },
+    "native": {
+      "full": 2341,
+      "parts": {
+        "native-plan-1": 15,
+        "native-plan-2": 36,
+        "native-plan-3": 65,
+        "native-plan-4": 36,
+        "native-plan-5": 42,
+        "native-plan-6": 38,
+        "native-plan-7": 28,
+        "native-plan-8": 31,
+        "native-plan-9": 286,
+        "native-plan-10": 596,
+        "native-plan-11": 549,
+        "native-plan-12": 546,
+        "native-plan-13": 72,
+        "native-plan-14": 1
+      }
+    },
+    "delta_from_linked_review": {
+      "php-full": {
+        "before": 11164,
+        "after": 11169,
+        "added": [
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_does_not_propose_creating_an_Event_for_an_unlinked_final_Game",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_preserves_a_genuine_unchanged_receipt_and_carrier_preimage_without_normalization_writes",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_previews_exact_UTC_Game_and_application_wall_Event_changes_without_writing_either_source",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_retains_the_exact_UTC_fold_while_showing_repeated_hour_Event_wall_carriers#('2026-11-01T06:30:00Z', '06:30:00')",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_retains_the_exact_UTC_fold_while_showing_repeated_hour_Event_wall_carriers#('2026-11-01T07:30:00Z', '07:30:00')"
+        ],
+        "removed": []
+      },
+      "native-full": {
+        "before": 2336,
+        "after": 2341,
+        "added": [
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_does_not_propose_creating_an_Event_for_an_unlinked_final_Game",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_preserves_a_genuine_unchanged_receipt_and_carrier_preimage_without_normalization_writes",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_previews_exact_UTC_Game_and_application_wall_Event_changes_without_writing_either_source",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_retains_the_exact_UTC_fold_while_showing_repeated_hour_Event_wall_carriers#('2026-11-01T06:30:00Z', '06:30:00')",
+          "P\\Tests\\Integration\\SQLite\\CfbFinalStartRecoveryPlannerTest::__pest_evaluable_it_retains_the_exact_UTC_fold_while_showing_repeated_hour_Event_wall_carriers#('2026-11-01T07:30:00Z', '07:30:00')"
+        ],
+        "removed": []
+      }
+    }
+  },
+  "style": {
+    "status": "PASS_FULL_PINT_TEST",
+    "files": 4110
+  },
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-mutation-preview-ready-j6aukji6",
+  "manifest_sha256": "cfb4fa37b0ddc7c3e8c5cdf417278276d5c2a06d64709a4bcb0eb146940938ae",
+  "current_portable": {
+    "session_id": 86943,
+    "owner": "/private/tmp/root-cfb-mutation-postimage-ghp4lqbm/portable-full-attempt1",
+    "runner_pid": 32089,
+    "status": "RUNNING_COMBINED_PRIVATE_PORTABLE_PLANS",
+    "progress_sha256": "c935d0e370d76885c0b8c89154f0c76c49eeea842b9c5addc41b1eef235d1e35",
+    "client_prerequisite_proof": "/private/tmp/root-cfb-resumed157-PREP/mutation-portable-client-prerequisite.json",
+    "verified_live_by_tool": true
+  },
+  "next": [
+    "Keep current whole portable source frozen and poll session86943; do not restart for a timeout. Retain all11 actual outcomes and independently reconcile completeness.",
+    "Implement independent exact-preview authority binding, durable append-only audit and atomic release-first apply in a separate successor. Validate all before/after projections using the explicit semantic JSON postimage policy; record physical rows in audit.",
+    "Keep owned Elo rebuild/publication separate, and finish per-path attribution, whole native/hosted and operational gates."
+  ],
+  "limits": [
+    "Preview remains read-only and explicitly grants no apply authority.",
+    "Source157 remains last accepted whole checkpoint; no new whole-source pass inferred from scopes.",
+    "Identical prior actually built client assets supply PHP tests only; no new current frontend build acceptance.",
+    "No staging or production mutation/deployment."
+  ]
+}

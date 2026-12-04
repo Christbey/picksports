@@ -1,0 +1,32 @@
+{
+  "root": "/private/tmp/picksports-php-quality-uash3857/work",
+  "base_manifest_sha256": "46ddc1cbfd3a4afd1ecc4293de0ceb63a3262f90278d8d07442d7e3ad86196ae",
+  "paths": [
+    {
+      "path": "app/Models/CalculationRun.php",
+      "before_sha256": "cfeaf4ba48b99fd193d2ac4d50f42e711d81c7920d83ff993865c26b48e070a6",
+      "after_sha256": "d139fa6c87ab24e0e5e05670f603cf61bb89160cdd8d009e3cfc23e5a1c84554"
+    },
+    {
+      "path": "app/Models/CanonicalPrediction.php",
+      "before_sha256": "f0ad098963b94b4ae843eade2aa1d6fbab279033ecdce458ceaae6326a324f72",
+      "after_sha256": "53fca9cd5b0fce2951fec4be05aa663609e287fff3846fd8a075dba03106c3e4"
+    },
+    {
+      "path": "app/Models/EventInputSnapshot.php",
+      "before_sha256": "851cc35f2d1c77061afa3eb2e86a2ff8f46ba759207cb33097add190795121b5",
+      "after_sha256": "d420e8008dfd8f77926895ecb05cc1a2eacfa44a0029e0e9dd231da1ba3c6cea"
+    }
+  ],
+  "global_before": "3818 PHP files,3styleissues; zero selected source bytes changed by --test",
+  "fix_exit": 0,
+  "focused_style_check_exit": 0,
+  "non_whitespace_tokens_identical_comments_retained": true,
+  "token_proof_log_sha256": "37cc31a56dd551315f4d05a68a9239864a827bdce09f34e39ab23d4597eeb187",
+  "seconds": 0.5591512919999999,
+  "scope": "Private post-fourth whitespace-only correction; global initial check3818files foundonly3, focusedcorrected3pass andremaining3815bytesunchanged. No global-after command or behavior test rerun claimed; frozen4 unchanged.",
+  "adopted_utc": "2026-11-27T12:53:17.416467+00:00",
+  "root_review": "Full three-file diffs show only one removed blank line in each file. PHP TOKEN_PARSE comparison retained all non-whitespace tokens INCLUDING comments exactly. Only those3selectedsourcefiles changed in separate quality COW.",
+  "global_before_receipt_sha256": "a57222550771209c187525fd4161884acd45443a61eec58bf04073474dfc3766",
+  "global_before_log_sha256": "88f7fa4c2bc92192e5dfde50fac0dfd6644a07047ff4a553e0234616e1820f72"
+}

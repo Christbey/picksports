@@ -1,0 +1,12 @@
+{
+  "status": "SCOPED_PRIVATE_PROOF_ARCHIVED_READBACK_PASS",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/cfb-calibration-storage-private-proof-20261128T070654Z.tar.gz",
+  "sha256": "1fb22c2cf896ec9a5a2bfc586b11f3115d99f399e93c989730015956969573e9",
+  "bytes": 4868357,
+  "members": 102,
+  "payloads": 101,
+  "whitelist_sha256": "42e4cd19ea3789729c30880748015da3f990b678e4575ac7842122e4f16ef511",
+  "all_literal_source_barriers": true,
+  "scope": "Scoped calibration110 proof only; failed fixture/temporary PHAR/style epochs retained. No environment bodies/vendor/Git/runtime archives. Literal payload barriers, not entire tree.",
+  "latest_success_pointer_mutation": false
+}

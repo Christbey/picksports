@@ -1,0 +1,37 @@
+{
+  "scope": "All1607 scheduler lines plus both dispatch/worker files read; no schedule execution/provider/email/model work",
+  "findings": [
+    "Season/date command arguments are fixed at schedule registration while guard closures evaluate later; persistent scheduler lifetime and business timezone require explicit boundary verification.",
+    "attachCommandHeartbeat replaces command with ops:dispatch-scheduled and disables detached execution; actual jobs use redis, default110s or sync1700s timeout, tries1, ShouldBeUnique86400. Job sync finally requests worker recycle.",
+    "Unique job key includes scheduledName and entire command line, not a subsystem shared mutex. Named NFL pipeline/readiness scheduler mutex is only shown at schedule-dispatch layer; cross-job worker serialization remains unverified pending actual callee/control trace.",
+    "Same MLB generate command is scheduled under multiple names. Mutual exclusion cannot be inferred from ShouldBeUnique with those distinct names. No corruption/concurrency failure asserted without actual controls.",
+    "Schedule names called weeklytraining do not alone prove configuration-basedtraining/autopromotion admission. Callee/current production flags separate.",
+    "runInBackground declared earlier is overridden by dispatch wrapper; existing source comments should be interpreted with final mutated event.",
+    "Queued commands skip generic worker success heartbeat and must own terminal evidence. External heartbeat ping reports errors without reversing successful command status.",
+    "Business timezone inconsistency remains investigation: some schedule arguments use date(), some America/Chicago; no default/timezone retune made."
+  ],
+  "coverage": [
+    {
+      "path": "routes/console.php",
+      "sha256": "f97fa33ffba538319be83e25397bd7acc4688e5199fbdef7d14da1de4ab50610",
+      "status": "reviewed",
+      "review_depth": "complete_source_file",
+      "limits": "Command callee locks, deployed worker/cache settings and lifecycle timing require separate controls"
+    },
+    {
+      "path": "app/Console/Commands/DispatchScheduledCommand.php",
+      "sha256": "280c91e7b0cedc04503e20f538bcfeea20079ab6e876a86028042b9c1aa0a894",
+      "status": "reviewed",
+      "review_depth": "complete_source_file",
+      "limits": "Command callee locks, deployed worker/cache settings and lifecycle timing require separate controls"
+    },
+    {
+      "path": "app/Jobs/RunScheduledCommand.php",
+      "sha256": "00c783b93c960459a13884fc9e254248cae4eec04898535719b1ce92086c057b",
+      "status": "reviewed",
+      "review_depth": "complete_source_file",
+      "limits": "Command callee locks, deployed worker/cache settings and lifecycle timing require separate controls"
+    }
+  ],
+  "changes": "Documentation receipts only"
+}

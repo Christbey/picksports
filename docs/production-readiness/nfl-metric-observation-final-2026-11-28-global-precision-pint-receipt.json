@@ -1,0 +1,17 @@
+{
+  "exit_code": 0,
+  "paths": [
+    "app/Models/NFL/TeamMetricSnapshot.php",
+    "app/Console/Commands/NFL/SnapshotTeamMetricsCommand.php",
+    "app/Services/NFL/TeamMetricSnapshotService.php",
+    "app/Services/NFL/TeamMetricSnapshotObservation.php",
+    "app/Services/NFL/TeamFuturesProjectionService.php",
+    "app/Services/NFL/TeamFuturesBacktestService.php",
+    "app/Services/NFL/TeamFuturesBettingReportService.php",
+    "database/migrations/2026_11_28_020000_add_observation_to_nfl_team_metric_snapshots.php",
+    "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+    "tests/Feature/NFL/ReportTeamFuturesBetsCommandTest.php",
+    "tests/Feature/NFL/ReportTeamFuturesBacktestCommandTest.php"
+  ],
+  "log_sha256": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e"
+}

@@ -1,0 +1,33 @@
+{
+  "status": "ACCEPTED_PORTABLE_SOURCE_EVIDENCE_ONLY_NATIVE_PENDING",
+  "at": "2026-11-28T05:04:02.992227+00:00",
+  "manifest": "/private/tmp/backend-reconcile-score-vd760kx3/final-overlay/manifest.json",
+  "manifest_sha256": "d594b9e33cf1c5e586fab3dc0ced7718856b952ac42d67aff775245148536913",
+  "report_sha256": "0636a6f972d74337c23d533f51569ffabc3891a01da44bd3edc457fac94d9fe8",
+  "identity_erratum": {
+    "path": "/private/tmp/backend-reconcile-score-vd760kx3/final-overlay/report-v2-identity-erratum.json",
+    "sha256": "ae3cbe641cdec882d09cecb32bb696371fd390588657800667f711c617743e06"
+  },
+  "complete_source_reads": [
+    "app/Actions/MLB/ReconcileGameScoreFromTeamStats.php",
+    "app/Console/Commands/MLB/ReconcileFinalScoresCommand.php",
+    "app/Exceptions/MlbScoreReconciliationPersistenceException.php",
+    "tests/Feature/MLB/ReconcileFinalScorePersistenceBoundaryTest.php"
+  ],
+  "evidence_hashes_checked": 30,
+  "current_preimages_match": true,
+  "review": "Whole final action, command, exception,14-test file; complete runtime diff against preserved original; real SyncTeamStats producer transaction/DomainException catch read. Game-first source locks and captured PDO, staged header/score source primary postimage, savefalse refusal, RuntimeException distinction preserve producer rollback. Dryrun/conflict/force/zero/replay remain.",
+  "junit": {
+    "before": 14,
+    "final": 44,
+    "assertions": 236,
+    "original_display_pairs_retained": true,
+    "opaque_canonical_catalog_claim": false
+  },
+  "limitations": [
+    "SQLite portable only; native lock/type/physical connection behavior requires qualification.",
+    "Per-game atomicity, not whole CLI or external finalization/queue rollback.",
+    "JUnit display pairs are not opaque discovery/event IDs.",
+    "No reviewer test execution, adoption or index changes."
+  ]
+}

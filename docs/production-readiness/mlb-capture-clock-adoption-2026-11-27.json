@@ -1,0 +1,39 @@
+{
+  "accepted_private_only": true,
+  "scope": "Post-frozen-Full8 MLB capture-clock2; shared application unchanged",
+  "manifest_sha256": "3b955378a6d77fc1c54f8fc5a6a1613250ca8651744a0f8c054ee4950b324705",
+  "peer": "/private/tmp/frontend-mlb-capture-clock-native-supplement-peer-2026-11-27.json",
+  "peer_sha256": "073eb1f2b7587b0839df26ed154556d5d5d496efeb891af09fdae13fe96725a6",
+  "native_supplement_sha256": "a599444f5b7de773f695a0012bca1ab14a28e87b0dc408291e133ff6f8c9234d",
+  "proof": "Portable genuine second-boundary before1fail; final14/66 SQLite plus after-only native14/66 MySQL8.4.6 at128M;2Pint",
+  "changes": [
+    {
+      "path": "app/Services/MLB/Predictions/MlbInputSnapshotBuilder.php",
+      "preimage_sha256": "bbb479112a89a205f2389bdd7b8b46995719f02aa1fb9f95b25ae8fd4c88e8af",
+      "postimage_sha256": "5688dd2e99da06a6d44ef653c9acb2a22b8fa1c2193b79736182818b1d27144f",
+      "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/mlb-capture-clock-adoption-preimages/app/Services/MLB/Predictions/MlbInputSnapshotBuilder.php"
+    },
+    {
+      "path": "tests/Feature/MLB/MlbCanonicalCutoverTest.php",
+      "preimage_sha256": "ad5f012747e8dc7eac49c9de3fd12c2f559edac112c8f2f471faec793d9ae1d7",
+      "postimage_sha256": "811e793dc438a82d948d09ca5a60c0fd0c90f9e73dc29fa48d0d144752efa154",
+      "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/mlb-capture-clock-adoption-preimages/tests/Feature/MLB/MlbCanonicalCutoverTest.php"
+    },
+    {
+      "path": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/operations/mlb-observed-start.md",
+      "preimage_sha256": "8f67b442b3dc67a58a77734b62f15735f1386860f23021c499954d1c23be6368",
+      "postimage_sha256": "020e597fac645cf34c0fd4cbec77018f0722ede4e778dbc955154c93585a3396",
+      "scope": "owning documentation append only"
+    },
+    {
+      "path": "/Users/bey/Herd/github/picksports/docs/operations/mlb-observed-start.md",
+      "preimage_sha256": "8f67b442b3dc67a58a77734b62f15735f1386860f23021c499954d1c23be6368",
+      "postimage_sha256": "020e597fac645cf34c0fd4cbec77018f0722ede4e778dbc955154c93585a3396",
+      "scope": "owning documentation append only"
+    }
+  ],
+  "limits": [
+    "No native-before/concurrency/production certification",
+    "Original Full8 failures and portable seals preserved"
+  ]
+}

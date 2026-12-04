@@ -1,0 +1,413 @@
+{
+  "schema_version": "nba_adapter_deployment_v1",
+  "verified_at_utc": "2026-11-21T22:01:57.688772+00:00",
+  "environment": {
+    "id": "env-a27d3483-e0d2-445f-9993-e61fffd04683",
+    "branch": "main",
+    "currentDeploymentId": "depl-a3480bc1-1a76-409f-b403-54dcb8927684"
+  },
+  "deployment": {
+    "id": "depl-a3480bc1-1a76-409f-b403-54dcb8927684",
+    "status": "deployment.succeeded",
+    "commitHash": "f0c25a071dbe4209ba71bbba3c78fb5828c802d7",
+    "startedAt": "2026-11-21T21:58:22.000000Z",
+    "finishedAt": "2026-11-21T21:59:46.000000Z",
+    "failureReason": null
+  },
+  "previous_deployment": {
+    "id": "depl-a346a535-1f95-4b08-a1f1-baee8fdb6eb3",
+    "status": "deployment.succeeded",
+    "commitHash": "39807a44a55187fa3d7b2f15a54f3d876a2a0742"
+  },
+  "backup_snapshot": {
+    "id": "db-snapshot-a34696f4-669c-486d-9f7a-48903f962e57",
+    "name": "db-snapshot-a34696f4-669c-486d-9f7a-48903f962e57",
+    "createdAt": "2026-11-21T04:35:56.000000Z",
+    "status": "available"
+  },
+  "push": {
+    "pushed_at_utc": "2026-11-21T21:58:19.754960+00:00",
+    "baseline": "39807a44a55187fa3d7b2f15a54f3d876a2a0742",
+    "candidate": "f0c25a071dbe4209ba71bbba3c78fb5828c802d7",
+    "returncode": 0,
+    "output": "To github.com:Christbey/picksports.git\n   39807a44..f0c25a07  f0c25a071dbe4209ba71bbba3c78fb5828c802d7 -> main\n",
+    "staged_variable_count_unchanged": 141,
+    "settings_mutated": false
+  },
+  "schema_before": {
+    "command_id": "comm-a3480ac5-3418-4fc3-bd56-4860a8295d93",
+    "result": {
+      "observed_at_utc": "2026-11-21T21:55:36+00:00",
+      "transaction": "read_only",
+      "mysql_version": "8.4.7-7",
+      "settings": {
+        "nba.injuries.observations_enabled": null,
+        "nba.injuries.research_adapter_enabled": null,
+        "game_analysis.schedule_enabled": false,
+        "game_analysis.publisher_enabled": false,
+        "research.enabled": true,
+        "research.sports.nba.enabled": true,
+        "research.sports.nfl.enabled": false,
+        "prediction_review.enabled": true,
+        "prediction_review.sports.nba": true,
+        "prediction_review.sports.nfl": false,
+        "nfl_research.enabled": true,
+        "nfl_research.web_search_enabled": false,
+        "prediction_lifecycle.canonical_reads.nfl": true,
+        "prediction_lifecycle.canonical_pipeline.nfl": true,
+        "ai.features.daily_prediction_analysis.enabled": true
+      },
+      "file_sha256": {
+        "app/Actions/ESPN/AbstractSyncPlayerInjuries.php": "e03a7c65018cb2e7347e0be324d09576fc145511b5669662729e0e0eb5969361",
+        "app/Actions/ESPN/NFL/SyncPlayerInjuries.php": "657030e99b85d464a4e07c99a05e81362e44d2effccbb6416338978d95379202",
+        "app/Services/Research/NflResearchCompatibility.php": "aee50acb55885445d2059b24397d877225d8c26e44d3ad3f1b8de9682e55267b",
+        "app/Services/Research/GameResearchService.php": "46f094265e1e713c49473955061bb59b6efd641fc83d4534f006169e6c0c64cb",
+        "app/Services/Predictions/Review/PredictionReviewCoordinator.php": "c5d7252a3d81788fc83e9695bdb097e20ad2dca70f48fea47d3ece334af611f4",
+        "app/Services/Predictions/Review/PredictionReviewRunner.php": "5646fd072973c6d236bcdc0ad70bf6a6d17dca4ca4e5c2aa95bee20810f57e5d",
+        "routes/console.php": "a213f383011825747c4bb32dd8e2bfa6adc65b53bc5b01e022318fc7d595eb33",
+        "routes/api-v2.php": "dbb62196fdbfef51fd003099a93b01a745892831700a7408faca7802e83a36aa",
+        "config/nfl.php": "0a043d9103735d693d193b76cfd49435073084dc5659411824d5099d3d82d57c"
+      },
+      "migration_count": 352,
+      "candidate_pending_migrations": [
+        "2026_11_21_120000_create_nba_injury_observation_tables",
+        "2026_11_21_130000_add_nba_injury_acquisition_ordering"
+      ],
+      "nba_migrations": [],
+      "nba_tables": {
+        "nba_player_injury_snapshots": {
+          "exists": false
+        },
+        "nba_player_injury_snapshot_entries": {
+          "exists": false
+        },
+        "nba_player_injury_observations": {
+          "exists": false
+        },
+        "nba_injury_team_states": {
+          "exists": false
+        }
+      },
+      "nfl_schema_sha256": {
+        "nfl_coaches": "cd3ff6702b60b4dd47ad02da0fc5141b5396e6d38ea90a4dad518e3cc58b09c2",
+        "nfl_depth_chart_entries": "710e81aad4fefe61dc9e1279c3eea2d8eb0a3b74dc3983d5d18b377bb5c717cf",
+        "nfl_depth_chart_snapshot_entries": "c4e5208d9f58ad859e3a0c9b3ef9b683bf21f7d2b0c2ccaa99e84e5ab62f4e22",
+        "nfl_depth_chart_snapshots": "08c62882a2d244150a27c3f4dcdff5eb77db3cbcdcea153140e24fd11619d2f8",
+        "nfl_elo_ratings": "a5669bf32b4b7ecfc2318b010eb523173df7188a3433ae792d0164abc8909d89",
+        "nfl_game_context_facts": "a43a78ca021dd906d5524449165e3019044b49539340e1aa55a9d47a859ec383",
+        "nfl_game_depth_chart_links": "a42c822fd1bfbe8e4221b09b7181ffb8a4b09e95426e9f7e15a294c62006f18d",
+        "nfl_game_weather": "a250a368aa357dbab8a08361e93c38836994291675cdee19fe1379961bf44417",
+        "nfl_games": "9662a538b9cf0dc454ce7cb968e51197d15f7cf9d67cd735ad545a721b7a6e90",
+        "nfl_matchup_pressure_samples": "182a3657e9218c15a8ee89d3adc45ec537df1292dc66742d1daafd16045ac551",
+        "nfl_matchup_schedule_evidence": "5f26c17646d1ca650ea3f20f405f7ec94f85cf61eab5e4db719e7eeec84c1385",
+        "nfl_matchup_tracking_samples": "13250e4747fa9bbfb403258c89ec2127afcb17754fc5184a1135e4e064a41e5e",
+        "nfl_matchup_win_rate_snapshots": "37e66216bac4cfc28a2ba5ff40d7df3968f002e99057d73438c8aa10e7712dfb",
+        "nfl_player_injuries": "6c526fc0713cfa9114d7c484912907903f9da00ec0f516dcbb1a1c14a90a50b3",
+        "nfl_player_injury_snapshot_entries": "db06315b456d477a42f76411535b257ff193d6c0fcd87619ab820c295d21556f",
+        "nfl_player_injury_snapshots": "bab975a7deeff9284e4aecd8c11d6ae434c77f86ee538d333cdf0105347b54c1",
+        "nfl_player_props": "32e90b9e7a6f0dae6349829c9eee52ebbb72e5a2c1c9384d8d741b4e55a92475",
+        "nfl_player_stats": "05ecdfb9f72501811375e8f2072fa89ff799121c1424c733dec95ac9a120d5a2",
+        "nfl_players": "7098ac09a2983a7f97dff701ce372d8fd1a283f2acb1e086fe57e3c5f31e6759",
+        "nfl_plays": "d6e4da1466c54d47b0694f18f81813ba03e2757b77c463aa328896bfce11a74b",
+        "nfl_predictions": "7528ad03aea62f889775dfa62eab80a43258d068bd86d3feef225d274d7f2f4c",
+        "nfl_research_documents": "2a814480ac9fa1327c1e1bf6786b1902ddc1a70626811bc54bd4f267ba189b4c",
+        "nfl_research_revisions": "80838acd916e5ed9d314c4c6174f10de48ea5eef7d6e1f5c421057d75f482f63",
+        "nfl_research_sources": "eb47a5784054b7ccd3fecaa38bec1d57bb95c65f8e0c366ac9a0f11f33f94f3b",
+        "nfl_signal_grades": "29540f5472fac404447b93fb104ad72070118ceed283ddb1f55ddd2ec87f1096",
+        "nfl_signal_grading_states": "2d8b5e1e354c8056d75e8e492b4ea9d11414933f6453b15a59703ced96f828cd",
+        "nfl_signal_observations": "6a4e5ba8af0da545e3c532f26035eca606cc488f93c9ccbbe9ac4ada8f3adb13",
+        "nfl_team_coach_seasons": "6e34b4066a6cb77ca532b7197ac6bc76902694d74144248131947b73acd87e75",
+        "nfl_team_metric_snapshots": "51328d4d6efe39259838156ce18496e617c9837cf1adb6fdc7ba237439761a3b",
+        "nfl_team_metrics": "0639cb1be34311224fc2cf233bb5f82f6d987452fc888120abe66b2f74e77b4f",
+        "nfl_team_stats": "83f855c5dc9114f8ff5f05913a0e540a384b62b8ae106c50e06658a2f6a93693",
+        "nfl_teams": "dedecf577a92aa41b83502e0ac550760c44cbb9b56b0c86698b225ca5d2bbf05",
+        "nflverse_depth_charts": "8f120d450e059469ebcf27e2cb9db2d0052510d37fa55c579eabd906267fba28",
+        "nflverse_injuries": "57e98da734c9d1c32ab4a5eb5d3c6369f6371b3734a6cd61e67d7a24e177d507",
+        "nflverse_pbp_plays": "9e25999c11481553a317395c17c94f65d211c1c4a5c95febf325c55060a81b49",
+        "nflverse_rosters": "60c24980fc82c6a4aa4b3d9212998643ebd6c3afd6895d5531b540548be638c3",
+        "nflverse_weekly_player_stats": "b8e2944d692ca20613abb9b56312d2132d007309f4ecac8c285ba6fa2607bb37"
+      },
+      "nfl_research_sample": {
+        "id": 18624,
+        "game_id": 1857,
+        "report_id": 2585,
+        "created_at": "2026-11-21 15:54:55"
+      },
+      "nfl_stored_prediction_counts": [
+        {
+          "publication_state": "legacy",
+          "rows_count": 2383
+        },
+        {
+          "publication_state": "superseded",
+          "rows_count": 6305
+        },
+        {
+          "publication_state": "draft",
+          "rows_count": 2
+        },
+        {
+          "publication_state": "published",
+          "rows_count": 159
+        }
+      ]
+    }
+  },
+  "schema_after": {
+    "command_id": "comm-a3480c89-451b-4d0e-8ebb-527b56b71baa",
+    "result": {
+      "observed_at_utc": "2026-11-21T22:00:33+00:00",
+      "transaction": "read_only",
+      "mysql_version": "8.4.7-7",
+      "settings": {
+        "nba.injuries.observations_enabled": false,
+        "nba.injuries.research_adapter_enabled": false,
+        "game_analysis.schedule_enabled": false,
+        "game_analysis.publisher_enabled": false,
+        "research.enabled": true,
+        "research.sports.nba.enabled": true,
+        "research.sports.nfl.enabled": false,
+        "prediction_review.enabled": true,
+        "prediction_review.sports.nba": true,
+        "prediction_review.sports.nfl": false,
+        "nfl_research.enabled": true,
+        "nfl_research.web_search_enabled": false,
+        "prediction_lifecycle.canonical_reads.nfl": true,
+        "prediction_lifecycle.canonical_pipeline.nfl": true,
+        "ai.features.daily_prediction_analysis.enabled": true
+      },
+      "file_sha256": {
+        "app/Actions/ESPN/AbstractSyncPlayerInjuries.php": "e03a7c65018cb2e7347e0be324d09576fc145511b5669662729e0e0eb5969361",
+        "app/Actions/ESPN/NFL/SyncPlayerInjuries.php": "657030e99b85d464a4e07c99a05e81362e44d2effccbb6416338978d95379202",
+        "app/Services/Research/NflResearchCompatibility.php": "aee50acb55885445d2059b24397d877225d8c26e44d3ad3f1b8de9682e55267b",
+        "app/Services/Research/GameResearchService.php": "46f094265e1e713c49473955061bb59b6efd641fc83d4534f006169e6c0c64cb",
+        "app/Services/Predictions/Review/PredictionReviewCoordinator.php": "c5d7252a3d81788fc83e9695bdb097e20ad2dca70f48fea47d3ece334af611f4",
+        "app/Services/Predictions/Review/PredictionReviewRunner.php": "5646fd072973c6d236bcdc0ad70bf6a6d17dca4ca4e5c2aa95bee20810f57e5d",
+        "routes/console.php": "a213f383011825747c4bb32dd8e2bfa6adc65b53bc5b01e022318fc7d595eb33",
+        "routes/api-v2.php": "dbb62196fdbfef51fd003099a93b01a745892831700a7408faca7802e83a36aa",
+        "config/nfl.php": "0a043d9103735d693d193b76cfd49435073084dc5659411824d5099d3d82d57c"
+      },
+      "migration_count": 354,
+      "candidate_pending_migrations": [],
+      "nba_migrations": [
+        "2026_11_21_120000_create_nba_injury_observation_tables",
+        "2026_11_21_130000_add_nba_injury_acquisition_ordering"
+      ],
+      "nba_tables": {
+        "nba_player_injury_snapshots": {
+          "exists": true,
+          "rows": 0,
+          "ddl": "CREATE TABLE `nba_player_injury_snapshots` (\n  `id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `team_id` bigint unsigned NOT NULL,\n  `provider` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `source_type` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `source_url` text COLLATE utf8mb4_unicode_ci NOT NULL,\n  `normalizer_version` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `snapshot_hash` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `payload_hash` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `material_hash` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `outcome` varchar(24) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `entry_count` int unsigned NOT NULL,\n  `raw_payload` json NOT NULL,\n  `issues` json NOT NULL,\n  `created_at` timestamp NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `nba_injury_snapshot_identity` (`team_id`,`snapshot_hash`),\n  KEY `nba_player_injury_snapshots_team_id_created_at_index` (`team_id`,`created_at`),\n  CONSTRAINT `nba_player_injury_snapshots_team_id_foreign` FOREIGN KEY (`team_id`) REFERENCES `nba_teams` (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+        },
+        "nba_player_injury_snapshot_entries": {
+          "exists": true,
+          "rows": 0,
+          "ddl": "CREATE TABLE `nba_player_injury_snapshot_entries` (\n  `id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `snapshot_id` bigint unsigned NOT NULL,\n  `player_id` bigint unsigned DEFAULT NULL,\n  `position` int unsigned NOT NULL,\n  `espn_athlete_id` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `injury_key` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `espn_injury_id` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `status` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `detail` text COLLATE utf8mb4_unicode_ci,\n  `type` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `injury_date` date DEFAULT NULL,\n  `return_date` date DEFAULT NULL,\n  `source_time_field` varchar(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `source_time_raw` text COLLATE utf8mb4_unicode_ci,\n  `source_updated_at` timestamp NULL DEFAULT NULL,\n  `issues` json NOT NULL,\n  `raw_payload` json NOT NULL,\n  `created_at` timestamp NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `nba_player_injury_snapshot_entries_snapshot_id_position_unique` (`snapshot_id`,`position`),\n  CONSTRAINT `nba_player_injury_snapshot_entries_snapshot_id_foreign` FOREIGN KEY (`snapshot_id`) REFERENCES `nba_player_injury_snapshots` (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+        },
+        "nba_player_injury_observations": {
+          "exists": true,
+          "rows": 0,
+          "ddl": "CREATE TABLE `nba_player_injury_observations` (\n  `id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `observation_uuid` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `team_id` bigint unsigned NOT NULL,\n  `snapshot_id` bigint unsigned NOT NULL,\n  `outcome` varchar(24) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `started_at` timestamp NOT NULL,\n  `completed_at` timestamp NOT NULL,\n  `observed_at` timestamp NULL DEFAULT NULL,\n  `cache_hit` tinyint(1) NOT NULL,\n  `fetch_metadata` json NOT NULL,\n  `issues` json NOT NULL,\n  `acquisition_sequence` bigint unsigned DEFAULT NULL,\n  `projection_applied` tinyint(1) NOT NULL DEFAULT '0',\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `nba_player_injury_observations_observation_uuid_unique` (`observation_uuid`),\n  UNIQUE KEY `nba_injury_acquisition_identity` (`team_id`,`acquisition_sequence`),\n  KEY `nba_player_injury_observations_snapshot_id_foreign` (`snapshot_id`),\n  KEY `nba_player_injury_observations_team_id_completed_at_index` (`team_id`,`completed_at`),\n  CONSTRAINT `nba_player_injury_observations_snapshot_id_foreign` FOREIGN KEY (`snapshot_id`) REFERENCES `nba_player_injury_snapshots` (`id`),\n  CONSTRAINT `nba_player_injury_observations_team_id_foreign` FOREIGN KEY (`team_id`) REFERENCES `nba_teams` (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+        },
+        "nba_injury_team_states": {
+          "exists": true,
+          "rows": 0,
+          "ddl": "CREATE TABLE `nba_injury_team_states` (\n  `team_id` bigint unsigned NOT NULL,\n  `issued_sequence` bigint unsigned NOT NULL DEFAULT '0',\n  `latest_observation_id` bigint unsigned DEFAULT NULL,\n  PRIMARY KEY (`team_id`),\n  KEY `nba_injury_team_states_latest_observation_id_foreign` (`latest_observation_id`),\n  CONSTRAINT `nba_injury_team_states_latest_observation_id_foreign` FOREIGN KEY (`latest_observation_id`) REFERENCES `nba_player_injury_observations` (`id`),\n  CONSTRAINT `nba_injury_team_states_team_id_foreign` FOREIGN KEY (`team_id`) REFERENCES `nba_teams` (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+        }
+      },
+      "nfl_schema_sha256": {
+        "nfl_coaches": "cd3ff6702b60b4dd47ad02da0fc5141b5396e6d38ea90a4dad518e3cc58b09c2",
+        "nfl_depth_chart_entries": "710e81aad4fefe61dc9e1279c3eea2d8eb0a3b74dc3983d5d18b377bb5c717cf",
+        "nfl_depth_chart_snapshot_entries": "c4e5208d9f58ad859e3a0c9b3ef9b683bf21f7d2b0c2ccaa99e84e5ab62f4e22",
+        "nfl_depth_chart_snapshots": "08c62882a2d244150a27c3f4dcdff5eb77db3cbcdcea153140e24fd11619d2f8",
+        "nfl_elo_ratings": "a5669bf32b4b7ecfc2318b010eb523173df7188a3433ae792d0164abc8909d89",
+        "nfl_game_context_facts": "a43a78ca021dd906d5524449165e3019044b49539340e1aa55a9d47a859ec383",
+        "nfl_game_depth_chart_links": "a42c822fd1bfbe8e4221b09b7181ffb8a4b09e95426e9f7e15a294c62006f18d",
+        "nfl_game_weather": "a250a368aa357dbab8a08361e93c38836994291675cdee19fe1379961bf44417",
+        "nfl_games": "9662a538b9cf0dc454ce7cb968e51197d15f7cf9d67cd735ad545a721b7a6e90",
+        "nfl_matchup_pressure_samples": "182a3657e9218c15a8ee89d3adc45ec537df1292dc66742d1daafd16045ac551",
+        "nfl_matchup_schedule_evidence": "5f26c17646d1ca650ea3f20f405f7ec94f85cf61eab5e4db719e7eeec84c1385",
+        "nfl_matchup_tracking_samples": "13250e4747fa9bbfb403258c89ec2127afcb17754fc5184a1135e4e064a41e5e",
+        "nfl_matchup_win_rate_snapshots": "37e66216bac4cfc28a2ba5ff40d7df3968f002e99057d73438c8aa10e7712dfb",
+        "nfl_player_injuries": "6c526fc0713cfa9114d7c484912907903f9da00ec0f516dcbb1a1c14a90a50b3",
+        "nfl_player_injury_snapshot_entries": "db06315b456d477a42f76411535b257ff193d6c0fcd87619ab820c295d21556f",
+        "nfl_player_injury_snapshots": "bab975a7deeff9284e4aecd8c11d6ae434c77f86ee538d333cdf0105347b54c1",
+        "nfl_player_props": "32e90b9e7a6f0dae6349829c9eee52ebbb72e5a2c1c9384d8d741b4e55a92475",
+        "nfl_player_stats": "05ecdfb9f72501811375e8f2072fa89ff799121c1424c733dec95ac9a120d5a2",
+        "nfl_players": "7098ac09a2983a7f97dff701ce372d8fd1a283f2acb1e086fe57e3c5f31e6759",
+        "nfl_plays": "d6e4da1466c54d47b0694f18f81813ba03e2757b77c463aa328896bfce11a74b",
+        "nfl_predictions": "7528ad03aea62f889775dfa62eab80a43258d068bd86d3feef225d274d7f2f4c",
+        "nfl_research_documents": "2a814480ac9fa1327c1e1bf6786b1902ddc1a70626811bc54bd4f267ba189b4c",
+        "nfl_research_revisions": "80838acd916e5ed9d314c4c6174f10de48ea5eef7d6e1f5c421057d75f482f63",
+        "nfl_research_sources": "eb47a5784054b7ccd3fecaa38bec1d57bb95c65f8e0c366ac9a0f11f33f94f3b",
+        "nfl_signal_grades": "29540f5472fac404447b93fb104ad72070118ceed283ddb1f55ddd2ec87f1096",
+        "nfl_signal_grading_states": "2d8b5e1e354c8056d75e8e492b4ea9d11414933f6453b15a59703ced96f828cd",
+        "nfl_signal_observations": "6a4e5ba8af0da545e3c532f26035eca606cc488f93c9ccbbe9ac4ada8f3adb13",
+        "nfl_team_coach_seasons": "6e34b4066a6cb77ca532b7197ac6bc76902694d74144248131947b73acd87e75",
+        "nfl_team_metric_snapshots": "51328d4d6efe39259838156ce18496e617c9837cf1adb6fdc7ba237439761a3b",
+        "nfl_team_metrics": "0639cb1be34311224fc2cf233bb5f82f6d987452fc888120abe66b2f74e77b4f",
+        "nfl_team_stats": "83f855c5dc9114f8ff5f05913a0e540a384b62b8ae106c50e06658a2f6a93693",
+        "nfl_teams": "dedecf577a92aa41b83502e0ac550760c44cbb9b56b0c86698b225ca5d2bbf05",
+        "nflverse_depth_charts": "8f120d450e059469ebcf27e2cb9db2d0052510d37fa55c579eabd906267fba28",
+        "nflverse_injuries": "57e98da734c9d1c32ab4a5eb5d3c6369f6371b3734a6cd61e67d7a24e177d507",
+        "nflverse_pbp_plays": "9e25999c11481553a317395c17c94f65d211c1c4a5c95febf325c55060a81b49",
+        "nflverse_rosters": "60c24980fc82c6a4aa4b3d9212998643ebd6c3afd6895d5531b540548be638c3",
+        "nflverse_weekly_player_stats": "b8e2944d692ca20613abb9b56312d2132d007309f4ecac8c285ba6fa2607bb37"
+      },
+      "nfl_research_sample": {
+        "id": 18625,
+        "game_id": 1869,
+        "report_id": 2595,
+        "created_at": "2026-11-21 15:55:47"
+      },
+      "nfl_stored_prediction_counts": [
+        {
+          "publication_state": "legacy",
+          "rows_count": 2383
+        },
+        {
+          "publication_state": "superseded",
+          "rows_count": 6305
+        },
+        {
+          "publication_state": "draft",
+          "rows_count": 2
+        },
+        {
+          "publication_state": "published",
+          "rows_count": 159
+        }
+      ]
+    }
+  },
+  "environment_comparison": {
+    "command_id": "comm-a3480c87-8a2c-41ea-b4c4-914eb940f54e",
+    "result": {
+      "matched_count": 141,
+      "missing_names": [],
+      "differing_names": []
+    }
+  },
+  "nfl_smoke_before": {
+    "command_id": "comm-a3480b16-f674-4083-8d1a-0a06768bbd0a",
+    "result": {
+      "observed_at": "2026-11-21T15:56:30-06:00",
+      "transaction": "read_only",
+      "games": [
+        {
+          "game_id": 1869,
+          "sport_event_id": 9677,
+          "status": "STATUS_SCHEDULED",
+          "prediction_source": "predictions",
+          "prediction_id": 73477,
+          "research_schema": "game_research_summary_v1",
+          "research_status": "unavailable",
+          "research_applicability": "outdated",
+          "research_revision_id": 18625,
+          "numeric_adjustment_policy": "existing_nfl_compatibility",
+          "active_injury_rows": 37
+        },
+        {
+          "game_id": 1857,
+          "sport_event_id": 9665,
+          "status": "STATUS_SCHEDULED",
+          "prediction_source": "predictions",
+          "prediction_id": 73609,
+          "research_schema": "game_research_summary_v1",
+          "research_status": "unavailable",
+          "research_applicability": "outdated",
+          "research_revision_id": 18624,
+          "numeric_adjustment_policy": "existing_nfl_compatibility",
+          "active_injury_rows": 27
+        }
+      ],
+      "write_queries": 0,
+      "provider_calls": 0,
+      "queued_jobs": 0
+    }
+  },
+  "nfl_smoke_after": {
+    "command_id": "comm-a3480c89-b84f-4d4f-bed4-cefc7d6aaf67",
+    "result": {
+      "observed_at": "2026-11-21T16:00:33-06:00",
+      "transaction": "read_only",
+      "games": [
+        {
+          "game_id": 1869,
+          "sport_event_id": 9677,
+          "status": "STATUS_SCHEDULED",
+          "prediction_source": "predictions",
+          "prediction_id": 73477,
+          "research_schema": "game_research_summary_v1",
+          "research_status": "unavailable",
+          "research_applicability": "outdated",
+          "research_revision_id": 18625,
+          "numeric_adjustment_policy": "existing_nfl_compatibility",
+          "active_injury_rows": 37
+        },
+        {
+          "game_id": 1857,
+          "sport_event_id": 9665,
+          "status": "STATUS_SCHEDULED",
+          "prediction_source": "predictions",
+          "prediction_id": 73609,
+          "research_schema": "game_research_summary_v1",
+          "research_status": "unavailable",
+          "research_applicability": "outdated",
+          "research_revision_id": 18624,
+          "numeric_adjustment_policy": "existing_nfl_compatibility",
+          "active_injury_rows": 27
+        }
+      ],
+      "new_flags": {
+        "capture": false,
+        "adapter": false,
+        "scheduler": false,
+        "publisher": false
+      },
+      "disabled_source_command_exit": 1,
+      "structured_espn_sources": 0,
+      "write_queries": 0,
+      "provider_calls": 0,
+      "queued_jobs": 0
+    }
+  },
+  "http_smoke": {
+    "checked_at_utc": "2026-11-21T22:00:44.296477+00:00",
+    "client": "curl",
+    "results": [
+      {
+        "path": "/up",
+        "status": 200,
+        "exit_code": 0
+      },
+      {
+        "path": "/api/v2/sports",
+        "status": 200,
+        "exit_code": 0
+      },
+      {
+        "path": "/nfl",
+        "status": 200,
+        "exit_code": 0
+      }
+    ]
+  },
+  "checks": {
+    "exact_reviewed_commit_live": true,
+    "only_two_approved_migrations_applied": true,
+    "all_new_tables_empty": true,
+    "nfl_schema_tables_unchanged": 37,
+    "protected_runtime_files_unchanged": 9,
+    "sampled_nfl_reads_identical": true,
+    "all_141_environment_values_unchanged": true,
+    "new_capture_enabled": false,
+    "new_adapter_enabled": false,
+    "analysis_scheduler_enabled": false,
+    "analysis_publisher_enabled": false,
+    "new_structured_sources_registered": 0,
+    "verification_provider_calls": 0,
+    "verification_queued_jobs": 0,
+    "activation_performed": false
+  }
+}

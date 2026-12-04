@@ -1,0 +1,58 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_NO_EXECUTION",
+  "files": [
+    {
+      "path": "tests/Feature/ESPN/BasketballNeutralSiteProducerTest.php",
+      "sha256": "b07313b7da68ad4b2d157d2f6471b8f060a96e3bba6a1e155b21390ec7dd1ff0",
+      "lines": 318,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Four-sport actual producers with mocked provider/live/stat delegates cover true/false/absent/malformed neutral observations, canonical rollback injection, stale alias and mixed-connection refusal; no real provider/concurrent peer process."
+    },
+    {
+      "path": "tests/Feature/ESPN/BasketballPlayerStatIntegrityTest.php",
+      "sha256": "87729a7a354cd626a45cac3f7637f43f32918e14160c0e7ecb29b2dab58d1388",
+      "lines": 190,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Four-sport real synthetic batch parsing asserts labeled fields, null versus zero, DNP, full-batch validation and stale team ownership; WCBB explicitly requires paired complete possession rows; no production coverage or model calibration proof."
+    },
+    {
+      "path": "tests/Feature/ESPN/NflMetadataNeutralPropagationTest.php",
+      "sha256": "76ee9bbfa2427828f9227262ed0cb8a0e8d3a939f7639f33bacb01ba6832971c",
+      "lines": 241,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Mocked summary through actual metadata command/canonical event; fresh legacy preview and canonical input update while old prediction/snapshot raw bytes retained. Synthetic release/quotes do not certify production admission."
+    },
+    {
+      "path": "tests/Feature/ESPN/NflPregameMetadataCommandTest.php",
+      "sha256": "cf6296c12d5f3057d21762300fe72e5e149bdbcf1ece7a5ebc55d99ba66496ec",
+      "lines": 107,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Mocked provider metadata bounds/failures/deferred progress/business-date selection plus Queue fake and schedule source configuration; no deployed scheduler or provider execution."
+    },
+    {
+      "path": "tests/Feature/ESPN/NflPregameMetadataOwnershipTest.php",
+      "sha256": "68306dfc2c7d638d5eab58d97aa62a33dfd3d0f9c9fd062e985efdcd89b10a83",
+      "lines": 162,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Actual Artisan synthetic invalid selectors, mismatched provider identity and during-IO changes; cancellation/rewritten venue event failure restores dispatcher in finally; no global concurrency guarantee."
+    },
+    {
+      "path": "tests/Feature/ESPN/NflVenuePreservationTest.php",
+      "sha256": "1613a7bb7e42fad53629e2c51ca0c90e8551d0b95cb0a5b320579ebdd4ad5372",
+      "lines": 79,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Mocked scoreboard/details preserve absent rich venue fields and support observed relocation; one Reflection normalization subcase, no provider truth verification."
+    }
+  ],
+  "csv_sha256": "a14d913593f8c1ae2cfd71c9cb57d079f5ab69cf5b0c28ff89aec42311504845",
+  "limits": [
+    "Whole primary test bodies read, no actual tests run by reviewer.",
+    "Synthetic DTO/provider mocks, injected SQL/event failures and canonical records do not certify production observations or all concurrent writers."
+  ]
+}

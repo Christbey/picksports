@@ -1,0 +1,157 @@
+{
+  "status": "accepted_narrow_UI_source_and_639_build_assets",
+  "at_utc": "2026-11-27T22:49:56.471745+00:00",
+  "ui_manifest": "/private/tmp/top-performer-null-wgk7ohsc/overlay/manifest.json",
+  "ui_manifest_sha256": "9d252a0e3b4b312aba3b6812eceb0bf34e14b75c8e2656b51a6ec3749f838cb6",
+  "asset_manifest": "/private/tmp/frontend-top-performer-accepted-z160rkme/asset-overlay/manifest.json",
+  "asset_manifest_sha256": "93d13c5d433827c1c771c2aa1ad67a84d4b77c9609ad3736a4d6e6ecfb2b5c45",
+  "review_depth": "Root wholecard/newtest including finaltemp cleanup read; sports.ts TopPerformer declaration targeted only, notfulltypesfile. Actualstatsadapter+SportStatResource whole source read; consumer path source trace is distinct actualbackendHTTP. Generated/sourceasset maps hashverifiedall559records; minifiedbundles not fullsemanticreview.",
+  "checked_evidence": [
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/combined-before-receipt.json",
+      "sha256": "b4245fc555a1b961c53b275e625731a6037f8b9505af607d94eaba42e2499004"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/final-lint-receipt.json",
+      "sha256": "d03995071fbd7723836ab07cd27c2b808591e9f0ff4be1750187f01e527dae7a"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/final-six.log",
+      "sha256": "ffc35ffdf328b00fbea28e84b8369406304e233a113cc42a2f1aed9fd2414ed1"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/combined-before.log",
+      "sha256": "09e7907af15476a074abc04bca2ce750bc8b3033a398a4db1df63d0ba6d6f829"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/run.py",
+      "sha256": "eca24fd3ed70660036a4d63349992555d00795d2730a50496c2e2382475f9884"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/first-name-assertion-test.mjs",
+      "sha256": "c1e4f504d7e8adde6a63ffb5ad97693e77aa4be050987257c9b0b3f02f4e104f"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/scoped-node-receipt.json",
+      "sha256": "1421810ff6176eda3e78a39f5f85d2acdcda70598c6162fee6507cb53ce06ecb"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/final-quality.log",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/final-six-receipt.json",
+      "sha256": "e57bb7b46c066dae8ffc1fcee3998e7f9790ebe13575584b664243ecd293373d"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/typecheck-receipt.json",
+      "sha256": "614cd9eb889a49febdfa05565363ad293c25665e29e4d357f9e9c716ad7a9257"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/format.log",
+      "sha256": "801e35c38cb54ff3f4f6d54f0f3968c1c315f647bb3829f06fa7317d6a087ffb"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/capture.json",
+      "sha256": "df7c5aab53701f28a3f35fee224ac92ed4aa2fd3d7652d093ac98359ea683438"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/scoped-node.log",
+      "sha256": "b547d68b7050e37cda6abc42e329d3b26a0495143f05d0eb76b02dcd5373abab"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/after-receipt.json",
+      "sha256": "9dd55eb19822d4cb19b4a6a5933c4753d629783ffce44b5145f91fa52b9b91f5"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/before-receipt.json",
+      "sha256": "ea0e4691b84ccbfeeb0cc4873150802dff5e79d4f470954b78ab18e048ce6a8d"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/final-scoped-node.log",
+      "sha256": "b5d0cc6803efef34babec3939fa203c6db4133ee38e951ea0471c1eb67b29ecb"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/numeric-corrected-before-test.mjs",
+      "sha256": "2ee52753be8cfd7882f56682f710c6c6c7a1d16627df7fd2f489748d6720352a"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/lint-receipt.json",
+      "sha256": "84caadf0d8912ba3a17fc72df0634d1d6922362fd25001bb829cae32e5056f22"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/corrected-before.log",
+      "sha256": "a27ae3cdaba26971b1050912a5cbdc01f2c45091ccc040d556694ab5ad010d42"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/final-quality-receipt.json",
+      "sha256": "26c3027e6b8647045ca9a6a14ea5a999cf9be91f89355b3086274fb05c7ea66d"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/before.log",
+      "sha256": "6489e41997636bc24523ca3f685907a1ff19d38fb37d32f1ddf6d2a63b4a39cf"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/first-name-assertion-before-receipt.json",
+      "sha256": "ea0e4691b84ccbfeeb0cc4873150802dff5e79d4f470954b78ab18e048ce6a8d"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/final-scoped-node-receipt.json",
+      "sha256": "ca3af7757452db185a4a641c6993a2b70e0a3685cc0a9bfd00ce7e22b8902293"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/final-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/after.log",
+      "sha256": "46a2e6301609c44de87688bc647950408af73e0b923528c13b4964cc8a06b307"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/corrected-before-receipt.json",
+      "sha256": "9faf36cdf28a8a105b7a22ea06ccf2b72212047ced8efcf9aaa15abb30f2807c"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/first-name-assertion-before.log",
+      "sha256": "6489e41997636bc24523ca3f685907a1ff19d38fb37d32f1ddf6d2a63b4a39cf"
+    },
+    {
+      "path": "/private/tmp/top-performer-null-wgk7ohsc/test-before-temp-cache-change.mjs",
+      "sha256": "d8530a0d37b3e102169f1d11a45e840e932bc37bd980e6f0c841b2dd445657f7"
+    },
+    {
+      "path": "/private/tmp/frontend-top-performer-accepted-z160rkme/capture-manifest.json",
+      "sha256": "8b74116fcaaef3d5d4e9ddcb7cdefd16882b951c693ff419bb5ed0bf4e5b0242"
+    },
+    {
+      "path": "/private/tmp/frontend-top-performer-accepted-z160rkme/proof-receipt.json",
+      "sha256": "c455237eb4791a270fb2720f474f10447edb7754ec625c0f0a4c850906f18ce5"
+    },
+    {
+      "path": "/private/tmp/frontend-top-performer-accepted-z160rkme/generated-token-proof.json",
+      "sha256": "a3cdcb74ae5eac1058ea639fd48367b8c254dfaef92674c04602f245dc5104e9"
+    },
+    {
+      "path": "/private/tmp/frontend-top-performer-accepted-z160rkme/node-catalog-reconciliation.json",
+      "sha256": "02b9f9b7742f1f9a9bd6e8116029286be69b12298e3757ac698c5912a00750c8"
+    }
+  ],
+  "observed_before": "Corrected numeric4fail1positive; distinct displayname combined5fail1positive; initial incidental assertion setup retained.",
+  "after": "ALL639pass0fail/skip,prior633titles+130oldtest/helperhashes retained+6new;globalquality0;clientSSRstaticbuild0. Captured6680source+UInewtest=6681 executionepoch,15859vendor25491Node380assets;allvendor/envsame,only1Vitemetadataentrydrift.",
+  "assets": "200same177add177delete3update=557union/380output206client174SSR;2generatedsourcecomment-only34lines independentlychecked,recordedTSscanner1918tokenssame.",
+  "limits": [
+    "No browser/SSRserver/backend/providers/production/wholePHP acceptance",
+    "No new math/sort/calibration/approval changes; finite typednumbers retainzero,missingunavailable",
+    "LaterNFLSQLsource and futureFPI are distinct epochs; no blanketwholecurrentclaim",
+    "Frozen9 excludeslaterappUI;needsnewcombinedcheckpoint"
+  ],
+  "adoption": "Authorize strictprivate UI3 +380assets and177obsoleteoutputs deletion+2generatedcommentchanges, preserving preimages/manifest counts/docs/index. No sharedapp/deploy"
+}

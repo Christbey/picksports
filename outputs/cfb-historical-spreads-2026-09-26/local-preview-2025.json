@@ -1,0 +1,2607 @@
+{
+  "season": 2025,
+  "rows": 1547,
+  "matched_games": 909,
+  "snapshots_created": 0,
+  "quotes_created": 0,
+  "existing": 0,
+  "eligible_lines": 2541,
+  "skipped": [
+    {
+      "provider_game_id": 401836055,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401833969,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401836115,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401836195,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401833975,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767420,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401777328,
+      "reason": "missing_or_invalid_spread"
+    },
+    {
+      "provider_game_id": 401836102,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767428,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401836116,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401836095,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767476,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767256,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401756876,
+      "reason": "missing_or_invalid_spread"
+    },
+    {
+      "provider_game_id": 401767140,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401779329,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401754517,
+      "reason": "missing_or_invalid_spread"
+    },
+    {
+      "provider_game_id": 401767126,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401756877,
+      "reason": "missing_or_invalid_spread"
+    },
+    {
+      "provider_game_id": 401760357,
+      "reason": "missing_or_invalid_spread"
+    },
+    {
+      "provider_game_id": 401767410,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767080,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767602,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767339,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767657,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767536,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767179,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767549,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767350,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767209,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767171,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767223,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767327,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767454,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767425,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767298,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767369,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767572,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767265,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767415,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767059,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767201,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767070,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767431,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767156,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401752813,
+      "reason": "missing_or_invalid_spread"
+    },
+    {
+      "provider_game_id": 401752836,
+      "reason": "missing_or_invalid_spread"
+    },
+    {
+      "provider_game_id": 401833985,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401833986,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401833987,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401836219,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401756892,
+      "reason": "missing_or_invalid_spread"
+    },
+    {
+      "provider_game_id": 401779511,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767658,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767771,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401752701,
+      "reason": "missing_or_invalid_spread"
+    },
+    {
+      "provider_game_id": 401767626,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767231,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767172,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767550,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767719,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767579,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767565,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767089,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767112,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767332,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767336,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767277,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767257,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767482,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767127,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767266,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767328,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767681,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767320,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401754617,
+      "reason": "missing_or_invalid_spread"
+    },
+    {
+      "provider_game_id": 401767691,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767251,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767034,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767776,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767744,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767596,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767614,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767437,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767551,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767406,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767270,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767576,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767739,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767418,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767567,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767629,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767455,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767742,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767726,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767735,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401779328,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767084,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767116,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767353,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767666,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767379,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767659,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767644,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767697,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767637,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767470,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767196,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401769868,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767733,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767660,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767721,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767772,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767439,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767537,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767448,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767359,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767627,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767734,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767751,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767267,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767390,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767461,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767667,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767304,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767232,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767307,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767313,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767653,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767192,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767343,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767628,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767216,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767720,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767689,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767674,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767672,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767413,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767605,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767309,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767318,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767269,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767258,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767752,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767268,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767593,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767120,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767274,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767342,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767758,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767615,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767236,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767149,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767106,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767574,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767604,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767560,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767699,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767636,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767238,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767150,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767541,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767032,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767763,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767407,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767363,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767173,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767613,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767189,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767673,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767594,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767698,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767154,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767079,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767105,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767098,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767242,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767504,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767107,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767621,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767317,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767141,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767249,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767757,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767099,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767143,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767165,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767292,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767322,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767286,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767352,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767259,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767260,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767220,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767502,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767616,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767287,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767152,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767399,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767588,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767622,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767182,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767545,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767233,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767090,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767272,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767122,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767191,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767592,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767161,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767679,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767405,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767311,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767531,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767225,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767589,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767082,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767164,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767060,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767033,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767114,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401769866,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767190,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767319,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767361,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767211,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767736,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767529,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767580,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767323,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767595,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767573,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767329,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767337,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767690,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767300,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767278,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767566,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767559,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767388,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767664,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767142,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767727,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767426,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767743,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767062,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767175,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767202,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767333,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767645,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767241,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767235,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767210,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767174,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767362,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767248,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767031,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767115,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767273,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767544,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767218,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767226,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767324,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767458,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767433,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767427,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767484,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767305,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767306,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767558,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767371,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767159,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767416,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767530,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767183,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401783278,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767121,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767552,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767503,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767597,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767701,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767408,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767493,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767617,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767252,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767486,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767555,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767094,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767346,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767181,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767061,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767774,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767759,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767279,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767108,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767237,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767308,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767754,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767706,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767316,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767095,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767669,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767077,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767117,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767665,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767312,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767347,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767773,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767102,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767746,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767723,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767113,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767072,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767747,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767146,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767163,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767546,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767705,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767315,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767768,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767553,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767568,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767240,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767294,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767607,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767239,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767364,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767685,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767755,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767704,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767198,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767661,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767219,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767151,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767460,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767262,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401788997,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767769,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767385,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767275,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767483,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767381,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767505,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401779510,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767160,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767641,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767523,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767063,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767136,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767375,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767623,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767731,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767157,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767417,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767083,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767700,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767668,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767391,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767598,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767676,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767162,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767765,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767184,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767535,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767412,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767176,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767422,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767271,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767606,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767335,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767608,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767766,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767675,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767355,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767642,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767624,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767197,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767370,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767618,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767693,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767186,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767692,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767491,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767638,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767205,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767473,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767293,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401769849,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767261,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767650,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767730,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767199,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767035,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767722,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767145,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767193,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767086,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767440,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767609,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401769068,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767534,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767703,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767203,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767729,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767345,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767581,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767288,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767582,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767443,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767221,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767683,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767631,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767244,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767632,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767091,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767649,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767554,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767213,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767506,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767694,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767499,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767570,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767599,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767158,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767569,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767630,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767532,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767716,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767282,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767646,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767167,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767441,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767497,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767076,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767109,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767137,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767728,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767498,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767464,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767585,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767168,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767494,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767330,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767538,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767302,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767185,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767100,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767401,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767525,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767724,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767281,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767442,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767423,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767590,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767155,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767253,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767479,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767764,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767396,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767229,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767144,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767228,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767702,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767472,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767321,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767206,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767451,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767539,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767166,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767177,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767500,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767065,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767485,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767577,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767373,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767480,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767212,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767124,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767204,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767521,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767384,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767214,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767434,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767548,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767128,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767561,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767409,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767383,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767325,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767334,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767365,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767753,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767227,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767533,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767283,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767462,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767374,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767245,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767471,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767474,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767354,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767314,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767301,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767110,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767092,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767069,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767093,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767280,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767578,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767450,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767243,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767456,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767424,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767085,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767386,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767419,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767356,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767295,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767562,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767463,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767392,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401783279,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767075,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767478,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767487,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767670,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767488,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767067,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767760,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767414,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767542,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767289,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767619,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767078,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767103,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767366,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767767,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767376,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767775,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767466,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767254,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401788998,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767087,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767465,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767290,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767677,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767296,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767138,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767517,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767501,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767610,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767263,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767452,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767402,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767707,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767748,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767111,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767563,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767663,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767194,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767187,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767695,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767326,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767571,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767654,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767717,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767393,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767348,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767331,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767761,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767543,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767749,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767737,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767169,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767139,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767643,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767678,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767147,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767255,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767264,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767303,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767586,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767740,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767222,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767207,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767591,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767708,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767246,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767481,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767200,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767403,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767718,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767387,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767556,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767457,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767738,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767357,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767444,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767625,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767377,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767770,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767600,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767519,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767338,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401788996,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767148,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767611,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767445,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767671,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767647,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767696,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767349,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767195,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767188,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767520,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767234,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767601,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767508,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767178,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767522,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767453,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767394,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767633,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767564,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767557,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767340,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767367,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767125,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767208,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767215,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767104,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767170,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767540,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767756,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767291,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767118,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767475,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767430,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767358,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767378,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767284,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767397,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767088,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767489,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767725,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767247,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767068,
+      "reason": "unmatched_or_ambiguous_game"
+    },
+    {
+      "provider_game_id": 401767276,
+      "reason": "unmatched_or_ambiguous_game"
+    }
+  ],
+  "skip_reasons": {
+    "unmatched_or_ambiguous_game": 638,
+    "missing_or_invalid_spread": 10
+  }
+}

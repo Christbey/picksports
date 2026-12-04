@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-27T16:16:24.693611+00:00",
+  "verdict": "Accepted test-only owning fixture migration",
+  "manifest": "/private/tmp/ops-cfb-owning-fixtures-u7bcf63u/overlay/manifest.json",
+  "manifest_sha256": "b39bb3803f7701f69e9ca5560be5e364f75ea9f4eec7c04ee987355b6e8dec82",
+  "report": "/private/tmp/ops-cfb-owning-fixtures-u7bcf63u/report.json",
+  "report_sha256": "a3c76b2c3ecaad65b4d59b8e37e80b2fd2aaeb67866205de6a4e0d42f9e046c2",
+  "read_scope": "All7diffs/newhelper full read; original assertions unchanged in shown complete diffs; explicit closing-game overrides not used by actual callers. Real mockedsummary action beforecapture, no factorybackstamp. All current pre/postimages and report evidence hashes verified.",
+  "owner_proof": "Actual18fail27assert before; exact18/166 after; all6owningfiles92/434Pest4.45s256M; exact92canonicalIDs retained and7Pint",
+  "reviewer_execution": false,
+  "limits": "Runtime2812map staticcomparison separate from3critical-file during-run attestations; no test-onlynative needed; frozen7unchanged"
+}

@@ -1,0 +1,190 @@
+{
+  "schema_version": "cloud_isolated_restore_rehearsal_v1",
+  "recorded_at_utc": "2026-11-26T00:21:08.239788+00:00",
+  "source": {
+    "id": "db-a280d080-a70b-4a0d-88de-ce496ac6753f",
+    "type": "laravel_mysql",
+    "region": "us-east-2",
+    "size": "mysql-pro-4gb",
+    "allocated_storage_gib": 27,
+    "config_sha256": "7cfbc8336efbbf506cbeda89194ae25c81294912a5672f82be4b5da31fd1924d",
+    "baseline_schema_ids": [
+      "db-schema-a280d080-d0c3-46af-abec-0a3a02ecd3a9",
+      "db-schema-a2a9926a-c183-4523-a015-0099817cca92"
+    ],
+    "baseline_environment": {
+      "id": "env-a27d3483-e0d2-445f-9993-e61fffd04683",
+      "name": "production",
+      "status": "running",
+      "currentDeploymentId": "depl-a3503ff5-e96c-4196-9d2b-10bdf99999ae",
+      "databaseSchemaId": "db-schema-a280d080-d0c3-46af-abec-0a3a02ecd3a9"
+    }
+  },
+  "snapshot": {
+    "id": "db-snapshot-a34ea2d9-08b3-4fb2-8219-fff6ec2048bd",
+    "createdAt": "2026-11-25T04:35:49.000000Z",
+    "status": "available",
+    "age_at_cluster_creation_seconds": 69964.0
+  },
+  "clone": {
+    "id": "db-a35043dd-ff38-438a-9240-afc5cee6b225",
+    "name": "picksports-drill-20261125-r1",
+    "created_at_utc": "2026-11-26T00:01:53.000000Z",
+    "inherited_public_endpoint": true,
+    "auth_metadata_nonnull": true,
+    "credential_regeneration_policy": "unverified_not_assumed",
+    "schema_metadata_aliases": [
+      {
+        "id": "db-schema-a350455d-4b34-4d8e-9037-5d1f3fb819aa",
+        "name_sha256": "2e2af8ecf9f97a334621b2209ad9793a13761c39fa835cf1906b0d96fad9bdb4",
+        "matches_source_primary": false
+      },
+      {
+        "id": "db-schema-a350455d-523e-4801-a7f5-1a17a52c2747",
+        "name_sha256": "ab8e18ef4ebebeddc0b3152ce9c9006e14fc05242e3fc9ce32246ea6a9543074",
+        "matches_source_primary": true
+      },
+      {
+        "id": "db-schema-a35045f5-8f70-451a-b9fe-435b2bd84b52",
+        "name_sha256": "2e2af8ecf9f97a334621b2209ad9793a13761c39fa835cf1906b0d96fad9bdb4",
+        "matches_source_primary": false
+      },
+      {
+        "id": "db-schema-a35045f5-9342-4dc9-82c8-13cbf2dd6b9c",
+        "name_sha256": "ab8e18ef4ebebeddc0b3152ce9c9006e14fc05242e3fc9ce32246ea6a9543074",
+        "matches_source_primary": true
+      }
+    ],
+    "source_schema_ids_disjoint": true
+  },
+  "timings": {
+    "create_attempted_at_utc": "2026-11-26T00:01:52.656122+00:00",
+    "first_available_observed_at_utc": "2026-11-26T00:07:47.633743+00:00",
+    "ro_verified_at_utc": "2026-11-26T00:10:36.550138+00:00",
+    "ddl_attempted_at_utc": "2026-11-26T00:15:40.817726+00:00",
+    "ddl_finished_at_utc": "2026-11-26T00:15:43.598017+00:00",
+    "cleanup_attempted_at_utc": "2026-11-26T00:16:57.913659+00:00",
+    "cleanup_verified_at_utc": "2026-11-26T00:17:42.290961+00:00",
+    "total_elapsed_seconds": 949.634839
+  },
+  "read_only_restore_validation": {
+    "table_count": 241,
+    "server_version": "8.4.7-7",
+    "migration_count": 356,
+    "sport_event_count": 26349,
+    "schema_name_sha256": "ab8e18ef4ebebeddc0b3152ce9c9006e14fc05242e3fc9ce32246ea6a9543074",
+    "canonical_prediction_count": 84717,
+    "sample_latest_1000_prediction_event_orphans": 0,
+    "result": "passed",
+    "physical_schema_count": 1,
+    "api_primary_schema_alias_count": 2,
+    "client": "native_mysql",
+    "strict_tls_verify_identity": true,
+    "explicit_ca_bundle": true,
+    "read_only_transactions_closed": true,
+    "migration_ledger_matches_source_manifest": true,
+    "migration_ledger_sha256": "5269d8af34b73e19cd0efb0352e972033cd2e2d296208a4bd98f886ab6624379",
+    "clone_host_sha256": "c67852f8611c604813409958c6273fa45c6dfd0afdc0b6703c67264b8a14514f",
+    "host_disjoint_from_source_endpoints": true,
+    "schema_ids_disjoint": true,
+    "credential_regeneration_policy": "unverified",
+    "verification_elapsed_seconds": 1.379265,
+    "verified_at_utc": "2026-11-26T00:10:36.550138+00:00"
+  },
+  "candidate_migrations": {
+    "source_file_sha256": {
+      "2026_11_25_010000_add_atomic_mode_to_api_idempotency_keys": "936f1e91c7bc670935fe0181dc199ea853bec47a3c0a4af5ce51a8c8b6191b65",
+      "2026_11_25_010000_create_calculation_run_attempts": "4ce6c813544d454a8fbdd36288a12b65d3178bb3739a1fd931116b812c0f18cf",
+      "2026_11_25_020000_reconcile_futures_snapshot_indexes": "359a05df6484d431ec7d8da6e74eb4aa8469d5a87f6448e765667bcf69858d61"
+    },
+    "result": {
+      "scope": "isolated_clone_three_additive_migrations",
+      "result": "passed",
+      "no_application_attachment": true,
+      "duplicate_snapshot_preflight_passed": true,
+      "counts_before": {
+        "sport_events": 26349,
+        "predictions": 84717,
+        "sports_futures_odds_snapshots": 0,
+        "api_idempotency_keys": 0
+      },
+      "checks": {
+        "ledger_count_359": true,
+        "only_three_reviewed_migrations": true,
+        "table_count_242": true,
+        "attempts_empty": true,
+        "legacy_execution_mode_null": true,
+        "existing_row_counts_unchanged": true,
+        "all_twelve_required_futures_index_contracts": true
+      },
+      "applied": [
+        "2026_11_25_010000_add_atomic_mode_to_api_idempotency_keys",
+        "2026_11_25_010000_create_calculation_run_attempts",
+        "2026_11_25_020000_reconcile_futures_snapshot_indexes"
+      ],
+      "migration_count": 359,
+      "counts_after": {
+        "sport_events": 26349,
+        "predictions": 84717,
+        "sports_futures_odds_snapshots": 0,
+        "api_idempotency_keys": 0
+      },
+      "no_jobs_or_http_calls": true,
+      "process_exit": 0
+    },
+    "limitation_empty_futures_snapshot_and_idempotency_tables": true
+  },
+  "cleanup": {
+    "verified_at_utc": "2026-11-26T00:17:42.290961+00:00",
+    "remaining_cluster_count": 1,
+    "clone_absent": true,
+    "remaining_ids_match_baseline": true,
+    "source_available": true,
+    "source_config_unchanged": true,
+    "source_schema_ids_unchanged": true,
+    "source_config_sha256": "7cfbc8336efbbf506cbeda89194ae25c81294912a5672f82be4b5da31fd1924d",
+    "production_environment_unchanged": true,
+    "production_schema_unchanged": true,
+    "production_deployment_unchanged": true,
+    "total_elapsed_seconds": 949.634839,
+    "deleted_id_probe": {
+      "get_exit_code": 0,
+      "requested_id": "db-a35043dd-ff38-438a-9240-afc5cee6b225",
+      "returned_id": "db-a280d080-a70b-4a0d-88de-ce496ac6753f",
+      "resolver_fallback_detected": true,
+      "mutation_followed": false,
+      "not_valid_as_deleted_id_status_proof": true
+    },
+    "command_exit": 0,
+    "no_blind_retry": true
+  },
+  "cost": {
+    "resource_bound_met": true,
+    "total_ttl_bound_hours": 2,
+    "review_budget_usd": 1,
+    "illustrative_compute_and_storage_estimate_usd": 0.0198,
+    "actual_billing_not_reconciled": true,
+    "additional_backup_taxes_not_estimated": true
+  },
+  "side_effect_scope": {
+    "production_application_configuration_changed": false,
+    "production_attachment_changed": false,
+    "production_deployment_changed": false,
+    "production_schema_ddl_executed": false,
+    "clone_only_three_reviewed_migrations": true,
+    "row_values_or_database_dumps_exported": false,
+    "credentials_printed_or_saved": false,
+    "global_cli_modified": false,
+    "sports_or_ai_provider_calls_or_application_jobs_executed": false
+  },
+  "tooling_finding": {
+    "id": "OQ-22",
+    "severity": "critical",
+    "installed_cloud_cli_version": "0.6.0",
+    "missing_explicit_cluster_id_falls_back_to_sole_existing_cluster": true,
+    "observed_after_cleanup_on_read_only_get": true,
+    "mutations_after_discovery": false,
+    "future_mutations_require_direct_literal_uuid_api_or_sdk_requests": true,
+    "cli_itself_not_patched": true
+  }
+}

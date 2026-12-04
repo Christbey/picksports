@@ -1,0 +1,31 @@
+{
+  "status": "ACCEPTED_PRESERVATION_OF_FAILED_FULL11_NOT_SUCCESS",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/failed-full11-frozen96-evidence-20261128T035140Z.tar.gz",
+  "sha256": "3aa902051b33d7f8608318920c35f15615a3069468478f76deb2a226393c0749",
+  "bytes": 60599758,
+  "members": 7757,
+  "payloads": 7756,
+  "source_files": 7403,
+  "all_payload_hashes_stream_verified": true,
+  "safe_unique_regular0600_parent0700": true,
+  "adoption_receipts": 96,
+  "full11_rawproof_files": 33,
+  "retained_historical_outputs": 29,
+  "capture_storage_helpers": 2,
+  "reviewed_non_doc_repairs": 20,
+  "canonical": {
+    "passed": 10136,
+    "unsuccessful": 11
+  },
+  "junit": {
+    "passed": 10136,
+    "failure": 11
+  },
+  "assertions": 64798,
+  "latest_successful_pointer_full10_unchanged": true,
+  "limits": [
+    "No extraction/reference/test/database/runtime execution.",
+    "Writer sourcebarriers historical evidence; archivehash preservation not release/production/scientificcertificate.",
+    "Full11FAILED10136pass11failure; accepted96repairs scopedindividually, no integratedpassclaim."
+  ]
+}

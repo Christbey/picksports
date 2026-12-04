@@ -1,0 +1,133 @@
+{
+  "schema": "operations-guides-twenty-source-review-v1",
+  "at_utc": "2026-11-27T23:37:32.461820+00:00",
+  "selection_sha256": "213dc57d1c678cbf4ff1a09c3b1082b4e60e118db390d975d0e590496e125789",
+  "inventory_sha256": "b97c38462c36a22eec2da81f015aab3f8a49442af997fa39e5a7be41b7f4640e",
+  "selection": "First20 lexically ordered docs/operations inventoried_only in T2330 ledger; includes one operational JSON packet template. No other files counted as full review.",
+  "files": 20,
+  "lines": 654,
+  "semantic_complete": false,
+  "source_reference_checks": {
+    "operations:ai-review": [
+      "app/Console/Commands/OperationsAiReviewCommand.php"
+    ],
+    "auth:prune-policy-tokens": [
+      "app/Console/Commands/PruneApiPolicyTokensCommand.php"
+    ],
+    "nba:register-calculation-release": [
+      "app/Console/Commands/NBA/RegisterCalculationReleaseCommand.php"
+    ],
+    "cbb:register-calculation-release": [
+      "app/Console/Commands/CBB/RegisterCalculationReleaseCommand.php"
+    ],
+    "wnba:register-calculation-release": [
+      "app/Console/Commands/WNBA/RegisterCalculationReleaseCommand.php"
+    ],
+    "alerts:check": [
+      "app/Console/Commands/CheckBettingAlertsCommand.php"
+    ],
+    "billing:clear-manual-tier-override": [
+      "app/Console/Commands/Billing/ClearManualTierOverrideCommand.php"
+    ],
+    "cbb:repair-play-epa": [
+      "app/Console/Commands/CBB/RepairPlayEpaCommand.php"
+    ],
+    "cfb:team-totals": [
+      "app/Console/Commands/CFB/TeamTotalsCommand.php"
+    ],
+    "cfb:sync-live-betting": [
+      "app/Console/Commands/CFB/SyncLiveBettingCommand.php"
+    ],
+    "cfb:sync-odds": [
+      "app/Console/Commands/CFB/SyncOddsCommand.php"
+    ],
+    "cfb:sync-player-props": [
+      "app/Console/Commands/CFB/SyncPlayerPropsCommand.php"
+    ],
+    "cfb:prepare-player-props": [
+      "app/Console/Commands/CFB/PreparePlayerPropsCommand.php"
+    ],
+    "cfb:grade-player-props": [
+      "app/Console/Commands/CFB/GradePlayerPropsCommand.php"
+    ],
+    "cfb:daily-board": [
+      "app/Console/Commands/CFB/DailyBoardCommand.php"
+    ],
+    "cfb:report-prop-scoring-validation": [
+      "app/Console/Commands/CFB/ReportPropScoringValidationCommand.php"
+    ],
+    "cfb:record-closing-market-evidence": [
+      "app/Console/Commands/CFB/RecordClosingMarketEvidenceCommand.php"
+    ],
+    "cfb:train-football-signals": [
+      "app/Console/Commands/CFB/TrainFootballSignalsCommand.php"
+    ],
+    "mlb:materialize-period-features": [
+      "app/Console/Commands/MLB/MaterializePeriodFeaturesCommand.php"
+    ],
+    "mlb:export-period-training-data": [
+      "app/Console/Commands/MLB/ExportPeriodTrainingDataCommand.php"
+    ],
+    "sports:ingest-research-document": [
+      "app/Console/Commands/Sports/IngestResearchDocumentCommand.php"
+    ]
+  },
+  "targeted_source_hashes": {
+    "app/Console/Commands/OperationsAiReviewCommand.php": "abf2019bbc53f6327d0424226b773f8baabe1aa09cad1afec179a2473a013209",
+    "app/Console/Commands/PruneApiPolicyTokensCommand.php": "0c27113e8d7b9a34d023b663e909716c5b44b5dfbe48f45ea359d53486b0a019",
+    "app/Console/Commands/NBA/RegisterCalculationReleaseCommand.php": "36731fd5915698f26219c7872871c94dda2deb80b5878b218721c4eb26f412c9",
+    "app/Console/Commands/CBB/RegisterCalculationReleaseCommand.php": "349b16df4bd7d9079a295ed4a89c36c42c401ba0ee075352f3a814ae7005e7e6",
+    "app/Console/Commands/WNBA/RegisterCalculationReleaseCommand.php": "0360375bca554423e1793cf7f7214efbbe74337ebbfe034b56b242c6c0ca8a5b",
+    "app/Console/Commands/CheckBettingAlertsCommand.php": "ce45e87d505e199c6fcf0d117b33b4fe1afba6fcc524b5659f0c5054ac6f6189",
+    "app/Console/Commands/Billing/ClearManualTierOverrideCommand.php": "ba8b0e8ecda8876ced599dd27f5b7bb2826d3e5bf2974de87427c4259ba2d7fc",
+    "app/Console/Commands/CBB/RepairPlayEpaCommand.php": "1adde732c0e0772b1033545878988601146ce35b27890fd6743a5647311bae8b",
+    "app/Console/Commands/CFB/TeamTotalsCommand.php": "ec4dbc2904e2426c29cf93277cdf41379a022c9191bf6259ae222f7d877d0f3f",
+    "app/Console/Commands/CFB/SyncLiveBettingCommand.php": "b3711d4a163266167eb8ab462c1c147f07a2be4fe84fe30e88925379c90a32a0",
+    "app/Console/Commands/CFB/SyncOddsCommand.php": "d189aabe8d0af50387dbb6f42f1b67316591100c178f12c56d493b7832d27d11",
+    "app/Console/Commands/CFB/SyncPlayerPropsCommand.php": "58a2727e6b18390b9b6777c0ebea5e383553a5c4e15068b54dfdbd70aaad9d51",
+    "app/Console/Commands/CFB/PreparePlayerPropsCommand.php": "dff176810f450a15658c8b198ada03f5b19590d7e6c0b80029ef4ff7ca74839d",
+    "app/Console/Commands/CFB/GradePlayerPropsCommand.php": "7d26b4d545347e369a5f626b3a5cf0418f5cfdd91c8b2fdc74b259b2ec282c7b",
+    "app/Console/Commands/CFB/DailyBoardCommand.php": "a82a6a875a3770879f9a794fdd9e8624ca69e45f37a8aebceb8705db7fabb8fc",
+    "app/Console/Commands/CFB/ReportPropScoringValidationCommand.php": "ff9ea92e4d041644949286f66433382b2286326e777e2c54a5fc44349ef4aaa4",
+    "app/Console/Commands/CFB/RecordClosingMarketEvidenceCommand.php": "b29fadef9bb32d1537e225338a320b4a6f07117be2e03b609addad89e90a503a",
+    "app/Console/Commands/CFB/TrainFootballSignalsCommand.php": "b43616a7d571bae03c1e43a798deb045b14de27a3e233675d22137f3a993c29c",
+    "app/Console/Commands/MLB/MaterializePeriodFeaturesCommand.php": "1b249f62075785a9eded8cf04721035763ddde76bea676ce5d89c9693ac42482",
+    "app/Console/Commands/MLB/ExportPeriodTrainingDataCommand.php": "ccb4342ed5ac142830139327e6035c3b77edf7f541faa4ff0951c35755848614",
+    "app/Console/Commands/Sports/IngestResearchDocumentCommand.php": "528ffa14a2906735b3bc9ae77f16f299529f39fc79db9677bab0234fa95fabc5",
+    "routes/console.php": "466fa96f74af491945341859798778e2d08bb03cbde01e9e246f2aad93499a80",
+    "config/research.php": "32a0c644e0576fdad74825c1af23f62785376688917030b701e7a13cdc49dfaa",
+    "app/Services/CFB/Live/LiveSnapshotRecorder.php": "24542dccd3e7c8eb2eb2d576a7e396ff246536c4648d07cb045b7049188bf75c",
+    "app/Services/ML/ModelArtifactRegistry.php": "fb578ce9bbef43923c4b4aa24ab151c957437fd13ea3be5b8b57fa4e71563dd5",
+    "app/Console/Commands/Sports/AbstractGradePlayerPropsCommand.php": "522a6f45c32eeb93903707c6442e5950239f71fd7c9af745ea6c68926aa22107",
+    "app/Console/Commands/Sports/AbstractSyncOddsCommand.php": "c299e6fcbd5e5fe72e4be71c68d389303513261fdd4bd7f851f3cf17a02a009b"
+  },
+  "findings": [
+    {
+      "path": "docs/operations/cfb-live-betting.md",
+      "finding": "Current initial baseline paragraph is stale: current baseline selects qualified canonical then stored closing-market prior then unlinked legacy; reuses only exact qualified current kickoff identity and can recover from unavailable prior captures. It does not always freeze first cfb_predictions row.",
+      "status": "documentation drift established by full current LiveSnapshotRecorder read; no repair in this batch"
+    },
+    {
+      "path": "docs/operations/ml-artifact-storage.md",
+      "finding": "Last paragraph lists dataset/defaultcache/final inference as separate review gates without newer scoped accepted proof pointers. Historical archive proof remains accurate, but current readiness summary needs dated additive links and residual qualifiers.",
+      "status": "documentation drift; no historical proof rewrite"
+    },
+    {
+      "path": "docs/operations/cfb-player-props.md",
+      "finding": "Earlier shadow-unapproved paragraph precedes explicit later activated-v3 section. Preserve dated chronology and active-policy distinction; do not read earlier paragraph alone as current disabled policy.",
+      "status": "qualification, not runtime defect"
+    },
+    {
+      "path": "docs/operations/mlb-observed-start.md",
+      "finding": "Enabled config flags do not imply supported period training registration or scheduled execution; later source-capability refusal and retirement of unsupported weekly period job must be read with current scheduler receipt.",
+      "status": "current operational qualification; no flags changed"
+    }
+  ],
+  "limits": [
+    "Source only; no commands executed, bootstraps, provider/AI/messages, billing, migrations, deployment or native fixture.",
+    "Guide full-read coverage does not imply all referenced source/transitive code reviewed; source references targeted only.",
+    "Historical test counts/deployment claims were read as dated scoped evidence, not newly executed or production verified.",
+    "Inventory-only at dated ledger does not establish20 newly unique review files against all unpublished parallel receipts.",
+    "No global liveness/capacity/rollback/production or all-file certification."
+  ]
+}

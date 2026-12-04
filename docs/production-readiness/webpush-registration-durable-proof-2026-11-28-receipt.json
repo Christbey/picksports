@@ -1,0 +1,17 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/webpush-registration-private-proof-20261128-final.tar.gz",
+  "sha256": "d2d6e0436aba1bb04422c0bebad89b4df1af102182784cb066a6d0ed9f11db00",
+  "bytes": 4320371,
+  "members": 134,
+  "full_readback_verified": true,
+  "whitelist_sources_unchanged": true,
+  "excluded_environment_credentials_original_native_state": true,
+  "all_historical_evidence_rehashed": true,
+  "adoption_sha256": "fd74e25739e5567da32566abef6fe335809184593d7f4450c9d1d7a05933d6a1",
+  "private_two_posts_before_after": {
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/app/Services/WebPushService.php": "ffc39624f1c76f65053e2a1f0e0d1822b67800de78044a68caf420d29c20232c",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/tests/Feature/Settings/WebPushRegistrationPersistenceBoundaryTest.php": "707c51bf55edd46693c7948208cfbaeac0f864641c918b2e19dab1b0a7ce727e"
+  },
+  "index96_before_after_sha256": "82ac191f91931060eb2731d80c6ad682748bd0d0a1ce91eff8daf54761087304",
+  "archive_and_members_mode": "0600"
+}

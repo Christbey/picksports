@@ -1,0 +1,10 @@
+{
+  "status": "EXACT_CURRENT111_ORIGINAL_BROWSER_SOURCE_CONSERVATION",
+  "current_index_sha256": "8b47fbb152c33704ba0c2942fa8a5718b0c3d2fa4a7d2401dabbc9b56a42390b",
+  "capture_manifest_sha256": "c599c83ed7aae4c47a88ceaa788feac0adcee590bff8d9b649d4d51ca33d8473",
+  "original_source_files": 1148,
+  "all_original_sources_exact_current_matches": true,
+  "fixture_only_harness_overlays": 3,
+  "scope": "Current application UI/source inputs equal original frozen QA browser inputs. The three test-only harness overlays constrain network/HMR/ports; no backend/auth/production/SSR runtime or fullcandidate transfer.",
+  "utc": "2026-11-28T07:25:32.560387+00:00"
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "operations-guides-second-twenty-source-review-v1",
+  "at_utc": "2026-11-27T23:41:12.533514+00:00",
+  "selection_sha256": "6a13fdf3f8c34d69c71484ef39f8eaa910b9a1299d2054da1bb3c88fec8d34b3",
+  "selection": "Next20 lexicographically ordered Markdown operational guides marked inventoried_only in T2330, excluding first20; dated JSON evidence artifacts deliberately not read/credited by this guide batch and remain gaps.",
+  "files": 20,
+  "lines": 1039,
+  "semantic_complete": false,
+  "current_source_reference_hashes": {
+    "app/Console/Commands/Sports/RefreshNbaInjuryResearchCommand.php": "a94e78af3de787a33d26dbf88102dbaba69ca4558f1c5e6f29efc0d6067aad4f",
+    "app/Console/Commands/Sports/RefreshNbaOvernightSourcesCommand.php": "ff97fcc77dca689d2aeac1420bed1b43372625f29f80aa551082573c979d6300",
+    "app/Console/Commands/Sports/CaptureNbaResearchContextCommand.php": "2068e3e734950581d29d3bff580f8ef0d9bfa28cbc5e9ee9fa228eb9180cade0",
+    "app/Console/Commands/Sports/RunPredictionReviewsCommand.php": "24b8007a4343c49b33ab4b1e9b7123d9bd51e84e8e4d340877cdb9dbe81a9e77",
+    "app/Jobs/NBA/RefreshOvernightSources.php": "28224d81f98cfb374f5198b4d45ab39c3c381eda4db3919ea29a84a05992feda",
+    "app/Services/NBA/Research/OvernightSourceBridge.php": "74c7d388a495f0bb4c5f00b63f00818539fedb1804622d361de1f7e31a13727f",
+    "app/Services/NBA/Research/GameContextEvidence.php": "26277f6ab2b276d50ca586fcad2885b435514b2485bda63c93dfe2c4cd851287",
+    "app/Services/Predictions/Review/NbaReviewReuse.php": "d0d8d1491da62d3cad068457b807a33b5d2df8599cfdbc435dec06e17f6e5b29",
+    "config/nba.php": "bf155a11e75db70c9f5b649d1ee5224e8cfebf6e90712fad17f9a02f269cf63e",
+    "config/research.php": "32a0c644e0576fdad74825c1af23f62785376688917030b701e7a13cdc49dfaa",
+    "config/game_analysis.php": "d48160c3fa85474d77757c2afd274376ff087298ef642b966ab05240c59ce245",
+    "config/prediction_review.php": "3b3516cf8b396b28f1ca992b738241dc888c90224ee5bdfa63c48442594de5a0",
+    "config/queue.php": "5556aca0cf0a332274bae5f7252d67f78a3bc6d5aa4683755f2191ec71b3429f"
+  },
+  "targeted_reference_checks": [
+    "Current manual refresh command assesses stored evidence under ordered Team locks; does not capture or run paid review.",
+    "Current context capture command delegates explicit capture, unlike GET/read/assessment.",
+    "Current overnight command supports dry-run; source-only dedicated Redis nba-sources worker tries1/timeout600/unique720; queue contract provisioningrequired and retry_after2100 verified source snippets.",
+    "Source-only bridge current 660secondlease/24fetch cap/eighthourhorizon/23\u201308Central window and disabled default match documented candidate contracts; no actual queue/provider/liveness test.",
+    "Current producer VERSION nba-context-v2; review reuse disabled by default and retains original revision expiry checks.",
+    "Review batch CLI has no per-game-ID option; dry-run avoids state updates/provider/dispatch, inline can execute paid runner. Scope warnings remain essential."
+  ],
+  "findings": [
+    {
+      "kind": "historical chronology",
+      "detail": "Guides repeatedly say Production now/on specific releases or not deployed; titles/date and some existing banners establish historical stage, not November27 current runtime. No present production activation can be inferred; preserve original records."
+    },
+    {
+      "kind": "superseded open gap",
+      "detail": "Nov21 context identity and reuse canary describe producer-v1 cross-packet/overnight gaps. Later bridge deployment guide records v2+disabled bridge. Current source confirms v2 and bridge exists; actual overnight provider cycle remains unproven."
+    },
+    {
+      "kind": "dependency versus activation",
+      "detail": "Existing capture/adapter/reuse/global flags true in old historical canaries do not imply live current team admission. Expiring scope and false-by-default bridge/automation remain separate contracts; no activation edited."
+    },
+    {
+      "kind": "documentation maintenance decision",
+      "detail": "No historical numeric/source evidence rewritten: all20 retained exactly. Dated phase notes already state different release epochs. Current-source qualification is this supplemental report, not a guessed current production correction."
+    }
+  ],
+  "limits": [
+    "All20 guides completely read; referenced source files inspected to validate named command/effect contracts, only targeted coverage credited, no new transitive full-file credit.",
+    "No hosted/production metadata re-query, network, application command execution, provider, paid AI, queue, source ingestion, deployment, settings, native or fit.",
+    "Historical test results/costs/health/source counts were not independently reexecuted or upgraded to current acceptance.",
+    "No20-unique-new-files aggregate claim against parallel unpublished coverage; exact matching T2330 statuses only."
+  ]
+}

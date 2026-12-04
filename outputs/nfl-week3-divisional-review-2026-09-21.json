@@ -1,0 +1,1676 @@
+{
+  "evidence": {
+    "alignment_source": "existing NFL_DIVISION_MAP fallback; team division fields are null",
+    "games": [
+      {
+        "id": 1742,
+        "match": "HOU @ IND",
+        "division": {
+          "conference": "afc",
+          "division": "south"
+        },
+        "prediction": {
+          "predicted_spread": "-0.7",
+          "win_probability": "0.490",
+          "updated_at": "2026-09-22T01:20:24.000000Z"
+        },
+        "already_in_model": {
+          "h2h": {
+            "games": 6,
+            "avg_total": 49.333,
+            "home_avg_margin": -1.667
+          },
+          "reason": "division_matchup",
+          "applied": true,
+          "is_division_game": true,
+          "total_adjustment": -0.4,
+          "spread_adjustment": -0.083
+        },
+        "sides": {
+          "home": {
+            "team": "IND",
+            "h2h": {
+              "su": {
+                "W": 1,
+                "L": 5,
+                "T": 0
+              },
+              "ats": {
+                "W": 4,
+                "L": 2,
+                "P": 0
+              },
+              "games": 6,
+              "missing_lines": 0,
+              "avg_margin": -1.67,
+              "within_7_points": 4,
+              "detail": [
+                {
+                  "id": 1646,
+                  "season": 2025,
+                  "week": 18,
+                  "date": "2026-01-04",
+                  "home_id": 13,
+                  "away_id": 14,
+                  "home_score": 38,
+                  "away_score": 30,
+                  "team_line": 9.5,
+                  "team_margin": -8,
+                  "team_ats": "W",
+                  "coach": "Shane Steichen",
+                  "qb": "Riley Leonard",
+                  "snapshot_id": 14300
+                },
+                {
+                  "id": 1567,
+                  "season": 2025,
+                  "week": 13,
+                  "date": "2025-11-30",
+                  "home_id": 14,
+                  "away_id": 13,
+                  "home_score": 16,
+                  "away_score": 20,
+                  "team_line": -3,
+                  "team_margin": -4,
+                  "team_ats": "L",
+                  "coach": "Shane Steichen",
+                  "qb": "Daniel Jones",
+                  "snapshot_id": 14224
+                },
+                {
+                  "id": 165,
+                  "season": 2024,
+                  "week": 8,
+                  "date": "2024-10-27",
+                  "home_id": 13,
+                  "away_id": 14,
+                  "home_score": 23,
+                  "away_score": 20,
+                  "team_line": 5,
+                  "team_margin": -3,
+                  "team_ats": "W",
+                  "coach": "Shane Steichen",
+                  "qb": "Joe Flacco",
+                  "snapshot_id": 13866
+                },
+                {
+                  "id": 56,
+                  "season": 2024,
+                  "week": 1,
+                  "date": "2024-09-08",
+                  "home_id": 14,
+                  "away_id": 13,
+                  "home_score": 27,
+                  "away_score": 29,
+                  "team_line": 3,
+                  "team_margin": -2,
+                  "team_ats": "W",
+                  "coach": "Shane Steichen",
+                  "qb": "Anthony Richardson",
+                  "snapshot_id": 13761
+                },
+                {
+                  "id": 641,
+                  "season": 2023,
+                  "week": 18,
+                  "date": "2024-01-06",
+                  "home_id": 14,
+                  "away_id": 13,
+                  "home_score": 19,
+                  "away_score": 23,
+                  "team_line": 1.5,
+                  "team_margin": -4,
+                  "team_ats": "L",
+                  "coach": "Shane Steichen",
+                  "qb": "Gardner Minshew",
+                  "snapshot_id": 13727
+                },
+                {
+                  "id": 408,
+                  "season": 2023,
+                  "week": 2,
+                  "date": "2023-09-17",
+                  "home_id": 13,
+                  "away_id": 14,
+                  "home_score": 20,
+                  "away_score": 31,
+                  "team_line": -1,
+                  "team_margin": 11,
+                  "team_ats": "W",
+                  "coach": "Shane Steichen",
+                  "qb": "Anthony Richardson",
+                  "snapshot_id": 13491
+                }
+              ]
+            },
+            "h2h_same_venue": {
+              "su": {
+                "W": 0,
+                "L": 3,
+                "T": 0
+              },
+              "ats": {
+                "W": 1,
+                "L": 2,
+                "P": 0
+              },
+              "games": 3,
+              "missing_lines": 0,
+              "avg_margin": -3.33,
+              "within_7_points": 3,
+              "detail": [
+                {
+                  "id": 1567,
+                  "season": 2025,
+                  "week": 13,
+                  "date": "2025-11-30",
+                  "home_id": 14,
+                  "away_id": 13,
+                  "home_score": 16,
+                  "away_score": 20,
+                  "team_line": -3,
+                  "team_margin": -4,
+                  "team_ats": "L",
+                  "coach": "Shane Steichen",
+                  "qb": "Daniel Jones",
+                  "snapshot_id": 14224
+                },
+                {
+                  "id": 56,
+                  "season": 2024,
+                  "week": 1,
+                  "date": "2024-09-08",
+                  "home_id": 14,
+                  "away_id": 13,
+                  "home_score": 27,
+                  "away_score": 29,
+                  "team_line": 3,
+                  "team_margin": -2,
+                  "team_ats": "W",
+                  "coach": "Shane Steichen",
+                  "qb": "Anthony Richardson",
+                  "snapshot_id": 13761
+                },
+                {
+                  "id": 641,
+                  "season": 2023,
+                  "week": 18,
+                  "date": "2024-01-06",
+                  "home_id": 14,
+                  "away_id": 13,
+                  "home_score": 19,
+                  "away_score": 23,
+                  "team_line": 1.5,
+                  "team_margin": -4,
+                  "team_ats": "L",
+                  "coach": "Shane Steichen",
+                  "qb": "Gardner Minshew",
+                  "snapshot_id": 13727
+                }
+              ]
+            },
+            "division_since2023": {
+              "su": {
+                "W": 8,
+                "L": 10,
+                "T": 0
+              },
+              "ats": {
+                "W": 11,
+                "L": 7,
+                "P": 0
+              },
+              "games": 18,
+              "missing_lines": 0,
+              "avg_margin": 0.33,
+              "within_7_points": 10
+            }
+          },
+          "away": {
+            "team": "HOU",
+            "h2h": {
+              "su": {
+                "W": 5,
+                "L": 1,
+                "T": 0
+              },
+              "ats": {
+                "W": 2,
+                "L": 4,
+                "P": 0
+              },
+              "games": 6,
+              "missing_lines": 0,
+              "avg_margin": 1.67,
+              "within_7_points": 4,
+              "detail": [
+                {
+                  "id": 1646,
+                  "season": 2025,
+                  "week": 18,
+                  "date": "2026-01-04",
+                  "home_id": 13,
+                  "away_id": 14,
+                  "home_score": 38,
+                  "away_score": 30,
+                  "team_line": -9.5,
+                  "team_margin": 8,
+                  "team_ats": "L",
+                  "coach": "DeMeco Ryans",
+                  "qb": "C.J. Stroud",
+                  "snapshot_id": 14300
+                },
+                {
+                  "id": 1567,
+                  "season": 2025,
+                  "week": 13,
+                  "date": "2025-11-30",
+                  "home_id": 14,
+                  "away_id": 13,
+                  "home_score": 16,
+                  "away_score": 20,
+                  "team_line": 3,
+                  "team_margin": 4,
+                  "team_ats": "W",
+                  "coach": "DeMeco Ryans",
+                  "qb": "C.J. Stroud",
+                  "snapshot_id": 14224
+                },
+                {
+                  "id": 165,
+                  "season": 2024,
+                  "week": 8,
+                  "date": "2024-10-27",
+                  "home_id": 13,
+                  "away_id": 14,
+                  "home_score": 23,
+                  "away_score": 20,
+                  "team_line": -5,
+                  "team_margin": 3,
+                  "team_ats": "L",
+                  "coach": "DeMeco Ryans",
+                  "qb": "C.J. Stroud",
+                  "snapshot_id": 13866
+                },
+                {
+                  "id": 56,
+                  "season": 2024,
+                  "week": 1,
+                  "date": "2024-09-08",
+                  "home_id": 14,
+                  "away_id": 13,
+                  "home_score": 27,
+                  "away_score": 29,
+                  "team_line": -3,
+                  "team_margin": 2,
+                  "team_ats": "L",
+                  "coach": "DeMeco Ryans",
+                  "qb": "C.J. Stroud",
+                  "snapshot_id": 13761
+                },
+                {
+                  "id": 641,
+                  "season": 2023,
+                  "week": 18,
+                  "date": "2024-01-06",
+                  "home_id": 14,
+                  "away_id": 13,
+                  "home_score": 19,
+                  "away_score": 23,
+                  "team_line": -1.5,
+                  "team_margin": 4,
+                  "team_ats": "W",
+                  "coach": "DeMeco Ryans",
+                  "qb": "C.J. Stroud",
+                  "snapshot_id": 13727
+                },
+                {
+                  "id": 408,
+                  "season": 2023,
+                  "week": 2,
+                  "date": "2023-09-17",
+                  "home_id": 13,
+                  "away_id": 14,
+                  "home_score": 20,
+                  "away_score": 31,
+                  "team_line": 1,
+                  "team_margin": -11,
+                  "team_ats": "L",
+                  "coach": "DeMeco Ryans",
+                  "qb": "C.J. Stroud",
+                  "snapshot_id": 13491
+                }
+              ]
+            },
+            "h2h_same_venue": {
+              "su": {
+                "W": 3,
+                "L": 0,
+                "T": 0
+              },
+              "ats": {
+                "W": 2,
+                "L": 1,
+                "P": 0
+              },
+              "games": 3,
+              "missing_lines": 0,
+              "avg_margin": 3.33,
+              "within_7_points": 3,
+              "detail": [
+                {
+                  "id": 1567,
+                  "season": 2025,
+                  "week": 13,
+                  "date": "2025-11-30",
+                  "home_id": 14,
+                  "away_id": 13,
+                  "home_score": 16,
+                  "away_score": 20,
+                  "team_line": 3,
+                  "team_margin": 4,
+                  "team_ats": "W",
+                  "coach": "DeMeco Ryans",
+                  "qb": "C.J. Stroud",
+                  "snapshot_id": 14224
+                },
+                {
+                  "id": 56,
+                  "season": 2024,
+                  "week": 1,
+                  "date": "2024-09-08",
+                  "home_id": 14,
+                  "away_id": 13,
+                  "home_score": 27,
+                  "away_score": 29,
+                  "team_line": -3,
+                  "team_margin": 2,
+                  "team_ats": "L",
+                  "coach": "DeMeco Ryans",
+                  "qb": "C.J. Stroud",
+                  "snapshot_id": 13761
+                },
+                {
+                  "id": 641,
+                  "season": 2023,
+                  "week": 18,
+                  "date": "2024-01-06",
+                  "home_id": 14,
+                  "away_id": 13,
+                  "home_score": 19,
+                  "away_score": 23,
+                  "team_line": -1.5,
+                  "team_margin": 4,
+                  "team_ats": "W",
+                  "coach": "DeMeco Ryans",
+                  "qb": "C.J. Stroud",
+                  "snapshot_id": 13727
+                }
+              ]
+            },
+            "division_since2023": {
+              "su": {
+                "W": 14,
+                "L": 4,
+                "T": 0
+              },
+              "ats": {
+                "W": 8,
+                "L": 10,
+                "P": 0
+              },
+              "games": 18,
+              "missing_lines": 0,
+              "avg_margin": 5.17,
+              "within_7_points": 12
+            }
+          }
+        }
+      },
+      {
+        "id": 1745,
+        "match": "CIN @ PIT",
+        "division": {
+          "conference": "afc",
+          "division": "north"
+        },
+        "prediction": {
+          "predicted_spread": "-3.3",
+          "win_probability": "0.410",
+          "updated_at": "2026-09-22T01:20:29.000000Z"
+        },
+        "already_in_model": {
+          "h2h": {
+            "games": 6,
+            "avg_total": 49.833,
+            "home_avg_margin": 8.833
+          },
+          "reason": "division_matchup",
+          "applied": true,
+          "is_division_game": true,
+          "total_adjustment": -0.4,
+          "spread_adjustment": 0.442
+        },
+        "sides": {
+          "home": {
+            "team": "PIT",
+            "h2h": {
+              "su": {
+                "W": 4,
+                "L": 2,
+                "T": 0
+              },
+              "ats": {
+                "W": 5,
+                "L": 1,
+                "P": 0
+              },
+              "games": 6,
+              "missing_lines": 0,
+              "avg_margin": 8.83,
+              "within_7_points": 4,
+              "detail": [
+                {
+                  "id": 1539,
+                  "season": 2025,
+                  "week": 11,
+                  "date": "2025-11-16",
+                  "home_id": 27,
+                  "away_id": 7,
+                  "home_score": 34,
+                  "away_score": 12,
+                  "team_line": -5.5,
+                  "team_margin": 22,
+                  "team_ats": "W",
+                  "coach": "Mike Tomlin",
+                  "qb": "Aaron Rodgers",
+                  "snapshot_id": 14196
+                },
+                {
+                  "id": 1476,
+                  "season": 2025,
+                  "week": 7,
+                  "date": "2025-10-16",
+                  "home_id": 7,
+                  "away_id": 27,
+                  "home_score": 33,
+                  "away_score": 31,
+                  "team_line": -5.5,
+                  "team_margin": -2,
+                  "team_ats": "L",
+                  "coach": "Mike Tomlin",
+                  "qb": "Aaron Rodgers",
+                  "snapshot_id": 14133
+                },
+                {
+                  "id": 307,
+                  "season": 2024,
+                  "week": 18,
+                  "date": "2025-01-04",
+                  "home_id": 27,
+                  "away_id": 7,
+                  "home_score": 17,
+                  "away_score": 19,
+                  "team_line": 2.5,
+                  "team_margin": -2,
+                  "team_ats": "W",
+                  "coach": "Mike Tomlin",
+                  "qb": "Russell Wilson",
+                  "snapshot_id": 14012
+                },
+                {
+                  "id": 234,
+                  "season": 2024,
+                  "week": 13,
+                  "date": "2024-12-01",
+                  "home_id": 7,
+                  "away_id": 27,
+                  "home_score": 38,
+                  "away_score": 44,
+                  "team_line": 3,
+                  "team_margin": 6,
+                  "team_ats": "W",
+                  "coach": "Mike Tomlin",
+                  "qb": "Russell Wilson",
+                  "snapshot_id": 13939
+                },
+                {
+                  "id": 609,
+                  "season": 2023,
+                  "week": 16,
+                  "date": "2023-12-23",
+                  "home_id": 27,
+                  "away_id": 7,
+                  "home_score": 34,
+                  "away_score": 11,
+                  "team_line": 3,
+                  "team_margin": 23,
+                  "team_ats": "W",
+                  "coach": "Mike Tomlin",
+                  "qb": "Mason Rudolph",
+                  "snapshot_id": 13695
+                },
+                {
+                  "id": 553,
+                  "season": 2023,
+                  "week": 12,
+                  "date": "2023-11-26",
+                  "home_id": 7,
+                  "away_id": 27,
+                  "home_score": 10,
+                  "away_score": 16,
+                  "team_line": -2,
+                  "team_margin": 6,
+                  "team_ats": "W",
+                  "coach": "Mike Tomlin",
+                  "qb": "Kenny Pickett",
+                  "snapshot_id": 13639
+                }
+              ]
+            },
+            "h2h_same_venue": {
+              "su": {
+                "W": 2,
+                "L": 1,
+                "T": 0
+              },
+              "ats": {
+                "W": 3,
+                "L": 0,
+                "P": 0
+              },
+              "games": 3,
+              "missing_lines": 0,
+              "avg_margin": 14.33,
+              "within_7_points": 1,
+              "detail": [
+                {
+                  "id": 1539,
+                  "season": 2025,
+                  "week": 11,
+                  "date": "2025-11-16",
+                  "home_id": 27,
+                  "away_id": 7,
+                  "home_score": 34,
+                  "away_score": 12,
+                  "team_line": -5.5,
+                  "team_margin": 22,
+                  "team_ats": "W",
+                  "coach": "Mike Tomlin",
+                  "qb": "Aaron Rodgers",
+                  "snapshot_id": 14196
+                },
+                {
+                  "id": 307,
+                  "season": 2024,
+                  "week": 18,
+                  "date": "2025-01-04",
+                  "home_id": 27,
+                  "away_id": 7,
+                  "home_score": 17,
+                  "away_score": 19,
+                  "team_line": 2.5,
+                  "team_margin": -2,
+                  "team_ats": "W",
+                  "coach": "Mike Tomlin",
+                  "qb": "Russell Wilson",
+                  "snapshot_id": 14012
+                },
+                {
+                  "id": 609,
+                  "season": 2023,
+                  "week": 16,
+                  "date": "2023-12-23",
+                  "home_id": 27,
+                  "away_id": 7,
+                  "home_score": 34,
+                  "away_score": 11,
+                  "team_line": 3,
+                  "team_margin": 23,
+                  "team_ats": "W",
+                  "coach": "Mike Tomlin",
+                  "qb": "Mason Rudolph",
+                  "snapshot_id": 13695
+                }
+              ]
+            },
+            "division_since2023": {
+              "su": {
+                "W": 12,
+                "L": 6,
+                "T": 0
+              },
+              "ats": {
+                "W": 13,
+                "L": 5,
+                "P": 0
+              },
+              "games": 18,
+              "missing_lines": 0,
+              "avg_margin": 4.17,
+              "within_7_points": 13
+            }
+          },
+          "away": {
+            "team": "CIN",
+            "h2h": {
+              "su": {
+                "W": 2,
+                "L": 4,
+                "T": 0
+              },
+              "ats": {
+                "W": 1,
+                "L": 5,
+                "P": 0
+              },
+              "games": 6,
+              "missing_lines": 0,
+              "avg_margin": -8.83,
+              "within_7_points": 4,
+              "detail": [
+                {
+                  "id": 1539,
+                  "season": 2025,
+                  "week": 11,
+                  "date": "2025-11-16",
+                  "home_id": 27,
+                  "away_id": 7,
+                  "home_score": 34,
+                  "away_score": 12,
+                  "team_line": 5.5,
+                  "team_margin": -22,
+                  "team_ats": "L",
+                  "coach": "Zac Taylor",
+                  "qb": "Joe Flacco",
+                  "snapshot_id": 14196
+                },
+                {
+                  "id": 1476,
+                  "season": 2025,
+                  "week": 7,
+                  "date": "2025-10-16",
+                  "home_id": 7,
+                  "away_id": 27,
+                  "home_score": 33,
+                  "away_score": 31,
+                  "team_line": 5.5,
+                  "team_margin": 2,
+                  "team_ats": "W",
+                  "coach": "Zac Taylor",
+                  "qb": "Joe Flacco",
+                  "snapshot_id": 14133
+                },
+                {
+                  "id": 307,
+                  "season": 2024,
+                  "week": 18,
+                  "date": "2025-01-04",
+                  "home_id": 27,
+                  "away_id": 7,
+                  "home_score": 17,
+                  "away_score": 19,
+                  "team_line": -2.5,
+                  "team_margin": 2,
+                  "team_ats": "L",
+                  "coach": "Zac Taylor",
+                  "qb": "Joe Burrow",
+                  "snapshot_id": 14012
+                },
+                {
+                  "id": 234,
+                  "season": 2024,
+                  "week": 13,
+                  "date": "2024-12-01",
+                  "home_id": 7,
+                  "away_id": 27,
+                  "home_score": 38,
+                  "away_score": 44,
+                  "team_line": -3,
+                  "team_margin": -6,
+                  "team_ats": "L",
+                  "coach": "Zac Taylor",
+                  "qb": "Joe Burrow",
+                  "snapshot_id": 13939
+                },
+                {
+                  "id": 609,
+                  "season": 2023,
+                  "week": 16,
+                  "date": "2023-12-23",
+                  "home_id": 27,
+                  "away_id": 7,
+                  "home_score": 34,
+                  "away_score": 11,
+                  "team_line": -3,
+                  "team_margin": -23,
+                  "team_ats": "L",
+                  "coach": "Zac Taylor",
+                  "qb": "Jake Browning",
+                  "snapshot_id": 13695
+                },
+                {
+                  "id": 553,
+                  "season": 2023,
+                  "week": 12,
+                  "date": "2023-11-26",
+                  "home_id": 7,
+                  "away_id": 27,
+                  "home_score": 10,
+                  "away_score": 16,
+                  "team_line": 2,
+                  "team_margin": -6,
+                  "team_ats": "L",
+                  "coach": "Zac Taylor",
+                  "qb": "Jake Browning",
+                  "snapshot_id": 13639
+                }
+              ]
+            },
+            "h2h_same_venue": {
+              "su": {
+                "W": 1,
+                "L": 2,
+                "T": 0
+              },
+              "ats": {
+                "W": 0,
+                "L": 3,
+                "P": 0
+              },
+              "games": 3,
+              "missing_lines": 0,
+              "avg_margin": -14.33,
+              "within_7_points": 1,
+              "detail": [
+                {
+                  "id": 1539,
+                  "season": 2025,
+                  "week": 11,
+                  "date": "2025-11-16",
+                  "home_id": 27,
+                  "away_id": 7,
+                  "home_score": 34,
+                  "away_score": 12,
+                  "team_line": 5.5,
+                  "team_margin": -22,
+                  "team_ats": "L",
+                  "coach": "Zac Taylor",
+                  "qb": "Joe Flacco",
+                  "snapshot_id": 14196
+                },
+                {
+                  "id": 307,
+                  "season": 2024,
+                  "week": 18,
+                  "date": "2025-01-04",
+                  "home_id": 27,
+                  "away_id": 7,
+                  "home_score": 17,
+                  "away_score": 19,
+                  "team_line": -2.5,
+                  "team_margin": 2,
+                  "team_ats": "L",
+                  "coach": "Zac Taylor",
+                  "qb": "Joe Burrow",
+                  "snapshot_id": 14012
+                },
+                {
+                  "id": 609,
+                  "season": 2023,
+                  "week": 16,
+                  "date": "2023-12-23",
+                  "home_id": 27,
+                  "away_id": 7,
+                  "home_score": 34,
+                  "away_score": 11,
+                  "team_line": -3,
+                  "team_margin": -23,
+                  "team_ats": "L",
+                  "coach": "Zac Taylor",
+                  "qb": "Jake Browning",
+                  "snapshot_id": 13695
+                }
+              ]
+            },
+            "division_since2023": {
+              "su": {
+                "W": 7,
+                "L": 11,
+                "T": 0
+              },
+              "ats": {
+                "W": 6,
+                "L": 12,
+                "P": 0
+              },
+              "games": 18,
+              "missing_lines": 0,
+              "avg_margin": -3.33,
+              "within_7_points": 10
+            }
+          }
+        }
+      },
+      {
+        "id": 1748,
+        "match": "ARI @ SF",
+        "division": {
+          "conference": "nfc",
+          "division": "west"
+        },
+        "prediction": {
+          "predicted_spread": "8.1",
+          "win_probability": "0.700",
+          "updated_at": "2026-09-22T01:20:35.000000Z"
+        },
+        "already_in_model": {
+          "h2h": {
+            "games": 6,
+            "avg_total": 56.167,
+            "home_avg_margin": 5.167
+          },
+          "reason": "division_matchup",
+          "applied": true,
+          "is_division_game": true,
+          "total_adjustment": -0.4,
+          "spread_adjustment": 0.258
+        },
+        "sides": {
+          "home": {
+            "team": "SF",
+            "h2h": {
+              "su": {
+                "W": 4,
+                "L": 2,
+                "T": 0
+              },
+              "ats": {
+                "W": 3,
+                "L": 3,
+                "P": 0
+              },
+              "games": 6,
+              "missing_lines": 0,
+              "avg_margin": 5.17,
+              "within_7_points": 2,
+              "detail": [
+                {
+                  "id": 1542,
+                  "season": 2025,
+                  "week": 11,
+                  "date": "2025-11-16",
+                  "home_id": 1,
+                  "away_id": 28,
+                  "home_score": 22,
+                  "away_score": 41,
+                  "team_line": -3.5,
+                  "team_margin": 19,
+                  "team_ats": "W",
+                  "coach": "Kyle Shanahan",
+                  "qb": "Brock Purdy",
+                  "snapshot_id": 14198
+                },
+                {
+                  "id": 1428,
+                  "season": 2025,
+                  "week": 3,
+                  "date": "2025-09-21",
+                  "home_id": 28,
+                  "away_id": 1,
+                  "home_score": 16,
+                  "away_score": 15,
+                  "team_line": -1.5,
+                  "team_margin": 1,
+                  "team_ats": "L",
+                  "coach": "Kyle Shanahan",
+                  "qb": "Mac Jones",
+                  "snapshot_id": 14085
+                },
+                {
+                  "id": 320,
+                  "season": 2024,
+                  "week": 18,
+                  "date": "2025-01-05",
+                  "home_id": 1,
+                  "away_id": 28,
+                  "home_score": 47,
+                  "away_score": 24,
+                  "team_line": 4.5,
+                  "team_margin": -23,
+                  "team_ats": "L",
+                  "coach": "Kyle Shanahan",
+                  "qb": "Joshua Dobbs",
+                  "snapshot_id": 14021
+                },
+                {
+                  "id": 123,
+                  "season": 2024,
+                  "week": 5,
+                  "date": "2024-10-06",
+                  "home_id": 28,
+                  "away_id": 1,
+                  "home_score": 23,
+                  "away_score": 24,
+                  "team_line": -7,
+                  "team_margin": -1,
+                  "team_ats": "L",
+                  "coach": "Kyle Shanahan",
+                  "qb": "Brock Purdy",
+                  "snapshot_id": 13828
+                },
+                {
+                  "id": 604,
+                  "season": 2023,
+                  "week": 15,
+                  "date": "2023-12-17",
+                  "home_id": 1,
+                  "away_id": 28,
+                  "home_score": 29,
+                  "away_score": 45,
+                  "team_line": -12.5,
+                  "team_margin": 16,
+                  "team_ats": "W",
+                  "coach": "Kyle Shanahan",
+                  "qb": "Brock Purdy",
+                  "snapshot_id": 13689
+                },
+                {
+                  "id": 445,
+                  "season": 2023,
+                  "week": 4,
+                  "date": "2023-10-01",
+                  "home_id": 28,
+                  "away_id": 1,
+                  "home_score": 35,
+                  "away_score": 16,
+                  "team_line": -15,
+                  "team_margin": 19,
+                  "team_ats": "W",
+                  "coach": "Kyle Shanahan",
+                  "qb": "Brock Purdy",
+                  "snapshot_id": 13531
+                }
+              ]
+            },
+            "h2h_same_venue": {
+              "su": {
+                "W": 2,
+                "L": 1,
+                "T": 0
+              },
+              "ats": {
+                "W": 1,
+                "L": 2,
+                "P": 0
+              },
+              "games": 3,
+              "missing_lines": 0,
+              "avg_margin": 6.33,
+              "within_7_points": 2,
+              "detail": [
+                {
+                  "id": 1428,
+                  "season": 2025,
+                  "week": 3,
+                  "date": "2025-09-21",
+                  "home_id": 28,
+                  "away_id": 1,
+                  "home_score": 16,
+                  "away_score": 15,
+                  "team_line": -1.5,
+                  "team_margin": 1,
+                  "team_ats": "L",
+                  "coach": "Kyle Shanahan",
+                  "qb": "Mac Jones",
+                  "snapshot_id": 14085
+                },
+                {
+                  "id": 123,
+                  "season": 2024,
+                  "week": 5,
+                  "date": "2024-10-06",
+                  "home_id": 28,
+                  "away_id": 1,
+                  "home_score": 23,
+                  "away_score": 24,
+                  "team_line": -7,
+                  "team_margin": -1,
+                  "team_ats": "L",
+                  "coach": "Kyle Shanahan",
+                  "qb": "Brock Purdy",
+                  "snapshot_id": 13828
+                },
+                {
+                  "id": 445,
+                  "season": 2023,
+                  "week": 4,
+                  "date": "2023-10-01",
+                  "home_id": 28,
+                  "away_id": 1,
+                  "home_score": 35,
+                  "away_score": 16,
+                  "team_line": -15,
+                  "team_margin": 19,
+                  "team_ats": "W",
+                  "coach": "Kyle Shanahan",
+                  "qb": "Brock Purdy",
+                  "snapshot_id": 13531
+                }
+              ]
+            },
+            "division_since2023": {
+              "su": {
+                "W": 11,
+                "L": 8,
+                "T": 0
+              },
+              "ats": {
+                "W": 7,
+                "L": 11,
+                "P": 0
+              },
+              "games": 19,
+              "missing_lines": 1,
+              "avg_margin": 3.58,
+              "within_7_points": 9
+            }
+          },
+          "away": {
+            "team": "ARI",
+            "h2h": {
+              "su": {
+                "W": 2,
+                "L": 4,
+                "T": 0
+              },
+              "ats": {
+                "W": 3,
+                "L": 3,
+                "P": 0
+              },
+              "games": 6,
+              "missing_lines": 0,
+              "avg_margin": -5.17,
+              "within_7_points": 2,
+              "detail": [
+                {
+                  "id": 1542,
+                  "season": 2025,
+                  "week": 11,
+                  "date": "2025-11-16",
+                  "home_id": 1,
+                  "away_id": 28,
+                  "home_score": 22,
+                  "away_score": 41,
+                  "team_line": 3.5,
+                  "team_margin": -19,
+                  "team_ats": "L",
+                  "coach": "Jonathan Gannon",
+                  "qb": "Jacoby Brissett",
+                  "snapshot_id": 14198
+                },
+                {
+                  "id": 1428,
+                  "season": 2025,
+                  "week": 3,
+                  "date": "2025-09-21",
+                  "home_id": 28,
+                  "away_id": 1,
+                  "home_score": 16,
+                  "away_score": 15,
+                  "team_line": 1.5,
+                  "team_margin": -1,
+                  "team_ats": "W",
+                  "coach": "Jonathan Gannon",
+                  "qb": "Kyler Murray",
+                  "snapshot_id": 14085
+                },
+                {
+                  "id": 320,
+                  "season": 2024,
+                  "week": 18,
+                  "date": "2025-01-05",
+                  "home_id": 1,
+                  "away_id": 28,
+                  "home_score": 47,
+                  "away_score": 24,
+                  "team_line": -4.5,
+                  "team_margin": 23,
+                  "team_ats": "W",
+                  "coach": "Jonathan Gannon",
+                  "qb": "Kyler Murray",
+                  "snapshot_id": 14021
+                },
+                {
+                  "id": 123,
+                  "season": 2024,
+                  "week": 5,
+                  "date": "2024-10-06",
+                  "home_id": 28,
+                  "away_id": 1,
+                  "home_score": 23,
+                  "away_score": 24,
+                  "team_line": 7,
+                  "team_margin": 1,
+                  "team_ats": "W",
+                  "coach": "Jonathan Gannon",
+                  "qb": "Kyler Murray",
+                  "snapshot_id": 13828
+                },
+                {
+                  "id": 604,
+                  "season": 2023,
+                  "week": 15,
+                  "date": "2023-12-17",
+                  "home_id": 1,
+                  "away_id": 28,
+                  "home_score": 29,
+                  "away_score": 45,
+                  "team_line": 12.5,
+                  "team_margin": -16,
+                  "team_ats": "L",
+                  "coach": "Jonathan Gannon",
+                  "qb": "Kyler Murray",
+                  "snapshot_id": 13689
+                },
+                {
+                  "id": 445,
+                  "season": 2023,
+                  "week": 4,
+                  "date": "2023-10-01",
+                  "home_id": 28,
+                  "away_id": 1,
+                  "home_score": 35,
+                  "away_score": 16,
+                  "team_line": 15,
+                  "team_margin": -19,
+                  "team_ats": "L",
+                  "coach": "Jonathan Gannon",
+                  "qb": "Joshua Dobbs",
+                  "snapshot_id": 13531
+                }
+              ]
+            },
+            "h2h_same_venue": {
+              "su": {
+                "W": 1,
+                "L": 2,
+                "T": 0
+              },
+              "ats": {
+                "W": 2,
+                "L": 1,
+                "P": 0
+              },
+              "games": 3,
+              "missing_lines": 0,
+              "avg_margin": -6.33,
+              "within_7_points": 2,
+              "detail": [
+                {
+                  "id": 1428,
+                  "season": 2025,
+                  "week": 3,
+                  "date": "2025-09-21",
+                  "home_id": 28,
+                  "away_id": 1,
+                  "home_score": 16,
+                  "away_score": 15,
+                  "team_line": 1.5,
+                  "team_margin": -1,
+                  "team_ats": "W",
+                  "coach": "Jonathan Gannon",
+                  "qb": "Kyler Murray",
+                  "snapshot_id": 14085
+                },
+                {
+                  "id": 123,
+                  "season": 2024,
+                  "week": 5,
+                  "date": "2024-10-06",
+                  "home_id": 28,
+                  "away_id": 1,
+                  "home_score": 23,
+                  "away_score": 24,
+                  "team_line": 7,
+                  "team_margin": 1,
+                  "team_ats": "W",
+                  "coach": "Jonathan Gannon",
+                  "qb": "Kyler Murray",
+                  "snapshot_id": 13828
+                },
+                {
+                  "id": 445,
+                  "season": 2023,
+                  "week": 4,
+                  "date": "2023-10-01",
+                  "home_id": 28,
+                  "away_id": 1,
+                  "home_score": 35,
+                  "away_score": 16,
+                  "team_line": 15,
+                  "team_margin": -19,
+                  "team_ats": "L",
+                  "coach": "Jonathan Gannon",
+                  "qb": "Joshua Dobbs",
+                  "snapshot_id": 13531
+                }
+              ]
+            },
+            "division_since2023": {
+              "su": {
+                "W": 3,
+                "L": 16,
+                "T": 0
+              },
+              "ats": {
+                "W": 6,
+                "L": 12,
+                "P": 0
+              },
+              "games": 19,
+              "missing_lines": 1,
+              "avg_margin": -9,
+              "within_7_points": 5
+            }
+          }
+        }
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "id": 1742,
+      "snapshot": {
+        "id": 23620,
+        "bookmaker_key": "draftkings",
+        "captured_at": "2026-09-22T02:10:10.000000Z",
+        "commence_time": "2026-09-27T17:00:00.000000Z"
+      },
+      "markets": [
+        {
+          "key": "h2h",
+          "outcomes": [
+            {
+              "name": "Houston Texans",
+              "price": -142
+            },
+            {
+              "name": "Indianapolis Colts",
+              "price": 120
+            }
+          ],
+          "last_update": "2026-09-22T02:08:43Z"
+        },
+        {
+          "key": "spreads",
+          "outcomes": [
+            {
+              "name": "Houston Texans",
+              "point": -2.5,
+              "price": -115
+            },
+            {
+              "name": "Indianapolis Colts",
+              "point": 2.5,
+              "price": -105
+            }
+          ],
+          "last_update": "2026-09-22T02:08:43Z"
+        }
+      ],
+      "projected_qbs": {
+        "home": "Daniel Jones",
+        "away": "C.J. Stroud"
+      },
+      "coaching": {
+        "away": null,
+        "home": null
+      }
+    },
+    {
+      "id": 1745,
+      "snapshot": {
+        "id": 23618,
+        "bookmaker_key": "draftkings",
+        "captured_at": "2026-09-22T02:10:10.000000Z",
+        "commence_time": "2026-09-27T17:00:00.000000Z"
+      },
+      "markets": [
+        {
+          "key": "h2h",
+          "outcomes": [
+            {
+              "name": "Cincinnati Bengals",
+              "price": -185
+            },
+            {
+              "name": "Pittsburgh Steelers",
+              "price": 154
+            }
+          ],
+          "last_update": "2026-09-22T02:08:43Z"
+        },
+        {
+          "key": "spreads",
+          "outcomes": [
+            {
+              "name": "Cincinnati Bengals",
+              "point": -3.5,
+              "price": -115
+            },
+            {
+              "name": "Pittsburgh Steelers",
+              "point": 3.5,
+              "price": -105
+            }
+          ],
+          "last_update": "2026-09-22T02:08:43Z"
+        }
+      ],
+      "projected_qbs": {
+        "home": "Aaron Rodgers",
+        "away": "Joe Burrow"
+      },
+      "coaching": {
+        "away": null,
+        "home": {
+          "type": "head_coach_change",
+          "coach": "Mike McCarthy",
+          "prior": null,
+          "source": "espn_coach_history",
+          "previous_coach": "Mike Tomlin"
+        }
+      }
+    },
+    {
+      "id": 1748,
+      "snapshot": {
+        "id": 23624,
+        "bookmaker_key": "draftkings",
+        "captured_at": "2026-09-22T02:10:11.000000Z",
+        "commence_time": "2026-09-27T20:05:00.000000Z"
+      },
+      "markets": [
+        {
+          "key": "h2h",
+          "outcomes": [
+            {
+              "name": "Arizona Cardinals",
+              "price": 350
+            },
+            {
+              "name": "San Francisco 49ers",
+              "price": -455
+            }
+          ],
+          "last_update": "2026-09-22T02:08:43Z"
+        },
+        {
+          "key": "spreads",
+          "outcomes": [
+            {
+              "name": "Arizona Cardinals",
+              "point": 8.5,
+              "price": -115
+            },
+            {
+              "name": "San Francisco 49ers",
+              "point": -8.5,
+              "price": -105
+            }
+          ],
+          "last_update": "2026-09-22T02:08:43Z"
+        }
+      ],
+      "projected_qbs": {
+        "home": "Brock Purdy",
+        "away": "Jacoby Brissett"
+      },
+      "coaching": {
+        "away": {
+          "type": "head_coach_change",
+          "coach": "Mike LaFleur",
+          "prior": null,
+          "source": "espn_coach_history",
+          "previous_coach": "Jonathan Gannon"
+        },
+        "home": null
+      }
+    }
+  ],
+  "cohorts": [
+    {
+      "case": {
+        "name": "IND +2.5",
+        "side": "home",
+        "line": 2.5
+      },
+      "records": {
+        "all_weeks_divisional": {
+          "ats": {
+            "W": 29,
+            "L": 32,
+            "P": 0
+          },
+          "games": 61,
+          "game_ids": [
+            1640,
+            1602,
+            1595,
+            1593,
+            1584,
+            1582,
+            1394,
+            307,
+            184,
+            117,
+            655,
+            651,
+            613,
+            452,
+            432,
+            422,
+            415,
+            399,
+            903,
+            854,
+            808,
+            737,
+            1225,
+            1198,
+            1114,
+            5164,
+            5099,
+            5092,
+            4890,
+            4835,
+            4744,
+            4627,
+            4620,
+            4607,
+            4497,
+            4366,
+            4274,
+            4245,
+            4242,
+            4166,
+            4087,
+            4068,
+            4056,
+            3945,
+            3930,
+            3897,
+            3862,
+            3822,
+            3821,
+            3812,
+            3756,
+            3461,
+            3422,
+            3389,
+            3290,
+            3193,
+            2970,
+            2832,
+            2816,
+            2763,
+            2263
+          ]
+        },
+        "week3_divisional": {
+          "ats": {
+            "W": 0,
+            "L": 2,
+            "P": 0
+          },
+          "games": 2,
+          "game_ids": [
+            422,
+            2816
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "PIT +3.5",
+        "side": "home",
+        "line": 3.5
+      },
+      "records": {
+        "all_weeks_divisional": {
+          "ats": {
+            "W": 32,
+            "L": 35,
+            "P": 0
+          },
+          "games": 67,
+          "game_ids": [
+            1650,
+            1631,
+            1544,
+            1542,
+            1414,
+            239,
+            216,
+            193,
+            133,
+            128,
+            644,
+            398,
+            967,
+            898,
+            879,
+            761,
+            1321,
+            1206,
+            1199,
+            1070,
+            1059,
+            5155,
+            5094,
+            5061,
+            5018,
+            4903,
+            4774,
+            4719,
+            4601,
+            4566,
+            4443,
+            4438,
+            4405,
+            4383,
+            4359,
+            4190,
+            4163,
+            4102,
+            4091,
+            4053,
+            3968,
+            3910,
+            3814,
+            3763,
+            3586,
+            3454,
+            3428,
+            3403,
+            3319,
+            3144,
+            3096,
+            3012,
+            2946,
+            2899,
+            2829,
+            2714,
+            2645,
+            2585,
+            2473,
+            2388,
+            2258,
+            2186,
+            2154,
+            2147,
+            2142,
+            2021,
+            1999
+          ]
+        },
+        "week3_divisional": {
+          "ats": {
+            "W": 1,
+            "L": 1,
+            "P": 0
+          },
+          "games": 2,
+          "game_ids": [
+            761,
+            2021
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "ARI +8.5",
+        "side": "away",
+        "line": 8.5
+      },
+      "records": {
+        "all_weeks_divisional": {
+          "ats": {
+            "W": 7,
+            "L": 6,
+            "P": 0
+          },
+          "games": 13,
+          "game_ids": [
+            1447,
+            1383,
+            548,
+            743,
+            1246,
+            1242,
+            4495,
+            4493,
+            3774,
+            3554,
+            3512,
+            3374,
+            2745
+          ]
+        },
+        "week3_divisional": {
+          "ats": {
+            "W": 0,
+            "L": 0,
+            "P": 0
+          },
+          "games": 0,
+          "game_ids": []
+        }
+      }
+    }
+  ]
+}

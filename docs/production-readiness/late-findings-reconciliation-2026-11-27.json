@@ -1,0 +1,263 @@
+{
+  "schema": "central-findings-reconciliation-v1",
+  "at_utc": "2026-11-27T23:01:02.497971+00:00",
+  "rows_before": 223,
+  "rows_after": 236,
+  "before_sha256": "88e2d0d5b2f826260a66cc1917ae6625159d8a6f06c3e49c9f538111c289d9df",
+  "after_sha256": "d932c24ce47e24f6720066d869d46138c846a5b009c8355f97855d8b9cc4cc55",
+  "backup": "/private/tmp/picksports-findings-late-reconciliation-68c5_fhq/findings-before.csv",
+  "updates": [
+    {
+      "id": "ALERT-RESERVATION-ACK-01",
+      "before": {
+        "id": "ALERT-RESERVATION-ACK-01",
+        "priority": "P1",
+        "status": "open_reproduced_repair_in_progress",
+        "evidence": "Isolatedactualpublic alertflow2fail1positive12assert; Notificationfake only",
+        "finding": "Cancelled UserAlertSent creation/save can emit a notification attempt without a quota/dedup reservation. Repair underway; ambiguous transport must retain no-auto-replay policy.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      },
+      "after": {
+        "id": "ALERT-RESERVATION-ACK-01",
+        "priority": "P1",
+        "status": "fixed_private_pending_full_release",
+        "evidence": "Actualbefore5fail1positive15assert;portable37/134;native7/43inclnativeDECIMAL;strictadoptede3aa1274...",
+        "finding": "Reservation persistence now checked before notification dispatch; sameownedcurrentprimarydesiredheader/cancellation/rewrite/delete controls. Ambiguous transport keeps reservation/noauto-replay. Included frozen9, release/production gates remain.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      }
+    },
+    {
+      "id": "MLB-CAPTURE-SECOND-BOUNDARY-01",
+      "before": {
+        "id": "MLB-CAPTURE-SECOND-BOUNDARY-01",
+        "priority": "P1",
+        "status": "open_reproduced_repair_in_progress",
+        "evidence": "Frozen8shard3 1error; deterministicactualpreview+1secondclockadvance1fail1assert",
+        "finding": "Post-preview DTO capture timestamp can disagree with earlier MLB observation capture metadata and refuse future-game publication. Builder-specific coherent recapture under review; no backstamp/math change.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      },
+      "after": {
+        "id": "MLB-CAPTURE-SECOND-BOUNDARY-01",
+        "priority": "P1",
+        "status": "fixed_private_pending_full_release",
+        "evidence": "Frozen8errorpreserved;actualpreview+1second beforefailure;corrected14/66portable/native;receipt55c546d...",
+        "finding": "Builder captures coherent post-preview DTO/source metadata under current guards; kickoff/source drift refuses. No historical backstamp/math retune. Included accepted frozen9; latercurrentwhole-treeproof pending.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      }
+    },
+    {
+      "id": "FPI-FENCE-01",
+      "before": {
+        "id": "FPI-FENCE-01",
+        "priority": "P1",
+        "status": "open_design",
+        "evidence": "CFBD season-wide FPI command versus ESPN-only provider coordinator",
+        "finding": "Overlapping acquisitions are not ordered by the new local transaction. Requires a deliberate season-wide CFBD reservation/lease/sequence and bounded-source/current-identity adapter; not a team-scope ESPN reuse or accepted production exception.",
+        "report": "fpi-atomic-batch-2026-11-26.md"
+      },
+      "after": {
+        "id": "FPI-FENCE-01",
+        "priority": "P1",
+        "status": "open_reproduced_repair_in_progress",
+        "evidence": "OriginalactualA\u2192B\u2192A1genuinefail1positive6assert;runtimev1peerwithheld8prototypefail1positive30assert;read-onlyprodcardinality22:56:06UTC",
+        "finding": "Dedicated CFBD season reservation/lease/sourcebudget/currentidentity implementation remains unadopted. Prototype final-write/PK/table/harmlessElo/activation/counter repairs and expired-fetch-cache ABA control/native range proofs pending. Current818teams/150mappings/818affiliations/138largestweek fit proposed cardinalities only. No activation or provider calls.",
+        "report": "fpi-atomic-batch-2026-11-26.md"
+      }
+    },
+    {
+      "id": "INTEGRATION-FRESH-01",
+      "before": {
+        "id": "INTEGRATION-FRESH-01",
+        "priority": "P1",
+        "status": "full_checkpoint_failed_scoped_repairs_in_progress",
+        "evidence": "Current6120 frozen complete7367passed6failed2skipped49578assert; isolated13/52",
+        "finding": "Latest complete run failed6cases. Export44/152 and initial-runID Recovery scopedrepairs address4; Remote completion2remainactive. Latercode isnotcoveredbythe completecheckpoint; no current whole-treegreen.",
+        "report": "current-full-checkpoint-2026-11-26.md"
+      },
+      "after": {
+        "id": "INTEGRATION-FRESH-01",
+        "priority": "P1",
+        "status": "accepted_frozen_checkpoint_later_integration_pending",
+        "evidence": "AcceptedFull9 exact9741pass62794assert0failed/error/skip;receipt efb93938d34c6ebd13779a3cee2e95e66539362d74e32914652e1c60fa84307d",
+        "finding": "Historical failed checkpoints preserved. Full9 is latest completed successful frozen local scope; later accepted CLI/selectors/OpenAPI/Release/Asset/CBB/idempotency/Group/AIreport/immutability/UI changes require a new combined checkpoint. No currentall-file or production signoff.",
+        "report": "full9-completed-checkpoint-reconciliation-2026-11-27.md"
+      }
+    },
+    {
+      "id": "ALERT-CLI-SCOPE-01",
+      "before": null,
+      "after": {
+        "id": "ALERT-CLI-SCOPE-01",
+        "priority": "P2",
+        "status": "fixed_private_pending_full_release",
+        "evidence": "Actual6fail2positive15\u21928/34;2Pint;adoption6bf2c518...",
+        "finding": "Explicit invalid sport no longer broadens to all sports or reaches delegates. Omitted allsport behavior retained; Dispatched label distinguishes transport acceptance.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      }
+    },
+    {
+      "id": "LEGACY-PREDICTION-SELECTOR-01",
+      "before": null,
+      "after": {
+        "id": "LEGACY-PREDICTION-SELECTOR-01",
+        "priority": "P2",
+        "status": "fixed_private_pending_full_release",
+        "evidence": "Actual4fail2positive9\u219258/1350;2Pint;adoption3488a37...",
+        "finding": "Legacy game selector validates before cast; directzero restrictive, malformed404, canonical behavior retained. No new auth/exploit/native certification.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      }
+    },
+    {
+      "id": "OPERATIONAL-CLI-SELECTORS-01",
+      "before": null,
+      "after": {
+        "id": "OPERATIONAL-CLI-SELECTORS-01",
+        "priority": "P1",
+        "status": "fixed_private_pending_full_release",
+        "evidence": "Actual26fail6positive51\u219232/71;4Pint;adoption4ce46bf...",
+        "finding": "Elo activate ID, CBB season and CFB drivegame/season explicit malformed/bare options refuse before delegate; supported historical IDs/seasons and omissions retained.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      }
+    },
+    {
+      "id": "OPENAPI-SELECTED-CONTRACTS-01",
+      "before": null,
+      "after": {
+        "id": "OPENAPI-SELECTED-CONTRACTS-01",
+        "priority": "P2",
+        "status": "fixed_private_pending_full_release",
+        "evidence": "Actual8fail7positive719\u219279/1652;2Pint;adoption8992380...",
+        "finding": "Selected retry/prop/path/filter/throttle schemas synchronized for same79paths124schemas; six gap groups repaired, allother122schemas preserved. Initial internalEventULID finding withdrawn, no storage type change.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      }
+    },
+    {
+      "id": "RELEASE-STATUS-PERSISTENCE-01",
+      "before": null,
+      "after": {
+        "id": "RELEASE-STATUS-PERSISTENCE-01",
+        "priority": "P1",
+        "status": "fixed_private_pending_full_release",
+        "evidence": "Actual7fail1positive11\u219233/187portable;native8/17;adoptionf494324...",
+        "finding": "Requested release status/date/actor/reason and providedconnection/table/key now acknowledged against currentprimary after save. No approval-policy bypass or arbitrarydefinition/concurrency certification.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      }
+    },
+    {
+      "id": "ASSET-MIRROR-PERSISTENCE-01",
+      "before": null,
+      "after": {
+        "id": "ASSET-MIRROR-PERSISTENCE-01",
+        "priority": "P1",
+        "status": "fixed_private_pending_full_release",
+        "evidence": "Actual25fail6positive83\u219240/151compat;native31/125;adoption19ada61...",
+        "finding": "Per-row source/owner/path identity and persisted desired mirror paths acknowledged; malformed explicit scopes refuse. No wholebatch/object cleanup/realbackend certificate; earlier successful rows/orphanobjects retained.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      }
+    },
+    {
+      "id": "CBB-TOURNAMENT-PERSISTENCE-01",
+      "before": null,
+      "after": {
+        "id": "CBB-TOURNAMENT-PERSISTENCE-01",
+        "priority": "P1",
+        "status": "fixed_private_pending_full_release",
+        "evidence": "Original9fail2positive34;withhelddraftPK1fail2assert;corrected13/81portable/native12/72;adoption4b16e853...",
+        "finding": "Tournament slot repair transaction acknowledges exact original PK/planned fields and finalslotset, rolls back failed cleanup or changed earlier slot; real/history protected. Initialcollection unbounded/nativeglobalconcurrency remain outside.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      }
+    },
+    {
+      "id": "IDEMPOTENCY-RECEIPT-PERSISTENCE-01",
+      "before": null,
+      "after": {
+        "id": "IDEMPOTENCY-RECEIPT-PERSISTENCE-01",
+        "priority": "P1",
+        "status": "fixed_private_pending_full_release",
+        "evidence": "Actual7fail1positive22\u219239/324compat/native8/99;adoption439d131...",
+        "finding": "Admitted local business writes roll back if replay receipt cancelled/rewritten/deleted/retargeted; staged owner/identity/response verified currentprimary. Normal pending/retry/replay preserved; no generalpayload/crossprocess/privilegedPDO guarantee.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      }
+    },
+    {
+      "id": "GROUP-PATCH-PERSISTENCE-01",
+      "before": null,
+      "after": {
+        "id": "GROUP-PATCH-PERSISTENCE-01",
+        "priority": "P1",
+        "status": "fixed_private_pending_full_release",
+        "evidence": "Actual5fail1positive18\u219243/294compat/nativefinal7/40;adoption4ece345...",
+        "finding": "Owner group PATCH no longer falsely succeeds after cancellation/rewrites/delete/PK/owner drift. Sameconnection locked currentrow and requestedname acknowledged; samekey retry/replay preserved. Initialmodelhydration/groupcreation/concurrency outside.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      }
+    },
+    {
+      "id": "OPERATIONS-AI-CHECK-VALIDITY-01",
+      "before": null,
+      "after": {
+        "id": "OPERATIONS-AI-CHECK-VALIDITY-01",
+        "priority": "P1",
+        "status": "fixed_private_pending_full_release",
+        "evidence": "Actual3fail2positive28\u21929/70incl4original;adoptionce2e56a...",
+        "finding": "Read-only AI readiness report uses existing checksCompleted, blocks unfinished/failed checks rather than clear/safe true. Completed and optional-summary-failure semantics/exit0 retained. No publishing approval/freshness policy change.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      }
+    },
+    {
+      "id": "CBB-ROSTER-QUIET-IMMUTABILITY-01",
+      "before": null,
+      "after": {
+        "id": "CBB-ROSTER-QUIET-IMMUTABILITY-01",
+        "priority": "P1",
+        "status": "fixed_private_pending_full_release",
+        "evidence": "Actual10quietfail4ordinary+1creationpositive29\u219274/775compat/native15/49;adoption280b691...",
+        "finding": "Existing shared immutable-model guard protects known persisted ordinary/quiet methods on roster snapshot/entry; new creation and knownAt retained. RawSQL/admin/cascades/privilegedstate separate; trait no-op/unsaveddelete refusal disclosed.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      }
+    },
+    {
+      "id": "NFL-SIGNAL-QUIET-IMMUTABILITY-01",
+      "before": null,
+      "after": {
+        "id": "NFL-SIGNAL-QUIET-IMMUTABILITY-01",
+        "priority": "P1",
+        "status": "fixed_private_pending_full_release",
+        "evidence": "Actual10quietfail8positive94\u219259/444compat/native18/134;adoption9c4b3d84...",
+        "finding": "Known instance methods including quiet/withoutEvents cannot change captured signal observations. Actual recording/materialization/grading retained without invented proof markers; rawSQL/privilegedstate and broaderPIT separate.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      }
+    },
+    {
+      "id": "TOP-PERFORMER-OBSERVATION-01",
+      "before": null,
+      "after": {
+        "id": "TOP-PERFORMER-OBSERVATION-01",
+        "priority": "P2",
+        "status": "fixed_private_pending_full_release",
+        "evidence": "Correctednumeric4fail1positive;combineddisplayname5fail1positive;ALL639Node+quality/clientSSR0;adoption84215f6...",
+        "finding": "Final basketball card distinguishes unavailable PTS/REB/AST/shooting from realzero and uses actual V2 display_name. Prior633tests retained+6new,380outputs/177obsoleteassetdeletes/2commentgeneratedfiles acknowledged. No math/sort/backend/browser/production certificate.",
+        "report": "actual-main-scoped-repair-adoptions-2026-11-27.json"
+      }
+    },
+    {
+      "id": "PROD-PYTHON-RUNTIME-01",
+      "before": {
+        "id": "PROD-PYTHON-RUNTIME-01",
+        "priority": "P1 release gate",
+        "status": "distribution_metadata_absent_effective_configuration_unknown",
+        "evidence": "Read-only current Cloud release +CPython3.12.3 Linuxaarch64 default interpreter metadata;22:08UTC exact-name probe",
+        "finding": "No metadata for MLB/NFL/scientific packages in checked /usr/bin/python3. Configured overrides/venvs and effective worker runtime remain unknown; no ML outage or candidate Linux compatibility inferred.",
+        "report": "production-python-runtime-metadata-2026-11-26.md"
+      },
+      "after": {
+        "id": "PROD-PYTHON-RUNTIME-01",
+        "priority": "P1 release gate",
+        "status": "distribution_metadata_absent_effective_configuration_unknown",
+        "evidence": "Existing production CPython3.12.3/aarch64 scientific metadata absent; isolatedLinux proof2ae0f6aa...imports+NFL/MLBnumeric pass",
+        "finding": "No metadata for MLB/NFL/scientific packages in checked /usr/bin/python3. Configured overrides/venvs and effective worker runtime remain unknown; no ML outage or candidate Linux compatibility inferred. Isolated Ubuntu Linux3.12.3/aarch64/glibc2.39 offline33wheel imports and exact NFL/MLB numeric canaries now pass; no production install/activation or PHP interoperability follows.",
+        "report": "isolated-linux-runtime-qualification-2026-11-27.json"
+      }
+    }
+  ],
+  "scope": "Confirmed indexed private repairs and currentfrozencheckpoint facts only; no production/allfile/combinedcurrent certificate. Other historical findings unchanged. Source-only concerns stay in owningreviewreports until actualreproduction."
+}

@@ -1,0 +1,7 @@
+{
+  "base_manifest_sha256": "9f535798b9e4317a5a1bbd7d7b336be249df626039bfe8922162eecf097eb828",
+  "updated_hashes": {
+    "tests/Feature/MLB/ExportTrainingDataCommandTest.php": "b8f00f9e8095cc9f1bc30b7dc81ef9a693f6320f29efeb5da4666f0126a9ee00"
+  },
+  "scope": "Actual owned future capture fixtures +later unmarked legacy vs newer claimed-invalid selection; runtime unchanged"
+}

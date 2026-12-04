@@ -1,0 +1,1323 @@
+{
+  "status": "snapshot_rule_matches_not_graded_ATS_records",
+  "matches": [
+    {
+      "team": "Incarnate Word",
+      "opponent": "Texas State",
+      "line": 30.5,
+      "time": "2026-09-26T17:00:00-05:00",
+      "rule": "big_dog_efficiency",
+      "label": "Three touchdown underdog retains offensive efficiency",
+      "conditions": [
+        {
+          "context.spread": 30.5
+        },
+        {
+          "t.yards_per_play": 6.504274
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Incarnate Word",
+      "opponent": "Texas State",
+      "line": 30.5,
+      "time": "2026-09-26T17:00:00-05:00",
+      "rule": "high_volume_turnovers",
+      "label": "High attempt volume combines with turnovers",
+      "conditions": [
+        {
+          "tl.plays": 75.333
+        },
+        {
+          "t.turnovers_per_game": 3.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Texas State",
+      "opponent": "Incarnate Word",
+      "line": -30.5,
+      "time": "2026-09-26T17:00:00-05:00",
+      "rule": "big_favorite_turnovers",
+      "label": "Three touchdown favorite has turnover risk",
+      "conditions": [
+        {
+          "context.spread": -30.5
+        },
+        {
+          "t.turnovers_per_game": 2
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Texas State",
+      "opponent": "Incarnate Word",
+      "line": -30.5,
+      "time": "2026-09-26T17:00:00-05:00",
+      "rule": "big_favorite_run",
+      "label": "Three touchdown favorite relies on rushing production",
+      "conditions": [
+        {
+          "context.spread": -30.5
+        },
+        {
+          "t.rushing_yards_per_game": 262.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Texas State",
+      "opponent": "Incarnate Word",
+      "line": -30.5,
+      "time": "2026-09-26T17:00:00-05:00",
+      "rule": "favorite_rating_deficit",
+      "label": "Favorite has lower Elo than opponent",
+      "conditions": [
+        {
+          "context.spread": -30.5
+        },
+        {
+          "team.elo": 1495
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Western Kentucky",
+      "opponent": "Mercyhurst",
+      "line": -40.5,
+      "time": "2026-09-26T18:00:00-05:00",
+      "rule": "big_favorite_turnovers",
+      "label": "Three touchdown favorite has turnover risk",
+      "conditions": [
+        {
+          "context.spread": -40.5
+        },
+        {
+          "t.turnovers_per_game": 2.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Western Kentucky",
+      "opponent": "Mercyhurst",
+      "line": -40.5,
+      "time": "2026-09-26T18:00:00-05:00",
+      "rule": "favorite_rating_deficit",
+      "label": "Favorite has lower Elo than opponent",
+      "conditions": [
+        {
+          "context.spread": -40.5
+        },
+        {
+          "team.elo": 1474
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Central Arkansas",
+      "opponent": "Florida State",
+      "line": 46.5,
+      "time": "2026-09-26T14:00:00-05:00",
+      "rule": "big_dog_efficiency",
+      "label": "Three touchdown underdog retains offensive efficiency",
+      "conditions": [
+        {
+          "context.spread": 46.5
+        },
+        {
+          "t.yards_per_play": 6.359375
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Florida State",
+      "opponent": "Central Arkansas",
+      "line": -46.5,
+      "time": "2026-09-26T14:00:00-05:00",
+      "rule": "favorite_rating_deficit",
+      "label": "Favorite has lower Elo than opponent",
+      "conditions": [
+        {
+          "context.spread": -46.5
+        },
+        {
+          "team.elo": 1448
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Duke",
+      "opponent": "William & Mary",
+      "line": -43.5,
+      "time": "2026-09-26T14:30:00-05:00",
+      "rule": "big_favorite_defense",
+      "label": "Three touchdown favorite has strong scoring defense",
+      "conditions": [
+        {
+          "context.spread": -43.5
+        },
+        {
+          "t.points_allowed_per_game": 12.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Buffalo",
+      "opponent": "Robert Morris",
+      "line": -28.5,
+      "time": "2026-09-26T14:30:00-05:00",
+      "rule": "big_favorite_turnovers",
+      "label": "Three touchdown favorite has turnover risk",
+      "conditions": [
+        {
+          "context.spread": -28.5
+        },
+        {
+          "t.turnovers_per_game": 2
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Buffalo",
+      "opponent": "Robert Morris",
+      "line": -28.5,
+      "time": "2026-09-26T14:30:00-05:00",
+      "rule": "favorite_rating_deficit",
+      "label": "Favorite has lower Elo than opponent",
+      "conditions": [
+        {
+          "context.spread": -28.5
+        },
+        {
+          "team.elo": 1429
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Florida International",
+      "opponent": "Long Island University",
+      "line": -36.5,
+      "time": "2026-09-26T17:00:00-05:00",
+      "rule": "big_favorite_defense",
+      "label": "Three touchdown favorite has strong scoring defense",
+      "conditions": [
+        {
+          "context.spread": -36.5
+        },
+        {
+          "t.points_allowed_per_game": 18.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Florida International",
+      "opponent": "Long Island University",
+      "line": -36.5,
+      "time": "2026-09-26T17:00:00-05:00",
+      "rule": "big_favorite_turnovers",
+      "label": "Three touchdown favorite has turnover risk",
+      "conditions": [
+        {
+          "context.spread": -36.5
+        },
+        {
+          "t.turnovers_per_game": 2.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Florida International",
+      "opponent": "Long Island University",
+      "line": -36.5,
+      "time": "2026-09-26T17:00:00-05:00",
+      "rule": "losing_covering",
+      "label": "Losing record coexists with winning ATS record",
+      "conditions": [
+        {
+          "t.win_rate": 0.333333
+        },
+        {
+          "t.ats_cover_rate": 0.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Florida International",
+      "opponent": "Long Island University",
+      "line": -36.5,
+      "time": "2026-09-26T17:00:00-05:00",
+      "rule": "favorite_rating_deficit",
+      "label": "Favorite has lower Elo than opponent",
+      "conditions": [
+        {
+          "context.spread": -36.5
+        },
+        {
+          "team.elo": 1458
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Massachusetts",
+      "opponent": "Sacramento State",
+      "line": -4.5,
+      "time": "2026-09-26T20:00:00-05:00",
+      "rule": "ats_with_takeaways",
+      "label": "Recent covers coexist with positive turnover margin",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0.666667
+        },
+        {
+          "r.turnover_margin_per_game": 2.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Massachusetts",
+      "opponent": "Sacramento State",
+      "line": -4.5,
+      "time": "2026-09-26T20:00:00-05:00",
+      "rule": "favorite_rating_deficit",
+      "label": "Favorite has lower Elo than opponent",
+      "conditions": [
+        {
+          "context.spread": -4.5
+        },
+        {
+          "team.elo": 1334
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Sacramento State",
+      "opponent": "Massachusetts",
+      "line": 4.5,
+      "time": "2026-09-26T20:00:00-05:00",
+      "rule": "home_dog_ats",
+      "label": "Home underdog has positive recent ATS record",
+      "conditions": [
+        {
+          "context.home": true
+        },
+        {
+          "context.spread": 4.5
+        },
+        {
+          "r.ats_cover_rate": 0.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Sacramento State",
+      "opponent": "Massachusetts",
+      "line": 4.5,
+      "time": "2026-09-26T20:00:00-05:00",
+      "rule": "losing_covering",
+      "label": "Losing record coexists with winning ATS record",
+      "conditions": [
+        {
+          "t.win_rate": 0.25
+        },
+        {
+          "t.ats_cover_rate": 0.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Tulsa",
+      "opponent": "Arkansas",
+      "line": 7.0,
+      "time": "2026-09-26T19:00:00-05:00",
+      "rule": "underdog_rating_edge",
+      "label": "Underdog has higher FPI than opponent",
+      "conditions": [
+        {
+          "context.spread": 7.0
+        },
+        {
+          "tm.fpi": -1
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Arkansas",
+      "opponent": "Tulsa",
+      "line": -7.0,
+      "time": "2026-09-26T19:00:00-05:00",
+      "rule": "favorite_rating_deficit",
+      "label": "Favorite has lower Elo than opponent",
+      "conditions": [
+        {
+          "context.spread": -7.0
+        },
+        {
+          "team.elo": 1422
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Arkansas",
+      "opponent": "Tulsa",
+      "line": -7.0,
+      "time": "2026-09-26T19:00:00-05:00",
+      "rule": "key_seven",
+      "label": "Seven point line with close historical margins",
+      "conditions": [
+        {
+          "context.spread": -7.0
+        },
+        {
+          "t.margin_per_game": -14.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Ohio",
+      "opponent": "Stonehill",
+      "line": -32.5,
+      "time": "2026-09-26T14:30:00-05:00",
+      "rule": "losing_covering",
+      "label": "Losing record coexists with winning ATS record",
+      "conditions": [
+        {
+          "t.win_rate": 0.333333
+        },
+        {
+          "t.ats_cover_rate": 0.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "NC State",
+      "opponent": "App State",
+      "line": -13.5,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "favorite_rating_deficit",
+      "label": "Favorite has lower Elo than opponent",
+      "conditions": [
+        {
+          "context.spread": -13.5
+        },
+        {
+          "team.elo": 1484
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Troy",
+      "opponent": "Utah State",
+      "line": 3.0,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "winning_not_covering",
+      "label": "Winning record coexists with losing ATS record",
+      "conditions": [
+        {
+          "t.win_rate": 0.666667
+        },
+        {
+          "t.ats_cover_rate": 0.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Troy",
+      "opponent": "Utah State",
+      "line": 3.0,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "noncovers_improving_yards",
+      "label": "Recent noncovers coexist with improving yardage",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0.333333
+        },
+        {
+          "r.total_yards_per_game": 364
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Troy",
+      "opponent": "Utah State",
+      "line": 3.0,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "underdog_rating_edge",
+      "label": "Underdog has higher FPI than opponent",
+      "conditions": [
+        {
+          "context.spread": 3.0
+        },
+        {
+          "tm.fpi": -6
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Utah State",
+      "opponent": "Troy",
+      "line": -3.0,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "favorite_rating_deficit",
+      "label": "Favorite has lower Elo than opponent",
+      "conditions": [
+        {
+          "context.spread": -3.0
+        },
+        {
+          "team.elo": 1445
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Houston Christian",
+      "opponent": "North Texas",
+      "line": 38.5,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "big_dog_efficiency",
+      "label": "Three touchdown underdog retains offensive efficiency",
+      "conditions": [
+        {
+          "context.spread": 38.5
+        },
+        {
+          "t.yards_per_play": 6.028226
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Houston Christian",
+      "opponent": "North Texas",
+      "line": 38.5,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "big_dog_ball_security",
+      "label": "Three touchdown underdog protects possession",
+      "conditions": [
+        {
+          "context.spread": 38.5
+        },
+        {
+          "t.turnovers_per_game": 0.75
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "South Florida",
+      "opponent": "Bowling Green",
+      "line": -18.0,
+      "time": "2026-09-26T16:00:00-05:00",
+      "rule": "ats_with_takeaways",
+      "label": "Recent covers coexist with positive turnover margin",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0.666667
+        },
+        {
+          "r.turnover_margin_per_game": 1.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "UConn",
+      "opponent": "Miami (OH)",
+      "line": 3.0,
+      "time": "2026-09-26T14:30:00-05:00",
+      "rule": "underdog_rating_edge",
+      "label": "Underdog has higher FPI than opponent",
+      "conditions": [
+        {
+          "context.spread": 3.0
+        },
+        {
+          "tm.fpi": -5.8
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Miami (OH)",
+      "opponent": "UConn",
+      "line": -3.0,
+      "time": "2026-09-26T14:30:00-05:00",
+      "rule": "favorite_rating_deficit",
+      "label": "Favorite has lower Elo than opponent",
+      "conditions": [
+        {
+          "context.spread": -3.0
+        },
+        {
+          "team.elo": 1482
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Washington",
+      "opponent": "Minnesota",
+      "line": -10.0,
+      "time": "2026-09-26T22:00:00-05:00",
+      "rule": "winning_not_covering",
+      "label": "Winning record coexists with losing ATS record",
+      "conditions": [
+        {
+          "t.win_rate": 1
+        },
+        {
+          "t.ats_cover_rate": 0
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Washington",
+      "opponent": "Minnesota",
+      "line": -10.0,
+      "time": "2026-09-26T22:00:00-05:00",
+      "rule": "noncovers_improving_yards",
+      "label": "Recent noncovers coexist with improving yardage",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0
+        },
+        {
+          "r.total_yards_per_game": 434.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Missouri State",
+      "opponent": "SMU",
+      "line": 33.0,
+      "time": "2026-09-26T20:00:00-05:00",
+      "rule": "big_dog_efficiency",
+      "label": "Three touchdown underdog retains offensive efficiency",
+      "conditions": [
+        {
+          "context.spread": 33.0
+        },
+        {
+          "t.yards_per_play": 6.240437
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Missouri State",
+      "opponent": "SMU",
+      "line": 33.0,
+      "time": "2026-09-26T20:00:00-05:00",
+      "rule": "big_dog_ball_security",
+      "label": "Three touchdown underdog protects possession",
+      "conditions": [
+        {
+          "context.spread": 33.0
+        },
+        {
+          "t.turnovers_per_game": 1
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "SMU",
+      "opponent": "Missouri State",
+      "line": -33.0,
+      "time": "2026-09-26T20:00:00-05:00",
+      "rule": "big_favorite_turnovers",
+      "label": "Three touchdown favorite has turnover risk",
+      "conditions": [
+        {
+          "context.spread": -33.0
+        },
+        {
+          "t.turnovers_per_game": 2.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Nevada",
+      "opponent": "Air Force",
+      "line": 6.0,
+      "time": "2026-09-26T21:30:00-05:00",
+      "rule": "noncovers_improving_yards",
+      "label": "Recent noncovers coexist with improving yardage",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0.333333
+        },
+        {
+          "r.total_yards_per_game": 366
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Iowa",
+      "opponent": "Michigan",
+      "line": 5.5,
+      "time": "2026-09-26T14:30:00-05:00",
+      "rule": "ats_with_takeaways",
+      "label": "Recent covers coexist with positive turnover margin",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0.666667
+        },
+        {
+          "r.turnover_margin_per_game": 1
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Rice",
+      "opponent": "Fresno State",
+      "line": 13.0,
+      "time": "2026-09-26T21:00:00-05:00",
+      "rule": "losing_covering",
+      "label": "Losing record coexists with winning ATS record",
+      "conditions": [
+        {
+          "t.win_rate": 0.333333
+        },
+        {
+          "t.ats_cover_rate": 0.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Fresno State",
+      "opponent": "Rice",
+      "line": -13.0,
+      "time": "2026-09-26T21:00:00-05:00",
+      "rule": "ats_with_takeaways",
+      "label": "Recent covers coexist with positive turnover margin",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0.666667
+        },
+        {
+          "r.turnover_margin_per_game": 1.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Middle Tennessee",
+      "opponent": "Jacksonville State",
+      "line": 7.5,
+      "time": "2026-09-26T18:00:00-05:00",
+      "rule": "ats_with_takeaways",
+      "label": "Recent covers coexist with positive turnover margin",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 1
+        },
+        {
+          "r.turnover_margin_per_game": 1.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Florida Atlantic",
+      "opponent": "UL Monroe",
+      "line": -11.5,
+      "time": "2026-09-26T19:00:00-05:00",
+      "rule": "ats_without_efficiency",
+      "label": "Recent covers coexist with poor offensive efficiency",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0.666667
+        },
+        {
+          "r.yards_per_play": 4.391489
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Florida Atlantic",
+      "opponent": "UL Monroe",
+      "line": -11.5,
+      "time": "2026-09-26T19:00:00-05:00",
+      "rule": "ats_with_takeaways",
+      "label": "Recent covers coexist with positive turnover margin",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0.666667
+        },
+        {
+          "r.turnover_margin_per_game": 1
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Florida Atlantic",
+      "opponent": "UL Monroe",
+      "line": -11.5,
+      "time": "2026-09-26T19:00:00-05:00",
+      "rule": "high_volume_low_efficiency",
+      "label": "High attempt volume masks weak offensive efficiency",
+      "conditions": [
+        {
+          "tl.plays": 77.2
+        },
+        {
+          "t.yards_per_play": 4.391489
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "UL Monroe",
+      "opponent": "Florida Atlantic",
+      "line": 11.5,
+      "time": "2026-09-26T19:00:00-05:00",
+      "rule": "noncovers_improving_yards",
+      "label": "Recent noncovers coexist with improving yardage",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0.333333
+        },
+        {
+          "r.total_yards_per_game": 348.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Oregon",
+      "opponent": "USC",
+      "line": -3.5,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "winning_not_covering",
+      "label": "Winning record coexists with losing ATS record",
+      "conditions": [
+        {
+          "t.win_rate": 0.666667
+        },
+        {
+          "t.ats_cover_rate": 0.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Oregon",
+      "opponent": "USC",
+      "line": -3.5,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "noncovers_improving_yards",
+      "label": "Recent noncovers coexist with improving yardage",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0.333333
+        },
+        {
+          "r.total_yards_per_game": 506
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "USC",
+      "opponent": "Oregon",
+      "line": 3.5,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "winning_not_covering",
+      "label": "Winning record coexists with losing ATS record",
+      "conditions": [
+        {
+          "t.win_rate": 1
+        },
+        {
+          "t.ats_cover_rate": 0.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "USC",
+      "opponent": "Oregon",
+      "line": 3.5,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "noncovers_improving_yards",
+      "label": "Recent noncovers coexist with improving yardage",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0.333333
+        },
+        {
+          "r.total_yards_per_game": 498.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Arkansas State",
+      "opponent": "Kennesaw State",
+      "line": -6.0,
+      "time": "2026-09-26T18:00:00-05:00",
+      "rule": "favorite_rating_deficit",
+      "label": "Favorite has lower Elo than opponent",
+      "conditions": [
+        {
+          "context.spread": -6.0
+        },
+        {
+          "team.elo": 1448
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Stanford",
+      "opponent": "Georgia Tech",
+      "line": 3.0,
+      "time": "2026-09-26T21:30:00-05:00",
+      "rule": "noncovers_improving_yards",
+      "label": "Recent noncovers coexist with improving yardage",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0.333333
+        },
+        {
+          "r.total_yards_per_game": 339.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Wisconsin",
+      "opponent": "Penn State",
+      "line": 10.0,
+      "time": "2026-09-26T16:00:00-05:00",
+      "rule": "winning_not_covering",
+      "label": "Winning record coexists with losing ATS record",
+      "conditions": [
+        {
+          "t.win_rate": 0.666667
+        },
+        {
+          "t.ats_cover_rate": 0.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Wisconsin",
+      "opponent": "Penn State",
+      "line": 10.0,
+      "time": "2026-09-26T16:00:00-05:00",
+      "rule": "noncovers_improving_yards",
+      "label": "Recent noncovers coexist with improving yardage",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0.333333
+        },
+        {
+          "r.total_yards_per_game": 389.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Wisconsin",
+      "opponent": "Penn State",
+      "line": 10.0,
+      "time": "2026-09-26T16:00:00-05:00",
+      "rule": "low_volume_efficiency",
+      "label": "Low attempt volume masks strong offensive efficiency",
+      "conditions": [
+        {
+          "tl.plays": 55.4
+        },
+        {
+          "t.yards_per_play": 6.60452
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Western Michigan",
+      "opponent": "Boise State",
+      "line": 7.0,
+      "time": "2026-09-26T14:30:00-05:00",
+      "rule": "home_dog_ats",
+      "label": "Home underdog has positive recent ATS record",
+      "conditions": [
+        {
+          "context.home": true
+        },
+        {
+          "context.spread": 7.0
+        },
+        {
+          "r.ats_cover_rate": 0.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Western Michigan",
+      "opponent": "Boise State",
+      "line": 7.0,
+      "time": "2026-09-26T14:30:00-05:00",
+      "rule": "ats_with_takeaways",
+      "label": "Recent covers coexist with positive turnover margin",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0.666667
+        },
+        {
+          "r.turnover_margin_per_game": 1.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "New Mexico",
+      "opponent": "New Mexico State",
+      "line": -11.0,
+      "time": "2026-09-26T14:30:00-05:00",
+      "rule": "ats_with_takeaways",
+      "label": "Recent covers coexist with positive turnover margin",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 1
+        },
+        {
+          "r.turnover_margin_per_game": 3.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "LSU",
+      "opponent": "Texas A&M",
+      "line": -8.0,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "winning_not_covering",
+      "label": "Winning record coexists with losing ATS record",
+      "conditions": [
+        {
+          "t.win_rate": 0.666667
+        },
+        {
+          "t.ats_cover_rate": 0.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "LSU",
+      "opponent": "Texas A&M",
+      "line": -8.0,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "noncovers_improving_yards",
+      "label": "Recent noncovers coexist with improving yardage",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0.333333
+        },
+        {
+          "r.total_yards_per_game": 500.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "LSU",
+      "opponent": "Texas A&M",
+      "line": -8.0,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "favorite_rating_deficit",
+      "label": "Favorite has lower Elo than opponent",
+      "conditions": [
+        {
+          "context.spread": -8.0
+        },
+        {
+          "team.elo": 1580
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Arizona",
+      "opponent": "Washington State",
+      "line": -10.5,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "winning_not_covering",
+      "label": "Winning record coexists with losing ATS record",
+      "conditions": [
+        {
+          "t.win_rate": 0.666667
+        },
+        {
+          "t.ats_cover_rate": 0
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Arizona",
+      "opponent": "Washington State",
+      "line": -10.5,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "noncovers_improving_yards",
+      "label": "Recent noncovers coexist with improving yardage",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0
+        },
+        {
+          "r.total_yards_per_game": 429.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Washington State",
+      "opponent": "Arizona",
+      "line": 10.5,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "home_dog_ats",
+      "label": "Home underdog has positive recent ATS record",
+      "conditions": [
+        {
+          "context.home": true
+        },
+        {
+          "context.spread": 10.5
+        },
+        {
+          "r.ats_cover_rate": 0.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Washington State",
+      "opponent": "Arizona",
+      "line": 10.5,
+      "time": "2026-09-26T18:30:00-05:00",
+      "rule": "losing_covering",
+      "label": "Losing record coexists with winning ATS record",
+      "conditions": [
+        {
+          "t.win_rate": 0.333333
+        },
+        {
+          "t.ats_cover_rate": 0.666667
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Ole Miss",
+      "opponent": "Florida",
+      "line": 3.5,
+      "time": "2026-09-26T14:30:00-05:00",
+      "rule": "winning_not_covering",
+      "label": "Winning record coexists with losing ATS record",
+      "conditions": [
+        {
+          "t.win_rate": 1
+        },
+        {
+          "t.ats_cover_rate": 0.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Ole Miss",
+      "opponent": "Florida",
+      "line": 3.5,
+      "time": "2026-09-26T14:30:00-05:00",
+      "rule": "underdog_rating_edge",
+      "label": "Underdog has higher FPI than opponent",
+      "conditions": [
+        {
+          "context.spread": 3.5
+        },
+        {
+          "tm.fpi": 17.7
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Florida",
+      "opponent": "Ole Miss",
+      "line": -3.5,
+      "time": "2026-09-26T14:30:00-05:00",
+      "rule": "favorite_rating_deficit",
+      "label": "Favorite has lower Elo than opponent",
+      "conditions": [
+        {
+          "context.spread": -3.5
+        },
+        {
+          "team.elo": 1523
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Vanderbilt",
+      "opponent": "Auburn",
+      "line": 9.5,
+      "time": "2026-09-26T15:15:00-05:00",
+      "rule": "winning_not_covering",
+      "label": "Winning record coexists with losing ATS record",
+      "conditions": [
+        {
+          "t.win_rate": 1
+        },
+        {
+          "t.ats_cover_rate": 0.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Auburn",
+      "opponent": "Vanderbilt",
+      "line": -9.5,
+      "time": "2026-09-26T15:15:00-05:00",
+      "rule": "winning_not_covering",
+      "label": "Winning record coexists with losing ATS record",
+      "conditions": [
+        {
+          "t.win_rate": 0.666667
+        },
+        {
+          "t.ats_cover_rate": 0.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Auburn",
+      "opponent": "Vanderbilt",
+      "line": -9.5,
+      "time": "2026-09-26T15:15:00-05:00",
+      "rule": "noncovers_improving_yards",
+      "label": "Recent noncovers coexist with improving yardage",
+      "conditions": [
+        {
+          "r.ats_cover_rate": 0.333333
+        },
+        {
+          "r.total_yards_per_game": 458.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Auburn",
+      "opponent": "Vanderbilt",
+      "line": -9.5,
+      "time": "2026-09-26T15:15:00-05:00",
+      "rule": "favorite_rating_deficit",
+      "label": "Favorite has lower Elo than opponent",
+      "conditions": [
+        {
+          "context.spread": -9.5
+        },
+        {
+          "team.elo": 1480
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Central Michigan",
+      "opponent": "Miami",
+      "line": 41.5,
+      "time": "2026-09-26T17:30:00-05:00",
+      "rule": "winning_not_covering",
+      "label": "Winning record coexists with losing ATS record",
+      "conditions": [
+        {
+          "t.win_rate": 0.666667
+        },
+        {
+          "t.ats_cover_rate": 0.333333
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Miami",
+      "opponent": "Central Michigan",
+      "line": -41.5,
+      "time": "2026-09-26T17:30:00-05:00",
+      "rule": "big_favorite_defense",
+      "label": "Three touchdown favorite has strong scoring defense",
+      "conditions": [
+        {
+          "context.spread": -41.5
+        },
+        {
+          "t.points_allowed_per_game": 11
+        }
+      ],
+      "ats_record": null
+    },
+    {
+      "team": "Miami",
+      "opponent": "Central Michigan",
+      "line": -41.5,
+      "time": "2026-09-26T17:30:00-05:00",
+      "rule": "big_favorite_run",
+      "label": "Three touchdown favorite relies on rushing production",
+      "conditions": [
+        {
+          "context.spread": -41.5
+        },
+        {
+          "t.rushing_yards_per_game": 236.333333
+        }
+      ],
+      "ats_record": null
+    }
+  ]
+}

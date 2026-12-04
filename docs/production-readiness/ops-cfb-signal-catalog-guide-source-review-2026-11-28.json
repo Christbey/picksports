@@ -1,0 +1,10 @@
+{
+  "status": "SOURCE_ONLY_COMPLETE_DOCUMENTATION_REVIEW",
+  "coverage_csv": "ops-cfb-signal-catalog-guide-complete-2026-11-28.csv",
+  "coverage_sha256": "b3237fc81eac9d29838bf3df7c8f4c6b4735908d16854f63d35a5294790b7beb",
+  "targeted_sources_only": {
+    "app/Services/CFB/Signals/CfbFootballSignalCatalog.php": "2fed09ea4e2eb3e1a524c5af2869a6aa3c673d1c05ed9eec09b9631e8f2d8597",
+    "app/Services/CFB/Signals/CfbFootballSignalJointModel.php": "3b8475f62c4d1fa11d4332b0286e5993d78909a1bd60d32b6cf391ffbab9ff8b"
+  },
+  "limits": "All primary prose and condition rows read in bounded chunks. Source policy/sample/penalty excerpts checked, not new transitive whole source credit. No fitting or PHP execution, production activation, forecast/math change or statistical-validation endorsement; no unique-firstread count."
+}

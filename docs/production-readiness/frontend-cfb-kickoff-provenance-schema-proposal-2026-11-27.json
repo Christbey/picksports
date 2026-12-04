@@ -1,0 +1,63 @@
+{
+  "status": "Proposed expand-first contract; no migration/runtime implementation yet",
+  "source_hashes": {
+    "database/migrations/2026_01_30_030201_create_cfb_games_table.php": "171bec05063fe957253fe6a05f067d323506931154b0ded4d42dea69132bf998",
+    "app/DataTransferObjects/ESPN/Concerns/ParsesEspnGameFields.php": "1ae86fc505a728ae978f4048cc2381e823a3fbc91f0effcf2c6791afc2c01876",
+    "app/DataTransferObjects/ESPN/GameData.php": "b8cf9977bf5b44d5714a49adc0580938425858b3d716b4c0822d16a7b5d268ce",
+    "app/Actions/ESPN/CFB/SyncGamesFromSchedule.php": "175c160297a15a7d329c70630d3b2dda2857140706c41e417cecdf87c27865b9",
+    "app/Actions/ESPN/CFB/SyncGamesFromScoreboard.php": "2429239d7d48983fbd6f835c32a35111753954c5b1e00801f59582ae09b3a984",
+    "app/Actions/ESPN/CFB/SyncGameMetadata.php": "6e714e8f861073b866df43bafbfcd46ddc0d33dbd5fc977b414482125b1aaa9e",
+    "app/Support/MLB/MlbGameStart.php": "c0b9bb0cdbcd97798a24f9f0305e18f58414bb2a2cbdf3cd5382b28f04d4f763",
+    "app/Support/NFL/NflGameStart.php": "aaca73fddeca24e5f88ae8f42c6384a14f4185ff7900e92bcb20f2bdba269ada",
+    "app/Services/Sports/SportEventIdentitySynchronizer.php": "6a38185cbcc6f377975cc044cef1bd29d877fa630f6dd57803e1d672291f1b1c"
+  },
+  "evidence": {
+    "receipt": "/private/tmp/frontend-followups-2026-11-27/cfb-schedule-clock-before.json",
+    "sha256": "662890b0a387896d0bfec7e28f59ff3e59a46cf2de5be7060ad5513b9580f317",
+    "result": "Actual mocked-schedule execute3semanticfail1knownUTCmidnightpositive17assert; valid native TIME-shaped04/06 stored, SQLite persistence not native-engine admission claim"
+  },
+  "existing_conventions": [
+    "MLB separate scalar start provenance boundcurrent identity/clock andlegacy_time_unverified; do not reuse MLB assurance claims.",
+    "NFL exactrawpayloadmissingness classification, neverguessall00missing. CFB has no retainedraw/TBD marker today.",
+    "Generic event synchronizer writes starts_at throughcurrentStoredStartsAt, so any CFBqualifiedclock policy must feed that seam explicitly; old canonicalevent cannot serveasfallback aroundunknowncurrentGame."
+  ],
+  "proposed_schema": {
+    "table": "cfb_games",
+    "add": "nullable JSON kickoff_observation (no backfill, no timecolumnchange)",
+    "bounded": "writer createsfixedkeys only; encoded<=1024bytes; rawsource date<=64bytes; sourceenum only; bounded SQL rawCASE forreadprobes beforeJSONdecode; malformed/partial/oversizeddeclinesknownstatus",
+    "fields": [
+      "version=1",
+      "source enum espn_schedule/espn_scoreboard/espn_verified_summary",
+      "raw_date <=64",
+      "date_valid bool|null",
+      "time_valid bool|null",
+      "time_tbd bool"
+    ],
+    "not_stored": [
+      "Fullproviderpayload",
+      "URLs/credentials",
+      "inventedsource timestamp",
+      "localupdated_at asproviderfreshness",
+      "historicalassurancebackstamp"
+    ]
+  },
+  "known_contract": [
+    "Knownrequiresversion/schema/sourcevalid +explicitoffset/Z fullvalidISOdate/time +no falsevalidityflag +noTBD, andderivedUTCdate/time exactlymatchescurrentstoredfields. Real00isvalid.",
+    "Explicitfalseflags/TBD/dateonly/naiveinvalid timestamp ->knownstartnull evenif legacyTIMEcarrier remains04/00/06. Missing/partialobservation ->legacy_clock_unverified, NOT knownfromabsence.",
+    "Source transportreceipt isnot providerobservedfreshness. No existingrowbackfill; freshlyqualifiedESPNpayload cancreatecurrentobservation.",
+    "Schedule/scoreboard creation+update andverifiedmetadata update allwriteobservationatomicallywithdate/time/currentowneridentity; existingverifiedmetadata refusal remainsnochange onunconfirmedpayload unlessseparatelyauthorizedstatusdowngradepolicy.",
+    "Need explicit decision on unconfirmedmetadata refresh: retainoldobservation aslastknownhistorical butcurrentclockunknown requiresnewunconfirmedreceipt; currentactionrefusesentirepayload, so cannoteraseexistingqualifiedstartonrefusedresponse."
+  ],
+  "consumer_contracts": {
+    "exact_cutoffs": "Known-only pregameeligibility/syncqueue/preparation/shadowsnapshot; current-afterIOknowncheck beforepersist. Unknownskip orwithhold; no guessedinstant.",
+    "live_baseline": "No qualificationfromoldSportEventorunmarkedlegacycutoff; unknown returnsunavailablebaseline whilepreserving immutableoldhistory/stats.",
+    "live_props": "Unknown cannotselectpregamequote byfakecutoff; return explicitunavailable lineage instead of fabricatedprojection, retain independentlyavailableactualstats contract incontrols.",
+    "calendar_display": "date-onlyinventory/rawdate labels remain possible withunverifiedstatus; no UTC\u2192Centralconversion withoutknowninstant; OfficialgamebookreviewedCentraldateidentity mustrefuseunknown untilanexplicitrawdatecontract exists.",
+    "scope": "CFB-specificnewhelper+explicitCFBpresenterbranch only; otherfamilies/globalparser/math unchanged. Retain oldhelper asdeprecated untilall13callersmigratedwithcompanions."
+  },
+  "open_decisions": [
+    "Parent schema/legacydisplay policy review beforemigration.",
+    "Factoryfixtures must optin explicit synthetic observations atcreation; not silently certifyalloldfixtures orhistoricalrows.",
+    "Nativeengineprove newJSON persistence/currentclock0/refusals onlyafterfixture reservation."
+  ]
+}

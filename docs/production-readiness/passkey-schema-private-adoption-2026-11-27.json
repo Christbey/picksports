@@ -1,0 +1,37 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T14:27:23.574419+00:00",
+  "manifest": "/private/tmp/passkey-schema-7fh677pp/overlay/manifest.json",
+  "manifest_sha256": "675dff3fda4bf470ed4f7b7ca096fecab66836294a54162ed17aa3b2d2a1e904",
+  "peer": "/private/tmp/ops-passkey-schema-source-evidence-peer-2026-11-27.json",
+  "peer_sha256": "ac8bd4eb674a6327e8b655bf1e5c9ad6da2e65837db441c54f840e2b87049510",
+  "changes": [
+    {
+      "path": "database/migrations/2026_11_27_120000_expand_passkey_credential_identity.php",
+      "source": "/private/tmp/passkey-schema-7fh677pp/overlay/database/migrations/2026_11_27_120000_expand_passkey_credential_identity.php",
+      "expected_preimage_sha256": null,
+      "sha256": "d1b02504acc5370665f0705700ed6ab2d5e11b438fcee353995b17c54ad36d34"
+    },
+    {
+      "path": "tests/Architecture/MigrationSafetyTest.php",
+      "source": "/private/tmp/passkey-schema-7fh677pp/overlay/tests/Architecture/MigrationSafetyTest.php",
+      "expected_preimage_sha256": "5104c14427ee90615d48995dceea9a3a3789af8b19af8785ddd3d3644db77b37",
+      "sha256": "3773d3b300e293046bece9493e55db018266e9e20f2d632a9c5fb08d73861538"
+    },
+    {
+      "path": "tests/Integration/MySql/PasskeyCredentialSchemaTest.php",
+      "source": "/private/tmp/passkey-schema-7fh677pp/overlay/tests/Integration/MySql/PasskeyCredentialSchemaTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "9505ccb3937e956bf1738c8716f54b87c81f65be81513b00eac4764852c16946"
+    },
+    {
+      "path": "docs/engineering.md",
+      "source": "/private/tmp/passkey-schema-7fh677pp/overlay/docs/engineering.md",
+      "expected_preimage_sha256": "4958ee12f34c6279a4677b013cb059d5a5dbb93323017eaf963964e09c6bba90",
+      "sha256": "8560a0241c6f3e5a5f63c6aa6ce210280b92c8aed9ca5cbed1451cee17f94e18"
+    }
+  ],
+  "production_migration_executed": false,
+  "shared_application_changed": false,
+  "full_four_excludes_these_changes": true
+}

@@ -1,0 +1,34 @@
+{
+  "scope": "Current private accepted source only; shared application bytes differ and are not credited.",
+  "files": 3,
+  "lines": 1688,
+  "rows": [
+    {
+      "path": "resources/js/composables/usePredictionBoard.ts",
+      "sha256": "c3f42bf4fde50dd7b69343c862070f4fd1bbbec803ae37c7c87562602e086f2e",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 479,
+      "semantic_notes": "Period/request ownership; CFB single-request startup and visible refresh; qualified basketball calendar-year fallback question requires configured consumer and multi-season actual control."
+    },
+    {
+      "path": "resources/js/composables/usePredictionCardGame.ts",
+      "sha256": "4b3bc930e1652f0581073c4aee48eedc7e5906a655b37fdadf8888772f04f874",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 563,
+      "semantic_notes": "Nullable observed score/live labels, dashboard/list distinctions, compact logo fallback and stale-image event fences, color validation; no numeric producer defect inferred."
+    },
+    {
+      "path": "resources/js/composables/usePredictionCardRecommendation.ts",
+      "sha256": "794ad0cea74a0836d86db7dd53661fcf3194943e141f32a23fccb1fc0e23afa8",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 646,
+      "semantic_notes": "Canonical/AI/value display precedence, dashboard signal override, no-play suppression, observed final margin AND total admission, null-total withholding and observed push grading; no independent approval certification."
+    }
+  ],
+  "coverage_sha256": "6d6c3eecf6008f8da7d55e5df24247076603b4fdf31351edcaea9801d70b7fbc",
+  "execution": false,
+  "confirmed_new_defects": 0
+}

@@ -1,0 +1,21 @@
+{
+  "files": 40,
+  "lines": 2797,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "selection": "Saved411 command/service queue rechecked against current hashes and all matching complete CSV receipts before selection.",
+  "execution": "None; no PHP/Node/native/tests/provider/model/app or index changes.",
+  "post_read_hashes": "All40 exactmatches.",
+  "qualified_followups": [
+    "Review reconcile future eligibility uses raw-clock fallback when Event missing/null; joins existing CFB research actual-control queue, no reproduced defect.",
+    "Current ownership/false-save/counter/optional-selector and nullable producer shapes require actual supported controls before changes.",
+    "Full body expansion via CFB section resolver is SQL-only, not filesystem IO."
+  ],
+  "remaining_queue_count": 371,
+  "remaining_queue_sha256": "99d0e15fead40ffd7cb31cca9e11c0af7fcae9fd62d0651b5be94b4f4e0117f0",
+  "limits": [
+    "Current matching receipts excluded, but no claim no other owner previously read files outside standardized CSV depth.",
+    "Dispatch count, no-row success, preview, provisional context, active canonical authority and scientific approval remain distinct.",
+    "Chunk/lazy reads do not prove bounded aggregate memory, native rowlocks or all downstream consumer behavior."
+  ],
+  "coverage_sha256": "c0df59aabfe098ba14c08392614919b90e6ad6985aa035cde2fc75d462b209f9"
+}

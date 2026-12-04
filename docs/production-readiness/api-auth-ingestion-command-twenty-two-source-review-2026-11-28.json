@@ -1,0 +1,49 @@
+{
+  "schema": "command_source_review_v1",
+  "created_at": "2026-11-28T06:25:19.286003+00:00",
+  "primary_files": 22,
+  "primary_lines": 3209,
+  "status": "SOURCE_REVIEW_COMPLETE_NO_COMMAND_EXECUTION",
+  "csv": "api-auth-ingestion-command-twenty-two-complete-source-2026-11-28.csv",
+  "csv_sha256": "1ad1cf265ef4e2200d97305486069e3c617130b36677b62ea715b504b108d892",
+  "semantic_complete": false,
+  "unique_first_review_count_claimed": false,
+  "dedup_scope": "T0605 command candidates excluded matching complete/full file receipts discovered in current CSVs; wrappers and prior targeted billing consumer reads are not claimed as first-ever reads. Primary path hashes explicitly recorded.",
+  "openapi_scope": "Entire 2156-line V2OpenApiGenerateCommand, all functions and schema/data declarations read in contiguous1-240,241-650,651-1150,1151-1650,1651-end ranges. Generated metadata and test results are not substituted for reading.",
+  "source_contracts": [
+    "OpenAPI enumerates registered routes, explicit request/response mappings, security/idempotency/throttle metadata, canonical IDs and sport-specific filters; unmapped route contracts throw",
+    "Retired db:import-from-sqlite and db:import-sql refuse before file/database effects",
+    "Billing commands have bounded explicit scope and dry-run/apply distinction; per-customer partial admissions acknowledged",
+    "CFB/NFL metadata commands report failed/deferred work; shared ingestion/action authority remains separate",
+    "NFL custom EPA exits before reads/writes when quarantine is configured; selector behavior outside quarantine not certified",
+    "Sport grade/Elo wrappers provide constants/default season/filter overrides only, not full shared-base coverage"
+  ],
+  "questions_not_findings": [
+    {
+      "source": "Api/V2OpenApiGenerateCommand::handle",
+      "question": "File::put return and json_encode failure are not explicitly checked before generated-success message. Actual owned temporary destination failure control needed before repair. No command executed."
+    },
+    {
+      "source": "Auth/ConfigureNativeOAuthClientCommand::handle",
+      "question": "Update branch makes repository update then separate model save and reports success without actual intended postimage; supported cancelled observer or partial save control required. Redirect admission is source policy, not independently security-certified."
+    },
+    {
+      "source": "ESPN/CBB/SyncPlayersCommand::handle",
+      "question": "Falsey explicit season falls to current default and falsey team selector broadens bulk scope; actual public Artisan presence/coercion controls needed, no provider calls authorized by this read."
+    },
+    {
+      "source": "NFL/CalculatePlayEpaCommand::handle",
+      "question": "Outside default quarantine, malformed limit becomes0/all and empty selectors omitted; validate supported option contract and actual mocked public command before claiming scope-widening defect. No scientific/EPA policy change."
+    },
+    {
+      "source": "ESPN metadata commands",
+      "question": "Some work limits apply after get/filter hydration; no allocation/performance certificate from bounded provider loop."
+    }
+  ],
+  "limits": [
+    "No PHP bodies/Pint/provider/native/queue/write command execution",
+    "No application/index/central findings changes",
+    "No transitive full read credit for shared command bases or delegates",
+    "No blanket auth/security/calibration/deployment certification"
+  ]
+}

@@ -1,0 +1,1057 @@
+--- before/app/Models/NFL/TeamMetricSnapshot.php
++++ after/app/Models/NFL/TeamMetricSnapshot.php
+@@ -21,6 +21,7 @@
+         'injury_total_adjustment',
+         'calculation_date',
+         'captured_at',
++        'observation',
+     ];
+ 
+     protected function casts(): array
+@@ -36,6 +37,7 @@
+             'injury_total_adjustment' => 'decimal:3',
+             'calculation_date' => 'date',
+             'captured_at' => 'datetime',
++            'observation' => 'array',
+         ];
+     }
+ 
+--- before/app/Console/Commands/NFL/SnapshotTeamMetricsCommand.php
++++ after/app/Console/Commands/NFL/SnapshotTeamMetricsCommand.php
+@@ -18,9 +18,20 @@
+         {--backfill-records : Reconstruct historical snapshots using inputs available at each cutoff}
+         {--reconstruct-score-priors : Fill missing prior-season strengths from complete archived regular-season scores}';
+ 
+-    protected $description = 'Capture a point-in-time snapshot of NFL team metrics for futures backtesting';
++    protected $description = 'Capture observed NFL metric receipts or explicitly reconstruct historical values';
+ 
+     public function handle(TeamMetricSnapshotService $snapshotService): int
++    {
++        try {
++            return $this->capture($snapshotService);
++        } catch (\DomainException $exception) {
++            $this->error($exception->getMessage());
++
++            return self::FAILURE;
++        }
++    }
++
++    private function capture(TeamMetricSnapshotService $snapshotService): int
+     {
+         $season = (int) ($this->option('season') ?: date('Y'));
+         $dates = $this->resolvedDates();
+@@ -69,13 +80,13 @@
+         $dates = $this->option('date');
+         if (is_string($dates) && trim($dates) !== '') {
+             return [
+-                Carbon::parse($dates)->utc()->format('Y-m-d\TH:i:s\Z'),
++                Carbon::parse($dates)->utc()->format('Y-m-d\TH:i:s.u\Z'),
+             ];
+         }
+ 
+         if (is_array($dates) && $dates !== []) {
+             return array_values(array_unique(array_map(
+-                static fn ($date) => Carbon::parse((string) $date)->utc()->format('Y-m-d\TH:i:s\Z'),
++                static fn ($date) => Carbon::parse((string) $date)->utc()->format('Y-m-d\TH:i:s.u\Z'),
+                 $dates
+             )));
+         }
+@@ -96,7 +107,7 @@
+         $resolved = [];
+ 
+         while ($cursor->lte($end)) {
+-            $resolved[] = $cursor->copy()->utc()->format('Y-m-d\TH:i:s\Z');
++            $resolved[] = $cursor->copy()->utc()->format('Y-m-d\TH:i:s.u\Z');
+             $cursor->addDay();
+         }
+ 
+--- before/app/Services/NFL/TeamMetricSnapshotService.php
++++ after/app/Services/NFL/TeamMetricSnapshotService.php
+@@ -4,6 +4,7 @@
+ 
+ use App\Models\NFL\TeamMetric;
+ use App\Models\NFL\TeamMetricSnapshot;
++use App\Support\Sports\LegacyTimestampCarrier;
+ use Carbon\CarbonInterface;
+ use Illuminate\Support\Carbon;
+ 
+@@ -15,63 +16,21 @@
+ 
+     public function capture(int $season, CarbonInterface|string|null $capturedAt = null): int
+     {
+-        $timestamp = $capturedAt !== null ? Carbon::parse($capturedAt) : now();
++        $timestamp = $capturedAt !== null ? Carbon::parse($capturedAt) : now()->startOfSecond();
++        $this->assertCutoffPrecision($timestamp);
+ 
+-        $rows = TeamMetric::query()
+-            ->where('season', $season)
+-            ->get([
+-                'team_id',
+-                'season',
+-                'wins',
+-                'losses',
+-                'predictive_rating',
+-                'future_strength_of_schedule',
+-                'recent_form_rating',
+-                'injury_total_adjustment',
+-                'calculation_date',
+-            ])
+-            ->map(function (TeamMetric $metric) use ($timestamp): array {
+-                return [
+-                    'snapshot_key' => sha1(implode('|', [
+-                        (string) $metric->team_id,
+-                        (string) $metric->season,
+-                        $timestamp->toIso8601String(),
+-                    ])),
+-                    'team_id' => (int) $metric->team_id,
+-                    'season' => (int) $metric->season,
+-                    'wins' => (int) ($metric->wins ?? 0),
+-                    'losses' => (int) ($metric->losses ?? 0),
+-                    'predictive_rating' => $metric->predictive_rating,
+-                    'future_strength_of_schedule' => $metric->future_strength_of_schedule,
+-                    'recent_form_rating' => $metric->recent_form_rating,
+-                    'injury_total_adjustment' => $metric->injury_total_adjustment,
+-                    'calculation_date' => $metric->calculation_date,
+-                    'captured_at' => $timestamp,
+-                    'created_at' => $timestamp,
+-                    'updated_at' => $timestamp,
+-                ];
+-            })
+-            ->all();
+-
+-        if ($rows === []) {
+-            return 0;
++        $metrics = TeamMetric::query()->where('season', $season)
++            ->where('season_type', (string) config('nfl.season.types.regular', 2))
++            ->orderByDesc('calculation_date')->orderByDesc('id')->get()->unique('team_id');
++        $observed = now()->utc();
++        $rows = [];
++        foreach ($metrics as $metric) {
++            $row = TeamMetricSnapshotObservation::values($metric->getAttributes());
++            $rows[] = $this->prepare($row, $timestamp, $observed, TeamMetricSnapshotObservation::CURRENT,
++                ['metric_id' => (int) $metric->id, 'season_type' => (string) $metric->season_type]);
+         }
+ 
+-        foreach (array_chunk($rows, 500) as $chunk) {
+-            TeamMetricSnapshot::query()->upsert($chunk, ['snapshot_key'], [
+-                'wins',
+-                'losses',
+-                'predictive_rating',
+-                'future_strength_of_schedule',
+-                'recent_form_rating',
+-                'injury_total_adjustment',
+-                'calculation_date',
+-                'captured_at',
+-                'updated_at',
+-            ]);
+-        }
+-
+-        return count($rows);
++        return $this->persist($rows);
+     }
+ 
+     /**
+@@ -80,50 +39,89 @@
+     public function backfill(int $season, array $dates, bool $reconstructScorePriors = false): int
+     {
+         $rows = [];
+-
++        $observed = now()->utc();
+         foreach ($dates as $date) {
+             $timestamp = Carbon::parse($date)->setTimezone(config('app.timezone'));
++            $this->assertCutoffPrecision($timestamp);
+             $historicalRows = $this->historicalTeamMetricCalculator->calculateForDate(
+                 $season, $timestamp, pointInTime: true, reconstructScorePriors: $reconstructScorePriors
+             );
+-
+             foreach ($historicalRows as $teamId => $row) {
+-                $rows[] = [
+-                    'snapshot_key' => sha1(implode('|', [
+-                        (string) $teamId,
+-                        (string) $season,
+-                        $timestamp->toIso8601String(),
+-                    ])),
+-                    'team_id' => (int) $teamId,
+-                    'season' => $season,
+-                    'wins' => (int) ($row['wins'] ?? 0),
+-                    'losses' => (int) ($row['losses'] ?? 0),
+-                    'predictive_rating' => $row['predictive_rating'],
+-                    'future_strength_of_schedule' => $row['future_strength_of_schedule'],
+-                    'recent_form_rating' => $row['recent_form_rating'],
+-                    'injury_total_adjustment' => $row['injury_total_adjustment'],
+-                    'calculation_date' => $row['calculation_date'],
+-                    'captured_at' => $timestamp,
+-                    'created_at' => $timestamp,
+-                    'updated_at' => $timestamp,
+-                ];
++                $row = TeamMetricSnapshotObservation::values(['team_id' => $teamId, 'season' => $season] + $row);
++                $rows[] = $this->prepare($row, $timestamp, $observed, TeamMetricSnapshotObservation::RECONSTRUCTED,
++                    ['calculator' => HistoricalTeamMetricCalculator::class, 'reconstruct_score_priors' => $reconstructScorePriors]);
+             }
+         }
+ 
+-        foreach (array_chunk($rows, 500) as $chunk) {
+-            TeamMetricSnapshot::query()->upsert($chunk, ['snapshot_key'], [
+-                'wins',
+-                'losses',
+-                'predictive_rating',
+-                'future_strength_of_schedule',
+-                'recent_form_rating',
+-                'injury_total_adjustment',
+-                'calculation_date',
+-                'captured_at',
+-                'updated_at',
+-            ]);
++        return $this->persist($rows);
++    }
++
++    private function assertCutoffPrecision(CarbonInterface $cutoff): void
++    {
++        if ($cutoff->format('u') !== '000000') {
++            throw new \DomainException('Explicit snapshot cutoff must use whole-second storage precision.');
+         }
++    }
+ 
+-        return count($rows);
++    private function prepare(array $row, CarbonInterface $cutoff, CarbonInterface $observed, string $mode, array $source): array
++    {
++        $this->assertCutoffPrecision($cutoff);
++        $cutoffString = $cutoff->copy()->utc()->toIso8601String();
++        $row['snapshot_key'] = TeamMetricSnapshotObservation::key($row, $mode, $cutoffString);
++        $carrier = LegacyTimestampCarrier::forInstant($cutoff);
++        if ($carrier === null) {
++            throw new \DomainException('Snapshot cutoff cannot be represented by its storage clock.');
++        }
++        $row['captured_at'] = $carrier;
++        $row['observation'] = TeamMetricSnapshotObservation::receipt($row, $mode, $source, $cutoffString, $observed->copy()->utc()->format('Y-m-d\TH:i:s.u\Z'));
++
++        return $row;
++    }
++
++    private function persist(array $rows): int
++    {
++        $model = new TeamMetricSnapshot;
++        $connection = $model->getConnection();
++
++        return $connection->transaction(function () use ($rows, $model): int {
++            $expected = [];
++            foreach ($rows as $row) {
++                $existing = $model->newQuery()->where('snapshot_key', $row['snapshot_key'])->lockForUpdate()->first();
++                if ($existing !== null) {
++                    $receipt = TeamMetricSnapshotObservation::lineage($existing);
++                    if (($receipt['mode'] ?? null) !== $row['observation']['mode']
++                        || ! TeamMetricSnapshotObservation::sameDescriptor($receipt['source'] ?? [], $row['observation']['source'])
++                        || ($receipt['values_hash'] ?? null) !== $row['observation']['values_hash']) {
++                        throw new \DomainException('Snapshot receipt already exists with different inputs.');
++                    }
++                    $expected[] = [$existing->getKey(), $row, $existing->observation];
++
++                    continue;
++                }
++                $snapshot = $model->newInstance($row);
++                $snapshot->setConnection($model->getConnectionName());
++                if ($snapshot->save() !== true || ! $snapshot->exists) {
++                    throw new \DomainException('Snapshot receipt was not persisted.');
++                }
++                $actual = $model->newQuery()->whereKey($snapshot->getKey())->first();
++                if ($actual === null || $actual->snapshot_key !== $row['snapshot_key']
++                    || TeamMetricSnapshotObservation::hash($actual->getAttributes()) !== $row['observation']['values_hash']
++                    || ! TeamMetricSnapshotObservation::sameDescriptor($actual->observation ?? [], $row['observation'])) {
++                    throw new \DomainException('Snapshot receipt postimage mismatch.');
++                }
++                $expected[] = [$actual->getKey(), $row, $actual->observation];
++            }
++            foreach ($expected as [$id, $row, $observation]) {
++                $actual = $model->newQuery()->whereKey($id)->first();
++                if ($actual === null || $actual->snapshot_key !== $row['snapshot_key']
++                    || $actual->getRawOriginal('captured_at') !== $row['captured_at']->format('Y-m-d H:i:s')
++                    || TeamMetricSnapshotObservation::hash($actual->getAttributes()) !== $row['observation']['values_hash']
++                    || ! TeamMetricSnapshotObservation::sameDescriptor($actual->observation ?? [], $observation)) {
++                    throw new \DomainException('Snapshot receipt final postimage mismatch.');
++                }
++            }
++
++            return count($rows);
++        });
+     }
+ }
+--- before/app/Services/NFL/TeamMetricSnapshotObservation.php
++++ after/app/Services/NFL/TeamMetricSnapshotObservation.php
+@@ -0,0 +1,170 @@
++<?php
++
++namespace App\Services\NFL;
++
++use App\Models\NFL\TeamMetricSnapshot;
++use App\Support\Sports\ExplicitOffsetInstant;
++use Carbon\CarbonImmutable;
++use Illuminate\Support\Carbon;
++
++/** Receipt provenance, independent of mutable metric row timestamps. */
++final class TeamMetricSnapshotObservation
++{
++    public const VERSION = 'nfl-metric-observation-v1';
++
++    public const CURRENT = 'current_capture';
++
++    public const RECONSTRUCTED = 'historical_reconstruction';
++
++    public static function values(array $row): array
++    {
++        $values = [];
++        foreach (['team_id', 'season', 'wins', 'losses'] as $field) {
++            $values[$field] = (int) $row[$field];
++        }
++        foreach (['predictive_rating', 'future_strength_of_schedule', 'recent_form_rating', 'injury_total_adjustment'] as $field) {
++            $values[$field] = $row[$field] === null ? null : number_format((float) $row[$field], 3, '.', '');
++        }
++        $values['calculation_date'] = $row['calculation_date'] === null ? null : substr((string) $row['calculation_date'], 0, 10);
++
++        return $values;
++    }
++
++    public static function hash(array $row): string
++    {
++        return hash('sha256', json_encode(self::values($row), JSON_THROW_ON_ERROR));
++    }
++
++    public static function key(array $row, string $mode, string $cutoff): string
++    {
++        return sha1(json_encode([self::VERSION, $mode, (int) $row['team_id'], (int) $row['season'], $cutoff], JSON_THROW_ON_ERROR));
++    }
++
++    public static function receipt(array $row, string $mode, array $source, string $cutoff, string $observed): array
++    {
++        $receipt = ['schema' => self::VERSION, 'mode' => $mode, 'observed_at' => $observed,
++            'cutoff_at' => $cutoff, 'storage_timezone' => (string) config('app.timezone', 'UTC'),
++            'source' => $source, 'values_hash' => self::hash($row)];
++        $receipt['receipt_hash'] = self::descriptorHash($receipt);
++
++        return $receipt;
++    }
++
++    private static function exactKeys(array $value, array $keys): bool
++    {
++        $actual = array_keys($value);
++        sort($actual);
++        sort($keys);
++
++        return $actual === $keys;
++    }
++
++    public static function lineage(TeamMetricSnapshot $snapshot): array
++    {
++        $unknown = ['mode' => 'legacy_unverified', 'observed_at' => null,
++            'cutoff_at' => null, 'historical_availability_proven' => false];
++        $raw = $snapshot->getRawOriginal('observation');
++        if (! is_string($raw) || strlen($raw) > 4096) {
++            return $unknown;
++        }
++        try {
++            $receipt = json_decode($raw, true, 16, JSON_THROW_ON_ERROR);
++            if (! is_array($receipt)
++                || ! self::exactKeys($receipt, ['schema', 'mode', 'observed_at', 'cutoff_at', 'storage_timezone', 'source', 'values_hash', 'receipt_hash'])
++                || $receipt['schema'] !== self::VERSION
++                || ! in_array($receipt['mode'], [self::CURRENT, self::RECONSTRUCTED], true)
++                || ! is_array($receipt['source'])
++                || ! is_string($receipt['values_hash']) || ! preg_match('/^[a-f0-9]{64}$/D', $receipt['values_hash'])
++                || ! is_string($receipt['receipt_hash']) || ! preg_match('/^[a-f0-9]{64}$/D', $receipt['receipt_hash'])
++                || ! hash_equals(self::hash($snapshot->getAttributes()), $receipt['values_hash'])
++                || ! is_string($receipt['storage_timezone'])
++                || ! in_array($receipt['storage_timezone'], \DateTimeZone::listIdentifiers(), true)) {
++                return $unknown;
++            }
++            $signed = $receipt;
++            unset($signed['receipt_hash']);
++            if (! hash_equals(self::descriptorHash($signed), $receipt['receipt_hash'])) {
++                return $unknown;
++            }
++            $observed = ExplicitOffsetInstant::parse($receipt['observed_at']);
++            $cutoff = ExplicitOffsetInstant::parse($receipt['cutoff_at']);
++            if ($observed === null || $cutoff === null || $observed->isFuture()
++                || $receipt['observed_at'] !== $observed->format('Y-m-d\TH:i:s.u\Z')
++                || $receipt['cutoff_at'] !== $cutoff->toIso8601String()
++                || $snapshot->getRawOriginal('snapshot_key') !== self::key($snapshot->getAttributes(), $receipt['mode'], $receipt['cutoff_at'])) {
++                return $unknown;
++            }
++            $stored = $snapshot->getRawOriginal('captured_at');
++            if (! is_string($stored) || ! preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/D', $stored)) {
++                return $unknown;
++            }
++            $carrier = CarbonImmutable::createFromFormat('!Y-m-d H:i:s', $stored, $receipt['storage_timezone']);
++            if ($carrier === false || $carrier->format('Y-m-d H:i:s') !== $stored || ! $carrier->eq($cutoff)) {
++                return $unknown;
++            }
++            if ($receipt['mode'] === self::CURRENT
++                && (! self::exactKeys($receipt['source'], ['metric_id', 'season_type'])
++                    || ! is_int($receipt['source']['metric_id']) || $receipt['source']['metric_id'] <= 0
++                    || $receipt['source']['season_type'] !== (string) config('nfl.season.types.regular', 2))) {
++                return $unknown;
++            }
++            if ($receipt['mode'] === self::RECONSTRUCTED
++                && (! self::exactKeys($receipt['source'], ['calculator', 'reconstruct_score_priors'])
++                    || $receipt['source']['calculator'] !== HistoricalTeamMetricCalculator::class
++                    || ! is_bool($receipt['source']['reconstruct_score_priors']))) {
++                return $unknown;
++            }
++
++            return ['mode' => $receipt['mode'], 'observed_at' => $observed->format('Y-m-d\TH:i:s.u\Z'),
++                'cutoff_at' => $cutoff->toIso8601String(), 'source' => $receipt['source'],
++                'values_hash' => $receipt['values_hash'],
++                'historical_availability_proven' => $receipt['mode'] === self::CURRENT,
++                'limitation' => $receipt['mode'] === self::CURRENT
++                    ? 'Captured metric values were observed at this receipt time; other forecast inputs are not certified.'
++                    : 'Computed later from the historical calculator; not a contemporaneous observed forecast.'];
++        } catch (\Throwable) {
++            return $unknown;
++        }
++    }
++
++    public static function descriptorHash(array $value): string
++    {
++        return hash('sha256', json_encode(self::normalize($value), JSON_THROW_ON_ERROR));
++    }
++
++    private static function normalize(mixed $value): mixed
++    {
++        if (! is_array($value)) {
++            return $value;
++        }
++        if (! array_is_list($value)) {
++            ksort($value);
++        }
++
++        return array_map(self::normalize(...), $value);
++    }
++
++    public static function sameDescriptor(array $left, array $right): bool
++    {
++        return self::normalize($left) === self::normalize($right);
++    }
++
++    public static function summarize(array $rows): array
++    {
++        $modes = [];
++        foreach ($rows as $row) {
++            $mode = $row['metric_evidence']['mode'] ?? 'legacy_unverified';
++            $modes[$mode] = ($modes[$mode] ?? 0) + 1;
++        }
++        ksort($modes);
++
++        return ['mode_counts' => $modes, 'limitation' => 'Metric receipt lineage only; results, odds and other forecast inputs are not certified as historically observed.'];
++    }
++
++    public static function eligibleAt(array $lineage, Carbon $asOf): bool
++    {
++        return ($lineage['mode'] ?? null) === self::RECONSTRUCTED
++            || (($lineage['mode'] ?? null) === self::CURRENT
++                && CarbonImmutable::parse($lineage['observed_at'])->lte($asOf));
++    }
++}
+--- before/app/Services/NFL/TeamFuturesProjectionService.php
++++ after/app/Services/NFL/TeamFuturesProjectionService.php
+@@ -6,6 +6,7 @@
+ use App\Models\NFL\TeamMetric;
+ use App\Models\NFL\TeamMetricSnapshot;
+ use App\Services\Sports\FuturesOddsLookupService;
++use App\Support\Sports\LegacyTimestampCarrier;
+ use Carbon\CarbonInterface;
+ use Illuminate\Support\Carbon;
+ 
+@@ -113,6 +114,7 @@
+                 'over_probability' => $overProbability,
+                 'under_probability' => $underProbability,
+                 'push_probability' => $pushProbability,
++                'metric_evidence' => $metric['_metric_evidence'],
+                 'projection_factors' => [
+                     'predictive_rating' => round((float) ($projectionMetric['predictive_rating'] ?? 0.0), 3),
+                     'future_strength_of_schedule' => round((float) ($projectionMetric['future_strength_of_schedule'] ?? 0.0), 3),
+@@ -157,13 +159,18 @@
+         bool $pointInTime = false
+     ): array {
+         if ($asOfDate !== null) {
++            $carrier = LegacyTimestampCarrier::forInstant(Carbon::parse($asOfDate));
++            if ($carrier === null) {
++                return [];
++            }
+             $snapshotRows = TeamMetricSnapshot::query()
+                 ->where('season', $season)
+-                ->where('captured_at', '<=', Carbon::parse($asOfDate))
++                ->where('captured_at', '<=', $carrier)
+                 ->when($pointInTime, fn ($query) => $query->whereDate('calculation_date', '<=', Carbon::parse($asOfDate)))
+                 ->orderByDesc('captured_at')
+                 ->orderByDesc('id')
+                 ->get([
++                    'snapshot_key', 'season', 'captured_at', 'observation',
+                     'team_id',
+                     'wins',
+                     'losses',
+@@ -176,6 +183,10 @@
+ 
+             $snapshotByTeam = [];
+             foreach ($snapshotRows as $row) {
++                $lineage = TeamMetricSnapshotObservation::lineage($row);
++                if ($pointInTime && ! TeamMetricSnapshotObservation::eligibleAt($lineage, Carbon::parse($asOfDate))) {
++                    continue;
++                }
+                 $teamId = (int) ($row->team_id ?? 0);
+                 if ($teamId <= 0 || isset($snapshotByTeam[$teamId])) {
+                     continue;
+@@ -190,6 +201,7 @@
+                     'injury_total_adjustment' => (float) ($row->injury_total_adjustment ?? 0.0),
+                     'calculation_date' => $row->calculation_date?->toDateString(),
+                     '_source' => 'snapshot',
++                    '_metric_evidence' => $lineage,
+                 ];
+             }
+ 
+@@ -242,6 +254,7 @@
+                 'calculation_date' => $row->calculation_date?->toDateString(),
+                 'ties' => (int) ($row->ties ?? 0),
+                 '_source' => 'season_metric',
++                '_metric_evidence' => ['mode' => 'current_fallback_mutable_unverified', 'observed_at' => null, 'historical_availability_proven' => false, 'limitation' => 'Mutable current metric fallback; not a contemporaneous historical observation.'],
+             ];
+         }
+ 
+--- before/app/Services/NFL/TeamFuturesBacktestService.php
++++ after/app/Services/NFL/TeamFuturesBacktestService.php
+@@ -39,12 +39,14 @@
+         if (count($evaluationRows) >= $minSample) {
+             $markets[] = [
+                 'market' => $market,
++                'metric_evidence' => TeamMetricSnapshotObservation::summarize($evaluationRows),
+                 'summary' => $this->summarize($evaluationRows),
+             ];
+         }
+ 
+         return [
+             'report_type' => 'nfl_team_futures_backtest',
++            'metric_evidence' => TeamMetricSnapshotObservation::summarize($evaluationRows),
+             'season' => $season,
+             'market' => $market,
+             'as_of_date' => $cutoff->toIso8601String(),
+@@ -139,6 +141,7 @@
+                     'line' => $line,
+                     'over_probability' => $overProbability,
+                     'actual_over' => $actualOver,
++                    'metric_evidence' => $projection['metric_evidence'] ?? ['mode' => 'legacy_unverified'],
+                 ];
+ 
+                 $dateRows[] = $row;
+@@ -147,6 +150,7 @@
+ 
+             $byDate[] = [
+                 'date' => $date,
++                'metric_evidence' => TeamMetricSnapshotObservation::summarize($dateRows),
+                 'summary' => $this->summarize($dateRows),
+             ];
+         }
+--- before/app/Services/NFL/TeamFuturesBettingReportService.php
++++ after/app/Services/NFL/TeamFuturesBettingReportService.php
+@@ -118,6 +118,7 @@
+             'require_historical_metrics' => $requireHistoricalMetrics,
+             'min_edge' => round($minEdge, 4),
+             'calibration' => $calibration,
++            'metric_evidence' => TeamMetricSnapshotObservation::summarize($rows),
+             'summary' => [
+                 'count' => count($bets),
+                 'average_edge' => $bets === [] ? null : round(array_sum(array_column($bets, 'edge')) / count($bets), 4),
+@@ -172,6 +173,7 @@
+             'kelly_fraction' => round($kellyFraction, 4),
+             'captured_at' => data_get($row, 'market_odds.captured_at'),
+             'projection_factors' => $row['projection_factors'] ?? [],
++            'metric_evidence' => $row['metric_evidence'] ?? ['mode' => 'legacy_unverified'],
+         ];
+     }
+ 
+@@ -205,6 +207,7 @@
+                 'method' => 'default_shrink',
+                 'season' => $season,
+                 'sample_size' => count($samples),
++                'metric_evidence' => TeamMetricSnapshotObservation::summarize($samples),
+                 'shrink_factor' => round($defaultShrink, 4),
+             ];
+         }
+@@ -233,6 +236,7 @@
+             'method' => 'fit_shrink',
+             'season' => $season,
+             'sample_size' => count($samples),
++            'metric_evidence' => TeamMetricSnapshotObservation::summarize($samples),
+             'shrink_factor' => round($bestShrink, 4),
+             'fitted_brier' => round($bestBrier, 4),
+         ];
+--- before/database/migrations/2026_11_28_020000_add_observation_to_nfl_team_metric_snapshots.php
++++ after/database/migrations/2026_11_28_020000_add_observation_to_nfl_team_metric_snapshots.php
+@@ -0,0 +1,18 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration
++{
++    public function up(): void
++    {
++        Schema::table('nfl_team_metric_snapshots', fn (Blueprint $table) => $table->json('observation')->nullable());
++    }
++
++    public function down(): void
++    {
++        Schema::table('nfl_team_metric_snapshots', fn (Blueprint $table) => $table->dropColumn('observation'));
++    }
++};
+--- before/tests/Feature/NFL/MetricCaptureObservationClockTest.php
++++ after/tests/Feature/NFL/MetricCaptureObservationClockTest.php
+@@ -0,0 +1,302 @@
++<?php
++
++use App\Models\NFL\Team;
++use App\Models\NFL\TeamMetric;
++use App\Models\NFL\TeamMetricSnapshot;
++use App\Services\NFL\HistoricalTeamMetricCalculator;
++use App\Services\NFL\TeamFuturesProjectionService;
++use App\Services\NFL\TeamMetricSnapshotObservation;
++use App\Services\NFL\TeamMetricSnapshotService;
++use Illuminate\Support\Carbon;
++use Illuminate\Support\Facades\Artisan;
++use Illuminate\Support\Facades\Http;
++
++beforeEach(function () {
++    config(['app.timezone' => 'UTC']);
++    Http::preventStrayRequests();
++    $this->travelTo(Carbon::parse('2026-11-28 12:00:00', 'UTC'));
++});
++
++afterEach(function () {
++    $this->travelBack();
++});
++
++function metricCaptureClockFixture(): TeamMetric
++{
++    $team = Team::factory()->create();
++
++    return TeamMetric::query()->create([
++        'team_id' => $team->id, 'season' => 2026, 'season_type' => '2',
++        'wins' => 9, 'losses' => 3, 'predictive_rating' => 1700,
++        'future_strength_of_schedule' => 1500, 'recent_form_rating' => 0.5,
++        'injury_total_adjustment' => 0, 'calculation_date' => '2026-10-01',
++    ]);
++}
++
++it('does not admit a newly observed current metric as an old point in time snapshot', function () {
++    $metric = metricCaptureClockFixture();
++    $cutoff = Carbon::parse('2026-10-02 12:00:00', 'UTC');
++    expect($metric->fresh()->updated_at->gt($cutoff))->toBeTrue();
++    $exit = Artisan::call('nfl:snapshot-team-metrics', ['--season' => 2026, '--date' => $cutoff->toIso8601String()]);
++    $stored = TeamMetricSnapshot::query()->first();
++    expect($stored)->not->toBeNull()
++        ->and($stored->wins)->toBe(9)
++        ->and($stored->captured_at->eq($cutoff))->toBeTrue()
++        ->and($exit)->toBe(0);
++    $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
++    $selected = $method->invoke(app(TeamFuturesProjectionService::class), 2026, $cutoff, true, true);
++    expect($selected)->not->toHaveKey($metric->team_id);
++});
++
++it('does not replace an earlier cutoff snapshot with a later current metric correction', function () {
++    $metric = metricCaptureClockFixture();
++    $args = ['--season' => 2026, '--date' => '2026-10-02T12:00:00Z'];
++    Artisan::call('nfl:snapshot-team-metrics', $args);
++    $first = TeamMetricSnapshot::query()->firstOrFail();
++    expect($first->wins)->toBe(9);
++    $this->travelTo(Carbon::parse('2026-11-29 12:00:00', 'UTC'));
++    $metric->update(['wins' => 10]);
++    expect($metric->fresh()->updated_at->gt($first->captured_at))->toBeTrue();
++    expect(Artisan::call('nfl:snapshot-team-metrics', $args))->toBe(1);
++    expect(TeamMetricSnapshot::query()->count())->toBe(1)
++        ->and($first->fresh()->wins)->toBe(9);
++});
++
++it('captures a current observation by default and retains genuine zero fields', function () {
++    $metric = metricCaptureClockFixture();
++    $metric->update(['wins' => 0, 'losses' => 0, 'recent_form_rating' => 0]);
++    expect(Artisan::call('nfl:snapshot-team-metrics', ['--season' => 2026]))->toBe(0);
++    $stored = TeamMetricSnapshot::query()->firstOrFail();
++    expect($stored->captured_at->eq(now()))->toBeTrue()
++        ->and($stored->wins)->toBe(0)
++        ->and($stored->losses)->toBe(0)
++        ->and((float) $stored->recent_form_rating)->toBe(0.0);
++});
++
++it('captures only the owning regular season metric when another phase exists', function () {
++    $regular = metricCaptureClockFixture();
++    TeamMetric::query()->create([
++        'team_id' => $regular->team_id, 'season' => 2026, 'season_type' => '3',
++        'wins' => 2, 'losses' => 1, 'predictive_rating' => 1900,
++        'calculation_date' => '2026-11-27',
++    ]);
++    expect(TeamMetric::where('team_id', $regular->team_id)->count())->toBe(2);
++    Artisan::call('nfl:snapshot-team-metrics', ['--season' => 2026]);
++    $stored = TeamMetricSnapshot::query()->firstOrFail();
++    expect(TeamMetricSnapshot::query()->count())->toBe(1)
++        ->and($stored->wins)->toBe(9)
++        ->and((float) $stored->predictive_rating)->toBe(1700.0);
++});
++
++it('keeps an exact retry receipt immutable and admits it only after observation', function () {
++    $metric = metricCaptureClockFixture();
++    $args = ['--season' => 2026, '--date' => '2026-11-28T12:00:00Z'];
++    expect(Artisan::call('nfl:snapshot-team-metrics', $args))->toBe(0);
++    $first = TeamMetricSnapshot::firstOrFail()->getAttributes();
++    $this->travelTo(Carbon::parse('2026-11-29T12:00:00Z'));
++    expect(Artisan::call('nfl:snapshot-team-metrics', $args))->toBe(0)
++        ->and(TeamMetricSnapshot::firstOrFail()->getAttributes())->toBe($first);
++    $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
++    $rows = $method->invoke(app(TeamFuturesProjectionService::class), 2026, now(), true, true);
++    expect($rows[$metric->team_id]['_metric_evidence']['mode'])->toBe('current_capture')
++        ->and($rows[$metric->team_id]['_metric_evidence']['observed_at'])->toBe('2026-11-28T12:00:00.000000Z');
++});
++
++it('rolls back a cancelled snapshot save without acknowledging success', function () {
++    metricCaptureClockFixture();
++    $dispatcher = TeamMetricSnapshot::getEventDispatcher();
++    TeamMetricSnapshot::setEventDispatcher(clone $dispatcher);
++    $reached = false;
++    TeamMetricSnapshot::creating(function () use (&$reached) {
++        $reached = true;
++
++        return false;
++    });
++    try {
++        expect(Artisan::call('nfl:snapshot-team-metrics', ['--season' => 2026]))->toBe(1)
++            ->and($reached)->toBeTrue()
++            ->and(TeamMetricSnapshot::count())->toBe(0);
++    } finally {
++        TeamMetricSnapshot::setEventDispatcher($dispatcher);
++    }
++});
++
++it('labels a current fallback as mutable unverified even without an as of date', function () {
++    $metric = metricCaptureClockFixture();
++    $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
++    $rows = $method->invoke(app(TeamFuturesProjectionService::class), 2026, null, false, true);
++    expect($rows[$metric->team_id]['_metric_evidence']['mode'])->toBe('current_fallback_mutable_unverified')
++        ->and($rows[$metric->team_id]['_metric_evidence']['historical_availability_proven'])->toBeFalse();
++});
++
++it('leaves a legacy row unchanged and excludes it only from strict receipt admission', function () {
++    $metric = metricCaptureClockFixture();
++    $legacy = TeamMetricSnapshot::create([
++        'snapshot_key' => sha1('untouched-legacy'), 'team_id' => $metric->team_id,
++        'season' => 2026, 'wins' => 1, 'losses' => 0,
++        'calculation_date' => '2026-10-01', 'captured_at' => '2026-10-02T12:00:00Z',
++    ]);
++    $before = $legacy->fresh()->getAttributes();
++    $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
++    $reader = app(TeamFuturesProjectionService::class);
++    expect($method->invoke($reader, 2026, now(), true, true))->toBe([]);
++    $descriptive = $method->invoke($reader, 2026, now(), true, false);
++    expect($descriptive[$metric->team_id]['_metric_evidence']['mode'])->toBe('legacy_unverified')
++        ->and($legacy->fresh()->getAttributes())->toBe($before);
++});
++
++it('refuses altered receipt values and an oversized descriptor without inventing lineage', function () {
++    $metric = metricCaptureClockFixture();
++    Artisan::call('nfl:snapshot-team-metrics', ['--season' => 2026]);
++    $stored = TeamMetricSnapshot::firstOrFail();
++    $stored->update(['wins' => 8]);
++    $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
++    expect($method->invoke(app(TeamFuturesProjectionService::class), 2026, now(), true, true))->toBe([]);
++    $stored->update(['wins' => 9, 'observation' => ['padding' => str_repeat('x', 5000)]]);
++    expect($method->invoke(app(TeamFuturesProjectionService::class), 2026, now(), true, true))->toBe([]);
++});
++
++it('labels reconstruction separately from a current receipt at the same cutoff', function () {
++    $metric = metricCaptureClockFixture();
++    $cutoff = now()->copy();
++    app(TeamMetricSnapshotService::class)->capture(2026, $cutoff);
++    $calculator = Mockery::mock(HistoricalTeamMetricCalculator::class);
++    $calculator->shouldReceive('calculateForDate')->once()->withArgs(function ($season, $date, $pointInTime, $scorePriors) use ($cutoff) {
++        return $season === 2026 && $date->eq($cutoff) && $pointInTime === true && $scorePriors === false;
++    })->andReturn([$metric->team_id => [
++        'wins' => 0, 'losses' => 0, 'predictive_rating' => 1500,
++        'future_strength_of_schedule' => 1500, 'recent_form_rating' => 0,
++        'injury_total_adjustment' => 0, 'calculation_date' => '2026-10-01',
++    ]]);
++    $service = new TeamMetricSnapshotService($calculator);
++    expect($service->backfill(2026, [$cutoff->toIso8601String()]))->toBe(1)
++        ->and(TeamMetricSnapshot::count())->toBe(2);
++    $reconstructed = TeamMetricSnapshot::latest('id')->firstOrFail();
++    $lineage = TeamMetricSnapshotObservation::lineage($reconstructed);
++    expect($lineage['mode'])->toBe('historical_reconstruction')
++        ->and($lineage['historical_availability_proven'])->toBeFalse();
++    $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
++    $rows = $method->invoke(app(TeamFuturesProjectionService::class), 2026, $cutoff, true, true);
++    expect($rows[$metric->team_id]['_metric_evidence']['mode'])->toBe('historical_reconstruction')
++        ->and($rows[$metric->team_id]['wins'])->toBe(0);
++});
++
++it('does not move observation time to a requested future cutoff', function () {
++    $metric = metricCaptureClockFixture();
++    $observed = now()->utc()->format('Y-m-d\TH:i:s.u\Z');
++    $future = now()->addDay();
++    app(TeamMetricSnapshotService::class)->capture(2026, $future);
++    $stored = TeamMetricSnapshot::firstOrFail();
++    expect($stored->observation['observed_at'])->toBe($observed)
++        ->and($stored->captured_at->eq($future))->toBeTrue();
++    $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
++    expect($method->invoke(app(TeamFuturesProjectionService::class), 2026, now(), true, true))->toBe([]);
++    $this->travelTo($future);
++    $rows = $method->invoke(app(TeamFuturesProjectionService::class), 2026, now(), true, true);
++    expect($rows[$metric->team_id]['_metric_evidence']['mode'])->toBe('current_capture');
++});
++
++it('checks every receipt again after the final creating observer', function () {
++    metricCaptureClockFixture();
++    metricCaptureClockFixture();
++    $dispatcher = TeamMetricSnapshot::getEventDispatcher();
++    TeamMetricSnapshot::setEventDispatcher(clone $dispatcher);
++    $writes = 0;
++    TeamMetricSnapshot::created(function () use (&$writes) {
++        $writes++;
++        if ($writes === 2) {
++            TeamMetricSnapshot::query()->oldest('id')->firstOrFail()->delete();
++        }
++    });
++    try {
++        expect(Artisan::call('nfl:snapshot-team-metrics', ['--season' => 2026]))->toBe(1)
++            ->and($writes)->toBe(2)
++            ->and(TeamMetricSnapshot::count())->toBe(0);
++    } finally {
++        TeamMetricSnapshot::setEventDispatcher($dispatcher);
++    }
++});
++
++it('keeps an empty season empty without manufacturing a receipt', function () {
++    expect(Artisan::call('nfl:snapshot-team-metrics', ['--season' => 2026]))->toBe(0)
++        ->and(TeamMetricSnapshot::count())->toBe(0);
++    $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
++    expect($method->invoke(app(TeamFuturesProjectionService::class), 2026, now(), true, true))->toBe([]);
++});
++
++it('refuses receipt metadata drift rather than relabeling its source', function (string $mutation) {
++    $metric = metricCaptureClockFixture();
++    app(TeamMetricSnapshotService::class)->capture(2026);
++    $stored = TeamMetricSnapshot::firstOrFail();
++    $receipt = $stored->observation;
++    if ($mutation === 'relative-clock') {
++        $receipt['observed_at'] = 'yesterday+00:00';
++    } elseif ($mutation === 'source-identity') {
++        $receipt['source']['metric_id'] = 999999;
++    } elseif ($mutation === 'extra-source-field') {
++        $receipt['source']['unreviewed_extra'] = 'must not escape';
++    } elseif ($mutation === 'cutoff-identity') {
++        $receipt['cutoff_at'] = '2026-11-27T12:00:00+00:00';
++        $stored->captured_at = '2026-11-27 12:00:00';
++    } elseif ($mutation === 'mode-identity') {
++        $receipt['mode'] = 'historical_reconstruction';
++        $receipt['source'] = ['calculator' => HistoricalTeamMetricCalculator::class, 'reconstruct_score_priors' => false];
++    }
++    // Extra-field and identity controls also exercise shape/key binding beyond the checksum.
++    if (in_array($mutation, ['extra-source-field', 'cutoff-identity', 'mode-identity'], true) && isset($receipt['receipt_hash'])) {
++        unset($receipt['receipt_hash']);
++        $receipt['receipt_hash'] = TeamMetricSnapshotObservation::descriptorHash($receipt);
++    }
++    $stored->observation = $receipt;
++    $stored->save();
++    $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
++    expect($method->invoke(app(TeamFuturesProjectionService::class), 2026, now(), true, true))->toBe([]);
++})->with(['relative-clock', 'source-identity', 'extra-source-field', 'cutoff-identity', 'mode-identity']);
++
++it('round trips the declared application wall carrier including real local midnight', function (string $instant, string $wall) {
++    config(['app.timezone' => 'America/Chicago']);
++    $this->travelTo(Carbon::parse($instant));
++    $metric = metricCaptureClockFixture();
++    expect(Artisan::call('nfl:snapshot-team-metrics', ['--season' => 2026]))->toBe(0);
++    $stored = TeamMetricSnapshot::firstOrFail();
++    expect($stored->getRawOriginal('captured_at'))->toBe($wall)
++        ->and($stored->observation['cutoff_at'])->toBe(now()->utc()->toIso8601String())
++        ->and($stored->observation['storage_timezone'])->toBe('America/Chicago');
++    $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
++    $rows = $method->invoke(app(TeamFuturesProjectionService::class), 2026, now(), true, true);
++    expect($rows[$metric->team_id]['_metric_evidence']['mode'])->toBe('current_capture');
++})->with([
++    ['2026-11-28T12:00:00Z', '2026-11-28 06:00:00'],
++    ['2026-11-28T06:00:00Z', '2026-11-28 00:00:00'],
++]);
++
++it('does not admit an observation from later in the same stored second', function () {
++    $this->travelTo(Carbon::parse('2026-11-28T12:00:00.500000Z'));
++    $metric = metricCaptureClockFixture();
++    expect(Artisan::call('nfl:snapshot-team-metrics', ['--season' => 2026]))->toBe(0);
++    $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
++    $rows = $method->invoke(app(TeamFuturesProjectionService::class), 2026, Carbon::parse('2026-11-28T12:00:00.000000Z'), true, true);
++    expect($rows)->not->toHaveKey($metric->team_id);
++});
++
++it('retains actual observation microseconds and admits only at or after that instant', function () {
++    $this->travelTo(Carbon::parse('2026-11-28T12:00:00.500000Z'));
++    $metric = metricCaptureClockFixture();
++    expect(Artisan::call('nfl:snapshot-team-metrics', ['--season' => 2026]))->toBe(0);
++    $stored = TeamMetricSnapshot::firstOrFail();
++    expect($stored->getRawOriginal('captured_at'))->toBe('2026-11-28 12:00:00')
++        ->and($stored->observation['observed_at'])->toBe('2026-11-28T12:00:00.500000Z');
++    $method = new ReflectionMethod(TeamFuturesProjectionService::class, 'metricsByTeam');
++    $rows = $method->invoke(app(TeamFuturesProjectionService::class), 2026, now(), true, true);
++    expect($rows[$metric->team_id]['_metric_evidence']['observed_at'])->toBe('2026-11-28T12:00:00.500000Z');
++});
++
++it('refuses an explicitly fractional cutoff rather than silently truncating it', function () {
++    expect(Artisan::call('nfl:snapshot-team-metrics', [
++        '--season' => 2026, '--date' => '2026-11-28T12:00:00.500000Z',
++    ]))->toBe(1)->and(TeamMetricSnapshot::count())->toBe(0);
++    metricCaptureClockFixture();
++    expect(Artisan::call('nfl:snapshot-team-metrics', [
++        '--season' => 2026, '--date' => '2026-11-28T12:00:00.500000Z',
++    ]))->toBe(1)->and(TeamMetricSnapshot::count())->toBe(0);
++});
+--- before/tests/Feature/NFL/ReportTeamFuturesBetsCommandTest.php
++++ after/tests/Feature/NFL/ReportTeamFuturesBetsCommandTest.php
+@@ -1,9 +1,11 @@
+ <?php
+ 
+ use App\Models\NFL\Team;
+-use App\Models\NFL\TeamMetricSnapshot;
++use App\Models\NFL\TeamMetric;
+ use App\Models\Sports\FuturesOddsSnapshot;
+ use App\Services\NFL\TeamFuturesBettingReportService;
++use App\Services\NFL\TeamMetricSnapshotService;
++use Illuminate\Support\Carbon;
+ use Illuminate\Support\Facades\Artisan;
+ 
+ it('writes an nfl team futures bets report with ranked edges', function () {
+@@ -16,19 +18,23 @@
+         'abbreviation' => 'DET',
+     ]);
+ 
+-    TeamMetricSnapshot::query()->create([
+-        'snapshot_key' => sha1('bets-snapshot'),
+-        'team_id' => $team->id,
+-        'season' => 2025,
+-        'wins' => 0,
+-        'losses' => 0,
+-        'predictive_rating' => 12.0,
+-        'future_strength_of_schedule' => 1498.0,
+-        'recent_form_rating' => 4.0,
+-        'injury_total_adjustment' => 0.0,
+-        'calculation_date' => '2025-08-01',
+-        'captured_at' => '2025-08-01T12:00:00Z',
+-    ]);
++    // Explicit synthetic source observation through the real capture writer.
++    $historicalMetric = $this->travelTo(Carbon::parse('2025-08-01T12:00:00Z', 'UTC'), function () use ($team) {
++        $metric = TeamMetric::query()->create([
++            'team_id' => $team->id,
++            'season' => 2025,
++            'wins' => 0,
++            'losses' => 0,
++            'predictive_rating' => 12.0,
++            'future_strength_of_schedule' => 1498.0,
++            'recent_form_rating' => 4.0,
++            'injury_total_adjustment' => 0.0,
++            'calculation_date' => '2025-08-01',
++        ]);
++        app(TeamMetricSnapshotService::class)->capture(2025);
++
++        return $metric;
++    });
+ 
+     FuturesOddsSnapshot::query()->create([
+         'snapshot_key' => sha1('bets-over'),
+@@ -82,6 +88,8 @@
+         ->and($report['report_type'])->toBe('nfl_team_futures_bets')
+         ->and($report['calibration']['method'])->toBe('default_shrink')
+         ->and($report['summary']['count'])->toBe(1)
++        ->and($report['bets'][0]['metric_evidence']['mode'])->toBe('current_capture')
++        ->and($report['metric_evidence']['mode_counts']['current_capture'])->toBe(1)
+         ->and($report['bets'][0]['team_name'])->toBe('Lions')
+         ->and($report['bets'][0]['side'])->toBe('over')
+         ->and($report['bets'][0]['edge'])->toBeGreaterThan(0.01)
+--- before/tests/Feature/NFL/ReportTeamFuturesBacktestCommandTest.php
++++ after/tests/Feature/NFL/ReportTeamFuturesBacktestCommandTest.php
+@@ -8,6 +8,8 @@
+ use App\Services\NFL\TeamFuturesBacktestService;
+ use App\Services\NFL\TeamFuturesBettingReportService;
+ use App\Services\NFL\TeamFuturesProjectionService;
++use App\Services\NFL\TeamMetricSnapshotService;
++use Illuminate\Support\Carbon;
+ use Illuminate\Support\Facades\Artisan;
+ 
+ it('writes an nfl team futures backtest report', function () {
+@@ -22,7 +24,27 @@
+         'abbreviation' => 'BUF',
+     ]);
+ 
+-    TeamMetric::query()->create([
++    // Explicit synthetic source observation through the real capture writer.
++    $historicalMetric = $this->travelTo(Carbon::parse('2025-10-15 12:00:00', 'UTC'), function () use ($team) {
++        $metric = TeamMetric::query()->create([
++            'team_id' => $team->id,
++            'season' => 2025,
++            'wins' => 9,
++            'losses' => 0,
++            'predictive_rating' => 1540,
++            'future_strength_of_schedule' => 1505,
++            'recent_form_rating' => 0.2,
++            'injury_total_adjustment' => 0.0,
++            'calculation_date' => '2025-10-15',
++        ]);
++        app(TeamMetricSnapshotService::class)->capture(2025);
++
++        return $metric;
++    });
++
++    $snapshot = TeamMetricSnapshot::query()->firstOrFail();
++
++    $historicalMetric->update([
+         'team_id' => $team->id,
+         'season' => 2025,
+         'wins' => 12,
+@@ -32,20 +54,6 @@
+         'recent_form_rating' => 0.4,
+         'injury_total_adjustment' => 0.1,
+         'calculation_date' => '2026-01-10',
+-    ]);
+-
+-    $snapshot = TeamMetricSnapshot::query()->create([
+-        'snapshot_key' => sha1('backtest-team-metric'),
+-        'team_id' => $team->id,
+-        'season' => 2025,
+-        'wins' => 9,
+-        'losses' => 0,
+-        'predictive_rating' => 1540,
+-        'future_strength_of_schedule' => 1505,
+-        'recent_form_rating' => 0.2,
+-        'injury_total_adjustment' => 0.0,
+-        'calculation_date' => '2025-10-15',
+-        'captured_at' => '2025-10-15 12:00:00',
+     ]);
+ 
+     foreach (range(1, 17) as $index) {
+@@ -114,6 +122,7 @@
+         ->and($report['report_type'])->toBe('nfl_team_futures_backtest')
+         ->and($report['season'])->toBe(2025)
+         ->and($report['market'])->toBe('season_wins')
++        ->and($report['metric_evidence']['mode_counts']['current_capture'])->toBe(1)
+         ->and($report['summary']['count'])->toBe(1)
+         ->and($report['summary']['line_count'])->toBe(1)
+         ->and($report['dates'][0]['summary']['count'])->toBe(1);
+--- before/docs/operations/nfl-team-metrics.md
++++ after/docs/operations/nfl-team-metrics.md
+@@ -34,3 +34,16 @@
+ NFL custom EPA baseline, blend-calibration and incremental tasks are not scheduled during quarantine. Manual `nfl:calculate-play-epa` exits without reading or writing plays. Existing prediction guards remain. Separate nflverse EPA matchup evidence and prospective prop experiments are unchanged. Deployment is required for production effect.
+ 
+ Admin-only `/admin/nfl-experimental-ratings?season=2026` displays raw historical custom EP aggregates with explicit experimental, source, quarantine and unknown-calculation-time labels. It performs a bounded read of at most 32 aggregate rows, never a play scan or generation job. Public readers continue to return null.
++
++
++## Metric capture receipts (2026-11-28)
++
++New metric captures select the regular-season row using the futures reader's calculation-date/id ordering. A nullable versioned observation descriptor records independent actual UTC observation time (including microseconds), the requested cutoff, source identity and selected value hash. The descriptor checksum/key checks provide integrity and shape consistency; they are recomputable and are not authentication or a tamperproof database log.
++
++The omitted cutoff defaults explicitly to the current whole second for the existing TIMESTAMP(0) storage carrier. Explicit nonzero fractional cutoffs fail, including for an empty season. The descriptor retains UTC6 observation time separately; an observation later within the same second is withheld from an earlier cutoff. The stored carrier uses the declared application timezone, checked against the explicit UTC cutoff. Mixed application-timezone reconfiguration is not certified by this change.
++
++A requested old `--date` does not make newly observed current values historically available. Strict point-in-time readers require validated receipt lineage and exclude observations after their evaluation instant. A first receipt is immutable for its capture/reconstruction mode, team, season and cutoff: an exact retry preserves it, while changed source/values refuse instead of overwriting it. Old descriptor-less rows are neither backfilled nor relabeled; non-strict descriptive reads can still return them as `legacy_unverified`.
++
++`--backfill-records` keeps the existing historical calculator and is explicitly `historical_reconstruction`, performed later, rather than a contemporaneously observed forecast. Its mode is separate from `current_capture`. A retained mutable current-metric fallback is labeled `current_fallback_mutable_unverified`, including when the point-in-time caller supplies no as-of date. Projections and betting/backtest JSON reports carry metric lineage and mode counts. These labels certify neither all other inputs (including results and odds) nor complete historical forecast availability, calibration or betting approval.
++
++The additive migration must precede application use of the descriptor column; it adds nullable JSON and does not rewrite historical rows. Isolated native verification preserved a synthetic legacy row's complete original field representation byte-for-byte through migration383→384 with observation NULL. The same31 scoped PHP cases passed154 assertions across disjoint8/8/8/7 MySQL shards at128MiB with canonical identity reconciliation. This is a local owned-fixture result, not production deployment, a live provider refresh, global memory bound, overlapping-writer/connection-drift proof or a whole-application forecast certificate.

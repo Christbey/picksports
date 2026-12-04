@@ -1,0 +1,31 @@
+{
+  "base_manifest_sha256": "9f535798b9e4317a5a1bbd7d7b336be249df626039bfe8922162eecf097eb828",
+  "scope": "Owned protocol membership and trusted export selection only; no invalid-claimed fallback",
+  "checks": [
+    {
+      "receipt": "export-capture-before-2026-11-26-verification.json",
+      "receipt_sha256": "e0fc3816d31177e1d8a638614d0abf33575861e3d7583c7a2731afc347a5baf1",
+      "overlay_sha256": "74bd1041f4dcce3dc26496ae825eb5497cd940ad37c95544c7c2d40488a9f8ea"
+    },
+    {
+      "receipt": "export-capture-before-v2-2026-11-26-verification.json",
+      "receipt_sha256": "0dea7dbd56ed1ba6efc59bed87ca9f2503cc5fbebd2d3f70ba2aff3fb5f74ef5",
+      "overlay_sha256": "48fba56e17fb034c6bac446d93f23765f3c73b32d5e09db1c7a9528ea1ca86e8"
+    },
+    {
+      "receipt": "export-capture-after-2026-11-26-verification.json",
+      "receipt_sha256": "c56f0981fd38c4910a33e0c0f8047ce06002350cefa3bdf47386cedcabe99585",
+      "overlay_sha256": "eb3f8059243a10c2b3e1aeb489c77ce96c5380614fdac87cf83a26e331614923"
+    },
+    {
+      "receipt": "export-capture-after-v2-2026-11-26-verification.json",
+      "receipt_sha256": "368c9a08cec88bc91d8dc17c5016bcf2f119d3f2037a98294e824652d3e6c1cd",
+      "overlay_sha256": "1e0207c623eee14659e22c0bfa63a7b5634be53c717430fe63d2cbd94f0019d0"
+    },
+    {
+      "receipt": "export-capture-compatibility-2026-11-26-verification.json",
+      "receipt_sha256": "87ac0a9c71b81716ed11a43311613099703e13462fb7fb4ec1760d530bf4ab84",
+      "overlay_sha256": "aca97a93df5a6ebba91e533bdc0171d7aba8880ca7516da3c8ff38d685808900"
+    }
+  ]
+}

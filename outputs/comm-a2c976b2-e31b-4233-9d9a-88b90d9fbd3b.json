@@ -1,0 +1,5 @@
+{
+  "status": "command.success",
+  "output": "{\"games\":0,\"with_ot_plays\":0,\"ot_plays\":0,\"by_season\":[],\"recent\":null,\"summary\":{\"situation\":null,\"drives\":null}}\n",
+  "exitCode": 0
+}

@@ -1,0 +1,45 @@
+{
+  "status": "ACCEPTED_SCOPED_SOURCE_AND_EVIDENCE_NO_ADOPTION",
+  "manifest_sha256": "9ddafbde3cea0cc7436da25fc8ca39860517f69f4ad677445d8dbfd6f16da980",
+  "report_sha256": "f18f39d842b2a974048b17375109b28da54b90f7e35241bc19fffb21eb25bd7f",
+  "code_paths": 11,
+  "new_guide_paths": 1,
+  "evidence_hashes_verified": 217,
+  "current_preimages_verified": 12,
+  "v4_code_postimages_unchanged": true,
+  "prior_complete_source_peer": "ops-nfl-metric-observation-v3-source-peer-20261128.json",
+  "v4_delta_peer": "ops-nfl-metric-v4-native-plan-source-peer-20261128.json",
+  "concrete_safety_peer": "ops-nfl-metric-native-v2-preexecution-source-peer-20261128.json",
+  "native_map_files_rehashed": 23311,
+  "native_shard_tests_assertions": [
+    [
+      8,
+      33
+    ],
+    [
+      8,
+      31
+    ],
+    [
+      8,
+      19
+    ],
+    [
+      7,
+      71
+    ]
+  ],
+  "native31_exact_passed_finished_plan_union": true,
+  "junit_assertions": 154,
+  "five_cleanups_verified": true,
+  "legacy_raw_sha256": "77fa90441248069652a410a12bde1b4c15a890a1f261571a69c35190c387659a",
+  "legacy_observation_null": true,
+  "guide": "Full owning guide read; append preserves original, added after proof and independently scoped.",
+  "limits": [
+    "Read-only reviewer: no PHP/database/test execution, application/index/adoption writes.",
+    "Metric receipt integrity/lineage only. Reconstruction retrospective; mutable fallback unverified. No full forecast PIT/calibration/approval claim.",
+    "No overlapping-writer, connection drift, global allocation/IO, production/deploy or target-platform runtime certificate.",
+    "Eleven previously reviewed complete files plus full guide; dependencies retain targeted source depth."
+  ],
+  "local_review_note": "Initial map rehash used wrong asset base and stopped at missing assets path; corrected to public/build per manifest convention, all maps verified. No application execution."
+}

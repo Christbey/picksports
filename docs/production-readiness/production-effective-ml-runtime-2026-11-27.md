@@ -1,0 +1,18 @@
+# Production configured ML runtime — November 27, 2026
+
+Read-only checks verified the production environment and the same active deployment before and after: `depl-a3520bf3-045b-49e3-8fac-8bc491150648`. The cached configuration probe ran at 13:31:58 UTC. It found PHP 8.5.13, existing/readable MLB and NFL package directories and CLI source files, and command fingerprints matching `python3 -m picksports_mlb_ml` and `python3 -m picksports_nfl_ml`. Both requirement-lock hashes match the private candidate. See the [redacted receipt](production-effective-ml-runtime-2026-11-27.json).
+
+On the command-run instance, the configured executable resolves through `/usr/bin/python3` to `/usr/bin/python3.12`, with no adjacent venv configuration. The separate isolated metadata/spec lookup reported CPython 3.12.3 on Linux aarch64. NumPy, SciPy, pandas, scikit-learn, XGBoost and PyArrow had neither distribution metadata nor discoverable top-level module specs in that checked environment. No scientific module, model or training pipeline was imported or executed.
+
+This is a concrete runtime release gate. The application packages themselves exist as source and can be supplied through application PYTHONPATH; their absent installed metadata under isolated mode is not evidence that their source is missing. Actual consumer environment, importability, worker/fleet parity and a data-only inference canary remain unverified. The observations do not establish a fleetwide outage.
+
+The existing build/deploy commands were fingerprinted without exposing their contents; neither directly mentioned Python, pip, a venv or the sport-package paths. Indirect scripts were not expanded, so this does not prove provisioning never occurs. Before release, define and qualify a reproducible Linux aarch64 runtime from the exact locks, bind the actual PHP/worker consumers to its verified interpreter, and run package/CLI plus synthetic numeric inference checks in isolation. Preserve model modes and approval policy.
+
+Commands `comm-a353688f-2c4a-4553-9b76-776083af822a` and `comm-a35369ba-499f-40db-a029-4f649eb43fb3` completed successfully. They used existing authorized access and emitted sanitized metadata only. No application/provider bootstrap, application SQL/customer query, model fit, provider request or persistent application change occurred.
+
+
+### Local release-hook source follow-through — 14:15 UTC
+
+Ten private-candidate files were read completely; exact hashes are in [the coverage receipt](ml-runtime-provisioning-source-coverage-2026-11-27.csv). `scripts/post-deploy.sh` calls the existing installer with `--if-available`. The installer defaults to `/home/forge/picksports-ml/.venv/bin/python`, exits successfully when that executable is absent in optional mode, and otherwise reinstalls the two local packages with `--no-deps --no-build-isolation`; it does not provision their scientific dependencies. It then imports the application packages and runs `pip check`. This source behavior does not establish that the active Cloud deployment invokes this hook.
+
+Both Dockerfiles target Python 3.11.11, while both package contracts allow Python >=3.11,<3.13 and the observed production interpreter is 3.12.3. The requirement files pin listed versions and use platform-specific XGBoost markers; they do not provide artifact hashes or a demonstrated complete Linuxaarch64 transitive closure. The next runtime qualification must align the existing installer, configured consumer executable, supported platform and complete dependency set before an actual numeric inference canary. No version changes, package downloads or live provisioning were performed by this source review.

@@ -2,14 +2,15 @@
 
 namespace App\Http\Middleware;
 
+use App\Exceptions\Api\RollbackIdempotentResponse;
 use App\Models\ApiIdempotencyKey;
+use App\Services\Api\V2\AtomicIdempotentRoutes;
 use Closure;
 use Illuminate\Contracts\Routing\UrlRoutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Symfony\Component\HttpFoundation\Response;
-use Throwable;
 
 class EnsureIdempotentApiRequest
 {
@@ -56,96 +57,95 @@ class EnsureIdempotentApiRequest
         $requestFingerprint = $this->fingerprint($request);
         $ttlHours = max(1, (int) config('api.v2.idempotency.ttl_hours', 24));
 
-        $record = $this->resolveRecord(
-            $principalType,
-            $principalId,
-            $routeScope,
-            $keyHash,
-            $scopeHash,
-            $requestFingerprint,
-            $ttlHours,
+        $connection = (new ApiIdempotencyKey)->getConnection();
+        if (! app(AtomicIdempotentRoutes::class)->supports($request->route()?->getName(), $connection->getName())) {
+            return $this->error(
+                'idempotency_operation_unsupported',
+                'This operation is not admitted for atomic idempotent execution.',
+                Response::HTTP_SERVICE_UNAVAILABLE,
+            );
+        }
+
+        // This durable reservation contains no business effects. Only atomic-mode
+        // reservations can resume: business changes and their response receipt
+        // must subsequently commit in the same connection transaction.
+        $record = ApiIdempotencyKey::query()->firstOrCreate(
+            ['scope_hash' => $scopeHash],
+            [
+                'principal_type' => $principalType,
+                'principal_id' => $principalId,
+                'route_scope' => $routeScope,
+                'key_hash' => $keyHash,
+                'request_fingerprint' => $requestFingerprint,
+                'execution_mode' => ApiIdempotencyKey::ATOMIC_LOCAL,
+                'expires_at' => now()->addHours($ttlHours),
+            ],
         );
 
-        if (! $record->wasRecentlyCreated) {
-            if (! hash_equals($record->request_fingerprint, $requestFingerprint)) {
-                return $this->error(
-                    'idempotency_key_reused',
-                    'This idempotency key was already used with a different request payload.',
-                    Response::HTTP_CONFLICT,
-                );
-            }
-
-            if ($record->completed_at === null || $record->response_status === null) {
-                return $this->error(
-                    'idempotency_request_in_progress',
-                    'A request with this idempotency key is already in progress.',
-                    Response::HTTP_CONFLICT,
-                );
-            }
-
-            return $this->replay($record);
-        }
-
         try {
-            $response = $next($request);
-        } catch (Throwable $exception) {
-            $record->delete();
+            return $connection->transaction(function () use ($record, $request, $requestFingerprint, $ttlHours, $next): Response {
+                $record = ApiIdempotencyKey::query()->lockForUpdate()->find($record->getKey());
+                if ($record === null) {
+                    return $this->error('idempotency_reservation_expired', 'The reservation expired; retry with the same key.', Response::HTTP_CONFLICT);
+                }
 
-            throw $exception;
-        }
+                $completed = $record->completed_at !== null && $record->response_status !== null;
+                if (! $completed && $record->execution_mode !== ApiIdempotencyKey::ATOMIC_LOCAL) {
+                    return $this->error(
+                        'idempotency_outcome_unknown',
+                        'The earlier operation has an unresolved outcome. Reconcile it before retrying.',
+                        Response::HTTP_CONFLICT,
+                    );
+                }
 
-        if ($response->getStatusCode() >= Response::HTTP_INTERNAL_SERVER_ERROR) {
-            $record->delete();
+                // Recycle only completed expired outcomes. Incomplete requests
+                // keep their original fingerprint even beyond the replay TTL.
+                if ($completed && $record->expires_at->isPast()) {
+                    $record->forceFill([
+                        'request_fingerprint' => $requestFingerprint,
+                        'execution_mode' => ApiIdempotencyKey::ATOMIC_LOCAL,
+                        'completed_at' => null,
+                        'response_status' => null,
+                        'response_headers' => null,
+                        'response_body' => null,
+                    ]);
+                    $completed = false;
+                }
 
-            return $response;
-        }
+                if (! hash_equals($record->request_fingerprint, $requestFingerprint)) {
+                    return $this->error('idempotency_key_reused', 'This idempotency key was already used with a different request payload.', Response::HTTP_CONFLICT);
+                }
+                if ($completed) {
+                    return $this->replay($record);
+                }
 
-        $record->forceFill([
-            'response_status' => $response->getStatusCode(),
-            'response_headers' => $this->replayableHeaders($response),
-            'response_body' => $response->getContent(),
-            'completed_at' => now(),
-        ])->save();
+                $response = $next($request);
+                if ($response->getStatusCode() >= Response::HTTP_BAD_REQUEST) {
+                    throw new RollbackIdempotentResponse($response);
+                }
 
-        $response->headers->set(self::REPLAYED_HEADER, 'false');
-        $response->headers->set(self::EXPIRES_HEADER, $record->expires_at->toIso8601String());
-
-        return $response;
-    }
-
-    private function resolveRecord(
-        string $principalType,
-        string $principalId,
-        string $routeScope,
-        string $keyHash,
-        string $scopeHash,
-        string $requestFingerprint,
-        int $ttlHours,
-    ): ApiIdempotencyKey {
-        for ($attempt = 0; $attempt < 2; $attempt++) {
-            $record = ApiIdempotencyKey::query()->firstOrCreate(
-                ['scope_hash' => $scopeHash],
-                [
-                    'principal_type' => $principalType,
-                    'principal_id' => $principalId,
-                    'route_scope' => $routeScope,
-                    'key_hash' => $keyHash,
+                $body = $response->getContent();
+                if ($body === false) {
+                    throw new RollbackIdempotentResponse($this->error('idempotency_response_unsupported', 'The operation returned an unsupported response.', Response::HTTP_SERVICE_UNAVAILABLE));
+                }
+                $record->forceFill([
                     'request_fingerprint' => $requestFingerprint,
+                    'execution_mode' => ApiIdempotencyKey::ATOMIC_LOCAL,
+                    'response_status' => $response->getStatusCode(),
+                    'response_headers' => $this->replayableHeaders($response),
+                    'response_body' => $body,
+                    'completed_at' => now(),
                     'expires_at' => now()->addHours($ttlHours),
-                ],
-            );
+                ])->save();
 
-            if ($record->wasRecentlyCreated || $record->expires_at->isFuture()) {
-                return $record;
-            }
+                $response->headers->set(self::REPLAYED_HEADER, 'false');
+                $response->headers->set(self::EXPIRES_HEADER, $record->expires_at->toIso8601String());
 
-            ApiIdempotencyKey::query()
-                ->whereKey($record->getKey())
-                ->where('expires_at', '<=', now())
-                ->delete();
+                return $response;
+            }, attempts: 1);
+        } catch (RollbackIdempotentResponse $exception) {
+            return $exception->response;
         }
-
-        return ApiIdempotencyKey::query()->where('scope_hash', $scopeHash)->firstOrFail();
     }
 
     private function fingerprint(Request $request): string

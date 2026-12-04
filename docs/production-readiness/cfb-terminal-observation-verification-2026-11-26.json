@@ -1,0 +1,85 @@
+{
+  "scope": "CFB witnessed administrative half/game terminal; no EOF/final-status inference; no external training",
+  "source_files": [
+    {
+      "path": "app/Support/CFB/ObservedTerminalBoundary.php",
+      "sha256": "23f0b2340fec43141a3c3cc219735368947a9536bb7d7d63259aa297f845e6d7"
+    },
+    {
+      "path": "app/Console/Commands/CFB/TrainEpaBaselineCommand.php",
+      "sha256": "ec8ae21e61867e04228a02f14fd2fa056510ffdd4e7ddc0889ffe051b178fce7"
+    },
+    {
+      "path": "app/Services/CFB/TrueEpaCalculator.php",
+      "sha256": "69fd7eedd5ac8edbcdd844189a857d379029d4b917e8e939bf74a41dfc5c7fb2"
+    },
+    {
+      "path": "app/Services/CFB/PlayEpaDataService.php",
+      "sha256": "933cb7f37bd3d5c245d69a583f290cca439fefea77919d570b157dc026a8e720"
+    },
+    {
+      "path": "tests/Feature/ESPN/PlayScoreIntegrityTest.php",
+      "sha256": "5ab2f04acd24f7c67fc192618d823b4369ba615dad5f0e337943bdeb3c202450"
+    },
+    {
+      "path": "tests/Feature/CFB/CfbEpaAndDriveIntegrityTest.php",
+      "sha256": "3ef8008428e9ae647512a1b5df259244f6e9114ddbd157943ed1ce2f2d7994ab"
+    }
+  ],
+  "logs": [
+    {
+      "path": "/private/tmp/picksports-cfb-terminal-before.log",
+      "sha256": "f4b00dd2bfb952c8bddd6374d59007f980cdcfb4e196a46bf3a7df2ad37a001a"
+    },
+    {
+      "path": "/private/tmp/picksports-cfb-terminal-after1.log",
+      "sha256": "7b561e65add08ef27a7894757900db5c78d86b5debae981c84f7f7e95720d089"
+    },
+    {
+      "path": "/private/tmp/picksports-cfb-terminal-companion-before.log",
+      "sha256": "a9fdece846527b6ac0e0e347729332bb0abea4d4719ad324326f2e7771a6907b"
+    },
+    {
+      "path": "/private/tmp/picksports-cfb-terminal-final.log",
+      "sha256": "e35968063443e80300d3de736b79d63539bed328fbcbac594c41285c674ee8ca"
+    },
+    {
+      "path": "/private/tmp/picksports-cfb-terminal-final-pint.log",
+      "sha256": "9f2353e040bfe4cd1338937d28141cc36d6ad0b3404bccc3ba1546bd4a0f09fb"
+    }
+  ],
+  "runs": {
+    "before": {
+      "failed": 3,
+      "assertions": 5,
+      "seconds": 2.08
+    },
+    "initial_after": {
+      "passed": 37,
+      "assertions": 151,
+      "seconds": 2.59
+    },
+    "companion_before": {
+      "failed": 3,
+      "assertions": 3,
+      "seconds": 1.71
+    },
+    "final": {
+      "passed": 40,
+      "assertions": 156,
+      "seconds": 2.62
+    }
+  },
+  "environment": {
+    "APP_ENV": "testing",
+    "DB_URL": "",
+    "DB_CONNECTION": "sqlite",
+    "DB_DATABASE": ":memory:",
+    "CACHE_STORE": "array",
+    "QUEUE_CONNECTION": "sync"
+  },
+  "limits": [
+    "No providers, persisted historical-data rewrite, real training process, artifact promotion, native-engine or full-application replay",
+    "Synthetic command test writes only isolated test baseline rows; original sample_size=3 expected_points=14/3 assertions retained"
+  ]
+}

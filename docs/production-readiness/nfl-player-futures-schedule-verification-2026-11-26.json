@@ -1,0 +1,50 @@
+{
+  "scope": "manual player-futures schedule counts and explicit coverage; no model retuning",
+  "before": {
+    "semantic_failures": 6,
+    "assertions": 9,
+    "seconds": 1.99
+  },
+  "after": {
+    "passed": 9,
+    "assertions": 75,
+    "seconds": 1.79
+  },
+  "pint_exact_paths": 6,
+  "source_sha256": {
+    "app/Services/NFL/PlayerFuturesProjectionService.php": "f11530d6fd883daafc93dee4b01160ba7cac229a9fb09b77d9a759afff2d17f5",
+    "app/Services/NFL/PlayerFuturesBacktestService.php": "a953daaa163ad0cf94a1cd355f74b8acca814f3f5b32201d28667f8614c9b928",
+    "app/Console/Commands/NFL/ReportPlayerFuturesBacktestCommand.php": "76590e9169252cc669900a9a6a1cb7f2b4868e8da60092cdf238241403507c9e",
+    "config/nfl.php": "ac8b4aae9e0394b395ea961b7a5ec469dc39f0e9de40abb140f4f77f33c3d466",
+    "tests/Feature/NFL/PlayerFuturesScheduleCoverageTest.php": "168f7a3c2bbbdbd501991282329e7fb115608d13ac1c75f1d97a80ea045f46a3",
+    "tests/Feature/NFL/PlayerFuturesProjectionServiceTest.php": "6621856148cc1a78a42cde85529a6aa6f52088b38907b68eedc9e3f8221a24ce",
+    "tests/Feature/NFL/ReportPlayerFuturesBacktestCommandTest.php": "c63f191988e93848aba949097553e2124284c70d0636d8dd69a3aedc04e1e02a"
+  },
+  "logs_sha256": {
+    "/private/tmp/picksports-player-futures-schedule-before.log": "89a46ecf5bda2aee865a3f232040f69c5910a6976dbbb93d7fdf7db4cd71f981",
+    "/private/tmp/picksports-player-futures-schedule-after.log": "d3de81f8ee102c1c099d1fd3f793c07294da89f810803ba478f91e2119b7fa9d"
+  },
+  "shared_final_status_followup": {
+    "before_corrected": {
+      "semantic_failures": 1,
+      "controls": 2,
+      "assertions": 7,
+      "seconds": 1.65
+    },
+    "after": {
+      "passed": 12,
+      "assertions": 86,
+      "seconds": 1.85
+    },
+    "pint_exact_paths": 2,
+    "source_sha256": {
+      "app/Services/NFL/RegularSeasonFuturesResults.php": "ddc3bba5ea431e136a357319b83bc735820a958e748134a52e2535dfedecf736",
+      "tests/Feature/NFL/RegularSeasonFuturesFinalStatusTest.php": "c43416b636a52e7d57cf42df72c67c809327b2ca56bd2e5895dbb6ded8cfa1fd"
+    },
+    "logs_sha256": {
+      "/private/tmp/picksports-futures-shared-final-before.log": "6e27862d21c948f75d0748a9b794f8fa66353f91e477d274ef2caf7bdfad70dd",
+      "/private/tmp/picksports-futures-shared-final-before2.log": "78577c69f01b839edc29a5342d84967f89e6350c1a7efbc65377898d333078e2",
+      "/private/tmp/picksports-futures-shared-final-after.log": "559adb6eec9acb186c663613e23c4c54c518aa42faccfd28e55344d79a6ee7bc"
+    }
+  }
+}

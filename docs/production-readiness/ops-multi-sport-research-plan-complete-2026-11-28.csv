@@ -1,0 +1,2 @@
+path,sha256,status,review_depth,lines,notes
+docs/multi-sport-research-review-plan.md,9349c68332ce0c04d5f76c80d546886d2c04e25d5c70d5a99cb577ea683a9ef5,reviewed,complete_file_documentation_review,391,"Whole historical audit+subsequent implementation progress read. Early audited-current legacy flow and later implemented shared flow are separate epochs; dated4586-test claims not current execution proof. Default-off config excerpts corroborated, provider budgets/entitlement/activation gates preserved."

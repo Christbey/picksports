@@ -1,0 +1,14 @@
+path,sha256,status,review_scope
+app/Http/Controllers/WebhookController.php,541893e50513283279721c9bce216502b3c92b6a48a0dcebda33068e38e48c0b,reviewed,2026-11-25 independent billing atomicity review; complete file
+app/Http/Middleware/VerifyStripeWebhookSignature.php,35c5042649cfa54369de6c9fab1c5874af61f2705c0af089f2de276103841c6f,reviewed,2026-11-25 independent billing atomicity review; complete file
+app/Models/User.php,f22d01b64c45b8651c248e61bacc4a24f44c9ced82b87b49dd20bd426a6d923a,inspected_excerpt,2026-11-25 targeted billing role/cache/routes/CSRF supporting excerpt only
+app/Services/Admin/TierPermissionSyncService.php,0884ff3c6d7c66c85ff6a00be1d3e6a57372b1c644e3603d55f8d8cfdf3e1afe,inspected_excerpt,2026-11-25 targeted billing role/cache/routes/CSRF supporting excerpt only
+app/Services/SubscriptionPeriodEndResolver.php,b11350cc561bd273929b3b666b4dd0179ae669645787760becbc713d171649cb,reviewed,2026-11-25 independent billing atomicity review; complete file
+app/Support/SubscriptionTierCache.php,93f29baa0349c8dd829adc8e6b08d5a0465f500108cd4e44f758f6c919ccebbe,inspected_excerpt,2026-11-25 targeted billing role/cache/routes/CSRF supporting excerpt only
+bootstrap/app.php,20316b6618f844fd7be4722d21ff314405c4aa1fb292112712b5ffe99d662b9b,inspected_excerpt,2026-11-25 targeted billing role/cache/routes/CSRF supporting excerpt only
+docs/operations/billing-webhooks.md,c4d1c62c310d88ecf450c8b8c4bbc0bc6ffd9c15b4a61a3662923e38e38ec6a9,reviewed,2026-11-25 independent billing atomicity review; complete file
+docs/production-readiness/billing-recovery-design-2026-11-25.md,36f35000456e6bc7776eb1e25f0cffa94a107e24e3b577da01d767705bc21152,reviewed,2026-11-25 independent billing atomicity review; complete file
+routes/web/integrations.php,881d33fb71e77472c200dc085eb1dbf316623140365ea81716d112f042897e53,inspected_excerpt,2026-11-25 targeted billing role/cache/routes/CSRF supporting excerpt only
+tests/Feature/Subscription/StripeWebhookAdmissionTest.php,0848d161404930f8bc68092bbd4d8c682b2e45681e57354c454d077a9bd22309,reviewed,2026-11-25 independent billing atomicity review; complete file
+tests/Integration/MySql/StripeWebhookSnapshotTest.php,a77da58d7be67a48a88fd3b39a61e5773efaebb064cdeb0a5d32b2f37af48c01,reviewed,2026-11-25 independent billing atomicity review; complete file
+tests/Integration/SQLite/StripeWebhookIntegrityEvidenceTest.php,a729f7472473711c0a7425fadd546d6d5eaf832fa439a8e4e7862a24ce10f0bc,reviewed,2026-11-25 independent billing atomicity review; complete file

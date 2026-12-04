@@ -22,6 +22,13 @@ class TrainScoringChallengerCommand extends Command
             return self::FAILURE;
         }
         $manifest = json_decode(file_get_contents($this->option('manifest')), true, 512, JSON_THROW_ON_ERROR);
+        if (isset($manifest['scan']) && (! is_array($manifest['scan']) || ($manifest['scan']['complete'] ?? false) !== true
+            || ($manifest['scan']['has_more'] ?? false) === true
+            || (int) ($manifest['scan']['after_game_id'] ?? 0) !== 0)) {
+            $this->error('Training requires a complete export; bounded shards require reviewed assembly.');
+
+            return self::FAILURE;
+        }
         $run = ModelRun::create(['id' => (string) Str::uuid(), 'sport' => 'cfb', 'run_type' => 'training', 'blend_version' => 'cfb-possession-v1', 'model_version' => 'cfb-possession-v1', 'feature_version' => CfbScoringFeatures::POLICY,
             'config_hash' => hash('sha256', json_encode($manifest)), 'code_version' => CfbScoringFeatures::POLICY, 'status' => 'running', 'started_at' => now(), 'parameters' => ['manifest' => $manifest, 'retrospective' => (bool) $this->option('retrospective')]]);
         try {

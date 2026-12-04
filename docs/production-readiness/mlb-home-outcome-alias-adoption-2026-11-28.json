@@ -1,0 +1,53 @@
+{
+  "utc": "2026-11-28T00:23:58.252673+00:00",
+  "manifest_sha256": "d5c77db6164d8fd51979f4e6567ed7b1c6a0e95b9973b416280a133c04093c4f",
+  "peer": "/private/tmp/root-mlb-home-outcome-source-peer-v2-2026-11-28.json",
+  "peer_sha256": "a35d8ac5538b6e37919ae802a6c9ed195898beaaf5b2d9b1d4575a97c1de9f07",
+  "records": [
+    {
+      "source": "/private/tmp/mlb-empty-team-alias-before/overlay/source/app/Actions/MLB/GeneratePrediction.php",
+      "target": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/app/Actions/MLB/GeneratePrediction.php",
+      "preimage_sha256": "d83b5376fe5afe2f1ff814612f13208fea78700a169dbdf072279ea545b0aba6",
+      "postimage_sha256": "02da26018ff5e95eb68d92936ce2dff58de857cc2ab5153bc5af321483a5ea9e",
+      "backup": "/private/tmp/mlb-empty-team-alias-before/adoption-backup/0"
+    },
+    {
+      "source": "/private/tmp/mlb-empty-team-alias-before/overlay/source/tests/Unit/MLB/PredictionHomeOutcomeTest.php",
+      "target": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/tests/Unit/MLB/PredictionHomeOutcomeTest.php",
+      "preimage_sha256": null,
+      "postimage_sha256": "baef67fd58eae61ab4a091ca0d8853d38b23cac28d3a0b4c8ef46316dcd84f92",
+      "backup": null
+    },
+    {
+      "source": "/private/tmp/mlb-empty-team-alias-before/scope.md",
+      "target": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/production-readiness/mlb-home-outcome-alias-admission-2026-11-28.md",
+      "preimage_sha256": null,
+      "postimage_sha256": "94ae97ff9ee59f243633d2bf757ebe0cad09b0a6a7641410536866c125531c45",
+      "backup": null
+    },
+    {
+      "source": "/private/tmp/mlb-empty-team-alias-before/overlay/report.json",
+      "target": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/production-readiness/mlb-home-outcome-alias-admission-2026-11-28-report.json",
+      "preimage_sha256": null,
+      "postimage_sha256": "f99d936f2f723c9934a6651711cf1e5e481d6c07ef91daa483abc657c561aeba",
+      "backup": null
+    },
+    {
+      "source": "/private/tmp/mlb-empty-team-alias-before/scope.md",
+      "target": "/Users/bey/Herd/github/picksports/docs/production-readiness/mlb-home-outcome-alias-admission-2026-11-28.md",
+      "preimage_sha256": null,
+      "postimage_sha256": "94ae97ff9ee59f243633d2bf757ebe0cad09b0a6a7641410536866c125531c45",
+      "backup": null
+    },
+    {
+      "source": "/private/tmp/mlb-empty-team-alias-before/overlay/report.json",
+      "target": "/Users/bey/Herd/github/picksports/docs/production-readiness/mlb-home-outcome-alias-admission-2026-11-28-report.json",
+      "preimage_sha256": null,
+      "postimage_sha256": "f99d936f2f723c9934a6651711cf1e5e481d6c07ef91daa483abc657c561aeba",
+      "backup": null
+    }
+  ],
+  "shared_application_changed": false,
+  "index_changed": false,
+  "scope": "Private application2; source-bound docs only both trees; no deployment"
+}

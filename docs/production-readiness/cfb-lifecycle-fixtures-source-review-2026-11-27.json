@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-27T16:32:29.686747+00:00",
+  "verdict": "Accepted scoped test-only fixture correction",
+  "manifest": "/private/tmp/ops-cfb-lifecycle-fixtures-kesqt4vk/overlay/manifest.json",
+  "manifest_sha256": "a57b6fe233bb9a1966ca10c003b38ba0bf46b45a1e6e6d04b05e4e82817ee85a",
+  "report": "/private/tmp/ops-cfb-lifecycle-fixtures-kesqt4vk/report.json",
+  "report_sha256": "edb4f961499ef6d29cea43af0fb65d88f1befe118b10c5e94e3255dffe4304a0",
+  "read_scope": "All5diffs in full and actual snapshot-clock dataset context (single CFB known18:00 case); accepted helper dependency95c and all source/evidence hashes checked. Original assertions retained; no globalfactory/runtime edits.",
+  "owner_result": "Before17genuinefail16positive91assert; final84/517 allfive files at256M and exact84IDs/5Pint",
+  "limits": [
+    "Defensive null clock fixture does not establish native nullable TIME schema; realunknownschema tested elsewhere",
+    "PlayerProp observation deliberately current after oldgrade/correction and before refetch, no entry or grade history rewritten",
+    "Review does not transfer results to frozen seventh or claim fullnative/runtime acceptance"
+  ],
+  "reviewer_execution": false
+}

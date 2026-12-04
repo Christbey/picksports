@@ -1,0 +1,25 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T14:27:57.506158+00:00",
+  "manifest": "/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/ops-scheduler-boundary-kcoglzfx/overlay/manifest.json",
+  "manifest_sha256": "34214994ca2ee3a03cd3f0190fbee8d5189e0b9a7ab10416723e7afb0682fd50",
+  "peer": "/private/tmp/backend-scheduled-worker-source-peer-2026-11-27.json",
+  "peer_sha256": "e75ab7eea9a654360900b497759c4ff6c21714d3d1d11d4db0ecb98ae9e34f1a",
+  "changes": [
+    {
+      "path": "app/Jobs/RunScheduledCommand.php",
+      "source": "/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/ops-scheduler-boundary-kcoglzfx/work/app/Jobs/RunScheduledCommand.php",
+      "sha256": "745c468c504d0b75b6194a9b17b1f47f53e090e68cc92efed960cf2f4a7451b8",
+      "expected_preimage_sha256": "00c783b93c960459a13884fc9e254248cae4eec04898535719b1ce92086c057b"
+    },
+    {
+      "path": "tests/Feature/ScheduledWorkerMutexBoundaryTest.php",
+      "source": "/var/folders/sk/g9kfbf1x3cq9f1sjx_ltdt_40000gn/T/ops-scheduler-boundary-kcoglzfx/work/tests/Feature/ScheduledWorkerMutexBoundaryTest.php",
+      "sha256": "25bb7371e745fa7e79ce338a8d87352fb69ef76a3980893754cbc31bda27e83e",
+      "expected_preimage_sha256": null
+    }
+  ],
+  "full_four_excludes_these_changes": true,
+  "shared_application_changed": false,
+  "production_changed": false
+}

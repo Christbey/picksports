@@ -1,0 +1,1026 @@
+[
+  {
+    "game_id": 280,
+    "independent_rating": {
+      "away": {
+        "rating": -3.755937,
+        "component": 1,
+        "points_for": 26.539596,
+        "prior_games": 2,
+        "current_games": 2,
+        "points_against": 30.739596,
+        "effective_games": 3,
+        "source_game_ids": [
+          950,
+          1279,
+          5896,
+          5897
+        ]
+      },
+      "home": {
+        "rating": 12.176142,
+        "component": 1,
+        "points_for": 31.427089,
+        "prior_games": 12,
+        "current_games": 3,
+        "points_against": 25.427089,
+        "effective_games": 9,
+        "source_game_ids": [
+          7,
+          99,
+          208,
+          987,
+          1068,
+          1069,
+          1070,
+          1071,
+          1072,
+          1073,
+          1074,
+          1075,
+          1076,
+          1077,
+          1078
+        ]
+      },
+      "total": 57.1,
+      "run_id": 4,
+      "source": "independent_completed_results",
+      "status": "observed_result_rating",
+      "version": "cfb-result-rating-v1",
+      "input_hash": "41bb7409a25e9a7e467d242d3b8cfb7d921eef61307ed694173bc8b8578bb506",
+      "home_margin": 24.4,
+      "limitations": [
+        "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+        "This independent result model has not been calibrated to betting probabilities."
+      ],
+      "home_advantage": 8.427769,
+      "training_games": 1223,
+      "minimum_team_games": 4,
+      "probability_status": "not_calibrated",
+      "source_available_at": "2026-09-24T23:59:05-05:00"
+    },
+    "quality": {
+      "qualified": true,
+      "risk_flags": [],
+      "prior_games": {
+        "away": 2,
+        "home": 12
+      },
+      "sample_games": {
+        "away": 2,
+        "home": 3
+      },
+      "evidence_path": "independent_completed_results",
+      "probability_status": "uncalibrated_model_estimate",
+      "replaced_input_flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ]
+    },
+    "baseline": "independent_completed_results",
+    "release_id": 13,
+    "enabled": {
+      "enabled": true,
+      "version": "cfb-result-rating-v1"
+    }
+  },
+  {
+    "game_id": 309,
+    "independent_rating": {
+      "away": {
+        "rating": -6.849107,
+        "component": 1,
+        "points_for": 18.043995,
+        "prior_games": 1,
+        "current_games": 2,
+        "points_against": 22.48844,
+        "effective_games": 2.5,
+        "source_game_ids": [
+          1611,
+          5875,
+          5876
+        ]
+      },
+      "home": {
+        "rating": 12.807312,
+        "component": 1,
+        "points_for": 32.927089,
+        "prior_games": 12,
+        "current_games": 3,
+        "points_against": 21.563453,
+        "effective_games": 9,
+        "source_game_ids": [
+          38,
+          128,
+          186,
+          989,
+          1073,
+          1121,
+          1187,
+          1201,
+          1229,
+          1321,
+          1373,
+          1458,
+          1459,
+          1460,
+          1461
+        ]
+      },
+      "total": 47.5,
+      "run_id": 4,
+      "source": "independent_completed_results",
+      "status": "observed_result_rating",
+      "version": "cfb-result-rating-v1",
+      "input_hash": "41bb7409a25e9a7e467d242d3b8cfb7d921eef61307ed694173bc8b8578bb506",
+      "home_margin": 28.1,
+      "limitations": [
+        "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+        "This independent result model has not been calibrated to betting probabilities."
+      ],
+      "home_advantage": 8.427769,
+      "training_games": 1223,
+      "minimum_team_games": 3,
+      "probability_status": "not_calibrated",
+      "source_available_at": "2026-09-24T23:59:05-05:00"
+    },
+    "quality": {
+      "qualified": true,
+      "risk_flags": [],
+      "prior_games": {
+        "away": 1,
+        "home": 12
+      },
+      "sample_games": {
+        "away": 2,
+        "home": 3
+      },
+      "evidence_path": "independent_completed_results",
+      "probability_status": "uncalibrated_model_estimate",
+      "replaced_input_flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ]
+    },
+    "baseline": "independent_completed_results",
+    "release_id": 13,
+    "enabled": {
+      "enabled": true,
+      "version": "cfb-result-rating-v1"
+    }
+  },
+  {
+    "game_id": 311,
+    "independent_rating": {
+      "away": {
+        "rating": -9.881663,
+        "component": 1,
+        "points_for": 18.549494,
+        "prior_games": 2,
+        "current_games": 1,
+        "points_against": 32.674494,
+        "effective_games": 2,
+        "source_game_ids": [
+          165,
+          1387,
+          1732
+        ]
+      },
+      "home": {
+        "rating": -8.619767,
+        "component": 1,
+        "points_for": 22.016498,
+        "prior_games": 12,
+        "current_games": 4,
+        "points_against": 30.433165,
+        "effective_games": 10,
+        "source_game_ids": [
+          5,
+          20,
+          132,
+          201,
+          1191,
+          1383,
+          1390,
+          1409,
+          1569,
+          1627,
+          1632,
+          1640,
+          1647,
+          1648,
+          1649,
+          1650
+        ]
+      },
+      "total": 51.8,
+      "run_id": 4,
+      "source": "independent_completed_results",
+      "status": "observed_result_rating",
+      "version": "cfb-result-rating-v1",
+      "input_hash": "41bb7409a25e9a7e467d242d3b8cfb7d921eef61307ed694173bc8b8578bb506",
+      "home_margin": 9.7,
+      "limitations": [
+        "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+        "This independent result model has not been calibrated to betting probabilities."
+      ],
+      "home_advantage": 8.427769,
+      "training_games": 1223,
+      "minimum_team_games": 3,
+      "probability_status": "not_calibrated",
+      "source_available_at": "2026-09-24T23:59:05-05:00"
+    },
+    "quality": {
+      "qualified": true,
+      "risk_flags": [],
+      "prior_games": {
+        "away": 2,
+        "home": 12
+      },
+      "sample_games": {
+        "away": 1,
+        "home": 4
+      },
+      "evidence_path": "independent_completed_results",
+      "probability_status": "uncalibrated_model_estimate",
+      "replaced_input_flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ]
+    },
+    "baseline": "independent_completed_results",
+    "release_id": 13,
+    "enabled": {
+      "enabled": true,
+      "version": "cfb-result-rating-v1"
+    }
+  },
+  {
+    "game_id": 313,
+    "independent_rating": {
+      "away": {
+        "rating": -3.234728,
+        "component": 1,
+        "points_for": 24.679191,
+        "prior_games": 1,
+        "current_games": 0,
+        "points_against": 32.479191,
+        "effective_games": 0.5,
+        "source_game_ids": [
+          1536
+        ]
+      },
+      "home": {
+        "rating": 11.623034,
+        "component": 1,
+        "points_for": 31.104172,
+        "prior_games": 13,
+        "current_games": 3,
+        "points_against": 24.104172,
+        "effective_games": 9.5,
+        "source_game_ids": [
+          50,
+          131,
+          218,
+          997,
+          1055,
+          1117,
+          1295,
+          1296,
+          1297,
+          1298,
+          1299,
+          1300,
+          1301,
+          1302,
+          1303,
+          1304
+        ]
+      },
+      "total": 56.2,
+      "run_id": 4,
+      "source": "independent_completed_results",
+      "status": "observed_result_rating",
+      "version": "cfb-result-rating-v1",
+      "input_hash": "41bb7409a25e9a7e467d242d3b8cfb7d921eef61307ed694173bc8b8578bb506",
+      "home_margin": 23.3,
+      "limitations": [
+        "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+        "This independent result model has not been calibrated to betting probabilities."
+      ],
+      "home_advantage": 8.427769,
+      "training_games": 1223,
+      "minimum_team_games": 1,
+      "probability_status": "not_calibrated",
+      "source_available_at": "2026-09-24T23:59:05-05:00"
+    },
+    "quality": {
+      "qualified": true,
+      "risk_flags": [],
+      "prior_games": {
+        "away": 1,
+        "home": 13
+      },
+      "sample_games": {
+        "away": 0,
+        "home": 3
+      },
+      "evidence_path": "independent_completed_results",
+      "probability_status": "uncalibrated_model_estimate",
+      "replaced_input_flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ]
+    },
+    "baseline": "independent_completed_results",
+    "release_id": 13,
+    "enabled": {
+      "enabled": true,
+      "version": "cfb-result-rating-v1"
+    }
+  },
+  {
+    "game_id": 315,
+    "independent_rating": {
+      "away": {
+        "rating": -13.375325,
+        "component": 1,
+        "points_for": 18.627994,
+        "prior_games": 1,
+        "current_games": 1,
+        "points_against": 34.627994,
+        "effective_games": 1.5,
+        "source_game_ids": [
+          138,
+          1558
+        ]
+      },
+      "home": {
+        "rating": -3.956095,
+        "component": 1,
+        "points_for": 22.881634,
+        "prior_games": 12,
+        "current_games": 3,
+        "points_against": 27.245271,
+        "effective_games": 9,
+        "source_game_ids": [
+          14,
+          149,
+          199,
+          1051,
+          1239,
+          1270,
+          1382,
+          1394,
+          1411,
+          1620,
+          1629,
+          1630,
+          1631,
+          1632,
+          1633
+        ]
+      },
+      "total": 51.7,
+      "run_id": 4,
+      "source": "independent_completed_results",
+      "status": "observed_result_rating",
+      "version": "cfb-result-rating-v1",
+      "input_hash": "41bb7409a25e9a7e467d242d3b8cfb7d921eef61307ed694173bc8b8578bb506",
+      "home_margin": 17.8,
+      "limitations": [
+        "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+        "This independent result model has not been calibrated to betting probabilities."
+      ],
+      "home_advantage": 8.427769,
+      "training_games": 1223,
+      "minimum_team_games": 2,
+      "probability_status": "not_calibrated",
+      "source_available_at": "2026-09-24T23:59:05-05:00"
+    },
+    "quality": {
+      "qualified": true,
+      "risk_flags": [],
+      "prior_games": {
+        "away": 1,
+        "home": 12
+      },
+      "sample_games": {
+        "away": 1,
+        "home": 3
+      },
+      "evidence_path": "independent_completed_results",
+      "probability_status": "uncalibrated_model_estimate",
+      "replaced_input_flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ]
+    },
+    "baseline": "independent_completed_results",
+    "release_id": 13,
+    "enabled": {
+      "enabled": true,
+      "version": "cfb-result-rating-v1"
+    }
+  },
+  {
+    "game_id": 316,
+    "independent_rating": {
+      "away": {
+        "rating": -10.218486,
+        "component": 1,
+        "points_for": 25.674494,
+        "prior_games": 0,
+        "current_games": 2,
+        "points_against": 32.924494,
+        "effective_games": 2,
+        "source_game_ids": [
+          217,
+          5818
+        ]
+      },
+      "home": {
+        "rating": 2.634508,
+        "component": 1,
+        "points_for": 28.33618,
+        "prior_games": 12,
+        "current_games": 3,
+        "points_against": 28.017998,
+        "effective_games": 9,
+        "source_game_ids": [
+          33,
+          150,
+          237,
+          1243,
+          1343,
+          1378,
+          1392,
+          1399,
+          1405,
+          1406,
+          1407,
+          1408,
+          1409,
+          1410,
+          1411
+        ]
+      },
+      "total": 57.5,
+      "run_id": 4,
+      "source": "independent_completed_results",
+      "status": "observed_result_rating",
+      "version": "cfb-result-rating-v1",
+      "input_hash": "41bb7409a25e9a7e467d242d3b8cfb7d921eef61307ed694173bc8b8578bb506",
+      "home_margin": 21.3,
+      "limitations": [
+        "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+        "This independent result model has not been calibrated to betting probabilities."
+      ],
+      "home_advantage": 8.427769,
+      "training_games": 1223,
+      "minimum_team_games": 2,
+      "probability_status": "not_calibrated",
+      "source_available_at": "2026-09-24T23:59:05-05:00"
+    },
+    "quality": {
+      "qualified": true,
+      "risk_flags": [],
+      "prior_games": {
+        "away": 0,
+        "home": 12
+      },
+      "sample_games": {
+        "away": 2,
+        "home": 3
+      },
+      "evidence_path": "independent_completed_results",
+      "probability_status": "uncalibrated_model_estimate",
+      "replaced_input_flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ]
+    },
+    "baseline": "independent_completed_results",
+    "release_id": 13,
+    "enabled": {
+      "enabled": true,
+      "version": "cfb-result-rating-v1"
+    }
+  },
+  {
+    "game_id": 317,
+    "independent_rating": {
+      "away": {
+        "rating": -0.404913,
+        "component": 1,
+        "points_for": 28.839596,
+        "prior_games": 2,
+        "current_games": 2,
+        "points_against": 30.639596,
+        "effective_games": 3,
+        "source_game_ids": [
+          151,
+          1112,
+          1406,
+          5953
+        ]
+      },
+      "home": {
+        "rating": 0.602089,
+        "component": 1,
+        "points_for": 26.927089,
+        "prior_games": 12,
+        "current_games": 3,
+        "points_against": 30.017998,
+        "effective_games": 9,
+        "source_game_ids": [
+          52,
+          164,
+          228,
+          1123,
+          1574,
+          1682,
+          1707,
+          1738,
+          1747,
+          1755,
+          1771,
+          1777,
+          1782,
+          1789,
+          1793
+        ]
+      },
+      "total": 58.2,
+      "run_id": 4,
+      "source": "independent_completed_results",
+      "status": "observed_result_rating",
+      "version": "cfb-result-rating-v1",
+      "input_hash": "41bb7409a25e9a7e467d242d3b8cfb7d921eef61307ed694173bc8b8578bb506",
+      "home_margin": 9.4,
+      "limitations": [
+        "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+        "This independent result model has not been calibrated to betting probabilities."
+      ],
+      "home_advantage": 8.427769,
+      "training_games": 1223,
+      "minimum_team_games": 4,
+      "probability_status": "not_calibrated",
+      "source_available_at": "2026-09-24T23:59:05-05:00"
+    },
+    "quality": {
+      "qualified": true,
+      "risk_flags": [],
+      "prior_games": {
+        "away": 2,
+        "home": 12
+      },
+      "sample_games": {
+        "away": 2,
+        "home": 3
+      },
+      "evidence_path": "independent_completed_results",
+      "probability_status": "uncalibrated_model_estimate",
+      "replaced_input_flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ]
+    },
+    "baseline": "independent_completed_results",
+    "release_id": 13,
+    "enabled": {
+      "enabled": true,
+      "version": "cfb-result-rating-v1"
+    }
+  },
+  {
+    "game_id": 318,
+    "independent_rating": {
+      "away": {
+        "rating": -11.394713,
+        "component": 1,
+        "points_for": 23.710662,
+        "prior_games": 1,
+        "current_games": 2,
+        "points_against": 32.599551,
+        "effective_games": 2.5,
+        "source_game_ids": [
+          1734,
+          5953,
+          6044
+        ]
+      },
+      "home": {
+        "rating": 9.437692,
+        "component": 1,
+        "points_for": 28.063453,
+        "prior_games": 12,
+        "current_games": 3,
+        "points_against": 24.33618,
+        "effective_games": 9,
+        "source_game_ids": [
+          28,
+          118,
+          225,
+          1305,
+          1306,
+          1307,
+          1308,
+          1309,
+          1310,
+          1311,
+          1312,
+          1313,
+          1314,
+          1315,
+          1316
+        ]
+      },
+      "total": 54.4,
+      "run_id": 4,
+      "source": "independent_completed_results",
+      "status": "observed_result_rating",
+      "version": "cfb-result-rating-v1",
+      "input_hash": "41bb7409a25e9a7e467d242d3b8cfb7d921eef61307ed694173bc8b8578bb506",
+      "home_margin": 29.3,
+      "limitations": [
+        "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+        "This independent result model has not been calibrated to betting probabilities."
+      ],
+      "home_advantage": 8.427769,
+      "training_games": 1223,
+      "minimum_team_games": 3,
+      "probability_status": "not_calibrated",
+      "source_available_at": "2026-09-24T23:59:05-05:00"
+    },
+    "quality": {
+      "qualified": true,
+      "risk_flags": [],
+      "prior_games": {
+        "away": 1,
+        "home": 12
+      },
+      "sample_games": {
+        "away": 2,
+        "home": 3
+      },
+      "evidence_path": "independent_completed_results",
+      "probability_status": "uncalibrated_model_estimate",
+      "replaced_input_flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ]
+    },
+    "baseline": "independent_completed_results",
+    "release_id": 13,
+    "enabled": {
+      "enabled": true,
+      "version": "cfb-result-rating-v1"
+    }
+  },
+  {
+    "game_id": 319,
+    "independent_rating": {
+      "away": {
+        "rating": -1.239807,
+        "component": 1,
+        "points_for": 26.770851,
+        "prior_games": 1,
+        "current_games": 1,
+        "points_against": 28.770851,
+        "effective_games": 1.5,
+        "source_game_ids": [
+          1713,
+          5974
+        ]
+      },
+      "home": {
+        "rating": 2.381681,
+        "component": 1,
+        "points_for": 32.017998,
+        "prior_games": 12,
+        "current_games": 3,
+        "points_against": 32.927089,
+        "effective_games": 9,
+        "source_game_ids": [
+          48,
+          136,
+          200,
+          926,
+          1569,
+          1570,
+          1571,
+          1572,
+          1573,
+          1574,
+          1575,
+          1576,
+          1577,
+          1578,
+          1579
+        ]
+      },
+      "total": 60.2,
+      "run_id": 4,
+      "source": "independent_completed_results",
+      "status": "observed_result_rating",
+      "version": "cfb-result-rating-v1",
+      "input_hash": "41bb7409a25e9a7e467d242d3b8cfb7d921eef61307ed694173bc8b8578bb506",
+      "home_margin": 12,
+      "limitations": [
+        "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+        "This independent result model has not been calibrated to betting probabilities."
+      ],
+      "home_advantage": 8.427769,
+      "training_games": 1223,
+      "minimum_team_games": 2,
+      "probability_status": "not_calibrated",
+      "source_available_at": "2026-09-24T23:59:05-05:00"
+    },
+    "quality": {
+      "qualified": true,
+      "risk_flags": [],
+      "prior_games": {
+        "away": 1,
+        "home": 12
+      },
+      "sample_games": {
+        "away": 1,
+        "home": 3
+      },
+      "evidence_path": "independent_completed_results",
+      "probability_status": "uncalibrated_model_estimate",
+      "replaced_input_flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ]
+    },
+    "baseline": "independent_completed_results",
+    "release_id": 13,
+    "enabled": {
+      "enabled": true,
+      "version": "cfb-result-rating-v1"
+    }
+  },
+  {
+    "game_id": 320,
+    "independent_rating": {
+      "away": {
+        "rating": -15.805719,
+        "component": 1,
+        "points_for": 17.11633,
+        "prior_games": 2,
+        "current_games": 3,
+        "points_against": 33.11633,
+        "effective_games": 4,
+        "source_game_ids": [
+          24,
+          1091,
+          1647,
+          5990,
+          5991
+        ]
+      },
+      "home": {
+        "rating": 2.976007,
+        "component": 1,
+        "points_for": 25.563453,
+        "prior_games": 12,
+        "current_games": 3,
+        "points_against": 25.017998,
+        "effective_games": 9,
+        "source_game_ids": [
+          71,
+          149,
+          226,
+          1052,
+          1059,
+          1088,
+          1213,
+          1447,
+          1593,
+          1652,
+          1655,
+          1656,
+          1657,
+          1658,
+          1659
+        ]
+      },
+      "total": 50.4,
+      "run_id": 4,
+      "source": "independent_completed_results",
+      "status": "observed_result_rating",
+      "version": "cfb-result-rating-v1",
+      "input_hash": "41bb7409a25e9a7e467d242d3b8cfb7d921eef61307ed694173bc8b8578bb506",
+      "home_margin": 27.2,
+      "limitations": [
+        "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+        "This independent result model has not been calibrated to betting probabilities."
+      ],
+      "home_advantage": 8.427769,
+      "training_games": 1223,
+      "minimum_team_games": 5,
+      "probability_status": "not_calibrated",
+      "source_available_at": "2026-09-24T23:59:05-05:00"
+    },
+    "quality": {
+      "qualified": true,
+      "risk_flags": [],
+      "prior_games": {
+        "away": 2,
+        "home": 12
+      },
+      "sample_games": {
+        "away": 3,
+        "home": 3
+      },
+      "evidence_path": "independent_completed_results",
+      "probability_status": "uncalibrated_model_estimate",
+      "replaced_input_flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ]
+    },
+    "baseline": "independent_completed_results",
+    "release_id": 13,
+    "enabled": {
+      "enabled": true,
+      "version": "cfb-result-rating-v1"
+    }
+  },
+  {
+    "game_id": 323,
+    "independent_rating": {
+      "away": {
+        "rating": -12.403935,
+        "component": 1,
+        "points_for": 25.035996,
+        "prior_games": 1,
+        "current_games": 3,
+        "points_against": 39.854178,
+        "effective_games": 3.5,
+        "source_game_ids": [
+          88,
+          107,
+          949,
+          6028
+        ]
+      },
+      "home": {
+        "rating": 0.64646,
+        "component": 1,
+        "points_for": 24.199816,
+        "prior_games": 12,
+        "current_games": 3,
+        "points_against": 31.927089,
+        "effective_games": 9,
+        "source_game_ids": [
+          95,
+          120,
+          219,
+          1060,
+          1089,
+          1208,
+          1209,
+          1210,
+          1211,
+          1212,
+          1213,
+          1214,
+          1215,
+          1216,
+          1217
+        ]
+      },
+      "total": 60.5,
+      "run_id": 4,
+      "source": "independent_completed_results",
+      "status": "observed_result_rating",
+      "version": "cfb-result-rating-v1",
+      "input_hash": "41bb7409a25e9a7e467d242d3b8cfb7d921eef61307ed694173bc8b8578bb506",
+      "home_margin": 21.5,
+      "limitations": [
+        "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+        "This independent result model has not been calibrated to betting probabilities."
+      ],
+      "home_advantage": 8.427769,
+      "training_games": 1223,
+      "minimum_team_games": 4,
+      "probability_status": "not_calibrated",
+      "source_available_at": "2026-09-24T23:59:05-05:00"
+    },
+    "quality": {
+      "qualified": true,
+      "risk_flags": [],
+      "prior_games": {
+        "away": 1,
+        "home": 12
+      },
+      "sample_games": {
+        "away": 3,
+        "home": 3
+      },
+      "evidence_path": "independent_completed_results",
+      "probability_status": "uncalibrated_model_estimate",
+      "replaced_input_flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ]
+    },
+    "baseline": "independent_completed_results",
+    "release_id": 13,
+    "enabled": {
+      "enabled": true,
+      "version": "cfb-result-rating-v1"
+    }
+  },
+  {
+    "game_id": 327,
+    "independent_rating": {
+      "away": {
+        "rating": 2.664763,
+        "component": 1,
+        "points_for": 31.126905,
+        "prior_games": 1,
+        "current_games": 3,
+        "points_against": 26.217814,
+        "effective_games": 3.5,
+        "source_game_ids": [
+          70,
+          1340,
+          5973,
+          5974
+        ]
+      },
+      "home": {
+        "rating": 15.808709,
+        "component": 1,
+        "points_for": 38.234607,
+        "prior_games": 13,
+        "current_games": 3,
+        "points_against": 28.060694,
+        "effective_games": 9.5,
+        "source_game_ids": [
+          32,
+          142,
+          200,
+          910,
+          1106,
+          1457,
+          1496,
+          1508,
+          1509,
+          1510,
+          1511,
+          1512,
+          1513,
+          1514,
+          1515,
+          1516
+        ]
+      },
+      "total": 61.8,
+      "run_id": 4,
+      "source": "independent_completed_results",
+      "status": "observed_result_rating",
+      "version": "cfb-result-rating-v1",
+      "input_hash": "41bb7409a25e9a7e467d242d3b8cfb7d921eef61307ed694173bc8b8578bb506",
+      "home_margin": 21.6,
+      "limitations": [
+        "Low samples are shrunk toward the fitted network mean; they are not treated as full-season evidence.",
+        "This independent result model has not been calibrated to betting probabilities."
+      ],
+      "home_advantage": 8.427769,
+      "training_games": 1223,
+      "minimum_team_games": 4,
+      "probability_status": "not_calibrated",
+      "source_available_at": "2026-09-24T23:59:05-05:00"
+    },
+    "quality": {
+      "qualified": true,
+      "risk_flags": [],
+      "prior_games": {
+        "away": 1,
+        "home": 13
+      },
+      "sample_games": {
+        "away": 3,
+        "home": 3
+      },
+      "evidence_path": "independent_completed_results",
+      "probability_status": "uncalibrated_model_estimate",
+      "replaced_input_flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ]
+    },
+    "baseline": "independent_completed_results",
+    "release_id": 13,
+    "enabled": {
+      "enabled": true,
+      "version": "cfb-result-rating-v1"
+    }
+  }
+]

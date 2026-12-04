@@ -1,0 +1,11 @@
+{
+  "files": 28,
+  "lines": 2082,
+  "scope": "Entire current files source-only; exacthash attribution unique reconciliation required, prior targeted/unspecified rereads not blindly counted new",
+  "runtime_execution": false,
+  "app_changes": false,
+  "limits": [
+    "No production connections, providercalls, DNS/rebinding/advisorylookup, database/restore, calibration, fleetconcurrency or everycaller certification",
+    "Queued source questions require actual supported-route/producer controls afterFull10; no confirmedbug inferred from permissive helperalone"
+  ]
+}

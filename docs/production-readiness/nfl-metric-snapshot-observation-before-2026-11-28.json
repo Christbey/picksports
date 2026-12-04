@@ -1,0 +1,8 @@
+{
+  "id": "NFL-METRIC-SNAPSHOT-OBSERVATION-01",
+  "status": "open_reproduced_private_candidate",
+  "evidence": "ActualrealCLI/currentmetric/historicalPITreader2fail3positive30assert, Pest1.97s/wrapper2.11s256M; owner nfl-metric-capture-clock-drwnt294",
+  "finding": "Explicit old snapshot dates could label current values as historical evidence and retry could overwrite a previous receipt after current values changed. Reproduced reader admission and overwritten row in disposable SQLite. Versioned observation/reconstruction repair remains unadopted; no production incidence claimed.",
+  "production_accessed": false,
+  "scope": "Reproduced scoped engineering controls; not production incidence, release acceptance or a new fullsuite pass"
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "Authenticated registration current credential-owner admission/persistence only; crypto/challenge/signature policy untouched; no adoption",
+  "manifest_sha256": "fbf57ffa415d7b40ad5eb860824a29716060f9239c217978c39afa583899fd13",
+  "before": {
+    "result": "3 genuine failures2positive24assert1.82s256M",
+    "log_sha256": "13f5759fe8340a6a90cfd27fe47ab3f3024b9c089c3b9fb2b5b3d7695119f947",
+    "receipt_sha256": "b49119fb066cc1d9426f340635324475508272d02fd25f09a79d685263c10d4c",
+    "actual": "Foreign credential inserted after initiallookup was reassigned to requestinguser; savefalsecreate/update returned200. ScopedQueryExecuted hook reached."
+  },
+  "after": {
+    "result": "11/68PASS2.02s256M",
+    "files": [
+      "Auth/PasskeyRegistrationOwnershipTest",
+      "Auth/PasskeyAuthenticationTest",
+      "Auth/PasskeyDeletionTest",
+      "Api/Auth/PasskeyTokenAuthTest"
+    ],
+    "log_sha256": "74bfcab10b6e6aae9333a1e40f5239527cbc1869ed57a23ab8cca4a8ef951fef",
+    "receipt_sha256": "2f385bd56650bed67c84e44b3e2439a68a370112d1340d9e95c6ebb8af014bf1",
+    "format": "Exact controller+newtest Pint passed; formatter onlynewtest style"
+  },
+  "repair": [
+    "Account/passkey exactresolvedConnection admission; lockcurrentaccount thencredential onownedtransaction",
+    "firstOrCreate mayrecoveruniqueconflict, but exactcredential+currentowner verifiedbefore any existingrowattributeupdate; ownerneverupdated",
+    "SameownerrowID/updatebehavior retained; false-save create/update throws422/rollbacks",
+    "Actualprimary persistedid/credential/user header check before savedresponse; no alteredkey/algorithm/challenge/RP/origin/UV/signaturepolicy"
+  ],
+  "limits": [
+    "Interveningwrite is synthetic sameconnection QueryExecuted hook, notindependentPDO/process concurrency. Onrefusalits insertedrowmayrollback; separatepreexistingforeignrow exactpreservation asserted.",
+    "ExistingrealRSAregistration/login and native-token tests localonly, no hardware/browser/fleet/counter/replayracecertification.",
+    "No namedDBcrosssupport; mismatchedresolvedaccount/passkeyconnections refuse; nativecollation/deadlock/retry proofunexecuted.",
+    "Originalcredentialmax512 validation versusVARCHAR255 schema is separateexistingcompatibility question; no schema/signingpolicychangeinthisslice.",
+    "No production/network/providers/messages, no resolution/shared/frozen edits; currentfullcheckpointsexcludethisoverlay.",
+    "Beforetest was unformatted; exactsourcehash/log retained and afterPintsource reviewed, no separatebeforetestbytebackupclaimed."
+  ],
+  "source_plan_sha256": "6982ddbc61a922e45bd5dfb8806fe6e0b729cf55b8d7f42e40d93a0e1075908c",
+  "source_plan_path": "/private/tmp/frontend-followups-2026-11-27/passkey-source-plan.json",
+  "planning_note": "Passkey plan frozen separately after extending mutable source-plan.json with next team-route work; originalreport preserved, controller/testmanifest andbefore/afterevidence unchanged."
+}

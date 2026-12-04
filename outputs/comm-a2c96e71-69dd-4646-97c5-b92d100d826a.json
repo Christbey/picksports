@@ -1,0 +1,5 @@
+{
+  "status": "command.success",
+  "output": "{\"n\":623,\"games\":113,\"old_spread_mae\":12.0045,\"new_spread_mae\":12.0066,\"old_total_mae\":10.6679,\"new_total_mae\":9.6592,\"old_brier\":0.139,\"new_brier\":0.139,\"impossible_old_scores\":0}\n",
+  "exitCode": 0
+}

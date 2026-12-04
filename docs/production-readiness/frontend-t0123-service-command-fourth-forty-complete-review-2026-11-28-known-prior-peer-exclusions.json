@@ -1,0 +1,17 @@
+[
+  [
+    "app/Services/CBB/ObservedTerminalEpaContext.php",
+    188,
+    "63d158f9b65ae2b74169c54b4214fbe47edda17460e6a164abbf76f52c5ed0aa"
+  ],
+  [
+    "app/Services/CollegeFootballData/Fpi/FpiSourceInventory.php",
+    190,
+    "1bb5cc09fa2c03c537b21f88ebf04ac7a6da317145fd3c6a1ce20dccf2c7349e"
+  ],
+  [
+    "app/Services/ML/ShadowArtifactSelector.php",
+    197,
+    "1b3557d567c885b88c16c9fcae77021e9b2fff65a4756140c78dfaabe3c90a82"
+  ]
+]

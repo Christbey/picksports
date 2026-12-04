@@ -1,0 +1,5 @@
+{
+  "status": "command.success",
+  "output": "{\n    \"checked\": 38,\n    \"mismatches\": [],\n    \"catalog_counts\": [\n        200\n    ],\n    \"triggered\": 1096,\n    \"applied\": 0,\n    \"missing\": 6993,\n    \"evidence_statuses\": {\n        \"no_eligible_frozen_outcomes\": 38\n    }\n}\n",
+  "exitCode": 0
+}

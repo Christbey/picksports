@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Auth;
 use App\Models\OauthAccount;
 use App\Models\User;
 use App\Services\Auth\FoundingUserAccessService;
+use App\Services\Billing\BillingRoleEntitlements;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\User as SocialiteUser;
@@ -53,19 +55,23 @@ class OauthController
         }
 
         if (! $user) {
-            $user = User::create([
-                'name' => $socialiteUser->getName() ?: $socialiteUser->getNickname() ?: Str::before((string) $socialiteUser->getEmail(), '@'),
-                'email' => (string) $socialiteUser->getEmail(),
-                'email_verified_at' => now(),
-                'age_verified_at' => null,
-                'password' => Str::password(32),
-            ]);
+            $user = DB::transaction(function () use ($socialiteUser, $foundingUserAccessService): User {
+                $user = User::create([
+                    'name' => $socialiteUser->getName() ?: $socialiteUser->getNickname() ?: Str::before((string) $socialiteUser->getEmail(), '@'),
+                    'email' => (string) $socialiteUser->getEmail(),
+                    'email_verified_at' => now(),
+                    'age_verified_at' => null,
+                    'password' => Str::password(32),
+                ]);
 
-            $grantedFoundingRole = $foundingUserAccessService->assignFoundingRoleIfEligible($user);
+                $grantedFoundingRole = $foundingUserAccessService->assignFoundingRoleIfEligible($user);
 
-            if (! $grantedFoundingRole) {
-                $user->syncRoleFromTier();
-            }
+                if (! $grantedFoundingRole) {
+                    app(BillingRoleEntitlements::class)->grantNewAccountDefault($user, 'oauth');
+                }
+
+                return $user;
+            });
         }
 
         $oauthAccount ??= new OauthAccount([

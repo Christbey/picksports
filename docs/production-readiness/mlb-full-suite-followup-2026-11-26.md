@@ -1,0 +1,11 @@
+# MLB full-suite followup — November 26, 2026
+
+The assigned eight-file MLB regression cohort passes **104 tests / 568 assertions** (4.75 seconds, SQLite). Nine changed PHP paths passed Pint. This closes the assigned scoreboard, odds snapshot/backfill, historical, backend safety, recommendation and research integration failures for this local scope. The three known-red tabular export admission cases remain open and were not included in this cohort.
+
+The genuine producer repair accepts explicit-offset/Z ISO source timestamps with minute precision by normalizing their seconds to zero before the existing strict parser. It does not accept naive, malformed or calendar-normalized input. A new actual-helper regression covers valid Z/offset equivalence and malformed controls.
+
+Fixtures explicitly create synthetic source observations and immutable quote receipts through their actual writers. Old unmarked raw snapshots remain descriptive: backfill normalizes their prices without certifying pregame availability. A separate positive backfill control starts with an actual owned receipt, rebuilds only its derived quotes and asserts that the source receipt is unchanged. Historical reconstructed rows are counted honestly as retrospective, with their profile distinguished in lineage metadata.
+
+Research fixtures previously supplied a mass-assignment-discarded created_at; the actual record was therefore created after first pitch. Their actual synthetic creation clock is now frozen explicitly, preserving the original three/one strict sample counts. Backend historical-price assertions retain their original line, total and true safety requirement, with the current verified_epoch_odds_snapshot source label. No guard was relaxed, stored approval changed, provider called or training run.
+
+The first updated integrated replay was 100 passed / 4 failed / 526 assertions. A diagnostic replay was 10 passed / 3 failed / 62 assertions, followed by the corrected focused 13/103 and integrated 104/568 results. Logs and exact post-format source hashes are recorded in the adjacent verification JSON. Coverage is targeted to the time/quote contract, not full statistical or model calibration review. The prior native23 checkpoint remains separate and does not certify this later parser/fixture slice.

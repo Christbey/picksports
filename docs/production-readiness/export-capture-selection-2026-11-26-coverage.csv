@@ -1,0 +1,3 @@
+path,sha256,status,purpose,review_scope,reviewer
+app/Services/MLB/MlbTabularDatasetExporter.php,2c2931c0f4787b21f6f8a17a923eab9433905e27601adc3436fa87f85054c71a,reviewed,Owned capture candidate selection and real-producer export fixtures,Full source read; final44/152 scoped compatibility; source-lock/registration/fleet gates separate.,coordinator
+tests/Feature/MLB/ExportTrainingDataCommandTest.php,45ac88350cb9b8126a2cfbe33852fde7d94fcb6423195e7f0b3e9391b325bd82,reviewed,Owned capture candidate selection and real-producer export fixtures,Full source read; final44/152 scoped compatibility; source-lock/registration/fleet gates separate.,coordinator

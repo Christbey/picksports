@@ -1,0 +1,136 @@
+ecosystem,package,locked_version,lock_development,advisory_id,severity,affected_range,source,reachability
+composer,laravel/framework,v12.66.0,false,PKSA-yxbx-3c9s-cjt9,low,">=13.0.0,<13.40.0|<12.71.0",https://github.com/advisories/GHSA-63hm-g96r-2m2q,pending; version match is not exploitation proof
+composer,laravel/framework,v12.66.0,false,PKSA-b41t-wbzk-9q51,critical,"<10.50.4|>=11.0.0,<11.56.1|>=12.0.0,<12.68.0|>=13.0.0,<13.27.0",https://github.com/advisories/GHSA-f9x3-7vq9-cph6,pending; version match is not exploitation proof
+composer,laravel/framework,v12.66.0,false,PKSA-4hy6-m98j-dz9f,medium,">=13.0.0,<13.27.0|>=12.45.0,<12.68.0",https://github.com/advisories/GHSA-5wcm-3v2w-8362,pending; version match is not exploitation proof
+composer,laravel/framework,v12.66.0,false,PKSA-d5tc-s1qs-h781,low,">=13.0.0,<13.30.0|<12.69.0",https://github.com/advisories/GHSA-jh5r-qr3c-85q8,pending; version match is not exploitation proof
+composer,league/commonmark,2.10.0,false,PKSA-m2dq-1fhr-29b1,medium,">=1.3.0,<=2.10.1",https://github.com/advisories/GHSA-97jj-33gv-5xf9,pending; version match is not exploitation proof
+composer,league/commonmark,2.10.0,false,PKSA-m4t9-vsgq-8khn,high,">=2.0.0,<=2.10.1",https://github.com/advisories/GHSA-3q6v-r5mr-hxv8,pending; version match is not exploitation proof
+composer,league/flysystem,3.35.2,false,PKSA-w9tt-7782-78jx,low,<=3.35.2,https://github.com/advisories/GHSA-cxf4-7mrp-vvpr,pending; version match is not exploitation proof
+composer,phpseclib/phpseclib,3.0.56,false,PKSA-h7cz-q7zq-mdkt,unspecified,">=4.0.0,<4.0.3|>=3.0.0,<3.0.58|>=2.0.0,<2.0.56|>=1.0.0,<1.0.31",https://github.com/phpseclib/phpseclib/security/advisories/GHSA-w3p9-g4p2-h3rr,pending; version match is not exploitation proof
+composer,phpseclib/phpseclib,3.0.56,false,PKSA-12sz-bcny-pk4m,medium,">=4.0.0,<4.0.1|<3.0.57",https://github.com/advisories/GHSA-q97c-8qh3-fpc6,pending; version match is not exploitation proof
+composer,symfony/filesystem,v8.0.6,false,PKSA-455j-x2ky-s2n8,unspecified,">=5.4.0,<5.4.56|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.50|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.23|>=8.0.0,<8.1.0|>=8.1.0,<8.1.11",https://symfony.com/cve-2026-135803,pending; version match is not exploitation proof
+composer,symfony/http-client,v7.4.13,false,PKSA-mb68-27bd-wyzv,unspecified,">=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",https://symfony.com/cve-2026-133750,pending; version match is not exploitation proof
+composer,symfony/http-client,v7.4.13,false,PKSA-g3m4-qj64-dvzh,unspecified,">=5.4.48,<5.4.57|>=6.4.16,<6.4.51|>=7.1.9,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",https://symfony.com/cve-2026-133757,pending; version match is not exploitation proof
+composer,symfony/http-client,v7.4.13,false,PKSA-k2g9-z9qx-r1jw,unspecified,">=5.4.48,<5.4.57|>=6.4.16,<6.4.51|>=7.1.9,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",https://symfony.com/cve-2026-133758,pending; version match is not exploitation proof
+composer,symfony/http-client,v7.4.13,false,PKSA-y31j-3k1p-67dc,unspecified,">=4.3.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.51|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",https://symfony.com/cve-2026-134792,pending; version match is not exploitation proof
+composer,symfony/http-client,v7.4.13,false,PKSA-yd1s-kk7g-k2j3,unspecified,">=4.3.0,<4.4.0|>=4.4.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.56|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.50|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.23|>=8.0.0,<8.1.0|>=8.1.0,<8.1.11",https://github.com/symfony/symfony/security/advisories/GHSA-gq53-v8w2-gjhj,pending; version match is not exploitation proof
+composer,symfony/http-client,v7.4.13,false,PKSA-gfw6-4rnd-4533,unspecified,">=4.3.0,<4.4.0|>=4.4.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.56|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.50|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.23|>=8.0.0,<8.1.0|>=8.1.0,<8.1.11",https://github.com/symfony/symfony/security/advisories/GHSA-c7hm-wqwp-f9v8,pending; version match is not exploitation proof
+composer,symfony/http-foundation,v7.4.16,false,PKSA-nxjs-s6hn-vb6m,unspecified,">=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.23|>=8.0.0,<8.1.0|>=8.1.0,<8.1.11",https://github.com/symfony/symfony/security/advisories/GHSA-xg2q-4rrq-657q,pending; version match is not exploitation proof
+composer,symfony/http-foundation,v7.4.16,false,PKSA-7b9s-mkdg-qfhs,unspecified,">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.50|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.23|>=8.0.0,<8.1.0|>=8.1.0,<8.1.11",https://symfony.com/cve-2026-133748,pending; version match is not exploitation proof
+composer,symfony/http-foundation,v7.4.16,false,PKSA-qgp8-6q73-5w6n,unspecified,">=2.0.0,<2.1.0|>=2.1.0,<2.2.0|>=2.2.0,<2.3.0|>=2.3.0,<2.4.0|>=2.4.0,<2.5.0|>=2.5.0,<2.6.0|>=2.6.0,<2.7.0|>=2.7.0,<2.8.0|>=2.8.0,<3.0.0|>=3.0.0,<3.1.0|>=3.1.0,<3.2.0|>=3.2.0,<3.3.0|>=3.3.0,<3.4.0|>=3.4.0,<4.0.0|>=4.0.0,<4.1.0|>=4.1.0,<4.2.0|>=4.2.0,<4.3.0|>=4.3.0,<4.4.0|>=4.4.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.56|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.50|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.23|>=8.0.0,<8.1.0|>=8.1.0,<8.1.11",https://symfony.com/cve-2026-135802,pending; version match is not exploitation proof
+composer,symfony/http-foundation,v7.4.16,false,PKSA-mfk7-7n9q-vfyt,unspecified,">=5.4.50,<5.4.56|>=6.4.29,<6.4.50|>=7.3.7,<7.4.0|>=7.4.0,<7.4.23|>=8.0.0,<8.1.0|>=8.1.0,<8.1.11",https://symfony.com/cve-2026-135801,pending; version match is not exploitation proof
+composer,symfony/http-foundation,v7.4.16,false,PKSA-24ph-xkrh-y79j,unspecified,">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.56|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.50|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.23|>=8.0.0,<8.1.0|>=8.1.0,<8.1.11",https://symfony.com/cve-2026-118514,pending; version match is not exploitation proof
+composer,symfony/http-foundation,v7.4.16,false,PKSA-xmwy-rmx5-m7h4,high,">=5.4.1,<5.4.54|>=6.0.1,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.46|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.19|>=8.0.0,<8.1.0|>=8.1.0,<8.1.7",https://symfony.com/cve-2026-108082,pending; version match is not exploitation proof
+composer,symfony/http-kernel,v7.4.16,false,PKSA-k1tg-4k6j-w4xf,unspecified,">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.51|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",https://symfony.com/cve-2026-133743,pending; version match is not exploitation proof
+composer,symfony/http-kernel,v7.4.16,false,PKSA-3gxv-7xhq-mgmz,unspecified,">=2.8.44,<3.0.0|>=3.4.14,<4.0.0|>=4.0.14,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.56|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.50|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.23|>=8.0.0,<8.1.0|>=8.1.0,<8.1.11",https://github.com/symfony/symfony/security/advisories/GHSA-wg5q-m2ww-f3c9,pending; version match is not exploitation proof
+composer,symfony/mailer,v7.4.15,false,PKSA-vqxj-j8fm-1q3k,unspecified,">=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",https://symfony.com/cve-2026-133751,pending; version match is not exploitation proof
+composer,symfony/mailer,v7.4.15,false,PKSA-9r8k-3vgs-8f3v,unspecified,">=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",https://symfony.com/cve-2026-133755,pending; version match is not exploitation proof
+composer,symfony/mime,v7.4.16,false,PKSA-wtxr-p26d-nn42,medium,">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.55|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.49|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.22|>=8.0.0,<8.1.0|>=8.1.0,<8.1.10",https://symfony.com/cve-2026-45070,pending; version match is not exploitation proof
+composer,symfony/routing,v7.4.15,false,PKSA-pbtx-4qgh-mmkh,unspecified,">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.51|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",https://symfony.com/cve-2026-133746,pending; version match is not exploitation proof
+composer,symfony/routing,v7.4.15,false,PKSA-2vy6-qchn-f13r,unspecified,">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.51|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",https://symfony.com/cve-2026-133754,pending; version match is not exploitation proof
+composer,symfony/routing,v7.4.15,false,PKSA-y8c5-1b7f-r1gj,unspecified,">=4.1.0,<4.2.0|>=4.2.0,<4.3.0|>=4.3.0,<4.4.0|>=4.4.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.56|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.50|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.23|>=8.0.0,<8.1.0|>=8.1.0,<8.1.11",https://symfony.com/cve-2026-118516,pending; version match is not exploitation proof
+composer,symfony/yaml,v8.1.2,true,PKSA-nktx-f1n1-b4yd,unspecified,">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.56|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.50|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.23|>=8.0.0,<8.1.0|>=8.1.0,<8.1.11",https://github.com/symfony/symfony/security/advisories/GHSA-hwfg-qwvh-2wfx,pending; version match is not exploitation proof
+composer,symfony/yaml,v8.1.2,true,PKSA-xz3r-9gp4-4m1z,high,">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.54|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.45|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.18|>=8.0.0,<8.1.0|>=8.1.0,<8.1.6",https://symfony.com/cve-2026-109413,pending; version match is not exploitation proof
+npm,brace-expansion,1.1.12,true,1130588,high,<1.1.17,https://github.com/advisories/GHSA-mh99-v99m-4gvg,pending; version match is not exploitation proof
+npm,brace-expansion,1.1.12,true,1130737,high,<1.1.18,https://github.com/advisories/GHSA-rgw5-rvv9-x895,pending; version match is not exploitation proof
+npm,brace-expansion,1.1.12,true,1115540,moderate,<1.1.13,https://github.com/advisories/GHSA-f886-m6hf-6m8v,pending; version match is not exploitation proof
+npm,brace-expansion,1.1.12,true,1123897,high,<1.1.16,https://github.com/advisories/GHSA-3jxr-9vmj-r5cp,pending; version match is not exploitation proof
+npm,brace-expansion,1.1.12,true,1240108,high,<1.1.19,https://github.com/advisories/GHSA-6j4f-fj2g-mc7p,pending; version match is not exploitation proof
+npm,brace-expansion,1.1.12,true,1240100,moderate,<1.1.21,https://github.com/advisories/GHSA-q2hr-2g5m-vwhr,pending; version match is not exploitation proof
+npm,brace-expansion,1.1.12,true,1240104,high,<1.1.20,https://github.com/advisories/GHSA-qhr7-859c-m2p7,pending; version match is not exploitation proof
+npm,minimatch,3.1.2,true,1113459,high,<3.1.3,https://github.com/advisories/GHSA-3ppc-4f35-3m26,pending; version match is not exploitation proof
+npm,minimatch,3.1.2,true,1113538,high,<3.1.3,https://github.com/advisories/GHSA-7r86-cg39-jmmj,pending; version match is not exploitation proof
+npm,minimatch,3.1.2,true,1113546,high,<3.1.4,https://github.com/advisories/GHSA-23c5-xmqv-rm74,pending; version match is not exploitation proof
+npm,@humanfs/node,0.16.7,true,1158499,moderate,<0.16.8,https://github.com/advisories/GHSA-p498-v437-472g,pending; version match is not exploitation proof
+npm,@vue/server-renderer,3.5.27,false,1241259,high,<3.5.42,https://github.com/advisories/GHSA-g2v6-rqmx-r4w6,pending; version match is not exploitation proof
+npm,ajv,6.12.6,true,1113714,moderate,<6.14.0,https://github.com/advisories/GHSA-2g4f-4pwh-qvx6,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1118607,high,>=1.0.0 <1.15.2,https://github.com/advisories/GHSA-q8qp-cvcw-x6jj,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1119404,moderate,>=1.0.0 <1.15.0,https://github.com/advisories/GHSA-fvcv-3m26-pcqx,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1120125,moderate,>=1.0.0 <1.15.1,https://github.com/advisories/GHSA-62hf-57xw-28j9,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1120547,high,>=1.0.0 <1.16.0,https://github.com/advisories/GHSA-hfxv-24rg-xrqf,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1120643,high,>=1.7.0 <1.16.0,https://github.com/advisories/GHSA-777c-7fjr-54vf,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1120645,high,>=1.0.0 <1.16.0,https://github.com/advisories/GHSA-p92q-9vqr-4j8v,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1120647,high,>=1.0.0 <1.16.0,https://github.com/advisories/GHSA-j5f8-grm9-p9fc,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1120649,high,>=1.0.0 <1.15.2,https://github.com/advisories/GHSA-3g43-6gmg-66jw,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1120650,high,>=1.0.0 <1.16.0,https://github.com/advisories/GHSA-35jp-ww65-95wh,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1120652,moderate,>=1.0.0 <1.16.0,https://github.com/advisories/GHSA-898c-q2cr-xwhg,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1116673,moderate,>=1.0.0 <1.15.0,https://github.com/advisories/GHSA-3p68-rc4w-qgx5,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1117574,moderate,>=1.0.0 <1.15.1,https://github.com/advisories/GHSA-w9j2-pvgh-6h63,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1117576,high,>=1.0.0 <1.15.1,https://github.com/advisories/GHSA-pmwg-cvhr-8vh7,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1117577,moderate,>=1.0.0 <1.15.2,https://github.com/advisories/GHSA-3w6x-2g7m-8v23,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1117580,low,>=1.0.0 <1.15.1,https://github.com/advisories/GHSA-xhjh-pmcv-23jw,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1117581,moderate,>=1.0.0 <1.15.1,https://github.com/advisories/GHSA-445q-vr5w-6q77,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1117583,moderate,>=1.0.0 <1.15.1,https://github.com/advisories/GHSA-m7pr-hjqh-92cm,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1117587,moderate,>=1.0.0 <1.15.1,https://github.com/advisories/GHSA-5c9x-8gcm-mpgx,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1117589,moderate,>=1.0.0 <1.15.1,https://github.com/advisories/GHSA-vf2m-468p-8v99,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1117591,high,>=1.0.0 <1.15.1,https://github.com/advisories/GHSA-pf86-5x62-jrwf,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1117593,high,>=1.0.0 <1.15.1,https://github.com/advisories/GHSA-6chq-wfr3-2hj9,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1117595,moderate,>=1.0.0 <1.15.1,https://github.com/advisories/GHSA-xx6v-rp6x-q39c,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1117858,high,>=1.0.0 <=1.13.4,https://github.com/advisories/GHSA-43fc-jf86-j433,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1147949,moderate,>=1.0.0 <1.18.0,https://github.com/advisories/GHSA-mmx7-hfxf-jppx,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1147950,moderate,>=1.0.0 <1.18.0,https://github.com/advisories/GHSA-pmv8-rq9r-6j72,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1153175,moderate,>=1.13.0 <1.18.0,https://github.com/advisories/GHSA-mwf2-3pr3-8698,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1153180,moderate,>=1.0.0 <1.18.0,https://github.com/advisories/GHSA-7q8q-rj6j-mhjq,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1153182,moderate,>=1.7.0 <1.18.0,https://github.com/advisories/GHSA-jqh4-m9w3-8hp9,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1153185,moderate,>=1.0.0 <1.18.0,https://github.com/advisories/GHSA-42h9-826w-cgv3,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1240600,moderate,>=1.7.0 <1.20.0,https://github.com/advisories/GHSA-vh66-26gq-q6x8,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1240601,moderate,>=1.0.0 <1.20.0,https://github.com/advisories/GHSA-9fr6-4gfg-395g,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1240607,high,>=1.13.0 <1.20.0,https://github.com/advisories/GHSA-3pq3-5fj3-cg6v,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1240608,high,>=1.13.0 <1.20.0,https://github.com/advisories/GHSA-542g-h47m-68v8,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1240626,moderate,>=1.0.0 <1.20.0,https://github.com/advisories/GHSA-j8rh-479h-cp32,pending; version match is not exploitation proof
+npm,axios,1.13.4,false,1240627,moderate,>=1.12.0 <1.20.0,https://github.com/advisories/GHSA-4hqw-qxg8-jxx2,pending; version match is not exploitation proof
+npm,brace-expansion,2.0.2,true,1130589,high,>=2.0.0 <2.1.3,https://github.com/advisories/GHSA-mh99-v99m-4gvg,pending; version match is not exploitation proof
+npm,brace-expansion,2.0.2,true,1130736,high,>=2.0.0 <2.1.4,https://github.com/advisories/GHSA-rgw5-rvv9-x895,pending; version match is not exploitation proof
+npm,brace-expansion,2.0.2,true,1115541,moderate,>=2.0.0 <2.0.3,https://github.com/advisories/GHSA-f886-m6hf-6m8v,pending; version match is not exploitation proof
+npm,brace-expansion,2.0.2,true,1123896,high,>=2.0.0 <2.1.2,https://github.com/advisories/GHSA-3jxr-9vmj-r5cp,pending; version match is not exploitation proof
+npm,brace-expansion,2.0.2,true,1240109,high,>=2.0.0 <2.1.5,https://github.com/advisories/GHSA-6j4f-fj2g-mc7p,pending; version match is not exploitation proof
+npm,brace-expansion,2.0.2,true,1240101,moderate,>=2.0.0 <2.1.7,https://github.com/advisories/GHSA-q2hr-2g5m-vwhr,pending; version match is not exploitation proof
+npm,brace-expansion,2.0.2,true,1240105,high,>=2.0.0 <2.1.6,https://github.com/advisories/GHSA-qhr7-859c-m2p7,pending; version match is not exploitation proof
+npm,defu,6.1.4,false,1116102,high,<=6.1.4,https://github.com/advisories/GHSA-737v-mqg7-c878,pending; version match is not exploitation proof
+npm,flatted,3.3.3,true,1114526,high,<3.4.0,https://github.com/advisories/GHSA-25h7-pfq9-p65f,pending; version match is not exploitation proof
+npm,flatted,3.3.3,true,1241196,high,<=3.4.1,https://github.com/advisories/GHSA-rf6f-7fwh-wjgh,pending; version match is not exploitation proof
+npm,follow-redirects,1.15.11,false,1244251,moderate,<=1.15.11,https://github.com/advisories/GHSA-r4q5-vmmm-2653,pending; version match is not exploitation proof
+npm,form-data,4.0.5,false,1120743,high,>=4.0.0 <4.0.6,https://github.com/advisories/GHSA-hmw2-7cc7-3qxx,pending; version match is not exploitation proof
+npm,js-yaml,4.1.1,true,1121860,moderate,>=4.0.0 <=4.1.1,https://github.com/advisories/GHSA-h67p-54hq-rp68,pending; version match is not exploitation proof
+npm,js-yaml,4.1.1,true,1123911,high,>=4.0.0 <4.3.0,https://github.com/advisories/GHSA-52cp-r559-cp3m,pending; version match is not exploitation proof
+npm,js-yaml,4.1.1,true,1138115,high,>=4.0.0 <4.3.1,https://github.com/advisories/GHSA-5p4m-2wfm-xmqj,pending; version match is not exploitation proof
+npm,js-yaml,4.1.1,true,1193727,high,>=4.0.0 <4.3.2,https://github.com/advisories/GHSA-2883-xcg3-v3hh,pending; version match is not exploitation proof
+npm,lodash,4.17.23,true,1115806,high,>=4.0.0 <=4.17.23,https://github.com/advisories/GHSA-r5fr-rjxr-66jc,pending; version match is not exploitation proof
+npm,lodash,4.17.23,true,1244437,moderate,=4.17.23,https://github.com/advisories/GHSA-f23m-r3pf-42rh,pending; version match is not exploitation proof
+npm,lodash-es,4.17.23,false,1115805,high,>=4.0.0 <=4.17.23,https://github.com/advisories/GHSA-r5fr-rjxr-66jc,pending; version match is not exploitation proof
+npm,lodash-es,4.17.23,false,1244436,moderate,=4.17.23,https://github.com/advisories/GHSA-f23m-r3pf-42rh,pending; version match is not exploitation proof
+npm,minimatch,9.0.5,true,1113465,high,>=9.0.0 <9.0.6,https://github.com/advisories/GHSA-3ppc-4f35-3m26,pending; version match is not exploitation proof
+npm,minimatch,9.0.5,true,1113544,high,>=9.0.0 <9.0.7,https://github.com/advisories/GHSA-7r86-cg39-jmmj,pending; version match is not exploitation proof
+npm,minimatch,9.0.5,true,1113552,high,>=9.0.0 <9.0.7,https://github.com/advisories/GHSA-23c5-xmqv-rm74,pending; version match is not exploitation proof
+npm,minimatch,9.0.5,true,1244623,moderate,>=7.0.0 <11.0.1,https://github.com/advisories/GHSA-g3hv-75wg-m249,pending; version match is not exploitation proof
+npm,nanoid,3.3.11,false,1138811,high,<3.3.16,https://github.com/advisories/GHSA-28wg-ghj8-5hjv,pending; version match is not exploitation proof
+npm,nanoid,3.3.11,false,1139427,high,<3.3.18,https://github.com/advisories/GHSA-2v37-7h3g-55p8,pending; version match is not exploitation proof
+npm,nanoid,3.3.11,false,1153189,high,<3.3.12,https://github.com/advisories/GHSA-xwg4-73v4-xw9w,pending; version match is not exploitation proof
+npm,picomatch,2.3.1,false,1115549,moderate,<2.3.2,https://github.com/advisories/GHSA-3v7f-55p6-f55p,pending; version match is not exploitation proof
+npm,picomatch,2.3.1,false,1115552,high,<2.3.2,https://github.com/advisories/GHSA-c2c7-rcm5-vvqj,pending; version match is not exploitation proof
+npm,postcss,8.5.6,false,1130709,moderate,<=8.5.22,https://github.com/advisories/GHSA-fxqj-rqcc-2cmp,pending; version match is not exploitation proof
+npm,postcss,8.5.6,false,1117015,moderate,<8.5.10,https://github.com/advisories/GHSA-qx2v-qp2m-jg93,pending; version match is not exploitation proof
+npm,postcss,8.5.6,false,1124252,high,<=8.5.11,https://github.com/advisories/GHSA-6g55-p6wh-862q,pending; version match is not exploitation proof
+npm,postcss,8.5.6,false,1139510,high,<=8.5.17,https://github.com/advisories/GHSA-r28c-9q8g-f849,pending; version match is not exploitation proof
+npm,postcss-selector-parser,6.1.2,true,1153170,low,>=6.1.0 <6.1.3,https://github.com/advisories/GHSA-w9m9-85wc-3x92,pending; version match is not exploitation proof
+npm,postcss-selector-parser,6.1.2,true,1243379,moderate,<6.1.5,https://github.com/advisories/GHSA-rj75-hqrm-r3gf,pending; version match is not exploitation proof
+npm,qs,6.14.1,false,1158507,moderate,>=2.2.5 <6.16.0,https://github.com/advisories/GHSA-4mjr-xmp4-gh2g,pending; version match is not exploitation proof
+npm,qs,6.14.1,false,1119502,moderate,>=6.11.1 <=6.15.1,https://github.com/advisories/GHSA-q8mj-m7cp-5q26,pending; version match is not exploitation proof
+npm,qs,6.14.1,false,1113161,low,>=6.7.0 <=6.14.1,https://github.com/advisories/GHSA-w7fw-mjwx-w883,pending; version match is not exploitation proof
+npm,qs,6.14.1,false,1243687,moderate,>=6.7.0 <=6.16.0,https://github.com/advisories/GHSA-6pq8-jhm2-2vcw,pending; version match is not exploitation proof
+npm,rollup,4.57.0,false,1113515,high,>=4.0.0 <4.59.0,https://github.com/advisories/GHSA-mw96-cpmx-2vgc,pending; version match is not exploitation proof
+npm,shell-quote,1.8.3,true,1120422,critical,>=1.1.0 <=1.8.3,https://github.com/advisories/GHSA-w7jw-789q-3m8p,pending; version match is not exploitation proof
+npm,shell-quote,1.8.3,true,1123944,high,<=1.8.4,https://github.com/advisories/GHSA-395f-4hp3-45gv,pending; version match is not exploitation proof
+npm,source-map-js,1.2.1,false,1241209,high,>=1.0.0 <1.2.2,https://github.com/advisories/GHSA-68fv-2mgg-jv7q,pending; version match is not exploitation proof
+npm,picomatch,4.0.3,false,1115551,moderate,>=4.0.0 <4.0.4,https://github.com/advisories/GHSA-3v7f-55p6-f55p,pending; version match is not exploitation proof
+npm,picomatch,4.0.3,false,1115554,high,>=4.0.0 <4.0.4,https://github.com/advisories/GHSA-c2c7-rcm5-vvqj,pending; version match is not exploitation proof
+npm,vite,7.3.1,false,1120785,moderate,>=7.0.0 <=7.3.4,https://github.com/advisories/GHSA-v6wh-96g9-6wx3,pending; version match is not exploitation proof
+npm,vite,7.3.1,false,1116230,moderate,>=7.0.0 <=7.3.1,https://github.com/advisories/GHSA-4w7w-66w2-5vf9,pending; version match is not exploitation proof
+npm,vite,7.3.1,false,1116232,high,>=7.1.0 <=7.3.1,https://github.com/advisories/GHSA-v2wj-q39q-566r,pending; version match is not exploitation proof
+npm,vite,7.3.1,false,1116235,high,>=7.0.0 <=7.3.1,https://github.com/advisories/GHSA-p9ff-h696-f583,pending; version match is not exploitation proof
+npm,vite,7.3.1,false,1242725,low,>=7.0.0 <=7.3.6,https://github.com/advisories/GHSA-9jrq-w75r-8gcw,pending; version match is not exploitation proof
+npm,vite,7.3.1,false,1242731,moderate,>=7.0.0 <=7.3.6,https://github.com/advisories/GHSA-rq7h-c2jc-7f22,pending; version match is not exploitation proof
+npm,vite,7.3.1,false,1242659,high,>=7.0.0 <=7.3.6,https://github.com/advisories/GHSA-587h-7wmj-h5pm,pending; version match is not exploitation proof
+npm,vite,7.3.1,false,1242623,moderate,>=7.0.0 <=7.3.6,https://github.com/advisories/GHSA-698v-4r3x-3vcv,pending; version match is not exploitation proof
+npm,vite,7.3.1,false,1242652,moderate,>=7.0.0 <=7.3.6,https://github.com/advisories/GHSA-r825-w8mm-5pxw,pending; version match is not exploitation proof
+npm,vite,7.3.1,false,1243433,moderate,>=7.0.0 <=7.3.4,https://github.com/advisories/GHSA-fx2h-pf6j-xcff,pending; version match is not exploitation proof

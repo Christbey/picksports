@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-26",
+  "scope": "Targeted SQLite coordinated Elo adapters plus existing ordinary seven-sport compatibility; not actual MySQL acceptance or production activation",
+  "tests": 121,
+  "assertions": 459,
+  "duration_seconds": 4.12,
+  "exit_code": 0,
+  "log": "/tmp/picksports-elo-adapter-compatibility.log",
+  "capability_registry": "real registry remains empty; positive tests use explicit synthetic capability",
+  "source_hashes": {
+    "app/Services/Sports/Elo/EloWriterProtocol.php": "8d5d146cfcd49942c79b653f191b347e9d52b7738985511c89baa97bbb0cfedd",
+    "app/Services/Sports/Elo/EloCoordinatedWriter.php": "b1793dfe06fd04b5fb9e07e5dff24a22f7fac971ccdf32159403a866821bab25",
+    "app/Services/Sports/Elo/EloSeasonRollover.php": "8d385276d9ca4ad5852a30797579e6b32b6e1971cedbb208fe673dd53e628d2b",
+    "config/elo_integrity.php": "c76e55822300394361c870e738e1cf9f730206e44393432f3692de0b7fe5a76e",
+    "app/Actions/Sports/AbstractEloCalculator.php": "27156f221a9c6110330b61d7e8e971df7b5d042604b1f8baebcee34f39265395",
+    "app/Actions/MLB/CalculateElo.php": "a3f045e36d3c4eaf59fa0fbebec23191db915e94cfa7450cdb8fbfc2a32f9237",
+    "app/Console/Commands/Sports/AbstractCalculateEloCommand.php": "eaa4cadd9d91445a0ced6111cf19040251bf91ab4e297e09fc8ffa3c2eaa10f2",
+    "app/Console/Commands/MLB/ApplyOffseasonRegressionCommand.php": "87724ee2fac6b449c9fe80c059152ebed47c0dc7cfb6d05fc4ed1ad75aebeba9",
+    "tests/Feature/Sports/EloCoordinatedWriterTest.php": "c5aa6f1c0824714bcb6c622359f8fcae5502baddda50e61287d47ab8b7668349",
+    "tests/Feature/Sports/EloSeasonRolloverTest.php": "1e18716988c04b392f2b4fcb0ab149e8b5f3044bd02c69616049a2c4224f5113",
+    "app/Services/Sports/Elo/EloSourceContext.php": "c968bc71eeff5450c335544c4414fc347e791d5482338b0ff4b86cb138ba3c56",
+    "app/Console/Commands/Sports/RolloverEloCommand.php": "2ebe7d167e16cbcd87a500d355c9a38141f5e8e33fbe798cfa5deabb9a55e75f",
+    "tests/Integration/MySql/EloCoordinatedWriterConcurrencyTest.php": "acb004ef931e06c1896a0626f0550770d31df816bc3e5b2f4c9ecf49c5b4121e",
+    "tests/Fixtures/elo-coordinated-worker.php": "5a9a23d72af20b987293642dc9cfe6d8a56d541becef76e32390e7224a0028a9",
+    "tests/Integration/MySql/CandidateCorrectionMigrationUpgradeTest.php": "5dbd3524360600e0e0a14b5229f20a6aedec8b24ddac81227e8b785c9a60f2f2"
+  },
+  "prepared_engine_paths": [
+    "tests/Integration/MySql/EloCoordinatedWriterConcurrencyTest.php",
+    "tests/Integration/MySql/CandidateCorrectionMigrationUpgradeTest.php"
+  ],
+  "engine_pending": true
+}

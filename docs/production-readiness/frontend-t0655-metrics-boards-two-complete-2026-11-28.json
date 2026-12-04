@@ -1,0 +1,24 @@
+{
+  "files": 2,
+  "lines": 908,
+  "coverage_sha256": "608ab8aaaa81e39beba2170adbd850056654d667f243df40aab884061a3b41b5",
+  "rows": [
+    {
+      "path": "resources/js/components/NflTeamMetricsBoard.vue",
+      "sha256": "cc3e6e8a942d25d5f8eeb86807722b35f4879c5943c81beca5dd85c1de5ca490",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 276,
+      "semantic_notes": "Nullable rankings/record and verified sample presence, grouped metric precision and sample labels, older-row recalculation warning, accessible owned useId expandable details and small-sample disclaimer. Current Elo rank groups descriptive, not independent probability authority."
+    },
+    {
+      "path": "resources/js/components/SportTeamMetrics.vue",
+      "sha256": "94603d40248323c9b149c20eb445d4bd3d5585f171f4d40c4e0abbdf32a75c20",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 632,
+      "semantic_notes": "Full632line owner; defaultSportSeason, season/season-type request abort ownership, scope-change immediate clear versus same-scope stale recovery, separate season errors, nullable NFL ranks/ties independent display order, filtering and tier limit copy. No query/provider execution or sample policy change."
+    }
+  ],
+  "scope": "Private current whole source only; columns/config helpers separately reviewed, no delegated credit/runtime/new finding."
+}

@@ -1,0 +1,65 @@
+{
+  "started_at_utc": "2026-11-26T06:49:59.211136+00:00",
+  "production_accessed": false,
+  "source_paths": 4182,
+  "private_pid": 81962,
+  "identity": {
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "private_datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "chunks": [
+    {
+      "name": "first-file",
+      "test_paths": [
+        "tests/Integration/MySql/EloBaselineAdmissionSnapshotTest.php"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 9.87,
+      "log": "/tmp/coordinated-writers-cfb-epoch-mysql-2026-11-26-attempt3-schema-first-file.log",
+      "source_unchanged": true
+    }
+  ],
+  "exit_code": 0,
+  "postgame_foreign_keys": [
+    [
+      "postgame_enrichment_snapshot_fk",
+      "RESTRICT",
+      "prediction_feature_snapshots"
+    ],
+    [
+      "postgame_enrichment_supersedes_fk",
+      "RESTRICT",
+      "prediction_postgame_enrichments"
+    ]
+  ],
+  "identity_after": {
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "private_datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "migration_rows": 372,
+  "tables": 262,
+  "shutdown_identity": {
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "private_datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "process_exit_code": 0,
+  "source_added": [],
+  "source_removed": [],
+  "source_changed": [],
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T06:50:10.734077+00:00"
+}

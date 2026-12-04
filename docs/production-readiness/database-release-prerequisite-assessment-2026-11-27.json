@@ -1,0 +1,170 @@
+{
+  "scope": "Existing receipts only; no new production/SQL access or changes",
+  "recorded_date": "2026-11-27",
+  "candidate_migration_hashes_match_scoped_native": 24,
+  "candidate_migrations": [
+    {
+      "path": "database/migrations/2026_11_25_010000_add_atomic_mode_to_api_idempotency_keys.php",
+      "current_sha256": "936f1e91c7bc670935fe0181dc199ea853bec47a3c0a4af5ce51a8c8b6191b65",
+      "native_sha256": "936f1e91c7bc670935fe0181dc199ea853bec47a3c0a4af5ce51a8c8b6191b65",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_25_010000_create_calculation_run_attempts.php",
+      "current_sha256": "4ce6c813544d454a8fbdd36288a12b65d3178bb3739a1fd931116b812c0f18cf",
+      "native_sha256": "4ce6c813544d454a8fbdd36288a12b65d3178bb3739a1fd931116b812c0f18cf",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_25_020000_reconcile_futures_snapshot_indexes.php",
+      "current_sha256": "359a05df6484d431ec7d8da6e74eb4aa8469d5a87f6448e765667bcf69858d61",
+      "native_sha256": "359a05df6484d431ec7d8da6e74eb4aa8469d5a87f6448e765667bcf69858d61",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_25_030000_create_prediction_publication_effects.php",
+      "current_sha256": "364a781c04e64a8e6dc4b737597c33b33834bbfa22f780be8daaf4134621a937",
+      "native_sha256": "364a781c04e64a8e6dc4b737597c33b33834bbfa22f780be8daaf4134621a937",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_25_040000_create_legacy_prediction_grade_revisions.php",
+      "current_sha256": "b248e8c6806a90827fcf032e41a16945a3a7f60c4a1205862b7f00df38c9e759",
+      "native_sha256": "b248e8c6806a90827fcf032e41a16945a3a7f60c4a1205862b7f00df38c9e759",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_25_050000_create_player_prop_grade_revisions.php",
+      "current_sha256": "3f85e9cd734cedfaaf4366ba4c1285239be446a458796ebb5a9bc6d6de5f0fb6",
+      "native_sha256": "3f85e9cd734cedfaaf4366ba4c1285239be446a458796ebb5a9bc6d6de5f0fb6",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_25_060000_create_cfb_source_assessment_revisions.php",
+      "current_sha256": "b7bb48eea187a4a5a19af547d5aa728c3696d6893e42c592df996574c890b5f2",
+      "native_sha256": "b7bb48eea187a4a5a19af547d5aa728c3696d6893e42c592df996574c890b5f2",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_010000_create_model_training_attempts.php",
+      "current_sha256": "455ef303fda3ffde4e9c0266d79539ee7117a7f776a4a8a577be08ed5b4bafd5",
+      "native_sha256": "455ef303fda3ffde4e9c0266d79539ee7117a7f776a4a8a577be08ed5b4bafd5",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_020000_create_ml_worker_transfer_tables.php",
+      "current_sha256": "b4cecdbd5cb17aef9dd62a766d336e3a8747d9385c0cb398ba40fd7f26b824f1",
+      "native_sha256": "b4cecdbd5cb17aef9dd62a766d336e3a8747d9385c0cb398ba40fd7f26b824f1",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_030000_create_training_monitoring_tables.php",
+      "current_sha256": "a2c20f5eaaca1ad7da021bf10cea1233ee3123648e4e5925c5679f26548512c5",
+      "native_sha256": "a2c20f5eaaca1ad7da021bf10cea1233ee3123648e4e5925c5679f26548512c5",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_040000_create_billing_recovery_tables.php",
+      "current_sha256": "c96f98ac5119a069b892675c4c1d516c862bcf3397235e2fe85f228fddc7b02d",
+      "native_sha256": "c96f98ac5119a069b892675c4c1d516c862bcf3397235e2fe85f228fddc7b02d",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_050000_add_neutral_site_to_wnba_games.php",
+      "current_sha256": "d7abc37fda86854653545682fb7833ba663730c163a6b4d968b2c69601e4f48d",
+      "native_sha256": "d7abc37fda86854653545682fb7833ba663730c163a6b4d968b2c69601e4f48d",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_060000_create_sport_elo_integrity_tables.php",
+      "current_sha256": "4e53b27ad16e5e152a22018726aaf54aa008c62d378b0d0e7baa8cc5b7849913",
+      "native_sha256": "4e53b27ad16e5e152a22018726aaf54aa008c62d378b0d0e7baa8cc5b7849913",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_070000_create_prediction_postgame_enrichments.php",
+      "current_sha256": "8e02de3d0294e3dc1a90aecfb4e7bf3c4b2a19299895ec0a5fb5d840485e3e0d",
+      "native_sha256": "8e02de3d0294e3dc1a90aecfb4e7bf3c4b2a19299895ec0a5fb5d840485e3e0d",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_080000_add_api_token_policy_epochs.php",
+      "current_sha256": "3a865fe5a2dc9ae54be65e653faafe0f4d1e7d5ff5d29ef3958e4f92c5bc58e6",
+      "native_sha256": "3a865fe5a2dc9ae54be65e653faafe0f4d1e7d5ff5d29ef3958e4f92c5bc58e6",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_090000_add_canonical_billing_epochs_to_subscriptions.php",
+      "current_sha256": "25b9a21cd857a6ac2fa049024c112b6ff86b6086d11d41fdda7b4bcea39ccbd2",
+      "native_sha256": "25b9a21cd857a6ac2fa049024c112b6ff86b6086d11d41fdda7b4bcea39ccbd2",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_100000_create_billing_mutation_journal.php",
+      "current_sha256": "8c38ea7a067daf25397d7e14ed6848b2dbc3b3fe5ffed51051fd01f81f6e94cd",
+      "native_sha256": "8c38ea7a067daf25397d7e14ed6848b2dbc3b3fe5ffed51051fd01f81f6e94cd",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_110000_create_billing_role_entitlements.php",
+      "current_sha256": "d83626777205ff95d06b0110e2077de9b9bb49b54460f09943aa5c7d3e39b5f4",
+      "native_sha256": "d83626777205ff95d06b0110e2077de9b9bb49b54460f09943aa5c7d3e39b5f4",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_120000_add_native_credential_epoch_policy.php",
+      "current_sha256": "73275e6ff6905440914b845debb5e1765739b4e4cdfdaab70da36edf1f52209a",
+      "native_sha256": "73275e6ff6905440914b845debb5e1765739b4e4cdfdaab70da36edf1f52209a",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_130000_create_provider_refresh_fencing.php",
+      "current_sha256": "a9c8cec4c2b7ebea42a93b85dd2bcc497e1ba62956e6a47191487556b064bf4c",
+      "native_sha256": "a9c8cec4c2b7ebea42a93b85dd2bcc497e1ba62956e6a47191487556b064bf4c",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_140000_expand_legacy_prediction_probability_precision.php",
+      "current_sha256": "81b19910a7ca67474f4c9b80aad734e128f3ee7b886fb73494777bc690abca47",
+      "native_sha256": "81b19910a7ca67474f4c9b80aad734e128f3ee7b886fb73494777bc690abca47",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_150000_add_mlb_observed_start_provenance.php",
+      "current_sha256": "982d4929e5a5383365c727b08f05e870c0495a77b02b78f244eca7c424e8b58c",
+      "native_sha256": "982d4929e5a5383365c727b08f05e870c0495a77b02b78f244eca7c424e8b58c",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_170000_allow_unknown_nfl_game_times.php",
+      "current_sha256": "eda26a9ddabd44630e3c0e8ed4242a35d015e533669b675261e3cf4177517378",
+      "native_sha256": "eda26a9ddabd44630e3c0e8ed4242a35d015e533669b675261e3cf4177517378",
+      "matches": true
+    },
+    {
+      "path": "database/migrations/2026_11_26_180000_expand_submission_page_url_capacity.php",
+      "current_sha256": "8fbeab06a90ec5733640e0476bda01f8fdca0ef10f80cd42e6cc04d7b3877bb4",
+      "native_sha256": "8fbeab06a90ec5733640e0476bda01f8fdca0ef10f80cd42e6cc04d7b3877bb4",
+      "matches": true
+    }
+  ],
+  "receipts": {
+    "submission-capacity-native-upgrade-2026-11-26.json": "5988239b6b3570cbe22642d8e15247aae88cb50f8acebde2372b9bdcd29e0056",
+    "submission-capacity-native-upgrade-source-2026-11-26.json": "9615b952cdb4f6746dd672aabc86342150c07498d8c53263c12c23dce4ea805d",
+    "production-migration-status-2026-11-26.json": "f48ca99dcb01cba4fdbdee424cf3a5b523015acf106829c5c2bc8cc3c0a2e471",
+    "production-column-prerequisites-2026-11-26.json": "e2bd47af943a82dae417e3d2e9a9cace534f217f84a4ae74b20d53dec55a39e7",
+    "cloud-isolated-restore-drill-2026-11-25.json": "048e89a11ff9159cc981c849657aac56ebe0c81d4c9850e350949bbbde9ad4f4",
+    "connections.md": "ed95bf100a589d349e297d55cf0368a150ee28ff9c0972845ea906552baa127a",
+    "schema-foundation-review-2026-11-26.md": "733e1ec5b8ea3874bec3a48ac67ad1b5d654551f3a7468191f8e6ad2e234ca34"
+  },
+  "open_gates": [
+    "current production primary identity/role/TLS/grants and full metadata drift",
+    "populated-current-copy all24 additive rehearsal, DDL lock/duration/capacity",
+    "current full application/source consumer integration",
+    "forward-only retention and deployment/app rollback compatibility",
+    "PITR/RPO/RTO and full application/object/key restoration",
+    "configured MySQL session policy and worker/runtime compatibility",
+    "production data duplicate/orphan and cleanup/retention disposition"
+  ],
+  "production_mutated": false
+}

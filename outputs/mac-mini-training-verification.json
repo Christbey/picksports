@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "goal_status": "complete",
+  "verified_utc": "2026-12-02T07:41:10.043723+00:00",
+  "result": "A real bounded NFL training cycle ran on the existing Mac mini, returned 17 files, and registered an inactive production challenger through its original attempt. The worker now uses the matching final checkout and has resumed supervised idle polling.",
+  "production": {
+    "url": "https://picksports-production-z1cnxz.laravel.cloud",
+    "deployment": "depl-a35cf81a-d7b6-4924-a742-673dcb1da5f6",
+    "merge_commit": "8ee78376bd036226c2d7542a81d9a6b3cbbd723e",
+    "reviewed_source": "5dcaaac2b5b6db8877ab41095df67d662dfb18c5",
+    "tracked_files": 5381,
+    "source_sha256": "3603fb52a19d940ac714d51ac101ddbe90225b7eb9c5c2a1fb7712f85ea94044",
+    "maintenance": false,
+    "pr": "https://github.com/Christbey/picksports/pull/201",
+    "ci": {
+      "quality": 46830022736,
+      "tests": 46830022506,
+      "test_jobs": 33,
+      "conclusion": "success",
+      "production_no_dev_schema_check": "success"
+    }
+  },
+  "mac": {
+    "host": "joshuas-mac-mini.local",
+    "user": "bey",
+    "worker_root": "/Users/bey/.local/share/picksports-worker",
+    "source_revision": "5dcaaac2b5b6db8877ab41095df67d662dfb18c5",
+    "python": "3.11.18 private ARM64 environment",
+    "service_label": "com.picksports.training-worker",
+    "service_domain": "gui/501",
+    "poll_seconds": 60,
+    "heartbeat_seconds_while_active": 30,
+    "native_script_checks": 35,
+    "unchanged_model_package_checks": {
+      "nfl": 154,
+      "mlb": 99
+    },
+    "post_completion_idle_polls": 1,
+    "pending_cycle": false,
+    "credential_mode": "0600",
+    "credential_expires_central": "2026-12-31T22:24:42-06:00"
+  },
+  "training": {
+    "status": "PASS",
+    "cycle_id": "ccf66749-2f0a-4740-be79-6be89fa3e44e",
+    "artifact_id": "0c0f6bf5-a629-4ef6-9265-3b6928c27ca3",
+    "run_id": "d7b6d49b-7ef1-4bc0-a3c1-7d338b028fef",
+    "stored_objects_byte_verified": 20,
+    "old_artifact_states_preserved": 13,
+    "source_dataset_identity": true,
+    "no_promotion_or_shadow_activation": true,
+    "fit_source_revision": "5645b79900be5653b1152acb312f53f28d3fa41a",
+    "final_worker_revision": "5dcaaac2b5b6db8877ab41095df67d662dfb18c5",
+    "source_identity_note": "The real fit used revision 5645b799. Final revision 5dcaaac2 changes production PHP dependencies, CI and documentation only; model package source hashes are unchanged. The returned manifest retains the actual fit revision.",
+    "source_hash": "7c08b97283a7f229178bb03f587712227b5c031d3339ba3c7dfc178641dc7112",
+    "dataset": {
+      "sha256": "be4babbbc7bb6c504e38ddec983e31ed90e0d79658c17213575f22e239bce0d4",
+      "bytes": 3376895
+    },
+    "schema": {
+      "sha256": "88494b8dd750db03ccbf150c652b2e326f320344b8a28930e917f3c31d4ce2c0",
+      "bytes": 8467
+    },
+    "rows": 2375,
+    "seasons": "2017-2025",
+    "latest_game_start_at": "2026-01-04T20:20:00-06:00",
+    "held_out_test_season": 2024,
+    "files_returned": 17,
+    "artifact_status": "challenger",
+    "promoted_at": null,
+    "shadow_artifact_id": null,
+    "attempt_number": 1,
+    "observed_process_samples": 25,
+    "sampled_peak_rss_kib": 319232,
+    "threads": 1,
+    "training_timeout_seconds": 3600,
+    "preparation_exit_code": 0,
+    "preparation_started_utc": "2026-12-02T06:49:30Z",
+    "preparation_finished_utc": "2026-12-02T06:57:32Z",
+    "completion_utc": "2026-12-02T07:38:03Z",
+    "recovery": "Retained the original trained bundle and attempt after the missing production YAML parser caused HTTP 422. Completion succeeded after the runtime fix, without force, another attempt or a lease extension."
+  },
+  "safeguards": {
+    "automatic_promotion": false,
+    "shadow_inference_enabled": false,
+    "shadow_auto_selection": false,
+    "existing_baseline_artifact_states_preserved": 13,
+    "worker_scope": [
+      "nfl",
+      "mlb"
+    ],
+    "worker_abilities": [
+      "training:read",
+      "training:claim",
+      "training:upload",
+      "training:complete",
+      "training:report"
+    ],
+    "file_limit_bytes": 33554432,
+    "total_output_limit_bytes": 67108864,
+    "input_limit_bytes": 268435456,
+    "completion_disk_reserve_bytes": 2684354560,
+    "fpm_hard_termination_seconds": 125,
+    "upload_reservation_seconds": 600,
+    "private_staging_mode": "0700",
+    "paid_provider_refreshes_initiated": false,
+    "customer_messages_sent": false,
+    "native_test_database": "stopped; existing Herd database untouched",
+    "original_user_code_changes": "preserved; implementation used isolated private checkout"
+  },
+  "remaining_operating_limits": [
+    "The trained dataset contains games from 2017\u20132025. The 2026 reconstructions fail existing pregame provenance rules and remain excluded. This does not certify current-season freshness or live model accuracy.",
+    "A real NFL cycle was verified. MLB routing, native package checks and production schema parsing passed; a real MLB production training cycle was not run.",
+    "The LaunchAgent requires the Mac user login session after reboot. Automatic restart after power loss remains disabled. Global macOS power and login settings were not changed.",
+    "Renew the scoped worker credential before December 31, 2026 at 10:24 p.m. Central. No renewal automation was added.",
+    "Model package updates require a matching, qualified Mac checkout. Source mismatches refuse training, with no silent local fallback.",
+    "This verifies the stated Mac training goal. Broader release gates and betting or calibration readiness were not certified."
+  ],
+  "evidence_directory": "/Users/bey/Herd/github/picksports/outputs/mac-mini-training-2026-12-02",
+  "evidence_files": {
+    "release-source.json": "6d5701ceaca7d5e3fb3d658a9bf009bb41864946ef2105d033f5f94163a27d8c",
+    "runtime.json": "c91e3ae48935c3255e5eafc4723d0bc6f74e644cb00d0de205cc4606da8181d8",
+    "registration-checks.json": "94fc1822bf5313983d764067e8c573f748d76cedf3538a3974177498ac931467",
+    "mini-training.json": "b07bfd885777054228cc7851c0dafb12bd4ab21a5bab8c3d619b10b9062919a6",
+    "supervisor.json": "63e417a05562906e237f27bace6b0aff236bcbd625cf7e7f613c35cdda459c38",
+    "worker-health.json": "8f5eba047a86be79a1fdd3e769b5b43328849b78e4a5e619b103cbba2fd95609",
+    "scheduler.json": "83ef6f9df74d291dda815f5ad84baf828ba8f0f74fafaa0af6b9e1adde9bcde1",
+    "dataset-freshness.json": "dbd807fa8fa04a23c1b5b3156d1c972364bd08b612338c5024845f5a7aec7f24",
+    "registered-artifact.json": "3d7c122946780b3e34d9859e0e16c124a0fe689ab0b85fe0f9f836446ccdfbba"
+  }
+}

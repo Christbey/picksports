@@ -1,0 +1,40 @@
+{
+  "generated_at_utc": "2026-11-28T02:13:22.744213+00:00",
+  "files": 4,
+  "lines": 1066,
+  "scope": "Entire current files manually read; source only, no application/test/provider execution or code edits.",
+  "rows": [
+    {
+      "path": "app/Concerns/FiltersTeamGames.php",
+      "sha256": "d9bb5fbd8389bf8bd1cd2e3223be3bfcaa10608ecd4d2b943887baa6a734966c",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 719,
+      "notes": "Entire trait read: configured analytics phase candidates and MLB opener window; owner/team-side stat fallback rejects conflicting explicit owner; per-game opponent Elo uses post-minus-change with current-rating fallback; score resolution, ties, weighted form, rest/travel, active injuries and per-player impact bounds traced. Descriptive current metrics are not point-in-time evidence. Injury queries are not season/as-of bounded; raw score nulls may fall back to stats/zero; these are source qualifications requiring actual supported controls before a defect claim. MLB innings normalization is supplied by consumers, not defined in this trait."
+    },
+    {
+      "path": "app/Actions/Validation/Checks/GameCoverageCheck.php",
+      "sha256": "81cd8fdfa0688c863ae48bfb9098c398840ea1aeb94e6d3b03a25d660faadc80",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 144,
+      "notes": "Entire check read: stage-selected season and eligible CFB affiliations, all-team fallback, team membership intersection, preseason/offseason zero-schedule handling, threshold severity and low-volume warning. Upcoming volume query uses date/status across seasons whereas membership uses selected season; source question only, no false alarm reproduced. No provider requests."
+    },
+    {
+      "path": "app/Actions/Validation/SportValidator.php",
+      "sha256": "88355bfc54bced3035dcf8882df7208f0e13172c60974e5019605bec9d702b8e",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 145,
+      "notes": "Entire orchestrator read: explicit full/data supported scopes, shared check instances, unknown profile produces no results, each Throwable reported and emitted as failing execution-error result while remaining checks continue. Data scope excludes prediction completeness and pipeline-order checks. Instantiating listed checks is not independent correctness evidence for each check."
+    },
+    {
+      "path": "app/Console/Commands/DeveloperPlatform/BuildDeveloperMeterBatchCommand.php",
+      "sha256": "3620f61699083b425efc7ec58547254666fd98d2fb59ec760fb2a30524bd1abc",
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "lines": 58,
+      "notes": "Entire supported CLI read: parses UTC inclusive/exclusive period then prepare, reloads exact public batch with items, reports failure on thrown preparation/reload error; optional payload JSON or persisted aggregate text. Preparation only; no provider export. Parent/child persistence cancellation is separately reproduced and remains pending repair qualification."
+    }
+  ]
+}

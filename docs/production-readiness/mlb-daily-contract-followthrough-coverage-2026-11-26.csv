@@ -1,0 +1,6 @@
+path,sha256,status,depth,scope
+app/Console/Commands/Api/V2OpenApiGenerateCommand.php,5f4450e5445e4160977d28459b176171c1f25bd6cd82ef6614e1f50afc811304,reviewed,targeted-contract-boundary,targeted daily-pick schema map and existing envelope helper boundary; not full generator review
+tests/Feature/Api/V2/MlbDailyPickOpenApiContractTest.php,da5fe9fc943167f2e2e4c1ab1aaa8deb504107301638e8ee5cd5e33b9d21b88f,reviewed,full-file,full new daily schema contract test
+docs/openapi-v2.json,86cb6b237f8cfb223e46b7af088ebeb2f12e3fef0c4f7a1438cc562ea06d28df,reviewed,targeted-contract-boundary,targeted generated daily schemas and existing full generator comparison; not full artifact review
+docs/api-v2-reference.md,b0f8fc6b63affab59c98c66a95c178d97c0d7891fa1ad5a0f90377980f89d8f9,reviewed,targeted-contract-boundary,targeted daily-pick response semantics section; same guide also has separately reviewed NFLcurrent CLI example correction
+docs/api-v2-endpoint-contracts.md,9207ff510b06247b079bdb4fe0505b482b3a01b608235eb3130f7cfe24be2778,reviewed,targeted-contract-boundary,targeted daily-pick response semantics section

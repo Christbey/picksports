@@ -1,0 +1,14 @@
+{
+  "scope": "Clock discrepancy observation; functional assertions are not hard wall-deadline acceptance.",
+  "source_cleanup_receipt": "elo-sql-session-after-isolated-mysql-2026-11-26-attempt3-cleanup.json",
+  "wall_elapsed_seconds": 15626.975564,
+  "monotonic_chunks_seconds": 145.29999999999998,
+  "functional_result": "26 passed / 57 assertions across two isolated chunks",
+  "hard_wall_deadline_accepted": false,
+  "cause": "Unestablished. Host suspension or wall-clock adjustment is possible; no cause is asserted.",
+  "signals_sent": false,
+  "normal_runner_exit": true,
+  "verified_server_shutdown": true,
+  "initial_suspicion": "Scoped ps elapsed appeared beyond configured deadline; possible timeout failure was reported before terminal receipt inspection.",
+  "terminal_correction": "No signals were sent. Both chunks exited normally below their monotonic caps; timeout failure is not asserted. Wall/SLO acceptance remains separate."
+}

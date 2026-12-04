@@ -1,0 +1,297 @@
+{
+  "verified_at": "2026-11-25T11:02:04-06:00",
+  "approved_ids": [
+    7572,
+    7574,
+    7591,
+    7595,
+    7596,
+    7597,
+    7598,
+    7601,
+    7613,
+    7616,
+    7628,
+    7632,
+    7634,
+    7635,
+    7636,
+    7637,
+    7638,
+    7639,
+    7640,
+    7644,
+    7645,
+    7646,
+    7648,
+    7649,
+    7650,
+    7651,
+    7652,
+    7653,
+    7654,
+    7656,
+    12417
+  ],
+  "approved_games": 31,
+  "games_with_epa": 31,
+  "games_with_both_offenses": 31,
+  "final_score_mismatches": [],
+  "team_ids": [
+    269,
+    199,
+    140,
+    387,
+    87,
+    172,
+    152,
+    244,
+    21,
+    99,
+    182,
+    183,
+    124,
+    318,
+    165,
+    821,
+    18,
+    221,
+    361,
+    9,
+    335,
+    408,
+    139,
+    245,
+    217,
+    337,
+    234,
+    823,
+    220,
+    106,
+    346,
+    289,
+    156,
+    31,
+    339,
+    59,
+    49,
+    67,
+    107,
+    27,
+    101,
+    258,
+    273,
+    284,
+    189,
+    263,
+    129,
+    47,
+    141,
+    24,
+    28,
+    94,
+    76,
+    389,
+    274,
+    238,
+    149,
+    7,
+    317,
+    112,
+    333,
+    74
+  ],
+  "team_epa_rows_refreshed": 21,
+  "related_team_metrics": {
+    "rows_total": 62,
+    "with_net_epa": 21
+  },
+  "coverage": [
+    {
+      "game_id": 7572,
+      "plays": 511,
+      "epa_plays": 201,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7574,
+      "plays": 438,
+      "epa_plays": 191,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7591,
+      "plays": 392,
+      "epa_plays": 176,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7595,
+      "plays": 463,
+      "epa_plays": 182,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7596,
+      "plays": 455,
+      "epa_plays": 200,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7597,
+      "plays": 560,
+      "epa_plays": 230,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7598,
+      "plays": 378,
+      "epa_plays": 147,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7601,
+      "plays": 435,
+      "epa_plays": 176,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7613,
+      "plays": 548,
+      "epa_plays": 224,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7616,
+      "plays": 395,
+      "epa_plays": 165,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7628,
+      "plays": 501,
+      "epa_plays": 238,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7632,
+      "plays": 476,
+      "epa_plays": 187,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7634,
+      "plays": 488,
+      "epa_plays": 201,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7635,
+      "plays": 492,
+      "epa_plays": 235,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7636,
+      "plays": 407,
+      "epa_plays": 178,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7637,
+      "plays": 484,
+      "epa_plays": 228,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7638,
+      "plays": 381,
+      "epa_plays": 164,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7639,
+      "plays": 415,
+      "epa_plays": 194,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7640,
+      "plays": 440,
+      "epa_plays": 210,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7644,
+      "plays": 430,
+      "epa_plays": 187,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7645,
+      "plays": 454,
+      "epa_plays": 206,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7646,
+      "plays": 484,
+      "epa_plays": 211,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7648,
+      "plays": 494,
+      "epa_plays": 213,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7649,
+      "plays": 539,
+      "epa_plays": 227,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7650,
+      "plays": 457,
+      "epa_plays": 189,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7651,
+      "plays": 469,
+      "epa_plays": 185,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7652,
+      "plays": 495,
+      "epa_plays": 215,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7653,
+      "plays": 438,
+      "epa_plays": 176,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7654,
+      "plays": 493,
+      "epa_plays": 224,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 7656,
+      "plays": 408,
+      "epa_plays": 171,
+      "epa_teams": 2
+    },
+    {
+      "game_id": 12417,
+      "plays": 543,
+      "epa_plays": 225,
+      "epa_teams": 2
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PRIVATE123_ONE_BYTE_PYTHON_EOF_FORMATTING_ADOPTED",
+  "ordinal": 123,
+  "path": "ml/nfl/src/picksports_nfl_ml/numeric_artifacts.py",
+  "pre_sha256": "75c36b86eabbf23006e92f4912c32c6624f59532f8c6db7385f302976cf2f544",
+  "post_sha256": "c494cbd8633c0bce5800e502120b3cb23f1989cfcb20fe0a0f7219fa3fd863a9",
+  "conservation_proof_sha256": "14d9c2565408864c0f0cccd30088c254d5281671d3db81dcc44dca463d60d756",
+  "scope": "Exactly one redundant LF removed at EOF in private candidate and durable clean source only. AST including positions and compiled marshalled code identical on pinned CPython3.12.14; no module execution or numeric/model/policy/config/dependency change. Shared application source and frozen qualification epochs remain unchanged.",
+  "complete_preimage_receipt": {
+    "csv": "docs/production-readiness/nfl-numeric-independent-source-coverage-2026-11-26.csv",
+    "csv_sha256": "052d4863ff9b9fac20d0149e5853b02a6806eb376f3b843feec0043ac13e66dd",
+    "line": 2,
+    "preimage_sha256": "75c36b86eabbf23006e92f4912c32c6624f59532f8c6db7385f302976cf2f544"
+  },
+  "new_unique_first_read_credit": 0
+}

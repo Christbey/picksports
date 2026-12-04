@@ -1,0 +1,30 @@
+{
+  "status": "SOURCE138_CODE_CI_ACCEPTED_EVIDENCE_DURABLE_OPERATIONAL_FEATURE_GATES_OPEN",
+  "created_UTC": "2026-11-29T02:05:19.958519+00:00",
+  "head": "ec08bd3cc549f42a36407b45f9d1fdd073e03e8d",
+  "tree": "30123e8e9b8ac02a938bc551b4bc230f0b907a56",
+  "PR": "https://github.com/Christbey/picksports/pull/198",
+  "scope_of_work": "scope-of-work.md",
+  "findings": "findings.csv",
+  "archive_owner": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/supplement131-1ej019l4",
+  "archive": {
+    "manifest_sha256": "1c9abc8b3b3c345f1d67271085c4156e9b11aff4aba4dca35687b710072db351",
+    "terminal_sha256": "8a02410943b37d1a27775b0310a51f7e99e7161cbbd4e4fce6ad758739700869",
+    "independent_readback_sha256": "055aa3a86883106a61d9fc8df4bec60458c386df17b612b7210ee66e3e2cdefc",
+    "independent_peer_readback_sha256": "f95e0e25fa427e6cb5d2faa2811cb0bf72b8cbc9634ef8564cd081d053aa279d",
+    "references": 2302,
+    "content_objects": 2082,
+    "content_bytes": 253416682,
+    "owner0700_files0600": true
+  },
+  "Root_ALL32_CI_verdict_sha256": "bf8305384b04b211e5b92f500c47ac99141b7ca51ce813de2203cc2f2ba01dfe",
+  "Root_18_document_readback_sha256": "8a14d43c81a743ccf514c9885d072a114a853be9552b1e9038be48cdec89a3a5",
+  "old518_top_metadata_unchanged": true,
+  "pointer_and_peer_metadata_outside_own_manifest": true,
+  "limitations": [
+    "Finite selected evidence, not complete history/privacy or production recovery certification.",
+    "Source and CI acceptance does not close seven operational gates or explicit feature/scientific/policy limits.",
+    "Staging was declined; no production merge/deployment/settings/data mutation.",
+    "The original shared application remains divergent; reviewed source lives on the draft release branch."
+  ]
+}

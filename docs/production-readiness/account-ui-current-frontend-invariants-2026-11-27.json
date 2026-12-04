@@ -1,0 +1,20 @@
+{
+  "source_stage_deltas": [],
+  "vendor_unchanged": true,
+  "both_synthetic_env_unchanged": true,
+  "source_env_testing_absence_retained_capture": true,
+  "owned_comment_only_env_testing_created": true,
+  "node_original_entries": 25491,
+  "node_current_entries": 25491,
+  "node_original_to_final_changed": [
+    ".vite/deps/_metadata.json"
+  ],
+  "other_node_entries_exact": 25490,
+  "node_attempt2_delta": [],
+  "all_old_test_helper_files_exact": 131,
+  "added_test_files": [
+    "tests/frontend/profilePasskeyListState.test.mjs",
+    "tests/frontend/checkoutAnalyticsAuthority.test.mjs"
+  ],
+  "generated_helpers_changed": []
+}

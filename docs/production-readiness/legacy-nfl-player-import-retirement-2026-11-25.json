@@ -1,0 +1,26 @@
+{
+  "preimage_sha256": {
+    "app/Console/Commands/NFL/ImportPlayerDataJsonCommand.php": "4152723484cc717536af1be1ac22860a9f4a6054cb8fa0f68f8e87486bd8e894"
+  },
+  "before": {
+    "failed": 1,
+    "assertions": 1,
+    "duration_seconds": 1.53,
+    "log": "/tmp/picksports-nfl-player-import-before.log",
+    "sha256": "7f714b82650e722bb6a3f356b26cb9a33cce0f498f79b0756c040d58fb5ddad1"
+  },
+  "after": {
+    "passed": 37,
+    "assertions": 274,
+    "duration_seconds": 2.69,
+    "log": "/tmp/picksports-nfl-player-import-after.log",
+    "sha256": "6f39b969cceca6e541724fb66a820d630de5c1087de75b466ae9dd9b04dbb65a"
+  },
+  "production_mutated": false,
+  "pint": "exact3pathsPASS",
+  "limits": [
+    "Synthetic emptyarray inputs; no provider contract or production data tested",
+    "Externaloperatorcallers unknown",
+    "Wholecandidate final verification remains required"
+  ]
+}

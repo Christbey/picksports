@@ -1,0 +1,33 @@
+{
+  "status": "ACCEPTED scoped corrected portable source/evidence peer; native remains pending, no reviewer execution/adoption",
+  "utc": "2026-11-27T16:30:06.536437+00:00",
+  "manifest": {
+    "path": "/private/tmp/cfb-cutover-readiness-iqg1t_0j/overlay/manifest.json",
+    "sha256": "b5fc76ff533f2f315597519aec10be582ccadaad31e42544f8852683563f4063"
+  },
+  "report": {
+    "path": "/private/tmp/cfb-cutover-readiness-iqg1t_0j/report.json",
+    "sha256": "377252e19cd8d8d04e7249c70ff4fdfb37a549e67bc790f9052e40eddf50935e"
+  },
+  "postimages": {
+    "app/Services/CFB/Predictions/CfbCanonicalCutoverReadinessService.php": "1c3d3588f51b629c099ad427ca80b8abbdb442eb459514f6587705496f2937a6",
+    "tests/Feature/CFB/CfbCutoverCurrentIdentityTest.php": "16d44b19c912e76cbc336424947ac3d5ed6f206424aae393ca5010a1c9422022"
+  },
+  "evidence_hashes_verified": 22,
+  "reads": [
+    "Full final service/test, original service/pre-timezone delta and full CalendarRead/SportEvent/genericreadiness dependencies; synchronizer timezone storage source traced"
+  ],
+  "finding_resolution": "Initial peer withheld because raw Event walltime parsedUTC; owner actual synchronizer positive genuinelyfailed1/7positive19assert. Correct config app timezone parse and synchronized positive now align actualproducedidentity. Original draft7 remains historical, not relabeled.",
+  "assessment": [
+    "Independent scheduled/delayed inventory covers missing/unknownclock/unlinked/wrongsport/instant mismatch before delegating; missing forecast holds remain diagnostic",
+    "SQL observations bounded1024, ID64; lazy8 and10k/1k refusal visible. Generic delegated report remains unbounded independent limitation, no all-RSS certificate",
+    "Empty/allfinal/out-of-season/week semantics retained, no forecast/evaluation/status/flag writes or scientific approval implied"
+  ],
+  "proof_scope": "Owner corrected8/19PASS4.72sPest5.08wrapper128M, exact2Pint log verified; overlapped independent ownednativefunctional run, no CPU-exclusive/performance claim",
+  "limits": [
+    "Native SQL/datetime/ledger and current locking/concurrent snapshot stability pending",
+    "No production/sourcehistory/fleet or all allocator certificate; raw invalid SQL-date shapes remain outside trustworthy native schema assumptions",
+    "Generic historical next-action wording retained except explicit newholds forbidding retroactivepregamefabrication"
+  ],
+  "findings": []
+}

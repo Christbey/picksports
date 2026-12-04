@@ -1,0 +1,67 @@
+{
+  "scope": "NFL weather production repair",
+  "date": "2026-11-26",
+  "prs": [
+    195,
+    196
+  ],
+  "deployed_commit": "922c16b4308b9c42007a9a8b0ad07d9db7a724b7",
+  "deployment_id": "depl-a3520103-2058-44f4-ac59-5e10e94262d0",
+  "deployment_status": "succeeded",
+  "ci": "all PR checks passed",
+  "worker_verification": {
+    "latest_weather_job": {
+      "command": "nfl:sync-game-weather --season=2026 --days-back=0 --days-forward=8 --force",
+      "status": "success",
+      "source": "worker",
+      "ran_at": "2026-11-26T20:48:50.000000Z",
+      "error": null,
+      "metadata": {
+        "queue": "sync",
+        "exit_code": 0,
+        "duration_ms": 13519,
+        "queue_wait_ms": 30,
+        "scheduled_name": "NFL: Sync Game Weather",
+        "peak_memory_bytes": 23068672
+      }
+    },
+    "weather": {
+      "observed_at": "2026-11-27T01:00:00.000000Z",
+      "updated_at": "2026-11-26T20:48:40.000000Z",
+      "temperature_f": "34.70",
+      "wind_speed_mph": "17.50",
+      "wind_gust_mph": "35.60",
+      "precipitation_probability": "100.00",
+      "precipitation_inches": "0.256"
+    }
+  },
+  "initial_provider_hour_verification": {
+    "checked_at": "2026-11-26T14:38:13-06:00",
+    "kickoff": "2026-11-26T19:20:00-06:00",
+    "forecast_valid_at": "2026-11-26T19:00:00-06:00",
+    "minutes_from_kickoff": 20,
+    "provider_matches": [
+      {
+        "provider_hour": "2026-11-26T20:00",
+        "timezone": "America/New_York",
+        "temperature_matches": true,
+        "wind_matches": true,
+        "precipitation_matches": true
+      }
+    ],
+    "received_at": "2026-11-26T14:36:42-06:00"
+  },
+  "slate_kickoff_alignment": {
+    "rows": 16,
+    "within_one_hour": 16,
+    "missing_canonical": 0,
+    "mismatches": []
+  },
+  "browser_verified": {
+    "url": "https://picksports.app/nfl/games/1872",
+    "weather_visible": true,
+    "source_timing_visible": "Valid Nov 26 at 7:00 PM CST; received Nov 26 at 2:48 PM CST"
+  },
+  "forecast_calculations_changed": false,
+  "followup": "Team ratings null display investigated separately in PR 197; weather remains deployed."
+}

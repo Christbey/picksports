@@ -1,0 +1,22 @@
+{
+  "scope": "Whole primary source only; no reviewer execution or transitive certification.",
+  "files": [
+    {
+      "path": "tests/Integration/SQLite/BillingDurableRecoveryTest.php",
+      "sha256": "9f0dbcc1c61590146fd21b421f96701dd63198f97142e2f707bb9602fdbc646a",
+      "lines": 903,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole durable webhook/lease/reconciliation/projection tests: immutable audit, conflict attention, operator scope, asynchronous recovery, cache repair markers, role provenance and DST exact epochs. Provider gateway mocked and local SQL fixtures; no real financial/provider/distributed-native guarantee."
+    },
+    {
+      "path": "tests/Feature/Validation/HealthcheckValidateDataCommandTest.php",
+      "sha256": "2207fc9f4072a3103fdc6dfbea286aeed9df40a9d0c8688fec0825f4001dda84",
+      "lines": 1528,
+      "status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "scope": "Whole 1528-line health validation suite: scoped persisted findings/statuses, missing/future/stale/early/offseason evidence, current season/phase coverage, pipeline temporal dependencies, fake AI sanitization and regression notification. Recommended commands asserted as strings, not executed repairs; no real provider/SLO/scientific approval certificate."
+    }
+  ],
+  "new_finding_claims": []
+}

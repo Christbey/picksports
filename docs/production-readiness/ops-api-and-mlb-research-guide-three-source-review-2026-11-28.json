@@ -1,0 +1,12 @@
+{
+  "status": "SOURCE_ONLY_COMPLETE_DOCUMENTATION_REVIEW",
+  "coverage_csv": "ops-api-and-mlb-research-guide-three-complete-2026-11-28.csv",
+  "coverage_sha256": "bddb959b8a30e53a37da2ccc63a1e279b24212629cd2208fd18198b8ccc7da3c",
+  "documents": 3,
+  "targeted_dependencies_only": {
+    "app/Console/Commands/OperationsAiReviewCommand.php": "abf2019bbc53f6327d0424226b773f8baabe1aa09cad1afec179a2473a013209",
+    "app/Services/MLB/Signals/MlbSignalDriverService.php": "3c759465f2a765b54ac70dec4df1bebc77a0330b75c858ff4ee179e13df7231a",
+    "config/mlb.php": "63405b8bed4764aebb77ab13a58337f42ed8c1b3c5794d747052ec8fa18de351"
+  },
+  "limits": "Entire three primary guides read in bounded untruncated chunks. Targeted source excerpts/name searches only, no transitive consumer whole completion. No tests/imports/fit/provider/network/production facts or scientific/policy activation. No unique first-read count."
+}

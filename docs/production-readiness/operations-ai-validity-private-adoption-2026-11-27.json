@@ -1,0 +1,60 @@
+{
+  "created_at": "2026-11-27T22:39:12.449141+00:00",
+  "status": "strict_private_adoption_complete",
+  "target": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "source_manifest_sha256": "7293d8ab7155d5bfb3a39807d0cf1b32e958bc8812e3602911493a075bd82827",
+  "source_report_sha256": "408f45dd1fb07bf84de493943b2f3e203f18b3e5218188116712b80be0e53fd2",
+  "independent_peer": "/private/tmp/root-operations-ai-validity-source-peer-2026-11-27.json",
+  "independent_peer_sha256": "6b64d0df40ce3aaee6810b49459f0e743bbf9be3d1e2eceda56b35daec4f7b71",
+  "changes": [
+    {
+      "path": "app/Console/Commands/OperationsAiReviewCommand.php",
+      "pre_sha256": "2f26ebe46d56c81592ecf9303cbf72ad5375961fcf55bf529cf1014f40bab068",
+      "post_sha256": "abf2019bbc53f6327d0424226b773f8baabe1aa09cad1afec179a2473a013209",
+      "source": "/private/tmp/ops-ai-review-validity-pml1f6me/overlay/app/Console/Commands/OperationsAiReviewCommand.php"
+    },
+    {
+      "path": "tests/Feature/Sports/OperationsAiReviewValidityBoundaryTest.php",
+      "pre_sha256": null,
+      "post_sha256": "f3c1fa0c9c5d7ae990c328b15da7bf26b2764d408a7e241b9dba3a762376de06",
+      "source": "/private/tmp/ops-ai-review-validity-pml1f6me/overlay/tests/Feature/Sports/OperationsAiReviewValidityBoundaryTest.php"
+    }
+  ],
+  "dependencies": {
+    "app/Services/Validation/ValidationRunRecorder.php": "5a2793657bd80284a8b07f031f665249e011bbaa1e215d2fe594c55728eaf23e",
+    "app/Models/ValidationRun.php": "00b9bf2693a7cd17fc50cd3757e226524ef99983555118b0d1b0f5e6ab04d0e6",
+    "app/Models/ValidationFinding.php": "b84eb58542033e7fb73d2ba8babdd98d877a0eb938296147840ccec304827956",
+    "app/Services/Sports/SeasonStage/SeasonStageService.php": "2f83c0c67e90095b037fc12c82400c90dd8cbbbe115266c5e708f258d024674d",
+    "app/Support/SportCatalog.php": "2c64f35c076719728b772bb6ea92f37e4e9ec9f5c3f31a14b5d70fb468054f72"
+  },
+  "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/operations-ai-validity-adoption-backup",
+  "backup_hashes": {
+    "evidence/run-after.py": "3681228a75072e701e845c477cfb13e45c573174f5f3fcd96e8416e85324976e",
+    "evidence/test-before.php": "52ab1a00bdd64931d4719b9eb619741c1c99c76d59f7cb90b23047d8ce1ccf70",
+    "evidence/report.json": "408f45dd1fb07bf84de493943b2f3e203f18b3e5218188116712b80be0e53fd2",
+    "evidence/review.diff": "9c95a2c15e784ff942b246321ae61f1528271283d4c1bd0c7fc37bf4c47bd7be",
+    "evidence/run-formatted-combined.py": "e788a870c3e9a9998093c45c612a5cf493479d1b4c402c7497ff61f02212bb74",
+    "evidence/OperationsAiReviewCommand-before.php": "2f26ebe46d56c81592ecf9303cbf72ad5375961fcf55bf529cf1014f40bab068",
+    "evidence/formatted-combined-receipt.json": "a6b47b5ad000f81b024b3f7c52b5a5f4f8110be6c3c2012a59aa9111c7a0f45f",
+    "evidence/formatted-combined.log": "6a840049b3e36120f3a1f64b08b2354b44d80a86d75bfb90653972505e198da6",
+    "evidence/after-receipt.json": "7ee626d0c4c676832cdcf022001776243f56326331bbce42d8be87640920044c",
+    "evidence/pint-test.log": "96d76c7af1675073cf95e0f4b26015864dda6f761d129b5d79875d1cef4d475e",
+    "evidence/before-receipt.json": "05f06b28cae63d7b7f232af6f9c286b1147e7783689bef47a08ca68f9f452d4d",
+    "evidence/manifest.json": "7293d8ab7155d5bfb3a39807d0cf1b32e958bc8812e3602911493a075bd82827",
+    "evidence/before.log": "bcf51f034abb1ae42220c778e3a46f496ae7afde6f8d5eaf8880fa2ac7cbcf47",
+    "evidence/run-before.py": "ad9fe305366908d763859042c1f645425dd071b7ebd6bab67682057c292fc522",
+    "evidence/root-operations-ai-validity-source-peer-2026-11-27.json": "6b64d0df40ce3aaee6810b49459f0e743bbf9be3d1e2eceda56b35daec4f7b71",
+    "evidence/after.log": "dc3641625222d8dc2d3436e879941815d1e03896ed3d336221d08902f6695c59",
+    "preimages/app/Console/Commands/OperationsAiReviewCommand.php": "2f26ebe46d56c81592ecf9303cbf72ad5375961fcf55bf529cf1014f40bab068"
+  },
+  "proof": "Actual recorder before3failed2positive28assert; corrected9/70PASS1.96s256M includes4original command cases;exact2Pint--test",
+  "contract": "Report-only readiness reuses existing check-completion helper; preserves rendered report exit0, completed warning/watch/failing semantics and optional postprocessing failure distinction",
+  "limits": [
+    "No publisher/model approval/freshness policy changes",
+    "Read-only actual local SQLite report; no AI/provider/notifications, native or production execution",
+    "Initial run selection and model/finding/analysis hydration remain unchanged",
+    "Later than frozenFull9; no shared application modification or general readiness certification"
+  ],
+  "native_ci_registration_needed": false,
+  "tests_rerun_for_adoption": false
+}

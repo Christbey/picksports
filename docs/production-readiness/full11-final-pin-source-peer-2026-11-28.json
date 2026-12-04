@@ -1,0 +1,10 @@
+{
+  "status": "ACCEPTED_EXACT_TWO_CAPTURE_BINDINGS_NO_OUTCOME_CLAIM",
+  "gate_sha256": "15ea39f791959d8718cedc15c7aaeaca72c52aa26fa856b523c2e934c83a0b13",
+  "template_sha256": "66a1da2da72cb09c859f03d3fa759cc502486e16521af0c4d085dbdf958c2915",
+  "root": "/private/tmp/picksports-merged-full-wp2k15bl",
+  "manifest_sha256": "7f75445619a00ac378891a9a4541be3cb4709c05350eac7a48b8543c66508283",
+  "exact_two_replacements": true,
+  "template_peer": "ops-full11-harness-source-peer-20261128.json",
+  "reviewer_execution": false
+}

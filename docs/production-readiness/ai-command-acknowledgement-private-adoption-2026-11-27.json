@@ -1,0 +1,36 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T16:34:38.683904+00:00",
+  "manifest": "/private/tmp/ops-ai-command-d45cbi7v/native-final-overlay/manifest.json",
+  "manifest_sha256": "efb13b2997e90b4c160ea5818bcdd4f80f4d079bd6d4ac7c77b3a008d161b0e1",
+  "peer": "/private/tmp/root-ai-command-native-three-source-peer-20261127.json",
+  "peer_sha256": "79feaaad9ec9f4d9c405608bef669e0946b784108263bba8ca85ce04db5e4c48",
+  "changes": [
+    {
+      "path": "app/Console/Commands/Sports/AnalyzeDailyPredictionsWithAiCommand.php",
+      "source": "/private/tmp/ops-ai-command-d45cbi7v/native-final-overlay/source/app/Console/Commands/Sports/AnalyzeDailyPredictionsWithAiCommand.php",
+      "sha256": "a90e0420f993dc449d2222a563334783bd8e29b2f28faea5c7337dc90e042b50",
+      "expected_preimage_sha256": "f31adf67b94e1758e6c5c45d3dab8978c0b492c6f9024e1113fd7b98d9f6928e",
+      "preimage": "/private/tmp/ops-ai-command-d45cbi7v/native-final-overlay/preimages/app/Console/Commands/Sports/AnalyzeDailyPredictionsWithAiCommand.php"
+    },
+    {
+      "path": "tests/Feature/Sports/AiDailyCommandAcknowledgementTest.php",
+      "source": "/private/tmp/ops-ai-command-d45cbi7v/native-final-overlay/source/tests/Feature/Sports/AiDailyCommandAcknowledgementTest.php",
+      "sha256": "4a51a8ecc6ee740b8879ced254c85234c61563feebdb5d426234840e67036b4b",
+      "expected_preimage_sha256": null,
+      "preimage": null
+    },
+    {
+      "path": "tests/Integration/MySql/AiDailyCommandAcknowledgementNativeTest.php",
+      "source": "/private/tmp/ops-ai-command-d45cbi7v/native-final-overlay/source/tests/Integration/MySql/AiDailyCommandAcknowledgementNativeTest.php",
+      "sha256": "f11ff48fcc5b5cffd174a2aad7dba613051ac0422b3586cf20a2956b9b115d77",
+      "expected_preimage_sha256": null,
+      "preimage": null
+    }
+  ],
+  "proof": "Separate portable28/271 +native3/70, old portablebefore7 genuine failures; no aggregate uniqueness claim",
+  "full_seventh_excludes_these_changes": true,
+  "shared_application_changed": false,
+  "production_changed": false,
+  "limits": "No wholepipeline allocation/concurrency/currentcanonicalpublication lock or externalAI certificate"
+}

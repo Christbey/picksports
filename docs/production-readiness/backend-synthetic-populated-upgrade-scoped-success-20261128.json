@@ -1,0 +1,65 @@
+{
+  "status": "scoped_synthetic_populated356_to384_rehearsal_passed_remaining_matrix_open",
+  "independent_readback_sha256": "2b2d319e78b506fabd3596dc14522527b11f50563b73e3282e103faf705a17d1",
+  "prior_failed_checkpoint_sha256": "bef90da9f68f2af72bcabbe1c0a462887d50fda59aabcc3514227a69c33b4edb",
+  "source_scope": "Same immutable frozen111 application with qualifiedregistry and384source-pinned migrationfiles. No wholelater116application proof; no productionconfiguration/restore/migration authority.",
+  "actual_execution": "Root-only native localMySQL8.4.6, source-reviewed no-reset continuation from exact successful356baseline after populationtransaction rollback. Author independently read outputs/files only.",
+  "baseline_and_population": {
+    "tables": 241,
+    "ledger_names": 356,
+    "application_rows_staged": 138,
+    "total_rows_with_ledger": 494,
+    "generated_character_length_maximum": 2,
+    "actual_generated_character_capacity_minimum": 10,
+    "provided_overrides_preserved": true,
+    "old_probability_storage_corpus": "Sixvalues per sevenlegacytables:0,.5,1,NULL,+999.99,-999.99. Signedextremes are SQLstorage-capacity sentinels, not validprobabilities/modelinputs/approvedpicks."
+  },
+  "actual_upgrade": {
+    "original_pending_sources": 28,
+    "every_before_after_ledger_prefix_checked": true,
+    "final_ledger_names": 384,
+    "final_tables": 271,
+    "final_total_rows": 528,
+    "all138_old_application_rows_and356_oldledger_rows_preserved": true,
+    "full_final_raw_schema_equals_original384_reference": true,
+    "explicit_oldcolumn_index_FK_delta_comparison_passed": true,
+    "all30_new_tables": true,
+    "new_protocol_rows": "Only1transferbudget and5disabledElogates; othernewprotocoltablesempty, no activation."
+  },
+  "actual_storage_and_refusal_controls": [
+    "2048byteSQLURL retained exactly",
+    "two distinctcanonical512characterbase64url credentialIDs and existingmetadata retained",
+    "exactduplicate credential refusedSQLSTATE23000/1062",
+    "orphannewcalculation attempt refusedSQLSTATE23000/1452",
+    "unknownNFLTIME NULL admitted atstorage",
+    "0.123 retained inallsevenexpandeddecimalcolumns",
+    "allconstraint-control logicalrows/schema rolledback"
+  ],
+  "actual_added_NULL_fields_populated_row_counts": {
+    "api_idempotency_keys": 1,
+    "wnba_games": 7,
+    "personal_access_tokens": 0,
+    "subscriptions": 1,
+    "device_sessions": 0,
+    "device_session_refresh_tokens": 0,
+    "mlb_games": 7,
+    "cfb_games": 7,
+    "nfl_team_metric_snapshots": 1
+  },
+  "timezone": "All4actual defaultLaravelConnector session observations SYSTEM; synthetic childUTCoverride explicit andchecked. No claimproductionUTCsessionconfiguration.",
+  "cleanup": "All64source/helper/binary/statepins andfullsource/vendor/assets/envmaps unchanged; actualgrants/instrumentsunchanged;8ownedgroups/socketPID/globalreservationabsent/released.",
+  "sensitive_physical_preservation": "Final stoppedcopy1062files1,380,188,307Bfullyrehashed withcurrentstoppedsource;0700directories0600files. Rawphysicaldata,credentialstate/environment,SQLcredentialrows andPFSsettings remainprivate andMUST NOTenterpublicdocs/proofarchives.",
+  "proof_hashes": {
+    "wrapper_terminal": "875f71748944dc2532488357d0148d3a3518b43cc746a3cd8ffa21dfbed0cf61",
+    "lifecycle_terminal": "362394e03d4f73774e0ef84f02f504fd8026f6eda776bdf882696012d6390c04",
+    "full_schema_comparison": "587574a86fba0c6aaf826871974dc46a9cce6d013ba5abb5cd861072578226cb"
+  },
+  "remaining_open": [
+    "LegacyAPI/nativecredential populatedbackfills andpolicy NULLmarkers notseeded (rowcounts0).",
+    "Futurespopulatedindexdrift/duplicates/nameconflict/invisibility/engine/concurrencyrefusals andexactattribute-driftnegativecohorts notexecuted.",
+    "Detachedboundaryresume/partial-DDLrecovery/truecrash/PITR/productionbackuprestoration notexecuted.",
+    "Actualproduction8.4.7-7historicalmigrationbytes/manualschema/currentrole/TLS/queue/liveness/onlineDDL/capacity requireseparateevidence; configuredstateisnothealth."
+  ],
+  "historical_failure_conservation": "Initial384inspection, firstmissingglobalDBaliasfailure andsecondvarchar10syntheticwidthfailure remainimmutable. Scope is firstactualseededrehearsal only, not originalentirematrix or fullreleasereadiness.",
+  "no_index_increment_or_success_pointer_change": true
+}

@@ -1,0 +1,3 @@
+path,sha256,status,review_depth,evidence
+app/Console/Commands/WebPushGenerateKeysCommand.php,cdc9657d34a89fbe5d41de3747840a76096f951c83ff4e12f64b8c0f118ade54,reviewed,full_file_semantic_review,vapid-key-command-integrity-2026-11-26.md
+tests/Unit/WebPushGenerateKeysCommandTest.php,f974049888bf390b568fab90da6e3fc34de37e44af5ae26d63af92af0001bedc,reviewed,full_file_semantic_review,vapid-key-command-integrity-2026-11-26.md

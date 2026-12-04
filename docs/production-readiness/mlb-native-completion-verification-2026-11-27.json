@@ -1,0 +1,185 @@
+{
+  "date": "2026-11-27",
+  "status": "scoped-native-controls-pass; all-writer/inference/private-integration gates open",
+  "final_contention": {
+    "name": "actual-contention",
+    "path": "tests/Integration/MySql/MlbTrainingCompletionConcurrencyTest.php",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "seconds": 11.28,
+    "summary": "1 passed (43 assertions)",
+    "log_sha256": "b1ec762dad8f720a2217e0a463fed4fd8e3faa0edfbe588b141817b0f00ac102"
+  },
+  "current_prerequisites": {
+    "name": "cohort-prerequisites",
+    "path": "tests/Integration/MySql/MlbArtifactCohortSerializationTest.php",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "seconds": 41.33,
+    "summary": "4 passed (9 assertions)",
+    "log_sha256": "bca74ef52fb5af727050520ece48d6b20ee2e5d55d1f68c10b9a8558ee37ca71"
+  },
+  "source_owner_and_primary": {
+    "name": "source-owner-and-primary",
+    "path": "tests/Integration/MySql/MlbTrainingCompletionConcurrencyTest.php",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "seconds": 19.32,
+    "summary": "2 passed (26 assertions)",
+    "log_sha256": "411de9106f6c8747691d1d974ba25e0cc2cd7c8a6a0ebaaacf371c3237227395"
+  },
+  "current_read_after": {
+    "name": "old-view-after",
+    "path": "tests/Integration/MySql/MlbTrainingCompletionConcurrencyTest.php",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "seconds": 19.76,
+    "summary": "2 passed (8 assertions)",
+    "log_sha256": "1dea8d7bef0f6ebe2f15fd69f1bb50ffa3db1d42561297bcb23149697fd499fe"
+  },
+  "instrumentation_missing": {
+    "name": "instrumentation-disabled",
+    "path": "tests/Integration/MySql/MlbCohortInstrumentationDisabledTest.php",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "seconds": 0.25,
+    "summary": "1 passed (4 assertions)",
+    "log_sha256": "1b302bde12b38a050b5a6cac5534d9b6149078334ef86313985549a900ae572c"
+  },
+  "source_owner_before": {
+    "name": "source-owner-before",
+    "path": "tests/Integration/MySql/MlbTrainingCompletionConcurrencyTest.php",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "seconds": 10.23,
+    "summary": "1 failed (6 assertions)",
+    "log_sha256": "741c59e37ef8e23d176f0c3e7484797a0069f0a7d99c24db4e8e54dd17285247"
+  },
+  "old_view_before": {
+    "name": "old-view-before",
+    "path": "tests/Integration/MySql/MlbTrainingCompletionConcurrencyTest.php",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "seconds": 19.41,
+    "summary": "2 failed (7 assertions)",
+    "log_sha256": "d00aead9019bd212889855b96217a9acbfdde5c76630131c9fbe491450adaf53"
+  },
+  "cleanup_records": [
+    {
+      "path": "/private/tmp/picksports-actual-completion-native-2026-11-27-before-attempt1-cleanup.json",
+      "sha256": "7296c6633d260d528de4114ab104049fbcd188b424d170da94ab71e8b49c75ae",
+      "source_files": 6418,
+      "dependencies": 15860,
+      "schema_ledger": 380,
+      "tables": 269,
+      "server_stopped": true,
+      "socket_absent": true,
+      "pid_file_absent": true,
+      "inputs_unchanged": true,
+      "fixture_grants_and_instrumentation_restored": true
+    },
+    {
+      "path": "/private/tmp/picksports-actual-completion-native-2026-11-27-after-attempt1-cleanup.json",
+      "sha256": "0f17c1fb217291b288f5d535cd1b8faa3d89643e8ea5ec167a38a1461f5608ea",
+      "source_files": 6418,
+      "dependencies": 15860,
+      "schema_ledger": 380,
+      "tables": 269,
+      "server_stopped": true,
+      "socket_absent": true,
+      "pid_file_absent": true,
+      "inputs_unchanged": true,
+      "fixture_grants_and_instrumentation_restored": true
+    },
+    {
+      "path": "/private/tmp/picksports-actual-completion-native-2026-11-27-after-attempt2-cleanup.json",
+      "sha256": "2836bca1ba07722971bfbd00a551bf3e3ae7e81aa4bcf15fdd242c95a404a4bc",
+      "source_files": 6418,
+      "dependencies": 15860,
+      "schema_ledger": 380,
+      "tables": 269,
+      "server_stopped": true,
+      "socket_absent": true,
+      "pid_file_absent": true,
+      "inputs_unchanged": true,
+      "fixture_grants_and_instrumentation_restored": true
+    },
+    {
+      "path": "/private/tmp/picksports-actual-completion-native-2026-11-27-after-attempt3-cleanup.json",
+      "sha256": "c98df7cba02b1bf780c76e04b86b3e59106ece02e8b5a5e2ea9626c381ed00c3",
+      "source_files": 6418,
+      "dependencies": 15860,
+      "schema_ledger": 380,
+      "tables": 269,
+      "server_stopped": true,
+      "socket_absent": true,
+      "pid_file_absent": true,
+      "inputs_unchanged": true,
+      "fixture_grants_and_instrumentation_restored": true
+    },
+    {
+      "path": "/private/tmp/picksports-actual-completion-native-2026-11-27-after-attempt4-cleanup.json",
+      "sha256": "a09bf5177af865865f41ea39875b121b092302e1c13eebf4eff6a017675d2a5e",
+      "source_files": 6418,
+      "dependencies": 15860,
+      "schema_ledger": 380,
+      "tables": 269,
+      "server_stopped": true,
+      "socket_absent": true,
+      "pid_file_absent": true,
+      "inputs_unchanged": true,
+      "fixture_grants_and_instrumentation_restored": true
+    },
+    {
+      "path": "/private/tmp/picksports-actual-completion-native-2026-11-27-after-attempt5-cleanup.json",
+      "sha256": "5a9fe9b685043a6cdcbe5120355c1f52405836675842cf42413eb5131f16c343",
+      "source_files": 6418,
+      "dependencies": 15860,
+      "schema_ledger": 380,
+      "tables": 269,
+      "server_stopped": true,
+      "socket_absent": true,
+      "pid_file_absent": true,
+      "inputs_unchanged": true,
+      "fixture_grants_and_instrumentation_restored": true
+    }
+  ],
+  "scope": {
+    "base": "/private/tmp/picksports-nov27-integration-91vnecat",
+    "final_variant": "/private/tmp/psc-native-mr1tpes9",
+    "source_files": 6418,
+    "actual_vendor_files": 15860,
+    "client_fixtures": 205,
+    "overlay_history_entries": 10,
+    "current_runtime_overlays": [
+      "app/Services/MLB/MlbArtifactCohortSerializer.php",
+      "app/Services/MLB/MlbArtifactCohortState.php",
+      "app/Services/MLB/MlbTabularSourceFence.php"
+    ],
+    "excluded": "Later root Canonical/NFL/LocalExecutor-test and backend/frontend changes are not silently included; see final effective manifest for exact frozen6416 plus explicit overlays"
+  },
+  "current_sha256": {
+    "app/Services/MLB/MlbArtifactCohortSerializer.php": "acd3ef207ebb22204e6e6ad5b1759a3087e8e9ddda57c81d8029a638639991f9",
+    "app/Services/MLB/MlbArtifactCohortState.php": "76c001c2aa414486f5786c800c7dc147abd14293318de03d07c82ecdc120006d",
+    "app/Services/MLB/MlbTabularSourceFence.php": "d212b81997f6ea545a3de02da915a919840585dec6bfb29e0b4603e7e1124c21",
+    "tests/Integration/MySql/MlbTrainingCompletionConcurrencyTest.php": "6fb5bc8e0875730c653893ef6f20780042251b1501aff5cd219be26c3fc0e56d",
+    "tests/Support/ObservedMlbDatasetFixture.php": "e63a81992ce0fa9a56a715fbae859debd168d891f1b7b30b74edc6b50b6e9cf5"
+  },
+  "preserved_intermediate_results": [
+    "After1: limited export correctly refused limit_hit=true; no concurrency reached",
+    "After2: disjoint assertion caught shared capture-run cache; no concurrency reached",
+    "After3: source/current-read controls independent; peer insert SQL1406 at273-char fake cache path against255 column, no lock claim",
+    "After4: actual INSERT1205 wrapped by Laravel DeadlockException; original catch did not reach final invariant assertions",
+    "Final test scopes actual capture jobs independently, keeps complete season exports, separates run/artifact primary-key ranges with an untouched NFL sentinel, unwraps the native error, verifies rollback and exact semantic retry"
+  ],
+  "interpretation": [
+    "Same-process independent actual PDO contention/retry, not simultaneous successful processes or fleet proof",
+    "Empty predicate gap locks may coexist; observed refusal is at INSERT, not exclusive SELECT admission",
+    "Source owner binds exact PDO/current actual transaction evidence before dependent writes; native unsupported callback commit/reopen no longer retains authority",
+    "Bounded cohort inventory/body locking reads return current rows and same-size metrics despite an older consistent read view",
+    "JSON receipt object key order is neutralized only at top level; types, values and nested/list order remain exact",
+    "Existing TIMESTAMP0 generation carrier native second roundtrip asserted; no microsecond SQL storage claim",
+    "No automatic staged-orphan cleanup, global database immutability, provider attestation, empirical model quality, whole-suite native acceptance or capacity/SLO claim"
+  ],
+  "primary_reference": "https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html"
+}

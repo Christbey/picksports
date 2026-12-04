@@ -1,0 +1,42 @@
+{
+  "scope": "20 frontend full-source reads (three additional static delegation wrappers); two state fixes only",
+  "post_root_6416_capture": true,
+  "final": "7 compiled SSR tests passed in 596.58ms",
+  "php_or_native_executed": false,
+  "producer_or_approval_mutation": false,
+  "logs": {
+    "/private/tmp/picksports-prediction-board-empty-before-2026-11-27.log": "b5a2bc035e111c947293276171e0d377a9982561fe4e4687a02e767bd51131b6",
+    "/private/tmp/picksports-prediction-board-count-before-2026-11-27.log": "af07360a33e6b96b764b589d0513fed5f92ad950fcb1d56246e831104a28345d",
+    "/private/tmp/picksports-prediction-board-count-before-corrected-2026-11-27.log": "9b123d6b6c17388d83e454a749be1c08c3b7c5beeb8ca816f873faba2a15d1ee",
+    "/private/tmp/picksports-prediction-board-scope-final-2026-11-27.log": "0749debd69aac96330d4686bdf10ac542bd4464db1269392cadf15b12a2463db",
+    "/private/tmp/picksports-prediction-board-scope-eslint-2026-11-27.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/picksports-prediction-board-count-format-2026-11-27.log": "a0c38e3e25476842e2d49aad5c16fbae1da7dfdf391985e737e670b8294b0f56"
+  },
+  "source_hashes": {
+    "resources/js/composables/usePredictionBoard.ts": "83f82e0ffd132d045d20ef1b2e24276a26fcbd73edb25fc7d1b1850efe0ecb26",
+    "resources/js/composables/usePredictionBoardView.ts": "34a79f904b3dd5e9c6ce551c26a619d8a55ec3306d87fe111accd208982f2794",
+    "resources/js/composables/usePredictionList.ts": "eeb203e0fa9bbbbe0732c0e7d4e935477c9b6163debf97fcafc84853a9b633a7",
+    "resources/js/lib/predictionBoardPresentation.ts": "388dc0fc02cbbd1029953f518edf7a07cfb942cb004b79f9b8ce1e45f5c19b2d",
+    "resources/js/lib/mlbSeasonType.ts": "6253afe5f536343be119b18439f520e6fec458f21ac62fbfa896e5378c87cec2",
+    "resources/js/components/predictions/PredictionsPageShell.vue": "8e38c45128d574964b68c90db31e79d46841a6b77cd692f78c0896a3d594264a",
+    "resources/js/components/predictions/PredictionBoardHeader.vue": "f43407b6f85c051935f3d020bbc7e415ea93cf5b2331d3706b21bae1fefdf48f",
+    "resources/js/components/predictions/PredictionBoardToolbar.vue": "7c8a080d7dcb08dc9eef6b02bacf17f9a0713575328158aeb394b04013bf5c5a",
+    "resources/js/components/predictions/PredictionBoardFilters.vue": "3cadb0572c3859a2af12b6b5894893036f267cb5a15e521820059149ce87d851",
+    "resources/js/components/predictions/PredictionBoardResults.vue": "7260fc62f48a92128347e363d26e31fb95665a3307264e99cfbc7bf2f8fd969f",
+    "resources/js/components/predictions/PredictionBoardPagination.vue": "09e04b5ae871518fe26dd74ffd648433c17627325910e3656f7de70d51965f20",
+    "resources/js/components/SportPredictions.vue": "73f3f2636ed0ff76899e9c954749d443261258ce6c3bfb14384e90e252a43717",
+    "resources/js/config/predictions-configs.ts": "c581d3f7261f42feb5a972d200b5065735ce975efee1d263f5c4f9a655fecc94",
+    "resources/js/pages/MLB/Predictions.vue": "9079fbf0eaec433f58142a4fd0eba276b5132b661e41b42f1b4c2f0363553460",
+    "resources/js/pages/NFL/Predictions.vue": "6633a4a77856d2a8054259b296bbdda748bbff299e622ddea9d3e566d8cc9a1c",
+    "resources/js/pages/NBA/Predictions.vue": "c31a2901385cbb8223ef083a8506e9742f5119794c4d208974ed0855af4fc150",
+    "resources/js/pages/WNBA/Predictions.vue": "fa4f0890b532677f1945a260710ba424308b97a7ea5fd1c8df940c8a55505fe7",
+    "resources/js/pages/CFB/Predictions.vue": "10bf99bb41e36d09ec524360f0acfc24ca8dd105c2bec1e81ceed486ef59e7cd",
+    "resources/js/pages/CBB/Predictions.vue": "5be153b2aae04a084cbd8643b02e4660b4db6b8f4b5c04c544e2fd008ffc5ca1",
+    "resources/js/pages/WCBB/Predictions.vue": "874233a43f4b72f2b637de4934547e8290d5578cd5a4e4eacb786b60716f5438"
+  },
+  "limits": [
+    "No newer global frontend/build certificate",
+    "Actual Results/Header compiled; context and nested candidate card faked",
+    "Dormant generic MLB phase and deployment-specific canonical-origin observations remain unproved route/operational concerns"
+  ]
+}

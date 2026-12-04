@@ -1,0 +1,62 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-28T01:05:10.703178+00:00",
+  "finding_id": "LEGACY-PREDICTION-SNAPSHOT-ATOMIC-01",
+  "manifest": "/private/tmp/ops-generator-cancel-xq93l__6/final-native-qualified-overlay/manifest.json",
+  "manifest_sha256": "4ba7da8de26cf3233605fbe63f85feec90cc146cab987d71b239f1a8d0e4b8d2",
+  "report_sha256": "1864db6528539c075864baae154b942a1953a13e396783c7f369dbbbaba044f3",
+  "peer": "/private/tmp/root-generator-final-private-adoption-peer-2026-11-28.json",
+  "peer_sha256": "d2cd3bb7c6cec85dcfc6bd31173ca4db26f21d271785dba1226bc83fde4f777a",
+  "files": [
+    {
+      "path": "app/Actions/Sports/AbstractPredictionGenerator.php",
+      "before_sha256": "aaf899e2ad91cde3e85550a5eb57783f595ad1aa628cea60d7a2948e039f1720",
+      "after_sha256": "3d2ffd616982774243978082cffaa81961730a094707d38442a78c4b8e38621d",
+      "source": "/private/tmp/ops-generator-cancel-xq93l__6/final-native-qualified-overlay/files/app/Actions/Sports/AbstractPredictionGenerator.php",
+      "before_source": "/private/tmp/ops-generator-snapshot-76tKxL/before-runtime-preimages/app/Actions/Sports/AbstractPredictionGenerator.php"
+    },
+    {
+      "path": "app/Services/Predictions/PredictionFeatureSnapshotRecorder.php",
+      "before_sha256": "87ac2d891a7b73044ad5678607547202a74ad89021ac5bdfed24bf5f8ca76e59",
+      "after_sha256": "601416b51f9c817ae1ab0f7d8257557fbb1367a0d95424e4877b00baf3a38de3",
+      "source": "/private/tmp/ops-generator-cancel-xq93l__6/final-native-qualified-overlay/files/app/Services/Predictions/PredictionFeatureSnapshotRecorder.php",
+      "before_source": "/private/tmp/ops-generator-snapshot-76tKxL/before-runtime-preimages/app/Services/Predictions/PredictionFeatureSnapshotRecorder.php"
+    },
+    {
+      "path": "app/Services/Predictions/ModelRunRecorder.php",
+      "before_sha256": "a8c08d170dab6e10da6b3d8d2b7b7b9a04974b5814ebf4eb33405b9b168df522",
+      "after_sha256": "bfd3a9b13aa14670cb2cb04a41abbcb7ee699645289d4055649425c09ca43893",
+      "source": "/private/tmp/ops-generator-cancel-xq93l__6/final-native-qualified-overlay/files/app/Services/Predictions/ModelRunRecorder.php",
+      "before_source": "/private/tmp/ops-generator-snapshot-76tKxL/before-runtime-preimages/app/Services/Predictions/ModelRunRecorder.php"
+    },
+    {
+      "path": "tests/Integration/SQLite/PredictionGeneratorSnapshotBoundaryTest.php",
+      "before_sha256": null,
+      "after_sha256": "8ae1769a28248bbd6a02f2d0d8f1d7140c8e8ae351ad1716c8da10a385e22ded",
+      "source": "/private/tmp/ops-generator-cancel-xq93l__6/final-native-qualified-overlay/files/tests/Integration/SQLite/PredictionGeneratorSnapshotBoundaryTest.php",
+      "before_source": null
+    },
+    {
+      "path": "tests/Integration/MySql/PredictionGeneratorSnapshotBoundaryTest.php",
+      "before_sha256": null,
+      "after_sha256": "dbfa6531ecb262bde56da407ecfa2ac00c745c58c584bdffe737aca3e2c2f665",
+      "source": "/private/tmp/ops-generator-cancel-xq93l__6/final-native-qualified-overlay/files/tests/Integration/MySql/PredictionGeneratorSnapshotBoundaryTest.php",
+      "before_source": null
+    }
+  ],
+  "owning_guide": {
+    "path": "docs/operations/legacy-prediction-snapshot-atomicity.md",
+    "source": "/private/tmp/ops-generator-cancel-xq93l__6/final-native-qualified-overlay/owning-guide.md",
+    "after_sha256": "7eeef4334804f699a4a9f1cce0dd9e57001dccd7828704b9eb99ae831d0aab91",
+    "before_private_sha256": null,
+    "before_shared_sha256": null,
+    "scope": "Separate owning documentation, not a sixth runtime/test code path"
+  },
+  "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/legacy-generator-atomic-adoption-preimages",
+  "proof": "Portable30/203@256M; native after-only17/139@128M in exact6/5/6 disjoint plans,canonicalevents/JUnit/strict0 and3clean383/271 lifecycles,selected7048/15859/206/env stable; original124timeout and0filter setup remainfailed.",
+  "scope": "Exception/save-cancellation atomic prediction+run+snapshot writes, standaloneGamefirst and outerafterCommit dispatch identity; real current/nativeMLBmatcher02da compatible no-odds companions.",
+  "limits": "No global allocation/IO/deadlock/inheritedlockorder/arbitraryobserverPDO/scientificapproval/production or laterwholecandidate pass; sharedapplication/Gitunchanged.",
+  "native_registration": "Existing phpunit.mysql.xml tests/Integration/MySql directory selects new native test; XMLunchanged.",
+  "shared_application_changed": false,
+  "test_execution_during_adoption": false
+}

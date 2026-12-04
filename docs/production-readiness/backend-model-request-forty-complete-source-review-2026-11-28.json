@@ -1,0 +1,31 @@
+{
+  "status": "COMPLETE_FILE_SOURCE_REVIEW_ONLY",
+  "created_at_utc": "2026-11-28T01:23:31.246287+00:00",
+  "files": 40,
+  "lines": 3363,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "selection": "27 targeted/depth-unspecified rows without matching exact full-file CSV found plus13 controllingT0031 stale rows; later owner/adoption evidence may overlap. Not claiming40 newly unique previously unreviewed files.",
+  "coverage_sha256": "2913e1210f01f78a538687d1a795a8dfc5d602f98e778cf9fc4469a216eac008",
+  "all_current_hashes_revalidated_after_read": true,
+  "execution": "No PHP/Node/native/DB/model/provider execution; no application changes.",
+  "queue": [
+    {
+      "status": "UNPROVEN_SUPPORTED_INPUT_QUESTION",
+      "path": "app/Models/MLB/Game.php",
+      "question": "expectedStartingPitcherRating/startingPitcherUncertainty use is_numeric then float; trace actual projection producer and established current timing/source gate, then controlled numeric exponent/nonfinite/range fixtures before alleging model-input defect.",
+      "targeted_consumer": "GeneratePrediction::getPitcherRatingOrDefault around277..298 uses model result as expected Elo; full consumer not claimed reviewed."
+    },
+    {
+      "status": "UNPROVEN_PRODUCER_AND_INSTANCE_BOUNDARY_QUESTION",
+      "path": "app/Models/BetDecision.php",
+      "question": "is_numeric uncertainty/range plus ordinary event-only frozen CFB guard requires supported producer/quiet API contract trace before any mutation/false-bet finding. No behavior change now."
+    }
+  ],
+  "refuted_source_question": "Player teamIndex already rejects malformed/noncanonical-positive route IDs; SportPlayerQuery::paginateForTeam explicitly overrides filters.team_id. No broadened route finding claimed from request alone.",
+  "limits": [
+    "Full40 exact files, not transitive base services/traits/controllers/migrations or whole workflows.",
+    "Targeted contextual reads do not increase40 fullfile count.",
+    "Model fillable/casts/relations do not themselves prove finite inputs, provider provenance, calibration, current-owner SQL fencing or bulk immutability.",
+    "No fresh/upgrade/native/production test or deployment certificate."
+  ]
+}

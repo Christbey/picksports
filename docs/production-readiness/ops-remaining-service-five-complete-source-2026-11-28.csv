@@ -1,0 +1,6 @@
+path,sha256,lines,review_depth,scope
+app/Services/CBB/ObservedTerminalEpaContext.php,63d158f9b65ae2b74169c54b4214fbe47edda17460e6a164abbf76f52c5ed0aa,188,complete_file_source_review,"Entire current primary service read; collaborator authority and historical peer scopes retained, no execution."
+app/Services/ML/ShadowArtifactSelector.php,1b3557d567c885b88c16c9fcae77021e9b2fff65a4756140c78dfaabe3c90a82,197,complete_file_source_review,"Entire current primary service read; collaborator authority and historical peer scopes retained, no execution."
+app/Services/MLB/MlbArtifactCohortSerializer.php,acd3ef207ebb22204e6e6ad5b1759a3087e8e9ddda57c81d8029a638639991f9,134,complete_file_source_review,"Entire current primary service read; collaborator authority and historical peer scopes retained, no execution."
+app/Services/MLB/MlbExistingArtifactMutation.php,b40b0f85ae514cf698d01fdf1bad694a4538d3f007328c3618efd32998cb3df9,135,complete_file_source_review,"Entire current primary service read; collaborator authority and historical peer scopes retained, no execution."
+app/Services/Predictions/SnapshotMetadataStorage.php,7cee857a4c08c8d80189c4f4551c1b97bbb6bb51281ad288e17f38875ce11b42,169,complete_file_source_review,"Entire current primary service read; collaborator authority and historical peer scopes retained, no execution."

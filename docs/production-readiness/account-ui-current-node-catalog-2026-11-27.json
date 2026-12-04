@@ -1,0 +1,27 @@
+{
+  "prior_log_sha256": "27e9b33320547dc1000a60a9bc4cc6ea5a2e9932c3fcb87a8ab80ceabef6c069",
+  "current_log_sha256": "13e217fb9b0eeea8902b6b13f661d5a4680d9595c5c694a965394ddfb819c571",
+  "prior_tap_title_count": 639,
+  "current_tap_title_count": 656,
+  "removed": {},
+  "new_titles": {
+    "a payment_pending checkout followed by dashboard navigation does not claim purchase": 1,
+    "a session_open checkout followed by dashboard navigation does not claim purchase": 1,
+    "a awaiting_reconciliation checkout followed by dashboard navigation does not claim purchase": 1,
+    "a uncertain checkout followed by dashboard navigation does not claim purchase": 1,
+    "actual helper preserves authenticated login completion on a nonsensitive destination": 1,
+    "legacy and unknown pending kinds are discarded, not emitted": 1,
+    "sign-up completion preserves authentication, expiry and one-time gates": 1,
+    "actual Plans subscribe submits intent without staging a purchase": 1,
+    "existing begin_checkout intent is retained only where privacy allows": 1,
+    "actual mounted Profile does not claim an empty credential list after listing failure": 1,
+    "actual mounted Profile reports successful empty lists": 1,
+    "actual mounted Profile keeps existing credentials after refresh fails": 1,
+    "actual mounted Profile keeps pending initial listings distinct from empty results": 1,
+    "actual mounted Profile clears listing failure after a successful retry": 1,
+    "an older failed Profile listing cannot overwrite a newer successful list": 1,
+    "an older successful Profile listing cannot replace a newer successful list": 1,
+    "an older Profile completion cannot clear a newer pending loading state": 1
+  },
+  "scope": "TAP title multiset conservation, not PHP canonical IDs/browser certificate"
+}

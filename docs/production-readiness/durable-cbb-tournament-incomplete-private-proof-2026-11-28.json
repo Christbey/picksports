@@ -1,0 +1,17 @@
+{
+  "status": "archived_scoped_proof_no_release_certificate",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/cbb-tournament-incomplete-result-private-proof-20261128-final.tar.gz",
+  "sha256": "e662a40e19039cf98cdf429cf779f8d7d0c03870ac0c50711ddb6f9d940b2b5e",
+  "bytes": 2153585,
+  "payloads": 71,
+  "members": 72,
+  "full_stream_readback": true,
+  "mode": "0600",
+  "historical_prefix": 105,
+  "current_index_count": 106,
+  "current_index_sha256": "97895966e7e0114b9fd1cd3e4e360839dd441ea747617f8385b65176426193c8",
+  "scope": "CBB SQLite16before6fail10positive151\u219216/172+70/541/Pint3; exact3adoption105. Prior2025history only; no native/Full12/whole-source transfer.",
+  "source_index_environment_barriers": true,
+  "no_extraction_or_runtime_index_pointer_mutation": true,
+  "completed_at_utc": "2026-11-28T06:00:42.187988+00:00"
+}

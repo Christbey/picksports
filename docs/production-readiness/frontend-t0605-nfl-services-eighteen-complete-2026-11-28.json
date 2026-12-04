@@ -1,0 +1,29 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_RUNTIME_UNEXECUTED",
+  "files": 18,
+  "lines": 2386,
+  "bytes": 103842,
+  "coverage_sha256": "8bd71494b72adbcc67293c8488b48b2d4338267bc304d806c8df73d446b9d06d",
+  "previous_statuses": {
+    "inventoried_only": 4,
+    "reviewed_targeted": 4,
+    "reviewed_depth_unspecified": 6,
+    "requires_recheck_hash_mismatch": 4
+  },
+  "attribution": "Selected T0605 incompletecurrent only and recheckedall18 current108SHA. No first-ever reread credit; no whole delegatedfile/test/CLI/route certificate.",
+  "source_question": {
+    "status": "UNPROVEN_SUPPORTED_CLEANUP_BEFORE_REQUIRED",
+    "file": "app/Services/NFL/NflTabularModelBundle.php",
+    "line": 246,
+    "observation": "extractAndVerify temporaryRoot cleanup catch names Throwable without import or leading namespace separator; file namespace is App\\Services\\NFL. Other create catches use \\Throwable. A standard exception during extraction may bypass intended temporary-root cleanup while outerfinally closesZIP.",
+    "reachability": "Registered bundle inference calls extractAndVerify; genuine malformed/hash-mismatched allowedinventory fixture canreach extractionfailure. Currentsourcequestion only, no tested failure/security/prediction claim.",
+    "next_control": "After Root approval/resource release: realtiny registerednumericbundle positive plus deliberate inner-file hash mismatch,assertthrowsandownedtmpcleanup; noPythonchild/model training/native/provider needed. Preservegenuinebefore before anyone-import fix."
+  },
+  "limits": [
+    "Bundle byte/hash/ZIP shape contracts do not establish scientific fit/load approval or authenticated tamperproof provenance.",
+    "Inference featurehashsyntaxonly and processstdout allocation are not closed by this review; no globalmemory/readview/processcapacity claim.",
+    "No APIkeys read, provider/websearch/bundle/model loaded, Python/PHP/Node/native/test/fit body executed. No app/source/index change.",
+    "HTTPResources6+middleware1 selected separately remain incomplete until their fullreads finish."
+  ],
+  "utc": "2026-11-28T06:30:25.358763+00:00"
+}

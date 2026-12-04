@@ -1,0 +1,27 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T15:43:09.139350+00:00",
+  "manifest": "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-manifest.json",
+  "manifest_sha256": "5c32fe07b02799cad0f30da3fed81b1b7271ba6c836612b58dc5da8ce2f4e3d2",
+  "peer": "/private/tmp/frontend-model-run-cache-final-source-peer-2026-11-27.json",
+  "peer_sha256": "7793cf6f419d2e89fa10e43fa6fccda9efd0e0c34560f08517654901d38b02a4",
+  "changes": [
+    {
+      "path": "app/Services/Predictions/ModelRunRecorder.php",
+      "source": "/private/tmp/picksports-oauth-boundary-co7731m1/work/app/Services/Predictions/ModelRunRecorder.php",
+      "expected_preimage_sha256": "290e80f8ac00163a4ea2fda5ba8431eb865eb33c2f102cadbac189fde86c5ebd",
+      "sha256": "a8c08d170dab6e10da6b3d8d2b7b7b9a04974b5814ebf4eb33405b9b168df522"
+    },
+    {
+      "path": "tests/Feature/ModelRunRecorderCacheIdentityTest.php",
+      "source": "/private/tmp/picksports-oauth-boundary-co7731m1/work/tests/Feature/ModelRunRecorderCacheIdentityTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "f477003580b1fba00b3c2ad7aad9776b9aa0f0521dd5adbabda62442d919a90a"
+    }
+  ],
+  "proof": "Actual3oldfail1positive; draftshape1fail4positive; final37/250at256M/exact2Pint",
+  "full_five_excludes_these_changes": true,
+  "shared_application_changed": false,
+  "production_changed": false,
+  "limits": "PrimaryPKcachepresence only; no currentlocking parent/native/inheritedtransaction/observer/metadata/IO/capacity certificate; publicconfigHash/create unchanged"
+}

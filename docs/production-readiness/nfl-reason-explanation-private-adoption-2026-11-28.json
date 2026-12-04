@@ -1,0 +1,34 @@
+{
+  "status": "PRIVATE_SCOPED_REPAIR_ADOPTED",
+  "manifest_sha256": "8339f2353e4f76446c88e8411f261b512db7389b87a8d3ba66436883bf443d1e",
+  "report_sha256": "d6900390e1b827d869e4e4e682c27539cf6f8e88d32fa6a2206321ff0be8aa59",
+  "source_epoch_qualified": 114,
+  "index_pre_sha256": "cb535e9dc9bba2d67370dbac0de0ab428ce760d0c43ce200da1dc4facc399056",
+  "ordinal": 117,
+  "files": [
+    {
+      "path": "app/Actions/NFL/GeneratePredictionFromHistoricalElo.php",
+      "pre_sha256": "30dbce95f1788d77bfc8cd5b29724990771795c8700d7a0cce8b34e83d5bbcf0",
+      "post_sha256": "0be8eb37d363f77718c8df92f8c1fbdee9cb7cddfb3f17a8cecedf13f43b8507",
+      "source": "/private/tmp/ops-nfl-consolidated-label-repair-prep-20261128/final-overlay/source/app/Actions/NFL/GeneratePredictionFromHistoricalElo.php",
+      "shared_current_sha256": "f8db207f5a5f8e3d1fb6589968632401001c19b1b32a6498a57d838aaeb8d5f0"
+    },
+    {
+      "path": "app/Support/NflReasonCodeCatalog.php",
+      "pre_sha256": "8e8cae5f8ba7a78596b87d0a2cbbe72e5d8013285378d7f4bc29d7eb341d6b84",
+      "post_sha256": "1e2db6ed39d0e51e0de16445ace8482fac9dd0d5a1b703d777338ebf4c4d230a",
+      "source": "/private/tmp/ops-nfl-consolidated-label-repair-prep-20261128/final-overlay/source/app/Support/NflReasonCodeCatalog.php",
+      "shared_current_sha256": "8e8cae5f8ba7a78596b87d0a2cbbe72e5d8013285378d7f4bc29d7eb341d6b84"
+    },
+    {
+      "path": "tests/Feature/NFL/HeuristicReasonEvidenceBoundaryTest.php",
+      "pre_sha256": null,
+      "post_sha256": "88d8e4eecc78bc8da609c27095a6e7ee823dc7aa855a1b882294a7216cabc511",
+      "source": "/private/tmp/ops-nfl-consolidated-label-repair-prep-20261128/final-overlay/source/tests/Feature/NFL/HeuristicReasonEvidenceBoundaryTest.php",
+      "shared_current_sha256": null
+    }
+  ],
+  "proof": "Actual original23:15fail8positive243; prototype23:8fail15positive258; final23/265; fresh67/538 compatibility and Pint3. All canonical IDs, six guards and owned groups qualified.",
+  "limits": "No full candidate/native/scientific/production certification. Old66pass1error compatibility refused; synthetic SOURCE_VERSION marker not Git provenance. Token-derived direction and historical metadata precedence remain.",
+  "journal": "/private/tmp/ops-nfl-label-adoption-l5xotei1/journal-before-all-writes.json"
+}

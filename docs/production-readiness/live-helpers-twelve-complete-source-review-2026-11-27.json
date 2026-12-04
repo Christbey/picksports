@@ -1,0 +1,126 @@
+{
+  "schema": "complete-source-review-v1",
+  "observed_at_utc": "2026-11-27T23:18:47.793340+00:00",
+  "files": 12,
+  "lines": 1213,
+  "rows": [
+    {
+      "path": "app/Actions/Sports/Concerns/AppliesTrueEpaPredictionBlend.php",
+      "sha256": "b5b04f66578cc3e26565f4c507fd163f5218049ab41041dd407b465d020a7b0f",
+      "lines": 104,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/Sports/Concerns/CalculatesFootballLiveProbability.php",
+      "sha256": "38b2fadd7a2ada12986125722501d030ad8112d83a33f8fb7be3e8b1f01f9f4e",
+      "lines": 65,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/Sports/Concerns/CalculatesGridironTeamMetrics.php",
+      "sha256": "c9cc3cbe3898da1a1757f8c07f7f44c71910f9fae3e279f9f37ce12ac24dc180",
+      "lines": 62,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/Sports/Concerns/CalculatesTeamTrueEpaFromPlays.php",
+      "sha256": "96b773f763f2eea4cea5b2aab321d00417640860953f2b70362923026a561e40",
+      "lines": 93,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/Sports/Concerns/InteractsWithBettingMarkets.php",
+      "sha256": "d92370fd0b6d4851f510a6153305e8ed67bedce7832913dd0ee4d8979c7ff122",
+      "lines": 95,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/Sports/Concerns/ManagesTimedLivePredictions.php",
+      "sha256": "11ed28a52f6ca101153e09037e41e6e15ab94c01cf1ef658558461e97fc3e029",
+      "lines": 32,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/Sports/Concerns/UsesObservedBasketballNeutralContext.php",
+      "sha256": "247613bc5a54e87997a29ac2c35cfa05aa3931e11810f27d3b21955f9c81e603",
+      "lines": 29,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/Sports/AbstractAmericanFootballPredictionGenerator.php",
+      "sha256": "3e20601830fbea491682568648f3cef64f2471fd38f5c6653712af962be91450",
+      "lines": 37,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/Sports/AbstractAdvancedBasketballUpdateLivePrediction.php",
+      "sha256": "e724060e1a794219161db33a6045f73a67a677bc1a71f668f76883359806340e",
+      "lines": 195,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/Sports/AbstractFootballUpdateLivePrediction.php",
+      "sha256": "d5dc63c9cddfd4fe7e0a692b38d303abcdc25d1a6d3f10563f53e3dbb732c5c4",
+      "lines": 213,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/CFB/UpdateLivePrediction.php",
+      "sha256": "afcb15ad50af4d5d9a18913e0153ce01c73744cf2f0cd2b9f0806a4ee9755ede",
+      "lines": 65,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    },
+    {
+      "path": "app/Actions/NBA/UpdateLivePrediction.php",
+      "sha256": "ec4cef81bad9e0ee89c450d07940fe7d472d43590f2b5fc16ab11dad7782a5ee",
+      "lines": 223,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Whole current source read; delegated base/services/settings not automatically certified, no model calibration changes."
+    }
+  ],
+  "observations": [
+    "Full shared helper/source read; no parameter fits, provider calls, new forecast writes or mathematical default changes.",
+    "True EPA spread/total blend skips missing/null evidence or disabled flag, clamps configured blend weight/total; finite configuration and metric values are not validated in this helper. Observed neutrality explicitly disclaims historical availability, preserves unknown legacy fallback and risk flag.",
+    "Gridiron average helpers still default missing fields0 and denominator full stats count. EPA aggregate queries all selected game/team play rows; union of valid team IDs is not per-game possession membership validation, whole-row allocation and historical availability remain owning query contracts.",
+    "Betting-market helper returns first matching bookmaker market, computes raw/no-vig/EV/Kelly assuming caller supplies valid finite nonzero American odds. Direct0 payout divides byzero; reachable caller guards not certified here. No betting probability or approval certification.",
+    "Generic timed clock parser returns0 for absent/malformed separators and intcasts values; generic live bases can infer missing scores0. NBA previewState currently accepts raw period/clock/score and can reach negative elapsed or provisional false clock values. Assigned separate actual reproduction, source concern only at this receipt.",
+    "CFB overrides generic execute: locks fresh game, validates score/clock and finite baseline, separates final/overtime projection and snapshot status; specific recorder/OT transaction ownership and target acknowledgement delegated, not certified by this file alone.",
+    "NFL override reviewed in separate22action receipt uses validated LiveGameState. Legacy football probability helpers and basketball heuristics remain descriptive provisional code, not calibrated estimates; no coefficients retuned."
+  ],
+  "changes": "None. No provider, forecast generation, database mutation, jobs or fits executed."
+}

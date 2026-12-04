@@ -1,0 +1,57 @@
+{
+  "schema": "nfl-metric-proof-wording-addendum-v1",
+  "created_at_utc": "2026-11-28T02:50:08.275150+00:00",
+  "status": "immutable_factual_erratum_no_source_or_policy_change",
+  "corrected_claim": "The sealed final report limitation says no model fit. That is too broad: the scoped31 includes an existing tiny in-process PHP scalar shrink-fitting grid.",
+  "actual_scope": "The unchanged report test sets min_sample=1, asserts no settled sample before cutoff and one settled synthetic sample at cutoff; the existing calibrationProfile loops over candidate shrink values and minimizes synthetic Brier score. The guard and grid were present before this repair.",
+  "not_performed": [
+    "No external/heavy ML training or child process for fitting.",
+    "No calibration parameter or model artifact was registered, saved to application settings, deployed or activated.",
+    "No production/provider/customer/billing operation."
+  ],
+  "report_output_qualification": "Existing tests do write synthetic JSON report files in isolated test storage; these evidence files are not registered or activated calibration/model state.",
+  "test_scope": "Same31/154 native, disjoint8/8/8/7 canonical IDs; no new test/runtime execution for this addendum.",
+  "sources": {
+    "tests/Feature/NFL/ReportTeamFuturesBacktestCommandTest.php": {
+      "current_sha256": "bb09023ccb3c3f6f397ccee1bc41b23458ebc6ed923b1e83e8e2805b14c32209",
+      "native_same_source_sha256": "bb09023ccb3c3f6f397ccee1bc41b23458ebc6ed923b1e83e8e2805b14c32209",
+      "preimage_sha256": "2a05a0c12b4b2d3c62d5a812ede46d7edc9b8943c1d845c934a6e49ab7ecace2",
+      "test": "it writes an nfl team futures backtest report",
+      "min_sample_and_settlement_call_lines": [
+        134,
+        137
+      ],
+      "unchanged_min_sample_call_source_sha256": "c43808ee250079786ff87bcd1b312612240dc960b8a3b3fa6d55ff7de79b3965",
+      "call_preimage_exact_equal": true
+    },
+    "app/Services/NFL/TeamFuturesBettingReportService.php": {
+      "current_sha256": "89322913c0878d74d4a7951aef62df67846e4ef9dcd6a9f29120f2192454ace2",
+      "native_same_source_sha256": "89322913c0878d74d4a7951aef62df67846e4ef9dcd6a9f29120f2192454ace2",
+      "preimage_sha256": "f22cce3363fdf77161288b289e583cb6f92d361b6ee317f309b4a31fe62ac628",
+      "method": "calibrationProfile",
+      "method_start_line": 183,
+      "grid_lines": [
+        218,
+        232
+      ],
+      "fit_result_lines": [
+        234,
+        241
+      ],
+      "unchanged_grid_source_sha256": "7239828adeb8157d47bb4ecec7fc392526740619aa4d1f7f3d3afc69ea3b4a84",
+      "grid_preimage_exact_equal": true
+    }
+  },
+  "pinned_immutable_artifacts": {
+    "/private/tmp/nfl-metric-capture-clock-drwnt294/final-overlay/report.json": "f18f39d842b2a974048b17375109b28da54b90f7e35241bc19fffb21eb25bd7f",
+    "/private/tmp/nfl-metric-capture-clock-drwnt294/final-overlay/manifest.json": "9ddafbde3cea0cc7436da25fc8ca39860517f69f4ad677445d8dbfd6f16da980",
+    "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/nfl-metric-observation-proof-20261128T024443Z-394283d0b9.tar.gz": "f64f34655b27e398dda9fb8549a8bf2a17d34db6e79cd5ca1874c6bd413cc97a",
+    "/private/tmp/nfl-metric-capture-clock-drwnt294/adoption-receipt.json": "927005cc1a93221146a714bf50155932ee79b25f904f354250bad6ef94fbc508",
+    "/private/tmp/nfl-metric-native-ygszlkwg/native-strict-aggregate.json": "870fca56ca2467f90750d2e442761516a91f4bb47fa69a0bd02373a761ad7279",
+    "/private/tmp/nfl-metric-native-ygszlkwg/native-results/junit-4.xml": "94a42cfbbdee348e461c7a57ab633c9a8ba03de2a007ba4cd0a1ff4158a65152",
+    "/private/tmp/nfl-metric-native-ygszlkwg/native-results/events-4.jsonl": "8de8370773578b112a2becd8e04c8a36aa152e3c38cc5a2d7324e67a24b7d2c6"
+  },
+  "archive_scope": "Archive f64f preserves the original sealed report. This later clarification is separate; no archive/report rewrite or retroactive relabeling.",
+  "index_guide_application_change": false,
+  "index95_preserved_sha256": "6f4213cc65995e35857dc1936842f7d455a54721cdbf0eb87df34a3eb39f79fc"
+}

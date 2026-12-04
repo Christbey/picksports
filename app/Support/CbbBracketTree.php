@@ -79,10 +79,7 @@ class CbbBracketTree
             'homeScore' => $game->home_score,
             'awayScore' => $game->away_score,
             'prediction' => $game->prediction
-                ? [
-                    'homeWinProbability' => (float) $game->prediction->win_probability,
-                    'awayWinProbability' => round(1 - (float) $game->prediction->win_probability, 3),
-                ]
+                ? CbbBracketWinProbability::from($game->prediction->win_probability)
                 : null,
             'homeTeam' => [
                 'id' => $homeTeam?->id,

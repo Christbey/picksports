@@ -1,0 +1,28 @@
+{
+  "started_at_utc": "2026-11-26T19:41:50.862653+00:00",
+  "scope": "Private complete MLB numeric tabular and period prototypes plus bounded inventory; synthetic parity and negative controls only",
+  "source_files": 33,
+  "manifest_sha256": "23350a370fa7c7514ca5320217c219fb4825c00b54d4596ac65f26a425b0294a",
+  "environment_allowlist_names": [
+    "HOME",
+    "LANG",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONNOUSERSITE",
+    "PYTHONPATH",
+    "PYTHONUTF8",
+    "TMPDIR",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "production_accessed": false,
+  "exit_code": 1,
+  "seconds": 6.0,
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T19:41:56.866568+00:00",
+  "log_sha256": "851140c39ac2d9d9d1b880b9f17872d5fdc1f1b3192cc677e1d557e45204016d",
+  "terminal_summary": "anifest['classifier_blend']['weights'] = {'logistic_regression': 0., 'xgboost': 0., 'anchor': 1.}\n        elif mutation == 'anchor':\n            manifest['classifier_blend']['anchor_columns'] = ['unknown_feature']\n        else:\n            manifest['residual_standard_deviation']['total_points'] = 0.\n        path.write_text(json.dumps(manifest))\n        monkeypatch.setattr(XGBClassifier, 'load_model', lambda *args, **kwargs: pytest.fail('Native loader reached before manifest admission'))\n        with pytest.raises(ValueError, match='manifest'):\n>           InferenceBundle.load(root)\n\ntests/test_numeric_role_admission.py:101: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/picksports_mlb_ml/inference.py:66: in load\n    classifier = load_tree(states[\"classifier\"], expected_kind=\"xgboost_binary_classifier\", feature_count=len(schema.feature_names))\nsrc/picksports_mlb_ml/numeric_artifacts.py:437: in load_tree\n    estimator.load_model(bytearray(json.dumps(model, allow_nan=False, separators=(\",\", \":\")).encode(\"utf-8\")))\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nargs = (XGBClassifier(base_score=None, booster=None, callbacks=None,\n              colsample_bylevel=None, colsample_bynode=N...um_target\":\"1\"},\"objective\":{\"name\":\"binary:logistic\",\"reg_loss_param\":{\"scale_pos_weight\":\"1\"}}},\"version\":[2,1,3]}'))\nkwargs = {}\n\n>   monkeypatch.setattr(XGBClassifier, 'load_model', lambda *args, **kwargs: pytest.fail('Native loader reached before manifest admission'))\nE   Failed: Native loader reached before manifest admission\n\ntests/test_numeric_role_admission.py:99: Failed\n=========================== short test summary info ============================\nFAILED tests/test_numeric_role_admission.py::test_manifest_execution_selection_refuses_before_any_native_loader[champion]\nFAILED tests/test_numeric_role_admission.py::test_manifest_execution_selection_refuses_before_any_native_loader[calibrator]\nFAILED tests/test_numeric_role_admission.py::test_manifest_execution_selection_refuses_before_any_native_loader[floor]\nFAILED tests/test_numeric_role_admission.py::test_manifest_execution_selection_refuses_before_any_native_loader[weights]\nFAILED tests/test_numeric_role_admission.py::test_manifest_execution_selection_refuses_before_any_native_loader[anchor]\nFAILED tests/test_numeric_role_admission.py::test_manifest_execution_selection_refuses_before_any_native_loader[residual]\n6 failed, 4 deselected in 5.39s\n"
+}

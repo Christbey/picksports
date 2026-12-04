@@ -1,0 +1,40 @@
+{
+  "status": "accepted_narrow_source_native_scope",
+  "at_utc": "2026-11-27T22:35:07.385049+00:00",
+  "manifest": "/private/tmp/group-update-ack-rf870wfl/overlay/manifest.json",
+  "sha256": "1740618581e879691f7942f8342e7380bb7290f9d0511ec3a9964442370060c7",
+  "portable_complete_source_peer": "/private/tmp/root-group-update-portable-source-peer-2026-11-27.json",
+  "portable_peer_sha256": "f331debbd440e459b6c363a9a79ff52069dc4a8455b1c6b95b176ad2430f43c1",
+  "native_supplement_sha256": "2cb53b2d504ef86cd33f585147c49131c3d2927e666436d6fb33f9d0ea827f61",
+  "native_evidence_checked": [
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/native-group7-cleanup.json",
+      "sha256": "ff8eac617d75f09a555a267b2632a178d753d2d12c79e228a236b19164b06b54"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/native-group7-archive.log",
+      "sha256": "763a814e35f90ef0a4a384db30e3c59d0629277c0f2b5e90a6cad2d1370f06f7"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/run-native-group7.py",
+      "sha256": "9f54e90b64a9da941d747a510899f9393fdf2896f99e2011b3682b3402377c9b"
+    },
+    {
+      "path": "/private/tmp/group-update-ack-rf870wfl/native-state.json",
+      "sha256": "05d0ca31a264bc24f8aa71ef8a9bf4faa49093f4a18aef5504fb2b0899c02d8b"
+    }
+  ],
+  "effectivemanifest": {
+    "path": "/private/tmp/group-update-ack-rf870wfl/native-work/verification-effective-source-manifest.json",
+    "sha256": "de93507b4c98b458c8666890acc9a120567649ce28fd5e087d7b681690437e6e"
+  },
+  "native": "Samefinal7Feature7/40PASS128M;12.17swrapper,6761source15859vendor206client/envunchanged,382/269,zero grants/instrumentchanges,stopped/socketPIDabsent. Frozen9-derivedCOW,notwholecurrentcandidate.",
+  "scope": "Group PATCH strict save+current-primary desired owner/public/PK/name acknowledgment in ownedconnection transaction, actual5cancel/rewrite/delete identity refusals rollback and owner/foreign plus samekey retry/replay positive.",
+  "limits": [
+    "Originalbefore6 had5fail1positive; final7 includes additional retry case not retrocredited",
+    "No nativebefore/concurrency/global observer/PDOswap certificate",
+    "Initial/fresh hydration/storagebounds and groupstore/membershippolicy unchanged",
+    "Current combined application pass pending; Full9 proof excluded"
+  ],
+  "adoption": "Authorize strictprivate2source, backups/docs/index, separate same7nativeCIregistration; no sharedapp/deploy"
+}

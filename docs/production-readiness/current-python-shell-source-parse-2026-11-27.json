@@ -1,0 +1,568 @@
+{
+  "schema": "source-language-parse-v1",
+  "at_utc": "2026-11-27T22:42:01.555514+00:00",
+  "scope": "Selected current Python AST and explicit-shell-shebang syntax only, no require/import/app/model/provider/dependency execution or env loading. Not full-file semantic review, not target runtime or unsupported shell certificate.",
+  "python_parser_version": "3.12.14",
+  "files": 92,
+  "passed": 92,
+  "unparsed": 0,
+  "errors": [],
+  "records": [
+    {
+      "path": "deploy.sh",
+      "sha256": "5ced1ce979a37af5a86b4cbb403fe47ae24fce5f1ac4261dd2be0de7fc951e55",
+      "parser": "/bin/bash -n syntax only",
+      "exit": 0,
+      "error": null
+    },
+    {
+      "path": "ml/cfb/efficiency.py",
+      "sha256": "5f63b76da3023649b6c83e34a60b02a7ae159b69be30601859c916657ae11f89",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/cfb/postgame.py",
+      "sha256": "457e392f7f453eed94ee1756bf6b1521e71dbfd2944390556a8f61d65a77df6e",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/cfb/scoring.py",
+      "sha256": "184be8a52ceba941eeaea37f22afa7a3e99bdbb35f361796b11a2ffed471e820",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/cfb/tests/test_efficiency.py",
+      "sha256": "c0b947eda59b2b0332189d91328cf9c1b6532e2862d50956c0e559512298c852",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/cfb/tests/test_scoring.py",
+      "sha256": "0bd5ce173d99115853a4750666195898e8708731a40814b6e321f0a2f341e360",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/cfb/tests/test_source_provenance.py",
+      "sha256": "e70fbb9867061800db690fad1768360d8eaa3d1b07480fdcbcb42b1b66e18744",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/__init__.py",
+      "sha256": "4672b54a0b466b0f79dd7ee5b771546a6439c3694e224b93820a152c0d1c7982",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/__main__.py",
+      "sha256": "867a22d18db34a56b38ff5168e951a94cb8ea1d84d1c29e02ea23f9bb99a5a01",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/artifacts.py",
+      "sha256": "43d61c92cd3586cee7e4b678a598177ceddc2f665cd5a421250107f4a5f0849c",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/blending.py",
+      "sha256": "017207ad1f8351a7edad27a13acf8abeb98b7ad06ed4a750015ed81f196f002b",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/calibration.py",
+      "sha256": "bd0a63704c333ca8b18e8d13fcd90b9289e0c3945c1dc64def5939452a109379",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/cli.py",
+      "sha256": "0e4baccc339c1b697b1271409e851b5f8ea4f6e79af1bdb7a9843afd04f34485",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/data.py",
+      "sha256": "b55e887b08cf3c3f3b84d8c3363eeb7e4f0edb8547e0298c92898b4b6b79737d",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/dependencies.py",
+      "sha256": "5650da1fbdca924b229cc64bed548ac08fed6798e9f14b45a2b90800422e6687",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/hashing.py",
+      "sha256": "3fa65ac1a776e14db67e938056421e720854d47090702b8c3855bb903092f6dc",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/inference.py",
+      "sha256": "c30ef210cbce34a8d8c067ad49eca23619fd16bbc6514758d1c1178b8060b2c2",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/metrics.py",
+      "sha256": "7f14a8cebefcaea4f237fce466181be2ea8e2451add9f5daaafc33be6c4f6f9e",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/models.py",
+      "sha256": "4deb4a0a1e67d77fc7c78a7369dec95fe8e50039fd11c7da8fd1d2672d1b50bd",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/numeric_artifacts.py",
+      "sha256": "4643da97dafe5d6c9c28f3f52f7771847909558ef7cad1fb91b778753ce20b3c",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/periods.py",
+      "sha256": "d089cba0d6e267dfafdcce88aebeba33b10a9282a8ccbbb8376b1f8f61639592",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/pipeline.py",
+      "sha256": "3d0ec4e1b55f3065524174e6677f3dc7ce6a522563daaf43d41b3a7c0d00ed10",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/schema.py",
+      "sha256": "7b7a16c7e475ec83fd823d2874cde0b17a591ffa4dc0328c4ab52a3f0cce19c4",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/src/picksports_mlb_ml/splits.py",
+      "sha256": "035505db389a2ec92717a1ff8017d21d46edd25ff0e95510e06cb5748075bf73",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/tests/conftest.py",
+      "sha256": "8650cbee3f0effb4201e919f70b316113d2526b93fc84da34c668ecc672de6cf",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/tests/test_artifact_inventory.py",
+      "sha256": "e6b5d3f3931b6c08d3a7c2c57d9df12b76e97dba7b33a10fc94a7c50cb3b39c3",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/tests/test_calibration_blending_cli.py",
+      "sha256": "a7117f575f56f7fddb6ae894471f4240eed45b6075625c77f67bd6117e357328",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/tests/test_data_only_contract.py",
+      "sha256": "de96f1fd31f9a49cab4783dc3fedf2a9e38cd2bd6ebb443c4edc3e8604a25605",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/tests/test_dependencies.py",
+      "sha256": "5531e7b49d95e1bc4a24652c9a47cafb4b2fb56d4fc6804d33551a164963a278",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/tests/test_deployment_refit.py",
+      "sha256": "d2fe7d588dab050269905f3051a3fd3c4506c8bbc58d5698d7c7fc75026763a0",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/tests/test_numeric_artifacts.py",
+      "sha256": "ebc086b8e285c44db67bc8b29b904ae6ac2db88b9144219807d7f09bb8e4b2c2",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/tests/test_numeric_role_admission.py",
+      "sha256": "b6d60f428459a84b53e4913bc83913fad9d385168e1f1969536efc6cbf2bf6f1",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/tests/test_package_version.py",
+      "sha256": "211778fc7f7dd49108565eaf4f1caba614eb62906d1db45fe9707e699003d88b",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/tests/test_period_models.py",
+      "sha256": "cf29d3dedd448e97b7ab9e00a3c14bb205ac412f810c7c076ad7e37dfba49707",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/tests/test_schema_and_splits.py",
+      "sha256": "98856445348f20033ee2b593135d960fd1c89b853646978af46ff63ae99a2063",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/mlb/tests/test_training_and_inference.py",
+      "sha256": "4f0eb5af79040f1bc867efb2613759dc02cd7afed3f9246951ed9962b962f778",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/__init__.py",
+      "sha256": "3d114e9e0b21c5ff8c1499b3f81a794b52dae862d28c57a16a408fdf5b507acb",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/__main__.py",
+      "sha256": "7e16b585d178492a1ce923971c2738fe64fadc95585af50e32bcaef104f86591",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/artifacts.py",
+      "sha256": "e963a24d70e0d6bf59a0eacbc07ef1f4f06a4f646458c08b88b25ff2f9eb385f",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/blending.py",
+      "sha256": "2256a9a8014d09759ae8e9ab327fbc50c3efec138147ac1ae6eba20d10325456",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/calibration.py",
+      "sha256": "a5a07dd9c77e15515bed6e104d0dc2c94ccb3c0837c189d093635cad142d9403",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/cli.py",
+      "sha256": "98e81326dd421c5743077fd5961e176d9a87ee8b6a178329e7496a06c95598d2",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/data.py",
+      "sha256": "0bb2672ff7b806eadf1e6c7c53f76090739e183238d8502676ca0e80445569b4",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/experiments.py",
+      "sha256": "348f1d74ceb21cf63f24a5d90b296fe68bbe3da874ab36d7c55ea3b5af5d9aee",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/explanations.py",
+      "sha256": "df1b0af0dffeab4a48721b525eb91ae0b64c71d6da5cb34123b6f7056e612c14",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/hashing.py",
+      "sha256": "3fa65ac1a776e14db67e938056421e720854d47090702b8c3855bb903092f6dc",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/inference.py",
+      "sha256": "d884a52833b8cb749b9243cc7aa2f50ad7dfcd0c30826ce2f2f6aaee041886c2",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/metrics.py",
+      "sha256": "7f14a8cebefcaea4f237fce466181be2ea8e2451add9f5daaafc33be6c4f6f9e",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/models.py",
+      "sha256": "c34b6c249c9c600b8175c73c932ecdf5c17dac6318b3de5ee3a104f688c5391e",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/numeric_artifacts.py",
+      "sha256": "75c36b86eabbf23006e92f4912c32c6624f59532f8c6db7385f302976cf2f544",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/pipeline.py",
+      "sha256": "0df13b692b4e9c2fe891264e0784e6afdb1ab7e56526a6525eb861a64eacdb0c",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/prop_shadow.py",
+      "sha256": "bdfd8de0b6f775985984eff515e601f44a6b74673e51d448730c5c1b2d0d0fd7",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/props.py",
+      "sha256": "0132f2599f71607e7598ba2d3f559e91e9d340be5000129f3e8bd84f28e6198b",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/schema.py",
+      "sha256": "ee95c4a77dfcb917b45d7b4b11f6b5c0a9b56b4e73f24afa2c167fea716a1988",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/splits.py",
+      "sha256": "4e931f6ed4106a934d032825cd7077fcd3f5044d44ef63e28c0b6597421d64a0",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/totals.py",
+      "sha256": "6781e8fc3e6dcadb24375a3303595f12da45c1aa09fd8136782f6b1efc471822",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/src/picksports_nfl_ml/tuning.py",
+      "sha256": "49a99cdbc284f8438c39c03091c34b92fa34519e61f8752162e1406ed4f411c4",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/tests/conftest.py",
+      "sha256": "d309e571a1feb8230a4daca47be9e8d1199c5c730d60ccb86e217647b2075dbf",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/tests/test_artifact_inventory.py",
+      "sha256": "590444605f5f90c8ccb63313bb81df262ea96329be341936f05f166d6b9c3eff",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/tests/test_blending.py",
+      "sha256": "7cf0d29ba0c1db34604ffe883859d69e134b30d472e94ed0cbeed8ed4c5df86d",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/tests/test_calibration.py",
+      "sha256": "c24845a9209db4fdae9f506c1e8715dbe8115356dad518440a17a55bc286b152",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/tests/test_cli.py",
+      "sha256": "e75cf53a6e26b7fb92e2c213d685c10cf42e3f839c4e8b3b3e0eebaf0162f699",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/tests/test_experiments.py",
+      "sha256": "becdd805eea4622d70f780c2f67f809ba5ed31cce24332dcc0f3304587d6e180",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/tests/test_numeric_artifacts.py",
+      "sha256": "bacbf96a4672b65d963fd87529ff5b9f492cccdd48bad28b729b807ac779bc68",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/tests/test_numeric_execution_boundary.py",
+      "sha256": "e8abc6b72c83df55ef5784a03403a811dccdbfae227fdac658fc7b91fec2f5a7",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/tests/test_prop_shadow.py",
+      "sha256": "348de10cb2b5d0aed011c6bbbb8eb7e6a6a3472686b93d50367cf4aae3a75d18",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/tests/test_props.py",
+      "sha256": "cf859ed158fb01e8d9c4629cca91fb1d39a5e4c9c8eb2cd2ebde792bc05971d8",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/tests/test_schema_and_data.py",
+      "sha256": "5f68e7f2665f67c4a096a0d555e9e664fa1108cd9703241c51277282cf37f221",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/tests/test_splits.py",
+      "sha256": "ebad79a125676c20ffaf4faa660ce1dafdd3da9f8c10bf82587de59291f03947",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/tests/test_totals.py",
+      "sha256": "6410732a9614ac8136a47dc37fe89b68aea1b3e27f58da3448191e56ff6e48f4",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "ml/nfl/tests/test_training_pipeline.py",
+      "sha256": "4361321b2801f76cc6f769890ec2c3d5e5810cf52ca4d7f284b2e7832ec955fb",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "scripts/export_jsonl_to_parquet.py",
+      "sha256": "e18a9edeebfda6338cb9b85d8e6de2405484da5d7353eaf269b36dc1f452fdfa",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "scripts/install-ml-packages.sh",
+      "sha256": "f68a97b6b6a875e0ee100a883c95731a799a762485cb9a0da5e1af8055c7545c",
+      "parser": "/bin/bash -n syntax only",
+      "exit": 0,
+      "error": null
+    },
+    {
+      "path": "scripts/ml_runtime_contract.py",
+      "sha256": "95976043780a0da497e6fa21c3bf9a512cfe5e447a54ee04a154d44a9cd88ebc",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "scripts/ml_worker.py",
+      "sha256": "8a7c2b3ecec6876a367c81164c985152277f8a346fd6dd46fcce614a06dd509b",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "scripts/php85.sh",
+      "sha256": "eef70076e14220d8097e37f9649f5acf448b2f231f9f6326edfc51c9c250dcc0",
+      "parser": "/bin/bash -n syntax only",
+      "exit": 0,
+      "error": null
+    },
+    {
+      "path": "scripts/post-deploy.sh",
+      "sha256": "9b648a840ce7cdf2965f7f11954e70a880f733fca3bb9cb109960e925f6503ef",
+      "parser": "/bin/bash -n syntax only",
+      "exit": 0,
+      "error": null
+    },
+    {
+      "path": "scripts/prepare-ml-runtime-wheelhouse.py",
+      "sha256": "02d71970201a20fa6272f9286d2eaefd434f9713342c3cf240a0fb9eab97baf7",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "scripts/prepare_nfl_ci_interop.py",
+      "sha256": "e16fc669ffb4bce8f93b13bbd1d9ba377a9922af23c6c95f7443034e5fc142ed",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "scripts/prepare_sdk_spec.py",
+      "sha256": "eb02d86aa269e0b2255a13c32fa6277fbe0bdf4159e7fed56973e96d1a18beee",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "scripts/production-readiness-inventory.py",
+      "sha256": "e74cfda0f923ce9ca366b592c6e5c8f969df6818a5e4f3695d6bad408370655a",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "scripts/provision-ml-runtime.py",
+      "sha256": "150cf03ce3b107b642ef4fbf9494f61b02328ec35ed5004f65ef46c59633b17e",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "scripts/qualify-ml-runtime.py",
+      "sha256": "2085f71c2116623bdade75a3cb9addfe076e34bda7ab5d18186d6f271db31240",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "scripts/test-redis-pruning.py",
+      "sha256": "33be3db35949166bede4b17c76ca4d7d574883f1333466664f8fcbe39850d6ca",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "scripts/test_ml_runtime_contract.py",
+      "sha256": "ca7a0d0cdccacc480b1d1845faa21acc3b77e07a7dc7c1d039bd844559844fdc",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "scripts/test_prepare_nfl_ci_interop.py",
+      "sha256": "a9fe9d14f2752e2b6ba24e2a8d8cefd57ba250734d398f0c6ad265a84546b18e",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "scripts/test_prepare_sdk_spec.py",
+      "sha256": "df998c0ac670526408940b25d5a9a16bfe98c034e680cc12b8507fb738199088",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "scripts/test_verify_php_ci_results.py",
+      "sha256": "ff6ce9628d4682f512b7974bb4ea48dcd52f8c9d9c2e5c4bf6cc08b5a4b2a358",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "scripts/verify-ml-runtime-wheelhouse.py",
+      "sha256": "2e32756f5ec1f6ce281585160e9e2aaa6195b414d4db5991f4a776da22a85a7f",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "scripts/verify-php-ci-results.py",
+      "sha256": "1a3eb7508a29cd54027664d64d84c7f0d684f0c9d96a6acbb674628e62d04207",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "tests/scripts/test_ml_worker.py",
+      "sha256": "faf839dcd6e2ad202f33d430d9f3713c928f5cbb24f0703e1e91020bd826e69a",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    },
+    {
+      "path": "tests/scripts/test_production_readiness_inventory.py",
+      "sha256": "4fca72d32c6fafef399161fbc2c13232987df66135d2a5ca968b3d680fb29328",
+      "parser": "CPython3.12 AST parse only; no imports/execution",
+      "exit": 0
+    }
+  ]
+}

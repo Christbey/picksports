@@ -1,0 +1,48 @@
+{
+  "schema": "command_source_review_v1",
+  "created_at": "2026-11-28T06:27:06.579266+00:00",
+  "primary_files": 14,
+  "primary_lines": 1655,
+  "status": "SOURCE_REVIEW_COMPLETE_QUESTIONS_UNREPRODUCED",
+  "csv": "cfb-evidence-lifecycle-command-fourteen-complete-source-2026-11-28.csv",
+  "csv_sha256": "7f6c2bfa06d4194148d3b490bb1f50bc944005485f0b0ff1482c6d3dbffcc276",
+  "semantic_complete": false,
+  "unique_first_review_count_claimed": false,
+  "coverage_limit": "Initial combined ExportScoringTraining/ImportFpi output truncated; complete Export362 and Import1-230 plus231-end explicitly reread before recording full depth. Existing FPI/input-boundary peer/author reads not claimed new unique coverage.",
+  "contracts": [
+    "FPI activation is preview unless apply; records operator statements not independent drain/provider proof",
+    "FPI writer detaches intended bindings/ratings before observers and verifies all leaves after last observer; coordinator authority remains separate",
+    "CFB build/activate selectors use explicit presence and positive integers; Elo reset refused",
+    "Scoring export discloses retrospective labels and partial scan, preserves accepted source receipts and immutable object/registry matching",
+    "Bounded prediction/prop repair requires explicit IDs, defaults dry-run; per-ID/per-customer atomicity not global batch claim",
+    "Training credential output exclusive private token file and hash-onlySQL; no credential command run"
+  ],
+  "questions_not_findings": [
+    {
+      "source": "TrainingWorkerCredentialCommand::handle",
+      "question": "Revoke and rotate ordinary update return values are unchecked before success/private token write. Actual synthetic cancelled-save controls needed before claiming old token remains authorized or false revoke. Never use real credentials."
+    },
+    {
+      "source": "IngestResearchDocumentCommand::handle",
+      "question": "Explicit fetch occurs inside transaction; source save/update return unchecked and claims file decoded without predecode byte bound. Trace store gates and actual owned synthetic controls before alleging atomicity/capacity failure."
+    },
+    {
+      "source": "BackfillSnapshotProvenanceCommand::handle",
+      "question": "Falsey explicit sport can broaden scope, save outcome increments updated; immutable snapshots are explicitly skipped. Need actual supported nonimmutable fixture/presence controls; never backstamp proof."
+    },
+    {
+      "source": "ArchiveModelArtifactsCommand::handle",
+      "question": "array_filter removes explicit falsey artifact selector, potentially scanning all; actual explicit0/empty CLI mocked registry control needed. Existing ownership-refusal behavior preserved."
+    },
+    {
+      "source": "ExportScoringTrainingCommand::handle",
+      "question": "Perrow fwrite result unchecked, unlike completed manifest/object publication. Actual short/failed owned file write may need stronger acknowledgement; not established by source alone."
+    }
+  ],
+  "limits": [
+    "No commands/PHP/Pint/provider/storage/model training/credential issuance executed",
+    "No runtime/app/index/central finding edits",
+    "No calibration/scientific approval or deployment authority inferred",
+    "Other remaining command queue not claimed reviewed by this cohort"
+  ]
+}

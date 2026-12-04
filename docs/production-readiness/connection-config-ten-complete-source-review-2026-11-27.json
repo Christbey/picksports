@@ -1,0 +1,119 @@
+{
+  "schema": "complete-source-review-v1",
+  "observed_at_utc": "2026-11-27T22:23:24.324242+00:00",
+  "files": 10,
+  "lines": 1700,
+  "source_root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "review_depth": "complete_file_source_review",
+  "scope": "All bytes of these10 current candidate files read. Static wiring/config review only; no effective configuration dump, credentials, provider requests, database connections or runtime certificate. Prior review credits not unique new files.",
+  "rows": [
+    {
+      "path": "config/database.php",
+      "sha256": "f5a5350139cc51a63448ce721d69d500aac63cf38d5cad1f582ba7104f54b1fb",
+      "lines": 204,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "scope": "source_only_no_live_connections",
+      "notes": "Six SQL connection profiles plus dedicated NBA snapshot; configured values not effective production values. Snapshot credentials inherit primary defaults; readonly privilege/isolation not established by config. MySQL strict mode and optional CA; TLS enforcement/remote grants require actual target evidence."
+    },
+    {
+      "path": "config/cache.php",
+      "sha256": "b8bcf382283330b94c0a602ff06452de819041ea709e28eea5065d51d1d7d085",
+      "lines": 117,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "scope": "source_only_no_live_connections",
+      "notes": "Default database cache; separate lock connection/table and Redis lock default connection. Shared cache keys and distributed lock coherence depend on effective fleet config; failover array is process local and is not proof of global exclusion."
+    },
+    {
+      "path": "config/session.php",
+      "sha256": "f2e75e189021597e29940c0859c00c3088ec591e403768fff5143c5687a80f59",
+      "lines": 217,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "scope": "source_only_no_live_connections",
+      "notes": "Default database sessions,120minute idle,httpOnly,lax; secure cookie env unset rather than forced. Request scheme/proxy/effective cookie deployment must be checked; no assertion of exposed cookies from source alone."
+    },
+    {
+      "path": "config/queue.php",
+      "sha256": "5556aca0cf0a332274bae5f7252d67f78a3bc6d5aa4683755f2191ec71b3429f",
+      "lines": 176,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "scope": "source_only_no_live_connections",
+      "notes": "Database/Redis lease2100 exceeds documented sync1800; worker contracts documentary, actual deployed flags authoritative. after_commit false retained across queue adapters; transaction-publishing callsites require owning review. Unsupported default90s beanstalk not production qualification."
+    },
+    {
+      "path": "config/filesystems.php",
+      "sha256": "24c64a9d20831d13d49a95bddb37248edcde49095842791cf60568a24f546118",
+      "lines": 175,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "scope": "source_only_no_live_connections",
+      "notes": "Private ML/provider local dirs0700/files0600 and object visibility private; throw/report true for those disks. General/public/team-logo disks return failures rather than throw. Actual bucket IAM,listing,public policy,remote success and cleanup not established."
+    },
+    {
+      "path": "config/services.php",
+      "sha256": "5b4715ea41d078f44d7560c18d31922595e4f81f5d4b5fbf0a4b5aaeb55b7361",
+      "lines": 153,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "scope": "source_only_no_live_connections",
+      "notes": "External providers and delivery channels env configured; no actual key/URL values read. Forge heartbeat discovery uses ENV/SERVER strings; config caching captures then-current map. All egress requires owning command/service semantics, not this file."
+    },
+    {
+      "path": "config/logging.php",
+      "sha256": "d90f24826a3330437f2f2fc12bb28680abe1281d35d62b082c234f4b69873835",
+      "lines": 132,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "scope": "source_only_no_live_connections",
+      "notes": "Stack default single/debug; daily14 optional,stderr and remote channels available. Debug log level alone does not prove sensitive logging; retention,rotation,transport/redaction require target/callsite checks."
+    },
+    {
+      "path": "config/app.php",
+      "sha256": "d8e976f2ec350086100f6fcdbb284a86e4f612bd6185b02a16d0d0c245a393ed",
+      "lines": 150,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "scope": "source_only_no_live_connections",
+      "notes": "Production/debugfalse default,Chicago timezone,explicit build revision env precedence and previous encryption keys. Maintenance defaults file and optional sharedcache; multi-instance operation and keyrotation need release runbook evidence."
+    },
+    {
+      "path": "app/Providers/AppServiceProvider.php",
+      "sha256": "e2bd3406c5c3e4579cb2401adec397f27f30c9428a7f903bcce0c415294e0a46",
+      "lines": 291,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "scope": "source_only_no_live_connections",
+      "notes": "Container bindings,Passport scopes/TTLs,developer bearer guard,auth/write throttles,immutable dates,production destructive guard/password policy/factory naming/listeners fully read. Heartbeat only zero exit and selected pipeline patterns; service persistence failures may propagate. No delegated authenticator/billing/notification semantics certificate."
+    },
+    {
+      "path": "bootstrap/app.php",
+      "sha256": "e01f792b6a148e3d084f6f180f684c5f403d31c688f5fd571f8386a99f05dd3e",
+      "lines": 85,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "scope": "source_only_no_live_connections",
+      "notes": "Route roots and health,Sanctum stateful,CSRF exclusions3specificroutes,APIv2 transport/error normalization,auth-before-throttle and idempotency-before-binding ordering fully read. Owning middleware implementations and actual per-route policies remain separately qualified."
+    }
+  ],
+  "changes": "None; identified deployment prerequisites are not reproduced application defects.",
+  "remaining": [
+    "Effective production connection ownership/TLS/grants/restore verification",
+    "Distributed cache/lock/session consistency across fleet",
+    "Storage IAM/private retrieval and lifecycle verification",
+    "Actual worker flags/leases and transaction dispatch callsites",
+    "Owning middleware/provider/delivery implementations and end-to-end routes"
+  ]
+}

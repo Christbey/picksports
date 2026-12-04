@@ -1,0 +1,34 @@
+# Actual-main frontend/API reconciliation proposal
+
+Source-only review against actual main dcafb6193efdbff2e84b7df0f930547fc4578c57, privately fetched by backend. All nine supplied blobs were fully read and their SHA256 values independently checked against its nine-source manifest. Seven corresponding existing workspace files were fully read; the helper/unit test do not exist here. No shared Git/ref operation, live runtime edit, merge, PHP/native runner or new integration acceptance occurred. Incoming-specific hashes are retained separately from current-hash coverage.
+
+## Required concrete reconciliations
+
+1. **CanonicalSportPredictionResource:** retain incoming NFL snapshot ratings (home/away and team aliases), lazy presentation closure, evidence windows, NFL board, CBB pregame tracking/ATS/total evidence, CFB quarterback adjustment and cache optimization only with their real upstream dependencies. Overlay current `spread_convention=home_handicap`, WCBB view-prediction-spread value-signal mask, `GameDateTimePresenter::forGame`, authoritative starts_at and NFL kickoff_at. For incoming can_retry_research, replace event-wall starts_at->isFuture with the current strict NFL game start classification; missing imported clocks stay unavailable, genuine UTC midnight stays known. Keep existing admin/scheduled-or-delayed gates. Do not use the old event wall clock as an observation instant.
+
+   Incoming `marketFor`/`withCachedJsonArrays` calls are absent from current CanonicalPrediction/CalculationRun/EventInputSnapshot files, and incoming presentation fields evidenceWindows/nflBoard/pregameMarket are absent from the current DTO. A resource-only copy is therefore incompatible. The actual-main-based candidate must preserve/reconcile those model/DTO/service dependencies, or deliberately keep equivalent current lookups while retaining output semantics. No cache performance or resource acceptance follows from this source read.
+
+2. **NflSnapshotTeamRatings + unit test:** retain the new display-only frozen-input reader; never substitute current mutable team ratings. Preserve finite positive values and independent-side unknowns. Source concern: `(int)` matching can treat malformed snapshot team_id `4.5` or `4junk` as current team4; existing unit test covers ordinary wrong integer but not malformed typed identities. Before adoption, add meaningful malformed-ID refusal controls while preserving canonical stored int/numeric-string compatibility actually produced upstream. This is a source finding, not an independently executed failure or a claim of untrusted attacker control. No Elo math retuning.
+
+3. **NFLPredictionModelCard:** preserve incoming plain projected-margin wording, visible uncalibrated label, model/AI/market/approval explanation, captured-rating context, and stored weather panel. Current finite/null/real-zero checks and closed-details behavior are already shared; retain them. Incoming helper import predictionWeather exists here. It parses dates generically and numeric coercions broadly; its qualified source contract remains a separate boundary, so this review does not certify forecast provenance. Captured rating wording must be backed by frozen inputs, not current team values.
+
+4. **app.blade:** retain current SensitiveDocument classification, privacy path/document metadata, no-referrer, sensitive robots exclusion, ads exclusion and BOTH script/noscript GTM privacy guards. Inside the non-sensitive script guard, preserve incoming CFB board-settled/interaction/deadline scheduling rather than reverting it to current generic idle loading. Keep Reader exclusion wrapper before the Vue mount and outside it. These concerns compose; selecting either complete file loses necessary behavior. Verify suppressed sensitive-document telemetry and nonsensitive scheduling with fake DOM/timers, no external telemetry requests.
+
+5. **frontend/index.html:** incoming/current bytes match; preserve existing Reader ancestor wrapper exactly.
+
+6. **safari-reader-app:** incoming/current bytes match; preserve actual-component synthetic manual QA fixture. **safari-reader.mjs:** differs only import formatting; keep equivalent script and both-shell/control/navigation/expand-collapse assertions. Neither provides an executed Safari certificate here; an independently obtained detector/native Safari remains required by the script.
+
+7. **nflGamePresentation test:** retain incoming mounted CFB sign/field-preservation controls, uncalibrated label placement, weather and captured-rating assertions. Preserve current explicit missing-value no-Pass/no-small-edge assertion (removed upstream), plus all independent injury clock/null/coverage controls in their separate current files. Update only wording expectations to incoming projected-margin/captured-rating language. Do not loosen canonical sign/real-zero/unknown assertions to get a merge green.
+
+## Candidate validation required
+
+A privately captured actual-main-based union needs focused canonical source/entitlement/current-clock tests, frozen-rating ordinary/malformed/unknown controls, NFL/CFB actual compiled presentation tests and sensitive-document/GTM fake-timer checks. Then current frontend quality/Node and client/SSR builds must run on the reconciled hashes. Existing55/957 injury and558 frontend receipts belong to the pre-merge workspace and cannot certify the candidate. No candidate has been created or adopted by this review.
+
+
+## Subsequent private reproductions
+
+Exact fetched NflSnapshotTeamRatings produced2 genuine malformed-ID failures and1 captured-ID/independent-unknown positive (5 assertions,0.11s). Private typed-ID overlay passes3/5 in0.05s. This uses real current Eloquent/vendor objects as a pure unit, no application/DB bootstrap; it is not an actual-main whole-tree proof. The private reader now compares canonical positive integer/string identities exactly without truncation or trailing-text casts. Existing positive-rating policy/math is unchanged.
+
+Actual client-compiled/mounted Vue boundaries produced2 genuine empty-message failures plus2 ordinary-error positives (239ms). Private sentinel-condition/fallback repairs pass4/4 in245ms. An initial SSR-only compile attempt caused4 fixture render failures and is retained separately; it is not semantic evidence. Alert primitives are stubbed, boundary source/templates are real, and captured resource copies are frozen. No shared source change. Additional evidence/hashes: actual-main-private-frontend-proofs-2026-11-27.json.
+
+The private draft now contains the nine reconciled incoming paths plus two boundary repairs and two additional tests (13 source/test paths). Its notes/manifest are extra evidence files. Raw assessment and captured source remain immutable. Backend must validate the actual-main-based transitive union and resolve the other conflicts before this can be an executable candidate. No blanket ours or whole-tree adoption is proposed.

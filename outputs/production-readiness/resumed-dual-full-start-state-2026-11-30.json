@@ -1,0 +1,78 @@
+{
+  "status": "ACTIVE_PORTABLE_AND_NATIVE_FULL_RUNS_ON_IDENTICAL_FROZEN_SOURCE",
+  "source_binding": "/private/tmp/root-cfb-resumed157-PREP/recovery-integration-ci-ready-binding.json",
+  "native_copy_binding": "/private/tmp/root-cfb-resumed157-PREP/recovery-native-full-binding.json",
+  "source_vendor_equivalence": {
+    "input_paths": 21195,
+    "all_hashes_identical": true,
+    "separate_runtime_directories": true
+  },
+  "portable": {
+    "session_id": 49281,
+    "owner": "/private/tmp/root-cfb-recovery-integration-ci-gb5o2gi6/portable-full-attempt1",
+    "runner_pid": 38099,
+    "current_scope_at_snapshot": 2,
+    "completed_scopes_at_snapshot": [
+      {
+        "plan": 1,
+        "expected": 2122,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_ids_sha256": "84bd4edc3e01ee33a4c64624d3a1f9ba566cab1daa7b9cbfab12182d88314088",
+        "limits": "1536M",
+        "executed": 2122,
+        "assertions": 20600,
+        "unsuccessful": 0
+      }
+    ],
+    "planned_cases": 11202
+  },
+  "native": {
+    "session_id": 28671,
+    "owner": "/private/tmp/root-cfb-recovery-native-full-f89ganx5/native-full-attempt1",
+    "runner_pid": 38926,
+    "current_plan_at_snapshot": 1,
+    "completed_scopes_at_snapshot": [
+      {
+        "plan": 14,
+        "expected": 1,
+        "exit_code": 0,
+        "reason": null,
+        "metadata_sha256": "6b3145e06568f3f0fd284871c6194e1a112224db19f90727b73cd0a7503742d1",
+        "executed": 1,
+        "assertions": 4,
+        "unsuccessful": 0
+      }
+    ],
+    "planned_cases": 2383,
+    "planned_plans": 14,
+    "schema_preflight_passed": true,
+    "socket_only_fresh_owned_mysql": true,
+    "fixture_limits": {
+      "mysql": "Darwin8.4.6",
+      "binary_logging": "Disabled on disposable fixture only",
+      "performance_schema": "Enabled; declared transaction tables read grants only",
+      "auxiliary_schema": "Explicit disposable picksports_test_readiness_ai_aux with scoped six-operation grants"
+    },
+    "credentials": "Private0600 file under owned0700 temporary directory; never archive or print; runner removes at terminal."
+  },
+  "pending_hosted_fixture_repair": {
+    "review": "/private/tmp/root-cfb-resumed157-PREP/hosted-native-trigger-prerequisite-review.json",
+    "patch": "/private/tmp/root-cfb-resumed157-PREP/hosted-native-trigger-prerequisite.patch",
+    "sha256": "94349073c6ed3d48377c2147412f493493b6c621a4a0d88638d6248c36e81da6",
+    "status": "Prepared concrete YAML-only disposable setup patch, not integrated into either running source."
+  },
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-dual-full-start-pz9nlp6a",
+  "manifest_sha256": "5a7bd0c7ef5b2a8fcf1f3a182e751d62c6e36f306b20ef3eb79ad4f920c4ce4f",
+  "next": [
+    "Poll actual portable49281 and native28671; retain all outcomes and independently reconcile exact case identities after terminal receipts.",
+    "Preserve both frozen workdirs/input maps/bindings; no restart on observation timeout.",
+    "Integrate/verify the prepared hosted trigger fixture prerequisite before final hosted CI; do not claim hosted parity from local binary-log-disabled fixture.",
+    "Final per-path attribution, populated upgrade and remaining operational/runtime/recovery/fleet/manual-accessibility/rollout gates."
+  ],
+  "limits": [
+    "Live sessions were actually polled this turn; these snapshots alone do not prove subsequent liveness.",
+    "Portable plan1 and native schema preflight are scoped progress only; remaining bodies unproven.",
+    "Source157 remains last accepted whole checkpoint; no staging or production mutation/deployment."
+  ]
+}

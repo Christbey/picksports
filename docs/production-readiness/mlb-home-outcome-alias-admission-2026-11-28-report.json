@@ -1,0 +1,72 @@
+{
+  "scope": "MLB nullable/blank home alias predicates only; no matcher normalization, line math/default/model/authority changes.",
+  "actual_source_trace": "GeneratePrediction getVegasSpread iterates bookmaker spreads in order and calls isHomeTeamOutcome; nullable mlb_teams.location/name schema permits empty-needle branch; actual loaded Game.homeTeam reproducer.",
+  "before": "Initial shared Club fixture overlap invalidated intended positives; preserved setup. Corrected original before5fail2positive. Prior nonempty-only prototype7pass, whitespace companion3fail7positive.",
+  "after": "Exact postformat actual Unit10 plus existing soundness6+routine CLI1 =17/43; existing real generation market-total/missing-spread positive1/9.256M; pure standalone10/10 earlier epoch separately.",
+  "change": "Trim only emptiness predicates; original raw nonblank substring/case/fullname/metadata policies unchanged.",
+  "limits": [
+    "No production wrong-line incidence claim.",
+    "Reflection actual private method uses loaded real Models, no SQL/provider/bootstrap for standalone before.",
+    "SQLite generator/CLI checks use existing synthetic fixtures, not provider or native/collation certification.",
+    "Existing nonempty ambiguous aliases remain existing behavior; no global matching redesign.",
+    "Private source clone current4023 app/config/database/tests; dependencies/env retained from earlier private qualified clone; no whole-current frontend/server acceptance."
+  ],
+  "proof": [
+    {
+      "command": [
+        "php",
+        "vendor/bin/pint",
+        "app/Actions/MLB/GeneratePrediction.php",
+        "tests/Unit/MLB/PredictionHomeOutcomeTest.php"
+      ],
+      "exit": 0,
+      "seconds": 0.442909375,
+      "log_sha256": "1e01d02d2cb94fb59b56f79e03119ad172f19f4014e72ffc4c2de02625ba631e"
+    },
+    {
+      "command": [
+        "php",
+        "-d",
+        "memory_limit=256M",
+        "vendor/bin/pest",
+        "tests/Unit/MLB/PredictionHomeOutcomeTest.php",
+        "tests/Feature/MLB/MlbPredictionCalculationSoundnessTest.php",
+        "tests/Feature/MLB/GeneratePredictionsCommandTest.php"
+      ],
+      "exit": 0,
+      "seconds": 2.165856541,
+      "log_sha256": "4fc7622d3c6ee6dfd58ab30644c536ee24a77a02548f661ec6081a53720a9776"
+    },
+    {
+      "command": [
+        "php",
+        "-d",
+        "memory_limit=256M",
+        "vendor/bin/pest",
+        "tests/Feature/MLB/GeneratePredictionTest.php",
+        "--filter=keeps vegas spread null"
+      ],
+      "exit": 0,
+      "seconds": 1.697684417,
+      "log_sha256": "b3d41a1822104179cd8311a819934b3b2dabfe60bc9bc0d1f182d9589c038afe"
+    }
+  ],
+  "evidence": {
+    "/private/tmp/mlb-empty-team-alias-before/before.php": "1436650bcc26a6da6df60019d282154452caf0f24c8eceed0eeef26bceddc19e",
+    "/private/tmp/mlb-empty-team-alias-before/compatibility-1.log": "4fc7622d3c6ee6dfd58ab30644c536ee24a77a02548f661ec6081a53720a9776",
+    "/private/tmp/mlb-empty-team-alias-before/prior-seven-action.php": "d2f4e0dace6457699d42d726eb51be1b7f12426a8177a4d87295f38761f801d2",
+    "/private/tmp/mlb-empty-team-alias-before/compatibility-0.log": "1e01d02d2cb94fb59b56f79e03119ad172f19f4014e72ffc4c2de02625ba631e",
+    "/private/tmp/mlb-empty-team-alias-before/compatibility-2.log": "b3d41a1822104179cd8311a819934b3b2dabfe60bc9bc0d1f182d9589c038afe",
+    "/private/tmp/mlb-empty-team-alias-before/after.php": "b1f4ac337bef2f47288c43973942b25a2d186462fb27bfddeb020af4fafdab16",
+    "/private/tmp/mlb-empty-team-alias-before/final-ten-after.log": "16420991881f075348ba457a4ec2fb76b7b106e8b76145785859365be144b6ef",
+    "/private/tmp/mlb-empty-team-alias-before/prior-seven-after.php": "f38d5973d363dc890c2e34de3e3bc8626fd2188c538a90560b7fdec99c9f1d48",
+    "/private/tmp/mlb-empty-team-alias-before/compatibility-source-capture.json": "7837cfe82ffdf8833e39fdb1a89277a47a005bc08a858bedb26a037992862cd3",
+    "/private/tmp/mlb-empty-team-alias-before/space-prototype-before.log": "82481f960be1d02a69a571b5b3d195e3bde622a6b4168d62278ad0dbf765726e",
+    "/private/tmp/mlb-empty-team-alias-before/initial-overlapping-alias-fixture.php": "11ddd2af47eaf741e03362a7ccc84ced2bfc7b56de16b3a923d60a88ff4900b7",
+    "/private/tmp/mlb-empty-team-alias-before/compatibility-receipt.json": "6010f551db8fd9625acebbc7fb6f466f0ebce9003f4f2e9184cec41b5458ae8f",
+    "/private/tmp/mlb-empty-team-alias-before/GeneratePrediction.php": "02da26018ff5e95eb68d92936ce2dff58de857cc2ab5153bc5af321483a5ea9e",
+    "/private/tmp/mlb-empty-team-alias-before/corrected-before.log": "1cc37f2d00350f530bfbb8581bc8417ffd2f615c2d3b4d3add97a855bb65d721",
+    "/private/tmp/mlb-empty-team-alias-before/before.log": "47c58e8c4c8bbd600060d11ee7eb05d6ceff62206a3a3cbc27c6ffbbcd4ece46",
+    "/private/tmp/mlb-empty-team-alias-before/after.log": "3eaf62d97a36ba783aee396909326700c5ce20843942c33bf64dfc000f0a493e"
+  }
+}

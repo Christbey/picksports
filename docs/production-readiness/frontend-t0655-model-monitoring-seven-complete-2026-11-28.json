@@ -1,0 +1,93 @@
+{
+  "status": "COMPLETE_FILE_SOURCE_REVIEW_ONLY",
+  "files": 7,
+  "lines": 1004,
+  "coverage_sha256": "0816b80799c46b1517ea16b9ce0fe55f95517ebaec7fe41286f5baed7a265944",
+  "source": [
+    {
+      "path": "resources/js/composables/useMlbMonitoring.ts",
+      "sha256": "1bd1ab951f21d6faaed228b405e2458c506d45ab7f006236b2da6d7b0c472daa",
+      "lines": 93,
+      "prior_status": "reviewed_depth_unspecified",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "MLB page context exposes current server props by toRefs, artifact selection GET preserves scroll/state. Nullable metric formats show N/A while real0 retained; date/freshness parsing assumes typed stored timestamps. Injected sections fail explicitly without provider; no sync/training execution in this module.",
+      "execution": "none_source_only",
+      "attribution": "Whole current source read, no delegated child/controller/generated helper/unique-first credit"
+    },
+    {
+      "path": "resources/js/composables/useNflModelMonitoring.ts",
+      "sha256": "c6b3999edefe2f244263197ed2aaad2a4e7c248c93f683f5c9b94067ff618967",
+      "lines": 157,
+      "prior_status": "reviewed_depth_unspecified",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "NFL page state manages artifact GET and partial Inertia report reload/lazy signal fetch with onFinish release. Selection keys repaired against refreshed categories; missing categories yield empty windows. No decision/promotion writes, calibration or model process here. Request overlap/error behavior delegated to Inertia and report status producer, not certified by source.",
+      "execution": "none_source_only",
+      "attribution": "Whole current source read, no delegated child/controller/generated helper/unique-first credit"
+    },
+    {
+      "path": "resources/js/lib/nflMonitoringPresentation.ts",
+      "sha256": "d421141b087548d13307949ada5d1e3b6a94f54365f6664648d1940ad153bdf8",
+      "lines": 131,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "Presentation helpers retain null/undefined unavailable handling, UTC-only game-date display, observed0 neutral tone and actual/tracking/settlement labels. Short hashes are display abbreviations only; status colors/decisionReason text consume existing flags rather than establish scientific approval.",
+      "execution": "none_source_only",
+      "attribution": "Whole current source read, no delegated child/controller/generated helper/unique-first credit"
+    },
+    {
+      "path": "resources/js/pages/Admin/MlbModelMonitoring.vue",
+      "sha256": "177794bf80306cfed9e3ac3eac53778da384e9123cdd38bf04ac33a3f080c554",
+      "lines": 72,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "MLB admin page provides shared monitoring state and composes report sections plus optional TrainingOperationsPanel. Selecting tabs is presentation. Imported operations component can own explicit actions and is not transitively credited; viewing this file alone does not prove no side effects in all descendants.",
+      "execution": "none_source_only",
+      "attribution": "Whole current source read, no delegated child/controller/generated helper/unique-first credit"
+    },
+    {
+      "path": "resources/js/pages/Admin/NflModelMonitoring.vue",
+      "sha256": "ffa6c2dd75635e5746ab7cffeff63ab733bab445efcd4b76c0432d00ef6c807d",
+      "lines": 194,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "NFL admin page provides context, artifact selector/refresh, explicit pending-vs-no-artifact copy, stale saved-report notice, lazy signal tab, evidence-scope partial reload and optional training operations UI. All visible values derive from supplied report; no backend/provider call executed during review.",
+      "execution": "none_source_only",
+      "attribution": "Whole current source read, no delegated child/controller/generated helper/unique-first credit"
+    },
+    {
+      "path": "resources/js/types/mlb-monitoring.ts",
+      "sha256": "4429a4644778cadf7fea483b220ce0b87ac5417ddd8c33b51fffbe6c09e71d47",
+      "lines": 152,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "MLB typed DTO describes artifact/run/hash provenance, nullable health/calibration/ROI/price/settlement fields, non-null stored shadow outputs and optional training operations. Type declaration is not JSON validation or model/provenance/approval attestation.",
+      "execution": "none_source_only",
+      "attribution": "Whole current source read, no delegated child/controller/generated helper/unique-first credit"
+    },
+    {
+      "path": "resources/js/types/nfl-model-monitoring.ts",
+      "sha256": "00654f100548392a1e25cfa889f827f761aac246138cb32b331f14286f4e657a",
+      "lines": 205,
+      "prior_status": "inventoried_only",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "semantic_notes": "NFL DTO distinguishes nullable market outputs/uncertainty/decision/settlement, actual versus counterfactual profits, optional evaluation fields and signal sample/window coverage. Optional report state/timestamps model pending/stale saved report. Consumers must validate producer contract; types do not establish freshness/calibration/authorization.",
+      "execution": "none_source_only",
+      "attribution": "Whole current source read, no delegated child/controller/generated helper/unique-first credit"
+    }
+  ],
+  "prior_statuses": {
+    "reviewed_depth_unspecified": 2,
+    "inventoried_only": 5
+  },
+  "producer_trace_targeted_only": "routes/web/admin.php GET ownership -> Admin NFL/MLB monitoring controllers -> corresponding Inertia pages. NFL controller sets saved report status and lazy signal closure; no delegated whole-source credit from targeted references.",
+  "concerns": "No new supported runtime defect established. Invalid timestamp/undefined outside declared nullable DTO and retained artifact selection under preserveState require actual producer-shaped controls before proposing changes. Optional training operations child is a separate action boundary, not declared read-only from parent source.",
+  "limits": "No Node/PHP/browser/provider/model/training/activation/tests performed. No current backend authorization/freshness/calibration/approval or complete descendant graph certificate.",
+  "utc": "2026-11-28T07:18:12.181427+00:00"
+}

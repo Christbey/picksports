@@ -1,0 +1,57 @@
+{
+  "status": "qualified_synthetic_native_matrix_with_separate_offline_schema_gate",
+  "date": "2026-11-28",
+  "scope": "Disposable MySQL 8.4.6; selected production-shaped BASE table metadata and deterministic synthetic rows, not production data or a production upgrade.",
+  "actual_native": {
+    "fixture_setup_DDL_statements": 19,
+    "initial_selected_tables_exact_production_shape": 241,
+    "applied_baseline_migrations": 356,
+    "pending_migrations_run_individually_in_source_order": 28,
+    "final_migrations": 384,
+    "final_tables": 271,
+    "old_application_rows_preserved": 149,
+    "final_total_rows": 539,
+    "expected_refusal_cohorts": 2,
+    "legacy_fixture_rows": 9,
+    "futures_fixture_rows": 2,
+    "new_NULL_marker_values": 85,
+    "new_protocol_seed_rows": 6,
+    "seeds": "One transfer-budget singleton and five disabled writer gates; other new protocol tables empty.",
+    "native_PDO_mode_restored_before_migrations": true,
+    "post_expansion_controls": "Declared string capacities/case-distinct credentials, duplicate and orphan refusals, nullable clock and seven decimal boundaries.",
+    "cleanup": "Verified stopped process groups, socket/PID absence, unchanged grants/instruments/source/dependencies/environment, and released reservation."
+  },
+  "separate_offline_gate": {
+    "actual_native_raw_comparator": "REFUSED index-array ordering; original wrapper and all failed evidence remain unchanged.",
+    "diagnosis": "188 index arrays differed in query-result order; all1996 complete index rows and all other selected attributes matched. Python expected-target sorting placed PRIMARY differently from SQL metadata collation.",
+    "successor": "Exact case-sensitive(index_name,seq_in_index) identities; preserves every full row key/value/type, multiplicity and composite ordinal; rejects duplicate/tied identities. Table/column/FK and literal migration changes remain strict.",
+    "positive_controls": 2,
+    "negative_controls": 8,
+    "negative_controls_cover": [
+      "duplicate row",
+      "missing row",
+      "changed visibility",
+      "changed composite ordinal",
+      "tied identity with changed payload",
+      "integer/boolean type change",
+      "foreign-key rule change",
+      "column default change"
+    ],
+    "no_native_rerun_or_original_failure_reclassification": true
+  },
+  "evidence_sha256": {
+    "native_wrapper_failed": "84564a6bf895bd5bc362c37bfd4c0bb89726a47c1b116c627e09d892d40eef2c",
+    "actual_final_descriptor": "64a5eb2f26f2437d4598447cbe7a63f717cba84c9771878a76bdb3e3a808e703",
+    "offline_supervisor": "288b03201e3937260ab1e59395943ea5a9ea189ba6497013dfaad78f37c006ae",
+    "offline_controls": "c2117932c9f4336eea469789477b7738ac256c942c390d60dbe2f1794c58e2f4",
+    "independent_reconciliation": "147d469d8b6db900a2192cd80006330d90053aba5b58ba5eb83f83860097f43c"
+  },
+  "remaining_limits": [
+    "Production MySQL 8.4.7-7 and actual populated data remain separate from the local 8.4.6 rehearsal.",
+    "Visible selected BASE metadata does not close views/triggers/routines/events/CHECK visibility or effective-privilege gates.",
+    "Earlier aggregate collision observations are dated and do not replace writer drain or deployment-time data preflight.",
+    "Not a staging/production clone, live upgrade, fleet concurrency, elapsed-capacity, during-DDL crash, PITR or complete recovery certificate.",
+    "Individual migration calls preserve reviewed ordering but do not reproduce production deployment batch grouping.",
+    "No production writes, provider requests, model fit/activation or application-policy changes."
+  ]
+}

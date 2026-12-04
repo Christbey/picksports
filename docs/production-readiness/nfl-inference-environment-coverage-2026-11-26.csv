@@ -1,0 +1,5 @@
+path,sha256,status,depth,scope
+app/Services/NFL/NflTabularModelInferenceService.php,24e909cef3836b8fb8cb7abe015b040cd878b140f7968cd1ddc6e68bce3dbe98,reviewed,full_file,NFL owned service/fake registered integration
+tests/Feature/NFL/NflTabularModelIntegrationTest.php,6392ab70c94818c1bfa67eb9942a4c6d8b33b4c914e6e14e1801b78940dbc154,reviewed,full_file,NFL owned service/fake registered integration
+app/Support/Processes/InferenceProcessEnvironment.php,8c16f930055008129f10a291cc5937511dd60e6cc4d3231b95f10890e041c513,reviewed,full_file,Shared helper reused unchanged; full source read
+tests/Feature/MLB/InferenceProcessEnvironmentTest.php,62badbcc12e9363aeaa0374f2596ad0803588b2d05363b6fbeaade000a8ddf6c,reviewed,full_file,Shared helper reused unchanged; full source read

@@ -1,0 +1,14 @@
+{
+  "release_id": 22,
+  "version": "1.9.0",
+  "effective_at": "2026-10-17T02:45:08.000000Z",
+  "policy": {
+    "total_market_weight": 0.1,
+    "margin_market_weight": 0.1,
+    "total_alternative_weight": 0,
+    "margin_alternative_weight": 0
+  },
+  "policy_hash": "680d44769f33190f0b479b24bd3578cdd970beb2f6d861f581fdcc71a94839b1",
+  "prospectively_validated": false,
+  "retired": 20
+}

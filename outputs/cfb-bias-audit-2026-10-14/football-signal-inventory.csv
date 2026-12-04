@@ -1,0 +1,201 @@
+rule_id,label,family,market,applied_games,latest_applied_games,season_ATS_without_rule,latest_ATS_without_rule,latest_spread_MAE_without_rule,latest_spread_MAE_improvement
+accuracy_without_depth,High completion rate coexists with short passing output,matchup,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+ats_with_takeaways,Recent covers coexist with positive turnover margin,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+ats_without_efficiency,Recent covers coexist with poor offensive efficiency,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+balanced_attack,Both passing and rushing production are substantial,matchup,spread,29,11,111-132-4,21-23-1,11.504082,-0.008163
+bend_no_break,High yardage allowance coexists with low scoring allowance,matchup,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+big_dog_ball_security,Three touchdown underdog protects possession,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+big_dog_efficiency,Three touchdown underdog retains offensive efficiency,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+big_favorite_defense,Three touchdown favorite has strong scoring defense,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+big_favorite_run,Three touchdown favorite relies on rushing production,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+big_favorite_turnovers,Three touchdown favorite has turnover risk,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+both_fast_proxy,Both teams have high play attempt volume,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+both_low_volume,Both teams have low play attempt volume,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+bye_coach_change,Extra preparation under a new head coach,schedule,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+bye_defense,Extra preparation for a weak efficiency defense,schedule,spread,3,1,111-132-4,21-23-1,11.495918,0.0
+bye_new_passer,Extra preparation with a changed primary passer,schedule,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+clean_offense,Low penalties and few sacks support sustained offense,matchup,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+clean_possessions,Both offenses protect possession,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+coach_stability_low_penalties,Stable head coach with low penalties,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+coaches_changes_both,Both teams have changed head coaches,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+cold_accuracy,Cold conditions test an inaccurate passing offense,weather,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+completion_red_zone_gap,Accurate passing does not translate to red zone scoring,interaction,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+conference_ats,Conference game with positive conference ATS record,venue,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+conference_scoring,Conference scoring exceeds nonconference scoring,venue,spread,29,22,111-132-4,21-23-1,11.469388,0.026531
+conference_turnovers,Conference turnover margin exceeds nonconference,venue,spread,52,33,110-133-4,21-23-1,11.514286,-0.018367
+conference_under,Conference game with historical conference unders,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+conversion_pressure,Third down strength meets high yardage allowance,matchup,spread,12,4,111-132-4,21-23-1,11.493878,0.002041
+defense_turnover_dependency,Poor defensive yardage accompanies high takeaways,interaction,spread,7,1,111-132-4,21-23-1,11.495918,0.0
+defensive_control,Low allowance defense faces low scoring offense,matchup,spread,18,8,111-132-4,21-23-1,11.510204,-0.014286
+discipline_gap,Penalty burden differs materially across opponents,matchup,spread,8,4,111-132-4,21-23-1,11.479592,0.016327
+disrupted_offense,Frequent sacks combine with weak third downs,matchup,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+drive_volume,First down volume meets low takeaway defense,matchup,spread,15,6,111-132-4,21-23-1,11.495918,0.0
+drives_without_firstdowns,Scoring production coexists with low first down volume,interaction,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+early_returning,Early season with substantial returning usage,schedule,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+efficiency_mismatch,Efficient offense faces inefficient defense,matchup,spread,8,6,111-132-4,21-23-1,11.514286,-0.018367
+elite_fpi_new_coach,High FPI team changed head coach,rating_context,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+elite_fpi_new_qb,High FPI team changed observed primary passer,rating_context,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+empty_yards,High yardage fails to produce scoring,matchup,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+fatigue_rush_defense,Positive fatigue burden combines with run defense leakage,rating_context,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+favorite_injuries,Favorite has substantial injury adjustment,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+favorite_rating_deficit,Favorite has lower Elo than opponent,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+form_rating_defense,Negative recent form aligns with weak defense,rating_context,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+form_rating_efficiency,Positive recent form rating aligns with efficient offense,rating_context,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+fourth_down_reliance,Fourth down success offsets poor third down conversion,matchup,spread,12,4,111-132-4,21-23-1,11.520408,-0.02449
+fpi_elo_disagree,FPI advantage conflicts with Elo deficit,rating_context,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+gusts_total,Strong gusts accompany two passing offenses,weather,total,0,0,111-132-4,21-23-1,11.495918,0.0
+high_total_low_efficiency,High market total meets two inefficient offenses,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+high_volume_low_efficiency,High attempt volume masks weak offensive efficiency,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+high_volume_sacks,High attempt volume combines with frequent sacks,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+high_volume_turnovers,High attempt volume combines with turnovers,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+home_ats,Home host has failed a majority of prior home lines,venue,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+home_dog_ats,Home underdog has positive recent ATS record,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+home_offense,Host generates more home than away yardage,venue,spread,112,43,113-131-4,22-22-1,11.526531,-0.030612
+huge_line_low_total,Large favorite in a low total market,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+injury_rating_pass,Injury adjustment combines with poor passing efficiency,rating_context,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+key_seven,Seven point line with close historical margins,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+key_three,Three point underdog with strong red zone scoring,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+late_allowance_favorite,Large favorite allows substantial fourth quarter scoring,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+late_both_allow,Both defenses allow substantial fourth quarter scoring,late_game,total,0,0,111-132-4,21-23-1,11.495918,0.0
+late_defense_low_volume,Low attempt volume combines with late scoring allowance,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+late_defense_takeaways,Strong takeaway rate coexists with late defensive leakage,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+late_discipline,Late margin losses coincide with high penalties,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+late_dog_offense,Large underdog has positive fourth quarter margins,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+late_drop_high_margin,Strong overall margins coexist with late margin losses,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+late_low_depth_proxy,Late season with substantial stored injury adjustment,schedule,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+late_margin_favorite,Large favorite has negative fourth quarter margins,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+late_new_passer,Changed primary passer with negative fourth quarter margins,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+late_protection,Late margin losses coincide with poor pass protection,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+late_road_favorite,Road favorite has weak fourth quarter margins,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+late_rushing,Late margin gains coexist with productive rushing,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+late_short_rest,Short rest follows weak fourth quarter defense,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+late_strength_low_margin,Weak overall margins coexist with late margin gains,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+lead_erosion,Large favorite loses margin after entering fourth up twenty,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+lead_extension,Efficient offense extends twenty point fourth quarter leads,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+losing_covering,Losing record coexists with winning ATS record,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+low_efficiency_defense,Defensive efficiency exceeds scoring results,matchup,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+low_returning_high_rating,Low returning usage contrasts with strong FPI,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+low_total_high_efficiency,Low market total meets two efficient offenses,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+low_volume_efficiency,Low attempt volume masks strong offensive efficiency,late_game,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+margin_quality,Positive margin meets negative margin,matchup,spread,20,9,111-132-4,21-23-1,11.47551,0.020408
+negative_fpi_wins,Negative FPI team has winning record,rating_context,spread,38,12,111-132-4,21-23-1,11.516327,-0.020408
+neutral_defense,Neutral site defense allows fewer points than overall,venue,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+neutral_experience,Neutral game with positive neutral site margins,venue,spread,1,1,111-132-4,21-23-1,11.481633,0.014286
+neutral_new_coach,New head coach at a neutral site,schedule,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+neutral_over,Neutral site game with historical neutral overs,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+new_coach_low_returning,New head coach with low returning usage,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+new_coach_poor_prior,New head coach follows negative prior margins,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+new_passer_sacks,Changed passer faces poor pass protection,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+new_passer_strong_prior,Changed passer follows strong prior passing efficiency,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+nonconference_ats,Nonconference game with negative nonconference ATS record,venue,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+noncovers_improving_yards,Recent noncovers coexist with improving yardage,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+one_dimensional_pass,Passing production exceeds rushing by a wide margin,matchup,spread,4,2,110-133-4,20-24-1,11.52449,-0.028571
+one_dimensional_rush,Rushing production leads a limited pass attack,matchup,spread,7,4,111-132-4,21-23-1,11.491837,0.004082
+opponent_accuracy_pressure,Opponent accuracy tests a defense allowing high completion yardage,interaction,spread,7,4,112-131-4,22-22-1,11.469388,0.026531
+opponent_bye,Opponent has extra preparation and efficient offense,schedule,spread,7,7,111-132-4,21-23-1,11.510204,-0.014286
+pass_attack,Productive passing meets permissive pass defense,matchup,spread,5,3,111-132-4,21-23-1,11.495918,0.0
+pass_defense_run_exposure,Strong pass defense coexists with run vulnerability,interaction,spread,4,2,111-132-4,21-23-1,11.461224,0.034694
+pass_efficiency,Efficient passing faces a high allowance defense,matchup,spread,13,7,111-132-4,21-23-1,11.489796,0.006122
+pass_stop_test,Strong pass prevention meets pass heavy production,matchup,spread,18,5,110-133-4,20-24-1,11.540816,-0.044898
+pass_third_down_gap,Efficient passing does not translate to third downs,interaction,spread,8,2,111-132-4,21-23-1,11.495918,0.0
+penalties_both,Both teams incur substantial penalties,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+positive_fpi_losses,Positive FPI team has losing record,rating_context,spread,6,3,111-132-4,21-23-1,11.495918,0.0
+possession_security,Low turnover offense meets low takeaway defense,matchup,spread,48,19,109-133-4,20-23-1,11.563265,-0.067347
+power_fpi_disagree,Power rating advantage conflicts with FPI deficit,rating_context,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+prior_strength_current_decline,Strong prior margin meets negative current margin,rating_context,spread,5,3,111-132-4,21-23-1,11.495918,0.0
+prior_weak_current_growth,Weak prior margin meets strong current margin,rating_context,spread,25,9,111-132-4,21-23-1,11.473469,0.022449
+qb_changes_both,Both teams changed observed primary passers,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+rain_ball_security,Precipitation compounds turnover risk,weather,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+rating_decline_qb,FPI decline coexists with passer change,rating_context,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+rating_defense_disagree,Rating advantage conflicts with defensive efficiency deficit,rating_context,spread,43,16,110-133-4,21-23-1,11.510204,-0.014286
+rating_edge_low_returning,Rating advantage despite lower returning usage,rating_context,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+rating_edge_low_talent,Rating advantage despite lower talent,rating_context,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+rating_efficiency_disagree,Rating advantage conflicts with offensive efficiency deficit,rating_context,spread,35,12,111-133-4,21-23-1,11.526531,-0.030612
+rating_growth_returning,FPI improved over prior metric with returning usage,rating_context,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+rating_growth_turnovers,FPI improvement coexists with turnover fortune,rating_context,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+rating_margin_disagree,Rating advantage conflicts with scoring margin deficit,rating_context,spread,34,9,111-132-4,21-23-1,11.516327,-0.020408
+recent_completion_rate,Recent completion accuracy improves over prior season,recent_form,spread,100,36,111-132-4,21-23-1,11.581633,-0.085714
+recent_first_downs_per_game,Recent drive generation improves over prior season,recent_form,spread,103,37,111-132-4,21-23-1,11.479592,0.016327
+recent_fourth_down_rate,Recent fourth down conversion improves over prior season,recent_form,spread,73,24,111-132-4,21-23-1,11.491837,0.004082
+recent_margin_per_game,Recent scoring margin improves over prior season,recent_form,spread,98,34,111-132-4,21-23-1,11.516327,-0.020408
+recent_opponent_yards_per_play,Recent defensive efficiency improves over prior season,recent_form,spread,93,33,111-132-4,21-23-1,11.495918,0.0
+recent_overs_defense,Recent overs coincide with weak defensive efficiency,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+recent_passing_yards_per_attempt,Recent passing efficiency improves over prior season,recent_form,spread,98,33,111-130-4,21-22-1,11.497959,-0.002041
+recent_passing_yards_per_game,Recent passing volume improves over prior season,recent_form,spread,102,39,111-132-4,21-23-1,11.5,-0.004082
+recent_penalty_yards_per_game,Recent penalty discipline improves over prior season,recent_form,spread,80,27,112-131-4,22-22-1,11.514286,-0.018367
+recent_points_allowed_per_game,Recent scoring allowance improves over prior season,recent_form,spread,104,38,111-132-4,21-23-1,11.512245,-0.016327
+recent_points_per_game,Recent scoring production improves over prior season,recent_form,spread,98,30,111-132-4,21-23-1,11.493878,0.002041
+recent_red_zone_score_rate,Recent red zone conversion improves over prior season,recent_form,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+recent_rushing_yards_per_attempt,Recent rushing efficiency improves over prior season,recent_form,spread,99,32,111-132-4,21-23-1,11.471429,0.02449
+recent_rushing_yards_per_game,Recent rushing volume improves over prior season,recent_form,spread,100,32,111-132-4,21-23-1,11.522449,-0.026531
+recent_sacks_allowed_per_game,Recent pass protection improves over prior season,recent_form,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+recent_takeaways_per_game,Recent takeaway generation improves over prior season,recent_form,spread,95,34,111-132-4,21-23-1,11.479592,0.016327
+recent_third_down_rate,Recent third down conversion improves over prior season,recent_form,spread,100,35,111-132-4,21-23-1,11.493878,0.002041
+recent_total_yards_per_game,Recent offensive yardage improves over prior season,recent_form,spread,102,36,111-132-4,21-23-1,11.6,-0.104082
+recent_turnovers_per_game,Recent ball security improves over prior season,recent_form,spread,99,37,111-132-4,21-23-1,11.54898,-0.053061
+recent_unders_offense,Recent unders coincide with weak offensive efficiency,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+recent_yards_allowed_per_game,Recent defensive yardage allowance improves over prior season,recent_form,spread,98,35,111-132-4,21-23-1,11.483673,0.012245
+recent_yards_per_play,Recent offensive efficiency improves over prior season,recent_form,spread,105,36,111-130-4,21-22-1,11.540816,-0.044898
+recruiting_coach_change,Strong recruiting rank under a new coach,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+recruiting_returning,Better recruiting rank combines with returning usage,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+red_zone_both,Both offenses convert red zone opportunities,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+red_zone_finish,Red zone scoring strength meets scoring leakage,matchup,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+red_zone_stalls,Both offenses struggle in red zone,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+red_zone_waste,Weak red zone conversion despite strong drive volume,matchup,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+rest_advantage_accuracy,Rest advantage supports an accurate passing offense,schedule,spread,24,12,110-133-4,21-23-1,11.52449,-0.028571
+rest_disadvantage_turnovers,Rest disadvantage with poor ball security,schedule,spread,9,3,111-132-4,21-23-1,11.485714,0.010204
+returning_defense_test,High returning usage faces efficient opposing offense,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+returning_passing,Returning passing usage supports efficient passing,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+returning_receiving,Returning receiving usage with high passing volume,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+returning_rushing,Returning rushing usage supports productive rushing,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+road_ats,Road visitor has covered a majority of prior away lines,venue,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+road_clean_play,Road game with few penalties and turnovers,schedule,spread,10,2,111-132-4,21-23-1,11.506122,-0.010204
+road_defense,Visitor allows more away than home scoring,venue,spread,120,46,111-132-4,21-23-1,11.516327,-0.020408
+road_favorite_ats,Road favorite has negative away ATS record,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+road_new_passer,Road game with changed observed primary passer,schedule,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+road_poor_accuracy,Road game with low passing accuracy,schedule,spread,12,7,111-132-4,21-23-1,11.436735,0.059184
+run_stop_test,Strong run prevention meets run heavy production,matchup,spread,22,6,111-132-4,21-23-1,11.489796,0.006122
+rush_attack,Productive rushing meets permissive run defense,matchup,spread,6,4,111-132-4,21-23-1,11.495918,0.0
+rush_defense_pass_exposure,Strong run defense coexists with pass vulnerability,interaction,spread,1,0,111-132-4,21-23-1,11.495918,0.0
+rush_efficiency,Efficient rushing faces high rushing allowance,matchup,spread,11,4,111-132-4,21-23-1,11.495918,0.0
+rush_protection_escape,Strong rushing provides an alternative to weak pass protection,interaction,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+sacks_both,Both offenses allow frequent sacks,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+same_passer_accuracy,Continuing observed passer with high accuracy,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+same_passer_turnovers,Continuing observed passer with turnover concerns,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+schedule_defense_shift,Conference defensive allowance exceeds prior season baseline,interaction,spread,64,38,111-132-4,21-23-1,11.491837,0.004082
+scoring_pressure,Scoring offense faces permissive scoring defense,matchup,spread,12,6,111-132-4,21-23-1,11.497959,-0.002041
+season_opener_qb,Season opener with changed observed passer,schedule,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+short_dog_takeaways,Field goal underdog generates takeaways,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+short_favorite_red_zone,Field goal favorite has weak red zone scoring,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+short_field_scoring,Scoring exceeds modest yardage with takeaway support,matchup,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+short_rest_both,Both teams play on short rest,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+short_rest_defense,Short rest for a defense allowing sustained drives,schedule,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+short_rest_protection,Short rest exposes frequent sacks,schedule,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+short_rest_rush,Short rest for a run oriented offense,schedule,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+takeaway_pressure,Takeaway defense faces turnover prone offense,matchup,spread,5,1,111-132-4,21-23-1,11.495918,0.0
+talent_efficiency_gap,Superior talent meets inferior current efficiency,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+talent_road,More talented visitor faces a home opponent,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+talent_scoring_gap,Superior talent meets inferior current scoring,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+third_down_both,Both offenses sustain third downs,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+turnover_reversal_risk,Winning record depends on positive turnovers despite negative yardage profile,interaction,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+turnovers_both,Both offenses frequently lose possession,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+two_efficient_attacks,Both offenses gain efficiently,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+two_efficient_defenses,Both defenses limit yards per play,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+two_pass_attacks,Two high volume passing offenses meet,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+two_run_attacks,Two high volume rushing offenses meet,total,total,0,0,111-132-4,21-23-1,11.495918,0.0
+underdog_rating_edge,Underdog has higher FPI than opponent,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+unrated_transfers_qb,Unrated transfer coverage coexists with changed passer,personnel,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+venue_margin_per_game,Venue margin exceeds overall margin,venue,spread,75,30,111-132-4,21-23-1,11.555102,-0.059184
+venue_opponent_yards_per_play,Venue defensive efficiency exceeds overall,venue,spread,69,31,111-132-4,21-23-1,11.530612,-0.034694
+venue_points_allowed_per_game,Scoring defense travels,venue,spread,72,32,111-132-4,21-23-1,11.512245,-0.016327
+venue_points_per_game,Scoring travels,venue,spread,66,26,111-132-4,21-23-1,11.516327,-0.020408
+venue_red_zone_score_rate,Venue red zone conversion exceeds overall,venue,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+venue_third_down_rate,Venue third down conversion exceeds overall,venue,spread,80,31,111-132-4,21-23-1,11.502041,-0.006122
+venue_total_yards_per_game,Venue offensive production exceeds overall,venue,spread,76,31,111-132-4,21-23-1,11.502041,-0.006122
+venue_turnover_margin_per_game,Venue turnover margin exceeds overall,venue,spread,83,33,111-132-4,21-23-1,11.514286,-0.018367
+venue_yards_allowed_per_game,Venue yardage prevention exceeds overall,venue,spread,70,31,111-132-4,21-23-1,11.502041,-0.006122
+venue_yards_per_play,Venue offensive efficiency exceeds overall,venue,spread,79,32,111-132-4,21-23-1,11.583673,-0.087755
+vertical_inaccuracy,Low completion rate coexists with high yards per attempt,matchup,spread,1,1,111-132-4,21-23-1,11.5,-0.004082
+wind_pass_volume,Wind challenges a high volume passing offense,weather,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+winning_not_covering,Winning record coexists with losing ATS record,market_spread,spread,0,0,111-132-4,21-23-1,11.495918,0.0
+yards_mismatch,High yardage offense faces yardage leakage,matchup,spread,7,4,111-132-4,21-23-1,11.495918,0.0

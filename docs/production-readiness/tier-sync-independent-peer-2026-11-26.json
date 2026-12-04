@@ -1,0 +1,25 @@
+{
+  "scope": "Independent full candidate source read versus live pre-copy for tier connection guard and whole-config transaction",
+  "sources": [
+    {
+      "path": "/private/tmp/picksports-final-repair-4w5klbqm/app/Services/Admin/TierPermissionSyncService.php",
+      "sha256": "9d5ceda818514d0f5b10782d50b8716e808e7cc04a3785e3598d127d65e09d22",
+      "depth": "full source candidate",
+      "live_matches": true
+    },
+    {
+      "path": "/private/tmp/picksports-final-repair-4w5klbqm/app/Console/Commands/SyncTiersFromConfig.php",
+      "sha256": "559500003b321b68dd0b053457cf02eb176d6ba17e427a8cd17fa9a288b0cf2c",
+      "depth": "full source candidate",
+      "live_matches": true
+    }
+  ],
+  "disposition": "No additional established defect in same-primary mutation/whole-config rollback/after-transaction success output scope",
+  "execution": "Owner7/32 reported; no reviewer tests executed",
+  "limits": [
+    "No distributed cache or concurrent operator certification",
+    "No cross-database support introduced; mismatched connections refuse",
+    "No native physical commit acceptance inferred from inherited SQLite test transactions",
+    "Public resolvePermissionNamesForTier read helper is outside mutation guard contract"
+  ]
+}

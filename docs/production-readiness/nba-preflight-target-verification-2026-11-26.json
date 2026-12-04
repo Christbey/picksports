@@ -1,0 +1,51 @@
+{
+  "scope": "offline reusable NBA preflight target and report correction; no production execution",
+  "before": {
+    "semantic_failures": 11,
+    "controls": 2,
+    "assertions": 17,
+    "seconds": 0.11,
+    "baseline": "behavior-preserving extraction of original manual parser/raw source output"
+  },
+  "after": {
+    "passed": 13,
+    "assertions": 23,
+    "seconds": 0.05
+  },
+  "pint_paths": 3,
+  "php_script_syntax": "passed",
+  "source_sha256": {
+    "app/Support/Database/NbaRolloutPreflightSupport.php": "b4b77714baf7868b73b863523984af2db8385cd259a94001c190800b4ba6b3bf",
+    "scripts/nba-rollout-preflight.php": "6e098259fe32bf55d6a188db9289afcf05d67efa3432dde30e9d69843f69d63f",
+    "tests/Unit/Operations/NbaRolloutPreflightSupportTest.php": "30682556f6100e3129325ecf7fb3bdb2ab326a6449239fb1335254649f82a52b"
+  },
+  "logs_sha256": {
+    "/private/tmp/picksports-rollout-preflight-before.log": "9a58c41524943f058ecf6843b8df322bc00c90037652e9e2be91d3fa79d0588c",
+    "/private/tmp/picksports-rollout-preflight-before2.log": "1fe2a1673d435b882d7406ab66f84a739559b76600023c79606f2e51abb19e99",
+    "/private/tmp/picksports-rollout-preflight-after.log": "f7fd86aed8720908fd18e7c125472a3e2adfeaf494821d252742499421192978"
+  },
+  "origin_redaction_followup": {
+    "before": {
+      "semantic_failures": 2,
+      "control_passed": 1,
+      "assertions": 3,
+      "seconds": 0.05
+    },
+    "after": {
+      "passed": 16,
+      "assertions": 26,
+      "seconds": 0.05
+    },
+    "pint_exact_paths": 3,
+    "source_sha256": {
+      "app/Support/Database/NbaRolloutPreflightSupport.php": "de7fab4ee2311fcd6f0f635ed38fd4b0ea2961c8353ba5bb3cb7c05e4afd4173",
+      "scripts/nba-rollout-preflight.php": "99fe2a81c5b4824dfa70e92f17a8eabf1134fdd60f0cac234e872e995adca453",
+      "tests/Unit/Operations/NbaRolloutPreflightSupportTest.php": "debecec137bccbe618fc0d6387cda79589b832ffe769d9e5b21139f57e3357c8"
+    },
+    "logs_sha256": {
+      "/private/tmp/picksports-rollout-origin-before.log": "75a30678d465e28e73b9a40d790f6aca1494fe2abc5a0b5b9f4b1f8dd0606e3f",
+      "/private/tmp/picksports-rollout-origin-after.log": "ad310ade4d8bee4aa7825fc4c49ad489f1d20319a865ec131fdb90c37753be09"
+    },
+    "scope": "app_url report key normalized to origin only; no actual configuration or connection read; after5503copy"
+  }
+}

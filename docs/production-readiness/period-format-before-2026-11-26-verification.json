@@ -1,0 +1,28 @@
+{
+  "started_at_utc": "2026-11-26T19:20:51.240173+00:00",
+  "scope": "Period execution-format refusal before proof; harmless JSONplaceholder and deserializer trap only; no model/payload execution",
+  "source_files": 32,
+  "manifest_sha256": "01629ff02afea9133ba90fc6478627ccece7269cd7acbb3c57a07aab0caea66d",
+  "environment_allowlist_names": [
+    "HOME",
+    "LANG",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONNOUSERSITE",
+    "PYTHONPATH",
+    "PYTHONUTF8",
+    "TMPDIR",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "production_accessed": false,
+  "exit_code": 1,
+  "seconds": 1.35,
+  "source_unchanged": true,
+  "completed_at_utc": "2026-11-26T19:20:52.586917+00:00",
+  "log_sha256": "3dac0cfc99085052df9ffeccf1950bd712730296fa441bd49976c2c3cc50883e",
+  "terminal_summary": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______ test_missing_period_execution_format_refuses_before_deserializer _______\n\ntmp_path = PosixPath('/private/tmp/picksports-data-only-working-d2wn_e4p/pytest-temp/test_missing_period_execution_0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1175355e0>\n\n    def test_missing_period_execution_format_refuses_before_deserializer(tmp_path, monkeypatch):\n        from picksports_mlb_ml.periods import predict_period_models\n        bundle = tmp_path / 'legacy-period.json'\n        bundle.write_text('{}')\n        inputs = tmp_path / 'input.json'\n        inputs.write_text('[]')\n    \n        def forbidden_load(*args, **kwargs):\n            raise AssertionError('Executable period deserializer was reached')\n    \n        monkeypatch.setattr(joblib, 'load', forbidden_load)\n        with pytest.raises(ValueError, match='execution format'):\n>           predict_period_models(bundle, inputs)\n\ntests/test_data_only_contract.py:44: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/picksports_mlb_ml/periods.py:160: in predict_period_models\n    bundle = joblib.load(Path(bundle_path).expanduser().resolve())\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nargs = (PosixPath('/private/tmp/picksports-data-only-working-d2wn_e4p/pytest-temp/test_missing_period_execution_0/legacy-period.json'),)\nkwargs = {}\n\n    def forbidden_load(*args, **kwargs):\n>       raise AssertionError('Executable period deserializer was reached')\nE       AssertionError: Executable period deserializer was reached\n\ntests/test_data_only_contract.py:40: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_data_only_contract.py::test_missing_period_execution_format_refuses_before_deserializer\n1 failed, 2 deselected in 0.69s\n"
+}

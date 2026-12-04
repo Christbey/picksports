@@ -1,0 +1,61 @@
+{
+  "scope": "PHP tabular numeric-format inventory, archive and owned staging compatibility; no Python model execution",
+  "result": {
+    "tests": 27,
+    "assertions": 196,
+    "duration_seconds": 32.48,
+    "memory_limit": "128MiB",
+    "log": "/private/tmp/picksports-mlb-numeric-format-php-after.log",
+    "pint": "/private/tmp/picksports-mlb-numeric-format-php-pint.log"
+  },
+  "files": [
+    {
+      "path": "app/Services/MLB/MlbTabularModelBundle.php",
+      "sha256": "472c8bc0f543ad100913d6e011f4883093912cbc2b6b11de306acc5d39754290"
+    },
+    {
+      "path": "tests/Support/SyntheticMlbTabularBundleFixture.php",
+      "sha256": "c8c55626fac6f38fc41bf2d7c22f447a93998a5b721c34d0f828171c74f08f55"
+    },
+    {
+      "path": "tests/Unit/MLB/MlbTabularNumericFormatTest.php",
+      "sha256": "86db81831b967f0a5c7ec2f4bdc52d49d7cf7078cf12f6d334de8632084ba645"
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbTabularModelIntegrationTest.php",
+      "sha256": "aee1edd8e0a56a380238acafe2a54992e80e1938a9b08ccf58484b47d212fda1"
+    },
+    {
+      "path": "tests/Integration/SQLite/MlbTabularSourceFenceTest.php",
+      "sha256": "9d378a0e2801fc920bdd57ab1e839c3524c8355b4dbff179a921b3d28b024a18"
+    },
+    {
+      "path": "app/Services/ML/ModelArtifactRegistry.php",
+      "sha256": "7ebe13f9a0cc36e1b2cac75d86edbfcf6cec4cd9a10b516e840d1956c2a63e6f"
+    },
+    {
+      "path": "app/Services/MLB/MlbTabularModelRunRegistrar.php",
+      "sha256": "f7be1fd3253cb3bce9e3c60ff691bf538773751736b3123585dbb30a82413c7d"
+    },
+    {
+      "path": "app/Services/MLB/MlbModelRunAdmissionGuard.php",
+      "sha256": "f01ff394d632b28addb5d22c2e3a40e0391539c8e1f444f83485304f627ee376"
+    }
+  ],
+  "execution_format": "picksports-tabular-numeric-v1",
+  "fixed_run_inventory_count": 12,
+  "limits": {
+    "numeric_component_bytes": 8388608,
+    "metadata_schema_report_bytes": 2097152,
+    "metadata_tokens": 50000,
+    "metadata_depth": 24,
+    "run_inventory_bytes": 83886080,
+    "dataset_bytes": 67108864
+  },
+  "limitations": [
+    "synthetic component placeholders only; fake CLI, no model deserialization",
+    "period PHP gates separate root scope",
+    "native ModelRun JSON and source-clock gates pending",
+    "weekly/remote/cohort/promotion and persisted artifact eligibility closure remains open"
+  ]
+}

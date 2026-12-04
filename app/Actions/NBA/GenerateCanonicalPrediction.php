@@ -2,11 +2,12 @@
 
 namespace App\Actions\NBA;
 
-use App\Exceptions\Predictions\PredictionLifecycleException;
 use App\Models\CanonicalPrediction;
 use App\Models\NBA\Game;
 use App\Services\NBA\Predictions\NbaCalculator;
 use App\Services\NBA\Predictions\NbaInputSnapshotBuilder;
+use App\Services\Predictions\Basketball\BasketballPolicyCalculator;
+use App\Services\Predictions\Basketball\BasketballPolicyInputSnapshotBuilder;
 use App\Services\Predictions\PredictionLifecycleOrchestrator;
 
 class GenerateCanonicalPrediction
@@ -19,26 +20,8 @@ class GenerateCanonicalPrediction
 
     public function execute(Game $game, bool $publish = true, string $trigger = 'scheduled'): CanonicalPrediction
     {
-        $event = $game->sportEvent;
-
-        if ($event === null) {
-            throw new PredictionLifecycleException('NBA canonical generation requires a linked sport event.');
-        }
-
-        if ($publish) {
-            return $this->orchestrator->generateAndPublish(
-                $event,
-                $this->snapshotBuilder,
-                $this->calculator,
-                trigger: $trigger,
-            );
-        }
-
-        return $this->orchestrator->generate(
-            $event,
-            $this->snapshotBuilder,
-            $this->calculator,
-            trigger: $trigger,
+        return $this->orchestrator->generateForGame(
+            $game, 'nba', new BasketballPolicyInputSnapshotBuilder($this->snapshotBuilder, 'nba'), new BasketballPolicyCalculator($this->calculator, 'nba'), $publish, $trigger,
         );
     }
 }

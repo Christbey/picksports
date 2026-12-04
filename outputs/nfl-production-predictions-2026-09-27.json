@@ -1,0 +1,786 @@
+{
+  "read_at": "2026-09-26T11:26:21-05:00",
+  "canonical_reads": false,
+  "games": [
+    {
+      "id": 1739,
+      "away": "LAC",
+      "home": "BUF",
+      "kickoff": "2026-09-27T12:00:00-05:00",
+      "model": {
+        "predicted_spread": "10.2",
+        "predicted_total": "42.4",
+        "win_probability": "0.730",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-26T01:20:15.000000Z"
+      },
+      "board": {
+        "forecast": {
+          "predicted_total": 42.4,
+          "win_probability": 0.727,
+          "predicted_spread": 10
+        },
+        "forecast_source": "Research forecast",
+        "forecast_at": "2026-09-26T09:37:29-05:00",
+        "research": {
+          "status": "refresh_blocked",
+          "assessed_at": "2026-09-26T09:37:29-05:00",
+          "decision": "hold",
+          "reasons": [
+            "stale_or_missing_news_LAC",
+            "stale_or_missing_roster_LAC",
+            "stale_or_missing_injury_LAC",
+            "stale_roster_LAC",
+            "research_incomplete_or_stale",
+            "research_refresh_failed"
+          ],
+          "evidence_expired": false,
+          "prediction_changed": false,
+          "refresh_blocked_reason": "research_refresh_failed",
+          "researched_at": "2026-09-26T06:52:59-05:00",
+          "expires_at": "2026-09-26T12:52:59-05:00"
+        },
+        "market": {
+          "home_spread": -7,
+          "total": 50.5,
+          "bookmaker": "draftkings",
+          "observed_at": "2026-09-26T16:10:06Z",
+          "historical": false
+        }
+      },
+      "qb_away": "Justin Herbert",
+      "qb_home": "Josh Allen"
+    },
+    {
+      "id": 1740,
+      "away": "CAR",
+      "home": "CLE",
+      "kickoff": "2026-09-27T12:00:00-05:00",
+      "model": {
+        "predicted_spread": "-0.2",
+        "predicted_total": "39.1",
+        "win_probability": "0.500",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-26T01:20:16.000000Z"
+      },
+      "board": {
+        "forecast": {
+          "predicted_total": 39.1,
+          "win_probability": 0.496,
+          "predicted_spread": -0.2
+        },
+        "forecast_source": "Research forecast",
+        "forecast_at": "2026-09-26T09:37:40-05:00",
+        "research": {
+          "status": "refresh_blocked",
+          "assessed_at": "2026-09-26T09:37:40-05:00",
+          "decision": "hold",
+          "reasons": [
+            "stale_or_missing_news_CAR",
+            "stale_or_missing_roster_CAR",
+            "stale_or_missing_injury_CAR",
+            "stale_roster_CAR",
+            "research_incomplete_or_stale",
+            "research_refresh_failed"
+          ],
+          "evidence_expired": false,
+          "prediction_changed": false,
+          "refresh_blocked_reason": "research_refresh_failed",
+          "researched_at": "2026-09-26T05:54:03-05:00",
+          "expires_at": "2026-09-26T11:54:03-05:00"
+        },
+        "market": {
+          "home_spread": 2.5,
+          "total": 42.5,
+          "bookmaker": "draftkings",
+          "observed_at": "2026-09-26T16:10:06Z",
+          "historical": false
+        }
+      },
+      "qb_away": "Bryce Young",
+      "qb_home": "Deshaun Watson"
+    },
+    {
+      "id": 1741,
+      "away": "NYJ",
+      "home": "DET",
+      "kickoff": "2026-09-27T12:00:00-05:00",
+      "model": {
+        "predicted_spread": "10.2",
+        "predicted_total": "40.1",
+        "win_probability": "0.730",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-26T01:20:18.000000Z"
+      },
+      "board": {
+        "forecast": {
+          "predicted_total": 40.1,
+          "win_probability": 0.729,
+          "predicted_spread": 10.2
+        },
+        "forecast_source": "Research forecast",
+        "forecast_at": "2026-09-26T09:37:50-05:00",
+        "research": {
+          "status": "refresh_blocked",
+          "assessed_at": "2026-09-26T09:37:50-05:00",
+          "decision": "hold",
+          "reasons": [
+            "research_incomplete_or_stale",
+            "research_refresh_failed"
+          ],
+          "evidence_expired": false,
+          "prediction_changed": false,
+          "refresh_blocked_reason": "research_refresh_failed",
+          "researched_at": "2026-09-26T05:55:00-05:00",
+          "expires_at": "2026-09-26T11:55:00-05:00"
+        },
+        "market": {
+          "home_spread": -6.5,
+          "total": 48.5,
+          "bookmaker": "draftkings",
+          "observed_at": "2026-09-26T16:10:06Z",
+          "historical": false
+        }
+      },
+      "qb_away": "Geno Smith",
+      "qb_home": "Jared Goff"
+    },
+    {
+      "id": 1742,
+      "away": "HOU",
+      "home": "IND",
+      "kickoff": "2026-09-27T12:00:00-05:00",
+      "model": {
+        "predicted_spread": "-0.2",
+        "predicted_total": "39.7",
+        "win_probability": "0.500",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-26T01:20:19.000000Z"
+      },
+      "board": {
+        "forecast": {
+          "predicted_total": 39.7,
+          "win_probability": 0.496,
+          "predicted_spread": -0.2
+        },
+        "forecast_source": "Research forecast",
+        "forecast_at": "2026-09-26T10:52:19-05:00",
+        "research": {
+          "status": "refresh_blocked",
+          "assessed_at": "2026-09-26T10:52:19-05:00",
+          "decision": "hold",
+          "reasons": [
+            "research_incomplete_or_stale",
+            "research_refresh_failed"
+          ],
+          "evidence_expired": false,
+          "prediction_changed": false,
+          "refresh_blocked_reason": "research_refresh_failed",
+          "researched_at": "2026-09-26T05:56:12-05:00",
+          "expires_at": "2026-09-26T11:56:12-05:00"
+        },
+        "market": {
+          "home_spread": 1.5,
+          "total": 42.5,
+          "bookmaker": "draftkings",
+          "observed_at": "2026-09-26T16:10:06Z",
+          "historical": false
+        }
+      },
+      "qb_away": "C.J. Stroud",
+      "qb_home": "Daniel Jones"
+    },
+    {
+      "id": 1743,
+      "away": "KC",
+      "home": "MIA",
+      "kickoff": "2026-09-27T12:00:00-05:00",
+      "model": {
+        "predicted_spread": "-10.7",
+        "predicted_total": "43.9",
+        "win_probability": "0.270",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-26T01:20:20.000000Z"
+      },
+      "board": {
+        "forecast": {
+          "predicted_total": 43.9,
+          "win_probability": 0.266,
+          "predicted_spread": -10.7
+        },
+        "forecast_source": "Research forecast",
+        "forecast_at": "2026-09-26T10:52:28-05:00",
+        "research": {
+          "status": "reviewed",
+          "assessed_at": "2026-09-26T10:52:28-05:00",
+          "decision": "pass",
+          "reasons": [],
+          "evidence_expired": false,
+          "prediction_changed": false,
+          "refresh_blocked_reason": null,
+          "researched_at": "2026-09-26T07:08:10-05:00",
+          "expires_at": "2026-09-26T13:08:10-05:00"
+        },
+        "market": {
+          "home_spread": 10,
+          "total": 45.5,
+          "bookmaker": "draftkings",
+          "observed_at": "2026-09-26T16:10:06Z",
+          "historical": false
+        }
+      },
+      "qb_away": "Patrick Mahomes",
+      "qb_home": "Malik Willis"
+    },
+    {
+      "id": 1744,
+      "away": "TEN",
+      "home": "NYG",
+      "kickoff": "2026-09-27T12:00:00-05:00",
+      "model": {
+        "predicted_spread": "3.5",
+        "predicted_total": "37.3",
+        "win_probability": "0.590",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-26T01:20:21.000000Z"
+      },
+      "board": {
+        "forecast": {
+          "predicted_total": 35.6,
+          "win_probability": 0.593,
+          "predicted_spread": 3.7
+        },
+        "forecast_source": "Research forecast",
+        "forecast_at": "2026-09-26T10:52:37-05:00",
+        "research": {
+          "status": "refresh_blocked",
+          "assessed_at": "2026-09-26T10:52:37-05:00",
+          "decision": "hold",
+          "reasons": [
+            "research_incomplete_or_stale",
+            "research_refresh_failed"
+          ],
+          "evidence_expired": false,
+          "prediction_changed": false,
+          "refresh_blocked_reason": "research_refresh_failed",
+          "researched_at": "2026-09-26T06:08:11-05:00",
+          "expires_at": "2026-09-26T12:08:11-05:00"
+        },
+        "market": {
+          "home_spread": -2.5,
+          "total": 37.5,
+          "bookmaker": "draftkings",
+          "observed_at": "2026-09-26T16:10:06Z",
+          "historical": false
+        }
+      },
+      "qb_away": "Cam Ward",
+      "qb_home": "Jameis Winston"
+    },
+    {
+      "id": 1745,
+      "away": "CIN",
+      "home": "PIT",
+      "kickoff": "2026-09-27T12:00:00-05:00",
+      "model": {
+        "predicted_spread": "-3.6",
+        "predicted_total": "41.4",
+        "win_probability": "0.410",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-26T01:20:22.000000Z"
+      },
+      "board": {
+        "forecast": {
+          "predicted_total": 41.4,
+          "win_probability": 0.41,
+          "predicted_spread": -3.6
+        },
+        "forecast_source": "Research forecast",
+        "forecast_at": "2026-09-26T10:52:45-05:00",
+        "research": {
+          "status": "refresh_blocked",
+          "assessed_at": "2026-09-26T10:52:45-05:00",
+          "decision": "hold",
+          "reasons": [
+            "research_incomplete_or_stale",
+            "research_refresh_failed"
+          ],
+          "evidence_expired": false,
+          "prediction_changed": false,
+          "refresh_blocked_reason": "research_refresh_failed",
+          "researched_at": "2026-09-26T06:09:08-05:00",
+          "expires_at": "2026-09-26T12:09:08-05:00"
+        },
+        "market": {
+          "home_spread": 3.5,
+          "total": 42.5,
+          "bookmaker": "draftkings",
+          "observed_at": "2026-09-26T16:10:06Z",
+          "historical": false
+        }
+      },
+      "qb_away": "Joe Burrow",
+      "qb_home": "Aaron Rodgers"
+    },
+    {
+      "id": 1746,
+      "away": "SEA",
+      "home": "WSH",
+      "kickoff": "2026-09-27T12:00:00-05:00",
+      "model": {
+        "predicted_spread": "-8.6",
+        "predicted_total": "38.4",
+        "win_probability": "0.300",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-26T01:20:24.000000Z"
+      },
+      "board": {
+        "forecast": null,
+        "forecast_source": "Model forecast",
+        "forecast_at": "2026-09-25T20:20:24-05:00",
+        "research": {
+          "status": "refresh_blocked",
+          "assessed_at": "2026-09-26T11:07:16-05:00",
+          "decision": "hold",
+          "reasons": [
+            "research_incomplete_or_stale",
+            "research_refresh_failed",
+            "research_candidate_changed"
+          ],
+          "evidence_expired": false,
+          "prediction_changed": true,
+          "refresh_blocked_reason": "research_refresh_failed",
+          "researched_at": "2026-09-26T06:10:06-05:00",
+          "expires_at": "2026-09-26T12:10:06-05:00"
+        },
+        "market": {
+          "home_spread": 7.5,
+          "total": 40.5,
+          "bookmaker": "draftkings",
+          "observed_at": "2026-09-26T16:10:06Z",
+          "historical": false
+        }
+      },
+      "qb_away": "Sam Darnold",
+      "qb_home": "Marcus Mariota"
+    },
+    {
+      "id": 1747,
+      "away": "NE",
+      "home": "JAX",
+      "kickoff": "2026-09-27T12:00:00-05:00",
+      "model": {
+        "predicted_spread": "3.7",
+        "predicted_total": "41.2",
+        "win_probability": "0.590",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-26T01:20:25.000000Z"
+      },
+      "board": {
+        "forecast": {
+          "predicted_total": 41.2,
+          "win_probability": 0.592,
+          "predicted_spread": 3.7
+        },
+        "forecast_source": "Research forecast",
+        "forecast_at": "2026-09-26T11:07:25-05:00",
+        "research": {
+          "status": "refresh_blocked",
+          "assessed_at": "2026-09-26T11:07:25-05:00",
+          "decision": "hold",
+          "reasons": [
+            "research_incomplete_or_stale",
+            "research_refresh_failed"
+          ],
+          "evidence_expired": false,
+          "prediction_changed": false,
+          "refresh_blocked_reason": "research_refresh_failed",
+          "researched_at": "2026-09-26T06:22:55-05:00",
+          "expires_at": "2026-09-26T12:22:55-05:00"
+        },
+        "market": {
+          "home_spread": -3,
+          "total": 46.5,
+          "bookmaker": "draftkings",
+          "observed_at": "2026-09-26T16:10:06Z",
+          "historical": false
+        }
+      },
+      "qb_away": "Drake Maye",
+      "qb_home": "Trevor Lawrence"
+    },
+    {
+      "id": 1748,
+      "away": "ARI",
+      "home": "SF",
+      "kickoff": "2026-09-27T15:05:00-05:00",
+      "model": {
+        "predicted_spread": "7.1",
+        "predicted_total": "39.7",
+        "win_probability": "0.710",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-26T01:20:26.000000Z"
+      },
+      "board": {
+        "forecast": {
+          "predicted_total": 39.7,
+          "win_probability": 0.711,
+          "predicted_spread": 7.1
+        },
+        "forecast_source": "Research forecast",
+        "forecast_at": "2026-09-26T11:07:34-05:00",
+        "research": {
+          "status": "reviewed",
+          "assessed_at": "2026-09-26T11:07:34-05:00",
+          "decision": "pass",
+          "reasons": [],
+          "evidence_expired": false,
+          "prediction_changed": false,
+          "refresh_blocked_reason": null,
+          "researched_at": "2026-09-26T07:23:17-05:00",
+          "expires_at": "2026-09-26T13:23:17-05:00"
+        },
+        "market": {
+          "home_spread": -8.5,
+          "total": 47.5,
+          "bookmaker": "draftkings",
+          "observed_at": "2026-09-26T16:10:06Z",
+          "historical": false
+        }
+      },
+      "qb_away": "Jacoby Brissett",
+      "qb_home": "Brock Purdy"
+    },
+    {
+      "id": 1749,
+      "away": "MIN",
+      "home": "TB",
+      "kickoff": "2026-09-27T15:05:00-05:00",
+      "model": {
+        "predicted_spread": "-3.6",
+        "predicted_total": "41.8",
+        "win_probability": "0.410",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-26T01:20:27.000000Z"
+      },
+      "board": {
+        "forecast": null,
+        "forecast_source": "Model forecast",
+        "forecast_at": "2026-09-25T20:20:27-05:00",
+        "research": {
+          "status": "refresh_blocked",
+          "assessed_at": "2026-09-26T11:07:43-05:00",
+          "decision": "hold",
+          "reasons": [
+            "research_incomplete_or_stale",
+            "research_refresh_failed",
+            "research_evidence_expired"
+          ],
+          "evidence_expired": true,
+          "prediction_changed": false,
+          "refresh_blocked_reason": "research_refresh_failed",
+          "researched_at": "2026-09-26T01:37:45-05:00",
+          "expires_at": "2026-09-26T07:37:45-05:00"
+        },
+        "market": {
+          "home_spread": 1.5,
+          "total": 42.5,
+          "bookmaker": "draftkings",
+          "observed_at": "2026-09-26T16:10:06Z",
+          "historical": false
+        }
+      },
+      "qb_away": "Kyler Murray",
+      "qb_home": "Baker Mayfield"
+    },
+    {
+      "id": 1750,
+      "away": "BAL",
+      "home": "DAL",
+      "kickoff": "2026-09-27T15:25:00-05:00",
+      "model": {
+        "predicted_spread": "-5.9",
+        "predicted_total": "45.3",
+        "win_probability": "0.340",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-26T01:20:28.000000Z"
+      },
+      "board": {
+        "forecast": null,
+        "forecast_source": "Model forecast",
+        "forecast_at": "2026-09-25T20:20:28-05:00",
+        "research": {
+          "status": "refresh_blocked",
+          "assessed_at": "2026-09-26T11:22:21-05:00",
+          "decision": "hold",
+          "reasons": [
+            "research_incomplete_or_stale",
+            "research_refresh_failed",
+            "research_evidence_expired"
+          ],
+          "evidence_expired": true,
+          "prediction_changed": false,
+          "refresh_blocked_reason": "research_refresh_failed",
+          "researched_at": "2026-09-26T03:38:18-05:00",
+          "expires_at": "2026-09-26T09:38:18-05:00"
+        },
+        "market": {
+          "home_spread": 3.5,
+          "total": 53.5,
+          "bookmaker": "draftkings",
+          "observed_at": "2026-09-26T16:10:06Z",
+          "historical": false
+        }
+      },
+      "qb_away": "Lamar Jackson",
+      "qb_home": "Dak Prescott"
+    },
+    {
+      "id": 1751,
+      "away": "LV",
+      "home": "NO",
+      "kickoff": "2026-09-27T15:25:00-05:00",
+      "model": {
+        "predicted_spread": "0.8",
+        "predicted_total": "40.3",
+        "win_probability": "0.520",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-26T01:20:29.000000Z"
+      },
+      "board": {
+        "forecast": null,
+        "forecast_source": "Model forecast",
+        "forecast_at": "2026-09-25T20:20:29-05:00",
+        "research": {
+          "status": "refresh_blocked",
+          "assessed_at": "2026-09-26T11:22:34-05:00",
+          "decision": "hold",
+          "reasons": [
+            "research_incomplete_or_stale",
+            "research_refresh_failed",
+            "research_evidence_expired"
+          ],
+          "evidence_expired": true,
+          "prediction_changed": false,
+          "refresh_blocked_reason": "research_refresh_failed",
+          "researched_at": "2026-09-26T03:39:05-05:00",
+          "expires_at": "2026-09-26T09:39:05-05:00"
+        },
+        "market": {
+          "home_spread": -3,
+          "total": 43.5,
+          "bookmaker": "draftkings",
+          "observed_at": "2026-09-26T16:10:06Z",
+          "historical": false
+        }
+      },
+      "qb_away": "Kirk Cousins",
+      "qb_home": "Tyler Shough"
+    },
+    {
+      "id": 1752,
+      "away": "LAR",
+      "home": "DEN",
+      "kickoff": "2026-09-27T19:20:00-05:00",
+      "model": {
+        "predicted_spread": "-0.3",
+        "predicted_total": "40.1",
+        "win_probability": "0.490",
+        "model_version": "nfl-historical-elo-v2-career-regular-v2",
+        "updated_at": "2026-09-26T01:20:30.000000Z"
+      },
+      "board": {
+        "forecast": {
+          "predicted_total": 41.8,
+          "win_probability": 0.494,
+          "predicted_spread": -0.3
+        },
+        "forecast_source": "Research forecast",
+        "forecast_at": "2026-09-26T06:40:13-05:00",
+        "research": {
+          "status": "reviewed",
+          "assessed_at": "2026-09-26T06:40:13-05:00",
+          "decision": "pass",
+          "reasons": [],
+          "evidence_expired": false,
+          "prediction_changed": false,
+          "refresh_blocked_reason": null,
+          "researched_at": "2026-09-26T06:40:01-05:00",
+          "expires_at": "2026-09-26T12:40:01-05:00"
+        },
+        "market": {
+          "home_spread": 2.5,
+          "total": 44.5,
+          "bookmaker": "draftkings",
+          "observed_at": "2026-09-26T16:10:06Z",
+          "historical": false
+        }
+      },
+      "qb_away": "Matthew Stafford",
+      "qb_home": "Bo Nix"
+    }
+  ],
+  "report_policy": {
+    "date": "2026-09-27",
+    "timezone": "America/Chicago",
+    "forecast_source": "saved legacy model row, not research-preview revisions",
+    "spread_minimum_points": 2,
+    "production_modified": false
+  },
+  "report_rows": [
+    {
+      "game": "LAC @ BUF",
+      "time": "12:00",
+      "winner": "BUF",
+      "prob": 73,
+      "margin": 10.2,
+      "spread": "BUF -7",
+      "edge": "3.2",
+      "total": 42.4,
+      "research": "refresh_blocked"
+    },
+    {
+      "game": "CAR @ CLE",
+      "time": "12:00",
+      "winner": "CAR",
+      "prob": 50,
+      "margin": 0.2,
+      "spread": "CLE +2.5",
+      "edge": "2.3",
+      "total": 39.1,
+      "research": "refresh_blocked"
+    },
+    {
+      "game": "NYJ @ DET",
+      "time": "12:00",
+      "winner": "DET",
+      "prob": 73,
+      "margin": 10.2,
+      "spread": "DET -6.5",
+      "edge": "3.7",
+      "total": 40.1,
+      "research": "refresh_blocked"
+    },
+    {
+      "game": "HOU @ IND",
+      "time": "12:00",
+      "winner": "HOU",
+      "prob": 50,
+      "margin": 0.2,
+      "spread": "Pass",
+      "edge": "1.3",
+      "total": 39.7,
+      "research": "refresh_blocked"
+    },
+    {
+      "game": "KC @ MIA",
+      "time": "12:00",
+      "winner": "KC",
+      "prob": 73,
+      "margin": 10.7,
+      "spread": "Pass",
+      "edge": "0.7",
+      "total": 43.9,
+      "research": "reviewed"
+    },
+    {
+      "game": "TEN @ NYG",
+      "time": "12:00",
+      "winner": "NYG",
+      "prob": 59,
+      "margin": 3.5,
+      "spread": "Pass",
+      "edge": "1.0",
+      "total": 37.3,
+      "research": "refresh_blocked"
+    },
+    {
+      "game": "CIN @ PIT",
+      "time": "12:00",
+      "winner": "CIN",
+      "prob": 59,
+      "margin": 3.6,
+      "spread": "Pass",
+      "edge": "0.1",
+      "total": 41.4,
+      "research": "refresh_blocked"
+    },
+    {
+      "game": "SEA @ WSH",
+      "time": "12:00",
+      "winner": "SEA",
+      "prob": 70,
+      "margin": 8.6,
+      "spread": "Pass",
+      "edge": "1.1",
+      "total": 38.4,
+      "research": "refresh_blocked"
+    },
+    {
+      "game": "NE @ JAX",
+      "time": "12:00",
+      "winner": "JAX",
+      "prob": 59,
+      "margin": 3.7,
+      "spread": "Pass",
+      "edge": "0.7",
+      "total": 41.2,
+      "research": "refresh_blocked"
+    },
+    {
+      "game": "ARI @ SF",
+      "time": "15:05",
+      "winner": "SF",
+      "prob": 71,
+      "margin": 7.1,
+      "spread": "Pass",
+      "edge": "1.4",
+      "total": 39.7,
+      "research": "reviewed"
+    },
+    {
+      "game": "MIN @ TB",
+      "time": "15:05",
+      "winner": "MIN",
+      "prob": 59,
+      "margin": 3.6,
+      "spread": "MIN -1.5",
+      "edge": "2.1",
+      "total": 41.8,
+      "research": "refresh_blocked"
+    },
+    {
+      "game": "BAL @ DAL",
+      "time": "15:25",
+      "winner": "BAL",
+      "prob": 66,
+      "margin": 5.9,
+      "spread": "BAL -3.5",
+      "edge": "2.4",
+      "total": 45.3,
+      "research": "refresh_blocked"
+    },
+    {
+      "game": "LV @ NO",
+      "time": "15:25",
+      "winner": "NO",
+      "prob": 52,
+      "margin": 0.8,
+      "spread": "LV +3",
+      "edge": "2.2",
+      "total": 40.3,
+      "research": "refresh_blocked"
+    },
+    {
+      "game": "LAR @ DEN",
+      "time": "19:20",
+      "winner": "LAR",
+      "prob": 51,
+      "margin": 0.3,
+      "spread": "DEN +2.5",
+      "edge": "2.2",
+      "total": 40.1,
+      "research": "reviewed"
+    }
+  ]
+}

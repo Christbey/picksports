@@ -1,0 +1,46 @@
+{
+  "files": 4,
+  "lines": 484,
+  "coverage_sha256": "ff2489fe2ad0a94b539ca00885cd037b1465fadc58ae1d40954b98e5f16a55a1",
+  "rows": [
+    {
+      "path": "resources/js/components/game-page/TopPerformersCard.vue",
+      "sha256": "a504ed5e9f08eb8594fc9dff5759c5fa1087d93a6a85a440675e85370e03affb",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 149,
+      "semantic_notes": "Whole current149line revalidation of accepted UI repair: display_name/name/ID fallback, only finite numeric observed counts and nullish rebound fallback, genuine0 preserved in list/table. Existing peer/test proof not new runtime qualification or first-read credit.",
+      "first_read_credit": "false"
+    },
+    {
+      "path": "resources/js/components/dashboard/DashboardPredictionRow.vue",
+      "sha256": "3824e5c1a4970468ffc37328a016ca6b4c1f3f6b0710014a52028291e8f26360",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 87,
+      "semantic_notes": "Stored observed status/score and pregame winner/spread/total grade, explicit dashboard signal and accessible expanded row; same props to detailed card. No current live replacement of pregame columns.",
+      "first_read_credit": "current_complete_read"
+    },
+    {
+      "path": "resources/js/components/predictions/PredictionTableRow.vue",
+      "sha256": "9a75d6383010ef88f43b37c8da5bd63450f668e97c63654002043c32e8a2c15e",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 125,
+      "semantic_notes": "Shared current observed game helpers and logo fallback, canonical margin to displayed favorite handicap, dashboard versus ordinary model column distinction, accessible detail-only expansion; no independently approved recommendation inferred.",
+      "first_read_credit": "current_complete_read"
+    },
+    {
+      "path": "resources/js/components/predictions/PredictionBoardResults.vue",
+      "sha256": "ebdb99a09c8794f0485b5b403bd2c99521c10f581d765e8019a6addff6f81424",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 123,
+      "semantic_notes": "Context-owned loading skeleton, errors distinct from empty, desktop/table and mobile/cards share exact filtered list/game href, logos deferred after first3, filterclear only supported empty condition. Imported context/helpers separately reviewed.",
+      "first_read_credit": "current_complete_read"
+    }
+  ],
+  "publication_status": "PUBLISHED_AFTER_ROOT_CAPTURE_RELEASE",
+  "scope": "Complete current private source, TopPerformers prior repair explicitly reused no new firstread/runtime credit.",
+  "held_draft_sha256": "24ed331f255491d679dcbb974f7df60114ba9dfac8140f53350765669bdf706f"
+}

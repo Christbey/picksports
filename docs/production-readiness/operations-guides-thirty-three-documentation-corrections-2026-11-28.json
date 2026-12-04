@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-28T00:36:04.425522+00:00",
+  "scope": "Dated additive historical/default documentation corrections only; no configuration, version activation, code or index changes",
+  "changes": [
+    {
+      "tree": "shared",
+      "path": "docs/operations/nfl-research-cost-controls.md",
+      "before_sha256": "c796b25f5bc531426669155ba4662b3a21d341aad3f770ba06c32b5cc9295176",
+      "after_sha256": "c6a190f03e1449b38d04cd6addcee76c473dfe2390e32f79d066df6fa33d4221",
+      "backup": "/private/tmp/ops-operational-guides-thirty-correction-preimages-20261128/shared/docs/operations/nfl-research-cost-controls.md"
+    },
+    {
+      "tree": "shared",
+      "path": "docs/operations/nfl-prop-model-v3.md",
+      "before_sha256": "257d7af727d00dc4f536e96fdba5bb56a3630ab9f95b7e28cf524981dd111d72",
+      "after_sha256": "021f12475318030b669e29b1ad0b26358e27c0a59b22d2ab8fc2af1b87eaa395",
+      "backup": "/private/tmp/ops-operational-guides-thirty-correction-preimages-20261128/shared/docs/operations/nfl-prop-model-v3.md"
+    },
+    {
+      "tree": "private",
+      "path": "docs/operations/nfl-research-cost-controls.md",
+      "before_sha256": "d3809766a6d89fca6b6c885a85019f66f6873083233fdd97f4f7653d041473e7",
+      "after_sha256": "c3c6a120225eb2d3129a6ae4a5c79667d493dd908f5178e7a7fcb77a7cd9a5bd",
+      "backup": "/private/tmp/ops-operational-guides-thirty-correction-preimages-20261128/private/docs/operations/nfl-research-cost-controls.md"
+    },
+    {
+      "tree": "private",
+      "path": "docs/operations/nfl-prop-model-v3.md",
+      "before_sha256": "257d7af727d00dc4f536e96fdba5bb56a3630ab9f95b7e28cf524981dd111d72",
+      "after_sha256": "021f12475318030b669e29b1ad0b26358e27c0a59b22d2ab8fc2af1b87eaa395",
+      "backup": "/private/tmp/ops-operational-guides-thirty-correction-preimages-20261128/private/docs/operations/nfl-prop-model-v3.md"
+    }
+  ],
+  "source_checks": {
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/config/nfl_research.php": "a6d428e0546874f60c362d3885ec7c82ff6f7470d54d93bb70e29f00921455af",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/config/nfl.php": "52ab53c23300ef63a8110af76cc586cc9cf0fc7dbceb58224fad8f3d235dd302",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/app/Services/BettingRecommendations/PlayerPropAnalyzer.php": "91cb9c398d6520f7059caca4b321edce4a9d137235b1b5b789a50ca72186a78e"
+  }
+}

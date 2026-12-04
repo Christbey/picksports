@@ -1,0 +1,10 @@
+{
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/public-asset-metadata112-private-proof-20261128.tar.gz",
+  "sha256": "e785104db5bdbc820c42f7fc6470d3a43fa43f7ba45f085c6b8f92bf6ba21576",
+  "bytes": 126090,
+  "members": 16,
+  "payloads": 15,
+  "stream_verified": true,
+  "latest_success_pointer_changed": false,
+  "scope": "Private metadata112 only, no deployment/fullsuite"
+}

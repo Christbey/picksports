@@ -1,0 +1,39 @@
+{
+  "schema": "strict-private-cbb-roster-quiet-adoption-v1",
+  "at_utc": "2026-11-27T22:43:32.236017+00:00",
+  "manifest": "/private/tmp/root-roster-quiet-v8t0jg3l/overlay/manifest.json",
+  "manifest_sha256": "f96d191601d24d10131969d82f682c70bc954a3fd50549b9c4db060e18ccb3cb",
+  "changes": [
+    {
+      "path": "app/Models/CBB/RosterEntry.php",
+      "source": "/private/tmp/root-roster-quiet-v8t0jg3l/overlay/source/app/Models/CBB/RosterEntry.php",
+      "expected_preimage_sha256": "873acde0b975c96168c62e75fa23159933815643a1e1c36dc95dfdaabdcb5bd0",
+      "sha256": "c38a19157b0ae0b49757182fabac91b1291b12addf9edb8b759386d4029c7643"
+    },
+    {
+      "path": "app/Models/CBB/RosterSnapshot.php",
+      "source": "/private/tmp/root-roster-quiet-v8t0jg3l/overlay/source/app/Models/CBB/RosterSnapshot.php",
+      "expected_preimage_sha256": "00bb85360aba21e6c2910681352800e3e658ac8b6e8ccb1a7d9bed8a256e488c",
+      "sha256": "4211ccbfbf9929e8c4aca79498425719af0ec37fd722b1d1fb218141bf38b9b5"
+    },
+    {
+      "path": "tests/Feature/CBB/RosterObservationImmutabilityBoundaryTest.php",
+      "source": "/private/tmp/root-roster-quiet-v8t0jg3l/overlay/source/tests/Feature/CBB/RosterObservationImmutabilityBoundaryTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "140a57622c0b880a838a8388c0d4fcb0ef72b62d9933be2721cbbcacb41c306a"
+    }
+  ],
+  "peer": {
+    "path": "/private/tmp/frontend-cbb-roster-quiet-three-peer-2026-11-27.json",
+    "sha256": "3ec3ac2472e900ab0a7b4b6373ad71b559b9c8b284351d6b9b865ea3bca4ab7f"
+  },
+  "proof": "Before10quietfail4ordinary+1creationpositive29assert;formatted74/775portable;nativeSAME15/49@128M11.25Pest11.37wrapper,6763source15859vendor206client/envstable,382/269,zero grants/instruments,stopped/socketPIDabsent.",
+  "scope": "Two CBB roster models reuse existing immutable-model guard+new15caseFeature,originalerror/newcreation/knownAt androsterAPIcohort retained;Full9 excludeslatercode.",
+  "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/cbb-roster-quiet-adoption-backup",
+  "limits": [
+    "Persisted no-op saves/unsaved delete now refused by existing shared trait; no legitimate ingest/API compatibility failure in selected cohort",
+    "Rawquery/admin/cascades/privileged exists tamper/concurrency/PIT guarantees remain separate",
+    "No shared application or production/deployment/science change"
+  ],
+  "source_posts_verified": true
+}

@@ -1,0 +1,58 @@
+{
+  "utc": "2026-11-27T15:12:58.171623+00:00",
+  "manifest_sha256": "5c32fe07b02799cad0f30da3fed81b1b7271ba6c836612b58dc5da8ce2f4e3d2",
+  "before": "ActualSQLite3genuine failures1reusepositive7assert1.98s256M: missingrolledbackparent reused; artifactparameters conflated; delimitercollision acrossversionfields",
+  "after": "Finalformatted37/250PASS2.79s256M includes all5 cache controls and selectedexisting feedback/snapshot/NFL+WCBB contracts; exact2PintPASS",
+  "repair": [
+    "Tagged list/map/value cache-only canonicalization and typed sorted map entries preserve nested JSONcontainer shape; JSONtuple removes separators and includes parameters",
+    "Checkcachedparent ID on currentwriter connection before reuse; discard cache entry when own rolledback parent is absent",
+    "Preserves sameparameter dictionary-order reuse and publicsignature; no changes to codeVersion/create/scientificdefaults or historicalrows"
+  ],
+  "limitations": [
+    "Focused ownCOW captured earlier; changed service/model/newtest before/after bytes recorded. Selected consumer test hashes checked post-run against current private source, not independently attested during execution; not entire current integration.",
+    "PrimaryPDOlookup is not nativecurrentlocking-read classification or wholeModelRunstatus/parameter immutability proof; no added parentlocks",
+    "One indexedparent lookup per cachehit; throughput/query budgets require combined/fullacceptance; no capacity guarantee",
+    "Existing Git/version-file IO, publiccreate save/observer admission, nonfinite/unboundedgenericmetadata and inheritedtransaction contexts are not repaired",
+    "ModelRun metadata outside parameters remains original first-writer cachepolicy; this is not an execution-authority token",
+    "No actual providers/model fit/native/prod access; excluded frozenfull5",
+    "Published configHash canonicalization is deliberately unchanged; this is cache identity only, not a new/versioned global configuration-hash protocol."
+  ],
+  "evidence": {
+    "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-before.json": "87dc2f027a8be9ef58b44839eff5ff3944799e82d1cb9fafda1a632c9a98d889",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-before.log": "aa6bc65a61c6ea725f9014573d336354afbb248db89a6023a85682bb32b162cf",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-after.json": "91aa91afa2b66e61d92b9f7da9a693d5027062160af91d289fd5ba0e8ac4d8cf",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-after.log": "ae18567ff751adea45bbfdc1157484c80c383011417ecd6c596c5a5657180f5b",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-compat.json": "fbec4ee4315e50e632074595385ad74dfb30681d83cfba6c83dd09cb9fbbd6e9",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-compat.log": "5419314c7a118371ee00b9697ae624a9e5b5165aedb2e653c3e15f2a0cb5ddc8",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-pint.log": "1e01d02d2cb94fb59b56f79e03119ad172f19f4014e72ffc4c2de02625ba631e",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/ModelRunRecorder.before-cache.php": "290e80f8ac00163a4ea2fda5ba8431eb865eb33c2f102cadbac189fde86c5ebd",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-shape-before.json": "2d27a77dc33a02ba48d3780fa17b7ea25252b763feaf7fa1169acd2d946737c5",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-shape-before.log": "8970f5d43c0c26c8869a599b5ed4fec946c632677ef3840728ffc753c874bc43",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-final.json": "5bea37f7487d749b93e2b76b99337501785769cd1eb4e99b4e1fa6beee5baa0e",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-final.log": "c4f81576c6fa02381ddbd69a4417849969f4eee2e57855d1b1cf145bad613213",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-shape-pint.log": "1e01d02d2cb94fb59b56f79e03119ad172f19f4014e72ffc4c2de02625ba631e",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/ModelRunRecorder.before-shape.php": "2eb7109ecd21637091cbfef023c72c41d081061fba009586281e5e5671e3a06c",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-first4-test.php": "019d31e0544ed82a5a95ac24c4bec1eb8f4153aa41e7e28fc7e94f9cc3975be3",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-manifest-first-peer.json": "d7986e84a275c76b0ee74f9997fcd394321a526251d5cf49287401223ffb00e0",
+    "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-report-first-peer.json": "81ef629489e980943798de48cf55a2fecc39e0b1874a7dcb2f66f25a70924480"
+  },
+  "runner": {
+    "path": "/private/tmp/picksports-model-run-cache-runner-20261127.py",
+    "sha256": "88ec18212e71d017b1d93ef11a2ac25b17e9317d99ee385a7062a226d71326c9"
+  },
+  "shared_changed": false,
+  "production_changed": false,
+  "post_run_compatibility_test_hashes": {
+    "tests/Feature/Sports/ShadowModelFeedbackTest.php": "de080b4d0d1eb06776ad94c487c049455acad580db0abac07d6d8450db054c50",
+    "tests/Feature/Predictions/PredictionFeatureSnapshotArchiveTest.php": "2ce42f2e324c672a1ce7acff2817d1a4d9823fb73ecbb6fb1e7ac8fe4dc99747",
+    "tests/Feature/NFL/GeneratePredictionsCommandTest.php": "1b24fabe78705ba30b88ee25537b7ff613d6fec704f31837fc543bf01123c9b9",
+    "tests/Feature/WCBB/GeneratePredictionsCommandTest.php": "b62911694f60e9b070fedea8d87dccaefd295b1cf1c6ddf44a0d178f51b115a6"
+  },
+  "original_after": "Formatted4/9focusPASS4.46s; selectedexisting feedback/snapshot/NFL+WCBB generation compatibility36/248PASS3.09s256M; exact2PintPASS",
+  "peer_found_before": "Initialdraft preserved: nested numeric-key map became a list after ksort in legacycanonicalize; actual1genuinefail4positive10assert1.93s256M",
+  "first_peer_runner_reconstruction": {
+    "path": "/private/tmp/picksports-oauth-boundary-co7731m1/run-cache-first-peer-runner-reconstructed.py",
+    "sha256": "5a84ec10d1dd35b9b57f9b1d12b0364e9b1bfd30a80662688bb7f5700964b9d5",
+    "note": "Recovered byte-exact prior recorded runner by inverse stage-only edits, posthoc reconstruction not contemporaneous independent preservation"
+  }
+}

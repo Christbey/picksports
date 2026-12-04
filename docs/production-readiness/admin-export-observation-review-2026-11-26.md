@@ -1,0 +1,17 @@
+# Admin export observation integrity
+
+Reviewed 13 genuinely new full-source paths in the contiguous admin export client/resource chain. The controller and FormRequest were fully reread but already had account/request receipts, so are supplemental rather than new coverage. The coverage CSV records exact current hashes, depth and limits.
+
+Actual before controls established missing probability becoming a50% Home pick, missing confidence becoming numeric zero, unknown canvas badges, ambiguous home-probability labels, date-only casts displaying midnight, exported sport labels following pending selectors rather than received data, Under pushes counted as wins, richer observed records being ignored, and cross-sport stale selectors being resubmitted. Before receipts and diagnostic attempts are retained separately in verification JSON.
+
+Repairs preserve nullable probabilities/confidence/picks; observed zero stays zero. Known-input relative ranking math is unchanged, but missing inputs stay outside ranking, and scores are explicitly /100 with a not-a-probability disclosure. Home probability is labeled as such. Legacy decimal wire strings and canonical numeric values are typed/formatted without accepting malformed/nonfinite values; canonical IDs may be strings. Missing card/table statistics are N/A, with actual drawing controls.
+
+Kickoff fields consume the unchanged strict current stored-clock helper for the three UTC sport families this admin endpoint admits (NBA/NFL/CBB) and MlbGameStart::for for MLB. They do not format a calendar date as time or prefer cached canonical events. Unknown imported NFL midnight carriers remain unknown; genuine midnight remains valid. Date-only legacy MLB stays unknown. Known instants display explicitly in UTC; fallback calendar labels explicitly say Time unavailable. Helpers' other three UTC model families are unchanged and are not claimed executed by this admin endpoint.
+
+Hit counts prefer the source's richer cover_record and explicit side counts, exposing pushes. Sparse Under records remain unknown; they are not derived by subtracting over hits from all games. The old valid3/5 fixture now explicitly supplies under3/push0 and keeps its original assertion. No source grading, observations, weights, training, approval or historical records changed.
+
+Exports remain bound to received props.sport while selectors change; sport changes clear old game/date/market/season selections before submitting. These are synthetic state/label defects, not evidence of server authorization leakage. Route auth/admin gates are unchanged. This admin flow exposes PNG cards/tables only; unrelated FA-02 CSV formula protections were not changed or newly certified.
+
+Final scoped PHP:26 passed/534 assertions/3.31 seconds (8 new HTTP cases, existing admin positive and17 canonical Vue source consumers). Focused frontend16 pass; frozen full frontend531 pass/6.626 seconds. Global quality:check passed, including resource Prettier, ESLint and vue-tsc; exact owned PHP Pint passed. Initial wrong compatibility test directory exited before testing and was corrected; two unused formatter bindings were removed after lint. No assertions/guards were weakened to pass.
+
+No real provider, model, training, customer download/message, native engine, max-volume or deployment operation ran. This postdates the root6120-source suite and is not whole-app/build/activation certification. PNG pixel/layout QA, source freshness and scientific validation remain outside this contract repair.

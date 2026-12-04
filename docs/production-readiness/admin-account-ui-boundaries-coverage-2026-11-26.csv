@@ -1,0 +1,12 @@
+path,sha256,status,depth,scope
+resources/js/pages/Admin/Users.vue,497bc34c6144ca42b02a6a9d9983045b316198d01cbc388c1fd3a63860bf7062,reviewed,full file,fresh primary UI read
+resources/js/pages/Admin/Permissions.vue,886935f0e8fff28d8809a37be9d0844c2d8402a832c1e0ada8cd8a9ab65f2842,reviewed,full file,fresh primary UI read
+resources/js/pages/Admin/Tiers/Form.vue,92d9509a90068c9861952b310a3a5aee4a40d4b1e683bfe89c732a348276002a,reviewed,full file,fresh primary UI read
+resources/js/pages/Admin/Tiers/Index.vue,4acfcef3970454f44e671f564c89143aa21b826b7f1e91c870ea3e509c6c1f6d,reviewed,full file,fresh primary UI read
+app/Http/Controllers/Admin/UserOverviewController.php,1a68810727ad7904f7affbe1e963643fb9a3a64c411819dc1164d15c27a9076b,reviewed,full file,supplemental current route/request/resource consumer read; not fresh primary count
+app/Http/Controllers/Admin/PermissionController.php,037ab1774330dd585e0a585fcd03ec68d545e644276fada2ddfca91fab9df781,reviewed,full file,supplemental current route/request/resource consumer read; not fresh primary count
+app/Http/Controllers/Admin/TierController.php,a1feddc1f255b208b7168fe0214031f8218df371f892e2df45484f7c6cd2536b,reviewed,full file,supplemental current route/request/resource consumer read; not fresh primary count
+app/Http/Requests/Admin/TierRequest.php,ed7eb17663a9274ed9e57f021ceb45a0f57cb36a1d6a62454143aa8083def8bb,reviewed,full file,supplemental current route/request/resource consumer read; not fresh primary count
+app/Http/Requests/StoreSubmissionRequest.php,dd5c2b9260cb27297d241bd492e8bf06cb0eff15d3919bd79838056060f97f07,reviewed,full file,supplemental current route/request/resource consumer read; not fresh primary count
+app/Http/Controllers/SubmissionController.php,fabc2e4e6025afbd19f8191148c7781e977eff4b2626ad8ad9b87c84df3cdf2a,reviewed,full file,supplemental current route/request/resource consumer read; not fresh primary count
+app/Http/Resources/Admin/SubscriptionTierAdminResource.php,3b1b317364c35d2e77e044903dbdec3b7d2de1f0f95040a9f5abae4b100dfa1f,reviewed,full file,supplemental current route/request/resource consumer read; not fresh primary count

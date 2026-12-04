@@ -1,0 +1,39 @@
+{
+  "status": "FAILED_NATIVE_CONTROLLER_TIMEOUT_NO_ACCESSIBILITY_CREDIT",
+  "observed_utc": "2026-12-01T15:51:09.838603+00:00",
+  "candidate": "91ed115bb2eec8426edfbf028f3088620c24d6e0",
+  "native_observations": [
+    "Native Safari getApp succeeded before server startup.",
+    "Navigation call reported the user changed Safari and required fresh state; no navigation success was observed.",
+    "Fresh native state request timed out at10seconds and kernel reset."
+  ],
+  "server_terminal": {
+    "exit_code": 143,
+    "reason": null,
+    "seconds": 51.207840292,
+    "pgid": 62853,
+    "group_absent": true,
+    "signal_permission_errors": [
+      {
+        "signal": 9,
+        "errno": 1,
+        "absence_not_assumed": true
+      },
+      {
+        "signal": 9,
+        "errno": 1,
+        "absence_not_assumed": true
+      }
+    ],
+    "absence_requires_actual_ESRCH": true
+  },
+  "fresh_actual_ESRCH": true,
+  "cleanup_limit": "Helper recorded two SIGKILL EPERM attempts; retain them. Fresh privileged group probe independently establishes absence; no error-free cleanup claim.",
+  "source_paths_rehashed": 5366,
+  "test_outcomes": [],
+  "limits": [
+    "No actual keyboard/date/screen-reader test completed.",
+    "No production/staging/settings or user-tab mutation asserted; partial navigation outcome unobserved.",
+    "Do not restart fixtures until native controller becomes reliable."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "ACTIVE_SYNTHETIC_REAL_RECOVERY_REBUILD_METRICS_FUTURE_PUBLICATION_FLOW_PASS",
+  "binding": "/private/tmp/root-cfb-resumed157-PREP/recovery-rebuild-flow-binding.json",
+  "work": "/private/tmp/root-cfb-recovery-rebuild-flow-d8hi5s35/work",
+  "composition": {
+    "private_delta_paths": 117,
+    "new_paths": 74
+  },
+  "sqlite": {
+    "tests": 2,
+    "assertions": 47,
+    "reconciliation_sha256": "9732e42b7330dace9295acbd91eccccaf7e6a7b5222c95ca3b259ae9a675bb8d"
+  },
+  "native": {
+    "tests": 2,
+    "assertions": 45,
+    "reconciliation_sha256": "29fd450bde1c090c95e11789fbfed1a1f631d25eaa10a0b791b20d0a6603e2a7",
+    "owned_groups_actual_ESRCH": true,
+    "credentials_and_datadir_removed": true
+  },
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-recovery-rebuild-flow-xi4zied3",
+  "manifest_sha256": "ff1a20065c676b4c841e26545c22a79b0a82263e86983e80f86b1a04425444c2",
+  "actual_positive_path": [
+    "Existing independently persisted authorization",
+    "Clock CLI apply without automatic ratings/metrics writes",
+    "CLI rebuild candidate without activation",
+    "Separate explicit CLI activation to Elo2.0.3",
+    "Active-history verification and idempotent default calculator",
+    "CLI metric batch for both verified FBS teams; synthetic empty provider responses acquired outside SQL",
+    "Real canonical future prediction generation/publication with qualified retrospective-rebuild Elo evidence"
+  ],
+  "negative_path": "Later raw score correction refuses candidate activation, preserving candidate, corrected source, clock audit and zero newly active history/predictions.",
+  "next": [
+    "Prepare frozen current integration snapshot and refresh all catalogs/full formatting.",
+    "Run exact-source complete portable/native/hosted verification and final attribution.",
+    "Populated upgrade and operational recovery, fleet, accessibility and rollout gates."
+  ],
+  "limits": [
+    "Synthetic SQLite/MySQL fixtures with mocked external metric providers; no real provider acquisition or live production workflow.",
+    "No betting calibration/approval, throughput, manual browser or fleet acceptance from these flow cases.",
+    "Broader learned-artifact and immutable historical forecast coverage remains in its separate required gates.",
+    "Source157 remains last accepted whole checkpoint; no staging or production mutation/deployment."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "ACCEPTED_SCOPED_NATIVE44_AFTER_ONLY",
+  "cleanup": "/private/tmp/mlb-score-native-uf0ic3da/native-mlb-score44-attempt2-cleanup.json",
+  "cleanup_sha256": "3fdddbd89765c9365398fccf449d8c2dfc76eed30b0cffd69ef446ecd726bbdc",
+  "actual": {
+    "planned_opaque_ids": 44,
+    "passed_once": 44,
+    "finished_once": 44,
+    "start_end": true,
+    "junit_tests": 44,
+    "assertions": 236,
+    "strict_exit": 0,
+    "skips_errors_failures": 0,
+    "memory": "128M",
+    "pest_seconds": 11.28,
+    "php_wrapper_seconds": 11.363860417000001,
+    "total_seconds": 17.124898167
+  },
+  "source_maps_independently_rehashed": {
+    "source": 7464,
+    "vendor": 15859,
+    "assets": 206,
+    "synthetic_environment": true,
+    "all_static_pins": true
+  },
+  "lifecycle": "384/271; identical owned UUID/socket/datadir/port0/noNetworking before/after/shutdown; zero grants/instrument changes; stopped/socketPIDabsent recorded.",
+  "evidence": {
+    "/private/tmp/mlb-score-native-uf0ic3da/native-mlb-score44-attempt2-cleanup.json": "3fdddbd89765c9365398fccf449d8c2dfc76eed30b0cffd69ef446ecd726bbdc",
+    "/private/tmp/mlb-score-native-uf0ic3da/native-results-attempt2/junit-1.xml": "ca29beb8a9788f3923c04713ef2b2472d609757c016d8299ae84f895b446e202",
+    "/private/tmp/mlb-score-native-uf0ic3da/native-results-attempt2/events-1.jsonl": "251886bef6298547afd31f67df9f2dc240f6f5558e6a9b44ac599caece303889",
+    "/private/tmp/mlb-score-native-uf0ic3da/native-results-attempt2/planned-1.xml": "5efbe852fe62f0527458c2a0049a4b49641d197d3b5e0e33c9c04c691d4f2fb5",
+    "/private/tmp/mlb-score-native-uf0ic3da/native-results-attempt2/strict-verifier.log": "682996965ec124873b06bb0c54836126e0a24e67193feb6b7ea3490fdd58ffee",
+    "/private/tmp/mlb-score-native-uf0ic3da/native-results-attempt2/full.xml": "5efbe852fe62f0527458c2a0049a4b49641d197d3b5e0e33c9c04c691d4f2fb5",
+    "/private/tmp/mlb-score-native-uf0ic3da/native-mlb-score44-attempt2-pest.log": "9679553a39dba92da7c085e7b3b50f1b5ea29b806cbce55fbb359cc1d89da688"
+  },
+  "limits": [
+    "After-only4-file native44, no Full12 or independentPDO/RR/deadlock transfer.",
+    "Attempt1 sandbox startupSIGSEGV before readiness/test bodies remains separate failed epoch.",
+    "Initial reviewer local event guard omitted legitimate end event and refused before receipt; corrected exact start/end+44passed+44finished validated without execution.",
+    "No reviewer tests/native/credentialstate reads or candidate/index changes."
+  ]
+}

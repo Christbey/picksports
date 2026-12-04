@@ -1,0 +1,7 @@
+path,sha256,status,depth,scope
+resources/js/components/game-page/InjuryReportCard.vue,12a7693c6f397103f9badbaa5e16ffeb1b5b2c82de7a94a1cc02f9c56df7942d,reviewed,full source read,Injury calendar/source timestamp presentation; no full provider or impact-model acceptance
+resources/js/lib/dataFreshness.ts,729dbc78d8600b921ae62d7dd158a16202acab2e93e9f37f9fbf6a0dd9d8ce79,reviewed,full source read,Injury calendar/source timestamp presentation; no full provider or impact-model acceptance
+resources/js/lib/teamPageDates.ts,31d89f79fa709972c0216100c41fd7cea5bccb3632e3ac8d1d2172311f04edd4,reviewed,full source read,Injury calendar/source timestamp presentation; no full provider or impact-model acceptance
+app/Services/Api/V2/NflGamePageQuery.php,4605e471f4e0937afd8baecc44936fd967ac4d852c32df4683fe55d7ceae940d,reviewed,full source read,Injury calendar/source timestamp presentation; no full provider or impact-model acceptance
+app/Http/Resources/NFL/TeamResource.php,2632c763cf9ec4bceb6347f35c09e4dab6f6acd686785f41535d2f7e0a0b3fdf,reviewed,full source read,Injury calendar/source timestamp presentation; no full provider or impact-model acceptance
+app/Http/Resources/NBA/PlayerInjuryResource.php,0ec918cec2c7d6275a89e083f6ba1afca2d766cde5e5f35955b09ca4683c9ecb,reviewed,full source read,Injury calendar/source timestamp presentation; no full provider or impact-model acceptance

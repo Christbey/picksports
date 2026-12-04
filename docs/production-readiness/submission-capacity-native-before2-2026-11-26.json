@@ -1,0 +1,37 @@
+{
+  "phase": "before2",
+  "started_at_utc": "2026-11-26T21:33:31.940490+00:00",
+  "source_files": 4397,
+  "dependency_files": 15860,
+  "source_manifest_sha256": "60eb5033b8b9179d09e460de08715302f53059c8548f9d86b5f16f48a6cc9e48",
+  "synthetic_env_sha256": "83f7e14fc1dddddf6c5e532cc2c603d4793cd071327f50779c896615f86766e3",
+  "scope": "Owned socket-only disposable MySQL; synthetic actual submission HTTP/schema capacity; no provider/production/deployment",
+  "memory_limit": "128M",
+  "identity": {
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "version": "8.4.6",
+    "exact_owned_directory_socket": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "exit_code": 1,
+  "seconds": 12.01,
+  "migration_rows": 379,
+  "tables": 269,
+  "shutdown_identity": {
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "version": "8.4.6",
+    "exact_owned_directory_socket": true,
+    "port": 0,
+    "skip_networking": true
+  },
+  "server_exit_code": 0,
+  "socket_absent": true,
+  "pid_absent": true,
+  "source_unchanged": true,
+  "dependencies_unchanged": true,
+  "synthetic_environment_unchanged": true,
+  "completed_at_utc": "2026-11-26T21:33:48.298667+00:00",
+  "summary": "1 failed (5 assertions)",
+  "log_sha256": "0f2859474adfbea5a5aae152f1a0abcc4c62a912e40b8c7edb557c06036bdea7"
+}

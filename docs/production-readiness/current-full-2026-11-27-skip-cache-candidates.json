@@ -1,0 +1,9 @@
+{
+  "scope": "Result-cache skipped-status candidates; cache may retain historical entries, not sole current-run attribution",
+  "rows": {
+    "P\\Tests\\Feature\\CFB\\CfbSignalArtifactRecoveryTest::__pest_evaluable_synchronous_signal_training_preserves_caller_memory_limits_on_success_and_failure with data set \"('256M', false)\"": 1,
+    "P\\Tests\\Feature\\CFB\\CfbSignalArtifactRecoveryTest::__pest_evaluable_synchronous_signal_training_preserves_caller_memory_limits_on_success_and_failure with data set \"('256M', true)\"": 1,
+    "P\\Tests\\Feature\\NFL\\NflNumericBundleTest::__pest_evaluable_it_extracts_an_exact_numeric_inner_run_and_executes_the_real_NFL_Python_CLI": 1,
+    "P\\Tests\\Feature\\NFL\\NflNumericBundleTest::__pest_evaluable_it_registers_a_numeric_archive_with_bounded_storage_and_runs_the_real_registered_inference_entry": 1
+  }
+}

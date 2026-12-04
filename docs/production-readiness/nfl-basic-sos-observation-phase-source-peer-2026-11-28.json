@@ -1,0 +1,55 @@
+{
+  "status": "ACCEPTED_SCOPED_PORTABLE_SOURCE_EVIDENCE_NO_ADOPTION",
+  "manifest": "/private/tmp/ops-nfl-basic-sos-plan-9hq9qg47/final-overlay/manifest.json",
+  "manifest_sha256": "c16adb10ab8f27ed7f6e74aecaeba1b6bbf97f4f873da656c601d03f9dc5bacb",
+  "report_sha256": "e0f44a798085ee952ea72f86163d382eda9147f0f47356f464d4f13a947afdec",
+  "evidence_files_rehashed": 23,
+  "source_files_whole_read": [
+    {
+      "path": "app/Actions/NFL/CalculateTeamMetrics.php",
+      "sha256": "91c2b74330b49a33911795fbb2d8e8dbfe8254a18993847259976f8c614edd95"
+    },
+    {
+      "path": "tests/Feature/NFL/BasicStrengthOfScheduleObservationTest.php",
+      "sha256": "61255f2b36b9a4fd02f136e6f6d4c98138712064cb858f8dc3d4f3389cc433d9"
+    }
+  ],
+  "complete_source_lines": 786,
+  "diff_read": true,
+  "current_preimages_verified": true,
+  "junit": {
+    "before": {
+      "cases": 9,
+      "assertions": 51,
+      "failures": 4,
+      "errors": 0,
+      "skips": 0
+    },
+    "after": {
+      "cases": 9,
+      "assertions": 63,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "final_compatibility": {
+      "cases": 36,
+      "assertions": 185,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "unique_display_pairs9_retained": true,
+    "opaque_discovery_ids_claimed": false
+  },
+  "source_assessment": "Resolved requested phase flows only through secondary opponent win-percentage query using existing SeasonTypeCandidates aliases; both recorded scores required. Legitimate zeros and existing tie exclusion/formulas retained. Primary game/source completeness, futureSOS, WEPA, model flags and broader write semantics unchanged.",
+  "raw_trace_review": "Observed pre/post four corrupting schedules and5positives matched expected values; all9 after and36final persisted metric rows/identity checks coherent.",
+  "limits": [
+    "Synthetic SQLite only; no native/production/scientific calibration or model approval claim.",
+    "No independent current-source/concurrency/allocation guarantee.",
+    "The final test optional env-selected raw trace is local diagnostic output only; reviewer did not execute it.",
+    "after-receipt inherited unmodified label explicitly corrected in sealed report.",
+    "No reviewer PHP/test/provider execution or candidate/index/docs writes."
+  ],
+  "initial_read_path_correction": "Initial context lookup assumed owner/work and returned no such file; actual execution-root.json selected ops-full12-declaration-final-wiy25avm/work for owning helper reads. No source or evidence was changed."
+}

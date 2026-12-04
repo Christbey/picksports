@@ -1,0 +1,59 @@
+{
+  "snapshot_root": "/private/tmp/picksports-current23-mlb-myn0yu71",
+  "started_at_utc": "2026-11-26T11:56:42.600554+00:00",
+  "source_files": 5711,
+  "dependency_files": 15860,
+  "source_manifest_sha256": "d22f5f0ff6e92cc8fe70df40ce9fad4c6d39e07bce357c3e08c8b25cc502178c",
+  "production_accessed": false,
+  "environment_allowlist": true,
+  "memory_limit": "128M",
+  "chunks": [
+    {
+      "name": "mlb-producer-capture",
+      "path": "tests/Feature/MLB/MlbObservedStartContractTest.php",
+      "exit_code": 0,
+      "seconds": 11.17,
+      "summary": "65 passed (212 assertions)",
+      "log_sha256": "a6dd4453a968c99b39b4e24776ebd646106e148e131cd86e0970309ca03a3cbb"
+    }
+  ],
+  "identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "identity_after": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "migration_rows": 379,
+  "tables": 269,
+  "shutdown_identity": {
+    "datadir_verified": true,
+    "socket_verified": true,
+    "port": 0,
+    "skip_networking": true,
+    "version": "8.4.6",
+    "server_uuid": "d60e4ba8-e927-11f1-864d-8c3254115989",
+    "redo_capacity": 104857600,
+    "flush_log_at_trx_commit": 1
+  },
+  "server_stopped": true,
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "source_unchanged": true,
+  "dependencies_unchanged_except_declared_generated_cache": true,
+  "synthetic_environment_unchanged": true,
+  "completed_at_utc": "2026-11-26T11:56:56.199743+00:00"
+}

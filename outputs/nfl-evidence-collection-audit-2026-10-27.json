@@ -1,0 +1,83 @@
+{
+  "checked_at": "2026-10-27T18:46:41-05:00",
+  "observations": [
+    {
+      "signal_type": "matched_rule",
+      "availability_status": "observed_pregame",
+      "pregame_safe": 1,
+      "observations": 8451,
+      "games": 211,
+      "signals": 27
+    },
+    {
+      "signal_type": "pass_rule",
+      "availability_status": "observed_pregame",
+      "pregame_safe": 1,
+      "observations": 2472,
+      "games": 131,
+      "signals": 7
+    },
+    {
+      "signal_type": "reason_code",
+      "availability_status": "observed_pregame",
+      "pregame_safe": 1,
+      "observations": 412157,
+      "games": 313,
+      "signals": 286
+    },
+    {
+      "signal_type": "risk_flag",
+      "availability_status": "observed_pregame",
+      "pregame_safe": 1,
+      "observations": 19275,
+      "games": 312,
+      "signals": 8
+    },
+    {
+      "signal_type": "validated_combo",
+      "availability_status": "observed_pregame",
+      "pregame_safe": 1,
+      "observations": 10241,
+      "games": 222,
+      "signals": 4
+    }
+  ],
+  "grades": [
+    {
+      "evaluation_source": "outcome",
+      "market_type": "spread",
+      "grade_count": 73123,
+      "games": 108
+    },
+    {
+      "evaluation_source": "outcome",
+      "market_type": "total",
+      "grade_count": 73123,
+      "games": 108
+    },
+    {
+      "evaluation_source": "outcome",
+      "market_type": "winner",
+      "grade_count": 186989,
+      "games": 109
+    },
+    {
+      "evaluation_source": "settlement",
+      "market_type": "spread",
+      "grade_count": 37698,
+      "games": 90
+    },
+    {
+      "evaluation_source": "settlement",
+      "market_type": "total",
+      "grade_count": 37698,
+      "games": 90
+    },
+    {
+      "evaluation_source": "settlement",
+      "market_type": "winner",
+      "grade_count": 37698,
+      "games": 90
+    }
+  ]
+}

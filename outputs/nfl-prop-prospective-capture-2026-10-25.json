@@ -1,0 +1,436 @@
+{
+  "queried_at": "2026-10-25T19:08:44-05:00",
+  "capture": {
+    "created": 53,
+    "policy": "nfl-prop-probability-v1",
+    "code_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+    "production_promotion": false
+  },
+  "snapshots": [
+    {
+      "id": 197948,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:39.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "8d3a22f552920f60b79ea448605cedf20938ff38f07072cc26aedc9b8f252401"
+    },
+    {
+      "id": 197949,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:39.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "1536cf562bc74ee1d058756a6efad25ada2cc82fcbcb284381f4cc0c926ee56f"
+    },
+    {
+      "id": 197950,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:39.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "e47ecc6e5838f804df314cc06dd1dc2f4941790191ae75cdc4789cb590cb654c"
+    },
+    {
+      "id": 197951,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:39.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "f940b8ea0bf03c4e625b218901d1df55035db8819a84cdddbc0479847cff3408"
+    },
+    {
+      "id": 197952,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:39.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "02e921180a6ff0b2643793d00699958e4002be54eb957a69f2f0f20b92a520f9"
+    },
+    {
+      "id": 197953,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:39.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "0150b1f84035023f5a12bf72cfbd9595e336edb790116c8e303b83a3bc5d3a27"
+    },
+    {
+      "id": 197954,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:39.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "01fb6db968abda6e0d3e12c45fbe33ecb4a135aec8b35ddfb2a63c07b3748f35"
+    },
+    {
+      "id": 197955,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:39.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "c46b0b5f3a31c52287e54ea6cd12f8e80bd58efa33237559d6e861407f02d7ed"
+    },
+    {
+      "id": 197956,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:39.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "9391353f88fb1eeefbd9656685df71212aaba21785ef8a7cbb399977bcfebc49"
+    },
+    {
+      "id": 197957,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:39.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "dfa0fc05e1083542ec8b3c9eaed28a7c9ae074803f92b9c9ddbde1b205d7c775"
+    },
+    {
+      "id": 197958,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:39.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "fadb39850c29e393248764e900032375f9d6c9e66ff5735dbe412456cc5e137d"
+    },
+    {
+      "id": 197959,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:39.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "caaf2094ba76e710507b755d05fe863f535471146a0cebe856d958636b5a5ca2"
+    },
+    {
+      "id": 197960,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "e1f6a43c17809b501ef29295be2dbfb02a1b805cb09be0b8c359c291df70b97f"
+    },
+    {
+      "id": 197961,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "e12604d28b88e67f6bebe87fe50aa18ca9990877528a87cb8e36b774cd5f717d"
+    },
+    {
+      "id": 197962,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "ef451b66144fdc5b6410ab9df89b5caeead0ab0a5954a55f834b7522c3f588da"
+    },
+    {
+      "id": 197963,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "863f5c558381db867dfebbde6b7fbfbccae2715940352977b551e6d1127c0edd"
+    },
+    {
+      "id": 197964,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "59a3cb9771c1732d44d7d08006ad154af91f7f4139aa707fc2a2e84fe1172c04"
+    },
+    {
+      "id": 197965,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "cf00cd434473ac7e17dccb28092be8c84f93ab0a4d9670ecf543a26802b61fe1"
+    },
+    {
+      "id": 197966,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "d31f3d0238f0df87d5170a59d033f98134b31b309881bbe595fa93a1ad20a909"
+    },
+    {
+      "id": 197967,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "46617840128c154c6e73ac333769c9374ba1091867be9df80e12dd691f2392ba"
+    },
+    {
+      "id": 197968,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "8dd86c85c8be8762030169ed01a58499d9caf8e65011b2644e2b593ec218b319"
+    },
+    {
+      "id": 197969,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "f3b822129b16b169c1f3667712f4ec1442b30b291e00922d6e13fad1fae0bc7c"
+    },
+    {
+      "id": 197970,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "46a0c81392a59e6255376f7a6a8b9936fa5e689c17c017811c3d8f1eacebdef4"
+    },
+    {
+      "id": 197971,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "96c6ebbffb824b46ca4d2218257c6be56f676ca5ec5664b57e99100bfd0d2457"
+    },
+    {
+      "id": 197972,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "a3e80e5765c1c382a7a4c344ea00ee80651701f3c5d15951b090e051a241cca7"
+    },
+    {
+      "id": 197973,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "0fbcb745a57d43ba411934d7b99a8d0f738451c59992b9c299ef103db08e5cca"
+    },
+    {
+      "id": 197974,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "8dd4e4091cb03a5d5286712592b0527a99690a8718f936d41efcd648fbcc662e"
+    },
+    {
+      "id": 197975,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "c14edce43cb07a29a9d458fb3eb6c382b57cb36ea0753a16027d3c721e2fe84a"
+    },
+    {
+      "id": 197976,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "854be29bab6171bc5fa0de6b7718abc90a841cb7d70706c4fd6a11a5ff49a4b6"
+    },
+    {
+      "id": 197977,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "b114450a3dbaa56b477b8742763a0654d167fdd31788dc5674a962670bb8aef8"
+    },
+    {
+      "id": 197978,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "1a1b6f33662e60d4e7c9bedd4f1191807d34a4759736b595f6c84d14d8f4c923"
+    },
+    {
+      "id": 197979,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "a766975717b2ebf56ad347060125e97abd1380467e2f0de2ee4bbf7b31007fef"
+    },
+    {
+      "id": 197980,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "aed5dd8911855d38aefedec0b67983c943456beaad9cf085aac6e67ae9c1dcab"
+    },
+    {
+      "id": 197981,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "73b17e59923df94f6a191c557cfecf26e207f17b7681425b15cfb54116ec29b1"
+    },
+    {
+      "id": 197982,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "d8ea4c35f902f904a386229cb8e9f3afa946b62ce30c2180639460a0a6b299de"
+    },
+    {
+      "id": 197983,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "b9ff081cc50a8eb28d91c004892eddb08f31ee908ebf7d6ddb96139830d3cb49"
+    },
+    {
+      "id": 197984,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "3f66bbadb72db594252631007430dfe43c8d751d61fe17d39e7638419ca8adb6"
+    },
+    {
+      "id": 197985,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "198704a59ecad7c1496320e0bd21c551b5a5dfa699867aae4964e9752c692803"
+    },
+    {
+      "id": 197986,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "36a70406dec66a786eeecafa84bdbe3dbec5245254283f1e30087d8a85147bd8"
+    },
+    {
+      "id": 197987,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "0f1a65b5cbce6427cf5bc1b2a94786c445282f5e91bd36f1da380bcdf097affb"
+    },
+    {
+      "id": 197988,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "7dc6ab5e89904edc4f59fde24f913f288787a2ad360c99ca8f065e514f68e32e"
+    },
+    {
+      "id": 197989,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "824053bf7195239b023189e016a818b0044a7a297ef9c35e85a1b5dc0aebc8f9"
+    },
+    {
+      "id": 197990,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "3968efb63cd676d905de91c8c9fd3ee4b339352ee823295dbde2cbfe565eabe6"
+    },
+    {
+      "id": 197991,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "c0e1c8aadad303a36d386ed80f77e64c8a58872b96d89ed03881d6304a1d7da3"
+    },
+    {
+      "id": 197992,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "1b082095a71b348dc70e7317afaf9807ae07aecb992e53307ba6675647275086"
+    },
+    {
+      "id": 197993,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "384fb1d6cebddd9cc787c9ae426ca08ea3ce48a965dd04206916afbbeb0ac416"
+    },
+    {
+      "id": 197994,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "061184e346bcff5328dcfbf4ff4c441cb9590f71641ee6c1f365d1a2ac41a33e"
+    },
+    {
+      "id": 197995,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "aef8774578cd88906fa234162ad50b783a43219557e9a36a78b4cd569849b700"
+    },
+    {
+      "id": 197996,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "86a7e08c8afc3f49b7b29f04e1dfdd5f2c73156dc4ba3c89c0c8773e5cac5f1c"
+    },
+    {
+      "id": 197997,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "36bf5a969411ceee550b59c6ffffc33b95ff8de9d1ae19c2818881c77d3b4961"
+    },
+    {
+      "id": 197998,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "74870a48583db656341d6e6ca53320ac74191d2b437a8dc8987092a88443b1bc"
+    },
+    {
+      "id": 197999,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "84b2008510ec4b39c5f923800ae64df2dd2e74314fef4546e3b9b258a0bdfbc1"
+    },
+    {
+      "id": 198000,
+      "model_version": "nfl-player-prop-v5-matchup",
+      "feature_version": "3ed514fd273aa39ed858e7d68c86ca1f8281b9e700c3a9d31db116fc4de63bc9",
+      "generated_at": "2026-10-26T00:08:40.000000Z",
+      "game_start_at": "2026-10-26T05:20:00.000000Z",
+      "feature_hash": "fe4d094f891543e043dda89d8dd325f339e2bd896f2b2acf4a8e66d97ea613c5"
+    }
+  ],
+  "published_forecasts_changed": false
+}

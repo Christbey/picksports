@@ -1,0 +1,158 @@
+{
+  "schema": "complete-source-review-v1",
+  "at_utc": "2026-11-27T22:50:50.423524+00:00",
+  "files": 14,
+  "lines": 853,
+  "rows": [
+    {
+      "path": "app/Models/CFB/AvailabilityReport.php",
+      "sha256": "781f6673d5573e7fedf86a369f34ccb92619f329dc9826b38dbabd69e2a521a0",
+      "lines": 17,
+      "prior_coverage_status": "reviewed_targeted",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current source read; maps/casts/relations/accessors/scopes inspected. No live data/provider/calibration/activation execution."
+    },
+    {
+      "path": "app/Models/CFB/EloRating.php",
+      "sha256": "2788e7ec874dc018207f00ec480fcdb434166520db1cd21563ad1ce4288b81b9",
+      "lines": 59,
+      "prior_coverage_status": "reviewed_targeted",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current source read; maps/casts/relations/accessors/scopes inspected. No live data/provider/calibration/activation execution."
+    },
+    {
+      "path": "app/Models/CFB/FpiRating.php",
+      "sha256": "83bc7d2e2411af510125eb25ddd20daa5cbf16d9955a43d67765c2be15b34f60",
+      "lines": 74,
+      "prior_coverage_status": "reviewed_targeted",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current source read; maps/casts/relations/accessors/scopes inspected. No live data/provider/calibration/activation execution."
+    },
+    {
+      "path": "app/Models/CFB/Game.php",
+      "sha256": "60d34d2d568d3e9d19617415f1260f03e6d5fb27ae059e94b4fb1b99056e41d3",
+      "lines": 139,
+      "prior_coverage_status": "reviewed_targeted",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current source read; maps/casts/relations/accessors/scopes inspected. No live data/provider/calibration/activation execution."
+    },
+    {
+      "path": "app/Models/CFB/GameWeather.php",
+      "sha256": "836affae04da88f34cb930bc093a2b5a36b88ab9d12720cfd8a4be0db4e1777c",
+      "lines": 55,
+      "prior_coverage_status": "reviewed_targeted",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current source read; maps/casts/relations/accessors/scopes inspected. No live data/provider/calibration/activation execution."
+    },
+    {
+      "path": "app/Models/CFB/Play.php",
+      "sha256": "1c23a56b71677784f5d59511be907e3993c1dd8cbbddb8fae3ed84289c9a013c",
+      "lines": 68,
+      "prior_coverage_status": "reviewed_targeted",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current source read; maps/casts/relations/accessors/scopes inspected. No live data/provider/calibration/activation execution."
+    },
+    {
+      "path": "app/Models/CFB/Player.php",
+      "sha256": "7e66e73f8bd19663d8f726dcf8aed282c4089aa719a363df533d096e69b056ee",
+      "lines": 86,
+      "prior_coverage_status": "reviewed_targeted",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current source read; maps/casts/relations/accessors/scopes inspected. No live data/provider/calibration/activation execution."
+    },
+    {
+      "path": "app/Models/CFB/PlayerInjury.php",
+      "sha256": "70bd324a8b4e7d4780c497f3fa58bb4b8b7b3aa59773176bd5c39fc3f5a42807",
+      "lines": 50,
+      "prior_coverage_status": "reviewed_targeted",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current source read; maps/casts/relations/accessors/scopes inspected. No live data/provider/calibration/activation execution."
+    },
+    {
+      "path": "app/Models/CFB/PlayerProp.php",
+      "sha256": "2d0e93d241c73d95280b299c2a6d339cc96dd831a08ebd72e9af9376a2161d2d",
+      "lines": 21,
+      "prior_coverage_status": "reviewed_targeted",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current source read; maps/casts/relations/accessors/scopes inspected. No live data/provider/calibration/activation execution."
+    },
+    {
+      "path": "app/Models/CFB/PlayerStat.php",
+      "sha256": "6998e2cffd14c4aa6a599d2acc6545b026eff5d6ead47ac339fdd927ff33c8f5",
+      "lines": 64,
+      "prior_coverage_status": "reviewed_targeted",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current source read; maps/casts/relations/accessors/scopes inspected. No live data/provider/calibration/activation execution."
+    },
+    {
+      "path": "app/Models/CFB/Prediction.php",
+      "sha256": "000f7cbfd438bfbe0c15c419bad7fa940725819bf03dc07489335673068e7063",
+      "lines": 84,
+      "prior_coverage_status": "reviewed_targeted",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current source read; maps/casts/relations/accessors/scopes inspected. No live data/provider/calibration/activation execution."
+    },
+    {
+      "path": "app/Models/CFB/PredictionCalibration.php",
+      "sha256": "232f69f4367bc6d1d7b20f8973cb471d6bec8d704aeb6593d38a1b869694db08",
+      "lines": 45,
+      "prior_coverage_status": "reviewed_targeted",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current source read; maps/casts/relations/accessors/scopes inspected. No live data/provider/calibration/activation execution."
+    },
+    {
+      "path": "app/Models/CFB/TeamSeasonAffiliation.php",
+      "sha256": "a7e76432e83b84c58327b7aa02871d1bc932f869b9ba26fd3bc8fba09e2f0b04",
+      "lines": 37,
+      "prior_coverage_status": "reviewed_targeted",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current source read; maps/casts/relations/accessors/scopes inspected. No live data/provider/calibration/activation execution."
+    },
+    {
+      "path": "app/Models/CFB/TeamStat.php",
+      "sha256": "4cb3acf905511f66ae785b88754e50748498381da00af5c3ee47f6e47db52e21",
+      "lines": 54,
+      "prior_coverage_status": "reviewed_targeted",
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Entire current source read; maps/casts/relations/accessors/scopes inspected. No live data/provider/calibration/activation execution."
+    }
+  ],
+  "observations": [
+    "FPI aliases returnnull for missingrawinputs; rankaccessor numericcast,not finite/range/writerauthority itself. New FPI fencedbatch remains separateunadoptedprotocol work. No scientificvalues/roundingchanged.",
+    "EloRating active global scope default1; audit/rebuild services must explicitly select inactive candidates. No defaultscope/activation/historyrewrites inthisreview.",
+    "CFBGame stores kickoff_observation/overtime_state JSON and mapscurrentEvent; model alone doesnotvalidate sourceclock/provenance. Readiness/pipelinecohort proofs remain separate.",
+    "Player name/display_name/jersey/headshot setters map legacyaliases tostoredfields; displayname assignmentonlyfillsmissingfullname. No callbacknetworkornewquery inreadaccessor.",
+    "AvailabilityReport/GameWeather storeimmutable datetime casts,but rows are mutable storage bycontract; sourceunknown/closedroof and observationfreshness admission belongs owning producer/readers.",
+    "Prediction live/narrative mutable storage and calibration active scope are not permission or qualification; models castoutputs but do not grant approvedprobabilities orretuneparameters.",
+    "TeamSeasonAffiliation isFbs strictconfig comparison; seasoncast notcurrentseason/sourceownership guard. Stat/prop model leaves delegate basecontract; no fullparent or downstreamscoretruth inference."
+  ],
+  "changes": "None; full model source review only, no extra tests for reversible read-only review."
+}

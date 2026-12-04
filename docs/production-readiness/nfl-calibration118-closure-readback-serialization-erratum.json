@@ -1,0 +1,6 @@
+{
+  "scope": "Reviewer JSON serialization correction only; actual qualified owner source/results unchanged. Earlier reviewer output used unsorted set order for10 source delta paths and was overwritten by a slower already-running read-only checker. Current final readback sorts paths and is copied to immutable sealed-v1 path. Earlier reported afaefa hash is withdrawn as final binding, not a different application result.",
+  "withdrawn_preliminary_sha256": "afaefa368fb59bbda4bdb62620b19f3bef47575aec06530c3ded509e63f8e275",
+  "final_sha256": "22b1d4a7fe067afc28ef2713f6493ca243440f4ad318799082e7a92274c22a99",
+  "qualified_outcome_sha256": "e35edf390fdc0592cfb5f0b7462c28600a125f4972bf45ba27069cef566fb8a6"
+}

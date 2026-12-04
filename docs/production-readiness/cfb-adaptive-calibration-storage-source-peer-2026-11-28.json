@@ -1,0 +1,9 @@
+{
+  "status": "ACCEPTED_SCOPED_CFB_CALIBRATION_ATOMICITY",
+  "root_execution_permit": true,
+  "manifest_sha256": "8cd45ba5bc8ef4172c864930ce82be16905f9679834dfb20b0ee29f9bb73c4a3",
+  "report_sha256": "e93b229ae744073ed99937563a4032887679a65ad8697494c9d70cf6197a768a",
+  "pint_receipt_sha256": "d98a5a96643f099a874fc6e42445669e0cf42c460b29a66c50aa9c441136dd2b",
+  "review": "Root reviewed storage boundary/model/schema, complete minimal runtime diff, same4 control lifecycle fix and oneblankline formatting diff, actual before2fail2positive31assert and final5/44/Pint2; inspected full raw before rows, independent after outcome classification and identical formatted aftertrace hash, exactcatalogconservation and all70evidence hashes. Delegated whole original command read retained separately. No native/concurrent activation or release certificate.",
+  "adoption_script_sha256": "ed0e7b4d9b0eac3351788b3594a6a97c8dfd994e927ff232928dbcdf2b0e1cf2"
+}

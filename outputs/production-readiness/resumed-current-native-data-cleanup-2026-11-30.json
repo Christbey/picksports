@@ -1,0 +1,9 @@
+{
+  "status": "TERMINAL_CURRENT_NATIVE_OWNED_DATADIR_REMOVED",
+  "owner": "/private/tmp/psn-1heee5ws/native-full-attempt1",
+  "reconciliation_sha256": "479d94b9069c039562b14062d5cce6272e777cc3aa56936007de8aa0b6010c21",
+  "actual_ESRCH_rechecked": 17,
+  "credentials_socket_pid_absent": true,
+  "source_and_terminal_evidence_preserved": true,
+  "limits": "Only terminal synthetic datadir removed; portable workspace untouched."
+}

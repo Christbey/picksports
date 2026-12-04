@@ -1,0 +1,41 @@
+{
+  "scope": "Actual local synthetic PHP CLI and existing point-in-time reader before controls; unchanged application source",
+  "result": {
+    "failed": 2,
+    "passed": 3,
+    "assertions": 30,
+    "pest_seconds": 1.97,
+    "wrapper_seconds": 2.1118268966674805,
+    "memory_limit": "256M"
+  },
+  "confirmed": [
+    "Actual nfl:snapshot-team-metrics explicit October2 date reads newly created November28 current metric with October1 calculation_date and backdates snapshot captured/created/updated. Actual TeamFuturesProjectionService::metricsByTeam requireHistoricalMetrics=true, pointInTime=true admits it.",
+    "A later current wins correction9 to10 followed by same historical CLI cutoff replaces existing snapshot row instead of preserving first values."
+  ],
+  "positives": [
+    "Default now capture preserves actual current observation and genuine zero wins/losses/recent form.",
+    "Existing explicit capture case passes.",
+    "Existing --backfill-records real historical calculation case passes."
+  ],
+  "policy_question": "Narrow repair should distinguish actual capture observation time from requested historical reconstruction cutoff, and preserve prior observation identity. Existing explicit-date fixture is compatibility evidence, not authorization to certify backdated current inputs. No implementation/adoption yet.",
+  "limitations": [
+    "SQLite/local synthetic only; no production incidence measurement or native concurrency claim.",
+    "Read reflection reaches actual protected metricsByTeam logic without simulating forecasts or modifying its implementation.",
+    "No provider requests, fitting, model-default/approval changes.",
+    "New tests intentionally red; no whole-application acceptance claim."
+  ],
+  "source_hashes": {
+    "app/Console/Commands/NFL/SnapshotTeamMetricsCommand.php": "d6216d2a99ba785f855257fa920d5262067bc673ed8532b4c5998a816e3fbe2a",
+    "app/Services/NFL/TeamMetricSnapshotService.php": "68b0712f923cf60c55b20642b6d5fbfbf1c0ea739f20df8889329ba59d44969a",
+    "app/Services/NFL/TeamFuturesProjectionService.php": "2dbedc9339dfa6322a64cf8bfc8a28751d77feaf12ef4ea63a7118df22480341",
+    "tests/Feature/NFL/MetricCaptureObservationClockTest.php": "26e440519ef431ac3b628a7e5c10e97bf3baded336524ef78c74df07a82cf186",
+    "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php": "99efb140ff958b1c38687aa655f42fe530a9ce234e0d388b7bdc50a1770cea5c",
+    ".env": "4791871fad5194d9194337213ce0de7b2622aa295541a15884dc05866af93e90",
+    ".env.testing": "4791871fad5194d9194337213ce0de7b2622aa295541a15884dc05866af93e90"
+  },
+  "evidence": {
+    "capture.json": "64a5c8c1b44329fcefefb0f04e03e3ae402bf95d3e2417abf35cbdc46cb96b74",
+    "before-receipt.json": "0b22ec2618558a5f41b303240e682e8a5290a61f6cc9ec4f3b1c81f9e39206b4",
+    "before.log": "e827e4fec36180698ab7d5d4f172939a1e15a9d992d027705a072268ff42a15a"
+  }
+}

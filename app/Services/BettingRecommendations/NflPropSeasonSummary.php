@@ -3,8 +3,8 @@
 namespace App\Services\BettingRecommendations;
 
 use App\Models\NFL\PlayerProp;
-use App\Services\NFL\TeamPlayoffForecastService;
 use App\Services\Sports\SportsDateWindowService;
+use App\Support\NflTeamAlignment;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -47,13 +47,23 @@ class NflPropSeasonSummary
             ])
             ->get()->groupBy('player_id');
         $dates = app(SportsDateWindowService::class);
+        $kickoffByGame = $props->pluck('game')->filter()->unique('id')->mapWithKeys(fn ($game) => [
+            $game->id => $dates->gameDateTimeUtc($game->game_date, $game->game_time),
+        ]);
+        $participation = app(NflPropParticipation::class)->forProps($props, $rows);
 
-        return $props->mapWithKeys(function (PlayerProp $prop) use ($rows, $dates, $teams): array {
+        $playedAtByGame = $rows->flatten(1)->unique('game_id')->mapWithKeys(fn ($row) => [
+            $row->game_id => $dates->gameDateTimeUtc($row->game_date, $row->game_time),
+        ]);
+        $historyCache = [];
+
+        return $props->mapWithKeys(function (PlayerProp $prop) use ($rows, $teams, $participation, $playedAtByGame, $kickoffByGame, &$historyCache): array {
             $game = $prop->game;
-            $kickoff = $game ? $dates->gameDateTimeUtc($game->game_date, $game->game_time) : null;
+            $kickoff = $kickoffByGame->get($prop->game_id);
             $fields = self::FIELDS[$prop->market] ?? [];
-            $history = collect($rows->get($prop->player_id, []))->filter(function ($row) use ($game, $kickoff, $dates): bool {
-                $playedAt = $dates->gameDateTimeUtc($row->game_date, $row->game_time);
+            $historyKey = $prop->player_id.':'.$prop->game_id;
+            $history = $historyCache[$historyKey] ??= collect($rows->get($prop->player_id, []))->filter(function ($row) use ($game, $kickoff, $playedAtByGame): bool {
+                $playedAt = $playedAtByGame->get($row->game_id);
 
                 return $game && $kickoff && $playedAt
                     && (int) $row->season <= (int) $game->season
@@ -87,6 +97,7 @@ class NflPropSeasonSummary
                 'average' => $values->isEmpty() ? null : round($values->avg(), 1),
                 'games' => $values->count(),
                 'missing_stat_games' => $eligible->count() - $values->count(),
+                'participation' => $participation[$prop->id] ?? null,
                 'cover_record' => $records['season'],
                 'records' => $records,
                 'opponent' => $opponent?->abbreviation,
@@ -136,7 +147,9 @@ class NflPropSeasonSummary
 
     private function teamConference(?object $team): ?string
     {
+        $abbreviation = strtoupper(trim($team?->abbreviation ?? ''));
+
         return $this->conference($team?->conference)
-            ?? TeamPlayoffForecastService::conferenceForAbbreviation($team?->abbreviation ?? '');
+            ?? $this->conference(NflTeamAlignment::TEAMS[$abbreviation]['conference'] ?? null);
     }
 }

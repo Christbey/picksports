@@ -1,0 +1,124 @@
+{
+  "scope": "Frozen23-additive schema and reviewedMLB/NFLtime contracts; notwhole-currentapplication",
+  "base": {
+    "captured_files": 5711,
+    "dependency_files": 15860,
+    "source_head": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+    "base_manifest_sha256": "cde3fa1052e0487e664aceffa76aa535f18ab74fa37a4a350e866de79adafeb8",
+    "effective_manifest_sha256": "d22f5f0ff6e92cc8fe70df40ce9fad4c6d39e07bce357c3e08c8b25cc502178c",
+    "real_environment_copied": false,
+    "config_cache_copied": false,
+    "actual_cloned_vendor": true
+  },
+  "test_only_overlays": [
+    {
+      "path": "tests/Integration/MySql/NflUnknownKickoffSchemaTest.php",
+      "original_captured_sha256": "be011b8953fd0bd022eaa64c9bc4e6dd389d7eb84be25d22f56c2338b9b3e29e",
+      "effective_sha256": "df169f568390ccf047f499ac150fbf34c0b6d85390055a0add9551c55543f7ce",
+      "reason": "Test-only:2NFL normalizer-version literals now match actual unchanged runtime protocol; no helper relaxation",
+      "base_manifest_sha256": "cde3fa1052e0487e664aceffa76aa535f18ab74fa37a4a350e866de79adafeb8"
+    },
+    {
+      "path": "tests/Integration/MySql/MlbObservedStartIntegrityTest.php",
+      "original_captured_sha256": "f1b6483d732119f16db0eafdbca6f8c319afc9b514145a3614f180784af9c3eb",
+      "effective_sha256": "1391ddba0ca3d28f699eb50acf5db76ed24ed0f77abaecfaa23c1b5aaabc4fc3",
+      "reason": "Native fixture supplies required NOTNULL availability timestamp and explicit v2 capture UUID; runtime/migration unchanged"
+    },
+    {
+      "path": "tests/Feature/MLB/MlbObservedStartContractTest.php",
+      "original_captured_sha256": "4ad229c15ef700449cba8ebba0c6fddcc0a030f5d2986574f6c99840436c4c79",
+      "effective_sha256": "504f8bba869fb9730861f83597143b91b38b234289ed48a6f8593966e2a33e6c",
+      "reason": "Only2malformed raw temporal fixtures: strictMySQL must reject exact1292 withunchangedrow; SQLite keeps corruption-reader checks; no runtime change"
+    }
+  ],
+  "isolation_probe": {
+    "isolated": true,
+    "paths": {
+      "base": "/private/tmp/picksports-current23-mlb-myn0yu71",
+      "storage": "/private/tmp/picksports-current23-mlb-myn0yu71/storage",
+      "user": "/private/tmp/picksports-current23-mlb-myn0yu71/app/Models/User.php",
+      "provider": "/private/tmp/picksports-current23-mlb-myn0yu71/app/Providers/AppServiceProvider.php",
+      "test_case": "/private/tmp/picksports-current23-mlb-myn0yu71/tests/TestCase.php",
+      "framework": "/private/tmp/picksports-current23-mlb-myn0yu71/vendor/laravel/framework/src/Illuminate/Foundation/Application.php"
+    },
+    "environment": "synthetic testing SQLite memory; no connection or provider boot"
+  },
+  "successful_disjoint_chunks": [
+    {
+      "name": "schema-preflight",
+      "path": "tests/Integration/MySql/SchemaInstallPreflightTest.php",
+      "exit_code": 0,
+      "seconds": 10.11,
+      "summary": "1 passed (4 assertions)",
+      "log_sha256": "5df3adda14db744c38cbb8ef16b1127eaea6aeeeb5249073dbe6beed0ac0111b"
+    },
+    {
+      "name": "twentythree-upgrade",
+      "path": "tests/Integration/MySql/CandidateCorrectionMigrationUpgradeTest.php",
+      "exit_code": 0,
+      "seconds": 9.9,
+      "summary": "1 passed (192 assertions)",
+      "log_sha256": "d7cb0dfd003fdd3afd513716ec2458c2bc4cfcba4ddf8fb4432684fbfc3bd53d"
+    },
+    {
+      "name": "mlb-epoch-json",
+      "path": "tests/Integration/MySql/MlbObservedStartIntegrityTest.php",
+      "exit_code": 0,
+      "seconds": 19.27,
+      "summary": "2 passed (33 assertions)",
+      "log_sha256": "debebbc602cc09275521665d74c9a0cfd9111fd428cab286106b66a2a3bd3399"
+    },
+    {
+      "name": "nfl-native-time",
+      "path": "tests/Integration/MySql/NflUnknownKickoffSchemaTest.php",
+      "exit_code": 0,
+      "seconds": 38.65,
+      "summary": "4 passed (39 assertions)",
+      "log_sha256": "413c36ce3ee7831402ac2622b1af55484dcb65dc83313e643fdbe95fa8a3e438"
+    },
+    {
+      "name": "mlb-current-context",
+      "path": "tests/Feature/MLB/MlbTimeConsumerAdmissionTest.php",
+      "exit_code": 0,
+      "seconds": 9.95,
+      "summary": "12 passed (47 assertions)",
+      "log_sha256": "7a09371440faec89be590021e27f7b5361f6d60008356b6c154734c9149bddd5"
+    },
+    {
+      "name": "mlb-canonical-admission",
+      "path": "tests/Feature/MLB/CanonicalPredictionLifecycleTest.php",
+      "exit_code": 0,
+      "seconds": 10.19,
+      "summary": "7 passed (43 assertions)",
+      "log_sha256": "c13dddaf6d94a40bf4d715bac771403ace0ea32715b83a9a18aff9f86e5d8122"
+    },
+    {
+      "name": "mlb-producer-capture",
+      "path": "tests/Feature/MLB/MlbObservedStartContractTest.php",
+      "exit_code": 0,
+      "seconds": 11.17,
+      "summary": "65 passed (212 assertions)",
+      "log_sha256": "a6dd4453a968c99b39b4e24776ebd646106e148e131cd86e0970309ca03a3cbb"
+    }
+  ],
+  "totals": {
+    "passed": 92,
+    "assertions": 570,
+    "seconds": 109.24,
+    "memory_limit": "128M",
+    "migrations": 379,
+    "tables": 269
+  },
+  "attempt_disposition": {
+    "1": "Sandbox server startup crash beforeanyapp tests; exactcleanupverified",
+    "2": "Preflight+23upgradepassed; secondMLBnativefixture missedrequiredtimestamp (testonly correction)",
+    "3": "MLBnative/NFL170/currentcontext/canonicalpassed; producerrawcorruptionfixture rejectedbystrictMySQL (testonly exact1292 control)",
+    "4": "Producer/capture65casespassed afterengine-awaretestonlyoverlay"
+  },
+  "all_attempt_source_dependency_environment_unchanged": true,
+  "all_attempt_servers_stopped_socket_pid_absent": true,
+  "production_accessed": false,
+  "provider_requests": false,
+  "schema_or_runtime_changed_for_native_retry": false,
+  "later_live_changes_included": false
+}

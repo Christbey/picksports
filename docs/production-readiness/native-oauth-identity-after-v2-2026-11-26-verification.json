@@ -1,0 +1,12 @@
+{
+  "source_hashes": {
+    "app/Console/Commands/Auth/ConfigureNativeOAuthClientCommand.php": "93ea73e441d5ee8671f9b62e2d79f35d1b2151f75bd788529ff9ffe9bf39fff3",
+    "tests/Feature/Auth/NativeOAuthClientIdentityTest.php": "18f12fbe06efea9bd4f412c1cfb41e169e94f2b9fe6713303b999db836ff9460",
+    "tests/Feature/Auth/NativeOAuthConfigurationTest.php": "d6d54eb1a957a680f0d4407ac5bc73024ef26bb3d95c47bd70b5c33b2b8e489d"
+  },
+  "source_unchanged": true,
+  "exit_code": 0,
+  "seconds": 1.8845420830000001,
+  "isolated_synthetic_sqlite": true,
+  "provider_calls": false
+}

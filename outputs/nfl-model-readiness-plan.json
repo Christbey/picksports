@@ -1,0 +1,1200 @@
+{
+  "created_utc": "2026-12-02T14:59:41.137161+00:00",
+  "objective": "Resolve the NFL challenger activation blockers and produce a verified, market-specific promotion decision using trustworthy data, unchanged approval gates and real shadow evidence.",
+  "baseline": {
+    "artifact_id": "0c0f6bf5-a629-4ef6-9265-3b6928c27ca3",
+    "status": "challenger",
+    "training_rows": 2375,
+    "training_seasons": "2017-2025",
+    "evaluation_windows": 2,
+    "required_evaluation_windows": 3,
+    "current_season_exclusions": "172 unverified QB-form reconstructions; 7 otherwise verified rows also fail the availability-time cutoff. Exact timestamp cause remains to be established.",
+    "offline_result": "No eligible markets; spread/total improvement gates fail. Reconcile report-summary and per-market window calculations before interpreting classifier win rates.",
+    "live_evidence_requirements": {
+      "pregame_observations": 25,
+      "settled_shadow_decisions": 10
+    }
+  },
+  "milestones": [
+    {
+      "id": 1,
+      "name": "Freeze evidence and reproduce blockers",
+      "deliverables": [
+        "Preserve current model, training inputs, report and approval decision.",
+        "Trace current-season timestamp exclusions and missing QB observation receipts.",
+        "Reconcile Python report and PHP promotion evaluation over identical windows."
+      ],
+      "acceptance": "Root causes reproduced using existing production evidence and focused local controls.",
+      "status": "complete"
+    },
+    {
+      "id": 2,
+      "name": "Repair trustworthy input capture",
+      "deliverables": [
+        "Use canonical kickoff semantics wherever verified feature availability is computed.",
+        "Record immutable pregame QB-form source identity and observation times where supportable.",
+        "Recover historical rows only when existing evidence establishes availability; keep unsupported rows excluded."
+      ],
+      "acceptance": "Focused timestamp, identity, future-data and unverified-source controls pass; immutable history is preserved.",
+      "status": "complete_with_unverified_history_excluded"
+    },
+    {
+      "id": 3,
+      "name": "Build and evaluate a stronger candidate",
+      "deliverables": [
+        "Audit available trustworthy history and chronological train/calibration/test coverage.",
+        "Obtain at least three genuinely independent chronological evaluation windows without lowering gates or contaminating held-out results.",
+        "Improve models using training/validation data; retain baseline for markets that do not improve.",
+        "Run bounded training on the qualified Mac mini with matching source and immutable input/output identities."
+      ],
+      "acceptance": "Honest per-market evaluation meets existing window, improvement and regression requirements; otherwise record exact remaining blockers.",
+      "status": "complete_offline_winner_and_spread_only"
+    },
+    {
+      "id": 4,
+      "name": "Deploy validated repairs and collect shadow evidence",
+      "deliverables": [
+        "Pass focused checks and required hosted CI; deploy verified source and matching worker.",
+        "Run a clearly isolated shadow candidate without changing customer picks or promoting it.",
+        "Collect actual pregame observations and settled decisions under the existing provenance and count rules."
+      ],
+      "acceptance": "At least 25 qualified observations and 10 settled shadow decisions satisfy the applicable per-market evidence gate; future games cannot be simulated as live evidence.",
+      "status": "in_progress_software_deployed_and_actual_previews_verified_real_observations_and_settlements_pending"
+    },
+    {
+      "id": 5,
+      "name": "Complete the promotion review",
+      "deliverables": [
+        "Re-evaluate each market using the same candidate and current evidence.",
+        "Verify production health, worker supervision and baseline preservation.",
+        "Present passing markets and concrete activation/rollback steps for explicit user approval."
+      ],
+      "acceptance": "An evidence-backed market-specific activation decision and reproducible verification record; no forced approval or unsupported readiness claims.",
+      "status": "current_verified_HOLD_conditional_activation_recovery_steps_verified_final_promotion_review_pending_real_evidence"
+    }
+  ],
+  "constraints": [
+    "Preserve existing user changes; implement in an isolated checkout.",
+    "Do not lower gates, fabricate observation timestamps, rewrite reports to pass, or reuse held-out data for tuning.",
+    "No automatic promotion, customer-pick changes, paid-provider refreshes or customer messages.",
+    "Shadow collection must have no customer-visible model-selection effect.",
+    "Retain credential, source, resource and timeout safeguards already verified on the Mac mini."
+  ],
+  "external_dependencies": [
+    "Historical provenance may be irrecoverable when source observations were never recorded.",
+    "Live shadow counts require real future games and settlements; elapsed time is not evidence.",
+    "Activation requires explicit user approval after the concrete passing result is reviewable."
+  ],
+  "state": "blocked_on_future_real_game_evidence_not_complete",
+  "working_checkout": "/private/tmp/picksports-canonical-query-clock",
+  "working_branch": "codex/nfl-canonical-query-clock",
+  "base_commit": "37d70b1b9a7754634aeceb6f03b66dd43031daea",
+  "updated_utc": "2026-12-03T17:28:46.459138+00:00",
+  "current_release": {
+    "pr": 212,
+    "merge": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "reviewed_head": "660c4ac4337e2001ba3a2a645dc747a9b70dfbb3",
+    "merged_tree": "16fee82fa7782465de542f9fc8ee6e0670013617",
+    "deployment": "depl-a35f4eaf-5a23-4186-a8f6-73e8a7e9fdc1",
+    "deployment_status": "deployment.succeeded",
+    "finished_at_utc": "2026-12-03T11:31:29Z",
+    "source_verified": true,
+    "tracked_files_verified": 5450,
+    "migrations_verified": 393,
+    "source_sha256": "2e48907c166956d00c704283c089efccf4b9b11041fc8c2e04584653c9b0b853",
+    "source_verification": "/private/tmp/picksports-mini-goal/pr212-rollout-source-verification.json",
+    "runtime_verification": "/private/tmp/picksports-mini-goal/pr212-runtime-PASS.json",
+    "effective_application_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "configuration_is_cached": true,
+    "runtime_fully_qualified": true,
+    "managed_workers_verified": [
+      "default",
+      "sync"
+    ],
+    "worker_proofs": {
+      "default": "/private/tmp/picksports-mini-goal/pr212-worker-default-terminal-proof.json",
+      "sync": "/private/tmp/picksports-mini-goal/pr212-worker-sync-terminal-proof.json"
+    },
+    "mac_supervision_verified": true,
+    "mac_proof": "/private/tmp/picksports-mini-goal/pr212-mac-postrollout-verification.json",
+    "health_http_status": 200,
+    "actual_candidate_nonpersisting_preview_passed": true,
+    "actual_recovery_nonpersisting_preview_passed": true,
+    "private_collection_enabled": true,
+    "customer_model_activation": false,
+    "authority_managed": false,
+    "authority_generation": 0,
+    "transition_receipts": 0,
+    "model_state_verification": "/private/tmp/picksports-mini-goal/pr212-post-all-previews-model-state.json",
+    "direct_http_revision_observation": false,
+    "http_bootstrap_cache_regressions_passed": true
+  },
+  "current_next_steps": [
+    "Continue the existing bounded scheduled private collector for the exact pinned artifact; preserve original pregame clocks, frozen public baseline comparisons and immutable cohorts.",
+    "Wait for real outcomes and the existing 08:45 America/Chicago settlement path; require25 distinct qualified observations and10 settled decisions per selected market, without synthetic or preview credit.",
+    "Reassess the exact source-bound candidate and compare settled challenger results with each cohort's actual frozen public baseline; keep total on the original baseline.",
+    "Once existing gates pass, refresh source/runtime/worker/Mac and data freshness qualification and present exact artifact/market promotion effects and source-bound activation/recovery steps for explicit user approval.",
+    "Perform no artifact promotion, activation enablement, customer release transition, provider refresh or recovery transition automatically."
+  ],
+  "latest_evidence": {
+    "proof": "/private/tmp/picksports-mini-goal/pr209-actual-lineage-PASS.json",
+    "verified_utc": "2026-12-03T02:58:30Z",
+    "observations_per_market": 1,
+    "settlements_per_market": 0,
+    "required_observations_per_market": 25,
+    "required_settlements_per_market": 10
+  },
+  "discovered_activation_prerequisites": {
+    "canonical_lineage": "Deployed and independently verified actual schema and multi-season dataset registrations; legacy history preserved and no historical availability attested.",
+    "public_integration": "Local draft capture/calculator, bound recovery runtime, persistent fencing and atomic witnessed transitions are implemented and tested. Publication source admission, consumers, operator workflow and actual-candidate qualification remain pending.",
+    "rollback": "Distinct full-model recovery and atomic managed-generation recovery are locally verified with synthetic controls; actual candidate end-to-end rollback qualification remains pending.",
+    "approval": "No activation or approval supplied by these drafts; unchanged real live gates and explicit user approval remain required."
+  },
+  "pending_integration_source": {
+    "head": "3feb770c06a296efa7b8cc778195bdb9a4f782e8",
+    "deployed": false,
+    "proof": "/private/tmp/picksports-mini-goal/nfl-atomic-transition-progress.json"
+  },
+  "frozen_publication_source_admission": {
+    "status": "local_committed_publication_source_controls_pass_not_deployed",
+    "head": "8d262a684e997ce2125b7c31d88d060a328b91ce",
+    "proof": "/private/tmp/picksports-mini-goal/nfl-publication-source-progress.json",
+    "native_mysql_pass": {
+      "tests": 189,
+      "assertions": 1380
+    },
+    "sqlite_architecture_pass": {
+      "tests": 55,
+      "assertions": 315
+    },
+    "actual_owned_runtime_e2e_pending": true,
+    "production_changed": false,
+    "validated_at_head": "72e49531073346895cf826a8a3b1f2c947610959",
+    "current_validation_proof": "/private/tmp/picksports-mini-goal/nfl-selected-consumer-progress.json"
+  },
+  "selected_forecast_consumers": {
+    "status": "local_committed_consumer_alignment_pass_not_deployed",
+    "head": "72e49531073346895cf826a8a3b1f2c947610959",
+    "proof": "/private/tmp/picksports-mini-goal/nfl-selected-consumer-progress.json",
+    "sql_clock_visibility_repair": true,
+    "selected_betting_policy": "explicitly_unqualified_forecast_only",
+    "production_changed": false,
+    "actual_owned_runtime_e2e_pending": true
+  },
+  "operator_workflow": {
+    "status": "deployed_actual_neutral_registration_source_review_and_nonpersisting_previews_verified_no_promotion",
+    "head": "ff95544b27974d96a1d9f30a6919601f10294124",
+    "proof": "/private/tmp/picksports-mini-goal/nfl-release-operator-progress.json",
+    "pr": "https://github.com/Christbey/picksports/pull/210",
+    "actual_promotion_performed": false,
+    "deployed_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "current_actual_candidate": 45,
+    "current_actual_recovery": 46
+  },
+  "pending_release": null,
+  "production_model_status_last_verified": {
+    "observed_at_utc": "2026-12-03T11:41:19.567261Z",
+    "artifact": {
+      "id": "f5be9e60-8470-42bc-a9fa-d86c63a516b6",
+      "status": "promotion_eligible",
+      "artifact_sha256": "e3043a667bde94d18a67240b66dfbc3cecff6fd55dadb816cd73e3e6cfe4dd38",
+      "dataset_sha256": "6848b09d7fe01c006f666554907061f393b352fe7cb019e4343ee4086235285f",
+      "promoted_markets": [],
+      "promoted_at": null
+    },
+    "live_evidence": {
+      "win_probability": {
+        "passed": false,
+        "checks": {
+          "minimum_live_observations": false,
+          "minimum_settled_decisions": false
+        },
+        "live_pregame_safe_observations": 1,
+        "settled_pregame_safe_decisions": 0,
+        "minimum_live_pregame_safe_observations": 25,
+        "minimum_settled_pregame_safe_decisions": 10
+      },
+      "spread": {
+        "passed": false,
+        "checks": {
+          "minimum_live_observations": false,
+          "minimum_settled_decisions": false
+        },
+        "live_pregame_safe_observations": 1,
+        "settled_pregame_safe_decisions": 0,
+        "minimum_live_pregame_safe_observations": 25,
+        "minimum_settled_pregame_safe_decisions": 10
+      }
+    },
+    "flags": {
+      "nfl_ml.canonical_activation.enabled": false,
+      "nfl_ml.canonical_activation.qualified_code_revision": null,
+      "nfl_ml.private_shadow.enabled": true,
+      "nfl_ml.private_shadow.artifact_id": "f5be9e60-8470-42bc-a9fa-d86c63a516b6",
+      "nfl_ml.private_shadow.producer_sha256": "f055b58aebb88eec4909e93d886d41d685fc707912ff64f2d60a40bf5fee813d",
+      "ml.runtime.owned.enabled": true,
+      "nfl_ml.shadow.enabled": false,
+      "nfl_ml.shadow.auto_select": false,
+      "nfl_ml.weekly_training.auto_promote": false
+    },
+    "baseline_release_id": 44,
+    "reserved_namespace_conflict": false,
+    "source": "authorized read-only production DB/effective configuration; not API",
+    "live_evidence_observed_at_utc": "2026-12-03T17:01:00+00:00",
+    "authority_managed": false,
+    "authority_generation": 0,
+    "transition_receipts": 0,
+    "neutral_release_ids": [
+      45,
+      46
+    ],
+    "verification_receipt": "/private/tmp/picksports-mini-goal/pr212-post-all-previews-model-state.json"
+  },
+  "populated_authority_upgrade": {
+    "updated_utc": "2026-12-03T07:33:37.524549+00:00",
+    "head": "440850b144e7af36ee2fcd7c9c5b5551f922217d",
+    "status": "PASS_NATIVE_POPULATED_AUTHORITY_UPGRADE_HOSTED_CHECKS_PENDING",
+    "native_tests": 1,
+    "native_assertions": 709,
+    "log": "/private/tmp/picksports-mini-goal/pr210-populated-authority-upgrade-native.log",
+    "mysql_server_stopped": true,
+    "synthetic_control_only": true,
+    "historical_rows_preserved": true,
+    "new_authority_starts_closed": true,
+    "no_synthetic_historical_receipts_created_by_migration": true,
+    "migration_replay_preserves_authority_and_receipt_rows": true,
+    "production_preview_preflight": "/private/tmp/picksports-mini-goal/pr210-preview-safety-preflight.json",
+    "production_epa_prepare_short_circuits": true,
+    "ci_runs": [
+      {
+        "databaseId": 47058755940,
+        "headSha": "440850b144e7af36ee2fcd7c9c5b5551f922217d",
+        "status": "in_progress",
+        "conclusion": "",
+        "workflowName": "quality",
+        "url": "https://github.com/Christbey/picksports/actions/runs/47058755940"
+      },
+      {
+        "databaseId": 47058756082,
+        "headSha": "440850b144e7af36ee2fcd7c9c5b5551f922217d",
+        "status": "in_progress",
+        "conclusion": "",
+        "workflowName": "SDK Contracts",
+        "url": "https://github.com/Christbey/picksports/actions/runs/47058756082"
+      },
+      {
+        "databaseId": 47058756013,
+        "headSha": "440850b144e7af36ee2fcd7c9c5b5551f922217d",
+        "status": "queued",
+        "conclusion": "",
+        "workflowName": "tests",
+        "url": "https://github.com/Christbey/picksports/actions/runs/47058756013"
+      }
+    ],
+    "deployed": false,
+    "model_activated": false
+  },
+  "release_qualification_progress": {
+    "updated_utc": "2026-12-03T08:37:32.785719+00:00",
+    "previous_goal_turn": "progress",
+    "this_goal_turn": "verified_wait",
+    "head": "7a4ec5e57218086b89615bb09d85d773ea7e6432",
+    "quality": "success",
+    "sdk_contracts": "success",
+    "tests_run": 47067084208,
+    "tests_state_file": "/private/tmp/picksports-mini-goal/pr210-7a4ec5e5-tests-state.json",
+    "production_baseline_verification": "/private/tmp/picksports-mini-goal/pr210-premerge-baseline-source-verification.json",
+    "production_baseline_unchanged": true,
+    "mac_supervision": {
+      "observed_at_utc": "2026-12-03T07:34:31.309173+00:00",
+      "launchd_loaded": true,
+      "last_exit_code": 0,
+      "runs": 880,
+      "interval_seconds": 60,
+      "run_at_load": true,
+      "keep_alive": false,
+      "nice": 10,
+      "source_revision": "b2cf158f3e977e94d7f0faff7750e4f5d70ebdff",
+      "root_mode": "0700",
+      "credential_mode": "0600",
+      "credentials_read": false,
+      "training_restarted": false
+    },
+    "production_preview_safety": "/private/tmp/picksports-mini-goal/pr210-preview-safety-preflight.json",
+    "deployed": false,
+    "model_activated": false,
+    "next_action": "Follow the same exact-head CI run; inspect failures if any, otherwise complete release review and deploy activation-disabled integration.",
+    "mac_source_verification": "/private/tmp/picksports-mini-goal/pr210-mac-source-verification.json",
+    "activation_recovery_review": "No new finding in standalone exact-source qualification, approval gates, physical-commit context/source/witness checks, and receipt-bound recovery independent of candidate files.",
+    "guarded_merge_helper": "/private/tmp/picksports-mini-goal/merge-pr210-after-ci.py",
+    "guarded_merge_executed": false,
+    "tests_watch_session": 89122,
+    "tests_watch_log": "/private/tmp/picksports-mini-goal/pr210-7a4ec5e5-tests-watch.log",
+    "tests_run_live_confirmed": true,
+    "previous_qualification_head": "440850b144e7af36ee2fcd7c9c5b5551f922217d",
+    "named_connection_repair_proof": "/private/tmp/picksports-mini-goal/pr210-named-connection-repair-progress.json",
+    "actual_preview_preparation": "/private/tmp/picksports-mini-goal/pr210-actual-preview-preparation.json",
+    "sqlite_workflow_repair_proof": "/private/tmp/picksports-mini-goal/pr210-sqlite-workflow-repair-progress.json"
+  },
+  "current_integration_status": "PR212 deployed: source/runtime/both managed workers/Mac and actual candidate/recovery nonpersisting previews verified. Remaining gate is real pregame observations/settlements and final explicit promotion/activation approval.",
+  "named_connection_repair": {
+    "updated_utc": "2026-12-03T08:17:22.384862+00:00",
+    "status": "PASS_NATIVE_NAMED_CONNECTION_REPAIR_HOSTED_CI_PENDING",
+    "head": "8637c74ec3cde994832a1bea2262ac5558a5b266",
+    "reproduced_failure": {
+      "run": 47058756013,
+      "job": 144088880314,
+      "log": "/private/tmp/picksports-mini-goal/pr210-mysql-lane2-completed-job.log",
+      "deterministic_native_reproduction": "/private/tmp/picksports-mini-goal/pr210-peer-approval-reproduction.log"
+    },
+    "root_cause": "Authority context guard incorrectly required the owned named connection to equal the default connection. Random sport fixture hid the NFL path in some runs.",
+    "repair": "Resolve and pin the actual owning connection by its name, preserving default/config/clock and original-PDO protection.",
+    "controls": [
+      "Deterministic NFL authority/release-lock contention and approval after rollback",
+      "Deterministic NBA release-row contention and approval after rollback",
+      "Named NFL approval rolls back when default connection changes",
+      "Named NFL approval rolls back when timezone changes"
+    ],
+    "focused_native": {
+      "tests": 4,
+      "assertions": 58,
+      "log": "/private/tmp/picksports-mini-goal/pr210-peer-approval-repaired.log"
+    },
+    "broad_native": {
+      "tests": 205,
+      "assertions": 1593,
+      "log": "/private/tmp/picksports-mini-goal/pr210-named-connection-lifecycle-native.log"
+    },
+    "server_stopped_verified": true,
+    "ci_runs": [
+      {
+        "databaseId": 47062250679,
+        "headSha": "8637c74ec3cde994832a1bea2262ac5558a5b266",
+        "status": "in_progress",
+        "conclusion": "",
+        "workflowName": "quality",
+        "url": "https://github.com/Christbey/picksports/actions/runs/47062250679"
+      },
+      {
+        "databaseId": 47062250812,
+        "headSha": "8637c74ec3cde994832a1bea2262ac5558a5b266",
+        "status": "queued",
+        "conclusion": "",
+        "workflowName": "SDK Contracts",
+        "url": "https://github.com/Christbey/picksports/actions/runs/47062250812"
+      },
+      {
+        "databaseId": 47062250872,
+        "headSha": "8637c74ec3cde994832a1bea2262ac5558a5b266",
+        "status": "pending",
+        "conclusion": "",
+        "workflowName": "tests",
+        "url": "https://github.com/Christbey/picksports/actions/runs/47062250872"
+      }
+    ],
+    "deployed": false,
+    "model_activated": false,
+    "hosted_repaired_lane": {
+      "run": 47062250872,
+      "job": 144100639166,
+      "head": "8637c74ec3cde994832a1bea2262ac5558a5b266",
+      "status": "completed",
+      "conclusion": "success",
+      "tests": 39,
+      "assertions": 627,
+      "log": "/private/tmp/picksports-mini-goal/pr210-8637c74e-mysql-lane2-PASS.log",
+      "full_workflow_still_pending": true
+    }
+  },
+  "actual_candidate_preview_preparation": {
+    "updated_utc": "2026-12-03T08:31:27.528904+00:00",
+    "status": "PREPARED_NOT_EXECUTED",
+    "head": "7a4ec5e57218086b89615bb09d85d773ea7e6432",
+    "files": {
+      "pr210-actual-preview-template.php": "5666f0b62de16780c510030ba634e4fb1ba61564bf48cf7d102aaa980fe74b96",
+      "run-pr210-actual-preview.py": "474d48027f161e1f3b18d62549fc9d05ff1a7811cfaaa3c4ea42bad77ae5731c"
+    },
+    "prerequisites": [
+      "Exact repaired PR merged and deployed",
+      "Actual installed source and full migration ledger verified",
+      "Actual cached application revision matches deployed merge",
+      "Owned runtime admission and inactive model safeguards verified",
+      "Source-bound neutral candidate draft registered under its exact inspected plan",
+      "Explicit existing future game and event resolved from stored production data"
+    ],
+    "execution_scope": [
+      "Fresh deployed NflInputSnapshotBuilder plus NflTabularInferencePreparation and NflCalculator",
+      "Use stored inputs and quotes; EPA preparation must short-circuit; reviewed roofStatus call uses stored metadata without fetch",
+      "Existing persistent inference capacity ownership and owned-runtime child process safeguards",
+      "Pure frozen projection replay and original pregame UTC6 facts",
+      "Compare scoped forecast/decision/shadow-output counts and full candidate/artifact/baseline rows before and after"
+    ],
+    "claims_excluded": [
+      "No forecast publication or activation",
+      "No model training or provider refresh",
+      "No live observation or settlement credit",
+      "No actual transition or recovery rehearsal"
+    ],
+    "syntax_checks": "PHP lint and Python AST parse PASS",
+    "actual_execution_proof": null
+  },
+  "private_settlement_path_verification": {
+    "status": "PASS_READONLY_SETTLEMENT_PATH_AND_SCHEDULE_NOT_NEW_SETTLEMENT_EVIDENCE",
+    "observed_at_utc": "2026-12-03T08:16:05.289589Z",
+    "command_id": "comm-a35f097d-416d-4484-83cb-bd2f97fa0ae0",
+    "source": "authorized read-only production DB and bootstrapped effective schedule; not API",
+    "settlement_schedule": [
+      {
+        "expression": "45 8 * * *",
+        "timezone": "America/Chicago",
+        "filters_pass": true,
+        "on_one_server": true,
+        "without_overlapping": true,
+        "background": false
+      }
+    ],
+    "private_collection_schedule": [
+      {
+        "expression": "*/5 * * * *",
+        "timezone": "America/Chicago",
+        "filters_pass": true,
+        "on_one_server": true,
+        "without_overlapping": true,
+        "background": false
+      }
+    ],
+    "recent_worker_successes": [
+      {
+        "command": "sports:settle-bet-decisions --sport=nfl",
+        "status": "success",
+        "source": "worker",
+        "ran_at": "2026-12-02T14:47:40.000000Z"
+      },
+      {
+        "command": "sports:settle-bet-decisions --sport=nfl",
+        "status": "success",
+        "source": "worker",
+        "ran_at": "2026-12-01T14:49:45.000000Z"
+      },
+      {
+        "command": "sports:settle-bet-decisions --sport=nfl",
+        "status": "success",
+        "source": "worker",
+        "ran_at": "2026-11-30T14:59:50.000000Z"
+      }
+    ],
+    "actual_private_decisions": [
+      {
+        "id": 131856,
+        "market_type": "moneyline",
+        "status": "shadow_candidate",
+        "is_public": false,
+        "is_bet": false,
+        "is_tracking_only": true,
+        "pregame_safe": true
+      },
+      {
+        "id": 131855,
+        "market_type": "spread",
+        "status": "shadow_candidate",
+        "is_public": false,
+        "is_bet": false,
+        "is_tracking_only": true,
+        "pregame_safe": true
+      }
+    ],
+    "source_review": "Settlement excludes held_candidate/model_hold, admits private shadow_candidate and grades counterfactual outcomes with zero actual profit for non-bets. It writes separate settlement rows and does not update immutable decisions.",
+    "regression_evidence": "Existing private-cohort controls in NflCanonicalMarketLifecycleTest verify final-game settlement increases each selected market count to one while preserving 25/10 minimums; included in current native 205 tests/1593 assertions.",
+    "job_executed": false,
+    "provider_refresh": false,
+    "new_settlement_credit": false
+  },
+  "sqlite_workflow_repair": {
+    "updated_utc": "2026-12-03T08:30:58.434059+00:00",
+    "status": "PASS_LOCAL_SQLITE_PARTITION_REPAIR_HOSTED_CI_PENDING",
+    "head": "7a4ec5e57218086b89615bb09d85d773ea7e6432",
+    "prior_head": "8637c74ec3cde994832a1bea2262ac5558a5b266",
+    "prior_workflow": 47062250872,
+    "prior_terminal_results": {
+      "passed_jobs": 32,
+      "failed_jobs": 1,
+      "sole_failure": "SQLite full-suite discovery completeness: seven new files omitted from explicit lane selection"
+    },
+    "failure_log": "/private/tmp/picksports-mini-goal/pr210-8637c74e-php-ci-failure.log",
+    "gap_record": "/private/tmp/picksports-mini-goal/pr210-8637c74e-php-discovery-gap.json",
+    "repair": "Add the seven missing NFL control files to existing SQLite lane9; preserve all completeness and execution checks. Native contracts already select these files through their suite.",
+    "discovery": {
+      "status": "PASS_EXACT_DISCOVERY_PARTITION_REPAIR_NOT_FULL_EXECUTION",
+      "old_lane9_tests": 473,
+      "new_lane9_tests": 580,
+      "added_tests": 107,
+      "full_tests": 11698,
+      "missing": 0,
+      "extra": 0,
+      "duplicated": 0,
+      "execution_pending": true
+    },
+    "sqlite_execution": {
+      "status": "PASS",
+      "tests": 107,
+      "assertions": 849,
+      "log": "/private/tmp/picksports-mini-goal/pr210-sqlite-missing107-execution.log"
+    },
+    "application_and_test_source_unchanged_from_prior_head": true,
+    "ci_runs": [
+      {
+        "databaseId": 47067084201,
+        "headSha": "7a4ec5e57218086b89615bb09d85d773ea7e6432",
+        "status": "in_progress",
+        "conclusion": "",
+        "workflowName": "quality",
+        "url": "https://github.com/Christbey/picksports/actions/runs/47067084201"
+      },
+      {
+        "databaseId": 47067084225,
+        "headSha": "7a4ec5e57218086b89615bb09d85d773ea7e6432",
+        "status": "queued",
+        "conclusion": "",
+        "workflowName": "SDK Contracts",
+        "url": "https://github.com/Christbey/picksports/actions/runs/47067084225"
+      },
+      {
+        "databaseId": 47067084208,
+        "headSha": "7a4ec5e57218086b89615bb09d85d773ea7e6432",
+        "status": "queued",
+        "conclusion": "",
+        "workflowName": "tests",
+        "url": "https://github.com/Christbey/picksports/actions/runs/47067084208"
+      }
+    ],
+    "deployed": false,
+    "model_activated": false
+  },
+  "managed_worker_revision_preparation": {
+    "updated_utc": "2026-12-03T08:49:55.728571+00:00",
+    "status": "PREPARED_NOT_DISPATCHED_NOT_FLEET_QUALIFICATION",
+    "head": "7a4ec5e57218086b89615bb09d85d773ea7e6432",
+    "template": "/private/tmp/picksports-mini-goal/pr210-worker-revision-template.php",
+    "template_sha256": "87a1e596000bcadde222479407f7f60121c1eebe4a9ad8be68dcc3e2325d067e",
+    "syntax_check": "PHP template and generated dispatcher/observer requests lint; both Python AST parses PASS",
+    "planned_scope": "One bounded signed metadata probe on each existing default/sync queue after verified deployment; observe actual managed RedisJob, PHP8.5, cached commit identity, reviewed source hashes and unchanged safeguards.",
+    "planned_side_effects": [
+      "Two ordinary metadata-only queue messages, one per existing queue; no scaling or scheduler changes",
+      "One conditional immutable receipt per accepted job attempt under a new private ml/qualification/nfl-release/ prefix",
+      "Mark the same probe failed on refusal; no automatic redispatch or business job replay"
+    ],
+    "excluded_side_effects": [
+      "No forecast/decision/approval writes",
+      "No inference/training/provider calls",
+      "No customer messages",
+      "No config changes or capacity claims"
+    ],
+    "execution_requires": [
+      "Successful exact-head required CI and authorized deployment",
+      "Verified actual deployed commit/source/migration/runtime checks",
+      "Concrete deployment-bound source inventory, queue identities, cached safeguard facts and one-shot dispatch intent"
+    ],
+    "dispatched": false,
+    "actual_worker_receipts": null,
+    "dispatcher": "/private/tmp/picksports-mini-goal/dispatch-pr210-worker-revision.py",
+    "dispatcher_sha256": "afa165c48aceee42d6cf6265de9b9e6d224aba58882caedbdcc535f61e4b299a",
+    "source_inventory_files": 20,
+    "owned_runtime_admission": "Bounded release pin/extraction receipt inspection only; no subprocess or model inference",
+    "one_shot_guards": "Actual successful deployed merge/source/runtime prerequisites plus separate private intent per queue; never automatically redispatch an accepted or uncertain job",
+    "observer": "/private/tmp/picksports-mini-goal/observe-pr210-worker-revision.py",
+    "observer_sha256": "d4360d4e68c2796ca5d933126a681b38c93f3f88bbad1e99be7dea4d47ceaf08",
+    "receipt_validation": [
+      "Read only the exact accepted job/queue/attempt1 private key; at most8192 bytes",
+      "404 is pending; other access/transport errors cannot be called pending",
+      "Bind epoch, reviewed head, actual deployed revision, deployment ID, template hash and source inventory hash",
+      "Retain terminal receipt without replacement or automatic redispatch"
+    ],
+    "current_status": "both_actual_worker_receipts_verified"
+  },
+  "accepted_integration_release": {
+    "updated_utc": "2026-12-03T09:14:19.779800+00:00",
+    "status": "MERGED_AUTOMATIC_DEPLOYMENT_ACCEPTED_BUILD_RUNNING_NOT_YET_VERIFIED",
+    "head": "7a4ec5e57218086b89615bb09d85d773ea7e6432",
+    "merge": "e3feac680b1d0183b9639aec4b2178a4227c6ccf",
+    "tested_tree": "24a4f3023ccd982ce9a39841be1bd8aadd91c93a",
+    "merged_tree": "24a4f3023ccd982ce9a39841be1bd8aadd91c93a",
+    "ci_runs": [
+      {
+        "databaseId": 47067084201,
+        "headSha": "7a4ec5e57218086b89615bb09d85d773ea7e6432",
+        "workflowName": "quality",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": 1
+      },
+      {
+        "databaseId": 47067084225,
+        "headSha": "7a4ec5e57218086b89615bb09d85d773ea7e6432",
+        "workflowName": "SDK Contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": 3
+      },
+      {
+        "databaseId": 47067084208,
+        "headSha": "7a4ec5e57218086b89615bb09d85d773ea7e6432",
+        "workflowName": "tests",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": 33
+      }
+    ],
+    "php_completeness": {
+      "tests": 11698,
+      "assertions": 83520,
+      "shards": 11,
+      "log": "/private/tmp/picksports-mini-goal/pr210-7a4ec5e5-php-completeness-PASS.log"
+    },
+    "deployment": "depl-a35f1dbe-c3f5-401b-8793-d6811bfc265a",
+    "watch_session": 28985,
+    "watch_script": "/private/tmp/picksports-mini-goal/watch-pr210-release.py",
+    "production_source_verified": false,
+    "model_activated": false,
+    "duplicate_deploy_requested": false,
+    "fresh_premerge_preflight": "/private/tmp/picksports-mini-goal/pr210-premerge-production-preflight.json"
+  },
+  "runtime_provenance_repair": {
+    "updated_utc": "2026-12-03T09:39:27.377385+00:00",
+    "status": "RUNTIME_CACHE_DEFECT_REPRODUCED_LOCAL_REPAIR_PASS_FOLLOWUP_CI_PENDING",
+    "checkout": "/private/tmp/picksports-runtime-code-revision",
+    "branch": "codex/cloud-runtime-code-revision",
+    "base": "e3feac680b1d0183b9639aec4b2178a4227c6ccf",
+    "head": "e5fc2a8a943ec39396fa6c3d1d14aabdcb1f3cb6",
+    "pr": 211,
+    "url": "https://github.com/Christbey/picksports/pull/211",
+    "observed_defect": {
+      "command": "comm-a35f1ee3-a874-4dd9-a7c9-377db2da6f47",
+      "cached_revision": null,
+      "uncached_and_platform_revision": "e3feac680b1d0183b9639aec4b2178a4227c6ccf",
+      "cache_is_current_protocol_configuration": true,
+      "canonical_activation_enabled": false,
+      "qualified_pin_unset": true
+    },
+    "repair": "Normalize only validated raw Cloud commit metadata and reconcile app.code_version during application registration after cached configuration loading. Keep invalid metadata closed and ordinary cached configuration unchanged.",
+    "reproduction": {
+      "failed": 5,
+      "passed": 1,
+      "log": "/private/tmp/picksports-mini-goal/cloud-runtime-cache-reproduction.log"
+    },
+    "local_checks": {
+      "console_and_http_real_cache": {
+        "tests": 24,
+        "assertions": 97,
+        "log": "/private/tmp/picksports-mini-goal/cloud-runtime-cache-console-http-final.log"
+      },
+      "architecture_operator_consumers": {
+        "tests": 54,
+        "assertions": 215,
+        "log": "/private/tmp/picksports-mini-goal/cloud-runtime-cache-architecture-operator-consumers.log"
+      },
+      "pint": "PASS",
+      "diff_check": "PASS"
+    },
+    "ci_runs": [
+      {
+        "databaseId": 47077472548,
+        "headSha": "e5fc2a8a943ec39396fa6c3d1d14aabdcb1f3cb6",
+        "status": "in_progress",
+        "conclusion": "",
+        "workflowName": "quality"
+      },
+      {
+        "databaseId": 47077472630,
+        "headSha": "e5fc2a8a943ec39396fa6c3d1d14aabdcb1f3cb6",
+        "status": "queued",
+        "conclusion": "",
+        "workflowName": "tests"
+      }
+    ],
+    "deployed": false,
+    "model_activated": false,
+    "next_action": "Finish exact-head required CI and review, deploy the follow-up; then rebind verification/probe helpers to that actual tested/deployed source, verify effective revision and runtime before neutral registration or actual preview.",
+    "current_status": "fixed_deployed_effective_revision_workers_verified",
+    "current_proof": "/private/tmp/picksports-mini-goal/pr212-runtime-PASS.json"
+  },
+  "current_verified_deployment": {
+    "pr": 212,
+    "merge": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "reviewed_head": "660c4ac4337e2001ba3a2a645dc747a9b70dfbb3",
+    "merged_tree": "16fee82fa7782465de542f9fc8ee6e0670013617",
+    "deployment": "depl-a35f4eaf-5a23-4186-a8f6-73e8a7e9fdc1",
+    "deployment_status": "deployment.succeeded",
+    "finished_at_utc": "2026-12-03T11:31:29Z",
+    "source_verified": true,
+    "tracked_files_verified": 5450,
+    "migrations_verified": 393,
+    "source_sha256": "2e48907c166956d00c704283c089efccf4b9b11041fc8c2e04584653c9b0b853",
+    "source_verification": "/private/tmp/picksports-mini-goal/pr212-rollout-source-verification.json",
+    "runtime_verification": "/private/tmp/picksports-mini-goal/pr212-runtime-PASS.json",
+    "effective_application_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "configuration_is_cached": true,
+    "runtime_fully_qualified": true,
+    "managed_workers_verified": [
+      "default",
+      "sync"
+    ],
+    "worker_proofs": {
+      "default": "/private/tmp/picksports-mini-goal/pr212-worker-default-terminal-proof.json",
+      "sync": "/private/tmp/picksports-mini-goal/pr212-worker-sync-terminal-proof.json"
+    },
+    "mac_supervision_verified": true,
+    "mac_proof": "/private/tmp/picksports-mini-goal/pr212-mac-postrollout-verification.json",
+    "health_http_status": 200,
+    "actual_candidate_nonpersisting_preview_passed": true,
+    "actual_recovery_nonpersisting_preview_passed": true,
+    "private_collection_enabled": true,
+    "customer_model_activation": false,
+    "authority_managed": false,
+    "authority_generation": 0,
+    "transition_receipts": 0,
+    "model_state_verification": "/private/tmp/picksports-mini-goal/pr212-post-all-previews-model-state.json",
+    "direct_http_revision_observation": false,
+    "http_bootstrap_cache_regressions_passed": true,
+    "FPM_commit_metadata_configuration_verified": true
+  },
+  "runtime_repair_qualification_preparation": {
+    "updated_utc": "2026-12-03T09:46:04.271670+00:00",
+    "status": "PREPARED_NOT_EXECUTED",
+    "head": "e5fc2a8a943ec39396fa6c3d1d14aabdcb1f3cb6",
+    "checkout": "/private/tmp/picksports-runtime-code-revision",
+    "file_sha256": {
+      "verify-pr211-rollout.py": "ede6cc0a71f0def167f322fee8d090434a2a4c42092496b8c0062020c468e5ac",
+      "qualify-pr211-runtime.py": "82c842e48f9109e9303ba85caea538aa40c778aa815feb1abe34e17e6d021e3c",
+      "run-pr211-actual-preview.py": "7d824e8a12fafa2e4ecdfba657f811489de4b214251427f05aa06675039a228c",
+      "pr211-actual-preview-template.php": "5666f0b62de16780c510030ba634e4fb1ba61564bf48cf7d102aaa980fe74b96",
+      "dispatch-pr211-worker-revision.py": "005c2ec63d7b792075ec4f6ee992c03cf5f24845375fb175c1ae2313e58f9422",
+      "observe-pr211-worker-revision.py": "f2f5b045a7c17dde0dcfaa8f7a64bdaaba57baa89b782a04d5e7e281e8bd4a91",
+      "pr211-worker-revision-template.php": "87a1e596000bcadde222479407f7f60121c1eebe4a9ad8be68dcc3e2325d067e",
+      "pr211-premerge-production-preflight.py": "c6e222b3ed279ecfad07bb377dab9872c160a1446a75ca9d67c0d9377c1a47e1",
+      "merge-pr211-after-ci.py": "a8f2c04012503b44ca7e19c51da374973549bc785ac7dfff38d30be2f3427732"
+    },
+    "source_inventory_includes_runtime_bootstrap": true,
+    "source_inventory_bound": 20,
+    "required_ci": [
+      47077472548,
+      47077472630
+    ],
+    "fresh_premerge_baseline_required": true,
+    "model_activation_enabled": false,
+    "actual_runtime_and_worker_qualification": false,
+    "jobs_dispatched": false,
+    "preview_executed": false,
+    "syntax_checks": "Python AST and PHP/generated request lint PASS",
+    "current_status": "executed_cli_workers_mac_pass"
+  },
+  "hosted_runtime_cache_regressions": {
+    "updated_utc": "2026-12-03T09:51:58.583191+00:00",
+    "status": "PASS_HOSTED_CACHE_REPAIR_REGRESSIONS_FULL_WORKFLOW_PENDING",
+    "head": "e5fc2a8a943ec39396fa6c3d1d14aabdcb1f3cb6",
+    "run": 47077472630,
+    "job": 144152358617,
+    "job_name": "PHP 8.5 shard 4/4",
+    "cache_regression_cases_passed": 6,
+    "console_and_http_boot_paths": true,
+    "shard_tests_passed": 2513,
+    "shard_assertions": 15180,
+    "log": "/private/tmp/picksports-mini-goal/pr211-php-144152358617.log",
+    "log_sha256": "f3b2291ef9c8b404c357e588ad6e2a772c6e6eebfb1accd609f5dbe816184361",
+    "other_php_shards_success": [
+      144152359006,
+      144152359068,
+      144152359160
+    ],
+    "actual_production_runtime_qualified": false,
+    "deployed": false
+  },
+  "neutral_registered_releases": {
+    "candidate_release_id": 45,
+    "candidate_public_id": "01M8XQ0KTA1D2ZX2G0HZRZG4CC",
+    "candidate_status": "draft",
+    "recovery_release_id": 46,
+    "recovery_public_id": "01m8xqcxsnzgz8q4vxt35e6a2d",
+    "recovery_status": "draft",
+    "baseline_release_id": 44,
+    "baseline_status": "approved",
+    "model_approved_or_activated": false,
+    "candidate_receipt": "/private/tmp/picksports-mini-goal/pr211-actual-candidate-draft-registration.json",
+    "recovery_receipt": "/private/tmp/picksports-mini-goal/pr211-actual-recovery-draft-registration.json"
+  },
+  "current_market_review_verified": {
+    "observed_at_utc": "2026-12-03T17:28:18+00:00",
+    "decision": "HOLD",
+    "markets": {
+      "win_probability": {
+        "offline_passed": true,
+        "observations": 1,
+        "required_observations": 25,
+        "settlements": 0,
+        "required_settlements": 10,
+        "promoted": false
+      },
+      "spread": {
+        "offline_passed": true,
+        "observations": 1,
+        "required_observations": 25,
+        "settlements": 0,
+        "required_settlements": 10,
+        "promoted": false
+      }
+    },
+    "total": "offline failed; retain original full-model baseline",
+    "assessment_receipt": "/private/tmp/picksports-mini-goal/resume-20261203-1726-audit3-readiness.json",
+    "activation_review_receipt": "/private/tmp/picksports-mini-goal/pr212-actual-activation-review.json",
+    "current_review_plan_sha256": "519ca14cd91824645d3f5b27e6b56bf2882f500ca1b83c074c238b9009883ca7",
+    "current_review_is_executable": false,
+    "activation_eligible": false,
+    "approval_granted": false,
+    "mutations": false
+  },
+  "actual_candidate_preview_current": {
+    "status": "PASS_ACTUAL_NONPERSISTING_CANONICAL_PREVIEW",
+    "receipt": "/private/tmp/picksports-mini-goal/pr212-actual-candidate-canonical-preview.json",
+    "model_activated": false,
+    "publication_authorized": false,
+    "live_evidence_credit": false
+  },
+  "canonical_query_clock_diagnosis": {
+    "status": "repaired_deployed_actual_owned_runtime_canonical_preview_passed_original_evidence_preserved",
+    "failure": "NFL tabular preparation source, runtime or pregame cutoff changed during inference.",
+    "diagnostic_receipt": "/private/tmp/picksports-mini-goal/pr211-actual-candidate-canonical-preview-diagnostic.json",
+    "source_stability_receipt": "/private/tmp/picksports-mini-goal/pr211-actual-candidate-frame-stability.json",
+    "differing_paths": [
+      ".capture.observed_at_utc",
+      ".capture.qb_form_context.home.depth_chart_game_link.as_of",
+      ".capture.qb_form_context.away.depth_chart_game_link.as_of",
+      ".capture.content_hash"
+    ],
+    "unchanged_in_consecutive_capture_diagnostic": [
+      "numeric features",
+      "profile outputs",
+      "source records and identities",
+      "registered source inspection",
+      "owned runtime admission"
+    ],
+    "scope_note": "The source-only diagnostic did not execute inference and is not a passing end-to-end qualification.",
+    "fix_constraints": [
+      "Preserve original captured clocks and immutable history.",
+      "Keep actual numeric/source/provider/market/runtime/cutoff mutation guards.",
+      "Do not edit trained numeric producer files without re-evaluating bound source lineage.",
+      "Reproduce with a ticking query clock and add meaningful actual source-mutation refusal coverage.",
+      "Repeat actual deployed nonpersisting qualification only after validated repair deployment."
+    ],
+    "model_activated": false,
+    "live_evidence_credit": false,
+    "repair_proof": "/private/tmp/picksports-mini-goal/pr212-actual-candidate-canonical-preview.json"
+  },
+  "query_clock_repair": {
+    "status": "PR212_DEPLOYED_VERIFIED_ACTUAL_CANDIDATE_AND_RECOVERY_PREVIEWS_PASS_REAL_EVIDENCE_UNMET",
+    "observed_at_utc": "2026-12-03T10:54:00.150354+00:00",
+    "head": "660c4ac4337e2001ba3a2a645dc747a9b70dfbb3",
+    "base": "37d70b1b9a7754634aeceb6f03b66dd43031daea",
+    "worktree": "/private/tmp/picksports-canonical-query-clock",
+    "files": {
+      "app/Services/NFL/Predictions/NflTabularInferencePreparation.php": "eaadc0ef107300edcee43bfb37c467ead3388bffd3e45476d97a7f7d2273d602",
+      "tests/Integration/SQLite/NFL/NflTabularInferencePreparationTest.php": "2e0725ecef1d7dc43b94a8e6e2ca03a3b70b04c24a4b063b92eb9b9746e5b1a0",
+      "docs/operations/nfl-canonical-operations.md": "970c6f43995868c2028f812f2ee4f9142c086f53c167d5e5cdee8bdda07a131a"
+    },
+    "reproduced_failure_receipt": "/private/tmp/picksports-mini-goal/query-clock-reproduction.log",
+    "sqlite": {
+      "tests": 45,
+      "assertions": 320,
+      "receipt": "/private/tmp/picksports-mini-goal/query-clock-expanded-focused.log"
+    },
+    "mysql_8_4": {
+      "tests": 84,
+      "assertions": 473,
+      "receipt": "/private/tmp/picksports-mini-goal/query-clock-native.log",
+      "tcp_disabled": true,
+      "instance_stopped": true
+    },
+    "numeric_producer_files_changed": false,
+    "model_or_threshold_changes": false,
+    "activation_performed": false,
+    "live_evidence_credit": false,
+    "pr": 212,
+    "pr_url": "https://github.com/Christbey/picksports/pull/212",
+    "hosted_run_ids": {
+      "tests": 47090673914,
+      "quality": 47090674027
+    },
+    "hosted_quality": "PASS",
+    "hosted_quality_receipt": "/private/tmp/picksports-mini-goal/pr212-quality-PASS.json",
+    "production_preflight_receipt": "/private/tmp/picksports-mini-goal/pr212-premerge-production-preflight.json",
+    "source_review_receipt": "/private/tmp/picksports-mini-goal/pr212-source-review-ledger.json",
+    "updated_utc": "2026-12-03T11:01:06.238217+00:00",
+    "merge": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "merged_at_utc": "2026-12-03T11:29:29Z",
+    "merged_tree": "16fee82fa7782465de542f9fc8ee6e0670013617",
+    "reviewed_and_merged_tree_equal": true,
+    "hosted_tests": "PASS_33_JOBS",
+    "hosted_SQLite_lane9": "604 tests /4626 assertions PASS",
+    "deployment_watcher_session_id": 45491,
+    "deployment": "depl-a35f4eaf-5a23-4186-a8f6-73e8a7e9fdc1",
+    "deployed_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "source_proof": "/private/tmp/picksports-mini-goal/pr212-rollout-source-verification.json",
+    "runtime_proof": "/private/tmp/picksports-mini-goal/pr212-runtime-PASS.json",
+    "actual_candidate_preview_proof": "/private/tmp/picksports-mini-goal/pr212-actual-candidate-canonical-preview.json",
+    "actual_recovery_preview_proof": "/private/tmp/picksports-mini-goal/pr212-actual-recovery-canonical-preview.json",
+    "model_state_proof": "/private/tmp/picksports-mini-goal/pr212-post-all-previews-model-state.json",
+    "model_activated": false
+  },
+  "historical_state_before_pr212_status_reconciliation": {
+    "operator_workflow": {
+      "status": "operator_workflow_committed_draft_pr_ci_in_progress_not_deployed",
+      "head": "ff95544b27974d96a1d9f30a6919601f10294124",
+      "proof": "/private/tmp/picksports-mini-goal/nfl-release-operator-progress.json",
+      "pr": "https://github.com/Christbey/picksports/pull/210",
+      "actual_promotion_performed": false
+    },
+    "production_model_status_last_verified": {
+      "observed_at_utc": "2026-12-03T06:55:34.103295Z",
+      "artifact": {
+        "id": "f5be9e60-8470-42bc-a9fa-d86c63a516b6",
+        "status": "promotion_eligible",
+        "artifact_sha256": "e3043a667bde94d18a67240b66dfbc3cecff6fd55dadb816cd73e3e6cfe4dd38",
+        "dataset_sha256": "6848b09d7fe01c006f666554907061f393b352fe7cb019e4343ee4086235285f",
+        "promoted_markets": [],
+        "promoted_at": null
+      },
+      "live_evidence": {
+        "win_probability": {
+          "passed": false,
+          "live_pregame_safe_observations": 1,
+          "settled_pregame_safe_decisions": 0,
+          "minimum_live_pregame_safe_observations": 25,
+          "minimum_settled_pregame_safe_decisions": 10
+        },
+        "spread": {
+          "passed": false,
+          "live_pregame_safe_observations": 1,
+          "settled_pregame_safe_decisions": 0,
+          "minimum_live_pregame_safe_observations": 25,
+          "minimum_settled_pregame_safe_decisions": 10
+        }
+      },
+      "flags": {
+        "nfl_ml.private_shadow.enabled": true,
+        "nfl_ml.shadow.enabled": false,
+        "nfl_ml.shadow.auto_select": false,
+        "nfl_ml.weekly_training.auto_promote": false,
+        "ml.runtime.owned.enabled": true
+      },
+      "baseline_release_id": 44,
+      "reserved_namespace_conflict": false,
+      "source": "authorized read-only production DB and effective configuration; not API"
+    }
+  },
+  "active_hosted_check": {
+    "status": "COMPLETE_ALL33_TEST_JOBS_AND_QUALITY_PASS",
+    "watcher_session_id": null,
+    "watcher_last_tool_result": "terminal exit0",
+    "tests_run_id": 47090673914,
+    "quality_run_id": 47090674027,
+    "expected_head": "660c4ac4337e2001ba3a2a645dc747a9b70dfbb3",
+    "successful_test_jobs_last_observed": 33,
+    "failed_test_jobs_last_observed": [],
+    "observed_at_utc": "2026-12-03T11:17:48.437189+00:00",
+    "quality": "PASS",
+    "deployment_performed": false,
+    "next": "Observe the same accepted CI runs/watcher. Require tests33 jobs +quality success at this head, then fresh premerge/base/tree checks, merge once, watch the resulting push-to-deploy, qualify exact source/runtime/worker roles and actual nonpersisting candidate preview. No model promotion/activation.",
+    "timing_comparison": {
+      "previous_successful_PR211_SQLite_lane9_test_seconds": 1304,
+      "previous_successful_PR211_MySQL_lane6_test_seconds": 815,
+      "current_SQLite_lane9_tests_started_utc": "2026-12-03T10:56:14Z",
+      "scope_note": "Current lane includes24 additional clock/source-refusal test cases; still running within prior successful integration timing."
+    },
+    "new_verified_progress": "Inspection-only production collector coverage: no fixed game pin,24-hour horizon,3 games per run, complete two-market cohorts excluded; only game1885 inside horizon already captured; next other linked stored games start2026-12-06T18:00Z.",
+    "coverage_receipt": "/private/tmp/picksports-mini-goal/pr212-private-collector-coverage-inspection.json"
+  },
+  "private_collection_coverage_verified": {
+    "status": "VERIFIED_INSPECTION_ONLY_NO_CAPTURE_PERFORMED",
+    "observed_at_utc": "2026-12-03T11:13:34+00:00",
+    "source": "authorized read-only production DB and inspection-only existing collector command; not API",
+    "receipt": "/private/tmp/picksports-mini-goal/pr212-private-collector-coverage-inspection.json",
+    "configured_horizon_hours": 24,
+    "maximum_games_per_invocation": 3,
+    "current_candidate_ids": [],
+    "stored_scheduled_games_next_10_days": 15,
+    "stored_games_inside_horizon": 1,
+    "recorded_game_1885_kickoff_utc": "2026-12-04T01:15:00+00:00",
+    "next_other_stored_kickoff_utc": "2026-12-06T18:00:00+00:00",
+    "completed_two_market_cohorts_excluded": true,
+    "fixed_single_game_pin": false,
+    "no_future_evidence_credit": true,
+    "no_provider_refresh": true,
+    "caveat": "Future eligibility, source freshness and settlement counts are not guaranteed. Stored schedule alone is not qualifying live evidence.",
+    "population_scope": "Stored scheduled regular-season NFL games with an existing canonical sport-event link; bounded30 rows in the next10 days. Not a complete provider schedule or a promise of future qualifying evidence."
+  },
+  "conditional_activation_and_recovery": {
+    "status": "VERIFIED_COMMAND_CONTRACTS_AND_ACTUAL_NONPERSISTING_PREVIEWS_HOLD_FOR_REAL_EVIDENCE_AND_EXPLICIT_APPROVAL",
+    "candidate_public_id": "01M8XQ0KTA1D2ZX2G0HZRZG4CC",
+    "recovery_public_id": "01m8xqcxsnzgz8q4vxt35e6a2d",
+    "original_baseline_public_id": "01m8arp5rppf3gvwg5s678k82g",
+    "qualified_revision_at_this_review": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "selected_markets": [
+      "win_probability",
+      "spread"
+    ],
+    "unselected_total_retains_baseline": true,
+    "current_review_is_authorization": false,
+    "current_ineligible_review_sha256": "519ca14cd91824645d3f5b27e6b56bf2882f500ca1b83c074c238b9009883ca7",
+    "readonly_commands": [
+      "php artisan nfl:tabular-release inspect-source --candidate=01M8XQ0KTA1D2ZX2G0HZRZG4CC",
+      "php artisan nfl:tabular-release assess --candidate=01M8XQ0KTA1D2ZX2G0HZRZG4CC",
+      "php artisan nfl:tabular-release review-activation --candidate=01M8XQ0KTA1D2ZX2G0HZRZG4CC --recovery=01m8xqcxsnzgz8q4vxt35e6a2d"
+    ],
+    "promotion_only_after_passing_review_and_explicit_approval": {
+      "command": "php artisan sports:evaluate-model-promotion f5be9e60-8470-42bc-a9fa-d86c63a516b6 --market=win_probability --market=spread --promote",
+      "preconditions": [
+        "Unchanged existing offline/live gates pass for these exact markets.",
+        "Explicit approval identifies exact artifact, selected markets and all affected overlapping promoted-artifact identities.",
+        "No report replacement or threshold override; command writes even without --promote."
+      ],
+      "performed": false
+    },
+    "activation_only_after_final_configuration_fresh_review_and_explicit_approval": {
+      "configuration": "Keep disabled/pin unset now. Later qualify the exact running revision, set the reviewed qualified-code pin and enablement under the approved workflow, then inspect a fresh plan; old hashes are invalid after configuration or promotion changes.",
+      "command": "php artisan nfl:tabular-release activate --candidate=01M8XQ0KTA1D2ZX2G0HZRZG4CC --recovery=01m8xqcxsnzgz8q4vxt35e6a2d --plan-sha256=\"$FRESH_REVIEWED_ACTIVATION_PLAN_SHA256\" --actor=\"$NFL_OPERATOR\" --reason=\"$NFL_ACTIVATION_REASON\" --approval-reference=\"$NFL_ACTIVATION_APPROVAL_REFERENCE\"",
+      "effects": "Atomically retire original baseline44, approve hybrid45, enter managed authority, increment generation and append receipt. Does not generate forecasts.",
+      "performed": false
+    },
+    "recovery_after_an_approved_managed_activation_only": {
+      "readonly_command": "php artisan nfl:tabular-release review-recovery",
+      "command": "php artisan nfl:tabular-release recover --plan-sha256=\"$FRESH_REVIEWED_RECOVERY_PLAN_SHA256\" --actor=\"$NFL_OPERATOR\" --reason=\"$NFL_RECOVERY_REASON\" --approval-reference=\"$NFL_RECOVERY_APPROVAL_REFERENCE\"",
+      "effects": "Atomically retire hybrid45, approve distinct bound full-model recovery46, retain managed authority, increment generation and append receipt. Never resurrect retired baseline44 or clear authority.",
+      "actual_nonpersisting_preview_receipt": "/private/tmp/picksports-mini-goal/pr212-actual-recovery-canonical-preview.json",
+      "performed": false
+    },
+    "post_transition_verification": [
+      "php artisan nfl:tabular-release receipt",
+      "Verify exact source/target/generation and approval-reference receipt; inspect canonical values, per-market provenance, original baseline total and UTC6/frozen market source facts from the existing approved pipeline.",
+      "Use authority-aware forward recovery; do not delete receipts, roll back additive authority schema or disable reader/shadow flags as a substitute."
+    ],
+    "owning_runbook": "docs/operations/nfl-canonical-operations.md"
+  },
+  "actual_recovery_preview_current": {
+    "status": "PASS_ACTUAL_NONPERSISTING_BOUND_BASELINE_RECOVERY_PREVIEW",
+    "receipt": "/private/tmp/picksports-mini-goal/pr212-actual-recovery-canonical-preview.json",
+    "recovery_transition_performed": false
+  },
+  "software_qualification_packet": "/Users/bey/Herd/github/picksports/outputs/nfl-model-software-qualification-pr212.json",
+  "current_completion_audit": "/Users/bey/Herd/github/picksports/outputs/nfl-model-completion-audit-pr212.json",
+  "FPM_commit_metadata_configuration_verification": {
+    "status": "PASS_FPM_COMMIT_METADATA_CONFIGURATION",
+    "observed_at_utc": "2026-12-03T11:46:43+00:00",
+    "clear_env": "no",
+    "platform_environment_inherited": true,
+    "direct_http_revision_stamp_observed": false,
+    "proof": "/private/tmp/picksports-mini-goal/pr212-fpm-provenance-inspection.json"
+  },
+  "future_evidence_impasse_audit": {
+    "audit_epoch": "resumed_20261203_1726",
+    "consecutive_impasse_turns": 3,
+    "first_verified_utc": "2026-12-03T17:26:52+00:00",
+    "condition": "Real future-game evidence remains1/25 observations and0/10 settlements per selected market. No new eligible uncaptured games; recorded game has not started.",
+    "active_qualification_processes": [],
+    "independent_required_software_work_remaining": false,
+    "goal_marked_blocked": true,
+    "blocked_threshold_satisfied": true,
+    "resumed_from_blocked": true,
+    "last_readiness_receipt": "/private/tmp/picksports-mini-goal/resume-20261203-1726-audit3-readiness.json",
+    "last_game_state_receipt": "/private/tmp/picksports-mini-goal/resume-20261203-1726-audit3-game-state.json",
+    "next_recorded_kickoff_utc": "2026-12-04T01:15:00+00:00",
+    "current_uncaptured_candidate_ids": [],
+    "last_verified_utc": "2026-12-03T17:28:22+00:00",
+    "blocked_recorded_utc": "2026-12-03T17:28:46.459138+00:00"
+  },
+  "historical_working_checkout_before_pr212": {
+    "working_checkout": "/private/tmp/picksports-runtime-code-revision",
+    "working_branch": "codex/cloud-runtime-code-revision",
+    "base_commit": "e3feac680b1d0183b9639aec4b2178a4227c6ccf"
+  },
+  "goal_status": "blocked",
+  "goal_blocker": "Genuine future game evidence required:1/25 observations and0/10 settlements per selected market, no new eligible uncaptured games, recorded game has not kicked off. Qualified repairs remain deployed; no additional software work indicated.",
+  "blocked_audit_before_resume_20261203_1700": {
+    "audit_epoch": "pr212_actual_candidate_and_recovery_qualified",
+    "consecutive_impasse_turns": 3,
+    "first_verified_utc": "2026-12-03T11:50:25.107322+00:00",
+    "condition": "Same exact selected markets remain at1/25 genuine pregame observations and0/10 settled decisions. Software qualification is complete within recorded scope; previews grant zero live credit. Real future games/outcomes and subsequent explicit approval review remain necessary.",
+    "active_qualification_processes": [],
+    "next_safe_action": "On continuation, inspect authoritative live evidence/game state without providers or synthetic credit; if unchanged and no independent work remains, advance the same-condition blocked audit.",
+    "goal_marked_blocked": true,
+    "last_verified_utc": "2026-12-03T11:53:21.798069+00:00",
+    "last_readiness_receipt": "/private/tmp/picksports-mini-goal/pr212-future-evidence-audit3.json",
+    "last_game_state_receipt": "/private/tmp/picksports-mini-goal/pr212-future-game-state-audit3.json",
+    "last_game_status": "STATUS_SCHEDULED",
+    "next_recorded_kickoff_utc": "2026-12-04T01:15:00+00:00",
+    "current_uncaptured_candidate_ids": [],
+    "independent_required_software_work_remaining": false,
+    "blocked_threshold_satisfied": true,
+    "blocked_recorded_utc": "2026-12-03T11:53:32.311348+00:00"
+  },
+  "latest_resumed_verification": "/Users/bey/Herd/github/picksports/outputs/nfl-model-resume-20261203-1700.json",
+  "blocked_audit_before_resume_20261203_1726": {
+    "audit_epoch": "resumed_20261203_1700",
+    "consecutive_impasse_turns": 3,
+    "first_verified_utc": "2026-12-03T17:02:21.607463+00:00",
+    "condition": "Unchanged genuine future-game requirement:1/25 observations and0/10 settlements for each selected market. No uncaptured eligible games; recorded cohort game still scheduled in the future.",
+    "active_qualification_processes": [],
+    "independent_required_software_work_remaining": false,
+    "goal_marked_blocked": true,
+    "blocked_threshold_satisfied": true,
+    "resumed_from_blocked": true,
+    "last_readiness_receipt": "/private/tmp/picksports-mini-goal/resume-20261203-audit3-readiness.json",
+    "last_game_state_receipt": "/private/tmp/picksports-mini-goal/resume-20261203-audit3-game-state.json",
+    "new_settlement_pipeline_evidence": "/private/tmp/picksports-mini-goal/resume-20261203-1700-schedule-verification.json",
+    "last_successful_settlement_utc": "2026-12-03T14:47:17Z",
+    "next_recorded_kickoff_utc": "2026-12-04T01:15:00+00:00",
+    "current_uncaptured_candidate_ids": [],
+    "last_verified_utc": "2026-12-03T17:03:29+00:00",
+    "blocked_recorded_utc": "2026-12-03T17:03:53.986889+00:00"
+  },
+  "supplementary_last_week_replay": {
+    "report": "/Users/bey/Herd/github/picksports/outputs/nfl-model-last-week-replay-20261123-20261129.json",
+    "per_game_csv": "/Users/bey/Herd/github/picksports/outputs/nfl-model-last-week-replay-20261123-20261129.csv",
+    "requested_exact_last_week_input_replay": "not feasible:complete model input frames absent from972 snapshots",
+    "supplementary_diagnostic": "16 last-week games using complete September6 legacy frames; main metrics exclude one directly trained game",
+    "strict_chronological_or_current_profile_validation": false,
+    "new_model_main_winner_correct": "5/15",
+    "old_frozen_baseline_main_winner_correct": "6/15",
+    "new_model_main_margin_MAE": 9.788233333333334,
+    "old_frozen_baseline_main_margin_MAE": 10.606666666666666,
+    "live_evidence_credit": false,
+    "immutable_original_evaluation_report_changed": false,
+    "approval_or_customer_picks_changed": false
+  },
+  "matched_input_comparison_review": {
+    "report": "/Users/bey/Herd/github/picksports/outputs/nfl-model-matched-input-comparison-20261203.json",
+    "user_requested_matched_information_benchmark_before_superiority_decision": true,
+    "current_controlled_preview_completed": true,
+    "full_enriched_model_benchmark_completed": false,
+    "direct_injury_weather_training_features_present": false,
+    "indirect_injury_information_retained": true,
+    "approved_full_pipeline_superiority_not_proven_by_reduced_profile_offline_tests": true,
+    "performance_winner_declared": false,
+    "training_or_deployment_performed": false
+  },
+  "additional_comparison_requirement": {
+    "status": "MATCHED_INFORMATION_BENCHMARK_REQUIRED_BEFORE_SUPERIORITY_CLAIM",
+    "existing_candidate": "Keep immutable artifact f5be9e60-8470-42bc-a9fa-d86c63a516b6, original training/evaluation, private evidence and approved baseline unchanged.",
+    "current_valid_partial_comparison": "Baseline profile outputs and ML use the same freshly captured full-historical core feature frame. It omits direct weather/general-injury adjustments but retains QB availability and position-grade information. This single-game preview is not a performance verdict.",
+    "full_comparison_not_yet_available": "Current84-feature schema has no dedicated weather/general-injury columns; its2382 training rows have both direct modules disabled. Turning them on only at prediction time would change the input regime without training the candidate for that regime.",
+    "paired_benchmark_requirements": [
+      "Use one immutable source snapshot/as-of per game: same team/QB availability, injury source observations, weather forecast issue/availability time, valid game time/roof status, metrics and stored quotes. Do not substitute current data into historical snapshots.",
+      "Keep the approved method as the full configured control. Train a separate candidate with aligned full-profile source semantics, using the actual approved forecast as its baseline feature/comparator rather than a different historical profile. Declare any dedicated injury/weather features, missingness and source/provenance contract.",
+      "Predeclare the same market-information policy and forecast cutoff for both methods. Evaluate both on exactly the same eligible games and timestamps.",
+      "Run paired injury/weather ablations so both methods have the same available information within each arm. Retain and disclose indirect injury effects through QB availability/position grades unless explicitly removing those too.",
+      "Use chronological train/calibration/test splits; exclude target-game outcomes from training. Report source coverage per window; do not claim benefit for injury/weather features that were absent or constant in the evaluation data.",
+      "Compare paired winner Brier/log loss and accuracy, scoring-margin MAE, subgroup/sample counts and settled private forecasts. Preserve original offline/live thresholds and require explicit approval before any customer activation.",
+      "If historical pregame injury/weather availability cannot be demonstrated, exclude those historical rows or record honest missingness and collect prospectively; do not fabricate historical availability."
+    ],
+    "implementation_or_training_performed": false,
+    "collection_policy_changed": false,
+    "activation_policy_changed": false
+  }
+}

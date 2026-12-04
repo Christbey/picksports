@@ -1,0 +1,564 @@
+{
+  "schema": 1,
+  "status": "SOFTWARE_DEPLOYED_AND_SCOPED_QUALIFICATION_PASSED_MODEL_ACTIVATION_HOLD",
+  "created_at_utc": "2026-12-03T11:48:44.476830+00:00",
+  "qualification_scope": "Exact deployed source/runtime/configuration and managed-worker metadata; Mac supervision/package parity; actual candidate and actual bound baseline-recovery nonpersisting canonical snapshots and exact frozen replay. Not customer activation, post-activation publication, recovery transition, future live evidence or a direct HTTP revision response.",
+  "revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+  "deployment_id": "depl-a35f4eaf-5a23-4186-a8f6-73e8a7e9fdc1",
+  "merge": {
+    "baseRefOid": "37d70b1b9a7754634aeceb6f03b66dd43031daea",
+    "headRefOid": "660c4ac4337e2001ba3a2a645dc747a9b70dfbb3",
+    "isDraft": false,
+    "mergeCommit": {
+      "oid": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1"
+    },
+    "mergedAt": "2026-12-03T11:29:29Z",
+    "number": 212,
+    "state": "MERGED",
+    "url": "https://github.com/Christbey/picksports/pull/212"
+  },
+  "merged_tree": {
+    "parents": [
+      "37d70b1b9a7754634aeceb6f03b66dd43031daea",
+      "660c4ac4337e2001ba3a2a645dc747a9b70dfbb3"
+    ],
+    "sha": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "tree": "16fee82fa7782465de542f9fc8ee6e0670013617"
+  },
+  "CI": {
+    "tests": {
+      "databaseId": 47090673914,
+      "headSha": "660c4ac4337e2001ba3a2a645dc747a9b70dfbb3",
+      "status": "completed",
+      "conclusion": "success",
+      "passing_jobs": 33
+    },
+    "quality": {
+      "databaseId": 47090674027,
+      "headSha": "660c4ac4337e2001ba3a2a645dc747a9b70dfbb3",
+      "status": "completed",
+      "conclusion": "success",
+      "passing_jobs": 1
+    }
+  },
+  "source": {
+    "status": "PASS",
+    "reviewed_head": "660c4ac4337e2001ba3a2a645dc747a9b70dfbb3",
+    "files": 5450,
+    "sha256": "2e48907c166956d00c704283c089efccf4b9b11041fc8c2e04584653c9b0b853",
+    "migrations": 393,
+    "php": "8.5.13",
+    "framework": "12.71.0",
+    "asset_manifest": true
+  },
+  "runtime": {
+    "status": "PASS",
+    "runtime": {
+      "application_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+      "configuration_is_cached": true,
+      "config": {
+        "nfl_ml.canonical_activation.enabled": false,
+        "nfl_ml.canonical_activation.qualified_code_revision": null,
+        "nfl_ml.private_shadow.enabled": true,
+        "nfl_ml.private_shadow.artifact_id": "f5be9e60-8470-42bc-a9fa-d86c63a516b6",
+        "nfl_ml.private_shadow.producer_sha256": "f055b58aebb88eec4909e93d886d41d685fc707912ff64f2d60a40bf5fee813d",
+        "ml.runtime.owned.enabled": true,
+        "nfl_ml.training_capture.enabled": false,
+        "ml.remote.enabled": true,
+        "ml.monitoring.enabled": true,
+        "nfl_ml.weekly_training.enabled": true,
+        "mlb_ml.weekly_training.enabled": true,
+        "nfl_ml.weekly_training.auto_promote": false,
+        "mlb_ml.weekly_training.auto_promote": false,
+        "nfl_ml.shadow.enabled": false,
+        "mlb_ml.shadow.enabled": false,
+        "nfl_ml.shadow.auto_select": false,
+        "mlb_ml.shadow.auto_select": false,
+        "nfl_ml.weekly_training.threads": 1,
+        "mlb_ml.weekly_training.threads": 1,
+        "nfl_ml.weekly_training.timeout_seconds": 3600,
+        "mlb_ml.weekly_training.timeout_seconds": 3600,
+        "ml.remote.maximum_file_bytes": 33554432,
+        "ml.remote.maximum_total_bytes": 67108864,
+        "ml.remote.maximum_input_bytes": 268435456
+      },
+      "worker_id": "ce62fdda-1c08-47d3-b02d-9a6bbe99fc1d",
+      "source_hash": {
+        "nfl": "f464dfc0cae949fb838d6ecbc6a5fbd9368aff3f62944874f1531ae63aa90df7",
+        "mlb": "ce360f825b39ff82a1723c35105030727ef19cc57a037a71a033cfda15e25671"
+      },
+      "completion_admission": {
+        "required_bytes": 2684354560,
+        "available_bytes": 56848789504,
+        "private_staging_mode": "0700",
+        "cache_adapter": "League\\Flysystem\\Local\\LocalFilesystemAdapter"
+      },
+      "fpm_hard_termination_seconds": 125,
+      "upload_lease_seconds": 600,
+      "fpm_selected_directives": [
+        "[03-Dec-2026 11:31:52] NOTICE: \tpm.max_children = 34",
+        "[03-Dec-2026 11:31:52] NOTICE: \tpm.max_requests = 500",
+        "[03-Dec-2026 11:31:52] NOTICE: \trequest_slowlog_timeout = 6s",
+        "[03-Dec-2026 11:31:52] NOTICE: \trequest_terminate_timeout = 125s"
+      ],
+      "maintenance": false
+    },
+    "health_http_status": 200,
+    "health_elapsed_seconds": 0.631
+  },
+  "FPM_commit_environment_configuration": {
+    "status": "PASS_FPM_COMMIT_METADATA_CONFIGURATION",
+    "observed_at_utc": "2026-12-03T11:46:43+00:00",
+    "application_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "platform_revision_matches": true,
+    "pool_clear_env_values": [
+      "no"
+    ],
+    "commit_pool_env_declaration_count": 0,
+    "commit_pool_env_matches_expected": false,
+    "pool_inherits_platform_environment": true,
+    "direct_http_revision_stamp_observed": false,
+    "raw_configuration_or_environment_exposed": false,
+    "configuration_changed": false
+  },
+  "managed_worker_proofs": {
+    "default": {
+      "status": "PASS_VERIFIED_ACTUAL_WORKER_RECEIPT",
+      "job_id": "rHN2AeohG9bMr9udwOj0W95QZ4k0zUGM",
+      "queue": "default",
+      "proof_key": "ml/qualification/nfl-release/pr212-292b80c2-136f-4b00-a707-88d11d7f7866/default-rHN2AeohG9bMr9udwOj0W95QZ4k0zUGM-1.json",
+      "proof_sha256": "9630f6cbbfa71057613cba6a4e436e09f91461c3adb519aed8af49c75c429857",
+      "proof": {
+        "status": "PASS_ACTUAL_MANAGED_WORKER_REVISION_AND_CACHED_SAFEGUARDS",
+        "epoch": "pr212-292b80c2-136f-4b00-a707-88d11d7f7866",
+        "reviewed_head": "660c4ac4337e2001ba3a2a645dc747a9b70dfbb3",
+        "deployment_id": "depl-a35f4eaf-5a23-4186-a8f6-73e8a7e9fdc1",
+        "template_sha256": "06e3d4b5f01ebe9b9bb643fa963c4710ed7c13c3afdda028cbccb9017b28dfa5",
+        "expected_application_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+        "observed_at_utc": "2026-12-03T11:33:34.600244Z",
+        "forecast_or_decision_writes": false,
+        "model_activation": false,
+        "provider_calls": false,
+        "worker": {
+          "queue": "default",
+          "job_id": "rHN2AeohG9bMr9udwOj0W95QZ4k0zUGM",
+          "attempt": 1,
+          "pid": 103,
+          "uid": 33,
+          "php": "8.5.13",
+          "machine": "aarch64"
+        },
+        "application_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+        "source_inventory_sha256": "47f94d06495b18f0bce8eaf6afafc23ed7026f553dc13d123a1991b76f81a7ae",
+        "owned_runtime_admission_sha256": "eb93266dde9aeeaac787e069401c266f04f47d5d598842eb9b52d8bb64d1ba0f",
+        "cached_safeguards_match": true
+      },
+      "redispatch_performed": false
+    },
+    "sync": {
+      "status": "PASS_VERIFIED_ACTUAL_WORKER_RECEIPT",
+      "job_id": "SfLo4dFS3EDJuRXtyKpoKkC4ID5clHN6",
+      "queue": "sync",
+      "proof_key": "ml/qualification/nfl-release/pr212-909f3c7a-3ce5-4fdb-87fd-315ca2d76fb0/sync-SfLo4dFS3EDJuRXtyKpoKkC4ID5clHN6-1.json",
+      "proof_sha256": "ceaa7e86cacdedaf13d8e02ef23eb9d4bd14bbde2db854b49e80356974499e31",
+      "proof": {
+        "status": "PASS_ACTUAL_MANAGED_WORKER_REVISION_AND_CACHED_SAFEGUARDS",
+        "epoch": "pr212-909f3c7a-3ce5-4fdb-87fd-315ca2d76fb0",
+        "reviewed_head": "660c4ac4337e2001ba3a2a645dc747a9b70dfbb3",
+        "deployment_id": "depl-a35f4eaf-5a23-4186-a8f6-73e8a7e9fdc1",
+        "template_sha256": "06e3d4b5f01ebe9b9bb643fa963c4710ed7c13c3afdda028cbccb9017b28dfa5",
+        "expected_application_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+        "observed_at_utc": "2026-12-03T11:34:12.616711Z",
+        "forecast_or_decision_writes": false,
+        "model_activation": false,
+        "provider_calls": false,
+        "worker": {
+          "queue": "sync",
+          "job_id": "SfLo4dFS3EDJuRXtyKpoKkC4ID5clHN6",
+          "attempt": 1,
+          "pid": 128,
+          "uid": 33,
+          "php": "8.5.13",
+          "machine": "aarch64"
+        },
+        "application_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+        "source_inventory_sha256": "47f94d06495b18f0bce8eaf6afafc23ed7026f553dc13d123a1991b76f81a7ae",
+        "owned_runtime_admission_sha256": "eb93266dde9aeeaac787e069401c266f04f47d5d598842eb9b52d8bb64d1ba0f",
+        "cached_safeguards_match": true
+      },
+      "redispatch_performed": false
+    }
+  },
+  "mac_supervision_and_source": {
+    "status": "PASS_MAC_POSTROLLOUT_SUPERVISION_AND_PACKAGE_MATCH",
+    "observed_at_utc": "2026-12-03T11:33:26.756794+00:00",
+    "launchd": {
+      "state": "not running",
+      "runs": "1115",
+      "last exit code": "0",
+      "run interval": "60 seconds"
+    },
+    "repo": "/Users/bey/.local/share/picksports-worker/releases/b2cf158f3e977e94d7f0faff7750e4f5d70ebdff",
+    "source_hashes": {
+      "nfl": "f464dfc0cae949fb838d6ecbc6a5fbd9368aff3f62944874f1531ae63aa90df7",
+      "mlb": "ce360f825b39ff82a1723c35105030727ef19cc57a037a71a033cfda15e25671"
+    },
+    "interval_seconds": 60,
+    "nice": 10,
+    "root_mode": "0700",
+    "token_mode": "0600",
+    "token_contents_read": false,
+    "training_restarted": false
+  },
+  "actual_candidate_preview": {
+    "status": "PASS_ACTUAL_CANDIDATE_NONPERSISTING_CANONICAL_PREVIEW_NOT_PUBLICATION_OR_LIVE_CREDIT",
+    "observed_at_utc": "2026-12-03T11:34:59.191985Z",
+    "application_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "candidate_public_id": "01M8XQ0KTA1D2ZX2G0HZRZG4CC",
+    "artifact_id": "f5be9e60-8470-42bc-a9fa-d86c63a516b6",
+    "game_id": 1885,
+    "snapshot_inputs_sha256": "1122529b3c07d40c0d4068879b9042a528bcc0d48dad1092e63de5160be113db",
+    "output_sha256": "4337fa9a468b41f66637093fa1883d890472525e76339a6740cf2bc155ec875f",
+    "selected_markets": [
+      "win_probability",
+      "spread"
+    ],
+    "snapshot_clock": {
+      "version": "nfl-canonical-snapshot-clock-v1",
+      "application_timezone": "America/Chicago",
+      "sql_wall": {
+        "captured_at": "2026-12-03 05:34:59",
+        "cutoff_at": "2026-12-03 19:15:00",
+        "latest_source_available_at": "2026-12-03 05:34:57"
+      },
+      "captured_at_utc": "2026-12-03T11:34:59.053661Z",
+      "cutoff_at_utc": "2026-12-04T01:15:00.000000Z",
+      "latest_source_available_at_utc": "2026-12-03T11:34:57.569758Z"
+    },
+    "preparation": {
+      "release_id": 45,
+      "game_id": 1885,
+      "registered_source_plan_sha256": "890e5927683bb512e61786132d6fec1b3465937b8a97e4b6b5e624d681e12056",
+      "source_rows_sha256": "bceb97381fa000a998a43c4815fe3abcb039219c1392841527ca7f72ae144f46",
+      "runtime_admission_sha256": "eb93266dde9aeeaac787e069401c266f04f47d5d598842eb9b52d8bb64d1ba0f",
+      "publication_authorized": false
+    },
+    "frozen_projection_replay_exact": true,
+    "forecast_decision_approval_rows_unchanged": true,
+    "counts_before_and_after": {
+      "event_input_snapshots": 58,
+      "calculation_runs": 58,
+      "predictions": 58,
+      "bet_decisions": 176,
+      "candidate_shadow_outputs": 2
+    },
+    "elapsed_seconds": 18.28947901725769,
+    "forecast_persisted": false,
+    "provider_refresh_performed": false,
+    "training_performed": false,
+    "model_activated": false,
+    "live_evidence_credit": false
+  },
+  "actual_recovery_preview": {
+    "status": "PASS_ACTUAL_BOUND_RECOVERY_NONPERSISTING_CANONICAL_PREVIEW_NOT_RECOVERY_TRANSITION",
+    "observed_at_utc": "2026-12-03T11:37:35.760144Z",
+    "application_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "recovery_release_id": 46,
+    "recovery_public_id": "01m8xqcxsnzgz8q4vxt35e6a2d",
+    "original_baseline_release_id": 44,
+    "baseline_configuration_sha256": "280aaab715d425eb88807b7a4f73a07fa3f8d790986198daea4ff9d09573fd84",
+    "qualified_runtime_configuration_sha256": "010abb82d28da084a8092d3ae76a9506f9e07bdf0c90e32fd64c8b9777e9ea95",
+    "producer_sha256": "f055b58aebb88eec4909e93d886d41d685fc707912ff64f2d60a40bf5fee813d",
+    "game_id": 1885,
+    "snapshot_inputs_sha256": "c3e542c940bdd7b9a7bb22d9300851f30bf4215b4134223e1dfb380c93f54359",
+    "output_sha256": "027cfc7d919c3cb0f7188964b206cf201751e429103196d16a9cb64f422a3934",
+    "snapshot_clock": {
+      "version": "nfl-canonical-snapshot-clock-v1",
+      "application_timezone": "America/Chicago",
+      "sql_wall": {
+        "captured_at": "2026-12-03 05:37:35",
+        "cutoff_at": "2026-12-03 19:15:00",
+        "latest_source_available_at": "2026-12-03 02:54:00"
+      },
+      "captured_at_utc": "2026-12-03T11:37:35.658205Z",
+      "cutoff_at_utc": "2026-12-04T01:15:00.000000Z",
+      "latest_source_available_at_utc": "2026-12-03T08:54:00.000000Z"
+    },
+    "forecast_source": "frozen_nfl_model_v1",
+    "frozen_projection_replay_exact": true,
+    "challenger_forecast_used": false,
+    "forecast_decision_approval_rows_unchanged": true,
+    "counts_before_and_after": {
+      "event_input_snapshots": 58,
+      "calculation_runs": 58,
+      "predictions": 58,
+      "bet_decisions": 176,
+      "candidate_shadow_outputs": 2
+    },
+    "elapsed_seconds": 1.8447320461273193,
+    "forecast_persisted": false,
+    "provider_refresh_performed": false,
+    "training_performed": false,
+    "model_activated": false,
+    "recovery_transition_performed": false,
+    "live_evidence_credit": false
+  },
+  "model_state_after_both_previews": {
+    "status": "PASS_READONLY_PR212_POSTROLLOUT_MODEL_STATE_BASELINE_PRESERVED",
+    "observed_at_utc": "2026-12-03T11:41:19.567261Z",
+    "platform_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "configured_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "baseline_release": 44,
+    "baseline_configuration_sha256": "280aaab715d425eb88807b7a4f73a07fa3f8d790986198daea4ff9d09573fd84",
+    "artifact_id": "f5be9e60-8470-42bc-a9fa-d86c63a516b6",
+    "artifact_unpromoted": true,
+    "authority_managed": false,
+    "authority_generation": 0,
+    "receipts": 0,
+    "namespace_conflict": false,
+    "neutral_drafts": [
+      [
+        45,
+        "01M8XQ0KTA1D2ZX2G0HZRZG4CC",
+        "draft",
+        "1.4.0"
+      ],
+      [
+        46,
+        "01m8xqcxsnzgz8q4vxt35e6a2d",
+        "draft",
+        "1.5.0"
+      ]
+    ],
+    "capacity_busy": false,
+    "runtime_admitted": true,
+    "safeguards": {
+      "nfl_ml.canonical_activation.enabled": false,
+      "nfl_ml.canonical_activation.qualified_code_revision": null,
+      "nfl_ml.private_shadow.enabled": true,
+      "nfl_ml.private_shadow.artifact_id": "f5be9e60-8470-42bc-a9fa-d86c63a516b6",
+      "nfl_ml.private_shadow.producer_sha256": "f055b58aebb88eec4909e93d886d41d685fc707912ff64f2d60a40bf5fee813d",
+      "ml.runtime.owned.enabled": true,
+      "nfl_ml.shadow.enabled": false,
+      "nfl_ml.shadow.auto_select": false,
+      "nfl_ml.weekly_training.auto_promote": false
+    },
+    "writes_performed": false
+  },
+  "current_readonly_readiness_assessment": {
+    "status": "read_only_activation_assessment",
+    "observed_at_utc": "2026-12-03T11:35:50+00:00",
+    "release_id": 45,
+    "release_public_id": "01M8XQ0KTA1D2ZX2G0HZRZG4CC",
+    "artifact_id": "f5be9e60-8470-42bc-a9fa-d86c63a516b6",
+    "qualified_code_revision": "91551d276fa8a9a7a706bae5294a7c8cb83d48c1",
+    "report_sha256": "ebc71debe8704aede6e057943bed86de93661bf848723cc7d0c92ca3c677a679",
+    "inspection_plan_sha256": "890e5927683bb512e61786132d6fec1b3465937b8a97e4b6b5e624d681e12056",
+    "eligible_for_activation_review": false,
+    "eligible_for_promotion_review": false,
+    "markets": {
+      "win_probability": {
+        "passed": false,
+        "checks": {
+          "artifact_promoted_for_market": false,
+          "offline_improvement": true,
+          "real_live_evidence": false,
+          "package_winner_gate": true
+        },
+        "eligible_for_promotion_review": false,
+        "offline": {
+          "available": true,
+          "eligible": true,
+          "checks": {
+            "metrics_available": true,
+            "minimum_windows": true,
+            "better_window_rate": true,
+            "positive_average_primary_metric": true,
+            "positive_average_secondary_metric": true,
+            "worst_primary_window_regression": true,
+            "worst_secondary_window_regression": true
+          },
+          "window_count": 3,
+          "challenger_better_window_count": 2,
+          "challenger_better_window_rate": 0.6666666666666666,
+          "average_primary_improvement": 0.005467169327070994,
+          "average_secondary_improvement": 0.0156470923595942,
+          "worst_primary_window_regression": 0,
+          "worst_secondary_window_regression": 0.00012501634413464302,
+          "maximum_primary_window_regression": 0.02,
+          "maximum_secondary_window_regression": 0.1
+        },
+        "live": {
+          "passed": false,
+          "checks": {
+            "minimum_live_observations": false,
+            "minimum_settled_decisions": false
+          },
+          "live_pregame_safe_observations": 1,
+          "settled_pregame_safe_decisions": 0,
+          "minimum_live_pregame_safe_observations": 25,
+          "minimum_settled_pregame_safe_decisions": 10
+        }
+      },
+      "spread": {
+        "passed": false,
+        "checks": {
+          "artifact_promoted_for_market": false,
+          "offline_improvement": true,
+          "real_live_evidence": false
+        },
+        "eligible_for_promotion_review": false,
+        "offline": {
+          "available": true,
+          "eligible": true,
+          "checks": {
+            "metrics_available": true,
+            "minimum_windows": true,
+            "better_window_rate": true,
+            "positive_average_primary_metric": true,
+            "positive_average_secondary_metric": true,
+            "worst_primary_window_regression": true,
+            "worst_secondary_window_regression": true
+          },
+          "window_count": 3,
+          "challenger_better_window_count": 2,
+          "challenger_better_window_rate": 0.6666666666666666,
+          "average_primary_improvement": 0.2028339866394505,
+          "average_secondary_improvement": null,
+          "worst_primary_window_regression": 0.13752817040966647,
+          "worst_secondary_window_regression": null,
+          "maximum_primary_window_regression": 1,
+          "maximum_secondary_window_regression": null
+        },
+        "live": {
+          "passed": false,
+          "checks": {
+            "minimum_live_observations": false,
+            "minimum_settled_decisions": false
+          },
+          "live_pregame_safe_observations": 1,
+          "settled_pregame_safe_decisions": 0,
+          "minimum_live_pregame_safe_observations": 25,
+          "minimum_settled_pregame_safe_decisions": 10
+        }
+      }
+    },
+    "criteria": {
+      "minimum_windows": 3,
+      "minimum_better_window_rate": 0.6,
+      "maximum_brier_regression": 0.02,
+      "maximum_log_loss_regression": 0.1,
+      "maximum_mae_regression": 1,
+      "minimum_live_shadow_observations": 25,
+      "minimum_settled_shadow_decisions": 10
+    },
+    "approved": false,
+    "mutations": false
+  },
+  "current_readonly_activation_review": {
+    "status": "transition_inspection_only",
+    "plan_sha256": "519ca14cd91824645d3f5b27e6b56bf2882f500ca1b83c074c238b9009883ca7",
+    "eligible": false,
+    "mutations": false,
+    "approval_granted": false
+  },
+  "immutable_source_record_digests": {
+    "pr212-merge-receipt.json": {
+      "path": "/private/tmp/picksports-mini-goal/pr212-merge-receipt.json",
+      "sha256": "34af10022c32b9851f7e27958bbd2b416476ce0e7955d90ac158d94d4ef6a71a"
+    },
+    "pr212-merged-tree.json": {
+      "path": "/private/tmp/picksports-mini-goal/pr212-merged-tree.json",
+      "sha256": "e1786cac41cfd7ff52710962d450147525defeed03ea82ae1fc4e566baf6e23b"
+    },
+    "pr212-tests-PASS.json": {
+      "path": "/private/tmp/picksports-mini-goal/pr212-tests-PASS.json",
+      "sha256": "ca5bb3d0a6a503ce74de173728361812937adee0addb0c65d50e420a32074041"
+    },
+    "pr212-quality-PASS.json": {
+      "path": "/private/tmp/picksports-mini-goal/pr212-quality-PASS.json",
+      "sha256": "3e077d75e0636e1a8074b2927a50ab84426520b1145ae905716f4cff7aca4fe2"
+    },
+    "pr212-rollout-source-verification.json": {
+      "path": "/private/tmp/picksports-mini-goal/pr212-rollout-source-verification.json",
+      "sha256": "475d803415d9a1327f7ac329249fdbb7584884833d1611ddcaf80957fb8a5069"
+    },
+    "pr212-runtime-PASS.json": {
+      "path": "/private/tmp/picksports-mini-goal/pr212-runtime-PASS.json",
+      "sha256": "5789bf5cb38842a9e8acdaf09a9aacd79c7939c065adfaa2f60bcbdf53c42125"
+    },
+    "pr212-worker-default-terminal-proof.json": {
+      "path": "/private/tmp/picksports-mini-goal/pr212-worker-default-terminal-proof.json",
+      "sha256": "2bda66db4316f0b1fef57bfd846d57d0f9ab9bbc7c1950cde457852c8c3eaa8c"
+    },
+    "pr212-worker-sync-terminal-proof.json": {
+      "path": "/private/tmp/picksports-mini-goal/pr212-worker-sync-terminal-proof.json",
+      "sha256": "ddb1fcf71badd8b422fe961738b4ae7bfeecf9505b9a10133bcb5622a155aa8b"
+    },
+    "pr212-mac-postrollout-verification.json": {
+      "path": "/private/tmp/picksports-mini-goal/pr212-mac-postrollout-verification.json",
+      "sha256": "24050b432b5c37e71961b3ba7f5da3710773de462e4ef43ab13961325875d539"
+    },
+    "pr212-actual-candidate-canonical-preview.json": {
+      "path": "/private/tmp/picksports-mini-goal/pr212-actual-candidate-canonical-preview.json",
+      "sha256": "9eb451585f7d5b4f871251d7a2761d0a8852adb47e3ffb2cb9b67570118e594a",
+      "cloud_command_id": "comm-a35f5083-44d2-44d1-857f-33994ced1563"
+    },
+    "pr212-actual-recovery-canonical-preview.json": {
+      "path": "/private/tmp/picksports-mini-goal/pr212-actual-recovery-canonical-preview.json",
+      "sha256": "911f7724e4eb8c9caca9cb46cdb6c92ae070d9b0af97a744549c0cd9850e7710",
+      "cloud_command_id": "comm-a35f518b-6c9d-477f-ac0f-b3becb2906e8"
+    },
+    "pr212-actual-candidate-readiness.json": {
+      "path": "/private/tmp/picksports-mini-goal/pr212-actual-candidate-readiness.json",
+      "sha256": "5bf5f8a7d1649a10819754b467a9a9fa0d72fe3ed78810e9f23f555b690ad2f2",
+      "cloud_command_id": "comm-a35f50ea-4368-4763-a1c6-a6efab696833"
+    },
+    "pr212-actual-activation-review.json": {
+      "path": "/private/tmp/picksports-mini-goal/pr212-actual-activation-review.json",
+      "sha256": "88581d05f5d9db80fd0088296c0d3cdbc92881a358a6d44c4828c6fe0a5eb052",
+      "cloud_command_id": "comm-a35f50f2-1446-4728-8b58-3ca5ef982cf6"
+    },
+    "pr212-post-all-previews-model-state.json": {
+      "path": "/private/tmp/picksports-mini-goal/pr212-post-all-previews-model-state.json",
+      "sha256": "3867ca7055fb5eacc1d9b3c48b7239a80a102a5bc1c7c45eec0d9d3a155a9483",
+      "cloud_command_id": "comm-a35f52e3-da6c-4cf7-8eae-483df6534e8b"
+    },
+    "pr212-fpm-provenance-inspection.json": {
+      "path": "/private/tmp/picksports-mini-goal/pr212-fpm-provenance-inspection.json",
+      "sha256": "c68de5aeb920a6b98758023eb66f706b7b1fdfbacc57ee725f164c08dc836b7f",
+      "cloud_command_id": "comm-a35f54d1-9ef5-4156-8da0-1890a166f191"
+    }
+  },
+  "safeguards": {
+    "activation_enabled": false,
+    "qualified_code_pin": null,
+    "artifact_promoted": false,
+    "customer_picks_changed": false,
+    "provider_refresh_performed": false,
+    "training_restarted_for_this_repair": false,
+    "token_contents_read": false,
+    "actual_activation_or_recovery_transition_performed": false,
+    "preview_live_evidence_credit": false
+  },
+  "remaining_requirements": [
+    {
+      "market": "win_probability",
+      "observations": 1,
+      "required_observations": 25,
+      "settlements": 0,
+      "required_settlements": 10,
+      "decision": "HOLD"
+    },
+    {
+      "market": "spread",
+      "observations": 1,
+      "required_observations": 25,
+      "settlements": 0,
+      "required_settlements": 10,
+      "decision": "HOLD"
+    }
+  ],
+  "total_market": "Offline improvement gates fail; retain original full-model baseline.",
+  "next_review": "Continue existing private collection and settlement without forcing provider work or changing customer picks. Once unchanged evidence gates pass, refresh exact source/market/authority review and obtain explicit promotion/activation approval under the existing workflow."
+}

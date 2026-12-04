@@ -1,0 +1,16 @@
+{
+  "schema": "durable-fpi-private-proof-v1",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/fpi-private-proof-20261128T002455Z.tar.gz",
+  "archive_sha256": "2c2dbbc04148dfcc4315de5dc186a01abcb069ce65ceb6f21eeba3ed7edaf4ab",
+  "archive_bytes": 1508564,
+  "archive_manifest_sha256": "aafbbcf0110173bf2a0aa5461d5378c69407a96fec8a548750089a2d396ea494",
+  "entries": 346,
+  "source_entries": 19,
+  "full_readback_verified": true,
+  "owned_source_unchanged_during_archive": true,
+  "environment_and_original_fixture_credentials_excluded": true,
+  "no_reference_paths_followed": true,
+  "omitted_entries": 15,
+  "adoption_receipt_sha256": "12ca3b9306f36a2687942375e4aef6a6c50aa91f8150aa2fd77d1728e3f7f3d9",
+  "scope": "Private FPI source/evidence durability only;89/420 portable and6/101 native scopes remain separate, not production activation or wholecandidate certificate."
+}

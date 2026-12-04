@@ -1,0 +1,36 @@
+{
+  "status": "baseline356_completed_population_fixture_failed_no_upgrade_execution",
+  "previous_checkpoint_sha256": "1fad36b6cfa54bf6f87029c03aa4340a03cebb4e716edda3a2de1833b6e6d4c6",
+  "source_scope": "Same immutable frozen111 application/qualifiedregistry and384exactmigration source pins; not whole later114application proof. Owned syntheticMySQL8.4.6 only, not production8.4.7-7.",
+  "actual_attempt2": {
+    "wrapper_terminal_sha256": "3f9e4b0898eb72f4d8e1ae6340e0d0565f5b0cfcf1172aec534db9c231c13dac",
+    "lifecycle_terminal_sha256": "0b041bd61223d73a7368234aa3d3a2f087f62c952ea2d2898e83bea25e8271dd",
+    "baseline_snapshot_sha256": "925103f2d16ced781466fd6a82eb5beaf08858fa2e67159006533b48200d7030",
+    "population_failure_sha256": "17a64a762be14332633f1d0f23e030ecc51f5431eac59de0871af18096f29bec",
+    "independent_readback_sha256": "914541335e69d6e09191eeda0dfd30709bcc61a07db287aca194e3164d36100a",
+    "baseline": "Actualframeworkmigrator exactobserved356names completed with241tables.356totalSQLrows are migrationledger rows; allapplicationtablesempty beforepopulation. No manually stamped productionbatchhistory.",
+    "fixture_failure": "SQLSTATE22001/1406 generated16character nfl_teams abbreviation exceeds actualwidth; genericrequiredstring generator ignoreddeclared capacity. This is synthetic harness fixture failure, not application/migration defect.",
+    "actual_abbreviation_type": "varchar(10)",
+    "unexecuted_after_failure": [
+      "upgrade28",
+      "verification",
+      "rawfinalschemacomparison",
+      "rollbackconstraintcontrols"
+    ]
+  },
+  "rollback_scope": "Failedpopulation is wrapped inSQLtransaction. Entire failure-state rows plus available Laravelcolumn/index/FK descriptors equal saved prepopulationbaseline exactly. This is logical row/schema rollback; AUTO_INCREMENTallocations/physicalfiles are NOT claimedrolledback. Fullstoppedfaileddata is separatelyhashed/preserved.",
+  "cleanup": {
+    "all56staticpins_statehash_source_vendor_assets_env_unchanged": true,
+    "grants_and_instruments_unchanged": true,
+    "all5ownedgroups_socket_pid_and_reservation_absent": true,
+    "failed_stopped_copy_files": 1031,
+    "failed_stopped_copy_bytes": 1375093510,
+    "sensitive_local_only0700_0600": true,
+    "no_physical_copy_or_credentials_published_or_archived": true
+  },
+  "next_preparation": "Width-aware counter/capacity source plus separatelyreviewed no-reset continuation first rechecks original241table356ledger logicalbaseline and exactcurrentfailedphysicalmap beforepopulation. No automaticresume/retry/reset; newRootgrant required.",
+  "historical_epochs_preserved": "Initial384inspection success, firstmissingDBaliasfailure, secondwidthfailure and alloriginalsource/rawlogs/physicalcopies remain distinct andimmutable.",
+  "unclosed_matrix": "Unseeded token/device backfills,futuresdrift/negative/engine/concurrency/recovery remain futureseparatesource plans, not executed proof.",
+  "no_production_upgrade_or_onlineDDL_disasterrecovery_fullrelease_certificate": true,
+  "no_index_or_success_pointer_changes": true
+}

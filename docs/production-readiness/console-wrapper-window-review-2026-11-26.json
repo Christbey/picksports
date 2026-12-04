@@ -1,0 +1,270 @@
+{
+  "finding": "ODDSWINDOW-01",
+  "status": "fixed_local_scoped_acceptance_current_full_integration_pending",
+  "fresh_wrapper_count": 25,
+  "selection": "Current hash union across readiness CSVs with explicit review/scope/status; inventoried rows excluded. All selected25 lacked current reviewed hash, not merely absent inventory.",
+  "coverage": [
+    {
+      "path": "app/Console/Commands/CBB/GradePredictionsCommand.php",
+      "sha256": "8c05d533040e7051dddc9b1968652c3a9f6219ee4d8f8bc46f2fce62aafeadb2",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/CFB/GradePredictionsCommand.php",
+      "sha256": "9f5423bd450168ce1cc28c40bc5853801e7f0382a7b833aee02376245198cb1e",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/MLB/GradePredictionsCommand.php",
+      "sha256": "3756a8d16ff1f0f07f349197bc604f841e5b3e56c747bdab0ed0ab79c23fe927",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/NBA/GradePredictionsCommand.php",
+      "sha256": "33fd30345f8d26c69dfd6eb77624b4f5bee9fe63d042f9bc20fca0a7e5fd18af",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/NFL/GradePredictionsCommand.php",
+      "sha256": "8f10bbbf37d315f60d2da8b05498f41c9c1d6f0f1314e2729639134b2bef9a56",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/WCBB/GradePredictionsCommand.php",
+      "sha256": "7b83b0bf07b2b091d6faf2b66c9e09370513b4015d6d30dae65a7973c3efc070",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/WNBA/GradePredictionsCommand.php",
+      "sha256": "9315128d7429edadc4c9c852dca88cf9257b2ad151a8417415dbf73def61101c",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/CBB/GradePlayerPropsCommand.php",
+      "sha256": "4625f2cd73ba25de26df171039e8f11995b9ee15f6add4dc4ca92818df3d3d0e",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/CFB/GradePlayerPropsCommand.php",
+      "sha256": "7d26b4d545347e369a5f626b3a5cf0418f5cfdd91c8b2fdc74b259b2ec282c7b",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/MLB/GradePlayerPropsCommand.php",
+      "sha256": "d49407be748617fd818a7ebe2b89838d33f68d8e193c6235b91b0cc136a3bd91",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/NBA/GradePlayerPropsCommand.php",
+      "sha256": "665532baabd41eb35cae8e71a344938eaf6e0391d8c0c93444d2bc5ee0b076ff",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/NFL/GradePlayerPropsCommand.php",
+      "sha256": "bd39e3ba359d8c664f7a88c508e3b1ded6cc082abcc96f38be418b2ad2775311",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/WNBA/GradePlayerPropsCommand.php",
+      "sha256": "a4b5e2fd42b3a9e2a41272cc73c8ee27e7aa75befc88a7db9625abc6fcef311f",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/CBB/SyncOddsCommand.php",
+      "sha256": "3a04d5fc367e9056bcb3a6c978d34784afbc65b5c0a664b7668dc3d32bcb2c97",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/CFB/SyncOddsCommand.php",
+      "sha256": "d189aabe8d0af50387dbb6f42f1b67316591100c178f12c56d493b7832d27d11",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/MLB/SyncOddsCommand.php",
+      "sha256": "3e50a35201752354bdcfc436c2c01caa391f8348e0c0fe1038620f54dc37b7a8",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/NBA/SyncOddsCommand.php",
+      "sha256": "3fa7ff12af2901fcbea61be8970cce139eb54592085f0b9b04d3eb9ee0b38d62",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/NFL/SyncOddsCommand.php",
+      "sha256": "fbe5a5a6d0b0368b65687f39c320a9667e56d02dd5b965b262fc9c8a6ae64746",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/WCBB/SyncOddsCommand.php",
+      "sha256": "6f0225952cd11072a6c56a85d30e2604d9003f2274cb10a485ec829e40a41258",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/WNBA/SyncOddsCommand.php",
+      "sha256": "e3eefed4759f72e686007168a42d948ac376d37f26c2d21bf88192ab7f1283b3",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/CBB/SyncPlayerPropsCommand.php",
+      "sha256": "2603d78352a3b3613607d6a6665fe94fc01e7d0e368f58b64323d3954a8cdc9f",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/CFB/SyncPlayerPropsCommand.php",
+      "sha256": "2b4796469dbb7ac423b01670c7cfcaf53701639eefd8fee9248e5a995edb591e",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/MLB/SyncPlayerPropsCommand.php",
+      "sha256": "5bf6204c8a7915d759118f2d86bd1f79c7ae31218200edaa09900c562b404220",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/NBA/SyncPlayerPropsCommand.php",
+      "sha256": "9802aba1c49a8ee78dbeebb517b1fbeb5d470e1fdb786d3ff201912a4f5b0cba",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/NFL/SyncPlayerPropsCommand.php",
+      "sha256": "d744ce4a45a3b73f7eb3aca1c0af88912ae4f2d9bf23d694314d191a56a5e06a",
+      "review_status": "full_read",
+      "purpose": "sport-specific command name/action/label binding; default forwarding and exit semantics",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/Sports/AbstractGradePredictionsCommand.php",
+      "sha256": "4cc00562b56e44d8cc62bd2bdab925535a6198f3ae0c2f3744b6883da48085af",
+      "review_status": "full_read",
+      "purpose": "shared argument forwarding, zero-result reporting, dependency dispatch and exit behavior",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/Sports/AbstractGradePlayerPropsCommand.php",
+      "sha256": "522a6f45c32eeb93903707c6442e5950239f71fd7c9af745ea6c68926aa22107",
+      "review_status": "full_read",
+      "purpose": "shared argument forwarding, zero-result reporting, dependency dispatch and exit behavior",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/Sports/AbstractSyncOddsCommand.php",
+      "sha256": "c299e6fcbd5e5fe72e4be71c68d389303513261fdd4bd7f851f3cf17a02a009b",
+      "review_status": "full_read",
+      "purpose": "shared argument forwarding, zero-result reporting, dependency dispatch and exit behavior",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/Sports/AbstractSyncPlayerPropsCommand.php",
+      "sha256": "15489a4a760dec0ba1565b5e596422386fb17a46f20d4c3d8b36058c5bc1d3e2",
+      "review_status": "full_read",
+      "purpose": "shared argument forwarding, zero-result reporting, dependency dispatch and exit behavior",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/MLB/Concerns/ResolvesMlbOddsSportKey.php",
+      "sha256": "798157358533ef9ed511e4688426361e0edbebc3e5abb3270ef8b4f4e913833b",
+      "review_status": "full_read",
+      "purpose": "automatic season-key query/config fallback and range discovery",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/NBA/Concerns/ResolvesNbaOddsSportKey.php",
+      "sha256": "197549fdccc7219db8435bc31ee99e09f5b42a525ab5c2570ecf682dc60f3884",
+      "review_status": "full_read",
+      "purpose": "automatic season-key query/config fallback and range discovery",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/NFL/Concerns/ResolvesNflOddsSportKey.php",
+      "sha256": "9c344fc08e7f96da2c19dd1aeb3821d1751efba928faa8e102494c26f3c2bea5",
+      "review_status": "full_read",
+      "purpose": "automatic season-key query/config fallback and range discovery",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "app/Console/Commands/Sports/Concerns/ResolvesSeasonalOddsSportKey.php",
+      "sha256": "219e4b545638845edf498fc910c7b4269bb433cb62c16cbc06eb8a7fe50c050c",
+      "review_status": "full_read",
+      "purpose": "automatic season-key query/config fallback and range discovery",
+      "risk": "operator mutation wrapper; provider/DB effects must remain explicitly invoked"
+    },
+    {
+      "path": "tests/Feature/Sports/SyncOddsCommandInputTest.php",
+      "sha256": "e1c30ff6de95e0af00aebcdbf7da14a7e61fcbd01433979d38d6553134eb9261",
+      "review_status": "full_read",
+      "purpose": "fake action/counting query regressions; no provider access",
+      "risk": "synthetic only"
+    }
+  ],
+  "before": {
+    "failed": 8,
+    "passed": 6,
+    "assertions": 19,
+    "seconds": 1.91,
+    "log": "/private/tmp/sync-odds-window-before-20261126.log"
+  },
+  "after": {
+    "passed": 19,
+    "assertions": 58,
+    "seconds": 2.03,
+    "log": "/private/tmp/sync-odds-window-after-20261126.log"
+  },
+  "pint": {
+    "paths": 3,
+    "exit": 0,
+    "log": "/private/tmp/sync-odds-window-pint-20261126.log"
+  },
+  "production_or_provider_calls": false,
+  "limits": [
+    "No direct provider/production/runtime-volume acceptance",
+    "No arbitrary maximum added; action-level range/memory bounds not certified",
+    "No grading algorithm, calibration, historical forecast or season policy change"
+  ]
+}

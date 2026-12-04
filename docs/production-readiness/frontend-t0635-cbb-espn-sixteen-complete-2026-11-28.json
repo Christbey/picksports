@@ -1,0 +1,33 @@
+{
+  "status": "COMPLETE_SOURCE_REVIEW_ONLY_RUNTIME_UNEXECUTED",
+  "files": 16,
+  "lines": 710,
+  "bytes": 29580,
+  "coverage_sha256": "89e901b625f1372f2443686a01e951253fc051d5b34c703be43b31bc7980de08",
+  "prior_statuses": {
+    "inventoried_only": 5,
+    "reviewed_targeted": 8,
+    "requires_recheck_hash_mismatch": 3
+  },
+  "current_hash_recheck": "All16current109sourceSHA rechecked; T0635incomplete selection only. No firstever/unique countclaim andno delegatedparentfullcredit.",
+  "source_questions": [
+    {
+      "status": "UNPROVEN_LOCAL_LEGACY_RESULT_IDENTITY",
+      "path": "app/Services/CBB/Predictions/CbbForecastResultIdentity.php",
+      "question": "Legacyresultparticipantfallback casts currentnullablefinalscores toint before exactcomparison; nullmaycompareasobserved0. Need actualevaluator/helper producer-supportedlegacyresult+unknowncurrentGame vsreal0/winners beforeanylocalguard.",
+      "scope": "No observedfailure/finding/no implementation. Preserveimmutable result/history andvalidzeros/scientificpolicy."
+    },
+    {
+      "status": "UNPROVEN_INITIALIZATION_RECEIPT_ACK",
+      "path": "app/Services/CBB/CbbSeasonInitializer.php",
+      "question": "Teamupdate return andcompletedreceiptcreate notstrictlyacknowledgedinsideTX; actualopt-in seasoninitialization observercancellation control needed before any atomicityclaim/fix.",
+      "scope": "No supportedfailure reproduced. Existingoffseasonratingmath andalreadyinitializedpolicy unchanged."
+    }
+  ],
+  "limits": [
+    "No PHP/Node/DB/provider/model/calibration bodies executed; no app/index mutation.",
+    "Cachelock/defaultconnection/seasonquery/sourcewrappers do notcertifyglobalreadview/concurrency/budget/providercoverage.",
+    "CFB ESPNwrapper is distinctfromOpsCFBservicecohort; any independentlymatchingreceipts mergebypath/hash, no duplicateuniquefirstread credit."
+  ],
+  "utc": "2026-11-28T06:49:06.973443+00:00"
+}

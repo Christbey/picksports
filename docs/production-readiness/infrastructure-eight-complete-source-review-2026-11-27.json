@@ -1,0 +1,89 @@
+{
+  "schema": "complete-source-review-v1",
+  "observed_at_utc": "2026-11-27T22:25:52.782323+00:00",
+  "files": 8,
+  "lines": 905,
+  "rows": [
+    {
+      "path": "app/Services/Infrastructure/QueueJobTiming.php",
+      "sha256": "3f5a62eaa1d4bd21034b1d07500b7654030ccc7c3a198133b4d47ebc889c5e60",
+      "lines": 62,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current source read, source-only qualification; not necessarily newly reviewed unique path and no live infrastructure collection."
+    },
+    {
+      "path": "app/Services/Infrastructure/InfrastructureHealthEvaluator.php",
+      "sha256": "320f8da9dbecc8f13abdc26c5c05b03ed6ca096b0a7ff13b3e0cb2e690a0bde6",
+      "lines": 173,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current source read, source-only qualification; not necessarily newly reviewed unique path and no live infrastructure collection."
+    },
+    {
+      "path": "app/Services/Infrastructure/InfrastructureMetricsCollector.php",
+      "sha256": "4e6f5fa6e0f5dabf7031340324cb68a4187ba3e52eeb61780c0d31875f1ad9ae",
+      "lines": 333,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current source read, source-only qualification; not necessarily newly reviewed unique path and no live infrastructure collection."
+    },
+    {
+      "path": "app/Services/Infrastructure/InfrastructureFailureMetrics.php",
+      "sha256": "03a3b263c82c40c63168b61e7837e779b6f071bcba2db68c7ff4937484f27664",
+      "lines": 74,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current source read, source-only qualification; not necessarily newly reviewed unique path and no live infrastructure collection."
+    },
+    {
+      "path": "app/Support/Performance/RequestQueryTimingCollector.php",
+      "sha256": "97aa1295c95ed17225f032f13ab4d12234aa3861d6ff0138e9a4dfb106f20675",
+      "lines": 33,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current source read, source-only qualification; not necessarily newly reviewed unique path and no live infrastructure collection."
+    },
+    {
+      "path": "app/Providers/RequestTimingServiceProvider.php",
+      "sha256": "b0e8dba54582320f806ecb4c62a1ce8b34e2e2b44c09ed81691991ac5a727a9d",
+      "lines": 25,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current source read, source-only qualification; not necessarily newly reviewed unique path and no live infrastructure collection."
+    },
+    {
+      "path": "app/Console/Commands/InfrastructureHealthCommand.php",
+      "sha256": "2ba866a7db7e47b5e8a5410ea12fbe666d9998053c13f4420321813959ed3c51",
+      "lines": 143,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current source read, source-only qualification; not necessarily newly reviewed unique path and no live infrastructure collection."
+    },
+    {
+      "path": "config/infrastructure.php",
+      "sha256": "4137551d30afd143f55028398e2debef1f029e242b1c2ea0610801601e9cae3f",
+      "lines": 62,
+      "review_status": "reviewed",
+      "review_depth": "complete_file_source_review",
+      "reviewer": "root",
+      "notes": "Full current source read, source-only qualification; not necessarily newly reviewed unique path and no live infrastructure collection."
+    }
+  ],
+  "observations": [
+    "Scoped query collector resolves current scope at event time and releases measurements in middleware finally; nested measurements intentionally accrue same query. No captured request counter in long-lived listener.",
+    "Queue timing WeakMap unsets on terminal event, skips synchronous connection, guards logging failures and avoids payload serialization; peak bytes are process lifetime rather than per-job allocation.",
+    "Health collection aggregates queue counters,DB storage/connections and failure counts, not whole queued payloads; database JSON envelope parse never unserializes command. Configured queue count and DB table scan scale are not benchmarked.",
+    "Unknown collection produces null/error fields and critical checks by default; report-only changes health finding exit only through HealthcheckOutcome, not missing-data certificate. Redis no maxmemory/unknown DB capacity produces unavailable metrics intentionally, not default capacity.",
+    "Thresholds upper strict greater-than,disabled only bothnull,zero thresholds valid. Nonfinite injected metrics/config not separately qualified; actual numeric collector sources are counters/percentages.",
+    "Failed monitor jobs and heartbeat failures excluded narrowly; actual native JSON parsing/grants/Redis availability/platform collection remain separate evidence. No privileges or settings changed."
+  ],
+  "changes": "None; no newly reproduced defect from this source-only batch."
+}

@@ -1,0 +1,140 @@
+{
+  "status": "ACTUAL_FRESH_BUILD_AND_UNCHANGED62_ACCEPTED_LOCAL_SCOPE",
+  "source_checkpoint": "durable private121 clean source",
+  "counts": {
+    "clean_source": 5137,
+    "Node_dependency_files": 25772,
+    "registered_PHP_dependency_files": 15837,
+    "new_comment_env_files": 2,
+    "copied_generated_helpers": 0,
+    "copied_main_assets": 0,
+    "generated_helpers_after_build": 292,
+    "fresh_client_outputs": 206,
+    "saved_outputs_rehashed": 392
+  },
+  "actual_commands": [
+    {
+      "command": "guarded owned package manifest/autoload verification",
+      "exit": 0,
+      "seconds": 0.339593584,
+      "packages": 22
+    },
+    {
+      "command": "npm run build",
+      "exit": 0,
+      "seconds": 5.538572708
+    },
+    {
+      "command": "npm run test:browser:ci",
+      "exit": 0,
+      "seconds": 46.867963583
+    }
+  ],
+  "total_lifecycle_seconds": 59.474050333,
+  "actual_unmodified_browser_catalog": {
+    "slate_comparisons": 28,
+    "settings_variants": 10,
+    "selected_accessibility": 20,
+    "pagination_ownership": 4,
+    "total": 62,
+    "baseline_screenshot_comparisons": 0
+  },
+  "diagnostic_source_overlays_applied": 0,
+  "integrity": {
+    "all_inputs_and_donors_unchanged_except_declared_generated_build_outputs": true,
+    "generated_helpers_exact_reference": true,
+    "client_manifest_import_file_and_SRI_closure": true,
+    "recorded_process_groups_verified_absent": 4,
+    "old_caches_exact_hash_mode_symlink_and_directory_identity_restored": true,
+    "new_cache_outputs_retained": true
+  },
+  "provenance_sha256": {
+    "actual_outcome": "4ed9942b90e184b42667bf1c2f5d8bab865b198f51d2742d14ffe4a310f43948",
+    "independent_readback": "3446a2d52262ca2b3ba169a74caaf12cf91228e758dcc572e22d31e2de9d0170",
+    "independent_donor_stage_supplement": "548a15ae8a1ec0b32b832466c58c66aaaeb1b03cc9b399ff196a10a977ca8507",
+    "preserved_missing_build_failure": "c21d157a1a193efc08d8138542ddb5216d5810c901050da97aacce196665ddc4"
+  },
+  "preservation": "Missingbuild firstattempt remains failed; earlierseparate24/diagnostic38/globalESLintfailure/673/Full15 unchanged historicalevidence. No retroactive aggregation.",
+  "limits": [
+    "Local installedChrome; actualhostedPlaywright/CI notexecuted.",
+    "No freshSSRbuild or prior380clientSSR byteequivalence.",
+    "Synthetic API/auth/forms/push, no realcustomer/provideroperation or deployment.",
+    "Permanent24 networkreceipt scope only; legacy38 loopback/WS/browserbackground limits retained.",
+    "Native date keyboard selection/manualscreenreader/contrast/zoom/reflow/runningSSR/productiondelivery/capacity notcertified."
+  ],
+  "publication_privacy": "No host paths, process IDs, raw payloads or credentials.",
+  "current_release_relation": {
+    "current_private_adoption_count": 126,
+    "execution_source_epoch": 121,
+    "later_doc_only_122_receipt_sha256": "88fe81030eb6c9fba6f2743485d043dc0cb12451f05dc59afc52e6a11d629dea",
+    "later_EOF_123_receipt_sha256": "a5e65dc72a8780a74a31b5ba99641820f9e37eed71ef8682d0dfb30623511f29",
+    "numeric_EOF_conservation_proof_sha256": "14d9c2565408864c0f0cccd30088c254d5281671d3db81dcc44dca463d60d756",
+    "numeric_EOF_post_sha256": "c494cbd8633c0bce5800e502120b3cb23f1989cfcb20fe0a0f7219fa3fd863a9",
+    "conservation_scope": "Exactly one redundant LF; AST including positions and compiled marshalled code identical on pinned CPython3.12.14; no module execution.",
+    "no_test_epoch_relabel": true,
+    "current_selected_source_reconciliation": "Final126: 5,139 selected paths; 5,104 complete-source or reviewed-delta; 35 typed dispositions; zero unattributed. See final126 coverage/version receipts."
+  },
+  "publication_release_binding": {
+    "final_private_adoption_count": 126,
+    "final_index_sha256": "cc1a2038edc0a01d4242ff11af201c5e6e97120fedb79fa335e1ceb08852277f",
+    "actual124_receipt_sha256": "1a590b774577ae2d010b71aa364d07e15757c78ced172c7021ce47f63053eeb9",
+    "actual125_receipt_sha256": "8b5e23923f7a4390bbaeb15a1b1db980809d27c8c0b2b07dd0908aba21b12fef",
+    "native126_relation": "Private126 corrects native CI partition preparation in the existing test workflow; declaration metadata alone is not a hosted native execution pass.",
+    "coverage_relation": {
+      "selected_paths": 5139,
+      "complete_source_or_reviewed_delta": 5104,
+      "typed_dispositions": 35,
+      "unattributed": 0,
+      "not_new_manual_whole_file_credit": true
+    },
+    "first_hosted_epoch": {
+      "successful": 10,
+      "failed": 5,
+      "cancelled": 2,
+      "NFL_ARM64_3_12_16": 154,
+      "MLB_ARM64_3_12_16": 99,
+      "contracts_separate_inventory": 20,
+      "corrected_head_replay": "SDK TypeScript/Swift/Kotlin successful at 6d9aa75; remaining PHP/SQLite/native/aggregate pending at 15:39 UTC snapshot."
+    }
+  },
+  "corrected_head_ci126": {
+    "head": "6d9aa75a7570656093d88c4016c2d3f38c722476",
+    "sdk_receipt_sha256": "1544a3f42b6d3689ced368848f38b6dabae5839895c13884833aa699db0899a1",
+    "sdk_independent_readback_sha256": "3ed3f4d66825931895db181066a7d0a94d97d56cb2a1e617a32688a32261dca1",
+    "coverage_proposal_sha256": "e035b6ce5008575d52fdef0cca63096409a3535763aede1d94e4dc7f62501ff8",
+    "fast_lane_receipt_sha256": "c9f69d0bd501c850d4442ac80c392b080a4165eb057c08a82e5b953e69a2cf49",
+    "actual_sdk_checkout": "0b1ade3182d58e5031da1299e996a9e6e10360b3",
+    "tested_merge_tree_identity_sha256": "6fce3bbd2e83cacb1177a7b3351c603ca74fc92e1d20ad1f92f45e2e09e60230",
+    "not_a_new_full15_or_source121_browser_execution": true,
+    "snapshot": "Latest saved watch005; no new API poll",
+    "successful_jobs": [
+      "SDK TypeScript",
+      "SDK Swift",
+      "SDK Kotlin",
+      "quality",
+      "standalone frontend",
+      "Chromium",
+      "Redis",
+      "NFL science",
+      "MLB science",
+      "inventory",
+      "isolated interoperability",
+      "PHP shards1\u20134"
+    ],
+    "pending_jobs": [
+      "SQLite5",
+      "SQLite6",
+      "native",
+      "aggregate"
+    ],
+    "node_tests": {
+      "passed": 673,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "browser_accounting": "28 slate +10 settings +20 accessibility printed; unchanged four-ownership command normal exit, no new per-ID artifact",
+    "current_status_document": "scope-of-work.md",
+    "source_version_document": "clean-release-source-version126.json"
+  }
+}

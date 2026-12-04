@@ -203,16 +203,18 @@ it('backtests cfb prediction performance by week buckets with calibration bucket
         ->and($report['backtest']['week_buckets']['week_0_1']['calibration_buckets'][0]['bucket'])->toBe('60-69');
 });
 
-it('pins the backend and frontend home-spread convention', function () {
-    $predictionSummary = File::get(resource_path('js/components/game-page/PredictionSummaryCard.vue'));
+it('wires the backend and frontend home-spread presentation adapters', function () {
     $unifiedCard = File::get(resource_path('js/components/predictions/UnifiedPredictionCard.vue'));
     $publicSport = File::get(resource_path('js/pages/PublicSport.vue'));
     $bettingAnalysis = File::get(resource_path('js/components/BettingAnalysisCard.vue'));
 
-    expect($predictionSummary)->toContain('-Number(prediction.predicted_spread)')
-        ->and(File::get(resource_path('js/lib/pregameBetCalls.ts')))->toContain('modelLine !== null ? -modelLine : number(assessment.model_home_margin)')
-        ->and($unifiedCard)->toContain('defaultLine: spread !== null ? Number((-spread).toFixed(1)) : null,')
-        ->and($publicSport)->toContain('const homeLine = -numeric;')
+    // Rendered spread/favorite/zero/missing semantics live in gamePredictionIntegrity.test.mjs.
+    expect(File::get(resource_path('js/lib/pregameBetCalls.ts')))->toMatch('/modelLine === null\s*\?\s*\(number\(assessment\.model_home_margin\).*?:\s*-modelLine;/s')
+        ->and($unifiedCard)->toContain('usePredictionCardRecommendation(props, game)')
+        ->and(File::get(resource_path('js/composables/usePredictionCardRecommendation.ts')))->toContain('return pregameBetCalls(')
+        ->and($publicSport)->toContain('const state = usePublicSport(props);')
+        ->and(File::get(resource_path('js/composables/usePublicSport.ts')))->toContain("from '@/lib/publicSportPresentation'")
+        ->and(File::get(resource_path('js/lib/publicSportPresentation.ts')))->toContain('const homeLine = -numeric;')
         ->and($bettingAnalysis)->toContain('return formatHomeSpreadLine(bet.model_home_line ?? bet.model_line);');
 });
 

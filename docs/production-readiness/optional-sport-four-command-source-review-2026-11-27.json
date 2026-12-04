@@ -1,0 +1,52 @@
+{
+  "utc": "2026-11-27T21:35:40.407671+00:00",
+  "files": [
+    {
+      "path": "app/Console/Commands/SyncSportsAssetsCommand.php",
+      "sha256": "00c7592923ba7933950967132057231be0c6f1bb12427bb96a0d843e17c4ce6e",
+      "lines": 192,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Fullcommand source; delegated provider/storage/SQL/metrics behavior separately qualified"
+    },
+    {
+      "path": "app/Console/Commands/SyncTeamLogosCommand.php",
+      "sha256": "2949f4f0cc8b32fba311f71b7a1be20bb4acf96f77e9f196b359abc561fa3976",
+      "lines": 103,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Fullcommand source; delegated provider/storage/SQL/metrics behavior separately qualified"
+    },
+    {
+      "path": "app/Console/Commands/PopulateOddsApiTeamMappingsCommand.php",
+      "sha256": "42dc6a6863f2c3bb944e0479a7f1261ee68a1663476b764091ab555d60098d87",
+      "lines": 116,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Fullcommand source; delegated provider/storage/SQL/metrics behavior separately qualified"
+    },
+    {
+      "path": "app/Console/Commands/Sports/ReportPlayerPropsCalibrationCommand.php",
+      "sha256": "803a5c76cc2e4b254ec20c40d03248ebaeea61e1365c686091f1d114775927d4",
+      "lines": 224,
+      "review_status": "reviewed",
+      "review_depth": "complete file source review",
+      "reviewer": "root",
+      "scope": "Fullcommand source; delegated provider/storage/SQL/metrics behavior separately qualified"
+    }
+  ],
+  "lines": 635,
+  "findings": [
+    "Two assetmirror commands selectsevenwhitelisted sports, chunk100 rows andcountupdates afterunchecked model save. Explicitblank is treatedall; requestedsource canchange during mirrorIO. These source risks areassignedactualmocked publicCLI tests beforefixclaims; no externalmirror wascalled.",
+    "PopulateOddsApiTeamMappings uses explicit--all orvalidsportmap, preservesquerysport. Existing update/create ack/sourceID/name collision/currentowner checks need actualproviderfake controls beforecertification; no provider requests performed.",
+    "Propscalibration report explicitlysupports5sports, readsgradednon-null outcomes, dividesstoredpercentprobability by100 thenclips0.001..0.999 for itsreported metrics. Existing descriptive formulas notretuned/validated/calibratedbythisreview. Entirematching rows loaded; capacity/scopefiltercoercion andmodel-versionzero remain unqualified.",
+    "Sourcehelper falseyproviderID/nullableunknownconflation noted forfollowup, no confirmed newexploit or datarepair."
+  ],
+  "limits": [
+    "No CLI/SQL/provider/storage/model/nativetest execution inthisread.",
+    "Fullfile review isnot everyconsumer/engine/lifecycle/scientificorproductioncertification."
+  ]
+}

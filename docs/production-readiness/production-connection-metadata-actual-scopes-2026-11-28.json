@@ -1,0 +1,184 @@
+{
+  "status": "ACTUAL_DATED_CONNECTION_AND_METADATA_SCOPES_RECONCILED",
+  "as_of_utc": "Individual dated observations; latest SSR command outcome separately scoped, not a simultaneous fleet snapshot.",
+  "no_production_application_data_schema_privilege_or_configuration_changes": true,
+  "observed_scopes": [
+    {
+      "scope": "production_DB_and_selected_queue_Redis",
+      "state": "observed",
+      "database": {
+        "version": "8.4.7-7",
+        "session_timezone": "SYSTEM",
+        "actual_readonly_queries_completed": true,
+        "storage_size_estimate_bytes": 17340841984,
+        "connections_snapshot": 13,
+        "max_connections": 409,
+        "server_session_cipher_empty": true
+      },
+      "redis": {
+        "verified_TLS_AUTH_SELECT_PING_INFO": true,
+        "memory_used_bytes": 29370672,
+        "configured_maxmemory_bytes": 262144000,
+        "evicted_keys": 0,
+        "selected_named_queues": 2,
+        "ready_total": 0,
+        "delayed_total": 0,
+        "reserved_total": 1
+      },
+      "limits": [
+        "Point-in-time estimates/counts, not authoritative quota or queue debt/worker health.",
+        "No queued payload/oldest-age read or queue mutation."
+      ],
+      "command_submitted_UTC": "2026-11-28 13:09:12"
+    },
+    {
+      "scope": "SMTP",
+      "state": "observed",
+      "verified_TLS": "TLSv1.3 / TLS_AES_128_GCM_SHA256",
+      "existing_cached_credentials_accepted": true,
+      "AUTH_attempts": 1,
+      "mechanism": "PLAIN",
+      "QUIT_completed": true,
+      "commands": 5,
+      "MAIL_RCPT_DATA_or_message_sent": false,
+      "limits": [
+        "No delivery, sender reputation, SPF/DKIM/DMARC or recipient acceptance proof.",
+        "Verified TLS was diagnostic enforcement, not certification of every default application mailer setting."
+      ],
+      "command_submitted_UTC": "2026-11-28 13:16:14"
+    },
+    {
+      "scope": "default_configured_S3_bucket",
+      "state": "observed",
+      "HEAD_requests": 1,
+      "HTTP": 200,
+      "certificate_verify_result": 0,
+      "redirects": 0,
+      "limits": [
+        "Bucket HEAD only, not List/Get/Put/Delete/object integrity or full permission proof.",
+        "Other asset/ML roles and persisted historical disk identities are not covered without exact current constructor+bucket equality or separately reviewed observation."
+      ],
+      "command_submitted_UTC": "2026-11-28 13:22:10"
+    },
+    {
+      "scope": "queue_cache_cache_lock_session_Redis_roles_and_SSR_configuration",
+      "state": "observed",
+      "roles": [
+        "queue",
+        "cache",
+        "cache_lock",
+        "session"
+      ],
+      "exact_normalized_constructor_groups": 1,
+      "all_selected_roles_actual_verified_TLS_AUTH_SELECT_PING": true,
+      "SSR_enabled": true,
+      "SSR_renderer_health": "Separate single loopback observation could not connect; source gate false with absent bundles, not an active-rendering outage certificate.",
+      "limits": [
+        "Private grouping included credentials and TLS constructor fields; same names/routing hashes alone were not used.",
+        "No key ACL/read/write/delete/locks/session behavior or worker/fleet liveness proof."
+      ],
+      "command_submitted_UTC": "2026-11-28 13:30:13"
+    },
+    {
+      "scope": "earlier_five_extra_object_visible_inventory",
+      "state": "observed_historical_scope_preserved",
+      "visible_counts": {
+        "views": 0,
+        "triggers": 0,
+        "routines": 0,
+        "events": 0,
+        "CHECK_constraints": 0
+      },
+      "limits": [
+        "Original record alone established visible counts only; it is unchanged and is not retroactively upgraded by a later privilege observation."
+      ]
+    },
+    {
+      "scope": "same_session_production_schema_extra_object_authority_and_counts",
+      "state": "closed_at_observation",
+      "observed_utc": "2026-11-28 13:38:16",
+      "visible_counts": {
+        "views": 0,
+        "triggers": 0,
+        "routines": 0,
+        "events": 0,
+        "CHECK_constraints": 0
+      },
+      "direct_whole_schema_presence_and_definition_authority_all_five": true,
+      "active_roles": false,
+      "partial_revocations": false,
+      "uninterpreted_grant_rows": 0,
+      "closure": "Zero ordinary production-schema views, triggers, routines, events and CHECK constraints at this observation under proven direct authority.",
+      "limits": [
+        "Not server-global absence, least privilege or future object/change certificate.",
+        "No grants/role changes were made."
+      ],
+      "command_submitted_UTC": "2026-11-28 13:38:16"
+    },
+    {
+      "scope": "SSR_exact_configured_health_GET_and_source_gate",
+      "state": "preserved_scoped_connection_negative_with_source_nondispatch_evidence",
+      "enabled": true,
+      "ensure_bundle_exists": true,
+      "standard_bundle_candidates_present": 0,
+      "selected_bundle": null,
+      "source_gate_under_recorded_paths": false,
+      "requests": 1,
+      "curl_errno": 7,
+      "http_status": 0,
+      "response_body_bytes": 0,
+      "actual_bootstrap_matches_observed_deploy_commit": true,
+      "application_provider_source_custom_base_public_SSR_bindings_found": false,
+      "interpretation": "Source and recorded command-instance paths take the nondispatch branch when no bundle exists. The single loopback connection failure is not evidence of an active-rendering outage or a requirement to start SSR.",
+      "limits": [
+        "Only bootstrap remote source fingerprint matched directly; provider bodies were read from the exact observed deploy commit.",
+        "No app bootstrap resolved arbitrary computed/package bindings.",
+        "Command-instance filesystem/loopback does not certify the web/worker fleet or renderer deployment; no page render was performed."
+      ],
+      "command_submitted_UTC": "2026-11-28 13:42:49"
+    },
+    {
+      "scope": "cached_DB_client_policy_resource_link_and_static_S3_roles",
+      "state": "observed_configuration_metadata_only",
+      "command_submitted_UTC": "2026-11-28T14:02:38.108562+00:00",
+      "SQL_queries": 0,
+      "network_requests_by_remote_PHP": 0,
+      "additional_controlplane_GETs": 2,
+      "fresh_DNS_TLS_or_S3_HEAD": false,
+      "cached_DB_host_matches_historical_nonpublic_hostname": true,
+      "cached_DB_host_differs_current_public_advertised_endpoint": true,
+      "configured_SSL_material_present": false,
+      "verification_option": "driver_default_not_explicitly_false",
+      "static_S3_exact_full_configuration_groups": 1,
+      "S3_roles_in_group": [
+        "default",
+        "sports_assets",
+        "site_assets",
+        "ML_archive_default",
+        "ML_new_artifact_dataset_report",
+        "ML_remote_upload"
+      ],
+      "ML_cache": "local",
+      "sports_assets_mirror": false,
+      "site_assets_mirror": false,
+      "ML_remote_enabled": false,
+      "historical_default_HEAD_not_extended": true
+    }
+  ],
+  "database_TLS_interpretation": {
+    "observed": "Backend MySQL session cipher was empty.",
+    "official_topology_source": "https://laravel.com/cloud/docs/resources/databases/laravel-mysql",
+    "documented_public_endpoint_topology": "Client TLS terminates at Cloud proxy; proxy-to-database private-network leg is not separately encrypted.",
+    "conclusion": "Empty backend cipher does not establish whether the client-to-proxy leg used verified TLS; neither whole-path plaintext nor all-hop TLS is certified.",
+    "actionable_remaining_gate": "Attached resource/schema and configured client options are now observed. Current DNS/topology and actual client-leg transport/trust remain separate from configured options and backend-session cipher."
+  },
+  "remaining_gates": [
+    "SSR is not automatically an open deployment blocker: reviewed source plus observed missing bundles select nondispatch in the command instance. If SSR is an intended deployment requirement, verify web-instance bundle placement and matching renderer health/render under a separately approved plan; no automatic startup or configuration change.",
+    "Static S3 role mapping is recorded for six exactly equal full configurations; no new HEAD, prefix/object permission or historical disk/CLI override coverage follows.",
+    "Database front-leg endpoint/topology and actual client certificate verification evidence remain separate from server-session cipher.",
+    "Actual deployed application/worker scheduling, successful queue processing/ack and key-level cache/session semantics are not established by connection PING/counts.",
+    "Production356-to384 deployment, live-data preservation, backup restoration and writer drain remain separate gates; synthetic native rehearsal is not a production upgrade certificate."
+  ],
+  "timestamp_contract": "Command submission times bound separate dated checks, not a simultaneous fleet snapshot. The schema authority observation also returned actual SQL UTC13:38:16.",
+  "deployed_commit": "dcafb6193efdbff2e84b7df0f930547fc4578c57"
+}

@@ -1,0 +1,12 @@
+{
+  "exit_code": 1,
+  "seconds": 2.11,
+  "source_hashes": {
+    "app/Services/Admin/TierPermissionSyncService.php": "0884ff3c6d7c66c85ff6a00be1d3e6a57372b1c644e3603d55f8d8cfdf3e1afe",
+    "tests/Feature/Admin/TierPermissionConnectionAdmissionTest.php": "4ad87fd15a340946e932d11fafe88ac32312598977c53476abffba1029439c51",
+    "tests/Feature/Admin/TierPermissionSyncServiceTest.php": "42059f6134c2f6f0241fdb54d0336e737810d4fc2a8476d44de1d5261051629a",
+    "tests/Feature/Admin/TierPermissionDerivationTest.php": "07bc702043d4b4ffb76cb10254fc5eb1474431e1ba653b5b37a552b226ab13bc"
+  },
+  "source_unchanged": true,
+  "scope": "Private synthetic SQLite actual CLI; no real billing/provider"
+}

@@ -1,0 +1,47 @@
+{
+  "pull_request": "https://github.com/Christbey/picksports/pull/23",
+  "deployment": {
+    "id": "depl-a3115524-b11a-4576-939c-7244123e51fd",
+    "status": "deployment.succeeded",
+    "commitHash": "e61eca9bf320d6614b982d1c78529bcf5d976f07",
+    "finishedAt": "2026-10-25T17:14:28.000000Z",
+    "failureReason": null
+  },
+  "production_verification": {
+    "verified_at": "2026-10-25T12:14:53-05:00",
+    "php": "8.5.12",
+    "date": "2026-10-25",
+    "total_quotes": 821,
+    "first_page_count": 50,
+    "last_page": 17,
+    "last_page_count": 21,
+    "search_hutchinson_count": 3,
+    "hashes": {
+      "app/Http/Controllers/BettingRecommendationsController.php": "1d3c30bf31cb73fcf5ac3f9fa666a9ee33cce76e2805362495925772b1493176",
+      "app/Http/Requests/Api/V2/SportPlayerPropIndexRequest.php": "e32c7cbfca5f9805dbf93b7da044c5cd309b324ffd54778dbb18cec454f63dfb",
+      "app/Services/Api/V2/SportPlayerPropQuery.php": "62761dae2bd35f7b61824da512ab32feccc9b914ee073f584b759c6cafabfc8e",
+      "resources/js/components/player-props/NflAllPropsBrowser.vue": "040b087d3fdd3c8e2a16ec5311fc1ecfdad21fec82434ce43e2b87fa375806c1",
+      "resources/js/components/player-props/SportPlayerPropsShell.vue": "f7373070b8c783d6777e706ec1aed5b9b9aca7ccbcbc548ac64ba0f4e3b788c7"
+    },
+    "built_assets": []
+  },
+  "built_ui": {
+    "all_props_assets": [
+      "player-props-page-configs-X3DsuizJ.js"
+    ]
+  },
+  "health_http": 200,
+  "homepage_http": 200,
+  "focused_checks": {
+    "backend_tests": 38,
+    "assertions": 1310,
+    "frontend_tests": 8,
+    "types_style_build": "passed"
+  },
+  "ci": {
+    "application": "all five application checks passed",
+    "sdk": "Three pre-existing failures: TypeScript SportsApi syntax, Kotlin duplicate auth, Swift Linux framework import",
+    "baseline_failure_run": "https://github.com/Christbey/picksports/actions/runs/38995803121"
+  },
+  "url": "https://picksports.app/nfl/player-props?date=2026-10-25&view=all"
+}

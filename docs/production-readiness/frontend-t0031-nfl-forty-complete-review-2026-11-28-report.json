@@ -1,0 +1,22 @@
+{
+  "scope": "40 complete current NFL test files /2178 lines, source-only",
+  "coverage_sha256": "31e0c7ef3ff0e871fa14107f4e7c54c4652f76c86f6c025f5c01b929c63a7b6a",
+  "stable_after_read": true,
+  "selection": "T0031 current inventoried_only, matching complete CSV exclusions; does not assert never reviewed by other owner",
+  "execution": "No PHP/Node/database/native/browser/provider/test execution; no source changes",
+  "positive_contracts": [
+    "Unknown kickoff, absent versus corrupt source, missing game feed and identity ambiguity are explicitly withheld in mapped tests.",
+    "Retrospective source archives remain separate from active canonical forecasts and scientific/publishing activation.",
+    "Training/return/coaching audit synthetic controls preserve no-promotion/no-production-effect qualifiers."
+  ],
+  "pending_questions": [
+    "GameWeatherService test calls forecast valid-hour observed_at; owning service/DTO source freshness contract must establish whether this is intentional valid-time label or misleading acquisition timestamp before actual control.",
+    "QB history summary expects null interceptions aggregated0; producer participation/field completeness must be established before changing any existing behavior.",
+    "Fixed output forecast test path lacks finally cleanup; no current execution contamination established."
+  ],
+  "limits": [
+    "No external sports/geography/legal facts corroborated or verified.",
+    "Full test source read does not credit delegated full implementation reads or transfer earlier test pass epochs.",
+    "No manual generated helper credit or allroutes/allmodels/fullapplication completion claim."
+  ]
+}

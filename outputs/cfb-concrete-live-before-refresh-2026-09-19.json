@@ -1,0 +1,5317 @@
+{
+  "as_of": "2026-09-19T14:08:19-05:00",
+  "rows": [
+    {
+      "game_id": 202,
+      "prediction_id": 7401,
+      "snapshot_id": 7329,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "TROY +27.5 \u2014 provisional lean. Model edge +6.1 points.",
+      "decision_notes": [
+        "Current quarterback availability needs verification.",
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -115,
+      "line": 27.5,
+      "side": "away",
+      "home": "Missouri",
+      "away": "Troy",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "margin": 21.4,
+      "independent_fpi_margin": 21.4,
+      "margin_matches": true,
+      "total": 53.6,
+      "fpi_home": 12.3,
+      "fpi_away": -8.8,
+      "context": {
+        "recent_adjustment": 0.5667,
+        "fatigue_adjustment": -0.0975,
+        "turnover_adjustment": -0.0333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "home_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "home_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "home_quarterback_evidence_unresolved"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean TROY +27.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "fanduel",
+          "line": 26.5,
+          "price": -105,
+          "edge_points": 5.1
+        },
+        {
+          "bookmaker": "betmgm",
+          "line": 27,
+          "price": -108,
+          "edge_points": 5.6
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 27.5,
+          "price": -115,
+          "edge_points": 6.1
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 1799,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 7412
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 208,
+      "prediction_id": 7403,
+      "snapshot_id": 7331,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "FSU +19.5 \u2014 provisional lean. Model edge +3.0 points.",
+      "decision_notes": [
+        "Fewer than two books clear the betting edge threshold.",
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -114,
+      "line": 19.5,
+      "side": "away",
+      "home": "Alabama",
+      "away": "Florida State",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "margin": 16.5,
+      "independent_fpi_margin": 16.5,
+      "margin_matches": true,
+      "total": 54.4,
+      "fpi_home": 23.2,
+      "fpi_away": 7.7,
+      "context": {
+        "recent_adjustment": 0.8802,
+        "fatigue_adjustment": -0.0975,
+        "turnover_adjustment": -0.1,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "insufficient_same_side_book_confirmation",
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean FSU +19.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "fanduel",
+          "line": 19.5,
+          "price": -114,
+          "edge_points": 3
+        },
+        {
+          "bookmaker": "betmgm",
+          "line": 19,
+          "price": -118,
+          "edge_points": 2.5
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 18.5,
+          "price": -108,
+          "edge_points": 2
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 125,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 4250
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 99,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 8305
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 209,
+      "prediction_id": 7404,
+      "snapshot_id": 7332,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "TA&M -16.5 \u2014 provisional lean. Model edge +3.8 points.",
+      "decision_notes": [
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -110,
+      "line": -16.5,
+      "side": "home",
+      "home": "Texas A&M",
+      "away": "Kentucky",
+      "kickoff": "2026-09-19T14:40:00-05:00",
+      "margin": 20.3,
+      "independent_fpi_margin": 20.3,
+      "margin_matches": true,
+      "total": 56.6,
+      "fpi_home": 23.1,
+      "fpi_away": 4.2,
+      "context": {
+        "recent_adjustment": 1.2847,
+        "fatigue_adjustment": 0,
+        "turnover_adjustment": 0.1333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean TA&M -16.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": -16.5,
+          "price": -112,
+          "edge_points": 3.8
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": -16.5,
+          "price": -118,
+          "edge_points": 3.8
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": -16.5,
+          "price": -110,
+          "edge_points": 3.8
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 109,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 3239
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 125,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 1541
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 210,
+      "prediction_id": 7405,
+      "snapshot_id": 7333,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "CIN -14.5 \u2014 provisional lean. Model edge +6.1 points.",
+      "decision_notes": [
+        "Current quarterback availability needs verification.",
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -108,
+      "line": -14.5,
+      "side": "home",
+      "home": "Cincinnati",
+      "away": "Miami (OH)",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "margin": 20.6,
+      "independent_fpi_margin": 20.6,
+      "margin_matches": true,
+      "total": 56,
+      "fpi_home": 8.6,
+      "fpi_away": -10.7,
+      "context": {
+        "recent_adjustment": 1.2324,
+        "fatigue_adjustment": 0.0525,
+        "turnover_adjustment": 0.1333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "home_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "home_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "home_quarterback_evidence_unresolved"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean CIN -14.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": -14.5,
+          "price": -108,
+          "edge_points": 6.1
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": -14.5,
+          "price": -108,
+          "edge_points": 6.1
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": -14.5,
+          "price": -110,
+          "edge_points": 6.1
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "unknown",
+          "source_game_id": 1646,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 1394,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 8510
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 211,
+      "prediction_id": 7406,
+      "snapshot_id": 7334,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "USU +27.5 \u2014 provisional lean. Model edge +4.0 points.",
+      "decision_notes": [
+        "Home head-coach continuity is unverified.",
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -115,
+      "line": 27.5,
+      "side": "away",
+      "home": "Utah",
+      "away": "Utah State",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "margin": 23.5,
+      "independent_fpi_margin": 23.5,
+      "margin_matches": true,
+      "total": 57.8,
+      "fpi_home": 15.1,
+      "fpi_away": -6.8,
+      "context": {
+        "recent_adjustment": 1.6108,
+        "fatigue_adjustment": 0.0975,
+        "turnover_adjustment": 0.3,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "home_personnel_head_coach_unverified",
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [
+        "home_personnel_head_coach_unverified"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean USU +27.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 26.5,
+          "price": -110,
+          "edge_points": 3
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 26.5,
+          "price": -112,
+          "edge_points": 3
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 27.5,
+          "price": -115,
+          "edge_points": 4
+        }
+      ],
+      "personnel_home_complete": false,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 181,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 3514
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 134,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 4105
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 213,
+      "prediction_id": 7408,
+      "snapshot_id": 7336,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "unavailable",
+      "decision_summary": "No reliable spread selection: essential model inputs are missing.",
+      "decision_notes": [
+        "Away unverified elo provenance.",
+        "Away missing team metrics.",
+        "Missing model inputs.",
+        "Point scale rating baseline required.",
+        "Home head-coach continuity is unverified.",
+        "Away returning production is unverified.",
+        "Away talent is unverified.",
+        "Away recruiting is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Away current season sample required.",
+        "Away insufficient previous season evidence.",
+        "Away prior provenance unverified.",
+        "Away current rating evidence required.",
+        "Current quarterback availability needs verification.",
+        "Cover probability and expected return are not validated.",
+        "Away current season metrics missing.",
+        "Away missing opponent adjusted rating.",
+        "Away rating provenance unverified."
+      ],
+      "price": null,
+      "line": null,
+      "side": null,
+      "home": "California",
+      "away": "Wagner",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "margin": 1,
+      "independent_fpi_margin": null,
+      "margin_matches": null,
+      "total": 54.2,
+      "fpi_home": -1.5,
+      "fpi_away": null,
+      "context": {
+        "recent_adjustment": -0.2676,
+        "fatigue_adjustment": -0.0975,
+        "turnover_adjustment": 0.1,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics",
+        "missing_model_inputs",
+        "point_scale_rating_baseline_required",
+        "home_personnel_head_coach_unverified",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "point_scale_rating_baseline_required",
+        "home_personnel_head_coach_unverified",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ],
+      "qualified": false,
+      "supported": false,
+      "best": null,
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 58.5,
+          "price": -110,
+          "edge_points": 57.5
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 58.5,
+          "price": -110,
+          "edge_points": 57.5
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 58.5,
+          "price": -115,
+          "edge_points": 57.5
+        }
+      ],
+      "personnel_home_complete": false,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 130,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 540
+        },
+        {
+          "status": "unknown",
+          "source_game_id": 141,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 214,
+      "prediction_id": 7409,
+      "snapshot_id": 7337,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "UTEP +34.5 \u2014 provisional lean. Model edge +3.9 points.",
+      "decision_notes": [
+        "Home head-coach continuity is unverified.",
+        "Current quarterback availability needs verification.",
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -104,
+      "line": 34.5,
+      "side": "away",
+      "home": "Michigan",
+      "away": "UTEP",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "margin": 30.6,
+      "independent_fpi_margin": 30.6,
+      "margin_matches": true,
+      "total": 48.8,
+      "fpi_home": 14.4,
+      "fpi_away": -17.2,
+      "context": {
+        "recent_adjustment": 0.1838,
+        "fatigue_adjustment": 0.0525,
+        "turnover_adjustment": -0.0333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "home_personnel_head_coach_unverified",
+        "home_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "home_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "home_personnel_head_coach_unverified",
+        "home_quarterback_evidence_unresolved"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean UTEP +34.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 34.5,
+          "price": -108,
+          "edge_points": 3.9
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 34.5,
+          "price": -108,
+          "edge_points": 3.9
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 34.5,
+          "price": -104,
+          "edge_points": 3.9
+        }
+      ],
+      "personnel_home_complete": false,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "unknown",
+          "source_game_id": 108,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 179,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 8908
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 212,
+      "prediction_id": 7407,
+      "snapshot_id": 7335,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "SMU +2.5 \u2014 provisional lean. Model edge +2.2 points.",
+      "decision_notes": [
+        "Fewer than two books clear the betting edge threshold.",
+        "Cover probability and expected return are not validated.",
+        "Edge is below the betting threshold."
+      ],
+      "price": -102,
+      "line": 2.5,
+      "side": "away",
+      "home": "Louisville",
+      "away": "SMU",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "margin": 0.3,
+      "independent_fpi_margin": 0.3,
+      "margin_matches": true,
+      "total": 58,
+      "fpi_home": 11.9,
+      "fpi_away": 13.8,
+      "context": {
+        "recent_adjustment": -0.0919,
+        "fatigue_adjustment": 0,
+        "turnover_adjustment": 0.1333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "insufficient_same_side_book_confirmation",
+        "spread_calibration_unavailable",
+        "point_edge_below_threshold"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean SMU +2.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 2.5,
+          "price": -105,
+          "edge_points": 2.2
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 2.5,
+          "price": -108,
+          "edge_points": 2.2
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 2.5,
+          "price": -102,
+          "edge_points": 2.2
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 101,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 8626
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 143,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 8719
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 216,
+      "prediction_id": 7411,
+      "snapshot_id": 7339,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "unavailable",
+      "decision_summary": "No reliable spread selection: essential model inputs are missing.",
+      "decision_notes": [
+        "Away unverified elo provenance.",
+        "Away missing team metrics.",
+        "Missing model inputs.",
+        "Point scale rating baseline required.",
+        "Home head-coach continuity is unverified.",
+        "Away returning production is unverified.",
+        "Away talent is unverified.",
+        "Away recruiting is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Away current season sample required.",
+        "Away insufficient previous season evidence.",
+        "Away prior provenance unverified.",
+        "Away current rating evidence required.",
+        "Current quarterback availability needs verification.",
+        "Cover probability and expected return are not validated.",
+        "Away current season metrics missing.",
+        "Away missing opponent adjusted rating.",
+        "Away rating provenance unverified."
+      ],
+      "price": null,
+      "line": null,
+      "side": null,
+      "home": "Washington State",
+      "away": "Duquesne",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "margin": -0.1,
+      "independent_fpi_margin": null,
+      "margin_matches": null,
+      "total": 49.2,
+      "fpi_home": -7.7,
+      "fpi_away": null,
+      "context": {
+        "recent_adjustment": -0.7009,
+        "fatigue_adjustment": -0.135,
+        "turnover_adjustment": -0.0667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics",
+        "missing_model_inputs",
+        "point_scale_rating_baseline_required",
+        "home_personnel_head_coach_unverified",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "point_scale_rating_baseline_required",
+        "home_personnel_head_coach_unverified",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ],
+      "qualified": false,
+      "supported": false,
+      "best": null,
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 38,
+          "price": -105,
+          "edge_points": 38.1
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 38.5,
+          "price": -120,
+          "edge_points": 38.6
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 38.5,
+          "price": -114,
+          "edge_points": 38.6
+        }
+      ],
+      "personnel_home_complete": false,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 110,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 3834
+        },
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 215,
+      "prediction_id": 7410,
+      "snapshot_id": 7338,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "USC -21 \u2014 provisional lean. Model edge +1.9 points.",
+      "decision_notes": [
+        "Current quarterback availability needs verification.",
+        "Fewer than two books clear the betting edge threshold.",
+        "Cover probability and expected return are not validated.",
+        "Edge is below the betting threshold."
+      ],
+      "price": -115,
+      "line": -21,
+      "side": "away",
+      "home": "Rutgers",
+      "away": "USC",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "margin": -22.9,
+      "independent_fpi_margin": -22.9,
+      "margin_matches": true,
+      "total": 59.1,
+      "fpi_home": -7.3,
+      "fpi_away": 18.5,
+      "context": {
+        "recent_adjustment": -1.6095,
+        "fatigue_adjustment": -0.0975,
+        "turnover_adjustment": -0.0967,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "home_quarterback_evidence_unresolved",
+        "insufficient_same_side_book_confirmation",
+        "spread_calibration_unavailable",
+        "home_quarterback_evidence_missing",
+        "point_edge_below_threshold"
+      ],
+      "early_flags": [
+        "home_quarterback_evidence_unresolved"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean USC -21 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": -21.5,
+          "price": -105,
+          "edge_points": 1.4
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": -21,
+          "price": -115,
+          "edge_points": 1.9
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": -21.5,
+          "price": -115,
+          "edge_points": 1.4
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "unknown",
+          "source_game_id": 104,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 184,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 626
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 218,
+      "prediction_id": 7413,
+      "snapshot_id": 7341,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "DUKE -9.5 \u2014 provisional lean. Model edge +3.4 points.",
+      "decision_notes": [
+        "Fewer than two books clear the betting edge threshold.",
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -124,
+      "line": -9.5,
+      "side": "home",
+      "home": "Duke",
+      "away": "Stanford",
+      "kickoff": "2026-09-19T15:00:00-05:00",
+      "margin": 12.9,
+      "independent_fpi_margin": 12.9,
+      "margin_matches": true,
+      "total": 53.3,
+      "fpi_home": 6.6,
+      "fpi_away": -4.9,
+      "context": {
+        "recent_adjustment": 0.836,
+        "fatigue_adjustment": -0.0975,
+        "turnover_adjustment": -0.0667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "insufficient_same_side_book_confirmation",
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean DUKE -9.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": -10,
+          "price": -108,
+          "edge_points": 2.9
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": -10,
+          "price": -105,
+          "edge_points": 2.9
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": -9.5,
+          "price": -124,
+          "edge_points": 3.4
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 131,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 2114
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 26,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 9431
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 217,
+      "prediction_id": 7412,
+      "snapshot_id": 7340,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "unavailable",
+      "decision_summary": "No reliable spread selection: essential model inputs are missing.",
+      "decision_notes": [
+        "Away unverified elo provenance.",
+        "Away missing team metrics.",
+        "Missing model inputs.",
+        "Point scale rating baseline required.",
+        "Away returning production is unverified.",
+        "Away talent is unverified.",
+        "Away recruiting is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Away current season sample required.",
+        "Away insufficient previous season evidence.",
+        "Away prior provenance unverified.",
+        "Away current rating evidence required.",
+        "Current quarterback availability needs verification.",
+        "Cover probability and expected return are not validated.",
+        "Away current season metrics missing.",
+        "Away missing opponent adjusted rating.",
+        "Away rating provenance unverified."
+      ],
+      "price": null,
+      "line": null,
+      "side": null,
+      "home": "Massachusetts",
+      "away": "Stonehill",
+      "kickoff": "2026-09-19T14:30:00-05:00",
+      "margin": -3.2,
+      "independent_fpi_margin": null,
+      "margin_matches": null,
+      "total": 54.3,
+      "fpi_home": -11.2,
+      "fpi_away": null,
+      "context": {
+        "recent_adjustment": 0.7315,
+        "fatigue_adjustment": -0.0525,
+        "turnover_adjustment": 0.1667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics",
+        "missing_model_inputs",
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ],
+      "qualified": false,
+      "supported": false,
+      "best": null,
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 30.5,
+          "price": -105,
+          "edge_points": 33.7
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 30.5,
+          "price": -105,
+          "edge_points": 33.7
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 31.5,
+          "price": -114,
+          "edge_points": 34.7
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 9,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 9245
+        },
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 219,
+      "prediction_id": 7414,
+      "snapshot_id": 7342,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "WKU +44.5 \u2014 provisional lean. Model edge +4.3 points.",
+      "decision_notes": [
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -105,
+      "line": 44.5,
+      "side": "away",
+      "home": "Indiana",
+      "away": "Western Kentucky",
+      "kickoff": "2026-09-19T15:00:00-05:00",
+      "margin": 40.2,
+      "independent_fpi_margin": 40.2,
+      "margin_matches": true,
+      "total": 57.8,
+      "fpi_home": 25.3,
+      "fpi_away": -13.9,
+      "context": {
+        "recent_adjustment": 2.9793,
+        "fatigue_adjustment": 0.135,
+        "turnover_adjustment": 0.1,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean WKU +44.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 44.5,
+          "price": -108,
+          "edge_points": 4.3
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 44.5,
+          "price": -105,
+          "edge_points": 4.3
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 44.5,
+          "price": -108,
+          "edge_points": 4.3
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 115,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 1416
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 120,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 1613
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 220,
+      "prediction_id": 7415,
+      "snapshot_id": 7343,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "unavailable",
+      "decision_summary": "No reliable spread selection: essential model inputs are missing.",
+      "decision_notes": [
+        "Away unverified elo provenance.",
+        "Away missing team metrics.",
+        "Missing model inputs.",
+        "Point scale rating baseline required.",
+        "Away returning production is unverified.",
+        "Away talent is unverified.",
+        "Away recruiting is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Away current season sample required.",
+        "Away insufficient previous season evidence.",
+        "Away prior provenance unverified.",
+        "Away current rating evidence required.",
+        "Cover probability and expected return are not validated.",
+        "Away current season metrics missing.",
+        "Away missing opponent adjusted rating.",
+        "Away rating provenance unverified."
+      ],
+      "price": null,
+      "line": null,
+      "side": null,
+      "home": "Iowa",
+      "away": "Northern Iowa",
+      "kickoff": "2026-09-19T15:00:00-05:00",
+      "margin": 6.1,
+      "independent_fpi_margin": null,
+      "margin_matches": null,
+      "total": 50.4,
+      "fpi_home": 9.9,
+      "fpi_away": null,
+      "context": {
+        "recent_adjustment": 0.6667,
+        "fatigue_adjustment": 0,
+        "turnover_adjustment": 0.0333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics",
+        "missing_model_inputs",
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified"
+      ],
+      "early_flags": [
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ],
+      "qualified": false,
+      "supported": false,
+      "best": null,
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 37.5,
+          "price": -105,
+          "edge_points": 31.4
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 37.5,
+          "price": -108,
+          "edge_points": 31.4
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 37.5,
+          "price": -102,
+          "edge_points": 31.4
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 171,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 4704
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 1785,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 9511
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 221,
+      "prediction_id": 7416,
+      "snapshot_id": 7344,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "BALL +14.5 \u2014 provisional lean. Model edge +4.6 points.",
+      "decision_notes": [
+        "Current quarterback availability needs verification.",
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -118,
+      "line": 14.5,
+      "side": "away",
+      "home": "Liberty",
+      "away": "Ball State",
+      "kickoff": "2026-09-19T15:00:00-05:00",
+      "margin": 9.9,
+      "independent_fpi_margin": 9.9,
+      "margin_matches": true,
+      "total": 50,
+      "fpi_home": -9.2,
+      "fpi_away": -17.7,
+      "context": {
+        "recent_adjustment": 0.2901,
+        "fatigue_adjustment": 0,
+        "turnover_adjustment": 0,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "away_quarterback_evidence_unresolved"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean BALL +14.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 14,
+          "price": -108,
+          "edge_points": 4.1
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 14,
+          "price": -105,
+          "edge_points": 4.1
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 14.5,
+          "price": -118,
+          "edge_points": 4.6
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 37,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 9633
+        },
+        {
+          "status": "unknown",
+          "source_game_id": 1627,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 222,
+      "prediction_id": 7417,
+      "snapshot_id": 7345,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "LT +20.5 \u2014 provisional lean. Model edge +5.1 points.",
+      "decision_notes": [
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -115,
+      "line": 20.5,
+      "side": "away",
+      "home": "Baylor",
+      "away": "Louisiana Tech",
+      "kickoff": "2026-09-19T15:00:00-05:00",
+      "margin": 15.4,
+      "independent_fpi_margin": 15.4,
+      "margin_matches": true,
+      "total": 57,
+      "fpi_home": 8.2,
+      "fpi_away": -6.6,
+      "context": {
+        "recent_adjustment": 0.1487,
+        "fatigue_adjustment": 0.045,
+        "turnover_adjustment": -0.1,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean LT +20.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 20,
+          "price": -110,
+          "edge_points": 4.6
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 19.5,
+          "price": -105,
+          "edge_points": 4.1
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 20.5,
+          "price": -115,
+          "edge_points": 5.1
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 46,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 9817
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 174,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 4901
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 224,
+      "prediction_id": 7419,
+      "snapshot_id": 7347,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "unavailable",
+      "decision_summary": "No reliable spread selection: essential model inputs are missing.",
+      "decision_notes": [
+        "Away unverified elo provenance.",
+        "Away missing team metrics.",
+        "Missing model inputs.",
+        "Point scale rating baseline required.",
+        "Current quarterback availability needs verification.",
+        "Away returning production is unverified.",
+        "Away transfers is unverified.",
+        "Away talent is unverified.",
+        "Away recruiting is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Away current season sample required.",
+        "Away insufficient previous season evidence.",
+        "Away prior provenance unverified.",
+        "Away current rating evidence required.",
+        "Cover probability and expected return are not validated.",
+        "Away current season metrics missing.",
+        "Away missing opponent adjusted rating.",
+        "Away rating provenance unverified."
+      ],
+      "price": null,
+      "line": null,
+      "side": null,
+      "home": "UL Monroe",
+      "away": "SE Louisiana",
+      "kickoff": "2026-09-19T15:30:00-05:00",
+      "margin": -4.2,
+      "independent_fpi_margin": null,
+      "margin_matches": null,
+      "total": 53.9,
+      "fpi_home": -22.8,
+      "fpi_away": null,
+      "context": {
+        "recent_adjustment": -0.8586,
+        "fatigue_adjustment": -0.135,
+        "turnover_adjustment": 0.0333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics",
+        "missing_model_inputs",
+        "point_scale_rating_baseline_required",
+        "home_quarterback_evidence_unresolved",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_transfers_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "home_quarterback_evidence_missing",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "point_scale_rating_baseline_required",
+        "home_quarterback_evidence_unresolved",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_transfers_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ],
+      "qualified": false,
+      "supported": false,
+      "best": null,
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 10,
+          "price": -112,
+          "edge_points": 14.2
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 9.5,
+          "price": -102,
+          "edge_points": 13.7
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 9.5,
+          "price": -105,
+          "edge_points": 13.7
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        },
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 223,
+      "prediction_id": 7418,
+      "snapshot_id": 7346,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "SC -3.5 \u2014 provisional lean. Model edge +1.1 points.",
+      "decision_notes": [
+        "Fewer than two books clear the betting edge threshold.",
+        "Cover probability and expected return are not validated.",
+        "Edge is below the betting threshold."
+      ],
+      "price": -105,
+      "line": -3.5,
+      "side": "home",
+      "home": "South Carolina",
+      "away": "Mississippi State",
+      "kickoff": "2026-09-19T15:15:00-05:00",
+      "margin": 4.6,
+      "independent_fpi_margin": 4.6,
+      "margin_matches": true,
+      "total": 56.5,
+      "fpi_home": 14.7,
+      "fpi_away": 12.2,
+      "context": {
+        "recent_adjustment": 0.3207,
+        "fatigue_adjustment": 0.0975,
+        "turnover_adjustment": 0,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "insufficient_same_side_book_confirmation",
+        "spread_calibration_unavailable",
+        "point_edge_below_threshold"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean SC -3.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": -3.5,
+          "price": -105,
+          "edge_points": 1.1
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": -3.5,
+          "price": -106,
+          "edge_points": 1.1
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": -3.5,
+          "price": -108,
+          "edge_points": 1.1
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 153,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 9946
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 126,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 4346
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 227,
+      "prediction_id": 7422,
+      "snapshot_id": 7350,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "CLT +17.5 \u2014 provisional lean. Model edge +2.7 points.",
+      "decision_notes": [
+        "Current quarterback availability needs verification.",
+        "Fewer than two books clear the betting edge threshold.",
+        "Cover probability and expected return are not validated.",
+        "Edge is below the betting threshold."
+      ],
+      "price": -115,
+      "line": 17.5,
+      "side": "away",
+      "home": "App State",
+      "away": "Charlotte",
+      "kickoff": "2026-09-19T17:00:00-05:00",
+      "margin": 14.8,
+      "independent_fpi_margin": 14.8,
+      "margin_matches": true,
+      "total": 55.6,
+      "fpi_home": -3.9,
+      "fpi_away": -16.5,
+      "context": {
+        "recent_adjustment": 1.4577,
+        "fatigue_adjustment": 0,
+        "turnover_adjustment": 0.1667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "home_quarterback_evidence_unresolved",
+        "insufficient_same_side_book_confirmation",
+        "spread_calibration_unavailable",
+        "home_quarterback_evidence_missing",
+        "point_edge_below_threshold"
+      ],
+      "early_flags": [
+        "home_quarterback_evidence_unresolved"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean CLT +17.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "fanduel",
+          "line": 17.5,
+          "price": -115,
+          "edge_points": 2.7
+        },
+        {
+          "bookmaker": "betmgm",
+          "line": 17,
+          "price": -105,
+          "edge_points": 2.2
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 17.5,
+          "price": -115,
+          "edge_points": 2.7
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "unknown",
+          "source_game_id": 1795,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 176,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 5017
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 226,
+      "prediction_id": 7421,
+      "snapshot_id": 7349,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "FIU +6.5 \u2014 provisional lean. Model edge +6.4 points.",
+      "decision_notes": [
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -108,
+      "line": 6.5,
+      "side": "away",
+      "home": "Florida Atlantic",
+      "away": "Florida International",
+      "kickoff": "2026-09-19T17:00:00-05:00",
+      "margin": 0.1,
+      "independent_fpi_margin": 0.1,
+      "margin_matches": true,
+      "total": 59.3,
+      "fpi_home": -10.8,
+      "fpi_away": -9.3,
+      "context": {
+        "recent_adjustment": -0.6261,
+        "fatigue_adjustment": 0,
+        "turnover_adjustment": 0.0333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean FIU +6.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 6.5,
+          "price": -110,
+          "edge_points": 6.4
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 6.5,
+          "price": -108,
+          "edge_points": 6.4
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 6.5,
+          "price": -108,
+          "edge_points": 6.4
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 82,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 10336
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 149,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 10426
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 225,
+      "prediction_id": 7420,
+      "snapshot_id": 7348,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "ECU +3 \u2014 provisional lean. Model edge +3.0 points.",
+      "decision_notes": [
+        "Current quarterback availability needs verification.",
+        "Fewer than two books clear the betting edge threshold.",
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -115,
+      "line": 3,
+      "side": "away",
+      "home": "Old Dominion",
+      "away": "East Carolina",
+      "kickoff": "2026-09-19T17:00:00-05:00",
+      "margin": 0,
+      "independent_fpi_margin": 0,
+      "margin_matches": true,
+      "total": 53.2,
+      "fpi_home": -7,
+      "fpi_away": -4.2,
+      "context": {
+        "recent_adjustment": 0.5432,
+        "fatigue_adjustment": -0.045,
+        "turnover_adjustment": 0.0667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_quarterback_evidence_unresolved",
+        "insufficient_same_side_book_confirmation",
+        "spread_calibration_unavailable",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "away_quarterback_evidence_unresolved"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean ECU +3 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "fanduel",
+          "line": 2.5,
+          "price": 100,
+          "edge_points": 2.5
+        },
+        {
+          "bookmaker": "betmgm",
+          "line": 3,
+          "price": -115,
+          "edge_points": 3
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 2.5,
+          "price": -102,
+          "edge_points": 2.5
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 113,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 3923
+        },
+        {
+          "status": "unknown",
+          "source_game_id": 1315,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 228,
+      "prediction_id": 7423,
+      "snapshot_id": 7351,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "MOST +4.5 \u2014 provisional lean. Model edge +8.8 points.",
+      "decision_notes": [
+        "Home head-coach continuity is unverified.",
+        "Current quarterback availability needs verification.",
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -106,
+      "line": 4.5,
+      "side": "home",
+      "home": "Missouri State",
+      "away": "Marshall",
+      "kickoff": "2026-09-19T17:30:00-05:00",
+      "margin": 4.3,
+      "independent_fpi_margin": 4.3,
+      "margin_matches": true,
+      "total": 55.3,
+      "fpi_home": -11.9,
+      "fpi_away": -13.9,
+      "context": {
+        "recent_adjustment": 0.5,
+        "fatigue_adjustment": 0,
+        "turnover_adjustment": 0.0667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "home_personnel_head_coach_unverified",
+        "away_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "home_personnel_head_coach_unverified",
+        "away_quarterback_evidence_unresolved"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean MOST +4.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 4,
+          "price": -108,
+          "edge_points": 8.3
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 4.5,
+          "price": -106,
+          "edge_points": 8.8
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 4,
+          "price": -110,
+          "edge_points": 8.3
+        }
+      ],
+      "personnel_home_complete": false,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 1595,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 10640
+        },
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 229,
+      "prediction_id": 7424,
+      "snapshot_id": 7352,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "AUB +2.5 \u2014 provisional lean. Model edge +2.5 points.",
+      "decision_notes": [
+        "Home head-coach continuity is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Fewer than two books clear the betting edge threshold.",
+        "Cover probability and expected return are not validated.",
+        "Edge is below the betting threshold."
+      ],
+      "price": -115,
+      "line": 2.5,
+      "side": "home",
+      "home": "Auburn",
+      "away": "Florida",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "margin": 0,
+      "independent_fpi_margin": 0,
+      "margin_matches": true,
+      "total": 52.3,
+      "fpi_home": 14.2,
+      "fpi_away": 16.2,
+      "context": {
+        "recent_adjustment": -0.9261,
+        "fatigue_adjustment": -0.015,
+        "turnover_adjustment": -0.0667,
+        "availability_adjustment": 0.6,
+        "injury_rating_adjustment": 0.1575
+      },
+      "flags": [
+        "home_personnel_head_coach_unverified",
+        "away_personnel_head_coach_unverified",
+        "insufficient_same_side_book_confirmation",
+        "spread_calibration_unavailable",
+        "point_edge_below_threshold"
+      ],
+      "early_flags": [
+        "home_personnel_head_coach_unverified",
+        "away_personnel_head_coach_unverified"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean AUB +2.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 2,
+          "price": -108,
+          "edge_points": 2
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 2.5,
+          "price": -115,
+          "edge_points": 2.5
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 2.5,
+          "price": -115,
+          "edge_points": 2.5
+        }
+      ],
+      "personnel_home_complete": false,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 168,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 10807
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 147,
+          "injury_coverage": "reported",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 10943
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 231,
+      "prediction_id": 7426,
+      "snapshot_id": 7354,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "unavailable",
+      "decision_summary": "No reliable spread selection: essential model inputs are missing.",
+      "decision_notes": [
+        "Away unverified elo provenance.",
+        "Away missing team metrics.",
+        "Missing model inputs.",
+        "Point scale rating baseline required.",
+        "Home head-coach continuity is unverified.",
+        "Away returning production is unverified.",
+        "Away talent is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Away current season sample required.",
+        "Away insufficient previous season evidence.",
+        "Away prior provenance unverified.",
+        "Away current rating evidence required.",
+        "Cover probability and expected return are not validated.",
+        "Away current season metrics missing.",
+        "Away missing opponent adjusted rating.",
+        "Away rating provenance unverified."
+      ],
+      "price": null,
+      "line": null,
+      "side": null,
+      "home": "Oklahoma State",
+      "away": "Murray State",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "margin": -2.1,
+      "independent_fpi_margin": null,
+      "margin_matches": null,
+      "total": 53.1,
+      "fpi_home": 3,
+      "fpi_away": null,
+      "context": {
+        "recent_adjustment": -0.0703,
+        "fatigue_adjustment": -0.0525,
+        "turnover_adjustment": -0.1333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics",
+        "missing_model_inputs",
+        "point_scale_rating_baseline_required",
+        "home_personnel_head_coach_unverified",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified"
+      ],
+      "early_flags": [
+        "point_scale_rating_baseline_required",
+        "home_personnel_head_coach_unverified",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ],
+      "qualified": false,
+      "supported": false,
+      "best": null,
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 56.5,
+          "price": -115,
+          "edge_points": 58.6
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 56.5,
+          "price": -115,
+          "edge_points": 58.6
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 55.5,
+          "price": 100,
+          "edge_points": 57.6
+        }
+      ],
+      "personnel_home_complete": false,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 111,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 2534
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 72,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 11139
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 230,
+      "prediction_id": 7425,
+      "snapshot_id": 7353,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "GAST +17.5 \u2014 provisional lean. Model edge +3.1 points.",
+      "decision_notes": [
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -112,
+      "line": 17.5,
+      "side": "away",
+      "home": "UCF",
+      "away": "Georgia State",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "margin": 14.4,
+      "independent_fpi_margin": 14.4,
+      "margin_matches": true,
+      "total": 54.8,
+      "fpi_home": 4.7,
+      "fpi_away": -9.1,
+      "context": {
+        "recent_adjustment": -0.0667,
+        "fatigue_adjustment": 0,
+        "turnover_adjustment": 0.0667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean GAST +17.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 17.5,
+          "price": -112,
+          "edge_points": 3.1
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 17.5,
+          "price": -112,
+          "edge_points": 3.1
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 17.5,
+          "price": -114,
+          "edge_points": 3.1
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 128,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 4603
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 163,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 11008
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 232,
+      "prediction_id": 7427,
+      "snapshot_id": 7355,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "USM +3.5 \u2014 provisional lean. Model edge +8.6 points.",
+      "decision_notes": [
+        "Home head-coach continuity is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -120,
+      "line": 3.5,
+      "side": "home",
+      "home": "Southern Miss",
+      "away": "UConn",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "margin": 5.1,
+      "independent_fpi_margin": 5.1,
+      "margin_matches": true,
+      "total": 57.9,
+      "fpi_home": -7.1,
+      "fpi_away": -10.7,
+      "context": {
+        "recent_adjustment": -0.2442,
+        "fatigue_adjustment": -0.0975,
+        "turnover_adjustment": 0.2,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "home_personnel_head_coach_unverified",
+        "away_personnel_head_coach_unverified",
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [
+        "home_personnel_head_coach_unverified",
+        "away_personnel_head_coach_unverified"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean USM +3.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "fanduel",
+          "line": 3.5,
+          "price": -120,
+          "edge_points": 8.6
+        },
+        {
+          "bookmaker": "betmgm",
+          "line": 3,
+          "price": -108,
+          "edge_points": 8.1
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 3,
+          "price": -105,
+          "edge_points": 8.1
+        }
+      ],
+      "personnel_home_complete": false,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 168,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 11219
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 133,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 11333
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 233,
+      "prediction_id": 7428,
+      "snapshot_id": 7356,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "unavailable",
+      "decision_summary": "No reliable spread selection: essential model inputs are missing.",
+      "decision_notes": [
+        "Away unverified elo provenance.",
+        "Away missing team metrics.",
+        "Missing model inputs.",
+        "Point scale rating baseline required.",
+        "Home head-coach continuity is unverified.",
+        "Away returning production is unverified.",
+        "Away talent is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Away current season sample required.",
+        "Away insufficient previous season evidence.",
+        "Away prior provenance unverified.",
+        "Away current rating evidence required.",
+        "Current quarterback availability needs verification.",
+        "Cover probability and expected return are not validated.",
+        "Away current season metrics missing.",
+        "Away missing opponent adjusted rating.",
+        "Away rating provenance unverified."
+      ],
+      "price": null,
+      "line": null,
+      "side": null,
+      "home": "Memphis",
+      "away": "UT Martin",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "margin": 4.4,
+      "independent_fpi_margin": null,
+      "margin_matches": null,
+      "total": 56.4,
+      "fpi_home": -0.2,
+      "fpi_away": null,
+      "context": {
+        "recent_adjustment": 0.0318,
+        "fatigue_adjustment": -0.1425,
+        "turnover_adjustment": 0,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics",
+        "missing_model_inputs",
+        "point_scale_rating_baseline_required",
+        "home_personnel_head_coach_unverified",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "point_scale_rating_baseline_required",
+        "home_personnel_head_coach_unverified",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ],
+      "qualified": false,
+      "supported": false,
+      "best": null,
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 34,
+          "price": -108,
+          "edge_points": 29.6
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 34.5,
+          "price": -112,
+          "edge_points": 30.1
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 33.5,
+          "price": -110,
+          "edge_points": 29.1
+        }
+      ],
+      "personnel_home_complete": false,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 148,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 3137
+        },
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 234,
+      "prediction_id": 7429,
+      "snapshot_id": 7357,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "WMU -8.5 \u2014 provisional lean. Model edge +4.7 points.",
+      "decision_notes": [
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -108,
+      "line": -8.5,
+      "side": "away",
+      "home": "Rice",
+      "away": "Western Michigan",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "margin": -13.2,
+      "independent_fpi_margin": -13.2,
+      "margin_matches": true,
+      "total": 47.8,
+      "fpi_home": -14.7,
+      "fpi_away": 0.7,
+      "context": {
+        "recent_adjustment": -1.1234,
+        "fatigue_adjustment": -0.045,
+        "turnover_adjustment": -0.2667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean WMU -8.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": -8.5,
+          "price": -108,
+          "edge_points": 4.7
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": -8.5,
+          "price": -112,
+          "edge_points": 4.7
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": -8.5,
+          "price": -110,
+          "edge_points": 4.7
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 135,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 108
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 1650,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 11525
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 235,
+      "prediction_id": 7430,
+      "snapshot_id": 7358,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "unavailable",
+      "decision_summary": "No reliable spread selection: essential model inputs are missing.",
+      "decision_notes": [
+        "Away unverified elo provenance.",
+        "Away missing team metrics.",
+        "Missing model inputs.",
+        "Point scale rating baseline required.",
+        "Home head-coach continuity is unverified.",
+        "Current quarterback availability needs verification.",
+        "Away returning production is unverified.",
+        "Away talent is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Away current season sample required.",
+        "Away insufficient previous season evidence.",
+        "Away prior provenance unverified.",
+        "Away current rating evidence required.",
+        "Cover probability and expected return are not validated.",
+        "Away current season metrics missing.",
+        "Away missing opponent adjusted rating.",
+        "Away rating provenance unverified."
+      ],
+      "price": null,
+      "line": null,
+      "side": null,
+      "home": "South Florida",
+      "away": "Delaware State",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "margin": 4.8,
+      "independent_fpi_margin": null,
+      "margin_matches": null,
+      "total": 56.7,
+      "fpi_home": 0.3,
+      "fpi_away": null,
+      "context": {
+        "recent_adjustment": 0.2252,
+        "fatigue_adjustment": -0.0975,
+        "turnover_adjustment": 0.1333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics",
+        "missing_model_inputs",
+        "point_scale_rating_baseline_required",
+        "home_personnel_head_coach_unverified",
+        "home_quarterback_evidence_unresolved",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "home_quarterback_evidence_missing",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "point_scale_rating_baseline_required",
+        "home_personnel_head_coach_unverified",
+        "home_quarterback_evidence_unresolved",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ],
+      "qualified": false,
+      "supported": false,
+      "best": null,
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 36.5,
+          "price": -108,
+          "edge_points": 31.7
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 36.5,
+          "price": -108,
+          "edge_points": 31.7
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 36.5,
+          "price": -106,
+          "edge_points": 31.7
+        }
+      ],
+      "personnel_home_complete": false,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "unknown",
+          "source_game_id": 117,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        },
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 236,
+      "prediction_id": 7431,
+      "snapshot_id": 7359,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "NEV -3.5 \u2014 provisional lean. Model edge +3.7 points.",
+      "decision_notes": [
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -110,
+      "line": -3.5,
+      "side": "away",
+      "home": "Middle Tennessee",
+      "away": "Nevada",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "margin": -7.2,
+      "independent_fpi_margin": -7.2,
+      "margin_matches": true,
+      "total": 50.8,
+      "fpi_home": -15.4,
+      "fpi_away": -5.1,
+      "context": {
+        "recent_adjustment": 0.0297,
+        "fatigue_adjustment": -0.0975,
+        "turnover_adjustment": 0.1667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean NEV -3.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "fanduel",
+          "line": -3.5,
+          "price": -110,
+          "edge_points": 3.7
+        },
+        {
+          "bookmaker": "betmgm",
+          "line": -3.5,
+          "price": -110,
+          "edge_points": 3.7
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": -3.5,
+          "price": -115,
+          "edge_points": 3.7
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 72,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 11711
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 980,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 11818
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 237,
+      "prediction_id": 7432,
+      "snapshot_id": 7360,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "OHIO +7 \u2014 provisional lean. Model edge +2.9 points.",
+      "decision_notes": [
+        "Away head-coach continuity is unverified.",
+        "Current quarterback availability needs verification.",
+        "Fewer than two books clear the betting edge threshold.",
+        "Cover probability and expected return are not validated.",
+        "Edge is below the betting threshold."
+      ],
+      "price": -115,
+      "line": 7,
+      "side": "away",
+      "home": "South Alabama",
+      "away": "Ohio",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "margin": 4.1,
+      "independent_fpi_margin": 4.1,
+      "margin_matches": true,
+      "total": 55.4,
+      "fpi_home": -8.1,
+      "fpi_away": -9.7,
+      "context": {
+        "recent_adjustment": 0.7036,
+        "fatigue_adjustment": -0.045,
+        "turnover_adjustment": 0.0667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_personnel_head_coach_unverified",
+        "away_quarterback_evidence_unresolved",
+        "insufficient_same_side_book_confirmation",
+        "spread_calibration_unavailable",
+        "away_quarterback_evidence_missing",
+        "point_edge_below_threshold"
+      ],
+      "early_flags": [
+        "away_personnel_head_coach_unverified",
+        "away_quarterback_evidence_unresolved"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean OHIO +7 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "fanduel",
+          "line": 6.5,
+          "price": -105,
+          "edge_points": 2.4
+        },
+        {
+          "bookmaker": "betmgm",
+          "line": 6.5,
+          "price": -105,
+          "edge_points": 2.4
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 7,
+          "price": -115,
+          "edge_points": 2.9
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 161,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 11907
+        },
+        {
+          "status": "unknown",
+          "source_game_id": 1411,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 238,
+      "prediction_id": 7433,
+      "snapshot_id": 7361,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "GASO +3.5 \u2014 provisional lean. Model edge +2.6 points.",
+      "decision_notes": [
+        "Fewer than two books clear the betting edge threshold.",
+        "Cover probability and expected return are not validated.",
+        "Edge is below the betting threshold."
+      ],
+      "price": -110,
+      "line": 3.5,
+      "side": "away",
+      "home": "Jacksonville State",
+      "away": "Georgia Southern",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "margin": 0.9,
+      "independent_fpi_margin": 0.9,
+      "margin_matches": true,
+      "total": 53,
+      "fpi_home": -9,
+      "fpi_away": -7.8,
+      "context": {
+        "recent_adjustment": 0.0854,
+        "fatigue_adjustment": -0.045,
+        "turnover_adjustment": -0.0633,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "insufficient_same_side_book_confirmation",
+        "spread_calibration_unavailable",
+        "point_edge_below_threshold"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean GASO +3.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "fanduel",
+          "line": 3.5,
+          "price": -110,
+          "edge_points": 2.6
+        },
+        {
+          "bookmaker": "betmgm",
+          "line": 3.5,
+          "price": -110,
+          "edge_points": 2.6
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 3.5,
+          "price": -112,
+          "edge_points": 2.6
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 4,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 12107
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 172,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 12221
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 239,
+      "prediction_id": 7434,
+      "snapshot_id": 7362,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "unavailable",
+      "decision_summary": "No reliable spread selection: essential model inputs are missing.",
+      "decision_notes": [
+        "Away unverified elo provenance.",
+        "Away missing team metrics.",
+        "Missing model inputs.",
+        "Point scale rating baseline required.",
+        "Current quarterback availability needs verification.",
+        "Away returning production is unverified.",
+        "Away talent is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Away current season sample required.",
+        "Away insufficient previous season evidence.",
+        "Away prior provenance unverified.",
+        "Away current rating evidence required.",
+        "Cover probability and expected return are not validated.",
+        "Away current season metrics missing.",
+        "Away missing opponent adjusted rating.",
+        "Away rating provenance unverified."
+      ],
+      "price": null,
+      "line": null,
+      "side": null,
+      "home": "Sam Houston",
+      "away": "Nicholls",
+      "kickoff": "2026-09-19T18:00:00-05:00",
+      "margin": -2.4,
+      "independent_fpi_margin": null,
+      "margin_matches": null,
+      "total": 54,
+      "fpi_home": -14.6,
+      "fpi_away": null,
+      "context": {
+        "recent_adjustment": -0.1541,
+        "fatigue_adjustment": -0.0525,
+        "turnover_adjustment": -0.0667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics",
+        "missing_model_inputs",
+        "point_scale_rating_baseline_required",
+        "home_quarterback_evidence_unresolved",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "home_quarterback_evidence_missing",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "point_scale_rating_baseline_required",
+        "home_quarterback_evidence_unresolved",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ],
+      "qualified": false,
+      "supported": false,
+      "best": null,
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 21,
+          "price": -108,
+          "edge_points": 23.4
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 21,
+          "price": -110,
+          "edge_points": 23.4
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 21.5,
+          "price": -115,
+          "edge_points": 23.9
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        },
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 240,
+      "prediction_id": 7435,
+      "snapshot_id": 7363,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "unavailable",
+      "decision_summary": "No reliable spread selection: essential model inputs are missing.",
+      "decision_notes": [
+        "Away unverified elo provenance.",
+        "Away missing team metrics.",
+        "Missing model inputs.",
+        "Point scale rating baseline required.",
+        "Away returning production is unverified.",
+        "Away talent is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Away current season sample required.",
+        "Away insufficient previous season evidence.",
+        "Away prior provenance unverified.",
+        "Away current rating evidence required.",
+        "Current quarterback availability needs verification.",
+        "Cover probability and expected return are not validated.",
+        "Away current season metrics missing.",
+        "Away missing opponent adjusted rating.",
+        "Away rating provenance unverified."
+      ],
+      "price": null,
+      "line": null,
+      "side": null,
+      "home": "Nebraska",
+      "away": "North Dakota",
+      "kickoff": "2026-09-19T18:15:00-05:00",
+      "margin": 4.6,
+      "independent_fpi_margin": null,
+      "margin_matches": null,
+      "total": 57.3,
+      "fpi_home": 14.8,
+      "fpi_away": null,
+      "context": {
+        "recent_adjustment": 1.3117,
+        "fatigue_adjustment": 0,
+        "turnover_adjustment": 0.0667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics",
+        "missing_model_inputs",
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ],
+      "qualified": false,
+      "supported": false,
+      "best": null,
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 27.5,
+          "price": -105,
+          "edge_points": 22.9
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 27.5,
+          "price": -108,
+          "edge_points": 22.9
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 27.5,
+          "price": -106,
+          "edge_points": 22.9
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 157,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 12508
+        },
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 242,
+      "prediction_id": 7437,
+      "snapshot_id": 7365,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "LSU -2.5 \u2014 provisional lean. Model edge +2.5 points.",
+      "decision_notes": [
+        "Home head-coach continuity is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Fewer than two books clear the betting edge threshold.",
+        "Cover probability and expected return are not validated.",
+        "Edge is below the betting threshold."
+      ],
+      "price": -122,
+      "line": -2.5,
+      "side": "away",
+      "home": "Ole Miss",
+      "away": "LSU",
+      "kickoff": "2026-09-19T18:30:00-05:00",
+      "margin": -5,
+      "independent_fpi_margin": -5,
+      "margin_matches": true,
+      "total": 54.9,
+      "fpi_home": 15.5,
+      "fpi_away": 22.6,
+      "context": {
+        "recent_adjustment": -0.564,
+        "fatigue_adjustment": -0.015,
+        "turnover_adjustment": -0.0333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "home_personnel_head_coach_unverified",
+        "away_personnel_head_coach_unverified",
+        "insufficient_same_side_book_confirmation",
+        "spread_calibration_unavailable",
+        "point_edge_below_threshold"
+      ],
+      "early_flags": [
+        "home_personnel_head_coach_unverified",
+        "away_personnel_head_coach_unverified"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean LSU -2.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "draftkings",
+          "line": -3,
+          "price": -108,
+          "edge_points": 2
+        },
+        {
+          "bookmaker": "betmgm",
+          "line": -3,
+          "price": -102,
+          "edge_points": 2
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": -2.5,
+          "price": -122,
+          "edge_points": 2.5
+        }
+      ],
+      "personnel_home_complete": false,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 176,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 2005
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 174,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 1734
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 241,
+      "prediction_id": 7436,
+      "snapshot_id": 7364,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "unavailable",
+      "decision_summary": "No reliable spread selection: essential model inputs are missing.",
+      "decision_notes": [
+        "Away unverified elo provenance.",
+        "Away missing team metrics.",
+        "Missing model inputs.",
+        "Point scale rating baseline required.",
+        "Current quarterback availability needs verification.",
+        "Away returning production is unverified.",
+        "Away talent is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Away current season sample required.",
+        "Away insufficient previous season evidence.",
+        "Away prior provenance unverified.",
+        "Away current rating evidence required.",
+        "Cover probability and expected return are not validated.",
+        "Away current season metrics missing.",
+        "Away missing opponent adjusted rating.",
+        "Away rating provenance unverified."
+      ],
+      "price": null,
+      "line": null,
+      "side": null,
+      "home": "Washington",
+      "away": "Eastern Washington",
+      "kickoff": "2026-09-19T18:15:00-05:00",
+      "margin": 6.3,
+      "independent_fpi_margin": null,
+      "margin_matches": null,
+      "total": 52.1,
+      "fpi_home": 5.9,
+      "fpi_away": null,
+      "context": {
+        "recent_adjustment": 0.2505,
+        "fatigue_adjustment": 0,
+        "turnover_adjustment": 0.2,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics",
+        "missing_model_inputs",
+        "point_scale_rating_baseline_required",
+        "home_quarterback_evidence_unresolved",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "home_quarterback_evidence_missing",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "point_scale_rating_baseline_required",
+        "home_quarterback_evidence_unresolved",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ],
+      "qualified": false,
+      "supported": false,
+      "best": null,
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 43,
+          "price": -110,
+          "edge_points": 36.7
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 42.5,
+          "price": -110,
+          "edge_points": 36.2
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 42.5,
+          "price": -108,
+          "edge_points": 36.2
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "unknown",
+          "source_game_id": 134,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        },
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 244,
+      "prediction_id": 7439,
+      "snapshot_id": 7367,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "CSU +17.5 \u2014 provisional lean. Model edge +0.7 points.",
+      "decision_notes": [
+        "Home head-coach continuity is unverified.",
+        "Fewer than two books clear the betting edge threshold.",
+        "Cover probability and expected return are not validated.",
+        "Edge is below the betting threshold."
+      ],
+      "price": -106,
+      "line": 17.5,
+      "side": "home",
+      "home": "Colorado State",
+      "away": "BYU",
+      "kickoff": "2026-09-19T18:30:00-05:00",
+      "margin": -16.8,
+      "independent_fpi_margin": -16.8,
+      "margin_matches": true,
+      "total": 55.5,
+      "fpi_home": -5.4,
+      "fpi_away": 15.4,
+      "context": {
+        "recent_adjustment": -0.1063,
+        "fatigue_adjustment": 0,
+        "turnover_adjustment": 0.0667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "home_personnel_head_coach_unverified",
+        "insufficient_same_side_book_confirmation",
+        "spread_calibration_unavailable",
+        "point_edge_below_threshold"
+      ],
+      "early_flags": [
+        "home_personnel_head_coach_unverified"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean CSU +17.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 17.5,
+          "price": -112,
+          "edge_points": 0.7
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 17.5,
+          "price": -115,
+          "edge_points": 0.7
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 17.5,
+          "price": -106,
+          "edge_points": 0.7
+        }
+      ],
+      "personnel_home_complete": false,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 158,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 12921
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 129,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 3402
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 243,
+      "prediction_id": 7438,
+      "snapshot_id": 7366,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "blocked",
+      "decision_summary": "UNM +21.5 \u2014 selection blocked. Model edge +7.1 points.",
+      "decision_notes": [
+        "Away quarterback unresolved.",
+        "Current quarterback availability needs verification.",
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -115,
+      "line": 21.5,
+      "side": "away",
+      "home": "Oklahoma",
+      "away": "New Mexico",
+      "kickoff": "2026-09-19T18:30:00-05:00",
+      "margin": 14.4,
+      "independent_fpi_margin": 14.4,
+      "margin_matches": true,
+      "total": 50.1,
+      "fpi_home": 17.8,
+      "fpi_away": 2.7,
+      "context": {
+        "recent_adjustment": -0.9549,
+        "fatigue_adjustment": -0.0975,
+        "turnover_adjustment": -0.3,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_quarterback_unresolved",
+        "away_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "away_quarterback_evidence_unresolved",
+        "away_quarterback_unresolved"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean UNM +21.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 21,
+          "price": -105,
+          "edge_points": 6.6
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 21.5,
+          "price": -118,
+          "edge_points": 7.1
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 21.5,
+          "price": -115,
+          "edge_points": 7.1
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 108,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 2629
+        },
+        {
+          "status": "unresolved",
+          "source_game_id": 107,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": true,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 12811
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 246,
+      "prediction_id": 7441,
+      "snapshot_id": 7369,
+      "decision_policy": null,
+      "decision_status": null,
+      "decision_summary": null,
+      "decision_notes": null,
+      "price": null,
+      "line": null,
+      "side": null,
+      "home": "Virginia",
+      "away": "West Virginia",
+      "kickoff": "2026-09-19T18:30:00-05:00",
+      "margin": 10.9,
+      "independent_fpi_margin": 10.9,
+      "margin_matches": true,
+      "total": 55.3,
+      "fpi_home": 12.6,
+      "fpi_away": 1.1,
+      "context": {
+        "recent_adjustment": 0.4892,
+        "fatigue_adjustment": 0,
+        "turnover_adjustment": 0.0667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": null,
+      "fresh_quotes": [],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 3,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 13239
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 1045,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 13320
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 245,
+      "prediction_id": 7440,
+      "snapshot_id": 7368,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "COLO +3.5 \u2014 provisional lean. Model edge +3.6 points.",
+      "decision_notes": [
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -110,
+      "line": 3.5,
+      "side": "away",
+      "home": "Northwestern",
+      "away": "Colorado",
+      "kickoff": "2026-09-19T18:30:00-05:00",
+      "margin": -0.1,
+      "independent_fpi_margin": -0.1,
+      "margin_matches": true,
+      "total": 50,
+      "fpi_home": 2.5,
+      "fpi_away": 4.5,
+      "context": {
+        "recent_adjustment": -0.3072,
+        "fatigue_adjustment": 0.045,
+        "turnover_adjustment": 0,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean COLO +3.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 3.5,
+          "price": -110,
+          "edge_points": 3.6
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 3.5,
+          "price": -115,
+          "edge_points": 3.6
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 3.5,
+          "price": -110,
+          "edge_points": 3.6
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 85,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 13012
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 127,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 13125
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 247,
+      "prediction_id": 7442,
+      "snapshot_id": 7370,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "MD +3 \u2014 provisional lean. Model edge +0.6 points.",
+      "decision_notes": [
+        "Away head-coach continuity is unverified.",
+        "Fewer than two books clear the betting edge threshold.",
+        "Cover probability and expected return are not validated.",
+        "Edge is below the betting threshold."
+      ],
+      "price": -115,
+      "line": 3,
+      "side": "home",
+      "home": "Maryland",
+      "away": "Virginia Tech",
+      "kickoff": "2026-09-19T18:30:00-05:00",
+      "margin": -2.4,
+      "independent_fpi_margin": -2.4,
+      "margin_matches": true,
+      "total": 57.1,
+      "fpi_home": 5.5,
+      "fpi_away": 10.3,
+      "context": {
+        "recent_adjustment": -0.1045,
+        "fatigue_adjustment": -0.0975,
+        "turnover_adjustment": 0.1333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_personnel_head_coach_unverified",
+        "insufficient_same_side_book_confirmation",
+        "spread_calibration_unavailable",
+        "point_edge_below_threshold"
+      ],
+      "early_flags": [
+        "away_personnel_head_coach_unverified"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean MD +3 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 3,
+          "price": -115,
+          "edge_points": 0.6
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 2.5,
+          "price": -102,
+          "edge_points": 0.1
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 2.5,
+          "price": -102,
+          "edge_points": 0.1
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 133,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 13444
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 113,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 3622
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 248,
+      "prediction_id": 7443,
+      "snapshot_id": 7371,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "MSU +29.5 \u2014 provisional lean. Model edge +4.7 points.",
+      "decision_notes": [
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -112,
+      "line": 29.5,
+      "side": "away",
+      "home": "Notre Dame",
+      "away": "Michigan State",
+      "kickoff": "2026-09-19T18:30:00-05:00",
+      "margin": 24.8,
+      "independent_fpi_margin": 24.8,
+      "margin_matches": true,
+      "total": 56.1,
+      "fpi_home": 27.9,
+      "fpi_away": 3.4,
+      "context": {
+        "recent_adjustment": 0.7081,
+        "fatigue_adjustment": -0.015,
+        "turnover_adjustment": 0.1667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean MSU +29.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 29,
+          "price": -110,
+          "edge_points": 4.2
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 29.5,
+          "price": -112,
+          "edge_points": 4.7
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 29.5,
+          "price": -114,
+          "edge_points": 4.7
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 135,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 7
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 132,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 13530
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 249,
+      "prediction_id": 7444,
+      "snapshot_id": 7372,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "KENN +35.5 \u2014 provisional lean. Model edge +7.3 points.",
+      "decision_notes": [
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -112,
+      "line": 35.5,
+      "side": "away",
+      "home": "Tennessee",
+      "away": "Kennesaw State",
+      "kickoff": "2026-09-19T18:45:00-05:00",
+      "margin": 28.2,
+      "independent_fpi_margin": 28.2,
+      "margin_matches": true,
+      "total": 60,
+      "fpi_home": 17.9,
+      "fpi_away": -10.7,
+      "context": {
+        "recent_adjustment": 0.6306,
+        "fatigue_adjustment": -0.0975,
+        "turnover_adjustment": -0.0333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean KENN +35.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 35.5,
+          "price": -112,
+          "edge_points": 7.3
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 35.5,
+          "price": -112,
+          "edge_points": 7.3
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 35.5,
+          "price": -115,
+          "edge_points": 7.3
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 154,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 5206
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 163,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 13607
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 250,
+      "prediction_id": 7445,
+      "snapshot_id": 7373,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "TEX -29.5 \u2014 provisional lean. Model edge +3.1 points.",
+      "decision_notes": [
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -110,
+      "line": -29.5,
+      "side": "home",
+      "home": "Texas",
+      "away": "UTSA",
+      "kickoff": "2026-09-19T19:00:00-05:00",
+      "margin": 32.6,
+      "independent_fpi_margin": 32.6,
+      "margin_matches": true,
+      "total": 57.5,
+      "fpi_home": 30.1,
+      "fpi_away": -3.7,
+      "context": {
+        "recent_adjustment": 0.2802,
+        "fatigue_adjustment": 0.0975,
+        "turnover_adjustment": -0.1333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean TEX -29.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": -30,
+          "price": -112,
+          "edge_points": 2.6
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": -29.5,
+          "price": -110,
+          "edge_points": 3.1
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": -29.5,
+          "price": -112,
+          "edge_points": 3.1
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 169,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 3326
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 136,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 13732
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 253,
+      "prediction_id": 7448,
+      "snapshot_id": 7376,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "UL -6.5 \u2014 provisional lean. Model edge +3.9 points.",
+      "decision_notes": [
+        "Current quarterback availability needs verification.",
+        "Away head-coach continuity is unverified.",
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -120,
+      "line": -6.5,
+      "side": "home",
+      "home": "Louisiana",
+      "away": "UAB",
+      "kickoff": "2026-09-19T19:00:00-05:00",
+      "margin": 10.4,
+      "independent_fpi_margin": 10.4,
+      "margin_matches": true,
+      "total": 59.2,
+      "fpi_home": -6.5,
+      "fpi_away": -15.4,
+      "context": {
+        "recent_adjustment": 0.3153,
+        "fatigue_adjustment": -0.045,
+        "turnover_adjustment": 0.1333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "home_quarterback_evidence_unresolved",
+        "away_personnel_head_coach_unverified",
+        "away_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "home_quarterback_evidence_missing",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "home_quarterback_evidence_unresolved",
+        "away_personnel_head_coach_unverified",
+        "away_quarterback_evidence_unresolved"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean UL -6.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": -7,
+          "price": -105,
+          "edge_points": 3.4
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": -7,
+          "price": -108,
+          "edge_points": 3.4
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": -6.5,
+          "price": -120,
+          "edge_points": 3.9
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "unknown",
+          "source_game_id": 184,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        },
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 251,
+      "prediction_id": 7446,
+      "snapshot_id": 7374,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "ARST +19.5 \u2014 provisional lean. Model edge +3.4 points.",
+      "decision_notes": [
+        "Fewer than two books clear the betting edge threshold.",
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -115,
+      "line": 19.5,
+      "side": "away",
+      "home": "TCU",
+      "away": "Arkansas State",
+      "kickoff": "2026-09-19T19:00:00-05:00",
+      "margin": 16.1,
+      "independent_fpi_margin": 16.1,
+      "margin_matches": true,
+      "total": 55.5,
+      "fpi_home": 6.3,
+      "fpi_away": -8.9,
+      "context": {
+        "recent_adjustment": 0.3973,
+        "fatigue_adjustment": 0.0375,
+        "turnover_adjustment": 0.0333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "insufficient_same_side_book_confirmation",
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean ARST +19.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 19,
+          "price": -108,
+          "edge_points": 2.9
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 18.5,
+          "price": -105,
+          "edge_points": 2.4
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 19.5,
+          "price": -115,
+          "edge_points": 3.4
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 178,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 13809
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 162,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 13938
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 252,
+      "prediction_id": 7447,
+      "snapshot_id": 7375,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "unavailable",
+      "decision_summary": "No reliable spread selection: essential model inputs are missing.",
+      "decision_notes": [
+        "Away unverified elo provenance.",
+        "Away missing team metrics.",
+        "Missing model inputs.",
+        "Point scale rating baseline required.",
+        "Current quarterback availability needs verification.",
+        "Away returning production is unverified.",
+        "Away talent is unverified.",
+        "Away recruiting is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Away current season sample required.",
+        "Away insufficient previous season evidence.",
+        "Away prior provenance unverified.",
+        "Away current rating evidence required.",
+        "Cover probability and expected return are not validated.",
+        "Away current season metrics missing.",
+        "Away missing opponent adjusted rating.",
+        "Away rating provenance unverified."
+      ],
+      "price": null,
+      "line": null,
+      "side": null,
+      "home": "Tulsa",
+      "away": "East Texas A&M",
+      "kickoff": "2026-09-19T19:00:00-05:00",
+      "margin": -0.3,
+      "independent_fpi_margin": null,
+      "margin_matches": null,
+      "total": 52.6,
+      "fpi_home": -3.4,
+      "fpi_away": null,
+      "context": {
+        "recent_adjustment": 0.3225,
+        "fatigue_adjustment": -0.0975,
+        "turnover_adjustment": 0.1333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics",
+        "missing_model_inputs",
+        "point_scale_rating_baseline_required",
+        "home_quarterback_evidence_unresolved",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "home_quarterback_evidence_missing",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "point_scale_rating_baseline_required",
+        "home_quarterback_evidence_unresolved",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_recruiting_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ],
+      "qualified": false,
+      "supported": false,
+      "best": null,
+      "fresh_quotes": [
+        {
+          "bookmaker": "draftkings",
+          "line": 42.5,
+          "price": -120,
+          "edge_points": 42.8
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 41.5,
+          "price": -106,
+          "edge_points": 41.8
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        },
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 255,
+      "prediction_id": 7450,
+      "snapshot_id": 7378,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "JMU +2.5 \u2014 provisional lean. Model edge +3.0 points.",
+      "decision_notes": [
+        "Fewer than two books clear the betting edge threshold.",
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -115,
+      "line": 2.5,
+      "side": "away",
+      "home": "San Diego State",
+      "away": "James Madison",
+      "kickoff": "2026-09-19T21:00:00-05:00",
+      "margin": -0.5,
+      "independent_fpi_margin": -0.5,
+      "margin_matches": true,
+      "total": 52,
+      "fpi_home": -1.1,
+      "fpi_away": 0.1,
+      "context": {
+        "recent_adjustment": -1.4397,
+        "fatigue_adjustment": -0.0975,
+        "turnover_adjustment": -0.0333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "insufficient_same_side_book_confirmation",
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean JMU +2.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "fanduel",
+          "line": 1.5,
+          "price": -105,
+          "edge_points": 2
+        },
+        {
+          "bookmaker": "betmgm",
+          "line": 2,
+          "price": -108,
+          "edge_points": 2.5
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 2.5,
+          "price": -115,
+          "edge_points": 3
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 166,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 14409
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 141,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 14509
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 254,
+      "prediction_id": 7449,
+      "snapshot_id": 7377,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "unavailable",
+      "decision_summary": "No reliable spread selection: essential model inputs are missing.",
+      "decision_notes": [
+        "Away unverified elo provenance.",
+        "Away missing team metrics.",
+        "Missing model inputs.",
+        "Point scale rating baseline required.",
+        "Away returning production is unverified.",
+        "Away talent is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Away current season sample required.",
+        "Away insufficient previous season evidence.",
+        "Away prior provenance unverified.",
+        "Away current rating evidence required.",
+        "Current quarterback availability needs verification.",
+        "Cover probability and expected return are not validated.",
+        "Away current season metrics missing.",
+        "Away missing opponent adjusted rating.",
+        "Away rating provenance unverified."
+      ],
+      "price": null,
+      "line": null,
+      "side": null,
+      "home": "Boise State",
+      "away": "South Dakota",
+      "kickoff": "2026-09-19T21:00:00-05:00",
+      "margin": 4.6,
+      "independent_fpi_margin": null,
+      "margin_matches": null,
+      "total": 56,
+      "fpi_home": 8.2,
+      "fpi_away": null,
+      "context": {
+        "recent_adjustment": 0.2171,
+        "fatigue_adjustment": -0.0525,
+        "turnover_adjustment": 0.0667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics",
+        "missing_model_inputs",
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "point_scale_rating_baseline_required",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ],
+      "qualified": false,
+      "supported": false,
+      "best": null,
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 28,
+          "price": -108,
+          "edge_points": 23.4
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 28.5,
+          "price": -118,
+          "edge_points": 23.9
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 28.5,
+          "price": -112,
+          "edge_points": 23.9
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 148,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 1331
+        },
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 257,
+      "prediction_id": 7452,
+      "snapshot_id": 7380,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "SAC +26.5 \u2014 provisional lean. Model edge +3.9 points.",
+      "decision_notes": [
+        "Home returning production is unverified.",
+        "Home head-coach continuity is unverified.",
+        "Home insufficient previous season evidence.",
+        "Home prior provenance unverified.",
+        "Away returning production is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Away insufficient previous season evidence.",
+        "Away prior provenance unverified.",
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -105,
+      "line": 26.5,
+      "side": "home",
+      "home": "Sacramento State",
+      "away": "North Dakota State",
+      "kickoff": "2026-09-19T21:30:00-05:00",
+      "margin": -22.6,
+      "independent_fpi_margin": -22.6,
+      "margin_matches": true,
+      "total": 53.8,
+      "fpi_home": -25,
+      "fpi_away": 0.7,
+      "context": {
+        "recent_adjustment": -1.299,
+        "fatigue_adjustment": -0.09,
+        "turnover_adjustment": -0.27,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "home_personnel_returning_production_unverified",
+        "home_personnel_head_coach_unverified",
+        "home_insufficient_previous_season_evidence",
+        "home_prior_provenance_unverified",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [
+        "home_personnel_returning_production_unverified",
+        "home_personnel_head_coach_unverified",
+        "home_insufficient_previous_season_evidence",
+        "home_prior_provenance_unverified",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean SAC +26.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "fanduel",
+          "line": 26.5,
+          "price": -110,
+          "edge_points": 3.9
+        },
+        {
+          "bookmaker": "betmgm",
+          "line": 26.5,
+          "price": -118,
+          "edge_points": 3.9
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 26.5,
+          "price": -105,
+          "edge_points": 3.9
+        }
+      ],
+      "personnel_home_complete": false,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 182,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 14745
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 180,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 14820
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 256,
+      "prediction_id": 7451,
+      "snapshot_id": 7379,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "NIU +34.5 \u2014 provisional lean. Model edge +10.3 points.",
+      "decision_notes": [
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -110,
+      "line": 34.5,
+      "side": "away",
+      "home": "Arizona",
+      "away": "Northern Illinois",
+      "kickoff": "2026-09-19T21:30:00-05:00",
+      "margin": 24.2,
+      "independent_fpi_margin": 24.2,
+      "margin_matches": true,
+      "total": 47.5,
+      "fpi_home": 6,
+      "fpi_away": -17.9,
+      "context": {
+        "recent_adjustment": 0.9153,
+        "fatigue_adjustment": -0.045,
+        "turnover_adjustment": -0.0667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean NIU +34.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 34.5,
+          "price": -110,
+          "edge_points": 10.3
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 33.5,
+          "price": -102,
+          "edge_points": 9.3
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 34.5,
+          "price": -110,
+          "edge_points": 10.3
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 129,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 410
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 160,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 14611
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 258,
+      "prediction_id": 7453,
+      "snapshot_id": 7381,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "PUR +14.5 \u2014 provisional lean. Model edge +5.7 points.",
+      "decision_notes": [
+        "Home head-coach continuity is unverified.",
+        "Cover probability and expected return are not validated."
+      ],
+      "price": -120,
+      "line": 14.5,
+      "side": "away",
+      "home": "UCLA",
+      "away": "Purdue",
+      "kickoff": "2026-09-19T22:00:00-05:00",
+      "margin": 8.8,
+      "independent_fpi_margin": 8.8,
+      "margin_matches": true,
+      "total": 55.3,
+      "fpi_home": 7,
+      "fpi_away": -0.4,
+      "context": {
+        "recent_adjustment": 0.2991,
+        "fatigue_adjustment": -0.0525,
+        "turnover_adjustment": -0.0333,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "home_personnel_head_coach_unverified",
+        "spread_calibration_unavailable"
+      ],
+      "early_flags": [
+        "home_personnel_head_coach_unverified"
+      ],
+      "qualified": true,
+      "supported": false,
+      "best": "Lean PUR +14.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 14,
+          "price": -110,
+          "edge_points": 5.2
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 14,
+          "price": -112,
+          "edge_points": 5.2
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 14.5,
+          "price": -120,
+          "edge_points": 5.7
+        }
+      ],
+      "personnel_home_complete": false,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 166,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 14921
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 114,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 15008
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 259,
+      "prediction_id": 7454,
+      "snapshot_id": 7382,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "unavailable",
+      "decision_summary": "No reliable spread selection: essential model inputs are missing.",
+      "decision_notes": [
+        "Away unverified elo provenance.",
+        "Away missing team metrics.",
+        "Missing model inputs.",
+        "Point scale rating baseline required.",
+        "Home head-coach continuity is unverified.",
+        "Away returning production is unverified.",
+        "Away talent is unverified.",
+        "Away head-coach continuity is unverified.",
+        "Away current season sample required.",
+        "Away insufficient previous season evidence.",
+        "Away prior provenance unverified.",
+        "Away current rating evidence required.",
+        "Current quarterback availability needs verification.",
+        "Cover probability and expected return are not validated.",
+        "Away current season metrics missing.",
+        "Away missing opponent adjusted rating.",
+        "Away rating provenance unverified."
+      ],
+      "price": null,
+      "line": null,
+      "side": null,
+      "home": "Oregon State",
+      "away": "Montana",
+      "kickoff": "2026-09-19T22:00:00-05:00",
+      "margin": -2.8,
+      "independent_fpi_margin": null,
+      "margin_matches": null,
+      "total": 53.5,
+      "fpi_home": -4.5,
+      "fpi_away": null,
+      "context": {
+        "recent_adjustment": -0.3973,
+        "fatigue_adjustment": -0.0525,
+        "turnover_adjustment": 0.0667,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics",
+        "missing_model_inputs",
+        "point_scale_rating_baseline_required",
+        "home_personnel_head_coach_unverified",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "spread_calibration_unavailable",
+        "away_current_season_metrics_missing",
+        "away_missing_opponent_adjusted_rating",
+        "away_rating_provenance_unverified",
+        "away_quarterback_evidence_missing"
+      ],
+      "early_flags": [
+        "point_scale_rating_baseline_required",
+        "home_personnel_head_coach_unverified",
+        "away_personnel_returning_production_unverified",
+        "away_personnel_talent_unverified",
+        "away_personnel_head_coach_unverified",
+        "away_current_season_sample_required",
+        "away_insufficient_previous_season_evidence",
+        "away_prior_provenance_unverified",
+        "away_current_rating_evidence_required",
+        "away_quarterback_evidence_unresolved",
+        "away_unverified_elo_provenance",
+        "away_missing_team_metrics"
+      ],
+      "qualified": false,
+      "supported": false,
+      "best": null,
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": 17,
+          "price": -108,
+          "edge_points": 19.8
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": 17.5,
+          "price": -115,
+          "edge_points": 20.3
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": 17.5,
+          "price": -110,
+          "edge_points": 20.3
+        }
+      ],
+      "personnel_home_complete": false,
+      "personnel_away_complete": false,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 170,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 2703
+        },
+        {
+          "status": "unknown",
+          "source_game_id": null,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": null
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    },
+    {
+      "game_id": 260,
+      "prediction_id": 7455,
+      "snapshot_id": 7383,
+      "decision_policy": "cfb-spread-decisions-2",
+      "decision_status": "provisional",
+      "decision_summary": "FRES -5.5 \u2014 provisional lean. Model edge +1.8 points.",
+      "decision_notes": [
+        "Fewer than two books clear the betting edge threshold.",
+        "Cover probability and expected return are not validated.",
+        "Edge is below the betting threshold."
+      ],
+      "price": -108,
+      "line": -5.5,
+      "side": "away",
+      "home": "San Jos\u00e9 State",
+      "away": "Fresno State",
+      "kickoff": "2026-09-19T22:00:00-05:00",
+      "margin": -7.3,
+      "independent_fpi_margin": -7.3,
+      "margin_matches": true,
+      "total": 51.6,
+      "fpi_home": -11,
+      "fpi_away": -0.9,
+      "context": {
+        "recent_adjustment": -0.1627,
+        "fatigue_adjustment": -0.09,
+        "turnover_adjustment": -0.0033,
+        "availability_adjustment": 0,
+        "injury_rating_adjustment": 0
+      },
+      "flags": [
+        "insufficient_same_side_book_confirmation",
+        "spread_calibration_unavailable",
+        "point_edge_below_threshold"
+      ],
+      "early_flags": [],
+      "qualified": true,
+      "supported": true,
+      "best": "Lean FRES -5.5 to cover",
+      "fresh_quotes": [
+        {
+          "bookmaker": "betmgm",
+          "line": -5.5,
+          "price": -108,
+          "edge_points": 1.8
+        },
+        {
+          "bookmaker": "draftkings",
+          "line": -5.5,
+          "price": -108,
+          "edge_points": 1.8
+        },
+        {
+          "bookmaker": "fanduel",
+          "line": -5.5,
+          "price": -110,
+          "edge_points": 1.8
+        }
+      ],
+      "personnel_home_complete": true,
+      "personnel_away_complete": true,
+      "availability": [
+        {
+          "status": "last_observed",
+          "source_game_id": 106,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 15248
+        },
+        {
+          "status": "last_observed",
+          "source_game_id": 182,
+          "injury_coverage": "unknown_or_no_reported_injuries",
+          "quarterback_hold": false,
+          "confirmed_starter": false,
+          "replacement_player_id": null,
+          "last_observed_player_id": 15341
+        }
+      ],
+      "qb_usage_verified": [
+        "verified",
+        "verified"
+      ]
+    }
+  ],
+  "recorded_new_policy_decisions": [],
+  "policy": {
+    "enabled": true,
+    "suppress_unqualified_model_inputs": true,
+    "minimum_edge_points": 3,
+    "key_edge_points": 7,
+    "extreme_edge_points": 14,
+    "minimum_sample_games": 6,
+    "early_season": {
+      "enabled": true,
+      "minimum_prior_games": 8,
+      "maximum_rating_age_days": 14
+    },
+    "minimum_metric_reliability": 0.75,
+    "minimum_books": 2,
+    "maximum_quote_age_minutes": 60,
+    "minimum_american_price": -125,
+    "maximum_american_price": 200,
+    "calibration_artifact_id": null,
+    "maximum_book_line_range": 2.5,
+    "maximum_quote_age_hours": 6
+  }
+}

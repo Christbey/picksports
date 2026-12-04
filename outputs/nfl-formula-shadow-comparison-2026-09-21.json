@@ -1,0 +1,429 @@
+{
+  "audited_at": "2026-09-21T16:45:58-05:00",
+  "reports": {
+    "rushing_direction_only": {
+      "policy": "frozen_spread_signals_v2",
+      "variant": "rushing_direction_only",
+      "season": 2026,
+      "through_week": 2,
+      "scope": "Only rushing spread direction corrected; all other legacy stages retained",
+      "candidate_parameter_assumptions": {
+        "rushing_run_weight": 1.35,
+        "rushing_pressure_weight": 34,
+        "rushing_signal_cap": 4,
+        "context_adjustment_cap": 2
+      },
+      "precision": "Reconstruction from rounded saved signals; original published spread must reproduce to 0.1 points",
+      "line_policy": "Original frozen observed lines, not necessarily closing or freshly fetched; not wager ROI",
+      "validation_note": "Retrospective diagnostic, not an independent holdout or full current-model regeneration",
+      "production_modified": false,
+      "promotion_allowed": false,
+      "dataset_exclusions": [],
+      "completed_games": 31,
+      "weeks": {
+        "1": {
+          "original_all": {
+            "win": 6,
+            "loss": 9,
+            "push": 1,
+            "no_pick": 0
+          },
+          "original_matched": {
+            "win": 6,
+            "loss": 8,
+            "push": 1,
+            "no_pick": 0
+          },
+          "revised_matched": {
+            "win": 6,
+            "loss": 8,
+            "push": 1,
+            "no_pick": 0
+          },
+          "excluded": 1,
+          "changed_picks": 0
+        },
+        "2": {
+          "original_all": {
+            "win": 5,
+            "loss": 9,
+            "push": 0,
+            "no_pick": 1
+          },
+          "original_matched": {
+            "win": 5,
+            "loss": 9,
+            "push": 0,
+            "no_pick": 1
+          },
+          "revised_matched": {
+            "win": 6,
+            "loss": 9,
+            "push": 0,
+            "no_pick": 0
+          },
+          "excluded": 0,
+          "changed_picks": 1
+        }
+      },
+      "games": [
+        {
+          "game_id": 1716,
+          "snapshot_id": 182174,
+          "week": 1,
+          "matchup": "Dolphins @ Raiders",
+          "generated_at": "2026-09-08T10:34:46-05:00",
+          "home_line": -3.5,
+          "actual_margin": 14,
+          "original_margin": -0.1,
+          "original_pick": "away",
+          "original_result": "loss",
+          "status": "excluded",
+          "reason": "original_forecast_not_reproduced"
+        },
+        {
+          "game_id": 1732,
+          "snapshot_id": 190049,
+          "week": 2,
+          "matchup": "Raiders @ Chargers",
+          "generated_at": "2026-09-20T13:20:16-05:00",
+          "home_line": -6.5,
+          "actual_margin": -12,
+          "original_margin": 6.5,
+          "original_pick": "none",
+          "original_result": "no_pick",
+          "status": "replayed",
+          "revised_margin": 6.4,
+          "preseason_recovery": null,
+          "revised_pick": "away",
+          "revised_result": "win",
+          "changed_pick": true
+        }
+      ],
+      "game_details_scope": "changed picks and exclusions only"
+    },
+    "injury_precision_only": {
+      "policy": "frozen_spread_signals_v2",
+      "variant": "injury_precision_only",
+      "season": 2026,
+      "through_week": 2,
+      "scope": "Only injury-stage margin rounding removed; saved source signals remain rounded",
+      "candidate_parameter_assumptions": {
+        "rushing_run_weight": 1.35,
+        "rushing_pressure_weight": 34,
+        "rushing_signal_cap": 4,
+        "context_adjustment_cap": 2
+      },
+      "precision": "Reconstruction from rounded saved signals; original published spread must reproduce to 0.1 points",
+      "line_policy": "Original frozen observed lines, not necessarily closing or freshly fetched; not wager ROI",
+      "validation_note": "Retrospective diagnostic, not an independent holdout or full current-model regeneration",
+      "production_modified": false,
+      "promotion_allowed": false,
+      "dataset_exclusions": [],
+      "completed_games": 31,
+      "weeks": {
+        "1": {
+          "original_all": {
+            "win": 6,
+            "loss": 9,
+            "push": 1,
+            "no_pick": 0
+          },
+          "original_matched": {
+            "win": 6,
+            "loss": 8,
+            "push": 1,
+            "no_pick": 0
+          },
+          "revised_matched": {
+            "win": 6,
+            "loss": 8,
+            "push": 1,
+            "no_pick": 0
+          },
+          "excluded": 1,
+          "changed_picks": 0
+        },
+        "2": {
+          "original_all": {
+            "win": 5,
+            "loss": 9,
+            "push": 0,
+            "no_pick": 1
+          },
+          "original_matched": {
+            "win": 5,
+            "loss": 9,
+            "push": 0,
+            "no_pick": 1
+          },
+          "revised_matched": {
+            "win": 5,
+            "loss": 9,
+            "push": 0,
+            "no_pick": 1
+          },
+          "excluded": 0,
+          "changed_picks": 0
+        }
+      },
+      "games": [
+        {
+          "game_id": 1716,
+          "snapshot_id": 182174,
+          "week": 1,
+          "matchup": "Dolphins @ Raiders",
+          "generated_at": "2026-09-08T10:34:46-05:00",
+          "home_line": -3.5,
+          "actual_margin": 14,
+          "original_margin": -0.1,
+          "original_pick": "away",
+          "original_result": "loss",
+          "status": "excluded",
+          "reason": "original_forecast_not_reproduced"
+        }
+      ],
+      "game_details_scope": "changed picks and exclusions only"
+    },
+    "history_context_off_only": {
+      "policy": "frozen_spread_signals_v2",
+      "variant": "history_context_off_only",
+      "season": 2026,
+      "through_week": 2,
+      "scope": "Only H2H/division/conference/same-week spread contributions removed; venue, rest and coaching retained",
+      "candidate_parameter_assumptions": {
+        "rushing_run_weight": 1.35,
+        "rushing_pressure_weight": 34,
+        "rushing_signal_cap": 4,
+        "context_adjustment_cap": 2
+      },
+      "precision": "Reconstruction from rounded saved signals; original published spread must reproduce to 0.1 points",
+      "line_policy": "Original frozen observed lines, not necessarily closing or freshly fetched; not wager ROI",
+      "validation_note": "Retrospective diagnostic, not an independent holdout or full current-model regeneration",
+      "production_modified": false,
+      "promotion_allowed": false,
+      "dataset_exclusions": [],
+      "completed_games": 31,
+      "weeks": {
+        "1": {
+          "original_all": {
+            "win": 6,
+            "loss": 9,
+            "push": 1,
+            "no_pick": 0
+          },
+          "original_matched": {
+            "win": 6,
+            "loss": 8,
+            "push": 1,
+            "no_pick": 0
+          },
+          "revised_matched": {
+            "win": 7,
+            "loss": 7,
+            "push": 1,
+            "no_pick": 0
+          },
+          "excluded": 1,
+          "changed_picks": 1
+        },
+        "2": {
+          "original_all": {
+            "win": 5,
+            "loss": 9,
+            "push": 0,
+            "no_pick": 1
+          },
+          "original_matched": {
+            "win": 5,
+            "loss": 9,
+            "push": 0,
+            "no_pick": 1
+          },
+          "revised_matched": {
+            "win": 6,
+            "loss": 9,
+            "push": 0,
+            "no_pick": 0
+          },
+          "excluded": 0,
+          "changed_picks": 1
+        }
+      },
+      "games": [
+        {
+          "game_id": 1716,
+          "snapshot_id": 182174,
+          "week": 1,
+          "matchup": "Dolphins @ Raiders",
+          "generated_at": "2026-09-08T10:34:46-05:00",
+          "home_line": -3.5,
+          "actual_margin": 14,
+          "original_margin": -0.1,
+          "original_pick": "away",
+          "original_result": "loss",
+          "status": "excluded",
+          "reason": "original_forecast_not_reproduced"
+        },
+        {
+          "game_id": 1720,
+          "snapshot_id": 182178,
+          "week": 1,
+          "matchup": "Cowboys @ Giants",
+          "generated_at": "2026-09-08T10:34:54-05:00",
+          "home_line": 3,
+          "actual_margin": 8,
+          "original_margin": -3.8,
+          "original_pick": "away",
+          "original_result": "loss",
+          "status": "replayed",
+          "revised_margin": -2.7,
+          "preseason_recovery": null,
+          "revised_pick": "home",
+          "revised_result": "win",
+          "changed_pick": true
+        },
+        {
+          "game_id": 1732,
+          "snapshot_id": 190049,
+          "week": 2,
+          "matchup": "Raiders @ Chargers",
+          "generated_at": "2026-09-20T13:20:16-05:00",
+          "home_line": -6.5,
+          "actual_margin": -12,
+          "original_margin": 6.5,
+          "original_pick": "none",
+          "original_result": "no_pick",
+          "status": "replayed",
+          "revised_margin": 5.5,
+          "preseason_recovery": null,
+          "revised_pick": "away",
+          "revised_result": "win",
+          "changed_pick": true
+        }
+      ],
+      "game_details_scope": "changed picks and exclusions only"
+    },
+    "batch_v2": {
+      "policy": "frozen_spread_signals_v2",
+      "variant": "batch_v2",
+      "season": 2026,
+      "through_week": 2,
+      "scope": "Safeguards v1 plus rushing spread direction correction and removal of injury-stage rounding; history context retained",
+      "candidate_parameter_assumptions": {
+        "rushing_run_weight": 1.35,
+        "rushing_pressure_weight": 34,
+        "rushing_signal_cap": 4,
+        "context_adjustment_cap": 2
+      },
+      "precision": "Reconstruction from rounded saved signals; original published spread must reproduce to 0.1 points",
+      "line_policy": "Original frozen observed lines, not necessarily closing or freshly fetched; not wager ROI",
+      "validation_note": "Retrospective diagnostic, not an independent holdout or full current-model regeneration",
+      "production_modified": false,
+      "promotion_allowed": false,
+      "dataset_exclusions": [],
+      "completed_games": 31,
+      "weeks": {
+        "1": {
+          "original_all": {
+            "win": 6,
+            "loss": 9,
+            "push": 1,
+            "no_pick": 0
+          },
+          "original_matched": {
+            "win": 6,
+            "loss": 7,
+            "push": 1,
+            "no_pick": 0
+          },
+          "revised_matched": {
+            "win": 6,
+            "loss": 7,
+            "push": 1,
+            "no_pick": 0
+          },
+          "excluded": 2,
+          "changed_picks": 0
+        },
+        "2": {
+          "original_all": {
+            "win": 5,
+            "loss": 9,
+            "push": 0,
+            "no_pick": 1
+          },
+          "original_matched": {
+            "win": 5,
+            "loss": 9,
+            "push": 0,
+            "no_pick": 1
+          },
+          "revised_matched": {
+            "win": 6,
+            "loss": 9,
+            "push": 0,
+            "no_pick": 0
+          },
+          "excluded": 0,
+          "changed_picks": 1
+        }
+      },
+      "games": [
+        {
+          "game_id": 1716,
+          "snapshot_id": 182174,
+          "week": 1,
+          "matchup": "Dolphins @ Raiders",
+          "generated_at": "2026-09-08T10:34:46-05:00",
+          "home_line": -3.5,
+          "actual_margin": 14,
+          "original_margin": -0.1,
+          "original_pick": "away",
+          "original_result": "loss",
+          "status": "excluded",
+          "reason": "original_forecast_not_reproduced"
+        },
+        {
+          "game_id": 1721,
+          "snapshot_id": 187627,
+          "week": 1,
+          "matchup": "Broncos @ Chiefs",
+          "generated_at": "2026-09-14T10:00:11-05:00",
+          "home_line": -2.5,
+          "actual_margin": 21,
+          "original_margin": -0.4,
+          "original_pick": "away",
+          "original_result": "loss",
+          "status": "excluded",
+          "reason": "missing_pregame_preseason_ratings"
+        },
+        {
+          "game_id": 1732,
+          "snapshot_id": 190049,
+          "week": 2,
+          "matchup": "Raiders @ Chargers",
+          "generated_at": "2026-09-20T13:20:16-05:00",
+          "home_line": -6.5,
+          "actual_margin": -12,
+          "original_margin": 6.5,
+          "original_pick": "none",
+          "original_result": "no_pick",
+          "status": "replayed",
+          "revised_margin": 4.7,
+          "preseason_recovery": {
+            "input_snapshot_id": 7710,
+            "captured_at": "2026-09-20T11:21:33-05:00",
+            "age_hours": 1.98,
+            "source": "last_verified_archived_current_season_ratings",
+            "signal_spread": -22.794
+          },
+          "revised_pick": "away",
+          "revised_result": "win",
+          "changed_pick": true
+        }
+      ],
+      "game_details_scope": "changed picks and exclusions only"
+    }
+  }
+}

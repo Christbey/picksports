@@ -1,0 +1,27 @@
+{
+  "accepted": true,
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/monitoring114-scoped-source-output-proof-20261128T085138Z-81cb9f8773a2.tar.gz",
+  "archive_sha256": "7f430a918555053ada8c3b6fa192ebc2bc22d0f7f4d5bd9fc1560a0b1c03b665",
+  "archive_bytes": 18452694,
+  "members_full_streamed": 1034,
+  "payloads": 1031,
+  "uncompressed_bytes_read": 61050989,
+  "all_payload_control_hashes_match": true,
+  "regular_only_safe_unique_members": true,
+  "archive_and_members_mode": "0600",
+  "parent_mode": "0700",
+  "all1031_current_evidence_hashes_match": true,
+  "excluded_body_namespaces_verified": [
+    "vendor",
+    "node_modules",
+    ".git",
+    ".env",
+    ".env.testing",
+    "database files",
+    "private key files"
+  ],
+  "privacy_scope": "Whitelist namespace/exclusion and complete stream-hash verification. Not a manual semantic read of1031payload bodies or an authenticated secret scanner certificate. Synthetic fixture/raw logs; source environment hashes are metadata, no environment contents archived.",
+  "author_receipt_sha256": "2b580d8a086edcb68d59f7ebfd87dcb483e74dcfb0d2ca2991d15c740d5e3dba",
+  "no_extraction_execution_or_success_pointer_change": true,
+  "scope": "Opaque payload names +source/hash manifest, regular0600 tar files only/noextract/fullreadback. Source hashes in maps are evidence, not dependency bodies."
+}

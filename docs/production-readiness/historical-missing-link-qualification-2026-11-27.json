@@ -1,0 +1,60 @@
+{
+  "schema": "historical-link-qualification-v1",
+  "at_utc": "2026-11-27T22:33:59.193874+00:00",
+  "changes": [
+    {
+      "root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+      "path": "docs/api-layer-sport-domain-review.md",
+      "pre_sha256": "1b30771577f1fbe1709c77a1d8d88da2022ee8ce9e0e2fd06c3904bbbfd4bc9d",
+      "post_sha256": "35d4fb022edde7228360da6af2e5680409e55746f51f2767b2114a3cfb101f92",
+      "backup": "/private/tmp/picksports-historical-link-qualification-5b6ky2r3/0/docs/api-layer-sport-domain-review.md"
+    },
+    {
+      "root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+      "path": "docs/api-v2-modernization-plan.md",
+      "pre_sha256": "e111608a0f32bc0e3d8eff5ed8504da1a7d8a1746084fddfc9dbb620d7563216",
+      "post_sha256": "924a5db095821f9759619d7874079ba45f87d777ea74c1c45b58d5dbadac78ee",
+      "backup": "/private/tmp/picksports-historical-link-qualification-5b6ky2r3/0/docs/api-v2-modernization-plan.md"
+    },
+    {
+      "root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+      "path": "docs/operations/nfl-baseline-integrity-remediation.md",
+      "pre_sha256": "c7f733449f6a191183cd93c30a2fdef54b04a7072ea44f2da8676c568940c8a4",
+      "post_sha256": "d9044909b719e97b0b2c6eb1c3ef5a3056463cc236e9c64a852f47d8f4bc8311",
+      "backup": "/private/tmp/picksports-historical-link-qualification-5b6ky2r3/0/docs/operations/nfl-baseline-integrity-remediation.md"
+    },
+    {
+      "root": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+      "path": "docs/operations/nfl-frozen-spread-replay.md",
+      "pre_sha256": "cc3fc8174b38d5e44bc8ea86c52f3dd19cdd1959c806f23b13d11fe32d382f37",
+      "post_sha256": "8afdfc37f29d3b14bf0f8357db00513894340988891735a62cbc8ee0a1b34ba4",
+      "backup": "/private/tmp/picksports-historical-link-qualification-5b6ky2r3/0/docs/operations/nfl-frozen-spread-replay.md"
+    }
+  ],
+  "shared_skipped": [
+    {
+      "root": "/Users/bey/Herd/github/picksports",
+      "path": "docs/api-layer-sport-domain-review.md",
+      "disposition": "absent pending-deletion path preserved; no recreation"
+    },
+    {
+      "root": "/Users/bey/Herd/github/picksports",
+      "path": "docs/api-v2-modernization-plan.md",
+      "disposition": "absent pending-deletion path preserved; no recreation"
+    },
+    {
+      "root": "/Users/bey/Herd/github/picksports",
+      "path": "docs/operations/nfl-baseline-integrity-remediation.md",
+      "disposition": "absent pending-deletion path preserved; no recreation"
+    }
+  ],
+  "shared_untouched": [
+    {
+      "path": "docs/operations/nfl-frozen-spread-replay.md",
+      "disposition": "existing shared counterpart left unchanged"
+    }
+  ],
+  "scope": "Private candidate six absent historical links explicitly labeled unavailable, current API references added. Historical data/claims not independently verified, no restoration/deletion/business changes. Shared absent historical guides preserved pending deletion.",
+  "setup_qualification": "Initial script assumed shared counterparts existed and stopped after intended four private edits on first absent shared path; originals preserved before each private edit. No shared historical source written. This receipt records exact final state.",
+  "validation": "Mechanical guide link check120files509local links zero missing; excludes network/anchors and full semantics. No application tests for documentation-only correction."
+}

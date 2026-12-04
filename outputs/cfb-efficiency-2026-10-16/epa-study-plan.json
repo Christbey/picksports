@@ -1,0 +1,15 @@
+{
+  "policy": "cfb-efficiency-context-v2",
+  "source": "same verified production history with accepted-play EPA reconstruction from strictly prior-season 2025 baseline",
+  "selection_from": "2026-09-14T00:00:00Z",
+  "calibration_from": "2026-09-28T00:00:00Z",
+  "test_from": "2026-10-05T00:00:00Z",
+  "test_until_exclusive": "2026-10-12T00:00:00Z",
+  "reason": "Keep model selection and calibration in the current season so the newly available EPA inputs are represented before the final completed-week test. Dates fixed before reading model-v3 performance metrics.",
+  "selection_target": "regulation-score energy; minimum 50 and 80% coverage",
+  "test_target": "full final-score joint distribution",
+  "paired_reference": "same-game stored compatible FPI primary predictions",
+  "direct_market_features": false,
+  "status": "retrospective exploratory; not a blind prospective study",
+  "promotion": "existing unchanged prospective/calibration gates"
+}

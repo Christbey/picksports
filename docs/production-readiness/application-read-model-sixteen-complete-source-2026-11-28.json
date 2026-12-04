@@ -1,0 +1,11 @@
+{
+  "scope": "16 entire source files; CanonicalPredictionSummaryMapper known prior full reread has zero incremental unique credit",
+  "files": 16,
+  "lines": 954,
+  "runtime_execution": false,
+  "changes": false,
+  "queued_controls": [
+    "Actual API legacy nullable win_probability path: determine intended absence contract before changing default0.5; schema supports null, no production incidence established."
+  ],
+  "limits": "Carrier review does not certify producers, numeric calibration, deep immutability, DB consistency, every consumer or production."
+}

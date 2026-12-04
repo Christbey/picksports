@@ -1,0 +1,63 @@
+{
+  "command": [
+    "/Users/bey/Library/Application Support/Herd/bin/php85",
+    "-d",
+    "memory_limit=256M",
+    "vendor/bin/pest",
+    "tests/Feature/NFL/MetricCaptureObservationClockTest.php",
+    "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php",
+    "--colors=never"
+  ],
+  "cwd": "/private/tmp/nfl-metric-capture-clock-drwnt294/work",
+  "exit_code": 1,
+  "elapsed_seconds": 2.1118268966674805,
+  "source_before": {
+    "app/Console/Commands/NFL/SnapshotTeamMetricsCommand.php": "d6216d2a99ba785f855257fa920d5262067bc673ed8532b4c5998a816e3fbe2a",
+    "app/Services/NFL/TeamMetricSnapshotService.php": "68b0712f923cf60c55b20642b6d5fbfbf1c0ea739f20df8889329ba59d44969a",
+    "app/Services/NFL/TeamFuturesProjectionService.php": "2dbedc9339dfa6322a64cf8bfc8a28751d77feaf12ef4ea63a7118df22480341",
+    "tests/Feature/NFL/MetricCaptureObservationClockTest.php": "26e440519ef431ac3b628a7e5c10e97bf3baded336524ef78c74df07a82cf186",
+    "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php": "99efb140ff958b1c38687aa655f42fe530a9ce234e0d388b7bdc50a1770cea5c",
+    ".env": "4791871fad5194d9194337213ce0de7b2622aa295541a15884dc05866af93e90",
+    ".env.testing": "4791871fad5194d9194337213ce0de7b2622aa295541a15884dc05866af93e90"
+  },
+  "source_after": {
+    "app/Console/Commands/NFL/SnapshotTeamMetricsCommand.php": "d6216d2a99ba785f855257fa920d5262067bc673ed8532b4c5998a816e3fbe2a",
+    "app/Services/NFL/TeamMetricSnapshotService.php": "68b0712f923cf60c55b20642b6d5fbfbf1c0ea739f20df8889329ba59d44969a",
+    "app/Services/NFL/TeamFuturesProjectionService.php": "2dbedc9339dfa6322a64cf8bfc8a28751d77feaf12ef4ea63a7118df22480341",
+    "tests/Feature/NFL/MetricCaptureObservationClockTest.php": "26e440519ef431ac3b628a7e5c10e97bf3baded336524ef78c74df07a82cf186",
+    "tests/Feature/NFL/SnapshotTeamMetricsCommandTest.php": "99efb140ff958b1c38687aa655f42fe530a9ce234e0d388b7bdc50a1770cea5c",
+    ".env": "4791871fad5194d9194337213ce0de7b2622aa295541a15884dc05866af93e90",
+    ".env.testing": "4791871fad5194d9194337213ce0de7b2622aa295541a15884dc05866af93e90"
+  },
+  "log_sha256": "e827e4fec36180698ab7d5d4f172939a1e15a9d992d027705a072268ff42a15a",
+  "env_keys": [
+    "APP_DEBUG",
+    "APP_ENV",
+    "APP_KEY",
+    "APP_TIMEZONE",
+    "APP_URL",
+    "AWS_ACCESS_KEY_ID",
+    "AWS_SECRET_ACCESS_KEY",
+    "BROADCAST_CONNECTION",
+    "CACHE_STORE",
+    "DB_CONNECTION",
+    "DB_DATABASE",
+    "HOME",
+    "INERTIA_SSR_ENABLED",
+    "LOG_CHANNEL",
+    "MAIL_MAILER",
+    "NIGHTWATCH_ENABLED",
+    "PATH",
+    "PICKSPORTS_CI_CANONICAL_TRACE",
+    "PULSE_ENABLED",
+    "QUEUE_CONNECTION",
+    "SESSION_DRIVER",
+    "SITE_ASSETS_DISK",
+    "SPORTS_ASSETS_DISK",
+    "TELESCOPE_ENABLED",
+    "TMPDIR"
+  ],
+  "synthetic_env_only": true,
+  "native": false,
+  "app_source_changes": false
+}

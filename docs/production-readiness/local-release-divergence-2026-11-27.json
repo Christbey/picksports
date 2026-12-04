@@ -1,0 +1,13 @@
+{
+  "observed_at_utc": "2026-11-27T06:45:55.421551+00:00",
+  "scope": "Read-only existing local Git objects/refs; no fetch, merge, reset, commit, push or deployment",
+  "observations": {
+    "branch": "codex/cfb-health-freshness",
+    "head": "a933c87f95bee7b962ce4209289ca4a1e37a5666",
+    "origin_main_local_ref": "922c16b4308b9c42007a9a8b0ad07d9db7a724b7",
+    "left_right_local_ref_counts": "30\t407",
+    "tracked_diff_summary": "951 files changed, 26730 insertions(+), 24468 deletions(-)"
+  },
+  "production_commit_known_from_prior_readonly_receipt": "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+  "production_object_present_locally": false
+}

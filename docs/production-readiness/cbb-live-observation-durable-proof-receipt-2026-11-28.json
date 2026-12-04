@@ -1,0 +1,14 @@
+{
+  "status": "scoped_proof_preserved_not_release",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/cbb-live-observation-proof-20261128T043513Z-tw96bnhw.tar.gz",
+  "sha256": "f20c0cb9537aa5658a30f324c42efe8e0b80d78437ccdc5ec40d98545269ef28",
+  "bytes": 6164036,
+  "regular_members": 86,
+  "payloads_verified": 85,
+  "all_whitelist_prepost_hashes_equal": true,
+  "index_count": 102,
+  "index_sha256": "85192eac0156876c076a30d99905f0fdbaabc226582b99d26f41201a03c56717",
+  "adoption101_receipt_sha256": "fb63392bfc751d3527d8b65af714284116b1c0e469b7b0e2baa9fa2ea1e8c330",
+  "no_success_pointer_written": true,
+  "scope": "Scoped portable CBB live input proof/adoption101, current index102 metadata only; no full checkpoint/release/native/production verdict."
+}

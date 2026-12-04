@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "status": "failed_complete_local_checkpoint",
+  "accepted": false,
+  "root": "/private/tmp/picksports-merged-full-37z5dkhq",
+  "source_manifest_sha256": "a30f1bdf9a72d6434503604c4ac9c259804f4c39920316d3f51844e40b8f762e",
+  "source_files": 6624,
+  "dependency_code_files": 15859,
+  "client_assets": 206,
+  "started_utc": "2026-11-27T14:55:00.176004+00:00",
+  "completed_utc": "2026-11-27T15:11:09.156349+00:00",
+  "passed": 9555,
+  "failed": 1,
+  "skipped": 0,
+  "assertions": 61712,
+  "canonical_discovered": 9556,
+  "planned_counts": [
+    2057,
+    2383,
+    2233,
+    2879,
+    4
+  ],
+  "catalog_delta": {
+    "old_count": 9467,
+    "added": 89,
+    "removed": 0,
+    "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merged-full-attempt5-catalog-delta.json"
+  },
+  "execution_results": [
+    {
+      "started_at_utc": "2026-11-27T14:55:17.280662+00:00",
+      "command": [
+        "bash",
+        "scripts/php85.sh",
+        "-d",
+        "memory_limit=1536M",
+        "-d",
+        "post_max_size=16M",
+        "vendor/bin/pest",
+        "--configuration=phpunit.xml",
+        "--exclude-group=ci-isolated-interop",
+        "--shard=1/4",
+        "--bootstrap=scripts/php-ci-bootstrap.php",
+        "--log-junit=/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merged-full-attempt5-proof/junit-1.xml",
+        "--compact",
+        "--display-skipped",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "seconds": 49.65,
+      "log": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merged-full-attempt5-proof/execution-1.log",
+      "log_sha256": "dd8b267319bfd7701d4d14fea09ee9ea2605c6d8c40bdad6ca2cafdd4c5939b5",
+      "summary": "2057 passed (19935 assertions)",
+      "shard": 1,
+      "memory_limit": "1536M"
+    },
+    {
+      "started_at_utc": "2026-11-27T14:56:06.931553+00:00",
+      "command": [
+        "bash",
+        "scripts/php85.sh",
+        "-d",
+        "memory_limit=1536M",
+        "-d",
+        "post_max_size=16M",
+        "vendor/bin/pest",
+        "--configuration=phpunit.xml",
+        "--exclude-group=ci-isolated-interop",
+        "--shard=2/4",
+        "--bootstrap=scripts/php-ci-bootstrap.php",
+        "--log-junit=/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merged-full-attempt5-proof/junit-2.xml",
+        "--compact",
+        "--display-skipped",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "seconds": 92.397,
+      "log": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merged-full-attempt5-proof/execution-2.log",
+      "log_sha256": "9b4918065ae7e8f707aadd6aa2d746f4be3b7d70c1c38d22c09dc3c94900ab1f",
+      "summary": "2383 passed (11991 assertions)",
+      "shard": 2,
+      "memory_limit": "1536M"
+    },
+    {
+      "started_at_utc": "2026-11-27T14:57:39.328249+00:00",
+      "command": [
+        "bash",
+        "scripts/php85.sh",
+        "-d",
+        "memory_limit=1536M",
+        "-d",
+        "post_max_size=16M",
+        "vendor/bin/pest",
+        "--configuration=phpunit.xml",
+        "--exclude-group=ci-isolated-interop",
+        "--shard=3/4",
+        "--bootstrap=scripts/php-ci-bootstrap.php",
+        "--log-junit=/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merged-full-attempt5-proof/junit-3.xml",
+        "--compact",
+        "--display-skipped",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "seconds": 130.235,
+      "log": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merged-full-attempt5-proof/execution-3.log",
+      "log_sha256": "4cb6454974ce43c0caaeb2652a037a03605e35cfbec9fde8b9c6d6adf217c9c2",
+      "summary": "2233 passed (12182 assertions)",
+      "shard": 3,
+      "memory_limit": "1536M"
+    },
+    {
+      "started_at_utc": "2026-11-27T14:59:49.563413+00:00",
+      "command": [
+        "bash",
+        "scripts/php85.sh",
+        "-d",
+        "memory_limit=1536M",
+        "-d",
+        "post_max_size=16M",
+        "vendor/bin/pest",
+        "--configuration=phpunit.xml",
+        "--exclude-group=ci-isolated-interop",
+        "--shard=4/4",
+        "--bootstrap=scripts/php-ci-bootstrap.php",
+        "--log-junit=/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merged-full-attempt5-proof/junit-4.xml",
+        "--compact",
+        "--display-skipped",
+        "--colors=never"
+      ],
+      "exit_code": 1,
+      "seconds": 669.12,
+      "log": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merged-full-attempt5-proof/execution-4.log",
+      "log_sha256": "3911366caadf45be50a33ed0b558d5bae85bdf864c4b52efcf6a3003998d828a",
+      "summary": "1 failed, 2878 passed (17566 assertions)",
+      "shard": 4,
+      "memory_limit": "1536M"
+    },
+    {
+      "started_at_utc": "2026-11-27T15:10:58.682632+00:00",
+      "command": [
+        "bash",
+        "scripts/php85.sh",
+        "-d",
+        "memory_limit=128M",
+        "-d",
+        "post_max_size=16M",
+        "vendor/bin/pest",
+        "--configuration=phpunit.xml",
+        "tests/Feature/CFB/CfbSignalArtifactRecoveryTest.php",
+        "tests/Feature/NFL/NflNumericBundleTest.php",
+        "--group=ci-isolated-interop",
+        "--bootstrap=scripts/php-ci-bootstrap.php",
+        "--log-junit=/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merged-full-attempt5-proof/junit-5.xml",
+        "--compact",
+        "--display-skipped",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "seconds": 5.735,
+      "log": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merged-full-attempt5-proof/execution-5.log",
+      "log_sha256": "5e4787e24bed8101db4e3a6fc86a399de9b6922a52a03e70a311de5bdcce8b7f",
+      "summary": "4 passed (38 assertions)",
+      "shard": 5,
+      "memory_limit": "128M"
+    }
+  ],
+  "strict_verifier_exit": 1,
+  "independent_gate": {
+    "independent_current_verifier_exit": 1,
+    "independent_current_verifier_output": "",
+    "accepted": false,
+    "failures": [
+      "At least one shard failed or timed out",
+      "Unchanged strict five-plan verifier did not pass",
+      "Independent current strict verifier failed: python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\nPHP CI verification failed: events-4.jsonl: unsuccessful or unknown canonical event"
+    ],
+    "observed_at_utc": "2026-11-27T15:14:10.995394+00:00",
+    "root": "/private/tmp/picksports-merged-full-37z5dkhq",
+    "source_manifest_sha256": "a30f1bdf9a72d6434503604c4ac9c259804f4c39920316d3f51844e40b8f762e",
+    "outcome_receipt_sha256": "3ae9862f0b3fa0d5e62ca69b4468e0c558ddf44f28dbed3c4784820000f13ace",
+    "gate_script_sha256": "68fdd188420eb279259df99d4eee52929df66cb96996763ca027f38fead5e97c",
+    "tests_discovered": 9556,
+    "planned_counts": [
+      2057,
+      2383,
+      2233,
+      2879,
+      4
+    ],
+    "strict_verifier_output": "PHP CI verification failed: events-4.jsonl: unsuccessful or unknown canonical event\n",
+    "qualifications": [
+      "Local five-lane PHP/SQLite integration only; no production, hosted CI, every-file review or release certification.",
+      "Outcome collector Python exit alone is not acceptance; this gate requires raw shard/strict-verifier success and exact stability evidence.",
+      "Broader unadopted CFB provenance, dataset storage and serialized-writer prototypes are excluded; separate later combined validation remains required.",
+      "The collector bounds owned child groups while their leaders are alive; absence of all surviving descendants after leader exit is not independently certified."
+    ]
+  },
+  "stability": {
+    "source_unchanged": true,
+    "dependencies_unchanged_except_declared_pest_cache": true,
+    "assets_unchanged": true,
+    "synthetic_environment_unchanged": true,
+    "fixture_unchanged": true,
+    "python_runtime_files_unchanged": true,
+    "python_executable_unchanged": true
+  },
+  "failure": {
+    "file": "tests/Feature/Sports/LegacyPregameRetirementTest.php",
+    "line": 117,
+    "actual": 0,
+    "expected": 3,
+    "scope": "Old manually manufactured unqualified MLB artifact test positive; strengthened final-output admission refuses it. Remaining lineage/hold assertions did not execute. Qualified fixture migration and public-entry idempotence repair under review; no runtime weakening accepted."
+  },
+  "evidence": {
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merged-full-attempt5-receipt.json": "3ae9862f0b3fa0d5e62ca69b4468e0c558ddf44f28dbed3c4784820000f13ace",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merged-full-attempt5-final-gate.json": "0cb6f51d5fce2e1c49504ce56b4a2b34b9fdf83f11d6c611b7826d0343c22d16",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merged-full-attempt5-scope-and-gate-binding.json": "081e2a74f63c639c40e468f3d6ae0168c358f14ac92d5fb6843d10be3ce9e681",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merged-full-attempt5-catalog-delta.json": "ea2b1d7ae633428a80caa81be27e9c678a1a27c1bd69987def121475b63bc6c8"
+  },
+  "proof_directory": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/merged-full-attempt5-proof",
+  "qualifications": [
+    "Independent failure-aware plans/events/JUnit reconciliation complete; the strict verifier and finalgate remain failed. No failed test is credited as passed.",
+    "Broader unadopted CFB provenance, P2 dataset storage, generic/period writers and run-cache fix excluded",
+    "No hosted/fleet/every-file/scientific/release/production certificate; no deployment",
+    "Harness new_training=false means retained numeric fixtures reused rather than freshly built by harness; it does not claim no synthetic statistical calculations inside tests",
+    "Source/dependency/runtime hashes are scoped as documented; Python external shared libraries/stdlib and surviving process descendants not independently certified"
+  ],
+  "failure_aware_reconciliation": {
+    "complete": true,
+    "receipt": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/ops-full5-failure-aware-reconciliation.json",
+    "sha256": "ca398a9562f54ce3c368e571bab98d00fe719e720c7074f2cd0cb38c5cca7f8b",
+    "result": "Exact9556 disjoint planned IDs, oneoutcome+finish each;9555success1unsuccessful; JUnit9556unique cases exactperclass/outcomes,61712assert0skip0error; strictverifier/gate remain failed"
+  }
+}

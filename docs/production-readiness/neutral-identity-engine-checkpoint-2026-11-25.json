@@ -1,0 +1,25 @@
+{
+  "recorded_at_utc": "2026-11-26T05:10:28.023673+00:00",
+  "source_paths": 4657,
+  "changed_paths": [
+    "tests/Integration/MySql/SportEventIdentitySnapshotTest.php"
+  ],
+  "change_scope": "Explicit required home/away team factories in the MySQL integration test only; application/config/migration runtime unchanged.",
+  "corrected_test_sha256": "03bbbcc5fc34d49b29d20b70bd08db2d7dc6487885961d9e1ec2c872752aa56e",
+  "initial_engine": {
+    "producer_passed": 84,
+    "integration_failed_setup": 2,
+    "assertions_all_including_failed_setup": 253,
+    "seconds": 35.83
+  },
+  "corrected_engine_replay": {
+    "integration_passed": 2,
+    "assertions": 12,
+    "seconds": 21.37
+  },
+  "cleanup_receipts": [
+    "neutral-identity-mysql-cleanup-2026-11-25.json",
+    "neutral-identity-mysql-cleanup-attempt2-2026-11-25.json"
+  ],
+  "scope": "Focused producer/identity proof; not a repeated full PHP/MySQL suite or exhaustive file review."
+}

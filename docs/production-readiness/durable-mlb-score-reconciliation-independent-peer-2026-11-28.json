@@ -1,0 +1,31 @@
+{
+  "status": "ACCEPTED_SCOPED_INDEPENDENT_STREAM_READBACK",
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/mlb-score-reconciliation-private-proof-20261128-final.tar.gz",
+  "archive_sha256": "25ae176b7a362c71488e22c2dfc676a58b5b0dd80a2bf5371b0c88e9be6ae88d",
+  "archive_bytes": 2435905,
+  "regular_unique_safe_members": 101,
+  "payloads_exact_manifest_whitelist": 100,
+  "literal_whitelist_rows": 96,
+  "payload_modes": "0600",
+  "archive_mode": "0600",
+  "all_payloads_streamed": true,
+  "all96_retained_original_files_rehashed": true,
+  "no_extraction": true,
+  "current_private4_posts_match": true,
+  "current_index_at_peer": {
+    "count": 105,
+    "sha256": "f05cb20560d7e54a4d71c436e911d33541dfce20266a2fcdaa9723a8b602d533"
+  },
+  "scope": "Originalfailedsetup5,actualbefore3/2+expanded10/4,portable44/236,old15859vendor native44after-only/failedstartup,exactsource4+preimages/adoption103. Newdependency132/newvendorproof NOTincluded. No currentwhole-source or Full12 release certificate.",
+  "privacy": "Only96literalwhitelist files+4explicit provenance extras; no actualenv/credentialfixturestate/privateGit/vendor/node/binaries/customer bodies. Runner/config references are not execution.",
+  "limits": [
+    "Literal-stage pins and declaredcurrent4/index barriers only, not entirecurrenttree proof.",
+    "Historical native15859vendor only; no new Composer132/dependency qualification transfer.",
+    "Attempt1startupfailure retained distinctly; nativeattempt2actual44/236 scoped.",
+    "No Full12/release/production or whole-source certificate.",
+    "No reviewer execution/extraction/candidate/index/docs writes."
+  ],
+  "owner_receipt": "/private/tmp/backend-reconcile-score-vd760kx3/durable-proof-receipt.json",
+  "owner_receipt_sha256": "2b9135edf63ca6a7074d3c6f5ff6e496fbd236c450b38fcc2e5390054d14f2ce",
+  "at": "2026-11-28T05:53:53.865614+00:00"
+}

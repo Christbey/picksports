@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "seconds": 2.44,
+  "source_hashes": {
+    "app/Console/Commands/SyncUserRoles.php": "da77f1eae060fed44e1ecf9d632dc8347c98f86232641e6d5a4ffb5c620afda8",
+    "tests/Feature/Auth/SyncUserRolesProvenanceTest.php": "fcf48b314616c0de8ca5a480d9e7c80e0ebe2afbc33f3111fb0e3645e1265a1d",
+    "tests/Feature/Admin/TierPermissionSyncServiceTest.php": "42059f6134c2f6f0241fdb54d0336e737810d4fc2a8476d44de1d5261051629a",
+    "tests/Feature/Admin/TierPermissionDerivationTest.php": "07bc702043d4b4ffb76cb10254fc5eb1474431e1ba653b5b37a552b226ab13bc"
+  },
+  "source_unchanged": true,
+  "scope": "Private synthetic SQLite actual CLI; no real billing/provider"
+}

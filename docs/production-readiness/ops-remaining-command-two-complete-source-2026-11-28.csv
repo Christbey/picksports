@@ -1,0 +1,3 @@
+path,sha256,review_depth,lines,scope
+app/Console/Commands/Sports/AbstractGradePredictionsCommand.php,966b66872b910bf5f5dc0b93b9dd90eea15ac451f75cae83d53bf1fdf30ffb3d,complete_file_source_review,121,Whole primary file read; source-only no execution.
+app/Console/Commands/ESPN/CFB/SyncSchedulesCommand.php,89c5f14146e31b68ad1295ed460bbbb5c4707637ada0500009e144242f378bd6,complete_file_source_review,251,Whole primary file read; source-only no execution.

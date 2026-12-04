@@ -1,0 +1,10 @@
+{
+  "status": "SOURCE_ONLY_COMPLETE_DOCUMENTATION_REVIEW",
+  "coverage_csv": "ops-runtime-lifecycle-api-guide-three-complete-2026-11-28.csv",
+  "coverage_sha256": "ac94ef3c4e2449061c0c432c7368dd057456f2a783442f2ef599a2b11714a8d1",
+  "documents": 3,
+  "targeted_route_dependency": {
+    "routes/api-v2.php": "dbb62196fdbfef51fd003099a93b01a745892831700a7408faca7802e83a36aa"
+  },
+  "limits": "Entire primary documents read in bounded untruncated chunks. Dependency excerpts and negative text search targeted only. No execution, provider/production refresh, deployment or calibration approval, whole generated schema semantic credit, unique-firstread count, or current checkpoint transfer."
+}

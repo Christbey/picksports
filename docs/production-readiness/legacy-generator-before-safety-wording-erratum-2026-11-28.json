@@ -1,0 +1,12 @@
+{
+  "finding_id": "LEGACY-PREDICTION-SNAPSHOT-ATOMIC-01",
+  "recorded_at_utc": "2026-11-28T00:52:55.898745+00:00",
+  "kind": "Safety instrumentation wording erratum; source/test/results unchanged",
+  "correction": "The original portable runner receipt no_external_notification string and initial finding report used inherited template wording Notification::fake. This focused test actually uses Queue::fake and Http::preventStrayRequests; Notification::fake is not registered by its standalone setup or current tests/Pest.php. Narrative jobs are captured rather than executed. Do not credit Notification-facade or transport testing.",
+  "original_report_sha256": "f42a9466352b196c121b399c53842f7243b3638f15e991f7e0c3a396c8174dd3",
+  "source_evidence": {
+    "focused_test_current": "8ae1769a28248bbd6a02f2d0d8f1d7140c8e8ae351ad1716c8da10a385e22ded",
+    "tests_Pest_php": "94ddc83129bb80efa3db5027178230ee4b54a4f2bca8125f271d62042c32e71d"
+  },
+  "limits": "This does not change genuine row/cancellation/queue assertions, packet hashes, source or native status. Original records preserved; no real sends/provider claims."
+}

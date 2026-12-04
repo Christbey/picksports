@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-27T16:34:38.682587+00:00",
+  "verdict": "Accepted scoped native delta; prior full portable source peer retained",
+  "manifest": "/private/tmp/ops-ai-command-d45cbi7v/native-final-overlay/manifest.json",
+  "manifest_sha256": "efb13b2997e90b4c160ea5818bcdd4f80f4d079bd6d4ac7c77b3a008d161b0e1",
+  "report": "/private/tmp/ops-ai-command-d45cbi7v/native-final-report.json",
+  "report_sha256": "20aecd6ceb31725d5d143ef7ca36c728eacf3a116938d159f4a36335a2b46ae0",
+  "read_scope": "New native test complete read; exactoriginalAI2app/featurepostimages unchanged; all3pre/posts+nativeevidencehashes verified",
+  "owner_proof": "Portable before7genuine63assert; final28/271; separately native3/70 at128M28.65Pest28.78wrapper,382/269 source6667/deps15859/assets206/env unchanged, zero grants/instruments and exact cleanup",
+  "evidence_verified": 29,
+  "reviewer_execution": false,
+  "limits": "No native before run; old native-free portable negatives retained. Relative postrow allocation only; no global query/payload allocator, source lock/concurrency/fleet certificate. Frozen7 remainsfailed."
+}

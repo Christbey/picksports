@@ -1,0 +1,69 @@
+{
+  "finding": "NFLREGCLOCK-01",
+  "status": "fixed_local_scoped_acceptance_current_full_integration_pending",
+  "source": [
+    {
+      "path": "app/Services/NFL/NflTabularModelRunRegistrar.php",
+      "sha256": "72844bf95a41fabca4b4b484899dee3b33860357f63fa2a1b654ebcab2176d9c",
+      "review_status": "full_read",
+      "purpose": "NFL generation instant persistence/admission; shared helpers reused unchanged"
+    },
+    {
+      "path": "tests/Feature/NFL/NflNumericBundleTest.php",
+      "sha256": "7caa13bf9f2605641ff3a98540e74021b6403a5ebe4bc07028e401e769d291b1",
+      "review_status": "full_read",
+      "purpose": "NFL generation instant persistence/admission; shared helpers reused unchanged"
+    },
+    {
+      "path": "app/Support/Sports/ExplicitOffsetInstant.php",
+      "sha256": "2b2195fa62d2382d6f450c37261511d23a3b067a0a94ee8d2e2cb5dda98ab13e",
+      "review_status": "full_read",
+      "purpose": "NFL generation instant persistence/admission; shared helpers reused unchanged"
+    },
+    {
+      "path": "app/Support/Sports/LegacyTimestampCarrier.php",
+      "sha256": "70c59aa6f4bb1870ccd62fd4472c20934e2be62a5aca25a48d6d1c5e8366e940",
+      "review_status": "full_read",
+      "purpose": "NFL generation instant persistence/admission; shared helpers reused unchanged"
+    }
+  ],
+  "before": {
+    "failed": 8,
+    "passed": 1,
+    "assertions": 10,
+    "seconds": 2.08,
+    "log": "/private/tmp/nfl-registrar-clock-before-20261127.log"
+  },
+  "after": {
+    "passed": 20,
+    "assertions": 82,
+    "seconds": 4.42,
+    "log": "/private/tmp/nfl-registrar-clock-after-20261127.log",
+    "actual_synthetic_model_inference_cases": 2,
+    "new_fits": 0
+  },
+  "pint": {
+    "paths": 2,
+    "exit": 0,
+    "log": "/private/tmp/nfl-registrar-clock-pint-20261127.log"
+  },
+  "retained_fixture": {
+    "prevalidation_receipt": "/private/tmp/nfl-optin-fixture-revalidation-20261127.json",
+    "post": {
+      "all_16_artifacts_match": true,
+      "manifest_matches_before": true,
+      "dataset_matches_before": true,
+      "parity_reference_matches_before": true
+    },
+    "manifest_sha256": "98415d6698e16ae8dc16b7867b1bf6f859c997e066800d22eb2c81038296c0c0",
+    "dataset_sha256": "a184df3de7bc6a76971321cbf731353b0f9305b6097146a11c56f1eef81ffabe"
+  },
+  "source_copy": "/private/tmp/nfl-registrar-clock-source-copy-20261127.json",
+  "limits": [
+    "Postdates frozen full7699 checkpoint",
+    "SQLite/raw application carrier roundtrip; no cross-SQL-session/engine/fleet certificate",
+    "ModelRun legacy carrier remains seconds-only, not UTC6 evidence",
+    "External storage work inside NFL SQL transaction and orphan lifecycle remain open",
+    "No producer cryptographic attestation, production install/deploy/activation or old artifact conversion"
+  ]
+}

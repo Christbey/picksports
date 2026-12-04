@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-26",
+  "scope": "Restore captured NFL game-page team ratings",
+  "pr": 197,
+  "deployed_commit": "29dc423274893ec0e26835a4f389171c96fed604",
+  "deployment_id": "depl-a35206ef-323b-4e89-b90b-8fd3b51a5341",
+  "deployment_status": "succeeded",
+  "ci": "all PR checks passed",
+  "api_verification": {
+    "status": 200,
+    "game_id": 1872,
+    "ratings": {
+      "home_elo": 1625,
+      "away_elo": 1590,
+      "home_team_elo": 1625,
+      "away_team_elo": 1590
+    },
+    "weather": {
+      "available": true,
+      "source": "latest_forecast",
+      "provider": "open_meteo",
+      "forecast_valid_at": "2026-11-26T19:00:00-06:00",
+      "received_at": "2026-11-26T14:48:40-06:00",
+      "temperature_f": "34.70",
+      "wind_speed_mph": "17.50",
+      "wind_gust_mph": "35.60",
+      "precipitation_inches": "0.256",
+      "precipitation_probability": "100.00",
+      "is_indoor": false
+    },
+    "audit_context": {
+      "prediction_id": "01m8cr85shr3b3kwjkvcg2vkyr",
+      "prediction_revision": 72,
+      "output_hash": "d97274f22c5f05989cc9c8444cd98b534f8b3f4f8d766aa36966ef270c05f016",
+      "calculation_run_id": "28e4b326-e05e-45dc-a08e-378374ae848c",
+      "calculation_release_id": "01m8arp5rppf3gvwg5s678k82g",
+      "calculation_release_version": "1.3.2",
+      "input_snapshot_id": "01m8cr85r9441wae3hegt5vpr1",
+      "input_snapshot_hash": "8b0e2294a3e3ddeb54d91445f8442a45e43615fe87fc6ba39ecd01de4afedfc0",
+      "evaluation_id": null,
+      "evaluation_revision": null,
+      "scoring_version": null
+    }
+  },
+  "root_cause": "Canonical API hard-coded Elo fields to null; frozen ratings retained. Predates weather deployment.",
+  "source": "matching immutable input snapshot team slots",
+  "forecast_formula_changed": false,
+  "epa_quarantine_changed": false,
+  "local_validation": {
+    "php_tests": 53,
+    "php_assertions": 1341,
+    "frontend_tests": 14,
+    "build": "pass",
+    "format": "pass"
+  },
+  "browser_verified": {
+    "url": "https://picksports.app/nfl/games/1872",
+    "panel": "Team ratings",
+    "visible_values": {
+      "KC": 1590,
+      "BUF": 1625,
+      "edge": "BUF +35 rating edge"
+    },
+    "weather_still_visible": true,
+    "label": "Captured pregame Elo rating"
+  }
+}

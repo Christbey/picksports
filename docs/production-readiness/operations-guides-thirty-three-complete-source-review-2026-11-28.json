@@ -1,0 +1,555 @@
+{
+  "utc": "2026-11-28T00:36:38.390092+00:00",
+  "files_fully_read": 33,
+  "total_lines": 1913,
+  "semantic_complete": false,
+  "source_tree": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree",
+  "coverage_csv": "operations-guides-thirty-three-complete-source-coverage-2026-11-28.csv",
+  "coverage_csv_sha256": "91cc2bbd2e7d72cded14bd074020dbf9e01a6f563bfd36755daf6fd2998cdc1e",
+  "selection": "/private/tmp/ops-operational-guides-thirty-selection-20261128.json",
+  "selection_sha256": "94438197556bce78e1d7dedace9cdc9e20ffdb498ebf5913232e5a65226b1b8b",
+  "prior_inventory_status": "All selected rows inventoried_only at T2330; this is scoped current source evidence, not an aggregate unique-review increase claim.",
+  "whole_read_progress": "/private/tmp/ops-operational-guides-thirty-progress-20261128.json",
+  "whole_read_progress_sha256": "7425a0bbe7d7c8aee10989801a909c1fc48b44cfe291033eb89d4a1a34418d8a",
+  "targeted_command_definitions": [
+    {
+      "command": "espn:sync-nfl-game-details",
+      "path": "app/Console/Commands/ESPN/NFL/SyncGameDetailsCommand.php",
+      "targeted_effect_lines": [],
+      "sha256": "9ceeeeda421f6b3e37fe76f24971df60600dddb33bd9481669c1255137e47945"
+    },
+    {
+      "command": "espn:sync-nfl-games-scoreboard",
+      "path": "app/Console/Commands/ESPN/NFL/SyncGamesFromScoreboardCommand.php",
+      "targeted_effect_lines": [],
+      "sha256": "4d59ca14386916f03d37f953cc401d14ebeb7f1e5bb02c4c42900952f0d01bdc"
+    },
+    {
+      "command": "espn:sync-nfl-pregame-metadata",
+      "path": "app/Console/Commands/ESPN/NFL/SyncPregameMetadataCommand.php",
+      "targeted_effect_lines": [
+        "22: public function handle(SyncGameMetadata $sync, SportsDateWindowService $dates): int",
+        "59: $sync->execute($game) ? $updated++ : $unchanged++;"
+      ],
+      "sha256": "fef8c38ec4d3a8e3e5db99ceb13f3431dd9324238484d1cf416f39272ab81a42"
+    },
+    {
+      "command": "nba:refresh-injury-research",
+      "path": "app/Console/Commands/Sports/RefreshNbaInjuryResearchCommand.php",
+      "targeted_effect_lines": [
+        "18: public function handle(GameResearchService $research): int"
+      ],
+      "sha256": "a94e78af3de787a33d26dbf88102dbaba69ca4558f1c5e6f29efc0d6067aad4f"
+    },
+    {
+      "command": "nfl:calculate-play-epa",
+      "path": "app/Console/Commands/NFL/CalculatePlayEpaCommand.php",
+      "targeted_effect_lines": [
+        "21: public function handle(TrueEpaCalculator $calculator): int"
+      ],
+      "sha256": "2001a9cc9bedffaadb438e792dc79479c4325f54a57e14c72d6e8920e4996aae"
+    },
+    {
+      "command": "nfl:calculate-team-metrics",
+      "path": "app/Console/Commands/NFL/CalculateTeamMetricsCommand.php",
+      "targeted_effect_lines": [
+        "35: public function handle(): int",
+        "54: $metric = $calculateMetrics->execute($team, (int) $seasonValue, $seasonType);",
+        "89: if ($calculateMetrics->execute($team, $season, $seasonType)) {"
+      ],
+      "sha256": "4fe530ec97fc64acd895413813adf3e69e156d6a75766a4eddc6fc57754473a7"
+    },
+    {
+      "command": "nfl:game-context-coverage",
+      "path": "app/Console/Commands/NFL/GameContextCoverageCommand.php",
+      "targeted_effect_lines": [
+        "14: public function handle(): int"
+      ],
+      "sha256": "91dc93dbd1176ab154a172fabc484e9222364fcfedfc20e13463d1745a1ca18d"
+    },
+    {
+      "command": "nfl:import-game-context",
+      "path": "app/Console/Commands/NFL/ImportGameContextCommand.php",
+      "targeted_effect_lines": [
+        "27: public function handle(): int",
+        "139: ])->validate();"
+      ],
+      "sha256": "9285c1f6557e094e500fad92e9f8364288461baf8877a468ea38fff8fd5ef5a9"
+    },
+    {
+      "command": "nfl:prepare-injury-archive",
+      "path": "app/Console/Commands/NFL/PrepareInjuryArchiveCommand.php",
+      "targeted_effect_lines": [
+        "16: public function handle(ArchivedInjuryReportParser $parser): int"
+      ],
+      "sha256": "99a07ed6f77ceecb5eb166bcb13b622c55b68d8e82c22a10671d6e68bfa74910"
+    },
+    {
+      "command": "nfl:replay-frozen-spreads",
+      "path": "app/Console/Commands/NFL/ReplayFrozenSpreadsCommand.php",
+      "targeted_effect_lines": [
+        "15: public function handle(NflFrozenSpreadReplayAudit $audit): int",
+        "30: $report = $audit->run($season, $week, $variant);"
+      ],
+      "sha256": "2f9eb4d69c8924c79dd363489de3da7914778295adde7b42521e8f59ef4848d4"
+    },
+    {
+      "command": "nfl:report-signal-grades",
+      "path": "app/Console/Commands/NFL/ReportSignalGradesCommand.php",
+      "targeted_effect_lines": [
+        "32: public function handle(NflSignalGradeReportService $reportService): int",
+        "52: $this->line(json_encode(app(NflEvidenceLedgerAudit::class)->report($fromSeason, $this->option('model-version'), $this->option('forecast-source')), JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT));",
+        "89: $report = $reportService->report([",
+        "137: $this->record($row),",
+        "160: $this->record($row),"
+      ],
+      "sha256": "a2d404106fec6af550af9591bd4abe2a8784a5d811d93a40be59b20b06902813"
+    },
+    {
+      "command": "nfl:research-costs",
+      "path": "app/Console/Commands/NFL/ResearchCostsCommand.php",
+      "targeted_effect_lines": [
+        "16: public function handle(ResearchSpendGuard $guard): int"
+      ],
+      "sha256": "bfff12ac412311ef889c958ad3e4bec4edaf7d61013e4918067a9f582397c960"
+    },
+    {
+      "command": "nfl:research-evaluation",
+      "path": "app/Console/Commands/NFL/ResearchEvaluationCommand.php",
+      "targeted_effect_lines": [
+        "15: public function handle(): int"
+      ],
+      "sha256": "805dc100451d43039829f0bd63a87618dc13ac48f36f39f27f840df6f3d306d1"
+    },
+    {
+      "command": "nfl:research-pipeline",
+      "path": "app/Console/Commands/NFL/ResearchPipelineCommand.php",
+      "targeted_effect_lines": [
+        "38: public function handle(OfficialSourceIngestor $ingestor, ResearchPipeline $pipeline, SportsDateWindowService $dates): int",
+        "159: $result = $ingestor->sync($teams);"
+      ],
+      "sha256": "973b23eadbe601e29c63cde55832100e3792a205b22a6af67b1e3343b931d98c"
+    },
+    {
+      "command": "nfl:research-readiness",
+      "path": "app/Console/Commands/NFL/ResearchReadinessCommand.php",
+      "targeted_effect_lines": [
+        "16: public function handle(NflResearchCoverageCheck $coverage, ResearchPipeline $pipeline): int",
+        "18: $result = $coverage->run('nfl', ['window_days' => max(1, min(8, (int) $this->option('days-forward')))]);"
+      ],
+      "sha256": "2c2dd9d1f9799fa33215ed3aeaf38f47e224860bd1e5c1ebc294425c38c3d889"
+    },
+    {
+      "command": "nfl:run-pregame-pipeline",
+      "path": "app/Console/Commands/NFL/RunPregamePipelineCommand.php",
+      "targeted_effect_lines": [
+        "21: public function handle(NflPregamePipelineRunner $runner, NflPregameHorizon $horizons): int",
+        "57: $result = $runner->run($steps, function (string $name, string $output, int $exitCode): void {"
+      ],
+      "sha256": "d0d2ef8855f27b30027161a0a833d739a8720f402c90f144aa6fb7174ae9f75b"
+    },
+    {
+      "command": "nfl:simulate-game",
+      "path": "app/Console/Commands/NFL/SimulateGameCommand.php",
+      "targeted_effect_lines": [
+        "28: public function handle(GameSimulationService $service, ScoreDistributionSimulator $simulator): int",
+        "112: $output = $simulator->run($f['means']['margin'], $f['means']['total'], $f['history']['pairs'],"
+      ],
+      "sha256": "c2d75632b1bad580081efdec307754b61106d405540f5b08b1a51de2d5549b79"
+    },
+    {
+      "command": "nfl:sync-odds",
+      "path": "app/Console/Commands/NFL/SyncOddsCommand.php",
+      "targeted_effect_lines": [],
+      "sha256": "fbe5a5a6d0b0368b65687f39c320a9667e56d02dd5b965b262fc9c8a6ae64746"
+    },
+    {
+      "command": "nfl:sync-player-props",
+      "path": "app/Console/Commands/NFL/SyncPlayerPropsCommand.php",
+      "targeted_effect_lines": [
+        "21: public function handle(): int"
+      ],
+      "sha256": "d744ce4a45a3b73f7eb3aca1c0af88912ae4f2d9bf23d694314d191a56a5e06a"
+    },
+    {
+      "command": "nfl:validate-spread-models",
+      "path": "app/Console/Commands/NFL/ValidateSpreadModelsCommand.php",
+      "targeted_effect_lines": [
+        "20: public function handle(NflSpreadValidationDataset $dataset, NflSpreadWalkForward $validator): int",
+        "30: $report = $validator->evaluate($data['rows']);"
+      ],
+      "sha256": "ce1ab3aeca3ff9961202575242480a08fa0c97d588d1d746090de15c7809ffea"
+    },
+    {
+      "command": "queue:prune-stale-football-game-details",
+      "path": "app/Console/Commands/Queue/PruneStaleFootballGameDetailsJobsCommand.php",
+      "targeted_effect_lines": [
+        "31: public function handle(): int",
+        "52: $rawPayloads = $this->validatedSnapshot($snapshot);"
+      ],
+      "sha256": "fcc51c189fee91403fc0e6075348116cdde68db4103fbffa75dfc4c13b40f0bb"
+    },
+    {
+      "command": "sports:analyze-player-props",
+      "path": "app/Console/Commands/Sports/AnalyzePlayerPropsCommand.php",
+      "targeted_effect_lines": [
+        "38: public function handle(PlayerPropAnalyzer $analyzer, SeasonStageService $seasonStageService): int"
+      ],
+      "sha256": "396464aacc678303b9eaa89d63e0dbd86cef122566757beaa190e8a86aacd7bb"
+    },
+    {
+      "command": "sports:ingest-research-document",
+      "path": "app/Console/Commands/Sports/IngestResearchDocumentCommand.php",
+      "targeted_effect_lines": [
+        "36: public function handle(SportContextResolver $sports, ResearchDocumentStore $documents): int"
+      ],
+      "sha256": "528ffa14a2906735b3bc9ae77f16f299529f39fc79db9677bab0234fa95fabc5"
+    },
+    {
+      "command": "sports:reconcile-game-analysis",
+      "path": "app/Console/Commands/Sports/ReconcileGameAnalysisCommand.php",
+      "targeted_effect_lines": [
+        "25: public function handle(SportContextResolver $sports, GameResearchService $research, PredictionReviewCoordinator $reviews, SportsDateWindowService $dates): int",
+        "70: RefreshGameAnalysis::dispatch($sport, (int) $game->id);"
+      ],
+      "sha256": "9432cc3814b64221e057436437fa156da7fe07286531551d222ef897accf3b9d"
+    },
+    {
+      "command": "sports:reconcile-player-prop-grades",
+      "path": "app/Console/Commands/Sports/ReconcilePlayerPropGradesCommand.php",
+      "targeted_effect_lines": [
+        "19: public function handle(GradePlayerProps $grader): int",
+        "30: $grader->validateRepairScope((string) $this->argument('sport'), array_map('intval', array_unique($ids)));",
+        "42: $result = $grader->reconcileIds((string) $this->argument('sport'), [(int) $id], ! $this->option('apply'))[$id];"
+      ],
+      "sha256": "ca85f09c725759042c440286f6e0db8f909c21913dec868de042d415d02cccc0"
+    },
+    {
+      "command": "sports:reconcile-prediction-reviews",
+      "path": "app/Console/Commands/Sports/ReconcilePredictionReviewsCommand.php",
+      "targeted_effect_lines": [
+        "23: public function handle(SportContextResolver $sports, PredictionReviewCoordinator $coordinator, SportsDateWindowService $dates): int",
+        "63: $reconciled += (int) ($coordinator->reconcileGame($game, $sport->slug, $evidence) !== null);"
+      ],
+      "sha256": "bad0cd99980b0e2b20658804a70144f90bd3b966594cd339cebcc986573132ca"
+    },
+    {
+      "command": "sports:report-game-analysis",
+      "path": "app/Console/Commands/Sports/ReportGameAnalysisCommand.php",
+      "targeted_effect_lines": [
+        "14: public function handle(GameAnalysisCoverage $coverage): int",
+        "17: $report = $coverage->report(array_map('strtolower', (array) $this->option('sport')));"
+      ],
+      "sha256": "5f5165e9ca7a9e8f3dcbab6609e1bea600d46ceb11c7d01951b6d7e1060ee713"
+    },
+    {
+      "command": "sports:report-player-props-calibration",
+      "path": "app/Console/Commands/Sports/ReportPlayerPropsCalibrationCommand.php",
+      "targeted_effect_lines": [
+        "30: public function handle(): int",
+        "50: $this->reportForSport($sport, $season, $minSample);"
+      ],
+      "sha256": "803a5c76cc2e4b254ec20c40d03248ebaeea61e1365c686091f1d114775927d4"
+    },
+    {
+      "command": "sports:run-prediction-reviews",
+      "path": "app/Console/Commands/Sports/RunPredictionReviewsCommand.php",
+      "targeted_effect_lines": [
+        "23: public function handle(PredictionReviewCoordinator $coordinator, PredictionReviewRunner $runner): int",
+        "77: $result = $runner->run($item);",
+        "88: ReviewPredictionWorkItem::dispatch($item->id);"
+      ],
+      "sha256": "24b8007a4343c49b33ab4b1e9b7123d9bd51e84e8e4d340877cdb9dbe81a9e77"
+    },
+    {
+      "command": "webpush:generate-keys",
+      "path": "app/Console/Commands/WebPushGenerateKeysCommand.php",
+      "targeted_effect_lines": [
+        "17: public function handle(): int",
+        "27: $privatePem = $this->generatePrivateKeyPem();",
+        "86: $pem = $this->generatePrivateKeyViaPhpOpenSsl();",
+        "91: $pem = $this->generatePrivateKeyViaSystemOpenSsl();"
+      ],
+      "sha256": "cdc9657d34a89fbe5d41de3747840a76096f951c83ff4e12f64b8c0f118ade54"
+    }
+  ],
+  "command_trace_sha256": "af787a31c13a4688041f3ed410841490ba259ec5979d008524fa4b3b06df285c",
+  "dated_corrections_receipt": "operations-guides-thirty-three-documentation-corrections-2026-11-28.json",
+  "dated_corrections_sha256": "280d9caebd7fc62bb813f8a37926a37059b2cdba8181d0ffc6cc4b83276f94ed",
+  "findings": [
+    "Research freshness table contradicted both its own prose and current config defaults; corrected three table cells to2160 with dated repository-only qualification.",
+    "Historical v3 prop guide now explicitly distinguishes current v4 integrity/default and optional v4 opportunity; historical readable v3/v5 does not activate or relabel."
+  ],
+  "limits": [
+    "Guides read in full; command definitions and selected effect lines checked as targeted source only, not entire command/delegate semantic certification.",
+    "No commands/jobs/providers/sends/model fits/deployments/settings changes or production observation.",
+    "Historical dates, canary results and deployment instructions remain historical; no live completeness/readiness/SLO claim.",
+    "No new unique project-wide coverage count derived from this batch; matching current hashes are required by the ledger consumer."
+  ],
+  "files": [
+    {
+      "path": "docs/operations/nba-structured-research-adapter.md",
+      "sha256": "6f174c7103e9d5206d0449bd74c5cb8ec7d53cf7542267ddafe4703b0695aa3c",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 76,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nba-team-canary-scope.md",
+      "sha256": "28a8e6168a03de27dcfa0d00e716a5a3aea5029597a1ac17311bd1e853c4365c",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 18,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-ai-decision-safety.md",
+      "sha256": "fcd5f9c48a9bb65ef36ba0e94e8e37e548bb41ec260f6437ecda39705e887515",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 37,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-boxscore-archives.md",
+      "sha256": "c772b4ae4e69802699a7e9b6d55c8ddd5253190f2a862bbdcd75e38f3cc56563",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 11,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-canonical-operations.md",
+      "sha256": "6e6fb229f4a6eb24e32ca7b1740bf3b2263bad587c8473c5066fe9792f119644",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 31,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-context-trend-layers.md",
+      "sha256": "b821407cf6427d7b96d77f7d9faa021ced647c7d37fefd256df326bf322724c4",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 95,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-frozen-spread-replay.md",
+      "sha256": "8afdfc37f29d3b14bf0f8357db00513894340988891735a62cbc8ee0a1b34ba4",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 114,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-game-page-live-and-history.md",
+      "sha256": "d5fa66070896827b4a9cb77d36d6195d608b592972d8d20274e95a498609b7e6",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 19,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-game-page-mobile.md",
+      "sha256": "0343a3d78a2de6becec7551fd07eb9b6b7864c2d580815ce97dac65ed88fd366",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 40,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-game-simulation.md",
+      "sha256": "e5d630f4768761d1a3500065b9a268d7394d03e09136f4c6c7868ba0173c2a10",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 24,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-historical-game-context.md",
+      "sha256": "ff2a2beeccecb765099f65025021eaa5803762a7ee636a1907993269148253df",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 54,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-historical-market-evidence.md",
+      "sha256": "4a1c0551433da3f0e574345a5ffcf24e1f6f70cd3243a9db3c7af5a6489f913f",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 144,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-live-state-recovery.md",
+      "sha256": "71b671c85b9f364bed848a00794a8fd0e305640b232e6944723b00482f351c5b",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 20,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-matchup-signals.md",
+      "sha256": "858d02dbc4d6d6adbf18468695664a04c09d35b9a5bc874c2d8d4c2a7a075265",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 178,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-player-prop-season-display.md",
+      "sha256": "8688e3ef966b009cfc5923e0145f9d170f1841477501916b0cbcf031ad0f980c",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 20,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-prediction-authority.md",
+      "sha256": "c007e8607c8513aeba97eb46631e790292c7a0591ef9ee7236a8e048caf925ef",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 123,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-predictions-board.md",
+      "sha256": "b4b9140b7c2be88a8c3613367f0b7aa943e6856edf7d8964f0b5cd067dcd16d0",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 19,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-pregame-driver-safeguards.md",
+      "sha256": "714488841699ba2c1e84631ae01a9db838df2f4e1c717262868275bf25219e47",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 46,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-pregame-refresh-reserve.md",
+      "sha256": "b3d2ce8c75bd00f18add818e93f16f24fabe6dc4b998537ff883d4ecd5256b7b",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 33,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-prop-availability.md",
+      "sha256": "c6bbbeba6491630d93f0831afb7af031aba393c74449f9a590cbf41dffa156c5",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 23,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-prop-model-v3.md",
+      "sha256": "021f12475318030b669e29b1ad0b26358e27c0a59b22d2ab8fc2af1b87eaa395",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 40,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-research-cost-controls.md",
+      "sha256": "c3c6a120225eb2d3129a6ae4a5c79667d493dd908f5178e7a7fcb77a7cd9a5bd",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 106,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-research-pipeline.md",
+      "sha256": "b77ad864261f9fd7edd4309d3c3e12bbda2ba37c3f625a8698c65e7de753f5f5",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 190,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-signal-observation-immutability.md",
+      "sha256": "116049564fd2ce78e3d712400abcf58e7de1717d51ff96a4588d273243324f5e",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 7,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-spread-integrity.md",
+      "sha256": "8019e084de9326158b165e696f4bdca2ae938d4c4f8cfa7141826a7483e3a03b",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 135,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-team-evidence-windows.md",
+      "sha256": "72a7d66b508e758ed74c10e85d50067eba47e82e4282e0e6f476ae14fdcb7b20",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 34,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-team-metrics.md",
+      "sha256": "c4531ad45e58460d9b6e207480b4e97f5ce132d9f999802c7805c6c4530c73ac",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 36,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/nfl-trend-signal-correctness.md",
+      "sha256": "bc29cecbdb2a342dcbac82fdb22b0e56c04d05b0527fcd76a3c6c8335584ae48",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 46,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/player-prop-corrections.md",
+      "sha256": "a994f74f39bd1c96b8345b1bde2cf0f018d888a279296e7a2f9916af8a06c21e",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 49,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/prediction-review.md",
+      "sha256": "a264872167751a3bbdb92c3ebd250a39d2a40d6d919bdb13d80d664ae6700632",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 65,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/queue-pruning.md",
+      "sha256": "1858704e36fe813ef58c1456e09a2c509a85f57f566854e192acf71aa9f4e991",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 24,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/sports-asset-egress.md",
+      "sha256": "582790d2b81ffe3411e2b6297e300372cab4a9c24b223cc11b4323afea40bf41",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 15,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    },
+    {
+      "path": "docs/operations/web-push.md",
+      "sha256": "645e5fca67c95d1e7a24594d0d71d0a2165dec303bb956ad4fdb35138dc29e2f",
+      "review_depth": "complete_file_source_review",
+      "status": "reviewed",
+      "lines": 41,
+      "scope": "Whole operational guide; referenced implementation only targeted signature/effect checks; no live/deployment certification"
+    }
+  ]
+}

@@ -30,6 +30,8 @@ With Herd, use its configured site URL for `APP_URL` and run `npm run dev` for a
 
 A new database has schema but does not contain production sports history, predictions, or market quotes. Empty sports screens after installation are expected until an approved local dataset or task-specific fixture is supplied. Do not start all provider syncs to resolve an empty local database.
 
+Authenticated users bypass the email-verification gate when `APP_ENV=local`; their stored verification status is not changed. Other environments retain Laravel’s verification requirement.
+
 ## Frontends
 
 - `resources/js/`: primary Inertia application. Use `npm run dev` or `npm run build`.

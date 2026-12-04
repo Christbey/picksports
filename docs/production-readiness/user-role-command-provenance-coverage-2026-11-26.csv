@@ -1,0 +1,3 @@
+path,sha256,status,depth,disposition,evidence
+app/Console/Commands/SyncUserRoles.php,da77f1eae060fed44e1ecf9d632dc8347c98f86232641e6d5a4ffb5c620afda8,reviewed,full source read; actual synthetic registered CLI control,"Fixed locally; focused 3/18 compatibility result, current full integration pending",user-role-command-provenance-review-2026-11-26.md
+tests/Feature/Auth/SyncUserRolesProvenanceTest.php,fcf48b314616c0de8ca5a480d9e7c80e0ebe2afbc33f3111fb0e3645e1265a1d,reviewed,full source read; actual synthetic registered CLI control,"Fixed locally; focused 3/18 compatibility result, current full integration pending",user-role-command-provenance-review-2026-11-26.md

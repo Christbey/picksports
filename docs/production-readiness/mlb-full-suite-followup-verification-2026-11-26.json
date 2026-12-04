@@ -1,0 +1,48 @@
+{
+  "scope": "MLB full-suite followup; local SQLite only",
+  "result": {
+    "passed": 104,
+    "assertions": 568,
+    "seconds": 4.75
+  },
+  "initial_replay": {
+    "passed": 100,
+    "failed": 4,
+    "assertions": 526,
+    "seconds": 4.21
+  },
+  "diagnostic_replay": {
+    "passed": 10,
+    "failed": 3,
+    "assertions": 62,
+    "seconds": 2.28
+  },
+  "focused_after": {
+    "passed": 13,
+    "assertions": 103,
+    "seconds": 2.29
+  },
+  "files": {
+    "app/Support/MLB/MlbGameStart.php": "c0b9bb0cdbcd97798a24f9f0305e18f58414bb2a2cbdf3cd5382b28f04d4f763",
+    "app/Services/MLB/MlbMarketAwareProjectionService.php": "3e3c531922e574b8422087ce47235bc40a6b964698cd173ffa1e8ae83f470278",
+    "tests/Feature/ESPN/MLB/FetchGamesFromScoreboardTest.php": "724fc7a44f1f46de91128e81cc466ada2c8f95e602aaa3e2c2fdef8946c64b1f",
+    "tests/Feature/MLB/BackfillMarketQuotesCommandTest.php": "d04691d46c2c83c8f98eae87f659693eddea0aa0a109490a8680f7c8ad813b22",
+    "tests/Feature/MLB/GameOddsSnapshotsTest.php": "4fd7d05105c730da21aa37a6114ce7d0af4733d79e156bd5708e3ef4bd16ef8f",
+    "tests/Feature/MLB/HistoricalTrainingCommandsTest.php": "2b36cf56d2f41cf24fe3123988b8ef3f59f2399e7e091c9676d98769390c0b80",
+    "tests/Feature/MLB/MlbBackendSafetyTest.php": "bed65577d8642037fcb01174a02a9f05e8513546ef91bfdbcc2adae3bac01cb9",
+    "tests/Feature/MLB/MlbPredictionRecommendationContractTest.php": "31189ac2c7cd479a58fa9e14e2253564a2862c4b202408a421e30390f267b0d3",
+    "tests/Feature/MLB/ResearchMarketBlendsCommandTest.php": "40c354b15dc285a42f2145fe708eadf6ff2688f8f6b22ff1b143ef4f93036fbb",
+    "tests/Feature/MLB/MlbObservedStartContractTest.php": "37a08654b8a04e74cf921f40bce81a35eb71b6e2d9f23be5afeb227f53b9cbc1"
+  },
+  "logs": {
+    "/private/tmp/picksports-mlb-full-regression-first.log": "b450ca8c1aac725b9319d33d2c484bfef2150f934e57b4411810416f1c2aa206",
+    "/private/tmp/picksports-mlb-research-diagnostic.log": "9f510360f0c1b89d901075f6f679b925438d2872660e3f4bd05117d1b435a440",
+    "/private/tmp/picksports-mlb-research-after.log": "b0ea2a068c27eeb410db2afa3c139168d452e29fcf004d08db903bd3d27679f5",
+    "/private/tmp/picksports-mlb-full-regression-after.log": "3d62fa976e4256145f75735faf7d8e0b472407c2a80a1310fc6588c54c29ce7c"
+  },
+  "limits": [
+    "No native MySQL proof for this later parser/fixture slice",
+    "Three known-red tabular export admission cases remain open",
+    "No provider, training, promotion or production calls"
+  ]
+}

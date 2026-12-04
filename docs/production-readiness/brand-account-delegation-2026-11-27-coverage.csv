@@ -1,0 +1,3 @@
+path,sha256,status,depth,scope
+resources/js/components/brand/PickSportsAccountButton.vue,96fdcb1aa6fa7ddd01f5242f3864c9b6bdfb69d493ab3bf68808f1892a1947f2,reviewed,full source/static wrapper read,Actual home callers and generated GET route bindings traced; no full authentication/registration feature certification
+resources/js/components/brand/PickSportsBrand.vue,7bb573628bf4d078eb8aa84c95b9a39bed901ad3a6fa0a5e6a1d8f93970cba03,reviewed,full source/static wrapper read,Actual home callers and generated GET route bindings traced; no full authentication/registration feature certification

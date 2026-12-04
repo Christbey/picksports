@@ -1,0 +1,19 @@
+{
+  "finding_id": "NBA-FINALS-OBSERVATION-PHASE-01",
+  "status": "open_reproduced_before_only",
+  "outcome": {
+    "genuine_failures": 1,
+    "positive": 3,
+    "assertions": 18
+  },
+  "evidence": {
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/before-receipt.json": "b1f991908f0480f397c82017515356591a3d9e6339c47f234705b869b2e60dc8",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/before.log": "97abeb72ff27f4e68a10edba452c256b82481ce84b3300a49b38474f0b74cbef",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/before-junit.xml": "567ebf64958ef1fb54bb725423d6da8652a06034294cc89274d38343ea72015c",
+    "/private/tmp/ops-nba-finals-certainty-plan-0hx_5x3k/before-raw-trace.jsonl": "6349dd81de81e3b6ed2629f845010dc42a9aee646aea115dbb203bca33562029"
+  },
+  "scope": "Synthetic SQLite real public action; input/metric/prediction-or-forecast raw rows captured before assertions; original runtime unchanged. No production/provider/native/billing/model training operations.",
+  "limits": "Existing June regular-phase positive intentionally retained in original before; policy migration proposed separately, no runtime fix.",
+  "identity": "JUnit display case identities only; no opaque discovery/event canonical catalog claim.",
+  "full12": "Full12 used original runtime; these targeted reproductions do not alter its passed result."
+}

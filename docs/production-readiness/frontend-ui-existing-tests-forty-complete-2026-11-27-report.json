@@ -1,0 +1,26 @@
+{
+  "scope": "40 complete current-hash reads:20Vuecomponents+20existingfrontendtests,3495lines; no execution or allfrontendclaim",
+  "selection": "Current private-candidate inventory had zero matching complete-file receipts for each selected path; selection excluded prior new30 and known recently owned NFLslate/boxscore/nullablecard paths. This upgrades preserved receipt coverage, not a claim nobody ever inspected a path.",
+  "coverage_sha256": "2bb283588d577d1e3714933eb221303461cffe5c31dd9843f5a1d4933648c5a7",
+  "source_stability": "All40 preselection hashes matched after reads; no globally frozen whole-app epoch claimed.",
+  "consumer_trace": [
+    "Admin settings mounts navigation under admin settings page; MLB/NFL model monitor pages provide injected context, readonly leaf views.",
+    "BracketBuilder context supplies firstfour/final/leaderboard structures; selection remains delegated participantbutton/context action, leaderboard masksnames and hides guests.",
+    "BasketballGameInsights mounts TopPerformersCard for FINAL status+nonempty performers; useDetailedGameData calls V2 stats/player by game then flattenApiV2Stats, preserving missing raw fields; V2 SportStatResource omits nulls.",
+    "CFB game page and shared basketball detailed adapters pass reviewed insights; no new clocks/math/providerbehavior inferred from template names."
+  ],
+  "concerns": [
+    {
+      "file": "resources/js/components/game-page/TopPerformersCard.vue",
+      "state": "reachable_source_concern_actual_before_pending",
+      "finding": "Unknown raw basketball points/rebounds/assists and FG counts displayed as0/0-0; actual API statsbag omission reaches card. Need actual compiled parent/card missing vs real0/partial inputs before narrow display repair."
+    }
+  ],
+  "test_qualification": [
+    "Read full assertions and fixture boundaries, not merely executed suite count.",
+    "SSRcompiledcomponents with injectedcontext/router/auth/child mocks do not certify realbrowser,SSRserver,serverauth or provider integration.",
+    "Existing wrapper regex,VM,timer/helper tests have explicitly narrower source/mockscope; no replacement broadtest created."
+  ],
+  "app_changes": false,
+  "tests_executed": false
+}

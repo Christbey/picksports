@@ -1,0 +1,333 @@
+{
+  "schema": "cfb-prospective-winner-trial-amendment-v1",
+  "registered_at": "2026-10-21T21:33:31.614918+00:00",
+  "original_manifest": "outputs/cfb-followup-audit-2026-10-21/prospective-trial.json",
+  "original_file_sha256": "57697bd28dc0d7a7c58e11506104fd226852eb4188a3f27642a0eda5b713277d",
+  "all_cohort_kickoffs_still_future_at_amendment": true,
+  "primary_endpoint_change": null,
+  "secondary_endpoint_clarification": "Retain original same-release/config/code revision comparison. Report both unchanged and changed joint-model identities as explicit strata, plus combined original secondary result. No games are removed from the primary cohort. Do not call changed learned weights a fixed-model input update.",
+  "hash_method": "SHA256 UTF-8 Python json.dumps sort_keys=True separators=(comma,colon) ensure_ascii=True. Identity includes exact joint_models and baseline/catalog hashes; not claimed to be a full snapshot or universal model hash.",
+  "scope": "Joint ridge release 1.10.1 only; full exact snapshot identity remains the snapshot_id and forecast output hash.",
+  "forecasts": [
+    {
+      "game_id": 514,
+      "prediction_id": "01m56jbajc6j896wdzgwzqkrke",
+      "snapshot_id": 16713,
+      "capture": "2026-10-18T03:54:35.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 515,
+      "prediction_id": "01m56jbe0bwacv869yb38vkgh6",
+      "snapshot_id": 16714,
+      "capture": "2026-10-18T03:54:37.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 516,
+      "prediction_id": "01m56jbhbe98gp8c3w7xe1c27n",
+      "snapshot_id": 16715,
+      "capture": "2026-10-18T03:54:41.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 517,
+      "prediction_id": "01m56jbkhmyvq1z6qh7qt8kh0m",
+      "snapshot_id": 16716,
+      "capture": "2026-10-18T03:54:44.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 518,
+      "prediction_id": "01m56jbq0a2g0v6g34dka67360",
+      "snapshot_id": 16717,
+      "capture": "2026-10-18T03:54:46.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 519,
+      "prediction_id": "01m56jbtcvapymgcm4tj4ra9jr",
+      "snapshot_id": 16718,
+      "capture": "2026-10-18T03:54:50.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 520,
+      "prediction_id": "01m56jbxtf606r1pr9je7c3n17",
+      "snapshot_id": 16719,
+      "capture": "2026-10-18T03:54:53.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 522,
+      "prediction_id": "01m56jc1cjq7vbg562hkke7e7z",
+      "snapshot_id": 16720,
+      "capture": "2026-10-18T03:54:57.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 535,
+      "prediction_id": "01m56jcsyt5cpr28cqhchsc9tg",
+      "snapshot_id": 16726,
+      "capture": "2026-10-18T03:55:22.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 536,
+      "prediction_id": "01m56jcxccg40z0k6g3tz3a9rv",
+      "snapshot_id": 16727,
+      "capture": "2026-10-18T03:55:26.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 538,
+      "prediction_id": "01m56jd49d31nmws9mf4j8pqeb",
+      "snapshot_id": 16729,
+      "capture": "2026-10-18T03:55:33.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 542,
+      "prediction_id": "01m56jdbqxmjdd3zer21mt54q2",
+      "snapshot_id": 16731,
+      "capture": "2026-10-18T03:55:40.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 544,
+      "prediction_id": "01m56jdefawmp9xxg3waqt3x2k",
+      "snapshot_id": 16732,
+      "capture": "2026-10-18T03:55:44.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 547,
+      "prediction_id": "01m56jdnp52tb47ehmrbdk2fzm",
+      "snapshot_id": 16734,
+      "capture": "2026-10-18T03:55:51.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 554,
+      "prediction_id": "01m56jea98hjpgvp7jx5j7rnpt",
+      "snapshot_id": 16740,
+      "capture": "2026-10-18T03:56:12.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 559,
+      "prediction_id": "01m56jerpnypqg6xprjq72qpta",
+      "snapshot_id": 16745,
+      "capture": "2026-10-18T03:56:26.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 550,
+      "prediction_id": "01m56jdv9pz2q03dwhm178vm5t",
+      "snapshot_id": 16736,
+      "capture": "2026-10-18T03:55:56.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 555,
+      "prediction_id": "01m56jedq7jx53wjf73yhb420y",
+      "snapshot_id": 16741,
+      "capture": "2026-10-18T03:56:15.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 523,
+      "prediction_id": "01m56jc6mxn9fhw3ab48je5aba",
+      "snapshot_id": 16721,
+      "capture": "2026-10-18T03:55:01.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 525,
+      "prediction_id": "01m56jce7m2x6dnmxqgmgvj74c",
+      "snapshot_id": 16723,
+      "capture": "2026-10-18T03:55:10.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 526,
+      "prediction_id": "01m56jchw88panv0a5745r8e1k",
+      "snapshot_id": 16724,
+      "capture": "2026-10-18T03:55:14.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 537,
+      "prediction_id": "01m56jd0s0p4sn4bbhgbqbc0v4",
+      "snapshot_id": 16728,
+      "capture": "2026-10-18T03:55:29.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 551,
+      "prediction_id": "01m56jdztnte237dh0fb805cqq",
+      "snapshot_id": 16737,
+      "capture": "2026-10-18T03:56:00.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 552,
+      "prediction_id": "01m56je3ed62dk88t6km9ajh2d",
+      "snapshot_id": 16738,
+      "capture": "2026-10-18T03:56:05.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 560,
+      "prediction_id": "01m56jetsr3zm3t30beq1q3g6d",
+      "snapshot_id": 16746,
+      "capture": "2026-10-18T03:56:30.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 553,
+      "prediction_id": "01m56je6yxbnka59s5tqkc7594",
+      "snapshot_id": 16739,
+      "capture": "2026-10-18T03:56:08.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 558,
+      "prediction_id": "01m56jen7qxg4a0b3w2b05xn41",
+      "snapshot_id": 16744,
+      "capture": "2026-10-18T03:56:24.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 556,
+      "prediction_id": "01m56jehbj4ye9929av52sr1vs",
+      "snapshot_id": 16742,
+      "capture": "2026-10-18T03:56:19.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 557,
+      "prediction_id": "01m56jekbdsegc0e3zgr40nnby",
+      "snapshot_id": 16743,
+      "capture": "2026-10-18T03:56:22.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 561,
+      "prediction_id": "01m56jews2h6t8esvayp69pttk",
+      "snapshot_id": 16747,
+      "capture": "2026-10-18T03:56:32.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 562,
+      "prediction_id": "01m56jf0s3c48rwapepn90wy1k",
+      "snapshot_id": 16748,
+      "capture": "2026-10-18T03:56:34.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 563,
+      "prediction_id": "01m56jf3zynca6cw2dwtc8apy0",
+      "snapshot_id": 16749,
+      "capture": "2026-10-18T03:56:38.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 564,
+      "prediction_id": "01m56jf75c0qweffabtk01kpv4",
+      "snapshot_id": 16750,
+      "capture": "2026-10-18T03:56:41.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 524,
+      "prediction_id": "01m56jcae3yezxj70bty04mjxw",
+      "snapshot_id": 16722,
+      "capture": "2026-10-18T03:55:06.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 527,
+      "prediction_id": "01m56jcncvykgw5yxxgt4a7t4m",
+      "snapshot_id": 16725,
+      "capture": "2026-10-18T03:55:18.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 539,
+      "prediction_id": "01m56jd7wbt07b2jmwkn8590p0",
+      "snapshot_id": 16730,
+      "capture": "2026-10-18T03:55:36.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 546,
+      "prediction_id": "01m56jdj3f2g5tacvxhyk1anb3",
+      "snapshot_id": 16733,
+      "capture": "2026-10-18T03:55:47.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 565,
+      "prediction_id": "01m56jfa7sy24w1bwscvwy2fg5",
+      "snapshot_id": 16751,
+      "capture": "2026-10-18T03:56:45.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 548,
+      "prediction_id": "01m56jdqm8rhznv7sy0r9fx4hd",
+      "snapshot_id": 16735,
+      "capture": "2026-10-18T03:55:54.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    },
+    {
+      "game_id": 566,
+      "prediction_id": "01m56jfc2gtkrt51trkq5c0z48",
+      "snapshot_id": 16752,
+      "capture": "2026-10-18T03:56:48.000000Z",
+      "joint_model_identity_sha256": "1ce817103aaf9ececd3d5e183074427d83cdb0a93872ffdde4228da8c791afac",
+      "joint_models_sha256": "c026868ba434640fd2d216270a5df099b54d22bf4d7b0d3f74b635fbfbaac611"
+    }
+  ]
+}

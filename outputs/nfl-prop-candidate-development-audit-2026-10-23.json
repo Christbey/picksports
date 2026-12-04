@@ -1,0 +1,749 @@
+{
+  "season": 2026,
+  "through": "2026-10-22",
+  "validation_status": "Retrospective development evidence; not an untouched holdout. No promotion or calibration approval.",
+  "production_changed": false,
+  "markets": {
+    "player_anytime_td": {
+      "observed_at": "2026-10-23T17:59:17-05:00",
+      "report": {
+        "comparison": "controlled_projection_baselines_only",
+        "history_comparison": "same_role_eligible_history_for_both_models",
+        "coverage": {
+          "quotes": 2458,
+          "distinct_player_game_markets": 2458,
+          "evaluated": 281,
+          "missing_actual": 2031,
+          "insufficient_history": 146,
+          "nonstarter_targets": 0,
+          "missing_identity_or_kickoff": 0,
+          "unusable_quotes": 3
+        },
+        "markets": {
+          "player_anytime_td": {
+            "n": 281,
+            "old_bias": 0.0062,
+            "new_bias": 0.006,
+            "stabilized_bias": 0.006,
+            "stabilized_bets": {
+              "bets": 106,
+              "wins": 51,
+              "losses": 55,
+              "pushes": 0,
+              "units": -8.2466,
+              "roi": -0.0778
+            },
+            "role_history_changed": 0,
+            "complete_opportunity_samples": 0,
+            "stat_fallback_samples": 281,
+            "new_better": 74,
+            "old_better": 85,
+            "ties": 122,
+            "old_bets": {
+              "bets": 105,
+              "wins": 52,
+              "losses": 53,
+              "pushes": 0,
+              "units": -5.5569,
+              "roi": -0.0529
+            },
+            "new_bets": {
+              "bets": 106,
+              "wins": 51,
+              "losses": 55,
+              "pushes": 0,
+              "units": -8.2466,
+              "roi": -0.0778
+            },
+            "old_mae": 0.5527,
+            "new_mae": 0.555,
+            "stabilized_mae": 0.555,
+            "stabilized_mae_improvement": -0.0023,
+            "unfiltered_old_mae": 0.5527,
+            "mae_improvement": -0.0023
+          }
+        },
+        "limitations": [
+          "Event-date cutoff uses stored stats as they exist now; original source revisions are unavailable.",
+          "Neutral context for both models: no reconstructed injuries, defense, pace or depth-chart adjustments.",
+          "QB targets are known starters or unknown; both baselines exclude known relief appearances. The unfiltered legacy diagnostic retains the earlier comparison history.",
+          "One projection per player/game/market; universe restricted to stored prop markets.",
+          "Returns use mean-vs-line direction with one flat unit, not the production recommendation thresholds.",
+          "Quotes use saved fetched_at, within 36 hours before kickoff; provider observation history is unavailable.",
+          "The stabilized opportunity candidate fixes volume prior strength at three effective games; it is offline and unvalidated.",
+          "A chronological date split alone does not establish an untouched holdout.",
+          "No calibration or deployment approval is inferred."
+        ]
+      },
+      "audit_command_id": "comm-a30dcaff-fc4e-4a1e-a444-cfca5fbe7a0a"
+    },
+    "player_pass_attempts": {
+      "observed_at": "2026-10-23T17:59:22-05:00",
+      "report": {
+        "comparison": "controlled_projection_baselines_only",
+        "history_comparison": "same_role_eligible_history_for_both_models",
+        "coverage": {
+          "quotes": 181,
+          "distinct_player_game_markets": 181,
+          "evaluated": 145,
+          "missing_actual": 0,
+          "insufficient_history": 29,
+          "nonstarter_targets": 7,
+          "missing_identity_or_kickoff": 0,
+          "unusable_quotes": 1
+        },
+        "markets": {
+          "player_pass_attempts": {
+            "n": 145,
+            "old_bias": -0.7619,
+            "new_bias": -0.8198,
+            "stabilized_bias": -0.7768,
+            "stabilized_bets": {
+              "bets": 144,
+              "wins": 73,
+              "losses": 71,
+              "pushes": 0,
+              "units": -7.0423,
+              "roi": -0.0489
+            },
+            "role_history_changed": 8,
+            "complete_opportunity_samples": 145,
+            "stat_fallback_samples": 0,
+            "new_better": 52,
+            "old_better": 65,
+            "ties": 28,
+            "old_bets": {
+              "bets": 144,
+              "wins": 69,
+              "losses": 75,
+              "pushes": 0,
+              "units": -14.4134,
+              "roi": -0.1001
+            },
+            "new_bets": {
+              "bets": 144,
+              "wins": 73,
+              "losses": 71,
+              "pushes": 0,
+              "units": -7.0423,
+              "roi": -0.0489
+            },
+            "old_mae": 7.8251,
+            "new_mae": 7.9744,
+            "stabilized_mae": 7.8928,
+            "stabilized_mae_improvement": -0.0677,
+            "unfiltered_old_mae": 7.7787,
+            "mae_improvement": -0.1493
+          }
+        },
+        "limitations": [
+          "Event-date cutoff uses stored stats as they exist now; original source revisions are unavailable.",
+          "Neutral context for both models: no reconstructed injuries, defense, pace or depth-chart adjustments.",
+          "QB targets are known starters or unknown; both baselines exclude known relief appearances. The unfiltered legacy diagnostic retains the earlier comparison history.",
+          "One projection per player/game/market; universe restricted to stored prop markets.",
+          "Returns use mean-vs-line direction with one flat unit, not the production recommendation thresholds.",
+          "Quotes use saved fetched_at, within 36 hours before kickoff; provider observation history is unavailable.",
+          "The stabilized opportunity candidate fixes volume prior strength at three effective games; it is offline and unvalidated.",
+          "A chronological date split alone does not establish an untouched holdout.",
+          "No calibration or deployment approval is inferred."
+        ]
+      },
+      "audit_command_id": "comm-a30dcb07-e2b9-4c16-b7e5-32dc2726f5b8"
+    },
+    "player_pass_completions": {
+      "observed_at": "2026-10-23T17:59:27-05:00",
+      "report": {
+        "comparison": "controlled_projection_baselines_only",
+        "history_comparison": "same_role_eligible_history_for_both_models",
+        "coverage": {
+          "quotes": 181,
+          "distinct_player_game_markets": 181,
+          "evaluated": 145,
+          "missing_actual": 0,
+          "insufficient_history": 29,
+          "nonstarter_targets": 7,
+          "missing_identity_or_kickoff": 0,
+          "unusable_quotes": 1
+        },
+        "markets": {
+          "player_pass_completions": {
+            "n": 145,
+            "old_bias": -0.2097,
+            "new_bias": -0.2578,
+            "stabilized_bias": -0.2301,
+            "stabilized_bets": {
+              "bets": 144,
+              "wins": 70,
+              "losses": 74,
+              "pushes": 0,
+              "units": -13.0319,
+              "roi": -0.0905
+            },
+            "role_history_changed": 8,
+            "complete_opportunity_samples": 145,
+            "stat_fallback_samples": 0,
+            "new_better": 49,
+            "old_better": 67,
+            "ties": 29,
+            "old_bets": {
+              "bets": 144,
+              "wins": 71,
+              "losses": 73,
+              "pushes": 0,
+              "units": -11.2998,
+              "roi": -0.0785
+            },
+            "new_bets": {
+              "bets": 144,
+              "wins": 69,
+              "losses": 75,
+              "pushes": 0,
+              "units": -14.9168,
+              "roi": -0.1036
+            },
+            "old_mae": 5.2356,
+            "new_mae": 5.3396,
+            "stabilized_mae": 5.3001,
+            "stabilized_mae_improvement": -0.0645,
+            "unfiltered_old_mae": 5.1821,
+            "mae_improvement": -0.104
+          }
+        },
+        "limitations": [
+          "Event-date cutoff uses stored stats as they exist now; original source revisions are unavailable.",
+          "Neutral context for both models: no reconstructed injuries, defense, pace or depth-chart adjustments.",
+          "QB targets are known starters or unknown; both baselines exclude known relief appearances. The unfiltered legacy diagnostic retains the earlier comparison history.",
+          "One projection per player/game/market; universe restricted to stored prop markets.",
+          "Returns use mean-vs-line direction with one flat unit, not the production recommendation thresholds.",
+          "Quotes use saved fetched_at, within 36 hours before kickoff; provider observation history is unavailable.",
+          "The stabilized opportunity candidate fixes volume prior strength at three effective games; it is offline and unvalidated.",
+          "A chronological date split alone does not establish an untouched holdout.",
+          "No calibration or deployment approval is inferred."
+        ]
+      },
+      "audit_command_id": "comm-a30dcb0f-5a62-4ccd-af0f-1c12ee8e1373"
+    },
+    "player_pass_interceptions": {
+      "observed_at": "2026-10-23T17:59:33-05:00",
+      "report": {
+        "comparison": "controlled_projection_baselines_only",
+        "history_comparison": "same_role_eligible_history_for_both_models",
+        "coverage": {
+          "quotes": 181,
+          "distinct_player_game_markets": 181,
+          "evaluated": 145,
+          "missing_actual": 0,
+          "insufficient_history": 29,
+          "nonstarter_targets": 7,
+          "missing_identity_or_kickoff": 0,
+          "unusable_quotes": 1
+        },
+        "markets": {
+          "player_pass_interceptions": {
+            "n": 145,
+            "old_bias": 0.0209,
+            "new_bias": 0.0203,
+            "stabilized_bias": 0.0211,
+            "stabilized_bets": {
+              "bets": 144,
+              "wins": 75,
+              "losses": 69,
+              "pushes": 0,
+              "units": -5.0316,
+              "roi": -0.0349
+            },
+            "role_history_changed": 8,
+            "complete_opportunity_samples": 145,
+            "stat_fallback_samples": 0,
+            "new_better": 40,
+            "old_better": 59,
+            "ties": 46,
+            "old_bets": {
+              "bets": 144,
+              "wins": 77,
+              "losses": 67,
+              "pushes": 0,
+              "units": -1.3852,
+              "roi": -0.0096
+            },
+            "new_bets": {
+              "bets": 144,
+              "wins": 75,
+              "losses": 69,
+              "pushes": 0,
+              "units": -5.0316,
+              "roi": -0.0349
+            },
+            "old_mae": 0.6446,
+            "new_mae": 0.6479,
+            "stabilized_mae": 0.6477,
+            "stabilized_mae_improvement": -0.0031,
+            "unfiltered_old_mae": 0.6343,
+            "mae_improvement": -0.0033
+          }
+        },
+        "limitations": [
+          "Event-date cutoff uses stored stats as they exist now; original source revisions are unavailable.",
+          "Neutral context for both models: no reconstructed injuries, defense, pace or depth-chart adjustments.",
+          "QB targets are known starters or unknown; both baselines exclude known relief appearances. The unfiltered legacy diagnostic retains the earlier comparison history.",
+          "One projection per player/game/market; universe restricted to stored prop markets.",
+          "Returns use mean-vs-line direction with one flat unit, not the production recommendation thresholds.",
+          "Quotes use saved fetched_at, within 36 hours before kickoff; provider observation history is unavailable.",
+          "The stabilized opportunity candidate fixes volume prior strength at three effective games; it is offline and unvalidated.",
+          "A chronological date split alone does not establish an untouched holdout.",
+          "No calibration or deployment approval is inferred."
+        ]
+      },
+      "audit_command_id": "comm-a30dcb17-74da-47ef-bf67-1a27e561d3dc"
+    },
+    "player_pass_tds": {
+      "observed_at": "2026-10-23T17:59:38-05:00",
+      "report": {
+        "comparison": "controlled_projection_baselines_only",
+        "history_comparison": "same_role_eligible_history_for_both_models",
+        "coverage": {
+          "quotes": 180,
+          "distinct_player_game_markets": 180,
+          "evaluated": 144,
+          "missing_actual": 0,
+          "insufficient_history": 29,
+          "nonstarter_targets": 7,
+          "missing_identity_or_kickoff": 0,
+          "unusable_quotes": 1
+        },
+        "markets": {
+          "player_pass_tds": {
+            "n": 144,
+            "old_bias": 0.0731,
+            "new_bias": 0.0652,
+            "stabilized_bias": 0.0669,
+            "stabilized_bets": {
+              "bets": 143,
+              "wins": 83,
+              "losses": 60,
+              "pushes": 0,
+              "units": 2.81,
+              "roi": 0.0197
+            },
+            "role_history_changed": 8,
+            "complete_opportunity_samples": 144,
+            "stat_fallback_samples": 0,
+            "new_better": 52,
+            "old_better": 51,
+            "ties": 41,
+            "old_bets": {
+              "bets": 143,
+              "wins": 82,
+              "losses": 61,
+              "pushes": 0,
+              "units": 0.14,
+              "roi": 0.001
+            },
+            "new_bets": {
+              "bets": 143,
+              "wins": 83,
+              "losses": 60,
+              "pushes": 0,
+              "units": 2.81,
+              "roi": 0.0197
+            },
+            "old_mae": 1.0251,
+            "new_mae": 1.0277,
+            "stabilized_mae": 1.0267,
+            "stabilized_mae_improvement": -0.0016,
+            "unfiltered_old_mae": 1.0336,
+            "mae_improvement": -0.0026
+          }
+        },
+        "limitations": [
+          "Event-date cutoff uses stored stats as they exist now; original source revisions are unavailable.",
+          "Neutral context for both models: no reconstructed injuries, defense, pace or depth-chart adjustments.",
+          "QB targets are known starters or unknown; both baselines exclude known relief appearances. The unfiltered legacy diagnostic retains the earlier comparison history.",
+          "One projection per player/game/market; universe restricted to stored prop markets.",
+          "Returns use mean-vs-line direction with one flat unit, not the production recommendation thresholds.",
+          "Quotes use saved fetched_at, within 36 hours before kickoff; provider observation history is unavailable.",
+          "The stabilized opportunity candidate fixes volume prior strength at three effective games; it is offline and unvalidated.",
+          "A chronological date split alone does not establish an untouched holdout.",
+          "No calibration or deployment approval is inferred."
+        ]
+      },
+      "audit_command_id": "comm-a30dcb1f-3cb1-4a73-8694-c66c9e7be2bb"
+    },
+    "player_pass_yds": {
+      "observed_at": "2026-10-23T17:59:43-05:00",
+      "report": {
+        "comparison": "controlled_projection_baselines_only",
+        "history_comparison": "same_role_eligible_history_for_both_models",
+        "coverage": {
+          "quotes": 180,
+          "distinct_player_game_markets": 180,
+          "evaluated": 144,
+          "missing_actual": 0,
+          "insufficient_history": 29,
+          "nonstarter_targets": 7,
+          "missing_identity_or_kickoff": 0,
+          "unusable_quotes": 1
+        },
+        "markets": {
+          "player_pass_yds": {
+            "n": 144,
+            "old_bias": 0.2144,
+            "new_bias": -0.2364,
+            "stabilized_bias": 0.0673,
+            "stabilized_bets": {
+              "bets": 143,
+              "wins": 70,
+              "losses": 73,
+              "pushes": 0,
+              "units": -10.4963,
+              "roi": -0.0734
+            },
+            "role_history_changed": 8,
+            "complete_opportunity_samples": 144,
+            "stat_fallback_samples": 0,
+            "new_better": 58,
+            "old_better": 60,
+            "ties": 26,
+            "old_bets": {
+              "bets": 143,
+              "wins": 70,
+              "losses": 73,
+              "pushes": 0,
+              "units": -10.5122,
+              "roi": -0.0735
+            },
+            "new_bets": {
+              "bets": 143,
+              "wins": 70,
+              "losses": 73,
+              "pushes": 0,
+              "units": -10.4963,
+              "roi": -0.0734
+            },
+            "old_mae": 71.6241,
+            "new_mae": 71.8391,
+            "stabilized_mae": 71.6899,
+            "stabilized_mae_improvement": -0.0658,
+            "unfiltered_old_mae": 71.0004,
+            "mae_improvement": -0.215
+          }
+        },
+        "limitations": [
+          "Event-date cutoff uses stored stats as they exist now; original source revisions are unavailable.",
+          "Neutral context for both models: no reconstructed injuries, defense, pace or depth-chart adjustments.",
+          "QB targets are known starters or unknown; both baselines exclude known relief appearances. The unfiltered legacy diagnostic retains the earlier comparison history.",
+          "One projection per player/game/market; universe restricted to stored prop markets.",
+          "Returns use mean-vs-line direction with one flat unit, not the production recommendation thresholds.",
+          "Quotes use saved fetched_at, within 36 hours before kickoff; provider observation history is unavailable.",
+          "The stabilized opportunity candidate fixes volume prior strength at three effective games; it is offline and unvalidated.",
+          "A chronological date split alone does not establish an untouched holdout.",
+          "No calibration or deployment approval is inferred."
+        ]
+      },
+      "audit_command_id": "comm-a30dcb27-3a9f-4c7d-a983-074daf6db622"
+    },
+    "player_reception_yds": {
+      "observed_at": "2026-10-23T17:59:48-05:00",
+      "report": {
+        "comparison": "controlled_projection_baselines_only",
+        "history_comparison": "same_role_eligible_history_for_both_models",
+        "coverage": {
+          "quotes": 1064,
+          "distinct_player_game_markets": 1064,
+          "evaluated": 838,
+          "missing_actual": 75,
+          "insufficient_history": 151,
+          "nonstarter_targets": 0,
+          "missing_identity_or_kickoff": 0,
+          "unusable_quotes": 6
+        },
+        "markets": {
+          "player_reception_yds": {
+            "n": 838,
+            "old_bias": -1.0469,
+            "new_bias": -1.0729,
+            "stabilized_bias": -1.0293,
+            "stabilized_bets": {
+              "bets": 832,
+              "wins": 434,
+              "losses": 398,
+              "pushes": 0,
+              "units": -11.334,
+              "roi": -0.0136
+            },
+            "role_history_changed": 0,
+            "complete_opportunity_samples": 838,
+            "stat_fallback_samples": 0,
+            "new_better": 335,
+            "old_better": 355,
+            "ties": 148,
+            "old_bets": {
+              "bets": 832,
+              "wins": 427,
+              "losses": 405,
+              "pushes": 0,
+              "units": -24.4798,
+              "roi": -0.0294
+            },
+            "new_bets": {
+              "bets": 832,
+              "wins": 432,
+              "losses": 400,
+              "pushes": 0,
+              "units": -15.1298,
+              "roi": -0.0182
+            },
+            "old_mae": 24.8338,
+            "new_mae": 24.8741,
+            "stabilized_mae": 24.849,
+            "stabilized_mae_improvement": -0.0152,
+            "unfiltered_old_mae": 24.8338,
+            "mae_improvement": -0.0403
+          }
+        },
+        "limitations": [
+          "Event-date cutoff uses stored stats as they exist now; original source revisions are unavailable.",
+          "Neutral context for both models: no reconstructed injuries, defense, pace or depth-chart adjustments.",
+          "QB targets are known starters or unknown; both baselines exclude known relief appearances. The unfiltered legacy diagnostic retains the earlier comparison history.",
+          "One projection per player/game/market; universe restricted to stored prop markets.",
+          "Returns use mean-vs-line direction with one flat unit, not the production recommendation thresholds.",
+          "Quotes use saved fetched_at, within 36 hours before kickoff; provider observation history is unavailable.",
+          "The stabilized opportunity candidate fixes volume prior strength at three effective games; it is offline and unvalidated.",
+          "A chronological date split alone does not establish an untouched holdout.",
+          "No calibration or deployment approval is inferred."
+        ]
+      },
+      "audit_command_id": "comm-a30dcb2e-f3f5-40c7-aba9-0bf27272c3fe"
+    },
+    "player_receptions": {
+      "observed_at": "2026-10-23T17:59:53-05:00",
+      "report": {
+        "comparison": "controlled_projection_baselines_only",
+        "history_comparison": "same_role_eligible_history_for_both_models",
+        "coverage": {
+          "quotes": 1057,
+          "distinct_player_game_markets": 1057,
+          "evaluated": 837,
+          "missing_actual": 72,
+          "insufficient_history": 148,
+          "nonstarter_targets": 0,
+          "missing_identity_or_kickoff": 0,
+          "unusable_quotes": 6
+        },
+        "markets": {
+          "player_receptions": {
+            "n": 837,
+            "old_bias": -0.1155,
+            "new_bias": -0.1172,
+            "stabilized_bias": -0.1134,
+            "stabilized_bets": {
+              "bets": 831,
+              "wins": 438,
+              "losses": 393,
+              "pushes": 0,
+              "units": -18.777,
+              "roi": -0.0226
+            },
+            "role_history_changed": 0,
+            "complete_opportunity_samples": 837,
+            "stat_fallback_samples": 0,
+            "new_better": 311,
+            "old_better": 353,
+            "ties": 173,
+            "old_bets": {
+              "bets": 831,
+              "wins": 431,
+              "losses": 400,
+              "pushes": 0,
+              "units": -34.0616,
+              "roi": -0.041
+            },
+            "new_bets": {
+              "bets": 831,
+              "wins": 439,
+              "losses": 392,
+              "pushes": 0,
+              "units": -16.4578,
+              "roi": -0.0198
+            },
+            "old_mae": 1.82,
+            "new_mae": 1.8272,
+            "stabilized_mae": 1.8256,
+            "stabilized_mae_improvement": -0.0056,
+            "unfiltered_old_mae": 1.82,
+            "mae_improvement": -0.0072
+          }
+        },
+        "limitations": [
+          "Event-date cutoff uses stored stats as they exist now; original source revisions are unavailable.",
+          "Neutral context for both models: no reconstructed injuries, defense, pace or depth-chart adjustments.",
+          "QB targets are known starters or unknown; both baselines exclude known relief appearances. The unfiltered legacy diagnostic retains the earlier comparison history.",
+          "One projection per player/game/market; universe restricted to stored prop markets.",
+          "Returns use mean-vs-line direction with one flat unit, not the production recommendation thresholds.",
+          "Quotes use saved fetched_at, within 36 hours before kickoff; provider observation history is unavailable.",
+          "The stabilized opportunity candidate fixes volume prior strength at three effective games; it is offline and unvalidated.",
+          "A chronological date split alone does not establish an untouched holdout.",
+          "No calibration or deployment approval is inferred."
+        ]
+      },
+      "audit_command_id": "comm-a30dcb36-a29b-4a3c-88f4-72c4f73f60ba"
+    },
+    "player_rush_attempts": {
+      "observed_at": "2026-10-23T17:59:58-05:00",
+      "report": {
+        "comparison": "controlled_projection_baselines_only",
+        "history_comparison": "same_role_eligible_history_for_both_models",
+        "coverage": {
+          "quotes": 330,
+          "distinct_player_game_markets": 330,
+          "evaluated": 279,
+          "missing_actual": 6,
+          "insufficient_history": 44,
+          "nonstarter_targets": 1,
+          "missing_identity_or_kickoff": 0,
+          "unusable_quotes": 4
+        },
+        "markets": {
+          "player_rush_attempts": {
+            "n": 279,
+            "old_bias": -0.306,
+            "new_bias": -0.2828,
+            "stabilized_bias": -0.2867,
+            "stabilized_bets": {
+              "bets": 275,
+              "wins": 138,
+              "losses": 137,
+              "pushes": 0,
+              "units": -16.8773,
+              "roi": -0.0614
+            },
+            "role_history_changed": 5,
+            "complete_opportunity_samples": 279,
+            "stat_fallback_samples": 0,
+            "new_better": 111,
+            "old_better": 117,
+            "ties": 51,
+            "old_bets": {
+              "bets": 275,
+              "wins": 136,
+              "losses": 139,
+              "pushes": 0,
+              "units": -20.6166,
+              "roi": -0.075
+            },
+            "new_bets": {
+              "bets": 275,
+              "wins": 138,
+              "losses": 137,
+              "pushes": 0,
+              "units": -16.9573,
+              "roi": -0.0617
+            },
+            "old_mae": 3.8862,
+            "new_mae": 3.9075,
+            "stabilized_mae": 3.8944,
+            "stabilized_mae_improvement": -0.0082,
+            "unfiltered_old_mae": 3.8808,
+            "mae_improvement": -0.0213
+          }
+        },
+        "limitations": [
+          "Event-date cutoff uses stored stats as they exist now; original source revisions are unavailable.",
+          "Neutral context for both models: no reconstructed injuries, defense, pace or depth-chart adjustments.",
+          "QB targets are known starters or unknown; both baselines exclude known relief appearances. The unfiltered legacy diagnostic retains the earlier comparison history.",
+          "One projection per player/game/market; universe restricted to stored prop markets.",
+          "Returns use mean-vs-line direction with one flat unit, not the production recommendation thresholds.",
+          "Quotes use saved fetched_at, within 36 hours before kickoff; provider observation history is unavailable.",
+          "The stabilized opportunity candidate fixes volume prior strength at three effective games; it is offline and unvalidated.",
+          "A chronological date split alone does not establish an untouched holdout.",
+          "No calibration or deployment approval is inferred."
+        ]
+      },
+      "audit_command_id": "comm-a30dcb3e-95da-4210-b796-be629c16c49f"
+    },
+    "player_rush_yds": {
+      "observed_at": "2026-10-23T18:00:07-05:00",
+      "report": {
+        "comparison": "controlled_projection_baselines_only",
+        "history_comparison": "same_role_eligible_history_for_both_models",
+        "coverage": {
+          "quotes": 524,
+          "distinct_player_game_markets": 524,
+          "evaluated": 395,
+          "missing_actual": 34,
+          "insufficient_history": 88,
+          "nonstarter_targets": 7,
+          "missing_identity_or_kickoff": 0,
+          "unusable_quotes": 4
+        },
+        "markets": {
+          "player_rush_yds": {
+            "n": 395,
+            "old_bias": 0.0471,
+            "new_bias": 0.1336,
+            "stabilized_bias": 0.101,
+            "stabilized_bets": {
+              "bets": 391,
+              "wins": 193,
+              "losses": 198,
+              "pushes": 0,
+              "units": -25.3474,
+              "roi": -0.0648
+            },
+            "role_history_changed": 8,
+            "complete_opportunity_samples": 395,
+            "stat_fallback_samples": 0,
+            "new_better": 149,
+            "old_better": 173,
+            "ties": 73,
+            "old_bets": {
+              "bets": 391,
+              "wins": 196,
+              "losses": 195,
+              "pushes": 0,
+              "units": -19.5473,
+              "roi": -0.05
+            },
+            "new_bets": {
+              "bets": 391,
+              "wins": 192,
+              "losses": 199,
+              "pushes": 0,
+              "units": -27.2475,
+              "roi": -0.0697
+            },
+            "old_mae": 20.9317,
+            "new_mae": 21.1033,
+            "stabilized_mae": 21.0282,
+            "stabilized_mae_improvement": -0.0965,
+            "unfiltered_old_mae": 20.9255,
+            "mae_improvement": -0.1716
+          }
+        },
+        "limitations": [
+          "Event-date cutoff uses stored stats as they exist now; original source revisions are unavailable.",
+          "Neutral context for both models: no reconstructed injuries, defense, pace or depth-chart adjustments.",
+          "QB targets are known starters or unknown; both baselines exclude known relief appearances. The unfiltered legacy diagnostic retains the earlier comparison history.",
+          "One projection per player/game/market; universe restricted to stored prop markets.",
+          "Returns use mean-vs-line direction with one flat unit, not the production recommendation thresholds.",
+          "Quotes use saved fetched_at, within 36 hours before kickoff; provider observation history is unavailable.",
+          "The stabilized opportunity candidate fixes volume prior strength at three effective games; it is offline and unvalidated.",
+          "A chronological date split alone does not establish an untouched holdout.",
+          "No calibration or deployment approval is inferred."
+        ]
+      },
+      "audit_command_id": "comm-a30dcb48-6a45-4346-94fe-c8564d035412"
+    }
+  },
+  "coverage": {
+    "quotes": 6336,
+    "distinct_player_game_markets": 6336,
+    "evaluated": 3353,
+    "missing_actual": 2218,
+    "insufficient_history": 722,
+    "nonstarter_targets": 43,
+    "missing_identity_or_kickoff": 0,
+    "unusable_quotes": 28
+  },
+  "source": "PickSports production database through authenticated Laravel Cloud commands, read-only transactions; aggregate output only."
+}

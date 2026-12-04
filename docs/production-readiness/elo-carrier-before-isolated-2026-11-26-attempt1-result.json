@@ -1,0 +1,22 @@
+{
+  "observed_at_utc": "2026-11-26T12:41:06.035384+00:00",
+  "copy_path": "/private/tmp/picksports-elo-carrier-before-verification-dcv4jw_t",
+  "source_mismatches": [],
+  "dependency_mismatches_excluding_generated_cache": [],
+  "allowed_generated_vendor_differences": [
+    "vendor/pestphp/pest/.temp/test-results"
+  ],
+  "real_env_absent": true,
+  "config_cache_absent": true,
+  "result": "expected_before_failure",
+  "tests_failed": 2,
+  "assertions": 3,
+  "seconds": 1.7,
+  "memory_limit": "128M",
+  "scope": "Corrected persisted future metric fixture against historical UTC-capture implementation; no current candidate acceptance",
+  "failures": [
+    "captured_at differs from exact admission UTC by +21600 seconds",
+    "future updated_at is asserted persisted before incorrect metric inclusion"
+  ],
+  "log_sha256": "32f6e67b325b264d1ef9df52af17b6d237ee8bd032ecaab9be47749f11135ceb"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "SOURCE_ONLY_COMPLETE_DOCUMENTATION_REVIEW",
+  "coverage_csv": "ops-durable-billing-and-remote-training-guide-two-complete-2026-11-28.csv",
+  "coverage_sha256": "03a1d9ce694a73c8b7df07d41cdb8f4b37d964a09365118390b28cb85ab5caaa",
+  "documents": 2,
+  "targeted_configuration_only": {
+    "config/ml.php": "c3149c88bfb95bda8579f595e404a248a5b0e7ead183d5434048d7838b41281d",
+    "config/billing.php": "c56783b0d4260c6c446e119c2f98180e09b1814fd76207682c0846f624b5a308"
+  },
+  "limits": "Entire two documents read. Default-off flag excerpts corroborated; dependency semantic completion not newly credited. No CLI execution, credentials, provider/network/model fitting, deployment, activation, production fact or blanket release certification. Existing exact whole source receipts remain independent; no unique-first-review count."
+}

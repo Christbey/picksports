@@ -1,0 +1,180 @@
+{
+  "id": 96,
+  "status": "ready",
+  "summary": "As of September 12, 2026 at 6:16:53 PM CT, this is a regular-season Week 1 NFC East game at Lincoln Financial Field. Both teams appear set to use their established starting quarterbacks: Jalen Hurts for Philadelphia and Jayden Daniels for Washington. Washington has no listed game-status designations; Philadelphia ruled out OLB Jonathan Greenard and listed TE Eli Stowers as questionable. The market snapshot shows Philadelphia favored by approximately 5.5 points with a total around 44.5, but these are secondary web observations and must not replace the application's sportsbook feed. Weather is warm with light wind and a nonzero rain probability; the likely effect is neutral unless precipitation worsens.",
+  "facts": [
+    {
+      "category": "qb_rotation",
+      "team_side": "home",
+      "claim": "Jalen Hurts is the Eagles' expected Week 1 starting quarterback.",
+      "certainty": "confirmed",
+      "source_urls": [
+        "https://www.nfl.com/news/2026-nfl-schedule-release-complete-slate-of-week-1-games",
+        "https://www.philadelphiaeagles.com/video/nick-sirianni-press-conference-september-9-2026"
+      ]
+    },
+    {
+      "category": "qb_rotation",
+      "team_side": "away",
+      "claim": "Jayden Daniels is the Commanders' expected Week 1 starting quarterback.",
+      "certainty": "confirmed",
+      "source_urls": [
+        "https://www.nfl.com/news/2026-nfl-schedule-release-complete-slate-of-week-1-games",
+        "https://www.commanders.com/video/press-conferences"
+      ]
+    },
+    {
+      "category": "injury",
+      "team_side": "home",
+      "claim": "Jonathan Greenard is ruled out with a pectoral injury after limited participation; Eli Stowers is questionable with a hamstring injury after limited participation.",
+      "certainty": "confirmed",
+      "source_urls": [
+        "https://www.philadelphiaeagles.com/news/commanders-vs-eagles-injury-report-jonathan-greenard-nfl-week-1-regular-season",
+        "https://www.nfl.com/news/nfl-week-1-injury-report-2026-season"
+      ]
+    },
+    {
+      "category": "injury",
+      "team_side": "away",
+      "claim": "Washington has no game-status designations for Week 1; the listed injured players were announced available.",
+      "certainty": "confirmed",
+      "source_urls": [
+        "https://www.commanders.com/news/commanders-vs-eagles-week-1-injury-report-2026",
+        "https://www.nfl.com/news/nfl-week-1-injury-report-2026-season"
+      ]
+    },
+    {
+      "category": "joint_practice",
+      "team_side": "home",
+      "claim": "Philadelphia reported full participation for all active-roster players except Greenard and Stowers, who were limited during the week.",
+      "certainty": "confirmed",
+      "source_urls": [
+        "https://www.philadelphiaeagles.com/news/commanders-vs-eagles-injury-report-jonathan-greenard-nfl-week-1-regular-season"
+      ]
+    },
+    {
+      "category": "joint_practice",
+      "team_side": "away",
+      "claim": "Washington's limited participants included Chaisson, Croskey-Merritt, Oweh, and Payne; other listed players were full participants, and no one carried a game-status designation.",
+      "certainty": "confirmed",
+      "source_urls": [
+        "https://www.commanders.com/news/commanders-vs-eagles-week-1-injury-report-2026"
+      ]
+    },
+    {
+      "category": "schedule",
+      "team_side": "both",
+      "claim": "The game is scheduled for Sunday, September 13, 2026, at 4:25 PM ET at Lincoln Financial Field.",
+      "certainty": "confirmed",
+      "source_urls": [
+        "https://www.nfl.com/news/2026-nfl-schedule-release-complete-slate-of-week-1-games"
+      ]
+    },
+    {
+      "category": "weather",
+      "team_side": "both",
+      "claim": "A secondary game-weather snapshot projected approximately 86°F, 9 mph wind, 58% humidity, and 24% precipitation probability around kickoff.",
+      "certainty": "reported",
+      "source_urls": [
+        "https://lineterminal.com/games/nfl/washington-commanders-at-philadelphia-eagles-2026-09-13",
+        "https://wageronweather.com/venues/weather/nfl/philadelphia"
+      ]
+    },
+    {
+      "category": "market",
+      "team_side": "home",
+      "claim": "A secondary odds snapshot listed Philadelphia -5.5 with a total of 44.5.",
+      "certainty": "reported",
+      "source_urls": [
+        "https://lineterminal.com/games/nfl/washington-commanders-at-philadelphia-eagles-2026-09-13",
+        "https://www.betfred.com/sports/american-football/event/35410128"
+      ]
+    },
+    {
+      "category": "market",
+      "team_side": "both",
+      "claim": "The reviewed sources do not establish reliable opening-to-current line movement.",
+      "certainty": "uncertain",
+      "source_urls": [
+        "https://lineterminal.com/games/nfl/washington-commanders-at-philadelphia-eagles-2026-09-13",
+        "https://www.betfred.com/sports/american-football/event/35410128"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.philadelphiaeagles.com/news/commanders-vs-eagles-injury-report-jonathan-greenard-nfl-week-1-regular-season",
+      "title": "Commanders vs. Eagles Injury Report",
+      "publisher": "Philadelphia Eagles",
+      "published_at": "2026-09-11",
+      "source_type": "official",
+      "provider_citation": true
+    },
+    {
+      "url": "https://www.commanders.com/news/commanders-vs-eagles-week-1-injury-report-2026",
+      "title": "Commanders vs. Eagles Week 1 injury report",
+      "publisher": "Washington Commanders",
+      "published_at": "2026-09-09",
+      "source_type": "official",
+      "provider_citation": true
+    },
+    {
+      "url": "https://www.nfl.com/news/nfl-week-1-injury-report-2026-season",
+      "title": "NFL Week 1 injury report: Player statuses for all 16 games",
+      "publisher": "NFL.com",
+      "published_at": null,
+      "source_type": "official",
+      "provider_citation": true
+    },
+    {
+      "url": "https://www.nfl.com/news/2026-nfl-schedule-release-complete-slate-of-week-1-games",
+      "title": "2026 NFL schedule release: Complete slate of Week 1 games",
+      "publisher": "NFL.com",
+      "published_at": null,
+      "source_type": "official",
+      "provider_citation": true
+    },
+    {
+      "url": "https://www.philadelphiaeagles.com/video/nick-sirianni-press-conference-september-9-2026",
+      "title": "Nick Sirianni Press Conference: September 9, 2026",
+      "publisher": "Philadelphia Eagles",
+      "published_at": "2026-09-09",
+      "source_type": "official",
+      "provider_citation": true
+    },
+    {
+      "url": "https://www.commanders.com/video/press-conferences",
+      "title": "Commanders press conferences",
+      "publisher": "Washington Commanders",
+      "published_at": "2026-09-11",
+      "source_type": "official",
+      "provider_citation": true
+    },
+    {
+      "url": "https://lineterminal.com/games/nfl/washington-commanders-at-philadelphia-eagles-2026-09-13",
+      "title": "Commanders vs. Eagles Odds & Spread",
+      "publisher": "LineTerminal",
+      "published_at": null,
+      "source_type": "odds_market",
+      "provider_citation": true
+    },
+    {
+      "url": "https://www.betfred.com/sports/american-football/event/35410128",
+      "title": "Philadelphia Eagles vs Washington Commanders Betting Odds",
+      "publisher": "Betfred",
+      "published_at": null,
+      "source_type": "odds_market",
+      "provider_citation": true
+    },
+    {
+      "url": "https://wageronweather.com/venues/weather/nfl/philadelphia",
+      "title": "Lincoln Financial Field Weather",
+      "publisher": "Wager on Weather",
+      "published_at": null,
+      "source_type": "secondary",
+      "provider_citation": true
+    }
+  ],
+  "researched_at": "2026-09-12T23:17:18.000000Z",
+  "expires_at": "2026-09-13T05:17:18.000000Z"
+}

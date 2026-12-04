@@ -1,0 +1,13 @@
+{
+  "recorded_at_utc": "2026-11-26T04:54:08.350191+00:00",
+  "private_server_identity_verified": true,
+  "server_version": "8.4.6",
+  "networking_disabled": true,
+  "migration_rows": 368,
+  "tables": 256,
+  "shutdown_exit_code": 0,
+  "socket_absent": true,
+  "pid_file_absent": true,
+  "production_mutated": false,
+  "scope": "Owned disposable socket-only server; exact data-directory/socket/port identity checked before shutdown. Credentials and row contents not exported."
+}

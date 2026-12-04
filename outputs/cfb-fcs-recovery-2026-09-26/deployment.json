@@ -1,0 +1,14 @@
+{
+  "deployment": {
+    "id": "depl-a2d6a947-fa85-4f35-a266-194a3824b978",
+    "status": "deployment.succeeded",
+    "commitHash": "75a879cd8a3411531c8fdc64bda5b7d3d6d5ed81",
+    "finishedAt": "2026-09-26T13:16:07.000000Z",
+    "failureReason": null
+  },
+  "tests": {
+    "passed": 28,
+    "assertions": 107
+  },
+  "health_http_status": 200
+}

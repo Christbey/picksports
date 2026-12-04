@@ -1,0 +1,36 @@
+{
+  "state": "PASS scoped frozenFull8 standalone/browser; no adoption/production acceptance",
+  "source_frozen": "/private/tmp/picksports-merged-full-2yfek2ni",
+  "full8_manifest": "7684da5e3f733508fa32f750e823fcc4c09cb72af7f18863a6eaca9d034dedbd",
+  "capture_sha256": "f836f0d6ab9df11b4bc3915b1376416a7b082911553f812cd3492fad5f278729",
+  "execution_receipt_sha256": "4f5aa06478945cbd9288b119a9d519562f00e3cec7baf70c6d0e370ae576cc49",
+  "plan_sha256": "d3c0af729fa87e4d9980f1559ecdbf68738e0f60103ad1127668dbd3237a8a2c",
+  "runner_sha256": "b388e0c7b29dd2b4d3ca944645b9d1840d7732905a32236eef370727a5c9dc4c",
+  "source_scope": "6571source/15859vendor/25491Node and380oldassets before/copy/after exact. Two declared browser harness cache/failure-output path substitutions only; actual appsource unchanged.",
+  "results": "Standalone:typecheck/build both0; slate28comparisons seven sports x legacy/canonical x desktop/mobile all3pages PASS; settings10variants+mapping/form/push interactions PASS. No prior-releasebaseline set, exactscreenshotcomparisons0.",
+  "before_after": "All source and25491Node bytes unchanged; syntheticenv and380mainclient/SSRassets unchanged. Only10new standalonefrontend/dist outputfiles generatedownCOW.",
+  "network": "OwnedloopbackVite fixture, browsernonloopbackblocked andsyntheticAPI/pushintercepted. No realbackend/login/provider/account/SSRserver.",
+  "cleanup": "Both scripts finally closebrowser/server; commands exit0. Initialsandboxpsinspection denied, approvedread-only ownCOWfilteredprocessprobe confirmsno remainingChrome/Node. No unrelatedprocesskilled.",
+  "browser": {
+    "channel": "chrome",
+    "path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "sha256": "c9a0f292a25c3771f1895ec3397d2cbbee3ce07ce967acd35f34a38978b4aacd",
+    "installed_version": "157.0.8103.51",
+    "download": false
+  },
+  "limits": [
+    "Syntheticfixture/browser/staticstandalone, notproductionAPI/CORS/cookie/auth/backend/SSRruntime orpriorreleasevisualparity.",
+    "Full8wholePHPgate remainsfailed2cases, cannot relabelgreen. Post8runtimeV2/futures/history excluded.",
+    "Ran alongsideOpsownedMySQL; no CPUexclusive/performance certificate."
+  ],
+  "evidence": {
+    "standalone-typecheck.log": "5d028f9c49d63a01fa3aabb9d3c361a3b6d3ad0703fa7207aecc5d5575698c59",
+    "standalone-build.log": "6214087dc652ed4d662508e3c6ab3be8a03b09db5331e9a6ebcd6cec992014c8",
+    "slate-browser.log": "acb31768ecf444af0123b02e5e0e9a19ee8740b23360b89308016e28ed4512b1",
+    "settings-browser.log": "40e3f5bb02f9ada41e2bac08a03b69ba279a1218a77ddceb67591d39a4c8908d",
+    "execution-before.json": "164de1c199d2f534d87253ac7d141e16f0a22903b0e87a8ec7228d396a1bb1d9",
+    "execution-after.json": "15cb9f4e06d3b7d28ef0ed0ecd4429c9ac7b809b4c6b055e3dbd8356bd0b07c0",
+    "execution-receipt-original-scope-wording.json": "e2d35ca56bb76b89863f773cd10d31c26146574f4508ba68272e968cd3431240",
+    "process-cleanup.json": "e3cd1249c83658a0497413e17c58923d5705a43dfa0b131722136ca1309e34d8"
+  }
+}

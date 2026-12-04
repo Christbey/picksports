@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TrainingOperationsPanel from '@/components/admin/TrainingOperationsPanel.vue';
 import { Head, router } from '@inertiajs/vue3';
 import { provide } from 'vue';
 import { Activity, Database, RefreshCw } from 'lucide-vue-next';
@@ -46,6 +47,11 @@ const breadcrumbs: BreadcrumbItem[] = [
     <AppLayout :breadcrumbs="breadcrumbs">
         <SettingsLayout full-width>
             <div class="space-y-6">
+                <TrainingOperationsPanel
+                    v-if="training_operations"
+                    sport="nfl"
+                    :initial="training_operations"
+                />
                 <header
                     class="flex flex-col gap-4 border-b pb-5 lg:flex-row lg:items-end lg:justify-between"
                 >

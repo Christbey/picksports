@@ -1,0 +1,72 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T16:37:46.247949+00:00",
+  "manifest": "/private/tmp/cfb-correlated-window-gxd0ru0t/overlay/manifest.json",
+  "manifest_sha256": "5a66266e95d75e94a720c5c7501266848433679b6644dd14e0404447978a817f",
+  "peer": "/private/tmp/root-cfb-correlation-native-final-source-peer-20261127.json",
+  "peer_sha256": "d8a555f4900bd88a96237d741e26a37c8709f34acef90ef9811707c2833741a7",
+  "changes": [
+    {
+      "path": "app/Services/Sports/CfbGameCalendarRead.php",
+      "source": "/private/tmp/cfb-correlated-window-gxd0ru0t/overlay/source/app/Services/Sports/CfbGameCalendarRead.php",
+      "sha256": "9a754c1fcdbb0b86f1e2fd20a82431aabf6358c829395dfa7035991d9f172e0f",
+      "expected_preimage_sha256": "34edc1bf94e72e4bdc99d6b2843f310220e45732725f949c9c4f25b2ecebe089",
+      "preimage": "/private/tmp/cfb-correlated-window-gxd0ru0t/overlay/preimages/app/Services/Sports/CfbGameCalendarRead.php"
+    },
+    {
+      "path": "tests/Feature/Api/V2/CfbCorrelatedCalendarWindowTest.php",
+      "source": "/private/tmp/cfb-correlated-window-gxd0ru0t/overlay/source/tests/Feature/Api/V2/CfbCorrelatedCalendarWindowTest.php",
+      "sha256": "4798a61e8ac3432f444569ef014e509d4ce87764f11b3a49d2710514b8c9e9c6",
+      "expected_preimage_sha256": null,
+      "preimage": null
+    },
+    {
+      "path": "tests/Feature/Api/V2/SportPredictionEndpointContractTest.php",
+      "source": "/private/tmp/cfb-correlated-window-gxd0ru0t/overlay/source/tests/Feature/Api/V2/SportPredictionEndpointContractTest.php",
+      "sha256": "03a3f6bbff1d57a1ecf696466aa26daa800924405d42af26fb167e6a1ba075b4",
+      "expected_preimage_sha256": "a4ad6cf3160bb9ed7856f6063f2ea7e0089d77a99276ba2223dc547ae613fa85",
+      "preimage": "/private/tmp/cfb-correlated-window-gxd0ru0t/overlay/preimages/tests/Feature/Api/V2/SportPredictionEndpointContractTest.php"
+    },
+    {
+      "path": "tests/Feature/DashboardBoardSelectionTest.php",
+      "source": "/private/tmp/cfb-correlated-window-gxd0ru0t/overlay/source/tests/Feature/DashboardBoardSelectionTest.php",
+      "sha256": "2181975d24d07bd0d3c06a44e8bb1cf8aaee940eb58e2ff64668241a66b5883c",
+      "expected_preimage_sha256": "3566194ea77706be69048c5137eb9a4f6c4217971c220ff6ccceb6baf2e13c0f",
+      "preimage": "/private/tmp/cfb-correlated-window-gxd0ru0t/overlay/preimages/tests/Feature/DashboardBoardSelectionTest.php"
+    },
+    {
+      "path": "tests/Feature/Api/V2/GameObservedStartContractTest.php",
+      "source": "/private/tmp/cfb-correlated-window-gxd0ru0t/overlay/source/tests/Feature/Api/V2/GameObservedStartContractTest.php",
+      "sha256": "2acf82811287ff6fe9b9112b47f9cd862e9b41f7659a414439e595cde420fe2e",
+      "expected_preimage_sha256": "fa0f34d0ce5c4ba17063f800475a77e965dc00e4ef4b8ad535dc67e4fe573078",
+      "preimage": "/private/tmp/cfb-correlated-window-gxd0ru0t/overlay/preimages/tests/Feature/Api/V2/GameObservedStartContractTest.php"
+    },
+    {
+      "path": "tests/Feature/Api/V2/SportGameEndpointContractTest.php",
+      "source": "/private/tmp/cfb-correlated-window-gxd0ru0t/overlay/source/tests/Feature/Api/V2/SportGameEndpointContractTest.php",
+      "sha256": "a04354204698bac1af7fc61977c3f2d4032004d09664712a82f004f36b7432c7",
+      "expected_preimage_sha256": "a7db94786a162a3ac5ca5cab4318e3ace0483a2cd6aa08f373a789da83e4c669",
+      "preimage": "/private/tmp/cfb-correlated-window-gxd0ru0t/overlay/preimages/tests/Feature/Api/V2/SportGameEndpointContractTest.php"
+    },
+    {
+      "path": "docs/api-v2-endpoint-contracts.md",
+      "source": "/private/tmp/cfb-correlated-window-gxd0ru0t/overlay/source/docs/api-v2-endpoint-contracts.md",
+      "sha256": "3e07ec10537fe9e9011f8b49850505cfd0d1c8bd5830614ac32a04fb0e2a78ee",
+      "expected_preimage_sha256": "49b5bf4c558719107a6c05fb328ed820d0908eaf370772023df9fd5a81967b16",
+      "preimage": "/private/tmp/cfb-correlated-window-gxd0ru0t/overlay/preimages/docs/api-v2-endpoint-contracts.md"
+    },
+    {
+      "path": "tests/Integration/MySql/CfbGenericWindowRecoveryTest.php",
+      "source": "/private/tmp/cfb-correlated-window-gxd0ru0t/overlay/source/tests/Integration/MySql/CfbGenericWindowRecoveryTest.php",
+      "sha256": "639eb3f363f1f4d0d8f4fc16accd41a5df6729bc92aeef9bef2cc79ec5d104f5",
+      "expected_preimage_sha256": "f5ddbaff206abb9f3fc3994c5873b5a8e04699683c4ce008fb7fc8d6aee137aa",
+      "preimage": "/private/tmp/cfb-correlated-window-gxd0ru0t/overlay/preimages/tests/Integration/MySql/CfbGenericWindowRecoveryTest.php"
+    }
+  ],
+  "proof": "Separate portable198/4167, actualnativebefore1SQL1054fail2assert thenafter4/46at128M, schema382/269",
+  "full_seventh_excludes_these_changes": true,
+  "shared_application_changed": false,
+  "production_changed": false,
+  "native_fixture_cleanup": "Exact382/269/source/dependencies/assets/syntheticenv stable, serverstopped/socketPIDabsent, no grants/instrumentchanges",
+  "next_gate": "FreshcombinedPHP/UI/build/integration required"
+}

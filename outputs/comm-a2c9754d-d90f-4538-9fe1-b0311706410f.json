@@ -1,0 +1,5 @@
+{
+  "status": "command.success",
+  "output": "{\"1.1.0\":{\"qualified_games\":92,\"excluded\":{\"unverified_or_unqualified_frozen_prediction\":534},\"configuration_hashes\":[\"652849dc19cd591d397fb3b855d75e67226c0d27183260eaea9bac2a6f66c888\"],\"evaluation\":{\"status\":\"insufficient_evidence\",\"reason\":\"minimum_unique_games_100_50_50\",\"counts\":{\"train\":0,\"validation\":29,\"test\":63}}},\"1.6.2\":{\"qualified_games\":0,\"excluded\":[],\"configuration_hashes\":[],\"evaluation\":{\"status\":\"insufficient_evidence\",\"reason\":\"minimum_unique_games_100_50_50\",\"counts\":{\"train\":0,\"validation\":0,\"test\":0}}}}\n",
+  "exitCode": 0
+}

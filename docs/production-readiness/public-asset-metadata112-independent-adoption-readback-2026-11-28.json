@@ -1,0 +1,39 @@
+{
+  "status": "ACCEPTED_INDEPENDENT_13_POSTCONDITION_READBACK",
+  "journal_sha256": "a476c8d76243825096b06de70f2e5fdff0901230d27eb9e7ae5d81b78853c0aa",
+  "author_receipt_sha256": "5c69cdce0cb8afb0f442d05d0b774d8cba03612b219174ca25ac2fe2d5d6f50f",
+  "verified_targets": {
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/public/site.webmanifest": "21beb48e116a756e1150f96d0c78fce14b1414d30d2691b11694be08be2ce0de",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/resources/views/app.blade.php": "c210080c7603c3cd56ad66f4d15a8a3a676435bbadeeed079e0c375a9eb6386b",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/production-readiness/public-asset-metadata-repair-2026-11-28.json": "7a98c1415f7ae07980c87c444eb31557ae639ae8cd8ee14401e70db3af5362b9",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/production-readiness/public-asset-metadata-independent-peer-2026-11-28.json": "54162aea51d0b52b4cc1d2cd680c587970ac94d4f19419c8537d8a29cd54a5ee",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/production-readiness/public-asset-metadata-adoption-2026-11-28.json": "5c69cdce0cb8afb0f442d05d0b774d8cba03612b219174ca25ac2fe2d5d6f50f",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/production-readiness/actual-main-scoped-repair-adoptions-2026-11-27.json": "6178930527739e89f03c1087e7b1402c8ce9b0ce1689255e6dcaf33cf84a0606",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/production-readiness/findings.csv": "b74cbcdfb5b612a75ce78bbcaf72398b741d9fd645fd7d3e6a42118310646a65",
+    "/Users/bey/Herd/github/picksports/docs/production-readiness/public-asset-metadata-repair-2026-11-28.json": "7a98c1415f7ae07980c87c444eb31557ae639ae8cd8ee14401e70db3af5362b9",
+    "/Users/bey/Herd/github/picksports/docs/production-readiness/public-asset-metadata-independent-peer-2026-11-28.json": "54162aea51d0b52b4cc1d2cd680c587970ac94d4f19419c8537d8a29cd54a5ee",
+    "/Users/bey/Herd/github/picksports/docs/production-readiness/public-asset-metadata-adoption-2026-11-28.json": "5c69cdce0cb8afb0f442d05d0b774d8cba03612b219174ca25ac2fe2d5d6f50f",
+    "/Users/bey/Herd/github/picksports/docs/production-readiness/actual-main-scoped-repair-adoptions-2026-11-27.json": "6178930527739e89f03c1087e7b1402c8ce9b0ce1689255e6dcaf33cf84a0606",
+    "/Users/bey/Herd/github/picksports/docs/production-readiness/findings.csv": "b74cbcdfb5b612a75ce78bbcaf72398b741d9fd645fd7d3e6a42118310646a65",
+    "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/public-asset-metadata-adoption-receipt.json": "5c69cdce0cb8afb0f442d05d0b774d8cba03612b219174ca25ac2fe2d5d6f50f"
+  },
+  "verified_backup_hashes": {
+    "/private/tmp/root-public-asset-metadata-repair-20261128/adoption-backups/0": "09f3b39eb6c7b57613301bc09ab8b0d4fedec7ccd1294edf69948472547fba16",
+    "/private/tmp/root-public-asset-metadata-repair-20261128/adoption-backups/1": "fc5feff87ce1dabeeea4670082b4b9133aaa02a9c5ea8d0dca07c7a0b4ecab36",
+    "/private/tmp/root-public-asset-metadata-repair-20261128/adoption-backups/5": "8b47fbb152c33704ba0c2942fa8a5718b0c3d2fa4a7d2401dabbc9b56a42390b",
+    "/private/tmp/root-public-asset-metadata-repair-20261128/adoption-backups/6": "1b8d1a8dddf6518f891065aaa9dbb976c0e85eafa55a380aec64f312948e60d9",
+    "/private/tmp/root-public-asset-metadata-repair-20261128/adoption-backups/10": "8b47fbb152c33704ba0c2942fa8a5718b0c3d2fa4a7d2401dabbc9b56a42390b",
+    "/private/tmp/root-public-asset-metadata-repair-20261128/adoption-backups/11": "1b8d1a8dddf6518f891065aaa9dbb976c0e85eafa55a380aec64f312948e60d9"
+  },
+  "private2posts_match_peer": true,
+  "shared2application_paths_equal_their_own_author_preimages": {
+    "/Users/bey/Herd/github/picksports/public/site.webmanifest": "09f3b39eb6c7b57613301bc09ab8b0d4fedec7ccd1294edf69948472547fba16",
+    "/Users/bey/Herd/github/picksports/resources/views/app.blade.php": "0f32fe69aacbcd81d315572ce7ad660ccdc1cf781b735af7cbdb058b679ee5df"
+  },
+  "index112_sha256": "6178930527739e89f03c1087e7b1402c8ce9b0ce1689255e6dcaf33cf84a0606",
+  "prior111_exact_prefix": true,
+  "initial_readback_assumption_refused": "First read-only check incorrectly assumed shared Blade preimage matched private Blade preimage; assertion refused without writes. Actual author receipt records distinct shared0f32/privatefc5 hashes, both verified correctly here. This was a reviewer assumption, not application drift.",
+  "no_execution_or_semantic_reread": true,
+  "scope": "Exact13target/backup/index readback and alreadyaccepted2sourceposts only; no new browser/production/remoteimage/fullapplication certification.",
+  "utc": "2026-11-28T07:44:16.125843+00:00"
+}

@@ -1,0 +1,1233 @@
+{
+  "status": "HOLD_RELEASE_DECISION_EVIDENCE_PACKET_NOT_READINESS_CERTIFICATE",
+  "created_at_utc": "2026-12-01T07:14:01.500471+00:00",
+  "candidate": {
+    "head": "91ed115bb2eec8426edfbf028f3088620c24d6e0",
+    "tree": "d093863404a5f8a1db935bd63eacdc196ae2fa8b",
+    "parent": "cdf5c7972de42f47abaf76bcc4e024d3bb9457a1",
+    "pr": 198,
+    "pushed": true,
+    "merge_deploy_performed": false
+  },
+  "authorization_boundary": {
+    "staging_creation": false,
+    "production_mutation_or_deployment": false,
+    "scientific_approval_or_activation": false,
+    "real_charges_messages_or_provider_refresh": false
+  },
+  "qualified_local": {
+    "portable": {
+      "tests": 11207,
+      "assertions": 76257,
+      "unsuccessful": 0
+    },
+    "native": {
+      "tests": 2413,
+      "assertions": 15800,
+      "unsuccessful": 0
+    },
+    "upgrade": {
+      "migrations": 389,
+      "preserved_original_batches": 356,
+      "single_new_batch_migrations": 33,
+      "application_rows_preserved": 143,
+      "physical_tables": 273,
+      "negative_schema_controls": 11
+    }
+  },
+  "hosted_evidence": {
+    "sdk_quality_source_bound_terminal": {
+      "proof": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/quality-sdk-terminal/source-terminal-reconciliation.json",
+      "sha256": "9e2aaa893b19d41428ae3505c03afd845c4204a412bf153fd14863cbeb9a6894",
+      "jobs": 4,
+      "actual_checkout": "53c6627738416e3a5c8ef065ed3cbeb566dd6a41",
+      "tree": "2c7789c4f6cb2d92a8665318d335907d6203035b",
+      "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-hosted-cdf5c797-sdk-quality-rjp6g4sk",
+      "manifest_sha256": "bddc65979213901c11fe944f474e32b5f75cb5a2139f0cfbef4ce732afe1c96e",
+      "limits": "Scoped SDK/quality only; core full/native and operational/independent acceptance remain open."
+    },
+    "supplemental_source_bound_terminal": {
+      "proof": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/supplemental-terminal/source-terminal-reconciliation.json",
+      "sha256": "475c2126dc1ed05fc07a23d94574ad9e6b6f689ba6e1cb5a0f40384bb6f4d14d",
+      "jobs": 10,
+      "artifacts": 3,
+      "zip_members": 29,
+      "actual_checkout": "53c6627738416e3a5c8ef065ed3cbeb566dd6a41",
+      "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-hosted-cdf5c797-supplemental-fo8zirzh",
+      "manifest_sha256": "d5cc976eb67b3ae59f522fbae9089e5f96dcfce43ac1a74e8877c36134599663",
+      "scope_results": {
+        "ML": {
+          "mlb": 99,
+          "nfl": 154
+        },
+        "frontend": 673,
+        "redis": [
+          {
+            "tests": 9,
+            "assertions": 54
+          },
+          {
+            "tests": 9,
+            "assertions": 37
+          }
+        ],
+        "browser": {
+          "slate": 28,
+          "settings": 10,
+          "selected_accessibility": 20,
+          "supplemental_profiles": 13,
+          "CSP": 4
+        },
+        "quality_pint_files": 4127,
+        "owned_ARM_runtime": {
+          "wheels": 34,
+          "phases": 17,
+          "source_bindings": 55,
+          "runtime_admission_inputs": 9,
+          "ordinary_interop_replay": 4,
+          "production_activation": false
+        }
+      },
+      "limits": "Separate scoped results; no full core, manual accessibility or actual fleet acceptance."
+    },
+    "historical_core_in_progress_observation": {
+      "run_id": 46582316949,
+      "status": "queued",
+      "conclusion": "",
+      "job_counts": {
+        "('completed', 'success')": 17,
+        "('in_progress', '')": 11,
+        "('queued', '')": 2
+      },
+      "unsuccessful_jobs": [],
+      "metadata": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/46582316949-current-view.json",
+      "sha256": "626a32db53e05aab7824ba527d1d9c53975186f214a98e91b99f1458e15778d2",
+      "observation": "Repolled same actual run after30second bounded wait; no restart."
+    },
+    "core_terminal_failed": {
+      "run_id": 46582316949,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "jobs": {
+        "success": 28,
+        "cancelled": 2,
+        "failed_completeness": 2
+      },
+      "case_proof": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/cancelled-epoch-case-reconciliation.json",
+      "case_proof_sha256": "2c33cb7f3cba72d551116a535fde8c652d3ebb8df00e5123d8db2b0b8e9c7985",
+      "case_reconciliation": {
+        "status": "CDF_HOSTED_CANCELLED_EPOCH_COMPLETE_IDENTITY_ACCOUNTING_NOT_ACCEPTANCE",
+        "head": "cdf5c7972de42f47abaf76bcc4e024d3bb9457a1",
+        "tree": "2c7789c4f6cb2d92a8665318d335907d6203035b",
+        "checkout": "53c6627738416e3a5c8ef065ed3cbeb566dd6a41",
+        "php": {
+          "planned": 11207,
+          "finished": 11179,
+          "canonical_passed": 11179,
+          "canonical_unsuccessful": 0,
+          "unexecuted": 28,
+          "missing_explained_by_cancelled_lane5": true,
+          "unexplained_missing": 0,
+          "duplicate_identities": 0,
+          "complete_canonical_JUnit_identity_join_cases": 10672,
+          "canonical_passed_without_finalized_JUnit": 507,
+          "known_junit_totals": {
+            "tests": 10672,
+            "assertions": 72454,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          "complete_assertion_total": null,
+          "lanes": [
+            {
+              "lane": 1,
+              "planned": 2122,
+              "finished": 2122,
+              "passed": 2122,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 2122,
+                "assertions": 20600,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": null,
+              "not_started_ids": [],
+              "started_information": "Complete finished set implies all started"
+            },
+            {
+              "lane": 2,
+              "planned": 2219,
+              "finished": 2219,
+              "passed": 2219,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 2219,
+                "assertions": 11702,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": null,
+              "not_started_ids": [],
+              "started_information": "Complete finished set implies all started"
+            },
+            {
+              "lane": 3,
+              "planned": 2154,
+              "finished": 2154,
+              "passed": 2154,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 2154,
+                "assertions": 12350,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": null,
+              "not_started_ids": [],
+              "started_information": "Complete finished set implies all started"
+            },
+            {
+              "lane": 4,
+              "planned": 2439,
+              "finished": 2439,
+              "passed": 2439,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 2439,
+                "assertions": 14856,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": null,
+              "not_started_ids": [],
+              "started_information": "Complete finished set implies all started"
+            },
+            {
+              "lane": 5,
+              "planned": 535,
+              "finished": 507,
+              "passed": 507,
+              "unsuccessful": 0,
+              "canonical_end": false,
+              "junit": null,
+              "junit_unavailable_reason": "Zero-byte JUnit after authoritative30minute cancellation",
+              "unexecuted_ids": [
+                "P\\Tests\\Integration\\SQLite\\CFB\\GenericShadowPersistenceBoundaryTest::__pest_evaluable_it_preserves_supported_finite_generic_zero_and_signed_numeric_storage_boundaries#dataset \"overflow delta\"",
+                "P\\Tests\\Integration\\SQLite\\CFB\\ImportFpiAtomicAdmissionTest::__pest_evaluable_it_does_not_persist_inferred_identity_bindings_from_a_rejected_complete_batch",
+                "P\\Tests\\Integration\\SQLite\\CFB\\ImportFpiAtomicAdmissionTest::__pest_evaluable_it_preserves_existing_rating_bytes_when_required_source_admission_fails#dataset \"duplicate team batch\"",
+                "P\\Tests\\Integration\\SQLite\\CFB\\ImportFpiAtomicAdmissionTest::__pest_evaluable_it_preserves_existing_rating_bytes_when_required_source_admission_fails#dataset \"unmatched partial batch\"",
+                "P\\Tests\\Integration\\SQLite\\CFB\\ImportFpiAtomicAdmissionTest::__pest_evaluable_it_preserves_existing_rating_bytes_when_required_source_admission_fails#dataset \"unusable required row\"",
+                "P\\Tests\\Integration\\SQLite\\CFB\\ImportFpiAtomicAdmissionTest::__pest_evaluable_it_rolls_back_earlier_rating_writes_when_a_later_source_row_throws",
+                "P\\Tests\\Integration\\SQLite\\CFB\\ImportFpiAtomicAdmissionTest::__pest_evaluable_it_uses_only_the_two_supported_football_mapping_scopes#('americanfootball_ncaaf', 0)",
+                "P\\Tests\\Integration\\SQLite\\CFB\\ImportFpiAtomicAdmissionTest::__pest_evaluable_it_uses_only_the_two_supported_football_mapping_scopes#('cbb', 1)",
+                "P\\Tests\\Integration\\SQLite\\CFB\\ImportFpiAtomicAdmissionTest::__pest_evaluable_it_uses_only_the_two_supported_football_mapping_scopes#('cfb', 0)",
+                "P\\Tests\\Integration\\SQLite\\CFB\\ImportFpiRequiredDataTest::__pest_evaluable_it_accepts_a_complete_usable_mapped_FPI_response",
+                "P\\Tests\\Integration\\SQLite\\CFB\\ImportFpiRequiredDataTest::__pest_evaluable_it_accepts_unchanged_numeric_ratings_without_pretending_their_source_timestamp_advanced",
+                "P\\Tests\\Integration\\SQLite\\CFB\\ImportFpiRequiredDataTest::__pest_evaluable_it_fails_a_required_rating_refresh_on_an_empty_provider_response",
+                "P\\Tests\\Integration\\SQLite\\CFB\\ImportFpiRequiredDataTest::__pest_evaluable_it_fails_a_required_rating_refresh_when_no_returned_team_can_be_mapped",
+                "P\\Tests\\Integration\\SQLite\\CFB\\ImportFpiRequiredDataTest::__pest_evaluable_it_rejects_a_partially_mapped_provider_response_in_complete_coverage_mode",
+                "P\\Tests\\Integration\\SQLite\\CFB\\ImportFpiRequiredDataTest::__pest_evaluable_it_rejects_missing_ratings_for_a_known_FBS_team_in_complete_coverage_mode",
+                "P\\Tests\\Integration\\SQLite\\CFB\\ImportFpiRequiredDataTest::__pest_evaluable_it_shares_a_provider_fetch_across_FPI_import_runs_and_preserves_the_observation_time_for_each_week",
+                "P\\Tests\\Integration\\SQLite\\CFB\\MoneylineCalibrationTest::__pest_evaluable_it_excludes_archived_Elo_versions_and_uses_exact_pregame_ratings_without_claiming_live_historical_evidence",
+                "P\\Tests\\Integration\\SQLite\\CFB\\MoneylineCalibrationTest::__pest_evaluable_it_reconstructs_the_exact_pregame_elo_and_never_uses_the_result_as_a_feature",
+                "P\\Tests\\Integration\\SQLite\\CFB\\MoneylineCalibrationTest::__pest_evaluable_it_records_an_observed_canonical_shadow_without_changing_the_published_probability",
+                "P\\Tests\\Integration\\SQLite\\CFB\\MoneylineCalibrationTest::__pest_evaluable_it_refuses_to_train_a_calibration_challenger_from_unverified_retrospective_rows",
+                "P\\Tests\\Integration\\SQLite\\CFB\\MoneylineCalibrationTest::__pest_evaluable_it_refuses_to_train_without_four_independent_seasons",
+                "P\\Tests\\Integration\\SQLite\\CFB\\MoneylineCalibrationTest::__pest_evaluable_it_trains_with_season_boundaries_and_registers_only_a_challenger",
+                "P\\Tests\\Integration\\SQLite\\CalculationReleaseApprovalDefinitionBoundaryTest::__pest_evaluable_it_refuses_a_calculation_approval_whose_frozen_definition_changes_during_persistence_callbacks#('approved_hydration')",
+                "P\\Tests\\Integration\\SQLite\\CalculationReleaseApprovalDefinitionBoundaryTest::__pest_evaluable_it_refuses_a_calculation_approval_whose_frozen_definition_changes_during_persistence_callbacks#('approved_raw')",
+                "P\\Tests\\Integration\\SQLite\\CalculationReleaseApprovalDefinitionBoundaryTest::__pest_evaluable_it_refuses_a_calculation_approval_whose_frozen_definition_changes_during_persistence_callbacks#('draft_hydration')",
+                "P\\Tests\\Integration\\SQLite\\CalculationReleaseApprovalDefinitionBoundaryTest::__pest_evaluable_it_refuses_a_calculation_approval_whose_frozen_definition_changes_during_persistence_callbacks#('draft_raw')",
+                "P\\Tests\\Integration\\SQLite\\CalculationReleaseApprovalDefinitionBoundaryTest::__pest_evaluable_it_refuses_a_calculation_approval_whose_frozen_definition_changes_during_persistence_callbacks#('saved')",
+                "P\\Tests\\Integration\\SQLite\\CalculationReleaseApprovalDefinitionBoundaryTest::__pest_evaluable_it_refuses_a_calculation_approval_whose_frozen_definition_changes_during_persistence_callbacks#('saving')"
+              ],
+              "unfinished_started_ids": null,
+              "not_started_ids": null,
+              "started_information": "Only finished cases known; remaining starts unknown"
+            },
+            {
+              "lane": 6,
+              "planned": 314,
+              "finished": 314,
+              "passed": 314,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 314,
+                "assertions": 2225,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": null,
+              "not_started_ids": [],
+              "started_information": "Complete finished set implies all started"
+            },
+            {
+              "lane": 7,
+              "planned": 321,
+              "finished": 321,
+              "passed": 321,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 321,
+                "assertions": 1953,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": null,
+              "not_started_ids": [],
+              "started_information": "Complete finished set implies all started"
+            },
+            {
+              "lane": 8,
+              "planned": 286,
+              "finished": 286,
+              "passed": 286,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 286,
+                "assertions": 1867,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": null,
+              "not_started_ids": [],
+              "started_information": "Complete finished set implies all started"
+            },
+            {
+              "lane": 9,
+              "planned": 420,
+              "finished": 420,
+              "passed": 420,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 420,
+                "assertions": 3170,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": null,
+              "not_started_ids": [],
+              "started_information": "Complete finished set implies all started"
+            },
+            {
+              "lane": 10,
+              "planned": 393,
+              "finished": 393,
+              "passed": 393,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 393,
+                "assertions": 3691,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": null,
+              "not_started_ids": [],
+              "started_information": "Complete finished set implies all started"
+            },
+            {
+              "lane": 11,
+              "planned": 4,
+              "finished": 4,
+              "passed": 4,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 4,
+                "assertions": 40,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": null,
+              "not_started_ids": [],
+              "started_information": "Complete finished set implies all started"
+            }
+          ],
+          "archives": [
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/php-ci-results-1.zip",
+              "sha256": "a1e5aa2ac0e8627ca00301e71c42bd58c2962776d61e4a1a2a2adcfe50037502"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/php-ci-results-10.zip",
+              "sha256": "3d36f07cd44a24e4b041d8734e9badb438e92c12af477f0e5ae0310263d88273"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/php-ci-results-11.zip",
+              "sha256": "b4e02934a00c2cf9417000dd1753f9e15f2a5c46f8246af06e72da0acf9627cd"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/php-ci-results-2.zip",
+              "sha256": "3b7f24eb9071c042a56b2615b75a913553eb9c054a3bf1031409f58bf5dc819a"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/php-ci-results-3.zip",
+              "sha256": "5e0f15283b7095e8b9fe3f6b920513277258707fb6ef08f6c1c68b4c34addb96"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/php-ci-results-4.zip",
+              "sha256": "57ef7fc50180c13bcb37a11682b885c8c03f8698787e86c9c07a81577a795d89"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/php-ci-results-5.zip",
+              "sha256": "baf8c7a7fb1287192c96506718b4b7540466e67f395c6631a70ee78bb8f70ba1"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/php-ci-results-6.zip",
+              "sha256": "38e12fb4bf17664fea57a7123ae684579c6e9b6824fee73d10957a045d7f793d"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/php-ci-results-7.zip",
+              "sha256": "07191a62170dd537917d8235821879b17d0b262d692df0d91cc7a41c8103ddaf"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/php-ci-results-8.zip",
+              "sha256": "dfe9c2cbbbf133e67b60552904824ff9c1eddb2ee4994b77cf27a568cfdfbfc9"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/php-ci-results-9.zip",
+              "sha256": "083f4d689c9e817c2b6345dffc94fffaea9bb91416400c25d87951c8877c1c1d"
+            }
+          ]
+        },
+        "native": {
+          "planned": 2413,
+          "finished": 2397,
+          "canonical_passed": 2397,
+          "canonical_unsuccessful": 0,
+          "unexecuted": 16,
+          "missing_explained_by_cancelled_lane5": true,
+          "unexplained_missing": 0,
+          "duplicate_identities": 0,
+          "complete_canonical_JUnit_identity_join_cases": 2371,
+          "canonical_passed_without_finalized_JUnit": 26,
+          "known_junit_totals": {
+            "tests": 2371,
+            "assertions": 15220,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          "complete_assertion_total": null,
+          "lanes": [
+            {
+              "lane": 1,
+              "planned": 15,
+              "finished": 15,
+              "passed": 15,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 15,
+                "assertions": 858,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": [],
+              "not_started_ids": [],
+              "started_information": "explicit preparation stream"
+            },
+            {
+              "lane": 2,
+              "planned": 36,
+              "finished": 36,
+              "passed": 36,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 36,
+                "assertions": 590,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": [],
+              "not_started_ids": [],
+              "started_information": "explicit preparation stream"
+            },
+            {
+              "lane": 3,
+              "planned": 74,
+              "finished": 74,
+              "passed": 74,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 74,
+                "assertions": 924,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": [],
+              "not_started_ids": [],
+              "started_information": "explicit preparation stream"
+            },
+            {
+              "lane": 4,
+              "planned": 36,
+              "finished": 36,
+              "passed": 36,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 36,
+                "assertions": 546,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": [],
+              "not_started_ids": [],
+              "started_information": "explicit preparation stream"
+            },
+            {
+              "lane": 5,
+              "planned": 42,
+              "finished": 26,
+              "passed": 26,
+              "unsuccessful": 0,
+              "canonical_end": false,
+              "junit": null,
+              "junit_unavailable_reason": "Zero-byte JUnit after authoritative30minute cancellation",
+              "unexecuted_ids": [
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_excludes_a_truly_future_metric_on_the_unchanged_UTC_SQL_session",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_invalidates_a_token_after_replacement_by_a_UTC_PDO_for_the_same_physical_target",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_invalidates_a_token_when_its_unchanged_PDO_changes_selected_database",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_invalidates_captured_evidence_when_the_same_PDO_session_clock_changes",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_never_admits_a_future_metric_after_the_actual_synchronizer_runs_on_a_mixed_SQL_session",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_refuses_a_UTC_read_PDO_pointed_at_a_different_database",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_refuses_a_mixed_session_canonical_event_cutoff_before_selecting_inputs",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_refuses_an_incompatible_declared_policy_without_changing_the_physical_target_or_actual_session",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_refuses_an_independently_non_UTC_read_PDO_without_changing_either_session",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_retains_a_valid_past_metric_or_explicitly_refuses_after_mixed_session_identity_synchronization",
+                "P\\Tests\\Integration\\MySql\\LegacyEloRolloverMigrationUpgradeTest::__pest_evaluable_it_adds_legacy_rollover_receipts_to_a_populated_384_migration_native_schema_without_rewriting_existing_state",
+                "P\\Tests\\Integration\\MySql\\StripeWebhookSnapshotTest::__pest_evaluable_it_detects_subscription_and_item_drift_with_current_locked_reads_despite_an_older_snapshot#('item')",
+                "P\\Tests\\Integration\\MySql\\StripeWebhookSnapshotTest::__pest_evaluable_it_detects_subscription_and_item_drift_with_current_locked_reads_despite_an_older_snapshot#('subscription')",
+                "P\\Tests\\Integration\\MySql\\StripeWebhookSnapshotTest::__pest_evaluable_it_refuses_retired_standalone_cancellation_before_provider_lookup_or_another_connection_write",
+                "P\\Tests\\Integration\\MySql\\WnbaEloPublicationSnapshotTest::__pest_evaluable_it_computes_from_current_game_and_team_facts_after_an_older_repeatable_read_snapshot",
+                "P\\Tests\\Integration\\MySql\\WnbaEloPublicationSnapshotTest::__pest_evaluable_it_does_not_reapply_history_published_by_a_named_writer_behind_an_old_snapshot"
+              ],
+              "unfinished_started_ids": [
+                "P\\Tests\\Integration\\MySql\\StripeWebhookSnapshotTest::__pest_evaluable_it_detects_subscription_and_item_drift_with_current_locked_reads_despite_an_older_snapshot#('subscription')"
+              ],
+              "not_started_ids": [
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_excludes_a_truly_future_metric_on_the_unchanged_UTC_SQL_session",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_invalidates_a_token_after_replacement_by_a_UTC_PDO_for_the_same_physical_target",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_invalidates_a_token_when_its_unchanged_PDO_changes_selected_database",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_invalidates_captured_evidence_when_the_same_PDO_session_clock_changes",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_never_admits_a_future_metric_after_the_actual_synchronizer_runs_on_a_mixed_SQL_session",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_refuses_a_UTC_read_PDO_pointed_at_a_different_database",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_refuses_a_mixed_session_canonical_event_cutoff_before_selecting_inputs",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_refuses_an_incompatible_declared_policy_without_changing_the_physical_target_or_actual_session",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_refuses_an_independently_non_UTC_read_PDO_without_changing_either_session",
+                "P\\Tests\\Integration\\MySql\\EloSqlSessionClockAdmissionTest::__pest_evaluable_it_retains_a_valid_past_metric_or_explicitly_refuses_after_mixed_session_identity_synchronization",
+                "P\\Tests\\Integration\\MySql\\LegacyEloRolloverMigrationUpgradeTest::__pest_evaluable_it_adds_legacy_rollover_receipts_to_a_populated_384_migration_native_schema_without_rewriting_existing_state",
+                "P\\Tests\\Integration\\MySql\\StripeWebhookSnapshotTest::__pest_evaluable_it_detects_subscription_and_item_drift_with_current_locked_reads_despite_an_older_snapshot#('item')",
+                "P\\Tests\\Integration\\MySql\\StripeWebhookSnapshotTest::__pest_evaluable_it_refuses_retired_standalone_cancellation_before_provider_lookup_or_another_connection_write",
+                "P\\Tests\\Integration\\MySql\\WnbaEloPublicationSnapshotTest::__pest_evaluable_it_computes_from_current_game_and_team_facts_after_an_older_repeatable_read_snapshot",
+                "P\\Tests\\Integration\\MySql\\WnbaEloPublicationSnapshotTest::__pest_evaluable_it_does_not_reapply_history_published_by_a_named_writer_behind_an_old_snapshot"
+              ],
+              "started_information": "explicit preparation stream"
+            },
+            {
+              "lane": 6,
+              "planned": 38,
+              "finished": 38,
+              "passed": 38,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 38,
+                "assertions": 441,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": [],
+              "not_started_ids": [],
+              "started_information": "explicit preparation stream"
+            },
+            {
+              "lane": 7,
+              "planned": 28,
+              "finished": 28,
+              "passed": 28,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 28,
+                "assertions": 661,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": [],
+              "not_started_ids": [],
+              "started_information": "explicit preparation stream"
+            },
+            {
+              "lane": 8,
+              "planned": 31,
+              "finished": 31,
+              "passed": 31,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 31,
+                "assertions": 419,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": [],
+              "not_started_ids": [],
+              "started_information": "explicit preparation stream"
+            },
+            {
+              "lane": 9,
+              "planned": 290,
+              "finished": 290,
+              "passed": 290,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 290,
+                "assertions": 2352,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": [],
+              "not_started_ids": [],
+              "started_information": "explicit preparation stream"
+            },
+            {
+              "lane": 10,
+              "planned": 622,
+              "finished": 622,
+              "passed": 622,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 622,
+                "assertions": 3114,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": [],
+              "not_started_ids": [],
+              "started_information": "explicit preparation stream"
+            },
+            {
+              "lane": 11,
+              "planned": 498,
+              "finished": 498,
+              "passed": 498,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 498,
+                "assertions": 2028,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": [],
+              "not_started_ids": [],
+              "started_information": "explicit preparation stream"
+            },
+            {
+              "lane": 12,
+              "planned": 630,
+              "finished": 630,
+              "passed": 630,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 630,
+                "assertions": 2458,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": [],
+              "not_started_ids": [],
+              "started_information": "explicit preparation stream"
+            },
+            {
+              "lane": 13,
+              "planned": 72,
+              "finished": 72,
+              "passed": 72,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 72,
+                "assertions": 825,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": [],
+              "not_started_ids": [],
+              "started_information": "explicit preparation stream"
+            },
+            {
+              "lane": 14,
+              "planned": 1,
+              "finished": 1,
+              "passed": 1,
+              "unsuccessful": 0,
+              "canonical_end": true,
+              "junit": {
+                "tests": 1,
+                "assertions": 4,
+                "failures": 0,
+                "errors": 0,
+                "skips": 0
+              },
+              "junit_unavailable_reason": null,
+              "unexecuted_ids": [],
+              "unfinished_started_ids": null,
+              "not_started_ids": [],
+              "started_information": "Complete finished set implies all started"
+            }
+          ],
+          "archives": [
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/mysql-ci-results-1.zip",
+              "sha256": "b179d9e189548ec916657616fb455160213f0924e46a13e3a60be02b41b82246"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/mysql-ci-results-10.zip",
+              "sha256": "8b767e9de006d56007720eef3eb5469ccda1da63f8802c6e6aefbe70c5fc347e"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/mysql-ci-results-11.zip",
+              "sha256": "d2c7b186c4005104a2baf3bbdf4e85f04fae0aaec44e1894515766f194c0daeb"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/mysql-ci-results-12.zip",
+              "sha256": "62c4a4d47e9071eb26994a44e27a0c12c8464d4babf354732b855656a01c6f8c"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/mysql-ci-results-13.zip",
+              "sha256": "cdb2cc95085a2f27078db764dc088b7c2f55245165e9aa5db335dd1368c9262a"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/mysql-ci-results-2.zip",
+              "sha256": "a5171b153cbed27fa39510d83df9f72e29e99dd24feeb8ff70c26fdae973a927"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/mysql-ci-results-3.zip",
+              "sha256": "5243296126beae9b063eb21fedac32b8ec7bc57f685dc29d141e8aa7676a9719"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/mysql-ci-results-4.zip",
+              "sha256": "3e95072e144360496b48e68f13bac005d6f04bc33e584d3064cc9cfa2abd2da9"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/mysql-ci-results-5.zip",
+              "sha256": "fdbc090a8bcb8fe3e851bf290a3e340faa0e87261c039baec676c081719f4544"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/mysql-ci-results-6.zip",
+              "sha256": "97cd8c1d1512bd8096be1097c1b69ec5fd719234749998bc6d8a4b99bd28f33d"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/mysql-ci-results-7.zip",
+              "sha256": "19d3be61a3cc1124e846b09d436005b2be3997d7eb5370aaea701f2675275edf"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/mysql-ci-results-8.zip",
+              "sha256": "e6e9c458219c386ad6f43ca8fb044adaaafba59044d55aadb5203d1355f3d91b"
+            },
+            {
+              "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/core-terminal/mysql-ci-results-9.zip",
+              "sha256": "9f70bf9dcfe87acc0c96c72c46f18b2fe69c1e8a7474d29088e779b97ffdf30d"
+            }
+          ]
+        },
+        "limits": [
+          "Both lane5 jobs exceeded30minute caps; partial passes are retained, no complete assertion total invented.",
+          "Local complete passes and later successors cannot relabel this hosted epoch.",
+          "Original checkout/raw/client/ZIP verification remains separate from case accounting; independent/production acceptance open."
+        ]
+      },
+      "limits": "Two30-minute deadline cancellations; no whole hosted acceptance or complete assertion totals."
+    },
+    "prior_CDF_only_keys": [
+      "core_terminal_failed",
+      "historical_core_in_progress_observation",
+      "sdk_quality_source_bound_terminal",
+      "supplemental_source_bound_terminal"
+    ],
+    "successor_91ed": {
+      "core_latest_view": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/observations/core-view-accba63de2fed4dee38b2ae1ef11d0b650cf34c2ae9a030b940a21cf2eb97899.json",
+      "core_latest_view_sha256": "accba63de2fed4dee38b2ae1ef11d0b650cf34c2ae9a030b940a21cf2eb97899",
+      "expected_merge": {
+        "status": "EXPECTED_PR_MERGE_TREE_MATCHES_SUCCESSOR_ACTUAL_CHECKOUT_LOGS_STILL_REQUIRED",
+        "merge": "ca709421e50921a3a2714e043bc08f8281e16241",
+        "parents": [
+          "dcafb6193efdbff2e84b7df0f930547fc4578c57",
+          "91ed115bb2eec8426edfbf028f3088620c24d6e0"
+        ],
+        "tree": "d093863404a5f8a1db935bd63eacdc196ae2fa8b"
+      },
+      "terminal_scopes": {
+        "sdk-terminal": {
+          "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-91ed-sdk-terminal-9ms31puu",
+          "manifest_sha256": "f21da3479e3d39c442b9ed8673876c6916ed48baede9971d6d3a9264bea4af67",
+          "files": 11,
+          "proof": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/sdk-terminal/source-terminal-reconciliation.json",
+          "proof_sha256": "3e3945b435b09b1f110ddfb097c0e8fdc3fcda00fcd64b970175d22ff3998e17"
+        },
+        "quality-terminal": {
+          "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-91ed-quality-terminal-xstjcvuq",
+          "manifest_sha256": "17d4eb9e73d0d1a5bc1b7c205b8e674ced72513173755876c6205c22008bef2f",
+          "files": 9,
+          "proof": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/quality-terminal/source-terminal-reconciliation.json",
+          "proof_sha256": "42ddfc8f861d10c88bf72ce6af03102b34955613404e83d013cf4ba375504a3a"
+        },
+        "supplemental-terminal": {
+          "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-91ed-supplemental-terminal-5pfneq87",
+          "manifest_sha256": "5d2ecd4e44548dad7b075ff7a1595656aa0ea226abf2e1ac203b8812748a42c9",
+          "files": 27,
+          "proof": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/supplemental-terminal/source-terminal-reconciliation.json",
+          "proof_sha256": "7dc5ed492827fd806ffb75681c8e1a6be736dcab04163657c3d0b4697d36dbeb"
+        }
+      },
+      "prior_mutable_view_reference_not_durable_evidence": {
+        "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/46594748868-current-view.json",
+        "sha256": "238128057dcd03a362f0b235c9e7be0cbcf52d30fa02d00c9af4bd9b4c12de57"
+      },
+      "snapshot_limit": "Immutable active-run observation only; terminal results not yet available. Prior mutable view was overwritten by polling and is not retained as hash-verifiable evidence.",
+      "core_terminal": {
+        "status": "ALL32_HOSTED_JOBS_SUCCESS_FULL11_14_CASE_UNIONS_RECONCILED_NOT_PRODUCTION_ACCEPTANCE",
+        "head": "91ed115bb2eec8426edfbf028f3088620c24d6e0",
+        "tree": "d093863404a5f8a1db935bd63eacdc196ae2fa8b",
+        "checkout": "ca709421e50921a3a2714e043bc08f8281e16241",
+        "portable": {
+          "tests": 11207,
+          "assertions": 76257,
+          "unsuccessful": 0,
+          "unexecuted": 0
+        },
+        "native": {
+          "tests": 2413,
+          "assertions": 15800,
+          "unsuccessful": 0,
+          "unexecuted": 0
+        },
+        "case_proof": {
+          "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/core-terminal/complete-epoch-case-reconciliation.json",
+          "sha256": "cf4f62f03e3f90c6896c801afb411b268fc62104e73bfdab55f2ddbfd104f1e0"
+        },
+        "raw_source_proof": {
+          "path": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/core-terminal/raw-source-terminal-reconciliation.json",
+          "sha256": "91760853b3668012c3adc3d2b23684a35805cbe9ca6ab216ed814a921fe0e262"
+        },
+        "archive": {
+          "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-91ed-core-terminal-rpxh_4q0",
+          "manifest_sha256": "adf5c09b3bdf7aba5400a7a4e6e3dc0c12cac8e12c8c2d6d0e6585793cd7c1a8",
+          "files": 74,
+          "proof": "/private/tmp/root-cfb-resumed157-PREP/hosted-91ed115b/core-terminal/raw-source-terminal-reconciliation.json",
+          "proof_sha256": "91760853b3668012c3adc3d2b23684a35805cbe9ca6ab216ed814a921fe0e262"
+        },
+        "limits": "Independent review and all operational acceptance remain open; no production/staging/merge/deployment."
+      },
+      "prior_active_snapshot_scope": "Historical active observation only; superseded by pinned terminal archive."
+    }
+  },
+  "gates": [
+    {
+      "id": "ENGINEERING_EXACT_SOURCE",
+      "status": "LOCAL_FULL_AFFECTED_AND_COMPLETE_HOSTED_PASS_INDEPENDENT_OPEN",
+      "evidence": [
+        "/private/tmp/root-cfb-resumed157-PREP/recovery-current-native-full-reconciliation.json",
+        "/private/tmp/root-cfb-resumed157-PREP/recovery-current-portable-full-reconciliation.json",
+        "/private/tmp/root-cfb-resumed157-PREP/local-review-commit-source-readback.json",
+        "/private/tmp/root-cfb-resumed157-PREP/local-review-commit-primary-attribution.json",
+        "/private/tmp/root-cfb-resumed157-PREP/ci-balance-commit-source-readback.json",
+        "outputs/production-readiness/resumed-independent-review-91ed115b.json"
+      ],
+      "required": [
+        "Terminal successor hosted11/14 canonical/JUnit/catalog union and actual checkout/tree binding",
+        "Independent review of exact current126-path delta and final tree; address findings in separate successors"
+      ],
+      "limits": "Primary5329 reviewed/37 typed attribution is not independent signoff.",
+      "satisfied_requirements": [
+        "Terminal successor hosted11/14 canonical/JUnit/catalog union and actual checkout/tree binding"
+      ],
+      "remaining_requirements": [
+        "Independent review of exact current126-path delta and final tree; address findings in separate successors"
+      ]
+    },
+    {
+      "id": "DATABASE_UPGRADE",
+      "status": "SELECTED_SCHEMA_SYNTHETIC389_PASS_ACTUAL_POPULATED_PRODUCTION_COMPATIBILITY_OPEN",
+      "evidence": [
+        "/private/tmp/root-cfb-resumed157-PREP/current389-upgrade-attempt2-reconciliation.json",
+        "/private/tmp/root-cfb-resumed157-PREP/current389-physical-schema-reconciliation.json"
+      ],
+      "required": [
+        "Fresh authorized read-only production migration/metadata comparison",
+        "Controlled writer drain and approved production upgrade/partial-forward-repair procedure",
+        "Actual populated-data compatibility evidence for all required pending migrations"
+      ],
+      "limits": "Dated356 baseline/33 pending and local8.4.6 rehearsal do not certify actual8.4.7-7 production."
+    },
+    {
+      "id": "RUNTIME_CONNECTIONS_WORKERS_DELIVERY",
+      "status": "DATED_SCOPES_ONLY_FLEET_ACCEPTANCE_OPEN",
+      "evidence": [
+        "docs/production-readiness/connections.md",
+        "docs/production-readiness/production-connection-metadata-actual-scopes-2026-11-28.md",
+        "docs/production-readiness/production-configured-workers-2026-11-28.md"
+      ],
+      "required": [
+        "Bind effective web/worker interpreter, installed candidate artifacts, process liveness and running source",
+        "Match every named queue to actual worker and lease/timeout/drain contract",
+        "Verify actual storage-role permissions/objects and controlled delivery/ack behavior"
+      ],
+      "limits": "DB read, Redis TLS/PING, SMTP auth/QUIT and default S3 HEAD are dated narrow observations; no real charges/messages/provider refresh authorized."
+    },
+    {
+      "id": "CAPACITY_SLOS_ALARMS",
+      "status": "OPEN_OWNER_TARGETS_AND_MEASURED_WORKLOAD_REQUIRED",
+      "evidence": [
+        "docs/production-readiness/work-items.csv"
+      ],
+      "required": [
+        "Owner-approved latency/error/freshness/queue-age/grading-lag/spend targets",
+        "Bounded production-shaped workload/resource measurement and actionable alarm ownership"
+      ],
+      "limits": "Passing tests, synthetic cardinalities and local memory measurements do not establish peak-slate throughput."
+    },
+    {
+      "id": "RECOVERY",
+      "status": "OPEN_OWNER_RPO_RTO_PITR_OBJECT_KEY_AND_FULL_APPLICATION_RECOVERY",
+      "evidence": [
+        "docs/production-readiness/cloud-isolated-restore-drill-2026-11-25.md",
+        "docs/production-readiness/cloud-isolated-restore-drill-2026-11-25.json"
+      ],
+      "required": [
+        "Owner-approved maximum data loss and recovery-time targets",
+        "Measured complete DB/PITR plus object/APP_KEY/Passport-key and application attachability recovery",
+        "Strict literal resource UUID requests for any later authorized destructive Cloud cleanup"
+      ],
+      "limits": "Dated daily-snapshot restore plus three migrations is scoped; external CLI resolver fallback OQ-22 remains a documented hazard. No destructive request is authorized here."
+    },
+    {
+      "id": "MANUAL_ACCESSIBILITY",
+      "status": "AUTOMATED_FIXTURE_SCOPES_PASS_MANUAL_ACCEPTANCE_OPEN",
+      "evidence": [
+        "/private/tmp/root-cfb-resumed157-PREP/hosted-cdf5c797/supplemental-terminal/source-terminal-reconciliation.json"
+      ],
+      "required": [
+        "Actual OS keyboard/date control and assistive-technology walkthrough on supported user flows",
+        "Record affected browser/OS, observations, defects and owner acceptance"
+      ],
+      "limits": "Printed20 accessibility controls,13 supplemental profiles and CSP4 are automated fixtures; no blanket WCAG/screen-reader claim."
+    },
+    {
+      "id": "ROLLOUT_AND_BINARY_RECOVERY",
+      "status": "HOLD_NO_MERGE_OR_DEPLOY_AUTHORIZATION",
+      "evidence": [
+        "docs/production-readiness/scope-of-work.md",
+        "docs/operations/cfb-final-start-recovery.md"
+      ],
+      "required": [
+        "Concrete source/schema/backup/operator/drain/monitoring/stop/forward-recovery decision after all mandatory gates",
+        "Explicit separate approval for any production mutation/deployment",
+        "Verify binary compatibility before rollback; retain forward-only audit/provenance schema and immutable history"
+      ],
+      "limits": "Do not combine engineering deployment with scientific release approval, managed writer activation, calibration or paid-provider refresh. Staging creation is excluded."
+    }
+  ],
+  "master25_work_packages": [
+    {
+      "id": "PR-01",
+      "owner": "integration",
+      "status": "in_progress",
+      "acceptance": "Clean-clone build reproduces the candidate; every difference has disposition; no required file exists only locally."
+    },
+    {
+      "id": "PR-02",
+      "owner": "frontend-api",
+      "status": "in_progress",
+      "acceptance": "Guest/free/paid/admin, cross-account, unverified/onboarding, revoked/expired/read-only-token tests; explicit capability/exclusion for all registered routes."
+    },
+    {
+      "id": "PR-03",
+      "owner": "frontend-api",
+      "status": "in_progress",
+      "acceptance": "Generated OpenAPI matches source; typed contracts and protocol-failure tests; consumers distinguish empty, stale, partial, restricted and failed requests."
+    },
+    {
+      "id": "PR-04",
+      "owner": "backend-database",
+      "status": "in_progress",
+      "acceptance": "Valid/invalid boundary regressions; no writes/provider calls inside pure calculation; all source paths signed off."
+    },
+    {
+      "id": "PR-05",
+      "owner": "backend-database",
+      "status": "in_progress",
+      "acceptance": "Same-input transient retry succeeds exactly once; killed/late workers cannot overwrite results; successful runs remain idempotent; MySQL race tests."
+    },
+    {
+      "id": "PR-06",
+      "owner": "backend-database",
+      "status": "in_progress",
+      "acceptance": "Older drafts never replace newer publications; real concurrent writers leave one selected result; missed callbacks reconcile; no cross-path forecast substitution."
+    },
+    {
+      "id": "PR-07",
+      "owner": "frontend-api",
+      "status": "in_progress",
+      "acceptance": "Crash/failure before and after business commit/receipt storage; same-key replay and conflicting-key tests; no duplicate group, payment, alert or tracked bet."
+    },
+    {
+      "id": "PR-08",
+      "owner": "backend-database",
+      "status": "in_progress",
+      "acceptance": "Schema/model inventory; bounded duplicate/orphan audits; invalid identity and evidence mutation rejection tests."
+    },
+    {
+      "id": "PR-09",
+      "owner": "backend-database",
+      "status": "in_progress",
+      "acceptance": "Empty install and upgrade on disposable production-shaped MySQL; migration ledger/fingerprint match; no unreviewed destructive operation; recovery for partial DDL."
+    },
+    {
+      "id": "PR-10",
+      "owner": "backend-database",
+      "status": "in_progress",
+      "acceptance": "Complete receipts distinguish no records from failed/incomplete fetches; unmatched entities retained; source observation time survives caching; no uncontrolled refresh loops."
+    },
+    {
+      "id": "PR-11",
+      "owner": "backend-database",
+      "status": "in_progress",
+      "acceptance": "Seven separate sport workflow matrices; current-season facts separated from historical/market assumptions; zero/tie/postponed/cancelled/overtime/correction cases."
+    },
+    {
+      "id": "PR-12",
+      "owner": "backend-database",
+      "status": "in_progress",
+      "acceptance": "Ingestion-to-final-grade tests for every supported market; corrected results retain history; no permanently ungraded admitted final state."
+    },
+    {
+      "id": "PR-13",
+      "owner": "backend-database",
+      "status": "open",
+      "acceptance": "No empty/partial feed labeled complete; refreshed receipts do not silently renew original paid validity; stale or insufficient evidence cannot create approval."
+    },
+    {
+      "id": "PR-14",
+      "owner": "operations-quality",
+      "status": "in_progress",
+      "acceptance": "Deterministic inference and exact artifact manifest; out-of-time evaluation/leakage checks; prediction and approval claims match validation; missing runtime fails visibly."
+    },
+    {
+      "id": "PR-15",
+      "owner": "frontend-api",
+      "status": "in_progress",
+      "acceptance": "Browser evidence for every page family; keyboard/focus/labels/contrast checks; no stale request overwrites; exports safe and ownership filtered."
+    },
+    {
+      "id": "PR-16",
+      "owner": "operations-quality",
+      "status": "in_progress",
+      "acceptance": "Every named queue has an actual worker and matching contract; lease exceeds timeout; killed-worker and poison-job drills; provider costs bounded."
+    },
+    {
+      "id": "PR-17",
+      "owner": "frontend-api",
+      "status": "in_progress",
+      "acceptance": "Isolated full user lifecycle and denied-role tests; webhook replay/order/signature tests; no customer data leaks or accidental live charges/messages."
+    },
+    {
+      "id": "PR-18",
+      "owner": "frontend-api",
+      "status": "in_progress",
+      "acceptance": "Synthetic delivery tests; no alert of superseded/ineligible forecast; retries do not duplicate delivery; failures visible; no numerical/approval invention."
+    },
+    {
+      "id": "PR-19",
+      "owner": "operations-quality",
+      "status": "in_progress",
+      "acceptance": "Threat/denial tests and dependency advisory dispositions; sensitive values excluded from evidence; enforced policies rehearsed without breaking required flows."
+    },
+    {
+      "id": "PR-20",
+      "owner": "operations-quality",
+      "status": "in_progress",
+      "acceptance": "Candidate-bound complete run with zero unexplained failures/skips; tests cannot select production; no weakening tests to pass."
+    },
+    {
+      "id": "PR-21",
+      "owner": "operations-quality",
+      "status": "in_progress",
+      "acceptance": "[Connection register](connections.md) complete with verification times, permissions, failure modes and owner; no environment dumps or secret values."
+    },
+    {
+      "id": "PR-22",
+      "owner": "operations-quality",
+      "status": "open",
+      "acceptance": "Measured peak-slate capacity; actionable alarms with operator; distinguish healthy HTTP from fresh complete sports evidence."
+    },
+    {
+      "id": "PR-23",
+      "owner": "operations-quality",
+      "status": "in_progress",
+      "acceptance": "Isolated restore drill with measured loss/recovery time and identity/schema checks; no destructive production rollback; documented recovery owner."
+    },
+    {
+      "id": "PR-24",
+      "owner": "integration",
+      "status": "in_progress",
+      "acceptance": "Independent fresh-clone setup and staged incident walkthrough; historical reports clearly dated; every operational command states target, effects and recovery."
+    },
+    {
+      "id": "PR-25",
+      "owner": "integration",
+      "status": "open",
+      "acceptance": "Release record links candidate SHA, migration state, CI evidence, backup/restore, operator, rollback and post-release observations; all mandatory gates closed."
+    }
+  ],
+  "owner_decisions": {
+    "RPO": null,
+    "RTO": null,
+    "independent_reviewer_choice": "USER_AUTHORIZED_AGENT_/root/independent_91ed",
+    "capacity_SLOs_and_alarm_owner": null
+  },
+  "limits": [
+    "This packet identifies remaining mandatory evidence; it does not waive or close an open package.",
+    "No authorization inferred from absent response or passing local/CI subsets.",
+    "OriginalCDF timeout epoch remains failed. Successor91ed complete hosted cases/steps/source/artifacts are qualified; independent and operational gates remain open."
+  ],
+  "supersedes_packet": {
+    "path": "outputs/production-readiness/resumed-release-decision-ci-balance-2026-12-01.json",
+    "sha256": "8ef7c8d5073b3e3460a3754b40475d21d896d2208255a5772bf1a6a04a020fed",
+    "reason": "Successor now committed/pushed; SDK/quality/supplemental terminal evidence retained separately, core remains active."
+  },
+  "workflow_only_successor": {
+    "status": "COMMITTED_PUSHED_COMPLETE_HOSTED_PASS_RECONCILED",
+    "work": "/private/tmp/psb-epvee9m6/w",
+    "metadata_archive": {
+      "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-ci-balance-metadata-6d22124h",
+      "manifest_sha256": "f8f89461cde861ce209e78243f20d05067daafe13c42614dc3c873bdb32130b4",
+      "files": 133
+    },
+    "primary_review": "/private/tmp/root-cfb-resumed157-PREP/ci-balance-workflow-primary-review.json",
+    "requirement": "Independent exact-source review and all operational acceptance gates remain required.",
+    "portable_proof": {
+      "path": "/private/tmp/root-cfb-resumed157-PREP/ci-balance-portable-affected-reconciliation.json",
+      "sha256": "1173c57d37067116c15bfb72b2e28e96bd1e2a2ae172b44722440c99a7f4103a"
+    },
+    "native_proof": {
+      "path": "/private/tmp/root-cfb-resumed157-PREP/ci-balance-native-affected-reconciliation.json",
+      "sha256": "636a818e815efe84f67f92519776e8c21d60deedbbde510f5103734093ea7656"
+    },
+    "portable_archive": {
+      "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-ci-balance-portable-gehnzum0",
+      "manifest_sha256": "d5df0c6bf2dcccaee9008a479966786723f7c8cb17a72c575be7481b3f8a178c",
+      "files": 32,
+      "cases": 1142,
+      "assertions": 7623
+    },
+    "native_archive": {
+      "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-ci-balance-native-dyadksxo",
+      "manifest_sha256": "c4e039691c02139c8880341810180a0d826dfd6de736ef8c6ab5137f17b904b9",
+      "files": 44,
+      "cases": 153,
+      "assertions": 1850
+    },
+    "commit": "91ed115bb2eec8426edfbf028f3088620c24d6e0",
+    "tree": "d093863404a5f8a1db935bd63eacdc196ae2fa8b",
+    "source_readback": "/private/tmp/root-cfb-resumed157-PREP/ci-balance-commit-source-readback.json",
+    "commit_archive": {
+      "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/resumed-ci-balance-commit-78warqss",
+      "manifest_sha256": "fc13a38f3b91496ec8fa2d8128ae8cf612474542060ecab598c3dbd3591d22e8",
+      "files": 13,
+      "commit": "91ed115bb2eec8426edfbf028f3088620c24d6e0"
+    }
+  },
+  "updated_at_utc": "2026-12-01T07:33:40.043095+00:00",
+  "requirement_audit": {
+    "path": "outputs/production-readiness/resumed-work-package-audit-91ed115b-2026-12-01.json",
+    "sha256": "a7c4a8256dad88351969540672583caeeebf605cccfb872f892a953e1de00213",
+    "satisfied_current_candidate_test_execution": 1,
+    "incomplete_or_unproven_whole_packages": 24
+  }
+}

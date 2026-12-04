@@ -1,0 +1,10 @@
+{
+  "exit_code": 1,
+  "seconds": 0.26,
+  "source_hashes": {
+    "app/Support/BoundedTrainingSourceInventory.php": "0dc7ae7c18360913560470b5f5f438099dba11155460fc2f81a7dbd7e5762dd0",
+    "tests/Unit/BoundedTrainingSourceInventoryTest.php": "1e3b9167d6363002bba1a24c910df87f794fc6b15a0195b0488014d4eb7a07d3"
+  },
+  "source_unchanged": true,
+  "scope": "Private synthetic SQLite actual CLI; no real billing/provider"
+}

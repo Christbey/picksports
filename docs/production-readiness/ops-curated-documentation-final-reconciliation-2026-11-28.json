@@ -1,0 +1,929 @@
+{
+  "status": "SOURCE_ONLY_EXACT_HASH_ATTRIBUTION_RECONCILIATION_FINAL_ORIGINAL59",
+  "original_non_readiness_queue": 59,
+  "counts": {
+    "exact_current_whole_documentation_receipt": 51,
+    "generated_artifact_not_manual_semantic_completion": 8
+  },
+  "scope": "Original59 non-readiness curated documentation queue only:51exactcurrent primary whole documentation receipts,8generated artifacts explicitly not manualsemanticcomplete;0pendingmanual in this bounded queue. Nineteen newly read docs plus existingmatchingwhole receipts, no duplicate unique-firstread credit, no whole-repository/source certification. Later guide edits stale onlytheir originalhash receipts.",
+  "entries": [
+    {
+      "path": "docs/README.md",
+      "current_sha256": "b12860abaad1c4884a42251cf7f13a25382191ada700bf31f51f9c3d9f719e6a",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/root-documentation-index-scheduler-two-complete-2026-11-28.csv",
+          "line": 2,
+          "depth": "complete_file documentation review",
+          "status": "reviewed",
+          "csv_sha256": "a20f16e8441ed6e10d29da7b88cfedd79c14bf7116cf301b95ca021df19160c1",
+          "recorded_sha256": "b12860abaad1c4884a42251cf7f13a25382191ada700bf31f51f9c3d9f719e6a"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/admin-runtime-config-design.md",
+      "current_sha256": "85a0f8d1ffa203d1a679c4e1ebf18d3b43a4c40afa72f089dae0a8c5b9b586a4",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-runtime-lifecycle-api-guide-three-complete-2026-11-28.csv",
+          "line": 2,
+          "depth": "complete_file_documentation_review",
+          "status": "reviewed",
+          "csv_sha256": "ac94ef3c4e2449061c0c432c7368dd057456f2a783442f2ef599a2b11714a8d1",
+          "recorded_sha256": "85a0f8d1ffa203d1a679c4e1ebf18d3b43a4c40afa72f089dae0a8c5b9b586a4"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/api-v2-endpoint-contracts.md",
+      "current_sha256": "8f92688b43b666db4cbd0b04108a7cdd33e8b23245ad60a65365d1d7098f67a5",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-runtime-lifecycle-api-guide-three-complete-2026-11-28.csv",
+          "line": 4,
+          "depth": "complete_file_documentation_review",
+          "status": "reviewed",
+          "csv_sha256": "ac94ef3c4e2449061c0c432c7368dd057456f2a783442f2ef599a2b11714a8d1",
+          "recorded_sha256": "8f92688b43b666db4cbd0b04108a7cdd33e8b23245ad60a65365d1d7098f67a5"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/api-v2-reference.md",
+      "current_sha256": "7585d740351dc529b9fb835ed0d458da15cbdb50a1e346bc78a03d2f5155e37e",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-api-and-mlb-research-guide-three-complete-2026-11-28.csv",
+          "line": 2,
+          "csv_sha256": "bddb959b8a30e53a37da2ccc63a1e279b24212629cd2208fd18198b8ccc7da3c",
+          "recorded_sha256": "7585d740351dc529b9fb835ed0d458da15cbdb50a1e346bc78a03d2f5155e37e",
+          "status": "reviewed",
+          "depth": "complete_file_documentation_review"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/api/v2/CHANGELOG.md",
+      "current_sha256": "12389db9945b09b9464921a11c754215c3b98c877e3015b3812783936a88ff4e",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-api-v2-five-operational-docs-source-2026-11-28.csv",
+          "line": 2,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "efa26a03152ccf8e2e7ea37e36e394cb94a5347045ec85d6dad5496a6d62d4ad",
+          "recorded_sha256": "12389db9945b09b9464921a11c754215c3b98c877e3015b3812783936a88ff4e"
+        },
+        {
+          "csv": "docs/production-readiness/root-operational-guide-eight-complete-2026-11-28.csv",
+          "line": 4,
+          "depth": "complete_file documentation review",
+          "status": "reviewed",
+          "csv_sha256": "47e8c0912b1e5643a534995244cf5f3322939b474aa162d251dba68f1aff139b",
+          "recorded_sha256": "12389db9945b09b9464921a11c754215c3b98c877e3015b3812783936a88ff4e"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/api/v2/README.md",
+      "current_sha256": "60eae446b0f3193c60c6a5f709c7fdc79af5a23dfdc1d5088be53ee9b86f0247",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-api-v2-five-operational-docs-source-2026-11-28.csv",
+          "line": 3,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "efa26a03152ccf8e2e7ea37e36e394cb94a5347045ec85d6dad5496a6d62d4ad",
+          "recorded_sha256": "60eae446b0f3193c60c6a5f709c7fdc79af5a23dfdc1d5088be53ee9b86f0247"
+        },
+        {
+          "csv": "docs/production-readiness/root-operational-guide-eight-complete-2026-11-28.csv",
+          "line": 3,
+          "depth": "complete_file documentation review",
+          "status": "reviewed",
+          "csv_sha256": "47e8c0912b1e5643a534995244cf5f3322939b474aa162d251dba68f1aff139b",
+          "recorded_sha256": "60eae446b0f3193c60c6a5f709c7fdc79af5a23dfdc1d5088be53ee9b86f0247"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/api/v2/deprecation-policy.md",
+      "current_sha256": "b549acc47cbaf9d4998c8806bc05a55bcf6b983a962f59b56d910c2995d71387",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-api-v2-five-operational-docs-source-2026-11-28.csv",
+          "line": 4,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "efa26a03152ccf8e2e7ea37e36e394cb94a5347045ec85d6dad5496a6d62d4ad",
+          "recorded_sha256": "b549acc47cbaf9d4998c8806bc05a55bcf6b983a962f59b56d910c2995d71387"
+        },
+        {
+          "csv": "docs/production-readiness/root-operational-guide-eight-complete-2026-11-28.csv",
+          "line": 5,
+          "depth": "complete_file documentation review",
+          "status": "reviewed",
+          "csv_sha256": "47e8c0912b1e5643a534995244cf5f3322939b474aa162d251dba68f1aff139b",
+          "recorded_sha256": "b549acc47cbaf9d4998c8806bc05a55bcf6b983a962f59b56d910c2995d71387"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/api/v2/sandbox.md",
+      "current_sha256": "8d0d02b926df295924a09f4da6728d985b4366a05ae3f586227f115c84279533",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-api-v2-five-operational-docs-source-2026-11-28.csv",
+          "line": 5,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "efa26a03152ccf8e2e7ea37e36e394cb94a5347045ec85d6dad5496a6d62d4ad",
+          "recorded_sha256": "8d0d02b926df295924a09f4da6728d985b4366a05ae3f586227f115c84279533"
+        },
+        {
+          "csv": "docs/production-readiness/root-operational-guide-eight-complete-2026-11-28.csv",
+          "line": 6,
+          "depth": "complete_file documentation review",
+          "status": "reviewed",
+          "csv_sha256": "47e8c0912b1e5643a534995244cf5f3322939b474aa162d251dba68f1aff139b",
+          "recorded_sha256": "8d0d02b926df295924a09f4da6728d985b4366a05ae3f586227f115c84279533"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/api/v2/sla.md",
+      "current_sha256": "a763c27652eab260fdf10b52dc889aba1831b3d988889e0ce577cb432d489744",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-api-v2-five-operational-docs-source-2026-11-28.csv",
+          "line": 6,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "efa26a03152ccf8e2e7ea37e36e394cb94a5347045ec85d6dad5496a6d62d4ad",
+          "recorded_sha256": "a763c27652eab260fdf10b52dc889aba1831b3d988889e0ce577cb432d489744"
+        },
+        {
+          "csv": "docs/production-readiness/root-operational-guide-eight-complete-2026-11-28.csv",
+          "line": 7,
+          "depth": "complete_file documentation review",
+          "status": "reviewed",
+          "csv_sha256": "47e8c0912b1e5643a534995244cf5f3322939b474aa162d251dba68f1aff139b",
+          "recorded_sha256": "a763c27652eab260fdf10b52dc889aba1831b3d988889e0ce577cb432d489744"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/archive/readiness-2026-11-26/manifest.json",
+      "current_sha256": "323f1b3c2e79fe3e38c0278f92fad1709e110f778057274cb7dcf2419f2d3fd8",
+      "state": "generated_artifact_not_manual_semantic_completion",
+      "exact_refs": [],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/billing-durable-recovery.md",
+      "current_sha256": "5d79e033cc612df7d8f1003844d2496e2598779eeda61c0b85547bb5eaa298e7",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-durable-billing-and-remote-training-guide-two-complete-2026-11-28.csv",
+          "line": 3,
+          "depth": "complete_file_documentation_review",
+          "status": "reviewed",
+          "csv_sha256": "03a1d9ce694a73c8b7df07d41cdb8f4b37d964a09365118390b28cb85ab5caaa",
+          "recorded_sha256": "5d79e033cc612df7d8f1003844d2496e2598779eeda61c0b85547bb5eaa298e7"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/calculations-reference.md",
+      "current_sha256": "78b55ee80c404a914f8b6a5f6c02eecc119a4a5a3b57ff6ac810b63815eac5ed",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-calculations-reference-guide-complete-2026-11-28.csv",
+          "csv_sha256": "be627f0878df4462727a967653ea3a2d6079a2776269a2fd058ef41e8b51a0e5",
+          "line": 2,
+          "status": "reviewed",
+          "depth": "complete_file_documentation_review",
+          "recorded_sha256": "78b55ee80c404a914f8b6a5f6c02eecc119a4a5a3b57ff6ac810b63815eac5ed"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/cfb-football-signals.md",
+      "current_sha256": "656e831142995e3b5d5082694a01cc26b33dc9505c2d098f4ebace9f51f7f889",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-cfb-signal-catalog-guide-complete-2026-11-28.csv",
+          "csv_sha256": "b3237fc81eac9d29838bf3df7c8f4c6b4735908d16854f63d35a5294790b7beb",
+          "line": 2,
+          "status": "reviewed",
+          "depth": "complete_file_documentation_review",
+          "recorded_sha256": "656e831142995e3b5d5082694a01cc26b33dc9505c2d098f4ebace9f51f7f889"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/codebase-reference.md",
+      "current_sha256": "03e33c3df66df29673be2218315afa3096d76936b066a2a5383bb8d914b7e76b",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-codebase-reference-guide-complete-2026-11-28.csv",
+          "csv_sha256": "5840fa50fc3178070523480442806a48302a47acaac622c623279861f4dc855d",
+          "line": 2,
+          "status": "reviewed",
+          "depth": "complete_file_documentation_review",
+          "recorded_sha256": "03e33c3df66df29673be2218315afa3096d76936b066a2a5383bb8d914b7e76b"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/engineering.md",
+      "current_sha256": "5e1aaee5f9643d1552472c8aeaa0bc81bf7d51a585149114428016db8ab9fafc",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/root-engineering-instructions-two-complete-2026-11-28.csv",
+          "line": 3,
+          "depth": "complete_file documentation review",
+          "status": "reviewed",
+          "csv_sha256": "8bb4bbe5f291f4fef84ef9d352b546adb7bc77a8bca2183c6c0c3c3c784c12b4",
+          "recorded_sha256": "5e1aaee5f9643d1552472c8aeaa0bc81bf7d51a585149114428016db8ab9fafc"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/local-development.md",
+      "current_sha256": "1a72deb74da8ab501c3cd53b59f864f4115b33a9c44718deaff7033f7e6ea8d9",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/root-operational-guide-eight-complete-2026-11-28.csv",
+          "line": 2,
+          "depth": "complete_file documentation review",
+          "status": "reviewed",
+          "csv_sha256": "47e8c0912b1e5643a534995244cf5f3322939b474aa162d251dba68f1aff139b",
+          "recorded_sha256": "1a72deb74da8ab501c3cd53b59f864f4115b33a9c44718deaff7033f7e6ea8d9"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/mlb-correlation-research-and-data-enrichment-plan.md",
+      "current_sha256": "1d0f0037cfd4e099662dc2e116cc386b15f8ac2b98a91dfa37708cf307af1937",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-api-and-mlb-research-guide-three-complete-2026-11-28.csv",
+          "line": 4,
+          "csv_sha256": "bddb959b8a30e53a37da2ccc63a1e279b24212629cd2208fd18198b8ccc7da3c",
+          "recorded_sha256": "1d0f0037cfd4e099662dc2e116cc386b15f8ac2b98a91dfa37708cf307af1937",
+          "status": "reviewed",
+          "depth": "complete_file_documentation_review"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/mlb-signal-driver-system-plan.md",
+      "current_sha256": "8a736765537098f9e983a829be64ba52272279e4c7abbc169b3c401aac0f7feb",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-api-and-mlb-research-guide-three-complete-2026-11-28.csv",
+          "line": 3,
+          "csv_sha256": "bddb959b8a30e53a37da2ccc63a1e279b24212629cd2208fd18198b8ccc7da3c",
+          "recorded_sha256": "8a736765537098f9e983a829be64ba52272279e4c7abbc169b3c401aac0f7feb",
+          "status": "reviewed",
+          "depth": "complete_file_documentation_review"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/mlb_prediction_review_and_tuning_work_order.md",
+      "current_sha256": "7922c2de44be73b8d0788f146b420b35e435b7f85d7b51b32dc99f5b2354cb0b",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-mlb-historical-workorder-guide-complete-2026-11-28.csv",
+          "csv_sha256": "da7eb4b14bc6a5bc0883ae62c723f650be075ec284802fa4e1d4d9d01114d7cc",
+          "line": 2,
+          "status": "reviewed",
+          "depth": "complete_file_documentation_review",
+          "recorded_sha256": "7922c2de44be73b8d0788f146b420b35e435b7f85d7b51b32dc99f5b2354cb0b"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/model-lifecycle.md",
+      "current_sha256": "f7b00c949a1206c139cf44e913d04d72f0c7d3c4112e0b1db37e578674b1287b",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-runtime-lifecycle-api-guide-three-complete-2026-11-28.csv",
+          "line": 3,
+          "depth": "complete_file_documentation_review",
+          "status": "reviewed",
+          "csv_sha256": "ac94ef3c4e2449061c0c432c7368dd057456f2a783442f2ef599a2b11714a8d1",
+          "recorded_sha256": "f7b00c949a1206c139cf44e913d04d72f0c7d3c4112e0b1db37e578674b1287b"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/multi-sport-research-review-plan.md",
+      "current_sha256": "9349c68332ce0c04d5f76c80d546886d2c04e25d5c70d5a99cb577ea683a9ef5",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-multi-sport-research-plan-complete-2026-11-28.csv",
+          "line": 2,
+          "depth": "complete_file_documentation_review",
+          "status": "reviewed",
+          "csv_sha256": "ff48a34927ce0a24a436369e22bad3c4b4d8917d9a56212dc205f5f7bd3e3b84",
+          "recorded_sha256": "9349c68332ce0c04d5f76c80d546886d2c04e25d5c70d5a99cb577ea683a9ef5"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/openapi-v2.json",
+      "current_sha256": "1df3b65ea377b06a2757d9d1c44ad3bc0cff7dc966f827767262d15e0c04816f",
+      "state": "generated_artifact_not_manual_semantic_completion",
+      "exact_refs": [],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/cbb-possession-metrics.md",
+      "current_sha256": "a05efb44475044fe3588a3b3a4f5226bcad2995a4fa6f817c1ed6efd0f697376",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/root-operational-guide-eight-complete-2026-11-28.csv",
+          "line": 8,
+          "depth": "complete_file documentation review",
+          "status": "reviewed",
+          "csv_sha256": "47e8c0912b1e5643a534995244cf5f3322939b474aa162d251dba68f1aff139b",
+          "recorded_sha256": "a05efb44475044fe3588a3b3a4f5226bcad2995a4fa6f817c1ed6efd0f697376"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/cfb-prediction-implementation-plan.md",
+      "current_sha256": "472ea5db4e64db7cddd881771a4e830157cc88d407397b8dd72805b05554bc1b",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-operational-guide-five-complete-2026-11-28.csv",
+          "line": 2,
+          "depth": "complete_file_documentation_review",
+          "status": "reviewed",
+          "csv_sha256": "c74c9fa29ae8d561e7997ade6c513405c1ba769dda930121f1e9a94e95b8836d",
+          "recorded_sha256": "472ea5db4e64db7cddd881771a4e830157cc88d407397b8dd72805b05554bc1b"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/cfb-pregame-pipeline.md",
+      "current_sha256": "1ba7b76339c586c08ea988918b0f3b6fc577b1b975470250f2484c1a24f1254b",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-operational-guide-five-complete-2026-11-28.csv",
+          "line": 4,
+          "depth": "complete_file_documentation_review",
+          "status": "reviewed",
+          "csv_sha256": "c74c9fa29ae8d561e7997ade6c513405c1ba769dda930121f1e9a94e95b8836d",
+          "recorded_sha256": "1ba7b76339c586c08ea988918b0f3b6fc577b1b975470250f2484c1a24f1254b"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/cfb-scoring-implementation.md",
+      "current_sha256": "dc80de1896fd278511e557b82aeceb4eda3e08127955477c043c76a09be39d0e",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-operational-guide-five-complete-2026-11-28.csv",
+          "line": 3,
+          "depth": "complete_file_documentation_review",
+          "status": "reviewed",
+          "csv_sha256": "c74c9fa29ae8d561e7997ade6c513405c1ba769dda930121f1e9a94e95b8836d",
+          "recorded_sha256": "dc80de1896fd278511e557b82aeceb4eda3e08127955477c043c76a09be39d0e"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/database-access.md",
+      "current_sha256": "80ae48a600b7ed061f9888b09ca1a309dc9e64382179a5667a97bcaa418f81bb",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/root-production-database-runbook-two-complete-2026-11-28.csv",
+          "line": 3,
+          "depth": "complete_file documentation review",
+          "status": "reviewed",
+          "csv_sha256": "32589cd161d3ccc3d1638543ed5c3b9ef3fc018806673d3d0ec590ba3c6092c4",
+          "recorded_sha256": "80ae48a600b7ed061f9888b09ca1a309dc9e64382179a5667a97bcaa418f81bb"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-activation-2026-11-20.json",
+      "current_sha256": "2472432bdfa636b46140e2cd8449a0aa5668152bb3de60bbdc35c7bd3cf0c01c",
+      "state": "generated_artifact_not_manual_semantic_completion",
+      "exact_refs": [],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-adapter-deployment-2026-11-21.json",
+      "current_sha256": "30d9d6cb0478b693233f6db8a723ccc0a65d306244c1daeb6cf1bb1add58675d",
+      "state": "generated_artifact_not_manual_semantic_completion",
+      "exact_refs": [],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-adapter-e2e-canary-2026-11-21.json",
+      "current_sha256": "f65821c68aa0193d528a1e7ca9dd0338cb75ac471f1ad3e3adc172f8bb39ebe0",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 16,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "f65821c68aa0193d528a1e7ca9dd0338cb75ac471f1ad3e3adc172f8bb39ebe0"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-adapter-release-candidate-2026-11-21.json",
+      "current_sha256": "85b364cb94d5f4ad94602b9f4c7e920295fa8c1a6843ec57171a720376a626d0",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 8,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "85b364cb94d5f4ad94602b9f4c7e920295fa8c1a6843ec57171a720376a626d0"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-context-identity-overnight-2026-11-21.json",
+      "current_sha256": "cc97229e2fc07559b36bb93107d00fb1d5cfa840497df44419092cef7bade87d",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 15,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "cc97229e2fc07559b36bb93107d00fb1d5cfa840497df44419092cef7bade87d"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-deployment-2026-11-20.json",
+      "current_sha256": "762c428bfa89caff076c81b28b088fc8940fbc0801f3aad21e52a3a7ae253476",
+      "state": "generated_artifact_not_manual_semantic_completion",
+      "exact_refs": [],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-exact-candidate-preflight.json",
+      "current_sha256": "47c9f9f46faed2b8fa25a5fec904919af49f426a960bfd8bc930d7a0adfe1705",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 13,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "47c9f9f46faed2b8fa25a5fec904919af49f426a960bfd8bc930d7a0adfe1705"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-expanded-context-canary-2026-11-21.json",
+      "current_sha256": "7fbd7b55f750d23c386255eef6472326c745798cd9ee54cadff767810564d1f8",
+      "state": "generated_artifact_not_manual_semantic_completion",
+      "exact_refs": [],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-injury-observation-verification-2026-11-21.json",
+      "current_sha256": "55449e56bff6cce32a76fd75b581fe8134ad84d5f2f7f8781cdc9bbb32e16473",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 18,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "55449e56bff6cce32a76fd75b581fe8134ad84d5f2f7f8781cdc9bbb32e16473"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-limited-production-canary-2026-11-21.json",
+      "current_sha256": "c2db27c8ff4b96ec1e833057c3acdbe70541b143f078b05515781f5967c5d4fb",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 19,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "c2db27c8ff4b96ec1e833057c3acdbe70541b143f078b05515781f5967c5d4fb"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-overnight-source-bridge-deployment-2026-11-22.json",
+      "current_sha256": "2ff0190d0c007d8e6b9edb10a0f24ffbec1e3c28577a5e7b56f32144de4e4c33",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 11,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "2ff0190d0c007d8e6b9edb10a0f24ffbec1e3c28577a5e7b56f32144de4e4c33"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-overnight-source-bridge-rc-2026-11-21.json",
+      "current_sha256": "892f69954b087bbfe4be56a1e92cf3fbd3f429f87aa34becfd0b1107b5dae817",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 4,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "892f69954b087bbfe4be56a1e92cf3fbd3f429f87aa34becfd0b1107b5dae817"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-production-roster-mapping-2026-11-21.json",
+      "current_sha256": "e46b0f44b97b8308dfa07005264a6356448a5f6485c7d7d00f75671fb674d7a5",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 21,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "e46b0f44b97b8308dfa07005264a6356448a5f6485c7d7d00f75671fb674d7a5"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-release-independent-nfl-review.json",
+      "current_sha256": "daeaf8c11093a7d0218b83405dbe1545aad870a7250d9ddcb7aa52d895664644",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 6,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "daeaf8c11093a7d0218b83405dbe1545aad870a7250d9ddcb7aa52d895664644"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-release-nfl-test-results.json",
+      "current_sha256": "573e5212ea995cdbc3923d3a688447a1bfe58fdf16d9acb1cadb22f2b38b5987",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 17,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "573e5212ea995cdbc3923d3a688447a1bfe58fdf16d9acb1cadb22f2b38b5987"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-release-production-baseline.json",
+      "current_sha256": "8810020008cba618f4f415bc019b9270f6af2a92d38f5670e0d4fb3f855dbcf8",
+      "state": "generated_artifact_not_manual_semantic_completion",
+      "exact_refs": [],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-review-reuse-canary-2026-11-21.json",
+      "current_sha256": "bdcb73fc651b8617f2ee1c86fedabf693dd8bdced464aa601b5f25c58455281c",
+      "state": "generated_artifact_not_manual_semantic_completion",
+      "exact_refs": [],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-review-reuse-deployment-2026-11-21.json",
+      "current_sha256": "3d0d6d46ba6c216ba8e2cc386420a5dee3402f8fd012a83f9360d97b1a6e92b8",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 9,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "3d0d6d46ba6c216ba8e2cc386420a5dee3402f8fd012a83f9360d97b1a6e92b8"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-review-reuse-verification-2026-11-21.json",
+      "current_sha256": "d6b91baa227d43376845692376776da655fd02322ea5c226de16a87bd7fa9dac",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 7,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "d6b91baa227d43376845692376776da655fd02322ea5c226de16a87bd7fa9dac"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-rollout-migration-manifest.json",
+      "current_sha256": "9568243ff03ea937d7c1089d402e642d893b39adaa74936e5eda9bcabadca3a3",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 2,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "9568243ff03ea937d7c1089d402e642d893b39adaa74936e5eda9bcabadca3a3"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-rollout-mysql-validation.json",
+      "current_sha256": "dd0777aaa5883d8ed53409f55caf848f1536500f7fe75fe5ddf11097c868889e",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 10,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "dd0777aaa5883d8ed53409f55caf848f1536500f7fe75fe5ddf11097c868889e"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-rollout-preflight-2026-11-20.json",
+      "current_sha256": "d219be3407834037f30327b1f2c47fcd7d54bf8e0948ecbdea6958fce5c1aac5",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 14,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "d219be3407834037f30327b1f2c47fcd7d54bf8e0948ecbdea6958fce5c1aac5"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-rollout-preflight-latest.json",
+      "current_sha256": "5c0236fa06dc9ceeff69c0a5a048e231d93e7684e9815b6ef8c9a596ec5044c8",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 12,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "5c0236fa06dc9ceeff69c0a5a048e231d93e7684e9815b6ef8c9a596ec5044c8"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-source-packet-local-replay.json",
+      "current_sha256": "6baf184a6313a6d9db614c1aae9e3acc4d5abdbf6d3aa5b9506a228f0edf9a13",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 3,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "6baf184a6313a6d9db614c1aae9e3acc4d5abdbf6d3aa5b9506a228f0edf9a13"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-structured-adapter-verification-2026-11-21.json",
+      "current_sha256": "e302dd02191123d508c6a5e4538aa07d481050317a0fe41511839ad2dddecd92",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 5,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "e302dd02191123d508c6a5e4538aa07d481050317a0fe41511839ad2dddecd92"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nba-structured-injury-feed-audit-2026-11-21.json",
+      "current_sha256": "679ea17d6e9396fae4f30080e28e66b3869e526538624fa842b9292f55c57dd0",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nba-twenty-dated-evidence-source-2026-11-28.csv",
+          "line": 20,
+          "status": null,
+          "depth": "complete file source review",
+          "csv_sha256": "16c3f9e6325e317d7f21739f0dbb9432eba87abc7361f3e4442d0bec372a5ed5",
+          "recorded_sha256": "679ea17d6e9396fae4f30080e28e66b3869e526538624fa842b9292f55c57dd0"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nfl-baseline-integrity-remediation.md",
+      "current_sha256": "d9044909b719e97b0b2c6eb1c3ef5a3056463cc236e9c64a852f47d8f4bc8311",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-operational-guide-five-complete-2026-11-28.csv",
+          "line": 5,
+          "depth": "complete_file_documentation_review",
+          "status": "reviewed",
+          "csv_sha256": "c74c9fa29ae8d561e7997ade6c513405c1ba769dda930121f1e9a94e95b8836d",
+          "recorded_sha256": "d9044909b719e97b0b2c6eb1c3ef5a3056463cc236e9c64a852f47d8f4bc8311"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nfl-historical-qb-provenance.md",
+      "current_sha256": "19ceaeed63aa921ac9988d1f7635a0fc6dac464a126bfbacb8c843794807fec3",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/root-operational-guide-eight-complete-2026-11-28.csv",
+          "line": 9,
+          "depth": "complete_file documentation review",
+          "status": "reviewed",
+          "csv_sha256": "47e8c0912b1e5643a534995244cf5f3322939b474aa162d251dba68f1aff139b",
+          "recorded_sha256": "19ceaeed63aa921ac9988d1f7635a0fc6dac464a126bfbacb8c843794807fec3"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/nfl-prediction-formulas.md",
+      "current_sha256": "269075df4429d4a75ad0592ebb9e81072e011fe97449595df87fee5a52d086e8",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-nfl-formulas-guide-complete-2026-11-28.csv",
+          "line": 2,
+          "csv_sha256": "d138475ba84d035ae8a0b3e31706435a162531d7b10362b2d41c3d2ea7b81854",
+          "recorded_sha256": "269075df4429d4a75ad0592ebb9e81072e011fe97449595df87fee5a52d086e8",
+          "status": "reviewed",
+          "depth": "complete_file_documentation_review"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/production-access.md",
+      "current_sha256": "53a3c2c94be8099b256ecb8e791b83238dfff3152176bf9e48ebe66224f3285f",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/root-production-database-runbook-two-complete-2026-11-28.csv",
+          "line": 2,
+          "depth": "complete_file documentation review",
+          "status": "reviewed",
+          "csv_sha256": "32589cd161d3ccc3d1638543ed5c3b9ef3fc018806673d3d0ec590ba3c6092c4",
+          "recorded_sha256": "53a3c2c94be8099b256ecb8e791b83238dfff3152176bf9e48ebe66224f3285f"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/remote-model-training.md",
+      "current_sha256": "7e9106a2454188a999024223ddbc428cd5f2c9219f214cbbff99ae058998b7e7",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-durable-billing-and-remote-training-guide-two-complete-2026-11-28.csv",
+          "line": 2,
+          "depth": "complete_file_documentation_review",
+          "status": "reviewed",
+          "csv_sha256": "03a1d9ce694a73c8b7df07d41cdb8f4b37d964a09365118390b28cb85ab5caaa",
+          "recorded_sha256": "7e9106a2454188a999024223ddbc428cd5f2c9219f214cbbff99ae058998b7e7"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    },
+    {
+      "path": "docs/operations/web-push.md",
+      "current_sha256": "7165abdfe80cb1f543738723c27db7b2138caaf3b6eccd08d60229fd85ff2725",
+      "state": "exact_current_whole_documentation_receipt",
+      "exact_refs": [
+        {
+          "csv": "docs/production-readiness/ops-operational-guide-five-complete-2026-11-28.csv",
+          "line": 6,
+          "depth": "complete_file_documentation_review",
+          "status": "reviewed",
+          "csv_sha256": "c74c9fa29ae8d561e7997ade6c513405c1ba769dda930121f1e9a94e95b8836d",
+          "recorded_sha256": "7165abdfe80cb1f543738723c27db7b2138caaf3b6eccd08d60229fd85ff2725"
+        }
+      ],
+      "stale_or_unresolved_prior_refs": []
+    }
+  ],
+  "prior_reconciliation_sha256": "6cc0611126ce0b3e8994fb8d425376f0685e5a20f66a564926fec83fc3b6e53d",
+  "generated_artifact_pointer_report": {
+    "path": "/private/tmp/ops-curated-eight-generated-artifact-pointers-20261128.json",
+    "sha256": "300eac033d49bece12c30c1046802e7920cf716adc6156761f9368c863777711"
+  },
+  "packaging_limit": "Normativepublic operating contracts linkedunderreadiness must be retained/redacted/superseded explicitly; privateproof exclusion proposal is not whole-dir deletion/shippingauthorization."
+}

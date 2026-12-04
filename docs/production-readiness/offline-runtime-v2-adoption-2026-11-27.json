@@ -1,0 +1,82 @@
+{
+  "state": "strict_private_adoption_complete",
+  "utc": "2026-11-27T17:26:12.649150+00:00",
+  "plan_sha256": "ee79e9d4a3e8e1a16e0d2f8676fda972d565f16dbf31d78754d2dee1be5a9664",
+  "manifest_sha256": "8c6eaeb5bf1e84196b8a24f484287689bfa07ed7078694dd8eb39abbb103bd54",
+  "peer_sha256": "2d205d4b9f77810e81b71e07ba9c5b4eaad4f0fc46d08fec3e67681110afb840",
+  "rows": [
+    {
+      "path": "scripts/ml_runtime_contract.py",
+      "source": "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/overlay/scripts/ml_runtime_contract.py",
+      "destination": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/scripts/ml_runtime_contract.py",
+      "before": null,
+      "after": "95976043780a0da497e6fa21c3bf9a512cfe5e447a54ee04a154d44a9cd88ebc"
+    },
+    {
+      "path": "scripts/prepare-ml-runtime-wheelhouse.py",
+      "source": "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/overlay/scripts/prepare-ml-runtime-wheelhouse.py",
+      "destination": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/scripts/prepare-ml-runtime-wheelhouse.py",
+      "before": null,
+      "after": "02d71970201a20fa6272f9286d2eaefd434f9713342c3cf240a0fb9eab97baf7"
+    },
+    {
+      "path": "scripts/provision-ml-runtime.py",
+      "source": "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/overlay/scripts/provision-ml-runtime.py",
+      "destination": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/scripts/provision-ml-runtime.py",
+      "before": null,
+      "after": "150cf03ce3b107b642ef4fbf9494f61b02328ec35ed5004f65ef46c59633b17e"
+    },
+    {
+      "path": "scripts/qualify-ml-runtime.py",
+      "source": "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/overlay/scripts/qualify-ml-runtime.py",
+      "destination": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/scripts/qualify-ml-runtime.py",
+      "before": null,
+      "after": "2085f71c2116623bdade75a3cb9addfe076e34bda7ab5d18186d6f271db31240"
+    },
+    {
+      "path": "scripts/test_ml_runtime_contract.py",
+      "source": "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/overlay/scripts/test_ml_runtime_contract.py",
+      "destination": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/scripts/test_ml_runtime_contract.py",
+      "before": null,
+      "after": "ca7a0d0cdccacc480b1d1845faa21acc3b77e07a7dc7c1d039bd844559844fdc"
+    },
+    {
+      "path": "scripts/verify-ml-runtime-wheelhouse.py",
+      "source": "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/overlay/scripts/verify-ml-runtime-wheelhouse.py",
+      "destination": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/scripts/verify-ml-runtime-wheelhouse.py",
+      "before": null,
+      "after": "2e32756f5ec1f6ce281585160e9e2aaa6195b414d4db5991f4a776da22a85a7f"
+    },
+    {
+      "path": "docs/production-readiness/offline-linux-aarch64-runtime-candidate-2026-11-27.md",
+      "source": "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/overlay/docs/production-readiness/offline-linux-aarch64-runtime-candidate-2026-11-27.md",
+      "destination": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/production-readiness/offline-linux-aarch64-runtime-candidate-2026-11-27.md",
+      "before": null,
+      "after": "7f7327e0b1d29b5b34d78e1e7475f56905f247ad8083f4d6d5d448ed3a59fea3"
+    },
+    {
+      "path": "docs/production-readiness/runtime-candidates/linux-aarch64-cp312/runtime-manifest-complete-source.json",
+      "source": "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/overlay/docs/production-readiness/runtime-candidates/linux-aarch64-cp312/runtime-manifest-complete-source.json",
+      "destination": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/production-readiness/runtime-candidates/linux-aarch64-cp312/runtime-manifest-complete-source.json",
+      "before": null,
+      "after": "ed3f6a1115d1398372d5e6b0b4f69f64bec1ce3edee025743d1c34fe667f06b1"
+    },
+    {
+      "path": "docs/production-readiness/runtime-candidates/linux-aarch64-cp312/requirements-linux-aarch64-cp312.lock",
+      "source": "/private/tmp/ops-ml-runtime-v2-dgh8qa7r/overlay/docs/production-readiness/runtime-candidates/linux-aarch64-cp312/requirements-linux-aarch64-cp312.lock",
+      "destination": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/resolution-tree/docs/production-readiness/runtime-candidates/linux-aarch64-cp312/requirements-linux-aarch64-cp312.lock",
+      "before": null,
+      "after": "b73c11f3be47052cc016172effcd46ff1a126e764473e918aebaf65c8447e86f"
+    }
+  ],
+  "archive_sha256": "5c91838c9a0f56e7b9ea0ffe208d84331ae42bfc51c0375be1c43038513d9d06",
+  "archive_bytes": 190947235,
+  "archive_members": 201,
+  "durable_target": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/offline-linux-aarch64-cp312-runtime-candidate-v2-20261127.tar.gz",
+  "ignore_rule_sha256": "25da3da0d43341648e52152bc9e757ebacff71bea8e3b160da90a9cf2cc8abc1",
+  "activation": false,
+  "qualification": "Unactivated candidate only; actualLinux/PHP not executed. Later epoch explicitly excluded from Full8.",
+  "durable_mode": "0o600",
+  "durable_readback_verified": true,
+  "postimages_verified": true
+}

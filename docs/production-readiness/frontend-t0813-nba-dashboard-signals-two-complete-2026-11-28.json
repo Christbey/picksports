@@ -1,0 +1,24 @@
+{
+  "files": 2,
+  "lines": 753,
+  "coverage_sha256": "f78f6dfb2fa92deb975726b76b87cddc38cacfb4a0967173f73874464f4ef83f",
+  "rows": [
+    {
+      "path": "resources/js/components/nba/NbaSignalsPanel.vue",
+      "sha256": "00b077c2c297176560e61682bdc9d2c852b644a31c55b31f22779617e6b95744",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 473,
+      "semantic_notes": "Whole473line stored signals request and loading/error/empty, market/futures/rawpoint versus probability labels, backend recommendation/classification/odds health/risk detail. Actual NBA Predictions parent imports panel without changing season props; no missing-watcher defect inferred. No recommendations promoted by this component."
+    },
+    {
+      "path": "resources/js/components/dashboard/DashboardLiveStrip.vue",
+      "sha256": "45ab2baf772f338ce056c4c17b1e8290a52d217ecdec906cf7e1277890a7ce8f",
+      "status": "reviewed",
+      "depth": "complete_file_source_review",
+      "lines": 280,
+      "semantic_notes": "Whole280line live/notfinal filter and actual score/null placeholders, supported period/ordinal rawinning status labels, separate live-to-pregame movement and unavailable comparison. Parent supplies polling data; this component makes no refresh request or inferred missing score zero."
+    }
+  ],
+  "scope": "Complete private current source only; parent imports supplemental, no API/provider/browser/model execution or new confirmed defect."
+}

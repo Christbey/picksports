@@ -1,0 +1,65 @@
+{
+  "observed_at_utc": "2026-11-22T00:10:16+00:00",
+  "method": "Latest published pregame revision before event start; model-implied ATS side versus frozen market, falling back to latest stored pregame quote. Final games only. Not approved-bet performance.",
+  "sports": {
+    "cfb": {
+      "counts": {
+        "graded": 31,
+        "su_W": 23,
+        "ats_L": 12,
+        "ats_W": 18,
+        "su_L": 8,
+        "no_prediction": 52,
+        "ats_P": 1,
+        "pending": 27
+      },
+      "ats_by_source": {
+        "forecast_frozen": {
+          "L": 11,
+          "W": 15,
+          "P": 1
+        },
+        "latest_stored_pregame": {
+          "L": 1,
+          "W": 3
+        }
+      }
+    },
+    "cbb": {
+      "counts": {
+        "graded": 37,
+        "su_W": 27,
+        "ats_L": 15,
+        "ats_W": 16,
+        "ats_missing": 6,
+        "su_L": 10,
+        "pending": 20
+      },
+      "ats_by_source": {
+        "forecast_frozen": {
+          "L": 14,
+          "W": 11
+        },
+        "latest_stored_pregame": {
+          "L": 1,
+          "W": 5
+        }
+      }
+    },
+    "wcbb": {
+      "counts": {
+        "graded": 43,
+        "su_W": 28,
+        "ats_missing": 42,
+        "su_L": 15,
+        "ats_L": 1,
+        "pending": 9
+      },
+      "ats_by_source": {
+        "latest_stored_pregame": {
+          "L": 1
+        }
+      }
+    }
+  }
+}

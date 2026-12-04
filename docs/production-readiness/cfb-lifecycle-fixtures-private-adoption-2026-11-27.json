@@ -1,0 +1,50 @@
+{
+  "accepted_private_only": true,
+  "utc": "2026-11-27T16:32:29.689289+00:00",
+  "manifest": "/private/tmp/ops-cfb-lifecycle-fixtures-kesqt4vk/overlay/manifest.json",
+  "manifest_sha256": "a57b6fe233bb9a1966ca10c003b38ba0bf46b45a1e6e6d04b05e4e82817ee85a",
+  "peer": "/private/tmp/root-cfb-lifecycle-fixtures-five-source-peer-20261127.json",
+  "peer_sha256": "458462a706d684d409683256d8b8543a626829f583fc1c6574b038f94bf02a0e",
+  "changes": [
+    {
+      "path": "tests/Feature/Predictions/CanonicalFootballLifecycleTest.php",
+      "source": "/private/tmp/ops-cfb-lifecycle-fixtures-kesqt4vk/overlay/source/tests/Feature/Predictions/CanonicalFootballLifecycleTest.php",
+      "sha256": "573ec7434240393caf9ff17b09c7ceb2442e106d2aeaa579db8375074eb68dfc",
+      "expected_preimage_sha256": "0b2694ddac5fe14b4c4c96198cb640341aa8b8efc1c28aa74cef334955cf64b2",
+      "preimage": "/private/tmp/ops-cfb-lifecycle-fixtures-kesqt4vk/overlay/preimages/tests/Feature/Predictions/CanonicalFootballLifecycleTest.php"
+    },
+    {
+      "path": "tests/Feature/Predictions/PlayerPropCorrectionTest.php",
+      "source": "/private/tmp/ops-cfb-lifecycle-fixtures-kesqt4vk/overlay/source/tests/Feature/Predictions/PlayerPropCorrectionTest.php",
+      "sha256": "e9a75944e0c331f39c39733f75deb1d5c230ea91211441d2c855051cdb79a4c4",
+      "expected_preimage_sha256": "baafa1ffde332df798efe4a515a74417d19334d012540db790dc16d38641a223",
+      "preimage": "/private/tmp/ops-cfb-lifecycle-fixtures-kesqt4vk/overlay/preimages/tests/Feature/Predictions/PlayerPropCorrectionTest.php"
+    },
+    {
+      "path": "tests/Feature/Predictions/SnapshotStoredClockIntegrityTest.php",
+      "source": "/private/tmp/ops-cfb-lifecycle-fixtures-kesqt4vk/overlay/source/tests/Feature/Predictions/SnapshotStoredClockIntegrityTest.php",
+      "sha256": "377aaf8f7d9f672d9a3d4fb7335e5910d356d3ca018b056da9a67ab7913333b4",
+      "expected_preimage_sha256": "3ef0484a5846b7c6e9c364b36430870ba007af682717fa39ba54393c938255be",
+      "preimage": "/private/tmp/ops-cfb-lifecycle-fixtures-kesqt4vk/overlay/preimages/tests/Feature/Predictions/SnapshotStoredClockIntegrityTest.php"
+    },
+    {
+      "path": "tests/Feature/Sports/GameResourceContractTest.php",
+      "source": "/private/tmp/ops-cfb-lifecycle-fixtures-kesqt4vk/overlay/source/tests/Feature/Sports/GameResourceContractTest.php",
+      "sha256": "259d4fd6ae5fed10e23b6a7bcdc9b768cd964470fae810067a3ffc8afb3aa394",
+      "expected_preimage_sha256": "98bfddc4b48b217bfa853be7348bb9e864ad072e382ce162e92ad678315a352a",
+      "preimage": "/private/tmp/ops-cfb-lifecycle-fixtures-kesqt4vk/overlay/preimages/tests/Feature/Sports/GameResourceContractTest.php"
+    },
+    {
+      "path": "tests/Feature/Sports/LivePredictionRetirementTest.php",
+      "source": "/private/tmp/ops-cfb-lifecycle-fixtures-kesqt4vk/overlay/source/tests/Feature/Sports/LivePredictionRetirementTest.php",
+      "sha256": "5e89089d6191f2cdc7548e5793e165060786a7dee06235a67b085b91a081f05d",
+      "expected_preimage_sha256": "b64773748ca636d56a219f7a31c8fd90de390123d7eb1f1c1dac8c496474b21b",
+      "preimage": "/private/tmp/ops-cfb-lifecycle-fixtures-kesqt4vk/overlay/preimages/tests/Feature/Sports/LivePredictionRetirementTest.php"
+    }
+  ],
+  "proof": "84/517 complete five owning files/exactcanonicalIDs unchanged/5Pint; before17 genuine failures",
+  "test_only": true,
+  "full_seventh_excludes_these_changes": true,
+  "shared_application_changed": false,
+  "production_changed": false
+}

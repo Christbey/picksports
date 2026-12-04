@@ -1,0 +1,34 @@
+{
+  "created_at": "2026-11-28T06:28:20.309466+00:00",
+  "status": "SOURCE_ONLY_QUESTIONS_UNREPRODUCED",
+  "primary_files": 3,
+  "primary_lines": 1043,
+  "csv": "cfb-pipeline-calibration-three-complete-source-2026-11-28.csv",
+  "csv_sha256": "0ab063f6b2462bfa0d6403fe968af2f644f947d3bdbf2d1d036f8223d38adb1a",
+  "unique_first_review_count_claimed": false,
+  "semantic_complete": false,
+  "contracts": [
+    "Pipeline canonical enabled guard, explicit horizon/candidate count, verified kickoff refilter, source/personnel holds, per-game stage generation fencing and fresh publication lookup",
+    "Signal training is explicitly retrospective, may fit PHP models and change artifact/cache; queued state is not completed qualification",
+    "Adaptive calibration writes/activates by default unless dry-run/inactive; no command execution or policy approval granted by source read"
+  ],
+  "questions_not_findings": [
+    {
+      "source": "UpdateAdaptiveCalibrationCommand::storeCalibration",
+      "question": "Active rows deactivated before new create without own transaction; supported cancelled/throwing new create could remove active profile while command false-acknowledges or fails. Actual positive/rollback control with no fitting side effects needed before repair; scientific approval policy unchanged."
+    },
+    {
+      "source": "UpdateAdaptiveCalibrationCommand::handle",
+      "question": "Explicit learning-rate0 is falsey and selects configured fallback; malformed selectors cast/default. Confirm owning public CLI contract before changing."
+    },
+    {
+      "source": "RunPregamePipelineCommand::handle",
+      "question": "Explicit games option falsey0 bypasses validation/filter while singular game guard is stricter; actual mocked public command scope control needed before defect claim."
+    }
+  ],
+  "limits": [
+    "No PHP/tests/native/provider/queue/model training/calibration execution",
+    "No runtime/index/findings/approval edits",
+    "Full source read does not certify delegated controls or global concurrency"
+  ]
+}

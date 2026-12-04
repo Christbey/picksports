@@ -1,0 +1,194 @@
+{
+  "typescript_version": "5.9.3",
+  "scanner": "createScanner/Latest/Standard, explicit trivia kinds ignored, token kind+raw token text exact",
+  "files": [
+    {
+      "path": "resources/js/actions/App/Http/Controllers/Api/GroupController.ts",
+      "before_sha256": "126242d97992c2f002dc41ec1af4b6cd57e54f740fe78e55077a903c73f1ada5",
+      "after_sha256": "f5ea87bf7eab16d0e0fd5628037946dd27b591dc4f2c3cbb381a711aa32aaf9b",
+      "tokens": 945,
+      "tokens_equal": true,
+      "comment_changes": [
+        {
+          "line": 4,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:17",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:18"
+        },
+        {
+          "line": 19,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:17",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:18"
+        },
+        {
+          "line": 28,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:17",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:18"
+        },
+        {
+          "line": 38,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:17",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:18"
+        },
+        {
+          "line": 48,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:17",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:18"
+        },
+        {
+          "line": 58,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:17",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:18"
+        },
+        {
+          "line": 68,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:17",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:18"
+        },
+        {
+          "line": 85,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:32",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:33"
+        },
+        {
+          "line": 100,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:32",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:33"
+        },
+        {
+          "line": 109,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:32",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:33"
+        },
+        {
+          "line": 119,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:32",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:33"
+        },
+        {
+          "line": 129,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:32",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:33"
+        },
+        {
+          "line": 141,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:58",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:59"
+        },
+        {
+          "line": 156,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:58",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:59"
+        },
+        {
+          "line": 183,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:58",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:59"
+        },
+        {
+          "line": 193,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:58",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:59"
+        },
+        {
+          "line": 208,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:58",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:59"
+        }
+      ]
+    },
+    {
+      "path": "resources/js/routes/v2/groups/index.ts",
+      "before_sha256": "34617c9cbb0998df93fe766a714e24a0a3067915f5f0bfb91b5748a0d763a4db",
+      "after_sha256": "edfe8c57f80b7d1b64325a949598af82cb032f9d46edf1c5ac7f70d26f4e1e60",
+      "tokens": 973,
+      "tokens_equal": true,
+      "comment_changes": [
+        {
+          "line": 4,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:17",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:18"
+        },
+        {
+          "line": 19,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:17",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:18"
+        },
+        {
+          "line": 28,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:17",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:18"
+        },
+        {
+          "line": 38,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:17",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:18"
+        },
+        {
+          "line": 48,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:17",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:18"
+        },
+        {
+          "line": 58,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:17",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:18"
+        },
+        {
+          "line": 68,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:17",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:18"
+        },
+        {
+          "line": 85,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:32",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:33"
+        },
+        {
+          "line": 100,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:32",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:33"
+        },
+        {
+          "line": 109,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:32",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:33"
+        },
+        {
+          "line": 119,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:32",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:33"
+        },
+        {
+          "line": 129,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:32",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:33"
+        },
+        {
+          "line": 141,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:58",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:59"
+        },
+        {
+          "line": 156,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:58",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:59"
+        },
+        {
+          "line": 183,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:58",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:59"
+        },
+        {
+          "line": 193,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:58",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:59"
+        },
+        {
+          "line": 208,
+          "before": "* @see app/Http/Controllers/Api/GroupController.php:58",
+          "after": "* @see app/Http/Controllers/Api/GroupController.php:59"
+        }
+      ]
+    }
+  ]
+}

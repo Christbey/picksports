@@ -1,0 +1,178 @@
+{
+  "schema": "registry-cache-p1-review-v1",
+  "status": "Private tested overlay; independent peer/adoption pending",
+  "source_root": "/private/tmp/registry-cache-writers-2OHYS7nG/work",
+  "base": "Frozen full4 46ddc1cb; exact accepted inference8 pre/post-verified overlay",
+  "scope": "Artifact cache materialization current owner; forPath lookup read role; MLB period readonly32MiB; literal artifact table/key identity",
+  "paths": [
+    {
+      "path": "app/Services/ML/ModelArtifactRegistry.php",
+      "source": "/private/tmp/registry-cache-writers-2OHYS7nG/overlay/app/Services/ML/ModelArtifactRegistry.php",
+      "expected_preimage_sha256": "d458057b14a767477c16d89478a641887b69e1935716979e60add5dd84268fbb",
+      "sha256": "48b0fc1c767072900c23db3082d01da09e1a5556f7df35c97f994717075516bc",
+      "preimage_source": "/private/tmp/registry-cache-writers-2OHYS7nG/preimages/app/Services/ML/ModelArtifactRegistry.php"
+    },
+    {
+      "path": "app/Services/MLB/MlbExistingArtifactStorage.php",
+      "source": "/private/tmp/registry-cache-writers-2OHYS7nG/overlay/app/Services/MLB/MlbExistingArtifactStorage.php",
+      "expected_preimage_sha256": "717999b3290d4e2f7efcd8a345fda94480ee5375d2a7e905b10cfb23e33edc4a",
+      "sha256": "df4f2d343687bc150d1d3898c40c17e5cf62cedf372627dc04222e952a6ba9ef",
+      "preimage_source": "/private/tmp/registry-cache-writers-2OHYS7nG/preimages/app/Services/MLB/MlbExistingArtifactStorage.php"
+    },
+    {
+      "path": "app/Services/MLB/MlbTabularArtifactAdmission.php",
+      "source": "/private/tmp/registry-cache-writers-2OHYS7nG/overlay/app/Services/MLB/MlbTabularArtifactAdmission.php",
+      "expected_preimage_sha256": "0ca2405dbd9d1cb89e687513d6706631818d0e84f02a27648dc274952ade6532",
+      "sha256": "a530246a2c2a77b9d36246e74ffc160c4995f9515e9cfd5420f2094c63bb9324",
+      "preimage_source": "/private/tmp/registry-cache-writers-2OHYS7nG/preimages/app/Services/MLB/MlbTabularArtifactAdmission.php"
+    },
+    {
+      "path": "app/Services/MLB/MlbPeriodModelInferenceService.php",
+      "source": "/private/tmp/registry-cache-writers-2OHYS7nG/overlay/app/Services/MLB/MlbPeriodModelInferenceService.php",
+      "expected_preimage_sha256": "41be12f0bd6008e9d517e4cea4e48a7b60f48d81f8a328247266a57451fc87fa",
+      "sha256": "540b2de5da0fd72b66bcfd2d43c13867f20ee7b2aeb339fcf7ca29eeaeaec8a4",
+      "preimage_source": "/private/tmp/registry-cache-writers-2OHYS7nG/preimages/app/Services/MLB/MlbPeriodModelInferenceService.php"
+    },
+    {
+      "path": "tests/Integration/SQLite/RegistryCacheWriterBoundaryTest.php",
+      "source": "/private/tmp/registry-cache-writers-2OHYS7nG/overlay/tests/Integration/SQLite/RegistryCacheWriterBoundaryTest.php",
+      "expected_preimage_sha256": null,
+      "sha256": "efe0043cfd053183b9ccbc2c3c77a50c4e049060b6129dec66c8d4cbd81df840",
+      "preimage_source": null
+    },
+    {
+      "path": "tests/Feature/MLB/MlbPeriodNumericFormatTest.php",
+      "source": "/private/tmp/registry-cache-writers-2OHYS7nG/overlay/tests/Feature/MLB/MlbPeriodNumericFormatTest.php",
+      "expected_preimage_sha256": "d55c9d194e8abbaaa40504c90b35c6939b7c257a3efb89728f7fcd09512d88ea",
+      "sha256": "c29f4edc604765aec88d1859f2fa0ca2df83e02bf0a4715b60854fbe2ca4167b",
+      "preimage_source": "/private/tmp/registry-cache-writers-2OHYS7nG/preimages/tests/Feature/MLB/MlbPeriodNumericFormatTest.php"
+    },
+    {
+      "path": "tests/Integration/MySql/MlbExistingArtifactStorageTest.php",
+      "source": "/private/tmp/registry-cache-writers-2OHYS7nG/overlay/tests/Integration/MySql/MlbExistingArtifactStorageTest.php",
+      "expected_preimage_sha256": "9424180504603354e6c475a6da8da3c381a47836f2b9706b2d8d902c3a3d661b",
+      "sha256": "99db793e165f588a337467528395e2d04d75abb92ba38e8b0bebde48685359b8",
+      "preimage_source": "/private/tmp/registry-cache-writers-2OHYS7nG/preimages/tests/Integration/MySql/MlbExistingArtifactStorageTest.php"
+    }
+  ],
+  "evidence": {
+    "before-receipt.json": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/before-receipt.json",
+      "sha256": "14616b24cd10e536f973a278667cee7400a0f655a5561c1f827c29fc14c98f0a"
+    },
+    "after-receipt.json": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/after-receipt.json",
+      "sha256": "292feeeaf8539296c48b842f4109d2bd15b9270a656b09d5d36fad42c468fdaa"
+    },
+    "table-context-before-receipt.json": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/table-context-before-receipt.json",
+      "sha256": "4886127ac35747b5dde413d785a58975840e9a2e0eda3a4f70f42fbee7486e6b"
+    },
+    "table-context-after-receipt.json": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/table-context-after-receipt.json",
+      "sha256": "40bf083529d93955ba7ead57e90216d517a6ed72cb465a38e1fd70eff861273b"
+    },
+    "native-table-before-cleanup.json": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/native-table-before-cleanup.json",
+      "sha256": "c1cb7db1628426039b226979bdb41bd4ec77de33321be85704f08ea83aad9cca"
+    },
+    "native-table-before2-cleanup.json": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/native-table-before2-cleanup.json",
+      "sha256": "1e614bf58ea1cc9829e47b124994e7aca46fa8f80c672c6c3948979f75901393"
+    },
+    "native-table-before3-cleanup.json": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/native-table-before3-cleanup.json",
+      "sha256": "72fd9cbc053f35c54a604ff887ec8f8ba60dac14cb27ae7005d2243b8fa1607a"
+    },
+    "native-final4-cleanup.json": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/native-final4-cleanup.json",
+      "sha256": "00437ed3bbf9ee1946707b4b9219e14c3b8770102dd6a54c57e2922802464f93"
+    },
+    "final-portable-receipt.json": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/final-portable-receipt.json",
+      "sha256": "496693cccff63cd23339605bb4d8fd825c4d3e8716fceab343a9f5e2ad3e46e2"
+    },
+    "final-real-nfl-receipt.json": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/final-real-nfl-receipt.json",
+      "sha256": "fa57a5f6521d77618e7e34247c53a7cb8323518f95c84dec0be6620f9dbed7f6"
+    },
+    "native-final-source-manifest.json": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/native-final-source-manifest.json",
+      "sha256": "e7aaad3b51b2eaaae8da38e4272b20426580cd7d88d0ea95d0583a00a8bc71f9"
+    },
+    "accepted-inference-overlay-receipt.json": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/accepted-inference-overlay-receipt.json",
+      "sha256": "a0281b497e0c408abd945a8a00ecb2281aeb7cff3b5c747cf1b3eedab55e167c"
+    },
+    "before.log": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/before.log",
+      "sha256": "bdcbfeb176b35abd259a2f585a92687fca1d5abb3ac68d0d52b9af860c2ca9f7"
+    },
+    "after.log": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/after.log",
+      "sha256": "625423f38ce085e0872c8b5cafa18d41d2be6bd4354ec4aa4cedfe328d91f03c"
+    },
+    "table-context-before.log": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/table-context-before.log",
+      "sha256": "0f715f20457e16d16012c6c3246f05aac702e3e62af2725bacccd2bf98ae8243"
+    },
+    "table-context-after.log": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/table-context-after.log",
+      "sha256": "7d3c415ee62cec2adb74d19950ba6bb45c2acbbbc3cc2f6224fe75c79e27020a"
+    },
+    "native-table-before-archive.log": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/native-table-before-archive.log",
+      "sha256": "da2a6c5b9837a579be41a302659a4283fbb825b7a3babde3939f627821a18d68"
+    },
+    "native-table-before2-archive.log": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/native-table-before2-archive.log",
+      "sha256": "b879d2d2c300a9ae04c3ff8af9250fe24b6b2688c02730fa00adac01c34c6646"
+    },
+    "native-table-before3-archive.log": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/native-table-before3-archive.log",
+      "sha256": "88d02cec549859be43017f3bba6dba80f6ab62bd14b9f19f8be382e5bc0e48ea"
+    },
+    "native-final4-archive.log": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/native-final4-archive.log",
+      "sha256": "214c47958b459665012f9feeaaf3da7eb71cf7c8a45481cc6545f40c225058e2"
+    },
+    "final-portable.log": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/final-portable.log",
+      "sha256": "4465ab43da06c28a4193c4e092f50bcdb435136188909bf2cf9a09f38c5f0707"
+    },
+    "final-real-nfl.log": {
+      "path": "/private/tmp/registry-cache-writers-2OHYS7nG/final-real-nfl.log",
+      "sha256": "26bf39ba6fbb630865aa3a88d46b78f05141b5c3b7f92f6ef045631de39b3a80"
+    }
+  },
+  "before_classification": {
+    "original13": "7 failed,6 passed,46 assertions; 5 stale-owner/cancelled-save data-integrity defects and2 new read-role contract expectations, not7 corruption defects",
+    "table_registry": "After original18 epoch, clean same-ID alternate model table accepted; failed expected refusal. Guard now refuses before header query.",
+    "table_typed": "Qualified actual source/registrar original admitted; same-ID alternate table then admitted before central literal store guard: genuine native before3 failed15assert.",
+    "native_attempts1_2": "Fixture-only VARCHAR255 path258 refusal before Admission. First wrapper had after stage and expected-exit AssertionError; no runtime defect evidence. Preserved; short synthetic cache disk mcc corrected fixture only."
+  },
+  "final_acceptance": {
+    "portable": "19 passed87assert20.94s128M, includes NBA/NFL actual two-hop lookup/materialize positives and period current metadata drift",
+    "real_nfl": "2 passed27assert5.10s128M, retained_synthetic_no_fit actual Python CLI and registered inference entry",
+    "native": "4 passed70assert38.71s128M, qualified cache pointer-only positive and readonly partial header, cancelledsave rollback, owner/source changes during actual IO refused, central typed table refusal",
+    "native_cleanup": "380ledger269tables; UUID/socket/PID/datadir/port0/noNetworking bound; stopped/socketPIDabsent; exactly2temporaryPFSSELECT restored originalempty; instrumentation/source/deps/assets/env unchanged",
+    "full_source_map_unchanged_after_final_portable": true,
+    "source_files": 6575
+  },
+  "contract": [
+    "Public materializeArtifact signature unchanged; false accepts known partial admitted headers without callerURI downgrade and never persists a cachepointer",
+    "Typed MLB defaulttrue reuses current source/cohort/target owner protocol; no upload or ModelRun/proof/scientific mutation",
+    "Generic current-owner revalidation and required true save afterIO; fresh bounded run identity prevents stale cached relation authority",
+    "forPath returns stored identity and discards cached run relation; real NBA/NFL subsequent materialization retained",
+    "Period uses exact existing32MiB producer/consumer bound and strict declared numeric/observed-start metadata flags; no protected tabular provenance claim"
+  ],
+  "open_limits": [
+    "attachDataset/materializeDataset priority2 untouched",
+    "Generic inherited transaction semantics and generic full metadata readers remain outside typed guarantees",
+    "forPath existing-unregistered-file hashlookup remains unchanged/unbounded",
+    "Opaque period synthetic content test proves PHP storage/metadata path only, not a valid Python period model load",
+    "Native evidence is disposableMySQL8.4.6 scoped controls, not production grants/TLS/PITR/capacity certification",
+    "Current7path overlay excludes accepted8dependency paths; root already adopted those independently; no shared/resolution/frozen writes byowner"
+  ],
+  "not_adopted": true
+}

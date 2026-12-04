@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-27T16:02:11.626118+00:00",
+  "source_root": "/private/tmp/cfb-generic-native-8fl0nkd3/work",
+  "current_accepted_hash_match": true,
+  "new_complete_files": 4,
+  "new_complete_lines": 1907,
+  "new_complete_bytes": 71243,
+  "coverage_sha256": "44e7d313710171f200be34194a881379dd8aa600b2909a91a87a69a06f4b36c6",
+  "selection": "Current source selection reconciled strictly against CSV status=reviewed plus exact current hash. Merely inventoried matching hashes do not count.192 frontend inventoried rows remain unmatched at this scan; this4-file report does not certify remaining breadth.",
+  "trace": "Six configured sports TeamMetrics pages delegate SportTeamMetrics/config; frontend reads authenticated v2.auth +v2.sport-api-access GET metrics/teams and available-seasons. SportTeamMetricIndexRequest validates filters; controller normalizes/query paginates and maps public metric fields/record. No provider refresh calls by UI, only abortable GET requests. Parent rerender/error/retry/unmount paths read completely.",
+  "ownership_auth": "Display-only config/team links; server-owned access enforced by route middleware. Client banner/limit metadata are presentation, not an authority gate. No credential/storage mutation in these4 files.",
+  "freshness": "UI accepts stored metric rows and record timestamps; no refresh/generation controls. Date-only calculation_date fallback precision remains an open qualification, not a certified provider freshness statement. Existing source controllers return empty freshness metadata.",
+  "findings_pending_controls": [
+    {
+      "id": "TM-RECORD-NULL",
+      "scope": "formatRecord checks nested record wins/losses only against undefined, permitting null-null. API record always includes nullable wins/losses and nullable label; DB added wins/losses nullable. Need actual compiled config/SSR control before fixing."
+    },
+    {
+      "id": "TM-SPLIT-ZERO",
+      "scope": "CBB+WCBB Home/Away net display requires truthy offensive+defensive efficiency, hiding genuine0 values despite numeric nullable metric contract. Need direct consumed config and actual UI control."
+    },
+    {
+      "id": "TM-DATE-FALLBACK",
+      "scope": "NFL board labels updated_at or calculation_date as Calculated precise timestamp. DATE schema/logical date cast is not evidence of calculation instant; qualify actual serialized payload and writer semantics before any change."
+    }
+  ],
+  "no_runtime_or_tests_executed_for_review": true,
+  "no_resolution_shared_or_frozen_changes": true,
+  "context_hashes": {
+    "routes/api-v2.php": "dbb62196fdbfef51fd003099a93b01a745892831700a7408faca7802e83a36aa",
+    "config/sports.php": "ba315b84fe0e516f456e26005a18aaff8ad011c93bc799dd133b26f0fd922541",
+    "app/Http/Controllers/Api/V2/SportTeamMetricController.php": "2990335a34ff64c02105a9ce454d6a237d47cf4c0e68b885333035f2d4293fd1",
+    "app/Http/Resources/Api/V2/SportTeamMetricResource.php": "1076721d7dc9cfaf31f212d25bec069deee08b77ebc759dd232412c0a6fe2ef7",
+    "app/Http/Requests/Api/V2/SportTeamMetricIndexRequest.php": "f1f507a26118c0ab5a98e3b98741ecf80ed4fc7b4c11ef13bb3a044753587241",
+    "app/Services/Api/V2/SportTeamMetricQuery.php": "0bc256fedd6a02338d5cc3f12de50e360e138cd17167a6d9c7f395a91704713c",
+    "resources/js/components/sport-team-metrics-helpers.ts": "a8992bb615ea530b5084e22a0384959b9a2d51e57ac5700d75e86c23a7d3115f",
+    "resources/js/pages/NFL/TeamMetrics.vue": "667e910f573dede27fc189397f75241e58c9d6d8f61233b9f75e48c874ce35cb",
+    "resources/js/pages/CBB/TeamMetrics.vue": "eaa58e7a0c92964c8f8b855e4721b39e4323db143966e437b1dc37e1bd6e9be7",
+    "tests/frontend/nflTeamMetrics.test.mjs": "1f03b1ee185991bab3aeb5226d8a31b9fccb7c00d36ecd876ca1c448851c06e4",
+    "database/migrations/2026_03_05_090000_add_wins_losses_to_team_metrics_tables.php": "9c40f034bb40b1b658a7c66922d10b866bf815128d538c0664c91cde46895aa9"
+  },
+  "limits": "Four complete source files only; not all metrics features/routes/middleware/PIT provenance certified. Context files partially reread as described, no extra full-file credit.",
+  "selection_correction": "Initial broad matching-hash scan incorrectly treated inventoried rows as prior completed receipts and reported31. Corrected strict-status scan yields192; prior metadata receipt preserved, no source review credit changed."
+}

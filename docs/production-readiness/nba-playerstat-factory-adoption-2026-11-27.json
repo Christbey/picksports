@@ -1,0 +1,28 @@
+{
+  "schema": "strict-private-nba-playerstat-factory-adoption-v1",
+  "at_utc": "2026-11-27T23:30:26.893159+00:00",
+  "manifest": "/private/tmp/root-nba-playerstat-factory-3ldsqodu/manifest.json",
+  "manifest_sha256": "3822b095107415af1a1cc0ec70d4759597b3b9a0d3b23d9c970e93486bd30fa6",
+  "report_sha256": "d3dc73913a210f3a6c22fb1079f29d2e8fbd492186716976c23f9f807472b7e2",
+  "changes": [
+    {
+      "path": "database/factories/NbaPlayerStatFactory.php",
+      "source": "/private/tmp/root-nba-playerstat-factory-3ldsqodu/overlay/database/factories/NbaPlayerStatFactory.php",
+      "expected_preimage_sha256": "033ec3272981ae3085a8de511f0ce3f7c767ff3147f041a5b97c3b79f6589ca9",
+      "sha256": "efc7b44ec9bb1bc62b15cf2783a0fbc2055c3c13a15704328031faf52f1a14cf"
+    }
+  ],
+  "peer": {
+    "path": "/private/tmp/ops-nba-playerstat-factory-source-peer-2026-11-27.json",
+    "sha256": "76821d310c26e553a9fc592b61839b08153959d00264be8030a7b1bbb042076d"
+  },
+  "proof": "ActualFactory::raw seeded3invariantfailures20assert\u2192same3temporaryprobes+existingmetrics/API42/678PASS256M2.61Pest2.691wrapper;1Pint0/postformatbyteidentical.",
+  "scope": "Exactly3syntheticfactorylines:made/attempted threes bounded by allFG, points count3Ponceabove2*allFG; no newpermanenttest or productionmath.",
+  "limits": [
+    "Synthetic random fixture consistency only, no production row/model/approval correction.",
+    "No claim allfactory generated rows acrossallfields/sports are realistic/consistent.",
+    "Frozen9COW existingcohort source only, not fullcurrent candidate."
+  ],
+  "backup": "/private/tmp/picksports-private-integration-candidate-q0fvxlx3/nba-playerstat-factory-adoption-backup",
+  "source_posts_verified": true
+}

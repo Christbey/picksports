@@ -5,6 +5,7 @@ namespace App\Http\Resources\Api\V2;
 use App\Models\MLB\PickCandidate;
 use App\Services\MLB\MlbPeriodModelContextService;
 use App\Services\MLB\Picks\MlbPickExplanationService;
+use App\Support\MLB\MlbGameStart;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -32,6 +33,9 @@ class MlbPickCandidateResource extends JsonResource
             'season' => $candidate->season,
             'game_id' => $candidate->game_id,
             'prediction_id' => $candidate->prediction_id,
+            'canonical_prediction_id' => $candidate->canonical_prediction_id,
+            'canonical_prediction_public_id' => data_get($candidate->feature_snapshot, 'prediction_lineage.public_id'),
+            'prediction_source' => $candidate->canonical_prediction_id !== null ? 'canonical' : ($candidate->prediction_id !== null ? 'legacy' : null),
             'market_type' => $candidate->market_type,
             'market_key' => $candidate->market_key,
             'label' => $this->label($candidate),
@@ -49,6 +53,7 @@ class MlbPickCandidateResource extends JsonResource
                 'id' => $candidate->game->id,
                 'short_name' => $candidate->game->short_name,
                 'game_date' => $candidate->game->game_date?->toISOString(),
+                'starts_at' => MlbGameStart::for($candidate->game)?->toIso8601String(),
                 'status' => $candidate->game->status,
                 'home_team' => $candidate->game->homeTeam?->abbreviation,
                 'away_team' => $candidate->game->awayTeam?->abbreviation,

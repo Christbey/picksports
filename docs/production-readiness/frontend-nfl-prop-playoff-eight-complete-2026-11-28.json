@@ -1,0 +1,13 @@
+{
+  "files": 8,
+  "lines": 622,
+  "coverage_sha256": "e1d78d4cbdd29d0f4b3edeeb43ca323fb91ef221e436a106db964d8a14129e4d",
+  "selection": "T0433remaining inventoryonly,latestmatchingwholecompleteCSVrescan foundnone; researched12/evidence12/Rootmetric-trend excluded.",
+  "scope": "Whole8current source files read; delegateddependencies/consumers receive no wholecredit. No test/runtime/provider execution.",
+  "qualified_questions": [
+    "Playerpropcoverage expectsvalidproducer timestamps; actualfuture/malformedmetadata supportedbehavior control notrun,notbugclaim.",
+    "Trustedhashnumericbundle doesnot proveindependentallshape/bytebudget safety; loader onlytrustedconfiguredJSON,notuntrustedupload.",
+    "Historical feature/currentroster/asOf projections have source-specific evidence scope,notuniversalpointintimecertificate."
+  ],
+  "limitations": "No numericalpolicy/calibration/approval/default changes,providerrefresh,nativeorfullreleaseclaim."
+}

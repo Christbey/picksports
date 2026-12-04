@@ -17,7 +17,147 @@ on:
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
 
+permissions:
+  contents: read
+
 jobs:
+  inventory-provenance:
+    name: Review inventory provenance
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest discover -s tests/scripts -p 'test_*.py'
+
+  mysql-integration:
+    name: MySQL 8.4 integrity and concurrency
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: picksports_test_readiness
+          MYSQL_USER: picksports_test
+          MYSQL_PASSWORD: testing-disposable
+          MYSQL_ROOT_PASSWORD: testing-root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: mysql
+      DB_URL: ''
+      DB_HOST: 127.0.0.1
+      DB_PORT: '3306'
+      DB_SOCKET: ''
+      DB_DATABASE: picksports_test_readiness
+      DB_USERNAME: picksports_test
+      DB_PASSWORD: testing-disposable
+      PICKSPORTS_TEST_MYSQL_DATABASE: picksports_test_readiness
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_mysql
+          tools: composer:v2
+      - run: composer install --no-interaction --no-scripts --prefer-dist --optimize-autoloader
+      - run: cp .env.example .env
+      - run: mkdir -p bootstrap/cache storage/framework/{cache,sessions,testing,views} storage/logs
+      - run: php artisan key:generate --no-interaction
+      - run: php artisan package:discover --ansi
+      - name: Prepare disposable transaction-observation capability
+        run: >-
+          docker exec -e MYSQL_PWD=testing-root '${{ job.services.mysql.id }}'
+          mysql --user=root --execute="
+          GRANT SELECT ON performance_schema.events_transactions_current TO 'picksports_test'@'%';
+          GRANT SELECT ON performance_schema.threads TO 'picksports_test'@'%';
+          UPDATE performance_schema.setup_instruments SET ENABLED='YES', TIMED='YES' WHERE NAME='transaction';
+          UPDATE performance_schema.setup_consumers SET ENABLED='YES' WHERE NAME='events_transactions_current';"
+      - name: Fail fast on native migration installation
+        run: php -d memory_limit=1536M vendor/bin/pest --configuration=phpunit.mysql.xml tests/Integration/MySql/SchemaInstallPreflightTest.php --stop-on-error --stop-on-failure --fail-on-empty-test-suite --compact
+      - name: Disposable MySQL migration, contract and process-race tests
+        run: php -d memory_limit=1536M vendor/bin/pest --configuration=phpunit.mysql.xml --exclude-group=mysql-schema-preflight --compact
+
+  redis-pruning:
+    name: Redis queue pruning contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ':memory:'
+      DB_URL: ''
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: redis, pdo_sqlite
+          tools: composer:v2
+      - name: Install isolated fixture binaries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y redis-server
+          redis-server --version
+      - run: composer install --no-interaction --no-scripts --prefer-dist --optimize-autoloader
+      - run: cp .env.example .env
+      - run: mkdir -p bootstrap/cache storage/framework/{cache,sessions,testing,views} storage/logs
+      - run: php artisan key:generate --no-interaction
+      - run: php artisan package:discover --ansi
+      - name: Owned socket-only Redis fixture and real Lua contracts
+        run: python3 scripts/test-redis-pruning.py
+
+  browser-fixtures:
+    name: Chromium synthetic user flows
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ':memory:'
+      DB_URL: ''
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          tools: composer:v2
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: composer install --no-interaction --no-scripts --prefer-dist --optimize-autoloader
+      - run: npm ci
+      - run: cp .env.example .env
+      - run: mkdir -p bootstrap/cache storage/framework/{cache,sessions,testing,views} storage/logs
+      - run: php artisan key:generate --no-interaction
+      - run: php artisan package:discover --ansi
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Populated slate parity and settings interactions
+        run: npm run test:browser:ci
+
   standalone-frontend:
     runs-on: ubuntu-latest
     steps:
@@ -32,11 +172,8 @@ jobs:
       - run: node --experimental-strip-types --test tests/frontend/*.test.mjs
 
   ci:
+    name: ci (8.5)
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        php-version: ['8.4', '8.5']
 
     steps:
       - name: Checkout code
@@ -45,7 +182,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php-version }}
+          php-version: '8.5'
           tools: composer:v2
           coverage: xdebug
 
@@ -83,7 +220,6 @@ jobs:
         run: composer test:ci
 
       - name: Verify committed API v2 OpenAPI artifact
-        if: matrix.php-version == '8.4'
         run: |
           php artisan api:v2-openapi-generate --output=/tmp/openapi-v2.json
           diff --unified docs/openapi-v2.json /tmp/openapi-v2.json

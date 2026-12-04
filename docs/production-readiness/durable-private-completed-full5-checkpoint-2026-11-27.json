@@ -1,0 +1,30 @@
+{
+  "schema": "durable-private-completed-full5-checkpoint-v1",
+  "created_utc": "2026-11-27T16:00:16.059763+00:00",
+  "script_sha256": "ab4aa28dafc12d1cc174914c305def41ff9d2bab760e3e5745219152d4cc3d99",
+  "full5_accepted": false,
+  "full5_outcomes": {
+    "passed": 9555,
+    "failed": 1,
+    "skipped": 0
+  },
+  "archive": "/Users/bey/Herd/github/picksports/outputs/production-readiness/private-checkpoints/accepted-private-candidate-20261127T160014Z.tar.gz",
+  "archive_sha256": "d1d4cf062d3f73a2a648f0ce06ffa1cb63700d77cd210276363ccfd1aa871dbf",
+  "archive_bytes": 49503091,
+  "source_files": 6637,
+  "entries": 6932,
+  "archive_readback_verified": true,
+  "source_unchanged_during_archive": true,
+  "manifest_sha256": "2122cf9d33ff7824f02efa9aa8f62272bc88619e0a951fba1d5faf248a4f48a9",
+  "scope": "Durable local private integrated source/evidence backup. Includes current accepted private source and completed failed fifth-full raw evidence, strict gate and failure-aware exact-ID reconciliation. Full5 remains9555pass1fail0skip; later accepted source is a distinct unvalidated combined epoch. Exact hashes control scope; not a release or production-readiness certificate.",
+  "client_assets": 206,
+  "adoption_index_scope": "Current accepted private source includes indexed P2, generic/period writer9 and generic CFB11 overlays; no unadopted sibling prototypes.",
+  "exclusions": [
+    "Real environment/credentials, runtime/customer data and storage",
+    "vendor/node dependencies, caches and private Git",
+    "Unadopted sibling prototypes"
+  ],
+  "prior_archives_preserved": true,
+  "receipt_publication_scope": "This bounded documentation receipt is published after the archived source stability/readback barrier; it is not recursively included in its own archive.",
+  "full5_identity_reconciliation": "9556 exact planned canonical identities,9555passed1failed0skipped; failed fifth strict gate remains accepted=false. Later source repairs do not change that historical result."
+}

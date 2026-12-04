@@ -1,0 +1,439 @@
+{
+  "status": "PRELIMINARY UNQUALIFIED WATCHLIST, NOT APPROVED BETS",
+  "candidate_version": "1.3.0",
+  "limitations": [
+    "Frozen morning team inputs; full availability and source provenance unverified.",
+    "Point edges are not calibrated betting probabilities.",
+    "Same-game spread/total entries are correlated alternatives, not independent bets.",
+    "Totals and spread models have substantial historical error.",
+    "No system player props available."
+  ],
+  "windows": {
+    "Early": [
+      {
+        "game": 204,
+        "matchup": "Wyoming at Central Michigan",
+        "time": "12:00 PM",
+        "pick": "Wyoming/Central Michigan Over 38.5",
+        "price": -112,
+        "edge": 12.1,
+        "projection": "Total 50.6",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:11.000000Z"
+      },
+      {
+        "game": 200,
+        "matchup": "North Texas at Texas State",
+        "time": "11:00 AM",
+        "pick": "North Texas +3",
+        "price": -115,
+        "edge": 10.3,
+        "projection": "North Texas by 7.3",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:10.000000Z"
+      },
+      {
+        "game": 199,
+        "matchup": "Buffalo at Penn State",
+        "time": "11:00 AM",
+        "pick": "Buffalo +40.5",
+        "price": -102,
+        "edge": 9.5,
+        "projection": "Penn State by 31.0",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:10.000000Z"
+      },
+      {
+        "game": 193,
+        "matchup": "Bowling Green at Iowa State",
+        "time": "11:00 AM",
+        "pick": "Bowling Green/Iowa State Over 43.5",
+        "price": -115,
+        "edge": 8.6,
+        "projection": "Total 52.1",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:10.000000Z"
+      },
+      {
+        "game": 197,
+        "matchup": "Akron at Minnesota",
+        "time": "11:00 AM",
+        "pick": "Akron +23.5",
+        "price": -115,
+        "edge": 8.4,
+        "projection": "Minnesota by 15.1",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:09.000000Z"
+      },
+      {
+        "game": 201,
+        "matchup": "Eastern Michigan at Wisconsin",
+        "time": "11:30 AM",
+        "pick": "Eastern Michigan/Wisconsin Over 44.5",
+        "price": -112,
+        "edge": 8.1,
+        "projection": "Total 52.6",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:11.000000Z"
+      },
+      {
+        "game": 197,
+        "matchup": "Akron at Minnesota",
+        "time": "11:00 AM",
+        "pick": "Akron/Minnesota Over 48.5",
+        "price": -115,
+        "edge": 8.0,
+        "projection": "Total 56.5",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:09.000000Z"
+      },
+      {
+        "game": 196,
+        "matchup": "North Carolina at Clemson",
+        "time": "11:00 AM",
+        "pick": "North Carolina/Clemson Over 44.5",
+        "price": -105,
+        "edge": 6.9,
+        "projection": "Total 51.4",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:10.000000Z"
+      },
+      {
+        "game": 192,
+        "matchup": "Tulane at Kansas State",
+        "time": "11:00 AM",
+        "pick": "Tulane +20.5",
+        "price": -112,
+        "edge": 6.5,
+        "projection": "Kansas State by 14.0",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:10.000000Z"
+      },
+      {
+        "game": 200,
+        "matchup": "North Texas at Texas State",
+        "time": "11:00 AM",
+        "pick": "North Texas/Texas State Under 62.5",
+        "price": -112,
+        "edge": 5.9,
+        "projection": "Total 56.6",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:10.000000Z"
+      }
+    ],
+    "Afternoon": [
+      {
+        "game": 210,
+        "matchup": "Miami (OH) at Cincinnati",
+        "time": "2:30 PM",
+        "pick": "Miami (OH)/Cincinnati Over 49.5",
+        "price": -110,
+        "edge": 8.7,
+        "projection": "Total 58.2",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:13.000000Z"
+      },
+      {
+        "game": 209,
+        "matchup": "Kentucky at Texas A&M",
+        "time": "2:30 PM",
+        "pick": "Kentucky/Texas A&M Over 49.5",
+        "price": -112,
+        "edge": 8.2,
+        "projection": "Total 57.7",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:13.000000Z"
+      },
+      {
+        "game": 207,
+        "matchup": "Temple at Toledo",
+        "time": "2:00 PM",
+        "pick": "Temple/Toledo Over 48.5",
+        "price": -115,
+        "edge": 7.1,
+        "projection": "Total 55.6",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:12.000000Z"
+      },
+      {
+        "game": 208,
+        "matchup": "Florida State at Alabama",
+        "time": "2:30 PM",
+        "pick": "Florida State/Alabama Over 49.5",
+        "price": -112,
+        "edge": 7.1,
+        "projection": "Total 56.6",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:12.000000Z"
+      },
+      {
+        "game": 210,
+        "matchup": "Miami (OH) at Cincinnati",
+        "time": "2:30 PM",
+        "pick": "Cincinnati -15.5",
+        "price": -112,
+        "edge": 5.1,
+        "projection": "Cincinnati by 20.6",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:13.000000Z"
+      },
+      {
+        "game": 221,
+        "matchup": "Ball State at Liberty",
+        "time": "3:00 PM",
+        "pick": "Ball State +14.5",
+        "price": -112,
+        "edge": 4.6,
+        "projection": "Liberty by 9.9",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:16.000000Z"
+      },
+      {
+        "game": 219,
+        "matchup": "Western Kentucky at Indiana",
+        "time": "3:00 PM",
+        "pick": "Western Kentucky +44.5",
+        "price": -108,
+        "edge": 4.3,
+        "projection": "Indiana by 40.2",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:17.000000Z"
+      },
+      {
+        "game": 221,
+        "matchup": "Ball State at Liberty",
+        "time": "3:00 PM",
+        "pick": "Ball State/Liberty Over 49.5",
+        "price": -108,
+        "edge": 4.3,
+        "projection": "Total 53.8",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:16.000000Z"
+      },
+      {
+        "game": 211,
+        "matchup": "Utah State at Utah",
+        "time": "2:30 PM",
+        "pick": "Utah State +27.5",
+        "price": -108,
+        "edge": 4.0,
+        "projection": "Utah by 23.5",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:15.000000Z"
+      },
+      {
+        "game": 214,
+        "matchup": "UTEP at Michigan",
+        "time": "2:30 PM",
+        "pick": "UTEP +34.5",
+        "price": -102,
+        "edge": 3.9,
+        "projection": "Michigan by 30.6",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:14.000000Z"
+      }
+    ],
+    "Evening": [
+      {
+        "game": 243,
+        "matchup": "New Mexico at Oklahoma",
+        "time": "6:30 PM",
+        "pick": "New Mexico/Oklahoma Over 45.5",
+        "price": -105,
+        "edge": 10.3,
+        "projection": "Total 55.8",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:28.000000Z"
+      },
+      {
+        "game": 234,
+        "matchup": "Western Michigan at Rice",
+        "time": "6:00 PM",
+        "pick": "Western Michigan/Rice Over 43.5",
+        "price": -115,
+        "edge": 9.1,
+        "projection": "Total 52.6",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:24.000000Z"
+      },
+      {
+        "game": 245,
+        "matchup": "Colorado at Northwestern",
+        "time": "6:30 PM",
+        "pick": "Colorado/Northwestern Over 47.5",
+        "price": -112,
+        "edge": 7.9,
+        "projection": "Total 55.4",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:26.000000Z"
+      },
+      {
+        "game": 249,
+        "matchup": "Kennesaw State at Tennessee",
+        "time": "6:45 PM",
+        "pick": "Kennesaw State +35.5",
+        "price": -112,
+        "edge": 7.3,
+        "projection": "Tennessee by 28.2",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:29.000000Z"
+      },
+      {
+        "game": 243,
+        "matchup": "New Mexico at Oklahoma",
+        "time": "6:30 PM",
+        "pick": "New Mexico +21.5",
+        "price": -112,
+        "edge": 7.1,
+        "projection": "Oklahoma by 14.4",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:28.000000Z"
+      },
+      {
+        "game": 226,
+        "matchup": "Florida International at Florida Atlantic",
+        "time": "5:00 PM",
+        "pick": "Florida International +6.5",
+        "price": -108,
+        "edge": 6.4,
+        "projection": "Florida Atlantic by 0.1",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:19.000000Z"
+      },
+      {
+        "game": 247,
+        "matchup": "Virginia Tech at Maryland",
+        "time": "6:30 PM",
+        "pick": "Virginia Tech/Maryland Over 53.5",
+        "price": -110,
+        "edge": 6.3,
+        "projection": "Total 59.8",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:27.000000Z"
+      },
+      {
+        "game": 244,
+        "matchup": "BYU at Colorado State",
+        "time": "6:30 PM",
+        "pick": "BYU/Colorado State Over 52.5",
+        "price": -110,
+        "edge": 6.2,
+        "projection": "Total 58.7",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:25.000000Z"
+      },
+      {
+        "game": 226,
+        "matchup": "Florida International at Florida Atlantic",
+        "time": "5:00 PM",
+        "pick": "Florida International/Florida Atlantic Under 62.5",
+        "price": -112,
+        "edge": 6.1,
+        "projection": "Total 56.4",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:19.000000Z"
+      },
+      {
+        "game": 234,
+        "matchup": "Western Michigan at Rice",
+        "time": "6:00 PM",
+        "pick": "Western Michigan -8.5",
+        "price": -112,
+        "edge": 4.7,
+        "projection": "Western Michigan by 13.2",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:24.000000Z"
+      }
+    ],
+    "Late": [
+      {
+        "game": 256,
+        "matchup": "Northern Illinois at Arizona",
+        "time": "9:30 PM",
+        "pick": "Northern Illinois +33.5",
+        "price": -102,
+        "edge": 9.3,
+        "projection": "Arizona by 24.2",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:32.000000Z"
+      },
+      {
+        "game": 258,
+        "matchup": "Purdue at UCLA",
+        "time": "10:00 PM",
+        "pick": "Purdue/UCLA Over 52.5",
+        "price": -112,
+        "edge": 5.4,
+        "projection": "Total 57.9",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:34.000000Z"
+      },
+      {
+        "game": 258,
+        "matchup": "Purdue at UCLA",
+        "time": "10:00 PM",
+        "pick": "Purdue +14",
+        "price": -108,
+        "edge": 5.2,
+        "projection": "UCLA by 8.8",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:34.000000Z"
+      },
+      {
+        "game": 260,
+        "matchup": "Fresno State at San Jos\u00e9 State",
+        "time": "10:00 PM",
+        "pick": "Fresno State/San Jos\u00e9 State Over 49.5",
+        "price": -112,
+        "edge": 5.0,
+        "projection": "Total 54.5",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:33.000000Z"
+      },
+      {
+        "game": 257,
+        "matchup": "North Dakota State at Sacramento State",
+        "time": "9:30 PM",
+        "pick": "Sacramento State +27.5",
+        "price": -105,
+        "edge": 4.9,
+        "projection": "North Dakota State by 22.6",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:32.000000Z"
+      },
+      {
+        "game": 257,
+        "matchup": "North Dakota State at Sacramento State",
+        "time": "9:30 PM",
+        "pick": "North Dakota State/Sacramento State Over 50.5",
+        "price": -118,
+        "edge": 3.3,
+        "projection": "Total 53.8",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:32.000000Z"
+      },
+      {
+        "game": 256,
+        "matchup": "Northern Illinois at Arizona",
+        "time": "9:30 PM",
+        "pick": "Northern Illinois/Arizona Over 50.5",
+        "price": -108,
+        "edge": 2.1,
+        "projection": "Total 52.6",
+        "type": "total",
+        "updated_at": "2026-09-19T01:15:32.000000Z"
+      },
+      {
+        "game": 260,
+        "matchup": "Fresno State at San Jos\u00e9 State",
+        "time": "10:00 PM",
+        "pick": "Fresno State -6.5",
+        "price": -108,
+        "edge": 0.8,
+        "projection": "Fresno State by 7.3",
+        "type": "spread",
+        "updated_at": "2026-09-19T01:15:33.000000Z"
+      }
+    ]
+  }
+}

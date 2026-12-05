@@ -37,14 +37,14 @@ it('refuses cancelled calculation release lifecycle persistence without acknowle
     expect($caught)->toBeTrue();
 })->with([['approve', 'cancel'], ['retire', 'cancel'], ['invalidate', 'cancel'], ['approve', 'rewrite'], ['retire', 'rewrite'], ['invalidate', 'rewrite']]);
 
-it('keeps colliding calculation release ids on the supplied connection', function () {
-    $default = CalculationRelease::factory()->create();
+it('keeps colliding calculation release ids on the supplied connection', function (string $sport) {
+    $default = CalculationRelease::factory()->create(['sport' => $sport]);
     $original = $default->fresh()->getAttributes();
     config(['database.connections.release_boundary' => ['driver' => 'sqlite', 'database' => ':memory:', 'prefix' => '', 'foreign_key_constraints' => true]]);
     $other = DB::connection('release_boundary');
     try {
         // Independent, synthetic SQLite store, even when the default store is MySQL.
-        // Only the release and its empty rules-component relation are needed here.
+        // Include authority on this store so NFL checks cannot read the default connection.
         $other->getSchemaBuilder()->create('calculation_releases', function (Blueprint $table) use ($original): void {
             $table->integer('id')->primary();
             foreach (array_keys($original) as $column) {
@@ -57,6 +57,16 @@ it('keeps colliding calculation release ids on the supplied connection', functio
             $table->integer('id')->primary();
             $table->integer('calculation_release_id');
         });
+        $other->getSchemaBuilder()->create('nfl_pregame_release_authority', function (Blueprint $table): void {
+            $table->unsignedTinyInteger('id')->primary();
+            $table->boolean('managed')->default(false);
+            $table->unsignedInteger('generation')->default(0);
+            $table->unsignedBigInteger('calculation_release_id')->nullable();
+            $table->dateTime('changed_at_utc', 6)->nullable();
+            $table->string('actor')->nullable();
+            $table->string('reason', 1024)->nullable();
+        });
+        $other->table('nfl_pregame_release_authority')->insert(['id' => 1, 'managed' => false, 'generation' => 0]);
         $other->table('calculation_releases')->insert($original);
         $input = (new CalculationRelease)->setConnection('release_boundary')->newQuery()->findOrFail($default->id);
         $result = app(CalculationReleaseManager::class)->approve($input, 'synthetic-other-owner', 'Synthetic connection boundary');
@@ -66,7 +76,7 @@ it('keeps colliding calculation release ids on the supplied connection', functio
     } finally {
         DB::purge('release_boundary');
     }
-});
+})->with(['nfl', 'cfb']);
 
 it('refuses transplanted calculation release table context before changing the literal store', function () {
     $release = CalculationRelease::factory()->create();

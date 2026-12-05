@@ -11,6 +11,7 @@ use App\Models\CFB\Team;
 use App\Models\ModelArtifact;
 use App\Models\ModelRun;
 use App\Models\SportEvent;
+use App\Services\Api\V2\CanonicalSportPredictionQuery;
 use App\Services\CFB\Predictions\CfbCalculationReleaseDefinition;
 use App\Services\CFB\Predictions\CfbCalculator;
 use App\Services\CFB\Predictions\CfbInputSnapshotBuilder;
@@ -115,7 +116,10 @@ it('publishes a native core forecast under the unchanged approved release', func
     expect($prediction->publication_state)->toBe('published')
         ->and($prediction->calculationRun->calculation_release_id)->toBe($release->id)
         ->and($prediction->markets()->count())->toBe(4)
-        ->and($release->fresh()->semantic_version)->toBe('1.11.0');
+        ->and($prediction->calculationRun->inputSnapshot->cutoff_at->getTimestamp())->toBe(CfbGameStart::for($game)->getTimestamp())
+        ->and($release->fresh()->semantic_version)->toBe('1.11.0')
+        ->and(app(CanonicalSportPredictionQuery::class)
+            ->queryForSport('cfb', ['game_id' => $game->id])->first()?->public_id)->toBe($prediction->public_id);
 });
 
 it('does not use result recovery for unreviewed policy shapes or newer releases', function (string $case): void {

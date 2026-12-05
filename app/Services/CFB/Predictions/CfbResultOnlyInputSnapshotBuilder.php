@@ -75,7 +75,7 @@ final class CfbResultOnlyInputSnapshotBuilder
                 throw new EloAdmissionRefused('cfb_result_only_promoted_challenger_requires_review', [], []);
             }
             $game = Game::where('sport_event_id', $lockedEvent->id)->firstOrFail();
-            $cutoff = CfbGameStart::for($game);
+            $cutoff = CfbGameStart::for($game)?->setTimezone((string) config('app.timezone', 'UTC'));
             $capturedAt = CarbonImmutable::now();
             if ($lockedEvent->sport !== 'cfb' || $game->season !== $lockedEvent->season
                 || ! in_array($game->status, ['STATUS_SCHEDULED', 'STATUS_PRE_GAME', 'STATUS_DELAYED'], true)

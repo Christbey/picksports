@@ -44,12 +44,15 @@ function coverageMonitorGame(string $start = '2026-12-30 18:00:00'): Game
 function coverageMonitorPrediction(Game $game, int $ageHours = 0): CanonicalPrediction
 {
     $release = CalculationRelease::factory()->approved()->create(['sport' => 'cfb', 'phase' => 'pregame']);
-    $snapshot = EventInputSnapshot::factory()->create(['sport' => 'cfb', 'phase' => 'pregame',
+    $inputs = ['home_rating' => 1510.0 + $ageHours, 'away_rating' => 1490.0];
+    $snapshot = EventInputSnapshot::factory()->create(['inputs' => $inputs,
+        'content_hash' => hash('sha256', json_encode($inputs, JSON_THROW_ON_ERROR)), 'sport' => 'cfb', 'phase' => 'pregame',
         'sport_event_id' => $game->sport_event_id, 'captured_at' => now()->subHours($ageHours),
         'cutoff_at' => $game->sportEvent->starts_at, 'pregame_safety_status' => 'verified']);
     $run = CalculationRun::factory()->create(['sport_event_id' => $game->sport_event_id,
         'calculation_release_id' => $release->id, 'event_input_snapshot_id' => $snapshot->id, 'status' => 'succeeded']);
     $prediction = CanonicalPrediction::factory()->create(['sport_event_id' => $game->sport_event_id,
+        'revision' => 1 + (int) CanonicalPrediction::where('sport_event_id', $game->sport_event_id)->where('phase', 'pregame')->max('revision'),
         'calculation_run_id' => $run->id, 'sport' => 'cfb', 'phase' => 'pregame', 'publication_state' => 'draft',
         'generated_at' => now()->subHours($ageHours), 'published_at' => now()->subHours($ageHours),
         'output_metadata' => ['input_quality' => ['qualified' => false, 'risk_flags' => ['core_forecast_only']]]]);
@@ -66,6 +69,24 @@ it('reports fresh core forecasts without treating betting holds or missing metri
     coverageMonitorPrediction($game);
     $report = app(CfbForecastCoverage::class)->report(2026, 8, 6);
     expect($report['ready'])->toBeTrue()->and($report['fresh_count'])->toBe(1)->and($report['issues'])->toBe([]);
+});
+
+it('uses only aggregate projections when selecting the latest readable revisions', function (): void {
+    $game = coverageMonitorGame();
+    coverageMonitorPrediction($game, 7);
+    $fresh = coverageMonitorPrediction($game);
+    DB::enableQueryLog();
+    try {
+        $report = app(CfbForecastCoverage::class)->report(2026, 8, 6);
+        $grouped = collect(DB::getQueryLog())->pluck('query')->filter(fn ($sql) => str_contains($sql, 'MAX(predictions.id)'))->sole();
+        // SQLite accepts a wildcard beside MAX; MySQL ONLY_FULL_GROUP_BY must reject it.
+        expect(strstr($grouped, ' from ', true))->not->toContain('*')
+            ->and($report['games'][0]['prediction_id'])->toBe($fresh->public_id)
+            ->and($report['ready'])->toBeTrue();
+    } finally {
+        DB::disableQueryLog();
+        DB::flushQueryLog();
+    }
 });
 
 it('finds missing and stale forecasts including January playoff matchups', function (): void {

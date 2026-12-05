@@ -7,6 +7,7 @@ use App\Actions\ESPN\CFB\SyncGameDetails;
 use App\Actions\ESPN\CFB\SyncGameMetadata;
 use App\Actions\ESPN\CFB\SyncPlayerInjuries;
 use App\Actions\ESPN\CFB\SyncPlayers;
+use App\Application\Predictions\Data\CalculationReleaseData;
 use App\Jobs\CFB\RunPregamePipeline;
 use App\Models\CanonicalPrediction;
 use App\Models\CFB\Game;
@@ -24,8 +25,10 @@ use App\Services\CFB\Data\CfbOfficialPlayTailRepair;
 use App\Services\CFB\Data\CfbPipelineStage;
 use App\Services\CFB\Data\CfbSharedInputRunner;
 use App\Services\CFB\Data\CfbStoredPregameInputs;
+use App\Services\CFB\Predictions\CfbResultOnlyInputSnapshotBuilder;
 use App\Services\CollegeFootballData\CollegeFootballDataService;
 use App\Services\Predictions\CalculationReleaseSelector;
+use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Services\Sports\CfbGameCalendarRead;
 use App\Services\Validation\CfbValidationCoverage;
 use App\Support\CFB\CfbGameStart;
@@ -183,6 +186,27 @@ class RunPregamePipelineCommand extends Command
             $this->recordProgress($metadataResults);
             if ($games->isEmpty()) {
                 return $metadataResults === [] ? self::SUCCESS : 2;
+            }
+            $resultOnly = $games->every(function (Game $game): bool {
+                try {
+                    $release = app(CalculationReleaseSelector::class)->select($game->sportEvent, 'pregame');
+
+                    return app(CfbResultOnlyInputSnapshotBuilder::class)
+                        ->supports(CalculationReleaseData::fromModel($release));
+                } catch (\Throwable) {
+                    return false;
+                }
+            });
+            if ($resultOnly) {
+                $this->warn('Using the approved completed-results baseline; core forecasts retain betting and personnel holds.');
+                $context = ['resultOnly' => true, 'historyFingerprint' => app(CanonicalPayloadHasher::class)->hash(
+                    Game::whereBetween('season', [(int) $season - 1, (int) $season])->where('status', 'STATUS_FINAL')
+                        ->orderBy('id')->limit(10001)->get(['id', 'season', 'home_team_id', 'away_team_id',
+                            'home_score', 'away_score', 'neutral_site', 'game_date', 'created_at', 'updated_at'])->toArray()),
+                    'refreshWindow' => now()->format('Y-m-d-H'), 'metricFailures' => [], 'teamFailures' => [],
+                    'historyFailures' => [], 'playFailures' => [], 'metadataFailures' => $metadataFailures];
+
+                return $this->forecastGames($games, $metadataResults, $context, (int) $season, (int) $days);
             }
             $provider = app(CollegeFootballDataService::class);
             $provider->monitorQuota();
@@ -459,8 +483,8 @@ class RunPregamePipelineCommand extends Command
             if (isset($results[$game->id])) {
                 continue;
             }
-            $quotaExhausted = $provider->monthlyQuotaExhausted();
-            $stored = $quotaExhausted || filled(config('services.collegefootballdata.api_key'))
+            $quotaExhausted = ! ($context['resultOnly'] ?? false) && $provider->monthlyQuotaExhausted();
+            $stored = ! ($context['resultOnly'] ?? false) && ($quotaExhausted || filled(config('services.collegefootballdata.api_key')))
                 ? app(CfbStoredPregameInputs::class)->assess($game, now()->toImmutable())
                 : null;
             if ($stored !== null && ($quotaExhausted || $stored['holds'] !== [])) {

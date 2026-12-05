@@ -10,6 +10,9 @@ class CfbPredictionInputQuality
     public static function assess(array $inputs): array
     {
         $flags = data_get($inputs, 'scoring_challenger.promoted', false) ? ['challenger_market_validation_required'] : [];
+        if (data_get($inputs, 'core_forecast_only', false)) {
+            $flags[] = 'core_forecast_only';
+        }
         $samples = [];
         foreach (['home', 'away'] as $side) {
             if (data_get($inputs, $side.'.historical_play_quality.state') === 'incomplete') {

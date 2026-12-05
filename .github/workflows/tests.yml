@@ -620,6 +620,7 @@ jobs:
               tests/Integration/SQLite/CfbRecoveryReleaseAuthorityTest.php
               tests/Integration/SQLite/CfbRecoverySnapshotCompatibilityTest.php
               tests/Integration/SQLite/CfbReleaseReadStoreTest.php
+              tests/Integration/SQLite/CfbResultOnlyRecoveryTest.php
               tests/Integration/SQLite/CfbSourceWorldAdmissionTest.php
               tests/Integration/SQLite/CfbUnrecordedCaptureBoundaryTest.php
               tests/Integration/SQLite/CfbUnrecordedPredecessorBoundaryTest.php

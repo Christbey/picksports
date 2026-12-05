@@ -401,3 +401,9 @@ CFP games enter the forecast horizon across December and January. These jobs use
 the existing default worker and scoreboard importer; dispatch is not evidence of
 successful ingestion. Unknown opponents remain unavailable until mapped by the
 provider/importer. Existing prediction quality and kickoff checks remain in force.
+
+The unchanged approved pre-integrity CFB 1.11.0 release can use its existing
+completed-results baseline after pregame metadata verification. This score-only
+route skips unrelated FPI/Elo/metric refreshes, retains source/release ownership
+and future-kickoff checks, and always holds betting qualification. Newer release
+pipelines retain their strict Elo requirements; no release approval is automated.

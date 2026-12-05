@@ -151,3 +151,21 @@ recovery, run `espn:sync-cfb-games-scoreboard --from-date=YYYY-MM-DD --to-date=Y
 with the reviewed bounded dates, then verify actual worker imports and stored
 `season_type`/`postseason_round` values. Announced games with unresolved teams
 cannot have matchup predictions yet; repeat discovery admits them once mapped.
+
+### Core result forecasts for the existing pre-integrity release
+
+The exact approved 1.11.0 configuration already enables the independent
+completed-results model. With no Elo-integrity policy or promoted scoring
+artifact, it can publish that baseline through a separate result-only capture.
+This capture retains current release ownership, the complete Game/Team source
+fence, verified future kickoff, event identity, source-availability cutoff and
+usable connected result evidence. It never reads or repairs old Elo history,
+uses team-metric ratings, or changes a release approval. Missing result evidence
+still blocks publication. Newer releases keep their existing Elo capture checks.
+
+These snapshots explicitly exclude personnel and play-derived adjustments and
+always carry `core_forecast_only`; betting qualification remains held and the
+result-model probabilities remain uncalibrated. The pipeline refreshes verified
+pregame metadata then generates this existing result baseline without requiring
+FPI, Elo rebuilding, or unrelated metric refreshes. Resume inputs include the
+completed-result source fingerprint. Full Elo-model recovery remains separate.

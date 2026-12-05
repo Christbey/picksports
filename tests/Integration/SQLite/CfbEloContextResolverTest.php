@@ -2,8 +2,10 @@
 
 use App\Exceptions\EloAdmissionRefused;
 use App\Models\CalculationRelease;
+use App\Models\CFB\Team;
 use App\Services\CFB\Elo\CfbEloContextResolver;
 use App\Services\CFB\Elo\CfbEloExecutionProfile;
+use App\Services\CFB\Elo\CfbGameProducerCoordinator;
 use App\Services\CFB\Predictions\CfbCalculationReleaseDefinition;
 use App\Services\Predictions\CalculationReleaseManager;
 use App\Services\Predictions\CanonicalPayloadHasher;
@@ -138,4 +140,29 @@ it('propagates an actual missing UTC column rather than assuming a legacy schema
     } finally {
         Schema::table('calculation_releases', fn ($table) => $table->renameColumn('synthetic_missing_utc_column', 'effective_at_utc'));
     }
+});
+
+it('keeps the existing approved 1.11.0 release writable without changing or upgrading it', function (): void {
+    $configuration = ['inputs' => ['point_in_time_elo' => true, 'personnel_evidence' => true]];
+    $release = CalculationRelease::factory()->approved()->create([
+        'sport' => 'cfb', 'phase' => 'pregame', 'calculator_name' => 'cfb-pregame-rules',
+        'release_type' => 'rules', 'semantic_version' => '1.11.0',
+        'effective_at' => '2026-10-01 00:00:00', 'approved_at' => '2026-10-01 00:00:00',
+        'effective_at_utc' => null, 'approved_at_utc' => null,
+        'configuration' => $configuration, 'configuration_hash' => app(CanonicalPayloadHasher::class)->hash($configuration),
+        'metadata' => null,
+    ]);
+    $before = $release->fresh()->getAttributes();
+    expect(app(CfbEloContextResolver::class)->resolve())->toBeNull();
+    $coordinator = app(CfbGameProducerCoordinator::class);
+    $coordinator->preflight();
+    $game = $coordinator->createAndSync([
+        'espn_event_id' => '401999001', 'season' => 2026, 'season_type' => 2, 'week' => 14,
+        'home_team_id' => Team::factory()->create()->id,
+        'away_team_id' => Team::factory()->create()->id,
+        'game_date' => '2026-12-05', 'game_time' => '18:00:00', 'status' => 'STATUS_SCHEDULED',
+    ]);
+    expect($game->fresh()->sport_event_id)->not->toBeNull()
+        ->and($release->fresh()->getAttributes())->toBe($before)
+        ->and(DB::connection()->transactionLevel())->toBe(0);
 });

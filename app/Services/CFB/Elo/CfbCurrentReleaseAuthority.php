@@ -152,9 +152,13 @@ final class CfbCurrentReleaseAuthority
                 $this->refuse('cfb_legacy_release_not_approved');
             }
             $configuration = json_decode($row['configuration'], true, 64, JSON_THROW_ON_ERROR);
-            $profile = $this->router->forFrozenRelease([...$row, 'configuration' => $configuration], $row['configuration_hash']);
-            if ($profile->name !== CfbEloExecutionProfile::source147()->name) {
-                $this->refuse('cfb_prospective_cutover_cannot_resume_legacy');
+            $projection = [...$row, 'configuration' => $configuration,
+                'metadata' => json_decode($row['metadata'] ?? 'null', true, 32, JSON_THROW_ON_ERROR)];
+            if (! $this->router->isPreIntegrityRelease($projection, $row['configuration_hash'])) {
+                $profile = $this->router->forFrozenRelease($projection, $row['configuration_hash']);
+                if ($profile->name !== CfbEloExecutionProfile::source147()->name) {
+                    $this->refuse('cfb_prospective_cutover_cannot_resume_legacy');
+                }
             }
         }
 

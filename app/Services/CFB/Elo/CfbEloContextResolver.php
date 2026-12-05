@@ -54,7 +54,15 @@ final class CfbEloContextResolver
         } catch (JsonException) {
             throw new EloAdmissionRefused('cfb_execution_profile_frozen_release_mismatch', [], []);
         }
-        $profile = $this->router->forFrozenRelease([...$row, 'configuration' => $frozen], $row['configuration_hash']);
+        $projection = [...$row, 'configuration' => $frozen, 'metadata' => $metadata];
+        if ($this->router->isPreIntegrityRelease($projection, $row['configuration_hash'])) {
+            if ($started !== []) {
+                throw new EloAdmissionRefused('cfb_prospective_cutover_cannot_resume_legacy', [], []);
+            }
+
+            return null;
+        }
+        $profile = $this->router->forFrozenRelease($projection, $row['configuration_hash']);
         if ($profile->name === CfbEloExecutionProfile::source147()->name) {
             if ($started !== []) {
                 throw new EloAdmissionRefused('cfb_prospective_cutover_cannot_resume_legacy', [], []);

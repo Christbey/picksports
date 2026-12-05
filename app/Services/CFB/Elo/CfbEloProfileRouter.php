@@ -22,15 +22,7 @@ final class CfbEloProfileRouter
      */
     public function forFrozenRelease(array $release, string $expectedConfigurationHash): CfbEloExecutionProfile
     {
-        if (($release['sport'] ?? null) !== 'cfb' || ($release['phase'] ?? null) !== 'pregame'
-            || ($release['calculator_name'] ?? null) !== 'cfb-pregame-rules'
-            || ! is_array($release['configuration'] ?? null)
-            || ! is_string($release['configuration_hash'] ?? null)
-            || preg_match('/\A[a-f0-9]{64}\z/D', $expectedConfigurationHash) !== 1
-            || ! hash_equals($expectedConfigurationHash, $release['configuration_hash'])
-            || ! hash_equals($expectedConfigurationHash, $this->hasher->hash($release['configuration']))) {
-            $this->refuse('cfb_execution_profile_frozen_release_mismatch');
-        }
+        $this->assertFrozenRelease($release, $expectedConfigurationHash);
         $prospective = CfbEloExecutionProfile::prospectiveFinalRecovery();
         $version = $release['semantic_version'] ?? null;
         $profile = match (true) {
@@ -55,6 +47,30 @@ final class CfbEloProfileRouter
         }
 
         return $profile;
+    }
+
+    /** 1.11.0 predates versioned Elo policy; it grants no prospective execution profile. */
+    public function isPreIntegrityRelease(array $release, string $expectedConfigurationHash): bool
+    {
+        $this->assertFrozenRelease($release, $expectedConfigurationHash);
+
+        return ($release['semantic_version'] ?? null) === '1.11.0'
+            && is_array($release['configuration']['inputs'] ?? null)
+            && ! array_key_exists('elo_integrity', $release['configuration']['inputs'])
+            && ! array_key_exists('cfb_elo_execution', $release['metadata'] ?? []);
+    }
+
+    private function assertFrozenRelease(array $release, string $expectedConfigurationHash): void
+    {
+        if (($release['sport'] ?? null) !== 'cfb' || ($release['phase'] ?? null) !== 'pregame'
+            || ($release['calculator_name'] ?? null) !== 'cfb-pregame-rules'
+            || ! is_array($release['configuration'] ?? null)
+            || ! is_string($release['configuration_hash'] ?? null)
+            || preg_match('/\A[a-f0-9]{64}\z/D', $expectedConfigurationHash) !== 1
+            || ! hash_equals($expectedConfigurationHash, $release['configuration_hash'])
+            || ! hash_equals($expectedConfigurationHash, $this->hasher->hash($release['configuration']))) {
+            $this->refuse('cfb_execution_profile_frozen_release_mismatch');
+        }
     }
 
     private function refuse(string $reason): never

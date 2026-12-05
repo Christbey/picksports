@@ -61,3 +61,25 @@ it('preserves the old point-in-time-off compatibility condition while forbidding
     $new = profileFrozenReleaseFixture($config, '1.11.2');
     expect(fn () => $router->forFrozenRelease($new, $new['configuration_hash']))->toThrow(EloAdmissionRefused::class);
 });
+
+it('recognizes only the exact pre-integrity release without granting a newer execution profile', function (): void {
+    $router = new CfbEloProfileRouter(new CanonicalPayloadHasher);
+    $release = profileFrozenReleaseFixture(['inputs' => ['point_in_time_elo' => true]], '1.11.0');
+    $before = $release;
+    expect($router->isPreIntegrityRelease($release, $release['configuration_hash']))->toBeTrue()
+        ->and($release)->toBe($before);
+    expect(fn () => $router->forFrozenRelease($release, $release['configuration_hash']))
+        ->toThrow(EloAdmissionRefused::class, 'cfb_execution_profile_release_version_unsupported');
+    foreach (['1.10.1', '1.11.1', '1.11.3'] as $version) {
+        $other = [...$release, 'semantic_version' => $version];
+        expect($router->isPreIntegrityRelease($other, $other['configuration_hash']))->toBeFalse();
+    }
+    foreach ([null, CfbEloExecutionProfile::source147()->integrityConfiguration()] as $policy) {
+        $marked = profileFrozenReleaseFixture(['inputs' => ['point_in_time_elo' => true, 'elo_integrity' => $policy]], '1.11.0');
+        expect($router->isPreIntegrityRelease($marked, $marked['configuration_hash']))->toBeFalse();
+    }
+    $marked = [...$release, 'metadata' => ['cfb_elo_execution' => null]];
+    expect($router->isPreIntegrityRelease($marked, $marked['configuration_hash']))->toBeFalse();
+    expect(fn () => $router->isPreIntegrityRelease($release, str_repeat('0', 64)))
+        ->toThrow(EloAdmissionRefused::class, 'cfb_execution_profile_frozen_release_mismatch');
+});

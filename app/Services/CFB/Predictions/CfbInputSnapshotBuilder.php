@@ -38,6 +38,10 @@ class CfbInputSnapshotBuilder extends FootballInputSnapshotBuilder
         if ($event->getConnection()->transactionLevel() !== 0 || $event->getConnection()->getPdo()->inTransaction()) {
             throw new EloAdmissionRefused('cfb_input_requires_fresh_owned_capture', [], []);
         }
+        $resultOnly = app(CfbResultOnlyInputSnapshotBuilder::class);
+        if ($resultOnly->supports($release)) {
+            return $resultOnly->build($event, $release);
+        }
         $router = app(CfbEloProfileRouter::class);
         $profile = $router->defaultProfile();
         $prospectiveRelease = CfbEloExecutionProfile::prospectiveFinalRecovery()->supportsReleaseVersion($release->semanticVersion);

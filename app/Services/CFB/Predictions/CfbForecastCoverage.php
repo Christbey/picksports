@@ -32,7 +32,7 @@ final class CfbForecastCoverage
                 && app(CfbValidationCoverage::class)->requiredTeamIds($game) !== []);
         $reader = app(CanonicalSportPredictionQuery::class)->queryForSport('cfb', ['season' => $season])
             ->whereIn('cfb_games.id', $games->modelKeys())->setEagerLoads([]);
-        $ids = (clone $reader)->reorder()->selectRaw('MAX(predictions.id) AS id')
+        $ids = (clone $reader)->reorder()->select([])->selectRaw('MAX(predictions.id) AS id')
             ->groupBy('predictions.sport_event_id')->pluck('id');
         $predictions = $reader->whereIn('predictions.id', $ids)->select(['predictions.id', 'predictions.public_id',
             'predictions.sport_event_id', 'predictions.calculation_run_id', 'predictions.generated_at', 'predictions.published_at'])

@@ -1346,6 +1346,13 @@ $cfbPregamePipelineEvent = Schedule::command($cfbPregamePipelineCommand)
     ->runInBackground()
     ->name('CFB: Refresh Pregame Inputs and Forecasts');
 $attachCommandHeartbeat($cfbPregamePipelineEvent, $cfbPregamePipelineCommand, 'CFB: Refresh Pregame Inputs and Forecasts');
+$cfbForecastCoverageCommand = "cfb:check-forecast-coverage --season={$fallSeasonYear} --days-forward=8 --max-age-hours=6 --notify";
+$cfbForecastCoverageEvent = Schedule::command($cfbForecastCoverageCommand)
+    ->hourlyAt(20)->timezone('America/Chicago')->when($cfbCanonicalPipelineEnabled)
+    ->withoutOverlapping(30)->onOneServer()->runInBackground()
+    ->name('CFB: Monitor Forecast Coverage');
+$attachCommandHeartbeat($cfbForecastCoverageEvent, $cfbForecastCoverageCommand, 'CFB: Monitor Forecast Coverage');
+
 $scheduleWeeklySeasonJob(
     'espn:sync-cfb-teams',
     3,

@@ -12,6 +12,7 @@ use App\Support\CFB\CfbGameStart;
 use App\Support\CFB\CfbWeek;
 use App\Support\CfbPostseasonRoundResolver;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 
 class SyncGamesFromScoreboard extends AbstractSyncGamesFromScoreboard
 {
@@ -26,6 +27,74 @@ class SyncGamesFromScoreboard extends AbstractSyncGamesFromScoreboard
     protected const SYNC_ORPHANED_IN_PROGRESS_GAMES = true;
 
     protected const SYNC_ORPHANED_SCHEDULED_GAMES = true;
+
+    private bool $scheduleDiscovery = false;
+
+    private bool $discoveryResponseObserved = false;
+
+    public function forScheduleDiscovery(): self
+    {
+        $copy = clone $this;
+        $copy->scheduleDiscovery = true;
+
+        return $copy;
+    }
+
+    public function execute(string $date): int
+    {
+        $this->discoveryResponseObserved = false;
+        $count = parent::execute($date);
+        if ($this->scheduleDiscovery && ! $this->discoveryResponseObserved) {
+            throw new \RuntimeException('CFB schedule discovery did not receive a usable scoreboard response.');
+        }
+
+        return $count;
+    }
+
+    protected function getResponseEvents(array $response): array
+    {
+        if ($this->scheduleDiscovery && ! is_array($response['events'] ?? null)) {
+            throw new \RuntimeException('CFB schedule discovery scoreboard response is incomplete.');
+        }
+        $this->discoveryResponseObserved = true;
+        $events = parent::getResponseEvents($response);
+        if (! $this->scheduleDiscovery) {
+            return $events;
+        }
+        $resolved = [];
+        $deferred = [];
+        foreach ($events as $event) {
+            if (! is_array($event) || empty($event['id'])
+                || (! is_string($event['id']) && ! is_int($event['id']))) {
+                throw new \RuntimeException('CFB schedule discovery event is malformed.');
+            }
+            [$home, $away] = $this->resolveCompetitors($event);
+            $homeId = data_get($home, 'team.id');
+            $awayId = data_get($away, 'team.id');
+            if (! $homeId || ! $awayId || ! $this->findTeamByEspnId((string) $homeId)
+                || ! $this->findTeamByEspnId((string) $awayId)) {
+                $deferred[] = $event['id'] ?? null;
+
+                continue;
+            }
+            $resolved[] = $event;
+        }
+        if ($deferred !== []) {
+            Log::info('CFB schedule discovery deferred unresolved matchups.', ['event_ids' => $deferred]);
+        }
+
+        return $resolved;
+    }
+
+    protected function shouldSyncOrphanedInProgressGames(): bool
+    {
+        return ! $this->scheduleDiscovery && parent::shouldSyncOrphanedInProgressGames();
+    }
+
+    protected function shouldSyncOrphanedScheduledGames(): bool
+    {
+        return ! $this->scheduleDiscovery && parent::shouldSyncOrphanedScheduledGames();
+    }
 
     public function __construct(
         EspnService $espnService,

@@ -53,13 +53,17 @@ class SyncCurrentWeekCommand extends AbstractSyncCurrentWeekNumberCommand
             $this->dispatchSeasonTypeWeekGamesSync($season, $seasonType, $week);
         }
 
-        // Discover newly assigned championships/bowls/CFP games even when no local week exists.
-        $daysForward = max(1, min(8, (int) config('cfb.sync.schedule_discovery_days_forward', 8)));
+        // Discover the remaining postseason independently of local weeks and forecast horizon.
         $today = Carbon::today('America/Chicago');
-        for ($day = 0; $day <= $daysForward; $day++) {
-            FetchGamesFromScoreboard::dispatch($today->copy()->addDays($day)->format('Ymd'));
+        $daysForward = max(1, min(8, (int) config('cfb.sync.schedule_discovery_days_forward', 8)));
+        $end = $today->copy()->addDays($daysForward);
+        if (in_array($today->month, [11, 12, 1], true)) {
+            $end = Carbon::create($season + 1, 1, 31, 0, 0, 0, 'America/Chicago');
         }
-        $this->info("Queued date-based CFB schedule discovery through {$today->copy()->addDays($daysForward)->toDateString()}.");
+        for ($date = $today->copy(), $count = 0; $date->lte($end) && $count < 92; $date->addDay(), $count++) {
+            FetchGamesFromScoreboard::dispatch($date->format('Ymd'), scheduleDiscovery: $date->gt($today));
+        }
+        $this->info("Queued date-based CFB schedule discovery through {$end->toDateString()}.");
 
         $this->info('Sync jobs dispatched successfully.');
 

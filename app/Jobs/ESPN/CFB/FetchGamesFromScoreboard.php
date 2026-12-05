@@ -18,9 +18,14 @@ class FetchGamesFromScoreboard implements ShouldBeUnique, ShouldQueue
 
     public int $uniqueFor = 3600;
 
+    public bool $scheduleDiscovery = false;
+
     public function __construct(
-        public string $date
-    ) {}
+        public string $date,
+        bool $scheduleDiscovery = false,
+    ) {
+        $this->scheduleDiscovery = $scheduleDiscovery;
+    }
 
     public function uniqueId(): string
     {
@@ -31,6 +36,9 @@ class FetchGamesFromScoreboard implements ShouldBeUnique, ShouldQueue
     {
         $service = new EspnService;
         $action = new SyncGamesFromScoreboard($service);
+        if ($this->scheduleDiscovery) {
+            $action = $action->forScheduleDiscovery();
+        }
 
         $count = $action->execute($this->date);
 

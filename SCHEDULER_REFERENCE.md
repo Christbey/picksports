@@ -390,3 +390,14 @@ fall back to local Python. Sport enablement and season guards still apply. Remot
 preparation and registration do not promote or activate a model. See
 [remote training operations](docs/operations/remote-model-training.md) for enrollment,
 supervision, resource bounds and actual round-trip acceptance.
+
+### CFB future schedule discovery
+
+The existing `03:25` `espn:sync-cfb-current --skip-teams` run also dispatches
+unique date-based scoreboard jobs for today through the next eight days in
+America/Chicago. This discovery is independent of existing local game rows and
+week/season-type guesses, so newly assigned conference championships, bowls and
+CFP games enter the forecast horizon across December and January. These jobs use
+the existing default worker and scoreboard importer; dispatch is not evidence of
+successful ingestion. Unknown opponents remain unavailable until mapped by the
+provider/importer. Existing prediction quality and kickoff checks remain in force.

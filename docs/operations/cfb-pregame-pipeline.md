@@ -141,3 +141,13 @@ outcomes. A successful `espn:sync-cfb-games-scoreboard` dispatch does not establ
 that its `FetchGamesFromScoreboard` job imported games. Confirm the target date
 range exists in `cfb_games` before diagnosing prediction coverage. Recover only
 the affected future slate and retain failures and immutable forecast history.
+
+### Bowl and College Football Playoff schedule discovery
+
+Daily current-week sync also discovers the next eight days by calendar date,
+including the January portion of the same football season. It does not need an
+existing local postseason week. For an explicitly authorized initial postseason
+recovery, run `espn:sync-cfb-games-scoreboard --from-date=YYYY-MM-DD --to-date=YYYY-MM-DD`
+with the reviewed bounded dates, then verify actual worker imports and stored
+`season_type`/`postseason_round` values. Announced games with unresolved teams
+cannot have matchup predictions yet; repeat discovery admits them once mapped.

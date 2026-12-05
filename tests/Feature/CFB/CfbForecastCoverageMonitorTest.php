@@ -52,6 +52,7 @@ function coverageMonitorPrediction(Game $game, int $ageHours = 0): CanonicalPred
     $run = CalculationRun::factory()->create(['sport_event_id' => $game->sport_event_id,
         'calculation_release_id' => $release->id, 'event_input_snapshot_id' => $snapshot->id, 'status' => 'succeeded']);
     $prediction = CanonicalPrediction::factory()->create(['sport_event_id' => $game->sport_event_id,
+        'revision' => 1 + (int) CanonicalPrediction::where('sport_event_id', $game->sport_event_id)->where('phase', 'pregame')->max('revision'),
         'calculation_run_id' => $run->id, 'sport' => 'cfb', 'phase' => 'pregame', 'publication_state' => 'draft',
         'generated_at' => now()->subHours($ageHours), 'published_at' => now()->subHours($ageHours),
         'output_metadata' => ['input_quality' => ['qualified' => false, 'risk_flags' => ['core_forecast_only']]]]);

@@ -6,6 +6,7 @@ use App\Application\Predictions\Data\CalculationReleaseData;
 use App\Application\Predictions\Data\EventInputSnapshotData;
 use App\Exceptions\EloAdmissionRefused;
 use App\Models\CFB\Game;
+use App\Models\ModelArtifact;
 use App\Models\SportEvent;
 use App\Services\CFB\Elo\CfbCurrentReleaseAuthority;
 use App\Services\CFB\Elo\CfbEloProfileRouter;
@@ -23,16 +24,33 @@ final class CfbResultOnlyInputSnapshotBuilder
 {
     public function supports(CalculationReleaseData $release): bool
     {
-        return $release->semanticVersion === '1.11.0'
+        $compatible = $release->semanticVersion === '1.11.0'
             && data_get($release->configuration, 'independent_result_rating.enabled') === true
             && data_get($release->configuration, 'inputs.sample_aware_context') === true
-            && in_array(data_get($release->configuration, 'scoring_challenger.artifact_id'), [null, ''], true)
             && app(CfbEloProfileRouter::class)->isPreIntegrityRelease([
                 'sport' => $release->sport, 'phase' => $release->phase,
                 'calculator_name' => $release->calculatorName, 'semantic_version' => $release->semanticVersion,
                 'configuration' => $release->configuration, 'configuration_hash' => $release->configurationHash,
                 'metadata' => $release->metadata,
             ], $release->configurationHash);
+        if (! $compatible) {
+            return false;
+        }
+        $artifact = $this->selectedArtifact($release);
+
+        return $artifact === null || $artifact->status !== 'promoted'
+            || data_get($artifact->promotion_decision, 'forecast_allowed') !== true;
+    }
+
+    private function selectedArtifact(CalculationReleaseData $release, bool $lock = false): ?ModelArtifact
+    {
+        $id = data_get($release->configuration, 'scoring_challenger.artifact_id');
+        if (! is_string($id) || $id === '') {
+            return null;
+        }
+
+        return ModelArtifact::whereKey($id)->where('sport', 'cfb')->where('model_type', 'cfb_possession')
+            ->where('created_at', '<=', now())->when($lock, fn ($query) => $query->lockForUpdate())->first();
     }
 
     public function build(SportEvent $event, CalculationReleaseData $release): EventInputSnapshotData
@@ -52,6 +70,10 @@ final class CfbResultOnlyInputSnapshotBuilder
             }
             // Preserve Event -> complete Game predicate -> Teams/affiliations ordering and ownership.
             $world = app(CfbEloSourceFence::class)->lock($connection);
+            $artifact = $this->selectedArtifact($release, true);
+            if ($artifact?->status === 'promoted' && data_get($artifact->promotion_decision, 'forecast_allowed') === true) {
+                throw new EloAdmissionRefused('cfb_result_only_promoted_challenger_requires_review', [], []);
+            }
             $game = Game::where('sport_event_id', $lockedEvent->id)->firstOrFail();
             $cutoff = CfbGameStart::for($game);
             $capturedAt = CarbonImmutable::now();
@@ -71,7 +93,10 @@ final class CfbResultOnlyInputSnapshotBuilder
                 'season' => (int) $game->season, 'season_type' => (string) $game->season_type,
                 'starts_at' => $cutoff->toIso8601String(), 'neutral_site' => (bool) $lockedEvent->neutral_site],
                 'require_versioned_elo' => true, 'require_availability_coverage' => true,
-                'core_forecast_only' => true, 'independent_result_rating' => $evidence];
+                'core_forecast_only' => true, 'independent_result_rating' => $evidence,
+                'scoring_challenger' => ['state' => $artifact === null ? 'unavailable' : 'shadow_only',
+                    'artifact_id' => data_get($release->configuration, 'scoring_challenger.artifact_id'),
+                    'promoted' => false, 'reason' => 'not_promoted_for_forecast_recovery']];
             foreach (['home', 'away'] as $side) {
                 $team = $world['teams']->get($game->{$side.'_team_id'});
                 if ($team === null) {

@@ -393,14 +393,32 @@ supervision, resource bounds and actual round-trip acceptance.
 
 ### CFB future schedule discovery
 
-The existing `03:25` `espn:sync-cfb-current --skip-teams` run also dispatches
-unique date-based scoreboard jobs for today through the next eight days in
-America/Chicago. This discovery is independent of existing local game rows and
-week/season-type guesses, so newly assigned conference championships, bowls and
-CFP games enter the forecast horizon across December and January. These jobs use
-the existing default worker and scoreboard importer; dispatch is not evidence of
-successful ingestion. Unknown opponents remain unavailable until mapped by the
-provider/importer. Existing prediction quality and kickoff checks remain in force.
+The existing `03:25` `espn:sync-cfb-current --skip-teams` run dispatches date-based
+scoreboard discovery for the entire remaining postseason through January 31 during
+November–January (at most 92 dates). Other months retain the bounded eight-day
+rolling scan. January keeps the preceding football season. Future-date jobs use
+a discovery mode that skips unrelated live/scheduled orphan recovery and fails
+on missing or malformed provider responses; a valid empty events list is distinct
+from acquisition failure. Unresolved matchup slots are deferred until both teams
+map, with their provider event IDs logged. Today's job retains live recovery. Discovery remains
+independent of existing local weeks and uses the existing default worker and
+per-date unique jobs. Dispatch does not establish successful ingestion.
+
+Prediction refresh remains focused on the next eight days. At `:20` each hour,
+`cfb:check-forecast-coverage --season=... --days-forward=8 --max-age-hours=6 --notify`
+checks stored FBS/unknown-membership matchups with resolved teams. It runs after
+the previous `:45` refresh's 28-minute worker budget, with Chicago timezone,
+season/canonical-pipeline gates, single-server execution and overlap protection.
+The check persists a `cfb_forecast_coverage` health finding and fails its heartbeat
+for missing, stale, incomplete or unsafe forecasts and unverified kickoff facts.
+Core forecasts with betting holds are valid coverage; current team metrics and
+bet approval are not substituted for the actual input snapshot's safety.
+
+Admin mail alerts use the existing default notification queue. The same incident
+is deduplicated for six hours, changed incidents alert immediately, and a healthy
+check rearms notifications. Actual delivery depends on the configured mail
+transport and worker. The check does not acquire providers or generate forecasts;
+zero stored matchups does not certify provider schedule completeness.
 
 The unchanged approved pre-integrity CFB 1.11.0 release can use its existing
 completed-results baseline after pregame metadata verification. This score-only

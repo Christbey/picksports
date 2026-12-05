@@ -144,9 +144,15 @@ the affected future slate and retain failures and immutable forecast history.
 
 ### Bowl and College Football Playoff schedule discovery
 
-Daily current-week sync also discovers the next eight days by calendar date,
-including the January portion of the same football season. It does not need an
-existing local postseason week. For an explicitly authorized initial postseason
+Daily current-week sync discovers every remaining date through January 31 during
+November–January, bounded to 92 date jobs. January belongs to the preceding
+football season. Outside that period it retains an eight-day rolling discovery
+window. Forecast refreshes remain on their existing eight-day horizon. Discovery
+does not need existing local postseason weeks. Future-date discovery jobs skip
+unrelated live recovery and treat provider failure separately from an empty
+scoreboard; today's live recovery is unchanged. Unresolved or unmapped playoff
+slots are deferred and logged, so they cannot fail a date's scan or create
+invented opponents; the next daily scan revisits them. For an explicitly authorized initial postseason
 recovery, run `espn:sync-cfb-games-scoreboard --from-date=YYYY-MM-DD --to-date=YYYY-MM-DD`
 with the reviewed bounded dates, then verify actual worker imports and stored
 `season_type`/`postseason_round` values. Announced games with unresolved teams
@@ -174,3 +180,22 @@ A selected unpromoted scoring challenger does not block this baseline. Its
 registry state is checked and locked during result capture; shadow weights are
 not loaded or applied. An actually promoted, forecast-authorized challenger
 continues to block result-only recovery rather than being silently replaced.
+
+
+### Missing and stale forecast alerts
+
+`cfb:check-forecast-coverage --season=2026 --days-forward=8 --max-age-hours=6`
+checks stored upcoming matchups without provider acquisition or forecast writes;
+it records a health finding. Add `--notify` to queue mail to existing admin users.
+The season-gated scheduler runs this at `:20` hourly with notification enabled.
+The normal canonical reader must expose a forecast with spread/total markets,
+recent generation/capture, verified pregame safety and an exact current kickoff
+cutoff. Known past kickoffs are excluded rather than backfilled. Unknown kickoff
+facts are actionable. Betting holds on core forecasts do not create false outage
+alerts, and no approval or calibration status changes.
+
+Identical incidents are suppressed for six hours; new issues alert immediately,
+and recovery resets the incident. The JSON output distinguishes queued,
+deduplicated and missing-recipient states. Verify admin recipients, mail transport
+and the default worker before claiming email delivery. A successful check covers
+stored matchups only; it is not proof that the provider published every future slot.

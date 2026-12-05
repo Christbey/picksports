@@ -125,3 +125,19 @@ The isolated readiness successor now includes internal apply and revocation serv
 #### Private operator workflow successor (November 30)
 
 The later isolated successor now includes explicit preview/authorize/apply/revoke operations in `cfb:final-start-recovery`, qualified with47 SQLite and47 MySQL contract cases. See the [private-candidate operator guide](cfb-final-start-recovery.md) for exact file/hash/expectation requirements and retained expiry. The earlier three actor races were extended to nine overlapping native cases covering raw Event/Game/Team source SQL writers in both orders. This does not establish end-to-end apply/rebuild/metrics/publication coherence, populated upgrades or deployment. Earlier statements that no operator command exists describe the preceding checkpoint.
+
+## Existing 1.11.0 release compatibility
+
+The approved 1.11.0 rules release predates `inputs.elo_integrity`. Schedule and
+scoreboard producers retain the legacy write fence for that exact release shape:
+its frozen configuration hash must match, it must have no Elo-integrity policy or
+prospective execution binding, and no prospective cutover may have started.
+This compatibility does not assign a newer Elo profile, approve a release, or
+relax snapshot input-policy checks. Unknown versions and conflicting policies
+remain blocked.
+
+During recovery, inspect both scheduler dispatch heartbeats and actual queued-job
+outcomes. A successful `espn:sync-cfb-games-scoreboard` dispatch does not establish
+that its `FetchGamesFromScoreboard` job imported games. Confirm the target date
+range exists in `cfb_games` before diagnosing prediction coverage. Recover only
+the affected future slate and retain failures and immutable forecast history.

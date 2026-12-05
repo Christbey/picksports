@@ -169,3 +169,8 @@ result-model probabilities remain uncalibrated. The pipeline refreshes verified
 pregame metadata then generates this existing result baseline without requiring
 FPI, Elo rebuilding, or unrelated metric refreshes. Resume inputs include the
 completed-result source fingerprint. Full Elo-model recovery remains separate.
+
+A selected unpromoted scoring challenger does not block this baseline. Its
+registry state is checked and locked during result capture; shadow weights are
+not loaded or applied. An actually promoted, forecast-authorized challenger
+continues to block result-only recovery rather than being silently replaced.

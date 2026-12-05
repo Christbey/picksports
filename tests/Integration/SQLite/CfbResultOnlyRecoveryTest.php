@@ -8,6 +8,8 @@ use App\Models\CalculationRelease;
 use App\Models\CFB\EloRating;
 use App\Models\CFB\Game;
 use App\Models\CFB\Team;
+use App\Models\ModelArtifact;
+use App\Models\ModelRun;
 use App\Models\SportEvent;
 use App\Services\CFB\Predictions\CfbCalculationReleaseDefinition;
 use App\Services\CFB\Predictions\CfbCalculator;
@@ -19,6 +21,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Process;
+use Illuminate\Support\Str;
 use Tests\StandaloneEloTestCase;
 
 uses(StandaloneEloTestCase::class);
@@ -31,10 +34,23 @@ beforeEach(function (): void {
 });
 afterEach(fn () => $this->travelBack());
 
-function resultRecoveryFixture(): array
+function resultRecoveryFixture(?bool $forecastAllowed = null): array
 {
     $configuration = app(CfbCalculationReleaseDefinition::class)->configuration();
     unset($configuration['inputs']['elo_integrity']);
+    if ($forecastAllowed !== null) {
+        $run = ModelRun::create(['id' => (string) Str::uuid(), 'sport' => 'cfb', 'run_type' => 'training',
+            'model_version' => 'fixture', 'feature_version' => 'fixture', 'blend_version' => 'fixture',
+            'config_hash' => str_repeat('a', 64), 'code_version' => 'fixture', 'status' => 'completed', 'started_at' => now()]);
+        $artifact = ModelArtifact::create(['training_run_id' => $run->id, 'sport' => 'cfb',
+            'market_type' => 'multi_market', 'model_type' => 'cfb_possession', 'model_version' => 'fixture',
+            'feature_version' => 'fixture', 'dataset_hash' => str_repeat('a', 64),
+            'artifact_path' => 'fixture-not-read.json', 'artifact_hash' => str_repeat('b', 64),
+            'status' => $forecastAllowed ? 'promoted' : 'challenger',
+            'promotion_decision' => ['forecast_allowed' => $forecastAllowed, 'betting_allowed' => false]]);
+        $configuration['scoring_challenger']['artifact_id'] = $artifact->id;
+    }
+
     $release = CalculationRelease::factory()->approved()->create([
         'sport' => 'cfb', 'phase' => 'pregame', 'calculator_name' => 'cfb-pregame-rules',
         'release_type' => 'rules', 'semantic_version' => '1.11.0', 'input_schema_version' => 'cfb-pregame-v1',
@@ -155,4 +171,28 @@ it('runs the scheduled native forecast without requiring FPI Elo or metric refre
         ->assertSuccessful();
     expect(DB::table('predictions')->where('sport_event_id', $event->id)->where('publication_state', 'published')->count())->toBe(1);
     expect($generations)->toBe(1);
+});
+
+it('retains the released result baseline with the production-shaped unpromoted shadow artifact', function (): void {
+    [$event, $game, $release] = resultRecoveryFixture(false);
+    $artifact = ModelArtifact::findOrFail(data_get($release->configuration, 'scoring_challenger.artifact_id'));
+    $before = $artifact->getAttributes();
+    $data = CalculationReleaseData::fromModel($release);
+    expect(app(CfbResultOnlyInputSnapshotBuilder::class)->supports($data))->toBeTrue();
+    $snapshot = app(CfbInputSnapshotBuilder::class)->build($event, $data);
+    $output = app(CfbCalculator::class)->calculate($snapshot, $data);
+    expect($snapshot->inputs['scoring_challenger']['state'])->toBe('shadow_only')
+        ->and($output->metadata['scoring_challenger']['promoted'])->toBeFalse()
+        ->and($output->metadata['input_quality']['qualified'])->toBeFalse()
+        ->and($output->diagnostics['spread_baseline'])->toBe('independent_completed_results')
+        ->and(app(GenerateCanonicalPrediction::class)->execute($game)->publication_state)->toBe('published')
+        ->and($artifact->fresh()->getAttributes())->toBe($before);
+});
+
+it('never replaces an actually promoted forecast challenger with result-only recovery', function (): void {
+    [$event, , $release] = resultRecoveryFixture(true);
+    $data = CalculationReleaseData::fromModel($release);
+    expect(app(CfbResultOnlyInputSnapshotBuilder::class)->supports($data))->toBeFalse();
+    expect(fn () => app(CfbResultOnlyInputSnapshotBuilder::class)->build($event, $data))
+        ->toThrow(EloAdmissionRefused::class, 'cfb_result_only_requires_supported_standalone_capture');
 });

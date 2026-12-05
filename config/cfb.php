@@ -86,6 +86,7 @@ return [
         'job_timeout' => env('CFB_SYNC_JOB_TIMEOUT', 300),
         'current_week_days_before' => 3,
         'current_week_days_after' => 3,
+        'schedule_discovery_days_forward' => 8,
     ],
 
     /*

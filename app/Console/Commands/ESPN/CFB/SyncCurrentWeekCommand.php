@@ -4,6 +4,7 @@ namespace App\Console\Commands\ESPN\CFB;
 
 use App\Console\Commands\ESPN\AbstractSyncCurrentWeekNumberCommand;
 use App\Jobs\ESPN\CFB\FetchGames;
+use App\Jobs\ESPN\CFB\FetchGamesFromScoreboard;
 use App\Jobs\ESPN\CFB\FetchTeams;
 use App\Models\CFB\Game;
 use App\Support\CFB\CfbWeek;
@@ -51,6 +52,14 @@ class SyncCurrentWeekCommand extends AbstractSyncCurrentWeekNumberCommand
             $this->info("Syncing {$sport} games for {$season} {$label} Week {$week}...");
             $this->dispatchSeasonTypeWeekGamesSync($season, $seasonType, $week);
         }
+
+        // Discover newly assigned championships/bowls/CFP games even when no local week exists.
+        $daysForward = max(1, min(8, (int) config('cfb.sync.schedule_discovery_days_forward', 8)));
+        $today = Carbon::today('America/Chicago');
+        for ($day = 0; $day <= $daysForward; $day++) {
+            FetchGamesFromScoreboard::dispatch($today->copy()->addDays($day)->format('Ymd'));
+        }
+        $this->info("Queued date-based CFB schedule discovery through {$today->copy()->addDays($daysForward)->toDateString()}.");
 
         $this->info('Sync jobs dispatched successfully.');
 

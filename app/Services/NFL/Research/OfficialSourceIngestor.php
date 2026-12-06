@@ -326,7 +326,8 @@ class OfficialSourceIngestor
         foreach ($xp->query('//script|//style|//nav|//footer|//header') as $node) {
             $node->parentNode?->removeChild($node);
         }
-        $node = $xp->query('//article|//main')->item(0) ?? $dom;
+        // XPath unions use document order, so an empty main shell can precede the actual article.
+        $node = $xp->query('//article')->item(0) ?? $xp->query('//main')->item(0) ?? $dom;
 
         return mb_substr(trim(preg_replace('/\s+/u', ' ', $node->textContent)), 0, 60000);
     }

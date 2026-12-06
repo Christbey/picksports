@@ -679,3 +679,24 @@ it('protects researched prediction details behind admin and prediction permissio
     $user->forceFill(['is_admin' => true])->save();
     $this->getJson('/api/v2/sports/nfl/games/'.$game->id.'/research')->assertOk()->assertJsonPath('data.game_id', $game->id);
 });
+
+it('extracts the official article when an empty main shell precedes it', function () {
+    $source = ResearchSource::create(['key' => 'ATL:rss', 'team' => 'ATL', 'kind' => 'rss', 'url' => 'https://www.atlantafalcons.com/rss/news']);
+    $text = str_repeat('Verified official article evidence. ', 4);
+    Http::fake([
+        '*/rss/news' => Http::response('<rss><channel><item><title>Update</title><pubDate>'.now()->subHour()->toRfc2822String().'</pubDate><link>https://www.atlantafalcons.com/news/update</link></item></channel></rss>'),
+        '*/news/update' => Http::response('<main></main><article>'.$text.'</article>'),
+    ]);
+    expect(app(OfficialSourceIngestor::class)->poll($source))->toBe(['changed' => 1])
+        ->and(ResearchDocument::sole()->body)->toBe(trim($text));
+});
+
+it('keeps an empty official article unavailable despite surrounding page text', function () {
+    $source = ResearchSource::create(['key' => 'ATL:rss', 'team' => 'ATL', 'kind' => 'rss', 'url' => 'https://www.atlantafalcons.com/rss/news']);
+    Http::fake([
+        '*/rss/news' => Http::response('<rss><channel><item><title>Update</title><pubDate>'.now()->subHour()->toRfc2822String().'</pubDate><link>https://www.atlantafalcons.com/news/update</link></item></channel></rss>'),
+        '*/news/update' => Http::response('<main>'.str_repeat('Site navigation and promotional text. ', 4).'</main><article></article>'),
+    ]);
+    expect(fn () => app(OfficialSourceIngestor::class)->poll($source))->toThrow(RuntimeException::class, 'Empty source document');
+    expect(ResearchDocument::count())->toBe(0)->and($source->fresh()->succeeded_at)->toBeNull();
+});

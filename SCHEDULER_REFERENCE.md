@@ -116,6 +116,8 @@ NBA daytime injury dispatch remains **:02/:32**, last **22:32**, next **08:02**.
 
 ### CBB
 
+An explicitly empty core play feed (zero count, pages, page index, and items) is unavailable evidence rather than malformed pagination. Ingestion preserves stored plays and can continue box-score recovery. Contradictory pagination still refuses; readiness continues to report absent final plays.
+
 - Active October–April, including schedule preparation before opening day. Uses the ending-year season and the five-minute pregame coverage check described above.
 - Daily current-week scoreboard import is dispatched to the worker; command completion and current-input admission must precede dependent generation.
 

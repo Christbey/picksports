@@ -22,6 +22,12 @@ class EspnService extends AbstractCollegeBasketballEspnService
             return null;
         }
 
+        if (($response['count'] ?? null) === 0 && ($response['pageCount'] ?? null) === 0
+            && ($response['pageIndex'] ?? null) === 0 && $response['items'] === []) {
+            // The provider explicitly has no play observation; never replace retained plays.
+            return null;
+        }
+
         $count = (int) ($response['count'] ?? count($response['items']));
         $pageCount = (int) ($response['pageCount'] ?? 1);
         if ($pageCount < 1 || $pageCount > 10) {

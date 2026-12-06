@@ -1,8 +1,10 @@
 <?php
 
+use App\Actions\ESPN\CBB\SyncPlays;
 use App\Models\CBB\Game;
 use App\Models\CBB\Play;
 use App\Models\CBB\Team;
+use App\Services\ESPN\CBB\EspnService;
 use Illuminate\Support\Facades\Http;
 
 use function Pest\Laravel\artisan;
@@ -88,3 +90,25 @@ it('syncs CBB plays from the complete core plays endpoint', function () {
         ->home_score->toBe(79)
         ->away_score->toBe(73);
 });
+
+it('treats an explicitly empty CBB core feed as unavailable and preserves stored plays', function () {
+    Http::preventStrayRequests();
+    $play = Play::factory()->create(['game_id' => $this->game->id]);
+    $before = $play->fresh()->getAttributes();
+    Http::fake([
+        '*summary?event=401823525*' => Http::response(['header' => ['competitions' => [['id' => '401823525']]]]),
+        '*plays?limit=300*' => Http::response(['count' => 0, 'pageCount' => 0, 'pageIndex' => 0, 'items' => []]),
+    ]);
+    expect(app(SyncPlays::class)->execute('401823525'))->toBe(0)
+        ->and($play->fresh()->getAttributes())->toBe($before)->and(Play::count())->toBe(1);
+});
+
+it('continues refusing contradictory zero-page CBB play responses', function (array $payload) {
+    Http::preventStrayRequests();
+    Http::fake(['*plays?limit=300*' => Http::response($payload)]);
+    expect(fn () => app(EspnService::class)->getPlays('401823525', '401823525'))
+        ->toThrow(RuntimeException::class, 'Invalid CBB play pagination');
+})->with([
+    'positive count' => [['count' => 1, 'pageCount' => 0, 'pageIndex' => 0, 'items' => []]],
+    'nonempty items' => [['count' => 0, 'pageCount' => 0, 'pageIndex' => 0, 'items' => [['id' => 'observed']]]],
+]);

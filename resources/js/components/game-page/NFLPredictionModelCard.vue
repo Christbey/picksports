@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import NflForecastVisuals from './NflForecastVisuals.vue';
+import { useNflChartColors } from '@/composables/useNflChartColors';
+const colors = useNflChartColors();
 import { computed } from 'vue';
 import { predictionWeather } from '@/lib/predictionWeather';
 import { ChevronDown } from 'lucide-vue-next';
@@ -111,9 +114,17 @@ const ratingEdge = computed(() => {
                     </p>
                 </div>
             </div>
-            <div class="grid gap-5 md:grid-cols-2 md:gap-8">
-                <dl class="grid grid-cols-2 divide-x divide-border/60">
-                    <div class="pr-4">
+            <NflForecastVisuals
+                v-if="prediction.sport === 'nfl'"
+                :prediction="prediction"
+                :away-label="awayLabel"
+                :home-label="homeLabel"
+            />
+            <div class="grid min-w-0 gap-5 md:grid-cols-2 md:gap-8">
+                <dl
+                    class="grid min-w-0 grid-cols-1 gap-4 divide-border/60 sm:grid-cols-2 sm:gap-0 sm:divide-x"
+                >
+                    <div class="min-w-0 sm:pr-4">
                         <dt class="text-xs text-muted-foreground">
                             {{ homeLabel || 'Home' }} model spread
                         </dt>
@@ -126,7 +137,7 @@ const ratingEdge = computed(() => {
                             {{ favorite }}
                         </dd>
                     </div>
-                    <div class="pl-4">
+                    <div class="min-w-0 sm:pl-4">
                         <dt class="text-xs text-muted-foreground">
                             Model total
                         </dt>
@@ -141,7 +152,7 @@ const ratingEdge = computed(() => {
                     </div>
                 </dl>
                 <div
-                    class="border-t border-border/60 pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-8"
+                    class="min-w-0 border-t border-border/60 pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-8"
                 >
                     <p class="text-xs text-muted-foreground">
                         Pregame win outlook
@@ -157,7 +168,9 @@ const ratingEdge = computed(() => {
                         Uncalibrated model estimate
                     </p>
                     <div v-if="probability !== null" class="mt-2 space-y-2">
-                        <div class="flex items-end justify-between gap-4">
+                        <div
+                            class="flex flex-wrap items-end justify-between gap-4"
+                        >
                             <div>
                                 <span
                                     class="text-xs font-medium text-muted-foreground"
@@ -187,14 +200,24 @@ const ratingEdge = computed(() => {
                             class="flex h-1.5 gap-1 overflow-hidden rounded-full"
                         >
                             <div
-                                class="rounded-full bg-sky-500"
+                                class="rounded-full"
                                 :style="{
                                     width: `${(1 - probability) * 100}%`,
+                                    backgroundColor:
+                                        prediction.sport === 'nfl'
+                                            ? colors.away.value
+                                            : 'var(--color-sky-500)',
                                 }"
                             />
                             <div
-                                class="rounded-full bg-slate-400"
-                                :style="{ width: `${probability * 100}%` }"
+                                class="rounded-full"
+                                :style="{
+                                    width: `${probability * 100}%`,
+                                    backgroundColor:
+                                        prediction.sport === 'nfl'
+                                            ? colors.home.value
+                                            : 'var(--color-slate-400)',
+                                }"
                             />
                         </div>
                     </div>

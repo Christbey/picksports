@@ -38,3 +38,11 @@ node tests/browser/nfl-game-mobile.mjs
 The browser script requires Playwright. If provided by a bundled runtime, set `PLAYWRIGHT_MODULE_PATH` to its `index.mjs`; `PLAYWRIGHT_CHANNEL=chrome` uses an installed Chrome in an isolated headless session. Set `MOBILE_SCREENSHOT_DIR` to an artifact directory to save screenshots.
 
 Checks cover 320px, 390px and 767px screens; 1280px desktop restoration; section selection; research hold visibility; collapsed claims/starters; team and history selectors; minimum navigation target size; no page-level horizontal overflow; and exactly one research fetch per page load. No paid research is invoked.
+
+## Visual comparisons
+
+The NFL page adds stored-model/market comparison marks, team metric bars, recent scoring-margin charts, qualified EPA rank comparisons and historical ATS/total record bars. Existing tables remain available. Team colors come from the game context; labels and numeric values identify each series independently of color. Shared recent-game cards show the chart only for NFL routes.
+
+These views reuse the authorized API response and existing deferred requests. Canonical home handicaps are normalized once before plotting; missing or withheld values remain unavailable. Rankings require all 32 qualified teams, unavailable EPA samples are withheld, and ATS/total pushes remain distinct from covers, noncovers, overs and unders. Stored quote timing and stale/unknown freshness remain visible. Visual gaps do not establish calibrated probabilities or wager approval. Captured ratings, weather, research access and model settings retain their existing owners.
+
+Verification includes component rendering and normalization tests, plus the synthetic NFL browser fixture at 320, 390, 767 and 1280 pixels with doubled root text checks. These are synthetic acceptance checks, not production data freshness or manual assistive-technology qualification.

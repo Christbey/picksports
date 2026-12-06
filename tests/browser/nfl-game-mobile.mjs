@@ -14,6 +14,19 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const server = await createServer({
     root,
     configFile: false,
+    optimizeDeps: {
+        noDiscovery: true,
+        include: [
+            'vue',
+            '@inertiajs/vue3',
+            '@vueuse/core',
+            'lucide-vue-next',
+            'reka-ui',
+            'class-variance-authority',
+            'clsx',
+            'tailwind-merge',
+        ],
+    },
     plugins: [
         {
             name: 'nfl-mobile-fixture',
@@ -80,7 +93,27 @@ try {
     });
     const assertVisible = async (locator, expected = true) =>
         assert.equal(await locator.isVisible(), expected);
-    const checkWidth = async () =>
+    const checkWidth = async () => {
+        if (
+            await page.evaluate(
+                () => document.documentElement.scrollWidth > innerWidth,
+            )
+        ) {
+            console.error(
+                await page.evaluate(() =>
+                    [...document.querySelectorAll('body *')]
+                        .map((e) => ({
+                            tag: e.tagName,
+                            cls: e.className,
+                            text: e.textContent.slice(0, 70),
+                            right: e.getBoundingClientRect().right,
+                            width: e.getBoundingClientRect().width,
+                        }))
+                        .filter((e) => e.right > innerWidth + 1 && e.width > 0)
+                        .slice(-20),
+                ),
+            );
+        }
         assert.equal(
             await page.evaluate(
                 () => document.documentElement.scrollWidth <= innerWidth,
@@ -88,6 +121,7 @@ try {
             true,
             'No page-level horizontal overflow',
         );
+    };
     const nav = page.getByRole('navigation', { name: 'Game sections' });
     const checkMatchupRow = async () => {
         const cells = await page.locator('[data-matchup-row] > *').all();
@@ -120,12 +154,10 @@ try {
     };
     const select = async (name) => {
         await nav.getByRole('button', { name, exact: true }).click();
-        assert.equal(
-            await nav
-                .getByRole('button', { name, exact: true })
-                .getAttribute('aria-pressed'),
-            'true',
-        );
+        await nav
+            .getByRole('button', { name, exact: true })
+            .and(page.locator('[aria-pressed="true"]'))
+            .waitFor();
         await checkWidth();
     };
     const probeReader = async (view) => {
@@ -158,7 +190,9 @@ try {
     };
     const output = process.env.MOBILE_SCREENSHOT_DIR;
     if (output) await mkdir(output, { recursive: true });
-    for (const width of process.env.READER_FOCUSED ? [390] : [320, 390, 767]) {
+    for (const width of process.env.READER_FOCUSED
+        ? [390]
+        : [320, 390, 767, 1280]) {
         await page.setViewportSize({ width, height: 844 });
         await page.goto(`${server.resolvedUrls.local[0]}__nfl-mobile`);
         await page.getByText('Pregame forecast', { exact: true }).waitFor();
@@ -171,6 +205,15 @@ try {
             page.getByText('Pregame forecast', { exact: true }),
         );
         await assertVisible(page.getByText('Model total', { exact: true }));
+        await assertVisible(
+            page.getByRole('region', { name: 'Forecast and market overview' }),
+        );
+        await assertVisible(
+            page.getByRole('img', {
+                name: 'Stored market home spread: -4.5',
+                exact: true,
+            }),
+        );
         await assertVisible(page.getByText('48.5', { exact: true }).first());
         await assertVisible(page.getByText('1500', { exact: true }), false);
         await assertVisible(
@@ -183,7 +226,7 @@ try {
             .click();
         await assertVisible(page.getByText('1500', { exact: true }));
         await assertVisible(
-            page.getByText('Pregame Elo rating', { exact: true }),
+            page.getByText('Captured pregame Elo rating', { exact: true }),
         );
         if (output && width === 390) {
             await page.screenshot({
@@ -285,14 +328,21 @@ try {
         });
         await assertVisible(metrics);
         await assertVisible(
+            page.getByRole('region', { name: 'Visual team comparison' }),
+        );
+        await assertVisible(
             metrics.getByRole('columnheader', { name: 'DET', exact: true }),
         );
         await assertVisible(
             metrics.getByRole('columnheader', { name: 'BUF', exact: true }),
         );
         assert.ok(
-            (await metrics.boundingBox()).y < 700,
-            'Comparison should start in the first screen',
+            (
+                await evidence
+                    .getByRole('region', { name: 'Visual team comparison' })
+                    .boundingBox()
+            ).y < 700,
+            'Visual comparison should start in the first screen',
         );
         await evidence
             .getByRole('combobox', { name: 'Evidence window' })
@@ -356,6 +406,13 @@ try {
             metrics.getByRole('columnheader', { name: 'BUF', exact: true }),
         );
         await checkWidth();
+        await page.evaluate(
+            () => (document.documentElement.style.fontSize = '200%'),
+        );
+        await checkWidth();
+        await page.evaluate(
+            () => (document.documentElement.style.fontSize = ''),
+        );
         console.log(
             `PASS: ${width}px mobile navigation, evidence, holds, overflow, 1280px desktop restoration`,
         );
@@ -372,6 +429,13 @@ try {
         );
         await checkMatchupRow();
         await checkWidth();
+        await page.evaluate(
+            () => (document.documentElement.style.fontSize = '200%'),
+        );
+        await checkWidth();
+        await page.evaluate(
+            () => (document.documentElement.style.fontSize = ''),
+        );
         console.log(`PASS: 320px ${phase} matchup header`);
     }
     assert.deepEqual(errors, [], 'No browser runtime errors');

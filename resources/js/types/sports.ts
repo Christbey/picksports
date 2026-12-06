@@ -737,6 +737,7 @@ export interface NflHistoricalPrediction {
 }
 
 export interface NflPagePrediction {
+    nfl_board?: unknown;
     forecast_sources?: NflForecastSources;
     weather_forecast?: unknown;
     source_updated_at?: string | null;

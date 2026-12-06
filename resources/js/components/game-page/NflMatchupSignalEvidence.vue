@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import NflSituationalVisuals from './NflSituationalVisuals.vue';
 import { computed } from 'vue';
 import NflMatchupCatalog from './NflMatchupCatalog.vue';
 import NflEpaMatchupContext from './NflEpaMatchupContext.vue';
@@ -52,6 +53,7 @@ const unavailable = computed(() =>
 
 <template>
     <div class="mt-3 min-w-0 space-y-4">
+        <NflSituationalVisuals :data="data" />
         <p class="text-sm text-muted-foreground">
             Descriptive evidence, not approved bets or extra model confidence.
             Overlapping rules are not independent confirmations.

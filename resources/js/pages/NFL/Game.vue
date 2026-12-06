@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { provideNflChartTeams } from '@/composables/useNflChartColors';
 import { computed, ref, watch } from 'vue';
 import { storedTimestamp } from '@/lib/dataFreshness';
 import { Button } from '@/components/ui/button';
@@ -25,6 +26,13 @@ const {
     recentSectionProps,
     depthCharts,
 } = useNflDetailedGamePage(props.gameId);
+
+provideNflChartTeams(
+    computed(() => ({
+        away: pageProps.value.awayTeam,
+        home: pageProps.value.homeTeam,
+    })),
+);
 
 const forecastSourceUpdatedAt = computed(
     () => predictionSectionProps.value.prediction?.source_updated_at,

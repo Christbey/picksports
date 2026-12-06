@@ -48,6 +48,15 @@ const profile = {
     },
 };
 const prediction = {
+    sport: 'nfl',
+    nfl_board: {
+        market: {
+            home_spread: -4.5,
+            total: 47.5,
+            observed_at: '2020-01-01T00:00:00Z',
+            bookmaker: 'Synthetic fixture',
+        },
+    },
     predicted_spread: 3.5,
     predicted_total: 48.5,
     win_probability: 0.63,

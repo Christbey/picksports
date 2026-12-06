@@ -354,6 +354,8 @@ jobs:
         run: npm run build
       - name: Populated slate parity and settings interactions
         run: npm run test:browser:ci
+      - name: NFL visualization and responsive game-page acceptance
+        run: node tests/browser/nfl-game-mobile.mjs
       - name: Selected 320 CSS pixel, doubled-root-text and native keyboard controls
         env:
           REVIEW_A11Y_EVIDENCE_DIRECTORY: ${{ runner.temp }}/picksports-accessibility-profiles

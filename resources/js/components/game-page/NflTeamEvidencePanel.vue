@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import NflTeamComparisonBars from './NflTeamComparisonBars.vue';
 import { computed, ref } from 'vue';
 import { Button } from '@/components/ui/button';
 import { formatDateLong } from '@/composables/useFormatters';
@@ -94,6 +95,12 @@ const date = (value: string | null | undefined) =>
                 {{ side.evidence?.seasons.join(', ') || 'unavailable' }}</span
             >
         </p>
+        <NflTeamComparisonBars
+            :away="sides[0].evidence"
+            :home="sides[1].evidence"
+            :away-label="awayLabel"
+            :home-label="homeLabel"
+        />
         <table aria-label="Team comparison metrics" class="w-full text-sm">
             <thead>
                 <tr>

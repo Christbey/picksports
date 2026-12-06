@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import NflRecentFormChart from './NflRecentFormChart.vue';
 import { Link } from '@/platform';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { RecentGameListItem } from '@/types';
@@ -38,7 +39,13 @@ const formattedScore = (game: RecentGameListItem, teamId: number): string => {
             <CardTitle class="tracking-tight">{{ title }}</CardTitle>
             <div class="text-sm text-muted-foreground">{{ record }}</div>
         </CardHeader>
-        <CardContent>
+        <CardContent class="space-y-4">
+            <NflRecentFormChart
+                v-if="gameHrefPrefix === '/nfl/games'"
+                :games="recentGames"
+                :team-id="teamId"
+                :href-prefix="gameHrefPrefix"
+            />
             <div class="space-y-2">
                 <Link
                     v-for="recentGame in recentGames"

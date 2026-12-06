@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import NflRecordBar from './NflRecordBar.vue';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { ApiError } from '@/composables/useApiClient';
 import { useApiV2Client } from '@/composables/useApiV2Client';
@@ -349,6 +350,31 @@ onBeforeUnmount(() => request?.abort());
                     >
                 </p>
             </div>
+            <section aria-label="Historical spread results" class="space-y-4">
+                <div
+                    v-for="row in selected.rows.slice(0, 4)"
+                    :key="row.id"
+                    class="space-y-2 border-t pt-3"
+                >
+                    <p class="text-sm">
+                        {{ row.label }} · {{ row.sample_size }} appearances<span
+                            v-if="row.small_sample"
+                        >
+                            · Small sample</span
+                        >
+                    </p>
+                    <NflRecordBar
+                        v-if="row.status === 'available'"
+                        :team="selected.team"
+                        :wins="row.ats.wins"
+                        :losses="row.ats.losses"
+                        :pushes="row.ats.pushes"
+                    />
+                    <p v-else class="text-xs text-muted-foreground">
+                        {{ row.reason ?? 'No matching games' }}
+                    </p>
+                </div>
+            </section>
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
                     <caption class="sr-only">

@@ -32,7 +32,7 @@ class SeasonReadinessCommand extends Command
         $snapshots = PredictionFeatureSnapshot::query()->where('sport', 'cbb')->where('prediction_table', 'cbb_predictions')
             ->whereIn('game_id', $games->pluck('id'))->orderByDesc('id')->get()->unique('prediction_id');
         $native = app(PredictionDeliverySource::class)->usesCanonical('cbb');
-        $available = $native ? app(CanonicalSportPredictionQuery::class)->queryForSport('cbb')->reorder()->pluck('cbb_games.id')->all() : [];
+        $available = $native ? app(CanonicalSportPredictionQuery::class)->queryForSport('cbb')->reorder()->select('cbb_games.id')->pluck('cbb_games.id')->all() : [];
         $marketCoverage = $native ? app(CanonicalSportPredictionQuery::class)->queryForSport('cbb')
             ->whereIn('cbb_games.id', $upcoming->pluck('id'))->get()
             ->map(fn ($prediction) => (array) data_get($prediction->calculationRun?->inputSnapshot?->inputs, 'pregame_market.market_coverage', [])) : collect();

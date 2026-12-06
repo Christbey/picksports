@@ -89,6 +89,6 @@ class CollectPrivateShadowCommand extends Command
                     ->whereIn('private_output.market_type', ['spread', 'win_probability'])
                     ->groupBy('private_frame.id')->havingRaw('COUNT(DISTINCT private_output.market_type) = 2');
             })->reorder()->orderBy('sport_events.starts_at')->orderBy('nfl_games.id')->limit($limit)
-            ->pluck('nfl_games.id')->map(fn ($id): int => (int) $id)->all();
+            ->select('nfl_games.id')->pluck('nfl_games.id')->map(fn ($id): int => (int) $id)->all();
     }
 }

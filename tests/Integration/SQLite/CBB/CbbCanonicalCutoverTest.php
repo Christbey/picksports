@@ -28,6 +28,9 @@ use App\Services\Predictions\CanonicalPredictionReadRepository;
 use App\Services\Predictions\HistoricalForecastArchive;
 use App\Services\Predictions\PredictionDeliverySource;
 use App\Services\Predictions\SportEventResultRecorder;
+use App\Services\Sports\SportsDateWindowService;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\Sanctum;
 use Tests\StandaloneEloTestCase;
 
@@ -258,4 +261,16 @@ it('retires unsafe additive total corrections and applies short rest with the sc
         ->and($model['rest_pace_adjustment'])->toEqual(-2)
         ->and(data_get($inputs, 'established_model.evidence.features.rest_days_home'))->toBe(1)
         ->and(data_get($inputs, 'established_model.evidence.features.rest_days_away'))->toBe(1);
+});
+
+it('counts canonical game identities in CBB season readiness when prediction IDs differ', function () {
+    config(['prediction_lifecycle.canonical_pipeline.cbb' => true, 'prediction_lifecycle.canonical_reads.cbb' => true]);
+    DB::table('sqlite_sequence')->updateOrInsert(['name' => 'predictions'], ['seq' => 900000]);
+    $f = cbbCutoverFixture();
+    app(CbbCalculationReleaseRegistrar::class)->register('1.1.0', effectiveAt: now()->subMinute()->toImmutable());
+    $prediction = app(GenerateCanonicalPrediction::class)->execute($f['game']->fresh());
+    expect($prediction->id)->not->toBe($f['game']->id);
+    Artisan::call('cbb:season-readiness', ['--date' => app(SportsDateWindowService::class)->gameDateForDisplay($f['game']->getRawOriginal('game_date'), $f['game']->game_time), '--season' => 2027, '--json' => true]);
+    $report = json_decode(Artisan::output(), true, flags: JSON_THROW_ON_ERROR);
+    expect($report['upcoming'])->toBe(1)->and($report['upcoming_missing_predictions'])->toBe(0);
 });

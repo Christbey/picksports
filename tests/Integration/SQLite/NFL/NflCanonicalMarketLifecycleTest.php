@@ -1999,7 +1999,10 @@ it('rolls back the complete private cohort and deferred effects if a creating ca
 });
 
 it('operates private collection through the bounded command and skips retained games in slate selection', function () {
+    // Imported canonical identities are independent of sport-specific game identities.
+    DB::table('sqlite_sequence')->updateOrInsert(['name' => 'predictions'], ['seq' => 900000]);
     $fixture = nflPrivateCollectorFixture();
+    expect($fixture['canonical']->id)->not->toBe($fixture['game']->id);
     try {
         $this->artisan('nfl:collect-private-shadow', ['--game' => $fixture['game']->id])->expectsOutputToContain('"recorded":1')->assertSuccessful();
         // Additional publications need no inference merely to inspect the next bounded slate batch.

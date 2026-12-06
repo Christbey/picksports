@@ -15,4 +15,12 @@ class SyncGameDetailsCommand extends AbstractSyncMissingPlayerStatsGameDetailsCo
     protected const GAME_MODEL_CLASS = Game::class;
 
     protected const GAME_DETAILS_JOB_CLASS = FetchGameDetails::class;
+
+    protected function whereMissingDetails($query, string $gameModel): void
+    {
+        // WCBB deliberately has no play ingestion; box scores and final scores are the recovery inputs.
+        $query->whereDoesntHave('playerStats')->orHas('teamStats', '<', 2)
+            ->orWhere(fn ($final) => $final->where('status', 'STATUS_FINAL')
+                ->where(fn ($scores) => $scores->whereNull('home_score')->orWhereNull('away_score')));
+    }
 }

@@ -141,6 +141,8 @@ NBA daytime injury dispatch remains **:02/:32**, last **22:32**, next **08:02**.
 
 ### WCBB
 
+Detail sweeps recover missing player or team box scores and missing final scores. WCBB play ingestion is disabled, so an absent play feed does not make a complete box score pending again. The existing seven-day sweep horizon and batch limits remain in effect; older source gaps require a bounded, explicit recovery before metrics are recalculated. A partial schedule score cannot clear or mix a previously observed final score pair; a complete observed pair can still correct it.
+
 - Active October–April, with ending-year seasons, worker-dispatched daily scoreboard imports, and the same five-minute pregame coverage check.
 
 - Sync all team schedules weekly on Sunday at `01:45`

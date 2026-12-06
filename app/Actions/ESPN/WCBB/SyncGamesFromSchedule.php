@@ -66,6 +66,20 @@ class SyncGamesFromSchedule extends AbstractSyncGamesFromSchedule
         ]);
     }
 
+    protected function existingGameAttributes(GameData $dto, array $rawGame, Model $homeTeam, Model $awayTeam, Model $existingGame): array
+    {
+        $attributes = $this->gameAttributes($dto, $rawGame, $homeTeam, $awayTeam);
+        if ($existingGame->status === 'STATUS_FINAL'
+            && (int) $existingGame->home_team_id === (int) $homeTeam->id
+            && (int) $existingGame->away_team_id === (int) $awayTeam->id
+            && ($dto->homeScore === null || $dto->awayScore === null)) {
+            // A partial schedule observation cannot replace a previously observed result pair.
+            unset($attributes['home_score'], $attributes['away_score']);
+        }
+
+        return $attributes;
+    }
+
     protected function gameAttributes(GameData $dto, array $rawGame, Model $homeTeam, Model $awayTeam): array
     {
         $dateParts = GameData::extractDateParts($rawGame['date'] ?? null);

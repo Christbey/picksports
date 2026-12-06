@@ -82,3 +82,25 @@ it('bounds generated abbreviations to the production column length and avoids ex
         ->and($action->execute('123', 2027))->toBe(1)
         ->and($team->fresh()->abbreviation)->toBe($team->abbreviation);
 });
+
+it('keeps WCBB final scores as an observed pair across schedule refreshes', function (string $case) {
+    $home = Team::factory()->create(['espn_id' => '123']);
+    $away = Team::factory()->create(['espn_id' => '456']);
+    $game = Game::factory()->create(['espn_event_id' => '401999301', 'home_team_id' => $home->id,
+        'away_team_id' => $away->id, 'status' => 'STATUS_FINAL', 'home_score' => 70, 'away_score' => 60]);
+    $event = $this->scheduleEvent;
+    $event['status']['type']['name'] = 'STATUS_FINAL';
+    $event['competitions'][0]['competitors'][0]['team']['id'] = '456';
+    if ($case !== 'missing_both') {
+        $event['competitions'][0]['competitors'][1]['score'] = '71';
+    }
+    if ($case === 'complete') {
+        $event['competitions'][0]['competitors'][0]['score'] = '61';
+    }
+    $service = Mockery::mock(EspnService::class);
+    $service->shouldReceive('getSchedule')->with('123', 2027)->andReturn(['events' => [$event]]);
+    app()->instance(EspnService::class, $service);
+    app(SyncGamesFromSchedule::class)->execute('123', 2027);
+    expect($game->fresh()->home_score)->toBe($case === 'complete' ? 71 : 70)
+        ->and($game->fresh()->away_score)->toBe($case === 'complete' ? 61 : 60);
+})->with(['missing_both', 'missing_one', 'complete']);

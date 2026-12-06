@@ -355,7 +355,17 @@ jobs:
       - name: Populated slate parity and settings interactions
         run: npm run test:browser:ci
       - name: NFL visualization and responsive game-page acceptance
+        env:
+          MOBILE_SCREENSHOT_DIR: ${{ runner.temp }}/picksports-nfl-visuals
         run: node tests/browser/nfl-game-mobile.mjs
+      - name: Retain NFL responsive visualization screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nfl-visualization-browser
+          path: ${{ runner.temp }}/picksports-nfl-visuals/*.png
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Selected 320 CSS pixel, doubled-root-text and native keyboard controls
         env:
           REVIEW_A11Y_EVIDENCE_DIRECTORY: ${{ runner.temp }}/picksports-accessibility-profiles

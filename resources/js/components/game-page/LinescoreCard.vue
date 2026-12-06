@@ -49,12 +49,14 @@ const getPeriodLabel = (period: number) =>
 </script>
 
 <template>
-    <Card class="gap-3 overflow-hidden pt-4 pb-0">
+    <Card class="w-full max-w-full min-w-0 gap-3 overflow-hidden pt-4 pb-0">
         <CardHeader class="px-4 sm:px-5">
             <CardTitle class="tracking-tight">{{ title }}</CardTitle>
         </CardHeader>
-        <CardContent class="px-0">
-            <div class="overflow-x-auto border-t border-border">
+        <CardContent class="max-w-full min-w-0 px-0">
+            <div
+                class="w-full max-w-full min-w-0 overflow-x-auto border-t border-border"
+            >
                 <table class="w-full text-sm tabular-nums" :aria-label="title">
                     <thead>
                         <tr class="border-b border-border bg-muted/50 text-xs">

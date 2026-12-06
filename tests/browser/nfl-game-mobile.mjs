@@ -99,6 +99,11 @@ try {
                 () => document.documentElement.scrollWidth > innerWidth,
             )
         ) {
+            if (process.env.MOBILE_SCREENSHOT_DIR)
+                await page.screenshot({
+                    path: `${process.env.MOBILE_SCREENSHOT_DIR}/overflow-failure.png`,
+                    fullPage: true,
+                });
             console.error(
                 await page.evaluate(() =>
                     [...document.querySelectorAll('body *')]
@@ -433,6 +438,24 @@ try {
             () => (document.documentElement.style.fontSize = '200%'),
         );
         await checkWidth();
+        const scoreTable = page.getByRole('table', {
+            name: 'Linescore',
+            exact: true,
+        });
+        await scoreTable.evaluate(
+            (element) => (element.style.minWidth = '40rem'),
+        );
+        await checkWidth();
+        assert.equal(
+            await scoreTable.evaluate(
+                (element) =>
+                    element.parentElement.scrollWidth >
+                    element.parentElement.clientWidth,
+            ),
+            true,
+            'Wide linescores scroll within their own container',
+        );
+        await scoreTable.evaluate((element) => (element.style.minWidth = ''));
         for (const font of ['Arial', 'monospace']) {
             await page.evaluate(
                 (value) => (document.body.style.fontFamily = value),

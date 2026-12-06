@@ -1,0 +1,16 @@
+public/build/assets/NflMarketHistory.vue_vue_type_script_setup_true_lang-BMw9jD34.js           35.67 kB │ gzip:  11.03 kB
+public/build/assets/Healthchecks-BIKRdatQ.js                                                   36.91 kB │ gzip:   9.71 kB
+public/build/assets/PublicSport-aONaUusH.js                                                    37.89 kB │ gzip:   9.31 kB
+public/build/assets/player-props-page-configs-Cn-tsjuA.js                                      42.22 kB │ gzip:  12.78 kB
+public/build/assets/team-page-configs-B_9aC-H4.js                                              43.87 kB │ gzip:  11.88 kB
+public/build/assets/NflModelMonitoring-Ik1ZA6Ti.js                                             44.98 kB │ gzip:  12.53 kB
+public/build/assets/PlayerPropExports-CMn_kVbw.js                                              49.96 kB │ gzip:  12.93 kB
+public/build/assets/Predictions-B0hq-ejr.js                                                    54.33 kB │ gzip:  15.47 kB
+public/build/assets/UnifiedPredictionCard.vue_vue_type_script_setup_true_lang-BFLqCVye.js      54.42 kB │ gzip:  16.55 kB
+public/build/assets/MarchMadnessBracket-Em9QJxOQ.js                                            54.68 kB │ gzip:  15.62 kB
+public/build/assets/player-stats-page-configs-DnO6M6zS.js                                      68.99 kB │ gzip:  16.28 kB
+public/build/assets/useGameViewTracking-B3HITDFm.js                                            80.18 kB │ gzip:  22.74 kB
+public/build/assets/Admin-zlRPBtWE.js                                                          88.70 kB │ gzip:  16.24 kB
+public/build/assets/AppLayout.vue_vue_type_script_setup_true_lang-CTDeAXOE.js                 194.34 kB │ gzip:  56.43 kB
+public/build/assets/app-BUuGS5le.js                                                           297.57 kB │ gzip: 103.30 kB
+✓ built in 15.92s

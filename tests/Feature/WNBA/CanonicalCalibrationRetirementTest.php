@@ -13,6 +13,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Tests\Support\CurrentBacktestEvaluationFixture;
 
 beforeEach(function () {
     $this->travelTo('2026-10-31 12:00:00');
@@ -60,6 +61,8 @@ function wnbaBacktestRetirementFixture(string $variant = 'valid', int $season = 
     if ($variant === 'withdrawn') {
         $native->update(['publication_state' => 'withdrawn', 'withdrawn_at' => now()]);
     }
+
+    CurrentBacktestEvaluationFixture::record($game, $native);
 
     return [$game, $native, $legacy];
 }
@@ -149,10 +152,12 @@ it('hydrates WNBA calibration snapshots in bounded batches', function () {
 });
 
 it('keeps WNBA spread-based winner ties and signed error behavior', function () {
-    [$game] = wnbaBacktestRetirementFixture();
+    [$game, $native] = wnbaBacktestRetirementFixture();
     $game->update(['home_score' => 115, 'away_score' => 115]);
+    CurrentBacktestEvaluationFixture::record($game, $native);
     expect(wnbaCalibrationReport()['summary'])->toMatchArray(['winner_accuracy' => 0, 'spread_bias' => 8, 'spread_mae' => 8]);
     $game->update(['home_score' => 110, 'away_score' => 115]);
+    CurrentBacktestEvaluationFixture::record($game, $native);
     expect(wnbaCalibrationReport()['summary'])->toMatchArray(['winner_accuracy' => 0, 'spread_bias' => 13, 'spread_mae' => 13]);
 });
 

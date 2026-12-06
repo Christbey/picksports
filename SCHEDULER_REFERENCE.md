@@ -3,9 +3,10 @@
 This document replaces the old sport-specific automation docs.
 
 The source of truth for scheduled jobs is:
-- `routes/console.php`
+- `routes/console.php` (ordered entry point)
+- `routes/console/*.php` (shared context, helpers, and registrations)
 
-If this document and `routes/console.php` ever disagree, trust `routes/console.php`.
+If this document disagrees with the ordered entry point or its included registrations, trust the source.
 
 ## Memory and execution boundary
 
@@ -55,7 +56,7 @@ NFL spread and totals backtests select frozen recommendation forecasts and same-
 
 ## Core Scheduling Helpers
 
-The scheduler is organized around shared helpers in `routes/console.php`:
+The scheduler is organized around shared helpers in `routes/console/helpers.php`:
 - `scheduleSportPipeline()`
 - `scheduleDailySeasonJob()`
 - `scheduleWeeklySeasonJob()`
@@ -63,6 +64,29 @@ The scheduler is organized around shared helpers in `routes/console.php`:
 - `scheduleOddsSyncWindow()`
 - `schedulePlayerPropsWindow()`
 - `scheduleEpaLifecycle()`
+
+## Registration ownership
+
+`routes/console.php` requires registration files explicitly in their original order. Includes share the season context and helper closures; they are not standalone commands. Do not use glob discovery or move late registrations into earlier sport blocks without checking ordering.
+
+| File under `routes/console/` | Ownership |
+| --- | --- |
+| `helpers.php` | Season/date context, provider offsets, heartbeat callbacks, registration helpers |
+| `basketball-coverage.php` | Shared NBA/CBB/WCBB pregame coverage |
+| `nba.php`, `cbb.php`, `wcbb.php`, `wnba.php` | Main basketball registrations |
+| `mlb.php`, `mlb-inputs.php` | Main MLB pipeline and later input/analysis registrations |
+| `nfl.php`, `nfl-research.php` | Main NFL pipeline and later official research registrations |
+| `cfb.php`, `cfb-props.php`, `cfb-opponents.php` | Main CFB pipeline and later props/opponent history registrations |
+| `operations-sentinels.php` | Cross-sport observational sentinels and CFB health recovery |
+| `maintenance.php` | Infrastructure, pruning, reconciliation, digests, admin reporting |
+| `publication-and-research.php` | Durable publication effects, opt-in shared review, NBA source acquisition |
+| `billing-and-auth.php` | Disabled-by-default billing recovery and finite-token cleanup |
+
+The split changes registration location only. Season guards, upstream/downstream timing, queue requirements, feature gates, heartbeat names, command arguments, lock names and foreground/background execution retain their existing behavior. Queue dispatch still requires the appropriate workers; registration order alone does not establish completion order.
+
+### Extraction verification — December 5, 2026
+
+The local extraction preserved all 220 registered events. Before/after registration snapshots matched exactly for ordered public event properties (including cron expressions, commands, timezones, lock settings, output paths and callback lists), mutex names and reflected callback bodies at frozen Central dates January 15, March 1, July 1, October 20 and December 5, 2026. This comparison bootstrapped the scheduler without executing events. The existing scheduling suite passed 63 tests / 505 assertions with an explicitly selected in-memory SQLite test database and array cache/mail; formatting checks passed for the entry point and included files. This is local registration/test evidence, not verification of production scheduler or worker liveness, provider availability, or completed upstream ingestion.
 
 ## Current Sport Pipelines
 

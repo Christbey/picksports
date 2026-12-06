@@ -12,6 +12,16 @@ import unittest
 
 
 class InventoryReviewReceiptTest(unittest.TestCase):
+    def test_scheduler_fragments_keep_operations_ownership(self):
+        script = Path(__file__).resolve().parents[2] / 'scripts/production-readiness-inventory.py'
+        spec = importlib.util.spec_from_file_location('readiness_inventory_ownership', script)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for path in ['routes/console.php', 'routes/console/helpers.php', 'routes/console/nfl.php']:
+            self.assertEqual('operations-quality', module.owner(path))
+        for path in ['routes/api-v2.php', 'routes/web/sports.php']:
+            self.assertEqual('frontend-api', module.owner(path))
+
     def test_current_review_survives_stale_receipts_but_never_changed_bytes(self):
         script = Path(__file__).resolve().parents[2] / 'scripts/production-readiness-inventory.py'
         with tempfile.TemporaryDirectory(prefix='picksports-inventory-test-') as directory:

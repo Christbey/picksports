@@ -38,3 +38,7 @@ The [curated contract index](contracts/README.md) preserves the required API ide
 Command signatures, routes, request classes, lockfiles, configuration and tests resolve implementation disagreements. Source review does not prove live connectivity, worker liveness, restore readiness or model approval. Accessing production does not authorize deployment, provider refreshes, historical backfills or notifications.
 
 Keep historical evidence private and dated. Do not copy old deployment IDs, canary game IDs, raw credentials, customer data or machine-specific paths into operating instructions. Retain an explicit successor for any normative contract when retiring an old report; do not remove an entire documentation directory simply because it also contains private proof.
+
+## December 6 cleanup reconciliation
+
+The recent cleanup is reconciled on top of the verified production source. See [deployment reconciliation](operations/production-reconciliation-2026-12-06.md), [prediction ownership](architecture/prediction-consolidation.md), [frontend ownership](architecture/frontend-ownership.md), and [artifact retention](operations/artifact-retention.md). Historical local cleanup evidence remains dated and does not certify this release.

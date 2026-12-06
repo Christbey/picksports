@@ -1,0 +1,32 @@
+[
+    {
+        "clock": "2026-01-15T12:00:00-06:00",
+        "baseline_events": 218,
+        "candidate_events": 218,
+        "differences": []
+    },
+    {
+        "clock": "2026-03-01T12:00:00-06:00",
+        "baseline_events": 218,
+        "candidate_events": 218,
+        "differences": []
+    },
+    {
+        "clock": "2026-07-01T12:00:00-05:00",
+        "baseline_events": 218,
+        "candidate_events": 218,
+        "differences": []
+    },
+    {
+        "clock": "2026-10-20T12:00:00-05:00",
+        "baseline_events": 218,
+        "candidate_events": 218,
+        "differences": []
+    },
+    {
+        "clock": "2026-12-06T12:00:00-06:00",
+        "baseline_events": 218,
+        "candidate_events": 218,
+        "differences": []
+    }
+]

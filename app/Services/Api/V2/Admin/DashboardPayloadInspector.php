@@ -378,7 +378,7 @@ class DashboardPayloadInspector
         $canonical = app(CanonicalSportPredictionQuery::class);
         $native = $canonical->supports($context);
         $unavailable = ['available' => false, 'for_date' => 0, 'total' => 0,
-            'latest_updated_at' => null, 'source' => $native ? 'canonical' : 'legacy'];
+            'latest_updated_at' => null, 'source' => $native ? 'canonical' : 'legacy', 'prediction_source' => $native ? 'canonical' : 'legacy'];
 
         try {
             if ($native) {
@@ -388,7 +388,7 @@ class DashboardPayloadInspector
                 $query = $canonical->queryForSport($context->slug)->reorder();
                 $latest = (clone $query)->max('predictions.generated_at');
 
-                return ['available' => true, 'source' => 'canonical',
+                return ['available' => true, 'source' => 'canonical', 'prediction_source' => 'canonical',
                     'for_date' => $canonical->queryForSport($context->slug, ['from_date' => $date, 'to_date' => $date])->reorder()->count(),
                     'total' => $query->count(),
                     'latest_updated_at' => $latest ? CarbonImmutable::parse($latest)->toIso8601String() : null];
@@ -402,7 +402,7 @@ class DashboardPayloadInspector
                 return $unavailable;
             }
 
-            return ['available' => true, 'source' => 'legacy',
+            return ['available' => true, 'source' => 'legacy', 'prediction_source' => 'legacy',
                 'for_date' => $this->predictionCountForDate($predictionModel, $date),
                 'total' => $predictionModel::query()->count(),
                 'latest_updated_at' => $this->latestUpdatedAt($predictionModel, $table)];

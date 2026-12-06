@@ -25,6 +25,8 @@ def git(*args):
 
 
 def owner(path):
+    if path == "routes/console.php" or path.startswith("routes/console/"):
+        return "operations-quality"
     if path.startswith("app/Http/") or path.startswith(("resources/", "frontend/")) or (
         path.startswith("routes/") and path != "routes/console.php"
     ):

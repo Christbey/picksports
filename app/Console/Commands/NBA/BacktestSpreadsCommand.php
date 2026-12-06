@@ -5,14 +5,18 @@ namespace App\Console\Commands\NBA;
 use App\Actions\NBA\GeneratePrediction;
 use App\Models\NBA\Game;
 use App\Models\NBA\Prediction;
-use App\Services\Predictions\Basketball\BasketballBacktestForecastSource;
+use App\Services\Predictions\CanonicalPredictionReportSource;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 
 class BacktestSpreadsCommand extends Command
 {
+    private int $missingMarketLine = 0;
+
     protected $signature = 'nba:backtest-spreads
         {--forecast-source= : canonical or legacy (defaults to the active NBA source)}
+        {--source=selected : Forecast source: selected, legacy, or canonical}
+        {--json : Output the report as JSON}
         {--season= : Filter by season}
         {--limit=250 : Limit number of most recent graded/final predictions to inspect}
         {--stored : Use stored legacy spreads; canonical evaluation always uses frozen forecasts}
@@ -23,13 +27,24 @@ class BacktestSpreadsCommand extends Command
     public function handle(): int
     {
         try {
-            $source = app(BasketballBacktestForecastSource::class)->name('nba', $this->option('forecast-source'));
+            $source = app(CanonicalPredictionReportSource::class)->resolve('nba', (string) $this->option('source'), $this->option('forecast-source'));
         } catch (\InvalidArgumentException $exception) {
             $this->error($exception->getMessage());
 
             return self::FAILURE;
         }
         $rows = $source === 'canonical' ? $this->canonicalRows() : $this->loadRows();
+        if ($this->option('json')) {
+            $summary = $rows->isEmpty() ? ['count' => 0] : $this->summarize($rows);
+            $this->line(json_encode([
+                ...$summary,
+                'source' => $source,
+                'projection_basis' => $source === 'canonical' ? 'stored_native_outputs' : ($this->option('stored') ? 'stored_legacy_outputs' : 'current_legacy_model_preview'),
+                'market_basis' => $source === 'canonical' ? 'frozen_pregame_consensus' : 'stored_legacy_market',
+            ], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
+
+            return self::SUCCESS;
+        }
         $this->line('Forecast source: '.$source);
         if ($source === 'canonical') {
             $this->line('Source: frozen canonical forecasts and matching frozen market spreads.');
@@ -37,6 +52,9 @@ class BacktestSpreadsCommand extends Command
 
         if ($rows->isEmpty()) {
             $this->warn('No final NBA predictions with spread market data found for the selected scope.');
+            if ($source === 'canonical') {
+                $this->line('Source: canonical; rows missing frozen market line: '.$this->missingMarketLine);
+            }
 
             return self::SUCCESS;
         }
@@ -93,7 +111,9 @@ class BacktestSpreadsCommand extends Command
 
     private function canonicalRows(): Collection
     {
-        $rows = app(BasketballBacktestForecastSource::class)->forFinalGames('nba', $this->option('season') ? (int) $this->option('season') : null)
+        $forecasts = app(CanonicalPredictionReportSource::class)->evaluatedForecasts('nba', $this->option('season') ? (int) $this->option('season') : null);
+        $this->missingMarketLine = $forecasts->whereNull('market_sportsbook_spread')->count();
+        $rows = $forecasts
             ->filter(fn (object $forecast): bool => $forecast->predicted_spread !== null && $forecast->market_sportsbook_spread !== null)
             ->sortByDesc(fn (object $forecast): array => [$forecast->generated_at->timestamp, $forecast->canonical_prediction_id])
             ->map(fn (object $forecast): array => [

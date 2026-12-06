@@ -25,6 +25,10 @@ use Tests\TestCase;
 // These real producer entry points require an actual fresh connection, as their queued jobs do.
 // Keep their paths and identities; never unwind a test wrapper to simulate transaction ownership.
 $standaloneProducerFiles = [
+    'Feature/NBA/CanonicalPredictionReportsTest.php',
+    'Feature/CBB/CanonicalPredictionReportsTest.php',
+    'Feature/WNBA/CanonicalPredictionReportsTest.php',
+    'Feature/WNBA/CanonicalCutoverCurrentEvaluationTest.php',
     'Feature/CFB/CfbScheduleClockObservationTest.php',
     'Feature/CFB/CfbPregameMetadataTest.php',
     'Feature/CFB/PlayerPropsPipelineTest.php',

@@ -3,6 +3,7 @@
 namespace App\Services\WNBA\Predictions;
 
 use App\Models\WNBA\Game;
+use App\Services\Predictions\CanonicalPredictionReportSource;
 use App\Services\Predictions\EstablishedModelCutoverReadiness;
 use App\Services\Sports\SportsDateWindowService;
 
@@ -50,7 +51,7 @@ class WnbaCanonicalCutoverReadinessService
             ? 'Verify stored model transport parity, historical display, settlement and approval holds before enabling reads; validate the next real slate prospectively.'
             : $report['next_action'];
 
-        return $report;
+        return app(CanonicalPredictionReportSource::class)->withCurrentEvaluationReadiness('wnba', $season, $report);
     }
 
     public function identityMatches(Game $game): bool

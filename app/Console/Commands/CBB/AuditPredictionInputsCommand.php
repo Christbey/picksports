@@ -42,6 +42,7 @@ class AuditPredictionInputsCommand extends Command
         $showOk = (bool) $this->option('show-ok');
 
         $this->info('CBB prediction input audit');
+        $this->line('Prediction source: '.$this->forecastSource.'; odds, metrics, injuries and plays describe current stored inputs.');
         if ($this->forecastSource === 'canonical') {
             $this->line('Forecast source: canonical availability; this audit grants no betting approval.');
         }
@@ -56,7 +57,13 @@ class AuditPredictionInputsCommand extends Command
             return self::SUCCESS;
         }
 
-        $available = $this->forecastSource === 'canonical' ? $this->canonicalGameIds($games) : collect();
+        try {
+            $available = $this->forecastSource === 'canonical' ? $this->canonicalGameIds($games) : collect();
+        } catch (\Throwable) {
+            $this->error('Selected prediction coverage is unavailable; audit incomplete.');
+
+            return self::FAILURE;
+        }
         $metrics = TeamMetric::query()->whereIn('season', $games->pluck('season')->unique())
             ->whereIn('team_id', $games->flatMap(fn ($game) => [$game->home_team_id, $game->away_team_id])->filter()->unique())
             ->selectRaw('season, team_id, COUNT(*) as metric_count')->groupBy('season', 'team_id')->get()

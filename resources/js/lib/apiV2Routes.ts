@@ -1,5 +1,6 @@
 // Public API paths are a frontend contract; no PHP or Wayfinder is required at build time.
 export const apiV2Routes = {
+    'auth.context': '/api/v2/auth/context',
     'admin.nfl.researchRetry.show':
         '/api/v2/admin/nfl/games/{game}/research-retry',
     'admin.nfl.researchRetry.store':

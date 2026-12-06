@@ -4,7 +4,7 @@ namespace App\Console\Commands\NBA;
 
 use App\Models\NBA\Game;
 use App\Models\PredictionFeatureSnapshot;
-use App\Services\Predictions\Basketball\BasketballBacktestForecastSource;
+use App\Services\Predictions\CanonicalPredictionReportSource;
 use App\Services\Sports\SportsDateWindowService;
 use Carbon\CarbonImmutable;
 use Illuminate\Console\Command;
@@ -12,8 +12,12 @@ use Illuminate\Support\Collection;
 
 class BacktestTotalsCommand extends Command
 {
+    private int $missingMarketLine = 0;
+
     protected $signature = 'nba:backtest-totals
         {--forecast-source= : canonical or legacy (defaults to the active NBA source)}
+        {--source=selected : Forecast source: selected, legacy, or canonical}
+        {--json : Output the report as JSON}
         {--season= : Filter by season}
         {--limit=250 : Limit number of most recent graded/final predictions to inspect}
         {--stored : Compatibility flag; evaluation always uses frozen pregame evidence}
@@ -27,19 +31,33 @@ class BacktestTotalsCommand extends Command
     public function handle(): int
     {
         try {
-            $source = app(BasketballBacktestForecastSource::class)->name('nba', $this->option('forecast-source'));
+            $source = app(CanonicalPredictionReportSource::class)->resolve('nba', (string) $this->option('source'), $this->option('forecast-source'));
         } catch (\InvalidArgumentException $exception) {
             $this->error($exception->getMessage());
 
             return self::FAILURE;
         }
         $rows = $source === 'canonical' ? $this->canonicalRows() : $this->loadRows();
+        if ($this->option('json')) {
+            $summary = $rows->isEmpty() ? ['count' => 0] : $this->summarize($rows);
+            $this->line(json_encode([
+                ...$summary,
+                'source' => $source,
+                'projection_basis' => $source === 'canonical' ? 'stored_native_outputs' : 'frozen_legacy_pregame_outputs',
+                'market_basis' => $source === 'canonical' ? 'frozen_pregame_consensus' : 'frozen_legacy_pregame_market',
+            ], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
+
+            return self::SUCCESS;
+        }
         $this->line('Forecast source: '.$source);
 
         $this->line('Source: frozen pregame forecasts and matching frozen market totals.');
         $this->line('Excluded games without usable pregame evidence: '.$this->excludedGames);
         if ($rows->isEmpty()) {
             $this->warn('No final NBA games with usable frozen pregame totals found for the selected scope.');
+            if ($source === 'canonical') {
+                $this->line('Source: canonical; rows missing frozen market line: '.$this->missingMarketLine);
+            }
 
             return self::SUCCESS;
         }
@@ -91,7 +109,8 @@ class BacktestTotalsCommand extends Command
     {
         $season = $this->option('season') ? (int) $this->option('season') : null;
         $seasonType = (int) $this->option('season-type');
-        $forecasts = app(BasketballBacktestForecastSource::class)->forFinalGames('nba', $season, $seasonType);
+        $forecasts = app(CanonicalPredictionReportSource::class)->evaluatedForecasts('nba', $season, $seasonType);
+        $this->missingMarketLine = $forecasts->whereNull('market_total')->count();
         $usable = $forecasts->filter(fn (object $forecast): bool => $forecast->predicted_total !== null && $forecast->market_total !== null);
         $this->excludedGames = Game::where('status', 'STATUS_FINAL')->whereNotNull('home_score')->whereNotNull('away_score')
             ->where('season_type', $seasonType)->when($season !== null, fn ($query) => $query->where('season', $season))->count() - $usable->count();

@@ -3,6 +3,7 @@
 namespace App\Services\Validation;
 
 use App\Models\CommandHeartbeat;
+use App\Services\Predictions\PredictionDeliverySource;
 use App\Support\MlbSeasonActivity;
 use App\Support\SportCatalog;
 use Illuminate\Database\Eloquent\Builder;
@@ -116,8 +117,7 @@ class HeartbeatHealthService
         $this->evaluateCommandFreshness(
             sport: $sport,
             checkType: 'heartbeat_prediction_pipeline',
-            commandPatterns: config("prediction_lifecycle.canonical_pipeline.{$sport}", false)
-                && config("prediction_lifecycle.canonical_reads.{$sport}", false)
+            commandPatterns: app(PredictionDeliverySource::class)->legacyWriterRetired($sport)
                 ? ["{$sport}:generate-canonical-predictions%", "{$sport}:evaluate-canonical-predictions%", "{$sport}:run-pregame-pipeline%"]
                 : ["{$sport}:generate-predictions%", "{$sport}:grade-predictions%"],
             warningAfterMinutes: $thresholds['warning'],

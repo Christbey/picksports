@@ -6,14 +6,18 @@ use App\Actions\CBB\GeneratePrediction;
 use App\Models\CBB\Game;
 use App\Models\CBB\Prediction;
 use App\Services\CBB\CbbForecastEvidence;
-use App\Services\Predictions\Basketball\BasketballBacktestForecastSource;
+use App\Services\Predictions\CanonicalPredictionReportSource;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 
 class BacktestSpreadsCommand extends Command
 {
+    private int $missingMarketLine = 0;
+
     protected $signature = 'cbb:backtest-spreads
         {--forecast-source= : canonical or legacy (defaults to the active CBB source)}
+        {--source=selected : Forecast source: selected, legacy, or canonical}
+        {--json : Output the report as JSON}
         {--season= : Filter by season}
         {--limit=250 : Limit number of most recent graded/final predictions to inspect}
         {--cohort=pregame : pregame, reconstruction, or all}
@@ -30,13 +34,24 @@ class BacktestSpreadsCommand extends Command
             if ($this->option('recompute') && $this->option('stored')) {
                 throw new \InvalidArgumentException('Choose stored forecasts or recomputation, not both.');
             }
-            $source = app(BasketballBacktestForecastSource::class)->name('cbb', $this->option('forecast-source'));
+            $source = app(CanonicalPredictionReportSource::class)->resolve('cbb', (string) $this->option('source'), $this->option('forecast-source'));
         } catch (\InvalidArgumentException $error) {
             $this->error($error->getMessage());
 
             return self::FAILURE;
         }
         $rows = $source === 'canonical' ? $this->canonicalRows() : $this->loadRows();
+        if ($this->option('json')) {
+            $summary = $rows->isEmpty() ? ['count' => 0] : $this->summarize($rows);
+            $this->line(json_encode([
+                ...$summary,
+                'source' => $source,
+                'projection_basis' => $source === 'canonical' ? 'stored_native_outputs' : ($this->option('recompute') ? 'current_legacy_model_preview' : 'stored_legacy_outputs'),
+                'market_basis' => $source === 'canonical' ? 'frozen_pregame_consensus' : 'stored_legacy_market',
+            ], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
+
+            return self::SUCCESS;
+        }
         $this->line('Forecast source: '.$source);
         $this->line('Evidence cohort: '.($source === 'canonical' ? 'pregame' : $this->option('cohort')));
         if ($this->option('recompute')) {
@@ -45,6 +60,9 @@ class BacktestSpreadsCommand extends Command
 
         if ($rows->isEmpty()) {
             $this->warn('No final CBB predictions with spread market data found for the selected scope.');
+            if ($source === 'canonical') {
+                $this->line('Source: canonical; rows missing frozen market line: '.$this->missingMarketLine);
+            }
 
             return self::SUCCESS;
         }
@@ -101,7 +119,9 @@ class BacktestSpreadsCommand extends Command
 
     private function canonicalRows(): Collection
     {
-        $rows = app(BasketballBacktestForecastSource::class)->forFinalGames('cbb', $this->option('season') ? (int) $this->option('season') : null)
+        $forecasts = app(CanonicalPredictionReportSource::class)->evaluatedForecasts('cbb', $this->option('season') ? (int) $this->option('season') : null);
+        $this->missingMarketLine = $forecasts->whereNull('market_sportsbook_spread')->count();
+        $rows = $forecasts
             ->filter(fn (object $forecast): bool => $forecast->predicted_spread !== null && $forecast->market_sportsbook_spread !== null)
             ->sortByDesc(fn (object $forecast): array => [$forecast->generated_at->timestamp, $forecast->canonical_prediction_id])
             ->map(fn (object $forecast): array => [

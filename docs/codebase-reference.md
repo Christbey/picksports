@@ -42,7 +42,11 @@ validate requests and use shared query services such as `SportGameQuery`,
 Resources serialize the prepared data. The old abstract API controller layer
 was removed with V1 on 2026-09-25.
 
+See [frontend ownership](architecture/frontend-ownership.md) for workspace, shared-code and deployment boundaries.
+
 ## Prediction lifecycle ownership
+
+See [prediction consolidation](architecture/prediction-consolidation.md) for the current retirement matrix and remaining per-sport gates.
 
 The prediction pipeline audit on 2026-10-28 distinguishes three record types:
 

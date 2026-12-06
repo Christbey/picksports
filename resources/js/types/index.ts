@@ -35,3 +35,9 @@ export type AppPageProps<
 export type AuthenticatedAppPageProps<
     T extends Record<string, unknown> = Record<string, unknown>,
 > = AppPageProps<T> & { auth: Auth & { user: User } };
+
+/** Account context returned by the API to frontend shells without Inertia. */
+export type FrontendContext = Pick<
+    AppPageProps,
+    'auth' | 'subscription' | 'name'
+>;

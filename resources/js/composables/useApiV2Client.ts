@@ -24,6 +24,7 @@ import type {
     ApiV2Team,
     ApiV2TeamMetric,
     DashboardPrediction,
+    FrontendContext,
     GameDepthChartTeam,
     GameDepthChartsData,
 } from '@/types';
@@ -59,6 +60,11 @@ export function useApiV2Client() {
 
     return {
         get,
+
+        auth: {
+            context: (options: RequestOptions = {}) =>
+                item<FrontendContext>(apiRoute('auth.context'), options),
+        },
 
         liveScoreboard: {
             show: (options: RequestOptions = {}) =>

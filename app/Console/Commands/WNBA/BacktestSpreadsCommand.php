@@ -4,7 +4,7 @@ namespace App\Console\Commands\WNBA;
 
 use App\Models\WNBA\Game;
 use App\Models\WNBA\Prediction;
-use App\Services\Predictions\Basketball\BasketballBacktestForecastSource;
+use App\Services\Predictions\CanonicalPredictionReportSource;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 
@@ -14,6 +14,7 @@ class BacktestSpreadsCommand extends Command
 
     protected $signature = 'wnba:backtest-spreads
         {--forecast-source= : canonical or legacy (defaults to the active WNBA source)}
+        {--source=selected : Forecast source: selected, legacy, or canonical}
         {--season= : Filter by season}
         {--limit=500 : Limit number of most recent graded/final predictions to inspect}
         {--json : Output the report as JSON}
@@ -24,7 +25,7 @@ class BacktestSpreadsCommand extends Command
     public function handle(): int
     {
         try {
-            $source = app(BasketballBacktestForecastSource::class)->name('wnba', $this->option('forecast-source'));
+            $source = app(CanonicalPredictionReportSource::class)->resolve('wnba', (string) $this->option('source'), $this->option('forecast-source'));
         } catch (\InvalidArgumentException $error) {
             $this->error($error->getMessage());
 
@@ -34,11 +35,16 @@ class BacktestSpreadsCommand extends Command
 
         if ($rows->isEmpty()) {
             $this->warn('No final WNBA predictions with spread market data found for the selected scope.');
+            if ($source === 'canonical') {
+                $this->line('Rows missing spread line: '.$this->missingSpreadLine);
+            }
 
             return self::SUCCESS;
         }
 
         $summary = $this->summarize($rows);
+        $summary['source'] = $source;
+        $summary['market_basis'] = $source === 'canonical' ? 'frozen_pregame_consensus' : 'stored_legacy_market';
         if ($source === 'canonical') {
             $summary['forecast_source'] = 'canonical';
             $summary['evidence'] = 'Frozen canonical projections and matching entry lines; report qualification grants no betting approval.';
@@ -121,7 +127,7 @@ class BacktestSpreadsCommand extends Command
     private function canonicalRows(): Collection
     {
         $this->missingSpreadLine = 0;
-        $forecasts = app(BasketballBacktestForecastSource::class)->forFinalGames('wnba', $this->option('season') ? (int) $this->option('season') : null)
+        $forecasts = app(CanonicalPredictionReportSource::class)->evaluatedForecasts('wnba', $this->option('season') ? (int) $this->option('season') : null)
             ->filter(fn (object $forecast): bool => $forecast->predicted_spread !== null);
         $this->missingSpreadLine = $forecasts->whereNull('market_sportsbook_spread')->count();
         $rows = $forecasts->whereNotNull('market_sportsbook_spread')

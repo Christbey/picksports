@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
+use Tests\Support\CurrentBacktestEvaluationFixture;
 
 beforeEach(function () {
     $this->travelTo('2026-10-31 12:00:00');
@@ -69,6 +70,8 @@ function cbbBacktestRetirementFixture(string $variant = 'valid', int $season = 2
     if ($variant === 'withdrawn') {
         $native->update(['publication_state' => 'withdrawn', 'withdrawn_at' => now()]);
     }
+
+    CurrentBacktestEvaluationFixture::record($game, $native);
 
     return [$game, $native, $legacy];
 }
@@ -135,8 +138,9 @@ it('retains stored and recomputed historical spreads and frozen historical total
 });
 
 it('keeps totals passes and pushes and spread pushes unchanged', function () {
-    [$game] = cbbBacktestRetirementFixture();
+    [$game, $native] = cbbBacktestRetirementFixture();
     $game->update(['home_score' => 117, 'away_score' => 113]);
+    CurrentBacktestEvaluationFixture::record($game, $native);
     config(['prediction_lifecycle.canonical_pipeline.cbb' => true]);
     Artisan::call('cbb:backtest-totals', ['--season' => 2027]);
     expect(cbbRetirementRows('cbb:backtest-totals')->sole()['result'])->toBe('push');

@@ -1,0 +1,15 @@
+> npm run format:check && npm run lint:check && npm run typecheck
+
+
+> format:check
+> prettier --check resources/
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> lint:check
+> eslint .
+
+
+> typecheck
+> vue-tsc --noEmit --pretty false

@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { apiRoute } from '../../resources/js/lib/apiV2Routes.ts';
 
 test('portable API paths encode identifiers and preserve typed filters', () => {
+    assert.equal(apiRoute('auth.context'), '/api/v2/auth/context');
     assert.equal(
         apiRoute('sports.games.show', { sport: 'nfl', game: 'a/b' }),
         '/api/v2/sports/nfl/games/a%2Fb',

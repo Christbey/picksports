@@ -433,10 +433,21 @@ try {
             () => (document.documentElement.style.fontSize = '200%'),
         );
         await checkWidth();
-        await page.evaluate(
-            () => (document.documentElement.style.fontSize = ''),
+        for (const font of ['Arial', 'monospace']) {
+            await page.evaluate(
+                (value) => (document.body.style.fontFamily = value),
+                font,
+            );
+            await checkWidth();
+            await checkMatchupRow();
+        }
+        await page.evaluate(() => {
+            document.documentElement.style.fontSize = '';
+            document.body.style.fontFamily = '';
+        });
+        console.log(
+            `PASS: 320px ${phase} matchup header, doubled text and fallback fonts`,
         );
-        console.log(`PASS: 320px ${phase} matchup header`);
     }
     assert.deepEqual(errors, [], 'No browser runtime errors');
 } finally {

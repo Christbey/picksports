@@ -179,7 +179,7 @@ function formatStarterLine(
                 class="grid items-center md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
                 :class="
                     compact
-                        ? 'grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 md:gap-4'
+                        ? 'grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)] gap-2 md:gap-4'
                         : 'gap-4'
                 "
             >
@@ -206,7 +206,7 @@ function formatStarterLine(
                             :src="awayTeam.logo"
                             :alt="awayTeam.name || 'Away Team'"
                             class="relative z-10 object-contain md:h-16 md:w-16"
-                            :class="compact ? 'h-10 w-10' : 'h-14 w-14'"
+                            :class="compact ? 'h-[40px] w-[40px]' : 'h-14 w-14'"
                         />
                     </div>
                     <div
@@ -283,6 +283,7 @@ function formatStarterLine(
                     >
                         <Badge
                             variant="secondary"
+                            class="max-w-full [overflow-wrap:anywhere] whitespace-normal"
                             :class="{
                                 'animate-pulse !border-red-500 !bg-red-600':
                                     props.badgePulseStatuses.includes(
@@ -334,7 +335,7 @@ function formatStarterLine(
                             :src="homeTeam.logo"
                             :alt="homeTeam.name || 'Home Team'"
                             class="relative z-10 object-contain md:h-16 md:w-16"
-                            :class="compact ? 'h-10 w-10' : 'h-14 w-14'"
+                            :class="compact ? 'h-[40px] w-[40px]' : 'h-14 w-14'"
                         />
                     </div>
                     <div

@@ -128,6 +128,30 @@ try {
         );
     };
     const nav = page.getByRole('navigation', { name: 'Game sections' });
+    const checkTabText = async () => {
+        assert.equal(
+            await nav.evaluate((element) =>
+                [...element.querySelectorAll('[data-section-label]')].every(
+                    (label) => {
+                        const button = label
+                            .closest('button')
+                            .getBoundingClientRect();
+                        const range = document.createRange();
+                        range.selectNodeContents(label);
+                        return [...range.getClientRects()].every(
+                            (rect) =>
+                                rect.left >= button.left - 1 &&
+                                rect.right <= button.right + 1 &&
+                                rect.top >= button.top - 1 &&
+                                rect.bottom <= button.bottom + 1,
+                        );
+                    },
+                ),
+            ),
+            true,
+            'Tab labels wrap within their button bounds',
+        );
+    };
     const checkMatchupRow = async () => {
         const cells = await page.locator('[data-matchup-row] > *').all();
         assert.equal(cells.length, 3);
@@ -438,6 +462,12 @@ try {
             () => (document.documentElement.style.fontSize = '200%'),
         );
         await checkWidth();
+        await checkTabText();
+        if (output)
+            await page.screenshot({
+                path: `${output}/${phase}-text-200.png`,
+                fullPage: true,
+            });
         const scoreTable = page.getByRole('table', {
             name: 'Linescore',
             exact: true,
@@ -463,6 +493,7 @@ try {
             );
             await checkWidth();
             await checkMatchupRow();
+            await checkTabText();
         }
         await page.evaluate(() => {
             document.documentElement.style.fontSize = '';

@@ -141,7 +141,7 @@ const score = computed(() => {
                 </div>
             </div>
             <div
-                class="mx-5 flex justify-between text-xs text-muted-foreground tabular-nums"
+                class="mx-5 flex flex-wrap justify-between gap-x-2 gap-y-1 text-xs text-muted-foreground tabular-nums"
             >
                 <span>{{ signed(-bound) }}</span
                 ><span>0</span><span>{{ signed(bound) }}</span>

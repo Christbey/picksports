@@ -81,19 +81,23 @@ const sectionClass = (section: string) =>
         <template #afterHero>
             <nav
                 aria-label="Game sections"
-                class="grid grid-cols-4 gap-1 border-b border-border/70 pb-2"
+                class="grid grid-cols-[repeat(auto-fit,minmax(4rem,1fr))] gap-1 border-b border-border/70 pb-2"
             >
                 <Button
                     v-for="(section, key) in mobileSections"
                     :key="key"
                     type="button"
-                    class="min-h-11 min-w-0 flex-1 flex-col gap-1 px-1 text-xs sm:flex-row sm:justify-center"
+                    class="h-auto min-h-11 min-w-0 flex-1 flex-col gap-1 px-[4px] py-2 text-xs sm:flex-row sm:justify-center"
                     :variant="mobileSection === key ? 'default' : 'ghost'"
                     :aria-pressed="mobileSection === key"
                     @click="selectSection(key)"
                 >
                     <component :is="section.icon" aria-hidden="true" />
-                    {{ section.label }}
+                    <span
+                        data-section-label
+                        class="w-full min-w-0 break-words whitespace-normal sm:w-auto"
+                        >{{ section.label }}</span
+                    >
                 </Button>
             </nav>
             <p

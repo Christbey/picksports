@@ -173,7 +173,7 @@ function formatStarterLine(
             <span class="flex-1" :style="{ backgroundColor: awayColor }" />
             <span class="flex-1" :style="{ backgroundColor: homeColor }" />
         </div>
-        <div class="px-4 md:px-5" :class="compact ? 'py-2' : 'py-4'">
+        <div :class="compact ? 'px-[12px] py-2 md:px-5' : 'px-4 py-4 md:px-5'">
             <div
                 data-matchup-row
                 class="grid items-center md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
@@ -257,9 +257,7 @@ function formatStarterLine(
 
                 <div
                     class="min-w-0 text-center"
-                    :class="
-                        compact ? 'max-w-32 px-1 md:max-w-none md:px-4' : 'px-4'
-                    "
+                    :class="compact ? 'max-w-32 md:max-w-none md:px-4' : 'px-4'"
                 >
                     <div
                         v-if="
@@ -285,6 +283,7 @@ function formatStarterLine(
                             variant="secondary"
                             class="max-w-full [overflow-wrap:anywhere] whitespace-normal"
                             :class="{
+                                'w-full justify-center px-[4px]': compact,
                                 'animate-pulse !border-red-500 !bg-red-600':
                                     props.badgePulseStatuses.includes(
                                         game.status,

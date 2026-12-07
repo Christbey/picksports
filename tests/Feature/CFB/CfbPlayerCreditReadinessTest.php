@@ -8,6 +8,7 @@ use App\Models\CFB\Game;
 use App\Models\CFB\GameDataCheck;
 use App\Models\CFB\Team;
 use App\Models\CFB\TeamStat;
+use App\Models\ProviderSourceFile;
 use App\Services\CFB\Data\CfbDataReadiness;
 use App\Services\CFB\Data\CfbGameDataValidator;
 use App\Services\CFB\Data\CfbOfficialPlayerCreditRepair;
@@ -16,6 +17,7 @@ use App\Services\CFB\Data\CfbSourceRevision;
 use App\Services\CFB\Data\PlayerCredit\Inspection;
 use App\Services\ESPN\CFB\EspnService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 require_once __DIR__.'/../../Support/CfbPlayerCreditFixtures.php';
 
@@ -120,4 +122,67 @@ it('admits repeated player and team stages as retained zero writes without raw a
         ->and($check->fresh()->accepted_at)->toBeNull()->and(app(Inspection::class)->cohort($game))->toBe($beforePlayers)
         ->and(app(Inspection::class)->teamCohort($game))->toBe($beforeTeams)->and($repair->currentProof($game))->not->toBeNull();
     $this->travelBack();
+});
+
+it('shares opponent defensive totals with the writer while admitting only matching retained team fields', function () {
+    [$game,$proposal] = creditInspectionFixture('cfb7045');
+    config(['cfb_player_credit_corrections.cases.'.$game->espn_event_id.'.official_sha256' => $proposal['official_sha256'],
+        'cfb_player_credit_corrections.cases.'.$game->espn_event_id.'.packet_sha256' => $proposal['packet_sha256']]);
+    $payload = app(Inspection::class)->check($game, $proposal['raw_check_id'])['payload'];
+    foreach (['home', 'away'] as $side) {
+        $team = $game->{$side.'Team'};
+        $values = array_fill_keys(array_diff((new TeamStat)->getFillable(), ['game_id', 'team_id', 'team_type']), null);
+        TeamStat::where('game_id', $game->id)->where('team_id', $team->id)->update([...$values, 'total_yards' => 100, 'passing_yards' => 60, 'rushing_yards' => 40,
+            'sacks_allowed' => $side === 'home' ? 2 : 0]);
+        $payload['boxscore']['teams'][] = ['team' => ['id' => (string) $team->espn_id], 'statistics' => [
+            ['name' => 'totalYards', 'displayValue' => '100'], ['name' => 'netPassingYards', 'displayValue' => '60'], ['name' => 'rushingYards', 'displayValue' => '40']]];
+        $payload['boxscore']['players'][] = ['team' => ['id' => (string) $team->espn_id], 'statistics' => [
+            ['name' => 'defensive', 'keys' => ['tackles', 'sacks'], 'totals' => ['40', $side === 'home' ? '0' : '2']]]];
+    }
+    $writer = new class extends SyncTeamStats
+    {
+        public function projected(array $attributes, array $team, Game $game, array $payload): array
+        {
+            return $this->additionalTeamAttributes($attributes, $team, $game, $payload);
+        }
+    };
+    expect($writer->projected(['team_id' => $game->home_team_id, 'sacks_allowed' => null], $payload['boxscore']['teams'][0], $game, $payload)['sacks_allowed'])->toBe(2);
+    $raw = app(CfbSourceRevision::class)->record($game, 'boxscore', $payload, ['state' => 'complete', 'discrepancies' => [], 'evidence' => ['synthetic_raw_assessment' => true]]);
+    $proposal['raw_check_id'] = $raw->id;
+    $repair = app(CfbOfficialPlayerCreditRepair::class);
+    $repair->qualifySyntheticApply($game, $proposal, $repair->inspect($game, $proposal)['fingerprint']);
+    $admission = app(CfbPlayerCreditTeamAdmission::class);
+    $plan = $admission->inspect($game, $raw->id);
+    expect($plan['document']['projection'][$game->home_team_id]['sacks_allowed'])->toBe(2)
+        ->and($plan['document']['projection'][$game->away_team_id]['sacks_allowed'])->toBe(0);
+    $admission->qualifySyntheticApply($game, $raw->id, $plan['fingerprint']);
+    expect($admission->currentProof($game))->not->toBeNull()->and($raw->fresh()->accepted_at)->toBeNull();
+    $file = ProviderSourceFile::where('sha256', $raw->source_hash)->firstOrFail();
+    $disk = Storage::disk($file->disk);
+    $retainedBody = $disk->get($file->object_key);
+    $disk->put($file->object_key, $retainedBody.' ');
+    expect($admission->currentProof($game))->toBeNull();
+    $disk->put($file->object_key, $retainedBody);
+    expect($admission->currentProof($game))->not->toBeNull();
+    TeamStat::where('game_id', $game->id)->where('team_id', $game->home_team_id)->update(['sacks_allowed' => 3]);
+    expect($admission->currentProof($game))->toBeNull()
+        ->and(fn () => $admission->inspect($game, $raw->id))->toThrow(RuntimeException::class, 'Stored team field');
+});
+
+it('refuses conflicting valid opponent aggregates before either team row is replaced', function () {
+    [$game,$proposal] = creditInspectionFixture('cfb7045');
+    $payload = ['boxscore' => ['teams' => [], 'players' => []]];
+    foreach (['home', 'away'] as $side) {
+        $team = $game->{$side.'Team'};
+        $payload['boxscore']['teams'][] = ['team' => ['id' => (string) $team->espn_id], 'statistics' => [
+            ['name' => 'totalYards', 'displayValue' => '100'], ['name' => 'netPassingYards', 'displayValue' => '60'], ['name' => 'rushingYards', 'displayValue' => '40']]];
+    }
+    // Home defensive totals are consumed by the second (away) team projection.
+    $payload['boxscore']['players'][] = ['team' => ['id' => (string) $game->homeTeam->espn_id], 'statistics' => [
+        ['name' => 'defensive', 'keys' => ['sacks'], 'totals' => ['2']], ['name' => 'defensive', 'keys' => ['sacks'], 'totals' => ['3']]]];
+    // Isolate actual writer replacement atomicity from unrelated player-grade validation.
+    $this->mock(CfbGameDataValidator::class)->shouldReceive('boxscore')->twice()->andReturn(['state' => 'complete', 'evidence' => ['team_attributed_stats' => []]]);
+    $before = DB::table('cfb_team_stats')->where('game_id', $game->id)->orderBy('id')->get()->all();
+    expect(app(SyncTeamStats::class)->execute($payload, $game))->toBe(0)
+        ->and(DB::table('cfb_team_stats')->where('game_id', $game->id)->orderBy('id')->get()->all())->toEqual($before);
 });

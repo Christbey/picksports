@@ -5,7 +5,6 @@ namespace App\Services\CFB\Data;
 use App\Models\CFB\Game;
 use App\Models\CFB\SourceAssessmentRevision;
 use App\Services\CFB\Data\PlayerCredit\Inspection;
-use App\Services\ESPN\FootballTeamStatParser;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use Carbon\CarbonInterface;
 use Closure;
@@ -48,7 +47,8 @@ final class CfbPlayerCreditTeamAdmission
             $this->need($matches->count() === 1 && $competitors->count() === 1
                 && (string) data_get($competitors->first(), 'team.id') === (string) $team->espn_id
                 && (string) data_get($competitors->first(), 'score') === (string) $game->{$side.'_score'}, 'Team side/final differs.');
-            $stats = app(FootballTeamStatParser::class)->parse($matches->first()['statistics'] ?? []);
+            $opponent = $game->{$side === 'home' ? 'awayTeam' : 'homeTeam'};
+            $stats = app(CfbTeamStatProjection::class)->parse($matches->first()['statistics'] ?? [], $payload, (string) $team->espn_id, (string) $opponent->espn_id);
             $row = collect($cohort)->firstWhere('team_id', $team->id);
             $this->need(($row['team_type'] ?? null) === $side, 'Stored team side differs.');
             foreach (self::MAP as $field => $key) {

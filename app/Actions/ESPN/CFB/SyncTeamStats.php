@@ -7,9 +7,8 @@ use App\Models\CFB\Game;
 use App\Models\CFB\Team;
 use App\Models\CFB\TeamStat;
 use App\Services\CFB\Data\CfbGameDataValidator;
+use App\Services\CFB\Data\CfbTeamStatProjection;
 use App\Services\ESPN\FootballTeamStatParser;
-use App\Support\ESPN\ObservedStatValue;
-use DomainException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
@@ -51,38 +50,10 @@ class SyncTeamStats extends AbstractFootballSyncTeamStats
 
     protected function additionalTeamAttributes(array $attributes, array $teamData, Model $game, array $gameData): array
     {
-        if ($attributes['sacks_allowed'] !== null) {
-            return $attributes;
-        }
         $opponent = (int) $attributes['team_id'] === (int) $game->home_team_id ? $game->awayTeam : $game->homeTeam;
-        $observed = null;
-        foreach ($gameData['boxscore']['players'] ?? [] as $team) {
-            if ((string) data_get($team, 'team.id') !== (string) $opponent?->espn_id) {
-                continue;
-            }
-            foreach ($team['statistics'] ?? [] as $category) {
-                if (($category['name'] ?? null) !== 'defensive') {
-                    continue;
-                }
-                $keys = $category['keys'] ?? [];
-                $totals = $category['totals'] ?? [];
-                if (! is_array($keys) || ! is_array($totals) || count($keys) !== count($totals)
-                    || count(array_keys($keys, 'sacks', true)) !== 1) {
-                    continue;
-                }
-                $index = array_search('sacks', $keys, true);
-                try {
-                    $value = ObservedStatValue::integer($totals[$index] ?? null);
-                } catch (DomainException) {
-                    continue;
-                }
-                if ($observed !== null && $observed !== $value) {
-                    throw new DomainException('Conflicting defensive sack totals.');
-                }
-                $observed = $value;
-            }
-        }
-        $attributes['sacks_allowed'] = $observed;
+        $attributes['sacks_allowed'] = app(CfbTeamStatProjection::class)->sacksAllowed(
+            $attributes['sacks_allowed'], $gameData, (string) data_get($teamData, 'team.id'), (string) $opponent?->espn_id,
+        );
 
         return $attributes;
     }

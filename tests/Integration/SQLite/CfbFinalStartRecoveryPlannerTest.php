@@ -8,6 +8,7 @@ use App\Exceptions\EloAdmissionRefused;
 use App\Models\CalculationRelease;
 use App\Models\CanonicalPrediction;
 use App\Models\CFB\Game;
+use App\Models\CFB\GameDataCheck;
 use App\Models\CFB\Team;
 use App\Models\CfbFinalStartRecoveryRecord;
 use App\Models\SportEvent;
@@ -29,6 +30,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Tests\StandaloneEloTestCase;
 
@@ -703,11 +705,17 @@ it('retains a recovered linked Event clock after an identical actual summary pol
     $players->shouldNotReceive('execute');
     $teams = Mockery::mock(SyncTeamStats::class);
     $teams->shouldNotReceive('execute');
-    $plays = Mockery::mock(SyncPlays::class);
-    $plays->shouldReceive('execute')->with('9001')->zeroOrMoreTimes()->andReturn(0);
+    Storage::fake('cfb-recovery-planner-plays');
+    config(['cfb.data.source_disk' => 'cfb-recovery-planner-plays']);
+    // A real incomplete observation preserves the clock exercise without inventing play coverage.
+    $espn->shouldReceive('getPlays')->once()->with('9001', '9001')->andReturn(['items' => [], 'count' => 0]);
+    $plays = new SyncPlays($espn);
     $updated = (new SyncGameDetails($espn, $players, $teams, $plays))->execute('9001');
     $after = DB::table('sport_events')->where('id', $event->id)->value('starts_at');
-    expect($updated)->not->toBeNull()->and($after)->toBe($expected)
+    $playCheck = GameDataCheck::where('game_id', $this->game->id)->where('component', 'plays')->sole();
+    expect($updated['plays'])->toBe(0)->and($playCheck->state)->toBe('partial')->and($playCheck->accepted_at)->toBeNull()
+        ->and(Storage::disk('cfb-recovery-planner-plays')->exists($playCheck->source_path))->toBeTrue()
+        ->and($after)->toBe($expected)
         ->and($this->game->fresh()->getRawOriginal('kickoff_observation'))->toBe($receipt)
         ->and(CfbGameStart::for($this->game->fresh()))->toBeNull();
 })->with([

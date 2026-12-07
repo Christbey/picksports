@@ -615,7 +615,6 @@ jobs:
               tests/Integration/SQLite/CfbProfileCaptureRoutingTest.php
               tests/Integration/SQLite/CfbProfileDefaultConservationTest.php
               tests/Integration/SQLite/CfbProfileLegacyPreviewTest.php
-              tests/Integration/SQLite/NFL/NflCanonicalMarketLifecycleTest.php
               tests/Integration/SQLite/NFL/NflTabularReleaseReadinessTest.php
           - lane: 7
             selection: >-
@@ -662,6 +661,7 @@ jobs:
           - lane: 8
             selection: >-
               --testsuite=SQLiteIntegration --exclude-group=ci-isolated-interop
+              tests/Integration/SQLite/NFL/NflCanonicalMarketLifecycleTest.php
               tests/Integration/SQLite/CFB/CfbClosingMarketEvidenceTest.php
               tests/Integration/SQLite/EloSeasonRolloverTest.php
               tests/Integration/SQLite/EloTransitiveDependencyTest.php

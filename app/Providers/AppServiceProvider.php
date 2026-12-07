@@ -6,6 +6,7 @@ use App\Actions\ESPN\CFB\SyncGamesFromSchedule;
 use App\Actions\ESPN\CFB\SyncPlayers;
 use App\Actions\ESPN\NBA\SyncGamesFromScoreboard;
 use App\Actions\ESPN\NBA\SyncPlayerInjuries;
+use App\Database\Connectors\SessionTimezoneMySqlConnector;
 use App\Events\GameFinalized;
 use App\Http\Controllers\Subscription\OwnedLegacyPaymentController;
 use App\Http\Middleware\AddSecurityHeaders;
@@ -54,6 +55,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->bind('db.connector.mysql', SessionTimezoneMySqlConnector::class);
         // Cloud injects its commit at runtime, after a build may have cached a missing revision.
         $cloud = CloudCodeRevision::fromEnvironment();
         if ($cloud['present']) {

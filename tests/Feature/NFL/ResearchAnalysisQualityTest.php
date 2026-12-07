@@ -149,7 +149,10 @@ it('reuses grounded unchanged conditional research without clearing its readines
 });
 
 it('runs grounding through report persistence and holds a response containing a fabricated passage', function () {
-    config(['nfl_research.web_search_enabled' => true, 'ai.features.nfl_game_context_research.require_provider_citations' => false]);
+    Http::preventStrayRequests();
+    config(['nfl_research.web_search_enabled' => true,
+        'ai.features.nfl_game_context_research.enabled' => true,
+        'ai.features.nfl_game_context_research.require_provider_citations' => false]);
     $game = Game::factory()->create(['home_team_id' => Team::factory(), 'away_team_id' => Team::factory(),
         'season' => 2026, 'season_type' => 2, 'game_date' => now()->addDay()->toDateString(), 'status' => 'STATUS_SCHEDULED']);
     $input = groundedResearchInput();
@@ -261,7 +264,7 @@ it('does not admit a provider web citation as a supplied document in either supp
 
 it('persists bounded rejection diagnostics and supplies the matching catalog without rewriting historical reports', function (bool $web) {
     Http::preventStrayRequests();
-    config(['nfl_research.web_search_enabled' => $web, 'ai.features.nfl_game_context_research.provider' => 'openai', 'ai.features.nfl_game_context_research.model' => 'gpt-5.6-luna']);
+    config(['nfl_research.web_search_enabled' => $web, 'ai.features.nfl_game_context_research.enabled' => true, 'ai.features.nfl_game_context_research.provider' => 'openai', 'ai.features.nfl_game_context_research.model' => 'gpt-5.6-luna']);
     $this->travelTo('2026-12-06 12:00:00');
     $game = Game::factory()->create(['home_team_id' => Team::factory(), 'away_team_id' => Team::factory(),
         'season' => 2026, 'season_type' => 2, 'game_date' => '2026-12-08', 'game_time' => '01:15:00', 'status' => 'STATUS_SCHEDULED']);

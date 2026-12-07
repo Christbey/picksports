@@ -17,6 +17,9 @@
             <file>tests/Integration/SQLite/NflNumericBundleExtractionCleanupTest.php</file>
     </testsuite>
         <testsuite name="MySQL contracts">
+            <file>tests/Feature/CBB/CbbPipelineObservabilityTest.php</file>
+            <file>tests/Feature/NFL/NflPersistedInputIntegrityTest.php</file>
+            <file>tests/Integration/SQLite/Predictions/NflPersistedSnapshotBoundaryTest.php</file>
             <file>tests/Feature/HealthcheckCommandTest.php</file>
             <file>tests/Feature/NFL/ResearchAnalysisQualityTest.php</file>
             <file>tests/Feature/CFB/CfbDataIntegrityTest.php</file>
@@ -139,6 +142,8 @@
             <file>tests/Feature/ESPN/BasketballNeutralSiteProducerTest.php</file>
             <file>tests/Integration/SQLite/EloBaselineAdmissionTest.php</file>
             <file>tests/Integration/SQLite/EloActivationScopeTest.php</file>
+            <file>tests/Integration/MySql/SessionTimezoneMySqlConnectorTest.php</file>
+            <file>tests/Unit/SessionTimezoneMySqlConnectorTest.php</file>
             <file>tests/Integration/SQLite/EloBaselineFinalSourceBoundaryTest.php</file>
             <file>tests/Integration/SQLite/EloBaselineFinalHydrationBoundaryTest.php</file>
             <file>tests/Integration/SQLite/EloConcreteAdapterBoundaryTest.php</file>

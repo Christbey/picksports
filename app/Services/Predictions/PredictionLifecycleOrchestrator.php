@@ -17,6 +17,7 @@ use App\Models\CanonicalPrediction;
 use App\Models\EventInputSnapshot;
 use App\Models\SportEloWriterGate;
 use App\Models\SportEvent;
+use App\Services\NFL\Predictions\NflPersistedInputIntegrity;
 use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\Elo\EloFixedScale;
 use App\Services\Sports\Elo\EloSqlClockPolicy;
@@ -287,6 +288,12 @@ class PredictionLifecycleOrchestrator
                 if ($this->hasher->hash($storedEvidence) !== $this->hasher->hash($provenance['elo_input_admission'])) {
                     throw new EloAdmissionRefused('managed_snapshot_existing_provenance_mismatch', [], []);
                 }
+            }
+            if ($event->sport === 'nfl' && $phase === 'pregame') {
+                // The writer must prove the same persisted facts that downstream
+                // readers verify, before claiming a run or calculating/publishing.
+                $stored->refresh();
+                app(NflPersistedInputIntegrity::class)->assert($stored);
             }
             $this->assertClock($clock, $event);
 

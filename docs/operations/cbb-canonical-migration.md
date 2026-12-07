@@ -56,3 +56,25 @@ an older opponent, while the configured provider source and result name a differ
 opponent. Earlier result revisions without participant IDs cannot authorize a
 grade. Preserve the immutable forecasts and results; these holds are distinct
 from missing forecasts or an evaluator that did no work.
+
+## Model component completion evidence
+
+The daily `cbb:run-pregame-pipeline` owner invokes Elo and team metrics
+synchronously. They do not have separate scheduled worker jobs. The
+`validation.model_dependency_heartbeat_commands` registry records each exact
+command's actual `CommandFinished` outcome, including nonzero exits. These
+receipts retain the listener's `source=manual` convention; they do not claim
+a separate worker execution. Failure rows contain a fixed reason and exit code,
+not command output or exception content.
+
+Model health requires independent Elo and metrics evidence. A newer component
+failure dominates its previous success, including later IDs within the same
+second. An outer pipeline success or a fresh metrics completion cannot clear
+an Elo failure. A failed Elo step stops metrics and generation; a step never
+run receives no fabricated heartbeat. A later source or forecast failure can
+leave genuine model-step successes while the outer pipeline still fails.
+
+Recording completion does not clear the existing Elo lineage/cutover guards,
+prove source completeness, or authorize activation. Historical child receipts
+are not backfilled from outer pipeline successes. The separate canonical CFB
+requirement for a completed worker receipt is unchanged.

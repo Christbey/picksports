@@ -237,7 +237,9 @@ class AppServiceProvider extends ServiceProvider
 
     protected function recordPipelineCommandHeartbeat(CommandFinished $event): void
     {
-        if ($event->exitCode !== 0) {
+        $modelDependency = in_array($event->command ?? '',
+            (array) config('validation.model_dependency_heartbeat_commands', []), true);
+        if ($event->exitCode !== 0 && ! $modelDependency) {
             return;
         }
 
@@ -245,7 +247,7 @@ class AppServiceProvider extends ServiceProvider
         if (str_starts_with($command, 'cfb:run-pregame-pipeline') && (str_contains($command, ' --queued') || str_contains($command, ' --run-id'))) {
             return;
         }
-        if ($command === '' || ! $this->isPipelineHeartbeatCommand($command)) {
+        if ($command === '' || (! $modelDependency && ! $this->isPipelineHeartbeatCommand($command))) {
             return;
         }
 
@@ -257,9 +259,19 @@ class AppServiceProvider extends ServiceProvider
             return;
         }
 
-        app(CommandHeartbeatService::class)->recordSuccess($command, null, 'manual', [
-            'recorded_by' => 'command_finished_listener',
-        ]);
+        $heartbeats = app(CommandHeartbeatService::class);
+        $metadata = ['recorded_by' => 'command_finished_listener'];
+        if ($modelDependency) {
+            $metadata['exit_code'] = $event->exitCode;
+        }
+        if ($event->exitCode !== 0) {
+            $heartbeats->recordFailure($command, null, 'manual',
+                'Model dependency command exited unsuccessfully.', $metadata);
+
+            return;
+        }
+
+        $heartbeats->recordSuccess($command, null, 'manual', $metadata);
     }
 
     protected function isPipelineHeartbeatCommand(string $command): bool

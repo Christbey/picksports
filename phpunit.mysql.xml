@@ -22,6 +22,9 @@
             <file>tests/Feature/NFL/NflPrivateShadowRefusalDiagnosticsTest.php</file>
             <file>tests/Integration/SQLite/Predictions/NflInputSnapshotSerializationTest.php</file>
             <file>tests/Feature/CBB/CbbPipelineObservabilityTest.php</file>
+            <file>tests/Feature/CBB/CbbOfficialTeamTotalsTest.php</file>
+            <file>tests/Feature/CBB/CbbModelComponentHeartbeatTest.php</file>
+            <file>tests/Feature/ESPN/CBB/BoxScoreIntegrityTest.php</file>
             <file>tests/Feature/NFL/NflPersistedInputIntegrityTest.php</file>
             <file>tests/Integration/SQLite/Predictions/NflPersistedSnapshotBoundaryTest.php</file>
             <file>tests/Feature/HealthcheckCommandTest.php</file>

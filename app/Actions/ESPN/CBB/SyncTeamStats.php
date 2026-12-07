@@ -7,9 +7,10 @@ use App\Models\CBB\Game;
 use App\Models\CBB\Team;
 use App\Models\CBB\TeamStat;
 use App\Services\CBB\CbbDataQuality;
+use App\Services\CBB\Data\CbbOfficialTeamTotals;
+use App\Services\CBB\Data\CbbTeamTotalsAdmission;
 use App\Services\CBB\TeamScoringCredit;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 class SyncTeamStats extends AbstractBasketballSyncTeamStats
@@ -20,8 +21,21 @@ class SyncTeamStats extends AbstractBasketballSyncTeamStats
 
     protected const TEAM_TYPE_MODE = 'compare_game_team';
 
+    private array $lastAdmission = ['outcome' => 'refused', 'reason' => 'no_candidate', 'rows_written' => 0];
+
+    public function admission(): array
+    {
+        return $this->lastAdmission;
+    }
+
     public function execute(array $gameData, Model $game): int
     {
+        $this->lastAdmission = ['outcome' => 'refused', 'reason' => 'no_candidate', 'rows_written' => 0];
+        if ($game instanceof Game && data_get($gameData, 'header.id') !== null && (string) data_get($gameData, 'header.id') !== (string) $game->espn_event_id) {
+            $this->lastAdmission['reason'] = 'event_owner_mismatch';
+
+            return 0;
+        }
         if (empty($gameData['boxscore']['teams'])) {
             return 0;
         }
@@ -46,13 +60,63 @@ class SyncTeamStats extends AbstractBasketballSyncTeamStats
             unset($section);
         }
 
-        return DB::transaction(function () use ($gameData, $game): int {
+        return $game->getConnection()->transaction(function () use ($gameData, $game): int {
+            $game = $game->newQuery()->whereKey($game->id)->lockForUpdate()->firstOrFail();
+            $proof = null;
+            $periodConflict = null;
+            if ($game instanceof Game) {
+                $admission = app(CbbTeamTotalsAdmission::class);
+                $official = app(CbbOfficialTeamTotals::class);
+                $periodConflict = $official->periodConflict($game);
+                if ($admission->ownedEmptyPair($gameData, $game) && $official->configured($game)) {
+                    $this->lastAdmission['reason'] = 'primary_qualification_refused';
+                    $proof = $official->qualified($game);
+                    if ($proof !== null) {
+                        $this->lastAdmission = $proof;
+
+                        return 0;
+                    }
+                }
+                $candidate = $admission->candidateRows($gameData, $game, fn (array $stats) => $this->parseTeamStats($stats));
+                if ($candidate === null) {
+                    $this->lastAdmission['reason'] = 'malformed_or_partial_candidate';
+                    if ($game->status === 'STATUS_FINAL') {
+                        throw new RuntimeException('Rejected incomplete CBB team totals: malformed or partial candidate.');
+                    }
+
+                    return 0;
+                }
+                if (! $admission->preserves($game, $candidate)) {
+                    $this->lastAdmission['reason'] = 'observed_fields_missing';
+                    throw new RuntimeException('Rejected CBB team totals: observed fields would be lost.');
+                }
+                if ($official->configured($game) && $official->hasRegistration($game)) {
+                    $this->lastAdmission['reason'] = 'primary_qualification_refused';
+                    $proof = $official->qualified($game);
+                    if ($proof === null) {
+                        throw new RuntimeException('Existing primary qualification no longer verifies.');
+                    }
+                    foreach ($official->document($game)['rows'] as $expected) {
+                        foreach (CbbOfficialTeamTotals::FIELDS as $field) {
+                            if (($candidate[$expected['team_id']][$field] ?? null) !== $expected[$field]) {
+                                $this->lastAdmission['reason'] = 'primary_observation_conflict';
+                                throw new RuntimeException('ESPN team totals conflict with reviewed primary observations.');
+                            }
+                        }
+                    }
+                }
+            }
             $count = parent::execute($gameData, $game);
             if ($game instanceof Game && $game->status === 'STATUS_FINAL') {
                 $issues = app(CbbDataQuality::class)->boxScoreIssues($game, $game->teamStats()->get());
                 if ($issues !== []) {
+                    $this->lastAdmission['reason'] = 'candidate_quality_refused';
                     throw new RuntimeException('Rejected incomplete CBB box score: '.implode(', ', $issues));
                 }
+            }
+
+            if ($count > 0) {
+                $this->lastAdmission = ['outcome' => 'applied', 'provider' => 'espn', 'rows_written' => $count, ...($periodConflict !== null ? ['period_conflict' => $periodConflict] : []), ...($proof !== null ? ['qualification_sha256' => $proof['qualification_sha256']] : [])];
             }
 
             return $count;

@@ -6,6 +6,12 @@ return [
     'window_days' => 7,
     'market_window_days' => 1,
 
+    // These nested commands complete inside a scheduled owner, without their own worker receipt.
+    'model_dependency_heartbeat_commands' => [
+        'cbb:calculate-elo',
+        'cbb:calculate-team-metrics',
+    ],
+
     'regression_alerts' => [
         'enabled' => env('VALIDATION_REGRESSION_ALERTS_ENABLED', true),
         'failing_delta_threshold' => env('VALIDATION_REGRESSION_FAILING_DELTA_THRESHOLD', 1),

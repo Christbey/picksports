@@ -31,6 +31,15 @@ class SyncGameDetails extends AbstractSummaryUpdatingSyncGameDetails
             if (! ($result['game_updated'] ?? false)) {
                 throw new RuntimeException('CBB summary response is unavailable.');
             }
+            $teamAdmission = $this->syncTeamStats->admission();
+            $result['team_totals_admission'] = $teamAdmission;
+            if ($game->status === 'STATUS_FINAL' && ((! in_array($teamAdmission['outcome'], ['applied', 'qualified_retained'], true))
+                || ($result['plays'] ?? 0) < 1 || ($result['player_stats'] ?? 0) < 1)) {
+                throw new RuntimeException('CBB detail stage refused; stored rows cannot certify the current attempt.');
+            }
+            if ($game->status === 'STATUS_FINAL' && ($teamAdmission['period_conflict']['resolved'] ?? true) === false) {
+                throw new RuntimeException('CBB primary period allocation remains held for separate reviewed correction.');
+            }
             if ($game->status === 'STATUS_FINAL' && (app(CbbDataQuality::class)->boxScoreIssues($game, $game->teamStats()->get()) !== []
                 || $game->playerStats()->count() === 0)) {
                 throw new RuntimeException('CBB final details are incomplete.');

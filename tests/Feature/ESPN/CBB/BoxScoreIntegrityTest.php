@@ -97,8 +97,9 @@ it('reconciles explicit team points without assigning them to a player or changi
     expect(app(SyncPlayerStats::class)->execute(['boxscore' => ['players' => $teams]], $this->game))->toBe(2);
     expect(app(SyncTeamStats::class)->execute(cbbIntegrityPayload(), $this->game))->toBe(2);
     $away = $this->game->teamStats()->where('team_id', $this->away->id)->firstOrFail();
+    $playerPoints = $this->game->playerStats()->where('team_id', $this->away->id)->sum('points');
     expect($away->points)->toBe(10)->and($away->field_goals_made)->toBe(3)
-        ->and($this->game->playerStats()->where('team_id', $this->away->id)->sum('points'))->toBe(8)
+        ->and(is_numeric($playerPoints))->toBeTrue()->and((float) $playerPoints)->toBe(8.0)
         ->and(app(CbbDataQuality::class)->boxScoreIssues($this->game, $this->game->teamStats()->get()))->toBe([]);
 });
 

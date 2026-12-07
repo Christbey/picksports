@@ -30,7 +30,14 @@ class CbbOfficialTeamTotals
     /** A reviewed period conflict is a hold even before any totals application. */
     public function periodConflict(Game $game): ?array
     {
-        return $this->configured($game) ? $this->document($game)['period_conflict'] : null;
+        if (! $this->configured($game)) {
+            return null;
+        }
+        if (app(CbbOfficialPeriodCorrection::class)->hasRegistration($game)) {
+            return app(CbbOfficialPeriodCorrection::class)->current($game)['period_conflict'];
+        }
+
+        return [...$this->document($game)['period_conflict'], 'resolved' => false];
     }
 
     /** Review transcript values are pinned to the exact PDF, never reconstructed from players. */
@@ -98,12 +105,22 @@ class CbbOfficialTeamTotals
     /** No writes. Every use rechecks spec, actual archived bytes, linkage and the current pair. */
     public function qualified(Game $game): ?array
     {
+        if ($this->configured($game) && app(CbbOfficialPeriodCorrection::class)->hasRegistration($game)) {
+            return app(CbbOfficialPeriodCorrection::class)->current($game);
+        }
+
+        return $this->qualifiedV1($game);
+    }
+
+    /** @internal Authenticate v1 at an explicitly supplied context; never rebind its bytes. */
+    public function qualifiedV1(Game $game): ?array
+    {
         if (! $this->configured($game)) {
             return null;
         }
         $document = $this->document($game);
         $hash = $this->hasher->hash($document);
-        $file = ProviderSourceFile::on($game->getConnectionName())->where('provider', 'school_official')->where('dataset', self::DATASET)->where('sha256', $hash)->first();
+        $file = ProviderSourceFile::on($game->getConnectionName())->where('provider', 'school_official')->where('dataset', self::DATASET)->where('sha256', $hash)->when($game->getConnection()->transactionLevel() > 0, fn ($q) => $q->lockForUpdate())->first();
         if ($file === null) {
             return null;
         }
@@ -112,11 +129,11 @@ class CbbOfficialTeamTotals
         $disk = $this->disk();
         $body = $this->readEvidence($disk, $file->object_key, strlen($encoded));
         $this->require(hash_equals($hash, hash('sha256', $body)) && hash_equals($encoded, $body), 'Qualification document was altered.');
-        $primary = ProviderSourceFile::on($game->getConnectionName())->where('provider', 'school_official')->where('dataset', 'cbb_official_team_totals_pdf')->where('sha256', $document['primary']['sha256'])->first();
+        $primary = ProviderSourceFile::on($game->getConnectionName())->where('provider', 'school_official')->where('dataset', 'cbb_official_team_totals_pdf')->where('sha256', $document['primary']['sha256'])->when($game->getConnection()->transactionLevel() > 0, fn ($q) => $q->lockForUpdate())->first();
         $this->require($primary !== null, 'Primary source registration is unavailable.');
         $this->verifySource($primary, 'cbb_official_team_totals_pdf', $document['primary']['sha256'], $this->primaryPath($document), $document['primary']['bytes'], 'application/pdf');
         $this->verifyPrimary($document, $this->readEvidence($disk, $primary->object_key, $primary->size_bytes));
-        $manifest = ProviderImportManifest::on($game->getConnectionName())->where('provider_source_file_id', $file->id)->where('provider', 'school_official')->where('dataset', self::DATASET)->first();
+        $manifest = ProviderImportManifest::on($game->getConnectionName())->where('provider_source_file_id', $file->id)->where('provider', 'school_official')->where('dataset', self::DATASET)->when($game->getConnection()->transactionLevel() > 0, fn ($q) => $q->lockForUpdate())->first();
         $options = ['schema' => self::DATASET.'-v1', 'qualification_sha256' => $hash, 'primary_source_file_id' => $primary->id, 'primary_sha256' => $primary->sha256, 'context_sha256' => $this->hasher->hash($document['context']), 'core_pair_sha256' => $this->hasher->hash($document['rows'])];
         // Mutable status is deliberately not an admission or approval signal.
         $this->require($manifest !== null && $this->hasher->hash($manifest->options) === $this->hasher->hash($options), 'Qualification import linkage was altered.');
@@ -142,7 +159,7 @@ class CbbOfficialTeamTotals
         foreach (['home', 'away'] as $side) {
             $s = $spec[$side];
             $this->require((int) $game->{$side.'_team_id'} === $s['team_id'] && (int) $game->{$side.'_score'} === $s['points'] && $game->{$side.'_score'} !== null, 'Primary team side/final differs.');
-            $team = Team::on($game->getConnectionName())->find($s['team_id']);
+            $team = Team::on($game->getConnectionName())->when($game->getConnection()->transactionLevel() > 0, fn ($q) => $q->lockForUpdate())->find($s['team_id']);
             $this->require($team !== null && (string) $team->espn_id === $s['espn_id'], 'Primary provider team binding differs.');
             $totals = $s['totals'];
             $this->require(count($totals) === count(self::FIELDS) && array_diff(self::FIELDS, array_keys($totals)) === [], 'Exact reviewed totals field set required.');
@@ -164,7 +181,7 @@ class CbbOfficialTeamTotals
 
     private function pairMatches(Game $game, array $document): bool
     {
-        $stored = TeamStat::on($game->getConnectionName())->where('game_id', $game->id)->get();
+        $stored = TeamStat::on($game->getConnectionName())->where('game_id', $game->id)->orderBy('team_id')->when($game->getConnection()->transactionLevel() > 0, fn ($q) => $q->lockForUpdate())->get();
         if ($stored->count() !== 2) {
             return false;
         }
@@ -183,17 +200,19 @@ class CbbOfficialTeamTotals
         return app(CbbDataQuality::class)->boxScoreIssues($game, $stored) === [];
     }
 
-    private function registerSource(string $connection, string $dataset, string $hash, string $path, int $bytes, string $type): ProviderSourceFile
+    /** @internal Candidate evidence/registration utility; supplies no application authority. */
+    public function registerSource(string $connection, string $dataset, string $hash, string $path, int $bytes, string $type, string $provider = 'school_official', string $scope = 'current_core_team_totals_only'): ProviderSourceFile
     {
-        $file = ProviderSourceFile::on($connection)->firstOrCreate(['provider' => 'school_official', 'dataset' => $dataset, 'sha256' => $hash], ['disk' => $this->disk(), 'object_key' => $path, 'uri' => $this->disk().':'.$path, 'original_filename' => basename($path), 'content_type' => $type, 'size_bytes' => $bytes, 'metadata' => ['game_id' => 7959, 'scope' => 'current_core_team_totals_only']]);
-        $this->verifySource($file, $dataset, $hash, $path, $bytes, $type);
+        $file = ProviderSourceFile::on($connection)->firstOrCreate(['provider' => $provider, 'dataset' => $dataset, 'sha256' => $hash], ['disk' => $this->disk(), 'object_key' => $path, 'uri' => $this->disk().':'.$path, 'original_filename' => basename($path), 'content_type' => $type, 'size_bytes' => $bytes, 'metadata' => ['game_id' => 7959, 'scope' => $scope]]);
+        $this->verifySource($file, $dataset, $hash, $path, $bytes, $type, $provider);
 
         return $file;
     }
 
-    private function verifySource(ProviderSourceFile $file, string $dataset, string $hash, string $path, int $bytes, string $type): void
+    /** @internal Candidate evidence/registration utility; supplies no application authority. */
+    public function verifySource(ProviderSourceFile $file, string $dataset, string $hash, string $path, int $bytes, string $type, string $provider = 'school_official'): void
     {
-        $this->require($file->provider === 'school_official' && $file->dataset === $dataset && $file->sha256 === $hash && $file->disk === $this->disk() && $file->object_key === $path && $file->size_bytes === $bytes && $file->content_type === $type && (int) data_get($file->metadata, 'game_id') === 7959, 'Primary source registration was altered.');
+        $this->require($file->provider === $provider && $file->dataset === $dataset && $file->sha256 === $hash && $file->disk === $this->disk() && $file->object_key === $path && $file->size_bytes === $bytes && $file->content_type === $type && (int) data_get($file->metadata, 'game_id') === 7959, 'Primary source registration was altered.');
     }
 
     private function verifyPrimary(array $document, string $body): void
@@ -201,7 +220,8 @@ class CbbOfficialTeamTotals
         $this->require(strlen($body) === $document['primary']['bytes'] && str_starts_with($body, '%PDF-') && hash_equals($document['primary']['sha256'], hash('sha256', $body)), 'Exact reviewed primary PDF bytes required.');
     }
 
-    private function disk(): string
+    /** @internal Candidate evidence/registration utility; supplies no application authority. */
+    public function disk(): string
     {
         $disk = config('cbb_official_sources.disk');
         $this->require(is_string($disk) && config('filesystems.disks.'.$disk.'.visibility') === 'private', 'Private qualification source disk required.');
@@ -219,7 +239,8 @@ class CbbOfficialTeamTotals
         return 'cbb/sources/7959/team-totals-qualification/'.$hash.'.json';
     }
 
-    private function readEvidence(string $disk, string $path, int $bytes): string
+    /** @internal Candidate evidence/registration utility; supplies no application authority. */
+    public function readEvidence(string $disk, string $path, int $bytes): string
     {
         $this->require($bytes > 0 && $bytes <= 4194304 && Storage::disk($disk)->size($path) === $bytes, 'Source object size mismatch.');
         $body = Storage::disk($disk)->get($path);
@@ -228,7 +249,8 @@ class CbbOfficialTeamTotals
         return $body;
     }
 
-    private function putEvidence(string $disk, string $path, string $body): void
+    /** @internal Candidate evidence/registration utility; supplies no application authority. */
+    public function putEvidence(string $disk, string $path, string $body): void
     {
         if (Storage::disk($disk)->exists($path)) {
             $this->require(hash_equals(hash('sha256', $body), hash('sha256', $this->readEvidence($disk, $path, strlen($body)))), 'Existing evidence object differs; never overwrite.');

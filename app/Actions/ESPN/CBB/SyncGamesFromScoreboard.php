@@ -6,6 +6,7 @@ use App\Actions\CBB\UpdateLivePrediction;
 use App\Actions\ESPN\AbstractSyncGamesFromScoreboard;
 use App\Models\CBB\Game;
 use App\Models\CBB\Team;
+use App\Services\CBB\Data\CbbOfficialPeriodCorrection;
 use App\Services\ESPN\CBB\EspnService;
 use App\Support\CbbNcaaTournamentResolver;
 use Illuminate\Database\Eloquent\Model;
@@ -66,5 +67,13 @@ class SyncGamesFromScoreboard extends AbstractSyncGamesFromScoreboard
         $created = $this->syncTeams?->executeForEspnId($espnTeamId);
 
         return $created ? Team::query()->where('espn_id', $espnTeamId)->first() : null;
+    }
+
+    protected function updateGameFromSummary(array $gameData, Model $game): void
+    {
+        if ($game instanceof Game) {
+            app(CbbOfficialPeriodCorrection::class)->refuseScoreboardSummary($game);
+        }
+        parent::updateGameFromSummary($gameData, $game);
     }
 }

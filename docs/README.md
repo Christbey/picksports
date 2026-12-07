@@ -24,6 +24,7 @@ The [curated contract index](contracts/README.md) preserves the required API ide
 - [NFL canonical operations](operations/nfl-canonical-operations.md), [analysis checklist](nfl-game-analysis-checklist.md), [QB provenance](operations/nfl-historical-qb-provenance.md) and [strength of schedule](operations/nfl-basic-sos.md)
 - [CFB pregame pipeline](operations/cfb-pregame-pipeline.md), [kickoff evidence](cfb-kickoff-operations.md), [live projections](operations/cfb-live-betting.md) and [closing evidence](operations/cfb-postgame-closing-evidence.md)
 - [CBB possession maintenance](operations/cbb-possession-metrics.md)
+- [Reviewed CBB team totals](operations/cbb-primary-team-totals.md) and [period correction](operations/cbb-period-correction.md): source-pinned plans, applied proof and independent detail-stage admission
 - [Selected accessibility fixtures](operations/accessibility-fixtures.md): 20 base printed checks, four declared ownership controls and 13 selected reflow, doubled-root-text and native-keyboard profiles; manual assistive-technology limits remain
 - [Browser security policy](operations/browser-security-policy.md): sensitive-document CSP, per-request nonces and built-browser qualification boundaries
 - [Python CI runtime](operations/python-ci-runtime.md): exact ARM target closure and hosted-interpreter qualification limits

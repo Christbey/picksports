@@ -5,7 +5,9 @@ namespace App\Actions\ESPN\CBB;
 use App\Actions\ESPN\AbstractSummaryUpdatingSyncGameDetails;
 use App\Models\CBB\Game;
 use App\Services\CBB\CbbDataQuality;
+use App\Services\CBB\Data\CbbOfficialPeriodCorrection;
 use App\Services\ESPN\CBB\EspnService;
+use Illuminate\Database\Eloquent\Model;
 use RuntimeException;
 use Throwable;
 
@@ -18,8 +20,21 @@ class SyncGameDetails extends AbstractSummaryUpdatingSyncGameDetails
         parent::__construct($espnService, $syncPlayerStats, $syncTeamStats, $syncPlays);
     }
 
+    private ?array $periodObservation = null;
+
+    protected function prepareGameUpdate(array $gameData, Model $game): void
+    {
+        $this->periodObservation = $game instanceof Game ? app(CbbOfficialPeriodCorrection::class)->prepareSummary($game, $gameData) : null;
+    }
+
+    protected function filterSummaryAttributes(array $updates, array $gameData, Model $game): array
+    {
+        return $game instanceof Game ? app(CbbOfficialPeriodCorrection::class)->filterSummary($game, $gameData, $updates, $this->periodObservation) : $updates;
+    }
+
     public function execute(string $eventId): array
     {
+        $this->periodObservation = null;
         $game = Game::query()->where('espn_event_id', $eventId)->first();
         if ($game === null || ! ctype_digit($eventId)) {
             throw new RuntimeException('CBB details require a real stored ESPN event.');

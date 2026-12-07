@@ -93,6 +93,6 @@ periods. The qualification pins the retained period context and carries the
 conflict through retained and agreeing ESPN team admission. The configured hold
 is enforced even before a primary registration exists; an ordinary nonempty
 ESPN pair cannot bypass it.
-Full detail completion stays held. A separate exact-source/context period
-correction and review is required before this hold can be resolved; changing
+Full detail completion stays held. A separate [period correction and review](cbb-period-correction.md)
+is required before this hold can be resolved; changing
 headers or the configuration ad hoc is not that review.

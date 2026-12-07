@@ -201,3 +201,63 @@ and recovery resets the incident. The JSON output distinguishes queued,
 deduplicated and missing-recipient states. Verify admin recipients, mail transport
 and the default worker before claiming email delivery. A successful check covers
 stored matchups only; it is not proof that the provider published every future slot.
+
+## Play observation and guarded application
+
+CFB details ingestion retains a play observation after recording the current
+boxscore source and before attempting guarded player/team replacement. One
+provider capture is validated, archived and assessed through the existing source
+recorder; that observation does not accept a source or replace business plays.
+A player replacement refusal can therefore leave current play evidence available
+for review while preserving the previous play projection and its EPA fields.
+Current readiness still rejects an accepted source from a different game context.
+
+The in-memory `CfbPlayObservation` binds the original event/team identities,
+game context, configured connection, raw source/check, immutable observed receipt
+and global latest observed plays head across validator families. Delayed
+application locks the game and refuses changed context, bindings, check projection
+or observed head. It never re-records an old capture as a new observation.
+Application retains whole-payload parsing, team ownership, completeness,
+score/ledger validation and atomic replacement/acceptance checks. A changed
+assessment requires a later genuine observation; it is not silently promoted.
+The standalone plays action still observes then applies once and returns zero
+for incomplete payloads.
+
+A play acquisition failure is deferred until boxscore processing has had its
+normal opportunity to run. If player/team admission also fails, its original
+refusal remains the primary failure. Otherwise acquisition failure produces a
+fixed failure after boxscore processing, rather than claiming complete details.
+There is no automatic retry, source timing renewal, identity adjudication or
+provider-budget increase in this separation. Retained provider play clocks and
+credit attributions remain source observations even when an official gamebook
+disagrees; observation is not authority to repair them.
+
+Provider acquisition and new archive creation occur before the capture-binding
+transaction. The existing guarded validator can still read a bounded,
+hash-verified accepted boxscore scoring ledger while applying under the game
+lock; this refactor does not redesign that inherited validation boundary. If a
+play capture needs a boxscore that this same details attempt only later accepts,
+that capture remains partial and unaccepted. A later genuine observation may
+qualify against the accepted ledger; the earlier capture is never promoted or
+re-recorded merely to complete the attempt.
+
+## Detail sweep selection
+
+The CFB-only details sweep checks current authoritative boxscore and play
+readiness when all stored cohorts already exist. An accepted live-context check
+or an older accepted source cannot hide a final game whose current observed head
+is incomplete. The existing recent-final correction and missing-cohort paths
+remain eligible. Selection uses the readiness reader's existing receipt,
+context, official-proof and ledger-dependency rules; it grants no admission and
+does not repair, accept or publish a source.
+
+Candidate games retain the command's existing date bounds and non-null event
+requirement. They are read in pages of100 with stable game-date/ID order;
+`--latest` reverses that order. A positive `--limit` is applied after pending
+qualification, and scanning stops when that same dispatch budget is filled.
+`--limit=0` retains explicitly unlimited selection, including its selected-list
+memory cost. There is no new scan ceiling, broader date range, automatic resync,
+provider request or change to explicit event/`--refresh-existing` behavior.
+Existing proof/validation internals, including inherited guarded hash-verified
+archive reads during ingestion, remain unchanged. A selected game is still
+subject to the action's full guards when its job runs.

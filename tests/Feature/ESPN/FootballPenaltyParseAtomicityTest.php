@@ -1,10 +1,8 @@
 <?php
 
-use App\Models\CFB\GameDataCheck;
-use App\Services\CFB\Data\CfbGameDataValidator;
-use App\Services\CFB\Data\CfbSourceRevision;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 
 it('preserves the entire existing play projection and EPA when a later penalty flag is malformed', function (string $sport, mixed $flag) {
     Http::preventStrayRequests();
@@ -24,9 +22,7 @@ it('preserves the entire existing play projection and EPA when a later penalty f
     ], 'count' => 2];
     $this->mock($serviceClass, fn ($m) => $m->shouldReceive('getPlays')->once()->andReturn($payload));
     if ($sport === 'CFB') {
-        // Source assessment precedes parsing; isolate it from business play replacement.
-        $this->mock(CfbGameDataValidator::class, fn ($m) => $m->shouldReceive('plays')->once()->andReturn(['state' => 'complete', 'evidence' => [], 'discrepancies' => []]));
-        $this->mock(CfbSourceRevision::class, fn ($m) => $m->shouldReceive('record')->once()->andReturn(new GameDataCheck(['state' => 'complete'])));
+        Storage::fake('local');
     }
     $businessWrites = [];
     $table = $stored->getTable();

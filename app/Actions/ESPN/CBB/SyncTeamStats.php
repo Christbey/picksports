@@ -100,7 +100,7 @@ class SyncTeamStats extends AbstractBasketballSyncTeamStats
                     if ($proof === null) {
                         throw new RuntimeException('Existing primary qualification no longer verifies.');
                     }
-                    foreach ($official->document($game)['rows'] as $expected) {
+                    foreach ($proof['core_rows'] ?? $official->document($game)['rows'] as $expected) {
                         foreach (CbbOfficialTeamTotals::FIELDS as $field) {
                             if (($candidate[$expected['team_id']][$field] ?? null) !== $expected[$field]) {
                                 $this->lastAdmission['reason'] = 'primary_observation_conflict';

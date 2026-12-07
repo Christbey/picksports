@@ -206,6 +206,7 @@ test('expired high-confidence college quotes do not hide eligible lower-ranked p
 });
 
 test('grades college props immediately after final game details ingest player stats', function () {
+    Storage::fake('local');
     $this->game->update(['status' => 'STATUS_FINAL', 'home_score' => 24, 'away_score' => 17]);
     $prop = ($this->prop)('player_pass_yds', 200.5);
     PlayerStat::factory()->create(['game_id' => $this->game->id, 'player_id' => $this->player->id, 'team_id' => $this->team->id, 'passing_yards' => 250]);
@@ -218,8 +219,11 @@ test('grades college props immediately after final game details ingest player st
     $stats->shouldReceive('execute')->once()->andReturn(1);
     $teams = Mockery::mock(SyncTeamStats::class);
     $teams->shouldReceive('execute')->once()->andReturn(2);
-    $plays = Mockery::mock(SyncPlays::class);
-    $plays->shouldReceive('execute')->once()->andReturn(1);
+    $service->shouldReceive('getPlays')->once()->andReturn(['count' => 1, 'items' => [[
+        'id' => 'synthetic-terminal', 'text' => 'End of game', 'period' => ['number' => 4],
+        'clock' => ['displayValue' => '0:00'], 'homeScore' => 24, 'awayScore' => 17,
+    ]]]);
+    $plays = new SyncPlays($service);
     (new SyncGameDetails($service, $stats, $teams, $plays))->execute($this->game->espn_event_id);
     expect($prop->fresh()->graded_at)->not->toBeNull()->and($prop->fresh()->hit_over)->toBeTrue();
 });
@@ -279,8 +283,11 @@ test('failed college detail replacement reports bounded source context and rolls
     array_pop($payload['boxscore']['players'][0]['statistics']);
     $service = Mockery::mock(EspnService::class);
     $service->shouldReceive('getGame')->with($this->game->espn_event_id)->once()->andReturn($payload);
-    $plays = Mockery::mock(SyncPlays::class);
-    $plays->shouldNotReceive('execute');
+    $service->shouldReceive('getPlays')->once()->andReturn(['count' => 1, 'items' => [[
+        'id' => 'synthetic-terminal', 'text' => 'End of game', 'period' => ['number' => 4],
+        'clock' => ['displayValue' => '0:00'], 'homeScore' => 24, 'awayScore' => 17,
+    ]]]);
+    $plays = new SyncPlays($service);
     $error = null;
     try {
         (new SyncGameDetails($service, $stats, $teams, $plays))->execute($this->game->espn_event_id);

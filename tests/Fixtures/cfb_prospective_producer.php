@@ -12,6 +12,7 @@ use App\Services\CFB\Predictions\CfbCalculationReleaseRegistrar;
 use App\Services\ESPN\CFB\EspnService;
 use App\Support\CFB\CfbGameStart;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 function detailsReceiptFixture(bool $prospective = true): array
@@ -52,8 +53,10 @@ function detailsReceiptAction(array $payload, ?Closure $duringFetch = null, ?int
     $players->shouldNotReceive('execute');
     $teams = Mockery::mock(SyncTeamStats::class);
     $teams->shouldNotReceive('execute');
-    $plays = Mockery::mock(SyncPlays::class);
-    $plays->shouldReceive('execute')->with('901')->zeroOrMoreTimes()->andReturn(0);
+    Storage::fake('cfb-producer-observation-test');
+    config(['cfb.data.source_disk' => 'cfb-producer-observation-test']);
+    $espn->shouldReceive('getPlays')->with('901', '901')->zeroOrMoreTimes()->andReturn(['items' => [], 'count' => 0]);
+    $plays = new SyncPlays($espn);
 
     return new SyncGameDetails($espn, $players, $teams, $plays);
 }

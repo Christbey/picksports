@@ -20,6 +20,19 @@ afterEach(fn () => $this->travelBack());
 
 require_once __DIR__.'/../../Fixtures/cfb_prospective_producer.php';
 
+/** Compare JSON objects strictly while preserving scalar types and list order. */
+function canonicalDetailsReceiptValue(mixed $value): mixed
+{
+    if (! is_array($value)) {
+        return $value;
+    }
+    if (! array_is_list($value)) {
+        ksort($value, SORT_STRING);
+    }
+
+    return array_map(canonicalDetailsReceiptValue(...), $value);
+}
+
 it('preserves the exact first observation receipt on repeated genuine identical summary polls', function (): void {
     [$game, , $payload, $receipt] = detailsReceiptFixture();
     $raw = $game->getRawOriginal('kickoff_observation');
@@ -28,7 +41,7 @@ it('preserves the exact first observation receipt on repeated genuine identical 
     $action = detailsReceiptAction($payload, fetches: $fetches);
     expect($action->execute('901')['game_updated'])->toBeTrue();
     expect($game->fresh()->getRawOriginal('kickoff_observation'))->toBe($raw)
-        ->and($game->fresh()->kickoff_observation)->toBe($receipt);
+        ->and(canonicalDetailsReceiptValue($game->fresh()->kickoff_observation))->toBe(canonicalDetailsReceiptValue($receipt));
     $this->travelTo(now()->addHour());
     $action->execute('901');
     expect($game->fresh()->getRawOriginal('kickoff_observation'))->toBe($raw)->and($fetches)->toBe(2);
@@ -135,7 +148,7 @@ it('preserves ordinary v1 summary behavior without creating or approving a relea
     expect(CalculationRelease::count())->toBe(0);
     $action = detailsReceiptAction($payload);
     expect($action->execute('901')['game_updated'])->toBeTrue()
-        ->and($game->fresh()->kickoff_observation)->toBe($receipt)
+        ->and(canonicalDetailsReceiptValue($game->fresh()->kickoff_observation))->toBe(canonicalDetailsReceiptValue($receipt))
         ->and(CalculationRelease::count())->toBe(0)
         ->and(DB::connection()->transactionLevel())->toBe(0);
 });

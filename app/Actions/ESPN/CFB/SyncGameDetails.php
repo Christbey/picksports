@@ -50,6 +50,15 @@ class SyncGameDetails extends AbstractSummaryUpdatingSyncGameDetails
         $game->getConnection()->afterCommit(fn () => app(GameFinalizationDispatcher::class)->dispatchIfFinalizedTransition($game, $previousStatus));
         $validation = app(CfbGameDataValidator::class)->boxscore($payload, $game);
         $check = app(CfbSourceRevision::class)->record($game, 'boxscore', $payload, $validation);
+        $playObservation = null;
+        $playAcquisitionFailed = false;
+        try {
+            $playObservation = $this->syncPlays->observe($eventId);
+            $playAcquisitionFailed = $playObservation === null;
+        } catch (\Throwable) {
+            // Boxscore admission still runs; a player guard refusal remains primary.
+            $playAcquisitionFailed = true;
+        }
         if ($validation['state'] === 'complete' && $check->state === 'complete' && ! $check->isCurrentAccepted()) {
             $counts = DB::transaction(function () use ($payload, $game, $check) {
                 $game = Game::whereKey($game->id)->lockForUpdate()->firstOrFail();
@@ -79,7 +88,10 @@ class SyncGameDetails extends AbstractSummaryUpdatingSyncGameDetails
             });
             $result = [...$result, ...$counts];
         }
-        $result['plays'] = $this->syncPlays->execute($eventId);
+        if ($playAcquisitionFailed) {
+            throw new \RuntimeException('CFB plays acquisition failed; boxscore processing completed without certifying play completeness.');
+        }
+        $result['plays'] = $this->syncPlays->apply($playObservation);
         $game = Game::where('espn_event_id', $eventId)->first();
         if ($game?->status === 'STATUS_FINAL' && $result['player_stats'] > 0) {
             $grading = app(GradePlayerProps::class)->executeForGame('americanfootball_ncaaf', $game->id);

@@ -35,6 +35,8 @@ abstract class AbstractSyncGameDetails
             return $this->emptyResult();
         }
 
+        $this->prepareGameUpdate($gameData, $game);
+
         $gameUpdated = false;
         $previousStatus = null;
         app(SportEventIdentitySynchronizer::class)->mutateAndSync($this->sportKey(), $game,
@@ -60,6 +62,8 @@ abstract class AbstractSyncGameDetails
 
         return $result;
     }
+
+    protected function prepareGameUpdate(array $gameData, Model $game): void {}
 
     protected function includeGameUpdatedFlag(): bool
     {

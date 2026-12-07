@@ -56,6 +56,7 @@ trait UpdatesGameFromSummary
         ];
         $updates = NflGameStateGuard::preserve($game, $updates);
         $updates['status'] = $resolvedStatus;
+        $updates = $this->filterSummaryAttributes($updates, $gameData, $game);
         $game->update($updates);
 
         if ($this->dispatchSummaryFinalization()) {
@@ -64,5 +65,10 @@ trait UpdatesGameFromSummary
         }
 
         return true;
+    }
+
+    protected function filterSummaryAttributes(array $updates, array $gameData, Model $game): array
+    {
+        return $updates;
     }
 }

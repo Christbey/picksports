@@ -142,9 +142,13 @@ final class NflShadowBaselineSource
             $provenance = ['version' => 'managed-snapshot-provenance-v1', 'elo_input_admission' => $admission,
                 'sql_clock_policy' => EloSqlClockPolicy::policy()];
         }
+        // Only an explicit existing UTC6 contract can restore precision. Never
+        // reconstruct missing fractional facts from legacy SQL wall clocks.
+        $frozen = isset($inputs['nfl_snapshot_clock']) ? app(NflFrozenInputSnapshot::class)->restore($input) : null;
         $inputHash = $hasher->hash(['schema_version' => $input->schema_version, 'phase' => $input->phase,
             'inputs' => $inputs, 'source_timestamps' => $input->source_timestamps,
-            'cutoff_at' => $input->cutoff_at, 'latest_source_available_at' => $input->latest_source_available_at,
+            'cutoff_at' => $frozen?->cutoffAt ?? $input->cutoff_at,
+            'latest_source_available_at' => $frozen?->latestSourceAvailableAt ?? $input->latest_source_available_at,
             ...($provenance === null ? [] : ['managed_input_provenance' => $provenance])]);
         if (! hash_equals((string) $input->content_hash, $inputHash)) {
             throw new RuntimeException('Private NFL canonical baseline input integrity refused.');

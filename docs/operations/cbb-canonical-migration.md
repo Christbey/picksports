@@ -48,3 +48,11 @@ is distinct from observed live forecast performance and grants no betting approv
 ## Release boundary
 
 See [production reconciliation](production-reconciliation-2026-12-06.md) for candidate-bound verification. Retain historical predictions, source snapshots, grades, bet references, supported rollback code and queued-job compatibility until a separate retirement review proves they can be removed. No database cleanup is included.
+
+A result with different participant IDs from the frozen forecast remains held,
+even when current provider evidence supports the corrected game participants.
+Games 7146 and 7620 are confirmed examples: the retained pregame forecasts name
+an older opponent, while the configured provider source and result name a different
+opponent. Earlier result revisions without participant IDs cannot authorize a
+grade. Preserve the immutable forecasts and results; these holds are distinct
+from missing forecasts or an evaluator that did no work.

@@ -49,7 +49,7 @@ class CollectPrivateShadowCommand extends Command
 
             return self::SUCCESS;
         }
-        $result = ['recorded' => 0, 'retained' => 0, 'busy' => 0, 'refused_game_ids' => []];
+        $result = ['recorded' => 0, 'retained' => 0, 'busy' => 0, 'refused_game_ids' => [], 'refusals' => []];
         foreach ($ids as $id) {
             try {
                 $outcome = $collector->collect($id);
@@ -60,9 +60,18 @@ class CollectPrivateShadowCommand extends Command
                 if (in_array($status, ['busy', 'disabled'], true)) {
                     break;
                 }
-            } catch (Throwable) {
+            } catch (Throwable $exception) {
                 // Transport exceptions can contain signed URLs. Expose only bounded identities, never exception text.
                 $result['refused_game_ids'][] = $id;
+                if (count($result['refusals']) < 3) {
+                    $result['refusals'][] = ['game_id' => $id, 'code' => match ($exception->getMessage()) {
+                        'Private NFL canonical baseline input integrity refused.' => 'canonical_input_integrity',
+                        'Private NFL canonical baseline source, current context or clock refused.' => 'canonical_source_context_clock',
+                        'Private NFL canonical baseline output integrity refused.' => 'canonical_output_integrity',
+                        'Private NFL collection requires an explicit artifact pin and admitted owned runtime.' => 'artifact_runtime_admission',
+                        default => 'collection_refused',
+                    }];
+                }
             }
         }
         $this->line(json_encode($result, JSON_THROW_ON_ERROR));

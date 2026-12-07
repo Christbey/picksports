@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\UtcEloDateTime;
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
 use LogicException;
@@ -20,7 +21,8 @@ class SportEloWriterGate extends Model
 
     protected function casts(): array
     {
-        return ['protocol_version' => 'integer', 'generation' => 'integer', 'drain_verified_at' => 'immutable_datetime'];
+        // Managed TIMESTAMP reads require the existing explicit-UTC SQL owner policy.
+        return ['protocol_version' => 'integer', 'generation' => 'integer', 'drain_verified_at' => UtcEloDateTime::class];
     }
 
     public function setSportAttribute(string $sport): void

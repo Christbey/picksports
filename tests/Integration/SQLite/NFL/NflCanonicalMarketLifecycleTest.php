@@ -1679,7 +1679,7 @@ it('does not borrow availability from an inadmissible published training frame',
     $this->travelBack();
 })->with(['frame_hash', 'source_time', 'future_time', 'source_hash', 'invalidated', 'withdrawn']);
 
-function nflPrivateShadowBaselineFixture(): array
+function nflPrivateShadowBaselineFixture(bool $fractionalTraining = false): array
 {
     $fixture = nflCanonicalMarketFixture();
     // Production imported NFL date/clock carriers are UTC; this helper otherwise builds application-wall clocks.
@@ -1691,6 +1691,10 @@ function nflPrivateShadowBaselineFixture(): array
     $records = app('nfl-test-recommendation-evidence');
     $records[$fixture['game']->id]['evidence_source_version'] = NflEvidenceForecastSource::VERSION;
     $records[$fixture['game']->id]['runtime_configuration_hash'] = app(ModelRunRecorder::class)->configHash('nfl');
+    if ($fractionalTraining) {
+        $records[$fixture['game']->id]['training_capture'] = ['status' => 'captured',
+            'observed_at_utc' => now()->utc()->format('Y-m-d\TH:i:s.u\Z')];
+    }
     app()->instance('nfl-test-recommendation-evidence', $records);
     app(NflCalculationReleaseRegistrar::class)->register(semanticVersion: '1.3.2', effectiveAt: now()->subMinutes(2)->toImmutable());
     $fixture['canonical'] = app(GenerateCanonicalPrediction::class)->execute($fixture['game']->fresh());
@@ -2077,4 +2081,27 @@ it('refuses an oversized canonical market payload before invoking the feature ca
     app()->instance(GeneratePredictionFromHistoricalElo::class, $calculator);
     expect(app(NflTabularInputCapture::class)->captureForCanonical($game)['status'])->toBe('unavailable')
         ->and(CanonicalPrediction::query()->count())->toBe(0);
+});
+
+it('admits only an intact original fractional training clock in private baseline verification', function () {
+    $this->travelTo(Carbon::parse('2026-12-06T18:20:16.123456-06:00'));
+    $fixture = nflPrivateShadowBaselineFixture(fractionalTraining: true);
+    $input = $fixture['canonical']->calculationRun->inputSnapshot->fresh();
+    expect(data_get($input->inputs, 'nfl_snapshot_clock.latest_source_available_at_utc'))->toBe('2026-12-07T00:20:16.123456Z');
+    $original = $input->getAttributes();
+    $capacity = new NflShadowCapacity;
+    expect($capacity->claim())->toBeTrue();
+    try {
+        $source = app(NflShadowBaselineSource::class);
+        expect($source->capture($fixture['game']->id, $capacity)['input_content_hash'])->toBe($input->content_hash);
+        expect($input->fresh()->getAttributes())->toBe($original);
+        // Synthetic malformed overlay must never gain authority through precision recovery.
+        $payload = $input->inputs;
+        $payload['nfl_snapshot_clock']['latest_source_available_at_utc'] = '2026-12-07T00:20:16.123457Z';
+        DB::table('event_input_snapshots')->where('id', $input->id)->update(['inputs' => json_encode($payload, JSON_THROW_ON_ERROR)]);
+        expect(fn () => $source->capture($fixture['game']->id, $capacity))->toThrow(RuntimeException::class);
+        expect(ShadowModelOutput::count())->toBe(0);
+    } finally {
+        $capacity->release();
+    }
 });

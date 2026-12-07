@@ -65,7 +65,18 @@ class NflInputSnapshotBuilder extends FootballInputSnapshotBuilder
 
                     $data = parent::build($event, $release);
 
-                    return $this->tabularPreparation !== null || $this->recoveryGameHash !== null
+                    // Hash-bound clocks must survive legacy TIMESTAMP(0) application-wall storage.
+                    // Retain their original facts through the existing verified UTC6 overlay.
+                    $fractionalClock = ($data->cutoffAt?->microsecond ?? 0) !== 0
+                        || ($data->latestSourceAvailableAt?->microsecond ?? 0) !== 0;
+                    $foreignWallClock = false;
+                    foreach ([$data->cutoffAt, $data->latestSourceAvailableAt] as $clock) {
+                        if ($clock !== null && $clock->offset !== $clock->setTimezone((string) config('app.timezone'))->offset) {
+                            $foreignWallClock = true;
+                        }
+                    }
+
+                    return $this->tabularPreparation !== null || $this->recoveryGameHash !== null || $fractionalClock || $foreignWallClock
                         ? app(NflFrozenInputSnapshot::class)->record($data) : $data;
                 } finally {
                     $this->recommendationContext = null;

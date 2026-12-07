@@ -69,6 +69,9 @@ function basketballNeutralProducer(string $sport, string $path, array $event): o
         $class = 'App\\Actions\\ESPN\\'.$namespace.'\\'.$name;
         $mock = Mockery::mock($class);
         $mock->shouldReceive('execute')->andReturn(0);
+        if ($sport === 'cbb' && $name === 'SyncTeamStats') {
+            $mock->shouldReceive('admission')->andReturn(['outcome' => 'refused', 'reason' => 'no_candidate', 'rows_written' => 0]);
+        }
         $dependencies[] = $mock;
     }
     $class = 'App\\Actions\\ESPN\\'.$namespace.'\\SyncGameDetails';

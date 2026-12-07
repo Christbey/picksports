@@ -274,6 +274,23 @@ it('holds the reviewed period conflict on an agreeing ESPN pair before primary r
         ->and($this->game->fresh()->away_linescores)->toBe([['value' => 33], ['value' => 51]]);
 });
 
+it('refuses live observed-field loss with a zero import and unchanged stored observations', function () {
+    $game = Game::factory()->create([
+        'espn_event_id' => '409999002', 'home_team_id' => 176, 'away_team_id' => 373,
+        'status' => 'STATUS_IN_PROGRESS',
+    ]);
+    TeamStat::create(['game_id' => $game->id, 'team_id' => 176, 'team_type' => 'home', 'points' => 61, 'bench_points' => 10]);
+    $before = TeamStat::where('game_id', $game->id)->get()->toArray();
+    $payload = cbbReviewedEspnCandidate();
+    $payload['header']['id'] = $game->espn_event_id;
+    $sync = app(SyncTeamStats::class);
+
+    expect($sync->execute($payload, $game))->toBe(0)
+        ->and($sync->admission()['outcome'])->toBe('refused')
+        ->and($sync->admission()['reason'])->toBe('observed_fields_missing')
+        ->and(TeamStat::where('game_id', $game->id)->get()->toArray())->toBe($before);
+});
+
 it('applies and retains qualification idempotently with display-only retained production periods', function () {
     $home = [['displayValue' => '30'], ['displayValue' => '31']];
     $away = [['displayValue' => '33'], ['displayValue' => '51']];

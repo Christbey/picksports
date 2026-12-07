@@ -88,7 +88,11 @@ class SyncTeamStats extends AbstractBasketballSyncTeamStats
                 }
                 if (! $admission->preserves($game, $candidate)) {
                     $this->lastAdmission['reason'] = 'observed_fields_missing';
-                    throw new RuntimeException('Rejected CBB team totals: observed fields would be lost.');
+                    if ($game->status === 'STATUS_FINAL') {
+                        throw new RuntimeException('Rejected CBB team totals: observed fields would be lost.');
+                    }
+
+                    return 0;
                 }
                 if ($official->configured($game) && $official->hasRegistration($game)) {
                     $this->lastAdmission['reason'] = 'primary_qualification_refused';

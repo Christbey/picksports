@@ -199,7 +199,11 @@ function teamStatReplacementFixture(string $sport): array
     $statClass = "App\\Models\\{$namespace}\\TeamStat";
     $actionClass = "App\\Actions\\ESPN\\{$namespace}\\SyncTeamStats";
     $identity = ['game_id' => $game->id, 'team_id' => $game->home_team_id, 'team_type' => 'home'];
-    $old = in_array($sport, ['mlb', 'nfl'], true) ? $statClass::create([...$identity, ...($sport === 'mlb' ? ['runs' => 4] : ['total_yards' => 350])]) : $statClass::factory()->create($identity);
+    $old = match ($sport) {
+        'cbb' => $statClass::create([...$identity, 'points' => 80, 'possessions' => 64]),
+        'mlb', 'nfl' => $statClass::create([...$identity, ...($sport === 'mlb' ? ['runs' => 4] : ['total_yards' => 350])]),
+        default => $statClass::factory()->create($identity),
+    };
     $statistics = match ($sport) {
         'mlb' => [['name' => 'batting', 'stats' => [['name' => 'runs', 'displayValue' => '4']]]],
         'nfl' => [['name' => 'totalYards', 'displayValue' => '350']],
@@ -252,10 +256,10 @@ it('replaces valid team observations with model events and bounded identity read
         $events++;
     });
 
-    // WCBB retains its two-team source-evidence identity checks before the shared batch replacement.
+    // CBB/WCBB each verify the two participant identities before shared batch replacement.
     expect(app($actionClass)->execute($payload, $game))->toBe(2)
         ->and($events)->toBe(2)
-        ->and($reads)->toBe($sport === 'wcbb' ? 3 : 1)
+        ->and($reads)->toBe(in_array($sport, ['cbb', 'wcbb'], true) ? 3 : 1)
         ->and($old->fresh())->toBeNull()
         ->and($statClass::where('game_id', $game->id)->count())->toBe(2);
 })->with(['nba', 'cbb', 'wcbb', 'wnba', 'nfl', 'mlb']);

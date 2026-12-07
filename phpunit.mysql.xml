@@ -34,6 +34,7 @@
             <file>tests/Feature/NFL/NflPersistedInputIntegrityTest.php</file>
             <file>tests/Integration/SQLite/Predictions/NflPersistedSnapshotBoundaryTest.php</file>
             <file>tests/Feature/HealthcheckCommandTest.php</file>
+            <file>tests/Feature/HeartbeatCadenceTest.php</file>
             <file>tests/Feature/NFL/ResearchAnalysisQualityTest.php</file>
             <file>tests/Feature/CFB/CfbDataIntegrityTest.php</file>
             <!-- Effective CFB field authority, raw/effective readiness, and consumer parity. -->

@@ -56,7 +56,7 @@ class WcbbInputSnapshotBuilder extends BasketballInputSnapshotBuilder
 
                     return $generator->usingSourceEvidence($evidence, fn () => $generator->usingSeasonMetricPolicy(
                         $strict,
-                        fn () => $generator->preview($game),
+                        fn () => $generator->previewForCanonical($game),
                     ));
                 },
             );

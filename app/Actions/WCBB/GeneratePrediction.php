@@ -4,6 +4,7 @@ namespace App\Actions\WCBB;
 
 use App\Actions\Sports\AbstractCollegeBasketballPredictionGenerator;
 use App\Exceptions\Predictions\PredictionLifecycleException;
+use App\Exceptions\Predictions\WcbbUnusableMetricsException;
 use App\Models\WCBB\Game;
 use App\Models\WCBB\Prediction;
 use App\Models\WCBB\TeamMetric;
@@ -18,6 +19,8 @@ use Illuminate\Database\Eloquent\Model;
 class GeneratePrediction extends AbstractCollegeBasketballPredictionGenerator
 {
     private ?bool $seasonMetricPolicy = null;
+
+    private bool $canonicalMetricHoldRefusal = false;
 
     /** Scope only policy selection; metric objects are never memoized across captures or games. */
     public function usingSeasonMetricPolicy(bool $enabled, Closure $callback): mixed
@@ -34,7 +37,15 @@ class GeneratePrediction extends AbstractCollegeBasketballPredictionGenerator
 
     protected function teamMetricsAreUsable(Model $game, ?Model $home, ?Model $away): bool
     {
-        return $game instanceof Game && $this->metricInputHolds($game, ['home' => $home, 'away' => $away]) === [];
+        if (! $game instanceof Game) {
+            return false;
+        }
+        $holds = $this->metricInputHolds($game, ['home' => $home, 'away' => $away]);
+        if ($holds !== [] && $this->canonicalMetricHoldRefusal) {
+            throw new WcbbUnusableMetricsException('WCBB canonical preview is held for unusable metric inputs.');
+        }
+
+        return $holds === [];
     }
 
     public function strictMetricForGameSeason(int $teamId, int $season, CarbonInterface $capturedAt, string $throughDate): ?TeamMetric
@@ -80,6 +91,19 @@ class GeneratePrediction extends AbstractCollegeBasketballPredictionGenerator
     public function preview(Game $game): ?array
     {
         return $this->makePredictionData($game);
+    }
+
+    /** Preserve the existing metric refusal as a typed hold only inside canonical capture. */
+    public function previewForCanonical(Game $game): ?array
+    {
+        $previous = $this->canonicalMetricHoldRefusal;
+        try {
+            $this->canonicalMetricHoldRefusal = true;
+
+            return $this->preview($game);
+        } finally {
+            $this->canonicalMetricHoldRefusal = $previous;
+        }
     }
 
     protected function shouldGeneratePredictionForGame(Model $game, Model $homeTeam, Model $awayTeam): bool

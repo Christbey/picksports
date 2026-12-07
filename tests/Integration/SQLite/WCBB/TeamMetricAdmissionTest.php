@@ -5,6 +5,8 @@ use App\Actions\WCBB\GeneratePrediction;
 use App\Application\Predictions\Data\CalculationReleaseData;
 use App\Application\Predictions\Data\EventInputSnapshotData;
 use App\Exceptions\Predictions\PredictionLifecycleException;
+use App\Exceptions\Predictions\WcbbUnusableMetricsException;
+use App\Models\CalculationRun;
 use App\Models\CanonicalPrediction;
 use App\Models\EventInputSnapshot;
 use App\Models\SportEvent;
@@ -15,7 +17,10 @@ use App\Models\WCBB\TeamMetric;
 use App\Services\WCBB\Predictions\WcbbCalculationReleaseRegistrar;
 use App\Services\WCBB\Predictions\WcbbCalculator;
 use App\Services\WCBB\Predictions\WcbbInputSnapshotBuilder;
+use App\Services\WCBB\Predictions\WcbbTeamMetricPolicy;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Queue;
 use Tests\StandaloneEloTestCase;
 
 uses(StandaloneEloTestCase::class);
@@ -156,4 +161,128 @@ it('keeps stored forecasts unchanged and rechecks inputs when the same generator
         ->and($legacy->fresh()->getAttributes())->toBe($legacyBefore)
         ->and(CanonicalPrediction::query()->count())->toBe(1)
         ->and(EventInputSnapshot::query()->count())->toBe($snapshotCount);
+});
+
+function wcbbCanonicalSourceGap(object $fixture): void
+{
+    config(['wcbb.season.analytics_types' => [2], 'wcbb.prediction.use_previous_season_metrics_fallback' => false]);
+    ($fixture->metric)($fixture->home);
+    ($fixture->metric)($fixture->away);
+    Game::factory()->create(['home_team_id' => $fixture->home->id, 'away_team_id' => $fixture->away->id,
+        'season' => 2027, 'season_type' => '2', 'status' => 'STATUS_FINAL',
+        'game_date' => now()->subDay()->toDateString(), 'game_time' => '18:00:00', 'home_score' => 80, 'away_score' => 75]);
+    app(WcbbCalculationReleaseRegistrar::class)->register('1.2.0', effectiveAt: now()->subMinute()->toImmutable());
+    Http::preventStrayRequests();
+    Queue::fake();
+}
+
+it('keeps a real numeric metric source gap typed through canonical transport and restores ordinary preview semantics', function () {
+    wcbbCanonicalSourceGap($this);
+    $generator = app(GeneratePrediction::class);
+    app()->instance(GeneratePrediction::class, $generator);
+    $this->mock(WcbbCalculator::class)->shouldNotReceive('calculate');
+    $before = config('wcbb');
+    expect(collect($generator->metricInputHolds($this->game))->pluck('reason')->unique()->values()->all())->toBe(['incomplete_metric_source_stats']);
+    foreach (TeamMetric::all() as $metric) {
+        expect(app(WcbbTeamMetricPolicy::class)->usable($metric->getAttributes()))->toBeTrue();
+    }
+    expect(fn () => app(GenerateCanonicalPrediction::class)->execute($this->game))
+        ->toThrow(WcbbUnusableMetricsException::class);
+    expect(config('wcbb'))->toBe($before)
+        ->and($generator->preview($this->game))->toBeNull()
+        ->and(CanonicalPrediction::count())->toBe(0)->and(EventInputSnapshot::count())->toBe(0)
+        ->and(CalculationRun::count())->toBe(0)->and(Prediction::count())->toBe(0);
+    Http::assertNothingSent();
+    Queue::assertNothingPushed();
+});
+
+it('holds a real canonical source gap in coverage without producing or publishing any forecast', function () {
+    wcbbCanonicalSourceGap($this);
+    config(['prediction_lifecycle.canonical_pipeline.wcbb' => true, 'prediction_lifecycle.canonical_reads.wcbb' => true]);
+    $this->mock(WcbbCalculator::class)->shouldNotReceive('calculate');
+    $this->artisan('sports:ensure-basketball-predictions', ['sport' => 'wcbb', '--days-forward' => 8])
+        ->expectsOutputToContain('1 held for unusable metrics')
+        ->expectsOutput('Pregame coverage: 0 generated; 0 still missing.')->assertSuccessful();
+    expect(CanonicalPrediction::count())->toBe(0)->and(EventInputSnapshot::count())->toBe(0)
+        ->and(CalculationRun::count())->toBe(0)->and(Prediction::count())->toBe(0);
+    Http::assertNothingSent();
+    Queue::assertNothingPushed();
+});
+
+it('keeps unrelated and unclassified canonical preview failures fatal without treating them as metric holds', function (string $failure) {
+    ($this->metric)($this->home);
+    ($this->metric)($this->away);
+    app(WcbbCalculationReleaseRegistrar::class)->register('1.2.0', effectiveAt: now()->subMinute()->toImmutable());
+    config(['prediction_lifecycle.canonical_pipeline.wcbb' => true, 'prediction_lifecycle.canonical_reads.wcbb' => true]);
+    $generator = new class($failure) extends GeneratePrediction
+    {
+        public function __construct(private readonly string $failure) {}
+
+        public function preview(Game $game): ?array
+        {
+            return match ($this->failure) {
+                'null' => null,
+                'malformed' => throw new TypeError('Synthetic malformed preview.'),
+                default => throw new RuntimeException('Synthetic unrelated preview failure.'),
+            };
+        }
+    };
+    app()->instance(GeneratePrediction::class, $generator);
+    $this->mock(WcbbCalculator::class)->shouldNotReceive('calculate');
+    $before = config('wcbb');
+    $this->artisan('sports:ensure-basketball-predictions', ['sport' => 'wcbb', '--days-forward' => 8])
+        ->expectsOutputToContain('0 held for unusable metrics')
+        ->expectsOutput('Pregame coverage: 0 generated; 1 still missing.')->assertFailed();
+    expect(config('wcbb'))->toBe($before)->and($generator->metricInputHolds($this->game))->toBe([])
+        ->and(CanonicalPrediction::count())->toBe(0)->and(EventInputSnapshot::count())->toBe(0)
+        ->and(CalculationRun::count())->toBe(0)->and(Prediction::count())->toBe(0);
+})->with(['null', 'malformed', 'unrelated']);
+
+it('preserves early final missing team and placeholder null semantics ahead of canonical metric holds', function (string $guard) {
+    wcbbCanonicalSourceGap($this);
+    $game = $this->game->fresh(['homeTeam', 'awayTeam']);
+    if ($guard === 'final') {
+        $game->status = 'STATUS_FINAL';
+    } elseif ($guard === 'missing') {
+        $game->setRelation('awayTeam', null);
+    } else {
+        $game->awayTeam->school = 'TBD';
+    }
+    expect(app(GeneratePrediction::class)->previewForCanonical($game))->toBeNull()
+        ->and(CanonicalPrediction::count())->toBe(0)->and(EventInputSnapshot::count())->toBe(0);
+})->with(['final', 'missing', 'placeholder']);
+
+it('keeps canonical event identity failures separate from a concurrent metric source hold', function () {
+    wcbbCanonicalSourceGap($this);
+    $this->game->update(['neutral_site' => ! $this->event->neutral_site]);
+    $this->mock(WcbbCalculator::class)->shouldNotReceive('calculate');
+    expect(fn () => app(GenerateCanonicalPrediction::class)->execute($this->game->fresh()))
+        ->toThrow(PredictionLifecycleException::class, 'WCBB canonical kickoff and neutral-site identity must match');
+    expect(CanonicalPrediction::count())->toBe(0)->and(EventInputSnapshot::count())->toBe(0);
+});
+
+it('restores canonical metric refusal scoping after an unrelated exception and a successful callback', function () {
+    wcbbCanonicalSourceGap($this);
+    $generator = new class extends GeneratePrediction
+    {
+        public string $mode = 'throw';
+
+        public function preview(Game $game): ?array
+        {
+            return match ($this->mode) {
+                'throw' => throw new RuntimeException('Synthetic scoped failure.'),
+                'success' => ['synthetic' => true],
+                default => parent::preview($game),
+            };
+        }
+    };
+    expect(fn () => $generator->previewForCanonical($this->game))->toThrow(RuntimeException::class, 'Synthetic scoped failure.');
+    $generator->mode = 'real';
+    expect($generator->preview($this->game))->toBeNull();
+    $generator->mode = 'success';
+    expect($generator->previewForCanonical($this->game))->toBe(['synthetic' => true]);
+    $generator->mode = 'real';
+    expect($generator->preview($this->game))->toBeNull();
+    expect(fn () => $generator->previewForCanonical($this->game))->toThrow(WcbbUnusableMetricsException::class);
+    expect($generator->preview($this->game))->toBeNull();
 });

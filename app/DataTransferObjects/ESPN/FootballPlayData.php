@@ -2,6 +2,8 @@
 
 namespace App\DataTransferObjects\ESPN;
 
+use UnexpectedValueException;
+
 class FootballPlayData extends AbstractPlayData
 {
     public function __construct(
@@ -38,11 +40,28 @@ class FootballPlayData extends AbstractPlayData
             yardsGained: self::intOrNull($play['statYardage'] ?? null),
             isScoringPlay: self::boolOrFalse($play['scoringPlay'] ?? null),
             isTurnover: self::playTypeIn($play, ['26', '27', '28', '36']),
-            isPenalty: self::playTypeIn($play, ['24']),
+            isPenalty: self::penaltyFlag($play),
             homeScore: $common['homeScore'],
             awayScore: $common['awayScore'],
             possessionTeamEspnId: self::teamEspnId($play['start']['team'] ?? null),
         );
+    }
+
+    private static function penaltyFlag(array $play): bool
+    {
+        if (array_key_exists('isPenalty', $play)) {
+            if (! is_bool($play['isPenalty'])) {
+                throw new UnexpectedValueException('ESPN football penalty flag must be boolean.');
+            }
+
+            return $play['isPenalty'];
+        }
+
+        // Numeric play IDs are not a penalty contract. Older payloads without
+        // the flag can identify a dedicated penalty only through its type label.
+        $label = $play['type']['text'] ?? null;
+
+        return is_string($label) && strtolower(trim($label)) === 'penalty';
     }
 
     protected function extraPlayFields(): array

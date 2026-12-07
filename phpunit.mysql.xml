@@ -17,6 +17,8 @@
             <file>tests/Integration/SQLite/NflNumericBundleExtractionCleanupTest.php</file>
     </testsuite>
         <testsuite name="MySQL contracts">
+            <file>tests/Unit/ESPN/FootballPlayPenaltyDataTest.php</file>
+            <file>tests/Feature/ESPN/FootballPenaltyParseAtomicityTest.php</file>
             <file>tests/Feature/NFL/NflPrivateShadowRefusalDiagnosticsTest.php</file>
             <file>tests/Integration/SQLite/Predictions/NflInputSnapshotSerializationTest.php</file>
             <file>tests/Feature/CBB/CbbPipelineObservabilityTest.php</file>

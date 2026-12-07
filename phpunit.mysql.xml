@@ -142,7 +142,6 @@
             <file>tests/Feature/ESPN/BasketballNeutralSiteProducerTest.php</file>
             <file>tests/Integration/SQLite/EloBaselineAdmissionTest.php</file>
             <file>tests/Integration/SQLite/EloActivationScopeTest.php</file>
-            <file>tests/Integration/MySql/SessionTimezoneMySqlConnectorTest.php</file>
             <file>tests/Unit/SessionTimezoneMySqlConnectorTest.php</file>
             <file>tests/Integration/SQLite/EloBaselineFinalSourceBoundaryTest.php</file>
             <file>tests/Integration/SQLite/EloBaselineFinalHydrationBoundaryTest.php</file>

@@ -12,6 +12,7 @@ use App\Models\ProviderSourceFile;
 use App\Services\CFB\Data\PlayerCredit\Inspection;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use Carbon\CarbonInterface;
+use Closure;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 
@@ -52,6 +53,15 @@ final class CfbOfficialPlayerCreditRepair
         throw new RuntimeException(self::BLOCK);
     }
 
+    /** Explicit CLI-only production capability; ordinary apply/API/scheduled entry remains disabled. */
+    public function applyForOperator(Game $game, array $proposal, array $plan, ?array $primaryCandidate = null, ?array $correspondenceCandidate = null): array
+    {
+        app(CfbPlayerCreditOperatorBoundary::class)->assert($game, 'player', $plan);
+
+        return $this->applyDecision($game, $proposal, $plan['fingerprint'], $primaryCandidate, $correspondenceCandidate,
+            fn (Game $locked) => app(CfbPlayerCreditOperatorBoundary::class)->assert($locked, 'player', $plan));
+    }
+
     /** Exercises the real atomic implementation only on a verified disposable test fixture. */
     public function qualifySyntheticApply(Game $game, array $proposal, string $fingerprint, ?array $primaryCandidate = null, ?array $correspondenceCandidate = null): array
     {
@@ -61,7 +71,7 @@ final class CfbOfficialPlayerCreditRepair
     }
 
     /** One algorithm; a future reviewed operator entry must delegate here rather than bypass test guards. */
-    private function applyDecision(Game $game, array $proposal, string $fingerprint, ?array $primaryCandidate, ?array $correspondenceCandidate): array
+    private function applyDecision(Game $game, array $proposal, string $fingerprint, ?array $primaryCandidate, ?array $correspondenceCandidate, ?Closure $operatorFence = null): array
     {
         $this->need($game->getConnection()->transactionLevel() === 0 && ! $game->getConnection()->getPdo()->inTransaction(), 'Effective apply must own the outer transaction.');
         if ($proof = $this->currentProof($game)) {
@@ -99,8 +109,9 @@ final class CfbOfficialPlayerCreditRepair
             $this->need($disk->get($correspondencePath) === $correspondenceCandidate['bytes'], 'Existing correspondence differs.');
         }
 
-        return $game->getConnection()->transaction(function () use ($game, $proposal, $fingerprint, $document, $primaryCandidate, $primaryPath, $correspondenceCandidate, $correspondencePath, $prepared): array {
+        return $game->getConnection()->transaction(function () use ($game, $proposal, $fingerprint, $document, $primaryCandidate, $primaryPath, $correspondenceCandidate, $correspondencePath, $prepared, $operatorFence): array {
             $locked = Game::on($game->getConnectionName())->whereKey($game->id)->lockForUpdate()->firstOrFail();
+            $operatorFence?->__invoke($locked);
             PlayerStat::on($game->getConnectionName())->where('game_id', $game->id)->orderBy('id')->limit(501)->lockForUpdate()->get();
             $this->need($this->inspect($locked, $proposal, $primaryCandidate, $correspondenceCandidate)['fingerprint'] === $fingerprint, 'Locked source/context/cohort drift.');
             $primaryId = $proposal['official_source_file_id'];

@@ -8,6 +8,7 @@ use App\Services\CFB\Data\PlayerCredit\Inspection;
 use App\Services\ESPN\FootballTeamStatParser;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use Carbon\CarbonInterface;
+use Closure;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 
@@ -69,6 +70,20 @@ final class CfbPlayerCreditTeamAdmission
         return ['document' => $document, 'decision_fingerprint' => $decision = $this->hasher->hash($document), 'execution_target' => $target = app(CfbOfficialPlayerCreditRepair::class)->executionTarget($game, self::VERSION), 'fingerprint' => $this->hasher->hash(['decision_sha256' => $decision, 'execution_target' => $target])];
     }
 
+    /** Only an explicit console operator may graduate the independently reviewed team stage. */
+    public function applyForOperator(Game $game, int $rawCheckId, array $plan): array
+    {
+        app(CfbPlayerCreditOperatorBoundary::class)->assert($game, 'team', $plan);
+        $player = app(CfbOfficialPlayerCreditRepair::class)->currentProof($game);
+        $this->need($player !== null && $player['proposal']['raw_check_id'] === $rawCheckId, 'Player stage must qualify before independent team admission.');
+
+        return $this->applyDecision($game, $rawCheckId, $plan['fingerprint'], function (Game $locked) use ($rawCheckId, $plan): void {
+            app(CfbPlayerCreditOperatorBoundary::class)->assert($locked, 'team', $plan);
+            $current = app(CfbOfficialPlayerCreditRepair::class)->currentProof($locked);
+            $this->need($current !== null && $current['proposal']['raw_check_id'] === $rawCheckId, 'Locked player authority changed before team admission.');
+        });
+    }
+
     public function qualifySyntheticApply(Game $game, int $rawCheckId, string $fingerprint): array
     {
         $this->need(app(CfbOfficialPlayerCreditRepair::class)->isSynthetic($game), CfbOfficialPlayerCreditRepair::BLOCK);
@@ -77,7 +92,7 @@ final class CfbPlayerCreditTeamAdmission
     }
 
     /** Future operator admission delegates to this same reviewed team-only algorithm. */
-    private function applyDecision(Game $game, int $rawCheckId, string $fingerprint): array
+    private function applyDecision(Game $game, int $rawCheckId, string $fingerprint, ?Closure $operatorFence = null): array
     {
         $this->need($game->getConnection()->transactionLevel() === 0 && ! $game->getConnection()->getPdo()->inTransaction(), 'Team admission must own the outer transaction.');
         if ($proof = $this->currentProof($game)) {
@@ -96,8 +111,9 @@ final class CfbPlayerCreditTeamAdmission
         }
         $this->need($disk->get($path) === $json, 'Existing team candidate differs.');
 
-        return $game->getConnection()->transaction(function () use ($game, $rawCheckId, $fingerprint) {
+        return $game->getConnection()->transaction(function () use ($game, $rawCheckId, $fingerprint, $operatorFence) {
             $locked = Game::on($game->getConnectionName())->whereKey($game->id)->lockForUpdate()->firstOrFail();
+            $operatorFence?->__invoke($locked);
             $plan = $this->inspect($locked, $rawCheckId);
             $this->need($plan['fingerprint'] === $fingerprint, 'Locked team drift.');
             $check = app(CfbSourceRevision::class)->record($locked, self::COMPONENT, $plan['document'],

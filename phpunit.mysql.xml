@@ -24,6 +24,8 @@
             <file>tests/Feature/CBB/CbbPipelineObservabilityTest.php</file>
             <file>tests/Feature/CBB/CbbOfficialTeamTotalsTest.php</file>
             <file>tests/Feature/CBB/CbbOfficialPeriodCorrectionTest.php</file>
+            <file>tests/Feature/CBB/CbbPublishedScorebookTest.php</file>
+            <file>tests/Feature/Sports/BasketballEpaCommandHooksTest.php</file>
             <file>tests/Feature/CBB/CbbModelComponentHeartbeatTest.php</file>
             <file>tests/Feature/ESPN/CFB/SyncGameDetailsSelectionTest.php</file>
             <file>tests/Integration/SQLite/CfbPlayObservationTest.php</file>

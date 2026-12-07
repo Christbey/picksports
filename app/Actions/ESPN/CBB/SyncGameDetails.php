@@ -6,6 +6,7 @@ use App\Actions\ESPN\AbstractSummaryUpdatingSyncGameDetails;
 use App\Models\CBB\Game;
 use App\Services\CBB\CbbDataQuality;
 use App\Services\CBB\Data\CbbOfficialPeriodCorrection;
+use App\Services\CBB\Data\CbbPublishedScorebook;
 use App\Services\ESPN\CBB\EspnService;
 use Illuminate\Database\Eloquent\Model;
 use RuntimeException;
@@ -48,8 +49,17 @@ class SyncGameDetails extends AbstractSummaryUpdatingSyncGameDetails
             }
             $teamAdmission = $this->syncTeamStats->admission();
             $result['team_totals_admission'] = $teamAdmission;
+            $playAdmission = ($result['plays'] ?? 0) > 0 ? ['outcome' => 'processed', 'processed_rows' => $result['plays']] : ['outcome' => 'refused'];
+            if (($result['plays'] ?? 0) < 1 && app(CbbPublishedScorebook::class)->hasRegistration($game)) {
+                $playAdmission = $this->syncPlays->admission();
+            }
+            $result['play_admission'] = $playAdmission;
+            $retainedScorebook = ($playAdmission['outcome'] ?? null) === 'qualified_retained'
+                && ($playAdmission['provider'] ?? null) === 'school_official'
+                && ($playAdmission['capabilities']['published_ledger'] ?? false) === true;
+
             if ($game->status === 'STATUS_FINAL' && ((! in_array($teamAdmission['outcome'], ['applied', 'qualified_retained'], true))
-                || ($result['plays'] ?? 0) < 1 || ($result['player_stats'] ?? 0) < 1)) {
+                || (($result['plays'] ?? 0) < 1 && ! $retainedScorebook) || ($result['player_stats'] ?? 0) < 1)) {
                 throw new RuntimeException('CBB detail stage refused; stored rows cannot certify the current attempt.');
             }
             if ($game->status === 'STATUS_FINAL' && ($teamAdmission['period_conflict']['resolved'] ?? true) === false) {

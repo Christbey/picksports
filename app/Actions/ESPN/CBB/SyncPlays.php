@@ -8,6 +8,7 @@ use App\DataTransferObjects\ESPN\CbbPlayData;
 use App\Models\CBB\Game;
 use App\Models\CBB\Play;
 use App\Models\CBB\Team;
+use App\Services\CBB\Data\CbbPublishedScorebook;
 use App\Services\CBB\PlayScoreReconciler;
 use App\Services\ESPN\CBB\EspnService;
 use App\Support\ScoreObservation;
@@ -31,10 +32,58 @@ class SyncPlays extends AbstractSyncPlays
 
     protected const SKIP_UNCHANGED_REFRESH = true;
 
+    private array $lastAdmission = ['outcome' => 'refused'];
+
+    private ?int $retainedGameId = null;
+
+    public function admission(): array
+    {
+        if ($this->retainedGameId !== null) {
+            $game = Game::findOrFail($this->retainedGameId);
+
+            return $game->getConnection()->transaction(function () use ($game): array {
+                $locked = $game->newQuery()->whereKey($game->id)->lockForUpdate()->firstOrFail();
+
+                return app(CbbPublishedScorebook::class)->qualified($locked);
+            });
+        }
+
+        return $this->lastAdmission;
+    }
+
     public function execute(string $eventId): int
     {
+        $this->lastAdmission = ['outcome' => 'refused'];
+        $this->retainedGameId = null;
+        $game = Game::query()->where('espn_event_id', $eventId)->first();
+        $scorebook = app(CbbPublishedScorebook::class);
+        if ($game && ($scorebook->configured($game) || $scorebook->hasProtectedBatch($game))) {
+            $proof = $game->getConnection()->transaction(function () use ($game, $scorebook): ?array {
+                $locked = $game->newQuery()->whereKey($game->id)->lockForUpdate()->firstOrFail();
+                if (! $scorebook->configured($locked) && $scorebook->hasProtectedBatch($locked)) {
+                    throw new \RuntimeException('Published scorebook ownership/context changed; preserving stored plays.');
+                }
+                if ($scorebook->hasRegistration($locked)) {
+                    return $scorebook->qualified($locked);
+                }
+                if (Play::on($locked->getConnectionName())->where('game_id', $locked->id)->whereNull('espn_play_id')->exists()) {
+                    throw new \RuntimeException('Unacknowledged school play rows; preserving the complete play set.');
+                }
+
+                return null;
+            });
+            if ($proof !== null) {
+                $this->retainedGameId = (int) $game->id;
+                $this->lastAdmission = $proof;
+
+                return 0;
+            }
+        }
         $count = parent::execute($eventId);
         $game = Game::query()->where('espn_event_id', $eventId)->first();
+        if ($count > 0) {
+            $this->lastAdmission = ['outcome' => 'processed', 'provider' => 'espn', 'processed_rows' => $count];
+        }
         if ($count > 0 && $game?->status === config('cbb.statuses.final')
             && Play::query()->where('game_id', $game->id)->whereNull('epa_calculated_at')->exists()) {
             $teams = Play::query()->where('game_id', $game->id)->whereNotNull('possession_team_id')
@@ -45,6 +94,16 @@ class SyncPlays extends AbstractSyncPlays
         }
 
         return $count;
+    }
+
+    protected function lockPlayGame(Model $game, array $identity): Model
+    {
+        $locked = parent::lockPlayGame($game, $identity);
+        if ($locked instanceof Game && app(CbbPublishedScorebook::class)->hasProtectedBatch($locked)) {
+            throw new \RuntimeException('ESPN replacement cannot overwrite a school-owned or unacknowledged play batch.');
+        }
+
+        return $locked;
     }
 
     protected function fetchPlaysPayload(string $eventId): ?array

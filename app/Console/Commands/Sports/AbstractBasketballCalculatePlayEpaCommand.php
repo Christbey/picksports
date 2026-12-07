@@ -3,7 +3,9 @@
 namespace App\Console\Commands\Sports;
 
 use App\Services\NBA\TrueEpaCalculator;
+use Closure;
 use Illuminate\Console\Command;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 abstract class AbstractBasketballCalculatePlayEpaCommand extends Command
@@ -41,6 +43,18 @@ abstract class AbstractBasketballCalculatePlayEpaCommand extends Command
         ];
     }
 
+    /** Default leaves eligibility and dispatch limits unchanged. */
+    protected function eligibleGames(Builder $query): Builder
+    {
+        return $query;
+    }
+
+    /** Default adds no transaction or persistence behavior. */
+    protected function processGame(Model $game, Closure $process): void
+    {
+        $process($game);
+    }
+
     public function handle(TrueEpaCalculator $calculator): int
     {
         $season = $this->option('season');
@@ -67,6 +81,8 @@ abstract class AbstractBasketballCalculatePlayEpaCommand extends Command
             $query->where('id', (int) $gameId);
         }
 
+        $query = $this->eligibleGames($query);
+
         if ($limit > 0) {
             $query->limit($limit);
         }
@@ -86,53 +102,54 @@ abstract class AbstractBasketballCalculatePlayEpaCommand extends Command
         $eligibleUpdated = 0;
 
         foreach ($games as $game) {
-            $plays = $playModel::query()
-                ->where('game_id', $game->id)
-                ->orderBy('sequence_number')
-                ->orderBy('id')
-                ->get($this->playSelectColumns());
+            $this->processGame($game, function (Model $game) use ($playModel, $calculator, $rebuild, $dryRun, &$playsUpdated, &$eligibleUpdated): void {
+                $plays = $playModel::query()
+                    ->where('game_id', $game->id)
+                    ->orderBy('sequence_number')
+                    ->orderBy('id')
+                    ->get($this->playSelectColumns());
 
-            if ($plays->isEmpty()) {
-                $bar->advance();
-
-                continue;
-            }
-
-            $results = $calculator->calculateForGame(
-                $plays,
-                (int) $game->home_team_id,
-                (int) $game->away_team_id,
-                isset($game->season) ? (int) $game->season : null,
-                $this->sportKey()
-            );
-
-            foreach ($plays as $play) {
-                $result = $results[(int) $play->id] ?? null;
-                if ($result === null) {
-                    continue;
+                if ($plays->isEmpty()) {
+                    return;
                 }
 
-                $payload = [
-                    'is_epa_eligible' => $result['eligible'],
-                    'expected_points_before' => $result['ep_before'],
-                    'expected_points_after' => $result['ep_after'],
-                    'true_epa' => $result['epa'],
-                    'epa_calculated_at' => $result['eligible'] && $result['epa'] === null ? null : now(),
-                ];
+                $results = $calculator->calculateForGame(
+                    $plays,
+                    (int) $game->home_team_id,
+                    (int) $game->away_team_id,
+                    isset($game->season) ? (int) $game->season : null,
+                    $this->sportKey()
+                );
 
-                if (! $rebuild && $play->epa_calculated_at !== null) {
-                    continue;
+                foreach ($plays as $play) {
+                    $result = $results[(int) $play->id] ?? null;
+                    if ($result === null) {
+                        continue;
+                    }
+
+                    $payload = [
+                        'is_epa_eligible' => $result['eligible'],
+                        'expected_points_before' => $result['ep_before'],
+                        'expected_points_after' => $result['ep_after'],
+                        'true_epa' => $result['epa'],
+                        'epa_calculated_at' => $result['eligible'] && $result['epa'] === null ? null : now(),
+                    ];
+
+                    if (! $rebuild && $play->epa_calculated_at !== null) {
+                        continue;
+                    }
+
+                    $playsUpdated++;
+                    if ($result['eligible']) {
+                        $eligibleUpdated++;
+                    }
+
+                    if (! $dryRun) {
+                        $playModel::query()->where('id', $play->id)->update($payload);
+                    }
                 }
 
-                $playsUpdated++;
-                if ($result['eligible']) {
-                    $eligibleUpdated++;
-                }
-
-                if (! $dryRun) {
-                    $playModel::query()->where('id', $play->id)->update($payload);
-                }
-            }
+            });
 
             $bar->advance();
         }

@@ -5,6 +5,7 @@ namespace App\Actions\CBB;
 use App\Models\CBB\Game;
 use App\Models\CBB\Play;
 use App\Models\ModelRun;
+use App\Services\CBB\Data\CbbPublishedScorebook;
 use App\Services\CBB\ObservedTerminalEpaContext;
 use App\Services\CBB\PinnedEpaBaseline;
 use App\Services\NBA\TrueEpaCalculator;
@@ -54,6 +55,7 @@ class CalculateGamePlayEpa
                     return $current;
                 };
                 $game = $loadGame();
+                app(CbbPublishedScorebook::class)->assertEpaAvailable($game);
                 $query = fn () => $ownedQuery(Play::class)->useWritePdo()->where('game_id', $gameId);
                 if ($query()->limit(ObservedTerminalEpaContext::MAXIMUM_PLAYS + 1)->pluck('id')->count() > ObservedTerminalEpaContext::MAXIMUM_PLAYS) {
                     throw new \RuntimeException('CBB EPA source exceeds its play-count policy.');

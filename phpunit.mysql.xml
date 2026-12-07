@@ -42,6 +42,7 @@
             <file>tests/Feature/CFB/CfbPlayerCreditReadinessTest.php</file>
             <file>tests/Feature/CFB/CfbPlayerCreditSourceAdmissionTest.php</file>
             <file>tests/Feature/CFB/CfbPlayerCreditConsumerTest.php</file>
+            <file>tests/Feature/CFB/CfbPlayerCreditOperatorTest.php</file>
             <file>tests/Unit/ML/DatasetManifestTrainingLineageTest.php</file>
             <file>tests/Feature/NFL/CanonicalTrainingLineageRegistrationTest.php</file>
             <file>tests/Integration/SQLite/NFL/NflTabularReleaseRegistrationTest.php</file>

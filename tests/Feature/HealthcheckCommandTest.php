@@ -40,9 +40,9 @@ it('records passing heartbeat checks when pipelines are fresh', function () {
 
     CommandHeartbeat::query()->create([
         'sport' => 'nba',
-        'command' => 'espn:sync-nba-current',
+        'command' => 'espn:sync-nba-games-scoreboard --sync --from-date=2026-02-15 --to-date=2026-02-22',
         'status' => 'success',
-        'source' => 'schedule',
+        'source' => 'worker',
         'ran_at' => now()->subMinutes(20),
     ]);
 
@@ -50,7 +50,7 @@ it('records passing heartbeat checks when pipelines are fresh', function () {
         'sport' => 'nba',
         'command' => 'espn:sync-nba-games-scoreboard 20260215',
         'status' => 'success',
-        'source' => 'schedule',
+        'source' => 'worker',
         'ran_at' => now()->subMinutes(5),
     ]);
 

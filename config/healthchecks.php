@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'nba_scoreboard_cadence' => ['daily' => '01:00', 'live_start' => '18:00', 'live_end' => '03:00'],
     'season_months' => [
         'mlb' => [3, 4, 5, 6, 7, 8, 9, 10, 11],
         'nba' => [10, 11, 12, 1, 2, 3, 4, 5, 6],

@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\Validation\NbaScoreboardCadence;
 use Illuminate\Support\Facades\Schedule;
 
 // NBA
@@ -15,11 +16,11 @@ $attachCommandHeartbeat($nbaRecovery, $nbaRecoveryCommand, $nbaRecoveryName);
 
 $scheduleSportPipeline(
     'espn:sync-nba-games-scoreboard --sync --from-date='.now('America/Chicago')->toDateString().' --to-date='.now('America/Chicago')->addDays(7)->toDateString(),
-    '01:00',
+    NbaScoreboardCadence::dailyTime(),
     'NBA: Sync Scoreboard (Today + 7 Days)',
     'espn:sync-nba-games-scoreboard',
-    '18:00',
-    '03:00',
+    NbaScoreboardCadence::liveStart(),
+    NbaScoreboardCadence::liveEnd(),
     'NBA: Live Scoreboard Sync',
     'espn:sync-nba-game-details --lookback-days=7 --days-forward=1 --limit=50 --latest',
     '18:00',

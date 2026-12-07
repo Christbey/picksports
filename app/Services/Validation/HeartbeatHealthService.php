@@ -33,6 +33,12 @@ class HeartbeatHealthService
     {
         $inSeason = $this->isActiveSeason($sport);
 
+        if ($sport === 'nba' && $inSeason) {
+            $this->checkNbaScoreboardCadence(true);
+
+            return;
+        }
+
         $patterns = [
             "espn:sync-{$sport}-current%",
             "espn:sync-{$sport}-games-scoreboard%",
@@ -66,6 +72,12 @@ class HeartbeatHealthService
                 'Off-season. Live scoreboard heartbeat is not strictly required.',
                 ['in_season' => false, 'applicable' => false, 'data_freshness_assessed' => false]
             );
+
+            return;
+        }
+
+        if ($sport === 'nba') {
+            $this->checkNbaScoreboardCadence(false);
 
             return;
         }
@@ -204,6 +216,12 @@ class HeartbeatHealthService
             ? ['warning' => 1080, 'failing' => 2160] // 18h / 36h
             : ['warning' => 4320, 'failing' => 10080]; // 3d / 7d
 
+        if ($sport === 'cfb' && $inSeason) {
+            $this->checkCfbPropWorkload($thresholds);
+
+            return;
+        }
+
         $this->evaluateCommandFreshness(
             sport: $sport,
             checkType: 'heartbeat_player_props',
@@ -216,6 +234,78 @@ class HeartbeatHealthService
                 'applicable' => true,
             ]
         );
+    }
+
+    private function checkNbaScoreboardCadence(bool $inline): void
+    {
+        $type = $inline ? 'heartbeat_sync' : 'heartbeat_live_scoreboard';
+        $query = fn (string $status) => CommandHeartbeat::query()->where('sport', 'nba')->where('status', $status)
+            ->when($status === 'success', fn ($q) => $q->where('source', 'worker'))
+            ->where('command', 'like', 'espn:sync-nba-games-scoreboard %')->where('ran_at', '<=', now())
+            ->where(function ($q) use ($inline): void {
+                if ($inline) {
+                    $q->where('command', 'like', '% --sync %')->orWhere('command', 'like', '% --sync');
+                } else {
+                    $q->where('command', 'not like', '% --sync %')->where('command', 'not like', '% --sync');
+                }
+            })
+            ->latest('ran_at')->latest('id')->first();
+        $success = $query('success');
+        $failure = $query('failure');
+        $warning = $inline ? 180 : 15;
+        $failing = $inline ? 360 : 30;
+        $cadence = app(NbaScoreboardCadence::class);
+        $day = $success && $inline ? $cadence->inlineDay($success->command) : null;
+        if ($day !== null && $success && $day > $success->ran_at->setTimezone('America/Chicago')->toDateString()) {
+            $day = null;
+        }
+        $metadata = ['applicable' => true, 'in_season' => true, 'completed_worker_required' => true,
+            'completion_scope' => $inline ? 'inline_date_range_command' : 'scoreboard_child_dispatch_only', 'data_freshness_assessed' => false,
+            'last_success_at' => $success?->ran_at?->toDateTimeString(), 'last_failure_at' => $failure?->ran_at?->toDateTimeString(),
+            'warning_after_minutes' => $warning, 'failing_after_minutes' => $failing];
+        if (! $success || ($inline && $day === null) || (! $inline && ! $cadence->liveMatches($success->command, $success->ran_at))) {
+            $this->recordCheck('nba', $type, 'failing', 'No successful sync pipeline heartbeat with qualified scheduled scoreboard worker completion recorded.', $metadata);
+
+            return;
+        }
+        $metadata += ['age_minutes' => (int) abs(now()->diffInMinutes($success->ran_at)), ...$cadence->age(now(), $success->ran_at, $inline, $day)];
+        $newerFailure = $failure && ($failure->ran_at->gt($success->ran_at) || ($failure->ran_at->eq($success->ran_at) && $failure->id > $success->id));
+        $age = $metadata['scheduled_age_minutes'];
+        $status = $newerFailure || $age > $failing ? 'failing' : ($age > $warning ? 'warning' : 'passing');
+        $this->recordCheck('nba', $type, $status, $newerFailure ? 'Scheduled scoreboard command failed after its last success; recovery is unverified.' : 'Scoreboard command cadence assessed; provider data freshness is separate.', $metadata);
+    }
+
+    private function checkCfbPropWorkload(array $thresholds): void
+    {
+        $result = $this->commandFreshness('cfb', ['cfb:sync-player-props%'], $thresholds['warning'], $thresholds['failing'], 'player props sync', ['in_season' => true]);
+        try {
+            $workload = app(CfbPropHeartbeatWorkload::class)->inspect();
+        } catch (\Throwable) {
+            $this->recordCheck('cfb', 'heartbeat_player_props', 'failing', 'CFB prop workload could not be established.', [...$result['metadata'], 'workload_assessed' => false, 'data_freshness_assessed' => false]);
+
+            return;
+        }
+        $metadata = [...$result['metadata'], ...$workload, 'workload_assessed' => true, 'data_freshness_assessed' => false];
+        if ($workload['unknown_kickoff_games'] > 0) {
+            $this->recordCheck('cfb', 'heartbeat_player_props', 'failing', 'Unknown CFB kickoff evidence prevents prop workload qualification.', $metadata);
+
+            return;
+        }
+        $success = $this->latestHeartbeat('cfb', ['cfb:sync-player-props%'], 'success');
+        $failure = $this->latestHeartbeat('cfb', ['cfb:sync-player-props%'], 'failure');
+        $newerFailure = $failure && (! $success || $failure->ran_at->gt($success->ran_at) || ($failure->ran_at->eq($success->ran_at) && $failure->id > $success->id));
+        if ($newerFailure) {
+            $this->recordCheck('cfb', 'heartbeat_player_props', 'failing', 'Player props command failed after its last success; recovery is unverified.',
+                [...$metadata, 'last_success_at' => $success?->ran_at?->toDateTimeString(), 'last_failure_at' => $failure->ran_at->toDateTimeString()]);
+
+            return;
+        }
+        if ($workload['eligible_games'] === 0) {
+            $this->recordCheck('cfb', 'heartbeat_player_props', 'passing', 'No current eligible CFB prop work; scheduler execution and provider coverage are not certified.', [...$metadata, 'applicable' => false]);
+
+            return;
+        }
+        $this->recordCheck('cfb', 'heartbeat_player_props', $result['status'], $result['message'], $metadata);
     }
 
     /**

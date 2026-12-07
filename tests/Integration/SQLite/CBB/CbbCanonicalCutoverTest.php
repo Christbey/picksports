@@ -30,7 +30,6 @@ use App\Services\Predictions\PredictionDeliverySource;
 use App\Services\Predictions\SportEventResultRecorder;
 use App\Services\Sports\SportsDateWindowService;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\Sanctum;
 use Tests\StandaloneEloTestCase;
 
@@ -265,7 +264,7 @@ it('retires unsafe additive total corrections and applies short rest with the sc
 
 it('counts canonical game identities in CBB season readiness when prediction IDs differ', function () {
     config(['prediction_lifecycle.canonical_pipeline.cbb' => true, 'prediction_lifecycle.canonical_reads.cbb' => true]);
-    DB::table('sqlite_sequence')->updateOrInsert(['name' => 'predictions'], ['seq' => 900000]);
+    Game::factory()->create(['id' => 900000, 'home_team_id' => Team::factory()->create()->id, 'away_team_id' => Team::factory()->create()->id, 'season' => 2020, 'game_date' => '2020-01-01', 'status' => 'STATUS_FINAL']);
     $f = cbbCutoverFixture();
     app(CbbCalculationReleaseRegistrar::class)->register('1.1.0', effectiveAt: now()->subMinute()->toImmutable());
     $prediction = app(GenerateCanonicalPrediction::class)->execute($f['game']->fresh());

@@ -2000,7 +2000,7 @@ it('rolls back the complete private cohort and deferred effects if a creating ca
 
 it('operates private collection through the bounded command and skips retained games in slate selection', function () {
     // Imported canonical identities are independent of sport-specific game identities.
-    DB::table('sqlite_sequence')->updateOrInsert(['name' => 'predictions'], ['seq' => 900000]);
+    Game::factory()->create(['id' => 900000, 'home_team_id' => Team::factory()->create()->id, 'away_team_id' => Team::factory()->create()->id, 'season' => 2020, 'game_date' => '2020-01-01', 'status' => 'STATUS_FINAL']);
     $fixture = nflPrivateCollectorFixture();
     expect($fixture['canonical']->id)->not->toBe($fixture['game']->id);
     try {

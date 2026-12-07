@@ -268,12 +268,35 @@ class CbbOfficialTeamTotals
     private function periodValues(mixed $scores): array
     {
         $this->require(is_array($scores), 'Retained period observations unavailable.');
+        $count = function (mixed $raw): int {
+            if (is_int($raw)) {
+                $this->require($raw >= 0, 'Retained period observation malformed.');
 
-        return array_map(function ($value): int {
-            $raw = is_array($value) ? ($value['value'] ?? null) : $value;
-            $this->require(is_int($raw) || (is_string($raw) && ctype_digit($raw)), 'Retained period observation malformed.');
+                return $raw;
+            }
+            $this->require(is_string($raw) && ctype_digit($raw), 'Retained period observation malformed.');
+            $digits = ltrim($raw, '0');
+            $maximum = (string) PHP_INT_MAX;
+            $this->require(strlen($digits) < strlen($maximum)
+                || (strlen($digits) === strlen($maximum) && strcmp($digits, $maximum) <= 0),
+                'Retained period observation malformed.');
 
             return (int) $raw;
+        };
+
+        return array_map(function (mixed $value) use ($count): int {
+            if (! is_array($value)) {
+                return $count($value);
+            }
+            $hasValue = array_key_exists('value', $value);
+            $hasDisplay = array_key_exists('displayValue', $value);
+            $this->require($hasValue || $hasDisplay, 'Retained period observation malformed.');
+            $observed = $count($hasValue ? $value['value'] : $value['displayValue']);
+            if ($hasValue && $hasDisplay) {
+                $this->require($observed === $count($value['displayValue']), 'Retained period observation carriers conflict.');
+            }
+
+            return $observed;
         }, $scores);
     }
 

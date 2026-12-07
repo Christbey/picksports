@@ -273,3 +273,73 @@ it('holds the reviewed period conflict on an agreeing ESPN pair before primary r
         ->and(ProviderSourceFile::count())->toBe(0)
         ->and($this->game->fresh()->away_linescores)->toBe([['value' => 33], ['value' => 51]]);
 });
+
+it('applies and retains qualification idempotently with display-only retained production periods', function () {
+    $home = [['displayValue' => '30'], ['displayValue' => '31']];
+    $away = [['displayValue' => '33'], ['displayValue' => '51']];
+    $this->game->update(['home_linescores' => $home, 'away_linescores' => $away]);
+    $this->game->refresh();
+    $gameBefore = $this->game->getRawOriginal();
+    $inspection = $this->totals->inspect($this->game, $this->primary);
+    expect($inspection['document']['context']['home_linescores'])->toBe($home)
+        ->and($inspection['document']['context']['away_linescores'])->toBe($away);
+    expect(($this->applyTotals)()['outcome'])->toBe('applied');
+    $proof = $this->totals->qualified($this->game->fresh());
+    expect($proof['outcome'])->toBe('qualified_retained')->and($proof['period_conflict']['resolved'])->toBeFalse();
+    $registration = ProviderSourceFile::where('dataset', CbbOfficialTeamTotals::DATASET)->sole();
+    $archived = Storage::disk('cbb-primary-test')->get($registration->object_key);
+    $document = json_decode($archived, true, flags: JSON_THROW_ON_ERROR);
+    expect($document['context']['home_linescores'])->toBe($home)
+        ->and($document['context']['away_linescores'])->toBe($away);
+    $rows = TeamStat::orderBy('id')->get()->toArray();
+    $sources = ProviderSourceFile::orderBy('id')->get()->toArray();
+    $imports = ProviderImportManifest::orderBy('id')->get()->toArray();
+    expect(($this->applyTotals)()['outcome'])->toBe('qualified_retained')
+        ->and(TeamStat::orderBy('id')->get()->toArray())->toBe($rows)
+        ->and(ProviderSourceFile::orderBy('id')->get()->toArray())->toBe($sources)
+        ->and(ProviderImportManifest::orderBy('id')->get()->toArray())->toBe($imports)
+        ->and(Storage::disk('cbb-primary-test')->get($registration->object_key))->toBe($archived)
+        ->and($this->game->fresh()->getRawOriginal())->toBe($gameBefore);
+    Http::assertNothingSent();
+});
+
+it('accepts agreeing integer-equivalent period carriers without normalizing raw context', function (array $home) {
+    $this->game->update(['home_linescores' => $home]);
+    $document = $this->totals->inspect($this->game->fresh(), $this->primary)['document'];
+    expect($document['context']['home_linescores'])->toBe($home);
+})->with([
+    'scalar integers' => [[30, 31]],
+    'scalar digit strings' => [['30', '31']],
+    'both agree across integer and string' => [[['value' => 30, 'displayValue' => '30'], ['value' => '31', 'displayValue' => 31]]],
+    'leading zeros remain raw' => [[['value' => '030', 'displayValue' => '00030'], ['value' => 31, 'displayValue' => '031']]],
+]);
+
+it('refuses malformed or conflicting period carriers before qualification writes', function (mixed $period) {
+    // Preserve explicit JSON floats so the fixture does not normalize malformed source types.
+    $this->game->getConnection()->table('cbb_games')->where('id', $this->game->id)->update([
+        'home_linescores' => json_encode([$period, ['displayValue' => '31']], JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION),
+    ]);
+    $this->game->refresh();
+    $before = $this->game->getRawOriginal();
+    expect(fn () => ($this->applyTotals)())->toThrow(RuntimeException::class, 'Retained period observation')
+        ->and(TeamStat::count())->toBe(0)
+        ->and(ProviderSourceFile::count())->toBe(0)
+        ->and(ProviderImportManifest::count())->toBe(0)
+        ->and(Storage::disk('cbb-primary-test')->allFiles())->toBe([])
+        ->and($this->game->fresh()->getRawOriginal())->toBe($before);
+    Http::assertNothingSent();
+})->with([
+    'conflicting carriers' => [['value' => 30, 'displayValue' => '31']],
+    'null value never falls back' => [['value' => null, 'displayValue' => '30']],
+    'malformed value never falls back' => [['value' => '30 points', 'displayValue' => '30']],
+    'float value never falls back' => [['value' => 30.0, 'displayValue' => '30']],
+    'malformed display with valid value' => [['value' => 30, 'displayValue' => '30 points']],
+    'null display with valid value' => [['value' => 30, 'displayValue' => null]],
+    'float display only' => [['displayValue' => 30.0]],
+    'boolean display only' => [['displayValue' => true]],
+    'prose display only' => [['displayValue' => '30 points']],
+    'negative scalar' => [-30],
+    'float scalar' => [30.0],
+    'overflow integer string' => [(string) PHP_INT_MAX.'0'],
+    'unknown array carrier' => [['score' => 30]],
+]);

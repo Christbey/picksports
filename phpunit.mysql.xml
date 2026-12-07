@@ -40,6 +40,7 @@
             <file>tests/Feature/CFB/CfbOfficialPlayerCreditRepairTest.php</file>
             <file>tests/Feature/CFB/CfbPlayerCreditInspectionTest.php</file>
             <file>tests/Feature/CFB/CfbPlayerCreditReadinessTest.php</file>
+            <file>tests/Feature/CFB/CfbFinalTeamRepairTest.php</file>
             <file>tests/Unit/CFB/CfbTeamStatProjectionTest.php</file>
             <file>tests/Feature/ESPN/CFB/SyncTeamStatsTest.php</file>
             <file>tests/Feature/CFB/CfbPlayerCreditSourceAdmissionTest.php</file>

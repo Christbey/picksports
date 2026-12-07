@@ -1,0 +1,186 @@
+{
+  "evidence_receipt": "comm-a367d64f-9566-4f1c-854d-ee878696a49e",
+  "source_sha256": "7d70b4be0fe2fbc0940706839fb47ce465185777c69e5f232e4af898e2e6f019",
+  "operations": [
+    {
+      "team_id": 114,
+      "field": "total_yards",
+      "before": 132,
+      "after": 290
+    },
+    {
+      "team_id": 114,
+      "field": "passing_yards",
+      "before": 103,
+      "after": 240
+    },
+    {
+      "team_id": 114,
+      "field": "rushing_yards",
+      "before": 29,
+      "after": 50
+    },
+    {
+      "team_id": 114,
+      "field": "first_downs",
+      "before": 7,
+      "after": 17
+    },
+    {
+      "team_id": 114,
+      "field": "third_down_conversions",
+      "before": 0,
+      "after": 3
+    },
+    {
+      "team_id": 114,
+      "field": "third_down_attempts",
+      "before": 7,
+      "after": 17
+    },
+    {
+      "team_id": 114,
+      "field": "fourth_down_conversions",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "team_id": 114,
+      "field": "fourth_down_attempts",
+      "before": 2,
+      "after": 4
+    },
+    {
+      "team_id": 114,
+      "field": "penalties",
+      "before": 4,
+      "after": 6
+    },
+    {
+      "team_id": 114,
+      "field": "penalty_yards",
+      "before": 40,
+      "after": 70
+    },
+    {
+      "team_id": 114,
+      "field": "passing_completions",
+      "before": 11,
+      "after": 24
+    },
+    {
+      "team_id": 114,
+      "field": "passing_attempts",
+      "before": 21,
+      "after": 45
+    },
+    {
+      "team_id": 114,
+      "field": "rushing_attempts",
+      "before": 15,
+      "after": 30
+    },
+    {
+      "team_id": 114,
+      "field": "time_of_possession",
+      "before": "16:27",
+      "after": "30:56"
+    },
+    {
+      "team_id": 547,
+      "field": "total_yards",
+      "before": 143,
+      "after": 371
+    },
+    {
+      "team_id": 547,
+      "field": "passing_yards",
+      "before": 83,
+      "after": 214
+    },
+    {
+      "team_id": 547,
+      "field": "rushing_yards",
+      "before": 60,
+      "after": 157
+    },
+    {
+      "team_id": 547,
+      "field": "first_downs",
+      "before": 6,
+      "after": 17
+    },
+    {
+      "team_id": 547,
+      "field": "third_down_conversions",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "team_id": 547,
+      "field": "third_down_attempts",
+      "before": 6,
+      "after": 15
+    },
+    {
+      "team_id": 547,
+      "field": "fourth_down_conversions",
+      "before": 0,
+      "after": 3
+    },
+    {
+      "team_id": 547,
+      "field": "fourth_down_attempts",
+      "before": 1,
+      "after": 4
+    },
+    {
+      "team_id": 547,
+      "field": "penalties",
+      "before": 8,
+      "after": 11
+    },
+    {
+      "team_id": 547,
+      "field": "penalty_yards",
+      "before": 40,
+      "after": 64
+    },
+    {
+      "team_id": 547,
+      "field": "passing_completions",
+      "before": 6,
+      "after": 16
+    },
+    {
+      "team_id": 547,
+      "field": "passing_attempts",
+      "before": 18,
+      "after": 36
+    },
+    {
+      "team_id": 547,
+      "field": "interceptions",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "team_id": 547,
+      "field": "rushing_attempts",
+      "before": 10,
+      "after": 33
+    },
+    {
+      "team_id": 547,
+      "field": "sacks_allowed",
+      "before": 0,
+      "after": 3
+    },
+    {
+      "team_id": 547,
+      "field": "time_of_possession",
+      "before": "11:17",
+      "after": "29:04"
+    }
+  ]
+}

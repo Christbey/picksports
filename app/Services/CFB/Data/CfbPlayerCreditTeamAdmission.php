@@ -18,7 +18,7 @@ final class CfbPlayerCreditTeamAdmission
 
     public const VERSION = 'credit-team-v1';
 
-    private const MAP = ['total_yards' => 'totalYards', 'passing_yards' => 'passingYards', 'rushing_yards' => 'rushingYards',
+    public const MAP = ['total_yards' => 'totalYards', 'passing_yards' => 'passingYards', 'rushing_yards' => 'rushingYards',
         'first_downs' => 'firstDowns', 'third_down_conversions' => 'thirdDownConversions', 'third_down_attempts' => 'thirdDownAttempts',
         'fourth_down_conversions' => 'fourthDownConversions', 'fourth_down_attempts' => 'fourthDownAttempts', 'penalties' => 'penalties', 'penalty_yards' => 'penaltyYards',
         'passing_completions' => 'completions', 'passing_attempts' => 'passingAttempts', 'passing_touchdowns' => 'passingTouchdowns', 'interceptions' => 'interceptions',
@@ -29,45 +29,18 @@ final class CfbPlayerCreditTeamAdmission
 
     public function inspect(Game $game, int $rawCheckId): array
     {
-        $game->load(['homeTeam', 'awayTeam']);
-        $head = $this->inspection->rawHead($game);
-        $this->need($head !== null && $head->raw_validator_version === CfbGameDataValidator::VERSION && $head->game_data_check_id === $rawCheckId
-            && $game->status === 'STATUS_FINAL', 'Current final raw team owner required.');
-        $raw = $this->inspection->check($game, $rawCheckId);
-        $payload = $raw['payload'];
-        $this->need(data_get($payload, 'header.competitions.0.status.type.name') === 'STATUS_FINAL', 'Final source team context required.');
-        $sections = data_get($payload, 'boxscore.teams');
-        $this->need(is_array($sections) && count($sections) === 2, 'Two observed team sections required.');
-        $cohort = $this->inspection->teamCohort($game);
-        $projection = [];
-        foreach (['home', 'away'] as $side) {
-            $team = $game->{$side.'Team'};
-            $matches = collect($sections)->filter(fn ($r) => (string) data_get($r, 'team.id') === (string) $team->espn_id);
-            $competitors = collect(data_get($payload, 'header.competitions.0.competitors', []))->where('homeAway', $side);
-            $this->need($matches->count() === 1 && $competitors->count() === 1
-                && (string) data_get($competitors->first(), 'team.id') === (string) $team->espn_id
-                && (string) data_get($competitors->first(), 'score') === (string) $game->{$side.'_score'}, 'Team side/final differs.');
-            $opponent = $game->{$side === 'home' ? 'awayTeam' : 'homeTeam'};
-            $stats = app(CfbTeamStatProjection::class)->parse($matches->first()['statistics'] ?? [], $payload, (string) $team->espn_id, (string) $opponent->espn_id);
-            $row = collect($cohort)->firstWhere('team_id', $team->id);
-            $this->need(($row['team_type'] ?? null) === $side, 'Stored team side differs.');
+        $document = app(CfbTeamStatObservation::class)->observe($game, $rawCheckId);
+        foreach ($document['team_cohort'] as $row) {
             foreach (self::MAP as $field => $key) {
-                $observed = $stats[$key] ?? null;
+                $observed = $document['projection'][$row['team_id']][$field];
                 $actual = $row[$field] ?? null;
                 $this->need($actual === null ? $observed === null : $observed !== null && (string) $actual === (string) $observed, 'Stored team field lacks matching raw observation.');
-                $projection[$team->id][$field] = $observed;
             }
-            foreach (['total_yards', 'passing_yards', 'rushing_yards'] as $required) {
-                $this->need(is_numeric($projection[$team->id][$required]), 'Required raw team yard observation missing.');
-            }
-            $this->need($projection[$team->id]['total_yards'] === $projection[$team->id]['passing_yards'] + $projection[$team->id]['rushing_yards'], 'Raw team yards do not reconcile.');
         }
-        $this->need($this->inspection->rawHead($game)?->id === $head->id && $cohort === $this->inspection->teamCohort($game), 'Team observation drift.');
-        $document = ['schema' => 'cfb-independent-team-projection-v1', 'context' => CfbOfficialPlayerCreditRepair::semanticContext($game->getRawOriginal()),
-            'raw' => array_diff_key($raw, ['payload' => true]), 'raw_head_receipt_id' => $head->id, 'projection' => $projection, 'team_cohort' => $cohort,
-            'authority_limit' => 'team_only_not_raw_boxscore_not_player_credit'];
 
-        return ['document' => $document, 'decision_fingerprint' => $decision = $this->hasher->hash($document), 'execution_target' => $target = app(CfbOfficialPlayerCreditRepair::class)->executionTarget($game, self::VERSION), 'fingerprint' => $this->hasher->hash(['decision_sha256' => $decision, 'execution_target' => $target])];
+        return ['document' => $document, 'decision_fingerprint' => $decision = $this->hasher->hash($document),
+            'execution_target' => $target = app(CfbOfficialPlayerCreditRepair::class)->executionTarget($game, self::VERSION),
+            'fingerprint' => $this->hasher->hash(['decision_sha256' => $decision, 'execution_target' => $target])];
     }
 
     /** Only an explicit console operator may graduate the independently reviewed team stage. */

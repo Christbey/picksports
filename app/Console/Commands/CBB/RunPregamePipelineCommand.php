@@ -2,10 +2,12 @@
 
 namespace App\Console\Commands\CBB;
 
+use App\Exceptions\EloAdmissionRefused;
 use App\Services\Predictions\PredictionDeliverySource;
 use App\Services\Sports\PipelineCommandRunner;
 use App\Support\BasketballSeason;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Throwable;
 
@@ -40,14 +42,30 @@ class RunPregamePipelineCommand extends Command
             $detailFailure = false;
             foreach ($steps as [$command, $arguments]) {
                 $this->line($command);
+                $refusal = null;
                 try {
                     $exitCode = $runner->call($command, [...$arguments, '--no-interaction' => true]);
+                    if ($exitCode !== self::SUCCESS && $command === 'cbb:calculate-elo') {
+                        $output = substr(Artisan::output(), -16384);
+                        if (preg_match('/"reason"\s*:\s*"([a-z_]{1,100})"/', $output, $match) === 1) {
+                            $refusal = $match[1];
+                        }
+                    }
                 } catch (Throwable $exception) {
+                    $refusal = $exception instanceof EloAdmissionRefused ? $exception->reason : null;
                     report($exception);
                     $exitCode = self::FAILURE;
                 }
                 if ($exitCode !== self::SUCCESS) {
                     $this->error('CBB pipeline step failed: '.$command);
+                    if ($command === 'cbb:calculate-elo') {
+                        $allowed = ['legacy_unreceipted_lineage_requires_cutover', 'legacy_unreceipted_history_requires_cutover',
+                            'legacy_unrecorded_predecessor_requires_cutover', 'legacy_history_pair_invalid', 'legacy_calendar_source_requires_review',
+                            'durable_elo_admission_disabled', 'elo_command_requires_standalone_entry',
+                            'cbb_initialization_team_budget', 'cbb_initialization_mode_changed',
+                            'cbb_initialization_owner_changed', 'cbb_initialization_prior_source_changed'];
+                        $this->error('CBB Elo failure reason: '.(in_array($refusal, $allowed, true) ? $refusal : 'unclassified_elo_failure'));
+                    }
                     if ($command === 'espn:sync-cbb-game-details') {
                         $detailFailure = true;
 

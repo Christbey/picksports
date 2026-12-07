@@ -69,7 +69,7 @@ return [
             'injuries_command' => 'espn:sync-cbb-injuries',
             'futures_enabled' => true,
             'pipeline_order' => [
-                ['label' => 'details before predictions', 'upstream' => ['espn:sync-cbb-game-details%'], 'downstream' => ['cbb:generate-predictions%'], 'recommended_action' => 'cbb:generate-predictions'],
+                ['label' => 'details before predictions', 'upstream' => ['espn:sync-cbb-game-details%'], 'downstream' => ['cbb:generate-predictions%', 'cbb:generate-canonical-predictions%'], 'recommended_action' => 'cbb:run-pregame-pipeline'],
                 ['label' => 'odds before player props', 'upstream' => ['cbb:sync-odds%'], 'downstream' => ['cbb:sync-player-props%'], 'recommended_action' => 'cbb:sync-player-props'],
             ],
         ],
